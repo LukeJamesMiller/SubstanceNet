@@ -20,7 +20,7 @@ Row 4. The Census Bureau file test returned 44,410 ZCTA–county pairs. HUD User
 
 ## Blocked work
 
-[Q-001](QUESTIONS.md#q-001-open) is open. It concerns the separate Census Data API agreement for row 2 only. Do not register, accept the agreement, or send a key in a request address. The public files work without the API. No other access test waits on Q-001. Collection waits for Luke to fix the source list.
+[Q-001](QUESTIONS.md#q-001-ruled) declines the separate Census Data API agreement for row 2. No Census API key is needed. Ask again only if a collection-period vintage exists only through the API. Collection waits for Luke to fix the source list.
 
 ## Next work
 

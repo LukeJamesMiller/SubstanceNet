@@ -5,7 +5,7 @@ A dash means that the row has not been tested. A result applies to the access te
 | Row | Source | Kind of route | Barrier | Terms result | Test fetch | Collection period held | Size | Result | Questions |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | [Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk](row_01/record.md) | Bulk file | None | Pass: attribution | Four HTTP 200 responses | Annual lists and change records cover 2017–2025; 2020 decennial list; 2022 Connecticut change | About 21 MiB on the national-file route | Ready | None |
-| 2 | [Census county population estimates](row_02/record.md) | Bulk file; API for selected historical releases | None for files; API requires key and consent | Files pass: attribution. Other API conditions referred | Totals workbook and joint demographic CSV both HTTP 200; no API query | Annual July estimates for 2017–2025. Prior vintage and intercensal releases available | Main about 25 MiB; joint detail about 1,538 MiB; largest about 183 MiB | Ready | [Q-001](../QUESTIONS.md#q-001-open) (alternate API only) |
+| 2 | [Census county population estimates](row_02/record.md) | Bulk file; API for selected historical releases | None for files; API requires key and consent | Files pass: attribution. Alternate API agreement declined | Totals workbook and joint demographic CSV both HTTP 200; no API query | Annual July estimates for 2017–2025. Prior vintage and intercensal releases available | Main about 25 MiB; joint detail about 1,538 MiB; largest about 183 MiB | Ready | [Q-001](../QUESTIONS.md#q-001-ruled) (ruled; alternate API only) |
 | 3 | [OMB metropolitan and micropolitan delineation files](row_03/record.md) | Bulk workbooks and bulletin PDFs | None | Workbooks pass: attribution. Government bulletins pass: public domain | July 2023 workbook and August 2017 bulletin both HTTP 200 | August 2017, April and September 2018, March 2020, July 2023; preceding July 2015 | Six workbooks: 2,338,230 bytes. Six bulletins: 13,379,954 bytes | Ready | None |
 | 4 | [HUD-USPS ZIP Code Crosswalk](https://www.huduser.gov/portal/dataset/uspszip-api.html) and Census ZCTA relationship files | — | — | — | Not tested | — | — | — | — |
 | 5 | HUD Continuum of Care boundary files | — | — | — | Not tested | — | — | — | — |
@@ -68,8 +68,7 @@ A dash means that the row has not been tested. A result applies to the access te
 
 ## What Luke must supply
 
-The tested public file routes need no credentials. The request below concerns an alternate route only.
+The tested Census Bureau and Office of Management and Budget file routes need no credentials.
 
 | Source | What is needed | Where to get it | Environment variable | Question |
 |---|---|---|---|---|
-| Census county population estimates | Rule on the alternate API agreement. No key needed for the bulk files. | [API terms](https://www.census.gov/data/developers/about/terms-of-service.html); [key registration](https://www.census.gov/data/developers/api-key.html) only if a secure API route becomes available | `CENSUS_API_KEY` (conditional; not requested for files) | [Q-001](../QUESTIONS.md#q-001-open) |

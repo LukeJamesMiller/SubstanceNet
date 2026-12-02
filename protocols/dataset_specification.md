@@ -38,6 +38,14 @@ The access test finds every route, every barrier, and every data issue before an
 6. Write the access record.
 7. Write a question for each thing the source needs from Luke.
 
+For every source ([Q-001](../QUESTIONS.md#q-001-ruled)):
+
+- When one route passes and needs nothing from Luke, the source is Ready. Record every other route and its terms. Ask about another route only when it holds data that the passing route lacks.
+- When a request carries a key or a token, record the name of the environment variable in place of the value. A key in the request address does not block a route.
+- When a robots request returns no robots file, record the reply. Status 404 means the host sets no robots rule. After any other reply, use another route of the source if one passes. Ask a question if none does.
+
+For row 2, do not authorize the alternate Census Data API agreement. If a vintage in the collection period exists only through the API, write a new question ([Q-001](../QUESTIONS.md#q-001-ruled)).
+
 ### 2.4 Test fetch
 
 - A test fetch is the smallest real request that proves a route returns the data. One file is enough. One API call for one county and one period is enough.
