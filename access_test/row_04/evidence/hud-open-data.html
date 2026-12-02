@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="profile" href="http://www.w3.org/1999/xhtml/vocab">
+    <!--[if IE]><meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" /> <![endif]-->
+
+    <!-- Template Favicon -->
+    <link rel="shortcut icon" href="https://www.hud.gov/sites/dfiles/HUD_Logo_White.png" type="image/png">
+    <!-- Update Canonical -->
+    <link rel="canonical" href="https://data.hud.gov/open_data">
+    <!-- Template Meta Tags -->
+    <meta property="og:site_name" content="HUD Data - U.S. Department of Housing and Urban Development (HUD)">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://data.hud.gov/open_data">
+    <meta property="og:title" content="Open Data Division | HUD Data"> <!-- Specific Title -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:url" content="https://data.hud.gov/open_data">
+    <meta name="twitter:title" content="Open Data Division | HUD Data"> <!-- Specific Title -->
+    <!-- Add description -->
+    <meta name="description" content="Learn about the Open Data Division within HUD's Office of the Chief Data Officer, responsible for HUD's data catalog and geospatial systems.">
+    <meta name="google-site-verification" content="cio1iOj8Yv6HyOlxo7Fi_4raMte-DpLbTTpL2x3tH_g"> <!-- Keep if relevant -->
+
+    <!-- Specific Page Title -->
+    <title>Open Data Division | HUD Data</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css?family=IBM+Plex+Serif:300,400,500,600,700" rel="stylesheet">
+    <!-- Font Awesome (needed for search icon) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <!-- Font Awesome 4.5 (for footer icons per image) -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
+
+    <!-- Link to Common Stylesheet -->
+    <link rel="stylesheet" href="css/common-styles.css"> <!-- Adjust path if needed -->
+
+    <!-- Page-Specific Styles for Open Data Page (Responsive Table) -->
+    <style>
+        /* Specific table styling for Geospatial table if needed beyond common */
+        #hud-contentarea table th[colspan="2"] { /* Header row style */
+            background-color: #163667;
+            color: #FFFFFF;
+            padding: 15px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+            text-align: center;
+        }
+        #hud-contentarea table thead tr:not(:first-child) th { /* Second header row */
+            background-color: #333836;
+            color: #FFFFFF;
+            padding: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            text-align: center;
+            border: 1px solid #ccc; /* Ensure border */
+        }
+        #hud-contentarea table tbody td { /* Body cell styles */
+            background-color: #f9f9f9;
+            color: #333;
+            padding: 10px;
+            font-family: 'IBM Plex Serif', serif;
+            font-size: 14px;
+            text-align: center;
+            border: 1px solid #ccc; /* Ensure border */
+        }
+        #hud-contentarea table tbody td a {
+             color: #005ebd; /* Link color */
+             text-decoration: underline !important; /* Force underline */
+         }
+         #hud-contentarea table tbody td a:hover {
+             color: #0b89d5; /* Link hover color */
+         }
+
+        /* Responsive Table Overrides specific to this page's table */
+         @media (max-width: 767px) {
+             /* Apply block display to tables within #hud-contentarea */
+             /* These rules are now potentially more general in common-styles.css */
+             /* Keep overrides here if needed for this specific table */
+             #hud-contentarea table,
+             #hud-contentarea table thead,
+             #hud-contentarea table tbody,
+             #hud-contentarea table th,
+             #hud-contentarea table td,
+             #hud-contentarea table tr { display: block; }
+
+             #hud-contentarea table thead tr {
+                 position: absolute;
+                 top: -9999px;
+                 left: -9999px;
+              }
+             #hud-contentarea table tr {
+                 border: 1px solid #ccc;
+                 margin-bottom: 10px;
+             }
+             #hud-contentarea table td {
+                 border: none;
+                 border-bottom: 1px solid #eee;
+                 position: relative;
+                 padding-left: 50% !important; /* Force padding */
+                 text-align: left !important; /* Force alignment */
+                 white-space: normal; /* Allow wrapping */
+              }
+             #hud-contentarea table td:before { /* Add the data-label */
+                 position: absolute;
+                 top: 6px;
+                 left: 6px;
+                 width: 45%;
+                 padding-right: 10px;
+                 white-space: nowrap;
+                 font-weight: bold;
+                 content: attr(data-label);
+                 font-family: 'Poppins', sans-serif; /* Match header font */
+                 color: #333; /* Darker label text */
+             }
+             /* Specific overrides for first cell (Application Code) background/link color */
+             #hud-contentarea td[data-label="Application Code"] {
+                 background-color: #f9f9f9; /* Revert to standard row background */
+                 color: #333; /* Standard text color */
+                 /* Removed dark background override from original */
+             }
+             #hud-contentarea td[data-label="Application Code"] a {
+                 color: #005ebd; /* Standard link color */
+             }
+             #hud-contentarea td[data-label="Application Code"] a:hover {
+                  color: #0b89d5; /* Standard link hover color */
+              }
+             /* Ensure text alignment for all cells on mobile */
+             #hud-contentarea table td {
+                 text-align: left !important;
+             }
+         }
+         /* Resource boxes are styled in common-styles.css */
+         /* CTA Button is styled in common-styles.css */
+    </style>
+
+</head>
+<!-- Using template body class -->
+<body class="path-not-front page-node-type-page has-glyphicons" style="position: relative; min-height: 100%; top: 0px;">
+
+    <a href="#main-content" class="visually-hidden focusable skip-link">
+      Skip to main content
+    </a>
+
+    <div class="dialog-off-canvas-main-canvas" data-off-canvas-main-canvas>
+
+        <!-- Header Section (Standard Structure) -->
+        <header id="page-header" role="banner">
+            <section class="header-top-bar">
+                <div class="container-fullwidth">
+                     <div class="header-left">
+                         <button class="hudmobilemenu2021" id="hudmobilemenu2021" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu-content"></button>
+                     </div>
+                     <div class="header-center hidden-sm hidden-xs">
+                          <nav aria-label="Primary navigation">
+                             <p style="margin: 0; display: flex; gap: 5px;">
+                                 <a class="navlink1" href="https://www.hud.gov/helping-americans">Helping Americans</a>
+                                 <a class="navlink1" href="https://www.hud.gov/hud-partners">HUD Partners</a>
+                                 <a class="navlink1" href="https://www.hud.gov/researchers">Researchers</a>
+                             </p>
+                         </nav>
+                     </div>
+                     <div class="header-right hidden-sm hidden-xs">
+                          <nav aria-label="Secondary navigation">
+                             <ul style="margin: 0; display: flex; align-items: center; list-style: none; padding: 0;">
+                                 <li><a class="navlink2" href="https://www.hud.gov/news">News</a></li>
+                                 <li><a class="navlink2" href="https://www.hud.gov/aboutus">About</a></li>
+                                 <li><a class="navlink2" href="https://www.hud.gov/contactus">Contact</a></li>
+                             </ul>
+                          </nav>
+                          <form class="header-search" action="https://search.usa.gov/search" method="get" target="_blank" role="search">
+                            <input name="affiliate" type="hidden" value="housingandurbandevelopment">
+                            <label for="query-field-header" class="sr-only">Search</label>
+                            <input class="form-control-search" id="query-field-header" name="query" placeholder="Search" type="search">
+                            <button class="btn-search" type="submit" aria-label="Submit Search"><img src="https://www.hud.gov/sites/dfiles/Main/images/search_icon_blue.png" alt="Search"></button>
+                        </form>
+                     </div>
+                </div>
+            </section>
+
+            <div class="logobox">
+                <a href="https://www.hud.gov/">
+                    <img style="width:70px;" src="https://www.hud.gov/sites/dfiles/Main/images/hud-seal-white.png" alt="HUD Logo" title="HUD Logo">
+                </a>
+                <h3 class="text-center">U.S. Department of Housing and Urban Development</h3>
+            </div>
+
+            <!-- Mobile Menu Dropdown (Standard Structure) -->
+            <nav class="mobilemenumain" id="mobile-menu-content" style="display:none;" aria-label="Mobile navigation">
+                <div class="mobilemenuitems">
+                    <div>
+                        <p class="bluebtext"><a href="https://www.hud.gov/helping-americans">Helping Americans</a></p>
+                        <p class="bluebtext"><a href="https://www.hud.gov/hud-partners">HUD Partners</a></p>
+                        <p class="bluebtext"><a href="https://www.hud.gov/researchers">Researchers</a></p>
+                        <hr style="border-color: rgba(255, 255, 255, 0.1); margin: 10px 0;">
+                        <p class="bluebtext"><a href="https://www.hud.gov/news">News</a></p>
+                        <p class="bluebtext"><a href="https://www.hud.gov/aboutus">About</a></p>
+                        <p class="bluebtext"><a href="https://www.hud.gov/contactus">Contact</a></p>
+                        <hr style="border-color: rgba(255, 255, 255, 0.1); margin: 10px 0;">
+                        <form class="mobile-header-search" action="https://search.usa.gov/search" method="get" target="_blank" role="search">
+                            <input name="affiliate" type="hidden" value="housingandurbandevelopment">
+                            <label for="query-field-mobile" class="sr-only">Search</label>
+                            <input class="form-control-search" id="query-field-mobile" name="query" placeholder="Search" type="search" style="width: calc(100% - 45px); height: 36px;">
+                            <button class="btn-search" type="submit" aria-label="Submit Search" style="width: 40px; height: 36px;"><img src="https://www.hud.gov/sites/dfiles/Main/images/search_icon_blue.png" alt="Search"></button>
+                        </form>
+                    </div>
+                </div>
+            </nav>
+        </header>
+        <!-- End Header Section -->
+
+        <!-- Main Content Area -->
+        <main id="hudgov-main-container" class="container-fullwidth" role="main">
+            <div class="region region-content">
+
+                <!-- Breadcrumbs Section (Standard Structure) -->
+                 <nav aria-label="Breadcrumb">
+                     <ol class="breadcrumb">
+                        <li><a href="https://www.hud.gov/">Home</a></li>
+                        <li><a href="https://www.hud.gov/hudprograms">Program Offices</a></li>
+                        <li><a href="./">Office of the Chief Data Officer</a></li> <!-- Link to index.html -->
+                        <li class="active" aria-current="page">Open Data Division</li>
+                    </ol>
+                </nav>
+
+                <!-- Open Data Page Content -->
+                <div id="hud-contentarea" class="row">
+                    <section class="col-md-12">
+                        <a id="main-content" tabindex="-1"></a>
+                        <article class="page-content" style="padding-top: 20px;">
+                            <h1 class="text-uppercase">Open Data Division</h1> <!-- Removed text-black text-left -->
+
+                            <p>The <strong>Open Data Division</strong> is responsible for maintaining HUD's Open Data catalog, which serves as the primary platform for making the department's enterprise data assets available to the public. This division ensures the accessibility and usability of HUD's data assets, facilitating transparency and innovation in compliance with the <a href="https://www.congress.gov/bill/115th-congress/house-bill/1770" target="_blank" rel="noopener noreferrer">Open, Public, Electronic and Necessary (OPEN) Government Data Act of 2018</a>.</p>
+
+                            <p>The Open Government Data Act, part of the Foundations for Evidence-Based Policymaking Act (Evidence Act), requires federal agencies to publish their information online as open data, using standardized, machine-readable data formats. This legislation mandates that:</p>
+
+                            <ul>
+                                <li>Public government data assets be published as machine-readable data</li>
+                                <li>Each agency develop and maintain a comprehensive data inventory</li>
+                                <li>A Chief Data Officer be designated to oversee these efforts</li>
+                            </ul>
+
+                            <p><br><strong><u>Open Data Plan</u></strong></br>
+                                HUD’s Open Data Plan outlines the Department’s strategy to strengthen trust in government by making HUD’s data more accessible, reliable, ideologically neutral, and AI-ready.
+                                <br><i><a href="https://data.hud.gov/HUD_Open_Data_Plan_March2026.pdf">HUD Open Data Plan</a></i></br></p>
+                            
+                                <p> </p> <!-- Spacing -->
+
+                            <p>In line with these requirements, HUD's Open Data catalog is designed to empower the public, researchers, and policymakers by providing easy access to a wide range of HUD's data assets. This fosters an environment of transparency, accountability, and innovation.</p>
+
+                            <p>The Open Data Division works to ensure that HUD's data assets are:</p>
+
+                            <ul>
+                                <li>Accessible to the public through the Data.gov catalog</li>
+                                <li>Presented in standardized, machine-readable formats</li>
+                                <li>Accompanied by comprehensive metadata</li>
+                                <li>Regularly updated and maintained</li>
+                                <li>Supported by resources to promote data literacy among users</li>
+                            </ul>
+
+                            <p>Additionally, the Open Data Division facilitates data sharing with other federal agencies and research partners, promoting collaborative research and comprehensive policy analysis.</p>
+
+                            <p>By fulfilling these responsibilities, the Open Data Division plays a crucial role in HUD's commitment to open government, data-driven decision-making, and the promotion of data literacy.</p>
+
+                            <p>For questions related to Open Data or to learn more about accessing HUD's data assets, please contact us at <a href="mailto:OpenData@hud.gov">OpenData@hud.gov</a>.</p>
+
+                            <a href="./datasets.html" class="cta-button"> Explore the Data Catalog </a> <!-- Use relative link -->
+
+                            <h3>HUD Enterprise Geospatial Systems</h3>
+
+                            <p>Within the Open Data Division, the HUD GIS Team plays a crucial role in managing the Department's geospatial ecosystem. This team's responsibilities are guided by the <a href="https://www.fgdc.gov/gda/online" target="_blank" rel="noopener noreferrer">Geospatial Data Act of 2018 (GDA)</a>, which was signed into law on October 5, 2018, as part of the FAA Reauthorization Act (H.R. 302, P.L. 115-254).</p>
+
+                            <p>In alignment with the GDA, the HUD GIS Team oversees two key public-facing systems:</p>
+
+                            <ul>
+                                <li>The Enterprise Geospatial System (eGIS)</li>
+                                <li>The ArcGIS Online Geospatial Data Storefront</li>
+                            </ul>
+
+                            <p>The eGIS system features a collection of customized applications designed to distribute the Department's most in-demand geospatial assets to the public, fulfilling the GDA's mandate for open access to geospatial data.</p>
+
+                            <p>Beyond these systems, the HUD GIS Team's responsibilities include:</p>
+
+                            <ul>
+                                <li>Managing HUD's overall geospatial assets and critical infrastructure</li>
+                                <li>Providing extensive support to program offices across the Department</li>
+                                <li>Delivering nuanced spatial analyses and high-quality mapping products</li>
+                                <li>Enhancing decision-making and policy implementation through geospatial insights</li>
+                                <li>Ensuring compliance with the standards and requirements set forth in the GDA</li>
+                            </ul>
+
+                            <p>These efforts contribute to HUD's compliance with the GDA, which aims to improve the coordination and use of geospatial data across federal agencies and with non-federal partners. By adhering to the GDA's guidelines, HUD ensures that its geospatial data is interoperable, accessible, and of high quality, supporting better-informed decision-making at all levels of government.</p>
+
+                            <p>For GIS-related inquiries or to learn more about HUD's geospatial data assets, please reach out to our GIS Helpdesk at <a href="mailto:GISHelpdesk@hud.gov">GISHelpdesk@hud.gov</a>.</p>
+
+                            <p> </p> <!-- Spacing -->
+
+                             <!-- Geospatial Tools Table -->
+                            <div class="row no-padding" style="margin-top: 20px; margin-bottom: 20px;">
+                                <div class="col-sm-12">
+                                    <!-- Added data-label attributes for responsive view -->
+                                    <table style="width: 100%; border-collapse: collapse; border-spacing: 0; margin: 0 auto;">
+                                        <thead>
+                                            <tr>
+                                                <th colspan="2">Geospatial Tools</th>
+                                            </tr>
+                                            <tr>
+                                                <th>Application Code</th>
+                                                <th>Application Name</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td data-label="Application Code">
+                                                    <a href="https://egis.hud.gov/affht" target="_blank" rel="noopener noreferrer">AFFHT</a>
+                                                </td>
+                                                <td data-label="Application Name">Affirmatively Furthering Fair Housing Tool</td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="Application Code">
+                                                    <a href="https://egis.hud.gov/cart" target="_blank" rel="noopener noreferrer">CART</a>
+                                                </td>
+                                                <td data-label="Application Name">Community Assessment Reporting Tool</td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="Application Code">
+                                                    <a href="https://egis.hud.gov/cpdmaps" target="_blank" rel="noopener noreferrer">CPD Maps</a>
+                                                </td>
+                                                <td data-label="Application Name">Community Planning and Development (CPD) Maps</td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="Application Code">
+                                                    <a href="https://resources.hud.gov/" target="_blank" rel="noopener noreferrer">HRL</a>
+                                                </td>
+                                                <td data-label="Application Name">HUD Resource Locator</td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="Application Code">
+                                                    <a href="https://egis.hud.gov/tdat" target="_blank" rel="noopener noreferrer">TDAT</a>
+                                                </td>
+                                                <td data-label="Application Name">Tribal Directory Assessment Tool</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <!-- End Geospatial Tools Table -->
+
+                            <p> </p> <!-- Spacing -->
+
+                             <!-- Resource Boxes Section -->
+                             <section class="resource-boxes-section row no-padding po-page-250px-box">
+                                <!-- First Column -->
+                                <div class="col-sm-6" id="box-first-md-short-col">
+                                    <div class="box-column-content-wrapper">
+                                        <div class="box-column-content">
+                                            <div class="box-column-title">Office of the Chief Data Officer</div>
+                                            <div class="box-column-text">
+                                                <ul> <!-- Use relative links -->
+                                                    <li><a href="./open_data.html">Open Data Division</a></li>
+                                                    <li><a href="./governance.html">Data Governance Division</a></li>
+                                                    <li><a href="./pra.html">Paperwork Reduction Act Division</a></li>
+                                                    <li><a href="mailto:OpenData@hud.gov">Contact Us</a></li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- End of First Column -->
+
+                                <!-- Second Column -->
+                                <div class="col-sm-6" id="box-second-md-short-col">
+                                    <div class="box-column-content-wrapper">
+                                        <div class="box-column-content">
+                                            <div class="box-column-title">Resources</div>
+                                            <div class="box-column-text">
+                                                 <ul> <!-- Use relative links -->
+                                                    <li><a href="./datasets.html">Data Catalog</a></li>
+                                                    <li><a href="./governance.html">Data Laws and Regulations</a></li>
+                                                    <li><a href="./eac.html">Evidence Act Officials</a></li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- End of Second Column -->
+                            </section> <!-- End Resource Boxes -->
+
+                            <p> </p> <!-- Spacing -->
+                            <p> </p> <!-- Spacing -->
+
+                        </article> <!-- End page-content -->
+                    </section> <!-- End col-md-12 -->
+                </div> <!-- /#hud-contentarea -->
+            </div> <!-- /.region-content -->
+        </main> <!-- /#hudgov-main-container -->
+        <!-- End Main Content Area -->
+
+        <!-- Footer Section (Standard Structure) -->
+        <footer class="footer container-fluid" role="contentinfo">
+            <div class="footerblock container-fullwidth zero-padding">
+                 <div class="row">
+                    <!-- Footer Links Column -->
+                     <div class="col-md-4 col-md-offset-1 col-sm-6 col-xs-12 footer-links morespacing">
+                         <ul>
+                            <li><a href="https://www.hud.gov/helping-americans">Helping Americans</a></li>
+                            <li><a href="https://www.hud.gov/hud-partners">HUD Partners</a></li>
+                            <li><a href="https://www.hud.gov/researchers">Researchers</a></li>
+                            <li><a href="https://www.hud.gov/news">News</a></li>
+                            <li><a href="https://www.hud.gov/aboutus">About</a></li>
+                            <li><a href="https://www.hud.gov/contactus">Contact</a></li>
+                        </ul>
+                     </div>
+                     <!-- Contact/Social Column -->
+                    <div class="col-md-5 col-sm-6 col-xs-12">
+                        <p class="boldtext">U.S. Department of Housing and Urban Development</p>
+                        <p class="smalltext">
+                            451 7th Street, S.W., Washington, DC 20410<br>
+                            Telephone: (202) 708-1112 | TTY: (202) 708-1455
+                        </p>
+                        <p class="normaltext"><a href="https://www.hud.gov/localoffices">Find a HUD office near you</a></p>
+                        <div class="footer-social-icons">
+                            <a href="https://twitter.com/hudgov" target="_blank" title="HUD on Twitter"><i class="fa fa-twitter-square"></i></a>
+                            <a href="https://www.facebook.com/HUD/" target="_blank" title="HUD on Facebook"><i class="fa fa-facebook-square"></i></a>
+                            <a href="https://www.instagram.com/hudgov/" target="_blank" title="HUD on Instagram"><i class="fa fa-instagram"></i></a>
+                            <a href="https://www.hud.gov/rss" target="_blank" title="HUD RSS Feeds"><i class="fa fa-rss-square"></i></a>
+                            <a href="https://www.youtube.com/user/HUDchannel" target="_blank" title="HUD on YouTube"><i class="fa fa-youtube-square"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                     <div class="col-xs-12">
+                        <div class="footerbottomline text-center">
+                            <p class="normaltext" style="font-size: 0.8rem !important; color: #ccc;">
+                                <a href="https://www.hudoig.gov/">Office of Inspector General</a>  |  
+                                <a href="https://www.hud.gov/no-fear-act">No Fear Act</a>  |  
+                                <a href="https://www.hud.gov/foia">FOIA</a>  |  
+                                <a href="https://www.hud.gov/aboutus/privacy-policy">Privacy</a>  |  
+                                <a href="https://www.hud.gov/accessibility">Accessibility</a>  |  
+                                <a href="https://www.hud.gov/contactus/webmanagement">Web Policies</a>  |  
+                                <a href="https://www.hud.gov/siteindex">Sitemap</a>
+                             </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+        <!-- End Footer Section -->
+
+        <!-- Website Feedback Button -->
+        <div id="Feedback_containter">
+            <a href="javascript:void(0);" onclick="try{if(window.KAMPYLE_ONSITE_SDK && typeof window.KAMPYLE_ONSITE_SDK.showForm === 'function') {window.KAMPYLE_ONSITE_SDK.showForm('674');} else { console.error('Feedback SDK not available.')}}catch(e){console.error('Error showing feedback form:', e)}">Website Feedback</a>
+        </div>
+        <!-- Foresee/Medallia script for Feedback -->
+        <script type="text/javascript" src="https://resources.digital-cloud-gov.medallia.com/wdcgov/24978/onsite/embed.js" async=""></script>
+
+        <!-- GTranslate Setup -->
+        <div class="gtranslate_wrapper"></div> <!-- Placeholder -->
+        <script>
+            // GTranslate Settings (Keep these settings inline)
+            window.gtranslateSettings = {
+                "switcher_horizontal_position":"left",
+                "switcher_vertical_position":"bottom",
+                "float_switcher_open_direction":"top",
+                "default_language":"en",
+                "native_language_names":true,
+                "detect_browser_language":false,
+                "show_flags": false,
+                "show_arrow": true,
+                "flag_style":"2d",
+                "alt_flags":{"en":"usa"},
+                "wrapper_selector":".gtranslate_wrapper",
+                "languages":["en","fr","de","it","es"],
+                "custom_css":"" // CSS is now in common-styles.css
+            };
+        </script>
+        <!-- GTranslate Float Widget Script -->
+        <script src="https://cdn.gtranslate.net/widgets/latest/float.js" defer></script>
+
+        <!-- JS Dependencies -->
+        <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+        <!-- Popper removed -->
+
+        <!-- Link to Common Scripts (Contains Mobile Menu Toggle and GTranslate Helpers, including responsive table data-label injection) -->
+        <script src="js/common-scripts.js"></script> <!-- Adjust path if needed -->
+
+        <!-- No Page-Specific JavaScript needed for this page -->
+
+        <!-- DAP Analytics Script (Optional, include if needed) -->
+        <!-- <script async type="text/javascript" id="_fed_an_ua_tag" src="https://dap.digitalgov.gov/Universal-Federated-Analytics-Min.js?agency=HUD"></script> -->
+
+    </div> <!-- /.dialog-off-canvas-main-canvas -->
+</body>
+</html>

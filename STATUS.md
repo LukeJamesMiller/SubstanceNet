@@ -16,7 +16,7 @@ Three of 61 candidate rows have access records.
 
 ## In progress
 
-None.
+Row 4. The Census Bureau file test returned 44,410 ZCTA–county pairs. HUD User returned no readable robots policy. Record the barrier and ask Luke for help before any HUD data request.
 
 ## Blocked work
 
