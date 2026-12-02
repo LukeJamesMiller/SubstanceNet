@@ -6,7 +6,7 @@ Access test. No source list has been fixed. No collector, snapshot, or dataset c
 
 ## Finished
 
-Seven of 61 candidate rows have access records.
+Eight of 61 candidate rows have access records.
 
 - [Row 1: Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk](access_test/row_01/record.md). Ready. Four file requests returned data.
 - [Row 2: Census county population estimates](access_test/row_02/record.md). Ready by bulk file. The main workbook and the suggested extension for age, sex, and race returned data in separate tests. Neither file route needs a key.
@@ -15,8 +15,9 @@ Seven of 61 candidate rows have access records.
 - [Row 5: HUD Continuum of Care boundary files](access_test/row_05/record.md). Ready on HUD’s GIS server. Verified two polygon layers. The historical layer has 2016 as the preceding vintage and two vintage dates for records labeled 2022. FY 2024 is documented separately.
 - [Row 6: Census Gazetteer county file](access_test/row_06/record.md). Ready. One 195-byte text file returned the District of Columbia identifiers, areas and internal point. Ten national archives cover all nine annual vintages plus 2016.
 - [Row 7: NCHS Urban-Rural Classification Scheme for Counties](access_test/row_07/record.md). Needs Luke. The CDC catalog confirms the six 2013 class names and their use in overdose reporting, but no county assignment file route passed.
+- [Row 8: HIDTA county designations](access_test/row_08/record.md). Ready. Federal publications name designated areas. Nine in-period Federal Register notices and a separate September 2025 release document changes. Notice publication dates are not necessarily county effective dates.
 
-[`access_test/progress.json`](access_test/progress.json) indexes investigated rows. [`access_test/SUMMARY.md`](access_test/SUMMARY.md) lists all 61 candidates. Rows 8 through 61 remain untested. Three other suggested extensions remain: rows 9, 36, and 46.
+[`access_test/progress.json`](access_test/progress.json) indexes investigated rows. [`access_test/SUMMARY.md`](access_test/SUMMARY.md) lists all 61 candidates. Rows 9 through 61 remain untested. Three other suggested extensions remain: rows 9, 36, and 46.
 
 ## In progress
 
@@ -34,4 +35,4 @@ None.
 
 ## Next work
 
-Check `QUESTIONS.md` for rulings. Test row 8, HIDTA county designations. Check which designations have published effective dates. Collection still waits for a fixed source list.
+Check `QUESTIONS.md` for rulings. Test row 9, CDC WONDER multiple cause of death. Check its data-use restrictions before any data request. Test alcohol-induced deaths and suicides separately from the main overdose product. Collection still waits for a fixed source list.
