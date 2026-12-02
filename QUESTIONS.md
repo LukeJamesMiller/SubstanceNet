@@ -39,3 +39,19 @@ Blocked: The HUD-specific terms, redistribution check, release inventory, and te
 Done meanwhile: Retrieved the 2010 Census Bureau relationship file with 44,410 distinct ZCTA–county pairs. Confirmed the separate 2020 file by its headers and its published layout. The Census Bureau route needs neither an account nor a ruling.
 
 Ruling:
+
+## Q-003 (open)
+
+Asked: 2026-12-02
+
+Question: Will you request a current public HUD file index for the later Continuum of Care boundaries in row 5 that the working HUD GIS services lack?
+
+Options: (a) Ask the HUD GIS Helpdesk, listed in [HUD's catalog](https://data.hud.gov/data.json), for the official annual boundary file locations and their reuse notices, including FY 2024 and any releases for FY 2023 and FY 2025. Supply the public links or report that none are available. No account, fee, terms acceptance, or data download is requested. (b) End the search for another route. Keep the passing HUD GIS services in the access record. Mark FY 2024 unavailable for collection by those routes, and FY 2023 and FY 2025 unverified as distinct boundary years. Do not substitute another year's polygons.
+
+Recommendation: (a). HUD describes 387 FY 2024 polygons in its [published metadata](https://www.arcgis.com/sharing/rest/content/items/c930d736b1764c259371fc7111e02740/info/metadata/metadata.xml?format=default). The [HUD Exchange file index](https://www.hudexchange.info/programs/coc/gis-tools/) returned HTTP 404, and the hosted ArcGIS terms do not establish an unrestricted file route.
+
+Blocked: Access to the later editions, not the row's Ready result on HUD's own GIS server. This question does not ask for an exception to the redistribution rules.
+
+Done meanwhile: Tested two polygon queries for `DC-500`. The [Community Assessment Reporting Tool](https://egis.hud.gov/arcgis/rest/services/cart/CARTMapService/MapServer/4) serves 3,118 feature records labeled 2016 through 2022. Of the records labeled 2022, 384 carry a January 2023 vintage date. They were not recoded as FY 2023.
+
+Ruling:
