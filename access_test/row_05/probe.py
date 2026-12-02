@@ -45,6 +45,12 @@ ADDRESSES = json.loads((ROOT / 'requests' / 'resources.json').read_text())
 HOSTED_METADATA_HOSTS = {'www.arcgis.com', 'services.arcgis.com', 'hud.maps.arcgis.com',
                          'hub.arcgis.com', 'hudgis-hud.opendata.arcgis.com'}
 QUERY_PATH = '/4/query'
+HUD_HOST = 'egis.hud.gov'
+POLICY_HASH = 'a3c7695daad70e117c64d3522fe4855e1689ccde744e7dbe88258e7cecdf12f8'
+HUD_PUBLICATION_STANDARDS = EVIDENCE / 'hud-pub.pdf'
+SERVICE_NOTICE = {'cart': EVIDENCE / 'cart-info.txt', 'cpd': EVIDENCE / 'cpd-info.txt'}
+POLYGON_TESTS = {'cart-dc': '2016', 'cpd-dc': '2022'}
+TEST_AREA = 'DC-500'
 
 HIDDEN = {'script', 'style'}
 BOUNDARY_TITLES = {'Continuum of Care (CoC) Areas', 'Continuum of Care (COC) Areas',
@@ -128,6 +134,35 @@ def show_catalog(body):
             print(json.dumps(entry, indent=2))
 
 
+def check_data_route(resource, address):
+    """Limit test queries to the reviewed HUD services. Inspect current policies before reuse."""
+    parts = urlsplit(address)
+    if parts.path.endswith(QUERY_PATH):
+        assert parts.netloc == HUD_HOST, 'Only the HUD-operated server passed.'
+        assert hashlib.sha256(HUD_PUBLICATION_STANDARDS.read_bytes()).hexdigest() == POLICY_HASH
+        service_name = resource.split('-')[0]
+        notice = json.loads(SERVICE_NOTICE[service_name].read_text())
+        assert notice['licenseInfo'] == '', 'Review the service license before a test.'
+
+
+def check_query_response(resource, body):
+    """Reject API errors, partial inventories and attribute-only replies to polygon tests."""
+    payload = json.loads(body)
+    assert 'error' not in payload, 'The HUD query returned an API error.'
+    assert not payload.get('exceededTransferLimit'), 'Query response truncated.'
+    features = payload['features']
+    assert features, 'No HUD boundary or inventory records.'
+    if resource in POLYGON_TESTS:
+        assert len(features) == 1 and payload['geometryType'] == 'esriGeometryPolygon'
+        feature = features[0]
+        assert feature['attributes']['COCNUM'] == TEST_AREA
+        assert feature['attributes']['YEAR'] == POLYGON_TESTS[resource]
+        rings = feature['geometry']['rings']
+        assert rings and all(len(ring) >= 4 and ring[0] == ring[-1] for ring in rings)
+    else:
+        assert all('geometry' not in feature for feature in features), 'Expected inventory only.'
+
+
 def main():
     """Request one approved resource and record its original bytes when requested."""
     addresses = ADDRESSES.copy()
@@ -140,6 +175,7 @@ def main():
     arguments = parser.parse_args()
     address = addresses[arguments.resource]
     check_policy(address)
+    check_data_route(arguments.resource, address)
     if arguments.save and not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]*', arguments.save):
         parser.error('Use a filename inside evidence.')
     method = 'HEAD' if arguments.head else 'GET'
@@ -155,7 +191,7 @@ def main():
             raise ValueError('Request headers only for a body above 10 MB.')
         body = reply.read(LIMIT + 1)
         assert len(body) <= LIMIT
-        if length and not arguments.head:
+        if length is not None and not arguments.head:
             assert len(body) == int(length)
         metadata = dict(address=address, utc=datetime.now(UTC).isoformat(timespec='seconds'),
                         method=method, status=reply.status, content_type=reply.headers.get('Content-Type'),
@@ -166,6 +202,8 @@ def main():
         print(json.dumps(metadata, indent=2))
         if reply.headers.get_content_type() == 'text/html' and HTML_FIELD.search(body):
             raise SystemExit('HTML contains a sensitive form field. Retain request metadata only.')
+        if method == 'GET' and reply.status == 200 and urlsplit(address).path.endswith(QUERY_PATH):
+            check_query_response(arguments.resource, body)
         if arguments.save and (reply.status == 200 or address.endswith('/robots.txt')):
             destination = EVIDENCE / arguments.save
             with destination.open('xb') as output:
