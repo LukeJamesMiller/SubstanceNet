@@ -1,0 +1,59 @@
+{
+  "@type": "dcat:Dataset",
+  "accessLevel": "public",
+  "bureauCode": [
+    "009:20"
+  ],
+  "contactPoint": {
+    "@type": "vcard:Contact",
+    "fn": "admin",
+    "hasEmail": "mailto:HealthData@hhs.gov"
+  },
+  "dataQuality": true,
+  "describedBy": "http://wonder.cdc.gov/wonder/help/mcd.html",
+  "description": "<p>The Mortality - Multiple Cause of Death data on CDC WONDER are county-level national mortality and population data spanning the years 1999-2009. Data are based on death certificates for U.S. residents. Each death certificate contains a single underlying cause of death, up to twenty additional multiple causes (Boolean set analysis), and demographic data. The number of deaths, crude death rates, age-adjusted death rates, standard errors and 95% confidence intervals for death rates can be obtained by place of residence (total U.S., region, state, and county), age group (including infants and single-year-of-age cohorts), race (4 groups), Hispanic ethnicity, sex, year of death, and cause-of-death (4-digit ICD-10 code or group of codes, injury intent and mechanism categories, or drug and alcohol related causes), year, month and week day of death, place of death and whether an autopsy was performed. The data are produced by the National Center for Health Statistics.</p>",
+  "distribution": [
+    {
+      "@type": "dcat:Distribution",
+      "accessURL": "http://wonder.cdc.gov/mcd.html",
+      "format": "API",
+      "title": "API "
+    }
+  ],
+  "identifier": "516a8229-7208-4df5-987e-24ba926077a7",
+  "issued": "2012-08-03",
+  "keyword": [
+    "age",
+    "births",
+    "cause",
+    "county",
+    "deaths",
+    "disease",
+    "health",
+    "hispanic",
+    "icd",
+    "infant",
+    "mortality",
+    "population",
+    "population statistics",
+    "race",
+    "sex",
+    "state",
+    "urbanization"
+  ],
+  "landingPage": "https://healthdata.gov/dataset/cdc-wonder-mortality-multiple-cause-death",
+  "license": "https://opendatacommons.org/licenses/odbl/1.0/",
+  "modified": "2025-02-21",
+  "programCode": [
+    "009:048"
+  ],
+  "publisher": {
+    "@type": "org:Organization",
+    "name": "Centers for Disease Control and Prevention, Department of Health & Human Services"
+  },
+  "temporal": "1999-01-01T00:00:00-05:00/2009-12-31T00:00:00-05:00",
+  "theme": [
+    "Health"
+  ],
+  "title": "CDC WONDER: Mortality - Multiple Cause of Death"
+}

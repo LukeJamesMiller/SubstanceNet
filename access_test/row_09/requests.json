@@ -1,0 +1,445 @@
+{
+  "books-robots": {
+    "address": "https://www.ncbi.nlm.nih.gov/robots.txt",
+    "utc": "2026-12-02T23:07:00+00:00",
+    "method": "GET",
+    "status": 200,
+    "content_type": "text/plain",
+    "content_length": "10819",
+    "bytes": 10819,
+    "sha256": "22843ad179efc5f6f6f71f5fd4f05dd49312274d906741227d354f32b56f42f0"
+  },
+  "catalog-alcohol-induced": {
+    "address": "https://data.cdc.gov/api/catalog/v1?search_context=data.cdc.gov&q=%22alcohol+induced%22&limit=100",
+    "utc": "2026-12-02T23:03:04+00:00",
+    "method": "GET",
+    "status": 200,
+    "content_type": "application/json;charset=utf-8",
+    "content_length": null,
+    "bytes": 129,
+    "sha256": "6fa56832c271801958d72aeee8a70db4c14ece159acbeb09fcc8293ed500a38b"
+  },
+  "catalog-alcohol": {
+    "address": "https://data.cdc.gov/api/catalog/v1?search_context=data.cdc.gov&q=%22alcohol-induced%22&limit=100",
+    "utc": "2026-12-02T23:01:41+00:00",
+    "method": "GET",
+    "status": 200,
+    "content_type": "application/json;charset=utf-8",
+    "content_length": null,
+    "bytes": 129,
+    "sha256": "a0f3194a467c9ca48ed93f659b6b6d1cf881edbe568e4d5056b6056c66bd1783"
+  },
+  "catalog-d157": {
+    "address": "https://data.cdc.gov/api/catalog/v1?search_context=data.cdc.gov&q=%22D157%22&limit=100",
+    "utc": "2026-12-02T23:02:59+00:00",
+    "method": "GET",
+    "status": 200,
+    "content_type": "application/json;charset=utf-8",
+    "content_length": null,
+    "bytes": 130,
+    "sha256": "e1ea0c5420abdc4a94274058be5a6a1f79c05b30854c3ecfb1527cc0e8d7f725"
+  },
+  "catalog-d176": {
+    "address": "https://data.cdc.gov/api/catalog/v1?search_context=data.cdc.gov&q=%22D176%22&limit=100",
+    "utc": "2026-12-02T23:03:00+00:00",
+    "method": "GET",
+    "status": 200,
+    "content_type": "application/json;charset=utf-8",
+    "content_length": null,
+    "bytes": 129,
+    "sha256": "10785ce6aac4590117eac8d0ebe8a47d8f18e25a3f05c890c0b7d53d22d99aaa"
+  },
+  "catalog-d77": {
+    "address": "https://data.cdc.gov/api/catalog/v1?search_context=data.cdc.gov&q=%22D77%22&limit=100",
+    "utc": "2026-12-02T23:02:57+00:00",
+    "method": "GET",
+    "status": 200,
+    "content_type": "application/json;charset=utf-8",
+    "content_length": null,
+    "bytes": 130,
+    "sha256": "a549f587683667d528acb28def3db74e9ba2b64f1aeb3080e26ebf23473a259d"
+  },
+  "catalog-drug": {
+    "address": "https://data.cdc.gov/api/catalog/v1?search_context=data.cdc.gov&q=%22drug+type%22&limit=100",
+    "utc": "2026-12-02T23:01:46+00:00",
+    "method": "GET",
+    "status": 200,
+    "content_type": "application/json;charset=utf-8",
+    "content_length": null,
+    "bytes": 262660,
+    "sha256": "45c104021b829c4bc5b5f70f58aae634323e8faf1786385fe1662e044098d0da"
+  },
+  "catalog-mcd99": {
+    "address": "https://data.cdc.gov/api/catalog/v1?search_context=data.cdc.gov&q=%221999-2020%22&limit=100",
+    "utc": "2026-12-02T23:03:02+00:00",
+    "method": "GET",
+    "status": 200,
+    "content_type": "application/json;charset=utf-8",
+    "content_length": null,
+    "bytes": 31133,
+    "sha256": "401fdf1c25a7e058bfee2f1107c4cfd75f7221c85a4246867426f1a5665f5677"
+  },
+  "catalog-mcduse": {
+    "address": "https://data.cdc.gov/api/catalog/v1?search_context=data.cdc.gov&q=%22wonder.cdc.gov%2Fdatause.html%22&limit=100",
+    "utc": "2026-12-02T23:03:12+00:00",
+    "method": "GET",
+    "status": 200,
+    "content_type": "application/json;charset=utf-8",
+    "content_length": null,
+    "bytes": 130,
+    "sha256": "f1dd142405a221e9cc6175e16076e25277d7559fbc5b02d35f79658f2655975f"
+  },
+  "catalog-multiple": {
+    "address": "https://data.cdc.gov/api/catalog/v1?search_context=data.cdc.gov&q=%22Multiple+Cause+of+Death%22&limit=100",
+    "utc": "2026-12-02T23:01:39+00:00",
+    "method": "GET",
+    "status": 200,
+    "content_type": "application/json;charset=utf-8",
+    "content_length": null,
+    "bytes": 325594,
+    "sha256": "2255049b8d706ed8992a5956ed55f79a86115eeb16317ce67eed532aa4aafb51"
+  },
+  "catalog-raceyears": {
+    "address": "https://data.cdc.gov/api/catalog/v1?search_context=data.cdc.gov&q=%222018-2024%22&limit=100",
+    "utc": "2026-12-02T23:03:01+00:00",
+    "method": "GET",
+    "status": 200,
+    "content_type": "application/json;charset=utf-8",
+    "content_length": null,
+    "bytes": 323870,
+    "sha256": "e842412691b73bf30aa7ede47bf5cc60cf3eb74977b8ec1deb25ede93daedfa3"
+  },
+  "catalog-robots": {
+    "address": "https://data.cdc.gov/robots.txt",
+    "utc": "2026-12-02T23:01:33+00:00",
+    "method": "GET",
+    "status": 200,
+    "content_type": "text/plain; charset=utf-8",
+    "content_length": null,
+    "bytes": 1743,
+    "sha256": "934839c9662d4a494493659112786f936b7b342af35f3f7036977aa79c41803e"
+  },
+  "catalog-single": {
+    "address": "https://data.cdc.gov/api/catalog/v1?search_context=data.cdc.gov&q=%22Single+Race%22&limit=100",
+    "utc": "2026-12-02T23:02:12+00:00",
+    "method": "GET",
+    "status": 200,
+    "content_type": "application/json;charset=utf-8",
+    "content_length": null,
+    "bytes": 455275,
+    "sha256": "de0a318d4f92b79cbff6026e868b23aff1700947e258832865bd060a3956d8e0"
+  },
+  "catalog-suicide": {
+    "address": "https://data.cdc.gov/api/catalog/v1?search_context=data.cdc.gov&q=%22suicide%22&limit=100",
+    "utc": "2026-12-02T23:01:45+00:00",
+    "method": "GET",
+    "status": 200,
+    "content_type": "application/json;charset=utf-8",
+    "content_length": null,
+    "bytes": 206782,
+    "sha256": "8ad9018f8513224ec261858552121056f051357293679d502b409d0d2595e493"
+  },
+  "catalog-wonder": {
+    "address": "https://data.cdc.gov/api/catalog/v1?search_context=data.cdc.gov&q=%22wonder.cdc.gov%2Fmcd%22&limit=100",
+    "utc": "2026-12-02T23:02:11+00:00",
+    "method": "GET",
+    "status": 200,
+    "content_type": "application/json;charset=utf-8",
+    "content_length": null,
+    "bytes": 30487,
+    "sha256": "0f07de8b7f90ca999c718def3915ecbcfee284c1650b7d0ff46b53127d7b7d79"
+  },
+  "federal-api-notice-statement": {
+    "address": "https://catalog.data.gov/harvest_record/e7e469e8-27c9-4601-be4f-526f8128b78d/raw",
+    "utc": "2026-12-02T23:06:45+00:00",
+    "method": "GET",
+    "status": 200,
+    "content_type": "application/json",
+    "content_length": "2496",
+    "bytes": 2496,
+    "sha256": "45cb200585e4065eb4ab46900336f965ca2aff5b4a5f52e94050e40e3f1ed7fa"
+  },
+  "federal-api-notice": {
+    "address": "https://catalog.data.gov/dataset/cdc-wonder-api-for-data-query-web-service",
+    "utc": "2026-12-02T23:05:05+00:00",
+    "method": "GET",
+    "status": 200,
+    "content_type": "text/html; charset=utf-8",
+    "content_length": "138764",
+    "bytes": 138764,
+    "sha256": "1e6b2b40c62b5abb5a096081ecf0eac246265fb4a01463544718f4144fa1b22c"
+  },
+  "federal-api": {
+    "address": "https://catalog.data.gov/dataset/cdc-wonder-api-for-data-query-web-service",
+    "utc": "2026-12-02T23:03:17+00:00",
+    "method": "GET",
+    "status": 200,
+    "content_type": "text/html; charset=utf-8",
+    "content_length": "138764",
+    "bytes": 138764,
+    "sha256": "1e6b2b40c62b5abb5a096081ecf0eac246265fb4a01463544718f4144fa1b22c"
+  },
+  "federal-home": {
+    "address": "https://catalog.data.gov/",
+    "utc": "2026-12-02T23:01:46+00:00",
+    "method": "GET",
+    "status": 200,
+    "content_type": "text/html; charset=utf-8",
+    "content_length": "230509",
+    "bytes": 230509,
+    "sha256": "9e0f1e6f09f63a63f72188c5a96d1ae76deb3b8c8ae3de35276603a8639cde5e"
+  },
+  "federal-query": {
+    "address": "https://catalog.data.gov/?q=%22multiple+cause+of+death%22",
+    "utc": "2026-12-02T23:03:07+00:00",
+    "method": "GET",
+    "status": 200,
+    "content_type": "text/html; charset=utf-8",
+    "content_length": "192890",
+    "bytes": 192890,
+    "sha256": "3d85b6359c1ff394d6fcd0f85a851781055d7fefa2defe07dc9a954a329e5ff5"
+  },
+  "federal-raw": {
+    "address": "https://catalog.data.gov/dataset/mort2022us",
+    "utc": "2026-12-02T23:05:15+00:00",
+    "method": "GET",
+    "status": 200,
+    "content_type": "text/html; charset=utf-8",
+    "content_length": "130712",
+    "bytes": 130712,
+    "sha256": "aed4533658dfe73dbc286f6748f7b78d2c073cf03a8d3fcfdfde215af3c40e59"
+  },
+  "federal-record06-statement": {
+    "address": "https://catalog.data.gov/harvest_record/b1492b63-50a5-4c22-b1dc-7f7e375b6123/raw",
+    "utc": "2026-12-02T23:06:24+00:00",
+    "method": "GET",
+    "status": 200,
+    "content_type": "application/json",
+    "content_length": "2400",
+    "bytes": 2400,
+    "sha256": "31fa3a1ec722b6424719390b1d0dab30da7968822cff719f32caa43ae6c472cd"
+  },
+  "federal-record06": {
+    "address": "https://catalog.data.gov/dataset/cdc-wonder-mortality-multiple-cause-of-death",
+    "utc": "2026-12-02T23:04:55+00:00",
+    "method": "GET",
+    "status": 200,
+    "content_type": "text/html; charset=utf-8",
+    "content_length": "143253",
+    "bytes": 143253,
+    "sha256": "e4ccfca636f2cda611be9c3c77d19e72d8ecbdf7d013b509809a4c04077d18d4"
+  },
+  "federal-record09-statement": {
+    "address": "https://catalog.data.gov/harvest_record/b84980f2-2d6d-4e2a-be77-a4a0081fa5e0/raw",
+    "utc": "2026-12-02T23:06:34+00:00",
+    "method": "GET",
+    "status": 200,
+    "content_type": "application/json",
+    "content_length": "2360",
+    "bytes": 2360,
+    "sha256": "10fcd296eb0bd872a4557c36a978c22c50495ce9d3d81965cdf19939a53669b5"
+  },
+  "federal-record09": {
+    "address": "https://catalog.data.gov/dataset/cdc-wonder-mortality-multiple-cause-of-death-3f214",
+    "utc": "2026-12-02T23:04:45+00:00",
+    "method": "GET",
+    "status": 200,
+    "content_type": "text/html; charset=utf-8",
+    "content_length": "142623",
+    "bytes": 142623,
+    "sha256": "1f3d79ebffcd428cf4ef51f1da551b8ddad0ab00f8b66f509e36402af966ec33"
+  },
+  "federal-robots": {
+    "address": "https://catalog.data.gov/robots.txt",
+    "utc": "2026-12-02T23:01:33+00:00",
+    "method": "GET",
+    "status": 200,
+    "content_type": "text/plain; charset=utf-8",
+    "content_length": "157",
+    "bytes": 157,
+    "sha256": "8c5ed3bd234a802efe10349b17749c514dd58315d5b7c1a8197cd589af93517d"
+  },
+  "federal-search": {
+    "address": "https://catalog.data.gov/dataset/?q=CDC+WONDER+Multiple+Cause+of+Death",
+    "utc": "2026-12-02T23:02:15+00:00",
+    "method": "GET",
+    "status": 301,
+    "content_type": "text/html",
+    "content_length": "162",
+    "bytes": 162,
+    "sha256": "9e17cb15dd75bbbd5dbb984eda674863c3b10ab72613cf8a39a00c3e11a8492a",
+    "redirect_not_followed": "https://catalog.data.gov/"
+  },
+  "federal-wonder": {
+    "address": "https://catalog.data.gov/dataset/cdc-wonder-mortality-multiple-cause-of-death",
+    "utc": "2026-12-02T23:02:25+00:00",
+    "method": "GET",
+    "status": 200,
+    "content_type": "text/html; charset=utf-8",
+    "content_length": "143253",
+    "bytes": 143253,
+    "sha256": "e4ccfca636f2cda611be9c3c77d19e72d8ecbdf7d013b509809a4c04077d18d4"
+  },
+  "hhs-alcohol": {
+    "address": "https://healthdata.gov/api/catalog/v1?search_context=healthdata.gov&q=%22alcohol-induced%22&limit=100",
+    "utc": "2026-12-02T23:01:40+00:00",
+    "method": "GET",
+    "status": 200,
+    "content_type": "application/json;charset=utf-8",
+    "content_length": null,
+    "bytes": 26463,
+    "sha256": "3ffeb067de2b051a2e8d3845621c47d1a1fb7dd3d4c2a5475faa8c155940ae0e"
+  },
+  "hhs-bridged": {
+    "address": "https://healthdata.gov/api/catalog/v1?search_context=healthdata.gov&q=%22Bridged+Race%22&limit=100",
+    "utc": "2026-12-02T23:02:09+00:00",
+    "method": "GET",
+    "status": 200,
+    "content_type": "application/json;charset=utf-8",
+    "content_length": null,
+    "bytes": 101067,
+    "sha256": "6b31df1a325045f1fb04a421cacc36dd5c5af938363971c82f0538940fc76a1d"
+  },
+  "hhs-datause": {
+    "address": "https://healthdata.gov/api/catalog/v1?search_context=healthdata.gov&q=%22Assurance+of+Confidentiality%22&limit=100",
+    "utc": "2026-12-02T23:02:06+00:00",
+    "method": "GET",
+    "status": 200,
+    "content_type": "application/json;charset=utf-8",
+    "content_length": null,
+    "bytes": 5761,
+    "sha256": "54ad92cd063ccaf1076d9f9cdd637c5bb056b9742af3b4937aff8478cdb08ba5"
+  },
+  "hhs-multiple": {
+    "address": "https://healthdata.gov/api/catalog/v1?search_context=healthdata.gov&q=%22Multiple+Cause+of+Death%22&limit=100",
+    "utc": "2026-12-02T23:01:38+00:00",
+    "method": "GET",
+    "status": 200,
+    "content_type": "application/json;charset=utf-8",
+    "content_length": null,
+    "bytes": 253150,
+    "sha256": "ef2fbe5ce0f5d1e9214225fa0d63e4a77f70dbdb1f5fc05fd1ad04e069a19c52"
+  },
+  "hhs-reuse": {
+    "address": "https://healthdata.gov/api/catalog/v1?search_context=healthdata.gov&q=%22WONDER+data+use%22&limit=100",
+    "utc": "2026-12-02T23:02:07+00:00",
+    "method": "GET",
+    "status": 200,
+    "content_type": "application/json;charset=utf-8",
+    "content_length": null,
+    "bytes": 858001,
+    "sha256": "7a15b2dd435b6e864e78be7e39c01ccef3120146066e164060d8472383daaca4"
+  },
+  "hhs-robots": {
+    "address": "https://healthdata.gov/robots.txt",
+    "utc": "2026-12-02T23:01:32+00:00",
+    "method": "GET",
+    "status": 200,
+    "content_type": "text/plain; charset=utf-8",
+    "content_length": null,
+    "bytes": 1745,
+    "sha256": "89abbe87b9ce8754a6cc60266c07569fe2a108aadf0be29af6fbcd90ee31c8e0"
+  },
+  "hhs-single": {
+    "address": "https://healthdata.gov/api/catalog/v1?search_context=healthdata.gov&q=%22Single+Race%22&limit=100",
+    "utc": "2026-12-02T23:02:08+00:00",
+    "method": "GET",
+    "status": 200,
+    "content_type": "application/json;charset=utf-8",
+    "content_length": null,
+    "bytes": 365015,
+    "sha256": "54c511482ab836742145a3fb173c732a13b8f95efff686f41d3fa4ceca9ed21f"
+  },
+  "hhs-suicide": {
+    "address": "https://healthdata.gov/api/catalog/v1?search_context=healthdata.gov&q=%22suicide%22&limit=100",
+    "utc": "2026-12-02T23:01:43+00:00",
+    "method": "GET",
+    "status": 200,
+    "content_type": "application/json;charset=utf-8",
+    "content_length": null,
+    "bytes": 601157,
+    "sha256": "6538c333aeae87ff9bb2e27e7a5b3f24513fda6d56a9a98620c415c745d554df"
+  },
+  "literature-robots": {
+    "address": "https://eutils.ncbi.nlm.nih.gov/robots.txt",
+    "utc": "2026-12-02T23:07:01+00:00",
+    "method": "GET",
+    "status": 200,
+    "content_type": "text/plain",
+    "content_length": "178",
+    "bytes": 178,
+    "sha256": "ead5515bac4e17bafb45312b93ca74f15ea098086a1c678f42a8319f3b369ac8"
+  },
+  "odc-current": {
+    "address": "https://opendatacommons.org/licenses/odbl/1-0",
+    "utc": "2026-12-02T23:04:25+00:00",
+    "method": "GET",
+    "status": 301,
+    "content_type": "text/html",
+    "content_length": null,
+    "bytes": 529,
+    "sha256": "be8e31cf5a0b4e77103ac5026efdb194e71316694d83deb5aadca51de1eda5b1",
+    "redirect_not_followed": "https://opendatacommons.org/licenses/odbl/1-0/"
+  },
+  "odc-license": {
+    "address": "https://opendatacommons.org/licenses/odbl/1.0/",
+    "utc": "2026-12-02T23:04:03+00:00",
+    "method": "GET",
+    "status": 301,
+    "content_type": "text/html; charset=UTF-8",
+    "content_length": null,
+    "bytes": 534,
+    "sha256": "1e05bfabd6ef2f3cfdaa87b2aecc7f2cb40dcc0000f2cd64d5404a47f95a60fe",
+    "redirect_not_followed": "https://opendatacommons.org/licenses/odbl/1-0"
+  },
+  "odc-plain": {
+    "address": "https://opendatacommons.org/licenses/odbl/odbl-10.txt",
+    "utc": "2026-12-02T23:06:14+00:00",
+    "method": "GET",
+    "status": 200,
+    "content_type": "text/plain; charset=utf-8",
+    "content_length": null,
+    "bytes": 25278,
+    "sha256": "607680718977f6f6c9607972afd98f208573f19251315ed1362a8589b51beaf5"
+  },
+  "odc-robots": {
+    "address": "https://opendatacommons.org/robots.txt",
+    "utc": "2026-12-02T23:02:56+00:00",
+    "method": "GET",
+    "status": 200,
+    "content_type": "text/plain; charset=utf-8",
+    "content_length": "1248",
+    "bytes": 1248,
+    "sha256": "8fa3036c68bfcbd32365f6225d24333264093b7cd38d306e106b4dbdc934fd5b"
+  },
+  "odc-text": {
+    "address": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "utc": "2026-12-02T23:04:30+00:00",
+    "method": "GET",
+    "status": 200,
+    "content_type": "text/html; charset=utf-8",
+    "content_length": null,
+    "bytes": 51543,
+    "sha256": "85bc21fb2c00b2effb9202b2aa785934ce5a05df954e17cbd2a1f7c10c04c633"
+  },
+  "web-robots": {
+    "address": "https://www.cdc.gov/robots.txt",
+    "utc": "2026-12-02T23:01:32+00:00",
+    "method": "GET",
+    "status": 403,
+    "content_type": "text/html",
+    "content_length": "379",
+    "bytes": 379,
+    "sha256": "ab4da38537c8fe7cd23ab167b6b87e27f4037e216120116d69f6f52631ca5868"
+  },
+  "wonder-robots": {
+    "address": "https://wonder.cdc.gov/robots.txt",
+    "utc": "2026-12-02T23:01:32+00:00",
+    "method": "GET",
+    "status": 403,
+    "content_type": "text/html",
+    "content_length": "382",
+    "bytes": 382,
+    "sha256": "29567cc3d0941c8af534da5b61faed1ad67b16d5a15c87598e4ebd90e09b0b68"
+  }
+}

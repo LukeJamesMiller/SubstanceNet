@@ -1,0 +1,198 @@
+{
+  "catalog-robots": [
+    "robots",
+    "https://data.cdc.gov/robots.txt"
+  ],
+  "hhs-robots": [
+    "robots",
+    "https://healthdata.gov/robots.txt"
+  ],
+  "federal-robots": [
+    "robots",
+    "https://catalog.data.gov/robots.txt"
+  ],
+  "wonder-robots": [
+    "robots",
+    "https://wonder.cdc.gov/robots.txt"
+  ],
+  "web-robots": [
+    "robots",
+    "https://www.cdc.gov/robots.txt"
+  ],
+  "wonder-terms": [
+    "policy",
+    "https://wonder.cdc.gov/datause.html"
+  ],
+  "wonder-mcd": [
+    "page",
+    "https://wonder.cdc.gov/mcd.html"
+  ],
+  "wonder-api": [
+    "page",
+    "https://wonder.cdc.gov/wonder/help/WONDER-API.html"
+  ],
+  "catalog-multiple": [
+    "catalog",
+    "https://data.cdc.gov/api/catalog/v1?search_context=data.cdc.gov&q=%22Multiple+Cause+of+Death%22&limit=100"
+  ],
+  "catalog-alcohol": [
+    "catalog",
+    "https://data.cdc.gov/api/catalog/v1?search_context=data.cdc.gov&q=%22alcohol-induced%22&limit=100"
+  ],
+  "catalog-suicide": [
+    "catalog",
+    "https://data.cdc.gov/api/catalog/v1?search_context=data.cdc.gov&q=%22suicide%22&limit=100"
+  ],
+  "catalog-drug": [
+    "catalog",
+    "https://data.cdc.gov/api/catalog/v1?search_context=data.cdc.gov&q=%22drug+type%22&limit=100"
+  ],
+  "hhs-multiple": [
+    "catalog",
+    "https://healthdata.gov/api/catalog/v1?search_context=healthdata.gov&q=%22Multiple+Cause+of+Death%22&limit=100"
+  ],
+  "hhs-alcohol": [
+    "catalog",
+    "https://healthdata.gov/api/catalog/v1?search_context=healthdata.gov&q=%22alcohol-induced%22&limit=100"
+  ],
+  "hhs-suicide": [
+    "catalog",
+    "https://healthdata.gov/api/catalog/v1?search_context=healthdata.gov&q=%22suicide%22&limit=100"
+  ],
+  "hhs-drug": [
+    "catalog",
+    "https://healthdata.gov/api/catalog/v1?search_context=healthdata.gov&q=%22drug+type%22&limit=100"
+  ],
+  "federal-home": [
+    "page",
+    "https://catalog.data.gov/"
+  ],
+  "cdc-materials": [
+    "policy",
+    "https://www.cdc.gov/other/agencymaterials.html"
+  ],
+  "federal-search": [
+    "federal-index",
+    "https://catalog.data.gov/dataset/?q=CDC+WONDER+Multiple+Cause+of+Death"
+  ],
+  "federal-wonder": [
+    "page",
+    "https://catalog.data.gov/dataset/cdc-wonder-mortality-multiple-cause-of-death"
+  ],
+  "hhs-datause": [
+    "catalog",
+    "https://healthdata.gov/api/catalog/v1?search_context=healthdata.gov&q=%22Assurance+of+Confidentiality%22&limit=100"
+  ],
+  "hhs-reuse": [
+    "catalog",
+    "https://healthdata.gov/api/catalog/v1?search_context=healthdata.gov&q=%22WONDER+data+use%22&limit=100"
+  ],
+  "hhs-single": [
+    "catalog",
+    "https://healthdata.gov/api/catalog/v1?search_context=healthdata.gov&q=%22Single+Race%22&limit=100"
+  ],
+  "hhs-bridged": [
+    "catalog",
+    "https://healthdata.gov/api/catalog/v1?search_context=healthdata.gov&q=%22Bridged+Race%22&limit=100"
+  ],
+  "catalog-wonder": [
+    "catalog",
+    "https://data.cdc.gov/api/catalog/v1?search_context=data.cdc.gov&q=%22wonder.cdc.gov%2Fmcd%22&limit=100"
+  ],
+  "catalog-single": [
+    "catalog",
+    "https://data.cdc.gov/api/catalog/v1?search_context=data.cdc.gov&q=%22Single+Race%22&limit=100"
+  ],
+  "odc-robots": [
+    "robots",
+    "https://opendatacommons.org/robots.txt"
+  ],
+  "odc-license": [
+    "policy",
+    "https://opendatacommons.org/licenses/odbl/1.0/"
+  ],
+  "federal-query": [
+    "federal-index",
+    "https://catalog.data.gov/?q=%22multiple+cause+of+death%22"
+  ],
+  "federal-api": [
+    "page",
+    "https://catalog.data.gov/dataset/cdc-wonder-api-for-data-query-web-service"
+  ],
+  "catalog-d77": [
+    "catalog",
+    "https://data.cdc.gov/api/catalog/v1?search_context=data.cdc.gov&q=%22D77%22&limit=100"
+  ],
+  "catalog-d157": [
+    "catalog",
+    "https://data.cdc.gov/api/catalog/v1?search_context=data.cdc.gov&q=%22D157%22&limit=100"
+  ],
+  "catalog-d176": [
+    "catalog",
+    "https://data.cdc.gov/api/catalog/v1?search_context=data.cdc.gov&q=%22D176%22&limit=100"
+  ],
+  "catalog-raceyears": [
+    "catalog",
+    "https://data.cdc.gov/api/catalog/v1?search_context=data.cdc.gov&q=%222018-2024%22&limit=100"
+  ],
+  "catalog-mcd99": [
+    "catalog",
+    "https://data.cdc.gov/api/catalog/v1?search_context=data.cdc.gov&q=%221999-2020%22&limit=100"
+  ],
+  "catalog-alcohol-induced": [
+    "catalog",
+    "https://data.cdc.gov/api/catalog/v1?search_context=data.cdc.gov&q=%22alcohol+induced%22&limit=100"
+  ],
+  "catalog-mcduse": [
+    "catalog",
+    "https://data.cdc.gov/api/catalog/v1?search_context=data.cdc.gov&q=%22wonder.cdc.gov%2Fdatause.html%22&limit=100"
+  ],
+  "federal-record09": [
+    "policy",
+    "https://catalog.data.gov/dataset/cdc-wonder-mortality-multiple-cause-of-death-3f214"
+  ],
+  "federal-record06": [
+    "policy",
+    "https://catalog.data.gov/dataset/cdc-wonder-mortality-multiple-cause-of-death"
+  ],
+  "federal-api-notice": [
+    "policy",
+    "https://catalog.data.gov/dataset/cdc-wonder-api-for-data-query-web-service"
+  ],
+  "federal-raw": [
+    "page",
+    "https://catalog.data.gov/dataset/mort2022us"
+  ],
+  "odc-current": [
+    "policy",
+    "https://opendatacommons.org/licenses/odbl/1-0"
+  ],
+  "odc-text": [
+    "policy",
+    "https://opendatacommons.org/licenses/odbl/1-0/"
+  ],
+  "odc-plain": [
+    "policy",
+    "https://opendatacommons.org/licenses/odbl/odbl-10.txt"
+  ],
+  "federal-record06-statement": [
+    "policy",
+    "https://catalog.data.gov/harvest_record/b1492b63-50a5-4c22-b1dc-7f7e375b6123/raw"
+  ],
+  "federal-record09-statement": [
+    "policy",
+    "https://catalog.data.gov/harvest_record/b84980f2-2d6d-4e2a-be77-a4a0081fa5e0/raw"
+  ],
+  "federal-api-notice-statement": [
+    "policy",
+    "https://catalog.data.gov/harvest_record/e7e469e8-27c9-4601-be4f-526f8128b78d/raw"
+  ],
+  "books-robots": [
+    "robots",
+    "https://www.ncbi.nlm.nih.gov/robots.txt"
+  ],
+  "literature-robots": [
+    "robots",
+    "https://eutils.ncbi.nlm.nih.gov/robots.txt"
+  ]
+}
