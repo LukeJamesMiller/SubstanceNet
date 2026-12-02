@@ -36,3 +36,25 @@ Row 9: CDC WONDER multiple cause of death, including the suggested extension.
 ## Next work
 
 Check `QUESTIONS.md` for rulings. Test row 9, CDC WONDER multiple cause of death. Check its data-use restrictions before any data request. Test alcohol-induced deaths and suicides separately from the main overdose product. Collection still waits for a fixed source list.
+
+<!-- substancenet-supervisor-status:start -->
+## Supervisor Status
+
+- **State:** running
+- **Run:** 20261202T235009Z-607a44a9
+- **Updated (UTC):** 2026-12-02T23:50:10.208128+00:00
+- **Completed work units:** 0
+- **Ordinary work published:** No publication has been attempted in this run yet.
+- **Run report path:** results/20261202T235009Z-607a44a9.md
+- **Run API estimate:** $0.000000
+- **Project API estimate:** $27.262762
+
+**Reason**
+
+The manually initiated supervisor run is active.
+
+**Next action**
+
+See the project progress below and the current run report.
+
+<!-- substancenet-supervisor-status:end -->
