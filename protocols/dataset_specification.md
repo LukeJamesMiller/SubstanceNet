@@ -50,6 +50,8 @@ For every source ([Q-002](../QUESTIONS.md#q-002-open), replacing the third rule 
 
 For row 2, do not authorize the alternate Census Data API agreement. If a vintage in the collection period exists only through the API, write a new question ([Q-001](../QUESTIONS.md#q-001-ruled)).
 
+For row 4, Luke registered at HUD User and accepts the HUD User API Terms of Service. Test the HUD-USPS ZIP Code Crosswalk API with `HUD_API_TOKEN` in the Authorization header. If the droplet cannot read the API documentation or the terms, ask Luke to save those pages by hand ([Q-002](../QUESTIONS.md#q-002-open)).
+
 ### 2.4 Test fetch
 
 - A test fetch is the smallest real request that proves a route returns the data. One file is enough. One API call for one county and one period is enough.

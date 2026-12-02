@@ -26,7 +26,7 @@ The previous run stopped on the HUD User API token exposure in `da57bab`. The CD
 
 ## In progress
 
-No unfinished edits for the CDC WONDER access test. Row-specific follow-up tests are pending.
+The row 4 HUD User API follow-up is checking the public documentation and terms under Q-002. No CDC WONDER test is in progress.
 
 ## Rulings ready for follow-up
 
