@@ -2,22 +2,25 @@
 
 ## Current phase
 
-Access test. No source list has been fixed.
+Access test. No source list has been fixed. No collector, snapshot, or dataset class exists.
 
 ## Finished
 
-Candidate rows investigated: 1 of 61. Row 1, [Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk](access_test/row_01/record.md), is Ready. Four file requests returned data. No credential, consent, or manual download was needed.
+Two of 61 candidate rows have access records.
 
-[`access_test/progress.json`](access_test/progress.json) indexes investigated rows. [`access_test/SUMMARY.md`](access_test/SUMMARY.md) lists all candidates. Rows 2 through 61 are untested. No source snapshot or collector exists.
+- [Row 1: Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk](access_test/row_01/record.md). Ready. Four file requests returned data.
+- [Row 2: Census county population estimates](access_test/row_02/record.md). Ready by bulk file. The main workbook and the suggested extension for age, sex, and race returned data in separate tests. Neither file route needs a key.
+
+[`access_test/progress.json`](access_test/progress.json) indexes investigated rows. [`access_test/SUMMARY.md`](access_test/SUMMARY.md) lists all 61 candidates. Rows 3 through 61 remain untested. Three other suggested extensions remain: rows 9, 36, and 46.
 
 ## In progress
 
-Row 2, Census county population estimates. Both file tests returned data. The access record, alternate API terms referral, summary, and checks are in progress.
+None.
 
 ## Blocked work
 
-No access test waits on Luke. Collection must wait for the fixed-source-list ruling.
+[Q-001](QUESTIONS.md#q-001-open) is open. It concerns the separate Census Data API agreement for row 2 only. Do not register, accept the agreement, or send a key in a request address. The public files work without the API. No other access test waits on Q-001. Collection waits for Luke to fix the source list.
 
 ## Next work
 
-Check `QUESTIONS.md` for new rulings. Test row 2, Census county population estimates. Test the suggested files with age, sex, and race detail separately in the same record.
+Check `QUESTIONS.md` for rulings. Test row 3, OMB metropolitan and micropolitan delineation files. The candidate row identifies 2018, 2020, and 2023. Verify the official route, terms, and release history before testing a file.
