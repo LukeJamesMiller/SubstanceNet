@@ -1,0 +1,98 @@
+{
+  "web-robots": [
+    "robots",
+    "https://www.cdc.gov/robots.txt"
+  ],
+  "files-robots": [
+    "robots",
+    "https://ftp.cdc.gov/robots.txt"
+  ],
+  "urban-rural": [
+    "page",
+    "https://www.cdc.gov/nchs/data-analysis-tools/urban-rural.html"
+  ],
+  "cdc-policies": [
+    "policy",
+    "https://www.cdc.gov/other/policies.html"
+  ],
+  "cdc-materials": [
+    "policy",
+    "https://www.cdc.gov/other/agencymaterials.html"
+  ],
+  "wonder-robots": [
+    "robots",
+    "https://wonder.cdc.gov/robots.txt"
+  ],
+  "catalog-robots": [
+    "robots",
+    "https://data.cdc.gov/robots.txt"
+  ],
+  "stacks-robots": [
+    "robots",
+    "https://stacks.cdc.gov/robots.txt"
+  ],
+  "catalog-home": [
+    "page",
+    "https://data.cdc.gov/"
+  ],
+  "catalog-classification": [
+    "catalog",
+    "https://data.cdc.gov/api/catalog/v1?search_context=data.cdc.gov&q=%22Urban-Rural+Classification+Scheme%22&limit=100"
+  ],
+  "gis-robots": [
+    "robots",
+    "https://gis.cdc.gov/robots.txt"
+  ],
+  "catalog-2023": [
+    "catalog",
+    "https://data.cdc.gov/api/catalog/v1?search_context=data.cdc.gov&q=%222023+NCHS%22&limit=100"
+  ],
+  "catalog-scheme": [
+    "catalog",
+    "https://data.cdc.gov/api/catalog/v1?search_context=data.cdc.gov&q=%22Classification+Scheme+for+Counties%22&limit=100"
+  ],
+  "gis-directory": [
+    "page",
+    "https://gis.cdc.gov/arcgis/rest/services"
+  ],
+  "gis-home": [
+    "page",
+    "https://gis.cdc.gov/"
+  ],
+  "hhs-robots": [
+    "robots",
+    "https://healthdata.gov/robots.txt"
+  ],
+  "hhs-scheme": [
+    "catalog",
+    "https://healthdata.gov/api/catalog/v1?search_context=healthdata.gov&q=%22Classification+Scheme+for+Counties%22&limit=100"
+  ],
+  "catalog-terms": [
+    "policy",
+    "https://data.cdc.gov/terms-of-use"
+  ],
+  "nchs-news-robots": [
+    "robots",
+    "https://blogs.cdc.gov/robots.txt"
+  ],
+  "syndication-robots": [
+    "robots",
+    "https://tools.cdc.gov/robots.txt"
+  ],
+  "nchs-news": [
+    "page",
+    "https://blogs.cdc.gov/nchs/?s=Urban-Rural+Classification+Scheme+for+Counties"
+  ],
+  "syndication-index": [
+    "page",
+    "https://tools.cdc.gov/api/docs/info.aspx"
+  ],
+  "nchs-news-home": [
+    "page",
+    "https://blogs.cdc.gov/nchs/"
+  ],
+  "syndication-scheme": [
+    "media-index",
+    "https://tools.cdc.gov/api/v2/resources/media?name=Urban-Rural+Classification&max=5"
+  ]
+}

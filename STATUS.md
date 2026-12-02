@@ -19,7 +19,7 @@ Six of 61 candidate rows have access records.
 
 ## In progress
 
-None.
+Row 7, NCHS Urban-Rural Classification Scheme for Counties. No county assignment file was requested. Recording the blocked policy review and the negative catalog search before asking Luke.
 
 ## Blocked work
 
