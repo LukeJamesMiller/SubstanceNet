@@ -1,0 +1,74 @@
+# Candidate source access tests
+
+A dash means that the row has not been tested. A result applies to the access test only.
+
+| Row | Source | Kind of route | Barrier | Terms result | Test fetch | Collection period held | Size | Result | Questions |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | [Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk](row_01/record.md) | Bulk file | None | Pass: attribution | Four HTTP 200 responses | Annual lists and change records cover 2017–2025; 2020 decennial list; 2022 Connecticut change | About 21 MiB on the national-file route | Ready | None |
+| 2 | Census county population estimates | — | — | — | Not tested | — | — | — | — |
+| 3 | OMB metropolitan and micropolitan delineation files | — | — | — | Not tested | — | — | — | — |
+| 4 | [HUD-USPS ZIP Code Crosswalk](https://www.huduser.gov/portal/dataset/uspszip-api.html) and Census ZCTA relationship files | — | — | — | Not tested | — | — | — | — |
+| 5 | HUD Continuum of Care boundary files | — | — | — | Not tested | — | — | — | — |
+| 6 | Census Gazetteer county file | — | — | — | Not tested | — | — | — | — |
+| 7 | NCHS Urban-Rural Classification Scheme for Counties | — | — | — | Not tested | — | — | — | — |
+| 8 | HIDTA county designations | — | — | — | Not tested | — | — | — | — |
+| 9 | [CDC WONDER multiple cause of death](https://wonder.cdc.gov/datause.html) | — | — | — | Not tested | — | — | — | — |
+| 10 | [CDC provisional county overdose counts](https://www.cdc.gov/nchs/nvss/vsrr/prov-county-drug-overdose.htm) | — | — | — | Not tested | — | — | — | — |
+| 11 | [NCHS model-based county overdose rates](https://www.cdc.gov/nchs/data-visualization/drug-poisoning-mortality/index.htm) | — | — | — | Not tested | — | — | — | — |
+| 12 | [CDC provisional overdose counts by drug class](https://www.cdc.gov/nchs/nvss/vsrr/drug-overdose-data.htm) | — | — | — | Not tested | — | — | — | — |
+| 13 | NCHS provisional COVID-19 deaths by county | — | — | — | Not tested | — | — | — | — |
+| 14 | [CDC opioid dispensing rates](https://www.cdc.gov/overdose-prevention/data-research/facts-stats/opioid-dispensing-rate-maps.html) | — | — | — | Not tested | — | — | — | — |
+| 15 | [CDC buprenorphine and naloxone dispensing rates](https://www.cdc.gov/overdose-prevention/data-research/facts-stats/us-dispensing-rate-maps.html) | — | — | — | Not tested | — | — | — | — |
+| 16 | [CMS Medicare Part D opioid prescribing rates by geography](https://data.cms.gov/summary-statistics-on-use-and-payments/medicare-medicaid-opioid-prescribing-rates/medicare-part-d-opioid-prescribing-rates-by-geography) | — | — | — | Not tested | — | — | — | — |
+| 17 | CMS Medicaid opioid prescribing rates by geography | — | — | — | Not tested | — | — | — | — |
+| 18 | CMS Medicare Part D prescribers | — | — | — | Not tested | — | — | — | — |
+| 19 | [SAMHSA NSDUH substate estimates](https://www.samhsa.gov/data/data-we-collect/nsduh-national-survey-drug-use-and-health/substate-releases) | — | — | — | Not tested | — | — | — | — |
+| 20 | SAMHSA Treatment Episode Data Set, admissions | — | — | — | Not tested | — | — | — | — |
+| 21 | [DEA NFLIS-Drug public data](https://www.nflis.deadiversion.usdoj.gov/publicDQSinfo.xhtml) | — | — | — | Not tested | — | — | — | — |
+| 22 | DEA ARCOS retail drug summary reports | — | — | — | Not tested | — | — | — | — |
+| 23 | [CBP nationwide drug seizures](https://www.cbp.gov/document/stats/nationwide-drug-seizures) | — | — | — | Not tested | — | — | — | — |
+| 24 | CDC AtlasPlus | — | — | — | Not tested | — | — | — | — |
+| 25 | State drug policy dates, from PDAPS and from RAND-USC OPTIC | — | — | — | Not tested | — | — | — | — |
+| 26 | CMS NPPES provider registry | — | — | — | Not tested | — | — | — | — |
+| 27 | HRSA shortage area designations | — | — | — | Not tested | — | — | — | — |
+| 28 | HRSA health center sites | — | — | — | Not tested | — | — | — | — |
+| 29 | CMS Provider of Services file | — | — | — | Not tested | — | — | — | — |
+| 30 | SAMHSA treatment facility listings | — | — | — | Not tested | — | — | — | — |
+| 31 | HRSA Area Health Resources Files | — | — | — | Not tested | — | — | — | — |
+| 32 | CDC PLACES | — | — | — | Not tested | — | — | — | — |
+| 33 | Census Small Area Health Insurance Estimates | — | — | — | Not tested | — | — | — | — |
+| 34 | BLS Local Area Unemployment Statistics | — | — | — | Not tested | — | — | — | — |
+| 35 | BLS Quarterly Census of Employment and Wages | — | — | — | Not tested | — | — | — | — |
+| 36 | BEA county personal income | — | — | — | Not tested | — | — | — | — |
+| 37 | Census Small Area Income and Poverty Estimates | — | — | — | Not tested | — | — | — | — |
+| 38 | Census County Business Patterns | — | — | — | Not tested | — | — | — | — |
+| 39 | Census SNAP recipient estimates | — | — | — | Not tested | — | — | — | — |
+| 40 | HUD Fair Market Rents | — | — | — | Not tested | — | — | — | — |
+| 41 | FHFA House Price Index | — | — | — | Not tested | — | — | — | — |
+| 42 | Census Building Permits Survey | — | — | — | Not tested | — | — | — | — |
+| 43 | HUD Comprehensive Housing Affordability Strategy | — | — | — | Not tested | — | — | — | — |
+| 44 | HUD Point-in-Time counts | — | — | — | Not tested | — | — | — | — |
+| 45 | Eviction Lab | — | — | — | Not tested | — | — | — | — |
+| 46 | FBI Crime Data Explorer | — | — | — | Not tested | — | — | — | — |
+| 47 | ACS 5-year county tables | — | — | — | Not tested | — | — | — | — |
+| 48 | CDC Social Vulnerability Index | — | — | — | Not tested | — | — | — | — |
+| 49 | USDA rural-urban continuum codes | — | — | — | Not tested | — | — | — | — |
+| 50 | FCC broadband data | — | — | — | Not tested | — | — | — | — |
+| 51 | MIT Election Lab county presidential returns | — | — | — | Not tested | — | — | — | — |
+| 52 | Joint Economic Committee social capital index | — | — | — | Not tested | — | — | — | — |
+| 53 | Opportunity Insights Social Capital Atlas | — | — | — | Not tested | — | — | — | — |
+| 54 | Census county adjacency file | — | — | — | Not tested | — | — | — | — |
+| 55 | ACS county-to-county commuting flows | — | — | — | Not tested | — | — | — | — |
+| 56 | LEHD origin-destination files | — | — | — | Not tested | — | — | — | — |
+| 57 | IRS county-to-county migration | — | — | — | Not tested | — | — | — | — |
+| 58 | ACS county-to-county migration flows | — | — | — | Not tested | — | — | — | — |
+| 59 | FHWA National Highway System | — | — | — | Not tested | — | — | — | — |
+| 60 | [Meta Social Connectedness Index](https://data.humdata.org/dataset/social-connectedness-index) | — | — | — | Not tested | — | — | — | — |
+| 61 | NOAA county climate series (nClimDiv) | — | — | — | Not tested | — | — | — | — |
+
+## What Luke must supply
+
+No request from an investigated source.
+
+| Source | What is needed | Where to get it | Environment variable | Question |
+|---|---|---|---|---|

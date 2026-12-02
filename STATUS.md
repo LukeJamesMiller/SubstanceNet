@@ -4,10 +4,20 @@
 
 Access test. No source list has been fixed.
 
-## Progress
+## Finished
 
-Candidate rows investigated: 0 of 61. The access test of row 1 is in progress. See `results/20261202T214210Z-9f14f0f7.md`.
+Candidate rows investigated: 1 of 61. Row 1, [Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk](access_test/row_01/record.md), is Ready. Four file requests returned data. No credential, consent, or manual download was needed.
+
+[`access_test/progress.json`](access_test/progress.json) indexes investigated rows. [`access_test/SUMMARY.md`](access_test/SUMMARY.md) lists all candidates. Rows 2 through 61 are untested. No source snapshot or collector exists.
+
+## In progress
+
+None.
 
 ## Blocked work
 
-None in the access test.
+No access test waits on Luke. Collection must wait for the fixed-source-list ruling.
+
+## Next work
+
+Check `QUESTIONS.md` for new rulings. Test row 2, Census county population estimates. Test the suggested files with age, sex, and race detail separately in the same record.
