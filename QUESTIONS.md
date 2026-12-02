@@ -14,4 +14,10 @@ Blocked: Acceptance of the API agreement for row 2. No bulk file access or other
 
 Done meanwhile: Verified both District of Columbia files for Vintage 2025. Saved the API terms without accepting them. Recorded the reply to the API robots request. Did not register for a key.
 
-Ruling:
+Ruling:(a). If a vintage in the collection period exists only through the API, write a new question.
+
+
+Three rules for every source:
+1. When one route passes and needs nothing from me, the source is Ready. Record every other route and its terms in the access record. Write a question about another route only when it holds data that the passing route lacks.
+2. When a request carries a key or a token, record the request with the name of the environment variable in place of the value. A key in the request address does not block a route.
+3. When a robots request returns no robots file, record the reply. A reply with status 404 means the host sets no robots rule. After any other reply, use another route of the source if one passes. Write a question if none does.
