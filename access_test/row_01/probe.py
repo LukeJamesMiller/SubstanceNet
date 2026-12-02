@@ -19,6 +19,7 @@ EVIDENCE_BY_ROW = {
     2: EVIDENCE.parents[1] / "row_02" / "evidence",
     3: EVIDENCE.parents[1] / "row_03" / "evidence",
     4: EVIDENCE.parents[1] / "row_04" / "evidence",
+    6: EVIDENCE.parents[1] / "row_06" / "evidence",
 }
 ROBOTS = {
     "www.census.gov": EVIDENCE / "census-robots.txt",
@@ -46,7 +47,8 @@ ROW_FOUR_ROBOTS = {
     "www2.census.gov": EVIDENCE_BY_ROW[4] / "files-robots.txt",
     HUD_HOST: EVIDENCE_BY_ROW[4] / "hud-robots-reply.txt",
 }
-ROBOTS_BY_ROW = {1: ROBOTS, 2: ROBOTS, 3: ROW_THREE_ROBOTS, 4: ROW_FOUR_ROBOTS}
+ROBOTS_BY_ROW = {1: ROBOTS, 2: ROBOTS, 3: ROW_THREE_ROBOTS, 4: ROW_FOUR_ROBOTS,
+                 6: {host: ROW_FOUR_ROBOTS[host] for host in ROBOTS}}
 ROBOTS_ONLY = {"api.census.gov"}
 HOSTS = set(ROBOTS) | ROBOTS_ONLY | {OMB_HOST} | HUD_HOSTS
 LIMIT = 10_000_000
@@ -123,6 +125,8 @@ def main():
     address = urlsplit(arguments.address)
     if address.scheme != "https" or address.netloc not in HOSTS or address.query or address.fragment:
         parser.error("Use a public HTTPS address on an approved host without credentials or a query.")
+    if arguments.row == 6 and address.netloc not in ROBOTS:
+        parser.error("Only Census Bureau website and file hosts publish the Gazetteer files.")
     if address.netloc in HUD_HOSTS and arguments.row != 4:
         parser.error("Only row 4 may request HUD crosswalk documentation.")
     if address.netloc == OMB_HOST and arguments.row != 3:
