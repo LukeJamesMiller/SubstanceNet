@@ -1,0 +1,395 @@
+# SubstanceNet dataset specification
+
+This file says what to build. `protocols/standing_rules.md` says how you work and what you may decide. `protocols/candidate_sources.md` is part of this specification. Do not edit it.
+
+Each phase has its own section. Finish a phase before you start the next.
+
+## 1. Scope
+
+- **Purpose.** SubstanceNet exists to show patterns of drug use across U.S. counties, and possibly to forecast them.
+- **Unit.** The unit is the U.S. county. A source may be coarser than the county.
+- **Dataset period.** The dataset period is January 2019 to December 2025. The class takes the period as a parameter.
+- **Collection period.** The collection period is January 2017 to December 2025. The two extra years supply lagged values for the first months of the dataset period.
+- **Sources published at intervals.** For such a source, the collection also takes the latest release dated before January 2017.
+- **Whole files.** A file that holds periods outside the collection period stays whole.
+- **Late sources.** Some sources will not have published 2025 when the first snapshot is taken. That is expected. Record the last period each source holds.
+
+## 2. Access test
+
+### 2.1 Purpose
+
+The access test finds every route, every barrier, and every data issue before any collection. It ends when Luke fixes the source list.
+
+### 2.2 Input
+
+- The candidate sources are the 61 numbered rows of `protocols/candidate_sources.md`.
+- Every note in that file is a lead and not a fact. Verify each one. Record where a note was wrong.
+- A row may name more than one product. Write one record for the row and cover each product in it.
+- Rows 2, 9, 36, and 46 each name a suggested extension. Test each one, and record it apart from the main product of its row.
+- Use the source's own site. A mirror or an archive copy is a different source. If only a mirror holds the data, write a question.
+
+### 2.3 Steps for each source
+
+1. Find the source's own pages and every official route to the data. A route is a bulk file, an API, a web form, or a download by hand.
+2. Read and save the terms of use, the license statement, and the robots file. Sort the terms by the terms table in the standing rules.
+3. Name the barrier on each route. The barriers are listed in 2.5.
+4. Make a test fetch if 2.4 allows it.
+5. Gather the facts that 2.5 lists.
+6. Write the access record.
+7. Write a question for each thing the source needs from Luke.
+
+### 2.4 Test fetch
+
+- A test fetch is the smallest real request that proves a route returns the data. One file is enough. One API call for one county and one period is enough.
+- Make a test fetch only when the terms pass and the route needs nothing from Luke.
+- Save the response under `access_test/` with its address, the time, and its hash.
+- If the smallest real piece is larger than 10 MB, do not download it. Request its headers and record its size.
+- When Luke supplies a key or an account, make the test fetch on the next run.
+
+These limits hold for the whole phase.
+
+- Download nothing in bulk.
+- Accept no terms for a source that has not passed.
+- Sign in only to make a test fetch, and only with credentials that Luke supplied.
+- Write no collector. The programs that make test fetches live under `access_test/`.
+
+### 2.5 The access record
+
+Write one record for each candidate row. Give every field a value. Where the source's pages do not say, write "not stated". Beside each fact, give the address of the page it came from.
+
+| Field | What to record |
+|---|---|
+| Row | The row number in `protocols/candidate_sources.md`. |
+| Source | The source name as the candidate list gives it. |
+| Official pages | The address of each page of the source that you used. |
+| Routes | Each official route to the data, with its kind and its address. |
+| Barrier | The barrier on each route. It is one of these: none, a key or token, consent to terms, a sign-in, a signed agreement or application, a payment, a download by hand. |
+| Terms files | The saved copy of the terms of use, the license statement, and the robots file. Give the path, the address, the time, and the hash of each. |
+| Terms result | The row of the terms table that applies. Quote the sentence that decides it, or write that the pages were silent. |
+| Automated access | What the terms and the robots file say about automated access. Quote it, or write that they are silent. |
+| Attribution wording | Any notice or citation that the source requires, word for word. |
+| Test fetch | The request, the time, the response status, the size, and the format. Give the path of the saved response. If you made no test fetch, give the reason. |
+| Native geography | The geographic unit, the identifier it uses, and the year of the county definitions it follows. |
+| Area covered | Which states, the District of Columbia, and which territories the source covers. |
+| Native time step | The time step of the data as published. |
+| First and last period | The first period and the last period the source has published. |
+| Collection period held | Which parts of January 2017 to December 2025 the source holds. For a source published at intervals, name each release in that span and the latest release dated before January 2017. |
+| Release schedule | How often the source publishes, and how long after a period ends. |
+| Revisions | Whether the source revises past values. Whether it marks values as provisional or final. |
+| History kept | Whether old periods or old releases drop out of what the source serves. |
+| Suppression | Each suppression rule the source documents, and the marker it uses. |
+| Definition breaks | Each documented change of method or definition inside the collection period. |
+| Size | The estimated size of the collection period, and the size of the largest single file. |
+| Rate limits | Any limit on requests that the source states. |
+| Needs from Luke | Each key, account, agreement, or manual step. Give the question number, and the name of the environment variable that will hold each credential. |
+| Result | One of the four results in 2.6. |
+
+### 2.6 Results
+
+Give each candidate row one result.
+
+- **Ready.** The terms pass, a route works, and nothing is needed from Luke.
+- **Needs Luke.** The source waits on a ruling, a key, an account, an agreement, or a download by hand.
+- **Out.** The terms table puts the source out.
+- **No route.** You found no official route to the data. Write a question.
+
+### 2.7 Output
+
+Put all output of this phase under `access_test/`.
+
+- One access record for each candidate row.
+- `access_test/SUMMARY.md`, with one line for each candidate row. The columns are the row number, the source, the kind of route, the barrier, the terms result, the outcome of the test fetch, the part of the collection period held, the size, the result, and the question numbers.
+- A second table in `access_test/SUMMARY.md` that lists everything Luke must supply. The columns are the source, what is needed, where to get it, the environment variable, and the question number.
+- The saved terms files and the saved test responses.
+
+### 2.8 Checks
+
+Run these checks before the run report. Report each one with its result.
+
+1. Every candidate row has exactly one access record, and `access_test/SUMMARY.md` has 61 lines.
+2. No field of any record is empty.
+3. Every fact in a record has the address of the page it came from.
+4. Every saved terms file has an address, a time, and a hash.
+5. Every test fetch in a record has a saved response or a recorded header reply.
+6. No source has a saved response unless its terms pass.
+7. No saved response is larger than 10 MB.
+8. Every row with the result "Needs Luke" or "No route" names an open question, and that question names the row.
+
+### 2.9 End of the phase
+
+1. When every row is "Ready" or "Out", or waits only on Luke, write the run report and stop.
+2. After Luke rules and supplies credentials, test the routes that waited and update their records.
+3. For each source whose size is too large for the repository, write a question. Its options are a filter, an aggregation, hosting outside the repository, and leaving the source out. Say what each option leaves out.
+4. When no row waits on anything, write one question that proposes the fixed source list. The proposal is every row with the result "Ready".
+5. After Luke rules on that question, write the fixed source list into section 3, and cite the question number.
+6. Then begin the collection phase.
+
+## 3. Fixed source list
+
+This section is empty until Luke rules on the question that 2.9 describes. You write it then. For each source, give the row number, the route, and any filter or aggregation that Luke approved.
+
+## 4. Collection
+
+### 4.1 Purpose
+
+Collection takes the first snapshot of every source on the fixed source list. It also builds the tools that take later snapshots. Start collection only when section 3 holds the fixed source list.
+
+### 4.2 Snapshots
+
+- A snapshot is the full set of files downloaded in one collection, with their sidecars and their derived tables.
+- A snapshot has a label, a date, and an end month. The end month of the first snapshot is December 2025.
+- A collector requests periods from January 2017 through the end month. Section 1 gives the rules for sources published at intervals and for whole files.
+- Never change or delete a snapshot once it is complete.
+- Each snapshot has a manifest. The manifest lists every file in the snapshot with its hash.
+- How snapshots are stored is your method. A file that did not change between two snapshots may be stored once, if each manifest still lists it.
+
+### 4.3 Collectors
+
+- Write one collector for each source on the fixed source list.
+- A collector fetches by the route in the source's access record.
+- A collector takes the snapshot label and the end month as its inputs. Nothing else about a run is typed by hand.
+- A collector can run again at any later date and take a new snapshot.
+- A collector filters or aggregates only where section 3 says so for that source.
+- A collector stops with an error when the source returns something it does not expect. It does not skip the item and continue.
+
+### 4.4 Sidecars
+
+Every downloaded file gets a sidecar. The sidecar is a JSON file beside the downloaded file, with the same name plus `.sidecar.json`. Give every field a value.
+
+| Field | Contents |
+|---|---|
+| `source_row` | The row number in `protocols/candidate_sources.md`. |
+| `source_name` | The source name as the candidate list gives it. |
+| `source_address` | The exact address that was fetched. |
+| `request` | The exact query or form values that were sent, when the route is an API or a web form. |
+| `retrieved_utc` | The time of the download, in UTC. |
+| `sha256` | The hash of the downloaded file. |
+| `file_name` and `file_bytes` | The saved file and its size. |
+| `release` | The release or vintage label that the source assigns. |
+| `status_in_source` | Whether the source marks the file as provisional or final. |
+| `terms_file` | The path and the hash of the saved terms that applied, and whether the collector accepted them. |
+| `native_geography` | The geographic unit of the file. |
+| `native_time_step` | The time step of the file. |
+| `coverage_start` and `coverage_end` | The first period and the last period in the file. |
+| `collector` | The name of the collector and the commit it ran from. |
+| `snapshot` | The snapshot label. |
+| `manual_steps` | Each step that Luke took by hand, if any. |
+| `notes` | Anything unusual, such as a changed column name or a block of footnotes in the file. |
+
+### 4.5 Derived tables
+
+- Give each source at least one derived table. A derived table holds the source's values in the long form below.
+- A derived table reshapes and renames. It does not change, drop, or fill a value.
+- Each derived table records the hash of every downloaded file it read.
+
+| Column | Contents |
+|---|---|
+| `geo_type` | The native unit in lowercase words, such as county, state, zip, zcta, metro, coc, substate_region, agency, county_pair, or point. |
+| `geo_code` | The native code as text, with leading zeros kept. A county pair is two codes joined by an underscore. |
+| `geo_vintage` | The year of the geographic definitions that the source used. |
+| `period_start` | The first day the value covers, as an ISO date. |
+| `period_end` | The last day the value covers, as an ISO date. A 12-month-ending count spans 12 months. A 5-year estimate spans 5 years. |
+| `variable` | The variable name from the variable dictionary. |
+| `value_as_published` | The cell exactly as the source wrote it, as text. A suppression marker stays as the source wrote it. |
+| `value` | The same cell as a number. It is empty when the published cell is not a number. |
+| `value_flag` | One flag from the list below. |
+| `source_release` | The release label from the sidecar. |
+
+The value flags are these.
+
+- `observed`. The source reported the value with no qualifier.
+- `suppressed_by_source`. The source withheld the value, for example a count of 9 or fewer.
+- `missing_in_source`. The source has no value and gives no reason.
+- `provisional`. The source marks the value as provisional or incomplete.
+- `modeled_by_source`. The source produced the value with a model.
+- `margin_reported`. The source gives a margin of error, which is stored as its own variable.
+
+You may add a flag that a source needs. Record each added flag, with its meaning, in the data issue list of that source.
+
+Write a variable dictionary for each source. It lists every variable with its name, the source's own name and definition in the source's words, the unit, and any note.
+
+A source of addresses gets one row for each address, with every address field the source gives. Assigning an address to a county is the work of the class.
+
+### 4.6 Data issue lists
+
+Write a data issue list for each source. An issue is any fact about the data that will force a choice in the class. Give counts. These are examples.
+
+- Suppressed cells, and their share of all cells.
+- A geography other than the county.
+- A time step other than the month.
+- Pooled periods or rolling periods.
+- County definitions that differ from those of other sources.
+- Values that a later release revises.
+- A break in definition, or a gap in coverage.
+
+### 4.7 Updates
+
+- An update takes a new snapshot with the same collectors. One command reruns one collector. One command reruns all of them.
+- An update refetches the whole collection period.
+- Before an update downloads from a source, the collector compares the source's terms with the saved copy. If they differ, the collector skips the source, and you write a question.
+- An update writes a report. For each source, the report lists new periods, revised values, periods that vanished, and changed terms.
+- An update never changes or deletes an earlier snapshot.
+
+### 4.8 Checks
+
+Run these checks before the run report. Report each one with its result.
+
+1. Every source on the fixed source list has a collector, a place in the snapshot, a derived table, a variable dictionary, and a data issue list.
+2. Every downloaded file has a sidecar, and no sidecar field is empty.
+3. The hash of every downloaded file, computed again, equals the hash in its sidecar and in the manifest.
+4. The manifest lists every file in the snapshot, and the snapshot holds no file that the manifest omits.
+5. A program rebuilds each parsed source table from its derived table and compares the two. They are equal.
+6. The count of suppression markers in each downloaded file equals the count of `suppressed_by_source` flags in its derived table.
+7. Every `geo_code` is text. Every county code appears in the county lists of row 1 for the year in `geo_vintage`. List every code that does not.
+8. Every variable in a derived table appears in the variable dictionary of its source.
+9. A file that was split rejoins to the recorded hash of the whole file.
+10. No file in the repository contains the value of any credential.
+11. The repository documents every credential and every manual step that a source needs.
+12. Rerun, as an update with the same end month, every collector whose snapshot is smaller than 100 MB. The update report shows no change for a source whose files have the same hashes, and it lists every real change.
+
+### 4.9 End of the phase
+
+When the checks pass, record in `STATUS.md` that collection is finished. Then begin the class phase.
+
+## 5. Class
+
+### 5.1 Purpose
+
+The SubstanceNet dataset class is the single interface to a snapshot. A user calls the class with a snapshot and a set of parameters. That call builds one dataset, in tabular form or in graph form.
+
+### 5.2 Requirements
+
+- The class is named `SubstanceNet`.
+- The class reads only the derived tables of the snapshot it is given. It never downloads. It never writes to a snapshot.
+- Every construction decision is a parameter. Every parameter is an argument of the call to the class. No parameter has a default until Luke designates the base parameters. A missing parameter is an error that names the parameter.
+- A set of parameters that cannot be built is an error that says why.
+- The same snapshot and the same parameters always give byte-identical output.
+- Every build writes a manifest. The manifest holds every parameter value, the snapshot label, the hash of every derived table that was read, the commit of the class, and the hash of every output file.
+- The class offers no normalization that uses statistics from more than one time step. Such a statistic would carry later values into earlier steps.
+- In graph form, the built dataset holds PyTorch Geometric objects.
+- A build in tabular form does not need PyTorch or PyTorch Geometric to be installed.
+
+### 5.3 Starting parameters
+
+This table is the start. You may add a parameter or an option, as the standing rules allow. Draw them from the data issue lists. Build every option. If an option cannot be built for a source, record the reason in `PARAMETERS.md`.
+
+| Parameter | Decision it controls | Starting options |
+|---|---|---|
+| Snapshot | Which snapshot the dataset is built from. | Any snapshot label in the repository. |
+| Dataset period | The first month and the last month of the dataset. | Any two months. |
+| Time step | The length of one step. | Month, quarter, or year. |
+| Output form | The form of the dataset. | Tabular, or graph. |
+| Area covered | Which states and territories are in the dataset. | The 50 states and the District of Columbia. The contiguous states and the District of Columbia. A list of states. |
+| County definitions | Which year's county list the dataset uses. | Each year in the county lists of row 1. |
+| County changes | How a value on another year's county definitions moves to the chosen ones. | Options come from the data issue lists. |
+| Variables | Which variables are in the dataset. | Any subset of the variable dictionaries. |
+| Time alignment, set for each source | How a value is placed when its period differs from the time step. | Native periods only. Spread the value across the steps it covers. Carry the last value forward. Linear interpolation. |
+| Coarser geography, set for each source | How a value for an area larger than a county reaches the counties. | Give every county in the area the value of the area. Split a count by population share. Keep the source out of the county table and return it as its own table. |
+| ZIP codes | How a ZIP-level value reaches counties. | The HUD residential ratio. The HUD business ratio. The HUD other ratio. The HUD total ratio. The Census ZCTA relationship file. |
+| Continuum of Care areas | How a value for a Continuum of Care reaches counties. | Area share, or population share. |
+| Addresses | How address-level records become county values. | Count per county. Count per 100,000 residents. Both. |
+| Suppressed values, set for each source | What stands in for a value that the source suppressed. | Leave it missing with a flag. Substitute a modeled source, such as row 11 for overdose deaths. |
+| Missing values, set for each source | What stands in for a value that the source does not have. | Leave it missing with a flag. Carry the last value forward. Linear interpolation. |
+| Provisional values | Whether values that the source marks provisional are used. | Use them, or leave them out. |
+| Population denominators | Which release of the population estimates divides counts. | Each release in row 2. |
+| Normalization | Whether and how values are scaled. | None. Per capita. Standardized within each time step. |
+| Edge types, graph form only | Which relations between counties become edges. | Any subset of shared border, commuting, migration, highway, and social ties. |
+| Edge weights, graph form only | What number an edge carries. | One for every edge. The raw flow. The flow divided by the total of the origin county. |
+| Edge direction, graph form only | Whether an edge has a direction. | Directed, or made symmetric. |
+| Edge threshold, graph form only | The smallest weight that is kept as an edge. | Any number. |
+| Edge timing, graph form only | Whether the edges change from step to step. | One edge set for every step. The release in force at each step. |
+
+### 5.4 Output
+
+- **Tabular form.** One long table with a row for each county, period, and variable. Each row holds the value and its flags.
+- **Graph form.** The output is one PyTorch Geometric object for each time step. Each object holds a node feature matrix, a flag matrix of the same shape, the ordered county list, the ordered variable list, and one edge list with weights for each edge type. The build writes the same contents to disk as plain arrays and tables. A plain file opens without Python and without PyTorch. The class makes the objects from those files. The choice of PyTorch Geometric class is your method.
+- **Tables at native level.** A source kept out of the county table is returned as its own table.
+- **Manifest.** Every build writes the manifest that 5.2 describes.
+
+### 5.5 Output flags
+
+Every output value carries at least one flag. A value that passed through more than one step carries each flag.
+
+- `native`. The value comes unchanged from a derived table with a matching period and geography.
+- `aligned`. A time alignment option placed the value.
+- `attributed`. The value moved from another geography.
+- `interpolated`. The value was interpolated.
+- `substituted`. The value was replaced by a value from another source.
+- `missing`. There is no value.
+- The value flag from the derived table also stays on the value.
+
+### 5.6 Checks
+
+Run these checks before the run report. Report each one with its result.
+
+1. A build with a missing parameter fails, and the error names the parameter.
+2. Two builds with the same snapshot and the same parameters give byte-identical output.
+3. Every output value has a flag. Report the count of values under each flag.
+4. With native periods only, no attribution, no substitution, no filling, and no normalization, every output value equals the value in the derived table it came from. Run this check in tabular form and in graph form. In graph form, check the values inside the PyTorch Geometric objects.
+5. Every option of every parameter has been built at least once. List the builds.
+6. When a count is split across counties, the parts sum to the original count within rounding error.
+7. In graph form, every edge joins two counties in the county list. A graph made symmetric is symmetric. No edge is below the threshold.
+8. The hashes in every manifest match the files.
+9. A build makes no network request.
+10. `PARAMETERS.md` lists every parameter and every option in the code, and nothing else.
+11. A build in tabular form succeeds in an environment where PyTorch and PyTorch Geometric are not installed.
+
+### 5.7 End of the phase
+
+When the checks pass, record in `STATUS.md` that the class is finished. Then begin the exploration phase.
+
+## 6. Exploration
+
+### 6.1 Purpose
+
+Exploration measures how the dataset changes when a parameter changes. Luke uses the measurements to designate the base parameters.
+
+### 6.2 Reference parameter set
+
+- The comparisons need one fixed point. Before any comparison, write one question that proposes a reference parameter set.
+- In the proposal, give each parameter the option that alters the data least, where such an option exists. Elsewhere, propose an option and give the reason.
+- The reference parameter set is only the fixed point for the comparisons. It is not the base.
+
+### 6.3 Comparisons
+
+- For each parameter, build the dataset once for each option. Hold every other parameter at the reference.
+- For a parameter that takes any number, choose values that span the data, and record them.
+- You may add a comparison that changes two parameters together. Say why.
+
+### 6.4 Measures
+
+Compare each build with the reference build. Report these measures.
+
+- The count and the share of cells that hold a value, for each variable.
+- The count of cells under each flag.
+- The counties and the time steps that are present.
+- For each variable, the mean, the median, the 5th and 95th percentiles, and the share of zeros.
+- The share of cells whose value differs from the reference, and the median size of the difference.
+- The rank correlation with the reference across counties, within each time step.
+- In graph form, the number of edges, the density, the total weight, the number of connected components, and the share of edges shared with the reference.
+
+Also profile each variable under the reference. Report its coverage by period, its share of suppressed cells, its share of missing cells, and every other variable that correlates with it above 0.95.
+
+Train no model.
+
+### 6.5 Output
+
+- `exploration/REPORT.md`, with one section for each parameter. Each section holds a table of the measures for each option, and a few sentences that state what each option changes, with numbers.
+- The manifest of every build.
+- One question for each parameter. The question asks Luke to designate the base option. It carries the measures and your recommendation.
+
+### 6.6 After Luke designates
+
+1. Set each designated option as the default of its parameter. The snapshot keeps no default.
+2. Record the base parameters in `PARAMETERS.md`.
+3. Build the base dataset from the first snapshot with no other parameter given.
+4. Run the checks of 5.6 on the base build.
+5. Show in `README.md` how to build the base dataset.
+6. Write the run report and stop.
+
+### 6.7 Checks
+
+1. Every option of every parameter appears in `exploration/REPORT.md` with its measures, or with the reason it could not be built.
+2. A program in the repository produces every number in the report. Rerunning the program gives the same numbers.
+3. Every build of the exploration has a manifest.
+4. The base build matches its manifest and repeats byte for byte.
