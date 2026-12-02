@@ -1,4 +1,4 @@
-"""Read one public Census page for the access test. Never follow redirects implicitly."""
+"""Read one approved public geography or population page for the access test. Never follow redirects implicitly."""
 
 import argparse
 import hashlib
@@ -14,13 +14,23 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 from urllib.robotparser import RobotFileParser
 
 EVIDENCE = Path(__file__).resolve().parent / "evidence"
-EVIDENCE_BY_ROW = {1: EVIDENCE, 2: EVIDENCE.parents[1] / "row_02" / "evidence"}
+EVIDENCE_BY_ROW = {
+    1: EVIDENCE,
+    2: EVIDENCE.parents[1] / "row_02" / "evidence",
+    3: EVIDENCE.parents[1] / "row_03" / "evidence",
+}
 ROBOTS = {
     "www.census.gov": EVIDENCE / "census-robots.txt",
     "www2.census.gov": EVIDENCE / "files-robots.txt",
 }
+OMB_HOST = "www.whitehouse.gov"
+ROW_THREE_ROBOTS = {
+    "www.census.gov": EVIDENCE_BY_ROW[3] / "census-robots.txt",
+    "www2.census.gov": EVIDENCE_BY_ROW[3] / "files-robots.txt",
+    OMB_HOST: EVIDENCE_BY_ROW[3] / "whitehouse-robots.txt",
+}
 ROBOTS_ONLY = {"api.census.gov"}
-HOSTS = set(ROBOTS) | ROBOTS_ONLY
+HOSTS = set(ROBOTS) | ROBOTS_ONLY | {OMB_HOST}
 LIMIT = 10_000_000
 TIMEOUT_SECONDS = 45
 USER_AGENT = "SubstanceNet/1.0 (public data access test)"
@@ -46,7 +56,7 @@ class PageReader(HTMLParser):
         self.skip = False
 
     def handle_starttag(self, tag, attrs):
-        """Display only Census link targets. Ignore page scripts."""
+        """Display only approved host links. Ignore page scripts."""
         if tag in SKIP_TAGS:
             self.skip = True
         if tag == "a":
@@ -79,7 +89,9 @@ def main():
     arguments = parser.parse_args()
     address = urlsplit(arguments.address)
     if address.scheme != "https" or address.netloc not in HOSTS or address.query or address.fragment:
-        parser.error("Use a public HTTPS Census address without credentials or a query.")
+        parser.error("Use a public HTTPS address on an approved host without credentials or a query.")
+    if address.netloc == OMB_HOST and arguments.row != 3:
+        parser.error("Only row 3 may request OMB policy or bulletin pages.")
     if address.netloc in ROBOTS_ONLY and address.path != "/robots.txt":
         parser.error("Only the robots file may be requested on this host.")
     if arguments.save and not re.fullmatch(r"[a-zA-Z0-9_.-]+", arguments.save):
@@ -87,7 +99,8 @@ def main():
     # Also enforce the saved host policy. Re-read current terms and robots before a rerun.
     if address.path != "/robots.txt":
         policy = RobotFileParser()
-        policy.parse(ROBOTS[address.netloc].read_text().splitlines())
+        policies = ROW_THREE_ROBOTS if arguments.row == 3 else ROBOTS
+        policy.parse(policies[address.netloc].read_text().splitlines())
         if not policy.can_fetch(USER_AGENT, arguments.address):
             parser.error("Disallowed by the saved robots file.")
     method = "HEAD" if arguments.head else "GET"
@@ -135,9 +148,10 @@ def main():
             with Path(str(destination) + ".json").open("x") as output:
                 output.write(serialized)
         if method == "GET" and metadata["content_type"]:
-            if "html" in metadata["content_type"]:
+            media_type = response.headers.get_content_type()
+            if media_type == "text/html":
                 PageReader(arguments.address).feed(body.decode("utf-8", errors="replace"))
-            elif "text" in metadata["content_type"] or "xml" in metadata["content_type"]:
+            elif media_type.startswith("text/") or media_type == "application/xml":
                 print(body.decode("utf-8", errors="replace"))
 
 
