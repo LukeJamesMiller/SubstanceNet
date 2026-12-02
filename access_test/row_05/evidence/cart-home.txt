@@ -1,0 +1,261 @@
+﻿<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>HUD CART</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="stylesheet" href="/EgisApi/v2.4/scripts/bootstrap/3.3.4/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/bootstrap-override.css" id="bootswatch-override" />
+    <link rel="stylesheet" href="https://js.arcgis.com/3.13/esri/css/esri.css" integrity="sha384-DpYCLzZhdw0COltsaLQMj4tDfAj/j0OCcBvWU9t9vil36vxrqS7JKW8I2vNOD77G" crossorigin="anonymous">
+    <link rel="stylesheet" type="text/css" href="/EgisApi/v2.4/scripts/bootstrap-esri/css/bootstrapmap.css" />
+    <link rel="stylesheet" href="css/app.css" />
+    <style>
+        @import 'https://fonts.googleapis.com/css?family=Raleway';
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <nav class="navbar navbar-fixed-top">
+        <div class="container-fluid">
+            <div class="navbar-header pull-left">
+                <img src="images/egis_1.png" class="header-logo" alt="HUD Logo" />
+                <a class="navbar-brand" href="#">
+                    <h1 class="visible-sm visible-md visible-lg">Community Assessment Reporting Tool</h1>
+                    <h1 class="visible-xs">CART</h1>
+                </a>
+            </div>
+
+            <!-- User Guide -->
+            <a href="docs/CART_UserGuide.pdf" id="user-guide" target="_blank" rel="noopener noreferrer" type="button" class="btn btn-primary pull-right">
+                <span class="glyphicon glyphicon-question-sign"></span>
+            </a>
+
+            <div id="export-buttons" class="pull-right">
+                <div class="btn-group">
+                    <button type="button" class="btn btn-primary dropdown-toggle" data-toggle="dropdown"
+                            aria-haspopup="true" aria-expanded="false">
+
+                        <span>
+                            <span class="glyphicon glyphicon-menu-hamburger"></span>
+                        </span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-right">
+                        <li><a href="#" class="export">Short Report (PDF)</a></li>
+                        <li><a href="#" class="export">Long Report (PDF)</a></li>
+                        <li role="separator" class="divider"></li>
+                        <li><a href="#" class="export">Short Report (Excel)</a></li>
+                        <li><a href="#" class="export">Long Report (Excel)</a></li>
+                    </ul>
+                </div>
+            </div>
+
+
+            <div id="cancel-report-button" class="pull-right hidden">
+                <div class="btn-group">
+                    <button type="button" class="btn btn-default btn-cancel">
+                        <span class="hidden-xs">Cancel</span>
+                        <span class="visible-xs">
+                            <span class="glyphicon glyphicon-remove-sign"></span>
+                        </span>
+                    </button>
+                </div>
+            </div>
+            <div class="pull-right visible-lg visible-md">
+                <div class="input-group" id="input-container">
+                    <input id="header-input-search-location-query" type="text" class="form-control" placeholder="Search for location...">
+                    <span class="input-group-btn">
+                        <button class="btn btn-default" id="header-btn-ChooseGeo" type="button"><span class="glyphicon glyphicon-search"></span></button>
+                    </span>
+                </div>
+            </div>
+            <div class="pull-right visible-lg visible-md">
+                <div style="height: 20px; text-align: right;padding-top:20px">
+                    <a href="#" id="header-link-geo-picker">Advanced Search</a>
+                </div>
+            </div>
+        </div>
+        <div class="clearfix"></div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <div id="page-container">
+        <div class="container-fluid">
+            <!-- COMMUNITY TITLE -->
+            <div class="row">
+                <div id="community-area">
+                    <span id="geography-label">Community:</span>
+                    <span id="geography-title">N/A</span>
+                </div>
+            </div>
+            <!-- SMALL VIEW LOCATION SEARCH -->
+            <div id="smallview-search" class="row visible-xs visible-sm">
+                <div class="col-xs-12">
+                    <div style="height: 20px; text-align: right;">
+                        <a id="link-geo-picker" href="#">Advanced Search</a>
+                    </div>
+                    <div class="input-group">
+                        <input id="input-search-location-query" type="text" class="form-control" placeholder="Search for location...">
+                        <span class="input-group-btn">
+                            <button class="btn btn-default" id="btn-ChooseGeo" type="button"><span class="glyphicon glyphicon-search"></span></button>
+                        </span>
+                    </div>
+                    <div class="spacer"></div>
+                </div>
+            </div>
+            <!-- MAIN CONTENT -->
+            <div class="row">
+                <div class="container-fluid">
+                    <div class="scroller scroller-left">
+                        <i class="glyphicon glyphicon-chevron-left"></i>
+                    </div>
+                    <div class="scroller scroller-right">
+                        <i class="glyphicon glyphicon-chevron-right"></i>
+                    </div>
+                    <div role="tabpanel" id="divTab">
+                        <!-- TAB NAV -->
+                        <ul class="nav nav-tabs list" role="tablist" id="cart-tabs">
+                            <li role="presentation" class="active"><a href="#tab-entitlements" aria-controls="tab-entitlements" role="tab" data-toggle="tab" contentId="entitlements" mapId="100">CPD Grants</a></li>
+                            <li role="presentation"><a href="#section-2" aria-controls="section-2" role="tab" data-toggle="tab" contentId="rental-assistance" mapid="200">Rental Assistance</a></li>
+                            <li role="presentation"><a href="#section-3" aria-controls="section-3" role="tab" data-toggle="tab" contentId="mortgage-insurance" mapid="300">Mortgage Insurance</a></li>
+                            <li role="presentation"><a href="#section-4" aria-controls="section-4" role="tab" data-toggle="tab" contentId="fair-housing" mapid="400">Fair Housing</a></li>
+                            <li role="presentation"><a href="#section-5" aria-controls="section-5" role="tab" data-toggle="tab" contentId="counseling" mapid="500">Housing Counseling</a></li>
+                            <li role="presentation"><a href="#section-6" aria-controls="section-6" role="tab" data-toggle="tab" contentId="signature" mapid="600">Signature</a></li>
+                            <li role="presentation"><a href="#section-7" aria-controls="section-7" role="tab" data-toggle="tab" contentId="demographics" mapid="700">Demographics</a></li>
+                            <li role="presentation"><a href="#custom-map" aria-controls="custom-map" role="tab" data-toggle="tab" contentId="map-builder" mapid="custom">Create Map</a></li>
+                        </ul>
+                    </div>
+                    <!-- TAB PANES -->
+                    <!--
+                    <div class="tab-content">
+                        <div role="tabpanel" class="tab-pane active tab-panel-scroll" id="tab-entitlements"></div>
+                        <div role="tabpanel" class="tab-pane tab-panel-scroll" id="section-2"></div>
+                        <div role="tabpanel" class="tab-pane tab-panel-scroll" id="section-3"></div>
+                        <div role="tabpanel" class="tab-pane tab-panel-scroll" id="section-4"></div>
+                        <div role="tabpanel" class="tab-pane tab-panel-scroll" id="section-5"></div>
+                        <div role="tabpanel" class="tab-pane tab-panel-scroll" id="section-6"></div>
+                        <div role="tabpanel" class="tab-pane tab-panel-scroll" id="section-7"></div>
+                        <div role="tabpanel" class="tab-pane tab-panel-scroll" id="custom-map"></div>
+                    </div>
+                    -->
+                </div>
+            </div>
+            <!-- MAP & DATA UI -->
+            <div class="row">
+                <div class="col-md-6" id="left-panel">
+                    <div id="data-navigation" class="hidden"></div>
+                    <div id="map-loading-container" class="hidden">
+                        <img src="images/hud_gears.svg" />
+                    </div>
+                    <div id="mapDiv" class="map">
+                        <button id="btn-previous" class="btn btn-default btn-xs btn-map-nav btn-map-nav-left"><span class="glyphicon glyphicon-chevron-left"></span>&nbsp;Previous</button>
+                        <button id="btn-next" class="btn btn-default btn-xs btn-map-nav btn-map-nav-right">Next&nbsp;<span class="glyphicon glyphicon-chevron-right"></span></button>
+                        <button class="btn btn-primary header-btn btn-sm hidden" id="btn-map-info">
+                            <span class="glyphicon glyphicon-info-sign"></span>
+                        </button>
+                    </div>
+                    <div class="spacer"></div>
+                    <div id="details-loading" style="display: none">
+                        <img alt="Loading..." src="images/loader-default.gif" />
+                        Details are loading... please wait.
+                    </div>
+                    <div id="details-not-available" style="display: none">No details are available.</div>
+                    <div id="div-datacard"></div>
+                    <!--div id="div-custommaptable"></div-->
+                </div>
+                <div class="col-md-6" id="report-panel">
+                    <div id="report-container"></div>
+                    <div id="map-builder-panel" class="hidden"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <nav class="cart-footer navbar navbar-fixed-bottom">
+        <div class="container-fluid">
+            <div class="pull-left">
+                <img class="footer-logo" src="images/logo.png" alt="HUD logo" />
+            </div>
+            <div class="navbar-header footer-text-container visible-xs">
+                U.S. Dept. of HUD <br />
+                HUD EGIS <br />
+            </div>
+            <div class="navbar-header footer-text-container pull-left hidden-xs">
+                U.S. Department of Housing and Urban Development <br />
+                HUD EGIS <br />
+            </div>
+            <div class="navbar-header footer-text-container pull-right text-right hidden-xs">
+                Copyright &copy; <span id="footer-copyright-year"></span><br />
+                Last updated: <span id="footer-update-date"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- DISCLAIMER -->
+    <div id="cart-disclaimer-modal" class="modal fade" data-backdrop="static">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header disclaimer-header">
+                    <div class="h4 disclaimer-title text-center">
+                        <img src="images/logo.png" class="disclaimer-logo" alt="HUD Logo" />
+                        Welcome to CART
+                    </div>
+                </div>
+                <div class="modal-body disclaimer-dialog-body" id="Disclaimer">
+                    <p>Please wait.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" id="btnOK" class="btn btn-success" data-dismiss="modal">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- SMALL: Upper modal background to focus on search input area-->
+    <div id="focus-content-modal-small" class="modal-backdrop fade in hidden"></div>
+    <!-- Modal background to focus on search input area-->
+    <div id="focus-content-modal" class="modal-backdrop fade in hidden"></div>
+
+    <!-- DOJO CONFIG -->
+    <script type="text/javascript">
+        var loadingGraphicStyle = "position:absolute;bottom:10px;left:10px;";
+        var loadingMessage = "Loading...";
+        var rootPath = location.protocol + "//" + location.host;
+        var apiPath = rootPath + "/EgisApi/v2.4";
+        var appPath = rootPath + "/CART";
+
+        var dojoConfig = {
+            packages: [
+                {
+                    name: "esri-bootstrap",
+                    location: apiPath + "/scripts/bootstrap-esri"
+                }, {
+                    name: "Hud.Common",
+                    location: apiPath + "/scripts/Common"
+                }, {
+                    name: "Hud.Cart",
+                    location: appPath + "/app"
+                }
+            ]
+        };
+    </script>
+
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-PDQJTVQNHG"></script>
+	<script>
+	  window.dataLayer = window.dataLayer || [];
+	  function gtag(){dataLayer.push(arguments);}
+	  gtag('js', new Date());
+
+	  gtag('config', 'G-PDQJTVQNHG');
+	</script>
+
+    <!-- LATE JS REFERENCES -->
+    <script src="https://js.arcgis.com/3.13/" integrity="sha384-LIWOcJPAC7Qhv6mNKNqksCZOA+NZevJS/63g6My9MYqTFfqgl9xOUCPYx4BML2Oy" crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/jquery.js" integrity="sha384-wciR07FV6RBcI+YEVsZy/bInxpyn0uefUp6Yi9R5r46Qv/yk/osR5nzY31koh9Uq" crossorigin="anonymous"></script>
+    <script src="/EgisApi/v2.4/scripts/bootstrap/3.3.4/js/bootstrap.min.js"></script>
+    <script src="/EgisApi/v2.4/scripts/init.js" type="text/javascript"></script>
+</body>
+</html>

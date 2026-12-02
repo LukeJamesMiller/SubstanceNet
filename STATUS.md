@@ -17,7 +17,7 @@ Four of 61 candidate rows have access records.
 
 ## In progress
 
-None.
+Testing row 5, HUD Continuum of Care boundary files. Two HUD GIS layers returned District of Columbia polygons. Later releases lack a passing route. The access record and question are in preparation.
 
 ## Blocked work
 

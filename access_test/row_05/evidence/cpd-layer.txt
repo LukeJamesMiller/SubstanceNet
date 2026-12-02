@@ -1,0 +1,531 @@
+{
+ "currentVersion": 10.71,
+ "id": 4,
+ "name": "CoC Grantee",
+ "type": "Feature Layer",
+ "description": "",
+ "geometryType": "esriGeometryPolygon",
+ "sourceSpatialReference": {
+  "wkid": 102100,
+  "latestWkid": 3857
+ },
+ "copyrightText": "",
+ "parentLayer": null,
+ "subLayers": [],
+ "minScale": 6500000,
+ "maxScale": 0,
+ "drawingInfo": {
+  "renderer": {
+   "type": "simple",
+   "symbol": {
+    "type": "esriSFS",
+    "style": "esriSFSSolid",
+    "color": [
+     223,
+     242,
+     194,
+     255
+    ],
+    "outline": {
+     "type": "esriSLS",
+     "style": "esriSLSSolid",
+     "color": [
+      110,
+      110,
+      110,
+      255
+     ],
+     "width": 0.4
+    }
+   },
+   "label": "",
+   "description": ""
+  },
+  "transparency": 0,
+  "labelingInfo": null
+ },
+ "defaultVisibility": true,
+ "extent": {
+  "xmin": -1.99425905397E7,
+  "ymin": 2023662.7031,
+  "xmax": 2.00128474219E7,
+  "ymax": 1.15371273335E7,
+  "spatialReference": {
+   "wkid": 102100,
+   "latestWkid": 3857
+  }
+ },
+ "hasAttachments": false,
+ "htmlPopupType": "esriServerHTMLPopupTypeAsHTMLText",
+ "displayField": "COCNAME",
+ "typeIdField": null,
+ "subtypeFieldName": null,
+ "subtypeField": null,
+ "defaultSubtypeCode": null,
+ "fields": [
+  {
+   "name": "COCNAME",
+   "type": "esriFieldTypeString",
+   "alias": "CoC Name",
+   "length": 90,
+   "domain": null
+  },
+  {
+   "name": "COCNUM",
+   "type": "esriFieldTypeString",
+   "alias": "CoC Number",
+   "length": 6,
+   "domain": null
+  },
+  {
+   "name": "CONTACT_TYPE",
+   "type": "esriFieldTypeString",
+   "alias": "Contact_Type",
+   "length": 255,
+   "domain": null
+  },
+  {
+   "name": "EMAIL_ADDRESS",
+   "type": "esriFieldTypeString",
+   "alias": "Email_Address",
+   "length": 255,
+   "domain": null
+  },
+  {
+   "name": "ES_CN_HWACW",
+   "type": "esriFieldTypeInteger",
+   "alias": "ES_CN_HWACW",
+   "domain": null
+  },
+  {
+   "name": "ES_CN_HWOA_TOT",
+   "type": "esriFieldTypeInteger",
+   "alias": "ES_CN_HWOA_TOT",
+   "domain": null
+  },
+  {
+   "name": "ES_CN_HWOC",
+   "type": "esriFieldTypeSmallInteger",
+   "alias": "ES_CN_HWOC",
+   "domain": null
+  },
+  {
+   "name": "ES_CN_VET",
+   "type": "esriFieldTypeSmallInteger",
+   "alias": "ES_CN_VET",
+   "domain": null
+  },
+  {
+   "name": "ES_VSO_HWAC_TOT",
+   "type": "esriFieldTypeSmallInteger",
+   "alias": "ES_VSO_HWAC_TOT",
+   "domain": null
+  },
+  {
+   "name": "ES_VSO_HWOA_TOT",
+   "type": "esriFieldTypeSmallInteger",
+   "alias": "ES_VSO_HWOA_TOT",
+   "domain": null
+  },
+  {
+   "name": "ES_VSO_HWOC_TOT",
+   "type": "esriFieldTypeSmallInteger",
+   "alias": "ES_VSO_HWOC_TOT",
+   "domain": null
+  },
+  {
+   "name": "ES_VSO_VET_TOT",
+   "type": "esriFieldTypeSmallInteger",
+   "alias": "ES_VSO_VET_TOT",
+   "domain": null
+  },
+  {
+   "name": "FAX",
+   "type": "esriFieldTypeString",
+   "alias": "Fax",
+   "length": 255,
+   "domain": null
+  },
+  {
+   "name": "FIRST_NAME",
+   "type": "esriFieldTypeString",
+   "alias": "First_Name",
+   "length": 255,
+   "domain": null
+  },
+  {
+   "name": "LAST_NAME",
+   "type": "esriFieldTypeString",
+   "alias": "Last_Name",
+   "length": 255,
+   "domain": null
+  },
+  {
+   "name": "NEEDSTATUS",
+   "type": "esriFieldTypeString",
+   "alias": "Need Status",
+   "length": 4,
+   "domain": null
+  },
+  {
+   "name": "OBJECTID",
+   "type": "esriFieldTypeOID",
+   "alias": "OBJECTID",
+   "domain": null
+  },
+  {
+   "name": "PPRN",
+   "type": "esriFieldTypeDouble",
+   "alias": "Preliminary Pro Rata Need",
+   "domain": null
+  },
+  {
+   "name": "PREFIX",
+   "type": "esriFieldTypeString",
+   "alias": "Prefix",
+   "length": 255,
+   "domain": null
+  },
+  {
+   "name": "PRIMARY_PHONE",
+   "type": "esriFieldTypeString",
+   "alias": "Primary_Phone",
+   "length": 255,
+   "domain": null
+  },
+  {
+   "name": "PRIMARY_PHONE_EXT",
+   "type": "esriFieldTypeInteger",
+   "alias": "Primary_Phone_Ext",
+   "domain": null
+  },
+  {
+   "name": "PSH_CN_CH",
+   "type": "esriFieldTypeSmallInteger",
+   "alias": "PSH_CN_CH",
+   "domain": null
+  },
+  {
+   "name": "PSH_CN_HWAC_TOT",
+   "type": "esriFieldTypeInteger",
+   "alias": "PSH_CN_HWAC_TOT",
+   "domain": null
+  },
+  {
+   "name": "PSH_CN_HWOA",
+   "type": "esriFieldTypeInteger",
+   "alias": "PSH_CN_HWOA",
+   "domain": null
+  },
+  {
+   "name": "PSH_CN_HWOC",
+   "type": "esriFieldTypeSmallInteger",
+   "alias": "PSH_CN_HWOC",
+   "domain": null
+  },
+  {
+   "name": "PSH_CN_VET",
+   "type": "esriFieldTypeSmallInteger",
+   "alias": "PSH_CN_VET",
+   "domain": null
+  },
+  {
+   "name": "PSH_U_CH",
+   "type": "esriFieldTypeSmallInteger",
+   "alias": "PSH_U_CH",
+   "domain": null
+  },
+  {
+   "name": "PSH_U_HWAC_TOT",
+   "type": "esriFieldTypeSmallInteger",
+   "alias": "PSH_U_HWAC_TOT",
+   "domain": null
+  },
+  {
+   "name": "PSH_U_HWOA",
+   "type": "esriFieldTypeSmallInteger",
+   "alias": "PSH_U_HWOA",
+   "domain": null
+  },
+  {
+   "name": "PSH_U_HWOC",
+   "type": "esriFieldTypeSmallInteger",
+   "alias": "PSH_U_HWOC",
+   "domain": null
+  },
+  {
+   "name": "PSH_U_VET",
+   "type": "esriFieldTypeSmallInteger",
+   "alias": "PSH_U_VET",
+   "domain": null
+  },
+  {
+   "name": "RRH_CN_HWAC_TOT",
+   "type": "esriFieldTypeSmallInteger",
+   "alias": "RRH_CN_HWAC_TOT",
+   "domain": null
+  },
+  {
+   "name": "RRH_CN_HWOA",
+   "type": "esriFieldTypeSmallInteger",
+   "alias": "RRH_CN_HWOA",
+   "domain": null
+  },
+  {
+   "name": "RRH_CN_HWOC",
+   "type": "esriFieldTypeSmallInteger",
+   "alias": "RRH_CN_HWOC",
+   "domain": null
+  },
+  {
+   "name": "RRH_CN_VET",
+   "type": "esriFieldTypeSmallInteger",
+   "alias": "RRH_CN_VET",
+   "domain": null
+  },
+  {
+   "name": "SH_CH",
+   "type": "esriFieldTypeSmallInteger",
+   "alias": "SH_CH",
+   "domain": null
+  },
+  {
+   "name": "SH_CN_HWOA",
+   "type": "esriFieldTypeSmallInteger",
+   "alias": "SH_CN_HWOA",
+   "domain": null
+  },
+  {
+   "name": "SH_CN_HWOC",
+   "type": "esriFieldTypeSmallInteger",
+   "alias": "SH_CN_HWOC",
+   "domain": null
+  },
+  {
+   "name": "SH_CN_VET",
+   "type": "esriFieldTypeSmallInteger",
+   "alias": "SH_CN_VET",
+   "domain": null
+  },
+  {
+   "name": "SH_PERS_HWAC",
+   "type": "esriFieldTypeInteger",
+   "alias": "SH_PERS_HWAC",
+   "domain": null
+  },
+  {
+   "name": "SH_PERS_HWOA",
+   "type": "esriFieldTypeInteger",
+   "alias": "SH_PERS_HWOA",
+   "domain": null
+  },
+  {
+   "name": "SH_PERS_HWOC",
+   "type": "esriFieldTypeSmallInteger",
+   "alias": "SH_PERS_HWOC",
+   "domain": null
+  },
+  {
+   "name": "SH_UY",
+   "type": "esriFieldTypeSmallInteger",
+   "alias": "SH_UY",
+   "domain": null
+  },
+  {
+   "name": "SH_VETS",
+   "type": "esriFieldTypeSmallInteger",
+   "alias": "SH_VETS",
+   "domain": null
+  },
+  {
+   "name": "SHAPE",
+   "type": "esriFieldTypeGeometry",
+   "alias": "Shape",
+   "domain": null
+  },
+  {
+   "name": "SHAPE.AREA",
+   "type": "esriFieldTypeDouble",
+   "alias": "SHAPE.AREA",
+   "domain": null
+  },
+  {
+   "name": "SHAPE.LEN",
+   "type": "esriFieldTypeDouble",
+   "alias": "SHAPE.LEN",
+   "domain": null
+  },
+  {
+   "name": "STATE",
+   "type": "esriFieldTypeString",
+   "alias": "STATE",
+   "length": 2,
+   "domain": null
+  },
+  {
+   "name": "STATE_NAME",
+   "type": "esriFieldTypeString",
+   "alias": "STATE_NAME",
+   "length": 20,
+   "domain": null
+  },
+  {
+   "name": "STATUS",
+   "type": "esriFieldTypeString",
+   "alias": "Status",
+   "length": 10,
+   "domain": null
+  },
+  {
+   "name": "STUSAB",
+   "type": "esriFieldTypeString",
+   "alias": "STUSAB",
+   "length": 255,
+   "domain": null
+  },
+  {
+   "name": "SUFFIX",
+   "type": "esriFieldTypeString",
+   "alias": "Suffix",
+   "length": 255,
+   "domain": null
+  },
+  {
+   "name": "TH_CN_HWAC_TOT",
+   "type": "esriFieldTypeSmallInteger",
+   "alias": "TH_CN_HWAC_TOT",
+   "domain": null
+  },
+  {
+   "name": "TH_CN_HWOA",
+   "type": "esriFieldTypeSmallInteger",
+   "alias": "TH_CN_HWOA",
+   "domain": null
+  },
+  {
+   "name": "TH_CN_HWOC",
+   "type": "esriFieldTypeSmallInteger",
+   "alias": "TH_CN_HWOC",
+   "domain": null
+  },
+  {
+   "name": "TH_CN_VET",
+   "type": "esriFieldTypeSmallInteger",
+   "alias": "TH_CN_VET",
+   "domain": null
+  },
+  {
+   "name": "TITLE",
+   "type": "esriFieldTypeString",
+   "alias": "Title",
+   "length": 255,
+   "domain": null
+  },
+  {
+   "name": "UNSH_CH",
+   "type": "esriFieldTypeSmallInteger",
+   "alias": "UNSH_CH",
+   "domain": null
+  },
+  {
+   "name": "UNSH_PERS_HWAC",
+   "type": "esriFieldTypeSmallInteger",
+   "alias": "UNSH_PERS_HWAC",
+   "domain": null
+  },
+  {
+   "name": "UNSH_PERS_HWOA",
+   "type": "esriFieldTypeInteger",
+   "alias": "UNSH_PERS_HWOA",
+   "domain": null
+  },
+  {
+   "name": "UNSH_PERS_HWOC",
+   "type": "esriFieldTypeSmallInteger",
+   "alias": "UNSH_PERS_HWOC",
+   "domain": null
+  },
+  {
+   "name": "UNSH_UY",
+   "type": "esriFieldTypeSmallInteger",
+   "alias": "UNSH_UY",
+   "domain": null
+  },
+  {
+   "name": "UNSH_VETS",
+   "type": "esriFieldTypeSmallInteger",
+   "alias": "UNSH_VETS",
+   "domain": null
+  },
+  {
+   "name": "YEAR",
+   "type": "esriFieldTypeString",
+   "alias": "YEAR",
+   "length": 4,
+   "domain": null
+  }
+ ],
+ "geometryField": {
+  "name": "SHAPE",
+  "type": "esriFieldTypeGeometry",
+  "alias": "Shape"
+ },
+ "indexes": [
+  {
+   "name": "I1281COCNAME",
+   "fields": "COCNAME",
+   "isAscending": true,
+   "isUnique": false,
+   "description": ""
+  },
+  {
+   "name": "I1281COCNUM",
+   "fields": "COCNUM",
+   "isAscending": true,
+   "isUnique": false,
+   "description": ""
+  },
+  {
+   "name": "R277_SDE_ROWID_UK",
+   "fields": "OBJECTID",
+   "isAscending": true,
+   "isUnique": true,
+   "description": ""
+  },
+  {
+   "name": "A128_IX1",
+   "fields": "SHAPE",
+   "isAscending": true,
+   "isUnique": true,
+   "description": ""
+  }
+ ],
+ "subtypes": [],
+ "relationships": [],
+ "canModifyLayer": true,
+ "canScaleSymbols": false,
+ "hasLabels": false,
+ "capabilities": "Map,Query,Data",
+ "maxRecordCount": 1000,
+ "supportsStatistics": true,
+ "supportsAdvancedQueries": true,
+ "supportedQueryFormats": "JSON, geoJSON",
+ "isDataVersioned": false,
+ "ownershipBasedAccessControlForFeatures": {"allowOthersToQuery": true},
+ "useStandardizedQueries": true,
+ "advancedQueryCapabilities": {
+  "useStandardizedQueries": true,
+  "supportsStatistics": true,
+  "supportsHavingClause": true,
+  "supportsCountDistinct": true,
+  "supportsOrderBy": true,
+  "supportsDistinct": true,
+  "supportsPagination": true,
+  "supportsTrueCurve": true,
+  "supportsReturningQueryExtent": true,
+  "supportsQueryWithDistance": true,
+  "supportsSqlExpression": true
+ },
+ "supportsDatumTransformation": true,
+ "supportsCoordinatesQuantization": true
+}

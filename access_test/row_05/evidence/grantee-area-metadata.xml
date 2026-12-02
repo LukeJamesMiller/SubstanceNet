@@ -1,0 +1,466 @@
+<?xml version="1.0" encoding="UTF-8"?><metadata>
+    <idinfo>
+        <citation>
+            <citeinfo>
+                <title>Continuum of Care (CoC) Grantee Areas</title>
+                <geoform>vector digital data</geoform>
+            </citeinfo>
+        </citation>
+        <descript>
+            <abstract>The Continuum of Care (CoC) Homeless Assistance Programs administered by HUD award funds competitively and require the development of a Continuum of Care system in the community where assistance is being sought. A continuum of care system is designed to address the critical problem of homelessness through a coordinated community-based process of identifying needs and building a system to address those needs. The approach is predicated on the understanding that homelessness is not caused merely by a lack of shelter, but involves a variety of underlying, unmet needs - physical, economic, and social. Funds are granted based on the competition following the Notice of Funding Availability (NOFA).To learn more about the CoC Program visit: https://www.hudexchange.info/programs/coc/, for more information about CoC program data, visit https://www.hudexchange.info/programs/coc/coc-program-reports-program-data-and-program-rents/, for questions about the spatial attribution of this dataset, please reach out to us at GISHelpdesk@hud.gov. Data Dictionary: DD_Continuum of CareDate of Coverage: FY 2024</abstract>
+            <purpose>The Continuum of Care (CoC) Homeless Assistance Programs administered by HUD award funds competitively and require the development of a Continuum of Care system in the community where assistance is being sought. A continuum of care system is designed to address the critical problem of homelessness through a coordinated community-based process of identifying needs and building a system to address those needs. The approach is predicated on the understanding that homelessness is not caused merely by a lack of shelter, but involves a variety of underlying, unmet needs - physical, economic, and social. Funds are granted based on the competition following the Notice of Funding Availability (NOFA).</purpose>
+        </descript>
+        <status>
+            <progress>In work</progress>
+            <update>Annually</update>
+        </status>
+        <spdom>
+            <bounding>
+                <westbc>-179.147339</westbc>
+                <eastbc>179.778480</eastbc>
+                <northbc>71.390482</northbc>
+                <southbc>-14.548699</southbc>
+            </bounding>
+        </spdom>
+        <keywords>
+            <theme>
+                <themekt>None</themekt>
+                <themekey>U.S. Department of Housing and Urban Development</themekey>
+                <themekey>HUD</themekey>
+                <themekey>Community Planning and Development</themekey>
+                <themekey>CPD</themekey>
+                <themekey>COC</themekey>
+                <themekey>Community Development Programs</themekey>
+                <themekey>HUD.Official.Content</themekey>
+            </theme>
+            <theme>
+                <themekt>ISO 19115 Topic Category</themekt>
+                <themekey>Boundaries</themekey>
+                <themekey>Economy</themekey>
+                <themekey>Location</themekey>
+                <themekey>Society</themekey>
+            </theme>
+            <place>
+                <placekt>ISO 3166 — Codes for the representation of names of countries and their subdivisions</placekt>
+                <placekey>UNITED STATES OF AMERICA</placekey>
+            </place>
+        </keywords>
+        <accconst>None</accconst>
+        <useconst>HUD and the dataset and metadata authors assume no responsibility for the use or misuse of the dataset. No warranty, expressed or implied is made with regard to the accuracy of the spatial accuracy, and no liability is assumed by the U.S. Government in general, the dataset creators or the U.S. Department of Housing and Urban Development specifically, as to the spatial or attribute accuracy of the data.</useconst>
+        <ptcontac>
+            <cntinfo>
+                <cntorgp>
+                    <cntorg>U.S. Department of Housing and Urban Development</cntorg>
+                    <cntper>HUD eGIS Team</cntper>
+                </cntorgp>
+                <cntaddr>
+                    <addrtype>mailing</addrtype>
+                    <address>451 7th Street SW rm. 8126</address>
+                    <city>Washington</city>
+                    <state>D.C.</state>
+                    <postal>20410-0001</postal>
+                    <country>US</country>
+                </cntaddr>
+                <cntvoice>202-708-1112</cntvoice>
+                <cntemail>GIShelpdesk@hud.gov</cntemail>
+            </cntinfo>
+        </ptcontac>
+        <browse>
+            <browsen>https://hud.maps.arcgis.com/sharing/rest/content/items/c930d736b1764c259371fc7111e02740/info/thumbnail/thumbnail.png?</browsen>
+            <browsed>Marginal and subscript text featuring image of geographic feature content. Department of Housing and Urban Development and eGIS logo in bottom right.</browsed>
+            <browset>PNG</browset>
+        </browse>
+        <datacred/>
+        <secinfo>
+            <secsys>United States Federal Classification System</secsys>
+            <secclass>Unclassified</secclass>
+            <sechandl>At will.</sechandl>
+        </secinfo>
+        <native>Esri ArcGIS 12.9.3.32739</native>
+    </idinfo>
+    <spdoinfo>
+        <direct>Vector</direct>
+        <ptvctinf>
+            <sdtsterm>
+                <sdtstype>GT-polygon composed of chains</sdtstype>
+                <ptvctcnt>387</ptvctcnt>
+            </sdtsterm>
+        </ptvctinf>
+    </spdoinfo>
+    <eainfo>
+        <detailed>
+            <enttyp>
+                <enttypl>Continuum of Care (CoC) Grantee Areas</enttypl>
+                <enttypd>The Continuum of Care (CoC) Homeless Assistance Programs administered by HUD award funds competitively and require the development of a Continuum of Care system in the community where assistance is being sought. A continuum of care system is designed to address the critical problem of homelessness through a coordinated community-based process of identifying needs and building a system to address those needs. The approach is predicated on the understanding that homelessness is not caused merely by a lack of shelter, but involves a variety of underlying, unmet needs - physical, economic, and social. Funds are granted based on the competition following the Notice of Funding Availability (NOFA).</enttypd>
+                <enttypds>U.S. Department of Housing and Urban Development</enttypds>
+            </enttyp>
+            <attr>
+                <attrlabl>OBJECTID</attrlabl>
+                <attrdef>In ArcGIS, a system-managed value that uniquely identifies a record or feature.</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+                <attrdomv>
+                                        					
+                    
+                    <udom>Sequential unique whole numbers that are automatically generated.</udom>
+                                        				
+                
+                </attrdomv>
+            </attr>
+            <attr>
+                <attrlabl>COCNAME</attrlabl>
+                <attrdef>Continuum of Care Name</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>STUSAB</attrlabl>
+                <attrdef>State Abbreviation</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>COCNUM</attrlabl>
+                <attrdef>Six-Digit Unique identifier for each Continuum of Care. First two digits are the state abbreviation, then a dash, then a three-digit number starting with 5 or 6.</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>STATE_NAME</attrlabl>
+                <attrdef>State Name</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>PPRN</attrlabl>
+                <attrdef>Preliminary Pro Rata Need Award Amount</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>ES_CN_HWACW</attrlabl>
+                <attrdef>Emergency Shelter Beds - Year Round for Households with Adult(s) and Child(ren)</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>ES_CN_HWOA_TOT</attrlabl>
+                <attrdef>Emergency Shelter Beds - Year Round for Households with Only Adults</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>ES_CN_HWOC</attrlabl>
+                <attrdef>Emergency Shelter Beds – Year Round for Households with Only Children</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>ES_CN_VET</attrlabl>
+                <attrdef>Emergency Shelter Beds designated for veterans</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>ES_VSO_HWAC_TOT</attrlabl>
+                <attrdef>Emergency Shelter Beds - Voucher/Seasonal/Overflow Beds for Households with Adult(s) and Child(ren) </attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>ES_VSO_HWOA_TOT</attrlabl>
+                <attrdef>Emergency Shelter Beds - Voucher/Seasonal/Overflow Beds for Households with Only Adults </attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>ES_VSO_HWOC_TOT</attrlabl>
+                <attrdef>Emergency Shelter Beds – Voucher/Seasonal/Overflow Beds for Households with Only Children</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>ES_VSO_VET_TOT</attrlabl>
+                <attrdef>Emergency Shelter Voucher/Seasonal/Overflow Beds designated for veterans</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>TH_CN_HWAC_TOT</attrlabl>
+                <attrdef>Transitional Housing Beds - Year Round Beds - Households with Adult(s) and Child(ren) – Beds for households with children</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>TH_CN_HWOA</attrlabl>
+                <attrdef>Transitional Housing Beds - Year Round Beds - Households with Only Adults</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>TH_CN_HWOC</attrlabl>
+                <attrdef>Transitional Housing Beds – Year Round Beds for Households with Only Children</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>TH_CN_VET</attrlabl>
+                <attrdef>Transitional Housing beds designated for veterans</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>RRH_CN_HWAC_TOT</attrlabl>
+                <attrdef>Rapid Rehousing Beds - Year Round Beds - Households with Adult(s) and Child(ren) – Beds for households with children</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>RRH_CN_HWOA</attrlabl>
+                <attrdef>Rapid Rehousing Beds - Year Round Beds - Households with Only Adults</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>RRH_CN_HWOC</attrlabl>
+                <attrdef>Rapid Rehousing Beds – Year Round Beds for Households with Only Children</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>RRH_CN_VET</attrlabl>
+                <attrdef>Rapid Rehousing beds designated for veterans</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>PSH_CN_HWAC_TOT</attrlabl>
+                <attrdef>Current/New Permanent Supportive Housing Beds - Year Round Beds - Households with Adult(s) and Child(ren) – Beds for households with children</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>PSH_CN_HWOA</attrlabl>
+                <attrdef>Current/New Permanent Supportive Housing Beds - Year Round Beds - Households with Only Adults</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>PSH_CN_HWOC</attrlabl>
+                <attrdef>Current/New Permanent Supportive Housing Beds – Year Round Beds for Households with Only Children</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>PSH_CN_VET</attrlabl>
+                <attrdef>Current/New Permanent Supportive Housing beds designated for veterans</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>PSH_CN_CH</attrlabl>
+                <attrdef>Current/New Permanent Supportive Housing beds designated for chronically homeless persons</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>PSH_U_HWAC_TOT</attrlabl>
+                <attrdef>Under Development Permanent Supportive Housing Beds - Year Round Beds - Households with Adult(s) and Child(ren) – Beds for households with children</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>PSH_U_HWOA</attrlabl>
+                <attrdef>Under Development Permanent Supportive Housing Beds - Year Round Beds - Households with Only Adults</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>PSH_U_HWOC</attrlabl>
+                <attrdef>Under Development Permanent Supportive Housing Beds – Year Round Beds for Households with Only Children</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>PSH_U_VET</attrlabl>
+                <attrdef>Under Development Permanent Supportive Housing beds designated for veterans</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>PSH_U_CH</attrlabl>
+                <attrdef>Under Development Permanent Supportive Housing beds designated for chronically homeless persons</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>SH_CN_HWOA</attrlabl>
+                <attrdef>Safe Haven Beds - Year Round Beds - Households with Only Adults</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>SH_CN_HWOC</attrlabl>
+                <attrdef>Safe Haven Beds – Year Round Beds for Households with Only Children</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>SH_CN_VET</attrlabl>
+                <attrdef>Safe Haven beds designated for veterans</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>SH_PERS_HWOA</attrlabl>
+                <attrdef>Sheltered persons in households with only adults</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>UNSH_PERS_HWOA</attrlabl>
+                <attrdef>Unsheltered persons in households with only adults</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>SH_PERS_HWOC</attrlabl>
+                <attrdef>Sheltered persons in households with only children</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>UNSH_PERS_HWOC</attrlabl>
+                <attrdef>Unsheltered persons in households with only children</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>SH_PERS_HWAC</attrlabl>
+                <attrdef>Sheltered persons in households with adults and children</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>UNSH_PERS_HWAC</attrlabl>
+                <attrdef>Unsheltered persons in households with adults and children</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>SH_CH</attrlabl>
+                <attrdef>Chronically homeless sheltered adults</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>UNSH_CH</attrlabl>
+                <attrdef>Chronically homeless unsheltered adults</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>SH_UY</attrlabl>
+                <attrdef>Sheltered Unaccompanied Youth</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>UNSH_UY</attrlabl>
+                <attrdef>Unsheltered Unaccompanied Youth</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>SH_VETS</attrlabl>
+                <attrdef>Sheltered Veterans</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>UNSH_VETS</attrlabl>
+                <attrdef>Unsheltered Veterans</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>STATE</attrlabl>
+                <attrdef>Census 2-digit FIPS State Code</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>CONTACT_TYPE</attrlabl>
+                <attrdef>Contact Type</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>PREFIX</attrlabl>
+                <attrdef>Prefix</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>FIRST_NAME</attrlabl>
+                <attrdef>First Name</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>LAST_NAME</attrlabl>
+                <attrdef>Last Name</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>SUFFIX</attrlabl>
+                <attrdef>Suffix</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>TITLE</attrlabl>
+                <attrdef>Title</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>PRIMARY_PHONE</attrlabl>
+                <attrdef>Primary Phone</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>PRIMARY_PHONE_EXT</attrlabl>
+                <attrdef>Primary Phone Extension</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>FAX</attrlabl>
+                <attrdef>Fax</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>EMAIL_ADDRESS</attrlabl>
+                <attrdef>Email Address</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>YEAR</attrlabl>
+                <attrdef>Program Year</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>SHAPE</attrlabl>
+                <attrdef>The characteristic appearance or visible form of a geographic object as represented on a map</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+                <attrdomv>
+                                        					
+                    
+                    <udom>Coordinates defining the features.</udom>
+                                        				
+                
+                </attrdomv>
+            </attr>
+            <attr>
+                <attrlabl>SHAPE_Length</attrlabl>
+                <attrdef>Length of feature in internal units.</attrdef>
+                <attrdefs>Esri</attrdefs>
+                <attrdomv>
+                                        					
+                    
+                    <udom>Positive real numbers that are automatically generated.</udom>
+                                        				
+                
+                </attrdomv>
+            </attr>
+            <attr>
+                <attrlabl>SHAPE_Area</attrlabl>
+                <attrdef>Area of feature in internal units squared.</attrdef>
+                <attrdefs>Esri</attrdefs>
+                <attrdomv>
+                                        					
+                    
+                    <udom>Positive real numbers that are automatically generated.</udom>
+                                        				
+                
+                </attrdomv>
+            </attr>
+        </detailed>
+    </eainfo>
+    <metainfo>
+        <metd>unknown</metd>
+        <metc>
+            <cntinfo>
+                <cntorgp>
+                    <cntorg>U.S. Department of Housing and Urban Development</cntorg>
+                    <cntper>HUD eGIS Team</cntper>
+                </cntorgp>
+                <cntaddr>
+                    <addrtype>mailing</addrtype>
+                    <address>451 7th Street SW rm. 8126</address>
+                    <city>Washington</city>
+                    <state>D.C.</state>
+                    <postal>20410-0001</postal>
+                    <country>US</country>
+                </cntaddr>
+                <cntvoice>202-708-1112</cntvoice>
+                <cntemail>GIShelpdesk@hud.gov</cntemail>
+            </cntinfo>
+        </metc>
+        <metstdn>FGDC Content Standard for Digital Geospatial Metadata</metstdn>
+        <metstdv>FGDC-STD-001-1998</metstdv>
+        <mettc>local time</mettc>
+        <metsi>
+            <metscs>United States Federal Classification System</metscs>
+            <metsc>Unclassified</metsc>
+            <metshd>At will.</metshd>
+        </metsi>
+    </metainfo>
+</metadata>
