@@ -24,7 +24,7 @@ Three rules for every source:
 
 Acted on: 2026-12-02, b59f741.
 
-## Q-002 (open)
+## Q-002 (ruled)
 
 Asked: 2026-12-02
 
@@ -43,6 +43,9 @@ Ruling: Neither option. I registered at HUD User and accept the HUD User API Ter
 Two rules for every source. The first replaces rule 3 of Q-001.
 1. Read a robots reply as RFC 9309 does. Follow a robots file that the host serves. Status 400 to 499, or a reply that holds no robots rules, means the host sets no robots rule. Status 500 to 599, or a failed connection, blocks the host until a later request succeeds. Record every reply.
 2. Send this User-Agent header with every request: SubstanceNet-collector (research dataset; University of Missouri-Kansas City). 
+
+Acted on: 2026-12-02, 40dd342.
+
 ## Q-003 (open)
 
 Asked: 2026-12-02
@@ -88,5 +91,21 @@ Recommendation: (a). All three WONDER documentation requests returned HTTP 403. 
 Blocked: Acceptance of any agreement and all three county test fetches. The catalog license says, “Any Derivative Database that You Publicly Use must be only under the terms of: i. This License; ii. A later version of this License similar in spirit to this License; or iii. A compatible license.” Neither option authorizes that condition or the unverified CDC data-use restrictions. If the retrieved terms require a publication decision, it returns to you before any data request. No credential is requested.
 
 Done meanwhile: Checked the web-form and API leads. Found separate catalog evidence for drug-related causes, alcohol-related causes and injury intent. Preserved the publisher's three license declarations and the license text. No mortality data were requested or saved.
+
+Ruling:
+
+## Q-006 (open)
+
+Asked: 2026-12-02
+
+Question: Will you supply public browser copies of the HUD User API Terms of Service and crosswalk API documentation for row 4, as provided in Q-002?
+
+Options: (a) In a signed-out browser, open the [API Terms of Service](https://www.huduser.gov/portal/dataset/api-terms-of-service.html) and the [crosswalk API documentation](https://www.huduser.gov/portal/dataset/uspszip-api.html). Save the public wording of both pages, including any attribution, redistribution and rate-limit clauses and instructions for querying one ZIP Code and quarter. Give each page's address and retrieval time. Report any unavailable page. Do not send session details, credentials, an account page or a data download. (b) Leave the HUD API test on hold without these pages. The Census Bureau relationship files remain accessible but do not supply postal address ratios.
+
+Recommendation: (a). The droplet received zero bytes from both pages. Public copies would allow the terms check and identify the smallest permitted request without exposing the token.
+
+Blocked: The HUD-USPS ZIP Code Crosswalk API test and its quarterly coverage check. You already registered and accepted the terms. `HUD_API_TOKEN` is available in the environment; no new token or password is requested.
+
+Done meanwhile: Applied the revised robots rule and User-Agent. The robots file, both requested pages and the crosswalk file guide all returned HTTP 202 with no body. No credential was sent and no HUD crosswalk data were fetched. The Census Bureau test already established 44,410 distinct ZCTA–county pairs in its 2010 file.
 
 Ruling:
