@@ -21,7 +21,7 @@ CATALOG_PAGE_SIZE = 100
 RESOURCES = json.loads((ROOT / 'resources.json').read_text())
 ROBOTS = {urlsplit(address).netloc: name for name, (kind, address) in RESOURCES.items() if kind == 'robots'}
 PUBLIC_SEARCH_ADDRESSES = {address for kind, address in RESOURCES.values() if kind in {'catalog', 'federal-index'}}
-AGENT = 'SubstanceNet/1.0 (public data access test)'
+AGENT = 'SubstanceNet-collector (research dataset; University of Missouri-Kansas City)'
 HEADERS = {'User-Agent': AGENT, 'Accept-Encoding': 'identity'}
 LIMIT = 10_000_000
 TIMEOUT = 45
@@ -92,11 +92,15 @@ def permit_request(address, kind, output_directory):
     else:
         reply = json.loads((output_directory / REQUESTS_NAME / (robots_name + '.json')).read_text())
     assert reply['address'] == robots_address
-    if reply['status'] == 404:
+    # Q-002 distinguishes an unavailable robots file from an unreachable host.
+    if 400 <= reply['status'] < 500:
         return
-    if reply['status'] != 200 or not reply['content_type'].startswith('text/plain'):
-        raise ValueError('No usable robots file for this host.')
-    body = (output_directory / EVIDENCE_NAME / (robots_name + '.txt')).read_bytes()
+    if not 200 <= reply['status'] < 300:
+        raise ValueError('Robots host unreachable or redirect not reviewed.')
+    candidates = list((output_directory / EVIDENCE_NAME).glob(robots_name + '.*'))
+    bodies = [path for path in candidates if not path.name.endswith('.json')]
+    assert len(bodies) == 1
+    body = bodies[0].read_bytes()
     assert hashlib.sha256(body).hexdigest() == reply['sha256']
     policy = RobotFileParser()
     policy.parse(body.decode('utf-8-sig').splitlines())
@@ -160,7 +164,7 @@ def main():
         print(json.dumps(metadata, indent=2))
         if SENSITIVE_FIELD.search(body):
             raise ValueError('Sensitive field. Kept request metadata only.')
-        if kind == 'robots' or (kind == 'policy' and response.status == 200):
+        if kind in {'robots', 'policy'}:
             path = evidence / (resource + SUFFIXES[media_type])
             with path.open('xb') as output:
                 output.write(body)

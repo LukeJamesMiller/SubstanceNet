@@ -19,17 +19,21 @@ Eight of 61 candidate rows have access records.
 
 [`access_test/progress.json`](access_test/progress.json) indexes investigated rows. [`access_test/SUMMARY.md`](access_test/SUMMARY.md) lists all 61 candidates. Rows 9 through 61 remain untested. Three other suggested extensions remain: rows 9, 36, and 46.
 
+## Recovery
+
+The previous run stopped on the HUD User API token exposure in `da57bab`. The CDC WONDER access test was unfinished when it stopped. Luke's override at `e777b95` authorizes continuation without rewriting history or requiring replacement. Merged both branches. Use the environment variable `HUD_API_TOKEN` for the authorized HUD User API test. Do not record its value.
+
 ## In progress
 
-Row 9: CDC WONDER multiple cause of death, including the suggested extension.
+Row 9: CDC WONDER multiple cause of death. The direct terms, index and API help requests returned HTTP 403 with the required User-Agent. No mortality data were requested. Preparing the access record and policy question.
 
 ## Blocked work
 
-[Q-004](QUESTIONS.md#q-004-open) blocks row 7. The public CDC classification pages and their reuse notices need a browser check. No credential or data download is requested.
+Luke answered Q-002 through Q-004. Their row-specific tests are pending, not waiting on a decision. Apply the new robots and User-Agent rules in Q-002 to all new requests. After the CDC WONDER access test, test these rulings in order:
 
-[Q-003](QUESTIONS.md#q-003-open) asks whether Luke will request public HUD file links for row 5’s later editions. It does not block the working HUD GIS routes. No ArcGIS Online data export is authorized.
-
-[Q-002](QUESTIONS.md#q-002-open) blocks the HUD product in row 4. HUD User returned no readable robots policy. No other route to the quarterly ZIP-to-county address ratios passed. No credentials or data files are requested from Luke now.
+- [Q-002](QUESTIONS.md#q-002-open), row 4: read the HUD User API documentation and terms. Use `HUD_API_TOKEN` in the Authorization header. If the pages cannot be read, ask for manual copies.
+- [Q-003](QUESTIONS.md#q-003-open), row 5: test the three national boundary file links Luke supplied for 2023, 2024 and 2025.
+- [Q-004](QUESTIONS.md#q-004-open), row 7: check the CDC classification page, reuse policy, and the two supplied file links. If CDC refuses, ask about the manual steps. Do not use classes from an outcome table.
 
 [Q-001](QUESTIONS.md#q-001-ruled) declines the separate Census Data API agreement for row 2. No Census API key is needed. Ask again only if a collection-period vintage exists only through the API. Collection waits for Luke to fix the source list.
 
