@@ -74,3 +74,19 @@ Blocked: Verification of the file license, the scheme editions held, and a permi
 Done meanwhile: Recorded the robots replies and checked the CDC and HHS metadata catalogs. Confirmed that CDC reports provisional overdose deaths using the 2013 scheme. No classification or mortality data were downloaded.
 
 Ruling:Neither option. Request these leads yourself. Page: https://www.cdc.gov/nchs/data-analysis-tools/urban-rural.html. 2023 file: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/OAE/urbanrural/NCHSUR2023_3156.csv. 2013 file: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/OAE/urbanrural/NCHSURCodes2013-Past-Version.xlsx. Reuse policy: https://www.cdc.gov/other/agencymaterials.html. If CDC refuses, write a question that lists the manual steps. Do not substitute classes from a health outcome table.
+
+## Q-005 (open)
+
+Asked: 2026-12-02
+
+Question: Will you obtain the current public terms and route documentation for the county exports in row 9, CDC WONDER multiple cause of death, before deciding whether SubstanceNet can publish them?
+
+Options: (a) Open the [data-use page](https://wonder.cdc.gov/datause.html) and the [multiple cause of death index](https://wonder.cdc.gov/mcd.html) in a browser. From the index, open the public help and agreement pages for databases covering January 2017 through December 2025. Check the [API help](https://wonder.cdc.gov/wonder/help/WONDER-API.html) for county access. Supply the public page text, addresses and retrieval times, including the rules for small counts, downstream reuse, attribution and automated access. Report any page you cannot read. Stop before agreeing, submitting a query or downloading data. (b) Leave the county overdose, alcohol-induced death and suicide exports untested. Do not substitute a national series or accept a license on the strength of a catalog entry.
+
+Recommendation: (a). All three WONDER documentation requests returned HTTP 403. Two historical mortality records and one API record link to a [share-alike license](https://opendatacommons.org/licenses/odbl/odbl-10.txt); they do not establish which conditions apply to the county exports in the study period.
+
+Blocked: Acceptance of any agreement and all three county test fetches. The catalog license says, “Any Derivative Database that You Publicly Use must be only under the terms of: i. This License; ii. A later version of this License similar in spirit to this License; or iii. A compatible license.” Neither option authorizes that condition or the unverified CDC data-use restrictions. If the retrieved terms require a publication decision, it returns to you before any data request. No credential is requested.
+
+Done meanwhile: Checked the web-form and API leads. Found separate catalog evidence for drug-related causes, alcohol-related causes and injury intent. Preserved the publisher's three license declarations and the license text. No mortality data were requested or saved.
+
+Ruling:
