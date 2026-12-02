@@ -43,14 +43,14 @@ For every source ([Q-001](../QUESTIONS.md#q-001-ruled)):
 - When one route passes and needs nothing from Luke, the source is Ready. Record every other route and its terms. Ask about another route only when it holds data that the passing route lacks.
 - When a request carries a key or a token, record the name of the environment variable in place of the value. A key in the request address does not block a route.
 
-For every source ([Q-002](../QUESTIONS.md#q-002-open), replacing the third rule of Q-001):
+For every source ([Q-002](../QUESTIONS.md#q-002-ruled), replacing the third rule of Q-001):
 
 - Read robots replies under RFC 9309. Follow the rules the host serves. Status 400 through 499, or a reply with no robots rules, means the host sets no robots rule. Status 500 through 599 or a failed connection blocks the host until a later request succeeds. Record every reply.
 - Send `SubstanceNet-collector (research dataset; University of Missouri-Kansas City)` as the User-Agent with every request.
 
 For row 2, do not authorize the alternate Census Data API agreement. If a vintage in the collection period exists only through the API, write a new question ([Q-001](../QUESTIONS.md#q-001-ruled)).
 
-For row 4, Luke registered at HUD User and accepts the HUD User API Terms of Service. Test the HUD-USPS ZIP Code Crosswalk API with `HUD_API_TOKEN` in the Authorization header. If the droplet cannot read the API documentation or the terms, ask Luke to save those pages by hand ([Q-002](../QUESTIONS.md#q-002-open)).
+For row 4, Luke registered at HUD User and accepts the HUD User API Terms of Service. Test the HUD-USPS ZIP Code Crosswalk API with `HUD_API_TOKEN` in the Authorization header. If the droplet cannot read the API documentation or the terms, ask Luke to save those pages by hand ([Q-002](../QUESTIONS.md#q-002-ruled)).
 
 ### 2.4 Test fetch
 

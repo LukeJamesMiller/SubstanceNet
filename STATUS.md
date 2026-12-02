@@ -11,7 +11,7 @@ Nine of 61 candidate rows have access records.
 - [Row 1: Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk](access_test/row_01/record.md). Ready. Four file requests returned data.
 - [Row 2: Census county population estimates](access_test/row_02/record.md). Ready by bulk file. The main workbook and the suggested extension for age, sex, and race returned data in separate tests. Neither file route needs a key.
 - [Row 3: OMB metropolitan and micropolitan delineation files](access_test/row_03/record.md). Ready. One Census Bureau workbook and one Office of Management and Budget bulletin returned county memberships. Five delineations fall within the collection period. July 2015 is the preceding release.
-- [Row 4: HUD-USPS ZIP Code Crosswalk and Census ZCTA relationship files](access_test/row_04/record.md). Needs Luke for the HUD product. The Census Bureau product is Ready. Two national releases are posted. The 2010 test file has 44,410 ZCTA–county pairs.
+- [Row 4: HUD-USPS ZIP Code Crosswalk and Census ZCTA relationship files](access_test/row_04/record.md). Needs Luke for the two public HUD User API pages under Q-006. The token was supplied but not sent. The Census Bureau product is Ready. Two national releases are posted. The 2010 test file has 44,410 ZCTA–county pairs.
 - [Row 5: HUD Continuum of Care boundary files](access_test/row_05/record.md). Ready on HUD’s GIS server. Verified two polygon layers. The historical layer has 2016 as the preceding vintage and two vintage dates for records labeled 2022. FY 2024 is documented separately.
 - [Row 6: Census Gazetteer county file](access_test/row_06/record.md). Ready. One 195-byte text file returned the District of Columbia identifiers, areas and internal point. Ten national archives cover all nine annual vintages plus 2016.
 - [Row 7: NCHS Urban-Rural Classification Scheme for Counties](access_test/row_07/record.md). Needs Luke. The CDC catalog confirms the six 2013 class names and their use in overdose reporting, but no county assignment file route passed.
@@ -26,17 +26,18 @@ The previous run stopped on the HUD User API token exposure in `da57bab`. The CD
 
 ## In progress
 
-The row 4 HUD User API follow-up is checking the public documentation and terms under Q-002. No CDC WONDER test is in progress.
+No unfinished source edits. The row 4 public-page check is finished. The data test waits on documentation.
 
 ## Rulings ready for follow-up
 
-Luke answered Q-002 through Q-004. Their row-specific tests are pending, not waiting on a decision. Apply the new robots and User-Agent rules in Q-002 to all new requests. Test these rulings in order:
+Luke answered Q-003 and Q-004. Their row-specific tests are pending, not waiting on a decision. Use the robots and User-Agent rules in [Q-002](QUESTIONS.md#q-002-ruled) for every new request. Test the remaining rulings in order:
 
-- [Q-002](QUESTIONS.md#q-002-open), row 4: read the HUD User API documentation and terms. Use `HUD_API_TOKEN` in the Authorization header. If the pages cannot be read, ask for manual copies.
 - [Q-003](QUESTIONS.md#q-003-open), row 5: test the three national boundary file links Luke supplied for 2023, 2024 and 2025.
 - [Q-004](QUESTIONS.md#q-004-open), row 7: check the CDC classification page, reuse policy, and the two supplied file links. If CDC refuses, ask about the manual steps. Do not use classes from an outcome table.
 
 ## Blocked work
+
+[Q-006](QUESTIONS.md#q-006-open) blocks the HUD product in row 4. All four HUD User GETs returned HTTP 202 with no body. Luke needs to save the public API Terms of Service and crosswalk API guide by hand. No new credential or manual data download is needed. The Census Bureau product remains Ready.
 
 [Q-005](QUESTIONS.md#q-005-open) blocks the CDC WONDER mortality data tests for row 9. Luke needs to retrieve the public policy and route instructions before the current terms can be assessed. No agreement or export is authorized.
 
@@ -44,7 +45,7 @@ Luke answered Q-002 through Q-004. Their row-specific tests are pending, not wai
 
 ## Next work
 
-Next unit: the row 4 HUD User API follow-up under Q-002. Check `QUESTIONS.md` first. Row 10, CDC provisional county overdose counts, is the first untested row after pending rulings. Collection still waits for a fixed source list.
+Next unit: test the three HUD Continuum of Care national boundary file leads for row 5 under Q-003. Check `QUESTIONS.md` first. Then test the CDC classification file leads for row 7 under Q-004. Row 10 is the first untested candidate. Collection waits for the fixed-source-list ruling.
 
 <!-- substancenet-supervisor-status:start -->
 ## Supervisor Status
