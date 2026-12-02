@@ -38,8 +38,11 @@ Blocked: The HUD-specific terms, redistribution check, release inventory, and te
 
 Done meanwhile: Retrieved the 2010 Census Bureau relationship file with 44,410 distinct ZCTA–county pairs. Confirmed the separate 2020 file by its headers and its published layout. The Census Bureau route needs neither an account nor a ruling.
 
-Ruling:
+Ruling: Neither option. I registered at HUD User and accept the HUD User API Terms of Service. HUD_API_TOKEN is the variable it is saved under. Test the API route for row 4. Send the token in the Authorization header. Leads: the endpoint is https://www.huduser.gov/hudapi/public/usps, the documentation is https://www.huduser.gov/portal/dataset/uspszip-api.html, and the terms are https://www.huduser.gov/portal/dataset/api-terms-of-service.html. If the droplet cannot read the documentation or the terms, write a question, and I will save those pages by hand.
 
+Two rules for every source. The first replaces rule 3 of Q-001.
+1. Read a robots reply as RFC 9309 does. Follow a robots file that the host serves. Status 400 to 499, or a reply that holds no robots rules, means the host sets no robots rule. Status 500 to 599, or a failed connection, blocks the host until a later request succeeds. Record every reply.
+2. Send this User-Agent header with every request: SubstanceNet-collector (research dataset; University of Missouri-Kansas City). 
 ## Q-003 (open)
 
 Asked: 2026-12-02
@@ -54,7 +57,7 @@ Blocked: Access to the later editions, not the row's Ready result on HUD's own G
 
 Done meanwhile: Tested two polygon queries for `DC-500`. The [Community Assessment Reporting Tool](https://egis.hud.gov/arcgis/rest/services/cart/CARTMapService/MapServer/4) serves 3,118 feature records labeled 2016 through 2022. Of the records labeled 2022, 384 carry a January 2023 vintage date. They were not recoded as FY 2023.
 
-Ruling:
+Ruling:(a), changed. I did not contact the helpdesk. I opened https://www.hudexchange.info/programs/coc/gis-tools/ in a browser on 12/2/2026 17:06. National boundary files: https://files.hudexchange.info/resources/documents/CoC_GIS_National_Boundary_2023.zip, [[2024 link]](https://files.hudexchange.info/resources/documents/CoC_GIS_National_Boundary_2024.zip), [[2025 link]](https://files.hudexchange.info/resources/documents/CoC_GIS_National_Boundary_2025.zip). Test them.
 
 ## Q-004 (open)
 
@@ -70,4 +73,4 @@ Blocked: Verification of the file license, the scheme editions held, and a permi
 
 Done meanwhile: Recorded the robots replies and checked the CDC and HHS metadata catalogs. Confirmed that CDC reports provisional overdose deaths using the 2013 scheme. No classification or mortality data were downloaded.
 
-Ruling:
+Ruling:Neither option. Request these leads yourself. Page: https://www.cdc.gov/nchs/data-analysis-tools/urban-rural.html. 2023 file: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/OAE/urbanrural/NCHSUR2023_3156.csv. 2013 file: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/OAE/urbanrural/NCHSURCodes2013-Past-Version.xlsx. Reuse policy: https://www.cdc.gov/other/agencymaterials.html. If CDC refuses, write a question that lists the manual steps. Do not substitute classes from a health outcome table.
