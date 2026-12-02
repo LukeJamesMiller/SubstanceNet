@@ -1,6 +1,6 @@
 # Questions
 
-## Q-001 (open)
+## Q-001 (ruled)
 
 Asked: 2026-12-02
 
@@ -21,3 +21,21 @@ Three rules for every source:
 1. When one route passes and needs nothing from me, the source is Ready. Record every other route and its terms in the access record. Write a question about another route only when it holds data that the passing route lacks.
 2. When a request carries a key or a token, record the request with the name of the environment variable in place of the value. A key in the request address does not block a route.
 3. When a robots request returns no robots file, record the reply. A reply with status 404 means the host sets no robots rule. After any other reply, use another route of the source if one passes. Write a question if none does.
+
+Acted on: 2026-12-02, b59f741.
+
+## Q-002 (open)
+
+Asked: 2026-12-02
+
+Question: Will you check the public HUD User access instructions in a browser to establish a permitted route to the HUD-USPS ZIP Code Crosswalk in row 4?
+
+Options: (a) Check the [HUD User robots address](https://www.huduser.gov/robots.txt), the [crosswalk file page](https://www.huduser.gov/portal/datasets/usps_crosswalk.html), and the [crosswalk API documentation](https://www.huduser.gov/portal/dataset/uspszip-api.html). Provide the public policy text, its address and retrieval time, and any official route that supplies the quarterly ZIP-to-county address ratios. If a page is unavailable, report that instead. Do not register, accept terms, provide credentials, or download data for this check. (b) Leave the HUD product blocked. The separate Census Bureau product remains accessible, but it measures decennial ZCTA intersections, not quarterly USPS address ratios.
+
+Recommendation: (a). Two ordinary requests for the HUD User robots file returned HTTP 202 with zero bytes. Neither HUD metadata catalog identified another crosswalk route.
+
+Blocked: The HUD-specific terms, redistribution check, release inventory, and test fetch for row 4. A token alone would not resolve the missing policy. If the only passing route needs an account and token, the credential to supply for an API test would be `HUD_USER_API_TOKEN` in the environment. It is not requested now.
+
+Done meanwhile: Retrieved the 2010 Census Bureau relationship file with 44,410 distinct ZCTA–county pairs. Confirmed the separate 2020 file by its headers and its published layout. The Census Bureau route needs neither an account nor a ruling.
+
+Ruling:
