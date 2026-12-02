@@ -55,3 +55,19 @@ Blocked: Access to the later editions, not the row's Ready result on HUD's own G
 Done meanwhile: Tested two polygon queries for `DC-500`. The [Community Assessment Reporting Tool](https://egis.hud.gov/arcgis/rest/services/cart/CARTMapService/MapServer/4) serves 3,118 feature records labeled 2016 through 2022. Of the records labeled 2022, 384 carry a January 2023 vintage date. They were not recoded as FY 2023.
 
 Ruling:
+
+## Q-004 (open)
+
+Asked: 2026-12-02
+
+Question: Will you check the public access instructions for row 7, NCHS Urban-Rural Classification Scheme for Counties, in a browser?
+
+Options: (a) Open the [CDC robots address](https://www.cdc.gov/robots.txt) and the [National Center for Health Statistics classification page](https://www.cdc.gov/nchs/data-analysis-tools/urban-rural.html). If the latter has moved, start from the [address cited in CDC's catalog](https://www.cdc.gov/nchs/data_access/urban_rural.htm). On the public pages, look for the county assignment file links, edition and release dates, and notices about automated access, reuse and public redistribution. Supply the public addresses, exact policy text and retrieval time, or report which pages were unavailable. Do not sign in, accept terms, or download data. (b) Leave the county classification files blocked. Do not substitute classes extracted from a health outcome table.
+
+Recommendation: (a). Three CDC hosts returned HTTP 403 for their robots files. The [CDC catalog search](https://data.cdc.gov/api/catalog/v1?search_context=data.cdc.gov&q=%22Classification+Scheme+for+Counties%22&limit=100) returned seven titles, all health outcome tables rather than county assignment files.
+
+Blocked: Verification of the file license, the scheme editions held, and a permitted test fetch. The files would supply each county's published urbanization class, not a national death count by class. No credential is requested.
+
+Done meanwhile: Recorded the robots replies and checked the CDC and HHS metadata catalogs. Confirmed that CDC reports provisional overdose deaths using the 2013 scheme. No classification or mortality data were downloaded.
+
+Ruling:
