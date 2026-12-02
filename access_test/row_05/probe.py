@@ -40,61 +40,12 @@ CATALOGS = {
     'https://www.hud.gov/sites/dfiles/Main/documents/HUDPUBLICDATASET.JSON',
     'https://data.hud.gov/data.json',
 }
-ADDRESSES = {
-    'cart-webmaps': 'https://egis.hud.gov/arcgis/rest/services/cart/WebMaps/MapServer?f=pjson',
-    'cpd-other': 'https://egis.hud.gov/arcgis/rest/services/cpdmaps/Grantees_oshc/MapServer?f=pjson',
-    'cart-zz': 'https://egis.hud.gov/arcgis/rest/services/cart/CARTMapService/MapServer/4/query?where=YEAR%3D%272022%27+AND+STUSAB%3D%27ZZ%27&outFields=COCNUM%2CCOCNAME&returnDistinctValues=true&returnGeometry=false&f=json',
-    'cart-vintages': 'https://egis.hud.gov/arcgis/rest/services/cart/CARTMapService/MapServer/4/query?where=1%3D1&groupByFieldsForStatistics=YEAR%2CVINTAGE_DATE&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22FEATURES%22%7D%5D&returnGeometry=false&f=json',
-    'cpd-dc': 'https://egis.hud.gov/arcgis/rest/services/cpdmaps/Grantees_cpd/MapServer/4/query?where=COCNUM%3D%27DC-500%27+AND+YEAR%3D%272022%27&outFields=%2A&returnGeometry=true&resultRecordCount=1&f=json',
-    'cart-states': 'https://egis.hud.gov/arcgis/rest/services/cart/CARTMapService/MapServer/4/query?where=YEAR%3D%272022%27&outFields=STUSAB&returnDistinctValues=true&returnGeometry=false&f=json',
-    'cart-counts': 'https://egis.hud.gov/arcgis/rest/services/cart/CARTMapService/MapServer/4/query?where=1%3D1&groupByFieldsForStatistics=YEAR&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22FEATURES%22%7D%5D&returnGeometry=false&f=json',
-    'cart-dc': 'https://egis.hud.gov/arcgis/rest/services/cart/CARTMapService/MapServer/4/query?where=COCNUM%3D%27DC-500%27+AND+YEAR%3D%272016%27&outFields=%2A&returnGeometry=true&resultRecordCount=1&f=json',
-    'cpd-years': 'https://egis.hud.gov/arcgis/rest/services/cpdmaps/Grantees_cpd/MapServer/4/query?where=1%3D1&outFields=YEAR&returnDistinctValues=true&returnGeometry=false&f=pjson',
-    'cart-years': 'https://egis.hud.gov/arcgis/rest/services/cart/CARTMapService/MapServer/4/query?where=1%3D1&outFields=YEAR&returnDistinctValues=true&returnGeometry=false&f=pjson',
-    'cart-home': 'https://egis.hud.gov/cart/',
-    'hud-govern': 'https://www.hud.gov/sites/documents/webpoliciesmgmtstructure.pdf',
-    'hud-pub': 'https://www.hud.gov/sites/documents/webpubstandards.pdf',
-    'cart-metadata-srv': 'https://egis.hud.gov/arcgis/rest/services/cart/CARTMapService/MapServer/info/metadata',
-    'cart-metadata': 'https://egis.hud.gov/arcgis/rest/services/cart/CARTMapService/MapServer/4/metadata',
-    'cpd-metadata-srv': 'https://egis.hud.gov/arcgis/rest/services/cpdmaps/Grantees_cpd/MapServer/info/metadata',
-    'cpd-metadata': 'https://egis.hud.gov/arcgis/rest/services/cpdmaps/Grantees_cpd/MapServer/4/metadata',
-    'cart-info': 'https://egis.hud.gov/arcgis/rest/services/cart/CARTMapService/MapServer/info/iteminfo?f=pjson',
-    'cart-layer': 'https://egis.hud.gov/arcgis/rest/services/cart/CARTMapService/MapServer/4?f=pjson',
-    'cpd-info': 'https://egis.hud.gov/arcgis/rest/services/cpdmaps/Grantees_cpd/MapServer/info/iteminfo?f=pjson',
-    'cpd-layer': 'https://egis.hud.gov/arcgis/rest/services/cpdmaps/Grantees_cpd/MapServer/4?f=pjson',
-    'cart-map': 'https://egis.hud.gov/arcgis/rest/services/cart/CARTMapService/MapServer?f=pjson',
-    'grantees': 'https://egis.hud.gov/arcgis/rest/services/cpdmaps/Grantees_cpd/MapServer?f=pjson',
-    'cpd-home': 'https://egis.hud.gov/cpdmaps/',
-    'cart-index': 'https://egis.hud.gov/arcgis/rest/services/cart?f=pjson',
-    'cpdmaps-index': 'https://egis.hud.gov/arcgis/rest/services/cpdmaps?f=pjson',
-    'opendata-index': 'https://egis.hud.gov/arcgis/rest/services/opendata?f=pjson',
-    'cpdmaps': 'https://egis.hud.gov/cpdmaps',
-    'egis-index': 'https://egis.hud.gov/arcgis/rest/services?f=pjson',
-    'hud-index': 'https://www.hud.gov/siteindex',
-    'exchange-general': 'https://www.hudexchange.info/programs/coc/coc-program-reports-program-data-and-program-rents/',
-    'exchange-gis-by-year': 'https://www.hudexchange.info/programs/coc/gis-tools/coc-gis-tools-by-year/',
-    'hudexchange-move': 'https://www.hud.gov/hudexchange',
-    'file-home': 'https://files.hudexchange.info/',
-    'competition': 'https://www.hud.gov/hud-partners/coc-program-competition',
-    'dictionary': 'https://hud.maps.arcgis.com/sharing/rest/content/items/05d8ab23434e48e6a6fb766e892c3c43/data',
-    'search': 'https://www.arcgis.com/sharing/rest/search?f=pjson&q=orgid%3AVTyQ9soqVukalItT%20AND%20%28title%3A%22Continuum%20of%20Care%22%20OR%20title%3ACoC%29&num=100',
-    'arc-item-page': 'https://www.arcgis.com/home/item.html?id=c930d736b1764c259371fc7111e02740&sublayer=0',
-    'old-hub': 'https://hub.arcgis.com/datasets/HUD::continuum-of-care-coc-grantee-areas?selectedAttribute=Shape__Area',
-    'esri-web': 'https://www.esri.com/en-us/legal/terms/web-site-service',
-    'esri-terms': 'https://www.esri.com/en-us/legal/terms/full-master-agreement',
-    'exchange-policy': 'https://www.hudexchange.info/website-privacy-policies/',
-    'item-metadata': 'https://www.arcgis.com/sharing/rest/content/items/c930d736b1764c259371fc7111e02740/info/metadata/metadata.xml?format=default',
-    'item': 'https://www.arcgis.com/sharing/rest/content/items/c930d736b1764c259371fc7111e02740?f=pjson',
-    'layer': 'https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/Continuum_of_Care_Grantee_Areas/FeatureServer/0?f=pjson',
-    'hub': 'https://hudgis-hud.opendata.arcgis.com/datasets/HUD::continuum-of-care-coc-grantee-areas',
-    'exchange-year': 'https://www.hudexchange.info/programs/coc/gis-tools/gis-tools-by-year/',
-    'exchange-program': 'https://www.hudexchange.info/programs/coc/',
-    'exchange-home': 'https://www.hudexchange.info/',
-    'community': 'https://www.hud.gov/hud-partners/community-coc',
-    'exchange': 'https://www.hudexchange.info/programs/coc/gis-tools/',
-    'old-catalog': 'https://www.hud.gov/sites/dfiles/Main/documents/HUDPUBLICDATASET.JSON',
-    'catalog': 'https://data.hud.gov/data.json',
-}
+# The named requests include policy discovery and eight small HUD GIS data queries.
+ADDRESSES = json.loads((ROOT / 'requests' / 'resources.json').read_text())
+HOSTED_METADATA_HOSTS = {'www.arcgis.com', 'services.arcgis.com', 'hud.maps.arcgis.com',
+                         'hub.arcgis.com', 'hudgis-hud.opendata.arcgis.com'}
+QUERY_PATH = '/4/query'
+
 HIDDEN = {'script', 'style'}
 BOUNDARY_TITLES = {'Continuum of Care (CoC) Areas', 'Continuum of Care (COC) Areas',
                    'Continuum of Care (CoC) GIS Tools', 'CoC GIS Tools',
@@ -146,6 +97,8 @@ def check_policy(address):
     robots_path = ROBOTS[parts.netloc]
     if parts.path == '/robots.txt':
         return
+    if parts.netloc in HOSTED_METADATA_HOSTS:
+        raise ValueError('Hosted ArcGIS access stopped after platform terms review.')
     if parts.netloc == EXCHANGE_HOST:
         reply = json.loads(EXCHANGE_ROBOTS_REPLY.read_text())
         assert reply['address'] == f'https://{parts.netloc}/robots.txt'
@@ -221,7 +174,7 @@ def main():
                 output.write(json.dumps(metadata, indent=2) + '\n')
         if reply.status != 200:
             raise SystemExit(f'HTTP {reply.status}. No further request.')
-        if not arguments.head:
+        if not arguments.head and not urlsplit(address).path.endswith(QUERY_PATH):
             if address in CATALOGS:
                 show_catalog(body)
             elif reply.headers.get_content_type() == 'text/html':

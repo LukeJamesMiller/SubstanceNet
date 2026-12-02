@@ -1,0 +1,293 @@
+{
+  "arc-item-page": {
+    "address": "https://www.arcgis.com/home/item.html?id=c930d736b1764c259371fc7111e02740&sublayer=0",
+    "utc": "2026-12-02T22:24:19+00:00",
+    "method": "GET",
+    "status": 200,
+    "content_type": "text/html",
+    "content_length": "1134",
+    "bytes": 1134,
+    "sha256": "31e82b220a1abc8fe849cdc21aff3d5abb911a72bdad4eb072536b9eada7dd5f"
+  },
+  "cart-index": {
+    "address": "https://egis.hud.gov/arcgis/rest/services/cart?f=pjson",
+    "utc": "2026-12-02T22:25:20+00:00",
+    "method": "GET",
+    "status": 200,
+    "content_type": "text/plain;charset=UTF-8",
+    "content_length": "383",
+    "bytes": 383,
+    "sha256": "bddb9841969f0f27de4aae439e49e4ee7445279af7194bbcd068c28b4b3718a4"
+  },
+  "cart-map": {
+    "address": "https://egis.hud.gov/arcgis/rest/services/cart/CARTMapService/MapServer?f=pjson",
+    "utc": "2026-12-02T22:25:25+00:00",
+    "method": "GET",
+    "status": 200,
+    "content_type": "text/plain;charset=UTF-8",
+    "content_length": "12340",
+    "bytes": 12340,
+    "sha256": "d0b88a3edac1e523d169ecec0430641e6ff18dd578bfa031221066b0f920676c"
+  },
+  "cart-metadata": {
+    "address": "https://egis.hud.gov/arcgis/rest/services/cart/CARTMapService/MapServer/4/metadata",
+    "utc": "2026-12-02T22:25:52+00:00",
+    "method": "GET",
+    "status": 404,
+    "content_type": "text/html;charset=utf-8",
+    "content_length": "590",
+    "bytes": 590,
+    "sha256": "5c401edb201b55dcbcd040604d471d56b69db60b76182796e9df594490bd3dae"
+  },
+  "cart-webmaps": {
+    "address": "https://egis.hud.gov/arcgis/rest/services/cart/WebMaps/MapServer?f=pjson",
+    "utc": "2026-12-02T22:28:00+00:00",
+    "method": "GET",
+    "status": 200,
+    "content_type": "text/plain;charset=UTF-8",
+    "content_length": "1534",
+    "bytes": 1534,
+    "sha256": "16420ea19640477d45ee925673245464bf904f4827d5ff1625bc79b647f4d4ff"
+  },
+  "catalog": {
+    "address": "https://data.hud.gov/data.json",
+    "utc": "2026-12-02T22:23:22+00:00",
+    "method": "GET",
+    "status": 200,
+    "content_type": "application/json",
+    "content_length": "1618175",
+    "bytes": 1618175,
+    "sha256": "2b06d9dc505f917104b7a6b647a23dca2751e077cc6411b720ac6ecbc0fbed82"
+  },
+  "community": {
+    "address": "https://www.hud.gov/hud-partners/community-coc",
+    "utc": "2026-12-02T22:23:45+00:00",
+    "method": "GET",
+    "status": 200,
+    "content_type": "text/html; charset=UTF-8",
+    "content_length": null,
+    "bytes": 159301,
+    "sha256": "cc8f7cd0a95855adaefb114837bd74acc5fc2a87e633e7821c526f78cdd52eb6"
+  },
+  "competition": {
+    "address": "https://www.hud.gov/hud-partners/coc-program-competition",
+    "utc": "2026-12-02T22:24:28+00:00",
+    "method": "GET",
+    "status": 200,
+    "content_type": "text/html; charset=UTF-8",
+    "content_length": null,
+    "bytes": 267334,
+    "sha256": "ad0d43b86c463c757e88ae4b33c361d024da067969ff95f6fe482cf38f7ee9f9"
+  },
+  "cpd-home": {
+    "address": "https://egis.hud.gov/cpdmaps/",
+    "utc": "2026-12-02T22:25:21+00:00",
+    "method": "GET",
+    "status": 200,
+    "content_type": "text/html; charset=utf-8",
+    "content_length": "68144",
+    "bytes": 68144,
+    "sha256": "c96785797bd17a3cf6f0f66fd65d88f3fb991ec16165ddd63a64eacd6d8946bc"
+  },
+  "cpd-metadata": {
+    "address": "https://egis.hud.gov/arcgis/rest/services/cpdmaps/Grantees_cpd/MapServer/4/metadata",
+    "utc": "2026-12-02T22:25:52+00:00",
+    "method": "GET",
+    "status": 404,
+    "content_type": "text/html;charset=utf-8",
+    "content_length": "590",
+    "bytes": 590,
+    "sha256": "5c401edb201b55dcbcd040604d471d56b69db60b76182796e9df594490bd3dae"
+  },
+  "cpd-other": {
+    "address": "https://egis.hud.gov/arcgis/rest/services/cpdmaps/Grantees_oshc/MapServer?f=pjson",
+    "utc": "2026-12-02T22:28:00+00:00",
+    "method": "GET",
+    "status": 200,
+    "content_type": "text/plain;charset=UTF-8",
+    "content_length": "2126",
+    "bytes": 2126,
+    "sha256": "7baf5008bedbd301e26b2004a48cf3cd9eb3f9e0cf8822f772762609eb03388f"
+  },
+  "cpdmaps": {
+    "address": "https://egis.hud.gov/cpdmaps",
+    "utc": "2026-12-02T22:25:16+00:00",
+    "method": "GET",
+    "status": 301,
+    "content_type": "text/html; charset=UTF-8",
+    "content_length": "152",
+    "bytes": 152,
+    "sha256": "e28d6053f7bcb2d5cb168b696d5a27d0acc459a521873d8e8f189566c60a5158",
+    "redirect_not_followed": "https://egis.hud.gov/cpdmaps/"
+  },
+  "cpdmaps-index": {
+    "address": "https://egis.hud.gov/arcgis/rest/services/cpdmaps?f=pjson",
+    "utc": "2026-12-02T22:25:20+00:00",
+    "method": "GET",
+    "status": 200,
+    "content_type": "text/plain;charset=UTF-8",
+    "content_length": "1437",
+    "bytes": 1437,
+    "sha256": "69c0cf1743fc9911355b5de35459b9c228813a8e13a185d1c4c702cce02df562"
+  },
+  "egis-index": {
+    "address": "https://egis.hud.gov/arcgis/rest/services?f=pjson",
+    "utc": "2026-12-02T22:25:16+00:00",
+    "method": "GET",
+    "status": 200,
+    "content_type": "text/plain;charset=UTF-8",
+    "content_length": "357",
+    "bytes": 357,
+    "sha256": "66a49edbf5dbc15b83781c4d72e263aed33f12b6f0f8f3cc00bb07536a6e094c"
+  },
+  "esri-terms": {
+    "address": "https://www.esri.com/en-us/legal/terms/full-master-agreement",
+    "utc": "2026-12-02T22:24:28+00:00",
+    "method": "GET",
+    "status": 301,
+    "content_type": null,
+    "content_length": "0",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "exchange": {
+    "address": "https://www.hudexchange.info/programs/coc/gis-tools/",
+    "utc": "2026-12-02T22:23:25+00:00",
+    "method": "GET",
+    "status": 404,
+    "content_type": "text/html",
+    "content_length": "26162",
+    "bytes": 26162,
+    "sha256": "0db96845f2aa80f56429d8a3258a6ce86a6b2fe9602d5df1ee2d676c05052454"
+  },
+  "exchange-general": {
+    "address": "https://www.hudexchange.info/programs/coc/coc-program-reports-program-data-and-program-rents/",
+    "utc": "2026-12-02T22:25:06+00:00",
+    "method": "GET",
+    "status": 404,
+    "content_type": "text/html",
+    "content_length": "26162",
+    "bytes": 26162,
+    "sha256": "0db96845f2aa80f56429d8a3258a6ce86a6b2fe9602d5df1ee2d676c05052454"
+  },
+  "exchange-gis-by-year": {
+    "address": "https://www.hudexchange.info/programs/coc/gis-tools/coc-gis-tools-by-year/",
+    "utc": "2026-12-02T22:25:07+00:00",
+    "method": "GET",
+    "status": 404,
+    "content_type": "text/html",
+    "content_length": "26162",
+    "bytes": 26162,
+    "sha256": "0db96845f2aa80f56429d8a3258a6ce86a6b2fe9602d5df1ee2d676c05052454"
+  },
+  "exchange-home": {
+    "address": "https://www.hudexchange.info/",
+    "utc": "2026-12-02T22:23:46+00:00",
+    "method": "GET",
+    "status": 404,
+    "content_type": "text/html",
+    "content_length": "26162",
+    "bytes": 26162,
+    "sha256": "0db96845f2aa80f56429d8a3258a6ce86a6b2fe9602d5df1ee2d676c05052454"
+  },
+  "exchange-policy": {
+    "address": "https://www.hudexchange.info/website-privacy-policies/",
+    "utc": "2026-12-02T22:23:57+00:00",
+    "method": "GET",
+    "status": 404,
+    "content_type": "text/html",
+    "content_length": "26162",
+    "bytes": 26162,
+    "sha256": "0db96845f2aa80f56429d8a3258a6ce86a6b2fe9602d5df1ee2d676c05052454"
+  },
+  "exchange-program": {
+    "address": "https://www.hudexchange.info/programs/coc/",
+    "utc": "2026-12-02T22:23:46+00:00",
+    "method": "GET",
+    "status": 404,
+    "content_type": "text/html",
+    "content_length": "26162",
+    "bytes": 26162,
+    "sha256": "0db96845f2aa80f56429d8a3258a6ce86a6b2fe9602d5df1ee2d676c05052454"
+  },
+  "exchange-year": {
+    "address": "https://www.hudexchange.info/programs/coc/gis-tools/gis-tools-by-year/",
+    "utc": "2026-12-02T22:23:46+00:00",
+    "method": "GET",
+    "status": 404,
+    "content_type": "text/html",
+    "content_length": "26162",
+    "bytes": 26162,
+    "sha256": "0db96845f2aa80f56429d8a3258a6ce86a6b2fe9602d5df1ee2d676c05052454"
+  },
+  "file-home": {
+    "address": "https://files.hudexchange.info/",
+    "utc": "2026-12-02T22:25:07+00:00",
+    "method": "GET",
+    "status": 404,
+    "content_type": "text/html",
+    "content_length": "38",
+    "bytes": 38,
+    "sha256": "4b514fb988fff8c317dd2ad84f1f42e1f37f8cb16d62f0ddc88eb1c99ca68a18"
+  },
+  "grantees": {
+    "address": "https://egis.hud.gov/arcgis/rest/services/cpdmaps/Grantees_cpd/MapServer?f=pjson",
+    "utc": "2026-12-02T22:25:25+00:00",
+    "method": "GET",
+    "status": 200,
+    "content_type": "text/plain;charset=UTF-8",
+    "content_length": "3632",
+    "bytes": 3632,
+    "sha256": "fe3d5d567653d24ed2584c161380eeb15ab2020b472477147bb72f317f408f3d"
+  },
+  "hud-index": {
+    "address": "https://www.hud.gov/siteindex",
+    "utc": "2026-12-02T22:25:06+00:00",
+    "method": "GET",
+    "status": 200,
+    "content_type": "text/html; charset=UTF-8",
+    "content_length": null,
+    "bytes": 152774,
+    "sha256": "8311dcd885c79627871ecc330cf11242d32542d8e2291329f0473a71a9a1ab6a"
+  },
+  "hudexchange-move": {
+    "address": "https://www.hud.gov/hudexchange",
+    "utc": "2026-12-02T22:25:06+00:00",
+    "method": "GET",
+    "status": 404,
+    "content_type": "text/html; charset=UTF-8",
+    "content_length": null,
+    "bytes": 149140,
+    "sha256": "706755fb1bc212560ae3e362f73aacd31ce801788a6a8baf5a9bfe01bc298fa4"
+  },
+  "old-catalog": {
+    "address": "https://www.hud.gov/sites/dfiles/Main/documents/HUDPUBLICDATASET.JSON",
+    "utc": "2026-12-02T22:23:22+00:00",
+    "method": "GET",
+    "status": 200,
+    "content_type": "application/json",
+    "content_length": "349189",
+    "bytes": 349189,
+    "sha256": "737850a9239951cf5324fa1fe6ab97bc685372763a355d7545643b3b4fda3364"
+  },
+  "opendata-index": {
+    "address": "https://egis.hud.gov/arcgis/rest/services/opendata?f=pjson",
+    "utc": "2026-12-02T22:25:20+00:00",
+    "method": "GET",
+    "status": 200,
+    "content_type": "text/plain;charset=UTF-8",
+    "content_length": "212",
+    "bytes": 212,
+    "sha256": "83fceef99b7aecd786ea971767eb3b93b189006f12dd0f9adab8bd4301f308ff"
+  },
+  "search": {
+    "address": "https://www.arcgis.com/sharing/rest/search?f=pjson&q=orgid%3AVTyQ9soqVukalItT%20AND%20%28title%3A%22Continuum%20of%20Care%22%20OR%20title%3ACoC%29&num=100",
+    "utc": "2026-12-02T22:24:19+00:00",
+    "method": "GET",
+    "status": 200,
+    "content_type": "text/plain;charset=utf-8",
+    "content_length": null,
+    "bytes": 42307,
+    "sha256": "f85e2a178805f3c497ca1f689622d05128f502bca0a6e7ac34f1e010a79244c7"
+  }
+}
