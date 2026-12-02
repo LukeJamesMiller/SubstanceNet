@@ -12,7 +12,7 @@ Candidate rows investigated: 1 of 61. Row 1, [Census county lists, geography cha
 
 ## In progress
 
-None.
+Row 2, Census county population estimates. Both file tests returned data. The access record, alternate API terms referral, summary, and checks are in progress.
 
 ## Blocked work
 

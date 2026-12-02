@@ -14,11 +14,13 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 from urllib.robotparser import RobotFileParser
 
 EVIDENCE = Path(__file__).resolve().parent / "evidence"
+EVIDENCE_BY_ROW = {1: EVIDENCE, 2: EVIDENCE.parents[1] / "row_02" / "evidence"}
 ROBOTS = {
     "www.census.gov": EVIDENCE / "census-robots.txt",
     "www2.census.gov": EVIDENCE / "files-robots.txt",
 }
-HOSTS = set(ROBOTS)
+ROBOTS_ONLY = {"api.census.gov"}
+HOSTS = set(ROBOTS) | ROBOTS_ONLY
 LIMIT = 10_000_000
 TIMEOUT_SECONDS = 45
 USER_AGENT = "SubstanceNet/1.0 (public data access test)"
@@ -71,11 +73,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("address")
     parser.add_argument("--save", help="New file name inside the evidence directory")
+    parser.add_argument("--row", choices=tuple(EVIDENCE_BY_ROW), type=int, default=1,
+                        help="Candidate row whose evidence directory receives the file")
     parser.add_argument("--head", action="store_true")
     arguments = parser.parse_args()
     address = urlsplit(arguments.address)
     if address.scheme != "https" or address.netloc not in HOSTS or address.query or address.fragment:
         parser.error("Use a public HTTPS Census address without credentials or a query.")
+    if address.netloc in ROBOTS_ONLY and address.path != "/robots.txt":
+        parser.error("Only the robots file may be requested on this host.")
     if arguments.save and not re.fullmatch(r"[a-zA-Z0-9_.-]+", arguments.save):
         parser.error("Use a file name, not a path.")
     # Also enforce the saved host policy. Re-read current terms and robots before a rerun.
@@ -123,7 +129,7 @@ def main():
             if int(metadata["content_length"]) != len(body):
                 raise ValueError("Incomplete response. Nothing saved.")
         if arguments.save:
-            destination = EVIDENCE / arguments.save
+            destination = EVIDENCE_BY_ROW[arguments.row] / arguments.save
             with destination.open("xb") as output:
                 output.write(body)
             with Path(str(destination) + ".json").open("x") as output:
