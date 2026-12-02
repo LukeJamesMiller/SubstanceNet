@@ -6,7 +6,7 @@ Access test. No source list has been fixed. No collector, snapshot, or dataset c
 
 ## Finished
 
-Eight of 61 candidate rows have access records.
+Nine of 61 candidate rows have access records.
 
 - [Row 1: Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk](access_test/row_01/record.md). Ready. Four file requests returned data.
 - [Row 2: Census county population estimates](access_test/row_02/record.md). Ready by bulk file. The main workbook and the suggested extension for age, sex, and race returned data in separate tests. Neither file route needs a key.
@@ -16,8 +16,9 @@ Eight of 61 candidate rows have access records.
 - [Row 6: Census Gazetteer county file](access_test/row_06/record.md). Ready. One 195-byte text file returned the District of Columbia identifiers, areas and internal point. Ten national archives cover all nine annual vintages plus 2016.
 - [Row 7: NCHS Urban-Rural Classification Scheme for Counties](access_test/row_07/record.md). Needs Luke. The CDC catalog confirms the six 2013 class names and their use in overdose reporting, but no county assignment file route passed.
 - [Row 8: HIDTA county designations](access_test/row_08/record.md). Ready. Federal publications name designated areas. Nine in-period Federal Register notices and a separate September 2025 release document changes. Notice publication dates are not necessarily county effective dates.
+- [Row 9: CDC WONDER multiple cause of death](access_test/row_09/record.md). Needs Luke. The current agreement and route documentation returned HTTP 403. The three catalog license declarations do not establish the terms of current county exports. No data request was made for overdose by drug type, alcohol-induced deaths or suicides.
 
-[`access_test/progress.json`](access_test/progress.json) indexes investigated rows. [`access_test/SUMMARY.md`](access_test/SUMMARY.md) lists all 61 candidates. Rows 9 through 61 remain untested. Three other suggested extensions remain: rows 9, 36, and 46.
+[`access_test/progress.json`](access_test/progress.json) indexes investigated rows. [`access_test/SUMMARY.md`](access_test/SUMMARY.md) lists all 61 candidates. Rows 10 through 61 remain untested. Two suggested extensions remain uninvestigated: rows 36 and 46.
 
 ## Recovery
 
@@ -25,21 +26,25 @@ The previous run stopped on the HUD User API token exposure in `da57bab`. The CD
 
 ## In progress
 
-Row 9: CDC WONDER multiple cause of death. The direct terms, index and API help requests returned HTTP 403 with the required User-Agent. No mortality data were requested. Preparing the access record and policy question.
+No unfinished edits for the CDC WONDER access test. Row-specific follow-up tests are pending.
 
-## Blocked work
+## Rulings ready for follow-up
 
-Luke answered Q-002 through Q-004. Their row-specific tests are pending, not waiting on a decision. Apply the new robots and User-Agent rules in Q-002 to all new requests. After the CDC WONDER access test, test these rulings in order:
+Luke answered Q-002 through Q-004. Their row-specific tests are pending, not waiting on a decision. Apply the new robots and User-Agent rules in Q-002 to all new requests. Test these rulings in order:
 
 - [Q-002](QUESTIONS.md#q-002-open), row 4: read the HUD User API documentation and terms. Use `HUD_API_TOKEN` in the Authorization header. If the pages cannot be read, ask for manual copies.
 - [Q-003](QUESTIONS.md#q-003-open), row 5: test the three national boundary file links Luke supplied for 2023, 2024 and 2025.
 - [Q-004](QUESTIONS.md#q-004-open), row 7: check the CDC classification page, reuse policy, and the two supplied file links. If CDC refuses, ask about the manual steps. Do not use classes from an outcome table.
 
+## Blocked work
+
+[Q-005](QUESTIONS.md#q-005-open) blocks the CDC WONDER mortality data tests for row 9. Luke needs to retrieve the public policy and route instructions before the current terms can be assessed. No agreement or export is authorized.
+
 [Q-001](QUESTIONS.md#q-001-ruled) declines the separate Census Data API agreement for row 2. No Census API key is needed. Ask again only if a collection-period vintage exists only through the API. Collection waits for Luke to fix the source list.
 
 ## Next work
 
-Check `QUESTIONS.md` for rulings. Test row 9, CDC WONDER multiple cause of death. Check its data-use restrictions before any data request. Test alcohol-induced deaths and suicides separately from the main overdose product. Collection still waits for a fixed source list.
+Next unit: the row 4 HUD User API follow-up under Q-002. Check `QUESTIONS.md` first. Row 10, CDC provisional county overdose counts, is the first untested row after pending rulings. Collection still waits for a fixed source list.
 
 <!-- substancenet-supervisor-status:start -->
 ## Supervisor Status
