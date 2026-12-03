@@ -1,0 +1,142 @@
+[
+  {
+    "label": "diversion-robots",
+    "url": "https://www.deadiversion.usdoj.gov/robots.txt",
+    "utc": "2026-12-03T02:49:12.262553+00:00",
+    "original": {
+      "bytes": 35149,
+      "sha256": "b9e596e358019b0fdcf444997f26c6b86feba1467f7a68ff27d7ae9a973b5230"
+    },
+    "sanitized": {
+      "file": "evidence/diversion-robots.sanitized.html",
+      "bytes": 35027,
+      "sha256": "3e51a4e023b416c6dfc0dd58ee8c53999b9ae5f6a16a7632648ea6674e88cfa7"
+    },
+    "redaction_count": 2,
+    "redactions_by_parameter": {
+      "jfwid": 1,
+      "csrf_token": 1
+    },
+    "method": "Only the values of the linked CSRF token and JSF window identifier were replaced by [REDACTED]."
+  },
+  {
+    "label": "diversion-index",
+    "url": "https://www.deadiversion.usdoj.gov/arcos/retail_drug_summary/",
+    "utc": "2026-12-03T02:49:15.976981+00:00",
+    "original": {
+      "bytes": 35149,
+      "sha256": "b9e596e358019b0fdcf444997f26c6b86feba1467f7a68ff27d7ae9a973b5230"
+    },
+    "sanitized": {
+      "file": "evidence/diversion-index.sanitized.html",
+      "bytes": 35027,
+      "sha256": "3e51a4e023b416c6dfc0dd58ee8c53999b9ae5f6a16a7632648ea6674e88cfa7"
+    },
+    "redaction_count": 2,
+    "redactions_by_parameter": {
+      "jfwid": 1,
+      "csrf_token": 1
+    },
+    "method": "Only the values of the linked CSRF token and JSF window identifier were replaced by [REDACTED]."
+  },
+  {
+    "label": "arcos-main",
+    "url": "https://www.deadiversion.usdoj.gov/arcos/arcos.html",
+    "utc": "2026-12-03T02:49:20.744654+00:00",
+    "original": {
+      "bytes": 34549,
+      "sha256": "1ee4e07ab9681f2aec564a89b7e4eb186c629708604bdd1663eb93e725d6dd0d"
+    },
+    "sanitized": {
+      "file": "evidence/arcos-main.sanitized.html",
+      "bytes": 34427,
+      "sha256": "593d93221d192ef360e980abd1e404682a570ef3b403e25faf478f2e6c449ad2"
+    },
+    "redaction_count": 2,
+    "redactions_by_parameter": {
+      "jfwid": 1,
+      "csrf_token": 1
+    },
+    "method": "Only the values of the linked CSRF token and JSF window identifier were replaced by [REDACTED]."
+  },
+  {
+    "label": "diversion-security",
+    "url": "https://www.deadiversion.usdoj.gov/security.html",
+    "utc": "2026-12-03T02:49:22.318159+00:00",
+    "original": {
+      "bytes": 40732,
+      "sha256": "d873717a86a76400214d7257686be7c28a2c1508222310ab2f83fdbc33469efb"
+    },
+    "sanitized": {
+      "file": "evidence/diversion-security.sanitized.html",
+      "bytes": 40610,
+      "sha256": "b334043b3bc5bbbb1e5620f661a80d2651ab308ed49f8c3dd0bc8ca4f1459137"
+    },
+    "redaction_count": 2,
+    "redactions_by_parameter": {
+      "jfwid": 1,
+      "csrf_token": 1
+    },
+    "method": "Only the values of the linked CSRF token and JSF window identifier were replaced by [REDACTED]."
+  },
+  {
+    "label": "arcos-retail",
+    "url": "https://www.deadiversion.usdoj.gov/arcos/retail_drug_summary/report_yr_2024.html",
+    "utc": "2026-12-03T02:49:23.895768+00:00",
+    "original": {
+      "bytes": 35149,
+      "sha256": "b9e596e358019b0fdcf444997f26c6b86feba1467f7a68ff27d7ae9a973b5230"
+    },
+    "sanitized": {
+      "file": "evidence/arcos-retail.sanitized.html",
+      "bytes": 35027,
+      "sha256": "3e51a4e023b416c6dfc0dd58ee8c53999b9ae5f6a16a7632648ea6674e88cfa7"
+    },
+    "redaction_count": 2,
+    "redactions_by_parameter": {
+      "jfwid": 1,
+      "csrf_token": 1
+    },
+    "method": "Only the values of the linked CSRF token and JSF window identifier were replaced by [REDACTED]."
+  },
+  {
+    "label": "report-index",
+    "url": "https://www.deadiversion.usdoj.gov/arcos/retail_drug_summary/arcos-drug-summary-reports.html",
+    "utc": "2026-12-03T02:49:28.452528+00:00",
+    "original": {
+      "bytes": 64494,
+      "sha256": "e7cb437c271d3ec6f725e9ab37b74927625034af29300f60cffd68877960ec04"
+    },
+    "sanitized": {
+      "file": "evidence/report-index.sanitized.html",
+      "bytes": 64372,
+      "sha256": "3a631e99326bba294ea9c5ed8df6df72a1b9622f0b8fcd7d4c03d6d0d8e9fd12"
+    },
+    "redaction_count": 2,
+    "redactions_by_parameter": {
+      "jfwid": 1,
+      "csrf_token": 1
+    },
+    "method": "Only the values of the linked CSRF token and JSF window identifier were replaced by [REDACTED]."
+  },
+  {
+    "label": "report-archive",
+    "url": "https://www.deadiversion.usdoj.gov/arcos/retail_drug_summary/archive/archives-report.html",
+    "utc": "2026-12-03T02:49:34.656902+00:00",
+    "original": {
+      "bytes": 32667,
+      "sha256": "3657bc7ec2e8ccb6951bc78961a11e6f58f8d14f641608ad93b0ca061563322e"
+    },
+    "sanitized": {
+      "file": "evidence/report-archive.sanitized.html",
+      "bytes": 32545,
+      "sha256": "09aa5f5edd5e2a0d1268f406190b7998bdbc214ae6509280685843a81bf32ea4"
+    },
+    "redaction_count": 2,
+    "redactions_by_parameter": {
+      "jfwid": 1,
+      "csrf_token": 1
+    },
+    "method": "Only the values of the linked CSRF token and JSF window identifier were replaced by [REDACTED]."
+  }
+]

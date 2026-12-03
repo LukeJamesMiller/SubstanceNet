@@ -1,0 +1,308 @@
+[
+  {
+    "name": "cbp-robots",
+    "role": "robots",
+    "method": "GET",
+    "url": "https://www.cbp.gov/robots.txt",
+    "time_utc": "2026-12-03T02:49:18.028761+00:00",
+    "status": 200,
+    "headers": {
+      "content-type": "text/plain; charset=UTF-8",
+      "server": "Apache",
+      "last-modified": "Fri, 20 Nov 2026 23:15:33 GMT",
+      "content-length": "2431"
+    },
+    "bytes": 2431,
+    "sha256": "07151bb4dfddb54087bfdd9ed293791340386eea4e2f54cf899eb395da6d3055",
+    "body": "cbp-robots.response"
+  },
+  {
+    "name": "candidate",
+    "role": "documentation",
+    "method": "GET",
+    "url": "https://www.cbp.gov/document/stats/nationwide-drug-seizures",
+    "time_utc": "2026-12-03T02:49:18.139857+00:00",
+    "status": 200,
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "server": "Apache",
+      "last-modified": "Thu, 03 Dec 2026 01:54:49 GMT"
+    },
+    "bytes": 104311,
+    "sha256": "af179476b2b155e6234314cebc44ab81006a99fd16be1b759c62233a15182e2f",
+    "body": "candidate.response"
+  },
+  {
+    "name": "cbp-policy",
+    "role": "terms",
+    "method": "GET",
+    "url": "https://www.cbp.gov/site-policy-notices",
+    "time_utc": "2026-12-03T02:49:18.248799+00:00",
+    "status": 200,
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "server": "Apache",
+      "last-modified": "Thu, 03 Dec 2026 02:25:38 GMT"
+    },
+    "bytes": 92031,
+    "sha256": "4feff896cabdf11cf6386125fbb0eb29d8683cf753a218819a9af91c1f97216a",
+    "body": "cbp-policy.response"
+  },
+  {
+    "name": "catalog-robots",
+    "role": "robots",
+    "method": "GET",
+    "url": "https://catalog.data.gov/robots.txt",
+    "time_utc": "2026-12-03T02:49:18.356181+00:00",
+    "status": 200,
+    "headers": {
+      "content-type": "text/plain; charset=utf-8",
+      "content-length": "157",
+      "last-modified": "Wed, 02 Dec 2026 21:29:43 GMT"
+    },
+    "bytes": 157,
+    "sha256": "8c5ed3bd234a802efe10349b17749c514dd58315d5b7c1a8197cd589af93517d",
+    "body": "catalog-robots.response"
+  },
+  {
+    "name": "copyright",
+    "role": "terms",
+    "method": "GET",
+    "url": "https://www.cbp.gov/site-policy-notices/copyright-notice",
+    "time_utc": "2026-12-03T02:49:26.781570+00:00",
+    "status": 200,
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "server": "Apache",
+      "last-modified": "Thu, 03 Dec 2026 02:49:26 GMT"
+    },
+    "bytes": 92351,
+    "sha256": "537506ed2a39a55a5110c5e15848a743c61b6caf66a367501361ad2403393a9e",
+    "body": "copyright.response"
+  },
+  {
+    "name": "portal",
+    "role": "documentation",
+    "method": "GET",
+    "url": "https://www.cbp.gov/newsroom/stats/cbp-public-data-portal",
+    "time_utc": "2026-12-03T02:49:27.254234+00:00",
+    "status": 200,
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "server": "Apache",
+      "last-modified": "Thu, 03 Dec 2026 02:13:56 GMT"
+    },
+    "bytes": 124345,
+    "sha256": "786aac11b76746714e7dc5ec8ba4eda7e35440ee3595e0ace320cbc068e3b630",
+    "body": "portal.response"
+  },
+  {
+    "name": "dashboard",
+    "role": "documentation",
+    "method": "GET",
+    "url": "https://www.cbp.gov/newsroom/stats/drug-seizure-statistics",
+    "time_utc": "2026-12-03T02:49:27.371766+00:00",
+    "status": 200,
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "server": "Apache",
+      "last-modified": "Thu, 03 Dec 2026 02:09:47 GMT"
+    },
+    "bytes": 105012,
+    "sha256": "862a70714d9eb9b55f7a42b7e9feffcaad9c66666cf80a2ec5371845ae1e543d",
+    "body": "dashboard.response"
+  },
+  {
+    "name": "fy22-fy25",
+    "role": "data",
+    "method": "GET",
+    "url": "https://www.cbp.gov/sites/default/files/2025-11/nationwide-drugs-fy22-fy25.csv",
+    "time_utc": "2026-12-03T02:49:36.037521+00:00",
+    "status": 200,
+    "headers": {
+      "content-type": "text/csv",
+      "server": "Apache",
+      "last-modified": "Fri, 07 Nov 2025 14:04:30 GMT"
+    },
+    "bytes": 778350,
+    "sha256": "18bfc4d35541a1a060e1fcbe1c29a2a25ce3a3146f82f719ee60840b3b3318cc",
+    "body": "fy22-fy25.response"
+  },
+  {
+    "name": "dashboard-host-robots",
+    "role": "robots",
+    "method": "GET",
+    "url": "https://publicstats.cbp.gov/robots.txt",
+    "time_utc": "2026-12-03T02:49:36.192605+00:00",
+    "status": 404,
+    "headers": {
+      "server": "Tableau",
+      "last-modified": "Sat, 05 Sep 2026 09:49:36 GMT",
+      "content-type": "text/html; charset=utf-8",
+      "content-length": "787"
+    },
+    "bytes": 787,
+    "sha256": "003b5229ff5bf2a3c7506e8797869a66707c4088c8c9f283c0501f2b661e7a21",
+    "body": "dashboard-host-robots.response"
+  },
+  {
+    "name": "catalog-search",
+    "role": "documentation",
+    "method": "GET",
+    "url": "https://catalog.data.gov/dataset/?q=%22Nationwide+Drug+Seizures%22",
+    "time_utc": "2026-12-03T02:49:55.067785+00:00",
+    "status": 301,
+    "headers": {
+      "content-type": "text/html",
+      "content-length": "162",
+      "location": "/"
+    },
+    "bytes": 162,
+    "sha256": "9e17cb15dd75bbbd5dbb984eda674863c3b10ab72613cf8a39a00c3e11a8492a",
+    "body": "catalog-search.response"
+  },
+  {
+    "name": "dhs-robots",
+    "role": "robots",
+    "method": "GET",
+    "url": "https://www.dhs.gov/robots.txt",
+    "time_utc": "2026-12-03T02:50:06.895052+00:00",
+    "status": 200,
+    "headers": {
+      "content-type": "text/plain; charset=UTF-8",
+      "server": "Apache",
+      "last-modified": "Fri, 20 Nov 2026 23:14:03 GMT",
+      "content-length": "2277"
+    },
+    "bytes": 2277,
+    "sha256": "42148c1eff6fdb66cb5db2985e859be2737e9a437423be92d085dd7c4647a349",
+    "body": "dhs-robots.response"
+  },
+  {
+    "name": "catalog-current",
+    "role": "documentation",
+    "method": "GET",
+    "url": "https://catalog.data.gov/?q=%22Nationwide+Drug+Seizures%22",
+    "time_utc": "2026-12-03T02:50:17.020970+00:00",
+    "status": 200,
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "content-length": "132699"
+    },
+    "bytes": 132699,
+    "sha256": "68a8e91ad4574abb5cb20be57e9bc02ecfe8e0c99649e54fcf32d0887d0d9398",
+    "body": "catalog-current.response"
+  },
+  {
+    "name": "dhs-data-index",
+    "role": "documentation",
+    "method": "GET",
+    "url": "https://www.dhs.gov/data.json",
+    "time_utc": "2026-12-03T02:50:22.172636+00:00",
+    "status": 301,
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "content-length": "494",
+      "server": "Apache",
+      "location": "https://www.dhs.gov/xlibrary/assets/digital-strategy/data.json"
+    },
+    "bytes": 494,
+    "sha256": "0a3fd552a37cc5bbbb3865bbba2a07cb12dd3cb447b546708d6e69df899c5086",
+    "body": "dhs-data-index.response"
+  },
+  {
+    "name": "dhs-data-index-target",
+    "role": "documentation",
+    "method": "GET",
+    "url": "https://www.dhs.gov/xlibrary/assets/digital-strategy/data.json",
+    "time_utc": "2026-12-03T02:50:26.063449+00:00",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "last-modified": "Sun, 29 Nov 2026 09:30:01 GMT",
+      "server": "AkamaiNetStorage"
+    },
+    "bytes": 907915,
+    "sha256": "e438ab7ce74f3c3a40780144c3298530ac110e7101f7e131ddc4804210190d65",
+    "body": "dhs-data-index-target.response"
+  },
+  {
+    "name": "uscode-robots",
+    "role": "robots",
+    "method": "GET",
+    "url": "https://uscode.house.gov/robots.txt",
+    "time_utc": "2026-12-03T02:50:35.185271+00:00",
+    "status": 200,
+    "headers": {
+      "content-type": "text/plain",
+      "last-modified": "Sun, 04 Oct 2026 10:32:24 GMT",
+      "content-length": "30"
+    },
+    "bytes": 30,
+    "sha256": "0b9f42d75d476d82d4f6dee98423dd0d030fe380669ee52c6129b0365077b2dd",
+    "body": "uscode-robots.response"
+  },
+  {
+    "name": "uscode-fiscal-year",
+    "role": "documentation",
+    "method": "GET",
+    "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title31-section1102&num=0&edition=prelim",
+    "time_utc": "2026-12-03T02:50:36.019893+00:00",
+    "status": 404,
+    "headers": {
+      "content-type": "text/html",
+      "content-length": "5940"
+    },
+    "bytes": 5940,
+    "sha256": "efdc6701bd8788549629df2913ebaddd0b7947af5a109dcb0d34738628fe0b2b",
+    "body": "uscode-fiscal-year.response"
+  },
+  {
+    "name": "uscode-fiscal-year-section",
+    "role": "documentation",
+    "method": "GET",
+    "url": "https://uscode.house.gov/view.xhtml?req=(title:31%20section:1102%20edition:prelim)",
+    "time_utc": "2026-12-03T02:50:39.670131+00:00",
+    "status": 404,
+    "headers": {
+      "content-type": "text/html",
+      "content-length": "5940"
+    },
+    "bytes": 5940,
+    "sha256": "efdc6701bd8788549629df2913ebaddd0b7947af5a109dcb0d34738628fe0b2b",
+    "body": "uscode-fiscal-year-section.response"
+  },
+  {
+    "name": "govinfo-robots",
+    "role": "robots",
+    "method": "GET",
+    "url": "https://www.govinfo.gov/robots.txt",
+    "time_utc": "2026-12-03T02:50:45.210872+00:00",
+    "status": 200,
+    "headers": {
+      "content-type": "text/plain",
+      "server": "cloudflare",
+      "last-modified": "Mon, 30 Nov 2026 16:31:55 GMT"
+    },
+    "bytes": 5092,
+    "sha256": "44c5698f1245cef059b8722b6108a87a128c61dbf4c25fbe11402952b805309c",
+    "body": "govinfo-robots.response"
+  },
+  {
+    "name": "govinfo-fiscal-year",
+    "role": "documentation",
+    "method": "GET",
+    "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title31/html/USCODE-2023-title31-subtitleII-chap11-sec1102.htm",
+    "time_utc": "2026-12-03T02:50:45.339358+00:00",
+    "status": 200,
+    "headers": {
+      "content-type": "text/html",
+      "server": "cloudflare",
+      "last-modified": "Fri, 20 Feb 2026 15:48:17 GMT",
+      "content-disposition": "inline; filename=\"USCODE-2023-title31-subtitleII-chap11-sec1102.htm\""
+    },
+    "bytes": 3420,
+    "sha256": "5ae752432302d625754820bf1d51c1e71d4ef0a4fa7f269cbf9852108ade425c",
+    "body": "govinfo-fiscal-year.response"
+  }
+]

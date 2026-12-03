@@ -1,0 +1,411 @@
+{
+  "id" : "rjf5-hf6f",
+  "name" : "Treatment Episode Data Set (TEDS) 2022: Admissions to and Discharges From Substance Use Treatment Services Reported By Single State Agencies - jqdg-y95v - Archive Repository",
+  "assetType" : "dataset",
+  "averageRating" : 0,
+  "createdAt" : 1753906488,
+  "description" : "This dataset tracks the updates made on the dataset \"Treatment Episode Data Set (TEDS) 2022: Admissions to and Discharges From Substance Use Treatment Services Reported By Single State Agencies\" as a repository for previous versions of the data and metadata.",
+  "diciBackend" : false,
+  "displayType" : "table",
+  "downloadCount" : 19,
+  "hideFromCatalog" : true,
+  "hideFromDataJson" : true,
+  "locked" : false,
+  "newBackend" : true,
+  "numberOfComments" : 0,
+  "oid" : 41501274,
+  "provenance" : "official",
+  "publicationAppendEnabled" : false,
+  "publicationDate" : 1753906489,
+  "publicationGroup" : 19999259,
+  "publicationStage" : "published",
+  "rowIdentifierColumnId" : 615173495,
+  "rowsUpdatedAt" : 1758211897,
+  "rowsUpdatedBy" : "a9gh-n599",
+  "tableId" : 19999259,
+  "totalTimesRated" : 0,
+  "viewCount" : 76,
+  "viewLastModified" : 1753906490,
+  "viewType" : "tabular",
+  "approvals" : [ {
+    "reviewedAt" : 1753906490,
+    "reviewedAutomatically" : false,
+    "state" : "approved",
+    "submissionId" : 7017722,
+    "submissionObject" : "public_audience_request",
+    "submissionOutcome" : "change_audience",
+    "submittedAt" : 1753906489,
+    "targetAudience" : "public",
+    "workflowId" : 2688,
+    "reviewer" : {
+      "id" : "a9gh-n599",
+      "displayName" : "Tyler Service Account - HHS"
+    },
+    "submissionDetails" : {
+      "permissionType" : "READ"
+    },
+    "submissionOutcomeApplication" : {
+      "endedAt" : 1753906490,
+      "failureCount" : 0,
+      "startedAt" : 1753906490,
+      "status" : "success"
+    },
+    "submitter" : {
+      "id" : "a9gh-n599",
+      "displayName" : "Tyler Service Account - HHS"
+    }
+  } ],
+  "clientContext" : {
+    "clientContextVariables" : [ ],
+    "inheritedVariables" : { }
+  },
+  "columns" : [ {
+    "id" : 615173495,
+    "name" : "Update Date",
+    "dataTypeName" : "calendar_date",
+    "description" : "Date dataset was updated (in US Eastern time)",
+    "fieldName" : "update_date",
+    "position" : 1,
+    "renderTypeName" : "calendar_date",
+    "tableColumnId" : 160560032,
+    "cachedContents" : {
+      "non_null" : "2",
+      "largest" : "2025-09-05T20:14:08.000",
+      "null" : "0",
+      "top" : [ {
+        "item" : "2025-07-30T16:14:51.000",
+        "count" : "1"
+      }, {
+        "item" : "2025-09-05T20:14:08.000",
+        "count" : "1"
+      } ],
+      "smallest" : "2025-07-30T16:14:51.000",
+      "count" : "2",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 615173496,
+    "name" : "Days Since Update",
+    "dataTypeName" : "number",
+    "description" : "Days between updates (reported in whole days)",
+    "fieldName" : "days_since_update",
+    "position" : 2,
+    "renderTypeName" : "number",
+    "tableColumnId" : 160560033,
+    "cachedContents" : {
+      "non_null" : "2",
+      "largest" : "37",
+      "null" : "0",
+      "top" : [ {
+        "item" : "0",
+        "count" : "1"
+      }, {
+        "item" : "37",
+        "count" : "1"
+      } ],
+      "smallest" : "0",
+      "count" : "2",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 615173497,
+    "name" : "User",
+    "dataTypeName" : "text",
+    "description" : "User who made the update",
+    "fieldName" : "user",
+    "position" : 3,
+    "renderTypeName" : "text",
+    "tableColumnId" : 160560034,
+    "cachedContents" : {
+      "non_null" : "2",
+      "largest" : "",
+      "null" : "0",
+      "top" : [ {
+        "item" : "",
+        "count" : "2"
+      } ],
+      "smallest" : "",
+      "count" : "2",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 615173498,
+    "name" : "Rows",
+    "dataTypeName" : "number",
+    "description" : "Count of rows in the update",
+    "fieldName" : "rows",
+    "position" : 4,
+    "renderTypeName" : "number",
+    "tableColumnId" : 160560035,
+    "cachedContents" : {
+      "non_null" : "0",
+      "null" : "2",
+      "count" : "2",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 615173499,
+    "name" : "Row Change",
+    "dataTypeName" : "number",
+    "description" : "Difference in row count",
+    "fieldName" : "row_change",
+    "position" : 5,
+    "renderTypeName" : "number",
+    "tableColumnId" : 160560036,
+    "cachedContents" : {
+      "non_null" : "0",
+      "null" : "2",
+      "count" : "2",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 615173500,
+    "name" : "Columns",
+    "dataTypeName" : "number",
+    "description" : "Count of columns in the update",
+    "fieldName" : "columns",
+    "position" : 6,
+    "renderTypeName" : "number",
+    "tableColumnId" : 160560037,
+    "cachedContents" : {
+      "non_null" : "0",
+      "null" : "2",
+      "count" : "2",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 615173501,
+    "name" : "Column Change",
+    "dataTypeName" : "number",
+    "description" : "Difference in column count",
+    "fieldName" : "column_change",
+    "position" : 7,
+    "renderTypeName" : "number",
+    "tableColumnId" : 160560038,
+    "cachedContents" : {
+      "non_null" : "0",
+      "null" : "2",
+      "count" : "2",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 615173502,
+    "name" : "Metadata Published",
+    "dataTypeName" : "text",
+    "description" : "Metadata in update",
+    "fieldName" : "metadata_published",
+    "position" : 8,
+    "renderTypeName" : "text",
+    "tableColumnId" : 160560039,
+    "cachedContents" : {
+      "non_null" : "2",
+      "largest" : "{\"name\": \"Treatment Episode Data Set (TEDS) 2022: Admissions to and Discharges From Substance Use Treatment Services Reported By Single State Agencies\", \"description\": \"This report presents the total number of admissions to and discharges from substance use treatment services in 2022 by demographics, National Outcome Measures (NOMs), morbidity status, and the top six primary substances by geographic distribution. This report also presents the total number of admissions to and discharge from substance use treatment services by demographics and the top six substances in 2018-2022. The NOMs presented in this report include stability in housing, employment status, criminal justice involvement, social support, retention in treatment, and abstinence. Data include records for treatment admissions and discharges that were received and processed through October 17, 2023.\", \"additionalAccessPoints\": [{\"urls\": {\"View Data Source\": \"https://www.samhsa.gov/data/report/2022-teds-annual-report\"}, \"description\": \"Visit the original government dataset for complete information, documentation, and data access.\", \"title\": \"Official Government Data Source\"}], \"Archive Repository\": \"https://healthdata.gov/d/rjf5-hf6f\", \"Contact Email\": \"SAMHSAInfo@samhsa.hhs.gov\", \"Contact Name\": \"SAMHSA\", \"Program Code\": \"009:070\", \"Publisher\": \"Substance Abuse and Mental Health Services Administration\", \"Bureau Code\": \"009:30\", \"Public Access Level\": \"public\", \"Type\": \"ArchivedData\", \"Owner\": \"SAMHSA\", \"Language\": \"en-US\", \"Access Rights\": \"Public - No restrictions on access\", \"View Data Source\": \"https://www.samhsa.gov/data/report/2022-teds-annual-report\"}",
+      "null" : "0",
+      "top" : [ {
+        "item" : "{\"name\": \"Treatment Episode Data Set (TEDS) 2022: Admissions to and Discharges From Substance Use Treatment Services Reported By Single State Agencies\", \"description\": \"This report presents the total number of admissions to and discharges from substance use treatment services in 2022 by demographics, National Outcome Measures (NOMs), morbidity status, and the top six primary substances by geographic distribution. This report also presents the total number of admissions to and discharge from substance use treatment services by demographics and the top six substances in 2018-2022. The NOMs presented in this report include stability in housing, employment status, criminal justice involvement, social support, retention in treatment, and abstinence. Data include records for treatment admissions and discharges that were received and processed through October 17, 2023.\", \"additionalAccessPoints\": [{\"urls\": {\"View Data Source\": \"https://www.samhsa.gov/data/report/2022-teds-annual-report\"}, \"description\": \"Visit the original government dataset for complete information, documentation, and data access.\", \"title\": \"Official Government Data Source\"}], \"Archive Repository\": \"https://healthdata.gov/d/rjf5-hf6f\", \"Contact Email\": \"SAMHSAInfo@samhsa.hhs.gov\", \"Contact Name\": \"SAMHSA\", \"Program Code\": \"009:070\", \"Publisher\": \"Substance Abuse and Mental Health Services Administration\", \"Bureau Code\": \"009:30\", \"Public Access Level\": \"public\", \"Type\": \"ArchivedData\", \"Owner\": \"SAMHSA\", \"Language\": \"en-US\", \"Access Rights\": \"Public - No restrictions on access\", \"View Data Source\": \"https://www.samhsa.gov/data/report/2022-teds-annual-report\"}",
+        "count" : "1"
+      }, {
+        "item" : "{\"name\": \"Treatment Episode Data Set (TEDS) 2022: Admissions to and Discharges From Substance Use Treatment Services Reported By Single State Agencies\", \"description\": \"This report presents the total number of admissions to and discharges from substance use treatment services in 2022 by demographics, National Outcome Measures (NOMs), morbidity status, and the top six primary substances by geographic distribution. This report also presents the total number of admissions to and discharge from substance use treatment services by demographics and the top six substances in 2018-2022. The NOMs presented in this report include stability in housing, employment status, criminal justice involvement, social support, retention in treatment, and abstinence. Data include records for treatment admissions and discharges that were received and processed through October 17, 2023.\", \"additionalAccessPoints\": [{\"urls\": {\"View Data Source\": \"https://www.samhsa.gov/data/report/2022-teds-annual-report\"}, \"description\": \"Visit the original government dataset for complete information, documentation, and data access.\", \"title\": \"Official Government Data Source\"}], \"Archive Repository\": \"https://healthdata.gov/d/rjf5-hf6f\", \"Contact Email\": \"SAMHSAInfo@samhsa.hhs.gov\", \"Contact Name\": \"SAMHSA\", \"Program Code\": \"009:070\", \"Publisher\": \"Substance Abuse and Mental Health Services Administration\", \"Bureau Code\": \"009:30\", \"Public Access Level\": \"public\", \"Harvest Source URI\": \"https://www.samhsa.gov/data/report/2022-teds-annual-report\", \"Last Harvest Performed\": \"2025-07-14 09:24:28\", \"Harvest Source Title\": \"samhsa.gov\", \"Type\": \"ArchivedData\", \"Owner\": \"SAMHSA\", \"Language\": \"en-US\", \"Access Rights\": \"Public - No restrictions on access\", \"View Data Source\": \"https://www.samhsa.gov/data/report/2022-teds-annual-report\"}",
+        "count" : "1"
+      } ],
+      "smallest" : "{\"name\": \"Treatment Episode Data Set (TEDS) 2022: Admissions to and Discharges From Substance Use Treatment Services Reported By Single State Agencies\", \"description\": \"This report presents the total number of admissions to and discharges from substance use treatment services in 2022 by demographics, National Outcome Measures (NOMs), morbidity status, and the top six primary substances by geographic distribution. This report also presents the total number of admissions to and discharge from substance use treatment services by demographics and the top six substances in 2018-2022. The NOMs presented in this report include stability in housing, employment status, criminal justice involvement, social support, retention in treatment, and abstinence. Data include records for treatment admissions and discharges that were received and processed through October 17, 2023.\", \"additionalAccessPoints\": [{\"urls\": {\"View Data Source\": \"https://www.samhsa.gov/data/report/2022-teds-annual-report\"}, \"description\": \"Visit the original government dataset for complete information, documentation, and data access.\", \"title\": \"Official Government Data Source\"}], \"Archive Repository\": \"https://healthdata.gov/d/rjf5-hf6f\", \"Contact Email\": \"SAMHSAInfo@samhsa.hhs.gov\", \"Contact Name\": \"SAMHSA\", \"Program Code\": \"009:070\", \"Publisher\": \"Substance Abuse and Mental Health Services Administration\", \"Bureau Code\": \"009:30\", \"Public Access Level\": \"public\", \"Harvest Source URI\": \"https://www.samhsa.gov/data/report/2022-teds-annual-report\", \"Last Harvest Performed\": \"2025-07-14 09:24:28\", \"Harvest Source Title\": \"samhsa.gov\", \"Type\": \"ArchivedData\", \"Owner\": \"SAMHSA\", \"Language\": \"en-US\", \"Access Rights\": \"Public - No restrictions on access\", \"View Data Source\": \"https://www.samhsa.gov/data/report/2022-teds-annual-report\"}",
+      "count" : "2",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 615173503,
+    "name" : "Metadata Updates",
+    "dataTypeName" : "text",
+    "description" : "Metadata fields that changed since previous update",
+    "fieldName" : "metadata_updates",
+    "position" : 9,
+    "renderTypeName" : "text",
+    "tableColumnId" : 160560040,
+    "cachedContents" : {
+      "non_null" : "2",
+      "largest" : "{\"updates\": {}, \"additions\": {\"Harvest Source Title\": \"samhsa.gov\", \"Harvest Source URI\": \"https://www.samhsa.gov/data/report/2022-teds-annual-report\", \"Last Harvest Performed\": \"2025-07-14 09:24:28\"}, \"deletions\": {}}",
+      "null" : "0",
+      "top" : [ {
+        "item" : "{\"updates\": {}, \"additions\": {}, \"deletions\": {}}",
+        "count" : "1"
+      }, {
+        "item" : "{\"updates\": {}, \"additions\": {\"Harvest Source Title\": \"samhsa.gov\", \"Harvest Source URI\": \"https://www.samhsa.gov/data/report/2022-teds-annual-report\", \"Last Harvest Performed\": \"2025-07-14 09:24:28\"}, \"deletions\": {}}",
+        "count" : "1"
+      } ],
+      "smallest" : "{\"updates\": {}, \"additions\": {}, \"deletions\": {}}",
+      "count" : "2",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 615173504,
+    "name" : "Column Level Metadata",
+    "dataTypeName" : "text",
+    "description" : "Column level metadata in update",
+    "fieldName" : "column_level_metadata",
+    "position" : 10,
+    "renderTypeName" : "text",
+    "tableColumnId" : 160560041,
+    "cachedContents" : {
+      "non_null" : "2",
+      "largest" : "[]",
+      "null" : "0",
+      "top" : [ {
+        "item" : "[]",
+        "count" : "2"
+      } ],
+      "smallest" : "[]",
+      "count" : "2",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 615173505,
+    "name" : "Column Level Metadata Updates",
+    "dataTypeName" : "text",
+    "description" : "Column level metadata fields that changed since previous update",
+    "fieldName" : "column_level_metadata_updates",
+    "position" : 11,
+    "renderTypeName" : "text",
+    "tableColumnId" : 160560042,
+    "cachedContents" : {
+      "non_null" : "2",
+      "largest" : "[]",
+      "null" : "0",
+      "top" : [ {
+        "item" : "[]",
+        "count" : "2"
+      } ],
+      "smallest" : "[]",
+      "count" : "2",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 615173506,
+    "name" : "Archive Link",
+    "dataTypeName" : "url",
+    "description" : "Link to data that was updated",
+    "fieldName" : "archive_link",
+    "position" : 12,
+    "renderTypeName" : "url",
+    "tableColumnId" : 160560043,
+    "format" : { },
+    "subColumnTypes" : [ "url", "description" ]
+  } ],
+  "grants" : [ {
+    "inherited" : false,
+    "type" : "viewer",
+    "flags" : [ "public" ]
+  } ],
+  "metadata" : {
+    "rowIdentifier" : 615173495
+  },
+  "owner" : {
+    "id" : "taan-vh9z",
+    "createdAt" : 1614043008,
+    "displayName" : "HHS Office of the Chief Data Officer",
+    "screenName" : "HHS Office of the Chief Data Officer",
+    "type" : "team",
+    "members" : [ {
+      "id" : "6md3-j47u",
+      "createdAt" : 1627317712,
+      "displayName" : "Alec Blase",
+      "screenName" : "Alec Blase",
+      "teamId" : 1355175,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "8nk4-igws",
+      "createdAt" : 1608234263,
+      "displayName" : "Anthony.Caponiti@hhs.gov",
+      "profileImageUrlLarge" : "/api/users/8nk4-igws/profile_images/LARGE",
+      "profileImageUrlMedium" : "/api/users/8nk4-igws/profile_images/THUMB",
+      "profileImageUrlSmall" : "/api/users/8nk4-igws/profile_images/TINY",
+      "screenName" : "Anthony.Caponiti@hhs.gov",
+      "teamId" : 1355175,
+      "teamRole" : "owner",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "3vn2-zwg4",
+      "createdAt" : 1766070346,
+      "displayName" : "JESSE ISAACMAN-BECK",
+      "screenName" : "JESSE ISAACMAN-BECK",
+      "teamId" : 1355175,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "4tk6-ykfq",
+      "createdAt" : 1704727173,
+      "disabledAt" : 1752009823,
+      "displayName" : "M. Miles",
+      "screenName" : "M. Miles",
+      "teamId" : 1355175,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    } ]
+  },
+  "query" : { },
+  "rights" : [ "read" ],
+  "tableAuthor" : {
+    "id" : "taan-vh9z",
+    "createdAt" : 1614043008,
+    "displayName" : "HHS Office of the Chief Data Officer",
+    "screenName" : "HHS Office of the Chief Data Officer",
+    "type" : "team",
+    "members" : [ {
+      "id" : "6md3-j47u",
+      "createdAt" : 1627317712,
+      "displayName" : "Alec Blase",
+      "screenName" : "Alec Blase",
+      "teamId" : 1355175,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "8nk4-igws",
+      "createdAt" : 1608234263,
+      "displayName" : "Anthony.Caponiti@hhs.gov",
+      "profileImageUrlLarge" : "/api/users/8nk4-igws/profile_images/LARGE",
+      "profileImageUrlMedium" : "/api/users/8nk4-igws/profile_images/THUMB",
+      "profileImageUrlSmall" : "/api/users/8nk4-igws/profile_images/TINY",
+      "screenName" : "Anthony.Caponiti@hhs.gov",
+      "teamId" : 1355175,
+      "teamRole" : "owner",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "3vn2-zwg4",
+      "createdAt" : 1766070346,
+      "displayName" : "JESSE ISAACMAN-BECK",
+      "screenName" : "JESSE ISAACMAN-BECK",
+      "teamId" : 1355175,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "4tk6-ykfq",
+      "createdAt" : 1704727173,
+      "disabledAt" : 1752009823,
+      "displayName" : "M. Miles",
+      "screenName" : "M. Miles",
+      "teamId" : 1355175,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    } ]
+  },
+  "flags" : [ "default", "ownerMayBeContacted", "restorable", "restorePossibleForType" ]
+}

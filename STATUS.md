@@ -10,7 +10,7 @@ Access test. No source list has been fixed. No collector, snapshot, or dataset c
 
 ## Finished
 
-20 of 61 candidate rows have been investigated: 17 Ready, two Deferred and one awaiting Luke.
+23 of 61 candidate rows have been investigated: 19 Ready, three Deferred and one awaiting Luke.
 
 - [Row 1: Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk](access_test/row_01/record.md). Ready. Four file requests returned data.
 - [Row 2: Census county population estimates](access_test/row_02/record.md). Ready by bulk file. The main workbook and the suggested extension for age, sex, and race returned data in separate tests. Neither file route needs a key.
@@ -39,7 +39,7 @@ Access test. No source list has been fixed. No collector, snapshot, or dataset c
 
 - [Row 21: DEA NFLIS-Drug public data](access_test/row_21/research_20261203T022819Z-35c5d659_32f1cda76e12/record.md). Needs Luke. The public archive index lists 16 years (2007–2022). The publication guide requires written authorization for distribution for a fee. Q-013 concerns free redistribution only. No account is needed for the ZIP.
 
-[`access_test/progress.json`](access_test/progress.json) indexes investigated rows. [`access_test/SUMMARY.md`](access_test/SUMMARY.md) lists all 61 candidates. Row 20 and rows 22 through 61 remain untested. Two suggested extensions remain uninvestigated: rows 36 and 46.
+[`access_test/progress.json`](access_test/progress.json) indexes investigated rows. [`access_test/SUMMARY.md`](access_test/SUMMARY.md) lists all 61 candidates. Rows 24 through 61 remain untested. Two suggested extensions remain uninvestigated: rows 36 and 46.
 
 ## Recovery
 
@@ -70,6 +70,10 @@ The previous run stopped on the HUD User API token exposure in `da57bab`. The CD
 
 - **DEA NFLIS-Drug public data:** DEA’s policy and robots leads returned 403. The NFLIS terms, drug and publications pages initially returned 200 without retained bodies; sanitized retries were retained. The worker reached its call limit without an access record. A GET of the 2022 ZIP returned 200 **before** the nonroutine fee condition was decided. The archive was withheld from publication. Do not repeat the request or import the data pending Q-013. The ZIP is not evidence of permission. The registered query terms forbid commercial use and unauthorized sharing. No registration or separate agreement was accepted. Check the retained archive against its recorded hash if no-fee publication is approved. See the [record](access_test/row_21/research_20261203T022819Z-35c5d659_32f1cda76e12/record.md).
 
+- **[SAMHSA Treatment Episode Data Set, admissions](access_test/row_20/research_20261203T022819Z-35c5d659_0d8801ba93bb/record.md) — Deferred.** The report, series index, detailed tables, migrated study, library, 2023 lead and terms pages returned HTTP 403. HHS metadata verify state reports for 2017–2022, not metro coverage or later releases. Public catalog access is not a product license. Check terms, geography and a small file when a direct official attachment or codebook is found or access changes.
+- **[DEA ARCOS retail drug summary reports](access_test/row_22/research_20261203T022819Z-35c5d659_13c714513598/record.md) — Ready.** The 2024 PDF covers four quarters and 55 jurisdictions in its ZIP-prefix section; buprenorphine is absent as documented. The obsolete directory returned a 404 message with HTTP 200. The guessed HTML file returned 404; the Diversion and DEA robots leads returned 404 and 403. DOJ public-domain terms apply. Use the official PDF index. Verify the 2025 quarters and latest publication dated before January 2017.
+- **[CBP nationwide drug seizures](access_test/row_23/research_20261203T022819Z-35c5d659_e09f04be5661/record.md) — Ready.** The CSV labeled FY22–FY25 contains only FY2023–FY2025. It reports event counts and pounds for 21 field offices and 20 sectors, not counties. CBP permits reuse with source credit requested. Robots excludes two earlier CSV paths and the dictionary. Neither catalog provided an alternative. The dashboard-host robots and two U.S. Code leads returned 404; GovInfo supplied the fiscal-calendar documentation. Verify the months in allowed editions; do not automate requests for the prohibited paths.
+
 Luke’s operator controls at `0644590` approve ordinary attribution, source citation and non-endorsement conditions. Record and observe those conditions. They do not, on their own, require another permission request.
 
 ## In progress
@@ -78,31 +82,31 @@ Q-001 through Q-012 have been acted on. No owner-supplied access test evidence i
 
 ## Blocked work
 
-[Q-013](QUESTIONS.md#q-013-open) blocks public use of the DEA NFLIS-Drug ZIP route. Rows 15 and 19 remain technically Deferred.
+[Q-013](QUESTIONS.md#q-013-open) blocks public use of the DEA NFLIS-Drug ZIP route. Rows 15, 19 and 20 remain technically Deferred.
 
 [Q-001](QUESTIONS.md#q-001-ruled) declines the separate Census Data API agreement for row 2. No Census API key is needed. Ask again only if a collection-period vintage exists only through the API. Collection waits for Luke to fix the source list.
 
 ## Next work
 
-Test row 20, SAMHSA Treatment Episode Data Set, admissions, alongside independent untouched candidates on other hosts. Reuse the confirmed SAMHSA host responses and HHS catalog route from row 19 where applicable. The CDC WONDER droplet and coverage limitations remain separate technical work. Collection still waits for the fixed-source-list ruling.
+Test CDC AtlasPlus, the two state policy products in row 25 and the CMS NPPES provider registry next. The CDC WONDER droplet and coverage limitations remain separate technical work. Collection still waits for the fixed-source-list ruling.
 
 <!-- substancenet-supervisor-status:start -->
 ## Supervisor Status
 
 - **State:** running
 - **Run:** 20261203T022819Z-35c5d659
-- **Updated (UTC):** 2026-12-03T02:44:07.046115+00:00
-- **Completed work units:** 1
-- **Source progress:** 17/61 investigated; 16 Ready; 1 Deferred; 0 Needs Luke; 0 No route; 0 Out
+- **Updated (UTC):** 2026-12-03T02:52:44.417368+00:00
+- **Completed work units:** 2
+- **Source progress:** 20/61 investigated; 17 Ready; 2 Deferred; 1 Needs Luke; 0 No route; 0 Out
 - **Run report path:** results/20261203T022819Z-35c5d659.md
-- **Run API estimate:** $3.877226
-- **Project API estimate:** $66.562729
+- **Run API estimate:** $7.225526
+- **Project API estimate:** $69.911030
 
 **Latest source investigations (subject to coordinator review)**
 
-Row 18: partial. Source API-call limit reached. Preserved artifacts require review.
-Row 19: complete. Recommend Deferred for row 19. SAMHSA’s release index and its catalog-confirmed 2016–2018 tables, region definitions, and shapefile pages returned HTTP 403. Official HHS metadata confirm the 2016–2018 pooled release and state that 2018–2020 estimates are no longer available because of survey-mode concerns. The 2021–2023 lead and the latest publication dated before January 2017 remain unverified. No numerical or boundary file was fetched, no counties were joined, and no owner action is established. Retry when there is a verified official file URL or a change in access. The 24-field record and all 23 saved response bodies passed local provenance, size, hash, and credential-pattern checks.
-Row 21: partial. Source API-call limit reached. Preserved artifacts require review.
+Row 20: complete. Recommend Deferred. Official HHS metadata document annual TEDS admissions reports for 2017–2022 and confirm state-level reporting, but do not verify metropolitan-area coverage or releases for 2023–2025. SAMHSA’s report, detailed tables, migrated SAMHDA study, and product terms lead returned HTTP 403. No numerical sample was requested because product terms and a direct file URL were not established. All 18 saved responses passed provenance and size checks, and all 22 artifacts passed the credential-pattern scan. Retry when an official attachment or codebook is found or access changes.
+Row 22: complete. Recommend Ready for the official DEA bulk PDF route. The Department of Justice public-domain policy applies; the ARCOS-specific notices state no separate reuse restriction. The smallest relevant PDF, the 2024 report, returned HTTP 200 and passed validation: 4,905,620 bytes, 178 pages, six report sections, and 55 state and territory codes in the ZIP3 section. It contains four quarterly columns and omits buprenorphine as DEA notes. HEAD requests confirmed nine linked reporting years from 2017 through 2025, totaling 128,675,252 advertised bytes, plus a 2016 reporting-year file. The exact quarters in the 2025 PDF and the latest publication dated before January 2017 remain unverified. Seven HTML originals were quarantined outside the worktrees; only labeled sanitized copies are available for import. Hash, size, and credential scans passed.
+Row 23: complete. Recommend Ready for the public CBP bulk CSV route. After reviewing CBP’s public-domain notice and robots rules, the test returned an original 778,350-byte CSV with 7,337 rows, 21 Office of Field Operations field offices, and 20 U.S. Border Patrol sectors. The measures are event counts and aggregate pounds. The file is labeled FY22–FY25 but contains all 12 months of FY2023–FY2025 and no FY2022 rows. No county attribution or source-value changes were made. The newest listed release is FY24–FY27 through October. CBP robots rules disallow the two oldest listed CSV paths and the data dictionary; neither federal catalog identified an alternative. Earlier observations and October–December 2025 remain unverified. All 19 saved responses passed provenance, size, and hash checks, and the artifact scan found zero credential-pattern matches.
 
 **Reason**
 

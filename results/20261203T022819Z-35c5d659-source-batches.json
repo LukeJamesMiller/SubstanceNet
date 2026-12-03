@@ -1084,5 +1084,440 @@
     "parallelism": 3,
     "review_required": true,
     "checkpoint_path": "/home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T022819Z-35c5d659/batch_0002.json"
+  },
+  {
+    "results": [
+      {
+        "row": 20,
+        "status": "complete",
+        "summary": "Recommend Deferred. Official HHS metadata document annual TEDS admissions reports for 2017\u20132022 and confirm state-level reporting, but do not verify metropolitan-area coverage or releases for 2023\u20132025. SAMHSA\u2019s report, detailed tables, migrated SAMHDA study, and product terms lead returned HTTP 403. No numerical sample was requested because product terms and a direct file URL were not established. All 18 saved responses passed provenance and size checks, and all 22 artifacts passed the credential-pattern scan. Retry when an official attachment or codebook is found or access changes.",
+        "record": "access_test/row_20/research_20261203T022819Z-35c5d659_0d8801ba93bb/record.md",
+        "proposed_questions": [],
+        "api_calls": 18,
+        "review_required": true,
+        "artifact_paths": [
+          "access_test/row_20/research_20261203T022819Z-35c5d659_0d8801ba93bb/evidence/bare-samhda-robots.txt",
+          "access_test/row_20/research_20261203T022819Z-35c5d659_0d8801ba93bb/evidence/catalog-teds.json",
+          "access_test/row_20/research_20261203T022819Z-35c5d659_0d8801ba93bb/evidence/latest-confirmed-report.html",
+          "access_test/row_20/research_20261203T022819Z-35c5d659_0d8801ba93bb/evidence/legacy-2004-current.html",
+          "access_test/row_20/research_20261203T022819Z-35c5d659_0d8801ba93bb/evidence/legacy-2004-study.html",
+          "access_test/row_20/research_20261203T022819Z-35c5d659_0d8801ba93bb/evidence/legacy-2004-www.html",
+          "access_test/row_20/research_20261203T022819Z-35c5d659_0d8801ba93bb/evidence/library-robots.txt",
+          "access_test/row_20/research_20261203T022819Z-35c5d659_0d8801ba93bb/evidence/library-terms.html",
+          "access_test/row_20/research_20261203T022819Z-35c5d659_0d8801ba93bb/evidence/report-archive-profile.json",
+          "access_test/row_20/research_20261203T022819Z-35c5d659_0d8801ba93bb/evidence/samhda-robots.txt",
+          "access_test/row_20/research_20261203T022819Z-35c5d659_0d8801ba93bb/evidence/searchable-teds-library.html",
+          "access_test/row_20/research_20261203T022819Z-35c5d659_0d8801ba93bb/evidence/series-samhsa.html",
+          "access_test/row_20/research_20261203T022819Z-35c5d659_0d8801ba93bb/evidence/teds-annual-2023-lead.html",
+          "access_test/row_20/research_20261203T022819Z-35c5d659_0d8801ba93bb/evidence/teds-detailed-2021.html",
+          "access_test/row_20/research_20261203T022819Z-35c5d659_0d8801ba93bb/evidence/teds-msa-catalog.json",
+          "access_test/row_20/research_20261203T022819Z-35c5d659_0d8801ba93bb/evidence/teds-puf-lead.html",
+          "access_test/row_20/research_20261203T022819Z-35c5d659_0d8801ba93bb/evidence/teds-short.json",
+          "access_test/row_20/research_20261203T022819Z-35c5d659_0d8801ba93bb/evidence/terms-data.html",
+          "access_test/row_20/research_20261203T022819Z-35c5d659_0d8801ba93bb/probe.py",
+          "access_test/row_20/research_20261203T022819Z-35c5d659_0d8801ba93bb/record.md",
+          "access_test/row_20/research_20261203T022819Z-35c5d659_0d8801ba93bb/requests.jsonl",
+          "access_test/row_20/research_20261203T022819Z-35c5d659_0d8801ba93bb/validate.py"
+        ],
+        "validation_errors": [],
+        "elapsed_seconds": 183.413,
+        "artifacts": [
+          {
+            "path": "access_test/row_20/research_20261203T022819Z-35c5d659_0d8801ba93bb/evidence/bare-samhda-robots.txt",
+            "bytes": 134,
+            "sha256": "34ccdc351dc93dbf30a8630521968421091e3ed19c31a16e32c2eabb55c6a73a"
+          },
+          {
+            "path": "access_test/row_20/research_20261203T022819Z-35c5d659_0d8801ba93bb/evidence/catalog-teds.json",
+            "bytes": 1489508,
+            "sha256": "2b84c558b52d0b7449890d639b65c45874405bf1a2905bb8324b23709dc4a5f9"
+          },
+          {
+            "path": "access_test/row_20/research_20261203T022819Z-35c5d659_0d8801ba93bb/evidence/latest-confirmed-report.html",
+            "bytes": 118,
+            "sha256": "58bf2215b395dcac74c009aa98701854e43cbe54a1cd3a95fee6a647ca9910d4"
+          },
+          {
+            "path": "access_test/row_20/research_20261203T022819Z-35c5d659_0d8801ba93bb/evidence/legacy-2004-current.html",
+            "bytes": 118,
+            "sha256": "58bf2215b395dcac74c009aa98701854e43cbe54a1cd3a95fee6a647ca9910d4"
+          },
+          {
+            "path": "access_test/row_20/research_20261203T022819Z-35c5d659_0d8801ba93bb/evidence/legacy-2004-study.html",
+            "bytes": 134,
+            "sha256": "34ccdc351dc93dbf30a8630521968421091e3ed19c31a16e32c2eabb55c6a73a"
+          },
+          {
+            "path": "access_test/row_20/research_20261203T022819Z-35c5d659_0d8801ba93bb/evidence/legacy-2004-www.html",
+            "bytes": 134,
+            "sha256": "34ccdc351dc93dbf30a8630521968421091e3ed19c31a16e32c2eabb55c6a73a"
+          },
+          {
+            "path": "access_test/row_20/research_20261203T022819Z-35c5d659_0d8801ba93bb/evidence/library-robots.txt",
+            "bytes": 118,
+            "sha256": "58bf2215b395dcac74c009aa98701854e43cbe54a1cd3a95fee6a647ca9910d4"
+          },
+          {
+            "path": "access_test/row_20/research_20261203T022819Z-35c5d659_0d8801ba93bb/evidence/library-terms.html",
+            "bytes": 118,
+            "sha256": "58bf2215b395dcac74c009aa98701854e43cbe54a1cd3a95fee6a647ca9910d4"
+          },
+          {
+            "path": "access_test/row_20/research_20261203T022819Z-35c5d659_0d8801ba93bb/evidence/report-archive-profile.json",
+            "bytes": 19329,
+            "sha256": "9fc3c3b15e91494abf7ebbe3c1c1e0560d2b3cd394877af10a35a73fc73ec085"
+          },
+          {
+            "path": "access_test/row_20/research_20261203T022819Z-35c5d659_0d8801ba93bb/evidence/samhda-robots.txt",
+            "bytes": 134,
+            "sha256": "34ccdc351dc93dbf30a8630521968421091e3ed19c31a16e32c2eabb55c6a73a"
+          },
+          {
+            "path": "access_test/row_20/research_20261203T022819Z-35c5d659_0d8801ba93bb/evidence/searchable-teds-library.html",
+            "bytes": 118,
+            "sha256": "58bf2215b395dcac74c009aa98701854e43cbe54a1cd3a95fee6a647ca9910d4"
+          },
+          {
+            "path": "access_test/row_20/research_20261203T022819Z-35c5d659_0d8801ba93bb/evidence/series-samhsa.html",
+            "bytes": 118,
+            "sha256": "58bf2215b395dcac74c009aa98701854e43cbe54a1cd3a95fee6a647ca9910d4"
+          },
+          {
+            "path": "access_test/row_20/research_20261203T022819Z-35c5d659_0d8801ba93bb/evidence/teds-annual-2023-lead.html",
+            "bytes": 118,
+            "sha256": "58bf2215b395dcac74c009aa98701854e43cbe54a1cd3a95fee6a647ca9910d4"
+          },
+          {
+            "path": "access_test/row_20/research_20261203T022819Z-35c5d659_0d8801ba93bb/evidence/teds-detailed-2021.html",
+            "bytes": 118,
+            "sha256": "58bf2215b395dcac74c009aa98701854e43cbe54a1cd3a95fee6a647ca9910d4"
+          },
+          {
+            "path": "access_test/row_20/research_20261203T022819Z-35c5d659_0d8801ba93bb/evidence/teds-msa-catalog.json",
+            "bytes": 129,
+            "sha256": "9c7ad693cc92675d64e59f389ed3453271f44273488a968d5c42a1bb4230ace8"
+          },
+          {
+            "path": "access_test/row_20/research_20261203T022819Z-35c5d659_0d8801ba93bb/evidence/teds-puf-lead.html",
+            "bytes": 118,
+            "sha256": "58bf2215b395dcac74c009aa98701854e43cbe54a1cd3a95fee6a647ca9910d4"
+          },
+          {
+            "path": "access_test/row_20/research_20261203T022819Z-35c5d659_0d8801ba93bb/evidence/teds-short.json",
+            "bytes": 664022,
+            "sha256": "bb9dcfdc8d1886fffe04b9c298447691f25609338d5566fe420f5c5e8e2faf9d"
+          },
+          {
+            "path": "access_test/row_20/research_20261203T022819Z-35c5d659_0d8801ba93bb/evidence/terms-data.html",
+            "bytes": 118,
+            "sha256": "58bf2215b395dcac74c009aa98701854e43cbe54a1cd3a95fee6a647ca9910d4"
+          },
+          {
+            "path": "access_test/row_20/research_20261203T022819Z-35c5d659_0d8801ba93bb/probe.py",
+            "bytes": 4421,
+            "sha256": "705e847eefabf041fe11320447085bfd6e69236cd33382d94e50e635d7fe09ad"
+          },
+          {
+            "path": "access_test/row_20/research_20261203T022819Z-35c5d659_0d8801ba93bb/record.md",
+            "bytes": 16582,
+            "sha256": "ff43f8bf62ecdfc1263d790619efd8a016e67f708243f0c0997590d8c2d114da"
+          },
+          {
+            "path": "access_test/row_20/research_20261203T022819Z-35c5d659_0d8801ba93bb/requests.jsonl",
+            "bytes": 7344,
+            "sha256": "7a6e843322115d8ef3f73fa0de170269c0ae2b47ab55ea59c6416eb64dfcc9c9"
+          },
+          {
+            "path": "access_test/row_20/research_20261203T022819Z-35c5d659_0d8801ba93bb/validate.py",
+            "bytes": 5793,
+            "sha256": "cb2a291e58191815f2f3d1c51993ab3052327e9dc9e89a2feeee68667e8a5ff3"
+          }
+        ],
+        "recovery_path": null
+      },
+      {
+        "row": 22,
+        "status": "complete",
+        "summary": "Recommend Ready for the official DEA bulk PDF route. The Department of Justice public-domain policy applies; the ARCOS-specific notices state no separate reuse restriction. The smallest relevant PDF, the 2024 report, returned HTTP 200 and passed validation: 4,905,620 bytes, 178 pages, six report sections, and 55 state and territory codes in the ZIP3 section. It contains four quarterly columns and omits buprenorphine as DEA notes. HEAD requests confirmed nine linked reporting years from 2017 through 2025, totaling 128,675,252 advertised bytes, plus a 2016 reporting-year file. The exact quarters in the 2025 PDF and the latest publication dated before January 2017 remain unverified. Seven HTML originals were quarantined outside the worktrees; only labeled sanitized copies are available for import. Hash, size, and credential scans passed.",
+        "record": "access_test/row_22/research_20261203T022819Z-35c5d659_13c714513598/record.md",
+        "proposed_questions": [],
+        "api_calls": 21,
+        "review_required": true,
+        "artifact_paths": [
+          "access_test/row_22/research_20261203T022819Z-35c5d659_13c714513598/evidence/arcos-main.sanitized.html",
+          "access_test/row_22/research_20261203T022819Z-35c5d659_13c714513598/evidence/arcos-retail.sanitized.html",
+          "access_test/row_22/research_20261203T022819Z-35c5d659_13c714513598/evidence/dea-robots.body",
+          "access_test/row_22/research_20261203T022819Z-35c5d659_13c714513598/evidence/diversion-index.sanitized.html",
+          "access_test/row_22/research_20261203T022819Z-35c5d659_13c714513598/evidence/diversion-robots.sanitized.html",
+          "access_test/row_22/research_20261203T022819Z-35c5d659_13c714513598/evidence/diversion-security.sanitized.html",
+          "access_test/row_22/research_20261203T022819Z-35c5d659_13c714513598/evidence/justice-policy.body",
+          "access_test/row_22/research_20261203T022819Z-35c5d659_13c714513598/evidence/justice-robots.body",
+          "access_test/row_22/research_20261203T022819Z-35c5d659_13c714513598/evidence/report-archive.sanitized.html",
+          "access_test/row_22/research_20261203T022819Z-35c5d659_13c714513598/evidence/report-index.sanitized.html",
+          "access_test/row_22/research_20261203T022819Z-35c5d659_13c714513598/evidence/test-2024.body",
+          "access_test/row_22/research_20261203T022819Z-35c5d659_13c714513598/pdf_extract.cc",
+          "access_test/row_22/research_20261203T022819Z-35c5d659_13c714513598/probe.py",
+          "access_test/row_22/research_20261203T022819Z-35c5d659_13c714513598/record.md",
+          "access_test/row_22/research_20261203T022819Z-35c5d659_13c714513598/redactions.json",
+          "access_test/row_22/research_20261203T022819Z-35c5d659_13c714513598/requests.jsonl",
+          "access_test/row_22/research_20261203T022819Z-35c5d659_13c714513598/sanitize_website.py",
+          "access_test/row_22/research_20261203T022819Z-35c5d659_13c714513598/validate.py"
+        ],
+        "validation_errors": [],
+        "elapsed_seconds": 230.474,
+        "artifacts": [
+          {
+            "path": "access_test/row_22/research_20261203T022819Z-35c5d659_13c714513598/evidence/arcos-main.sanitized.html",
+            "bytes": 34427,
+            "sha256": "593d93221d192ef360e980abd1e404682a570ef3b403e25faf478f2e6c449ad2"
+          },
+          {
+            "path": "access_test/row_22/research_20261203T022819Z-35c5d659_13c714513598/evidence/arcos-retail.sanitized.html",
+            "bytes": 35027,
+            "sha256": "3e51a4e023b416c6dfc0dd58ee8c53999b9ae5f6a16a7632648ea6674e88cfa7"
+          },
+          {
+            "path": "access_test/row_22/research_20261203T022819Z-35c5d659_13c714513598/evidence/dea-robots.body",
+            "bytes": 379,
+            "sha256": "1b18565398fecaac635259c1f87c51a5d1283e995411662809591214473c2f2c"
+          },
+          {
+            "path": "access_test/row_22/research_20261203T022819Z-35c5d659_13c714513598/evidence/diversion-index.sanitized.html",
+            "bytes": 35027,
+            "sha256": "3e51a4e023b416c6dfc0dd58ee8c53999b9ae5f6a16a7632648ea6674e88cfa7"
+          },
+          {
+            "path": "access_test/row_22/research_20261203T022819Z-35c5d659_13c714513598/evidence/diversion-robots.sanitized.html",
+            "bytes": 35027,
+            "sha256": "3e51a4e023b416c6dfc0dd58ee8c53999b9ae5f6a16a7632648ea6674e88cfa7"
+          },
+          {
+            "path": "access_test/row_22/research_20261203T022819Z-35c5d659_13c714513598/evidence/diversion-security.sanitized.html",
+            "bytes": 40610,
+            "sha256": "b334043b3bc5bbbb1e5620f661a80d2651ab308ed49f8c3dd0bc8ca4f1459137"
+          },
+          {
+            "path": "access_test/row_22/research_20261203T022819Z-35c5d659_13c714513598/evidence/justice-policy.body",
+            "bytes": 70068,
+            "sha256": "6e0bdc474461049772e6d824980b967d91fd28e5c83f95ff45177b4544322d79"
+          },
+          {
+            "path": "access_test/row_22/research_20261203T022819Z-35c5d659_13c714513598/evidence/justice-robots.body",
+            "bytes": 2651,
+            "sha256": "5a6c68cbc08ddf71ad9a952c2bf9df7df22184a354ca6599ac8fda9f03d52a8e"
+          },
+          {
+            "path": "access_test/row_22/research_20261203T022819Z-35c5d659_13c714513598/evidence/report-archive.sanitized.html",
+            "bytes": 32545,
+            "sha256": "09aa5f5edd5e2a0d1268f406190b7998bdbc214ae6509280685843a81bf32ea4"
+          },
+          {
+            "path": "access_test/row_22/research_20261203T022819Z-35c5d659_13c714513598/evidence/report-index.sanitized.html",
+            "bytes": 64372,
+            "sha256": "3a631e99326bba294ea9c5ed8df6df72a1b9622f0b8fcd7d4c03d6d0d8e9fd12"
+          },
+          {
+            "path": "access_test/row_22/research_20261203T022819Z-35c5d659_13c714513598/evidence/test-2024.body",
+            "bytes": 4905620,
+            "sha256": "ecb7bcf79085cff04037952655429b71a02837c7ba9288141e78198add1d8202"
+          },
+          {
+            "path": "access_test/row_22/research_20261203T022819Z-35c5d659_13c714513598/pdf_extract.cc",
+            "bytes": 703,
+            "sha256": "e06f24dd9d4733feb9ef01898d153595a9e93822a50972b4d95436f1b69308a0"
+          },
+          {
+            "path": "access_test/row_22/research_20261203T022819Z-35c5d659_13c714513598/probe.py",
+            "bytes": 3391,
+            "sha256": "a93ab1707a742a9289a458ab89eff7a57089919f9018f59ad7908fc8200bea13"
+          },
+          {
+            "path": "access_test/row_22/research_20261203T022819Z-35c5d659_13c714513598/record.md",
+            "bytes": 14950,
+            "sha256": "5ccac4994500b6669e35b4fa2be6a927d1d3b9dd875e651d2c6437bda1627d52"
+          },
+          {
+            "path": "access_test/row_22/research_20261203T022819Z-35c5d659_13c714513598/redactions.json",
+            "bytes": 4926,
+            "sha256": "7cd9411710f6fed78f81363af0cf430bfc6d059975c361c21106cf5ae5454988"
+          },
+          {
+            "path": "access_test/row_22/research_20261203T022819Z-35c5d659_13c714513598/requests.jsonl",
+            "bytes": 8570,
+            "sha256": "37a89ae259dc0be7193e88c530f02340520f864bd8469353f5d4bcc410dbe578"
+          },
+          {
+            "path": "access_test/row_22/research_20261203T022819Z-35c5d659_13c714513598/sanitize_website.py",
+            "bytes": 2606,
+            "sha256": "38ea8decd9fd3c4d27794600f8b7f0dc1561cbd4330fb02625c9c543c86e1075"
+          },
+          {
+            "path": "access_test/row_22/research_20261203T022819Z-35c5d659_13c714513598/validate.py",
+            "bytes": 6974,
+            "sha256": "28d7ca7af2360a8394a725e67fc97c105537c649438e801084afaa8eb789faf5"
+          }
+        ],
+        "recovery_path": null
+      },
+      {
+        "row": 23,
+        "status": "complete",
+        "summary": "Recommend Ready for the public CBP bulk CSV route. After reviewing CBP\u2019s public-domain notice and robots rules, the test returned an original 778,350-byte CSV with 7,337 rows, 21 Office of Field Operations field offices, and 20 U.S. Border Patrol sectors. The measures are event counts and aggregate pounds. The file is labeled FY22\u2013FY25 but contains all 12 months of FY2023\u2013FY2025 and no FY2022 rows. No county attribution or source-value changes were made. The newest listed release is FY24\u2013FY27 through October. CBP robots rules disallow the two oldest listed CSV paths and the data dictionary; neither federal catalog identified an alternative. Earlier observations and October\u2013December 2025 remain unverified. All 19 saved responses passed provenance, size, and hash checks, and the artifact scan found zero credential-pattern matches.",
+        "record": "access_test/row_23/research_20261203T022819Z-35c5d659_e09f04be5661/record.md",
+        "proposed_questions": [],
+        "api_calls": 22,
+        "review_required": true,
+        "artifact_paths": [
+          "access_test/row_23/research_20261203T022819Z-35c5d659_e09f04be5661/candidate.response",
+          "access_test/row_23/research_20261203T022819Z-35c5d659_e09f04be5661/catalog-current.response",
+          "access_test/row_23/research_20261203T022819Z-35c5d659_e09f04be5661/catalog-robots.response",
+          "access_test/row_23/research_20261203T022819Z-35c5d659_e09f04be5661/catalog-search.response",
+          "access_test/row_23/research_20261203T022819Z-35c5d659_e09f04be5661/cbp-policy.response",
+          "access_test/row_23/research_20261203T022819Z-35c5d659_e09f04be5661/cbp-robots.response",
+          "access_test/row_23/research_20261203T022819Z-35c5d659_e09f04be5661/check_evidence.py",
+          "access_test/row_23/research_20261203T022819Z-35c5d659_e09f04be5661/copyright.response",
+          "access_test/row_23/research_20261203T022819Z-35c5d659_e09f04be5661/dashboard-host-robots.response",
+          "access_test/row_23/research_20261203T022819Z-35c5d659_e09f04be5661/dashboard.response",
+          "access_test/row_23/research_20261203T022819Z-35c5d659_e09f04be5661/dhs-data-index-target.response",
+          "access_test/row_23/research_20261203T022819Z-35c5d659_e09f04be5661/dhs-data-index.response",
+          "access_test/row_23/research_20261203T022819Z-35c5d659_e09f04be5661/dhs-robots.response",
+          "access_test/row_23/research_20261203T022819Z-35c5d659_e09f04be5661/fy22-fy25.response",
+          "access_test/row_23/research_20261203T022819Z-35c5d659_e09f04be5661/govinfo-fiscal-year.response",
+          "access_test/row_23/research_20261203T022819Z-35c5d659_e09f04be5661/govinfo-robots.response",
+          "access_test/row_23/research_20261203T022819Z-35c5d659_e09f04be5661/portal.response",
+          "access_test/row_23/research_20261203T022819Z-35c5d659_e09f04be5661/probe.py",
+          "access_test/row_23/research_20261203T022819Z-35c5d659_e09f04be5661/record.md",
+          "access_test/row_23/research_20261203T022819Z-35c5d659_e09f04be5661/requests.json",
+          "access_test/row_23/research_20261203T022819Z-35c5d659_e09f04be5661/uscode-fiscal-year-section.response",
+          "access_test/row_23/research_20261203T022819Z-35c5d659_e09f04be5661/uscode-fiscal-year.response",
+          "access_test/row_23/research_20261203T022819Z-35c5d659_e09f04be5661/uscode-robots.response"
+        ],
+        "validation_errors": [],
+        "elapsed_seconds": 213.083,
+        "artifacts": [
+          {
+            "path": "access_test/row_23/research_20261203T022819Z-35c5d659_e09f04be5661/candidate.response",
+            "bytes": 104311,
+            "sha256": "af179476b2b155e6234314cebc44ab81006a99fd16be1b759c62233a15182e2f"
+          },
+          {
+            "path": "access_test/row_23/research_20261203T022819Z-35c5d659_e09f04be5661/catalog-current.response",
+            "bytes": 132699,
+            "sha256": "68a8e91ad4574abb5cb20be57e9bc02ecfe8e0c99649e54fcf32d0887d0d9398"
+          },
+          {
+            "path": "access_test/row_23/research_20261203T022819Z-35c5d659_e09f04be5661/catalog-robots.response",
+            "bytes": 157,
+            "sha256": "8c5ed3bd234a802efe10349b17749c514dd58315d5b7c1a8197cd589af93517d"
+          },
+          {
+            "path": "access_test/row_23/research_20261203T022819Z-35c5d659_e09f04be5661/catalog-search.response",
+            "bytes": 162,
+            "sha256": "9e17cb15dd75bbbd5dbb984eda674863c3b10ab72613cf8a39a00c3e11a8492a"
+          },
+          {
+            "path": "access_test/row_23/research_20261203T022819Z-35c5d659_e09f04be5661/cbp-policy.response",
+            "bytes": 92031,
+            "sha256": "4feff896cabdf11cf6386125fbb0eb29d8683cf753a218819a9af91c1f97216a"
+          },
+          {
+            "path": "access_test/row_23/research_20261203T022819Z-35c5d659_e09f04be5661/cbp-robots.response",
+            "bytes": 2431,
+            "sha256": "07151bb4dfddb54087bfdd9ed293791340386eea4e2f54cf899eb395da6d3055"
+          },
+          {
+            "path": "access_test/row_23/research_20261203T022819Z-35c5d659_e09f04be5661/check_evidence.py",
+            "bytes": 5854,
+            "sha256": "b088ea90362e2c92e9bb1e5e20975a61a3bb6c574aa2b87c6cc08ff71c649602"
+          },
+          {
+            "path": "access_test/row_23/research_20261203T022819Z-35c5d659_e09f04be5661/copyright.response",
+            "bytes": 92351,
+            "sha256": "537506ed2a39a55a5110c5e15848a743c61b6caf66a367501361ad2403393a9e"
+          },
+          {
+            "path": "access_test/row_23/research_20261203T022819Z-35c5d659_e09f04be5661/dashboard-host-robots.response",
+            "bytes": 787,
+            "sha256": "003b5229ff5bf2a3c7506e8797869a66707c4088c8c9f283c0501f2b661e7a21"
+          },
+          {
+            "path": "access_test/row_23/research_20261203T022819Z-35c5d659_e09f04be5661/dashboard.response",
+            "bytes": 105012,
+            "sha256": "862a70714d9eb9b55f7a42b7e9feffcaad9c66666cf80a2ec5371845ae1e543d"
+          },
+          {
+            "path": "access_test/row_23/research_20261203T022819Z-35c5d659_e09f04be5661/dhs-data-index-target.response",
+            "bytes": 907915,
+            "sha256": "e438ab7ce74f3c3a40780144c3298530ac110e7101f7e131ddc4804210190d65"
+          },
+          {
+            "path": "access_test/row_23/research_20261203T022819Z-35c5d659_e09f04be5661/dhs-data-index.response",
+            "bytes": 494,
+            "sha256": "0a3fd552a37cc5bbbb3865bbba2a07cb12dd3cb447b546708d6e69df899c5086"
+          },
+          {
+            "path": "access_test/row_23/research_20261203T022819Z-35c5d659_e09f04be5661/dhs-robots.response",
+            "bytes": 2277,
+            "sha256": "42148c1eff6fdb66cb5db2985e859be2737e9a437423be92d085dd7c4647a349"
+          },
+          {
+            "path": "access_test/row_23/research_20261203T022819Z-35c5d659_e09f04be5661/fy22-fy25.response",
+            "bytes": 778350,
+            "sha256": "18bfc4d35541a1a060e1fcbe1c29a2a25ce3a3146f82f719ee60840b3b3318cc"
+          },
+          {
+            "path": "access_test/row_23/research_20261203T022819Z-35c5d659_e09f04be5661/govinfo-fiscal-year.response",
+            "bytes": 3420,
+            "sha256": "5ae752432302d625754820bf1d51c1e71d4ef0a4fa7f269cbf9852108ade425c"
+          },
+          {
+            "path": "access_test/row_23/research_20261203T022819Z-35c5d659_e09f04be5661/govinfo-robots.response",
+            "bytes": 5092,
+            "sha256": "44c5698f1245cef059b8722b6108a87a128c61dbf4c25fbe11402952b805309c"
+          },
+          {
+            "path": "access_test/row_23/research_20261203T022819Z-35c5d659_e09f04be5661/portal.response",
+            "bytes": 124345,
+            "sha256": "786aac11b76746714e7dc5ec8ba4eda7e35440ee3595e0ace320cbc068e3b630"
+          },
+          {
+            "path": "access_test/row_23/research_20261203T022819Z-35c5d659_e09f04be5661/probe.py",
+            "bytes": 5762,
+            "sha256": "65e4b08a3c760760e6f60199fd4b8434c9c340892ac3508e64edc75d458b4507"
+          },
+          {
+            "path": "access_test/row_23/research_20261203T022819Z-35c5d659_e09f04be5661/record.md",
+            "bytes": 16442,
+            "sha256": "37f45ead0c7e81b1fe742d23730ac32954bb56af7ff0fcc3aaa8c22df3588ab4"
+          },
+          {
+            "path": "access_test/row_23/research_20261203T022819Z-35c5d659_e09f04be5661/requests.json",
+            "bytes": 9902,
+            "sha256": "30208c045ea41e41c0370d57f2dafb45e2608e5469222531a70cfb56fdfa7dc5"
+          },
+          {
+            "path": "access_test/row_23/research_20261203T022819Z-35c5d659_e09f04be5661/uscode-fiscal-year-section.response",
+            "bytes": 5940,
+            "sha256": "efdc6701bd8788549629df2913ebaddd0b7947af5a109dcb0d34738628fe0b2b"
+          },
+          {
+            "path": "access_test/row_23/research_20261203T022819Z-35c5d659_e09f04be5661/uscode-fiscal-year.response",
+            "bytes": 5940,
+            "sha256": "efdc6701bd8788549629df2913ebaddd0b7947af5a109dcb0d34738628fe0b2b"
+          },
+          {
+            "path": "access_test/row_23/research_20261203T022819Z-35c5d659_e09f04be5661/uscode-robots.response",
+            "bytes": 30,
+            "sha256": "0b9f42d75d476d82d4f6dee98423dd0d030fe380669ee52c6129b0365077b2dd"
+          }
+        ],
+        "recovery_path": null
+      }
+    ],
+    "elapsed_seconds": 231.664,
+    "api_calls": 61,
+    "parallelism": 3,
+    "review_required": true,
+    "checkpoint_path": "/home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T022819Z-35c5d659/batch_0003.json"
   }
 ]

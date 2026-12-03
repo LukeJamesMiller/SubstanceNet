@@ -118,11 +118,28 @@
     "reason": "SAMHSA returned HTTP 403 for the release index and edition-specific table and geography pages. No verified direct data link or reuse policy was obtained.",
     "next_action": "When an official attachment URL or changed access is available, check terms and test the smallest published substate table."
   },
+  "20": {
+    "record": "access_test/row_20/research_20261203T022819Z-35c5d659_0d8801ba93bb/record.md",
+    "result": "Deferred",
+    "question_numbers": [],
+    "reason": "SAMHSA product and terms pages returned HTTP 403. No numerical file URL was verified.",
+    "next_action": "Check the product terms and test a minimal file on discovery of a verified attachment or changed access."
+  },
   "21": {
     "record": "access_test/row_21/research_20261203T022819Z-35c5d659_32f1cda76e12/record.md",
     "result": "Needs Luke",
     "question_numbers": [
       "Q-013"
     ]
+  },
+  "22": {
+    "record": "access_test/row_22/research_20261203T022819Z-35c5d659_13c714513598/record.md",
+    "result": "Ready",
+    "question_numbers": []
+  },
+  "23": {
+    "record": "access_test/row_23/research_20261203T022819Z-35c5d659_e09f04be5661/record.md",
+    "result": "Ready",
+    "question_numbers": []
   }
 }
