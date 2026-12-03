@@ -1,0 +1,90 @@
+[
+  {
+    "variable": "USPS",
+    "source_name": "USPS",
+    "definition": "United States Postal Service State Abbreviation",
+    "unit": "code",
+    "reference": "https://www.census.gov/programs-surveys/geography/technical-documentation/records-layout/gaz-record-layouts.2025.html",
+    "note": "No conversion."
+  },
+  {
+    "variable": "GEOID",
+    "source_name": "GEOID",
+    "definition": "Geographic Identifier - fully concatenated geographic code (State FIPS and County FIPS)",
+    "unit": "code",
+    "reference": "https://www.census.gov/programs-surveys/geography/technical-documentation/records-layout/gaz-record-layouts.2025.html",
+    "note": "No conversion."
+  },
+  {
+    "variable": "GEOIDFQ",
+    "source_name": "GEOIDFQ",
+    "definition": "Fully qualified geographic identifier - used to join to data.census.gov data tables",
+    "unit": "code",
+    "reference": "https://www.census.gov/programs-surveys/geography/technical-documentation/records-layout/gaz-record-layouts.2025.html",
+    "note": "GEOIDFQ starts in 2025."
+  },
+  {
+    "variable": "ANSICODE",
+    "source_name": "ANSICODE",
+    "definition": "American National Standards Institute code",
+    "unit": "code",
+    "reference": "https://www.census.gov/programs-surveys/geography/technical-documentation/records-layout/gaz-record-layouts.2025.html",
+    "note": "No conversion."
+  },
+  {
+    "variable": "NAME",
+    "source_name": "NAME",
+    "definition": "Name",
+    "unit": "text",
+    "reference": "https://www.census.gov/programs-surveys/geography/technical-documentation/records-layout/gaz-record-layouts.2025.html",
+    "note": "No conversion."
+  },
+  {
+    "variable": "ALAND",
+    "source_name": "ALAND",
+    "definition": "Land Area (square meters) - Created for statistical purposes only",
+    "unit": "square meters",
+    "reference": "https://www.census.gov/programs-surveys/geography/technical-documentation/records-layout/gaz-record-layouts.2025.html",
+    "note": "No conversion."
+  },
+  {
+    "variable": "AWATER",
+    "source_name": "AWATER",
+    "definition": "Water Area (square meters) - Created for statistical purposes only",
+    "unit": "square meters",
+    "reference": "https://www.census.gov/programs-surveys/geography/technical-documentation/records-layout/gaz-record-layouts.2025.html",
+    "note": "No conversion."
+  },
+  {
+    "variable": "ALAND_SQMI",
+    "source_name": "ALAND_SQMI",
+    "definition": "Land Area (square miles) - Created for statistical purposes only",
+    "unit": "square miles",
+    "reference": "https://www.census.gov/programs-surveys/geography/technical-documentation/records-layout/gaz-record-layouts.2025.html",
+    "note": "No conversion."
+  },
+  {
+    "variable": "AWATER_SQMI",
+    "source_name": "AWATER_SQMI",
+    "definition": "Water Area (square miles) - Created for statistical purposes only",
+    "unit": "square miles",
+    "reference": "https://www.census.gov/programs-surveys/geography/technical-documentation/records-layout/gaz-record-layouts.2025.html",
+    "note": "No conversion."
+  },
+  {
+    "variable": "INTPTLAT",
+    "source_name": "INTPTLAT",
+    "definition": "Latitude (decimal degrees) First character is blank or \"-\" denoting North or South latitude respectively",
+    "unit": "decimal degrees",
+    "reference": "https://www.census.gov/programs-surveys/geography/technical-documentation/records-layout/gaz-record-layouts.2025.html",
+    "note": "No conversion."
+  },
+  {
+    "variable": "INTPTLONG",
+    "source_name": "INTPTLONG",
+    "definition": "Longitude (decimal degrees) First character is blank or \"-\" denoting East or West longitude respectively",
+    "unit": "decimal degrees",
+    "reference": "https://www.census.gov/programs-surveys/geography/technical-documentation/records-layout/gaz-record-layouts.2025.html",
+    "note": "No conversion."
+  }
+]
