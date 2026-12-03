@@ -10,7 +10,7 @@ Access test. No source list has been fixed. No collector, snapshot, or dataset c
 
 ## Finished
 
-53 of 61 candidates have been investigated. Of 45 assessed rows, 37 are Ready, one is Out and seven await Luke for the primary route. Eight additional rows are technically Deferred.
+56 of 61 candidates have been investigated. Of 48 assessed rows, 39 are Ready, one is Out and eight await Luke for the primary route. Eight additional rows are technically Deferred.
 
 - [Row 1: Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk](access_test/row_01/record.md). Ready. Four file requests returned data.
 - [Row 2: Census county population estimates](access_test/row_02/record.md). Ready by bulk file. The main workbook and the suggested extension for age, sex, and race returned data in separate tests. Neither file route needs a key.
@@ -39,7 +39,7 @@ Access test. No source list has been fixed. No collector, snapshot, or dataset c
 
 - [Row 21: DEA NFLIS-Drug public data](access_test/row_21/research_20261203T022819Z-35c5d659_32f1cda76e12/record.md). Needs Luke. The public archive index lists 16 years (2007–2022). The publication guide requires written authorization for distribution for a fee. Q-013 concerns free redistribution only. No account is needed for the ZIP.
 
-[`access_test/progress.json`](access_test/progress.json) indexes investigated rows. [`access_test/SUMMARY.md`](access_test/SUMMARY.md) lists all 61 candidates. Rows 54 through 61 remain untested. All four suggested extensions have been investigated. The row 46 incident archive itself has not been fetched.
+[`access_test/progress.json`](access_test/progress.json) indexes investigated rows. [`access_test/SUMMARY.md`](access_test/SUMMARY.md) lists all 61 candidates. Rows 55, 56, 58, 60 and 61 remain untested. All four suggested extensions have been investigated. The row 46 incident archive itself has not been fetched.
 
 ## Recovery
 
@@ -128,6 +128,12 @@ The previous run stopped on the HUD User API token exposure in `da57bab`. The CD
 
 - **[Opportunity Insights Social Capital Atlas](access_test/row_53/research_20261203T022819Z-35c5d659_dd1b5a43bce0/record.md) — Needs Luke.** The package and terms pages returned empty 202 replies. The license and README redirected to signed storage. Neither destination was contacted. The Nature article redirected, the Meta page returned a shell, and the working paper exceeded the size cap. Citation is approved but publication rights remain unknown. Q-021 concerns handling the two documentation redirects, not county data access. Read the actual license before testing. Only sanitized copies of five website responses are public.
 
+- **[Census county adjacency file](access_test/row_54/research_20261203T022819Z-35c5d659_844314f43248/record.md) — Ready.** The 2025 file contains 3,235 county identifiers. All 18,958 directed neighbor records have reverse records. Ten counties have blank neighbor fields. The Census open-data and citation terms apply. All requests succeeded. Check the original 2010 publication date rather than using its server timestamp.
+
+- **[IRS county-to-county migration](access_test/row_57/research_20261203T022819Z-35c5d659_219f17b22c9a/record.md) — Ready.** The 2023–24 District of Columbia workbook returned 3,018 outgoing and 2,319 incoming returns for Montgomery County, Maryland. The privacy and migration pages state no file reuse restriction. Two license leads returned 404; historical CSV headers gave no lengths. Check the pre-2017 release date, publication inventory and whole-series size. Preserve d and −1 markers.
+
+- **[FHWA National Highway System](access_test/row_59/research_20261203T022819Z-35c5d659_29babc761c0d/record.md) — Needs Luke.** Both identified vintages require original metadata with every distribution. Routine acknowledgment is authorized; Q-022 concerns the additional condition. Both archive leads and two agency policy leads returned 403. The FHWA privacy lead redirected, and the federal catalog search returned 404. The FHWA layer 0 query for schema returned an application error; its service lists layer 16. The DOI robots lead redirected. After a favorable ruling, test a single feature from the BTS layer and verify historical vintages, jurisdictions and export sizes.
+
 Luke’s operator controls at `0644590` approve ordinary attribution, source citation and non-endorsement conditions. Record and observe those conditions. They do not, on their own, require another permission request.
 
 ## In progress
@@ -135,6 +141,8 @@ Luke’s operator controls at `0644590` approve ordinary attribution, source cit
 Q-001 through Q-012 have been acted on. No owner-supplied access test evidence is awaiting review.
 
 ## Blocked work
+
+Q-022 blocks the FHWA National Highway System geometry test.
 
 Q-020 blocks the MIT Election Lab guestbook download. Q-021 blocks signed documentation links for the Opportunity Insights Social Capital Atlas.
 
@@ -154,7 +162,7 @@ Q-020 blocks the MIT Election Lab guestbook download. Q-021 blocks signed docume
 
 ## Next work
 
-Test untouched candidates starting with the Census county adjacency file, IRS county-to-county migration and FHWA National Highway System. Choose independent hosts where possible. The CDC WONDER droplet and coverage limitations remain separate technical work. Collection still waits for the fixed-source-list ruling.
+Test untouched candidates starting with ACS county-to-county commuting flows, Meta Social Connectedness Index and NOAA county climate series. Choose independent hosts where possible. The CDC WONDER droplet and coverage limitations remain separate technical work. Collection still waits for the fixed-source-list ruling.
 
 <!-- substancenet-supervisor-status:start -->
 ## Supervisor Status

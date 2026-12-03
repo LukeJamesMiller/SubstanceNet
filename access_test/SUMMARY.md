@@ -57,18 +57,18 @@ A dash means that the row has not been tested. A result applies to the access te
 | 51 | [MIT Election Lab county presidential returns](row_51/research_20261203T022819Z-35c5d659_7c8699b13d42/record.md) | Dataverse file | Guest terms and identity-bearing guestbook | Data CC0; guest terms unverified | Two headers and methodology request returned 400 | 2020 and 2024 elections; 17 releases in period | Distinct original files in period: 105,201,177 bytes | Needs Luke | [Q-020](../QUESTIONS.md#q-020-open) |
 | 52 | [Joint Economic Committee social capital index](row_52/research_20261203T022819Z-35c5d659_f57f008f87cd/record.md) | Senate workbook and interactive maps | None for workbook | Cite the Social Capital Project | 3,142 county IDs; 2,992 index scores | April 2018 cross-section | 2,773,642 bytes | Ready | None |
 | 53 | [Opportunity Insights Social Capital Atlas](row_53/research_20261203T022819Z-35c5d659_dd1b5a43bce0/record.md) | County CSV; Atlas visualization | Signed redirects for documentation | Other; license not read | No county request | August 2022 release | 717,799 bytes advertised | Needs Luke | [Q-021](../QUESTIONS.md#q-021-open) |
-| 54 | Census county adjacency file | — | — | — | Not tested | — | — | — | — |
+| 54 | [Census county adjacency file](row_54/research_20261203T022819Z-35c5d659_844314f43248/record.md) | National text files | None | Census open data; citation | 18,958 directed neighbor pairs; ten counties without neighbors | 2023, 2024 and 2025; preceding vintage 2010 | 4,021,508 bytes including 2010 | Ready | None |
 | 55 | ACS county-to-county commuting flows | — | — | — | Not tested | — | — | — | — |
 | 56 | LEHD origin-destination files | — | — | — | Not tested | — | — | — | — |
-| 57 | IRS county-to-county migration | — | — | — | Not tested | — | — | — | — |
+| 57 | [IRS county-to-county migration](row_57/research_20261203T022819Z-35c5d659_219f17b22c9a/record.md) | Excel, CSV and ZIP | None | Pages silent about file reuse | DC county inflow and outflow sheets returned | 2016–17 through 2023–24 pairs touch scope | 39,115-byte test; current combined ZIP 12,479,226 bytes | Ready | None |
 | 58 | ACS county-to-county migration flows | — | — | — | Not tested | — | — | — | — |
-| 59 | FHWA National Highway System | — | — | — | Not tested | — | — | — | — |
+| 59 | [FHWA National Highway System](row_59/research_20261203T022819Z-35c5d659_29babc761c0d/record.md) | Feature API and bulk download | Metadata condition | Other publication condition | No geometry requested | May 2024 and August 2025 vintages listed | Export size not stated | Needs Luke | [Q-022](../QUESTIONS.md#q-022-open) |
 | 60 | [Meta Social Connectedness Index](https://data.humdata.org/dataset/social-connectedness-index) | — | — | — | Not tested | — | — | — | — |
 | 61 | NOAA county climate series (nClimDiv) | — | — | — | Not tested | — | — | — | — |
 
 ## What Luke must supply
 
-Three publication decisions, one historical series scope decision, two signed-link handling decisions, one guestbook download, one manual documentation check and one manual historical access route need owner decisions. No credential is requested.
+Four publication decisions, one historical series scope decision, two signed-link handling decisions, one guestbook download, one manual documentation check and one manual historical access route need owner decisions. No credential is requested.
 
 | Source | What is needed | Where to get it | Environment variable | Question |
 |---|---|---|---|---|
@@ -81,3 +81,4 @@ Three publication decisions, one historical series scope decision, two signed-li
 | FBI Crime Data Explorer | Decide how to handle temporary signed links for two archives | [FBI download service](https://cde.ucr.cjis.gov/LATEST/webapp/#/pages/downloads) | None | [Q-019](../QUESTIONS.md#q-019-open) |
 | MIT Election Lab county presidential returns | Perform one guestbook test personally or leave access pending | [Harvard Dataverse](https://doi.org/10.7910/DVN/VOQCHQ) | None | [Q-020](../QUESTIONS.md#q-020-open) |
 | Opportunity Insights Social Capital Atlas | Decide how to handle signed license and README links | [Official package](https://data.humdata.org/dataset/85ee8e10-0c66-4635-b997-79b6fad44c71) | None | [Q-021](../QUESTIONS.md#q-021-open) |
+| FHWA National Highway System | Decide whether to include the original metadata with each distribution | [August 2025 item](https://www.arcgis.com/sharing/rest/content/items/dce9f09392eb474c8ad8e6a78416279b?f=json) | None | [Q-022](../QUESTIONS.md#q-022-open) |
