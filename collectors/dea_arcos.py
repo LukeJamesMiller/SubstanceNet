@@ -11,6 +11,7 @@ import time
 from pypdf import PdfReader
 from arcos_predecessor import collect_predecessor
 from profile_arcos_predecessor import profile as profile_predecessor
+from profile_arcos_sections import profile as profile_sections
 from census_gazetteer import ROOT, SNAPSHOTS, digest, download, save_json
 
 EVIDENCE = ROOT / 'access_test/row_22/research_20261203T022819Z-35c5d659_13c714513598'
@@ -80,6 +81,7 @@ def collect(label, end_month):
         time.sleep(1)
     collect_predecessor(label, end_month)
     profile_predecessor(label)
+    profile_sections(label)
 
 
 if __name__ == '__main__':
