@@ -191,3 +191,47 @@ If one source needs my browser, a missing credential, an unresolved substantive 
 Update STATUS.md after each completed batch and on failure. Distinguish recovered, still Deferred, selected, collected, partially collected, and blocked sources. Give file and byte counts where known, the next action, and anything I must do. Preserve truthful collection gaps; do not mark a partial snapshot or the whole project complete.
 
 Stay within the currently authorized run and project budgets and duration, preserving the cumulative spending ledger. If ending normally with technical follow-up outstanding, use a documented paused closeout. The supervisor continues to enforce hard time and spending limits. Later scientific construction choices, reference parameters, and base-parameter rulings remain mine.
+
+### Owner ruling: stop comparisons between source versions
+
+Collect the required observations using the approved source releases.
+Stop collecting older revisions solely to compare versions. Do not
+compute or report differences in values or records between source
+versions, build revision histories, or reconstruct what each earlier
+revision would have shown.
+
+For MIT Election Lab county presidential returns, use the three already
+validated version-17 originals. Cancel the request in Q-035 for the
+19 additional files from versions 1–16. I authorize you to record this
+ruling in QUESTIONS.md, mark Q-035 ruled, and update the fixed-source-list
+entry accordingly. Those older revisions are outside the required
+collection scope; their absence is not a collection gap. Do not replace
+the approved version 17 with version 20 or another later release.
+
+Preserve the approved collection period and source-specific release
+constraints. Collect distinct files when needed for different observation
+periods, separately selected products, required predecessor releases,
+or applicable geographic definitions. Do not calculate differences
+between those editions. Q-036 concerns a separate Eviction Lab product
+and is not resolved by this instruction.
+
+Stop mandatory same-end-month redownloads and additional snapshots
+created solely to compare their contents. This instruction supersedes
+the conflicting comparison requirements in specification section 4.7
+and the mandatory repeat-download/change-comparison test in section 4.8,
+item 12. Future authorized updates may collect the required data and
+record their provenance without producing cross-version difference reports.
+
+Verify collection and parsing locally using the saved originals. Retain
+checksums, manifest checks, format and coverage validation, and verification
+that derived tables faithfully reconstruct the originals they were built
+from. Retain suppression, geographic-identifier, and credential checks.
+Label local verification accurately; do not describe it as a fresh
+publisher download or terms check.
+
+Preserve files, provenance, and completed work already recorded. Apply
+existing terms requirements before future downloads. Remove canceled
+version-comparison tasks from the active work queue and completion
+requirements. Update STATUS.md and the relevant records, then continue
+authorized collection without another approval. Existing spending limits
+and instructions to continue other unblocked sources remain in force.
