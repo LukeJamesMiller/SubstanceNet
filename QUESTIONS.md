@@ -553,7 +553,7 @@ Ruling:Approved, option (a). Authorize the direct county-file test and publicati
 
 Acted on: 2026-12-03, 4a56c46.
 
-## Q-027 (open)
+## Q-027 (ruled)
 
 Asked: 2026-12-03
 
@@ -569,7 +569,9 @@ Done meanwhile: Checked the permitted archive index, 77-entry iTable menu and sa
 
 Ruling: option a.  It's here: https://github.com/LukeJamesMiller/SubstanceNet/blob/main/CAINC35.zip
 
-## Q-028 (open)
+Acted on: 2026-12-03, f1a3db8.
+
+## Q-028 (ruled)
 
 Asked: 2026-12-03
 
@@ -585,7 +587,9 @@ Done meanwhile: Verified the signed-out directory capture under Q-018. It lists 
 
 Ruling: option a.  It's here: https://raw.githubusercontent.com/LukeJamesMiller/SubstanceNet/refs/heads/main/county_eviction_estimates_2000_2018.csv
 
-## Q-029 (open)
+Acted on: 2026-12-03, f1a3db8.
+
+## Q-029 (ruled)
 
 Asked: 2026-12-03
 
@@ -600,3 +604,5 @@ Blocked: The numerical county test and publication under these restrictions. No 
 Done meanwhile: Retrieved and verified the two documentation PDFs under Q-021. The README reports that seven counties were excluded under disclosure restrictions. The advertised 717,799-byte CSV was not requested.
 
 Ruling:option a
+
+Acted on: 2026-12-03, f1a3db8.
