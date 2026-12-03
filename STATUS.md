@@ -10,6 +10,8 @@ Access test. **Awaiting Luke’s fixed-source-list ruling in [Q-034](QUESTIONS.m
 
 The [access summary](access_test/SUMMARY.md) and [source index](access_test/progress.json) give the current row results. Collection is blocked on Q-034. Section 3 is empty. No collector, snapshot or dataset class exists.
 
+The [proposal checks](results/20261203T204137Z-1427b9ae.md#access-test-checks-specification-section-28) found 61 records and 61 summary rows. Missing publisher provenance for manual files and incomplete historical coverage remain documented limitations. No source request was repeated.
+
 ## Historical access-test log
 
 Entries below preserve the sequence of tests and rulings. Earlier status labels and requests for owner action are historical, not outstanding decisions.

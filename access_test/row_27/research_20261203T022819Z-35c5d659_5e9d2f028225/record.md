@@ -41,7 +41,7 @@
 | HRSA policy leads | [Data portal disclaimer lead](requests/site-policy.json), HTTP 404; [agency policy lead](requests/agency-policy.json), HTTP 403. |
 | Robots | [Data portal](requests/robots-data.hrsa.gov.json) 200; [HRSA main website](requests/robots-www.hrsa.gov.json) 403; [Bureau of Health Workforce](requests/robots-bhw.hrsa.gov.json) 403; [candidate GIS host](requests/robots-gisportal.hrsa.gov.json) 404; [HHS policy site](requests/robots-www.hhs.gov.json) 403; [HHS catalog](requests/robots-healthdata.gov.json) 200; [Data.gov catalog](requests/robots-catalog.data.gov.json) 200; [Federal Register](requests/robots-www.federalregister.gov.json) 200. |
 
-**Terms result:** [Share-alike](https://opendatacommons.org/licenses/odbl/1.0/), subject to scope confirmation. ODbL 1.0 §4.4(a) says:
+**Terms result:** [Share-alike](https://opendatacommons.org/licenses/odbl/1.0/), applied to both designation files under [Q-016](../../../QUESTIONS.md#q-016-ruled). ODbL 1.0 §4.4(a) says:
 
 > Any Derivative Database that You Publicly Use must be only under
 > the terms of:
