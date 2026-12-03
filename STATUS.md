@@ -232,22 +232,22 @@ All eight Deferred rows await new official routes or changed access. No individu
 <!-- substancenet-supervisor-status:start -->
 ## Supervisor Status
 
-- **State:** running
+- **State:** stopped
 - **Run:** 20261203T204137Z-1427b9ae
-- **Updated (UTC):** 2026-12-03T20:41:38.920189+00:00
-- **Completed work units:** 0
+- **Updated (UTC):** 2026-12-03T20:46:53.526664+00:00
+- **Completed work units:** 1
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** No publication has been attempted in this run yet.
+- **Ordinary work published:** 3 project publication operation(s) completed. Unfinished changes, if any, remain local.
 - **Run report path:** results/20261203T204137Z-1427b9ae.md
-- **Run API estimate:** $0.000000
-- **Project API estimate:** $133.841168
+- **Run API estimate:** $2.727972
+- **Project API estimate:** $136.569140
 
 **Reason**
 
-The manually initiated supervisor run is active.
+paused: Reran the offline checks for all 61 candidates: 52 are Ready, one is Out, and eight remain Deferred. Each Deferred source has a documented barrier and next step, but no new route or changed access supports a retry now. Published the corrected status and run report in commit c13252a. Q-034 remains open on the proposed source list. No phase gate passed, and collection has not begun.
 
 **Next action**
 
-See the project progress below and the current run report.
+Review recorded technical follow-up and source evidence, then initiate the next run. Existing approvals remain in force.
 
 <!-- substancenet-supervisor-status:end -->
