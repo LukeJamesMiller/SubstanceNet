@@ -65,21 +65,21 @@ Test row 16, CMS Medicare Part D opioid prescribing rates by geography. It is th
 <!-- substancenet-supervisor-status:start -->
 ## Supervisor Status
 
-- **State:** running
+- **State:** failed
 - **Run:** 20261202T235009Z-607a44a9
-- **Updated (UTC):** 2026-12-02T23:50:10.208128+00:00
-- **Completed work units:** 0
-- **Ordinary work published:** No publication has been attempted in this run yet.
+- **Updated (UTC):** 2026-12-03T01:40:41.670291+00:00
+- **Completed work units:** 16
+- **Ordinary work published:** 31 project publication operation(s) completed. Unfinished changes, if any, remain local.
 - **Run report path:** results/20261202T235009Z-607a44a9.md
-- **Run API estimate:** $0.000000
-- **Project API estimate:** $27.262762
+- **Run API estimate:** $35.065523
+- **Project API estimate:** $62.328286
 
 **Reason**
 
-The manually initiated supervisor run is active.
+IntegrityFailure: The row 16 CMS Medicare Part D access test passed locally, but GitHub rejected commit 7a828984 because four saved CMS.gov pages contain a Mapbox Secret Access Token. This new incident is not covered by the historical HUD override. The unit was not published. The failure is recorded in STATUS.md and the run report. Work stopped without a bypass, push retry, or history rewrite.
 
 **Next action**
 
-See the project progress below and the current run report.
+Resolve or explicitly override the reported blocker, then rerun with --resume-incomplete.
 
 <!-- substancenet-supervisor-status:end -->
