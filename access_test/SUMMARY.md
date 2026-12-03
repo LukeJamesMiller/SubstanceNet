@@ -54,9 +54,9 @@ A dash means that the row has not been tested. A result applies to the access te
 | 48 | [CDC Social Vulnerability Index](row_48/research_20261203T022819Z-35c5d659_52da2aba29f6/record.md) | County CSV or geodatabase selector | None apparent | Whole-file terms unverified | No county file requested | 2018, 2020 and 2022 reference years; release inventory incomplete | Not stated | Deferred | None |
 | 49 | [USDA rural-urban continuum codes](row_49/research_20261203T022819Z-35c5d659_eb8f5910591a/record.md) | Bulk workbooks; alternate CSV | None | Reuse not stated; recommended citation | Both workbooks verified | 2023 edition; preceding 2013 edition | Workbooks total 582,556 bytes | Ready | None |
 | 50 | [FCC broadband data](row_50/research_20261203T022819Z-35c5d659_04bab0d9fa1c/record.md) | Historical Form 477 API and file; newer map and API | None on tested resource API | June 2017 file public domain; no endorsement | One provider and technology in an Autauga County block | Nine semiannual Form 477 dates in 2017–2021 catalog; later coverage incomplete | June 2017 profile lists 70,168,830 records; bytes not stated | Ready | None |
-| 51 | MIT Election Lab county presidential returns | — | — | — | Not tested | — | — | — | — |
-| 52 | Joint Economic Committee social capital index | — | — | — | Not tested | — | — | — | — |
-| 53 | Opportunity Insights Social Capital Atlas | — | — | — | Not tested | — | — | — | — |
+| 51 | [MIT Election Lab county presidential returns](row_51/research_20261203T022819Z-35c5d659_7c8699b13d42/record.md) | Dataverse file | Guest terms and identity-bearing guestbook | Data CC0; guest terms unverified | Two headers and methodology request returned 400 | 2020 and 2024 elections; 17 releases in period | Distinct original files in period: 105,201,177 bytes | Needs Luke | [Q-020](../QUESTIONS.md#q-020-open) |
+| 52 | [Joint Economic Committee social capital index](row_52/research_20261203T022819Z-35c5d659_f57f008f87cd/record.md) | Senate workbook and interactive maps | None for workbook | Cite the Social Capital Project | 3,142 county IDs; 2,992 index scores | April 2018 cross-section | 2,773,642 bytes | Ready | None |
+| 53 | [Opportunity Insights Social Capital Atlas](row_53/research_20261203T022819Z-35c5d659_dd1b5a43bce0/record.md) | County CSV; Atlas visualization | Signed redirects for documentation | Other; license not read | No county request | August 2022 release | 717,799 bytes advertised | Needs Luke | [Q-021](../QUESTIONS.md#q-021-open) |
 | 54 | Census county adjacency file | — | — | — | Not tested | — | — | — | — |
 | 55 | ACS county-to-county commuting flows | — | — | — | Not tested | — | — | — | — |
 | 56 | LEHD origin-destination files | — | — | — | Not tested | — | — | — | — |
@@ -68,7 +68,7 @@ A dash means that the row has not been tested. A result applies to the access te
 
 ## What Luke must supply
 
-Three publication decisions, one historical series scope decision, one signed-link handling decision, one manual documentation check and one manual historical access route need owner decisions. No credential is requested.
+Three publication decisions, one historical series scope decision, two signed-link handling decisions, one guestbook download, one manual documentation check and one manual historical access route need owner decisions. No credential is requested.
 
 | Source | What is needed | Where to get it | Environment variable | Question |
 |---|---|---|---|---|
@@ -79,3 +79,5 @@ Three publication decisions, one historical series scope decision, one signed-li
 | BEA county personal income | Decide whether to retain the discontinued transfer detail table as a candidate | [BEA discontinued tables](https://www.bea.gov/itable/discontinued-data-tables) | None | [Q-017](../QUESTIONS.md#q-017-open) |
 | Eviction Lab | Inspect national county-file inventory and reuse notices; download nothing | [National download index](https://data-downloads.evictionlab.org/#estimating-eviction-prevalance-across-us/) | None | [Q-018](../QUESTIONS.md#q-018-open) |
 | FBI Crime Data Explorer | Decide how to handle temporary signed links for two archives | [FBI download service](https://cde.ucr.cjis.gov/LATEST/webapp/#/pages/downloads) | None | [Q-019](../QUESTIONS.md#q-019-open) |
+| MIT Election Lab county presidential returns | Perform one guestbook test personally or leave access pending | [Harvard Dataverse](https://doi.org/10.7910/DVN/VOQCHQ) | None | [Q-020](../QUESTIONS.md#q-020-open) |
+| Opportunity Insights Social Capital Atlas | Decide how to handle signed license and README links | [Official package](https://data.humdata.org/dataset/85ee8e10-0c66-4635-b997-79b6fad44c71) | None | [Q-021](../QUESTIONS.md#q-021-open) |

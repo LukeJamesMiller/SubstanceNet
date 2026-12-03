@@ -121,7 +121,7 @@ def verify_record_and_scan():
     assert tuple(field for field, value in fields) == EXPECTED_FIELDS
     for link in re.findall(r'\]\(([^)]+)\)', record):
         if not link.startswith('https://'):
-            assert (ROOT / link).exists(), link
+            assert (ROOT / link.split('#', 1)[0]).exists(), link
     scanned = 0
     for path in ROOT.rglob('*'):
         if path.is_file() and '__pycache__' not in path.parts:

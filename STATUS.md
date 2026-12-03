@@ -10,7 +10,7 @@ Access test. No source list has been fixed. No collector, snapshot, or dataset c
 
 ## Finished
 
-50 of 61 candidates have been investigated. Of 42 assessed rows, 36 are Ready, one is Out and five await Luke for the primary route. Eight additional rows are technically Deferred.
+53 of 61 candidates have been investigated. Of 45 assessed rows, 37 are Ready, one is Out and seven await Luke for the primary route. Eight additional rows are technically Deferred.
 
 - [Row 1: Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk](access_test/row_01/record.md). Ready. Four file requests returned data.
 - [Row 2: Census county population estimates](access_test/row_02/record.md). Ready by bulk file. The main workbook and the suggested extension for age, sex, and race returned data in separate tests. Neither file route needs a key.
@@ -39,7 +39,7 @@ Access test. No source list has been fixed. No collector, snapshot, or dataset c
 
 - [Row 21: DEA NFLIS-Drug public data](access_test/row_21/research_20261203T022819Z-35c5d659_32f1cda76e12/record.md). Needs Luke. The public archive index lists 16 years (2007–2022). The publication guide requires written authorization for distribution for a fee. Q-013 concerns free redistribution only. No account is needed for the ZIP.
 
-[`access_test/progress.json`](access_test/progress.json) indexes investigated rows. [`access_test/SUMMARY.md`](access_test/SUMMARY.md) lists all 61 candidates. Rows 51 through 61 remain untested. All four suggested extensions have been investigated. The row 46 incident archive itself has not been fetched.
+[`access_test/progress.json`](access_test/progress.json) indexes investigated rows. [`access_test/SUMMARY.md`](access_test/SUMMARY.md) lists all 61 candidates. Rows 54 through 61 remain untested. All four suggested extensions have been investigated. The row 46 incident archive itself has not been fetched.
 
 ## Recovery
 
@@ -122,6 +122,12 @@ The previous run stopped on the HUD User API token exposure in `da57bab`. The CD
 
 - **[FCC broadband data](access_test/row_50/research_20261203T022819Z-35c5d659_04bab0d9fa1c/record.md) — Ready.** The public-domain June 2017 Form 477 API returned one Alabama block record, not a county rate. The alternate API required authentication, the area query timed out, and the CSV header gave no usable size. The bulk index, policy, current map, county summary and API guide returned 403. The Help Center home page served a challenge; its public article inventory worked. Look for a dated public Broadband Data Collection county file and its notices. Do not extend the historical license to the newer files or use the licensed location Fabric.
 
+- **[MIT Election Lab county presidential returns](access_test/row_51/research_20261203T022819Z-35c5d659_7c8699b13d42/record.md) — Needs Luke.** The file headers and methodology request returned 400. The guestbook requires name, email, institution and position. The deposit is CC0; no guest terms were accepted. Site and policy pages returned empty 202 or 403 replies; the application terms API worked. The guide robots returned 404. Q-020 asks for one signed-out test of the version 17 original. Check native geography and missing votes only after a file is available.
+
+- **[Joint Economic Committee social capital index](access_test/row_52/research_20261203T022819Z-35c5d659_f57f008f87cd/record.md) — Ready.** The April 2018 workbook returned 2,992 scores and 150 blanks. Citation is approved. The alternate project path returned 403, and two old ranking and citation links returned 404. The old policy link redirected to a not-found page. Use the working Senate workbook. Verify whether the edition changed: 95 counties have a score without all four subindices, while the report describes 103.
+
+- **[Opportunity Insights Social Capital Atlas](access_test/row_53/research_20261203T022819Z-35c5d659_dd1b5a43bce0/record.md) — Needs Luke.** The package and terms pages returned empty 202 replies. The license and README redirected to signed storage. Neither destination was contacted. The Nature article redirected, the Meta page returned a shell, and the working paper exceeded the size cap. Citation is approved but publication rights remain unknown. Q-021 concerns handling the two documentation redirects, not county data access. Read the actual license before testing. Only sanitized copies of five website responses are public.
+
 Luke’s operator controls at `0644590` approve ordinary attribution, source citation and non-endorsement conditions. Record and observe those conditions. They do not, on their own, require another permission request.
 
 ## In progress
@@ -129,6 +135,8 @@ Luke’s operator controls at `0644590` approve ordinary attribution, source cit
 Q-001 through Q-012 have been acted on. No owner-supplied access test evidence is awaiting review.
 
 ## Blocked work
+
+Q-020 blocks the MIT Election Lab guestbook download. Q-021 blocks signed documentation links for the Opportunity Insights Social Capital Atlas.
 
 [Q-019](QUESTIONS.md#q-019-open) blocks the FBI signed archive routes.
 
@@ -146,7 +154,7 @@ Q-001 through Q-012 have been acted on. No owner-supplied access test evidence i
 
 ## Next work
 
-Test untouched candidates starting with MIT Election Lab county presidential returns, Joint Economic Committee social capital index and Opportunity Insights Social Capital Atlas. Choose independent hosts where possible. The CDC WONDER droplet and coverage limitations remain separate technical work. Collection still waits for the fixed-source-list ruling.
+Test untouched candidates starting with the Census county adjacency file, IRS county-to-county migration and FHWA National Highway System. Choose independent hosts where possible. The CDC WONDER droplet and coverage limitations remain separate technical work. Collection still waits for the fixed-source-list ruling.
 
 <!-- substancenet-supervisor-status:start -->
 ## Supervisor Status
