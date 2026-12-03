@@ -1,0 +1,125 @@
+{
+  "responseHeader":{
+    "zkConnected":true,
+    "status":0,
+    "QTime":32,
+    "params":{
+      "q":"\"IQVIA Xponent\" AND \"prescriptions\" AND \"county\"",
+      "fl":"title,url,description",
+      "rows":"15",
+      "wt":"json"
+    }
+  },
+  "response":{
+    "numFound":9,
+    "start":0,
+    "numFoundExact":true,
+    "docs":[
+      {
+        "description":[
+          "The number of naloxone prescriptions dispensed from retail pharmacies increased substantially from 2012 to 2018, including a 106% increase from 2017 to 2018 alone.",
+          "The number of naloxone prescriptions dispensed from retail pharmacies increased substantially from 2012 to 2018, including a 106% increase from 2017 to 2018 alone."
+        ],
+        "title":"Vital Signs: Pharmacy-Based Naloxone Dispensing — United States, 2012–2018 | MMWR",
+        "url":"https://www.cdc.gov/mmwr/volumes/68/wr/mm6831e1.htm"
+      },
+      {
+        "description":[
+          "During 2011–2015, gastroschisis prevalence was 4.5 per 10,000 live births, which was 10% higher than the prevalence during 2006–2010. An ecologic analysis found a higher prevalence of gastroschisis where opioid prescriptions rates were high, supporting epidemiologic data suggesting an association between opioid use during pregnancy and gastroschisis.",
+          "During 2011–2015, gastroschisis prevalence was 4.5 per 10,000 live births, which was 10% higher than the prevalence during 2006–2010. An ecologic analysis found a higher prevalence of gastroschisis where opioid prescriptions rates were high, supporting epidemiologic data suggesting an association between opioid use during pregnancy and gastroschisis."
+        ],
+        "title":"Gastroschisis Trends and Ecologic Link to Opioid Prescription Rates — United States, 2006–2015 | MMWR",
+        "url":"https://www.cdc.gov/mmwr/volumes/68/wr/mm6802a2.htm"
+      },
+      {
+        "description":[
+          "This report describes Buprenorphine access in urban and rural areas during 2019–2025.",
+          "This report describes Buprenorphine access in urban and rural areas during 2019–2025."
+        ],
+        "title":"Buprenorphine Dispensed by Pharmacies and Administered in Emergency Departments in Urban and Rural Areas — United States, 2019–2025 | MMWR",
+        "url":"https://www.cdc.gov/mmwr/volumes/75/wr/mm7533a2.htm"
+      },
+      {
+        "title":"Vital Signs: Pharmacy-Based Naloxone Dispensing — United States, 2012–2018",
+        "url":"https://www.cdc.gov/mmwr/volumes/68/wr/pdfs/mm6831e1-h.pdf"
+      },
+      {
+        "title":"Gastroschisis Trends and Ecologic Link to Opioid Prescription Rates — United States, 2006–2015",
+        "url":"https://www.cdc.gov/mmwr/volumes/68/wr/pdfs/mm6802a2-h.pdf"
+      },
+      {
+        "title":"Use of Nowcasting to Estimate Real-Time Transmission Trends During a Measles Outbreak — South Carolina, October 2025–March 2026",
+        "url":"https://www.cdc.gov/mmwr/volumes/75/wr/pdfs/mm7533a2-h.pdf"
+      },
+      {
+        "title":"Morbidity and Mortality Weekly Report, Volume 68, Issue Number 31",
+        "url":"https://www.cdc.gov/mmwr/volumes/68/wr/pdfs/mm6831-h.pdf"
+      },
+      {
+        "title":"MMWR, Volume 75, Issue 33 — August 27, 2026",
+        "url":"https://www.cdc.gov/mmwr/volumes/75/wr/pdfs/mm7533-h.pdf"
+      },
+      {
+        "title":"Morbidity and Mortality Weekly Report, Volume 68, Issue Number 2",
+        "url":"https://www.cdc.gov/mmwr/volumes/68/wr/pdfs/mm6802-h.pdf"
+      }
+    ]
+  },
+  "facet_counts":{
+    "facet_queries":{ },
+    "facet_fields":{ },
+    "facet_ranges":{ },
+    "facet_intervals":{ },
+    "facet_heatmaps":{ }
+  },
+  "highlighting":{
+    "https://www.cdc.gov/mmwr/volumes/68/wr/mm6831e1.htm":{ },
+    "https://www.cdc.gov/mmwr/volumes/68/wr/mm6802a2.htm":{
+      "strippedContent":["CDC requested annual data from U.S. population-based birth defects surveillance programs to assess the prevalence of gastroschisis during 2006–2015. The case definition for gastroschisis was based on the British Pediatric Association Classification of Diseases code (756.71), the International Classification of Diseases, Ninth Revision, Clinical Modification code (756.79 before October 1, 2009, and 756.73 thereafter because 756.79 was a shared code with omphalocele), or the International Classification of Diseases, Tenth Revision, Clinical Modification code (Q79.3 after October 1, 2015). Gastroschisis cases included all pregnancy outcomes (i.e., live births, fetal deaths, terminations, and unspecified nonlive births). The total number of live births in the same catchment area were used as denominators. Twenty states* provided data on gastroschisis by year, maternal age group, and maternal race/ethnicity. Births from these 20 state surveillance programs accounted for approximately 47% of all U.S. births. To provide a sufficient number of subjects for each comparison category, birth years were pooled into two 5-year periods (2006–2010 and 2011–2015). For each year during 2006–2015, <b>IQVIA Xponent</b>† provided CDC with <b>county</b>-specific opioid <b>prescription</b> rate categories (low = <57.2 opioid <b>prescriptions</b> per 100 persons per year; medium = 57.2–82.3; high = 82.4–112.5; and very high = >112.5) (6). The IQVIA <b>county</b>-specific opioid <b>prescription</b> rates were calculated by dividing the number of opioid <b>prescriptions</b> in each <b>county</b> by the U.S. Censu"]
+    },
+    "https://www.cdc.gov/mmwr/volumes/75/wr/mm7533a2.htm":{ },
+    "https://www.cdc.gov/mmwr/volumes/68/wr/pdfs/mm6831e1-h.pdf":{ },
+    "https://www.cdc.gov/mmwr/volumes/68/wr/pdfs/mm6802a2-h.pdf":{
+      "strippedContent":["The total number of live births in the same catchment area were used as denominators.\nTwenty states* provided data on gastroschisis by year, mater- nal age group, and maternal race/ethnicity. Births from these 20 state surveillance programs accounted for approximately 47% of all U.S. births. To provide a sufficient number of subjects for each comparison category, birth years were pooled into two 5-year periods (2006–2010 and 2011–2015). For each year during 2006–2015, <b>IQVIA Xponent</b>† provided CDC with <b>county</b>-specific opioid <b>prescription</b> rate categories (low = <57.2 opioid <b>prescriptions</b> per 100 persons per year; medium = 57.2–82.3; high = 82.4–112.5; and very high = >112.5) (6). The IQVIA <b>county</b>-specific opioid <b>prescription</b> rates were calculated by dividing the number of opioid <b>prescriptions</b> in each <b>county</b> by the U.S. Census <b>county</b>-level population estimates for each year. CDC provided these <b>county</b> opioid <b>prescription</b> levels to each participating birth defects surveil- lance program, which used them to ascertain the total number of gastroschisis cases and total number of live births each year in the state’s <b>counties</b> with low, medium, high, and very high opioid prescribing rates. Because gastroschisis prevalence was not found to be significantly different in areas where opioid prescribing rates were high and very high, these two categories were combined and are referred to as high for the remainder of this report. Surveillance programs aggregated gastroschisis data by year and opioid prescribing level; <b>county</b>-specific gastroschi- sis information on individual cases was not reported to CDC.\nPrevalence of gastroschisis was calculated as number of gas- tr"]
+    },
+    "https://www.cdc.gov/mmwr/volumes/75/wr/pdfs/mm7533a2-h.pdf":{ },
+    "https://www.cdc.gov/mmwr/volumes/68/wr/pdfs/mm6831-h.pdf":{ },
+    "https://www.cdc.gov/mmwr/volumes/75/wr/pdfs/mm7533-h.pdf":{ },
+    "https://www.cdc.gov/mmwr/volumes/68/wr/pdfs/mm6802-h.pdf":{ }
+  },
+  "spellcheck":{
+    "suggestions":[
+      "iqvia",
+      {
+        "numFound":5,
+        "startOffset":1,
+        "endOffset":6,
+        "origFreq":233,
+        "suggestion":[
+          {
+            "word":"ievia",
+            "freq":1
+          },
+          {
+            "word":"ivia",
+            "freq":1
+          },
+          {
+            "word":"ideia",
+            "freq":70
+          },
+          {
+            "word":"iaria",
+            "freq":49
+          },
+          {
+            "word":"ichia",
+            "freq":15
+          }
+        ]
+      }
+    ],
+    "correctlySpelled":true,
+    "collations":[ ]
+  }
+}

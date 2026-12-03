@@ -1,0 +1,63 @@
+{
+  "responseHeader":{
+    "zkConnected":true,
+    "status":0,
+    "QTime":10,
+    "params":{
+      "q":"IQVIA",
+      "fl":"title,url,description",
+      "fq":"url:\"https://www.cdc.gov/overdose-prevention/data-research/facts-stats/opioid-dispensing-rate-maps.html\"",
+      "rows":"10",
+      "wt":"json"
+    }
+  },
+  "response":{
+    "numFound":0,
+    "start":0,
+    "numFoundExact":true,
+    "docs":[ ]
+  },
+  "facet_counts":{
+    "facet_queries":{ },
+    "facet_fields":{ },
+    "facet_ranges":{ },
+    "facet_intervals":{ },
+    "facet_heatmaps":{ }
+  },
+  "highlighting":{ },
+  "spellcheck":{
+    "suggestions":[
+      "iqvia",
+      {
+        "numFound":5,
+        "startOffset":0,
+        "endOffset":5,
+        "origFreq":232,
+        "suggestion":[
+          {
+            "word":"ievia",
+            "freq":1
+          },
+          {
+            "word":"ivia",
+            "freq":1
+          },
+          {
+            "word":"ideia",
+            "freq":70
+          },
+          {
+            "word":"iaria",
+            "freq":44
+          },
+          {
+            "word":"ichia",
+            "freq":16
+          }
+        ]
+      }
+    ],
+    "correctlySpelled":false,
+    "collations":[ ]
+  }
+}

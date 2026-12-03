@@ -1,0 +1,158 @@
+{
+  "web-robots": [
+    "robots",
+    "https://www.cdc.gov/robots.txt"
+  ],
+  "portal-robots": [
+    "robots",
+    "https://data.cdc.gov/robots.txt"
+  ],
+  "cdc-materials": [
+    "policy",
+    "https://www.cdc.gov/other/agencymaterials.html"
+  ],
+  "cdc-policies": [
+    "policy",
+    "https://www.cdc.gov/other/policies.html"
+  ],
+  "hhs-robots": [
+    "robots",
+    "https://healthdata.gov/robots.txt"
+  ],
+  "works-robots": [
+    "robots",
+    "https://www.usa.gov/robots.txt"
+  ],
+  "works-policy": [
+    "policy",
+    "https://www.usa.gov/government-works"
+  ],
+  "works-current": [
+    "policy",
+    "https://www.usa.gov/government-copyright"
+  ],
+  "current-maps": [
+    "document",
+    "https://www.cdc.gov/overdose-prevention/data-research/facts-stats/opioid-dispensing-rate-maps.html"
+  ],
+  "legacy-index": [
+    "document",
+    "https://www.cdc.gov/drugoverdose/rxrate-maps/index.html"
+  ],
+  "portal-search": [
+    "document",
+    "https://data.cdc.gov/api/catalog/v1?search_context=data.cdc.gov&q=opioid%20dispensing%20rate&limit=30"
+  ],
+  "hhs-search": [
+    "document",
+    "https://healthdata.gov/api/catalog/v1?search_context=healthdata.gov&q=opioid%20dispensing%20rate&limit=30"
+  ],
+  "federal-robots": [
+    "robots",
+    "https://catalog.data.gov/robots.txt"
+  ],
+  "archive-robots": [
+    "robots",
+    "https://archive.cdc.gov/robots.txt"
+  ],
+  "syndication-robots": [
+    "robots",
+    "https://tools.cdc.gov/robots.txt"
+  ],
+  "stacks-robots": [
+    "robots",
+    "https://stacks.cdc.gov/robots.txt"
+  ],
+  "archive-index": [
+    "document",
+    "https://archive.cdc.gov/www_cdc_gov/drugoverdose/rxrate-maps/index.html"
+  ],
+  "stacks-search": [
+    "document",
+    "https://stacks.cdc.gov/gsearch?terms=opioid%20dispensing%20rate%20maps"
+  ],
+  "syndication-search": [
+    "document",
+    "https://tools.cdc.gov/api/v2/resources/media?title=Opioid%20Dispensing%20Rate&max=30"
+  ],
+  "portal-dispensing": [
+    "document",
+    "https://data.cdc.gov/api/catalog/v1?search_context=data.cdc.gov&q=dispensing&limit=50"
+  ],
+  "portal-iqvia": [
+    "document",
+    "https://data.cdc.gov/api/catalog/v1?search_context=data.cdc.gov&q=IQVIA&limit=50"
+  ],
+  "hhs-dispensing": [
+    "document",
+    "https://healthdata.gov/api/catalog/v1?search_context=healthdata.gov&q=dispensing&limit=50"
+  ],
+  "hhs-iqvia": [
+    "document",
+    "https://healthdata.gov/api/catalog/v1?search_context=healthdata.gov&q=IQVIA&limit=50"
+  ],
+  "federal-dispensing": [
+    "document",
+    "https://catalog.data.gov/?q=opioid%20dispensing"
+  ],
+  "federal-prescribing": [
+    "document",
+    "https://catalog.data.gov/?q=opioid%20prescribing%20rate%20maps"
+  ],
+  "archive-home": [
+    "document",
+    "https://archive.cdc.gov/"
+  ],
+  "search-robots": [
+    "robots",
+    "https://search.cdc.gov/robots.txt"
+  ],
+  "cdc-search": [
+    "document",
+    "https://search.cdc.gov/search/index.html?query=opioid%20dispensing%20rate%20maps"
+  ],
+  "portal-prescribing": [
+    "document",
+    "https://data.cdc.gov/api/catalog/v1?search_context=data.cdc.gov&q=prescribing&limit=100"
+  ],
+  "syndication-opioid": [
+    "document",
+    "https://tools.cdc.gov/api/v2/resources/media?title=Opioid&max=100"
+  ],
+  "archive-sitemap": [
+    "document",
+    "https://archive.cdc.gov/sitemap.xml"
+  ],
+  "search-current": [
+    "document",
+    "https://search.cdc.gov/srch/internet/browse2?wt=json&q=%22Opioid%20Dispensing%20Rate%22&rows=25&fl=title,url,description"
+  ],
+  "search-older": [
+    "document",
+    "https://search.cdc.gov/srch/internet/browse2?wt=json&q=%22Opioid%20Prescribing%20Rates%22%20AND%20%22County%22&rows=25&fl=title,url,description"
+  ],
+  "notice-rights": [
+    "document",
+    "https://search.cdc.gov/srch/internet/browse2?wt=json&q=%22copyright%22+AND+%22CDC%22+AND+%28%22public+domain%22+OR+%22permission%22%29&fq=title%3A%28%22CDC+Materials%22+OR+%22Use+of+Agency+Materials%22+OR+%22Use+of+CDC+Materials%22+OR+%22Use+of+Materials%22+OR+%22Use+of+Content%22+OR+%22Copyright%22+OR+%22Website%22+OR+%22Policies%22%29&rows=10&fl=title%2Curl%2Cdescription"
+  ],
+  "notice-source": [
+    "document",
+    "https://search.cdc.gov/srch/internet/browse2?wt=json&q=IQVIA&fq=url%3A%22https%3A%2F%2Fwww.cdc.gov%2Foverdose-prevention%2Fdata-research%2Ffacts-stats%2Fopioid-dispensing-rate-maps.html%22&rows=10&fl=title%2Curl%2Cdescription"
+  ],
+  "notice-method": [
+    "document",
+    "https://search.cdc.gov/srch/internet/browse2?wt=json&q=IQVIA&fq=url%3A%22https%3A%2F%2Fwww.cdc.gov%2Foverdose-prevention%2Fdata-research%2Ffacts-stats%2Fus-dispensing-rate-maps.html%22&rows=10&fl=title%2Curl%2Cdescription"
+  ],
+  "sources": [
+    "document",
+    "https://search.cdc.gov/srch/internet/browse2?wt=json&q=%22IQVIA%22+AND+%22dispensing%22+AND+%22county%22&rows=15&fl=title%2Curl%2Cdescription"
+  ],
+  "legacy-method": [
+    "document",
+    "https://search.cdc.gov/srch/internet/browse2?wt=json&q=%22IQVIA+Xponent%22+AND+%22prescriptions%22+AND+%22county%22&rows=15&fl=title%2Curl%2Cdescription"
+  ],
+  "federal-phrase": [
+    "document",
+    "https://catalog.data.gov/?q=%22opioid+dispensing%22"
+  ]
+}
