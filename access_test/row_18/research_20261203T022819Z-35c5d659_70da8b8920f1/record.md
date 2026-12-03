@@ -24,7 +24,7 @@
 | Definition breaks | Long-acting opioid classification changed from CDC MME lists to the Medicare Part D Overutilization Monitoring System in 2021. The [methodology][methodology] also describes changes in suppression and provider specialty source coding. |
 | Size | Eight [2017–2024 CSVs](#annual-distributions-in-the-cms-catalog): 5,611,680,182 advertised bytes. Largest: 2024 at 786,130,236 bytes. The 2014 data year adds 579,596,506 bytes at current file size. Exact bytes for all historical publication vintages not known. Do not silently filter or aggregate. |
 | Rate limits | [Portal robots][data-robots-final]: `Crawl-delay: 10`. [API FAQ][api-faq]: default 1,000 and at most 5,000 records per request. No requests-per-time quota stated. |
-| Needs from Luke | None for the [tested route][one-provider]. Repository sizing is separate from permission; lossless splitting would be required for these CSVs. |
+| Needs from Luke | None for the [tested route][one-provider]. Repository sizing is separate from permission; lossless splitting would be required for these CSVs. Storage decision: [Q-030](../../../QUESTIONS.md#q-030-open). |
 | Result | **Ready.** The [public API][one-provider] returned provider-level opioid measures. The access test does not select this product or establish all geographic coverage. |
 
 ## Annual distributions in the CMS catalog
