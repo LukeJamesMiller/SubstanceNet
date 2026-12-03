@@ -1,0 +1,142 @@
+{
+  "county_layout": "https://www2.census.gov/econ/bps/Documentation/cntyasc.pdf",
+  "variables": {
+    "Survey Date": {
+      "definition": "Survey Date",
+      "unit": "identifier or label"
+    },
+    "FIPS State code": {
+      "definition": "FIPS State code",
+      "unit": "identifier or label"
+    },
+    "FIPS County Code": {
+      "definition": "FIPS County Code",
+      "unit": "identifier or label"
+    },
+    "Census region code (1-4)": {
+      "definition": "Census region code (1-4)",
+      "unit": "identifier or label"
+    },
+    "Census division code (1-9)": {
+      "definition": "Census division code (1-9)",
+      "unit": "identifier or label"
+    },
+    "Alpha Geographic (County) Name": {
+      "definition": "Alpha Geographic (County) Name",
+      "unit": "identifier or label"
+    },
+    "Estimates with Imputation: 1-unit: Bldgs": {
+      "definition": "includes reported data for monthly respondents and imputed data for nonrespondents.",
+      "unit": "buildings"
+    },
+    "Estimates with Imputation: 1-unit: Units": {
+      "definition": "includes reported data for monthly respondents and imputed data for nonrespondents.",
+      "unit": "housing units"
+    },
+    "Estimates with Imputation: 1-unit: Value": {
+      "definition": "includes reported data for monthly respondents and imputed data for nonrespondents.",
+      "unit": "valuation; scale not stated in layout"
+    },
+    "Estimates with Imputation: 2-units: Bldgs": {
+      "definition": "includes reported data for monthly respondents and imputed data for nonrespondents.",
+      "unit": "buildings"
+    },
+    "Estimates with Imputation: 2-units: Units": {
+      "definition": "includes reported data for monthly respondents and imputed data for nonrespondents.",
+      "unit": "housing units"
+    },
+    "Estimates with Imputation: 2-units: Value": {
+      "definition": "includes reported data for monthly respondents and imputed data for nonrespondents.",
+      "unit": "valuation; scale not stated in layout"
+    },
+    "Estimates with Imputation: 3-4 units: Bldgs": {
+      "definition": "includes reported data for monthly respondents and imputed data for nonrespondents.",
+      "unit": "buildings"
+    },
+    "Estimates with Imputation: 3-4 units: Units": {
+      "definition": "includes reported data for monthly respondents and imputed data for nonrespondents.",
+      "unit": "housing units"
+    },
+    "Estimates with Imputation: 3-4 units: Value": {
+      "definition": "includes reported data for monthly respondents and imputed data for nonrespondents.",
+      "unit": "valuation; scale not stated in layout"
+    },
+    "Estimates with Imputation: 5+ units: Bldgs": {
+      "definition": "includes reported data for monthly respondents and imputed data for nonrespondents.",
+      "unit": "buildings"
+    },
+    "Estimates with Imputation: 5+ units: Units": {
+      "definition": "includes reported data for monthly respondents and imputed data for nonrespondents.",
+      "unit": "housing units"
+    },
+    "Estimates with Imputation: 5+ units: Value": {
+      "definition": "includes reported data for monthly respondents and imputed data for nonrespondents.",
+      "unit": "valuation; scale not stated in layout"
+    },
+    "Reported Only: 1-unit: Bldgs": {
+      "definition": "includes only reported data for respondents.",
+      "unit": "buildings"
+    },
+    "Reported Only: 1-unit: Units": {
+      "definition": "includes only reported data for respondents.",
+      "unit": "housing units"
+    },
+    "Reported Only: 1-unit: Value": {
+      "definition": "includes only reported data for respondents.",
+      "unit": "valuation; scale not stated in layout"
+    },
+    "Reported Only: 2-units: Bldgs": {
+      "definition": "includes only reported data for respondents.",
+      "unit": "buildings"
+    },
+    "Reported Only: 2-units: Units": {
+      "definition": "includes only reported data for respondents.",
+      "unit": "housing units"
+    },
+    "Reported Only: 2-units: Value": {
+      "definition": "includes only reported data for respondents.",
+      "unit": "valuation; scale not stated in layout"
+    },
+    "Reported Only: 3-4 units: Bldgs": {
+      "definition": "includes only reported data for respondents.",
+      "unit": "buildings"
+    },
+    "Reported Only: 3-4 units: Units": {
+      "definition": "includes only reported data for respondents.",
+      "unit": "housing units"
+    },
+    "Reported Only: 3-4 units: Value": {
+      "definition": "includes only reported data for respondents.",
+      "unit": "valuation; scale not stated in layout"
+    },
+    "Reported Only: 5+ units: Bldgs": {
+      "definition": "includes only reported data for respondents.",
+      "unit": "buildings"
+    },
+    "Reported Only: 5+ units: Units": {
+      "definition": "includes only reported data for respondents.",
+      "unit": "housing units"
+    },
+    "Reported Only: 5+ units: Value": {
+      "definition": "includes only reported data for respondents.",
+      "unit": "valuation; scale not stated in layout"
+    },
+    "CSA Code": {
+      "definition": "CSA Code",
+      "unit": "identifier or label"
+    },
+    "CBSA Code": {
+      "definition": "CBSA Code",
+      "unit": "identifier or label"
+    },
+    "HHEADER": {
+      "definition": "HHEADER",
+      "unit": "identifier or label"
+    },
+    "CBSA Name": {
+      "definition": "CBSA Name",
+      "unit": "identifier or label"
+    }
+  },
+  "notes": "CBSA identification fields are named by the file header. Valuation scales have not been harmonized."
+}

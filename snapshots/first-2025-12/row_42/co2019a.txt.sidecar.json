@@ -1,0 +1,35 @@
+{
+  "source_row": 42,
+  "source_name": "Census Building Permits Survey",
+  "source_address": "https://www2.census.gov/econ/bps/County/co2019a.txt",
+  "request": "GET; no query or form",
+  "retrieved_utc": "2026-12-03T21:39:14.892482+00:00",
+  "sha256": "4ea529befaa1d93f8a20fe79c2aa4430456e91766e5ecf07ad4840457703b25b",
+  "file_name": "co2019a.txt",
+  "file_bytes": 368766,
+  "release": "2019",
+  "status_in_source": "final annual",
+  "terms_file": [
+    {
+      "path": "access_test/row_04/evidence/open-gov.html",
+      "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_04/evidence/citation.html",
+      "sha256": "799b93deac114ef8cf7388545b0b17cd9f210004ff3674cde173df33c710361c",
+      "accepted": false
+    }
+  ],
+  "native_geography": "county",
+  "native_time_step": "annual",
+  "coverage_start": "2019",
+  "coverage_end": "2019",
+  "collector": {
+    "path": "collectors/building_permits.py",
+    "commit": "d2bffdda32bd59ba43946c7d4123713589ca8369"
+  },
+  "snapshot": "first-2025-12",
+  "manual_steps": "none",
+  "notes": "Source: U.S. Census Bureau, Building Permits Survey, 2019 annual file. No endorsement implied."
+}

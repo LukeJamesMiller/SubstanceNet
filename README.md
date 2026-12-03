@@ -13,3 +13,5 @@ Run `python3 collectors/derive_gazetteer.py LABEL` after collecting the Gazettee
 `python3 collectors/nchs_classifications.py LABEL 2025-12` collects and reconstructs the two authorized NCHS county classification editions. It preserves native identifiers, literal periods and blanks. With row 1 available it also compares the 2023 edition with the 2023 Census roster.
 
 `python3 collectors/usda_continuum_codes.py LABEL 2025-12` collects the 2013 and 2023 USDA rural-urban continuum workbooks. It uses Python 3.12.3 and Ubuntu `libfreexl1` 2.0.0-1build2. The two classifications remain separate. The derived tables do not assign a period of validity to either edition.
+
+`python3 collectors/building_permits.py LABEL 2025-12` collects the inventoried annual county and Island Areas text files from the Census Building Permits Survey. `python3 collectors/derive_building_permits.py LABEL` verifies the long table and compares identifiers with the row 1 observation-year rosters. It retains reported-only figures separately from estimates with imputation.
