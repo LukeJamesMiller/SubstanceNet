@@ -234,3 +234,19 @@ unblocked work. Do not reopen Q-005 or request the same authorization
 again.
 
 Acted on: 2026-12-03, d1935f7.
+
+## Q-011 (open)
+
+Asked: 2026-12-03
+
+Question: Will you check the table-specific reuse notices and public links in a browser for row 14, CDC opioid dispensing rates?
+
+Options: (a) Open the [CDC opioid dispensing maps](https://www.cdc.gov/overdose-prevention/data-research/facts-stats/opioid-dispensing-rate-maps.html) signed out. Under **County opioid dispensing rates**, inspect the source note, footnotes and any download link. Look for a link to the previous series. Check the notices for both editions, using the [CDC Archives 2018 county page](https://archive.cdc.gov/www_cdc_gov/drugoverdose/rxrate-maps/county2018.html) if needed. Record the exact public wording about IQVIA, reuse, redistribution, changes and citation. Include the public page and file addresses, the time, and whether an address is an archive copy. If a notice is absent or a page fails, say so. Do not sign in, accept an agreement, request permission from IQVIA or download county data. (b) Leave the county-table test on hold. No action is needed for other sources.
+
+Recommendation: (a). The maps report rates derived from IQVIA data, not an independently licensed CDC data portal table. The [CDC policy excerpt](access_test/row_14/evidence/notice-rights.txt) distinguishes licensed material and says “You may not change the substantive content of the materials” and “You must state that the material is otherwise available on the agency website for no charge.” The table notices would show which conditions apply before any test or publication decision.
+
+Blocked: The terms finding and first county-rate request. Ordinary citation and non-endorsement are already approved. A documentation check would not itself authorize an uncovered condition or substitution of an archive copy. No credential is requested.
+
+Done meanwhile: CDC Search documents county maps for 2019–2024 covering approximately 98% of U.S. counties in each year. The CDC Archives sitemap lists county pages for 2006–2020, including 2016 and two years that overlap the current maps. The live map and both CDC website policy requests returned HTTP 403. No county table was requested.
+
+Ruling:
