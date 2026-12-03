@@ -124,3 +124,58 @@ Recommend an initial source list and write one question asking me to approve tha
 Run the applicable access-test checks and report unresolved gaps honestly. Update SUMMARY.md and STATUS.md so their current sections agree.
 
 Do not begin collection before my source-list ruling. Do not repeat failed requests without a new route or changed access.
+
+
+Owner ruling: recover deferred sources and begin collection
+Date: 2026-12-03. Applies to Q-034 and the next run.
+
+This is my conditional approval of the fixed source list and collection. It supersedes earlier instructions to wait for another source-list ruling or to stop because some candidates remain Deferred. Preserve unrelated owner rulings and incident acknowledgments.
+Recovery and source selection
+1. Give rows 15, 19, 20, 25, 30, 34, 35, and 60 one focused recovery pass using the leads below. Use up to three independent workers within the existing limit of 15 minutes and 24 worker model requests per source investigation. Supply the concrete new route or changed input as the retry reason. Do not repeat unchanged failed requests or restart investigations to evade those limits.
+2. I approve collection from these 52 currently Ready rows: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 18, 21, 22, 23, 24, 26, 27, 28, 29, 32, 33, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, and 61, using their recorded routes and existing source-specific rulings.
+3. Add any of the eight recovery rows that meet the existing Ready criteria before that pass ends. This inclusion is approved without another question. A readable landing page or download button alone does not establish Ready; apply the existing terms and access-test requirements, including the permitted header-only test for oversized files.
+4. Keep unresolved recovery rows outside this collection. Preserve their actual status, evidence, and next action. This is a temporary scope decision, not a permanent rejection. Keep row 31 Out under its existing finding.
+5. Record the resulting exact fixed list in section 3 of the dataset specification, citing Q-034 and this override's Git revision. I authorize you to record this owner ruling in QUESTIONS.md and mark Q-034 ruled. Do not request confirmation again.
+Concrete recovery leads
+- Row 15 — CDC buprenorphine and naloxone dispensing. Use the existing Q-012 browser evidence and the public Download Data (CSV) controls on both pages. Obtain and validate each original state-table export, retaining the public address and retrieval time. Existing Q-012 use authorization remains in force. Preserve state geography and the source's definitions and exclusions.
+  - https://www.cdc.gov/overdose-prevention/data-research/facts-stats/buprenorphine-dispensing-maps.html
+  - https://www.cdc.gov/overdose-prevention/data-research/facts-stats/naloxone-dispensing-rate-maps.html
+- Row 19 — SAMHSA NSDUH substate estimates. Follow the official table attachments and region definitions for 2016–2018 and 2021–2023. Test an original workbook or CSV archive under the applicable terms. Preserve pooled periods and geographic definitions; do not substitute the withdrawn 2018–2020 release.
+  - https://www.samhsa.gov/data/data-we-collect/nsduh-national-survey-drug-use-and-health/substate-releases/2016-2018
+  - https://www.samhsa.gov/data/report/2016-2018-nsduh-substate-region-estimates-tables
+  - https://www.samhsa.gov/data/report/2021-2023-nsduh-substate-region-estimates-tables
+- Row 20 — SAMHSA TEDS admissions. Inspect the published detailed tables and year-specific TEDS-A download interface. Verify the requested years and state or metropolitan detail. Keep published aggregates distinct from public-use microdata; do not construct replacement aggregates during access testing. Choose the smallest permitted test and retain the access-test size limit.
+  - https://www.samhsa.gov/data/report/2022-teds-detailed-tables
+  - https://www.samhsa.gov/data/data-we-collect/teds-treatment-episode-data-set/datafiles
+- Row 25 — State drug policy dates. Inspect the original RAND-USC OPTIC packages for Good Samaritan, naloxone, prescription monitoring, and medical marijuana laws. Follow the original ZIP links, inspect dataset-specific notices, and distinguish observation coverage from release dates. Determine OPTIC's applicable terms separately from the existing PDAPS finding.
+  - https://www.rand.org/health/centers/optic/resources/datasets.html
+- Row 30 — SAMHSA historical treatment facility listings. Follow the original Excel attachment for the 2024 drug and alcohol treatment directory, then inventory the other required editions. Record edition and underlying survey year separately. Validate facility locations and service definitions; a current locator does not replace historical files.
+  - https://www.samhsa.gov/data/report/2024-national-directory-drug-and-alcohol-use-treatment
+  - https://www.samhsa.gov/data/data-we-collect/n-sumhss-national-substance-use-and-mental-health-services-survey/national-directories/2024
+- Row 34 — BLS LAUS. Inspect the documented bulk-file and API routes. Check access rules for the actual host and path. Use a small state file, such as Delaware, with the series and area dictionaries to test county observations. A failure on another host does not settle this route.
+  - https://www.bls.gov/lau/lausad.htm
+  - https://download.bls.gov/pub/time.series/la/
+  - https://download.bls.gov/pub/time.series/la/la.data.14.Delaware
+  - https://www.bls.gov/developers/
+- Row 35 — BLS QCEW. Follow historical annual listings to CSVs By Area / Quarterly, and inspect the documented CSV-slice route. Verify county and industry detail. Recent rolling API coverage does not establish coverage for the full collection period.
+  - https://www.bls.gov/cew/downloadable-data-files.htm
+  - https://www.bls.gov/cew/additional-resources/open-data/home.htm
+  - https://www.bls.gov/cew/additional-resources/open-data/csv-data-slices.htm
+- Row 60 — Meta Social Connectedness Index. Inspect HDX resource history and publisher-linked material for authentic in-period county-pair releases. Establish whether historical dates identify distinct snapshots or only publication updates. Retain unresolved historical failures; do not substitute January 2026 or geographic shapefiles for historical numerical SCI data.
+  - https://data.humdata.org/dataset/social-connectedness-index
+  - https://ai.meta.com/ai-for-good/docs/methodology-social-connectedness-index/
+  - https://github.com/social-connectedness-index/example-scripts
+Continue into collection while I am away
+After recording the fixed list, begin collection in the same run. Return continue while authorized work remains. Do not end the run merely to report the recovery results or ask for the approval given above.
+
+Build and run the collectors for the selected sources under the existing collection specification: January 2017 through December 2025, the required preceding releases, whole original files, provenance, hashes, sidecars, manifests, and reproducible derived tables. A small access-test response is not a completed collection.
+
+Use coordinator-controlled collection programs for full downloads. The 10 MB access-test limit is not a collection-file limit; do not run bulk collection through the access-testing worker mechanism. Apply existing source-specific storage rulings, GitHub Releases procedures, and repository file-size limits.
+
+Resolve technical methods autonomously. Reuse existing permissions, credentials from the environment, and applicable terms findings. Do not reopen settled attribution, non-endorsement, source-use, or storage decisions without a substantive change.
+
+If one source needs my browser, a missing credential, an unresolved substantive ruling, or an unavailable historical file, record the exact blocker and continue other selected sources. Provide the precise public link, required action, expected file, and destination for any manual handoff. Queue actual decisions in QUESTIONS.md with the exact unresolved condition. My absence must not stop unrelated authorized work.
+
+Update STATUS.md after each completed batch and on failure. Distinguish recovered, still Deferred, selected, collected, partially collected, and blocked sources. Give file and byte counts where known, the next action, and anything I must do. Preserve truthful collection gaps; do not mark a partial snapshot or the whole project complete.
+
+Stay within the currently authorized run and project budgets and duration, preserving the cumulative spending ledger. If ending normally with technical follow-up outstanding, use a documented paused closeout. The supervisor continues to enforce hard time and spending limits. Later scientific construction choices, reference parameters, and base-parameter rulings remain mine.
