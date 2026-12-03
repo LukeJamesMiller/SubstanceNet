@@ -441,3 +441,19 @@ Blocked: A one-feature access test and publication under the metadata condition.
 Done meanwhile: Verified the two vintage labels and the polyline schema. The archive returned HTTP 403. No geometry was requested and no county intersection was made.
 
 Ruling:
+
+## Q-023 (open)
+
+Asked: 2026-12-03
+
+Question: May the row 60 Meta Social Connectedness Index header test follow the January 2026 county file’s temporary signed redirect in memory without publishing its query string?
+
+Options: (a) Allow a HEAD request after checking the storage host’s robots rules. Record the exact [public file request](https://data.humdata.org/dataset/e9988552-74e4-4ff4-943f-c782ac8bca87/resource/97dc352f-c9c5-47d6-a6ef-88709e14006c/download/us_counties.csv), destination host and path, time and reply. Label the query as withheld. Never save the live link. (b) Leave the current route untested pending an unsigned file address. Neither option places a January 2026 observation in the dataset.
+
+Recommendation: (a). The CC0 catalog lists a 245,352,210-byte file. Its HTTP 302 reply identifies a storage location but does not verify that the file is served there.
+
+Blocked: Verification of the current file’s final headers only. No data download, new account or credential is requested.
+
+Done meanwhile: Verified separate August 2020 and October 2021 releases in the publisher’s catalog history. Both historical file addresses tested returned HTTP 404. A different October 2021 resource identifier remains a technical lead.
+
+Ruling:
