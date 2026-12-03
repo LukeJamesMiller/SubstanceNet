@@ -1,0 +1,62 @@
+{
+  "county-test": [
+    "GET",
+    "https://data.cms.gov/data-api/v1/dataset/d590fa00-5d4e-4220-a1ba-e3bc9fd7d547/data?filter%5BGeo_Lvl%5D=County&filter%5BGeo_Cd%5D=01001&filter%5BPlan_Type%5D=All&filter%5BYear%5D=2024&size=1"
+  ],
+  "county-years": [
+    "GET",
+    "https://data.cms.gov/data-api/v1/dataset/d590fa00-5d4e-4220-a1ba-e3bc9fd7d547/data?filter%5BGeo_Lvl%5D=County&filter%5BGeo_Cd%5D=01001&filter%5BPlan_Type%5D=All&column=Year&size=50"
+  ],
+  "state-coverage": [
+    "GET",
+    "https://data.cms.gov/data-api/v1/dataset/d590fa00-5d4e-4220-a1ba-e3bc9fd7d547/data?filter%5BGeo_Lvl%5D=State&filter%5BYear%5D=2024&filter%5BPlan_Type%5D=All&column=Geo_Cd%2CGeo_Desc&size=100"
+  ],
+  "national-years": [
+    "GET",
+    "https://data.cms.gov/data-api/v1/dataset/d590fa00-5d4e-4220-a1ba-e3bc9fd7d547/data?filter%5BGeo_Lvl%5D=National&filter%5BPlan_Type%5D=All&column=Year&size=50"
+  ],
+  "methodology": [
+    "GET",
+    "https://data.cms.gov/sites/default/files/2024-05/Medicaid%20Opioid%20Prescribing%20Mapping%20Tool%20Methodology%20508.pdf"
+  ],
+  "dictionary-pdf": [
+    "GET",
+    "https://data.cms.gov/sites/default/files/2024-05/f204aafa-89a7-4904-a5bb-351b3e07e7ce/Medicaid%20Opioid%20Prescribing%20Rates%20by%20Geography%20Data%20Dictionary%20508.pdf"
+  ],
+  "county-earliest": [
+    "GET",
+    "https://data.cms.gov/data-api/v1/dataset/d590fa00-5d4e-4220-a1ba-e3bc9fd7d547/data?filter%5BGeo_Lvl%5D=County&sort=Year&column=Year&size=1"
+  ],
+  "zip-earliest": [
+    "GET",
+    "https://data.cms.gov/data-api/v1/dataset/d590fa00-5d4e-4220-a1ba-e3bc9fd7d547/data?filter%5BGeo_Lvl%5D=ZIP&sort=Year&column=Year&size=1"
+  ],
+  "zip-latest": [
+    "GET",
+    "https://data.cms.gov/data-api/v1/dataset/d590fa00-5d4e-4220-a1ba-e3bc9fd7d547/data?filter%5BGeo_Lvl%5D=ZIP&sort=-Year&column=Year&size=1"
+  ],
+  "alabama-state-years": [
+    "GET",
+    "https://data.cms.gov/data-api/v1/dataset/d590fa00-5d4e-4220-a1ba-e3bc9fd7d547/data?filter%5BGeo_Lvl%5D=State&filter%5BGeo_Cd%5D=01&filter%5BPlan_Type%5D=All&column=Year&size=50"
+  ],
+  "stats": [
+    "GET",
+    "https://data.cms.gov/data-api/v1/dataset/d590fa00-5d4e-4220-a1ba-e3bc9fd7d547/data/stats"
+  ],
+  "county-2017-presence": [
+    "GET",
+    "https://data.cms.gov/data-api/v1/dataset/d590fa00-5d4e-4220-a1ba-e3bc9fd7d547/data?filter%5BGeo_Lvl%5D=County&filter%5BYear%5D=2017&filter%5BPlan_Type%5D=All&column=Year&size=1"
+  ],
+  "county-2018-presence": [
+    "GET",
+    "https://data.cms.gov/data-api/v1/dataset/d590fa00-5d4e-4220-a1ba-e3bc9fd7d547/data?filter%5BGeo_Lvl%5D=County&filter%5BYear%5D=2018&filter%5BPlan_Type%5D=All&column=Year&size=1"
+  ],
+  "county-2019-presence": [
+    "GET",
+    "https://data.cms.gov/data-api/v1/dataset/d590fa00-5d4e-4220-a1ba-e3bc9fd7d547/data?filter%5BGeo_Lvl%5D=County&filter%5BYear%5D=2019&filter%5BPlan_Type%5D=All&column=Year&size=1"
+  ],
+  "county-latest": [
+    "GET",
+    "https://data.cms.gov/data-api/v1/dataset/d590fa00-5d4e-4220-a1ba-e3bc9fd7d547/data?filter%5BGeo_Lvl%5D=County&sort=-Year&column=Year&size=1"
+  ]
+}

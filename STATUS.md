@@ -2,7 +2,7 @@
 
 ## Publication recovery
 
-GitHub rejected unpublished commit `7a82898` because four CMS.gov documentation responses carried a Mapbox credential. Under the recovery instructions at `71b28e7`, the original local history, working tree and worker artifacts were backed up outside the repository with account-only access. The replacement starts at the published status and owner history. Four explicitly labeled sanitized copies replace the original website responses. The [manifest](access_test/row_16/redactions.json) distinguishes the original and public hashes and sizes. No scientific data were redacted. Q-011 and Q-012 now have owner rulings; their tests are next, not waiting for permission.
+GitHub rejected unpublished commit `7a82898` because four CMS.gov documentation responses carried a Mapbox credential. Under the recovery instructions at `71b28e7`, the original local history, working tree and worker artifacts were backed up outside the repository with account-only access. The replacement starts at the published status and owner history. Four explicitly labeled sanitized copies replace the original website responses. The [manifest](access_test/row_16/redactions.json) distinguishes the original and public hashes and sizes. No scientific data were redacted. Clean replacement `551086b` passed ordinary publication. The rejected commit is not its ancestor.
 
 ## Current phase
 
@@ -10,7 +10,7 @@ Access test. No source list has been fixed. No collector, snapshot, or dataset c
 
 ## Finished
 
-Sixteen of 61 candidate rows have access records.
+17 of 61 candidate rows have been investigated: 16 Ready, one Deferred and none awaiting Luke.
 
 - [Row 1: Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk](access_test/row_01/record.md). Ready. Four file requests returned data.
 - [Row 2: Census county population estimates](access_test/row_02/record.md). Ready by bulk file. The main workbook and the suggested extension for age, sex, and race returned data in separate tests. Neither file route needs a key.
@@ -25,13 +25,15 @@ Sixteen of 61 candidate rows have access records.
 - [Row 11: NCHS model-based county overdose rates](access_test/row_11/record.md). Ready. The public county API returned a numerical rate and both limits for Autauga County, Alabama, in 2021. The current table has 19 annual periods from 2003 through 2021. Five years overlap the collection period. The two historical tables publish ranges, not point estimates.
 - [Row 12: CDC provisional overdose counts by drug class](access_test/row_12/record.md). Ready for the state and regional APIs. Both returned reported counts. California also returned a predicted opioid count and `Percent with drugs specified` for December 2025. The state table has all 108 ending months in scope. The regional table has 84, starting in January 2019. Both use 12-month windows. Only the state table is released monthly. The regional metadata list a six-month release interval.
 - [Row 13: NCHS provisional COVID-19 deaths by county](access_test/row_13/record.md). Ready. The NCHS county-week API returned 1,998 deaths involving COVID-19 in Los Angeles County for the week ending January 9, 2021. The inventory has 3,142 county codes at each of 170 week ends, January 4, 2020 through April 1, 2023. Of 534,140 records, 145,641 lack a numerical COVID-19 count. Zero is a separate published value.
-- [Row 14: CDC opioid dispensing rates](access_test/row_14/record.md). Needs Luke. The publisher documents six county map years, 2019–2024. Its archive sitemap lists annual county pages through 2020. A table-specific reuse finding and the first numerical test wait on Q-011.
+- [Row 14: CDC opioid dispensing rates](access_test/row_14/research_20261203T022819Z-35c5d659_76f17483a0d7/record.md). Ready under Q-011. The official 2018 archive returned 2,881 county rows in 50 states and the District of Columbia. The current CDC table GET returned HTTP 403. Check current access on a changed route, verify the method change and resolve conflicting labels before using the archived 2019 table.
 
-- [Row 15: CDC buprenorphine and naloxone dispensing rates](access_test/row_15/record.md). Needs Luke. Both state maps cover six annual periods, 2019–2024. Neither map description identifies a county table. The reuse notices and numerical tests wait on Q-012.
+- [Row 15: CDC buprenorphine and naloxone dispensing rates](access_test/row_15/research_20261203T022819Z-35c5d659_adcdb67934bb/record.md). Deferred under Q-012. Separate authorized buprenorphine and naloxone map GETs returned HTML denials (HTTP 403, 479 and 483 bytes). No separate browser documentation was located in the checkout. Inspect new browser provenance for an official export before another attempt. Do not substitute national observations.
 
 - [Row 16: CMS Medicare Part D opioid prescribing rates by geography](access_test/row_16/record.md). Ready. The dated API returned one overall rate for Autauga County in 2024. It returned 12 annual labels for that county (2013–2024), eight in scope. The public CSV covers multiple data years and is 34,083,649 bytes.
 
-[`access_test/progress.json`](access_test/progress.json) indexes investigated rows. [`access_test/SUMMARY.md`](access_test/SUMMARY.md) lists all 61 candidates. Rows 17 through 61 remain untested. Two suggested extensions remain uninvestigated: rows 36 and 46.
+- [Row 17: CMS Medicaid opioid prescribing rates by geography](access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/record.md). Ready. The public CMS API returned 1,338 opioid claims among 90,186 Medicaid claims for beneficiaries in Autauga County in 2024. The released rate is 1.48 per 100 claims. The CMS product pages returned JavaScript shells and the CSV HEAD supplied no usable size. Use the resources API (41,882,695 bytes). If selected, verify county coverage, suppression markers and superseded releases.
+
+[`access_test/progress.json`](access_test/progress.json) indexes investigated rows. [`access_test/SUMMARY.md`](access_test/SUMMARY.md) lists all 61 candidates. Rows 18 through 61 remain untested. Two suggested extensions remain uninvestigated: rows 36 and 46.
 
 ## Recovery
 
@@ -48,47 +50,54 @@ The previous run stopped on the HUD User API token exposure in `da57bab`. The CD
 - **CDC provisional overdose counts by drug class:** the [three NCHS program addresses, CDC website robots address and two CDC policy pages](access_test/row_12/record.md#request-log) returned HTTP 403. The state methodology attachment returned HTTP 303 with no body; no redirect was followed. The state and regional portal profiles license the tables as public domain. The ordinary non-endorsement condition is approved. All six API queries returned HTTP 200. Both full CSV HEAD replies gave zero length despite nonempty API responses. The regional catalog coverage ends in March 2026, but the [84 returned month ends](access_test/row_12/evidence/region-periods.txt) stop in December 2025. The HHS catalog archives did not verify prior numerical vintages. If selected, recheck the technical notes, release history, regional territory coverage and observed periods. Measure the whole files in collection. No manual download or permission is needed.
 - **NCHS provisional COVID-19 deaths by county:** the [NCHS program pages, CDC policies and CDC website robots address](access_test/row_13/record.md#request-log) returned five HTTP 403 replies. These are documentation gaps. The weekly table license is public domain and its ordinary non-endorsement condition is approved. All three public API queries worked. The CSV HEAD request advertised zero bytes despite the nonempty sample. The catalog's October 2022 coverage endpoint and the title’s “2020-present” both differ from the verified weeks. The HHS catalog archive lists historical updates, not verified earlier numerical files. If selected, use the CDC county-week API or export. Measure the whole file, check geographic vintage and earlier numerical releases, and retain nulls, notes and provisional labels. No further permission or manual copy is needed.
 
-- **CDC opioid dispensing rates:** the current map, legacy index, both CDC website policies, CDC website robots, and CDC Stacks search and robots returned HTTP 403. The archive index and CDC Search robots returned 404. CDC Search documents a 2019–2024 county web table, not a bulk file or API. Its indexed reuse policy distinguishes licensed material and limits changes to CDC content. The product names IQVIA. Ordinary attribution and non-endorsement are approved; reuse of the county tables under these other conditions is not yet established. The CDC and HHS catalog searches and the syndication lookup did not establish another route. Three federal catalog HTML bodies were withheld by the publication guard. The CDC Archives sitemap lists 15 older county pages. No rate table was fetched. [Q-011](QUESTIONS.md#q-011-open) asks Luke to check table-specific notices and links in a signed-out browser before deciding whether a numerical test is permitted.
+- **CDC opioid dispensing rates:** Ready under Q-011. The official 2018 archive returned 2,881 county rows in 50 states and the District of Columbia. The current CDC table GET returned HTTP 403. Check current access on a changed route, verify the method change and resolve conflicting labels before using the archived 2019 table. See the [access record](access_test/row_14/research_20261203T022819Z-35c5d659_76f17483a0d7/record.md).
 
-- **CDC buprenorphine and naloxone dispensing rates:** the national overview, both CDC website policy pages and CDC website robots returned HTTP 403. Header requests for both state map pages also returned 403. CDC Search robots returned 404. CDC Search describes 50 states and the District of Columbia in both maps, 2019–2024. It does not identify a county table for either medicine. The portal and syndication searches found no matching numerical route. The agency materials policy excerpt includes substantive-content and free-availability requirements beyond the approved ordinary attribution and non-endorsement. Neither table’s own reuse notice was accessible. No state data export or data API request was made. [Q-012](QUESTIONS.md#q-012-open) asks for a signed-out check of the table notices and links. Reassess the terms before testing either state series. See the [request log](access_test/row_15/record.md#request-log) for each response.
+- **CDC buprenorphine and naloxone dispensing rates:** Deferred under Q-012. Separate authorized buprenorphine and naloxone map GETs returned HTML denials (HTTP 403, 479 and 483 bytes). No separate browser documentation was located in the checkout. Inspect new browser provenance for an official export before another attempt. Do not substitute national observations. See the [access record](access_test/row_15/research_20261203T022819Z-35c5d659_adcdb67934bb/record.md).
 
 - **CMS Medicare Part D opioid prescribing rates by geography:** the first data portal robots GET returned HTTP 302. The probe stopped three documentation actions locally until the linked rules returned HTTP 200. Three CMS.gov policy leads and one metadata search returned 404. The product, alternate product path, map lead and product API documentation returned only JavaScript shells. The HHS catalog search did not identify the product in the returned page. The current CMS catalog GET stopped at the 10 MB reader's size/length check without a saved body. Both catalog HEADs and the CSV HEAD returned no length. The [CMS version 1.1 catalog, API FAQ and government works notice](access_test/row_16/record.md#permission-and-attribution) establish the license; ordinary non-endorsement is approved. The resources API supplies the CSV size. All three data API tests passed. If selected, rediscover the dated file before collection; the legacy catalog is scheduled to retire March 31, 2027. Check county coverage, suppression markers and earlier release files. The year projection verifies observations, not historical publication vintages. No owner action is needed.
+
+- **CMS Medicaid opioid prescribing rates by geography:** Ready. The public CMS API returned 1,338 opioid claims among 90,186 Medicaid claims for beneficiaries in Autauga County in 2024. The released rate is 1.48 per 100 claims. The CMS product pages returned JavaScript shells and the CSV HEAD supplied no usable size. Use the resources API (41,882,695 bytes). If selected, verify county coverage, suppression markers and superseded releases.
 
 Luke’s operator controls at `0644590` approve ordinary attribution, source citation and non-endorsement conditions. Record and observe those conditions. They do not, on their own, require another permission request.
 
 ## In progress
 
-Q-001 through Q-010 have been acted on. No owner-supplied access test evidence is awaiting review.
+Q-001 through Q-012 have been acted on. No owner-supplied access test evidence is awaiting review.
 
 ## Blocked work
 
-[Q-011](QUESTIONS.md#q-011-open) blocks the CDC opioid dispensing rates terms finding and data test. [Q-012](QUESTIONS.md#q-012-open) blocks the corresponding terms findings and numerical tests for the separate buprenorphine and naloxone state tables. Neither question blocks another candidate.
+No source waits for owner action. The two state dispensing tests remain technically deferred.
 
 [Q-001](QUESTIONS.md#q-001-ruled) declines the separate Census Data API agreement for row 2. No Census API key is needed. Ask again only if a collection-period vintage exists only through the API. Collection waits for Luke to fix the source list.
 
 ## Next work
 
-Test row 17, CMS Medicaid opioid prescribing rates by geography. It is the first untested candidate. The CDC WONDER droplet and coverage limitations remain separate technical work. Collection still waits for the fixed-source-list ruling.
+Test row 18, CMS Medicare Part D prescribers, alongside independent untouched candidates. It is the first untested candidate. The CDC WONDER droplet and coverage limitations remain separate technical work. Collection still waits for the fixed-source-list ruling.
 
 <!-- substancenet-supervisor-status:start -->
 ## Supervisor Status
 
 - **State:** running
 - **Run:** 20261203T022819Z-35c5d659
-- **Updated (UTC):** 2026-12-03T02:28:20.822166+00:00
+- **Updated (UTC):** 2026-12-03T02:37:29.284265+00:00
 - **Completed work units:** 0
 - **Source progress:** 16/61 investigated; 14 Ready; 0 Deferred; 2 Needs Luke; 0 No route; 0 Out
-- **Ordinary work published:** No publication has been attempted in this run yet.
 - **Run report path:** results/20261203T022819Z-35c5d659.md
-- **Run API estimate:** $0.000000
-- **Project API estimate:** $62.685504
+- **Run API estimate:** $1.787378
+- **Project API estimate:** $64.472882
+
+**Latest source investigations (subject to coordinator review)**
+
+Row 14: complete. Applied Q-011 and recommend Ready on the authorized CDC Archives route. The original 2018 HTML returned HTTP 200 and contained 2,881 unique county records across all 50 states and the District of Columbia. Hash, size, and table checks passed. The current CDC page returned HTTP 403 and yielded no county data. Archive pages labeled 2016, 2017, and 2020 returned HTTP 200 headers only. The archived 2019 page was not requested because its year labels conflict. No separate signed-out browser documentation was found. The record identifies the 2019 geographic-attribution change noted in Q-011; the exact methods before and after the change remain unverified.
+Row 15: complete. Applied Q-012 and tested the two CDC state dispensing series separately. The buprenorphine and naloxone map GET requests both returned HTTP 403. The original HTML denials were saved and their sizes and SHA-256 hashes verified. Neither response contained numerical data. No Q-012 browser documentation was found in either checkout. Recommend Deferred, not Needs Luke. Look for a CDC-hosted export in any subsequently available browser documentation before retrying.
+Row 17: complete. Row 17 is recommended Ready. The public CMS API returned a 2024 Medicaid opioid prescribing rate of 1.48 opioid claims per 100 claims for beneficiaries in Autauga County, Alabama. The current release contains county observations for 2017–2024 and 2024 state-level rows for all 50 states and the District of Columbia. The catalog identifies one 41,882,695-byte CSV. Complete county coverage, superseded releases, and the literal suppression marker remain unverified. All 23 request records passed validation, and credential screening found no matches. No bulk data were downloaded or shared files edited.
 
 **Reason**
 
-The manually initiated supervisor run is active.
+Source workers returned evidence for coordinator review.
 
 **Next action**
 
-See the project progress below and the current run report.
+Review and register the imported evidence; continue with untouched sources.
 
 <!-- substancenet-supervisor-status:end -->

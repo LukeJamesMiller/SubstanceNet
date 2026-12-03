@@ -81,22 +81,29 @@
     "question_numbers": []
   },
   "14": {
-    "record": "access_test/row_14/record.md",
-    "result": "Needs Luke",
+    "record": "access_test/row_14/research_20261203T022819Z-35c5d659_76f17483a0d7/record.md",
+    "result": "Ready",
     "question_numbers": [
       "Q-011"
     ]
   },
   "15": {
-    "record": "access_test/row_15/record.md",
-    "result": "Needs Luke",
+    "record": "access_test/row_15/research_20261203T022819Z-35c5d659_adcdb67934bb/record.md",
+    "result": "Deferred",
     "question_numbers": [
       "Q-012"
-    ]
+    ],
+    "reason": "Separate current map GETs for both medicines returned HTTP 403.",
+    "next_action": "Inspect any new CDC browser provenance for an official export; otherwise wait for changed access conditions."
   },
   "16": {
     "record": "access_test/row_16/record.md",
     "result": "Ready",
     "question_numbers": []
+  },
+  "17": {
+    "question_numbers": [],
+    "record": "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/record.md",
+    "result": "Ready"
   }
 }

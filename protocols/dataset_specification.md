@@ -62,6 +62,26 @@ For row 9, use the three supplied CDC WONDER exports and their provenance as ext
 
 For row 10, Luke authorizes access, analysis, redistribution and publication of CDC table `gb4e-yj24`, VSRR Provisional County-Level Drug Overdose Death Counts ([Q-009](../QUESTIONS.md#q-009-ruled)). Include the source citation. Do not imply endorsement by CDC, NCHS or another government agency. Preserve provisional labels, suppression markers, completeness information and caveats. Test one county for one 12-month-ending period and check coverage. Record the results in `STATUS.md` and the row 10 access record. No further approval for attribution or non-endorsement is needed.
 
+For row 14 ([Q-011](../QUESTIONS.md#q-011-ruled)), Luke ruled:
+
+> Approved. I authorize access, analysis, machine-learning use, and redistribution of CDC’s published county opioid dispensing aggregates for SubstanceNet. Accept the supplied browser documentation and proceed with the row-14 access test. Official CDC Archive pages are authorized for historical editions, with their archive status recorded.
+
+> Preserve the original values, definitions, units, geography, and caveats. Retain CDC/IQVIA attribution, the nonendorsement disclaimer, and notice that the originals are available free from CDC. Label derived outputs as SubstanceNet calculations and retain the source observations separately.
+
+> Record the geographic-attribution change in 2019. Resolve the conflicting year labels before using the archived 2019 table. That issue does not block testing the current edition or other verified years.
+
+> Register the documentation, perform the access test, and record results and technical failures in STATUS.md and the access record. Do not reopen this permission question solely because IQVIA is credited, a separate IQVIA license is absent from the page, or the droplet cannot read a documentation page.
+
+For row 15 ([Q-012](../QUESTIONS.md#q-012-ruled)), Luke ruled:
+
+> Approved. I authorize access, analysis, machine-learning use, and redistribution of CDC’s published state buprenorphine and naloxone dispensing aggregates for SubstanceNet. Accept the supplied browser documentation and perform the two access tests separately.
+
+> Preserve the original values, definitions, units, geography, and caveats. Retain CDC/IQVIA attribution, the nonendorsement disclaimer, and notice that the originals are available free from CDC. Label derived outputs as SubstanceNet calculations and retain the source observations separately.
+
+> Preserve state-level and prescriber-location attribution, the exclusion of pain-specific buprenorphine formulations, and the exclusion of over-the-counter naloxone. Do not represent a state observation as an independently measured county value.
+
+> Register the documentation and record test results and technical failures in STATUS.md and the access record. Do not reopen this permission question solely because IQVIA is credited or a separate IQVIA license is absent from the page.
+
 ### 2.4 Test fetch
 
 - A test fetch is the smallest real request that proves a route returns the data. One file is enough. One API call for one county and one period is enough.

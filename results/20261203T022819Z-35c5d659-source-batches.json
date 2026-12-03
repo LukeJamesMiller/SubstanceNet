@@ -1,0 +1,479 @@
+[
+  {
+    "results": [
+      {
+        "row": 14,
+        "status": "complete",
+        "summary": "Applied Q-011 and recommend Ready on the authorized CDC Archives route. The original 2018 HTML returned HTTP 200 and contained 2,881 unique county records across all 50 states and the District of Columbia. Hash, size, and table checks passed. The current CDC page returned HTTP 403 and yielded no county data. Archive pages labeled 2016, 2017, and 2020 returned HTTP 200 headers only. The archived 2019 page was not requested because its year labels conflict. No separate signed-out browser documentation was found. The record identifies the 2019 geographic-attribution change noted in Q-011; the exact methods before and after the change remain unverified.",
+        "record": "access_test/row_14/research_20261203T022819Z-35c5d659_76f17483a0d7/record.md",
+        "proposed_questions": [],
+        "api_calls": 19,
+        "review_required": true,
+        "artifact_paths": [
+          "access_test/row_14/research_20261203T022819Z-35c5d659_76f17483a0d7/evidence/archive-2018.response",
+          "access_test/row_14/research_20261203T022819Z-35c5d659_76f17483a0d7/evidence/current.response",
+          "access_test/row_14/research_20261203T022819Z-35c5d659_76f17483a0d7/evidence/geography-note.response",
+          "access_test/row_14/research_20261203T022819Z-35c5d659_76f17483a0d7/probe_q011.py",
+          "access_test/row_14/research_20261203T022819Z-35c5d659_76f17483a0d7/record.md",
+          "access_test/row_14/research_20261203T022819Z-35c5d659_76f17483a0d7/requests/archive-2016-head.json",
+          "access_test/row_14/research_20261203T022819Z-35c5d659_76f17483a0d7/requests/archive-2017-head.json",
+          "access_test/row_14/research_20261203T022819Z-35c5d659_76f17483a0d7/requests/archive-2018-get.json",
+          "access_test/row_14/research_20261203T022819Z-35c5d659_76f17483a0d7/requests/archive-2020-head.json",
+          "access_test/row_14/research_20261203T022819Z-35c5d659_76f17483a0d7/requests/current-get.json",
+          "access_test/row_14/research_20261203T022819Z-35c5d659_76f17483a0d7/requests/geography-note-get.json",
+          "access_test/row_14/research_20261203T022819Z-35c5d659_76f17483a0d7/validate_q011.py",
+          "access_test/row_14/research_20261203T022819Z-35c5d659_76f17483a0d7/validation.txt"
+        ],
+        "validation_errors": [],
+        "elapsed_seconds": 174.231,
+        "artifacts": [
+          {
+            "path": "access_test/row_14/research_20261203T022819Z-35c5d659_76f17483a0d7/evidence/archive-2018.response",
+            "bytes": 281154,
+            "sha256": "3ef013d978230185b9cac6684ccf5cde7bd7bb609b0eed24f8176312f9c0e7a9"
+          },
+          {
+            "path": "access_test/row_14/research_20261203T022819Z-35c5d659_76f17483a0d7/evidence/current.response",
+            "bytes": 481,
+            "sha256": "0bf554c6633db28add49c32050054f2ee4bd197a57f3c3b04a77d025fd69cb92"
+          },
+          {
+            "path": "access_test/row_14/research_20261203T022819Z-35c5d659_76f17483a0d7/evidence/geography-note.response",
+            "bytes": 19722,
+            "sha256": "06e6fc06e1e183935c9aa9f50968ad7b8462aa7a90a02dedbc2528ad51dcdee0"
+          },
+          {
+            "path": "access_test/row_14/research_20261203T022819Z-35c5d659_76f17483a0d7/probe_q011.py",
+            "bytes": 5562,
+            "sha256": "8c3851a8d7260ed0f4a8f79b4c3dae689aac73bf3f2ec9bf1fac1566ee28c128"
+          },
+          {
+            "path": "access_test/row_14/research_20261203T022819Z-35c5d659_76f17483a0d7/record.md",
+            "bytes": 13737,
+            "sha256": "3345932d9b29aff8f9564867dc34c75937434e3eb65726685bfd1825fe390c95"
+          },
+          {
+            "path": "access_test/row_14/research_20261203T022819Z-35c5d659_76f17483a0d7/requests/archive-2016-head.json",
+            "bytes": 279,
+            "sha256": "a4439e011b43fc809b8b3d2ceda5453a345c8251f6ca0fd306207466e25c81c2"
+          },
+          {
+            "path": "access_test/row_14/research_20261203T022819Z-35c5d659_76f17483a0d7/requests/archive-2017-head.json",
+            "bytes": 279,
+            "sha256": "38c9e46abc6af04d53ceb9fbb3fc980fcf12277afe868655aea717716fe7dd18"
+          },
+          {
+            "path": "access_test/row_14/research_20261203T022819Z-35c5d659_76f17483a0d7/requests/archive-2018-get.json",
+            "bytes": 492,
+            "sha256": "91317c01948607b8c136c01f393000accd764588d94e57d55b51c4c469e39f1e"
+          },
+          {
+            "path": "access_test/row_14/research_20261203T022819Z-35c5d659_76f17483a0d7/requests/archive-2020-head.json",
+            "bytes": 279,
+            "sha256": "f5d25d4ce2a2f0091b5ce8e62b949c65f33f995fc88830d0630aa205423a7ea1"
+          },
+          {
+            "path": "access_test/row_14/research_20261203T022819Z-35c5d659_76f17483a0d7/requests/current-get.json",
+            "bytes": 507,
+            "sha256": "3cef35d1127592b925638a161b4b1d722ca4f0661a5a774649c0d7842040255f"
+          },
+          {
+            "path": "access_test/row_14/research_20261203T022819Z-35c5d659_76f17483a0d7/requests/geography-note-get.json",
+            "bytes": 598,
+            "sha256": "2b8fda3eee26194a97ab4efa98d5c943ec76501fe8cf495dc5618ca5c0ad49a0"
+          },
+          {
+            "path": "access_test/row_14/research_20261203T022819Z-35c5d659_76f17483a0d7/validate_q011.py",
+            "bytes": 5859,
+            "sha256": "9d4c21ffa25324921bba38601a746f64e417088e20357c136f0a51a890ad5b3c"
+          },
+          {
+            "path": "access_test/row_14/research_20261203T022819Z-35c5d659_76f17483a0d7/validation.txt",
+            "bytes": 1017,
+            "sha256": "a31ea6dd9f9d8f661cc1e06183b278b6a3510c02080363b52de9fd68a332f4dc"
+          }
+        ],
+        "recovery_path": null
+      },
+      {
+        "row": 15,
+        "status": "complete",
+        "summary": "Applied Q-012 and tested the two CDC state dispensing series separately. The buprenorphine and naloxone map GET requests both returned HTTP 403. The original HTML denials were saved and their sizes and SHA-256 hashes verified. Neither response contained numerical data. No Q-012 browser documentation was found in either checkout. Recommend Deferred, not Needs Luke. Look for a CDC-hosted export in any subsequently available browser documentation before retrying.",
+        "record": "access_test/row_15/research_20261203T022819Z-35c5d659_adcdb67934bb/record.md",
+        "proposed_questions": [],
+        "api_calls": 10,
+        "review_required": true,
+        "artifact_paths": [
+          "access_test/row_15/research_20261203T022819Z-35c5d659_adcdb67934bb/buprenorphine-get.html",
+          "access_test/row_15/research_20261203T022819Z-35c5d659_adcdb67934bb/buprenorphine-get.json",
+          "access_test/row_15/research_20261203T022819Z-35c5d659_adcdb67934bb/naloxone-get.html",
+          "access_test/row_15/research_20261203T022819Z-35c5d659_adcdb67934bb/naloxone-get.json",
+          "access_test/row_15/research_20261203T022819Z-35c5d659_adcdb67934bb/record.md",
+          "access_test/row_15/research_20261203T022819Z-35c5d659_adcdb67934bb/test_q012.py"
+        ],
+        "validation_errors": [],
+        "elapsed_seconds": 90.666,
+        "artifacts": [
+          {
+            "path": "access_test/row_15/research_20261203T022819Z-35c5d659_adcdb67934bb/buprenorphine-get.html",
+            "bytes": 479,
+            "sha256": "b2b14fda6b07cf818b592a841016083b9b24db44b4a1845fe2f808194bd48b63"
+          },
+          {
+            "path": "access_test/row_15/research_20261203T022819Z-35c5d659_adcdb67934bb/buprenorphine-get.json",
+            "bytes": 538,
+            "sha256": "b85eed41450bef35489bd5082e5e067a8daabf5b6028d7324e0dc5cf414f17f7"
+          },
+          {
+            "path": "access_test/row_15/research_20261203T022819Z-35c5d659_adcdb67934bb/naloxone-get.html",
+            "bytes": 483,
+            "sha256": "30d120698e89baa2ac0495443a83b4da7e474dfeb0e11b5b13f01af675d4076f"
+          },
+          {
+            "path": "access_test/row_15/research_20261203T022819Z-35c5d659_adcdb67934bb/naloxone-get.json",
+            "bytes": 538,
+            "sha256": "a33734560240d33e5b53a0e622d3ae8d2119dcc136ddd3986fe343a2de35bada"
+          },
+          {
+            "path": "access_test/row_15/research_20261203T022819Z-35c5d659_adcdb67934bb/record.md",
+            "bytes": 10962,
+            "sha256": "f402032b8c722f2ea267826626f3f0f54627f027499592b39f8fe638846197d2"
+          },
+          {
+            "path": "access_test/row_15/research_20261203T022819Z-35c5d659_adcdb67934bb/test_q012.py",
+            "bytes": 4585,
+            "sha256": "164cf1b480d3770f453b2fd2a25b85b9d347dc817fe44edaf9e32b97c179971f"
+          }
+        ],
+        "recovery_path": null
+      },
+      {
+        "row": 17,
+        "status": "complete",
+        "summary": "Row 17 is recommended Ready. The public CMS API returned a 2024 Medicaid opioid prescribing rate of 1.48 opioid claims per 100 claims for beneficiaries in Autauga County, Alabama. The current release contains county observations for 2017\u20132024 and 2024 state-level rows for all 50 states and the District of Columbia. The catalog identifies one 41,882,695-byte CSV. Complete county coverage, superseded releases, and the literal suppression marker remain unverified. All 23 request records passed validation, and credential screening found no matches. No bulk data were downloaded or shared files edited.",
+        "record": "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/record.md",
+        "proposed_questions": [],
+        "api_calls": 19,
+        "review_required": true,
+        "artifact_paths": [
+          "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/additional_routes.json",
+          "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/append_provenance.py",
+          "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/evidence/alabama-state-years.txt",
+          "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/evidence/county-2017-presence.txt",
+          "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/evidence/county-2018-presence.txt",
+          "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/evidence/county-2019-presence.txt",
+          "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/evidence/county-earliest.txt",
+          "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/evidence/county-latest.txt",
+          "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/evidence/county-test.txt",
+          "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/evidence/county-years.txt",
+          "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/evidence/dictionary-page.txt",
+          "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/evidence/dictionary-pdf.txt",
+          "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/evidence/dictionary.txt",
+          "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/evidence/latest-resources.txt",
+          "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/evidence/method-page.txt",
+          "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/evidence/methodology.txt",
+          "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/evidence/national-years.txt",
+          "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/evidence/product-api-guide.txt",
+          "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/evidence/product.txt",
+          "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/evidence/resources.txt",
+          "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/evidence/state-coverage.txt",
+          "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/evidence/stats.txt",
+          "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/evidence/zip-earliest.txt",
+          "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/evidence/zip-latest.txt",
+          "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/pdf_text.cpp",
+          "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/probe.py",
+          "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/record.md",
+          "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/requests/alabama-state-years.json",
+          "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/requests/county-2017-presence.json",
+          "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/requests/county-2018-presence.json",
+          "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/requests/county-2019-presence.json",
+          "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/requests/county-earliest.json",
+          "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/requests/county-latest.json",
+          "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/requests/county-test.json",
+          "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/requests/county-years.json",
+          "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/requests/csv-headers.json",
+          "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/requests/dictionary-page.json",
+          "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/requests/dictionary-pdf.json",
+          "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/requests/dictionary.json",
+          "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/requests/latest-resources.json",
+          "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/requests/method-page.json",
+          "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/requests/methodology.json",
+          "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/requests/national-years.json",
+          "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/requests/product-api-guide.json",
+          "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/requests/product.json",
+          "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/requests/resources.json",
+          "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/requests/state-coverage.json",
+          "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/requests/stats.json",
+          "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/requests/zip-earliest.json",
+          "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/requests/zip-latest.json",
+          "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/validate.py"
+        ],
+        "validation_errors": [],
+        "elapsed_seconds": 441.74,
+        "artifacts": [
+          {
+            "path": "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/additional_routes.json",
+            "bytes": 3027,
+            "sha256": "7fc9f7f4b1fa545cdf37b66e95227ab893a87e0de8b40f5078f0891eb27e67bd"
+          },
+          {
+            "path": "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/append_provenance.py",
+            "bytes": 3465,
+            "sha256": "9b24167f9cda17b070457a7fd72d129367ea62c059b6d4cfa5ab7eaa3174169f"
+          },
+          {
+            "path": "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/evidence/alabama-state-years.txt",
+            "bytes": 193,
+            "sha256": "9b47ed94e3b9ed64941fbfd8a203f7ff1b685a26aeedfe8d1bbe2ea4d0b5d920"
+          },
+          {
+            "path": "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/evidence/county-2017-presence.txt",
+            "bytes": 17,
+            "sha256": "82f4b0d4f7ec89fda09bef42d9e1896e44b7f2e8d682672276856bcdba71210f"
+          },
+          {
+            "path": "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/evidence/county-2018-presence.txt",
+            "bytes": 17,
+            "sha256": "f1c20e5389a7ba3ad3e6d0fffc15143a71529f5ea3d946eceb838c077089e727"
+          },
+          {
+            "path": "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/evidence/county-2019-presence.txt",
+            "bytes": 17,
+            "sha256": "b1f867a486b8805c3dd5cdc365ad55a3128a77efe4ada39fe098d3982034df09"
+          },
+          {
+            "path": "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/evidence/county-earliest.txt",
+            "bytes": 17,
+            "sha256": "96e4940126eed211138d1ef2ef769bd5c8b8569bbc31a2de65d2bafac3b43bf2"
+          },
+          {
+            "path": "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/evidence/county-latest.txt",
+            "bytes": 17,
+            "sha256": "0d50c28e01b9bd4433e19f7977e6b7d9ff034fc39a2d971d08b15c35e3ea6577"
+          },
+          {
+            "path": "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/evidence/county-test.txt",
+            "bytes": 381,
+            "sha256": "56aad3100ce94d2c5e2585acd9d220aeb0b34927322798ed8051a56ffba363fd"
+          },
+          {
+            "path": "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/evidence/county-years.txt",
+            "bytes": 81,
+            "sha256": "ad389b477f21da7ef4a956f77b3b301db792867f657b3a1b33319828d03ce2ad"
+          },
+          {
+            "path": "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/evidence/dictionary-page.txt",
+            "bytes": 2962,
+            "sha256": "0c486539a7593ed549c154116fa8624d26b99c42c34b6299be1bb4959d7303a8"
+          },
+          {
+            "path": "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/evidence/dictionary-pdf.txt",
+            "bytes": 105577,
+            "sha256": "942ddb605112a36e0960b507a3b9669ff7648aaaff92c4078879277ba0e8f008"
+          },
+          {
+            "path": "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/evidence/dictionary.txt",
+            "bytes": 5248,
+            "sha256": "ef5190539f79a53d89cc0d6404f13262c6db16a678e60d3dd563199ca4952c41"
+          },
+          {
+            "path": "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/evidence/latest-resources.txt",
+            "bytes": 913,
+            "sha256": "8c2f84353d3ceec0baa1a894dcceab341621b4a37ae52a13ea40c430ef4ff355"
+          },
+          {
+            "path": "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/evidence/method-page.txt",
+            "bytes": 2962,
+            "sha256": "0c486539a7593ed549c154116fa8624d26b99c42c34b6299be1bb4959d7303a8"
+          },
+          {
+            "path": "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/evidence/methodology.txt",
+            "bytes": 209196,
+            "sha256": "078140a81806e8b38789018df3416f85c67514623d25d975a51341b6f9c45169"
+          },
+          {
+            "path": "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/evidence/national-years.txt",
+            "bytes": 193,
+            "sha256": "9b47ed94e3b9ed64941fbfd8a203f7ff1b685a26aeedfe8d1bbe2ea4d0b5d920"
+          },
+          {
+            "path": "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/evidence/product-api-guide.txt",
+            "bytes": 2962,
+            "sha256": "0c486539a7593ed549c154116fa8624d26b99c42c34b6299be1bb4959d7303a8"
+          },
+          {
+            "path": "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/evidence/product.txt",
+            "bytes": 2962,
+            "sha256": "0c486539a7593ed549c154116fa8624d26b99c42c34b6299be1bb4959d7303a8"
+          },
+          {
+            "path": "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/evidence/resources.txt",
+            "bytes": 913,
+            "sha256": "295adfb1994a06554c1fba9329f4f1b5e1b0157c4796d206b5388f8d289541be"
+          },
+          {
+            "path": "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/evidence/state-coverage.txt",
+            "bytes": 1973,
+            "sha256": "54c44692d845775e4078a0ed6fcd26b7b36f73c526b8829bc16f4bbdfd92a884"
+          },
+          {
+            "path": "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/evidence/stats.txt",
+            "bytes": 41,
+            "sha256": "3150f0689a8b7ec67896cd4eaeff817d862bf8aaf11a51c4cba8faf40db3e340"
+          },
+          {
+            "path": "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/evidence/zip-earliest.txt",
+            "bytes": 17,
+            "sha256": "96e4940126eed211138d1ef2ef769bd5c8b8569bbc31a2de65d2bafac3b43bf2"
+          },
+          {
+            "path": "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/evidence/zip-latest.txt",
+            "bytes": 17,
+            "sha256": "0d50c28e01b9bd4433e19f7977e6b7d9ff034fc39a2d971d08b15c35e3ea6577"
+          },
+          {
+            "path": "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/pdf_text.cpp",
+            "bytes": 762,
+            "sha256": "8f18c04e6e6271f203339d1bffc22f7da878aca000aa7142c281c2114f9823fd"
+          },
+          {
+            "path": "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/probe.py",
+            "bytes": 8048,
+            "sha256": "30c07324eba41ccb0c090877ab09847584ed1b3dd5b196f216d0850c69641eea"
+          },
+          {
+            "path": "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/record.md",
+            "bytes": 29763,
+            "sha256": "fc198baa971964deb47b5d712153878bc828f374b4ea2f0d0a307835987e79e8"
+          },
+          {
+            "path": "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/requests/alabama-state-years.json",
+            "bytes": 601,
+            "sha256": "5913ac8c0b84faee5ea6a62d9b23906d392746870e5a10035a377d9ba216e4e9"
+          },
+          {
+            "path": "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/requests/county-2017-presence.json",
+            "bytes": 600,
+            "sha256": "db8fbb8be82a22ebd37dba3038ac11dba76053718b752af923541e439ea295a0"
+          },
+          {
+            "path": "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/requests/county-2018-presence.json",
+            "bytes": 600,
+            "sha256": "d276222a0895123d0c64046ad5a59f4aef52fc94937e1832d2955c56d0e818b3"
+          },
+          {
+            "path": "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/requests/county-2019-presence.json",
+            "bytes": 600,
+            "sha256": "6e2a9c6e43885c07b2164710956f4c2d273bf65a7b15f99953654b1e3b78a45c"
+          },
+          {
+            "path": "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/requests/county-earliest.json",
+            "bytes": 557,
+            "sha256": "10d0a59edeb563d1e35ff9bfe4e79e0f01abd8c525f14bc0b5d4634921b5134c"
+          },
+          {
+            "path": "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/requests/county-latest.json",
+            "bytes": 556,
+            "sha256": "38f12925d42bdcd67658965767272ffe6e65729cafdd36e09a6aaa59f1cea5de"
+          },
+          {
+            "path": "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/requests/county-test.json",
+            "bytes": 606,
+            "sha256": "148668b237c872c0c44092b4623b1fdfa6b63c3626298d1c1eac2b483ab7af4f"
+          },
+          {
+            "path": "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/requests/county-years.json",
+            "bytes": 596,
+            "sha256": "91978e1344db1e2348816abfe55b0329233d5aaac3fb86b6cc81ba9c0175882a"
+          },
+          {
+            "path": "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/requests/csv-headers.json",
+            "bytes": 486,
+            "sha256": "cd4fc2ddbdf3d520f5efa993a982ee5178d6087fe23b9d3ab39f19bdd169ed4c"
+          },
+          {
+            "path": "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/requests/dictionary-page.json",
+            "bytes": 511,
+            "sha256": "67f5b02b3125326e584a85ce3c3147084416b6df10ead455cedd518abc14a7e9"
+          },
+          {
+            "path": "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/requests/dictionary-pdf.json",
+            "bytes": 597,
+            "sha256": "e998c18e8a9f01ca85571ab6aeeb830891967a50b94958bf6ba4582eba6c3cdd"
+          },
+          {
+            "path": "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/requests/dictionary.json",
+            "bytes": 506,
+            "sha256": "d17f2d92c003ff211fa088b0190e10417848ce4a1cd2f3099f66784ae58ffe2c"
+          },
+          {
+            "path": "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/requests/latest-resources.json",
+            "bytes": 509,
+            "sha256": "c6ae44490a6faaf4d6e7d0078a851fe3a779b181521b7d41330a1fbadf6dbf91"
+          },
+          {
+            "path": "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/requests/method-page.json",
+            "bytes": 501,
+            "sha256": "6d1a5903a2a90ced6a0660b1ecdc0df379ff78772911b5371258283038c67073"
+          },
+          {
+            "path": "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/requests/methodology.json",
+            "bytes": 543,
+            "sha256": "ff9d357eabef8e36f9512963bea344db36ff3b6d9bd52cc4b06dadd637b43900"
+          },
+          {
+            "path": "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/requests/national-years.json",
+            "bytes": 577,
+            "sha256": "a19240998460048c7f0e0d22f3b616e11c729759d20793e06dac73566af9ad3c"
+          },
+          {
+            "path": "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/requests/product-api-guide.json",
+            "bytes": 576,
+            "sha256": "cd5879bc3b16f634a188da3fdb0d1fe38731cd3eb988bbe2a1828b7d9222227d"
+          },
+          {
+            "path": "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/requests/product.json",
+            "bytes": 557,
+            "sha256": "db325733d42002e43c824b507e8a909abc901ca55f96c1ddd10c63ce9753cf4b"
+          },
+          {
+            "path": "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/requests/resources.json",
+            "bytes": 502,
+            "sha256": "0379cf97f7116bcc6599b8612a07357b2afcb4b0a4da39f131ad29ce4b0876f6"
+          },
+          {
+            "path": "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/requests/state-coverage.json",
+            "bytes": 612,
+            "sha256": "c5b55da65d32fe2c61b03f5f79ba9be42b4fed99902701bec74cd1415ce53c7a"
+          },
+          {
+            "path": "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/requests/stats.json",
+            "bytes": 497,
+            "sha256": "d8b9a39258a46a20473ca068201a82b3903fa772aed0b6e1082517f2e1b81572"
+          },
+          {
+            "path": "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/requests/zip-earliest.json",
+            "bytes": 551,
+            "sha256": "54e1c180dde3504124ddae4aef52108dd1721c10a51a7570b2f0cf079a866074"
+          },
+          {
+            "path": "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/requests/zip-latest.json",
+            "bytes": 550,
+            "sha256": "ec32b4d64169201965679a62add00c26e6ba46052706e796a1bb5d4e190a303d"
+          },
+          {
+            "path": "access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/validate.py",
+            "bytes": 5948,
+            "sha256": "6adee10d7a39dd13d9574d9c36f4c8bbf83140f1eafb60b93f0df6203d8ea484"
+          }
+        ],
+        "recovery_path": null
+      }
+    ],
+    "elapsed_seconds": 442.835,
+    "api_calls": 48,
+    "parallelism": 3,
+    "review_required": true,
+    "checkpoint_path": "/home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T022819Z-35c5d659/batch_0001.json"
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "method": "GET",
+  "address": "https://data.cms.gov/data-api/v1/dataset/d590fa00-5d4e-4220-a1ba-e3bc9fd7d547/data?filter%5BGeo_Lvl%5D=County&filter%5BGeo_Cd%5D=01001&filter%5BPlan_Type%5D=All&column=Year&size=50",
+  "user_agent": "SubstanceNet-collector (research dataset; University of Missouri-Kansas City)",
+  "utc": "2026-12-03T02:32:33+00:00",
+  "body_saved": true,
+  "status": 200,
+  "content_length": "81",
+  "content_type": "application/json",
+  "bytes": 81,
+  "sha256": "ad389b477f21da7ef4a956f77b3b301db792867f657b3a1b33319828d03ce2ad",
+  "body_path": "evidence/county-years.txt"
+}

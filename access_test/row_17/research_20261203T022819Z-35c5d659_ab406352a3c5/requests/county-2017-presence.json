@@ -1,0 +1,13 @@
+{
+  "method": "GET",
+  "address": "https://data.cms.gov/data-api/v1/dataset/d590fa00-5d4e-4220-a1ba-e3bc9fd7d547/data?filter%5BGeo_Lvl%5D=County&filter%5BYear%5D=2017&filter%5BPlan_Type%5D=All&column=Year&size=1",
+  "user_agent": "SubstanceNet-collector (research dataset; University of Missouri-Kansas City)",
+  "utc": "2026-12-03T02:35:00+00:00",
+  "body_saved": true,
+  "status": 200,
+  "content_length": "17",
+  "content_type": "application/json",
+  "bytes": 17,
+  "sha256": "82f4b0d4f7ec89fda09bef42d9e1896e44b7f2e8d682672276856bcdba71210f",
+  "body_path": "evidence/county-2017-presence.txt"
+}

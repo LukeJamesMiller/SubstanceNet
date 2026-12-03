@@ -1,0 +1,13 @@
+{
+  "method": "GET",
+  "address": "https://data.cms.gov/data-api/v1/dataset/d590fa00-5d4e-4220-a1ba-e3bc9fd7d547/data?filter%5BGeo_Lvl%5D=State&filter%5BYear%5D=2024&filter%5BPlan_Type%5D=All&column=Geo_Cd%2CGeo_Desc&size=100",
+  "user_agent": "SubstanceNet-collector (research dataset; University of Missouri-Kansas City)",
+  "utc": "2026-12-03T02:32:43+00:00",
+  "body_saved": true,
+  "status": 200,
+  "content_length": "1973",
+  "content_type": "application/json",
+  "bytes": 1973,
+  "sha256": "54c44692d845775e4078a0ed6fcd26b7b36f73c526b8829bc16f4bbdfd92a884",
+  "body_path": "evidence/state-coverage.txt"
+}
