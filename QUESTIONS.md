@@ -106,7 +106,7 @@ Record Q-005 as authorized. Report the actual test results and any remaining tec
 
 Acted on: 2026-12-03, a7bc75d.
 
-## Q-006 (open)
+## Q-006 (ruled)
 
 Asked: 2026-12-02
 
@@ -123,6 +123,8 @@ Done meanwhile: Applied the revised robots rule and User-Agent. The robots file,
 Ruling: Approved. My existing registration and acceptance of HUD's terms satisfy the required owner approval. Use HUD_API_TOKEN from the environment and proceed with the smallest ZIP Code-and-quarter API test and the quarterly coverage check. I authorize SubstanceNet's use and public redistribution of the returned crosswalk data.
 
 Record the unavailable terms and documentation pages as documentation gaps. Do not require browser copies or another permission request solely because those pages returned empty responses. Record the actual API response, available attribution and rate-limit information, and remaining technical access problems.
+
+Acted on: 2026-12-03, 2a309aa.
 
 ## Q-007 (open)
 
