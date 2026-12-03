@@ -1,0 +1,16 @@
+{
+  "input_sha256": {
+    "2022 Public Data.zip": "6e12cf211d2dd73955bbc7b13067d3b47cce46594dff6c89f4a50d784a997531"
+  },
+  "flags": {
+    "modeled_by_source": 138,
+    "suppressed_by_source": 2,
+    "observed": 15504
+  },
+  "hidden_cells": 16515,
+  "notes": [
+    "Preserve Excel numeric literals. Numeric percentage cells store fractions; text percentage totals use percentage points.",
+    "Four hidden auxiliary sheets are retained in the layout, not counted as separate published observations.",
+    "National estimates differ from state counts. No state is attributed to counties."
+  ]
+}
