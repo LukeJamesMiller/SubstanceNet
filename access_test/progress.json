@@ -188,8 +188,8 @@
     "record": "access_test/row_30/research_20261203T022819Z-35c5d659_9645a24ca7ae/record.md",
     "result": "Deferred",
     "question_numbers": [],
-    "reason": "The two annual directory pages and library search returned HTTP 403. No direct attachment or applicable license was verified. The two HHS change records contain no alternate distribution.",
-    "next_action": "Check a newly identified official annual attachment or changed access, verify its terms and size, and test the smallest directory file."
+    "reason": "The migrated 2024 directory returned HTTP 403 before revealing an Excel link or applicable notices. No historical addresses or facility services were retrieved.",
+    "next_action": "Wait for a publisher-confirmed attachment with notices or materially changed access."
   },
   "31": {
     "record": "access_test/row_31/research_20261203T022819Z-35c5d659_1c657481661a/record.md",
@@ -371,8 +371,8 @@
     "question_numbers": [
       "Q-023"
     ],
-    "reason": "Only the January 2026 HEAD succeeded. The three historical file requests returned HTTP 404.",
-    "next_action": "Wait for a new publisher-confirmed historical file address or changed historical access. Do not repeat the failed URLs without a new lead."
+    "reason": "The example scripts refer back to HDX. Three historical resource lookups and the historical notes returned HTTP 404. The CC0 listing does not supply historical county-pair scores.",
+    "next_action": "Wait for a new publisher-confirmed historical file address or changed access. Do not substitute January 2026."
   },
   "61": {
     "record": "access_test/row_61/research_20261203T022819Z-35c5d659_94c4d14ac47e/record.md",

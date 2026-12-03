@@ -6,7 +6,7 @@ GitHub rejected unpublished commit `7a82898` because four CMS.gov documentation 
 
 ## Current phase and decision
 
-Q-034 conditionally approves the 52 Ready sources and any recovery candidates that pass. All 61 rows are indexed: 52 Ready, one Out, eight Deferred, none awaiting an access ruling. No collection files yet.
+All 61 sources were assessed. Under Q-034, 52 Ready sources are selected. None of the eight recovery rows became Ready. They remain Deferred outside the first collection. Row 31 remains Out. No source awaits an access ruling.
 
 
 - [Row 15](access_test/row_15/research_20261203T210841Z-8a6345a0_0a7ea92efaf2/supplement.md): Both Q-012 export controls lack captured file addresses. A CDC attachment search timed out before headers. Neither authorized state CSV was obtained. Use a verified export address or the optional signed-out browser handoff in the supplement; do not repeat the denied map requests.
@@ -17,7 +17,10 @@ Q-034 conditionally approves the 52 Ready sources and any recovery candidates th
 - [Row 25](access_test/row_25/research_20261203T210841Z-8a6345a0_def60905ac6e/supplement.md): The RAND package index and newsletter returned HTTP 403. The USC search timed out. OPTIC package terms remain unverified; the PDAPS non-commercial restriction applies only to PDAPS. State effective dates for Good Samaritan, naloxone, monitoring and medical marijuana laws will be absent from the first collection. Wait for a publisher-confirmed OPTIC package link and notices or changed access.
 - [Row 35](access_test/row_35/research_20261203T210841Z-8a6345a0_b137cf88407f/supplement.md): The 2017 and 2025 quarterly By Area archive HEADs and the CSV-slice documentation GET returned HTTP 403. CC0 applies to the files, but neither archive size nor coverage was verified. Quarterly county-by-industry employment and wages will be absent from the first collection. Wait for a newly documented permitted historical file route or materially changed access.
 
-Six of eight Q-034 recovery passes are finished. Rows 30 and 60 remain. No source has been added.
+- [Row 30](access_test/row_30/research_20261203T210841Z-8a6345a0_37343e1fddc4/supplement.md): The migrated 2024 directory returned HTTP 403 before revealing an Excel link or applicable notices. No historical addresses or facility services were retrieved. Wait for a publisher-confirmed attachment with notices or materially changed access.
+- [Row 60](access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/supplement.md): The example scripts refer back to HDX. Three historical resource lookups and the historical notes returned HTTP 404. The CC0 listing does not supply historical county-pair scores. Wait for a new publisher-confirmed historical file address or changed access. Do not substitute January 2026.
+
+Collection begins with the Census Gazetteer county file. For row 23, Luke should use the [CBP attachment list](https://www.cbp.gov/document/stats/nationwide-drug-seizures) to save the FY19–FY22 and FY20–FY23 CSVs and December 2022 dictionary unchanged under `manual/row_23/`, with public addresses and retrieval times (Q-014).
 
 ## Historical access-test log
 
@@ -241,18 +244,17 @@ All eight Deferred rows await new official routes or changed access. No individu
 
 - **State:** running
 - **Run:** 20261203T210841Z-8a6345a0
-- **Updated (UTC):** 2026-12-03T21:14:32.968467+00:00
-- **Completed work units:** 1
+- **Updated (UTC):** 2026-12-03T21:18:33.118519+00:00
+- **Completed work units:** 2
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
 - **Run report path:** results/20261203T210841Z-8a6345a0.md
-- **Run API estimate:** $3.234076
-- **Project API estimate:** $139.803216
+- **Run API estimate:** $4.709255
+- **Project API estimate:** $141.278395
 
 **Latest source investigations (subject to coordinator review)**
 
-Row 20: complete. Row 20 remains Deferred after the Q-034 recovery pass. The new 2022 detailed-tables page and a year-specific TEDS-A interface lead both returned HTTP 403. Four HHS metadata responses did not establish a working numerical attachment, public redistribution terms, metropolitan coverage, or releases for 2023–2025. All six receipts passed size, hash, and credential-pattern checks. No previously tested row-20 URL was repeated, no admissions data were downloaded, and no substitute aggregates were constructed. The first collection will lack this source’s annual state and any published metropolitan counts by primary substance. No concrete next file request is verified; wait for a publisher-confirmed attachment or materially changed access.
-Row 25: complete. Row 25 remains Deferred. The owner-supplied RAND OPTIC package listing and a separately linked newsletter both returned HTTP 403. A targeted USC Schaeffer search timed out before headers. No original ZIP, package terms, observation coverage, or release dates were verified for any of the four policy topics. The 2022 citation documents historical use, not a release date or observation window. No data was requested. The first collection will lack these state policy dates. PDAPS remains Out under its own non-commercial terms. The receipts and saved response hashes passed validation. Retry only with a publisher-confirmed package address and notices or a material change in access.
-Row 35: complete. Row 35 remains Deferred. The new BLS CSV-slice documentation request and the 2017 and 2025 quarterly By Area archive header requests all returned HTTP 403. Prior CC0 and robots evidence passed validation. No request went to an excluded host, and no data were downloaded. Neither historical coverage nor current rolling slice coverage was verified. The first collection will lack BLS county-by-industry quarterly employment and wage observations. No concrete permitted retry is available without a publisher-confirmed route or changed access.
+Row 30: complete. Row 30 remains Deferred. The new SAMHSA 2024 directory page returned HTTP 403 before exposing an Excel attachment or reuse notice. The receipt, response size, SHA-256, and credential screen passed validation. No previously failed request was repeated and no facility data were downloaded. The retained HHS catalog documents 2017–2024 edition labels and three possible 2016 predecessors, but does not verify original release dates or a 2025 edition. Historical facility addresses and service listings will be absent from the first collection. No concrete next file request is verified; retry only with a publisher-confirmed attachment and applicable notices or materially changed access.
+Row 60: complete. Row 60 remains Deferred under Q-034. The publisher-linked example scripts point back to HDX and do not provide an original county-pair file. Three new HDX resource metadata lookups and the historical Data Notes PDF returned HTTP 404. The archive metadata distinguish August 2020 and October 2021 release labels, but do not establish two distinct October snapshots or a new 2024 county release. No previously failed bulk URL was retried, and no numerical data or substitute was fetched. The first collection will lack these historical county-pair scores. All 20 receipts passed size and hash checks; the original Meta methodology response was quarantined and the labeled sanitized copy passed credential-pattern checks. No concrete next request exists without a new publisher-confirmed historical address or materially changed access.
 
 **Reason**
 

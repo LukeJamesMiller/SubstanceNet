@@ -358,5 +358,334 @@
     "parallelism": 3,
     "review_required": true,
     "checkpoint_path": "/home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T210841Z-8a6345a0/batch_0002.json"
+  },
+  {
+    "results": [
+      {
+        "row": 30,
+        "status": "complete",
+        "summary": "Row 30 remains Deferred. The new SAMHSA 2024 directory page returned HTTP 403 before exposing an Excel attachment or reuse notice. The receipt, response size, SHA-256, and credential screen passed validation. No previously failed request was repeated and no facility data were downloaded. The retained HHS catalog documents 2017\u20132024 edition labels and three possible 2016 predecessors, but does not verify original release dates or a 2025 edition. Historical facility addresses and service listings will be absent from the first collection. No concrete next file request is verified; retry only with a publisher-confirmed attachment and applicable notices or materially changed access.",
+        "record": "access_test/row_30/research_20261203T210841Z-8a6345a0_37343e1fddc4/supplement.md",
+        "proposed_questions": [],
+        "api_calls": 9,
+        "review_required": true,
+        "artifact_paths": [
+          "access_test/row_30/research_20261203T210841Z-8a6345a0_37343e1fddc4/evidence/directory-2024-migrated.body",
+          "access_test/row_30/research_20261203T210841Z-8a6345a0_37343e1fddc4/probe.py",
+          "access_test/row_30/research_20261203T210841Z-8a6345a0_37343e1fddc4/requests.jsonl",
+          "access_test/row_30/research_20261203T210841Z-8a6345a0_37343e1fddc4/supplement.md",
+          "access_test/row_30/research_20261203T210841Z-8a6345a0_37343e1fddc4/validate.py"
+        ],
+        "validation_errors": [],
+        "elapsed_seconds": 93.718,
+        "artifacts": [
+          {
+            "path": "access_test/row_30/research_20261203T210841Z-8a6345a0_37343e1fddc4/evidence/directory-2024-migrated.body",
+            "bytes": 118,
+            "sha256": "58bf2215b395dcac74c009aa98701854e43cbe54a1cd3a95fee6a647ca9910d4"
+          },
+          {
+            "path": "access_test/row_30/research_20261203T210841Z-8a6345a0_37343e1fddc4/probe.py",
+            "bytes": 3980,
+            "sha256": "85e3768c6acce7026cdae383dd974061af8e1ce38e73035deaab8dcda97f1f4c"
+          },
+          {
+            "path": "access_test/row_30/research_20261203T210841Z-8a6345a0_37343e1fddc4/requests.jsonl",
+            "bytes": 520,
+            "sha256": "71288eb7c01cd6c20733d0cd83a033d46efa5c1b3149501f79a554bfcc158852"
+          },
+          {
+            "path": "access_test/row_30/research_20261203T210841Z-8a6345a0_37343e1fddc4/supplement.md",
+            "bytes": 6546,
+            "sha256": "1f0d7a49b2adb36edcde3ae24f6bf7458b603df87965d7dde874f16239e6fe5b"
+          },
+          {
+            "path": "access_test/row_30/research_20261203T210841Z-8a6345a0_37343e1fddc4/validate.py",
+            "bytes": 4060,
+            "sha256": "46e040e673231749aac826017111f72b8353bf15f3c8e6a1ad71e95de8141406"
+          }
+        ],
+        "recovery_path": null
+      },
+      {
+        "row": 60,
+        "status": "complete",
+        "summary": "Row 60 remains Deferred under Q-034. The publisher-linked example scripts point back to HDX and do not provide an original county-pair file. Three new HDX resource metadata lookups and the historical Data Notes PDF returned HTTP 404. The archive metadata distinguish August 2020 and October 2021 release labels, but do not establish two distinct October snapshots or a new 2024 county release. No previously failed bulk URL was retried, and no numerical data or substitute was fetched. The first collection will lack these historical county-pair scores. All 20 receipts passed size and hash checks; the original Meta methodology response was quarantined and the labeled sanitized copy passed credential-pattern checks. No concrete next request exists without a new publisher-confirmed historical address or materially changed access.",
+        "record": "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/supplement.md",
+        "proposed_questions": [],
+        "api_calls": 18,
+        "review_required": true,
+        "artifact_paths": [
+          "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/county-script.body",
+          "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/county-script.json",
+          "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/covid-readme.body",
+          "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/covid-readme.json",
+          "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/github-api-robots.body",
+          "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/github-api-robots.json",
+          "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/github-docs-robots.body",
+          "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/github-docs-robots.json",
+          "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/github-rate-limits.body",
+          "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/github-rate-limits.json",
+          "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/github-robots.body",
+          "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/github-robots.json",
+          "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/github-tos.body",
+          "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/github-tos.json",
+          "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/hdx-resource-2020.body",
+          "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/hdx-resource-2020.json",
+          "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/hdx-resource-2021a.body",
+          "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/hdx-resource-2021a.json",
+          "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/hdx-resource-2021b.body",
+          "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/hdx-resource-2021b.json",
+          "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/historical-hdx-notes.body",
+          "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/historical-hdx-notes.json",
+          "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/meta-methodology.json",
+          "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/meta-methodology.sanitized.body",
+          "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/repo-branches.body",
+          "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/repo-branches.json",
+          "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/repo-metadata.body",
+          "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/repo-metadata.json",
+          "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/repo-page.body",
+          "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/repo-page.json",
+          "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/repo-readme.body",
+          "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/repo-readme.json",
+          "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/repo-releases.body",
+          "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/repo-releases.json",
+          "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/repo-root.body",
+          "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/repo-root.json",
+          "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/repo-tags.body",
+          "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/repo-tags.json",
+          "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/repo-tree.body",
+          "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/repo-tree.json",
+          "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/recovery_probe.py",
+          "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/supplement.md",
+          "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/verify_recovery.py"
+        ],
+        "validation_errors": [],
+        "elapsed_seconds": 186.608,
+        "artifacts": [
+          {
+            "path": "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/county-script.body",
+            "bytes": 5362,
+            "sha256": "e7909a1ad62c798f771b67169e7438734a47116294e6177265248aabc24861b3"
+          },
+          {
+            "path": "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/county-script.json",
+            "bytes": 541,
+            "sha256": "45758df547b2958b7471d5026a03cc9e6f87fa139e79d62758cffd52edaf6033"
+          },
+          {
+            "path": "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/covid-readme.body",
+            "bytes": 1874,
+            "sha256": "9fe296d098404ca04d7381f8eb2f0806dc41f1d204593b02e53823ab600ba368"
+          },
+          {
+            "path": "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/covid-readme.json",
+            "bytes": 517,
+            "sha256": "ddf812358b1e1c1ff934f988d50ea658489e5e8303e6875eb94d08b2e73d037b"
+          },
+          {
+            "path": "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/github-api-robots.body",
+            "bytes": 106,
+            "sha256": "edbd0367cec893df36f67acb56c3aa23810be28850977c35e0fedaf64aad286b"
+          },
+          {
+            "path": "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/github-api-robots.json",
+            "bytes": 388,
+            "sha256": "229155a64bb8cc536fa5b13f5d8606eef6e09bd4308f6bc227652b9b19b6072b"
+          },
+          {
+            "path": "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/github-docs-robots.body",
+            "bytes": 13,
+            "sha256": "d9066d29c1dfed62e1bbde2c102079a5ccc0c1e9f669644fd89fd652cdc156bb"
+          },
+          {
+            "path": "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/github-docs-robots.json",
+            "bytes": 382,
+            "sha256": "0cdd8d9fc6dd8e2c65f78159551195802069282420c195f059b408609f0a694c"
+          },
+          {
+            "path": "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/github-rate-limits.body",
+            "bytes": 343386,
+            "sha256": "9733dddf5a0ff1ace8c8550d2b00d8799460d1c9c708bf167f55e783203e6df1"
+          },
+          {
+            "path": "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/github-rate-limits.json",
+            "bytes": 434,
+            "sha256": "bafedd007752ad57d66525e64145d68799e43b799fd6fe524038aae7b58b6c28"
+          },
+          {
+            "path": "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/github-robots.body",
+            "bytes": 30190,
+            "sha256": "8574d173addf5845b005be576c1ace600547d47d00642d4f4b6587e2c5749da4"
+          },
+          {
+            "path": "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/github-robots.json",
+            "bytes": 417,
+            "sha256": "4b37c47898826f799f0bb411c8325d66b09eabdaa19f33531a2b7cbce7299ed4"
+          },
+          {
+            "path": "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/github-tos.body",
+            "bytes": 367615,
+            "sha256": "026f102a8ddacb73aded1c661d323784c7d64cf8c00c8745e9c0e657f049edf7"
+          },
+          {
+            "path": "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/github-tos.json",
+            "bytes": 422,
+            "sha256": "02a60bf6a83c9f0bf7abcc491c87c410ad42eb755d7b15cafed849e975a8d2d1"
+          },
+          {
+            "path": "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/hdx-resource-2020.body",
+            "bytes": 160,
+            "sha256": "fd045f9cbcaf5deca1204bf171b1eb7a9f1634c381b009a2d5e99636bc5e7e70"
+          },
+          {
+            "path": "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/hdx-resource-2020.json",
+            "bytes": 445,
+            "sha256": "f1b4339529a81a1539e55faab1c13450bf0c6ab218e173822d6bd95a40e4c168"
+          },
+          {
+            "path": "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/hdx-resource-2021a.body",
+            "bytes": 160,
+            "sha256": "fd045f9cbcaf5deca1204bf171b1eb7a9f1634c381b009a2d5e99636bc5e7e70"
+          },
+          {
+            "path": "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/hdx-resource-2021a.json",
+            "bytes": 446,
+            "sha256": "6dc9c027a4d9efae4a057d9742cff2038b9c7e63d06b9ccb3a6dc60a4bdfd3b8"
+          },
+          {
+            "path": "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/hdx-resource-2021b.body",
+            "bytes": 160,
+            "sha256": "fd045f9cbcaf5deca1204bf171b1eb7a9f1634c381b009a2d5e99636bc5e7e70"
+          },
+          {
+            "path": "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/hdx-resource-2021b.json",
+            "bytes": 446,
+            "sha256": "16b8ae6f32c59c49b34ba73ded6a75e314d7b838402f905135e877b4eed86286"
+          },
+          {
+            "path": "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/historical-hdx-notes.body",
+            "bytes": 9411,
+            "sha256": "494a87aea785cbb4ffb6dcf22dc6b8cbc857a401f73650db04a93f13d407a3db"
+          },
+          {
+            "path": "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/historical-hdx-notes.json",
+            "bytes": 528,
+            "sha256": "c1680e619cd43a1591bd35fff7f83afb8ef983a37b55c6e892e19dcd258dcab4"
+          },
+          {
+            "path": "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/meta-methodology.json",
+            "bytes": 682,
+            "sha256": "9ab79cdd1fed6c7e79d9125b0b2e16a834273e4c588403892b59ca44cde3d8f9"
+          },
+          {
+            "path": "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/meta-methodology.sanitized.body",
+            "bytes": 456912,
+            "sha256": "20d46fa37404d6cce5c7416652d333ab5f82e1edd20c2c85a3443bd765413e6a"
+          },
+          {
+            "path": "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/repo-branches.body",
+            "bytes": 226,
+            "sha256": "d6595655f0d065fd07e5417ec97498e612891cc208be692a2d06f2810aae1168"
+          },
+          {
+            "path": "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/repo-branches.json",
+            "bytes": 431,
+            "sha256": "80bb7f0c09c2610a9484fda8ff56c1a07d16b1d8fff60c68c944ddc6963122c8"
+          },
+          {
+            "path": "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/repo-metadata.body",
+            "bytes": 7618,
+            "sha256": "826d3b02104d363a96a71559aea5c2cc01055df682553078b9b01648c749d8c9"
+          },
+          {
+            "path": "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/repo-metadata.json",
+            "bytes": 478,
+            "sha256": "b00967429718c8b515b3a39d253a4ba030319e74bfb67e81f713bf593de53991"
+          },
+          {
+            "path": "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/repo-page.body",
+            "bytes": 217424,
+            "sha256": "7221859330f6e61956ba9e7134c9310b1b8f04899473d2204f5648b7b1b9b91c"
+          },
+          {
+            "path": "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/repo-page.json",
+            "bytes": 375,
+            "sha256": "703a9b932bdb9c1969389abf7ae37d01a600799d07efdda5ef3c53ec386a18a7"
+          },
+          {
+            "path": "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/repo-readme.body",
+            "bytes": 6734,
+            "sha256": "5e1a1f9c4b76f648e5251184955ef062b0d13ac2a056492d1df174ebfaaa1fa3"
+          },
+          {
+            "path": "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/repo-readme.json",
+            "bytes": 483,
+            "sha256": "50d294660c9bae86077ecd33bb5a5129b92f3696da218b41fcc0dc389ad778a7"
+          },
+          {
+            "path": "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/repo-releases.body",
+            "bytes": 2,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          {
+            "path": "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/repo-releases.json",
+            "bytes": 427,
+            "sha256": "eb74acc20179bfcc099ccbb7076a73a4fb9970d7ed16597089f85568f26087da"
+          },
+          {
+            "path": "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/repo-root.body",
+            "bytes": 5623,
+            "sha256": "ca99145dbe47b90b0d3c5edcee4b40eb1d8c03137bd614f92388a0deb2cb35bc"
+          },
+          {
+            "path": "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/repo-root.json",
+            "bytes": 483,
+            "sha256": "a4a82f804ec47ebeaab8c3972ea12345c69fae5d2b172d6f5e81cba435bf4466"
+          },
+          {
+            "path": "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/repo-tags.body",
+            "bytes": 2,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          {
+            "path": "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/repo-tags.json",
+            "bytes": 473,
+            "sha256": "bfa7f79a534c6906ccede222d4d1647e7be2ede22a028181f8c137c992fa3cce"
+          },
+          {
+            "path": "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/repo-tree.body",
+            "bytes": 40685,
+            "sha256": "8743218a08562b14b8e069792f7990432aaa979b2e4c348220c3407703ec6cc7"
+          },
+          {
+            "path": "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/evidence/repo-tree.json",
+            "bytes": 474,
+            "sha256": "4236d71028f040ae31a5abd6341d75198ba32d23a3408fd2556ce71933535172"
+          },
+          {
+            "path": "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/recovery_probe.py",
+            "bytes": 968,
+            "sha256": "5d79641efd4b9de8f1c4571792d2f2fd9be999d3fae423f774fdddbd5500e710"
+          },
+          {
+            "path": "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/supplement.md",
+            "bytes": 10014,
+            "sha256": "9f9d3a38b70d6f133f5f08746959d99102b8db523351ebf049f6b814a0c4ddfb"
+          },
+          {
+            "path": "access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/verify_recovery.py",
+            "bytes": 6710,
+            "sha256": "31a0d8c0ed85d16146c4f30c898053387e90d01a0a535f8444bb27dbcfb9cac6"
+          }
+        ],
+        "recovery_path": null
+      }
+    ],
+    "elapsed_seconds": 189.985,
+    "api_calls": 27,
+    "parallelism": 2,
+    "review_required": true,
+    "checkpoint_path": "/home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T210841Z-8a6345a0/batch_0003.json"
   }
 ]

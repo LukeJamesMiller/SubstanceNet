@@ -53,3 +53,7 @@ The third historical header test, for the October 13, 2021 ZIP, returned HTTP 40
 ## Current finding
 
 The authorized January 2026 HEAD returned HTTP 200, text/csv, Content-Length 245,352,210. No body was requested. All three in-period archive tests remain HTTP 404. Wait for a new publisher-confirmed historical address or changed access; do not include 2026 observations. See the [evidence and checks](../research_20261203T193537Z-9fe6a610_d31519b1c9c3/supplement.md).
+
+### Q-034 recovery pass
+
+Deferred. The example scripts refer back to HDX. Three historical resource lookups and the historical notes returned HTTP 404. The CC0 listing does not supply historical county-pair scores. Wait for a new publisher-confirmed historical file address or changed access. Do not substitute January 2026. [Evidence](../research_20261203T210841Z-8a6345a0_698938926034/supplement.md).

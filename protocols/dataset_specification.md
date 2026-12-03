@@ -212,7 +212,62 @@ Run these checks before the run report. Report each one with its result.
 
 ## 3. Fixed source list
 
-This section is empty until Luke rules on the question that 2.9 describes. You write it then. For each source, give the row number, the route, and any filter or aggregation that Luke approved.
+[Q-034](../QUESTIONS.md#q-034-ruled) and the owner override at `288902b0442b021482931f3d4024a918114eaf20` select the following 52 sources. Use the permitted routes in the linked records and the source-specific rulings in section 2. No additional filter or aggregation is approved. Preserve whole originals. Rows 15, 19, 20, 25, 30, 34, 35 and 60 remain Deferred outside this collection. Row 31 remains Out.
+
+| Row | Source and access record | Collection route |
+|---|---|---|
+| 1 | [Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk](../access_test/row_01/record.md) | Bulk file |
+| 2 | [Census county population estimates](../access_test/row_02/record.md) | Bulk files only (Q-001). |
+| 3 | [OMB metropolitan and micropolitan delineation files](../access_test/row_03/record.md) | Bulk workbooks and bulletin PDFs |
+| 4 | [HUD-USPS ZIP Code Crosswalk and Census ZCTA relationship files](../access_test/row_04/record.md) | HUD dated ZIP-to-county API and Census relationship files. |
+| 5 | [HUD Continuum of Care boundary files](../access_test/row_05/record.md) | HUD GIS and the three approved national ZIP archives. |
+| 6 | [Census Gazetteer county file](../access_test/row_06/record.md) | Bulk national ZIP or state text file |
+| 7 | [NCHS Urban-Rural Classification Scheme for Counties](../access_test/row_07/record.md) | Two CDC bulk files |
+| 8 | [HIDTA county designations](../access_test/row_08/record.md) | Federal Register files, congressional reports, agency releases |
+| 9 | [CDC WONDER multiple cause of death](../access_test/row_09/record.md) | CDC WONDER county web form, including alcohol-induced deaths and suicides. |
+| 10 | [CDC provisional county overdose counts](../access_test/row_10/record.md) | API |
+| 11 | [NCHS model-based county overdose rates](../access_test/row_11/record.md) | County API |
+| 12 | [CDC provisional overdose counts by drug class](../access_test/row_12/record.md) | Two public APIs and CSV exports |
+| 13 | [NCHS provisional COVID-19 deaths by county](../access_test/row_13/record.md) | Public API and CSV export |
+| 14 | [CDC opioid dispensing rates](../access_test/row_14/research_20261203T022819Z-35c5d659_76f17483a0d7/record.md) | Authorized CDC tables and official archive under Q-011. |
+| 16 | [CMS Medicare Part D opioid prescribing rates by geography](../access_test/row_16/record.md) | Public API and CSV |
+| 17 | [CMS Medicaid opioid prescribing rates by geography](../access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/record.md) | API |
+| 18 | [CMS Medicare Part D prescribers](../access_test/row_18/research_20261203T022819Z-35c5d659_70da8b8920f1/record.md) | Dated API |
+| 21 | [DEA NFLIS-Drug public data](../access_test/row_21/research_20261203T022819Z-35c5d659_32f1cda76e12/record.md) | Signed-out annual ZIP archives only. |
+| 22 | [DEA ARCOS retail drug summary reports](../access_test/row_22/research_20261203T022819Z-35c5d659_13c714513598/record.md) | Bulk PDF |
+| 23 | [CBP nationwide drug seizures](../access_test/row_23/research_20261203T022819Z-35c5d659_e09f04be5661/record.md) | Bulk CSVs; manual historical attachments under Q-014. |
+| 24 | [CDC AtlasPlus](../access_test/row_24/research_20261203T022819Z-35c5d659_105df0643213/record.md) | Table query and CSV form |
+| 26 | [CMS NPPES provider registry](../access_test/row_26/research_20261203T022819Z-35c5d659_2880855c15ca/record.md) | Public API |
+| 27 | [HRSA shortage area designations](../access_test/row_27/research_20261203T022819Z-35c5d659_5e9d2f028225/record.md) | Dated workbooks |
+| 28 | [HRSA health center sites](../access_test/row_28/research_20261203T022819Z-35c5d659_498793f20be4/record.md) | Direct XLSX or CSV |
+| 29 | [CMS Provider of Services file](../access_test/row_29/research_20261203T022819Z-35c5d659_c5757f3d645f/record.md) | Dated API and CSV |
+| 32 | [CDC PLACES](../access_test/row_32/research_20261203T022819Z-35c5d659_61f630071b82/record.md) | Public API and CSV |
+| 33 | [Census Small Area Health Insurance Estimates](../access_test/row_33/research_20261203T022819Z-35c5d659_87ca2ee69467/record.md) | Bulk ZIP |
+| 36 | [BEA county personal income](../access_test/row_36/research_20261203T022819Z-35c5d659_72465491415d/record.md) | Public iTable for personal income and GDP; manual CAINC35 archive. |
+| 37 | [Census Small Area Income and Poverty Estimates](../access_test/row_37/research_20261203T022819Z-35c5d659_232b291b8bc1/record.md) | Annual files |
+| 38 | [Census County Business Patterns](../access_test/row_38/research_20261203T022819Z-35c5d659_7b3dd73e37cb/record.md) | Bulk ZIP |
+| 39 | [Census SNAP recipient estimates](../access_test/row_39/research_20261203T022819Z-35c5d659_34daddaa4e11/record.md) | County CSV and workbook |
+| 40 | [HUD Fair Market Rents](../access_test/row_40/research_20261203T022819Z-35c5d659_592b2e656b75/record.md) | Official revision notices |
+| 41 | [FHFA House Price Index](../access_test/row_41/research_20261203T022819Z-35c5d659_b07f3f7247b1/record.md) | Bulk workbook |
+| 42 | [Census Building Permits Survey](../access_test/row_42/research_20261203T022819Z-35c5d659_992de5b12ed6/record.md) | Annual county file |
+| 43 | [HUD Comprehensive Housing Affordability Strategy](../access_test/row_43/research_20261203T022819Z-35c5d659_a71e66695216/record.md) | HUD GIS query |
+| 44 | [HUD Point-in-Time counts](../access_test/row_44/research_20261203T022819Z-35c5d659_f03954fab8a2/record.md) | Annual Continuum of Care PDF |
+| 45 | [Eviction Lab](../access_test/row_45/research_20261203T022819Z-35c5d659_c9ed6c0211b8/record.md) | Authorized signed-out manual county file route. |
+| 46 | [FBI Crime Data Explorer](../access_test/row_46/research_20261203T022819Z-35c5d659_26c5d9302160/record.md) | FBI file broker for arrests and incident archives, subject to Q-019 limits. |
+| 47 | [ACS 5-year county tables](../access_test/row_47/research_20261203T022819Z-35c5d659_7d56790aca18/record.md) | Public Summary File |
+| 48 | [CDC Social Vulnerability Index](../access_test/row_48/research_20261203T022819Z-35c5d659_52da2aba29f6/record.md) | Direct county files; no systematic Esri retrieval. |
+| 49 | [USDA rural-urban continuum codes](../access_test/row_49/research_20261203T022819Z-35c5d659_eb8f5910591a/record.md) | Bulk workbooks |
+| 50 | [FCC broadband data](../access_test/row_50/research_20261203T022819Z-35c5d659_04bab0d9fa1c/record.md) | Historical Form 477 only; no rights inferred for later files. |
+| 51 | [MIT Election Lab county presidential returns](../access_test/row_51/research_20261203T022819Z-35c5d659_7c8699b13d42/record.md) | Manual original Dataverse returns under Q-020. |
+| 52 | [Joint Economic Committee social capital index](../access_test/row_52/research_20261203T022819Z-35c5d659_f57f008f87cd/record.md) | Senate workbook and interactive maps |
+| 53 | [Opportunity Insights Social Capital Atlas](../access_test/row_53/research_20261203T022819Z-35c5d659_dd1b5a43bce0/record.md) | Official county file with unchanged license. |
+| 54 | [Census county adjacency file](../access_test/row_54/research_20261203T022819Z-35c5d659_844314f43248/record.md) | National text files |
+| 55 | [ACS county-to-county commuting flows](../access_test/row_55/research_20261203T022819Z-35c5d659_7aa9bc56f9c5/record.md) | Public XLSX files |
+| 56 | [LEHD origin-destination files](../access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/record.md) | Bulk gzip CSV |
+| 57 | [IRS county-to-county migration](../access_test/row_57/research_20261203T022819Z-35c5d659_219f17b22c9a/record.md) | Excel, CSV and ZIP |
+| 58 | [ACS county-to-county migration flows](../access_test/row_58/research_20261203T022819Z-35c5d659_9d41da024169/record.md) | Bulk workbooks and fixed-width files |
+| 59 | [FHWA National Highway System](../access_test/row_59/research_20261203T022819Z-35c5d659_29babc761c0d/record.md) | Authorized May 2024 and August 2025 feature distributions with original metadata. |
+| 61 | [NOAA county climate series (nClimDiv)](../access_test/row_61/research_20261203T022819Z-35c5d659_94c4d14ac47e/record.md) | Official fixed-width bulk files |
 
 ## 4. Collection
 
