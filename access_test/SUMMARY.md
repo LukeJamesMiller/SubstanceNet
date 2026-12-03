@@ -68,8 +68,8 @@ A dash means that the row has not been tested. A result applies to the access te
 
 ## What Luke must supply
 
-Two storage decisions and one conditional collection handoff remain. No credential is requested.
+One conditional collection handoff remains. No credential is requested.
 
 | Source | What is needed | Where to get it | Environment variable | Question |
 |---|---|---|---|---|
-| CBP nationwide drug seizures | If selected, supply two historical releases and the dictionary by hand if selected | [CBP attachment list](https://www.cbp.gov/document/stats/nationwide-drug-seizures) | None | [Q-014](../QUESTIONS.md#q-014-ruled) |
+| CBP nationwide drug seizures | If selected, supply two historical releases and the dictionary by hand | [CBP attachment list](https://www.cbp.gov/document/stats/nationwide-drug-seizures) | None | [Q-014](../QUESTIONS.md#q-014-ruled) |
