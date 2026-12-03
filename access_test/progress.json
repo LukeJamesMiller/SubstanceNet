@@ -93,8 +93,8 @@
     "question_numbers": [
       "Q-012"
     ],
-    "reason": "Separate current map GETs for both medicines returned HTTP 403.",
-    "next_action": "Wait for a verified official state-table export address or changed access. The supplied Q-012 notes document both CSV controls but no export URLs."
+    "reason": "Both Q-012 export controls lack captured file addresses. A CDC attachment search timed out before headers. Neither authorized state CSV was obtained.",
+    "next_action": "Use a verified export address or the optional signed-out browser handoff in the supplement; do not repeat the denied map requests."
   },
   "16": {
     "record": "access_test/row_16/record.md",
@@ -117,8 +117,8 @@
     "record": "access_test/row_19/research_20261203T022819Z-35c5d659_d396bbe929ef/record.md",
     "result": "Deferred",
     "question_numbers": [],
-    "reason": "SAMHSA returned HTTP 403 for the release index and edition-specific table and geography pages. No verified direct data link or reuse policy was obtained. The six HHS history entries contain no alternative first-party address.",
-    "next_action": "When an official attachment URL or changed access is available, check terms and test the smallest published substate table."
+    "reason": "Six new SAMHSA documentation requests returned HTTP 403. Neither HHS catalog response supplied a verified attachment or applicable reuse terms.",
+    "next_action": "Wait for a publisher-confirmed table attachment or changed access. No substate prevalence estimates or region definitions enter collection."
   },
   "20": {
     "record": "access_test/row_20/research_20261203T022819Z-35c5d659_0d8801ba93bb/record.md",
@@ -210,8 +210,8 @@
     "record": "access_test/row_34/research_20261203T022819Z-35c5d659_f0b6a9e2fcce/record.md",
     "result": "Deferred",
     "question_numbers": [],
-    "reason": "Both county file header requests returned HTTP 403. The API and interactive robots files prohibit automated requests.",
-    "next_action": "Test a newly verified first-party file link or changed file access after checking the host rules."
+    "reason": "The Delaware bulk HEAD and two BLS documentation GETs returned HTTP 403. CC0 still applies; the error size is not the data-file size.",
+    "next_action": "Wait for a newly documented permitted bulk file or changed access. No county-month unemployment or labor-force data enter collection."
   },
   "35": {
     "record": "access_test/row_35/research_20261203T022819Z-35c5d659_1089209081ad/record.md",

@@ -1,0 +1,179 @@
+[
+  {
+    "results": [
+      {
+        "row": 15,
+        "status": "complete",
+        "summary": "Row 15 remains Deferred. The Q-012 captures verified both public CSV controls, but neither was clicked and neither exposed a file address. Prior map requests returned HTTP 403 before reaching the controls; those requests were not repeated. One new CDC Search query for official attachments timed out before receiving headers. No CSV was obtained, so both 2019\u20132024 state series remain outside the first collection. The supplement records the receipt checks, definitions, exclusions, and a precise signed-out browser handoff for a later attempt.",
+        "record": "access_test/row_15/research_20261203T210841Z-8a6345a0_0a7ea92efaf2/supplement.md",
+        "proposed_questions": [],
+        "api_calls": 8,
+        "review_required": true,
+        "artifact_paths": [
+          "access_test/row_15/research_20261203T210841Z-8a6345a0_0a7ea92efaf2/search.json",
+          "access_test/row_15/research_20261203T210841Z-8a6345a0_0a7ea92efaf2/search_export_links.py",
+          "access_test/row_15/research_20261203T210841Z-8a6345a0_0a7ea92efaf2/supplement.md"
+        ],
+        "validation_errors": [],
+        "elapsed_seconds": 89.86,
+        "artifacts": [
+          {
+            "path": "access_test/row_15/research_20261203T210841Z-8a6345a0_0a7ea92efaf2/search.json",
+            "bytes": 506,
+            "sha256": "013467e56a8e39c672a8c6a0656710ef09d9fd66daed79da807800c5a062df1d"
+          },
+          {
+            "path": "access_test/row_15/research_20261203T210841Z-8a6345a0_0a7ea92efaf2/search_export_links.py",
+            "bytes": 3268,
+            "sha256": "8c25d8dc4b6e6838a2bd4dee948a007c2a89bbc44ea3dd883150da58ebd934ab"
+          },
+          {
+            "path": "access_test/row_15/research_20261203T210841Z-8a6345a0_0a7ea92efaf2/supplement.md",
+            "bytes": 6492,
+            "sha256": "fb959e4bba3e7c1bb18f25acb30445232c0c90df180d98cf3cd393ff80923f97"
+          }
+        ],
+        "recovery_path": null
+      },
+      {
+        "row": 19,
+        "status": "complete",
+        "summary": "Row 19 remains Deferred. Six new SAMHSA documentation requests returned HTTP 403, including the 2016\u20132018 edition page and the 2021\u20132023 edition and geography leads. Two HHS catalog searches supplied no verified 2021\u20132023 substate release or direct attachment. No failed URL was repeated. Applicable reuse terms and an original numerical file could not be verified, so no data test ran. Receipt sizes and hashes passed validation. The first collection will lack this source\u2019s substate prevalence and mental-health estimates, confidence intervals, and region definitions. A publisher-confirmed attachment or material change in access is needed before another attempt.",
+        "record": "access_test/row_19/research_20261203T210841Z-8a6345a0_071e931bb15e/supplement.md",
+        "proposed_questions": [],
+        "api_calls": 11,
+        "review_required": true,
+        "artifact_paths": [
+          "access_test/row_19/research_20261203T210841Z-8a6345a0_071e931bb15e/evidence/data-site-map.xml",
+          "access_test/row_19/research_20261203T210841Z-8a6345a0_071e931bb15e/evidence/definitions-2021-2023.html",
+          "access_test/row_19/research_20261203T210841Z-8a6345a0_071e931bb15e/evidence/federal-catalog-2021-2023.json",
+          "access_test/row_19/research_20261203T210841Z-8a6345a0_071e931bb15e/evidence/federal-catalog-exact.json",
+          "access_test/row_19/research_20261203T210841Z-8a6345a0_071e931bb15e/evidence/library-substate.html",
+          "access_test/row_19/research_20261203T210841Z-8a6345a0_071e931bb15e/evidence/release-2016-2018.html",
+          "access_test/row_19/research_20261203T210841Z-8a6345a0_071e931bb15e/evidence/release-2021-2023.html",
+          "access_test/row_19/research_20261203T210841Z-8a6345a0_071e931bb15e/evidence/site-map.xml",
+          "access_test/row_19/research_20261203T210841Z-8a6345a0_071e931bb15e/recovery_probe.py",
+          "access_test/row_19/research_20261203T210841Z-8a6345a0_071e931bb15e/requests.jsonl",
+          "access_test/row_19/research_20261203T210841Z-8a6345a0_071e931bb15e/supplement.md",
+          "access_test/row_19/research_20261203T210841Z-8a6345a0_071e931bb15e/validate_recovery.py"
+        ],
+        "validation_errors": [],
+        "elapsed_seconds": 123.328,
+        "artifacts": [
+          {
+            "path": "access_test/row_19/research_20261203T210841Z-8a6345a0_071e931bb15e/evidence/data-site-map.xml",
+            "bytes": 118,
+            "sha256": "58bf2215b395dcac74c009aa98701854e43cbe54a1cd3a95fee6a647ca9910d4"
+          },
+          {
+            "path": "access_test/row_19/research_20261203T210841Z-8a6345a0_071e931bb15e/evidence/definitions-2021-2023.html",
+            "bytes": 118,
+            "sha256": "58bf2215b395dcac74c009aa98701854e43cbe54a1cd3a95fee6a647ca9910d4"
+          },
+          {
+            "path": "access_test/row_19/research_20261203T210841Z-8a6345a0_071e931bb15e/evidence/federal-catalog-2021-2023.json",
+            "bytes": 541326,
+            "sha256": "d171c9288164b0ae7c85ccfc7a444a5411d2a6b4affff5cff204a78190785355"
+          },
+          {
+            "path": "access_test/row_19/research_20261203T210841Z-8a6345a0_071e931bb15e/evidence/federal-catalog-exact.json",
+            "bytes": 130,
+            "sha256": "8f25b4e4611435e5a768dfa26e5c0cf0d17b622bc0325815baffeee5565008a1"
+          },
+          {
+            "path": "access_test/row_19/research_20261203T210841Z-8a6345a0_071e931bb15e/evidence/library-substate.html",
+            "bytes": 118,
+            "sha256": "58bf2215b395dcac74c009aa98701854e43cbe54a1cd3a95fee6a647ca9910d4"
+          },
+          {
+            "path": "access_test/row_19/research_20261203T210841Z-8a6345a0_071e931bb15e/evidence/release-2016-2018.html",
+            "bytes": 118,
+            "sha256": "58bf2215b395dcac74c009aa98701854e43cbe54a1cd3a95fee6a647ca9910d4"
+          },
+          {
+            "path": "access_test/row_19/research_20261203T210841Z-8a6345a0_071e931bb15e/evidence/release-2021-2023.html",
+            "bytes": 118,
+            "sha256": "58bf2215b395dcac74c009aa98701854e43cbe54a1cd3a95fee6a647ca9910d4"
+          },
+          {
+            "path": "access_test/row_19/research_20261203T210841Z-8a6345a0_071e931bb15e/evidence/site-map.xml",
+            "bytes": 118,
+            "sha256": "58bf2215b395dcac74c009aa98701854e43cbe54a1cd3a95fee6a647ca9910d4"
+          },
+          {
+            "path": "access_test/row_19/research_20261203T210841Z-8a6345a0_071e931bb15e/recovery_probe.py",
+            "bytes": 4421,
+            "sha256": "705e847eefabf041fe11320447085bfd6e69236cd33382d94e50e635d7fe09ad"
+          },
+          {
+            "path": "access_test/row_19/research_20261203T210841Z-8a6345a0_071e931bb15e/requests.jsonl",
+            "bytes": 3254,
+            "sha256": "412c05ad27fee88fa14b819bca8f41f1544080f58b06902008f53f58bcc4b8ff"
+          },
+          {
+            "path": "access_test/row_19/research_20261203T210841Z-8a6345a0_071e931bb15e/supplement.md",
+            "bytes": 7914,
+            "sha256": "0002e5214307fb6fea103696fa8f98eb90019ab6e7e0067f8ce825f2404f9985"
+          },
+          {
+            "path": "access_test/row_19/research_20261203T210841Z-8a6345a0_071e931bb15e/validate_recovery.py",
+            "bytes": 2984,
+            "sha256": "05ab2c68fcdce68410d86cdbfdf691654ac8529dbbb277f4bdf1153ae8697463"
+          }
+        ],
+        "recovery_path": null
+      },
+      {
+        "row": 34,
+        "status": "complete",
+        "summary": "Row 34 remains Deferred. The Delaware bulk file HEAD and both new BLS documentation GETs returned HTTP 403. The Delaware reply did not establish file size or prove county-month observations. The bulk route stopped at that denial; no dictionaries or data bodies were downloaded, and no API call was made. The BLS catalog\u2019s CC0 reuse finding still applies. Monthly county unemployment rates and labor-force estimates remain absent from initial collection. No concrete next attempt is available without a new official bulk route or materially changed access.",
+        "record": "access_test/row_34/research_20261203T210841Z-8a6345a0_863e0a0b11a2/supplement.md",
+        "proposed_questions": [],
+        "api_calls": 8,
+        "review_required": true,
+        "artifact_paths": [
+          "access_test/row_34/research_20261203T210841Z-8a6345a0_863e0a0b11a2/evidence/api-documentation.body",
+          "access_test/row_34/research_20261203T210841Z-8a6345a0_863e0a0b11a2/evidence/state-bulk-guide.body",
+          "access_test/row_34/research_20261203T210841Z-8a6345a0_863e0a0b11a2/recovery_probe.py",
+          "access_test/row_34/research_20261203T210841Z-8a6345a0_863e0a0b11a2/requests.json",
+          "access_test/row_34/research_20261203T210841Z-8a6345a0_863e0a0b11a2/supplement.md"
+        ],
+        "validation_errors": [],
+        "elapsed_seconds": 111.01,
+        "artifacts": [
+          {
+            "path": "access_test/row_34/research_20261203T210841Z-8a6345a0_863e0a0b11a2/evidence/api-documentation.body",
+            "bytes": 1325,
+            "sha256": "a3e596c07f25831a6436909c82c052e67a7e5759cb8db5179c038bd3d2104bec"
+          },
+          {
+            "path": "access_test/row_34/research_20261203T210841Z-8a6345a0_863e0a0b11a2/evidence/state-bulk-guide.body",
+            "bytes": 1325,
+            "sha256": "732d73a1cb0d9c2e50ee1a04e58422e8171c9ac1783161611153b013070fded9"
+          },
+          {
+            "path": "access_test/row_34/research_20261203T210841Z-8a6345a0_863e0a0b11a2/recovery_probe.py",
+            "bytes": 5524,
+            "sha256": "9cf8e463a5f8636aff8159cc07744fbaaa1c91c96037797e1ada46c862044a70"
+          },
+          {
+            "path": "access_test/row_34/research_20261203T210841Z-8a6345a0_863e0a0b11a2/requests.json",
+            "bytes": 1141,
+            "sha256": "10139812f5d5c00ad880ee1292ff3811373c86de49f5a2afea18fc34e045c95b"
+          },
+          {
+            "path": "access_test/row_34/research_20261203T210841Z-8a6345a0_863e0a0b11a2/supplement.md",
+            "bytes": 5917,
+            "sha256": "5ac37368cc4c59d3b4e7eb52dfb806e61d09bf370381b3df54fd909ae64730e9"
+          }
+        ],
+        "recovery_path": null
+      }
+    ],
+    "elapsed_seconds": 128.961,
+    "api_calls": 27,
+    "parallelism": 3,
+    "review_required": true,
+    "checkpoint_path": "/home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T210841Z-8a6345a0/batch_0001.json"
+  }
+]

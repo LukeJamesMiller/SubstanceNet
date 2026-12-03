@@ -1,0 +1,32 @@
+# Row 15 recovery: CDC buprenorphine and naloxone dispensing rates
+
+**Deferred for both products.** Neither original CSV export was obtained. The one focused recovery pass under Q-034 and owner override `288902b0442b021482931f3d4024a918114eaf20` did not produce a new downloadable address. Keep row 15 outside this collection under the owner's scope ruling. That leaves out both published state-level series for 2019–2024. This is not an Out finding.
+
+## What the recovery tested
+
+The [Q-012 browser notes](../q012_browser_20261203/notes.md) and [observation manifest](../../../observation_manifest.json) document the two separate public `Download Data (CSV)` controls at `2026-12-03T02:01:17.776Z`. The browser did not click either button. Neither button exposed an `href`. The capture contains no live session, page source, handler, request trace or downloaded file to replay. The buttons might generate files in the browser or issue requests. The captured evidence does not distinguish those cases.
+
+The previous droplet GETs failed before the controls could be reached. The [buprenorphine receipt](../research_20261203T022819Z-35c5d659_adcdb67934bb/buprenorphine-get.json) records HTTP 403 and a 479-byte HTML denial at `2026-12-03T02:30:38+00:00`. The [naloxone receipt](../research_20261203T022819Z-35c5d659_adcdb67934bb/naloxone-get.json) records HTTP 403 and a 483-byte HTML denial at `2026-12-03T02:30:39+00:00`. No unchanged map request was repeated; no button click or numerical request ran this pass.
+
+The [search program](search_export_links.py) issued one new CDC Search query for indexed CSV and workbook URLs or indexed `Download Data (CSV)` wording. This looked for an independent official attachment without repeating the denied map requests or guessing a download address. The [receipt](search.json) records the exact URL and a start time of `2026-12-03T21:09:54.868464+00:00`. The request timed out after the configured 20-second limit, before response headers. No body was saved. This does not prove the index has no matching entries. The earlier [CDC Search robots receipt](../requests/search-robots.json) records HTTP 404, which sets no rule under Q-002. The [CDC website robots receipt](../requests/web-robots.json) records HTTP 403, which also sets no rule under Q-002 but does not change the separate page denials. No new credential or agreement was requested or used.
+
+## Known definitions and limits
+
+- [CDC Buprenorphine Dispensing Rate Maps][buprenorphine]: annual retail pharmacy-dispensed prescriptions per 100 residents. The browser notes identify 50 states and the District of Columbia for 2019–2024. Belbuca and Butrans are excluded. The displayed headings are `Location`, `Buprenorphine Dispensing Rate`, and `Year`.
+- [CDC Naloxone Dispensing Rate Maps][naloxone]: annual retail pharmacy-dispensed prescriptions per 100 residents. The browser notes identify 50 states and the District of Columbia for 2019–2024. Over-the-counter naloxone is excluded. The displayed headings are `Location`, `Naloxone Dispensing Rate`, and `Year`.
+- Both series assign prescriptions by prescriber location and use Census population denominators. Both exclude mail-order prescriptions. The source panels say, “Source for all dispensing data: IQVIA Xponent 2019–2024.” The update notice says, “Note: Data are subject to change with future updates.” The originals are available free from CDC. No CDC or U.S. government endorsement is implied.
+- [Q-012](../../../QUESTIONS.md#q-012-ruled) authorizes access, analysis and redistribution of the published state aggregates. The [earlier supplement](../research_20261203T193537Z-9fe6a610_fd769b89c993/supplement.md) gives the terms evidence and addresses. Retain CDC/IQVIA attribution and source notices. Keep SubstanceNet calculations separate and labeled. State observations are not independently measured county values.
+- The documented scope implies 306 possible state-year cells per medicine. No exported rows, identifiers, years, suppression or missingness markers, byte sizes, 2017–2018 or 2025 observations, or pre-2017 release were verified. No county edition was verified. The August 11, 2026 page update is not a release schedule or an export retrieval time.
+
+## Next viable attempt or optional browser handoff
+
+Retry only on changed page access, a verified first-party asset address, or new signed-out browser evidence. For a later handoff, open the [CDC buprenorphine page][buprenorphine] and [CDC naloxone page][naloxone] in a signed-out browser. Expand each corresponding state table and click `Download Data (CSV)` once on each. Save the two unchanged CSV files with their original filenames under `access_test/row_15/q012_exports/` for an access test, only if each is at most 10 MB. Record the medicine, original page URL, UTC time at the click, button text, selected year or filter if any, public download URL and response status if there is a network download, byte count, and any notices. If a client-side export has no stable public file URL, record the generating page and the action instead. If a download fails or exceeds 10 MB, record the step, message or headers instead of saving a file. Do not supply cookies, signed URLs, or browser captures with credentials. Check each original file's SHA-256, CSV schema, literal rates and markers, state-year uniqueness, and observed coverage without resaving it. No owner action is needed for the current collection scope; no new question is proposed.
+
+## Checks actually run
+
+- The existing [offline validator](../research_20261203T193537Z-9fe6a610_fd769b89c993/validate_q012_browser.py) passed. It verified five package hashes, the notes-only row 15 browser directory, policy and robots evidence, both control observations, and the bytes and SHA-256 of both prior denials.
+- The new search receipt records a timeout and no saved body. The absence of a new body and the access-test size limits for retained prior evidence were checked. No numerical validation or repository-wide access-test check ran in this recovery.
+- The search program parsed successfully. All local links resolved. The three recovery artifacts are below 10 MB and had no matches for the checked Mapbox secret-token or GitHub token patterns.
+
+[buprenorphine]: https://www.cdc.gov/overdose-prevention/data-research/facts-stats/buprenorphine-dispensing-maps.html
+[naloxone]: https://www.cdc.gov/overdose-prevention/data-research/facts-stats/naloxone-dispensing-rate-maps.html

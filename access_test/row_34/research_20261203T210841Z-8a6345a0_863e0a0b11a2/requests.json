@@ -1,0 +1,41 @@
+[
+  {
+    "name": "state-bulk-guide",
+    "url": "https://www.bls.gov/lau/lausad.htm",
+    "method": "GET",
+    "requested_at": "2026-12-03T21:10:11.714182+00:00",
+    "status": 403,
+    "headers": {
+      "Content-Length": "1325",
+      "Content-Type": "text/html"
+    },
+    "path": "evidence/state-bulk-guide.body",
+    "size": 1325,
+    "sha256": "732d73a1cb0d9c2e50ee1a04e58422e8171c9ac1783161611153b013070fded9"
+  },
+  {
+    "name": "api-documentation",
+    "url": "https://www.bls.gov/developers/",
+    "method": "GET",
+    "requested_at": "2026-12-03T21:10:21.760686+00:00",
+    "status": 403,
+    "headers": {
+      "Content-Length": "1325",
+      "Content-Type": "text/html"
+    },
+    "path": "evidence/api-documentation.body",
+    "size": 1325,
+    "sha256": "a3e596c07f25831a6436909c82c052e67a7e5759cb8db5179c038bd3d2104bec"
+  },
+  {
+    "name": "delaware",
+    "url": "https://download.bls.gov/pub/time.series/la/la.data.14.Delaware",
+    "method": "HEAD",
+    "requested_at": "2026-12-03T21:10:31.799702+00:00",
+    "status": 403,
+    "headers": {
+      "Content-Length": "1325",
+      "Content-Type": "text/html"
+    }
+  }
+]

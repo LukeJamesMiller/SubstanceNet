@@ -59,3 +59,7 @@ The GET requests followed the saved CDC website robots result. Each used the pre
 ## Current finding
 
 Both CSV controls were observed but neither was activated. Neither numerical response nor an export address was supplied. The separate droplet tests remain HTTP 403. Wait for a new official export address or a material access change; do not substitute national or county observations. See the [evidence and checks](../research_20261203T193537Z-9fe6a610_fd769b89c993/supplement.md).
+
+## Q-034 recovery pass
+
+Both Q-012 export controls lack captured file addresses. A CDC attachment search timed out before headers. Neither authorized state CSV was obtained. Use a verified export address or the optional signed-out browser handoff in the supplement; do not repeat the denied map requests. See the [recovery evidence](../research_20261203T210841Z-8a6345a0_0a7ea92efaf2/supplement.md).

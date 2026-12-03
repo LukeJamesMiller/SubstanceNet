@@ -66,3 +66,7 @@ The [request log](requests.jsonl) records Data.gov’s legacy-path catalog query
 ## Verified release evidence
 
 Six HHS metadata-history records returned HTTP 200. All point to the same three SAMHSA pages that returned HTTP 403. The archive supplies neither replacement links nor reuse terms. No numerical test ran. Wait for a new official attachment or changed access before testing. See the [evidence and checks](../research_20261203T193537Z-9fe6a610_3f91a7f6ae89/supplement.md).
+
+## Q-034 recovery pass
+
+Six new SAMHSA documentation requests returned HTTP 403. Neither HHS catalog response supplied a verified attachment or applicable reuse terms. Wait for a publisher-confirmed table attachment or changed access. No substate prevalence estimates or region definitions enter collection. See the [recovery evidence](../research_20261203T210841Z-8a6345a0_071e931bb15e/supplement.md).

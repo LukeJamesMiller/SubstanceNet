@@ -92,3 +92,7 @@ Timestamps are UTC. GET hashes below are for the public path shown. The catalog 
 | GET bls-federal-search | <https://search.usa.gov/search?affiliate=bls&query=Local+Area+Unemployment+Statistics+county> | 2026-12-03T03:19:20.231089+00:00 | 202 | 0 | [evidence/bls-federal-search.body](evidence/bls-federal-search.body) `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | HEAD county-current-head | <https://www.bls.gov/web/metro/laucntycur14.txt> | 2026-12-03T03:19:38.913846+00:00 | 403 | 1325 | [Header reply](requests.json); no body |
 | HEAD county-bulk-head | <https://download.bls.gov/pub/time.series/la/la.data.64.County> | 2026-12-03T03:19:38.954099+00:00 | 403 | 1325 | [Header reply](requests.json); no body |
+
+## Q-034 recovery pass
+
+The Delaware bulk HEAD and two BLS documentation GETs returned HTTP 403. CC0 still applies; the error size is not the data-file size. Wait for a newly documented permitted bulk file or changed access. No county-month unemployment or labor-force data enter collection. See the [recovery evidence](../research_20261203T210841Z-8a6345a0_863e0a0b11a2/supplement.md).

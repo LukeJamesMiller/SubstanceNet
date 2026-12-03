@@ -6,11 +6,12 @@ GitHub rejected unpublished commit `7a82898` because four CMS.gov documentation 
 
 ## Current phase and decision
 
-**Access testing is paused with eight technical follow-ups.** Collection separately awaits Luke’s fixed-source-list ruling in [Q-034](QUESTIONS.md#q-034-open). All 61 candidates have been investigated. Of 53 assessed rows, 52 are Ready and one is Out (row 31). Eight are technically Deferred (rows 15, 19, 20, 25, 30, 34, 35 and 60). None awaits an individual access-test handoff. The [proposal](access_test/FIXED_SOURCE_PROPOSAL.md) names every source, the data at stake and the conditions for another attempt. It recommends collecting the 52 Ready sources first and holding all eight Deferred sources for later review. No new attempt is available for those eight on unchanged evidence.
+Q-034 conditionally approves the 52 Ready sources and any recovery candidates that pass. All 61 rows are indexed: 52 Ready, one Out, eight Deferred, none awaiting an access ruling. No collection files yet.
 
-The [access summary](access_test/SUMMARY.md) and [source index](access_test/progress.json) give the current row results. Collection is blocked on Q-034. Section 3 is empty. No collector, snapshot or dataset class exists.
 
-The [proposal checks](results/20261203T204137Z-1427b9ae.md#access-test-checks-specification-section-28) found 61 records and 61 summary rows. Missing publisher provenance for manual files and incomplete historical coverage remain documented limitations. No source request was repeated.
+- [Row 15](access_test/row_15/research_20261203T210841Z-8a6345a0_0a7ea92efaf2/supplement.md): Both Q-012 export controls lack captured file addresses. A CDC attachment search timed out before headers. Neither authorized state CSV was obtained. Use a verified export address or the optional signed-out browser handoff in the supplement; do not repeat the denied map requests.
+- [Row 19](access_test/row_19/research_20261203T210841Z-8a6345a0_071e931bb15e/supplement.md): Six new SAMHSA documentation requests returned HTTP 403. Neither HHS catalog response supplied a verified attachment or applicable reuse terms. Wait for a publisher-confirmed table attachment or changed access. No substate prevalence estimates or region definitions enter collection.
+- [Row 34](access_test/row_34/research_20261203T210841Z-8a6345a0_863e0a0b11a2/supplement.md): The Delaware bulk HEAD and two BLS documentation GETs returned HTTP 403. CC0 still applies; the error size is not the data-file size. Wait for a newly documented permitted bulk file or changed access. No county-month unemployment or labor-force data enter collection.
 
 ## Historical access-test log
 
@@ -234,20 +235,25 @@ All eight Deferred rows await new official routes or changed access. No individu
 
 - **State:** running
 - **Run:** 20261203T210841Z-8a6345a0
-- **Updated (UTC):** 2026-12-03T21:08:42.390530+00:00
+- **Updated (UTC):** 2026-12-03T21:11:28.847778+00:00
 - **Completed work units:** 0
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** No publication has been attempted in this run yet.
 - **Run report path:** results/20261203T210841Z-8a6345a0.md
-- **Run API estimate:** $0.000000
-- **Project API estimate:** $136.569140
+- **Run API estimate:** $1.460002
+- **Project API estimate:** $138.029142
+
+**Latest source investigations (subject to coordinator review)**
+
+Row 15: complete. Row 15 remains Deferred. The Q-012 captures verified both public CSV controls, but neither was clicked and neither exposed a file address. Prior map requests returned HTTP 403 before reaching the controls; those requests were not repeated. One new CDC Search query for official attachments timed out before receiving headers. No CSV was obtained, so both 2019–2024 state series remain outside the first collection. The supplement records the receipt checks, definitions, exclusions, and a precise signed-out browser handoff for a later attempt.
+Row 19: complete. Row 19 remains Deferred. Six new SAMHSA documentation requests returned HTTP 403, including the 2016–2018 edition page and the 2021–2023 edition and geography leads. Two HHS catalog searches supplied no verified 2021–2023 substate release or direct attachment. No failed URL was repeated. Applicable reuse terms and an original numerical file could not be verified, so no data test ran. Receipt sizes and hashes passed validation. The first collection will lack this source’s substate prevalence and mental-health estimates, confidence intervals, and region definitions. A publisher-confirmed attachment or material change in access is needed before another attempt.
+Row 34: complete. Row 34 remains Deferred. The Delaware bulk file HEAD and both new BLS documentation GETs returned HTTP 403. The Delaware reply did not establish file size or prove county-month observations. The bulk route stopped at that denial; no dictionaries or data bodies were downloaded, and no API call was made. The BLS catalog’s CC0 reuse finding still applies. Monthly county unemployment rates and labor-force estimates remain absent from initial collection. No concrete next attempt is available without a new official bulk route or materially changed access.
 
 **Reason**
 
-The manually initiated supervisor run is active.
+Source workers returned evidence for coordinator review.
 
 **Next action**
 
-See the project progress below and the current run report.
+Review and register the imported evidence; continue with untouched sources.
 
 <!-- substancenet-supervisor-status:end -->
