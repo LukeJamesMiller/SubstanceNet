@@ -1,0 +1,39 @@
+{
+  "geography": "Polygon intersections, not postal address ratios. No values allocated.",
+  "time": "Date bounds label the decennial vintage; they do not assert an effective interval.",
+  "no_zcta_in_source": "Area of a county outside any ZCTA. In 2020 the eight ZCTA attributes are blank. In 2010 such records are omitted.",
+  "suppression": "No suppression marker documented or identified.",
+  "editions": {
+    "2010": {
+      "records": 44410,
+      "counties": 3221,
+      "zctas": 33120,
+      "without_zcta": 0,
+      "zctas_intersecting_multiple_counties": 9036,
+      "county_codes_outside_decennial_roster": [],
+      "flags": {
+        "observed": 1065840
+      },
+      "input_sha256": {
+        "zcta_county_rel_10.txt": "ea4798cfffbed5eaba990842ca0b1984e97d16ed7d3e0b4ef3e2d9216d5b8980"
+      },
+      "table": "zcta-county-2010.csv.gz"
+    },
+    "2020": {
+      "records": 47863,
+      "counties": 3234,
+      "zctas": 33791,
+      "without_zcta": 903,
+      "zctas_intersecting_multiple_counties": 10186,
+      "county_codes_outside_decennial_roster": [],
+      "flags": {
+        "no_zcta_in_source": 7224,
+        "observed": 854310
+      },
+      "input_sha256": {
+        "tab20_zcta520_county20_natl.txt": "3ed41278d637dc249e0323306f68be8a6c234e3090f4de88ef328dee71aeaaaf"
+      },
+      "table": "zcta-county-2020.csv.gz"
+    }
+  }
+}

@@ -1,0 +1,222 @@
+{
+  "2010": {
+    "source": "https://www.census.gov/programs-surveys/geography/technical-documentation/records-layout/2010-zcta-record-layout.html",
+    "variables": {
+      "ZCTA5": {
+        "source_name": "ZCTA5",
+        "definition": "2010 ZIP Code Tabulation Area",
+        "unit": "text"
+      },
+      "STATE": {
+        "source_name": "STATE",
+        "definition": "2010 State FIPS Code",
+        "unit": "text"
+      },
+      "COUNTY": {
+        "source_name": "COUNTY",
+        "definition": "2010 County FIPS Code",
+        "unit": "text"
+      },
+      "GEOID": {
+        "source_name": "GEOID",
+        "definition": "Concatenation of 2010 State and County",
+        "unit": "text"
+      },
+      "POPPT": {
+        "source_name": "POPPT",
+        "definition": "Calculated 2010 Population for the relationship record",
+        "unit": "people"
+      },
+      "HUPT": {
+        "source_name": "HUPT",
+        "definition": "Calculated 2010 Housing Unit Count for the relationship record",
+        "unit": "housing units"
+      },
+      "AREAPT": {
+        "source_name": "AREAPT",
+        "definition": "Total Area for the record",
+        "unit": "area; unit not stated in layout"
+      },
+      "AREALANDPT": {
+        "source_name": "AREALANDPT",
+        "definition": "Land Area for the record",
+        "unit": "area; unit not stated in layout"
+      },
+      "ZPOP": {
+        "source_name": "ZPOP",
+        "definition": "2010 Population of the 2010 ZCTA",
+        "unit": "people"
+      },
+      "ZHU": {
+        "source_name": "ZHU",
+        "definition": "2010 Housing Unit Count of the 2010 ZCTA",
+        "unit": "housing units"
+      },
+      "ZAREA": {
+        "source_name": "ZAREA",
+        "definition": "Total Area of the 2010 ZCTA",
+        "unit": "area; unit not stated in layout"
+      },
+      "ZAREALAND": {
+        "source_name": "ZAREALAND",
+        "definition": "Total Land Area of the 2010 ZCTA",
+        "unit": "area; unit not stated in layout"
+      },
+      "COPOP": {
+        "source_name": "COPOP",
+        "definition": "2010 Population of the 2010 County",
+        "unit": "people"
+      },
+      "COHU": {
+        "source_name": "COHU",
+        "definition": "2010 Housing Unit Count of the 2010 County",
+        "unit": "housing units"
+      },
+      "COAREA": {
+        "source_name": "COAREA",
+        "definition": "Total Area of the 2010 County",
+        "unit": "area; unit not stated in layout"
+      },
+      "COAREALAND": {
+        "source_name": "COAREALAND",
+        "definition": "Total Land Area of the 2010 County",
+        "unit": "area; unit not stated in layout"
+      },
+      "ZPOPPCT": {
+        "source_name": "ZPOPPCT",
+        "definition": "The Percentage of Total Population of the 2010 ZCTA represented by the record",
+        "unit": "percent"
+      },
+      "ZHUPCT": {
+        "source_name": "ZHUPCT",
+        "definition": "The Percentage of Total Housing Unit Count of the 2010 ZCTA represented by the record",
+        "unit": "percent"
+      },
+      "ZAREAPCT": {
+        "source_name": "ZAREAPCT",
+        "definition": "The Percentage of Total Area of the 2010 ZCTA represented by the record",
+        "unit": "percent"
+      },
+      "ZAREALANDPCT": {
+        "source_name": "ZAREALANDPCT",
+        "definition": "The Percentage of Total Land Area of the 2010 ZCTA represented by the record",
+        "unit": "percent"
+      },
+      "COPOPPCT": {
+        "source_name": "COPOPPCT",
+        "definition": "The Percentage of Total Population of the 2010 County represented by the record",
+        "unit": "percent"
+      },
+      "COHUPCT": {
+        "source_name": "COHUPCT",
+        "definition": "The Percentage of Total Housing Unit Count of the 2010 County represented by the record",
+        "unit": "percent"
+      },
+      "COAREAPCT": {
+        "source_name": "COAREAPCT",
+        "definition": "The Percentage of Total Area of the 2010 County represented by the record",
+        "unit": "percent"
+      },
+      "COAREALANDPCT": {
+        "source_name": "COAREALANDPCT",
+        "definition": "The Percentage of Total Land Area of the 2010 County represented by the record",
+        "unit": "percent"
+      }
+    }
+  },
+  "2020": {
+    "source": "https://www.census.gov/programs-surveys/geography/technical-documentation/records-layout/2020-zcta-record-layout.html",
+    "variables": {
+      "OID_ZCTA5_20": {
+        "source_name": "OID_ZCTA5_20",
+        "definition": "OID of 2020 ZCTA5",
+        "unit": "text"
+      },
+      "GEOID_ZCTA5_20": {
+        "source_name": "GEOID_ZCTA5_20",
+        "definition": "GEOID of the 2020 ZCTA5",
+        "unit": "text"
+      },
+      "NAMELSAD_ZCTA5_20": {
+        "source_name": "NAMELSAD_ZCTA5_20",
+        "definition": "Name with translated Legal/Statistical Area Description of 2020 ZCTA5",
+        "unit": "text"
+      },
+      "AREALAND_ZCTA5_20": {
+        "source_name": "AREALAND_ZCTA5_20",
+        "definition": "Total land area of 2020 ZCTA5 in square meters",
+        "unit": "square meters"
+      },
+      "AREAWATER_ZCTA5_20": {
+        "source_name": "AREAWATER_ZCTA5_20",
+        "definition": "Total water area of 2020 ZCTA5 in square meters",
+        "unit": "square meters"
+      },
+      "MTFCC_ZCTA5_20": {
+        "source_name": "MTFCC_ZCTA5_20",
+        "definition": "MAFTIGER feature class code of 2020 ZCTA5",
+        "unit": "text"
+      },
+      "CLASSFP_ZCTA5_20": {
+        "source_name": "CLASSFP_ZCTA5_20",
+        "definition": "FIPS class code of 2020 ZCTA5",
+        "unit": "text"
+      },
+      "FUNCSTAT_ZCTA5_20": {
+        "source_name": "FUNCSTAT_ZCTA5_20",
+        "definition": "Functional status of 2020 ZCTA5",
+        "unit": "text"
+      },
+      "OID_COUNTY_20": {
+        "source_name": "OID_COUNTY_20",
+        "definition": "OID of 2020 county",
+        "unit": "text"
+      },
+      "GEOID_COUNTY_20": {
+        "source_name": "GEOID_COUNTY_20",
+        "definition": "GEOID of the 2020 county",
+        "unit": "text"
+      },
+      "NAMELSAD_COUNTY_20": {
+        "source_name": "NAMELSAD_COUNTY_20",
+        "definition": "Name with translated Legal/Statistical Area Description of 2020 county",
+        "unit": "text"
+      },
+      "AREALAND_COUNTY_20": {
+        "source_name": "AREALAND_COUNTY_20",
+        "definition": "Land area of 2020 county in square meters",
+        "unit": "square meters"
+      },
+      "AREAWATER_COUNTY_20": {
+        "source_name": "AREAWATER_COUNTY_20",
+        "definition": "Water area of 2020 county in square meters",
+        "unit": "square meters"
+      },
+      "MTFCC_COUNTY_20": {
+        "source_name": "MTFCC_COUNTY_20",
+        "definition": "MAFTIGER feature class code of 2020 county",
+        "unit": "text"
+      },
+      "CLASSFP_COUNTY_20": {
+        "source_name": "CLASSFP_COUNTY_20",
+        "definition": "FIPS class code of 2020 county",
+        "unit": "text"
+      },
+      "FUNCSTAT_COUNTY_20": {
+        "source_name": "FUNCSTAT_COUNTY_20",
+        "definition": "Functional status of 2020 county",
+        "unit": "text"
+      },
+      "AREALAND_PART": {
+        "source_name": "AREALAND_PART",
+        "definition": "Calculated land area of the overlapping part in square meters",
+        "unit": "square meters"
+      },
+      "AREAWATER_PART": {
+        "source_name": "AREAWATER_PART",
+        "definition": "Calculated water area of the overlapping part in square meters",
+        "unit": "square meters"
+      }
+    }
+  }
+}
