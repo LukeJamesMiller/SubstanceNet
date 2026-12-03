@@ -1,0 +1,75 @@
+{
+  "id" : "8hzs-zshh",
+  "name" : "Provisional drug overdose death counts for specific drugs",
+  "attribution" : "National Center for Health Statistics",
+  "attributionLink" : "https://www.cdc.gov/nchs/nvss/vsrr/prov-drug-involved-mortality/prov-drug-involved-mortality.htm",
+  "category" : "National Center for Health Statistics",
+  "createdAt" : "2024-02-23T19:50:32+0000",
+  "dataUpdatedAt" : "2026-07-15T14:07:16+0000",
+  "dataUri" : "https://data.cdc.gov/resource/8hzs-zshh",
+  "description" : "This data presents counts of provisional drug overdose deaths by selected drugs and U.S. Department of Health and Human Services (HHS) public health regions, based on provisional mortality data from the National Vital Statistics System. This data is limited to drug overdose deaths with an underlying cause of death assigned to International Statistical Classification of Diseases, 10th Revision (ICD-10) code numbers X40-X44 (unintentional), X60-X64 (suicide), X85 (homicide), or Y10-Y14 (undetermined intent). Specific drugs were identified using methods for searching literal text from death certificates. \n\nThe provisional data are based on a current flow of mortality data and include reported 12 month-ending provisional counts of drug overdose deaths by jurisdiction of occurrence and specified drug. Provisional drug overdose death counts presented on this page are for “12-month ending periods,” defined as the number of deaths occurring in the 12-month period ending in the month indicated. For example, the 12-month ending period in June 2022 would include deaths occurring from July 1, 2021, through June 30, 2022. Evaluation of trends over time should compare estimates from year to year (June 2021 and June 2022), rather than month to month, to avoid overlapping time periods. It is important to note that the data represent counts of deaths, and not mortality ratios or rates, which are the standard measure used to compare groups, and therefore should not be used to determine populations at disproportionate risk of drug overdose death.",
+  "domain" : "data.cdc.gov",
+  "externalId" : null,
+  "hideFromCatalog" : false,
+  "hideFromDataJson" : false,
+  "license" : "Public Domain U.S. Government",
+  "metadataUpdatedAt" : "2026-09-22T22:36:53+0000",
+  "provenance" : "OFFICIAL",
+  "updatedAt" : "2026-09-22T22:36:53+0000",
+  "webUri" : "https://data.cdc.gov/d/8hzs-zshh",
+  "approvals" : [ {
+    "reviewedAt" : 1713185232,
+    "reviewedAutomatically" : true,
+    "state" : "approved",
+    "submissionId" : 7457293,
+    "submissionObject" : "public_audience_request",
+    "submissionOutcome" : "change_audience",
+    "submittedAt" : 1713185232,
+    "targetAudience" : "public",
+    "workflowId" : 2100,
+    "submissionDetails" : {
+      "permissionType" : "READ"
+    },
+    "submissionOutcomeApplication" : {
+      "endedAt" : 1713185232,
+      "failureCount" : 0,
+      "startedAt" : 1713185232,
+      "status" : "success"
+    },
+    "submitter" : {
+      "id" : "6sxa-reak",
+      "displayName" : "NCHS"
+    }
+  } ],
+  "customFields" : {
+    "Data Quality" : {
+      "Suggested Citation" : "Ahmad FB, Cisewski JA, Garnett M. Provisional drug overdose death counts by specific drugs. National Center for Health Statistics. [year]. DOI: https://dx.doi.org/10.15620/cdc/20250305010"
+    },
+    "Common Core" : {
+      "Contact Email" : "cdcinfo@cdc.gov",
+      "Homepage" : "https://www.cdc.gov/nchs/nvss/vsrr/provisional-drug-overdose.htm",
+      "Contact Name" : "National Center for Health Statistics",
+      "Issued" : "2024-04-15",
+      "Update Frequency" : "R/P6M",
+      "Temporal Applicability" : "2019-01-01/2026-03-01",
+      "Program Code" : "009:020",
+      "Geographic Coverage" : "United States",
+      "Publisher" : "National Center for Health Statistics",
+      "Bureau Code" : "009:20",
+      "Public Access Level" : "public"
+    },
+    "Common Core 3" : {
+      "Contact Email" : "cdcinfo@cdc.gov",
+      "Geographic Name" : "United States",
+      "Contact Name" : "National Center for Health Statistics",
+      "Update Frequency" : "R/P6M",
+      "Temporal Applicability" : "2019-01-01/2026-03-01",
+      "Program Code" : "009:020",
+      "Restriction Status" : "public",
+      "Publisher" : "National Center for Health Statistics",
+      "Bureau Code" : "009:20",
+      "Public Access Level" : "public"
+    }
+  },
+  "tags" : [ "nchs", "nvss", "vsrr", "provisional", "deaths", "mortality", "drug overdose", "united states", "hhs region" ]
+}

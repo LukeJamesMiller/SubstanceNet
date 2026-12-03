@@ -1,0 +1,130 @@
+{
+  "web-robots": [
+    "robots",
+    "https://www.cdc.gov/robots.txt"
+  ],
+  "portal-robots": [
+    "robots",
+    "https://data.cdc.gov/robots.txt"
+  ],
+  "cdc-materials": [
+    "policy",
+    "https://www.cdc.gov/other/agencymaterials.html"
+  ],
+  "cdc-policies": [
+    "policy",
+    "https://www.cdc.gov/other/policies.html"
+  ],
+  "works-robots": [
+    "robots",
+    "https://www.usa.gov/robots.txt"
+  ],
+  "works-policy": [
+    "policy",
+    "https://www.usa.gov/government-works"
+  ],
+  "works-current": [
+    "policy",
+    "https://www.usa.gov/government-copyright"
+  ],
+  "vsrr-page": [
+    "document",
+    "https://www.cdc.gov/nchs/nvss/vsrr/drug-overdose-data.htm"
+  ],
+  "state-search": [
+    "document",
+    "https://data.cdc.gov/api/catalog/v1?search_context=data.cdc.gov&q=VSRR%20Provisional%20Drug%20Overdose&only=datasets&limit=35"
+  ],
+  "region-search": [
+    "document",
+    "https://data.cdc.gov/api/catalog/v1?search_context=data.cdc.gov&q=overdose%20specific%20drugs&only=datasets&limit=35"
+  ],
+  "xkb8-kh2a": [
+    "license metadata",
+    "https://data.cdc.gov/api/views/xkb8-kh2a.json"
+  ],
+  "8hzs-zshh": [
+    "license metadata",
+    "https://data.cdc.gov/api/views/8hzs-zshh.json"
+  ],
+  "state-metadata": [
+    "document",
+    "https://data.cdc.gov/api/views/metadata/v1/xkb8-kh2a"
+  ],
+  "region-metadata": [
+    "document",
+    "https://data.cdc.gov/api/views/metadata/v1/8hzs-zshh"
+  ],
+  "state-test": [
+    "public API test",
+    "https://data.cdc.gov/resource/xkb8-kh2a.csv?state=CA&year=2025&month=December&%24where=indicator%20in%20%28%27Opioids%20%28T40.0-T40.4%2CT40.6%29%27%2C%20%27Percent%20with%20drugs%20specified%27%29&%24order=indicator&%24limit=2"
+  ],
+  "region-test": [
+    "public API test",
+    "https://data.cdc.gov/resource/8hzs-zshh.csv?jurisdiction_occurrence=Region%209&death_year=2025&death_month=December&drug_involved=Fentanyl&%24limit=1"
+  ],
+  "state-periods": [
+    "public API test",
+    "https://data.cdc.gov/resource/xkb8-kh2a.json?%24select=year%2Cmonth%2Ccount%28%2A%29%20as%20source_rows&%24group=year%2Cmonth&%24order=year%2Cmonth&%24limit=200"
+  ],
+  "state-areas": [
+    "public API test",
+    "https://data.cdc.gov/resource/xkb8-kh2a.json?%24select=state%2Cstate_name%2Ccount%28%2A%29%20as%20source_rows&%24group=state%2Cstate_name&%24order=state%2Cstate_name&%24limit=200"
+  ],
+  "region-periods": [
+    "public API test",
+    "https://data.cdc.gov/resource/8hzs-zshh.json?%24select=month_ending_date%2Ccount%28%2A%29%20as%20source_rows&%24group=month_ending_date&%24order=month_ending_date&%24limit=200"
+  ],
+  "state-export": [
+    "file headers",
+    "https://data.cdc.gov/api/v3/views/xkb8-kh2a/export.csv?accessType=DOWNLOAD"
+  ],
+  "region-export": [
+    "file headers",
+    "https://data.cdc.gov/api/v3/views/8hzs-zshh/export.csv?accessType=DOWNLOAD"
+  ],
+  "methods": [
+    "document",
+    "https://data.cdc.gov/api/views/xkb8-kh2a/files/338e80c2-3497-4f93-9b55-dd45cc327cfd?download=true&filename=FINALVERSION_NVSS_methods_drug_adjustment_June_Release.pdf"
+  ],
+  "region-page": [
+    "document",
+    "https://www.cdc.gov/nchs/nvss/vsrr/prov-drug-involved-mortality/prov-drug-involved-mortality.htm"
+  ],
+  "region-homepage": [
+    "document",
+    "https://www.cdc.gov/nchs/nvss/vsrr/provisional-drug-overdose.htm"
+  ],
+  "hhs-robots": [
+    "robots",
+    "https://healthdata.gov/robots.txt"
+  ],
+  "hhs-search": [
+    "document",
+    "https://healthdata.gov/api/catalog/v1?search_context=healthdata.gov&q=provisional%20drug%20overdose%20death%20counts&limit=20"
+  ],
+  "hhs-state": [
+    "document",
+    "https://healthdata.gov/api/views/and2-axw4.json"
+  ],
+  "hhs-region": [
+    "document",
+    "https://healthdata.gov/api/views/xi7d-9i52.json"
+  ],
+  "la-indicators": [
+    "public API test",
+    "https://data.cdc.gov/resource/xkb8-kh2a.json?state=LA&%24select=indicator%2Ccount%28%2A%29%20as%20source_rows&%24group=indicator&%24order=indicator&%24limit=20"
+  ],
+  "archive-state": [
+    "document",
+    "https://healthdata.gov/api/views/w4em-6f3a.json"
+  ],
+  "archive-region": [
+    "document",
+    "https://healthdata.gov/api/views/kevz-i9mn.json"
+  ],
+  "historical-notes": [
+    "document",
+    "https://healthdata.gov/resource/w4em-6f3a.json?%24select=update_date%2Cmetadata_published&%24order=update_date&%24limit=1"
+  ]
+}

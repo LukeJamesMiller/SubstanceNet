@@ -1,0 +1,537 @@
+{
+  "id" : "kevz-i9mn",
+  "name" : "Provisional drug overdose death counts for specific drugs - xi7d-9i52 - Archive Repository",
+  "assetType" : "dataset",
+  "averageRating" : 0,
+  "createdAt" : 1713240614,
+  "description" : "This dataset tracks the updates made on the dataset \"Provisional drug overdose death counts for specific drugs\" as a repository for previous versions of the data and metadata.",
+  "diciBackend" : false,
+  "displayType" : "table",
+  "downloadCount" : 118,
+  "hideFromCatalog" : true,
+  "hideFromDataJson" : true,
+  "locked" : false,
+  "newBackend" : true,
+  "numberOfComments" : 0,
+  "oid" : 40523880,
+  "provenance" : "official",
+  "publicationAppendEnabled" : false,
+  "publicationDate" : 1713240616,
+  "publicationGroup" : 19501238,
+  "publicationStage" : "published",
+  "rowIdentifierColumnId" : 591665934,
+  "rowsUpdatedAt" : 1790168588,
+  "rowsUpdatedBy" : "a9gh-n599",
+  "tableId" : 19501238,
+  "totalTimesRated" : 0,
+  "viewCount" : 449,
+  "viewLastModified" : 1713240618,
+  "viewType" : "tabular",
+  "approvals" : [ {
+    "reviewedAt" : 1713240617,
+    "reviewedAutomatically" : false,
+    "state" : "approved",
+    "submissionId" : 6275903,
+    "submissionObject" : "public_audience_request",
+    "submissionOutcome" : "change_audience",
+    "submittedAt" : 1713240616,
+    "targetAudience" : "public",
+    "workflowId" : 2688,
+    "reviewer" : {
+      "id" : "a9gh-n599",
+      "displayName" : "Tyler Service Account - HHS"
+    },
+    "submissionDetails" : {
+      "permissionType" : "READ"
+    },
+    "submissionOutcomeApplication" : {
+      "endedAt" : 1713240617,
+      "failureCount" : 0,
+      "startedAt" : 1713240617,
+      "status" : "success"
+    },
+    "submitter" : {
+      "id" : "a9gh-n599",
+      "displayName" : "Tyler Service Account - HHS"
+    }
+  } ],
+  "clientContext" : {
+    "clientContextVariables" : [ ],
+    "inheritedVariables" : { }
+  },
+  "columns" : [ {
+    "id" : 591665934,
+    "name" : "Update Date",
+    "dataTypeName" : "calendar_date",
+    "description" : "Date dataset was updated (in US Eastern time)",
+    "fieldName" : "update_date",
+    "position" : 1,
+    "renderTypeName" : "calendar_date",
+    "tableColumnId" : 152215039,
+    "cachedContents" : {
+      "non_null" : "14",
+      "largest" : "2026-09-23T00:00:42.000",
+      "null" : "0",
+      "top" : [ {
+        "item" : "2025-07-11T10:19:46.000",
+        "count" : "1"
+      }, {
+        "item" : "2026-09-23T00:00:42.000",
+        "count" : "1"
+      }, {
+        "item" : "2026-07-07T00:01:07.000",
+        "count" : "1"
+      }, {
+        "item" : "2026-01-28T23:00:15.000",
+        "count" : "1"
+      }, {
+        "item" : "2025-01-22T23:00:58.000",
+        "count" : "1"
+      }, {
+        "item" : "2026-07-16T00:01:12.000",
+        "count" : "1"
+      }, {
+        "item" : "2024-07-26T00:00:39.000",
+        "count" : "1"
+      }, {
+        "item" : "2025-05-02T00:00:13.000",
+        "count" : "1"
+      }, {
+        "item" : "2026-08-05T00:03:11.000",
+        "count" : "1"
+      }, {
+        "item" : "2025-06-27T11:49:36.000",
+        "count" : "1"
+      }, {
+        "item" : "2025-04-22T00:01:43.000",
+        "count" : "1"
+      }, {
+        "item" : "2025-07-16T13:34:20.000",
+        "count" : "1"
+      }, {
+        "item" : "2024-04-16T00:10:18.000",
+        "count" : "1"
+      }, {
+        "item" : "2026-05-06T00:00:16.000",
+        "count" : "1"
+      } ],
+      "smallest" : "2024-04-16T00:10:18.000",
+      "count" : "14",
+      "cardinality" : "14"
+    },
+    "format" : { }
+  }, {
+    "id" : 591665935,
+    "name" : "Days Since Update",
+    "dataTypeName" : "number",
+    "description" : "Days between updates (reported in whole days)",
+    "fieldName" : "days_since_update",
+    "position" : 2,
+    "renderTypeName" : "number",
+    "tableColumnId" : 152215040,
+    "cachedContents" : {
+      "non_null" : "13",
+      "largest" : "196",
+      "null" : "1",
+      "top" : [ {
+        "item" : "5",
+        "count" : "1"
+      }, {
+        "item" : "9",
+        "count" : "1"
+      }, {
+        "item" : "98",
+        "count" : "1"
+      }, {
+        "item" : "49",
+        "count" : "1"
+      }, {
+        "item" : "14",
+        "count" : "1"
+      }, {
+        "item" : "101",
+        "count" : "1"
+      }, {
+        "item" : "62",
+        "count" : "1"
+      }, {
+        "item" : "90",
+        "count" : "1"
+      }, {
+        "item" : "0",
+        "count" : "1"
+      }, {
+        "item" : "10",
+        "count" : "1"
+      }, {
+        "item" : "180",
+        "count" : "1"
+      }, {
+        "item" : "20",
+        "count" : "1"
+      }, {
+        "item" : "196",
+        "count" : "1"
+      } ],
+      "smallest" : "0",
+      "count" : "14",
+      "cardinality" : "14"
+    },
+    "format" : { }
+  }, {
+    "id" : 591665936,
+    "name" : "User",
+    "dataTypeName" : "text",
+    "description" : "User who made the update",
+    "fieldName" : "user",
+    "position" : 3,
+    "renderTypeName" : "text",
+    "tableColumnId" : 152215041,
+    "cachedContents" : {
+      "non_null" : "14",
+      "largest" : "Tyler Service Account - HHS",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Tyler Service Account - HHS",
+        "count" : "14"
+      } ],
+      "smallest" : "Tyler Service Account - HHS",
+      "count" : "14",
+      "cardinality" : "14"
+    },
+    "format" : { }
+  }, {
+    "id" : 591665937,
+    "name" : "Rows",
+    "dataTypeName" : "number",
+    "description" : "Count of rows in the update",
+    "fieldName" : "rows",
+    "position" : 4,
+    "renderTypeName" : "number",
+    "tableColumnId" : 152215042,
+    "cachedContents" : {
+      "non_null" : "0",
+      "null" : "14",
+      "count" : "14",
+      "cardinality" : "14"
+    },
+    "format" : { }
+  }, {
+    "id" : 591665938,
+    "name" : "Row Change",
+    "dataTypeName" : "number",
+    "description" : "Difference in row count",
+    "fieldName" : "row_change",
+    "position" : 5,
+    "renderTypeName" : "number",
+    "tableColumnId" : 152215043,
+    "cachedContents" : {
+      "non_null" : "0",
+      "null" : "14",
+      "count" : "14",
+      "cardinality" : "14"
+    },
+    "format" : { }
+  }, {
+    "id" : 591665939,
+    "name" : "Columns",
+    "dataTypeName" : "number",
+    "description" : "Count of columns in the update",
+    "fieldName" : "columns",
+    "position" : 6,
+    "renderTypeName" : "number",
+    "tableColumnId" : 152215044,
+    "cachedContents" : {
+      "non_null" : "0",
+      "null" : "14",
+      "count" : "14",
+      "cardinality" : "14"
+    },
+    "format" : { }
+  }, {
+    "id" : 591665940,
+    "name" : "Column Change",
+    "dataTypeName" : "number",
+    "description" : "Difference in column count",
+    "fieldName" : "column_change",
+    "position" : 7,
+    "renderTypeName" : "number",
+    "tableColumnId" : 152215045,
+    "cachedContents" : {
+      "non_null" : "0",
+      "null" : "14",
+      "count" : "14",
+      "cardinality" : "14"
+    },
+    "format" : { }
+  }, {
+    "id" : 591665941,
+    "name" : "Metadata Published",
+    "dataTypeName" : "text",
+    "description" : "Metadata in update",
+    "fieldName" : "metadata_published",
+    "position" : 8,
+    "renderTypeName" : "text",
+    "tableColumnId" : 152215046,
+    "cachedContents" : {
+      "non_null" : "14",
+      "largest" : "{\"name\": \"Provisional drug overdose death counts for specific drugs\", \"description\": \"This data presents counts of provisional drug overdose deaths by selected drugs and U.S. Department of Health and Human Services (HHS) public health regions, based on provisional mortality data from the National Vital Statistics System. This data is limited to drug overdose deaths with an underlying cause of death assigned to International Statistical Classification of Diseases, 10th Revision (ICD-10) code numbers X40-X44 (unintentional), X60-X64 (suicide), X85 (homicide), or Y10-Y14 (undetermined intent). Specific drugs were identified using methods for searching literal text from death certificates. \\n\\nThe provisional data are based on a current flow of mortality data and include reported 12 month-ending provisional counts of drug overdose deaths by jurisdiction of occurrence and specified drug. Provisional drug overdose death counts presented on this page are for \\u201c12-month ending periods,\\u201d defined as the number of deaths occurring in the 12-month period ending in the month indicated. For example, the 12-month ending period in June 2022 would include deaths occurring from July 1, 2021, through June 30, 2022. Evaluation of trends over time should compare estimates from year to year (June 2021 and June 2022), rather than month to month, to avoid overlapping time periods. It is important to note that the data represent counts of deaths, and not mortality ratios or rates, which are the standard measure used to compare groups, and therefore should not be used to determine populations at disproportionate risk of drug overdose death.\", \"additionalAccessPoints\": [{\"urls\": {\"text/csv\": \"https://data.cdc.gov/api/views/8hzs-zshh/rows.csv?accessType=DOWNLOAD\"}}, {\"urls\": {\"application/rdf+xml\": \"https://data.cdc.gov/api/views/8hzs-zshh/rows.rdf?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/8hzs-zshh/columns.rdf\", \"describedByType\": \"application/rdf+xml\"}, {\"urls\": {\"application/json\": \"https://data.cdc.gov/api/views/8hzs-zshh/rows.json?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/8hzs-zshh/columns.json\", \"describedByType\": \"application/json\"}, {\"urls\": {\"application/xml\": \"https://data.cdc.gov/api/views/8hzs-zshh/rows.xml?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/8hzs-zshh/columns.xml\", \"describedByType\": \"application/xml\"}], \"Archive Repository\": \"https://healthdata.gov/d/kevz-i9mn\", \"Homepage\": \"https://www.cdc.gov/nchs/nvss/vsrr/provisional-drug-overdose.htm\", \"Contact Name\": \"National Center for Health Statistics\", \"Update Frequency\": \"R/P6M\", \"Temporal Applicability\": \"2024-04-15\", \"License\": \"https://www.usa.gov/government-works\", \"Program Code\": \"009:020\", \"Publisher\": \"Centers for Disease Control and Prevention\", \"Bureau Code\": \"009:20\", \"Contact Email\": \"cdcinfo@cdc.gov\", \"Issued\": \"2024-04-15\", \"Last Update\": \"2024-04-15\", \"Theme\": \"NCHS\", \"Unique Identifier\": \"https://data.cdc.gov/api/views/8hzs-zshh\", \"Geographic Coverage\": \"United States\", \"Public Access Level\": \"public\", \"Is Harvested Data\": \"Yes\", \"Harvest Source URI\": \"https://data.cdc.gov/data.json\", \"Last Harvest Performed\": \"2024-04-16T04:00:14.490915Z\", \"Harvest Source Title\": \"data.cdc.gov\"}",
+      "null" : "0",
+      "top" : [ {
+        "item" : "{\"name\": \"Provisional drug overdose death counts for specific drugs\", \"description\": \"This data presents counts of provisional drug overdose deaths by selected drugs and U.S. Department of Health and Human Services (HHS) public health regions, based on provisional mortality data from the National Vital Statistics System. This data is limited to drug overdose deaths with an underlying cause of death assigned to International Statistical Classification of Diseases, 10th Revision (ICD-10) code numbers X40-X44 (unintentional), X60-X64 (suicide), X85 (homicide), or Y10-Y14 (undetermined intent). Specific drugs were identified using methods for searching literal text from death certificates. \\n\\nThe provisional data are based on a current flow of mortality data and include reported 12 month-ending provisional counts of drug overdose deaths by jurisdiction of occurrence and specified drug. Provisional drug overdose death counts presented on this page are for \\u201c12-month ending periods,\\u201d defined as the number of deaths occurring in the 12-month period ending in the month indicated. For example, the 12-month ending period in June 2022 would include deaths occurring from July 1, 2021, through June 30, 2022. Evaluation of trends over time should compare estimates from year to year (June 2021 and June 2022), rather than month to month, to avoid overlapping time periods. It is important to note that the data represent counts of deaths, and not mortality ratios or rates, which are the standard measure used to compare groups, and therefore should not be used to determine populations at disproportionate risk of drug overdose death.\", \"additionalAccessPoints\": [{\"urls\": {\"text/csv\": \"https://data.cdc.gov/api/views/8hzs-zshh/rows.csv?accessType=DOWNLOAD\"}}, {\"urls\": {\"application/rdf+xml\": \"https://data.cdc.gov/api/views/8hzs-zshh/rows.rdf?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/8hzs-zshh/columns.rdf\", \"describedByType\": \"application/rdf+xml\"}, {\"urls\": {\"application/json\": \"https://data.cdc.gov/api/views/8hzs-zshh/rows.json?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/8hzs-zshh/columns.json\", \"describedByType\": \"application/json\"}, {\"urls\": {\"application/xml\": \"https://data.cdc.gov/api/views/8hzs-zshh/rows.xml?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/8hzs-zshh/columns.xml\", \"describedByType\": \"application/xml\"}], \"Archive Repository\": \"https://healthdata.gov/d/kevz-i9mn\", \"Homepage\": \"https://www.cdc.gov/nchs/nvss/vsrr/provisional-drug-overdose.htm\", \"Contact Name\": \"National Center for Health Statistics\", \"Update Frequency\": \"R/P6M\", \"Temporal Applicability\": \"2019-01-01/2024-06-30\", \"License\": \"https://www.usa.gov/government-works\", \"Program Code\": \"009:020\", \"Publisher\": \"Centers for Disease Control and Prevention\", \"Bureau Code\": \"009:20\", \"Contact Email\": \"cdcinfo@cdc.gov\", \"Issued\": \"2024-04-15\", \"Last Update\": \"2025-05-01\", \"Theme\": \"National Center for Health Statistics\", \"Unique Identifier\": \"https://data.cdc.gov/api/views/8hzs-zshh\", \"Geographic Coverage\": \"United States\", \"Public Access Level\": \"public\", \"Is Harvested Data\": \"Yes\", \"Harvest Source URI\": \"https://data.cdc.gov/data.json\", \"Last Harvest Performed\": \"2025-05-02T04:00:09.845558Z\", \"Harvest Source Title\": \"data.cdc.gov\"}",
+        "count" : "4"
+      }, {
+        "item" : "{\"name\": \"Provisional drug overdose death counts for specific drugs\", \"description\": \"This data presents counts of provisional drug overdose deaths by selected drugs and U.S. Department of Health and Human Services (HHS) public health regions, based on provisional mortality data from the National Vital Statistics System. This data is limited to drug overdose deaths with an underlying cause of death assigned to International Statistical Classification of Diseases, 10th Revision (ICD-10) code numbers X40-X44 (unintentional), X60-X64 (suicide), X85 (homicide), or Y10-Y14 (undetermined intent). Specific drugs were identified using methods for searching literal text from death certificates. \\n\\nThe provisional data are based on a current flow of mortality data and include reported 12 month-ending provisional counts of drug overdose deaths by jurisdiction of occurrence and specified drug. Provisional drug overdose death counts presented on this page are for \\u201c12-month ending periods,\\u201d defined as the number of deaths occurring in the 12-month period ending in the month indicated. For example, the 12-month ending period in June 2022 would include deaths occurring from July 1, 2021, through June 30, 2022. Evaluation of trends over time should compare estimates from year to year (June 2021 and June 2022), rather than month to month, to avoid overlapping time periods. It is important to note that the data represent counts of deaths, and not mortality ratios or rates, which are the standard measure used to compare groups, and therefore should not be used to determine populations at disproportionate risk of drug overdose death.\", \"additionalAccessPoints\": [{\"urls\": {\"text/csv\": \"https://data.cdc.gov/api/views/8hzs-zshh/rows.csv?accessType=DOWNLOAD\"}}, {\"urls\": {\"application/rdf+xml\": \"https://data.cdc.gov/api/views/8hzs-zshh/rows.rdf?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/8hzs-zshh/columns.rdf\", \"describedByType\": \"application/rdf+xml\"}, {\"urls\": {\"application/json\": \"https://data.cdc.gov/api/views/8hzs-zshh/rows.json?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/8hzs-zshh/columns.json\", \"describedByType\": \"application/json\"}, {\"urls\": {\"application/xml\": \"https://data.cdc.gov/api/views/8hzs-zshh/rows.xml?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/8hzs-zshh/columns.xml\", \"describedByType\": \"application/xml\"}], \"Archive Repository\": \"https://healthdata.gov/d/kevz-i9mn\", \"Homepage\": \"https://www.cdc.gov/nchs/nvss/vsrr/provisional-drug-overdose.htm\", \"Contact Name\": \"National Center for Health Statistics\", \"Update Frequency\": \"R/P6M\", \"Temporal Applicability\": \"2019-01-01/2024-06-30\", \"License\": \"https://www.usa.gov/government-works\", \"Program Code\": \"009:020\", \"Publisher\": \"Centers for Disease Control and Prevention\", \"Bureau Code\": \"009:20\", \"Contact Email\": \"cdcinfo@cdc.gov\", \"Issued\": \"2024-04-15\", \"Last Update\": \"2025-04-21\", \"Theme\": \"National Center for Health Statistics\", \"Unique Identifier\": \"https://data.cdc.gov/api/views/8hzs-zshh\", \"Geographic Coverage\": \"United States\", \"Public Access Level\": \"public\", \"Is Harvested Data\": \"Yes\", \"Harvest Source URI\": \"https://data.cdc.gov/data.json\", \"Last Harvest Performed\": \"2025-04-22T04:01:28.695924Z\", \"Harvest Source Title\": \"data.cdc.gov\"}",
+        "count" : "1"
+      }, {
+        "item" : "{\"name\": \"Provisional drug overdose death counts for specific drugs\", \"description\": \"This data presents counts of provisional drug overdose deaths by selected drugs and U.S. Department of Health and Human Services (HHS) public health regions, based on provisional mortality data from the National Vital Statistics System. This data is limited to drug overdose deaths with an underlying cause of death assigned to International Statistical Classification of Diseases, 10th Revision (ICD-10) code numbers X40-X44 (unintentional), X60-X64 (suicide), X85 (homicide), or Y10-Y14 (undetermined intent). Specific drugs were identified using methods for searching literal text from death certificates. \\n\\nThe provisional data are based on a current flow of mortality data and include reported 12 month-ending provisional counts of drug overdose deaths by jurisdiction of occurrence and specified drug. Provisional drug overdose death counts presented on this page are for \\u201c12-month ending periods,\\u201d defined as the number of deaths occurring in the 12-month period ending in the month indicated. For example, the 12-month ending period in June 2022 would include deaths occurring from July 1, 2021, through June 30, 2022. Evaluation of trends over time should compare estimates from year to year (June 2021 and June 2022), rather than month to month, to avoid overlapping time periods. It is important to note that the data represent counts of deaths, and not mortality ratios or rates, which are the standard measure used to compare groups, and therefore should not be used to determine populations at disproportionate risk of drug overdose death.\", \"additionalAccessPoints\": [{\"urls\": {\"text/csv\": \"https://data.cdc.gov/api/v3/views/8hzs-zshh/export.csv?accessType=DOWNLOAD\"}}, {\"urls\": {\"application/json\": \"https://data.cdc.gov/api/v3/views/8hzs-zshh/query.json?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/8hzs-zshh/columns.json\", \"describedByType\": \"application/json\"}, {\"urls\": {\"application/xml\": \"https://data.cdc.gov/api/v3/views/8hzs-zshh/query.xml?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/8hzs-zshh/columns.xml\", \"describedByType\": \"application/xml\"}], \"Archive Repository\": \"https://healthdata.gov/d/kevz-i9mn\", \"Homepage\": \"https://www.cdc.gov/nchs/nvss/vsrr/provisional-drug-overdose.htm\", \"Contact Name\": \"National Center for Health Statistics\", \"Update Frequency\": \"R/P6M\", \"Temporal Applicability\": \"2019-01-01/2026-03-01\", \"License\": \"https://www.usa.gov/government-works\", \"Program Code\": \"009:020\", \"Publisher\": \"Centers for Disease Control and Prevention\", \"Bureau Code\": \"009:20\", \"Contact Email\": \"cdcinfo@cdc.gov\", \"Issued\": \"2024-04-15\", \"Last Update\": \"2026-07-15\", \"Theme\": \"National Center for Health Statistics\", \"Unique Identifier\": \"https://data.cdc.gov/api/views/8hzs-zshh\", \"Geographic Coverage\": \"United States\", \"Public Access Level\": \"public\", \"Is Harvested Data\": \"Yes\", \"Harvest Source URI\": \"https://data.cdc.gov/data.json\", \"Last Harvest Performed\": \"2026-08-05T04:02:19.700031Z\", \"Harvest Source Title\": \"data.cdc.gov\"}",
+        "count" : "1"
+      }, {
+        "item" : "{\"name\": \"Provisional drug overdose death counts for specific drugs\", \"description\": \"This data presents counts of provisional drug overdose deaths by selected drugs and U.S. Department of Health and Human Services (HHS) public health regions, based on provisional mortality data from the National Vital Statistics System. This data is limited to drug overdose deaths with an underlying cause of death assigned to International Statistical Classification of Diseases, 10th Revision (ICD-10) code numbers X40-X44 (unintentional), X60-X64 (suicide), X85 (homicide), or Y10-Y14 (undetermined intent). Specific drugs were identified using methods for searching literal text from death certificates. \\n\\nThe provisional data are based on a current flow of mortality data and include reported 12 month-ending provisional counts of drug overdose deaths by jurisdiction of occurrence and specified drug. Provisional drug overdose death counts presented on this page are for \\u201c12-month ending periods,\\u201d defined as the number of deaths occurring in the 12-month period ending in the month indicated. For example, the 12-month ending period in June 2022 would include deaths occurring from July 1, 2021, through June 30, 2022. Evaluation of trends over time should compare estimates from year to year (June 2021 and June 2022), rather than month to month, to avoid overlapping time periods. It is important to note that the data represent counts of deaths, and not mortality ratios or rates, which are the standard measure used to compare groups, and therefore should not be used to determine populations at disproportionate risk of drug overdose death.\", \"additionalAccessPoints\": [{\"urls\": {\"text/csv\": \"https://data.cdc.gov/api/v3/views/8hzs-zshh/export.csv?accessType=DOWNLOAD\"}}, {\"urls\": {\"application/json\": \"https://data.cdc.gov/api/v3/views/8hzs-zshh/query.json?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/8hzs-zshh/columns.json\", \"describedByType\": \"application/json\"}, {\"urls\": {\"application/xml\": \"https://data.cdc.gov/api/v3/views/8hzs-zshh/export.xml?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/8hzs-zshh/columns.xml\", \"describedByType\": \"application/xml\"}], \"Archive Repository\": \"https://healthdata.gov/d/kevz-i9mn\", \"Homepage\": \"https://www.cdc.gov/nchs/nvss/vsrr/provisional-drug-overdose.htm\", \"Contact Name\": \"National Center for Health Statistics\", \"Update Frequency\": \"R/P6M\", \"Temporal Applicability\": \"2019-01-01/2026-03-01\", \"License\": \"https://www.usa.gov/government-works\", \"Program Code\": \"009:020\", \"Publisher\": \"Centers for Disease Control and Prevention\", \"Bureau Code\": \"009:20\", \"Contact Email\": \"cdcinfo@cdc.gov\", \"Issued\": \"2024-04-15\", \"Last Update\": \"2026-07-15\", \"Theme\": \"National Center for Health Statistics\", \"Unique Identifier\": \"https://data.cdc.gov/api/views/8hzs-zshh\", \"Geographic Coverage\": \"United States\", \"Public Access Level\": \"public\", \"Is Harvested Data\": \"Yes\", \"Harvest Source URI\": \"https://data.cdc.gov/data.json\", \"Last Harvest Performed\": \"2026-07-16T04:00:57.409494Z\", \"Harvest Source Title\": \"data.cdc.gov\"}",
+        "count" : "1"
+      }, {
+        "item" : "{\"name\": \"Provisional drug overdose death counts for specific drugs\", \"description\": \"This data presents counts of provisional drug overdose deaths by selected drugs and U.S. Department of Health and Human Services (HHS) public health regions, based on provisional mortality data from the National Vital Statistics System. This data is limited to drug overdose deaths with an underlying cause of death assigned to International Statistical Classification of Diseases, 10th Revision (ICD-10) code numbers X40-X44 (unintentional), X60-X64 (suicide), X85 (homicide), or Y10-Y14 (undetermined intent). Specific drugs were identified using methods for searching literal text from death certificates. \\n\\nThe provisional data are based on a current flow of mortality data and include reported 12 month-ending provisional counts of drug overdose deaths by jurisdiction of occurrence and specified drug. Provisional drug overdose death counts presented on this page are for \\u201c12-month ending periods,\\u201d defined as the number of deaths occurring in the 12-month period ending in the month indicated. For example, the 12-month ending period in June 2022 would include deaths occurring from July 1, 2021, through June 30, 2022. Evaluation of trends over time should compare estimates from year to year (June 2021 and June 2022), rather than month to month, to avoid overlapping time periods. It is important to note that the data represent counts of deaths, and not mortality ratios or rates, which are the standard measure used to compare groups, and therefore should not be used to determine populations at disproportionate risk of drug overdose death.\", \"additionalAccessPoints\": [{\"urls\": {\"text/csv\": \"https://data.cdc.gov/api/v3/views/8hzs-zshh/export.csv?accessType=DOWNLOAD\"}}, {\"urls\": {\"application/json\": \"https://data.cdc.gov/api/v3/views/8hzs-zshh/query.json?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/8hzs-zshh/columns.json\", \"describedByType\": \"application/json\"}, {\"urls\": {\"application/xml\": \"https://data.cdc.gov/api/v3/views/8hzs-zshh/query.xml?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/8hzs-zshh/columns.xml\", \"describedByType\": \"application/xml\"}], \"Archive Repository\": \"https://healthdata.gov/d/kevz-i9mn\", \"Homepage\": \"https://www.cdc.gov/nchs/nvss/vsrr/provisional-drug-overdose.htm\", \"Contact Name\": \"National Center for Health Statistics\", \"Update Frequency\": \"R/P6M\", \"Temporal Applicability\": \"2019-01-01/2026-03-01\", \"License\": \"https://www.usa.gov/government-works\", \"Program Code\": \"009:020\", \"Publisher\": \"Centers for Disease Control and Prevention\", \"Bureau Code\": \"009:20\", \"Contact Email\": \"cdcinfo@cdc.gov\", \"Issued\": \"2024-04-15\", \"Last Update\": \"2026-09-22\", \"Theme\": \"National Center for Health Statistics\", \"Unique Identifier\": \"https://data.cdc.gov/api/views/8hzs-zshh\", \"Geographic Coverage\": \"United States\", \"Public Access Level\": \"public\", \"Is Harvested Data\": \"Yes\", \"Harvest Source URI\": \"https://data.cdc.gov/data.json\", \"Last Harvest Performed\": \"2026-09-23T04:00:11.183130Z\", \"Harvest Source Title\": \"data.cdc.gov\"}",
+        "count" : "1"
+      }, {
+        "item" : "{\"name\": \"Provisional drug overdose death counts for specific drugs\", \"description\": \"This data presents counts of provisional drug overdose deaths by selected drugs and U.S. Department of Health and Human Services (HHS) public health regions, based on provisional mortality data from the National Vital Statistics System. This data is limited to drug overdose deaths with an underlying cause of death assigned to International Statistical Classification of Diseases, 10th Revision (ICD-10) code numbers X40-X44 (unintentional), X60-X64 (suicide), X85 (homicide), or Y10-Y14 (undetermined intent). Specific drugs were identified using methods for searching literal text from death certificates. \\n\\nThe provisional data are based on a current flow of mortality data and include reported 12 month-ending provisional counts of drug overdose deaths by jurisdiction of occurrence and specified drug. Provisional drug overdose death counts presented on this page are for \\u201c12-month ending periods,\\u201d defined as the number of deaths occurring in the 12-month period ending in the month indicated. For example, the 12-month ending period in June 2022 would include deaths occurring from July 1, 2021, through June 30, 2022. Evaluation of trends over time should compare estimates from year to year (June 2021 and June 2022), rather than month to month, to avoid overlapping time periods. It is important to note that the data represent counts of deaths, and not mortality ratios or rates, which are the standard measure used to compare groups, and therefore should not be used to determine populations at disproportionate risk of drug overdose death.\", \"additionalAccessPoints\": [{\"urls\": {\"text/csv\": \"https://data.cdc.gov/api/views/8hzs-zshh/rows.csv?accessType=DOWNLOAD\"}}, {\"urls\": {\"application/rdf+xml\": \"https://data.cdc.gov/api/views/8hzs-zshh/rows.rdf?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/8hzs-zshh/columns.rdf\", \"describedByType\": \"application/rdf+xml\"}, {\"urls\": {\"application/json\": \"https://data.cdc.gov/api/views/8hzs-zshh/rows.json?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/8hzs-zshh/columns.json\", \"describedByType\": \"application/json\"}, {\"urls\": {\"application/xml\": \"https://data.cdc.gov/api/views/8hzs-zshh/rows.xml?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/8hzs-zshh/columns.xml\", \"describedByType\": \"application/xml\"}], \"Archive Repository\": \"https://healthdata.gov/d/kevz-i9mn\", \"Homepage\": \"https://www.cdc.gov/nchs/nvss/vsrr/provisional-drug-overdose.htm\", \"Contact Name\": \"National Center for Health Statistics\", \"Update Frequency\": \"R/P6M\", \"Temporal Applicability\": \"2019-01-01/2026-03-01\", \"License\": \"https://www.usa.gov/government-works\", \"Program Code\": \"009:020\", \"Publisher\": \"Centers for Disease Control and Prevention\", \"Bureau Code\": \"009:20\", \"Contact Email\": \"cdcinfo@cdc.gov\", \"Issued\": \"2024-04-15\", \"Last Update\": \"2026-05-05\", \"Theme\": \"National Center for Health Statistics\", \"Unique Identifier\": \"https://data.cdc.gov/api/views/8hzs-zshh\", \"Geographic Coverage\": \"United States\", \"Public Access Level\": \"public\", \"Is Harvested Data\": \"Yes\", \"Harvest Source URI\": \"https://data.cdc.gov/data.json\", \"Last Harvest Performed\": \"2026-05-06T04:00:13.965482Z\", \"Harvest Source Title\": \"data.cdc.gov\"}",
+        "count" : "1"
+      }, {
+        "item" : "{\"name\": \"Provisional drug overdose death counts for specific drugs\", \"description\": \"This data presents counts of provisional drug overdose deaths by selected drugs and U.S. Department of Health and Human Services (HHS) public health regions, based on provisional mortality data from the National Vital Statistics System. This data is limited to drug overdose deaths with an underlying cause of death assigned to International Statistical Classification of Diseases, 10th Revision (ICD-10) code numbers X40-X44 (unintentional), X60-X64 (suicide), X85 (homicide), or Y10-Y14 (undetermined intent). Specific drugs were identified using methods for searching literal text from death certificates. \\n\\nThe provisional data are based on a current flow of mortality data and include reported 12 month-ending provisional counts of drug overdose deaths by jurisdiction of occurrence and specified drug. Provisional drug overdose death counts presented on this page are for \\u201c12-month ending periods,\\u201d defined as the number of deaths occurring in the 12-month period ending in the month indicated. For example, the 12-month ending period in June 2022 would include deaths occurring from July 1, 2021, through June 30, 2022. Evaluation of trends over time should compare estimates from year to year (June 2021 and June 2022), rather than month to month, to avoid overlapping time periods. It is important to note that the data represent counts of deaths, and not mortality ratios or rates, which are the standard measure used to compare groups, and therefore should not be used to determine populations at disproportionate risk of drug overdose death.\", \"additionalAccessPoints\": [{\"urls\": {\"text/csv\": \"https://data.cdc.gov/api/views/8hzs-zshh/rows.csv?accessType=DOWNLOAD\"}}, {\"urls\": {\"application/rdf+xml\": \"https://data.cdc.gov/api/views/8hzs-zshh/rows.rdf?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/8hzs-zshh/columns.rdf\", \"describedByType\": \"application/rdf+xml\"}, {\"urls\": {\"application/json\": \"https://data.cdc.gov/api/views/8hzs-zshh/rows.json?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/8hzs-zshh/columns.json\", \"describedByType\": \"application/json\"}, {\"urls\": {\"application/xml\": \"https://data.cdc.gov/api/views/8hzs-zshh/rows.xml?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/8hzs-zshh/columns.xml\", \"describedByType\": \"application/xml\"}], \"Archive Repository\": \"https://healthdata.gov/d/kevz-i9mn\", \"Homepage\": \"https://www.cdc.gov/nchs/nvss/vsrr/provisional-drug-overdose.htm\", \"Contact Name\": \"National Center for Health Statistics\", \"Update Frequency\": \"R/P6M\", \"Temporal Applicability\": \"2019-01-01/2023-12-31\", \"License\": \"https://www.usa.gov/government-works\", \"Program Code\": \"009:020\", \"Publisher\": \"Centers for Disease Control and Prevention\", \"Bureau Code\": \"009:20\", \"Contact Email\": \"cdcinfo@cdc.gov\", \"Issued\": \"2024-04-15\", \"Last Update\": \"2024-07-25\", \"Theme\": \"NCHS\", \"Unique Identifier\": \"https://data.cdc.gov/api/views/8hzs-zshh\", \"Geographic Coverage\": \"United States\", \"Public Access Level\": \"public\", \"Is Harvested Data\": \"Yes\", \"Harvest Source URI\": \"https://data.cdc.gov/data.json\", \"Last Harvest Performed\": \"2024-07-26T04:00:35.439074Z\", \"Harvest Source Title\": \"data.cdc.gov\"}",
+        "count" : "1"
+      }, {
+        "item" : "{\"name\": \"Provisional drug overdose death counts for specific drugs\", \"description\": \"This data presents counts of provisional drug overdose deaths by selected drugs and U.S. Department of Health and Human Services (HHS) public health regions, based on provisional mortality data from the National Vital Statistics System. This data is limited to drug overdose deaths with an underlying cause of death assigned to International Statistical Classification of Diseases, 10th Revision (ICD-10) code numbers X40-X44 (unintentional), X60-X64 (suicide), X85 (homicide), or Y10-Y14 (undetermined intent). Specific drugs were identified using methods for searching literal text from death certificates. \\n\\nThe provisional data are based on a current flow of mortality data and include reported 12 month-ending provisional counts of drug overdose deaths by jurisdiction of occurrence and specified drug. Provisional drug overdose death counts presented on this page are for \\u201c12-month ending periods,\\u201d defined as the number of deaths occurring in the 12-month period ending in the month indicated. For example, the 12-month ending period in June 2022 would include deaths occurring from July 1, 2021, through June 30, 2022. Evaluation of trends over time should compare estimates from year to year (June 2021 and June 2022), rather than month to month, to avoid overlapping time periods. It is important to note that the data represent counts of deaths, and not mortality ratios or rates, which are the standard measure used to compare groups, and therefore should not be used to determine populations at disproportionate risk of drug overdose death.\", \"additionalAccessPoints\": [{\"urls\": {\"text/csv\": \"https://data.cdc.gov/api/v3/views/8hzs-zshh/export.csv?accessType=DOWNLOAD\"}}, {\"urls\": {\"application/json\": \"https://data.cdc.gov/api/v3/views/8hzs-zshh/query.json?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/8hzs-zshh/columns.json\", \"describedByType\": \"application/json\"}, {\"urls\": {\"application/xml\": \"https://data.cdc.gov/api/v3/views/8hzs-zshh/export.xml?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/8hzs-zshh/columns.xml\", \"describedByType\": \"application/xml\"}], \"Archive Repository\": \"https://healthdata.gov/d/kevz-i9mn\", \"Homepage\": \"https://www.cdc.gov/nchs/nvss/vsrr/provisional-drug-overdose.htm\", \"Contact Name\": \"National Center for Health Statistics\", \"Update Frequency\": \"R/P6M\", \"Temporal Applicability\": \"2019-01-01/2026-03-01\", \"License\": \"https://www.usa.gov/government-works\", \"Program Code\": \"009:020\", \"Publisher\": \"Centers for Disease Control and Prevention\", \"Bureau Code\": \"009:20\", \"Contact Email\": \"cdcinfo@cdc.gov\", \"Issued\": \"2024-04-15\", \"Last Update\": \"2026-05-05\", \"Theme\": \"National Center for Health Statistics\", \"Unique Identifier\": \"https://data.cdc.gov/api/views/8hzs-zshh\", \"Geographic Coverage\": \"United States\", \"Public Access Level\": \"public\", \"Is Harvested Data\": \"Yes\", \"Harvest Source URI\": \"https://data.cdc.gov/data.json\", \"Last Harvest Performed\": \"2026-07-07T04:00:10.455066Z\", \"Harvest Source Title\": \"data.cdc.gov\"}",
+        "count" : "1"
+      }, {
+        "item" : "{\"name\": \"Provisional drug overdose death counts for specific drugs\", \"description\": \"This data presents counts of provisional drug overdose deaths by selected drugs and U.S. Department of Health and Human Services (HHS) public health regions, based on provisional mortality data from the National Vital Statistics System. This data is limited to drug overdose deaths with an underlying cause of death assigned to International Statistical Classification of Diseases, 10th Revision (ICD-10) code numbers X40-X44 (unintentional), X60-X64 (suicide), X85 (homicide), or Y10-Y14 (undetermined intent). Specific drugs were identified using methods for searching literal text from death certificates. \\n\\nThe provisional data are based on a current flow of mortality data and include reported 12 month-ending provisional counts of drug overdose deaths by jurisdiction of occurrence and specified drug. Provisional drug overdose death counts presented on this page are for \\u201c12-month ending periods,\\u201d defined as the number of deaths occurring in the 12-month period ending in the month indicated. For example, the 12-month ending period in June 2022 would include deaths occurring from July 1, 2021, through June 30, 2022. Evaluation of trends over time should compare estimates from year to year (June 2021 and June 2022), rather than month to month, to avoid overlapping time periods. It is important to note that the data represent counts of deaths, and not mortality ratios or rates, which are the standard measure used to compare groups, and therefore should not be used to determine populations at disproportionate risk of drug overdose death.\", \"additionalAccessPoints\": [{\"urls\": {\"text/csv\": \"https://data.cdc.gov/api/views/8hzs-zshh/rows.csv?accessType=DOWNLOAD\"}}, {\"urls\": {\"application/rdf+xml\": \"https://data.cdc.gov/api/views/8hzs-zshh/rows.rdf?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/8hzs-zshh/columns.rdf\", \"describedByType\": \"application/rdf+xml\"}, {\"urls\": {\"application/json\": \"https://data.cdc.gov/api/views/8hzs-zshh/rows.json?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/8hzs-zshh/columns.json\", \"describedByType\": \"application/json\"}, {\"urls\": {\"application/xml\": \"https://data.cdc.gov/api/views/8hzs-zshh/rows.xml?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/8hzs-zshh/columns.xml\", \"describedByType\": \"application/xml\"}], \"Archive Repository\": \"https://healthdata.gov/d/kevz-i9mn\", \"Homepage\": \"https://www.cdc.gov/nchs/nvss/vsrr/provisional-drug-overdose.htm\", \"Contact Name\": \"National Center for Health Statistics\", \"Update Frequency\": \"R/P6M\", \"Temporal Applicability\": \"2019-01-01/2025-06-30\", \"License\": \"https://www.usa.gov/government-works\", \"Program Code\": \"009:020\", \"Publisher\": \"Centers for Disease Control and Prevention\", \"Bureau Code\": \"009:20\", \"Contact Email\": \"cdcinfo@cdc.gov\", \"Issued\": \"2024-04-15\", \"Last Update\": \"2026-01-28\", \"Theme\": \"National Center for Health Statistics\", \"Unique Identifier\": \"https://data.cdc.gov/api/views/8hzs-zshh\", \"Geographic Coverage\": \"United States\", \"Public Access Level\": \"public\", \"Is Harvested Data\": \"Yes\", \"Harvest Source URI\": \"https://data.cdc.gov/data.json\", \"Last Harvest Performed\": \"2026-01-29T04:00:09.443421Z\", \"Harvest Source Title\": \"data.cdc.gov\"}",
+        "count" : "1"
+      }, {
+        "item" : "{\"name\": \"Provisional drug overdose death counts for specific drugs\", \"description\": \"This data presents counts of provisional drug overdose deaths by selected drugs and U.S. Department of Health and Human Services (HHS) public health regions, based on provisional mortality data from the National Vital Statistics System. This data is limited to drug overdose deaths with an underlying cause of death assigned to International Statistical Classification of Diseases, 10th Revision (ICD-10) code numbers X40-X44 (unintentional), X60-X64 (suicide), X85 (homicide), or Y10-Y14 (undetermined intent). Specific drugs were identified using methods for searching literal text from death certificates. \\n\\nThe provisional data are based on a current flow of mortality data and include reported 12 month-ending provisional counts of drug overdose deaths by jurisdiction of occurrence and specified drug. Provisional drug overdose death counts presented on this page are for \\u201c12-month ending periods,\\u201d defined as the number of deaths occurring in the 12-month period ending in the month indicated. For example, the 12-month ending period in June 2022 would include deaths occurring from July 1, 2021, through June 30, 2022. Evaluation of trends over time should compare estimates from year to year (June 2021 and June 2022), rather than month to month, to avoid overlapping time periods. It is important to note that the data represent counts of deaths, and not mortality ratios or rates, which are the standard measure used to compare groups, and therefore should not be used to determine populations at disproportionate risk of drug overdose death.\", \"additionalAccessPoints\": [{\"urls\": {\"text/csv\": \"https://data.cdc.gov/api/views/8hzs-zshh/rows.csv?accessType=DOWNLOAD\"}}, {\"urls\": {\"application/rdf+xml\": \"https://data.cdc.gov/api/views/8hzs-zshh/rows.rdf?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/8hzs-zshh/columns.rdf\", \"describedByType\": \"application/rdf+xml\"}, {\"urls\": {\"application/json\": \"https://data.cdc.gov/api/views/8hzs-zshh/rows.json?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/8hzs-zshh/columns.json\", \"describedByType\": \"application/json\"}, {\"urls\": {\"application/xml\": \"https://data.cdc.gov/api/views/8hzs-zshh/rows.xml?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/8hzs-zshh/columns.xml\", \"describedByType\": \"application/xml\"}], \"Archive Repository\": \"https://healthdata.gov/d/kevz-i9mn\", \"Homepage\": \"https://www.cdc.gov/nchs/nvss/vsrr/provisional-drug-overdose.htm\", \"Contact Name\": \"National Center for Health Statistics\", \"Update Frequency\": \"R/P6M\", \"Temporal Applicability\": \"2024-04-15\", \"License\": \"https://www.usa.gov/government-works\", \"Program Code\": \"009:020\", \"Publisher\": \"Centers for Disease Control and Prevention\", \"Bureau Code\": \"009:20\", \"Contact Email\": \"cdcinfo@cdc.gov\", \"Issued\": \"2024-04-15\", \"Last Update\": \"2024-04-15\", \"Theme\": \"NCHS\", \"Unique Identifier\": \"https://data.cdc.gov/api/views/8hzs-zshh\", \"Geographic Coverage\": \"United States\", \"Public Access Level\": \"public\", \"Is Harvested Data\": \"Yes\", \"Harvest Source URI\": \"https://data.cdc.gov/data.json\", \"Last Harvest Performed\": \"2024-04-16T04:00:14.490915Z\", \"Harvest Source Title\": \"data.cdc.gov\"}",
+        "count" : "1"
+      }, {
+        "item" : "{\"name\": \"Provisional drug overdose death counts for specific drugs\", \"description\": \"This data presents counts of provisional drug overdose deaths by selected drugs and U.S. Department of Health and Human Services (HHS) public health regions, based on provisional mortality data from the National Vital Statistics System. This data is limited to drug overdose deaths with an underlying cause of death assigned to International Statistical Classification of Diseases, 10th Revision (ICD-10) code numbers X40-X44 (unintentional), X60-X64 (suicide), X85 (homicide), or Y10-Y14 (undetermined intent). Specific drugs were identified using methods for searching literal text from death certificates. \\n\\nThe provisional data are based on a current flow of mortality data and include reported 12 month-ending provisional counts of drug overdose deaths by jurisdiction of occurrence and specified drug. Provisional drug overdose death counts presented on this page are for \\u201c12-month ending periods,\\u201d defined as the number of deaths occurring in the 12-month period ending in the month indicated. For example, the 12-month ending period in June 2022 would include deaths occurring from July 1, 2021, through June 30, 2022. Evaluation of trends over time should compare estimates from year to year (June 2021 and June 2022), rather than month to month, to avoid overlapping time periods. It is important to note that the data represent counts of deaths, and not mortality ratios or rates, which are the standard measure used to compare groups, and therefore should not be used to determine populations at disproportionate risk of drug overdose death.\", \"additionalAccessPoints\": [{\"urls\": {\"text/csv\": \"https://data.cdc.gov/api/views/8hzs-zshh/rows.csv?accessType=DOWNLOAD\"}}, {\"urls\": {\"application/rdf+xml\": \"https://data.cdc.gov/api/views/8hzs-zshh/rows.rdf?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/8hzs-zshh/columns.rdf\", \"describedByType\": \"application/rdf+xml\"}, {\"urls\": {\"application/json\": \"https://data.cdc.gov/api/views/8hzs-zshh/rows.json?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/8hzs-zshh/columns.json\", \"describedByType\": \"application/json\"}, {\"urls\": {\"application/xml\": \"https://data.cdc.gov/api/views/8hzs-zshh/rows.xml?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/8hzs-zshh/columns.xml\", \"describedByType\": \"application/xml\"}], \"Archive Repository\": \"https://healthdata.gov/d/kevz-i9mn\", \"Homepage\": \"https://www.cdc.gov/nchs/nvss/vsrr/provisional-drug-overdose.htm\", \"Contact Name\": \"National Center for Health Statistics\", \"Update Frequency\": \"R/P6M\", \"Temporal Applicability\": \"2019-01-01/2024-06-30\", \"License\": \"https://www.usa.gov/government-works\", \"Program Code\": \"009:020\", \"Publisher\": \"Centers for Disease Control and Prevention\", \"Bureau Code\": \"009:20\", \"Contact Email\": \"cdcinfo@cdc.gov\", \"Issued\": \"2024-04-15\", \"Last Update\": \"2025-01-22\", \"Theme\": \"NCHS\", \"Unique Identifier\": \"https://data.cdc.gov/api/views/8hzs-zshh\", \"Geographic Coverage\": \"United States\", \"Public Access Level\": \"public\", \"Is Harvested Data\": \"Yes\", \"Harvest Source URI\": \"https://data.cdc.gov/data.json\", \"Last Harvest Performed\": \"2025-01-23T04:00:56.829379Z\", \"Harvest Source Title\": \"data.cdc.gov\"}",
+        "count" : "1"
+      } ],
+      "smallest" : "{\"name\": \"Provisional drug overdose death counts for specific drugs\", \"description\": \"This data presents counts of provisional drug overdose deaths by selected drugs and U.S. Department of Health and Human Services (HHS) public health regions, based on provisional mortality data from the National Vital Statistics System. This data is limited to drug overdose deaths with an underlying cause of death assigned to International Statistical Classification of Diseases, 10th Revision (ICD-10) code numbers X40-X44 (unintentional), X60-X64 (suicide), X85 (homicide), or Y10-Y14 (undetermined intent). Specific drugs were identified using methods for searching literal text from death certificates. \\n\\nThe provisional data are based on a current flow of mortality data and include reported 12 month-ending provisional counts of drug overdose deaths by jurisdiction of occurrence and specified drug. Provisional drug overdose death counts presented on this page are for \\u201c12-month ending periods,\\u201d defined as the number of deaths occurring in the 12-month period ending in the month indicated. For example, the 12-month ending period in June 2022 would include deaths occurring from July 1, 2021, through June 30, 2022. Evaluation of trends over time should compare estimates from year to year (June 2021 and June 2022), rather than month to month, to avoid overlapping time periods. It is important to note that the data represent counts of deaths, and not mortality ratios or rates, which are the standard measure used to compare groups, and therefore should not be used to determine populations at disproportionate risk of drug overdose death.\", \"additionalAccessPoints\": [{\"urls\": {\"text/csv\": \"https://data.cdc.gov/api/v3/views/8hzs-zshh/export.csv?accessType=DOWNLOAD\"}}, {\"urls\": {\"application/json\": \"https://data.cdc.gov/api/v3/views/8hzs-zshh/query.json?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/8hzs-zshh/columns.json\", \"describedByType\": \"application/json\"}, {\"urls\": {\"application/xml\": \"https://data.cdc.gov/api/v3/views/8hzs-zshh/export.xml?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/8hzs-zshh/columns.xml\", \"describedByType\": \"application/xml\"}], \"Archive Repository\": \"https://healthdata.gov/d/kevz-i9mn\", \"Homepage\": \"https://www.cdc.gov/nchs/nvss/vsrr/provisional-drug-overdose.htm\", \"Contact Name\": \"National Center for Health Statistics\", \"Update Frequency\": \"R/P6M\", \"Temporal Applicability\": \"2019-01-01/2026-03-01\", \"License\": \"https://www.usa.gov/government-works\", \"Program Code\": \"009:020\", \"Publisher\": \"Centers for Disease Control and Prevention\", \"Bureau Code\": \"009:20\", \"Contact Email\": \"cdcinfo@cdc.gov\", \"Issued\": \"2024-04-15\", \"Last Update\": \"2026-05-05\", \"Theme\": \"National Center for Health Statistics\", \"Unique Identifier\": \"https://data.cdc.gov/api/views/8hzs-zshh\", \"Geographic Coverage\": \"United States\", \"Public Access Level\": \"public\", \"Is Harvested Data\": \"Yes\", \"Harvest Source URI\": \"https://data.cdc.gov/data.json\", \"Last Harvest Performed\": \"2026-07-07T04:00:10.455066Z\", \"Harvest Source Title\": \"data.cdc.gov\"}",
+      "count" : "14",
+      "cardinality" : "14"
+    },
+    "format" : { }
+  }, {
+    "id" : 591665942,
+    "name" : "Metadata Updates",
+    "dataTypeName" : "text",
+    "description" : "Metadata fields that changed since previous update",
+    "fieldName" : "metadata_updates",
+    "position" : 9,
+    "renderTypeName" : "text",
+    "tableColumnId" : 152215047,
+    "cachedContents" : {
+      "non_null" : "14",
+      "largest" : "{\"updates\": {\"Temporal Applicability\": \"2019-01-01/2023-12-31\", \"Last Update\": \"2024-07-25\", \"Last Harvest Performed\": \"2024-07-26T04:00:35.439074Z\"}, \"additions\": {}, \"deletions\": {}}",
+      "null" : "0",
+      "top" : [ {
+        "item" : "{\"updates\": {}, \"additions\": {}, \"deletions\": {}}",
+        "count" : "3"
+      }, {
+        "item" : "{\"updates\": {\"Last Harvest Performed\": \"2025-01-23T04:00:56.829379Z\", \"Last Update\": \"2025-01-22\", \"Temporal Applicability\": \"2019-01-01/2024-06-30\"}, \"additions\": {}, \"deletions\": {}}",
+        "count" : "1"
+      }, {
+        "item" : "{\"updates\": {\"Last Harvest Performed\": \"2026-08-05T04:02:19.700031Z\", \"additionalAccessPoints\": [{\"urls\": {\"text/csv\": \"https://data.cdc.gov/api/v3/views/8hzs-zshh/export.csv?accessType=DOWNLOAD\"}}, {\"urls\": {\"application/json\": \"https://data.cdc.gov/api/v3/views/8hzs-zshh/query.json?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/8hzs-zshh/columns.json\", \"describedByType\": \"application/json\"}, {\"urls\": {\"application/xml\": \"https://data.cdc.gov/api/v3/views/8hzs-zshh/query.xml?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/8hzs-zshh/columns.xml\", \"describedByType\": \"application/xml\"}]}, \"additions\": {}, \"deletions\": {}}",
+        "count" : "1"
+      }, {
+        "item" : "{\"updates\": {\"Last Harvest Performed\": \"2026-09-23T04:00:11.183130Z\", \"Last Update\": \"2026-09-22\"}, \"additions\": {}, \"deletions\": {}}",
+        "count" : "1"
+      }, {
+        "item" : "{\"updates\": [], \"additions\": {\"name\": \"Provisional drug overdose death counts for specific drugs\", \"description\": \"This data presents counts of provisional drug overdose deaths by selected drugs and U.S. Department of Health and Human Services (HHS) public health regions, based on provisional mortality data from the National Vital Statistics System. This data is limited to drug overdose deaths with an underlying cause of death assigned to International Statistical Classification of Diseases, 10th Revision (ICD-10) code numbers X40-X44 (unintentional), X60-X64 (suicide), X85 (homicide), or Y10-Y14 (undetermined intent). Specific drugs were identified using methods for searching literal text from death certificates. \\n\\nThe provisional data are based on a current flow of mortality data and include reported 12 month-ending provisional counts of drug overdose deaths by jurisdiction of occurrence and specified drug. Provisional drug overdose death counts presented on this page are for \\u201c12-month ending periods,\\u201d defined as the number of deaths occurring in the 12-month period ending in the month indicated. For example, the 12-month ending period in June 2022 would include deaths occurring from July 1, 2021, through June 30, 2022. Evaluation of trends over time should compare estimates from year to year (June 2021 and June 2022), rather than month to month, to avoid overlapping time periods. It is important to note that the data represent counts of deaths, and not mortality ratios or rates, which are the standard measure used to compare groups, and therefore should not be used to determine populations at disproportionate risk of drug overdose death.\", \"additionalAccessPoints\": [{\"urls\": {\"text/csv\": \"https://data.cdc.gov/api/views/8hzs-zshh/rows.csv?accessType=DOWNLOAD\"}}, {\"urls\": {\"application/rdf+xml\": \"https://data.cdc.gov/api/views/8hzs-zshh/rows.rdf?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/8hzs-zshh/columns.rdf\", \"describedByType\": \"application/rdf+xml\"}, {\"urls\": {\"application/json\": \"https://data.cdc.gov/api/views/8hzs-zshh/rows.json?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/8hzs-zshh/columns.json\", \"describedByType\": \"application/json\"}, {\"urls\": {\"application/xml\": \"https://data.cdc.gov/api/views/8hzs-zshh/rows.xml?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/8hzs-zshh/columns.xml\", \"describedByType\": \"application/xml\"}], \"Archive Repository\": \"https://healthdata.gov/d/kevz-i9mn\", \"Homepage\": \"https://www.cdc.gov/nchs/nvss/vsrr/provisional-drug-overdose.htm\", \"Contact Name\": \"National Center for Health Statistics\", \"Update Frequency\": \"R/P6M\", \"Temporal Applicability\": \"2024-04-15\", \"License\": \"https://www.usa.gov/government-works\", \"Program Code\": \"009:020\", \"Publisher\": \"Centers for Disease Control and Prevention\", \"Bureau Code\": \"009:20\", \"Contact Email\": \"cdcinfo@cdc.gov\", \"Issued\": \"2024-04-15\", \"Last Update\": \"2024-04-15\", \"Theme\": \"NCHS\", \"Unique Identifier\": \"https://data.cdc.gov/api/views/8hzs-zshh\", \"Geographic Coverage\": \"United States\", \"Public Access Level\": \"public\", \"Is Harvested Data\": \"Yes\", \"Harvest Source URI\": \"https://data.cdc.gov/data.json\", \"Last Harvest Performed\": \"2024-04-16T04:00:14.490915Z\", \"Harvest Source Title\": \"data.cdc.gov\"}, \"deletions\": []}",
+        "count" : "1"
+      }, {
+        "item" : "{\"updates\": {\"Last Harvest Performed\": \"2026-07-07T04:00:10.455066Z\", \"additionalAccessPoints\": [{\"urls\": {\"text/csv\": \"https://data.cdc.gov/api/v3/views/8hzs-zshh/export.csv?accessType=DOWNLOAD\"}}, {\"urls\": {\"application/json\": \"https://data.cdc.gov/api/v3/views/8hzs-zshh/query.json?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/8hzs-zshh/columns.json\", \"describedByType\": \"application/json\"}, {\"urls\": {\"application/xml\": \"https://data.cdc.gov/api/v3/views/8hzs-zshh/export.xml?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/8hzs-zshh/columns.xml\", \"describedByType\": \"application/xml\"}]}, \"additions\": {}, \"deletions\": {}}",
+        "count" : "1"
+      }, {
+        "item" : "{\"updates\": {\"Last Harvest Performed\": \"2025-05-02T04:00:09.845558Z\", \"Last Update\": \"2025-05-01\"}, \"additions\": {}, \"deletions\": {}}",
+        "count" : "1"
+      }, {
+        "item" : "{\"updates\": {\"Last Harvest Performed\": \"2026-01-29T04:00:09.443421Z\", \"Last Update\": \"2026-01-28\", \"Temporal Applicability\": \"2019-01-01/2025-06-30\"}, \"additions\": {}, \"deletions\": {}}",
+        "count" : "1"
+      }, {
+        "item" : "{\"updates\": {\"Last Harvest Performed\": \"2026-07-16T04:00:57.409494Z\", \"Last Update\": \"2026-07-15\"}, \"additions\": {}, \"deletions\": {}}",
+        "count" : "1"
+      }, {
+        "item" : "{\"updates\": {\"Last Harvest Performed\": \"2026-05-06T04:00:13.965482Z\", \"Last Update\": \"2026-05-05\", \"Temporal Applicability\": \"2019-01-01/2026-03-01\"}, \"additions\": {}, \"deletions\": {}}",
+        "count" : "1"
+      }, {
+        "item" : "{\"updates\": {\"Last Harvest Performed\": \"2025-04-22T04:01:28.695924Z\", \"Last Update\": \"2025-04-21\", \"Theme\": \"National Center for Health Statistics\"}, \"additions\": {}, \"deletions\": {}}",
+        "count" : "1"
+      }, {
+        "item" : "{\"updates\": {\"Temporal Applicability\": \"2019-01-01/2023-12-31\", \"Last Update\": \"2024-07-25\", \"Last Harvest Performed\": \"2024-07-26T04:00:35.439074Z\"}, \"additions\": {}, \"deletions\": {}}",
+        "count" : "1"
+      } ],
+      "smallest" : "{\"updates\": {}, \"additions\": {}, \"deletions\": {}}",
+      "count" : "14",
+      "cardinality" : "14"
+    },
+    "format" : { }
+  }, {
+    "id" : 591665943,
+    "name" : "Column Level Metadata",
+    "dataTypeName" : "text",
+    "description" : "Column level metadata in update",
+    "fieldName" : "column_level_metadata",
+    "position" : 10,
+    "renderTypeName" : "text",
+    "tableColumnId" : 152215048,
+    "cachedContents" : {
+      "non_null" : "14",
+      "largest" : "[]",
+      "null" : "0",
+      "top" : [ {
+        "item" : "[]",
+        "count" : "14"
+      } ],
+      "smallest" : "[]",
+      "count" : "14",
+      "cardinality" : "14"
+    },
+    "format" : { }
+  }, {
+    "id" : 591665944,
+    "name" : "Column Level Metadata Updates",
+    "dataTypeName" : "text",
+    "description" : "Column level metadata fields that changed since previous update",
+    "fieldName" : "column_level_metadata_updates",
+    "position" : 11,
+    "renderTypeName" : "text",
+    "tableColumnId" : 152215049,
+    "cachedContents" : {
+      "non_null" : "14",
+      "largest" : "[]",
+      "null" : "0",
+      "top" : [ {
+        "item" : "[]",
+        "count" : "14"
+      } ],
+      "smallest" : "[]",
+      "count" : "14",
+      "cardinality" : "14"
+    },
+    "format" : { }
+  }, {
+    "id" : 591665945,
+    "name" : "Archive Link",
+    "dataTypeName" : "url",
+    "description" : "Link to data that was updated",
+    "fieldName" : "archive_link",
+    "position" : 12,
+    "renderTypeName" : "url",
+    "tableColumnId" : 152215050,
+    "format" : { },
+    "subColumnTypes" : [ "url", "description" ]
+  } ],
+  "grants" : [ {
+    "inherited" : false,
+    "type" : "viewer",
+    "flags" : [ "public" ]
+  } ],
+  "metadata" : {
+    "rowIdentifier" : 591665934
+  },
+  "owner" : {
+    "id" : "taan-vh9z",
+    "createdAt" : 1614043008,
+    "displayName" : "HHS Office of the Chief Data Officer",
+    "screenName" : "HHS Office of the Chief Data Officer",
+    "type" : "team",
+    "members" : [ {
+      "id" : "6md3-j47u",
+      "createdAt" : 1627317712,
+      "displayName" : "Alec Blase",
+      "screenName" : "Alec Blase",
+      "teamId" : 1355175,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "8nk4-igws",
+      "createdAt" : 1608234263,
+      "displayName" : "Anthony.Caponiti@hhs.gov",
+      "profileImageUrlLarge" : "/api/users/8nk4-igws/profile_images/LARGE",
+      "profileImageUrlMedium" : "/api/users/8nk4-igws/profile_images/THUMB",
+      "profileImageUrlSmall" : "/api/users/8nk4-igws/profile_images/TINY",
+      "screenName" : "Anthony.Caponiti@hhs.gov",
+      "teamId" : 1355175,
+      "teamRole" : "owner",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "3vn2-zwg4",
+      "createdAt" : 1766070346,
+      "displayName" : "JESSE ISAACMAN-BECK",
+      "screenName" : "JESSE ISAACMAN-BECK",
+      "teamId" : 1355175,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "4tk6-ykfq",
+      "createdAt" : 1704727173,
+      "disabledAt" : 1752009823,
+      "displayName" : "M. Miles",
+      "screenName" : "M. Miles",
+      "teamId" : 1355175,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    } ]
+  },
+  "query" : { },
+  "rights" : [ "read" ],
+  "tableAuthor" : {
+    "id" : "taan-vh9z",
+    "createdAt" : 1614043008,
+    "displayName" : "HHS Office of the Chief Data Officer",
+    "screenName" : "HHS Office of the Chief Data Officer",
+    "type" : "team",
+    "members" : [ {
+      "id" : "6md3-j47u",
+      "createdAt" : 1627317712,
+      "displayName" : "Alec Blase",
+      "screenName" : "Alec Blase",
+      "teamId" : 1355175,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "8nk4-igws",
+      "createdAt" : 1608234263,
+      "displayName" : "Anthony.Caponiti@hhs.gov",
+      "profileImageUrlLarge" : "/api/users/8nk4-igws/profile_images/LARGE",
+      "profileImageUrlMedium" : "/api/users/8nk4-igws/profile_images/THUMB",
+      "profileImageUrlSmall" : "/api/users/8nk4-igws/profile_images/TINY",
+      "screenName" : "Anthony.Caponiti@hhs.gov",
+      "teamId" : 1355175,
+      "teamRole" : "owner",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "3vn2-zwg4",
+      "createdAt" : 1766070346,
+      "displayName" : "JESSE ISAACMAN-BECK",
+      "screenName" : "JESSE ISAACMAN-BECK",
+      "teamId" : 1355175,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "4tk6-ykfq",
+      "createdAt" : 1704727173,
+      "disabledAt" : 1752009823,
+      "displayName" : "M. Miles",
+      "screenName" : "M. Miles",
+      "teamId" : 1355175,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    } ]
+  },
+  "flags" : [ "default", "ownerMayBeContacted", "restorable", "restorePossibleForType" ]
+}

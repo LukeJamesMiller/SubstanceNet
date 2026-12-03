@@ -1,0 +1,13 @@
+{
+  "address": "https://data.cdc.gov/resource/8hzs-zshh.json?%24select=month_ending_date%2Ccount%28%2A%29%20as%20source_rows&%24group=month_ending_date&%24order=month_ending_date&%24limit=200",
+  "method": "GET",
+  "user_agent": "SubstanceNet-collector (research dataset; University of Missouri-Kansas City)",
+  "status": 200,
+  "utc": "2026-12-03T01:06:17+00:00",
+  "content_length": null,
+  "content_type": "application/json;charset=utf-8",
+  "bytes": 5797,
+  "sha256": "c36f43bda889f34a6357ab615f88d0e1c5ae5d15836c3faf0a85418e1e4aecb1",
+  "kind": "public API test",
+  "body_saved": true
+}

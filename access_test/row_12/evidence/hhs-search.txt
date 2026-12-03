@@ -1,0 +1,3539 @@
+{
+  "results" :
+    [
+      {
+        "resource" :
+          {
+            "name" : "VSRR Provisional Drug Overdose Death Counts",
+            "id" : "and2-axw4",
+            "resource_name" : null,
+            "parent_fxf" : [],
+            "description" : "This data presents provisional counts for drug overdose deaths based on a current flow of mortality data in the National Vital Statistics System. Counts for the most recent final annual data are provided for comparison. National provisional counts include deaths occurring within the 50 states and the District of Columbia as of the date specified and may not include all deaths that occurred during a given time period. Provisional counts are often incomplete and causes of death may be pending investigation resulting in an underestimate relative to final counts. To address this, methods were developed to adjust provisional counts for reporting delays by generating a set of predicted provisional counts.\n\nSeveral data quality metrics, including the percent completeness in overall death reporting, percentage of deaths with cause of death pending further investigation, and the percentage of drug overdose deaths with specific drugs or drug classes reported are included to aid in interpretation of provisional data as these measures are related to the accuracy of provisional counts. Reporting of the specific drugs and drug classes involved in drug overdose deaths varies by jurisdiction, and comparisons of death rates involving specific drugs across selected jurisdictions should not be made. Provisional data presented will be updated on a monthly basis as additional records are received.\n\nFor more information please visit: https://www.cdc.gov/nchs/nvss/vsrr/drug-overdose-data.htm",
+            "attribution" : "data.cdc.gov",
+            "attribution_link" : null,
+            "contact_email" : "cdcinfo@cdc.gov",
+            "type" : "href",
+            "updatedAt" : "2026-11-11T04:01:40.000Z",
+            "createdAt" : "2021-02-25T05:31:05.000Z",
+            "metadata_updated_at" : "2026-11-11T04:01:40.000Z",
+            "data_updated_at" : "2021-02-25T05:31:05.000Z",
+            "page_views" :
+              {
+                "page_views_last_week" : 119,
+                "page_views_last_month" : 386,
+                "page_views_total" : 10344,
+                "page_views_last_week_log" : 6.906890595608519,
+                "page_views_last_month_log" : 8.59618975614441,
+                "page_views_total_log" : 13.336646024747374
+              },
+            "columns_name" : [],
+            "columns_field_name" : [],
+            "columns_datatype" : [],
+            "columns_description" : [],
+            "columns_format" : [],
+            "download_count" : 0,
+            "provenance" : "official",
+            "lens_view_type" : "href",
+            "lens_display_type" : "href",
+            "locked" : false,
+            "backend" : "not_a_dataset",
+            "blob_mime_type" : null,
+            "hide_from_data_json" : false,
+            "publication_date" : "2021-02-25T05:31:05.000Z"
+          },
+        "classification" :
+          {
+            "categories" : [],
+            "tags" : [],
+            "domain_category" : "CDC",
+            "domain_tags" :
+              [
+                "cocaine",
+                "united states",
+                "mortality",
+                "vsrr",
+                "drug overdose",
+                "methadone",
+                "drug",
+                "deaths",
+                "opioid",
+                "heroin",
+                "provisional",
+                "psychostimulants",
+                "state",
+                "opiate",
+                "nvss",
+                "nchs",
+                "monthly"
+              ],
+            "domain_metadata" :
+              [
+                {
+                  "key" : "Archive_Archive-Repository",
+                  "value" : "https://healthdata.gov/d/w4em-6f3a"
+                },
+                {
+                  "key" : "Common-Core_Contact-Email",
+                  "value" : "cdcinfo@cdc.gov"
+                },
+                { "key" : "Common-Core_Last-Update", "value" : "2026-11-10" },
+                {
+                  "key" : "Common-Core_License",
+                  "value" : "https://www.usa.gov/government-works"
+                },
+                { "key" : "Common-Core_Program-Code", "value" : "009:020" },
+                {
+                  "key" : "Common-Core_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core_Temporal-Applicability",
+                  "value" : "2015-01-01/2026-06-30"
+                },
+                {
+                  "key" : "Common-Core_Geographic-Coverage",
+                  "value" : "United States"
+                },
+                {
+                  "key" : "Common-Core_Unique-Identifier",
+                  "value" : "https://data.cdc.gov/api/views/xkb8-kh2a"
+                },
+                {
+                  "key" : "Common-Core_Publisher",
+                  "value" : "Centers for Disease Control and Prevention"
+                },
+                { "key" : "Common-Core_Update-Frequency", "value" : "R/P1M" },
+                {
+                  "key" : "Common-Core_Homepage",
+                  "value" : "https://www.cdc.gov/nchs/nvss/vsrr/drug-overdose-data.htm"
+                },
+                {
+                  "key" : "Common-Core_Theme",
+                  "value" : "National Center for Health Statistics"
+                },
+                { "key" : "Common-Core_Bureau-Code", "value" : "009:20" },
+                { "key" : "Common-Core_Issued", "value" : "2018-03-06" },
+                {
+                  "key" : "Common-Core_Contact-Name",
+                  "value" : "National Center for Health Statistics"
+                },
+                {
+                  "key" : "Harvest-Source_Is-Harvested-Data",
+                  "value" : "Yes"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-URI",
+                  "value" : "https://data.cdc.gov/data.json"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-Title",
+                  "value" : "data.cdc.gov"
+                },
+                {
+                  "key" : "Harvest-Source_Last-Harvest-Performed",
+                  "value" : "2026-11-11T04:01:38.205658Z"
+                }
+              ]
+          },
+        "metadata" :
+          {
+            "domain" : "healthdata.gov",
+            "additional_access_points" :
+              [
+                {
+                  "urls" :
+                    {
+                      "text/csv" : "https://data.cdc.gov/api/v3/views/xkb8-kh2a/export.csv?accessType=DOWNLOAD"
+                    }
+                },
+                {
+                  "urls" :
+                    {
+                      "application/json" : "https://data.cdc.gov/api/v3/views/xkb8-kh2a/query.json?accessType=DOWNLOAD"
+                    },
+                  "described_by" : "https://data.cdc.gov/api/views/xkb8-kh2a/columns.json",
+                  "described_by_type" : "application/json"
+                },
+                {
+                  "urls" :
+                    {
+                      "application/xml" : "https://data.cdc.gov/api/v3/views/xkb8-kh2a/query.xml?accessType=DOWNLOAD"
+                    },
+                  "described_by" : "https://data.cdc.gov/api/views/xkb8-kh2a/columns.xml",
+                  "described_by_type" : "application/xml"
+                }
+              ]
+          },
+        "permalink" : "https://healthdata.gov/d/and2-axw4",
+        "link" : "https://healthdata.gov/CDC/VSRR-Provisional-Drug-Overdose-Death-Counts/and2-axw4",
+        "owner" :
+          {
+            "id" : "wcbi-9i57",
+            "user_type" : "team",
+            "display_name" : "Centers for Disease Control and Prevention (CDC)"
+          },
+        "creator" :
+          {
+            "id" : "wcbi-9i57",
+            "user_type" : "team",
+            "display_name" : "Centers for Disease Control and Prevention (CDC)"
+          }
+      },
+      {
+        "resource" :
+          {
+            "name" : "Provisional drug overdose death counts for specific drugs",
+            "id" : "xi7d-9i52",
+            "resource_name" : null,
+            "parent_fxf" : [],
+            "description" : "This data presents counts of provisional drug overdose deaths by selected drugs and U.S. Department of Health and Human Services (HHS) public health regions, based on provisional mortality data from the National Vital Statistics System. This data is limited to drug overdose deaths with an underlying cause of death assigned to International Statistical Classification of Diseases, 10th Revision (ICD-10) code numbers X40-X44 (unintentional), X60-X64 (suicide), X85 (homicide), or Y10-Y14 (undetermined intent). Specific drugs were identified using methods for searching literal text from death certificates. \n\nThe provisional data are based on a current flow of mortality data and include reported 12 month-ending provisional counts of drug overdose deaths by jurisdiction of occurrence and specified drug. Provisional drug overdose death counts presented on this page are for “12-month ending periods,” defined as the number of deaths occurring in the 12-month period ending in the month indicated. For example, the 12-month ending period in June 2022 would include deaths occurring from July 1, 2021, through June 30, 2022. Evaluation of trends over time should compare estimates from year to year (June 2021 and June 2022), rather than month to month, to avoid overlapping time periods. It is important to note that the data represent counts of deaths, and not mortality ratios or rates, which are the standard measure used to compare groups, and therefore should not be used to determine populations at disproportionate risk of drug overdose death.",
+            "attribution" : "data.cdc.gov",
+            "attribution_link" : null,
+            "contact_email" : "cdcinfo@cdc.gov",
+            "type" : "href",
+            "updatedAt" : "2026-09-23T04:00:42.000Z",
+            "createdAt" : "2024-04-16T04:00:19.000Z",
+            "metadata_updated_at" : "2026-09-23T04:00:42.000Z",
+            "data_updated_at" : "2024-04-16T04:00:19.000Z",
+            "page_views" :
+              {
+                "page_views_last_week" : 58,
+                "page_views_last_month" : 203,
+                "page_views_total" : 7797,
+                "page_views_last_week_log" : 5.882643049361842,
+                "page_views_last_month_log" : 7.672425341971495,
+                "page_views_total_log" : 12.928888439397637
+              },
+            "columns_name" : [],
+            "columns_field_name" : [],
+            "columns_datatype" : [],
+            "columns_description" : [],
+            "columns_format" : [],
+            "download_count" : 0,
+            "provenance" : "official",
+            "lens_view_type" : "href",
+            "lens_display_type" : "href",
+            "locked" : false,
+            "backend" : "not_a_dataset",
+            "blob_mime_type" : null,
+            "hide_from_data_json" : false,
+            "publication_date" : "2024-04-16T04:00:19.000Z"
+          },
+        "classification" :
+          {
+            "categories" : [],
+            "tags" : [],
+            "domain_category" : "CDC",
+            "domain_tags" :
+              [
+                "nchs",
+                "deaths",
+                "united states",
+                "provisional",
+                "vsrr",
+                "drug overdose",
+                "hhs region",
+                "mortality",
+                "nvss"
+              ],
+            "domain_metadata" :
+              [
+                {
+                  "key" : "Archive_Archive-Repository",
+                  "value" : "https://healthdata.gov/d/kevz-i9mn"
+                },
+                {
+                  "key" : "Common-Core_Contact-Email",
+                  "value" : "cdcinfo@cdc.gov"
+                },
+                { "key" : "Common-Core_Last-Update", "value" : "2026-09-22" },
+                {
+                  "key" : "Common-Core_License",
+                  "value" : "https://www.usa.gov/government-works"
+                },
+                { "key" : "Common-Core_Program-Code", "value" : "009:020" },
+                {
+                  "key" : "Common-Core_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core_Temporal-Applicability",
+                  "value" : "2019-01-01/2026-03-01"
+                },
+                {
+                  "key" : "Common-Core_Geographic-Coverage",
+                  "value" : "United States"
+                },
+                {
+                  "key" : "Common-Core_Unique-Identifier",
+                  "value" : "https://data.cdc.gov/api/views/8hzs-zshh"
+                },
+                {
+                  "key" : "Common-Core_Publisher",
+                  "value" : "Centers for Disease Control and Prevention"
+                },
+                { "key" : "Common-Core_Update-Frequency", "value" : "R/P6M" },
+                {
+                  "key" : "Common-Core_Homepage",
+                  "value" : "https://www.cdc.gov/nchs/nvss/vsrr/provisional-drug-overdose.htm"
+                },
+                {
+                  "key" : "Common-Core_Theme",
+                  "value" : "National Center for Health Statistics"
+                },
+                { "key" : "Common-Core_Bureau-Code", "value" : "009:20" },
+                { "key" : "Common-Core_Issued", "value" : "2024-04-15" },
+                {
+                  "key" : "Common-Core_Contact-Name",
+                  "value" : "National Center for Health Statistics"
+                },
+                {
+                  "key" : "Harvest-Source_Is-Harvested-Data",
+                  "value" : "Yes"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-URI",
+                  "value" : "https://data.cdc.gov/data.json"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-Title",
+                  "value" : "data.cdc.gov"
+                },
+                {
+                  "key" : "Harvest-Source_Last-Harvest-Performed",
+                  "value" : "2026-09-23T04:00:11.183130Z"
+                }
+              ]
+          },
+        "metadata" :
+          {
+            "domain" : "healthdata.gov",
+            "additional_access_points" :
+              [
+                {
+                  "urls" :
+                    {
+                      "text/csv" : "https://data.cdc.gov/api/v3/views/8hzs-zshh/export.csv?accessType=DOWNLOAD"
+                    }
+                },
+                {
+                  "urls" :
+                    {
+                      "application/json" : "https://data.cdc.gov/api/v3/views/8hzs-zshh/query.json?accessType=DOWNLOAD"
+                    },
+                  "described_by" : "https://data.cdc.gov/api/views/8hzs-zshh/columns.json",
+                  "described_by_type" : "application/json"
+                },
+                {
+                  "urls" :
+                    {
+                      "application/xml" : "https://data.cdc.gov/api/v3/views/8hzs-zshh/query.xml?accessType=DOWNLOAD"
+                    },
+                  "described_by" : "https://data.cdc.gov/api/views/8hzs-zshh/columns.xml",
+                  "described_by_type" : "application/xml"
+                }
+              ]
+          },
+        "permalink" : "https://healthdata.gov/d/xi7d-9i52",
+        "link" : "https://healthdata.gov/CDC/Provisional-drug-overdose-death-counts-for-specifi/xi7d-9i52",
+        "owner" :
+          {
+            "id" : "wcbi-9i57",
+            "user_type" : "team",
+            "display_name" : "Centers for Disease Control and Prevention (CDC)"
+          },
+        "creator" :
+          {
+            "id" : "wcbi-9i57",
+            "user_type" : "team",
+            "display_name" : "Centers for Disease Control and Prevention (CDC)"
+          }
+      },
+      {
+        "resource" :
+          {
+            "name" : "VSRR Provisional County-Level Drug Overdose Death Counts",
+            "id" : "gt93-zniv",
+            "resource_name" : null,
+            "parent_fxf" : [],
+            "description" : "This data visualization presents county-level provisional counts for drug overdose deaths based on a current flow of mortality data in the National Vital Statistics System. County-level provisional counts include deaths occurring within the 50 states and the District of Columbia, as of the date specified and may not include all deaths that occurred during a given time period. Provisional counts are often incomplete and causes of death may be pending investigation resulting in an underestimate relative to final counts (see Technical Notes).\n\nThe provisional data presented on the dashboard below include reported 12 month-ending provisional counts of death due to drug overdose by the decedent’s county of residence and the month in which death occurred.\n\nPercentages of deaths with a cause of death pending further investigation and a note on historical completeness (e.g. if the percent completeness was under 90% after 6 months) are included to aid in interpretation of provisional data as these measures are related to the accuracy of provisional counts (see Technical Notes). Counts between 1-9 are suppressed in accordance with NCHS confidentiality standards. Provisional data presented on this page will be updated on a quarterly basis as additional records are received.\n\nTechnical Notes\n\nNature and Sources of Data\n\nProvisional drug overdose death counts are based on death records received and processed by the National Center for Health Statistics (NCHS) as of a specified cutoff date. The cutoff date is generally the first Sunday of each month. National provisional estimates include deaths occurring within the 50 states and the District of Columbia. NCHS receives the death records from the state vital registration offices through the Vital Statistics Cooperative Program (VSCP).\n\nThe timeliness of provisional mortality surveillance data in the National Vital Statistics System (NVSS) database varies by cause of death and jurisdiction in which the death occurred. The lag time (i.e., the time between when the death occurred and when the data are available for analysis) is longer for drug overdose deaths compared with other causes of death due to the time often needed to investigate these deaths (1). Thus, provisional estimates of drug overdose deaths are reported 6 months after the date of death.\n\nProvisional death counts presented in this data visualization are for “12 month-ending periods,” defined as the number of deaths occurring in the 12 month period ending in the month indicated. For example, the 12 month-ending period in June 2020 would include deaths occurring from July 1, 2019 through June 30, 2020. The 12 month-ending period counts include all seasons of the year and are insensitive to reporting variations by seasonality. These provisional counts of drug overdose deaths and related data quality metrics are provided for public health surveillance and monitoring of emerging trends. Provisional drug overdose death data are often incomplete, and the degree of completeness varies by jurisdiction and 12 month-ending period. Consequently, the numbers of drug overdose deaths are underestimated based on provisional data relative to final data and are subject to random variation.\n\nCause of Death Classification and Definition of Drug Deaths\n\nMortality statistics are compiled in accordance with the World Health Organizations (WHO) regulations specifying that WHO member nations classify and code causes of death with the current revision of the International Statistical Classification of Diseases and Related Health Problems (ICD). ICD provides the basic guidance used in virtually all countries to code and classify causes of death. It provides not only disease, injury, and poisoning categories but also the rules used to select the single underlying cause of death for tabulation from the several diagnoses that may be reported on a single death certificate, as well as definitions, tabulation lists, the format of the death certificate, and regul",
+            "attribution" : "data.cdc.gov",
+            "attribution_link" : null,
+            "contact_email" : "cdcinfo@cdc.gov",
+            "type" : "href",
+            "updatedAt" : "2026-10-15T04:01:30.000Z",
+            "createdAt" : "2021-10-06T03:01:46.000Z",
+            "metadata_updated_at" : "2026-10-15T04:01:30.000Z",
+            "data_updated_at" : "2021-10-06T03:01:46.000Z",
+            "page_views" :
+              {
+                "page_views_last_week" : 84,
+                "page_views_last_month" : 526,
+                "page_views_total" : 6534,
+                "page_views_last_week_log" : 6.409390936137703,
+                "page_views_last_month_log" : 9.041659151637216,
+                "page_views_total_log" : 12.673971520682796
+              },
+            "columns_name" : [],
+            "columns_field_name" : [],
+            "columns_datatype" : [],
+            "columns_description" : [],
+            "columns_format" : [],
+            "download_count" : 0,
+            "provenance" : "official",
+            "lens_view_type" : "href",
+            "lens_display_type" : "href",
+            "locked" : false,
+            "backend" : "not_a_dataset",
+            "blob_mime_type" : null,
+            "hide_from_data_json" : false,
+            "publication_date" : "2021-10-06T03:01:46.000Z"
+          },
+        "classification" :
+          {
+            "categories" : [],
+            "tags" : [],
+            "domain_category" : "CDC",
+            "domain_tags" :
+              [
+                "monthly",
+                "mortality",
+                "deaths",
+                "united states",
+                "provisional",
+                "nvss",
+                "nchs",
+                "county",
+                "drug",
+                "drug overdose",
+                "vsrr"
+              ],
+            "domain_metadata" :
+              [
+                {
+                  "key" : "Archive_Archive-Repository",
+                  "value" : "https://healthdata.gov/d/7dzr-5ghu"
+                },
+                {
+                  "key" : "Common-Core_Contact-Email",
+                  "value" : "cdcinfo@cdc.gov"
+                },
+                { "key" : "Common-Core_Last-Update", "value" : "2026-10-14" },
+                {
+                  "key" : "Common-Core_License",
+                  "value" : "https://www.usa.gov/government-works"
+                },
+                { "key" : "Common-Core_Program-Code", "value" : "009:020" },
+                {
+                  "key" : "Common-Core_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core_Temporal-Applicability",
+                  "value" : "2020-01-01/2026-10-04"
+                },
+                {
+                  "key" : "Common-Core_Geographic-Coverage",
+                  "value" : "United States"
+                },
+                {
+                  "key" : "Common-Core_Unique-Identifier",
+                  "value" : "https://data.cdc.gov/api/views/gb4e-yj24"
+                },
+                {
+                  "key" : "Common-Core_Publisher",
+                  "value" : "Centers for Disease Control and Prevention"
+                },
+                {
+                  "key" : "Common-Core_Homepage",
+                  "value" : "https://www.cdc.gov/nchs/nvss/vsrr/prov-county-drug-overdose.htm"
+                },
+                {
+                  "key" : "Common-Core_Theme",
+                  "value" : "National Center for Health Statistics"
+                },
+                { "key" : "Common-Core_Bureau-Code", "value" : "009:20" },
+                { "key" : "Common-Core_Issued", "value" : "2021-10-05" },
+                {
+                  "key" : "Common-Core_Contact-Name",
+                  "value" : "National Center for Health Statistics"
+                },
+                {
+                  "key" : "Harvest-Source_Is-Harvested-Data",
+                  "value" : "Yes"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-URI",
+                  "value" : "https://data.cdc.gov/data.json"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-Title",
+                  "value" : "data.cdc.gov"
+                },
+                {
+                  "key" : "Harvest-Source_Last-Harvest-Performed",
+                  "value" : "2026-10-15T04:01:27.389578Z"
+                }
+              ]
+          },
+        "metadata" :
+          {
+            "domain" : "healthdata.gov",
+            "additional_access_points" :
+              [
+                {
+                  "urls" :
+                    {
+                      "text/csv" : "https://data.cdc.gov/api/v3/views/gb4e-yj24/export.csv?accessType=DOWNLOAD"
+                    }
+                },
+                {
+                  "urls" :
+                    {
+                      "application/json" : "https://data.cdc.gov/api/v3/views/gb4e-yj24/query.json?accessType=DOWNLOAD"
+                    },
+                  "described_by" : "https://data.cdc.gov/api/views/gb4e-yj24/columns.json",
+                  "described_by_type" : "application/json"
+                },
+                {
+                  "urls" :
+                    {
+                      "application/xml" : "https://data.cdc.gov/api/v3/views/gb4e-yj24/query.xml?accessType=DOWNLOAD"
+                    },
+                  "described_by" : "https://data.cdc.gov/api/views/gb4e-yj24/columns.xml",
+                  "described_by_type" : "application/xml"
+                }
+              ]
+          },
+        "permalink" : "https://healthdata.gov/d/gt93-zniv",
+        "link" : "https://healthdata.gov/CDC/VSRR-Provisional-County-Level-Drug-Overdose-Death-/gt93-zniv",
+        "owner" :
+          {
+            "id" : "wcbi-9i57",
+            "user_type" : "team",
+            "display_name" : "Centers for Disease Control and Prevention (CDC)"
+          },
+        "creator" :
+          {
+            "id" : "wcbi-9i57",
+            "user_type" : "team",
+            "display_name" : "Centers for Disease Control and Prevention (CDC)"
+          }
+      },
+      {
+        "resource" :
+          {
+            "name" : "Early Model-based Provisional Estimates of Drug Overdose, Suicide, and Transportation-related Deaths",
+            "id" : "wf2a-zb95",
+            "resource_name" : null,
+            "parent_fxf" : [],
+            "description" : "This dataset provides model-based provisional estimates of the weekly numbers of drug overdose, suicide, and transportation-related deaths using “nowcasting” methods to account for the normal lag between the occurrence and reporting of these deaths. Estimates less than 10 are suppressed. These early model-based provisional estimates were generated using a multi-stage hierarchical Bayesian modeling process to generate smoothed estimates of the weekly numbers of death, accounting for reporting lags. These estimates are based on several assumptions about how the reporting lags have changed in recent months across different jurisdictions, and the resulting estimates differ from other sources of provisional mortality data.  For now, these estimates should be considered highly uncertain until further evaluations can be done to determine the validity of these assumptions about timeliness. The true patterns in reporting lags will not be known until data are finalized, typically 11–12 months after the end of the calendar year. Importantly, these estimates are not a replacement for monthly provisional drug overdose death counts, or quarterly provisional mortality estimates. For more detail about the nowcasting methods and models, see:\n\nRossen LM, Hedegaard H, Warner M, Ahmad FB, Sutton PD. Early provisional estimates of drug overdose, suicide, and transportation-related deaths: Nowcasting methods to account for reporting lags. Vital Statistics Rapid Release; no 11. Hyattsville, MD: National Center for Health Statistics. February 2021. DOI: https://doi.org/10.15620/ cdc:101132",
+            "attribution" : "data.cdc.gov",
+            "attribution_link" : null,
+            "contact_email" : "cdcinfo@cdc.gov",
+            "type" : "href",
+            "updatedAt" : "2026-09-23T04:02:07.000Z",
+            "createdAt" : "2021-04-29T03:00:35.000Z",
+            "metadata_updated_at" : "2026-09-23T04:02:07.000Z",
+            "data_updated_at" : "2021-04-29T03:00:35.000Z",
+            "page_views" :
+              {
+                "page_views_last_week" : 9,
+                "page_views_last_month" : 100,
+                "page_views_total" : 1933,
+                "page_views_last_week_log" : 3.3219280948873626,
+                "page_views_last_month_log" : 6.6582114827517955,
+                "page_views_total_log" : 10.917372079476841
+              },
+            "columns_name" : [],
+            "columns_field_name" : [],
+            "columns_datatype" : [],
+            "columns_description" : [],
+            "columns_format" : [],
+            "download_count" : 0,
+            "provenance" : "official",
+            "lens_view_type" : "href",
+            "lens_display_type" : "href",
+            "locked" : false,
+            "backend" : "not_a_dataset",
+            "blob_mime_type" : null,
+            "hide_from_data_json" : false,
+            "publication_date" : "2021-04-29T03:00:35.000Z"
+          },
+        "classification" :
+          {
+            "categories" : [],
+            "tags" : [],
+            "domain_category" : "CDC",
+            "domain_tags" :
+              [
+                "nchs",
+                "vsrr",
+                "weekly",
+                "nowcasting",
+                "nvss",
+                "mortality",
+                "drug overdose",
+                "united states",
+                "deaths",
+                "provisional",
+                "state",
+                "suicide",
+                "transport accidents"
+              ],
+            "domain_metadata" :
+              [
+                {
+                  "key" : "Archive_Archive-Repository",
+                  "value" : "https://healthdata.gov/d/m8ym-69h4"
+                },
+                {
+                  "key" : "Common-Core_Contact-Email",
+                  "value" : "cdcinfo@cdc.gov"
+                },
+                { "key" : "Common-Core_Last-Update", "value" : "2026-09-23" },
+                {
+                  "key" : "Common-Core_License",
+                  "value" : "https://www.usa.gov/government-works"
+                },
+                { "key" : "Common-Core_Program-Code", "value" : "009:020" },
+                {
+                  "key" : "Common-Core_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core_Unique-Identifier",
+                  "value" : "https://data.cdc.gov/api/views/v2g4-wqg2"
+                },
+                {
+                  "key" : "Common-Core_Publisher",
+                  "value" : "Centers for Disease Control and Prevention"
+                },
+                {
+                  "key" : "Common-Core_Homepage",
+                  "value" : "https://www.cdc.gov/nchs/nvss/index.htm"
+                },
+                {
+                  "key" : "Common-Core_Theme",
+                  "value" : "National Center for Health Statistics"
+                },
+                { "key" : "Common-Core_Bureau-Code", "value" : "009:20" },
+                { "key" : "Common-Core_Issued", "value" : "2021-02-26" },
+                {
+                  "key" : "Common-Core_Contact-Name",
+                  "value" : "National Center for Health Statistics"
+                },
+                {
+                  "key" : "Harvest-Source_Is-Harvested-Data",
+                  "value" : "Yes"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-URI",
+                  "value" : "https://data.cdc.gov/data.json"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-Title",
+                  "value" : "data.cdc.gov"
+                },
+                {
+                  "key" : "Harvest-Source_Last-Harvest-Performed",
+                  "value" : "2026-09-23T04:00:11.953469Z"
+                }
+              ]
+          },
+        "metadata" :
+          {
+            "domain" : "healthdata.gov",
+            "additional_access_points" :
+              [
+                {
+                  "urls" :
+                    {
+                      "text/csv" : "https://data.cdc.gov/api/v3/views/v2g4-wqg2/export.csv?accessType=DOWNLOAD"
+                    }
+                },
+                {
+                  "urls" :
+                    {
+                      "application/json" : "https://data.cdc.gov/api/v3/views/v2g4-wqg2/query.json?accessType=DOWNLOAD"
+                    },
+                  "described_by" : "https://data.cdc.gov/api/views/v2g4-wqg2/columns.json",
+                  "described_by_type" : "application/json"
+                },
+                {
+                  "urls" :
+                    {
+                      "application/xml" : "https://data.cdc.gov/api/v3/views/v2g4-wqg2/query.xml?accessType=DOWNLOAD"
+                    },
+                  "described_by" : "https://data.cdc.gov/api/views/v2g4-wqg2/columns.xml",
+                  "described_by_type" : "application/xml"
+                }
+              ]
+          },
+        "permalink" : "https://healthdata.gov/d/wf2a-zb95",
+        "link" : "https://healthdata.gov/CDC/Early-Model-based-Provisional-Estimates-of-Drug-Ov/wf2a-zb95",
+        "owner" :
+          {
+            "id" : "wcbi-9i57",
+            "user_type" : "team",
+            "display_name" : "Centers for Disease Control and Prevention (CDC)"
+          },
+        "creator" :
+          {
+            "id" : "wcbi-9i57",
+            "user_type" : "team",
+            "display_name" : "Centers for Disease Control and Prevention (CDC)"
+          }
+      },
+      {
+        "resource" :
+          {
+            "name" : "Monthly Provisional Counts of Deaths by Select Causes, 2020-2023",
+            "id" : "yeuu-6zpf",
+            "resource_name" : null,
+            "parent_fxf" : [],
+            "description" : "Effective September 27, 2023, this dataset will no longer be updated. Similar data are accessible from wonder.cdc.gov.\n\nProvisional counts of deaths by the month the death occurred and by select causes of death for 2020-2023.",
+            "attribution" : "data.cdc.gov",
+            "attribution_link" : null,
+            "contact_email" : "cdcinfo@cdc.gov",
+            "type" : "href",
+            "updatedAt" : "2026-09-23T04:00:47.000Z",
+            "createdAt" : "2021-02-25T05:18:45.000Z",
+            "metadata_updated_at" : "2026-09-23T04:00:47.000Z",
+            "data_updated_at" : "2021-02-25T05:18:45.000Z",
+            "page_views" :
+              {
+                "page_views_last_week" : 32,
+                "page_views_last_month" : 117,
+                "page_views_total" : 8264,
+                "page_views_last_week_log" : 5.044394119358453,
+                "page_views_last_month_log" : 6.882643049361842,
+                "page_views_total_log" : 13.012799104179678
+              },
+            "columns_name" : [],
+            "columns_field_name" : [],
+            "columns_datatype" : [],
+            "columns_description" : [],
+            "columns_format" : [],
+            "download_count" : 0,
+            "provenance" : "official",
+            "lens_view_type" : "href",
+            "lens_display_type" : "href",
+            "locked" : false,
+            "backend" : "not_a_dataset",
+            "blob_mime_type" : null,
+            "hide_from_data_json" : false,
+            "publication_date" : "2021-02-25T05:18:45.000Z"
+          },
+        "classification" :
+          {
+            "categories" : [],
+            "tags" : [],
+            "domain_category" : "CDC",
+            "domain_tags" :
+              [
+                "nchs",
+                "nvss",
+                "pneumonia",
+                "provisional",
+                "all causes",
+                "respiratory disease",
+                "septicemia",
+                "drug overdose",
+                "covid-19",
+                "coronavirus",
+                "united states",
+                "influenza",
+                "kidney disease",
+                "monthly",
+                "mortality",
+                "motor vehicle accidents",
+                "natural cause",
+                "causes of death",
+                "deaths",
+                "diabetes",
+                "diseases of heart",
+                "homicide",
+                "unintentional injuries",
+                "alzheimer disease",
+                "chronic lower respiratory disease",
+                "suicide",
+                "cerebrovascular disease",
+                "cancer"
+              ],
+            "domain_metadata" :
+              [
+                {
+                  "key" : "Archive_Archive-Repository",
+                  "value" : "https://healthdata.gov/d/p7rv-mst8"
+                },
+                {
+                  "key" : "Common-Core_Contact-Email",
+                  "value" : "cdcinfo@cdc.gov"
+                },
+                { "key" : "Common-Core_Last-Update", "value" : "2026-09-22" },
+                {
+                  "key" : "Common-Core_License",
+                  "value" : "https://www.usa.gov/government-works"
+                },
+                { "key" : "Common-Core_Program-Code", "value" : "009:020" },
+                {
+                  "key" : "Common-Core_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core_Temporal-Applicability",
+                  "value" : "2020/2023"
+                },
+                {
+                  "key" : "Common-Core_Unique-Identifier",
+                  "value" : "https://data.cdc.gov/api/views/9dzk-mvmi"
+                },
+                {
+                  "key" : "Common-Core_Publisher",
+                  "value" : "Centers for Disease Control and Prevention"
+                },
+                {
+                  "key" : "Common-Core_Update-Frequency",
+                  "value" : "irregular"
+                },
+                {
+                  "key" : "Common-Core_Homepage",
+                  "value" : "https://www.cdc.gov/nchs/nvss/index.htm"
+                },
+                {
+                  "key" : "Common-Core_Theme",
+                  "value" : "National Center for Health Statistics"
+                },
+                { "key" : "Common-Core_Bureau-Code", "value" : "009:20" },
+                { "key" : "Common-Core_Issued", "value" : "2021-02-03" },
+                {
+                  "key" : "Common-Core_Contact-Name",
+                  "value" : "National Center for Health Statistics"
+                },
+                {
+                  "key" : "Harvest-Source_Is-Harvested-Data",
+                  "value" : "Yes"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-URI",
+                  "value" : "https://data.cdc.gov/data.json"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-Title",
+                  "value" : "data.cdc.gov"
+                },
+                {
+                  "key" : "Harvest-Source_Last-Harvest-Performed",
+                  "value" : "2026-09-23T04:00:11.218240Z"
+                }
+              ]
+          },
+        "metadata" :
+          {
+            "domain" : "healthdata.gov",
+            "additional_access_points" :
+              [
+                {
+                  "urls" :
+                    {
+                      "text/csv" : "https://data.cdc.gov/api/v3/views/9dzk-mvmi/export.csv?accessType=DOWNLOAD"
+                    }
+                },
+                {
+                  "urls" :
+                    {
+                      "application/json" : "https://data.cdc.gov/api/v3/views/9dzk-mvmi/query.json?accessType=DOWNLOAD"
+                    },
+                  "described_by" : "https://data.cdc.gov/api/views/9dzk-mvmi/columns.json",
+                  "described_by_type" : "application/json"
+                },
+                {
+                  "urls" :
+                    {
+                      "application/xml" : "https://data.cdc.gov/api/v3/views/9dzk-mvmi/query.xml?accessType=DOWNLOAD"
+                    },
+                  "described_by" : "https://data.cdc.gov/api/views/9dzk-mvmi/columns.xml",
+                  "described_by_type" : "application/xml"
+                }
+              ]
+          },
+        "permalink" : "https://healthdata.gov/d/yeuu-6zpf",
+        "link" : "https://healthdata.gov/CDC/Monthly-Provisional-Counts-of-Deaths-by-Select-Cau/yeuu-6zpf",
+        "owner" :
+          {
+            "id" : "wcbi-9i57",
+            "user_type" : "team",
+            "display_name" : "Centers for Disease Control and Prevention (CDC)"
+          },
+        "creator" :
+          {
+            "id" : "wcbi-9i57",
+            "user_type" : "team",
+            "display_name" : "Centers for Disease Control and Prevention (CDC)"
+          }
+      },
+      {
+        "resource" :
+          {
+            "name" : "NCHS - VSRR Quarterly provisional estimates for selected indicators of mortality",
+            "id" : "h2ez-6xbd",
+            "resource_name" : null,
+            "parent_fxf" : [],
+            "description" : "Provisional estimates of death rates. Estimates are presented for each of the 15 leading causes of death plus estimates for deaths attributed to drug overdose, falls (for persons aged 65 and over), human immunodeficiency virus (HIV) disease, homicide, and firearms-related deaths.",
+            "attribution" : "data.cdc.gov",
+            "attribution_link" : null,
+            "contact_email" : "cdcinfo@cdc.gov",
+            "type" : "href",
+            "updatedAt" : "2026-09-23T04:00:22.000Z",
+            "createdAt" : "2021-02-25T05:15:51.000Z",
+            "metadata_updated_at" : "2026-09-23T04:00:22.000Z",
+            "data_updated_at" : "2021-02-25T05:15:51.000Z",
+            "page_views" :
+              {
+                "page_views_last_week" : 122,
+                "page_views_last_month" : 473,
+                "page_views_total" : 5303,
+                "page_views_last_week_log" : 6.94251450533924,
+                "page_views_last_month_log" : 8.88874324889826,
+                "page_views_total_log" : 12.372865060112588
+              },
+            "columns_name" : [],
+            "columns_field_name" : [],
+            "columns_datatype" : [],
+            "columns_description" : [],
+            "columns_format" : [],
+            "download_count" : 0,
+            "provenance" : "official",
+            "lens_view_type" : "href",
+            "lens_display_type" : "href",
+            "locked" : false,
+            "backend" : "not_a_dataset",
+            "blob_mime_type" : null,
+            "hide_from_data_json" : false,
+            "publication_date" : "2021-02-25T05:15:51.000Z"
+          },
+        "classification" :
+          {
+            "categories" : [],
+            "tags" : [],
+            "domain_category" : "CDC",
+            "domain_tags" :
+              [
+                "parkinson disease",
+                "diseases of heart",
+                "quarterly",
+                "drug overdose",
+                "cerebrovascular disease",
+                "diabetes",
+                "deaths",
+                "death rate",
+                "covid-19",
+                "alzheimer disease",
+                "all causes",
+                "influenza",
+                "pneumonitis due to solids and liquids",
+                "pneumonia",
+                "cancer",
+                "chronic lower respiratory disease",
+                "chronic liver disease",
+                "age group",
+                "age",
+                "homicide",
+                "hypertensive disease",
+                "firearm injury",
+                "falls",
+                "causes of death",
+                "coronavirus",
+                "septicemia",
+                "sex",
+                "state",
+                "hiv disease",
+                "suicide",
+                "unintentional injuries",
+                "united states",
+                "vsrr",
+                "cirrhosis",
+                "nvss",
+                "nchs",
+                "provisional",
+                "mortality",
+                "kidney disease"
+              ],
+            "domain_metadata" :
+              [
+                {
+                  "key" : "Archive_Archive-Repository",
+                  "value" : "https://healthdata.gov/d/gccx-566i"
+                },
+                {
+                  "key" : "Common-Core_Contact-Email",
+                  "value" : "cdcinfo@cdc.gov"
+                },
+                { "key" : "Common-Core_Last-Update", "value" : "2026-09-23" },
+                {
+                  "key" : "Common-Core_License",
+                  "value" : "https://www.usa.gov/government-works"
+                },
+                { "key" : "Common-Core_Program-Code", "value" : "009:020" },
+                {
+                  "key" : "Common-Core_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core_Temporal-Applicability",
+                  "value" : "2023-01-01/2025-09-30"
+                },
+                {
+                  "key" : "Common-Core_Geographic-Coverage",
+                  "value" : "United States"
+                },
+                {
+                  "key" : "Common-Core_Unique-Identifier",
+                  "value" : "https://data.cdc.gov/api/views/489q-934x"
+                },
+                {
+                  "key" : "Common-Core_Publisher",
+                  "value" : "Centers for Disease Control and Prevention"
+                },
+                { "key" : "Common-Core_Update-Frequency", "value" : "R/P3M" },
+                {
+                  "key" : "Common-Core_Homepage",
+                  "value" : "https://www.cdc.gov/nchs/nvss/vsrr/mortality.htm"
+                },
+                {
+                  "key" : "Common-Core_Theme",
+                  "value" : "National Center for Health Statistics"
+                },
+                { "key" : "Common-Core_Bureau-Code", "value" : "009:20" },
+                { "key" : "Common-Core_Issued", "value" : "2016-08-04" },
+                {
+                  "key" : "Common-Core_Contact-Name",
+                  "value" : "National Center for Health Statistics"
+                },
+                {
+                  "key" : "Harvest-Source_Is-Harvested-Data",
+                  "value" : "Yes"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-URI",
+                  "value" : "https://data.cdc.gov/data.json"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-Title",
+                  "value" : "data.cdc.gov"
+                },
+                {
+                  "key" : "Harvest-Source_Last-Harvest-Performed",
+                  "value" : "2026-09-23T04:00:11.010001Z"
+                }
+              ]
+          },
+        "metadata" :
+          {
+            "domain" : "healthdata.gov",
+            "additional_access_points" :
+              [
+                {
+                  "urls" :
+                    {
+                      "text/csv" : "https://data.cdc.gov/api/v3/views/489q-934x/export.csv?accessType=DOWNLOAD"
+                    }
+                },
+                {
+                  "urls" :
+                    {
+                      "application/json" : "https://data.cdc.gov/api/v3/views/489q-934x/query.json?accessType=DOWNLOAD"
+                    },
+                  "described_by" : "https://data.cdc.gov/api/views/489q-934x/columns.json",
+                  "described_by_type" : "application/json"
+                },
+                {
+                  "urls" :
+                    {
+                      "application/xml" : "https://data.cdc.gov/api/v3/views/489q-934x/query.xml?accessType=DOWNLOAD"
+                    },
+                  "described_by" : "https://data.cdc.gov/api/views/489q-934x/columns.xml",
+                  "described_by_type" : "application/xml"
+                }
+              ]
+          },
+        "permalink" : "https://healthdata.gov/d/h2ez-6xbd",
+        "link" : "https://healthdata.gov/CDC/NCHS-VSRR-Quarterly-provisional-estimates-for-sele/h2ez-6xbd",
+        "owner" :
+          {
+            "id" : "wcbi-9i57",
+            "user_type" : "team",
+            "display_name" : "Centers for Disease Control and Prevention (CDC)"
+          },
+        "creator" :
+          {
+            "id" : "wcbi-9i57",
+            "user_type" : "team",
+            "display_name" : "Centers for Disease Control and Prevention (CDC)"
+          }
+      },
+      {
+        "resource" :
+          {
+            "name" : "Provisional Drug Overdose Deaths by Urban/Rural Classification Scheme for 12 month-ending December 2018-December 2020",
+            "id" : "n8dw-k9ej",
+            "resource_name" : null,
+            "parent_fxf" : [],
+            "description" : "National provisional drug overdose deaths by month and 2013 NCHS Urban–Rural Classification Scheme for Counties. Drug overdose deaths are identified using underlying cause-of-death codes from the Tenth Revision of ICD (ICD–10): X40–X44 (unintentional), X60–X64 (suicide), X85 (homicide), and Y10–Y14 (undetermined). Deaths are based on the county of residence in the United States. Death counts provided are for “12-month ending periods,” defined as the number of deaths occurring in the 12-month period ending in the month indicated. Estimates for 2020 are based on provisional data. Estimates for 2018 and 2019 are based on final data.\n\nFor more information on NCHS urban-rural classification, see: https://www.cdc.gov/nchs/data/series/sr_02/sr02_166.pdf",
+            "attribution" : "data.cdc.gov",
+            "attribution_link" : null,
+            "contact_email" : "cdcinfo@cdc.gov",
+            "type" : "href",
+            "updatedAt" : "2026-09-23T04:01:04.000Z",
+            "createdAt" : "2021-08-11T03:01:23.000Z",
+            "metadata_updated_at" : "2026-09-23T04:01:04.000Z",
+            "data_updated_at" : "2021-08-11T03:01:23.000Z",
+            "page_views" :
+              {
+                "page_views_last_week" : 8,
+                "page_views_last_month" : 48,
+                "page_views_total" : 630,
+                "page_views_last_week_log" : 3.1699250014423126,
+                "page_views_last_month_log" : 5.614709844115208,
+                "page_views_total_log" : 9.30149619498255
+              },
+            "columns_name" : [],
+            "columns_field_name" : [],
+            "columns_datatype" : [],
+            "columns_description" : [],
+            "columns_format" : [],
+            "download_count" : 0,
+            "provenance" : "official",
+            "lens_view_type" : "href",
+            "lens_display_type" : "href",
+            "locked" : false,
+            "backend" : "not_a_dataset",
+            "blob_mime_type" : null,
+            "hide_from_data_json" : false,
+            "publication_date" : "2021-08-11T03:01:23.000Z"
+          },
+        "classification" :
+          {
+            "categories" : [],
+            "tags" : [],
+            "domain_category" : "CDC",
+            "domain_tags" :
+              [
+                "nvss",
+                "united states",
+                "all causes",
+                "deaths",
+                "urbanicity",
+                "drug overdose",
+                "monthly",
+                "mortality",
+                "nchs",
+                "provisional"
+              ],
+            "domain_metadata" :
+              [
+                {
+                  "key" : "Archive_Archive-Repository",
+                  "value" : "https://healthdata.gov/d/ne6v-3ydf"
+                },
+                {
+                  "key" : "Common-Core_Contact-Email",
+                  "value" : "cdcinfo@cdc.gov"
+                },
+                { "key" : "Common-Core_Last-Update", "value" : "2026-09-22" },
+                {
+                  "key" : "Common-Core_License",
+                  "value" : "https://www.usa.gov/government-works"
+                },
+                { "key" : "Common-Core_Program-Code", "value" : "009:020" },
+                {
+                  "key" : "Common-Core_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core_Temporal-Applicability",
+                  "value" : "2018-12-01/2020-12-31"
+                },
+                {
+                  "key" : "Common-Core_Geographic-Coverage",
+                  "value" : "United States"
+                },
+                {
+                  "key" : "Common-Core_Unique-Identifier",
+                  "value" : "https://data.cdc.gov/api/views/dtm2-meqi"
+                },
+                {
+                  "key" : "Common-Core_Publisher",
+                  "value" : "Centers for Disease Control and Prevention"
+                },
+                {
+                  "key" : "Common-Core_Update-Frequency",
+                  "value" : "irregular"
+                },
+                {
+                  "key" : "Common-Core_Homepage",
+                  "value" : "https://www.cdc.gov/nchs/nvss/vsrr/provisional-drug-overdose.htm"
+                },
+                {
+                  "key" : "Common-Core_Theme",
+                  "value" : "National Center for Health Statistics"
+                },
+                { "key" : "Common-Core_Bureau-Code", "value" : "009:20" },
+                { "key" : "Common-Core_Issued", "value" : "2021-08-10" },
+                {
+                  "key" : "Common-Core_Contact-Name",
+                  "value" : "National Center for Health Statistics"
+                },
+                {
+                  "key" : "Harvest-Source_Is-Harvested-Data",
+                  "value" : "Yes"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-URI",
+                  "value" : "https://data.cdc.gov/data.json"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-Title",
+                  "value" : "data.cdc.gov"
+                },
+                {
+                  "key" : "Harvest-Source_Last-Harvest-Performed",
+                  "value" : "2026-09-23T04:00:11.407326Z"
+                }
+              ]
+          },
+        "metadata" :
+          {
+            "domain" : "healthdata.gov",
+            "additional_access_points" :
+              [
+                {
+                  "urls" :
+                    {
+                      "text/csv" : "https://data.cdc.gov/api/v3/views/dtm2-meqi/export.csv?accessType=DOWNLOAD"
+                    }
+                },
+                {
+                  "urls" :
+                    {
+                      "application/json" : "https://data.cdc.gov/api/v3/views/dtm2-meqi/query.json?accessType=DOWNLOAD"
+                    },
+                  "described_by" : "https://data.cdc.gov/api/views/dtm2-meqi/columns.json",
+                  "described_by_type" : "application/json"
+                },
+                {
+                  "urls" :
+                    {
+                      "application/xml" : "https://data.cdc.gov/api/v3/views/dtm2-meqi/query.xml?accessType=DOWNLOAD"
+                    },
+                  "described_by" : "https://data.cdc.gov/api/views/dtm2-meqi/columns.xml",
+                  "described_by_type" : "application/xml"
+                }
+              ]
+          },
+        "permalink" : "https://healthdata.gov/d/n8dw-k9ej",
+        "link" : "https://healthdata.gov/CDC/Provisional-Drug-Overdose-Deaths-by-Urban-Rural-Cl/n8dw-k9ej",
+        "owner" :
+          {
+            "id" : "wcbi-9i57",
+            "user_type" : "team",
+            "display_name" : "Centers for Disease Control and Prevention (CDC)"
+          },
+        "creator" :
+          {
+            "id" : "wcbi-9i57",
+            "user_type" : "team",
+            "display_name" : "Centers for Disease Control and Prevention (CDC)"
+          }
+      },
+      {
+        "resource" :
+          {
+            "name" : "Drug overdose death rates, by drug type, sex, age, race, and Hispanic origin: United States",
+            "id" : "g82c-hg4c",
+            "resource_name" : null,
+            "parent_fxf" : [],
+            "description" : "Data on drug overdose death rates, by drug type and selected population characteristics. Please refer to the PDF or Excel version of this table in the HUS 2019 Data Finder (https://www.cdc.gov/nchs/hus/contents2019.htm) for critical information about measures, definitions, and changes over time. \n\nSOURCE: NCHS, National Vital Statistics System, numerator data from annual public-use Mortality Files; denominator data from U.S. Census Bureau national population estimates; and Murphy SL, Xu JQ, Kochanek KD, Arias E, Tejada-Vera B. Deaths: Final data for 2018. National Vital Statistics Reports; vol 69 no 13. Hyattsville, MD: National Center for Health Statistics.2021. Available from: https://www.cdc.gov/nchs/products/nvsr.htm. For more information on the National Vital Statistics System, see the corresponding Appendix entry at https://www.cdc.gov/nchs/data/hus/hus19-appendix-508.pdf.",
+            "attribution" : "data.cdc.gov",
+            "attribution_link" : null,
+            "contact_email" : "healthus@cdc.gov",
+            "type" : "href",
+            "updatedAt" : "2026-09-23T04:00:46.000Z",
+            "createdAt" : "2021-06-17T03:02:05.000Z",
+            "metadata_updated_at" : "2026-09-23T04:00:46.000Z",
+            "data_updated_at" : "2021-06-17T03:02:05.000Z",
+            "page_views" :
+              {
+                "page_views_last_week" : 51,
+                "page_views_last_month" : 218,
+                "page_views_total" : 9797,
+                "page_views_last_week_log" : 5.700439718141093,
+                "page_views_last_month_log" : 7.774787059601174,
+                "page_views_total_log" : 13.258271576282851
+              },
+            "columns_name" : [],
+            "columns_field_name" : [],
+            "columns_datatype" : [],
+            "columns_description" : [],
+            "columns_format" : [],
+            "download_count" : 0,
+            "provenance" : "official",
+            "lens_view_type" : "href",
+            "lens_display_type" : "href",
+            "locked" : false,
+            "backend" : "not_a_dataset",
+            "blob_mime_type" : null,
+            "hide_from_data_json" : false,
+            "publication_date" : "2021-06-17T03:02:05.000Z"
+          },
+        "classification" :
+          {
+            "categories" : [],
+            "tags" : [],
+            "domain_category" : "CDC",
+            "domain_tags" :
+              [
+                "sex",
+                "asian continental ancestry group",
+                "analgesics",
+                "american natives",
+                "continental population groups",
+                "death",
+                "drug overdose",
+                "european continental ancestry group",
+                "african americans",
+                "health us",
+                "alaskan natives",
+                "heroin",
+                "age",
+                "mortality",
+                "opioid",
+                "hispanic americans",
+                "methadone",
+                "injury"
+              ],
+            "domain_metadata" :
+              [
+                {
+                  "key" : "Archive_Archive-Repository",
+                  "value" : "https://healthdata.gov/d/jg2b-jw5n"
+                },
+                {
+                  "key" : "Common-Core_Contact-Email",
+                  "value" : "healthus@cdc.gov"
+                },
+                { "key" : "Common-Core_Last-Update", "value" : "2026-09-22" },
+                {
+                  "key" : "Common-Core_License",
+                  "value" : "https://www.usa.gov/government-works"
+                },
+                { "key" : "Common-Core_Program-Code", "value" : "009:020" },
+                {
+                  "key" : "Common-Core_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core_Temporal-Applicability",
+                  "value" : "1999/2019"
+                },
+                {
+                  "key" : "Common-Core_Geographic-Coverage",
+                  "value" : "United States"
+                },
+                {
+                  "key" : "Common-Core_Unique-Identifier",
+                  "value" : "https://data.cdc.gov/api/views/95ax-ymtc"
+                },
+                {
+                  "key" : "Common-Core_Publisher",
+                  "value" : "Centers for Disease Control and Prevention"
+                },
+                { "key" : "Common-Core_Update-Frequency", "value" : "R/P1Y" },
+                {
+                  "key" : "Common-Core_Homepage",
+                  "value" : "https://www.cdc.gov/nchs/hus"
+                },
+                {
+                  "key" : "Common-Core_Theme",
+                  "value" : "National Center for Health Statistics"
+                },
+                { "key" : "Common-Core_Bureau-Code", "value" : "009:20" },
+                { "key" : "Common-Core_Issued", "value" : "2022-04-28" },
+                {
+                  "key" : "Common-Core_Contact-Name",
+                  "value" : "National Center for Health Statistics"
+                },
+                {
+                  "key" : "Harvest-Source_Is-Harvested-Data",
+                  "value" : "Yes"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-URI",
+                  "value" : "https://data.cdc.gov/data.json"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-Title",
+                  "value" : "data.cdc.gov"
+                },
+                {
+                  "key" : "Harvest-Source_Last-Harvest-Performed",
+                  "value" : "2026-09-23T04:00:11.207427Z"
+                }
+              ]
+          },
+        "metadata" :
+          {
+            "domain" : "healthdata.gov",
+            "additional_access_points" :
+              [
+                {
+                  "urls" :
+                    {
+                      "text/csv" : "https://data.cdc.gov/api/v3/views/95ax-ymtc/export.csv?accessType=DOWNLOAD"
+                    }
+                },
+                {
+                  "urls" :
+                    {
+                      "application/json" : "https://data.cdc.gov/api/v3/views/95ax-ymtc/query.json?accessType=DOWNLOAD"
+                    },
+                  "described_by" : "https://data.cdc.gov/api/views/95ax-ymtc/columns.json",
+                  "described_by_type" : "application/json"
+                },
+                {
+                  "urls" :
+                    {
+                      "application/xml" : "https://data.cdc.gov/api/v3/views/95ax-ymtc/query.xml?accessType=DOWNLOAD"
+                    },
+                  "described_by" : "https://data.cdc.gov/api/views/95ax-ymtc/columns.xml",
+                  "described_by_type" : "application/xml"
+                }
+              ]
+          },
+        "permalink" : "https://healthdata.gov/d/g82c-hg4c",
+        "link" : "https://healthdata.gov/CDC/Drug-overdose-death-rates-by-drug-type-sex-age-rac/g82c-hg4c",
+        "owner" :
+          {
+            "id" : "wcbi-9i57",
+            "user_type" : "team",
+            "display_name" : "Centers for Disease Control and Prevention (CDC)"
+          },
+        "creator" :
+          {
+            "id" : "wcbi-9i57",
+            "user_type" : "team",
+            "display_name" : "Centers for Disease Control and Prevention (CDC)"
+          }
+      },
+      {
+        "resource" :
+          {
+            "name" : "Mapping Injury, Overdose, and Violence - State",
+            "id" : "n38s-78z3",
+            "resource_name" : null,
+            "parent_fxf" : [],
+            "description" : "This file contains death counts and death rates for drug overdose, suicide, homicide and firearm injuries by state of residence (additional datasets exist for other levels of geography). The data is grouped by 2 different time periods including yearly and trailing twelve months. Please see data dictionary for intents and mechanisms included in each measure.",
+            "attribution" : "data.cdc.gov",
+            "attribution_link" : null,
+            "contact_email" : "injurydashboard@cdc.gov",
+            "type" : "href",
+            "updatedAt" : "2026-11-06T04:01:21.000Z",
+            "createdAt" : "2026-01-14T04:00:46.000Z",
+            "metadata_updated_at" : "2026-11-06T04:01:21.000Z",
+            "data_updated_at" : "2026-01-14T04:00:46.000Z",
+            "page_views" :
+              {
+                "page_views_last_week" : 135,
+                "page_views_last_month" : 553,
+                "page_views_total" : 2992,
+                "page_views_last_week_log" : 7.08746284125034,
+                "page_views_last_month_log" : 9.113742166049189,
+                "page_views_total_log" : 11.547376563498103
+              },
+            "columns_name" : [],
+            "columns_field_name" : [],
+            "columns_datatype" : [],
+            "columns_description" : [],
+            "columns_format" : [],
+            "download_count" : 0,
+            "provenance" : "official",
+            "lens_view_type" : "href",
+            "lens_display_type" : "href",
+            "locked" : false,
+            "backend" : "not_a_dataset",
+            "blob_mime_type" : null,
+            "hide_from_data_json" : false,
+            "publication_date" : "2026-01-14T04:00:46.000Z"
+          },
+        "classification" :
+          {
+            "categories" : [],
+            "tags" : [],
+            "domain_category" : "CDC",
+            "domain_tags" :
+              [
+                "firearm injury",
+                "suicide",
+                "nchs",
+                "mortality",
+                "homicide",
+                "drug overdose",
+                "deaths"
+              ],
+            "domain_metadata" :
+              [
+                {
+                  "key" : "Archive_Archive-Repository",
+                  "value" : "https://healthdata.gov/d/m2ks-3fyg"
+                },
+                {
+                  "key" : "Common-Core_Contact-Email",
+                  "value" : "injurydashboard@cdc.gov"
+                },
+                { "key" : "Common-Core_Last-Update", "value" : "2026-11-05" },
+                {
+                  "key" : "Common-Core_License",
+                  "value" : "https://www.usa.gov/government-works"
+                },
+                { "key" : "Common-Core_Program-Code", "value" : "009:033" },
+                {
+                  "key" : "Common-Core_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core_Temporal-Applicability",
+                  "value" : "2019-01-01/Present"
+                },
+                {
+                  "key" : "Common-Core_Unique-Identifier",
+                  "value" : "https://data.cdc.gov/api/views/fpsi-y8tj"
+                },
+                {
+                  "key" : "Common-Core_Publisher",
+                  "value" : "Centers for Disease Control and Prevention"
+                },
+                {
+                  "key" : "Common-Core_Update-Frequency",
+                  "value" : "Monthly"
+                },
+                {
+                  "key" : "Common-Core_Homepage",
+                  "value" : "https://data.cdc.gov/d/fpsi-y8tj"
+                },
+                { "key" : "Common-Core_Theme", "value" : "Injury & Violence" },
+                { "key" : "Common-Core_Bureau-Code", "value" : "009:20" },
+                { "key" : "Common-Core_Issued", "value" : "2026-01-21" },
+                { "key" : "Common-Core_Contact-Name", "value" : "NCIPC" },
+                {
+                  "key" : "Harvest-Source_Is-Harvested-Data",
+                  "value" : "Yes"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-URI",
+                  "value" : "https://data.cdc.gov/data.json"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-Title",
+                  "value" : "data.cdc.gov"
+                },
+                {
+                  "key" : "Harvest-Source_Last-Harvest-Performed",
+                  "value" : "2026-11-06T04:01:17.620606Z"
+                }
+              ]
+          },
+        "metadata" :
+          {
+            "domain" : "healthdata.gov",
+            "additional_access_points" :
+              [
+                {
+                  "urls" :
+                    {
+                      "text/csv" : "https://data.cdc.gov/api/v3/views/fpsi-y8tj/export.csv?accessType=DOWNLOAD"
+                    }
+                },
+                {
+                  "urls" :
+                    {
+                      "application/json" : "https://data.cdc.gov/api/v3/views/fpsi-y8tj/query.json?accessType=DOWNLOAD"
+                    },
+                  "described_by" : "https://data.cdc.gov/api/views/fpsi-y8tj/columns.json",
+                  "described_by_type" : "application/json"
+                },
+                {
+                  "urls" :
+                    {
+                      "application/xml" : "https://data.cdc.gov/api/v3/views/fpsi-y8tj/query.xml?accessType=DOWNLOAD"
+                    },
+                  "described_by" : "https://data.cdc.gov/api/views/fpsi-y8tj/columns.xml",
+                  "described_by_type" : "application/xml"
+                }
+              ]
+          },
+        "permalink" : "https://healthdata.gov/d/n38s-78z3",
+        "link" : "https://healthdata.gov/CDC/Mapping-Injury-Overdose-and-Violence-State/n38s-78z3",
+        "owner" :
+          {
+            "id" : "wcbi-9i57",
+            "user_type" : "team",
+            "display_name" : "Centers for Disease Control and Prevention (CDC)"
+          },
+        "creator" :
+          {
+            "id" : "wcbi-9i57",
+            "user_type" : "team",
+            "display_name" : "Centers for Disease Control and Prevention (CDC)"
+          }
+      },
+      {
+        "resource" :
+          {
+            "name" : "Mapping Injury, Overdose, and Violence - National",
+            "id" : "8yqb-shvw",
+            "resource_name" : null,
+            "parent_fxf" : [],
+            "description" : "This file contains death counts and death rates for drug overdose, suicide, homicide and firearm injuries at the United States national level (additional datasets exist for other levels of geography). The data is grouped by 3 different time periods including monthly, yearly, and trailing twelve months. Please see data dictionary for intents and mechanisms included in each measure.",
+            "attribution" : "data.cdc.gov",
+            "attribution_link" : null,
+            "contact_email" : "injurydashboard@cdc.gov",
+            "type" : "href",
+            "updatedAt" : "2026-11-06T04:01:22.000Z",
+            "createdAt" : "2026-01-14T04:00:48.000Z",
+            "metadata_updated_at" : "2026-11-06T04:01:22.000Z",
+            "data_updated_at" : "2026-01-14T04:00:48.000Z",
+            "page_views" :
+              {
+                "page_views_last_week" : 145,
+                "page_views_last_month" : 667,
+                "page_views_total" : 3364,
+                "page_views_last_week_log" : 7.189824558880018,
+                "page_views_last_month_log" : 9.383704292474052,
+                "page_views_total_log" : 11.71639078949768
+              },
+            "columns_name" : [],
+            "columns_field_name" : [],
+            "columns_datatype" : [],
+            "columns_description" : [],
+            "columns_format" : [],
+            "download_count" : 0,
+            "provenance" : "official",
+            "lens_view_type" : "href",
+            "lens_display_type" : "href",
+            "locked" : false,
+            "backend" : "not_a_dataset",
+            "blob_mime_type" : null,
+            "hide_from_data_json" : false,
+            "publication_date" : "2026-01-14T04:00:48.000Z"
+          },
+        "classification" :
+          {
+            "categories" : [],
+            "tags" : [],
+            "domain_category" : "CDC",
+            "domain_tags" :
+              [
+                "homicide",
+                "nchs",
+                "mortality",
+                "suicide",
+                "deaths",
+                "drug overdose",
+                "firearm injury"
+              ],
+            "domain_metadata" :
+              [
+                {
+                  "key" : "Archive_Archive-Repository",
+                  "value" : "https://healthdata.gov/d/umbk-v9y6"
+                },
+                {
+                  "key" : "Common-Core_Contact-Email",
+                  "value" : "injurydashboard@cdc.gov"
+                },
+                { "key" : "Common-Core_Last-Update", "value" : "2026-11-05" },
+                {
+                  "key" : "Common-Core_License",
+                  "value" : "https://www.usa.gov/government-works"
+                },
+                { "key" : "Common-Core_Program-Code", "value" : "009:033" },
+                {
+                  "key" : "Common-Core_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core_Temporal-Applicability",
+                  "value" : "2019-01-01/Present"
+                },
+                {
+                  "key" : "Common-Core_Geographic-Coverage",
+                  "value" : "United States"
+                },
+                {
+                  "key" : "Common-Core_Unique-Identifier",
+                  "value" : "https://data.cdc.gov/api/views/t6u2-f84c"
+                },
+                {
+                  "key" : "Common-Core_Publisher",
+                  "value" : "Centers for Disease Control and Prevention"
+                },
+                {
+                  "key" : "Common-Core_Update-Frequency",
+                  "value" : "Monthly"
+                },
+                {
+                  "key" : "Common-Core_Homepage",
+                  "value" : "https://data.cdc.gov/d/t6u2-f84c"
+                },
+                { "key" : "Common-Core_Theme", "value" : "Injury & Violence" },
+                { "key" : "Common-Core_Bureau-Code", "value" : "009:20" },
+                { "key" : "Common-Core_Issued", "value" : "2025-01-13" },
+                { "key" : "Common-Core_Contact-Name", "value" : "NCIPC" },
+                {
+                  "key" : "Harvest-Source_Is-Harvested-Data",
+                  "value" : "Yes"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-URI",
+                  "value" : "https://data.cdc.gov/data.json"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-Title",
+                  "value" : "data.cdc.gov"
+                },
+                {
+                  "key" : "Harvest-Source_Last-Harvest-Performed",
+                  "value" : "2026-11-06T04:01:18.139490Z"
+                }
+              ]
+          },
+        "metadata" :
+          {
+            "domain" : "healthdata.gov",
+            "additional_access_points" :
+              [
+                {
+                  "urls" :
+                    {
+                      "text/csv" : "https://data.cdc.gov/api/v3/views/t6u2-f84c/export.csv?accessType=DOWNLOAD"
+                    }
+                },
+                {
+                  "urls" :
+                    {
+                      "application/json" : "https://data.cdc.gov/api/v3/views/t6u2-f84c/query.json?accessType=DOWNLOAD"
+                    },
+                  "described_by" : "https://data.cdc.gov/api/views/t6u2-f84c/columns.json",
+                  "described_by_type" : "application/json"
+                },
+                {
+                  "urls" :
+                    {
+                      "application/xml" : "https://data.cdc.gov/api/v3/views/t6u2-f84c/query.xml?accessType=DOWNLOAD"
+                    },
+                  "described_by" : "https://data.cdc.gov/api/views/t6u2-f84c/columns.xml",
+                  "described_by_type" : "application/xml"
+                }
+              ]
+          },
+        "permalink" : "https://healthdata.gov/d/8yqb-shvw",
+        "link" : "https://healthdata.gov/CDC/Mapping-Injury-Overdose-and-Violence-National/8yqb-shvw",
+        "owner" :
+          {
+            "id" : "wcbi-9i57",
+            "user_type" : "team",
+            "display_name" : "Centers for Disease Control and Prevention (CDC)"
+          },
+        "creator" :
+          {
+            "id" : "wcbi-9i57",
+            "user_type" : "team",
+            "display_name" : "Centers for Disease Control and Prevention (CDC)"
+          }
+      },
+      {
+        "resource" :
+          {
+            "name" : "VSRR - State and National Provisional Counts for Live Births, Deaths, and Infant Deaths",
+            "id" : "mzy6-42x9",
+            "resource_name" : null,
+            "parent_fxf" : [],
+            "description" : "NOTES: Figures include all revisions received from the states and, therefore, may differ from those previously published. Data are provisional and are subject to monthly reporting variation. National data are calculated by summing the number of events reported by state of residence; counts are rounded to the nearest thousand (births and deaths) or hundred (infant deaths). Provisional counts may differ by approximately 2% from final counts, due to rounding and reporting variation. Additionally, the accuracy of the provisional counts may change over time. Data are estimates by state of residence. For discussion of the nature, source, and limitations of the data, see \"Technical Notes\" of the report, Births, Marriages, Divorces, and Deaths: Provisional Data for 2009. Available from URL: http://www.cdc.gov/nchs/data/nvsr/nvsr58/nvsr58_25.htm. Final counts of births, deaths, and infant deaths for previous years can be obtained from http://wonder.cdc.gov.\r\n\r\nSOURCE: Provisional data from the National Vital Statistics System, National Center for Health Statistics, CDC.",
+            "attribution" : "data.cdc.gov",
+            "attribution_link" : null,
+            "contact_email" : "cdcinfo@cdc.gov",
+            "type" : "href",
+            "updatedAt" : "2026-09-23T04:01:21.000Z",
+            "createdAt" : "2021-02-25T05:23:00.000Z",
+            "metadata_updated_at" : "2026-09-23T04:01:21.000Z",
+            "data_updated_at" : "2021-02-25T05:23:00.000Z",
+            "page_views" :
+              {
+                "page_views_last_week" : 67,
+                "page_views_last_month" : 235,
+                "page_views_total" : 3724,
+                "page_views_last_week_log" : 6.08746284125034,
+                "page_views_last_month_log" : 7.8826430493618425,
+                "page_views_total_log" : 11.863024710236886
+              },
+            "columns_name" : [],
+            "columns_field_name" : [],
+            "columns_datatype" : [],
+            "columns_description" : [],
+            "columns_format" : [],
+            "download_count" : 0,
+            "provenance" : "official",
+            "lens_view_type" : "href",
+            "lens_display_type" : "href",
+            "locked" : false,
+            "backend" : "not_a_dataset",
+            "blob_mime_type" : null,
+            "hide_from_data_json" : false,
+            "publication_date" : "2021-02-25T05:23:00.000Z"
+          },
+        "classification" :
+          {
+            "categories" : [],
+            "tags" : [],
+            "domain_category" : "CDC",
+            "domain_tags" :
+              [
+                "nchs",
+                "mortality",
+                "birth",
+                "monthly",
+                "state",
+                "puerto rico",
+                "provisional",
+                "nvss",
+                "vsrr",
+                "deaths",
+                "united states"
+              ],
+            "domain_metadata" :
+              [
+                {
+                  "key" : "Archive_Archive-Repository",
+                  "value" : "https://healthdata.gov/d/uj9e-2sjb"
+                },
+                {
+                  "key" : "Common-Core_Contact-Email",
+                  "value" : "cdcinfo@cdc.gov"
+                },
+                { "key" : "Common-Core_Last-Update", "value" : "2026-09-22" },
+                {
+                  "key" : "Common-Core_License",
+                  "value" : "https://www.usa.gov/government-works"
+                },
+                { "key" : "Common-Core_Program-Code", "value" : "009:020" },
+                {
+                  "key" : "Common-Core_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core_Temporal-Applicability",
+                  "value" : "2023-01-01/2024-06-30"
+                },
+                {
+                  "key" : "Common-Core_Geographic-Coverage",
+                  "value" : "United States"
+                },
+                {
+                  "key" : "Common-Core_Unique-Identifier",
+                  "value" : "https://data.cdc.gov/api/views/hmz2-vwda"
+                },
+                {
+                  "key" : "Common-Core_Publisher",
+                  "value" : "Centers for Disease Control and Prevention"
+                },
+                { "key" : "Common-Core_Update-Frequency", "value" : "R/P3M" },
+                {
+                  "key" : "Common-Core_Homepage",
+                  "value" : "https://www.cdc.gov/nchs/nvss/vsrr/provisional-tables.htm"
+                },
+                {
+                  "key" : "Common-Core_Theme",
+                  "value" : "National Center for Health Statistics"
+                },
+                { "key" : "Common-Core_Bureau-Code", "value" : "009:20" },
+                { "key" : "Common-Core_Issued", "value" : "2017-07-20" },
+                {
+                  "key" : "Common-Core_Contact-Name",
+                  "value" : "National Center for Health Statistics"
+                },
+                {
+                  "key" : "Harvest-Source_Is-Harvested-Data",
+                  "value" : "Yes"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-URI",
+                  "value" : "https://data.cdc.gov/data.json"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-Title",
+                  "value" : "data.cdc.gov"
+                },
+                {
+                  "key" : "Harvest-Source_Last-Harvest-Performed",
+                  "value" : "2026-09-23T04:00:11.566431Z"
+                }
+              ]
+          },
+        "metadata" :
+          {
+            "domain" : "healthdata.gov",
+            "additional_access_points" :
+              [
+                {
+                  "urls" :
+                    {
+                      "text/csv" : "https://data.cdc.gov/api/v3/views/hmz2-vwda/export.csv?accessType=DOWNLOAD"
+                    }
+                },
+                {
+                  "urls" :
+                    {
+                      "application/json" : "https://data.cdc.gov/api/v3/views/hmz2-vwda/query.json?accessType=DOWNLOAD"
+                    },
+                  "described_by" : "https://data.cdc.gov/api/views/hmz2-vwda/columns.json",
+                  "described_by_type" : "application/json"
+                },
+                {
+                  "urls" :
+                    {
+                      "application/xml" : "https://data.cdc.gov/api/v3/views/hmz2-vwda/query.xml?accessType=DOWNLOAD"
+                    },
+                  "described_by" : "https://data.cdc.gov/api/views/hmz2-vwda/columns.xml",
+                  "described_by_type" : "application/xml"
+                }
+              ]
+          },
+        "permalink" : "https://healthdata.gov/d/mzy6-42x9",
+        "link" : "https://healthdata.gov/CDC/VSRR-State-and-National-Provisional-Counts-for-Liv/mzy6-42x9",
+        "owner" :
+          {
+            "id" : "wcbi-9i57",
+            "user_type" : "team",
+            "display_name" : "Centers for Disease Control and Prevention (CDC)"
+          },
+        "creator" :
+          {
+            "id" : "wcbi-9i57",
+            "user_type" : "team",
+            "display_name" : "Centers for Disease Control and Prevention (CDC)"
+          }
+      },
+      {
+        "resource" :
+          {
+            "name" : "Mapping Injury, Overdose, and Violence - County",
+            "id" : "7ic6-8pi8",
+            "resource_name" : null,
+            "parent_fxf" : [],
+            "description" : "This file contains death counts and death rates for drug overdose, suicide, homicide and firearm injuries by county of residence (additional datasets exist for other levels of geography). The data is grouped by 2 different time periods including yearly and trailing twelve months. Please see data dictionary for intents and mechanisms included in each measure. \n\n \n\nWhen there are 1-9 deaths in an area, CDC uses a Bayesian model to calculate rates. A Bayesian model is a type of statistical model often used in geographic analysis. This model can improve stability of the rates in lower population areas and protects privacy by taking into account information from neighboring areas.",
+            "attribution" : "data.cdc.gov",
+            "attribution_link" : null,
+            "contact_email" : "injurydashboard@cdc.gov",
+            "type" : "href",
+            "updatedAt" : "2026-11-06T04:01:21.000Z",
+            "createdAt" : "2026-01-14T04:00:47.000Z",
+            "metadata_updated_at" : "2026-11-06T04:01:21.000Z",
+            "data_updated_at" : "2026-01-14T04:00:47.000Z",
+            "page_views" :
+              {
+                "page_views_last_week" : 66,
+                "page_views_last_month" : 344,
+                "page_views_total" : 2501,
+                "page_views_last_week_log" : 6.066089190457772,
+                "page_views_last_month_log" : 8.430452551665532,
+                "page_views_total_log" : 11.288866074165819
+              },
+            "columns_name" : [],
+            "columns_field_name" : [],
+            "columns_datatype" : [],
+            "columns_description" : [],
+            "columns_format" : [],
+            "download_count" : 0,
+            "provenance" : "official",
+            "lens_view_type" : "href",
+            "lens_display_type" : "href",
+            "locked" : false,
+            "backend" : "not_a_dataset",
+            "blob_mime_type" : null,
+            "hide_from_data_json" : false,
+            "publication_date" : "2026-01-14T04:00:47.000Z"
+          },
+        "classification" :
+          {
+            "categories" : [],
+            "tags" : [],
+            "domain_category" : "CDC",
+            "domain_tags" :
+              [
+                "deaths",
+                "nchs",
+                "drug overdose",
+                "suicide",
+                "homicide",
+                "mortality",
+                "firearm injury"
+              ],
+            "domain_metadata" :
+              [
+                {
+                  "key" : "Archive_Archive-Repository",
+                  "value" : "https://healthdata.gov/d/7nr9-mzas"
+                },
+                {
+                  "key" : "Common-Core_Contact-Email",
+                  "value" : "injurydashboard@cdc.gov"
+                },
+                { "key" : "Common-Core_Last-Update", "value" : "2026-11-05" },
+                {
+                  "key" : "Common-Core_License",
+                  "value" : "https://www.usa.gov/government-works"
+                },
+                { "key" : "Common-Core_Program-Code", "value" : "009:033" },
+                {
+                  "key" : "Common-Core_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core_Temporal-Applicability",
+                  "value" : "2019-01-01/Present"
+                },
+                {
+                  "key" : "Common-Core_Unique-Identifier",
+                  "value" : "https://data.cdc.gov/api/views/psx4-wq38"
+                },
+                {
+                  "key" : "Common-Core_Publisher",
+                  "value" : "Centers for Disease Control and Prevention"
+                },
+                {
+                  "key" : "Common-Core_Update-Frequency",
+                  "value" : "Monthly"
+                },
+                {
+                  "key" : "Common-Core_Homepage",
+                  "value" : "https://data.cdc.gov/d/psx4-wq38"
+                },
+                { "key" : "Common-Core_Theme", "value" : "Injury & Violence" },
+                { "key" : "Common-Core_Bureau-Code", "value" : "009:20" },
+                { "key" : "Common-Core_Issued", "value" : "2025-01-13" },
+                { "key" : "Common-Core_Contact-Name", "value" : "NCIPC" },
+                {
+                  "key" : "Harvest-Source_Is-Harvested-Data",
+                  "value" : "Yes"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-URI",
+                  "value" : "https://data.cdc.gov/data.json"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-Title",
+                  "value" : "data.cdc.gov"
+                },
+                {
+                  "key" : "Harvest-Source_Last-Harvest-Performed",
+                  "value" : "2026-11-06T04:01:17.985766Z"
+                }
+              ]
+          },
+        "metadata" :
+          {
+            "domain" : "healthdata.gov",
+            "additional_access_points" :
+              [
+                {
+                  "urls" :
+                    {
+                      "text/csv" : "https://data.cdc.gov/api/v3/views/psx4-wq38/export.csv?accessType=DOWNLOAD"
+                    }
+                },
+                {
+                  "urls" :
+                    {
+                      "application/json" : "https://data.cdc.gov/api/v3/views/psx4-wq38/query.json?accessType=DOWNLOAD"
+                    },
+                  "described_by" : "https://data.cdc.gov/api/views/psx4-wq38/columns.json",
+                  "described_by_type" : "application/json"
+                },
+                {
+                  "urls" :
+                    {
+                      "application/xml" : "https://data.cdc.gov/api/v3/views/psx4-wq38/query.xml?accessType=DOWNLOAD"
+                    },
+                  "described_by" : "https://data.cdc.gov/api/views/psx4-wq38/columns.xml",
+                  "described_by_type" : "application/xml"
+                }
+              ]
+          },
+        "permalink" : "https://healthdata.gov/d/7ic6-8pi8",
+        "link" : "https://healthdata.gov/CDC/Mapping-Injury-Overdose-and-Violence-County/7ic6-8pi8",
+        "owner" :
+          {
+            "id" : "wcbi-9i57",
+            "user_type" : "team",
+            "display_name" : "Centers for Disease Control and Prevention (CDC)"
+          },
+        "creator" :
+          {
+            "id" : "wcbi-9i57",
+            "user_type" : "team",
+            "display_name" : "Centers for Disease Control and Prevention (CDC)"
+          }
+      },
+      {
+        "resource" :
+          {
+            "name" : "Weekly Provisional Counts of Deaths by State and Select Causes, 2020-2023",
+            "id" : "fm5g-7awq",
+            "resource_name" : null,
+            "parent_fxf" : [],
+            "description" : "Effective September 27, 2023, this dataset will no longer be updated. Similar data are accessible from wonder.cdc.gov.\n\nProvisional counts of deaths by the week the deaths occurred, by state of occurrence, and by select underlying causes of death for 2020-2023.  The dataset also includes weekly provisional counts of death for COVID-19, coded to ICD-10 code U07.1 as an underlying or multiple cause of death.\n\nNOTE: death counts are presented with a one week lag.",
+            "attribution" : "data.cdc.gov",
+            "attribution_link" : null,
+            "contact_email" : "cdcinfo@cdc.gov",
+            "type" : "href",
+            "updatedAt" : "2026-09-23T04:01:41.000Z",
+            "createdAt" : "2021-02-25T05:25:25.000Z",
+            "metadata_updated_at" : "2026-09-23T04:01:41.000Z",
+            "data_updated_at" : "2021-02-25T05:25:25.000Z",
+            "page_views" :
+              {
+                "page_views_last_week" : 35,
+                "page_views_last_month" : 222,
+                "page_views_total" : 3781,
+                "page_views_last_week_log" : 5.169925001442312,
+                "page_views_last_month_log" : 7.800899899920305,
+                "page_views_total_log" : 11.884933647949762
+              },
+            "columns_name" : [],
+            "columns_field_name" : [],
+            "columns_datatype" : [],
+            "columns_description" : [],
+            "columns_format" : [],
+            "download_count" : 0,
+            "provenance" : "official",
+            "lens_view_type" : "href",
+            "lens_display_type" : "href",
+            "locked" : false,
+            "backend" : "not_a_dataset",
+            "blob_mime_type" : null,
+            "hide_from_data_json" : false,
+            "publication_date" : "2021-02-25T05:25:25.000Z"
+          },
+        "classification" :
+          {
+            "categories" : [],
+            "tags" : [],
+            "domain_category" : "CDC",
+            "domain_tags" :
+              [
+                "kidney disease",
+                "influenza",
+                "diseases of heart",
+                "diabetes",
+                "deaths",
+                "covid-19",
+                "coronavirus",
+                "chronic lower respiratory disease",
+                "cerebrovascular disease",
+                "cancer",
+                "causes of death",
+                "alzheimer disease",
+                "all causes",
+                "weekly",
+                "united states",
+                "state",
+                "septicemia",
+                "respiratory disease",
+                "puerto rico",
+                "provisional",
+                "pneumonia",
+                "nvss",
+                "nchs",
+                "natural cause",
+                "mortality"
+              ],
+            "domain_metadata" :
+              [
+                {
+                  "key" : "Archive_Archive-Repository",
+                  "value" : "https://healthdata.gov/d/y4yw-4hc5"
+                },
+                {
+                  "key" : "Common-Core_Contact-Email",
+                  "value" : "cdcinfo@cdc.gov"
+                },
+                { "key" : "Common-Core_Last-Update", "value" : "2026-09-23" },
+                {
+                  "key" : "Common-Core_License",
+                  "value" : "https://www.usa.gov/government-works"
+                },
+                { "key" : "Common-Core_Program-Code", "value" : "009:020" },
+                {
+                  "key" : "Common-Core_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core_Temporal-Applicability",
+                  "value" : "2020-01-04/2023-07-22"
+                },
+                {
+                  "key" : "Common-Core_Geographic-Coverage",
+                  "value" : "United States, Puerto Rico"
+                },
+                {
+                  "key" : "Common-Core_Unique-Identifier",
+                  "value" : "https://data.cdc.gov/api/views/muzy-jte6"
+                },
+                {
+                  "key" : "Common-Core_Publisher",
+                  "value" : "Centers for Disease Control and Prevention"
+                },
+                {
+                  "key" : "Common-Core_Update-Frequency",
+                  "value" : "irregular"
+                },
+                {
+                  "key" : "Common-Core_Homepage",
+                  "value" : "https://www.cdc.gov/nchs/nvss/index.htm"
+                },
+                {
+                  "key" : "Common-Core_Theme",
+                  "value" : "National Center for Health Statistics"
+                },
+                { "key" : "Common-Core_Bureau-Code", "value" : "009:20" },
+                { "key" : "Common-Core_Issued", "value" : "2020-04-21" },
+                {
+                  "key" : "Common-Core_Contact-Name",
+                  "value" : "National Center for Health Statistics"
+                },
+                {
+                  "key" : "Harvest-Source_Is-Harvested-Data",
+                  "value" : "Yes"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-URI",
+                  "value" : "https://data.cdc.gov/data.json"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-Title",
+                  "value" : "data.cdc.gov"
+                },
+                {
+                  "key" : "Harvest-Source_Last-Harvest-Performed",
+                  "value" : "2026-09-23T04:00:11.723382Z"
+                }
+              ]
+          },
+        "metadata" :
+          {
+            "domain" : "healthdata.gov",
+            "additional_access_points" :
+              [
+                {
+                  "urls" :
+                    {
+                      "text/csv" : "https://data.cdc.gov/api/v3/views/muzy-jte6/export.csv?accessType=DOWNLOAD"
+                    }
+                },
+                {
+                  "urls" :
+                    {
+                      "application/json" : "https://data.cdc.gov/api/v3/views/muzy-jte6/query.json?accessType=DOWNLOAD"
+                    },
+                  "described_by" : "https://data.cdc.gov/api/views/muzy-jte6/columns.json",
+                  "described_by_type" : "application/json"
+                },
+                {
+                  "urls" :
+                    {
+                      "application/xml" : "https://data.cdc.gov/api/v3/views/muzy-jte6/query.xml?accessType=DOWNLOAD"
+                    },
+                  "described_by" : "https://data.cdc.gov/api/views/muzy-jte6/columns.xml",
+                  "described_by_type" : "application/xml"
+                }
+              ]
+          },
+        "permalink" : "https://healthdata.gov/d/fm5g-7awq",
+        "link" : "https://healthdata.gov/CDC/Weekly-Provisional-Counts-of-Deaths-by-State-and-S/fm5g-7awq",
+        "owner" :
+          {
+            "id" : "wcbi-9i57",
+            "user_type" : "team",
+            "display_name" : "Centers for Disease Control and Prevention (CDC)"
+          },
+        "creator" :
+          {
+            "id" : "wcbi-9i57",
+            "user_type" : "team",
+            "display_name" : "Centers for Disease Control and Prevention (CDC)"
+          }
+      },
+      {
+        "resource" :
+          {
+            "name" : "VSRR Provisional Maternal Death Counts and Rates",
+            "id" : "ehys-jtzp",
+            "resource_name" : null,
+            "parent_fxf" : [],
+            "description" : "This data presents national-level provisional maternal mortality rates based on a current flow of mortality and natality data in the National Vital Statistics System. Provisional rates which are an early estimate of the number of maternal deaths per 100,000 live births, are shown as of the date specified and may not include all deaths and births that occurred during a given time period (see Technical Notes).\n\nA maternal death is the death of a woman while pregnant or within 42 days of termination of pregnancy irrespective of the duration and the site of the pregnancy, from any cause related to or aggravated by the pregnancy or its management, but not from accidental or incidental causes. In this data visualization, maternal deaths are those deaths with an underlying cause of death assigned to International Statistical Classification of Diseases, 10th Revision (ICD-10) code numbers A34, O00–O95, and O98–O99.\n\nThe provisional data  include reported 12 month-ending provisional maternal mortality rates overall, by age, and by race and Hispanic origin. Provisional maternal mortality rates presented in this data visualization are for “12-month ending periods,” defined as the number of maternal deaths per 100,000 live births occurring in the 12-month period ending in the month indicated. For example, the 12-month ending period in June 2020 would include deaths and births occurring from July 1, 2019, through June 30, 2020. Evaluation of trends over time should compare estimates from year to year (June 2020 and June 2021), rather than month to month, to avoid overlapping time periods. In the visualization and in the accompanying data file, rates based on death counts less than 20 are suppressed in accordance with current NCHS standards of reliability for rates. Death counts between 1-9 in the data file are suppressed in accordance with National Center for Health Statistics (NCHS) confidentiality standards.\n\nProvisional data presented on this page will be updated on a quarterly basis as additional records are received. Previously released estimates are revised to include data and record updates received since the previous release. As a result, the reliability of estimates for a 12-month period ending with a specific month will improve with each quarterly release and estimates for previous time periods may change as new data and updates are received.",
+            "attribution" : "data.cdc.gov",
+            "attribution_link" : null,
+            "contact_email" : "cdcinfo@cdc.gov",
+            "type" : "href",
+            "updatedAt" : "2026-09-23T04:01:05.000Z",
+            "createdAt" : "2023-03-17T04:00:21.000Z",
+            "metadata_updated_at" : "2026-09-23T04:01:05.000Z",
+            "data_updated_at" : "2023-03-17T04:00:21.000Z",
+            "page_views" :
+              {
+                "page_views_last_week" : 74,
+                "page_views_last_month" : 406,
+                "page_views_total" : 7912,
+                "page_views_last_week_log" : 6.22881869049588,
+                "page_views_last_month_log" : 8.668884984266247,
+                "page_views_total_log" : 12.950009041886164
+              },
+            "columns_name" : [],
+            "columns_field_name" : [],
+            "columns_datatype" : [],
+            "columns_description" : [],
+            "columns_format" : [],
+            "download_count" : 0,
+            "provenance" : "official",
+            "lens_view_type" : "href",
+            "lens_display_type" : "href",
+            "locked" : false,
+            "backend" : "not_a_dataset",
+            "blob_mime_type" : null,
+            "hide_from_data_json" : false,
+            "publication_date" : "2023-03-17T04:00:21.000Z"
+          },
+        "classification" :
+          {
+            "categories" : [],
+            "tags" : [],
+            "domain_category" : "CDC",
+            "domain_tags" :
+              [
+                "united states",
+                "race",
+                "provisional",
+                "nvss",
+                "nchs",
+                "mortality",
+                "maternal causes",
+                "hispanic origin",
+                "deaths",
+                "age group",
+                "age"
+              ],
+            "domain_metadata" :
+              [
+                {
+                  "key" : "Archive_Archive-Repository",
+                  "value" : "https://healthdata.gov/d/hg8t-tacx"
+                },
+                {
+                  "key" : "Common-Core_Contact-Email",
+                  "value" : "cdcinfo@cdc.gov"
+                },
+                { "key" : "Common-Core_Last-Update", "value" : "2026-09-22" },
+                {
+                  "key" : "Common-Core_License",
+                  "value" : "https://www.usa.gov/government-works"
+                },
+                { "key" : "Common-Core_Program-Code", "value" : "009:020" },
+                {
+                  "key" : "Common-Core_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core_Temporal-Applicability",
+                  "value" : "2019-01-01/2026-03-31"
+                },
+                {
+                  "key" : "Common-Core_Geographic-Coverage",
+                  "value" : "United States"
+                },
+                {
+                  "key" : "Common-Core_Unique-Identifier",
+                  "value" : "https://data.cdc.gov/api/views/e2d5-ggg7"
+                },
+                {
+                  "key" : "Common-Core_Publisher",
+                  "value" : "Centers for Disease Control and Prevention"
+                },
+                { "key" : "Common-Core_Update-Frequency", "value" : "R/P3M" },
+                {
+                  "key" : "Common-Core_Homepage",
+                  "value" : "https://www.cdc.gov/nchs/nvss/vsrr/provisional-maternal-deaths.htm"
+                },
+                {
+                  "key" : "Common-Core_Theme",
+                  "value" : "National Center for Health Statistics"
+                },
+                { "key" : "Common-Core_Bureau-Code", "value" : "009:20" },
+                { "key" : "Common-Core_Issued", "value" : "2023-03-10" },
+                {
+                  "key" : "Common-Core_Contact-Name",
+                  "value" : "National Center for Health Statistics"
+                },
+                {
+                  "key" : "Harvest-Source_Is-Harvested-Data",
+                  "value" : "Yes"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-URI",
+                  "value" : "https://data.cdc.gov/data.json"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-Title",
+                  "value" : "data.cdc.gov"
+                },
+                {
+                  "key" : "Harvest-Source_Last-Harvest-Performed",
+                  "value" : "2026-09-23T04:00:11.419246Z"
+                }
+              ]
+          },
+        "metadata" :
+          {
+            "domain" : "healthdata.gov",
+            "additional_access_points" :
+              [
+                {
+                  "urls" :
+                    {
+                      "text/csv" : "https://data.cdc.gov/api/v3/views/e2d5-ggg7/export.csv?accessType=DOWNLOAD"
+                    }
+                },
+                {
+                  "urls" :
+                    {
+                      "application/json" : "https://data.cdc.gov/api/v3/views/e2d5-ggg7/query.json?accessType=DOWNLOAD"
+                    },
+                  "described_by" : "https://data.cdc.gov/api/views/e2d5-ggg7/columns.json",
+                  "described_by_type" : "application/json"
+                },
+                {
+                  "urls" :
+                    {
+                      "application/xml" : "https://data.cdc.gov/api/v3/views/e2d5-ggg7/query.xml?accessType=DOWNLOAD"
+                    },
+                  "described_by" : "https://data.cdc.gov/api/views/e2d5-ggg7/columns.xml",
+                  "described_by_type" : "application/xml"
+                }
+              ]
+          },
+        "permalink" : "https://healthdata.gov/d/ehys-jtzp",
+        "link" : "https://healthdata.gov/CDC/VSRR-Provisional-Maternal-Death-Counts-and-Rates/ehys-jtzp",
+        "owner" :
+          {
+            "id" : "wcbi-9i57",
+            "user_type" : "team",
+            "display_name" : "Centers for Disease Control and Prevention (CDC)"
+          },
+        "creator" :
+          {
+            "id" : "wcbi-9i57",
+            "user_type" : "team",
+            "display_name" : "Centers for Disease Control and Prevention (CDC)"
+          }
+      },
+      {
+        "resource" :
+          {
+            "name" : "AH Monthly Provisional Counts of Deaths for Select Causes of Death by Sex, Age, and Race and Hispanic Origin",
+            "id" : "dswp-4nk5",
+            "resource_name" : null,
+            "parent_fxf" : [],
+            "description" : "Provisional counts of deaths by the month the deaths occurred, by age group, sex, and race/ethnicity, for select underlying causes of death for 2020-2021. Final data are provided for 2019. The dataset also includes monthly provisional counts of death for COVID-19, coded to ICD-10 code U07.1 as an underlying or multiple cause of death.",
+            "attribution" : "data.cdc.gov",
+            "attribution_link" : null,
+            "contact_email" : "cdcinfo@cdc.gov",
+            "type" : "href",
+            "updatedAt" : "2026-09-23T04:00:31.000Z",
+            "createdAt" : "2021-02-25T05:16:57.000Z",
+            "metadata_updated_at" : "2026-09-23T04:00:31.000Z",
+            "data_updated_at" : "2021-02-25T05:16:57.000Z",
+            "page_views" :
+              {
+                "page_views_last_week" : 20,
+                "page_views_last_month" : 124,
+                "page_views_total" : 1842,
+                "page_views_last_week_log" : 4.392317422778761,
+                "page_views_last_month_log" : 6.965784284662088,
+                "page_views_total_log" : 10.847840355630714
+              },
+            "columns_name" : [],
+            "columns_field_name" : [],
+            "columns_datatype" : [],
+            "columns_description" : [],
+            "columns_format" : [],
+            "download_count" : 0,
+            "provenance" : "official",
+            "lens_view_type" : "href",
+            "lens_display_type" : "href",
+            "locked" : false,
+            "backend" : "not_a_dataset",
+            "blob_mime_type" : null,
+            "hide_from_data_json" : false,
+            "publication_date" : "2021-02-25T05:16:57.000Z"
+          },
+        "classification" :
+          {
+            "categories" : [],
+            "tags" : [],
+            "domain_category" : "CDC",
+            "domain_tags" :
+              [
+                "chronic lower respiratory disease",
+                "all causes",
+                "age group",
+                "cancer",
+                "deaths",
+                "sex",
+                "causes of death",
+                "diabetes",
+                "diseases of heart",
+                "united states",
+                "hispanic origin",
+                "influenza",
+                "cerebrovascular disease",
+                "septicemia",
+                "respiratory disease",
+                "race",
+                "provisional",
+                "pneumonia",
+                "nvss",
+                "nchs",
+                "age",
+                "natural cause",
+                "mortality",
+                "monthly",
+                "kidney disease",
+                "covid-19",
+                "coronavirus",
+                "alzheimer disease"
+              ],
+            "domain_metadata" :
+              [
+                {
+                  "key" : "Archive_Archive-Repository",
+                  "value" : "https://healthdata.gov/d/mv93-ke88"
+                },
+                {
+                  "key" : "Common-Core_Contact-Email",
+                  "value" : "cdcinfo@cdc.gov"
+                },
+                { "key" : "Common-Core_Last-Update", "value" : "2026-09-23" },
+                {
+                  "key" : "Common-Core_License",
+                  "value" : "https://www.usa.gov/government-works"
+                },
+                { "key" : "Common-Core_Program-Code", "value" : "009:020" },
+                {
+                  "key" : "Common-Core_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core_Geographic-Coverage",
+                  "value" : "United States"
+                },
+                {
+                  "key" : "Common-Core_Unique-Identifier",
+                  "value" : "https://data.cdc.gov/api/views/65mz-jvh5"
+                },
+                {
+                  "key" : "Common-Core_Publisher",
+                  "value" : "Centers for Disease Control and Prevention"
+                },
+                {
+                  "key" : "Common-Core_Update-Frequency",
+                  "value" : "irregular"
+                },
+                {
+                  "key" : "Common-Core_Homepage",
+                  "value" : "https://www.cdc.gov/nchs/covid19/covid-19-mortality-data-files.htm"
+                },
+                {
+                  "key" : "Common-Core_Theme",
+                  "value" : "National Center for Health Statistics"
+                },
+                { "key" : "Common-Core_Bureau-Code", "value" : "009:20" },
+                { "key" : "Common-Core_Issued", "value" : "2020-09-04" },
+                {
+                  "key" : "Common-Core_Contact-Name",
+                  "value" : "National Center for Health Statistics"
+                },
+                {
+                  "key" : "Harvest-Source_Is-Harvested-Data",
+                  "value" : "Yes"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-URI",
+                  "value" : "https://data.cdc.gov/data.json"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-Title",
+                  "value" : "data.cdc.gov"
+                },
+                {
+                  "key" : "Harvest-Source_Last-Harvest-Performed",
+                  "value" : "2026-09-23T04:00:11.091842Z"
+                }
+              ]
+          },
+        "metadata" :
+          {
+            "domain" : "healthdata.gov",
+            "additional_access_points" :
+              [
+                {
+                  "urls" :
+                    {
+                      "text/csv" : "https://data.cdc.gov/api/v3/views/65mz-jvh5/export.csv?accessType=DOWNLOAD"
+                    }
+                },
+                {
+                  "urls" :
+                    {
+                      "application/json" : "https://data.cdc.gov/api/v3/views/65mz-jvh5/query.json?accessType=DOWNLOAD"
+                    },
+                  "described_by" : "https://data.cdc.gov/api/views/65mz-jvh5/columns.json",
+                  "described_by_type" : "application/json"
+                },
+                {
+                  "urls" :
+                    {
+                      "application/xml" : "https://data.cdc.gov/api/v3/views/65mz-jvh5/query.xml?accessType=DOWNLOAD"
+                    },
+                  "described_by" : "https://data.cdc.gov/api/views/65mz-jvh5/columns.xml",
+                  "described_by_type" : "application/xml"
+                }
+              ]
+          },
+        "permalink" : "https://healthdata.gov/d/dswp-4nk5",
+        "link" : "https://healthdata.gov/CDC/AH-Monthly-Provisional-Counts-of-Deaths-for-Select/dswp-4nk5",
+        "owner" :
+          {
+            "id" : "wcbi-9i57",
+            "user_type" : "team",
+            "display_name" : "Centers for Disease Control and Prevention (CDC)"
+          },
+        "creator" :
+          {
+            "id" : "wcbi-9i57",
+            "user_type" : "team",
+            "display_name" : "Centers for Disease Control and Prevention (CDC)"
+          }
+      },
+      {
+        "resource" :
+          {
+            "name" : "Provisional Death Counts for Coronavirus Disease (COVID-19)",
+            "id" : "nra7-hmsx",
+            "resource_name" : null,
+            "parent_fxf" : [],
+            "description" : "This dataset is no longer updated.  Please see the following datasets for recent data:\n\nProvisional COVID-19 Deaths by Week (https://data.cdc.gov/dataset/Provisional-COVID-19-Death-Counts-by-Week-Ending-D/r8kw-7aab/)\n\nProvisional COVID-19 Deaths by Sex, Age, and State (https://data.cdc.gov/NCHS/Provisional-COVID-19-Death-Counts-by-Sex-Age-and-S/9bhg-hcku)",
+            "attribution" : "data.cdc.gov",
+            "attribution_link" : null,
+            "contact_email" : "cdcinfo@cdc.gov",
+            "type" : "href",
+            "updatedAt" : "2026-09-23T04:01:18.000Z",
+            "createdAt" : "2021-02-25T05:22:45.000Z",
+            "metadata_updated_at" : "2026-09-23T04:01:18.000Z",
+            "data_updated_at" : "2021-02-25T05:22:45.000Z",
+            "page_views" :
+              {
+                "page_views_last_week" : 13,
+                "page_views_last_month" : 65,
+                "page_views_total" : 2799,
+                "page_views_last_week_log" : 3.8073549220576037,
+                "page_views_last_month_log" : 6.044394119358453,
+                "page_views_total_log" : 11.451211111832329
+              },
+            "columns_name" : [],
+            "columns_field_name" : [],
+            "columns_datatype" : [],
+            "columns_description" : [],
+            "columns_format" : [],
+            "download_count" : 0,
+            "provenance" : "official",
+            "lens_view_type" : "href",
+            "lens_display_type" : "href",
+            "locked" : false,
+            "backend" : "not_a_dataset",
+            "blob_mime_type" : null,
+            "hide_from_data_json" : false,
+            "publication_date" : "2021-02-25T05:22:45.000Z"
+          },
+        "classification" :
+          {
+            "categories" : [],
+            "tags" : [],
+            "domain_category" : "CDC",
+            "domain_tags" :
+              [
+                "state",
+                "nchs",
+                "influenza",
+                "pneumonia",
+                "all causes",
+                "coronavirus",
+                "united states",
+                "weekly",
+                "deaths",
+                "covid-19",
+                "mortality",
+                "age",
+                "age group",
+                "puerto rico",
+                "provisional"
+              ],
+            "domain_metadata" :
+              [
+                {
+                  "key" : "Archive_Archive-Repository",
+                  "value" : "https://healthdata.gov/d/mr4q-cg3j"
+                },
+                {
+                  "key" : "Common-Core_Contact-Email",
+                  "value" : "cdcinfo@cdc.gov"
+                },
+                { "key" : "Common-Core_Last-Update", "value" : "2026-09-22" },
+                {
+                  "key" : "Common-Core_License",
+                  "value" : "https://www.usa.gov/government-works"
+                },
+                { "key" : "Common-Core_Program-Code", "value" : "009:020" },
+                {
+                  "key" : "Common-Core_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core_Temporal-Applicability",
+                  "value" : "2019/2020"
+                },
+                {
+                  "key" : "Common-Core_Geographic-Coverage",
+                  "value" : "United States, Puerto Rico"
+                },
+                {
+                  "key" : "Common-Core_Unique-Identifier",
+                  "value" : "https://data.cdc.gov/api/views/hc4f-j6nb"
+                },
+                {
+                  "key" : "Common-Core_Publisher",
+                  "value" : "Centers for Disease Control and Prevention"
+                },
+                {
+                  "key" : "Common-Core_Update-Frequency",
+                  "value" : "irregular"
+                },
+                {
+                  "key" : "Common-Core_Homepage",
+                  "value" : "https://www.cdc.gov/nchs/covid19/covid-19-mortality-data-files.htm"
+                },
+                {
+                  "key" : "Common-Core_Theme",
+                  "value" : "National Center for Health Statistics"
+                },
+                { "key" : "Common-Core_Bureau-Code", "value" : "009:20" },
+                { "key" : "Common-Core_Issued", "value" : "2020-04-02" },
+                {
+                  "key" : "Common-Core_Contact-Name",
+                  "value" : "National Center for Health Statistics"
+                },
+                {
+                  "key" : "Harvest-Source_Is-Harvested-Data",
+                  "value" : "Yes"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-URI",
+                  "value" : "https://data.cdc.gov/data.json"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-Title",
+                  "value" : "data.cdc.gov"
+                },
+                {
+                  "key" : "Harvest-Source_Last-Harvest-Performed",
+                  "value" : "2026-09-23T04:00:11.547348Z"
+                }
+              ]
+          },
+        "metadata" :
+          {
+            "domain" : "healthdata.gov",
+            "additional_access_points" :
+              [
+                {
+                  "urls" :
+                    {
+                      "text/csv" : "https://data.cdc.gov/api/v3/views/hc4f-j6nb/export.csv?accessType=DOWNLOAD"
+                    }
+                },
+                {
+                  "urls" :
+                    {
+                      "application/json" : "https://data.cdc.gov/api/v3/views/hc4f-j6nb/query.json?accessType=DOWNLOAD"
+                    },
+                  "described_by" : "https://data.cdc.gov/api/views/hc4f-j6nb/columns.json",
+                  "described_by_type" : "application/json"
+                },
+                {
+                  "urls" :
+                    {
+                      "application/xml" : "https://data.cdc.gov/api/v3/views/hc4f-j6nb/query.xml?accessType=DOWNLOAD"
+                    },
+                  "described_by" : "https://data.cdc.gov/api/views/hc4f-j6nb/columns.xml",
+                  "described_by_type" : "application/xml"
+                }
+              ]
+          },
+        "permalink" : "https://healthdata.gov/d/nra7-hmsx",
+        "link" : "https://healthdata.gov/CDC/Provisional-Death-Counts-for-Coronavirus-Disease-C/nra7-hmsx",
+        "owner" :
+          {
+            "id" : "wcbi-9i57",
+            "user_type" : "team",
+            "display_name" : "Centers for Disease Control and Prevention (CDC)"
+          },
+        "creator" :
+          {
+            "id" : "wcbi-9i57",
+            "user_type" : "team",
+            "display_name" : "Centers for Disease Control and Prevention (CDC)"
+          }
+      },
+      {
+        "resource" :
+          {
+            "name" : "DEV DQS Drug overdose death rates, by drug type, sex, age, race, and Hispanic origin: United States from CDC WONDER",
+            "id" : "itkz-sers",
+            "resource_name" : null,
+            "parent_fxf" : [],
+            "description" : "Data on drug overdose death rates in the United States, by age, sex, race, Hispanic origin, and drug type. Data are from Health, United States. SOURCE: National Center for Health Statistics, National Vital Statistics System, Mortality File.\nSearch, visualize, and download these and other estimates from over 120 health topics with the NCHS Data Query System (DQS), available from: https://www.cdc.gov/nchs/dataquery/index.htm.",
+            "attribution" : "data.cdc.gov",
+            "attribution_link" : null,
+            "contact_email" : "healthus@cdc.gov",
+            "type" : "href",
+            "updatedAt" : "2026-09-30T04:01:08.000Z",
+            "createdAt" : "2025-06-26T04:00:31.000Z",
+            "metadata_updated_at" : "2026-09-30T04:01:08.000Z",
+            "data_updated_at" : "2025-06-26T04:00:31.000Z",
+            "page_views" :
+              {
+                "page_views_last_week" : 37,
+                "page_views_last_month" : 186,
+                "page_views_total" : 2294,
+                "page_views_last_week_log" : 5.247927513443585,
+                "page_views_last_month_log" : 7.546894459887637,
+                "page_views_total_log" : 11.16427843830117
+              },
+            "columns_name" : [],
+            "columns_field_name" : [],
+            "columns_datatype" : [],
+            "columns_description" : [],
+            "columns_format" : [],
+            "download_count" : 0,
+            "provenance" : "official",
+            "lens_view_type" : "href",
+            "lens_display_type" : "href",
+            "locked" : false,
+            "backend" : "not_a_dataset",
+            "blob_mime_type" : null,
+            "hide_from_data_json" : false,
+            "publication_date" : "2025-06-26T04:00:31.000Z"
+          },
+        "classification" :
+          {
+            "categories" : [],
+            "tags" : [],
+            "domain_category" : "CDC",
+            "domain_tags" :
+              [
+                "death rates",
+                "asian",
+                "american indian or alaska native",
+                "white",
+                "women",
+                "men",
+                "drug overdose",
+                "health us",
+                "black or african american",
+                "native hawaiian or other pacific islander",
+                "hispanic or latino",
+                "opioid"
+              ],
+            "domain_metadata" :
+              [
+                {
+                  "key" : "Archive_Archive-Repository",
+                  "value" : "https://healthdata.gov/d/abjp-5k3g"
+                },
+                {
+                  "key" : "Common-Core_Contact-Email",
+                  "value" : "healthus@cdc.gov"
+                },
+                { "key" : "Common-Core_Last-Update", "value" : "2026-09-29" },
+                {
+                  "key" : "Common-Core_License",
+                  "value" : "https://www.usa.gov/government-works"
+                },
+                { "key" : "Common-Core_Program-Code", "value" : "009:020" },
+                {
+                  "key" : "Common-Core_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core_Temporal-Applicability",
+                  "value" : "2018/2024"
+                },
+                {
+                  "key" : "Common-Core_Geographic-Coverage",
+                  "value" : "United States"
+                },
+                {
+                  "key" : "Common-Core_Unique-Identifier",
+                  "value" : "https://data.cdc.gov/api/views/rdjz-vn2n"
+                },
+                {
+                  "key" : "Common-Core_Publisher",
+                  "value" : "Centers for Disease Control and Prevention"
+                },
+                { "key" : "Common-Core_Update-Frequency", "value" : "R/P1Y" },
+                {
+                  "key" : "Common-Core_Homepage",
+                  "value" : "https://www.cdc.gov/nchs/hus"
+                },
+                {
+                  "key" : "Common-Core_Theme",
+                  "value" : "National Center for Health Statistics"
+                },
+                { "key" : "Common-Core_Bureau-Code", "value" : "009:20" },
+                { "key" : "Common-Core_Issued", "value" : "2025-06-12" },
+                {
+                  "key" : "Common-Core_Contact-Name",
+                  "value" : "National Center for Health Statistics"
+                },
+                {
+                  "key" : "Harvest-Source_Is-Harvested-Data",
+                  "value" : "Yes"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-URI",
+                  "value" : "https://data.cdc.gov/data.json"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-Title",
+                  "value" : "data.cdc.gov"
+                },
+                {
+                  "key" : "Harvest-Source_Last-Harvest-Performed",
+                  "value" : "2026-09-30T04:01:05.578368Z"
+                }
+              ]
+          },
+        "metadata" :
+          {
+            "domain" : "healthdata.gov",
+            "additional_access_points" :
+              [
+                {
+                  "urls" :
+                    {
+                      "text/csv" : "https://data.cdc.gov/api/v3/views/rdjz-vn2n/export.csv?accessType=DOWNLOAD"
+                    }
+                },
+                {
+                  "urls" :
+                    {
+                      "application/json" : "https://data.cdc.gov/api/v3/views/rdjz-vn2n/query.json?accessType=DOWNLOAD"
+                    },
+                  "described_by" : "https://data.cdc.gov/api/views/rdjz-vn2n/columns.json",
+                  "described_by_type" : "application/json"
+                },
+                {
+                  "urls" :
+                    {
+                      "application/xml" : "https://data.cdc.gov/api/v3/views/rdjz-vn2n/query.xml?accessType=DOWNLOAD"
+                    },
+                  "described_by" : "https://data.cdc.gov/api/views/rdjz-vn2n/columns.xml",
+                  "described_by_type" : "application/xml"
+                }
+              ]
+          },
+        "permalink" : "https://healthdata.gov/d/itkz-sers",
+        "link" : "https://healthdata.gov/CDC/DEV-DQS-Drug-overdose-death-rates-by-drug-type-sex/itkz-sers",
+        "owner" :
+          {
+            "id" : "wcbi-9i57",
+            "user_type" : "team",
+            "display_name" : "Centers for Disease Control and Prevention (CDC)"
+          },
+        "creator" :
+          {
+            "id" : "wcbi-9i57",
+            "user_type" : "team",
+            "display_name" : "Centers for Disease Control and Prevention (CDC)"
+          }
+      },
+      {
+        "resource" :
+          {
+            "name" : "Monthly Counts of Deaths by Select Causes, 2014-2019",
+            "id" : "7s3q-5six",
+            "resource_name" : null,
+            "parent_fxf" : [],
+            "description" : "Final counts of deaths by the month the deaths occurred and by select causes of death for 2014-2019.",
+            "attribution" : "data.cdc.gov",
+            "attribution_link" : null,
+            "contact_email" : "cdcinfo@cdc.gov",
+            "type" : "href",
+            "updatedAt" : "2026-09-23T04:00:58.000Z",
+            "createdAt" : "2021-02-25T05:20:07.000Z",
+            "metadata_updated_at" : "2026-09-23T04:00:58.000Z",
+            "data_updated_at" : "2021-02-25T05:20:07.000Z",
+            "page_views" :
+              {
+                "page_views_last_week" : 13,
+                "page_views_last_month" : 74,
+                "page_views_total" : 2106,
+                "page_views_last_week_log" : 3.8073549220576037,
+                "page_views_last_month_log" : 6.22881869049588,
+                "page_views_total_log" : 11.040974598817307
+              },
+            "columns_name" : [],
+            "columns_field_name" : [],
+            "columns_datatype" : [],
+            "columns_description" : [],
+            "columns_format" : [],
+            "download_count" : 0,
+            "provenance" : "official",
+            "lens_view_type" : "href",
+            "lens_display_type" : "href",
+            "locked" : false,
+            "backend" : "not_a_dataset",
+            "blob_mime_type" : null,
+            "hide_from_data_json" : false,
+            "publication_date" : "2021-02-25T05:20:07.000Z"
+          },
+        "classification" :
+          {
+            "categories" : [],
+            "tags" : [],
+            "domain_category" : "CDC",
+            "domain_tags" :
+              [
+                "diabetes",
+                "alzheimer disease",
+                "cancer",
+                "causes of death",
+                "cerebrovascular disease",
+                "chronic lower respiratory disease",
+                "deaths",
+                "diseases of heart",
+                "drug overdose",
+                "homicide",
+                "influenza",
+                "kidney disease",
+                "united states",
+                "unintentional injuries",
+                "suicide",
+                "septicemia",
+                "respiratory disease",
+                "pneumonia",
+                "nvss",
+                "nchs",
+                "natural cause",
+                "motor vehicle accidents",
+                "mortality",
+                "monthly",
+                "all causes"
+              ],
+            "domain_metadata" :
+              [
+                {
+                  "key" : "Archive_Archive-Repository",
+                  "value" : "https://healthdata.gov/d/939n-5rp2"
+                },
+                {
+                  "key" : "Common-Core_Contact-Email",
+                  "value" : "cdcinfo@cdc.gov"
+                },
+                { "key" : "Common-Core_Last-Update", "value" : "2026-09-22" },
+                {
+                  "key" : "Common-Core_License",
+                  "value" : "https://www.usa.gov/government-works"
+                },
+                { "key" : "Common-Core_Program-Code", "value" : "009:020" },
+                {
+                  "key" : "Common-Core_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core_Temporal-Applicability",
+                  "value" : "2014/2019"
+                },
+                {
+                  "key" : "Common-Core_Geographic-Coverage",
+                  "value" : "United States"
+                },
+                {
+                  "key" : "Common-Core_Unique-Identifier",
+                  "value" : "https://data.cdc.gov/api/views/bxq8-mugm"
+                },
+                {
+                  "key" : "Common-Core_Publisher",
+                  "value" : "Centers for Disease Control and Prevention"
+                },
+                { "key" : "Common-Core_Update-Frequency", "value" : "R/P1M" },
+                {
+                  "key" : "Common-Core_Homepage",
+                  "value" : "https://www.cdc.gov/nchs/nvss/index.htm"
+                },
+                {
+                  "key" : "Common-Core_Theme",
+                  "value" : "National Center for Health Statistics"
+                },
+                { "key" : "Common-Core_Bureau-Code", "value" : "009:20" },
+                { "key" : "Common-Core_Issued", "value" : "2021-02-03" },
+                {
+                  "key" : "Common-Core_Contact-Name",
+                  "value" : "National Center for Health Statistics"
+                },
+                {
+                  "key" : "Harvest-Source_Is-Harvested-Data",
+                  "value" : "Yes"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-URI",
+                  "value" : "https://data.cdc.gov/data.json"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-Title",
+                  "value" : "data.cdc.gov"
+                },
+                {
+                  "key" : "Harvest-Source_Last-Harvest-Performed",
+                  "value" : "2026-09-23T04:00:11.324794Z"
+                }
+              ]
+          },
+        "metadata" :
+          {
+            "domain" : "healthdata.gov",
+            "additional_access_points" :
+              [
+                {
+                  "urls" :
+                    {
+                      "text/csv" : "https://data.cdc.gov/api/v3/views/bxq8-mugm/export.csv?accessType=DOWNLOAD"
+                    }
+                },
+                {
+                  "urls" :
+                    {
+                      "application/json" : "https://data.cdc.gov/api/v3/views/bxq8-mugm/query.json?accessType=DOWNLOAD"
+                    },
+                  "described_by" : "https://data.cdc.gov/api/views/bxq8-mugm/columns.json",
+                  "described_by_type" : "application/json"
+                },
+                {
+                  "urls" :
+                    {
+                      "application/xml" : "https://data.cdc.gov/api/v3/views/bxq8-mugm/query.xml?accessType=DOWNLOAD"
+                    },
+                  "described_by" : "https://data.cdc.gov/api/views/bxq8-mugm/columns.xml",
+                  "described_by_type" : "application/xml"
+                }
+              ]
+          },
+        "permalink" : "https://healthdata.gov/d/7s3q-5six",
+        "link" : "https://healthdata.gov/CDC/Monthly-Counts-of-Deaths-by-Select-Causes-2014-201/7s3q-5six",
+        "owner" :
+          {
+            "id" : "wcbi-9i57",
+            "user_type" : "team",
+            "display_name" : "Centers for Disease Control and Prevention (CDC)"
+          },
+        "creator" :
+          {
+            "id" : "wcbi-9i57",
+            "user_type" : "team",
+            "display_name" : "Centers for Disease Control and Prevention (CDC)"
+          }
+      },
+      {
+        "resource" :
+          {
+            "name" : "AH Monthly Provisional Counts of Deaths by Age Group and HHS region for Select Causes of Death, 2019-2021",
+            "id" : "tjv9-mxss",
+            "resource_name" : null,
+            "parent_fxf" : [],
+            "description" : "Provisional counts of deaths by the month the deaths occurred, by age group and HHS region, for select underlying causes of death for 2019-2020. The dataset also includes monthly provisional counts of death for COVID-19, coded to ICD-10 code U07.1 as an underlying or multiple cause of death.",
+            "attribution" : "data.cdc.gov",
+            "attribution_link" : null,
+            "contact_email" : "cdcinfo@cdc.gov",
+            "type" : "href",
+            "updatedAt" : "2026-09-23T04:01:10.000Z",
+            "createdAt" : "2021-02-25T05:21:46.000Z",
+            "metadata_updated_at" : "2026-09-23T04:01:10.000Z",
+            "data_updated_at" : "2021-02-25T05:21:46.000Z",
+            "page_views" :
+              {
+                "page_views_last_week" : 6,
+                "page_views_last_month" : 55,
+                "page_views_total" : 1027,
+                "page_views_last_week_log" : 2.807354922057604,
+                "page_views_last_month_log" : 5.807354922057605,
+                "page_views_total_log" : 10.005624549193877
+              },
+            "columns_name" : [],
+            "columns_field_name" : [],
+            "columns_datatype" : [],
+            "columns_description" : [],
+            "columns_format" : [],
+            "download_count" : 0,
+            "provenance" : "official",
+            "lens_view_type" : "href",
+            "lens_display_type" : "href",
+            "locked" : false,
+            "backend" : "not_a_dataset",
+            "blob_mime_type" : null,
+            "hide_from_data_json" : false,
+            "publication_date" : "2021-02-25T05:21:46.000Z"
+          },
+        "classification" :
+          {
+            "categories" : [],
+            "tags" : [],
+            "domain_category" : "CDC",
+            "domain_tags" :
+              [
+                "cancer",
+                "mortality",
+                "respiratory disease",
+                "septicemia",
+                "united states",
+                "pneumonia",
+                "influenza",
+                "kidney disease",
+                "monthly",
+                "cerebrovascular disease",
+                "chronic lower respiratory disease",
+                "coronavirus",
+                "covid-19",
+                "all causes",
+                "alzheimer disease",
+                "diseases of heart",
+                "deaths",
+                "diabetes",
+                "natural cause",
+                "nchs",
+                "causes of death",
+                "nvss",
+                "age group",
+                "age",
+                "provisional",
+                "hhs region"
+              ],
+            "domain_metadata" :
+              [
+                {
+                  "key" : "Archive_Archive-Repository",
+                  "value" : "https://healthdata.gov/d/qgc2-yrya"
+                },
+                {
+                  "key" : "Common-Core_Contact-Email",
+                  "value" : "cdcinfo@cdc.gov"
+                },
+                { "key" : "Common-Core_Last-Update", "value" : "2026-09-22" },
+                {
+                  "key" : "Common-Core_License",
+                  "value" : "https://www.usa.gov/government-works"
+                },
+                { "key" : "Common-Core_Program-Code", "value" : "009:020" },
+                {
+                  "key" : "Common-Core_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core_Geographic-Coverage",
+                  "value" : "United States, Puerto Rico"
+                },
+                {
+                  "key" : "Common-Core_Unique-Identifier",
+                  "value" : "https://data.cdc.gov/api/views/ezfr-g6hf"
+                },
+                {
+                  "key" : "Common-Core_Publisher",
+                  "value" : "Centers for Disease Control and Prevention"
+                },
+                {
+                  "key" : "Common-Core_Update-Frequency",
+                  "value" : "irregular"
+                },
+                {
+                  "key" : "Common-Core_Homepage",
+                  "value" : "https://www.cdc.gov/nchs/nvss/index.htm"
+                },
+                {
+                  "key" : "Common-Core_Theme",
+                  "value" : "National Center for Health Statistics"
+                },
+                { "key" : "Common-Core_Bureau-Code", "value" : "009:20" },
+                { "key" : "Common-Core_Issued", "value" : "2020-09-04" },
+                {
+                  "key" : "Common-Core_Contact-Name",
+                  "value" : "National Center for Health Statistics"
+                },
+                {
+                  "key" : "Harvest-Source_Is-Harvested-Data",
+                  "value" : "Yes"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-URI",
+                  "value" : "https://data.cdc.gov/data.json"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-Title",
+                  "value" : "data.cdc.gov"
+                },
+                {
+                  "key" : "Harvest-Source_Last-Harvest-Performed",
+                  "value" : "2026-09-23T04:00:11.477705Z"
+                }
+              ]
+          },
+        "metadata" :
+          {
+            "domain" : "healthdata.gov",
+            "additional_access_points" :
+              [
+                {
+                  "urls" :
+                    {
+                      "text/csv" : "https://data.cdc.gov/api/v3/views/ezfr-g6hf/export.csv?accessType=DOWNLOAD"
+                    }
+                },
+                {
+                  "urls" :
+                    {
+                      "application/json" : "https://data.cdc.gov/api/v3/views/ezfr-g6hf/query.json?accessType=DOWNLOAD"
+                    },
+                  "described_by" : "https://data.cdc.gov/api/views/ezfr-g6hf/columns.json",
+                  "described_by_type" : "application/json"
+                },
+                {
+                  "urls" :
+                    {
+                      "application/xml" : "https://data.cdc.gov/api/v3/views/ezfr-g6hf/query.xml?accessType=DOWNLOAD"
+                    },
+                  "described_by" : "https://data.cdc.gov/api/views/ezfr-g6hf/columns.xml",
+                  "described_by_type" : "application/xml"
+                }
+              ]
+          },
+        "permalink" : "https://healthdata.gov/d/tjv9-mxss",
+        "link" : "https://healthdata.gov/CDC/AH-Monthly-Provisional-Counts-of-Deaths-by-Age-Gro/tjv9-mxss",
+        "owner" :
+          {
+            "id" : "wcbi-9i57",
+            "user_type" : "team",
+            "display_name" : "Centers for Disease Control and Prevention (CDC)"
+          },
+        "creator" :
+          {
+            "id" : "wcbi-9i57",
+            "user_type" : "team",
+            "display_name" : "Centers for Disease Control and Prevention (CDC)"
+          }
+      },
+      {
+        "resource" :
+          {
+            "name" : "Provisional COVID-19 Death Counts in the United States by County",
+            "id" : "3gxq-fbvu",
+            "resource_name" : null,
+            "parent_fxf" : [],
+            "description" : "Effective June 28, 2023, this dataset will no longer be updated. Similar data are accessible from  CDC WONDER (https://wonder.cdc.gov/mcd-icd10-provisional.html)\n\nProvisional count of deaths involving COVID-19 by county of occurrence, in the United States, 2020-2023.",
+            "attribution" : "data.cdc.gov",
+            "attribution_link" : null,
+            "contact_email" : "cdcinfo@cdc.gov",
+            "type" : "href",
+            "updatedAt" : "2026-09-23T04:01:35.000Z",
+            "createdAt" : "2021-02-25T05:24:36.000Z",
+            "metadata_updated_at" : "2026-09-23T04:01:35.000Z",
+            "data_updated_at" : "2021-02-25T05:24:36.000Z",
+            "page_views" :
+              {
+                "page_views_last_week" : 26,
+                "page_views_last_month" : 78,
+                "page_views_total" : 2724,
+                "page_views_last_week_log" : 4.754887502163469,
+                "page_views_last_month_log" : 6.303780748177103,
+                "page_views_total_log" : 11.412040514551652
+              },
+            "columns_name" : [],
+            "columns_field_name" : [],
+            "columns_datatype" : [],
+            "columns_description" : [],
+            "columns_format" : [],
+            "download_count" : 0,
+            "provenance" : "official",
+            "lens_view_type" : "href",
+            "lens_display_type" : "href",
+            "locked" : false,
+            "backend" : "not_a_dataset",
+            "blob_mime_type" : null,
+            "hide_from_data_json" : false,
+            "publication_date" : "2021-02-25T05:24:36.000Z"
+          },
+        "classification" :
+          {
+            "categories" : [],
+            "tags" : [],
+            "domain_category" : "CDC",
+            "domain_tags" :
+              [
+                "covid-19",
+                "all causes",
+                "united states",
+                "provisional",
+                "nvss",
+                "nchs",
+                "mortality",
+                "coronavirus",
+                "county",
+                "deaths"
+              ],
+            "domain_metadata" :
+              [
+                {
+                  "key" : "Archive_Archive-Repository",
+                  "value" : "https://healthdata.gov/d/yewt-jfiw"
+                },
+                {
+                  "key" : "Common-Core_Contact-Email",
+                  "value" : "cdcinfo@cdc.gov"
+                },
+                { "key" : "Common-Core_Last-Update", "value" : "2026-09-22" },
+                {
+                  "key" : "Common-Core_License",
+                  "value" : "https://www.usa.gov/government-works"
+                },
+                { "key" : "Common-Core_Program-Code", "value" : "009:020" },
+                {
+                  "key" : "Common-Core_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core_Temporal-Applicability",
+                  "value" : "2020/2023"
+                },
+                {
+                  "key" : "Common-Core_Geographic-Coverage",
+                  "value" : "United States"
+                },
+                {
+                  "key" : "Common-Core_Unique-Identifier",
+                  "value" : "https://data.cdc.gov/api/views/kn79-hsxy"
+                },
+                {
+                  "key" : "Common-Core_Publisher",
+                  "value" : "Centers for Disease Control and Prevention"
+                },
+                {
+                  "key" : "Common-Core_Update-Frequency",
+                  "value" : "irregular"
+                },
+                {
+                  "key" : "Common-Core_Homepage",
+                  "value" : "https://www.cdc.gov/nchs/covid19/covid-19-mortality-data-files.htm"
+                },
+                {
+                  "key" : "Common-Core_Theme",
+                  "value" : "National Center for Health Statistics"
+                },
+                { "key" : "Common-Core_Bureau-Code", "value" : "009:20" },
+                { "key" : "Common-Core_Issued", "value" : "2020-04-21" },
+                {
+                  "key" : "Common-Core_Contact-Name",
+                  "value" : "National Center for Health Statistics"
+                },
+                {
+                  "key" : "Harvest-Source_Is-Harvested-Data",
+                  "value" : "Yes"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-URI",
+                  "value" : "https://data.cdc.gov/data.json"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-Title",
+                  "value" : "data.cdc.gov"
+                },
+                {
+                  "key" : "Harvest-Source_Last-Harvest-Performed",
+                  "value" : "2026-09-23T04:00:11.668214Z"
+                }
+              ]
+          },
+        "metadata" :
+          {
+            "domain" : "healthdata.gov",
+            "additional_access_points" :
+              [
+                {
+                  "urls" :
+                    {
+                      "text/csv" : "https://data.cdc.gov/api/v3/views/kn79-hsxy/export.csv?accessType=DOWNLOAD"
+                    }
+                },
+                {
+                  "urls" :
+                    {
+                      "application/json" : "https://data.cdc.gov/api/v3/views/kn79-hsxy/query.json?accessType=DOWNLOAD"
+                    },
+                  "described_by" : "https://data.cdc.gov/api/views/kn79-hsxy/columns.json",
+                  "described_by_type" : "application/json"
+                },
+                {
+                  "urls" :
+                    {
+                      "application/xml" : "https://data.cdc.gov/api/v3/views/kn79-hsxy/query.xml?accessType=DOWNLOAD"
+                    },
+                  "described_by" : "https://data.cdc.gov/api/views/kn79-hsxy/columns.xml",
+                  "described_by_type" : "application/xml"
+                }
+              ]
+          },
+        "permalink" : "https://healthdata.gov/d/3gxq-fbvu",
+        "link" : "https://healthdata.gov/CDC/Provisional-COVID-19-Death-Counts-in-the-United-St/3gxq-fbvu",
+        "owner" :
+          {
+            "id" : "wcbi-9i57",
+            "user_type" : "team",
+            "display_name" : "Centers for Disease Control and Prevention (CDC)"
+          },
+        "creator" :
+          {
+            "id" : "wcbi-9i57",
+            "user_type" : "team",
+            "display_name" : "Centers for Disease Control and Prevention (CDC)"
+          }
+      }
+    ],
+  "resultSetSize" : 110,
+  "timings" : { "serviceMillis" : 28, "searchMillis" : [ 7, 9 ] },
+  "warnings" : []
+}

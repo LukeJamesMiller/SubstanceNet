@@ -1,0 +1,878 @@
+{
+  "id" : "xkb8-kh2a",
+  "name" : "VSRR Provisional Drug Overdose Death Counts",
+  "assetType" : "dataset",
+  "attribution" : "National Center for Health Statistics",
+  "attributionLink" : "https://www.cdc.gov/nchs/nvss/vsrr/drug-overdose-data.htm",
+  "averageRating" : 0,
+  "category" : "National Center for Health Statistics",
+  "createdAt" : 1520363581,
+  "description" : "This data presents provisional counts for drug overdose deaths based on a current flow of mortality data in the National Vital Statistics System. Counts for the most recent final annual data are provided for comparison. National provisional counts include deaths occurring within the 50 states and the District of Columbia as of the date specified and may not include all deaths that occurred during a given time period. Provisional counts are often incomplete and causes of death may be pending investigation resulting in an underestimate relative to final counts. To address this, methods were developed to adjust provisional counts for reporting delays by generating a set of predicted provisional counts.\n\nSeveral data quality metrics, including the percent completeness in overall death reporting, percentage of deaths with cause of death pending further investigation, and the percentage of drug overdose deaths with specific drugs or drug classes reported are included to aid in interpretation of provisional data as these measures are related to the accuracy of provisional counts. Reporting of the specific drugs and drug classes involved in drug overdose deaths varies by jurisdiction, and comparisons of death rates involving specific drugs across selected jurisdictions should not be made. Provisional data presented will be updated on a monthly basis as additional records are received.\n\nFor more information please visit: https://www.cdc.gov/nchs/nvss/vsrr/drug-overdose-data.htm",
+  "diciBackend" : false,
+  "displayType" : "table",
+  "downloadCount" : 178163,
+  "hideFromCatalog" : false,
+  "hideFromDataJson" : false,
+  "indexUpdatedAt" : 1555516022,
+  "licenseId" : "USGOV_WORKS",
+  "locale" : "en_US",
+  "locked" : false,
+  "newBackend" : true,
+  "numberOfComments" : 0,
+  "oid" : 31281600,
+  "provenance" : "official",
+  "publicationAppendEnabled" : false,
+  "publicationDate" : 1555516024,
+  "publicationGroup" : 14919580,
+  "publicationStage" : "published",
+  "rowClass" : "",
+  "rowsUpdatedAt" : 1794323014,
+  "rowsUpdatedBy" : "ezcu-rt7b",
+  "tableId" : 16113508,
+  "totalTimesRated" : 0,
+  "viewCount" : 136515,
+  "viewLastModified" : 1794322986,
+  "viewType" : "tabular",
+  "approvals" : [ {
+    "reviewedAt" : 1555516024,
+    "reviewedAutomatically" : true,
+    "state" : "approved",
+    "submissionId" : 741419,
+    "submissionObject" : "public_audience_request",
+    "submissionOutcome" : "change_audience",
+    "submittedAt" : 1555516024,
+    "targetAudience" : "public",
+    "workflowId" : 2100,
+    "submissionDetails" : {
+      "permissionType" : "READ"
+    },
+    "submissionOutcomeApplication" : {
+      "failureCount" : 0,
+      "status" : "success"
+    },
+    "submitter" : {
+      "id" : "d4v5-xsf4",
+      "displayName" : "Jessica M. Keralis, PhD, MPH"
+    }
+  } ],
+  "clientContext" : {
+    "clientContextVariables" : [ ],
+    "inheritedVariables" : { }
+  },
+  "columns" : [ {
+    "id" : 404028647,
+    "name" : "State",
+    "dataTypeName" : "text",
+    "description" : "",
+    "fieldName" : "state",
+    "position" : 1,
+    "renderTypeName" : "text",
+    "tableColumnId" : 62072566,
+    "width" : 160,
+    "cachedContents" : {
+      "largest" : "YC",
+      "non_null" : "88182",
+      "null" : "0",
+      "top" : [ {
+        "item" : "NH",
+        "count" : "1656"
+      }, {
+        "item" : "OR",
+        "count" : "1656"
+      }, {
+        "item" : "US",
+        "count" : "1656"
+      }, {
+        "item" : "TX",
+        "count" : "1656"
+      }, {
+        "item" : "ND",
+        "count" : "1656"
+      }, {
+        "item" : "PR",
+        "count" : "1656"
+      }, {
+        "item" : "NV",
+        "count" : "1656"
+      }, {
+        "item" : "OH",
+        "count" : "1656"
+      }, {
+        "item" : "KY",
+        "count" : "1656"
+      }, {
+        "item" : "NY",
+        "count" : "1656"
+      }, {
+        "item" : "HI",
+        "count" : "1656"
+      }, {
+        "item" : "NM",
+        "count" : "1656"
+      }, {
+        "item" : "MS",
+        "count" : "1656"
+      }, {
+        "item" : "IN",
+        "count" : "1656"
+      }, {
+        "item" : "DC",
+        "count" : "1656"
+      }, {
+        "item" : "WV",
+        "count" : "1656"
+      }, {
+        "item" : "NE",
+        "count" : "1656"
+      }, {
+        "item" : "MO",
+        "count" : "1656"
+      }, {
+        "item" : "FL",
+        "count" : "1656"
+      }, {
+        "item" : "CA",
+        "count" : "1656"
+      } ],
+      "smallest" : "AK",
+      "count" : "88182",
+      "cardinality" : "88182"
+    },
+    "format" : { }
+  }, {
+    "id" : 404028649,
+    "name" : "Year",
+    "dataTypeName" : "number",
+    "description" : "",
+    "fieldName" : "year",
+    "position" : 2,
+    "renderTypeName" : "number",
+    "tableColumnId" : 62072568,
+    "width" : 148,
+    "cachedContents" : {
+      "largest" : "2026",
+      "non_null" : "88182",
+      "null" : "0",
+      "top" : [ {
+        "item" : "2020",
+        "count" : "7668"
+      }, {
+        "item" : "2024",
+        "count" : "7668"
+      }, {
+        "item" : "2021",
+        "count" : "7668"
+      }, {
+        "item" : "2022",
+        "count" : "7668"
+      }, {
+        "item" : "2019",
+        "count" : "7668"
+      }, {
+        "item" : "2018",
+        "count" : "7668"
+      }, {
+        "item" : "2023",
+        "count" : "7668"
+      }, {
+        "item" : "2016",
+        "count" : "7668"
+      }, {
+        "item" : "2015",
+        "count" : "7668"
+      }, {
+        "item" : "2017",
+        "count" : "7668"
+      }, {
+        "item" : "2025",
+        "count" : "7668"
+      }, {
+        "item" : "2026",
+        "count" : "3834"
+      } ],
+      "smallest" : "2015",
+      "count" : "88182",
+      "cardinality" : "88182"
+    },
+    "format" : {
+      "precisionStyle" : "standard",
+      "noCommas" : "true",
+      "align" : "right"
+    }
+  }, {
+    "id" : 404028650,
+    "name" : "Month",
+    "dataTypeName" : "text",
+    "description" : "",
+    "fieldName" : "month",
+    "position" : 3,
+    "renderTypeName" : "text",
+    "tableColumnId" : 62072569,
+    "width" : 160,
+    "cachedContents" : {
+      "largest" : "September",
+      "non_null" : "88182",
+      "null" : "0",
+      "top" : [ {
+        "item" : "January",
+        "count" : "7668"
+      }, {
+        "item" : "April",
+        "count" : "7668"
+      }, {
+        "item" : "May",
+        "count" : "7668"
+      }, {
+        "item" : "February",
+        "count" : "7668"
+      }, {
+        "item" : "June",
+        "count" : "7668"
+      }, {
+        "item" : "March",
+        "count" : "7668"
+      }, {
+        "item" : "October",
+        "count" : "7029"
+      }, {
+        "item" : "August",
+        "count" : "7029"
+      }, {
+        "item" : "December",
+        "count" : "7029"
+      }, {
+        "item" : "July",
+        "count" : "7029"
+      }, {
+        "item" : "September",
+        "count" : "7029"
+      }, {
+        "item" : "November",
+        "count" : "7029"
+      } ],
+      "smallest" : "April",
+      "count" : "88182",
+      "cardinality" : "88182"
+    },
+    "format" : { }
+  }, {
+    "id" : 404028716,
+    "name" : "Period",
+    "dataTypeName" : "text",
+    "description" : "",
+    "fieldName" : "period",
+    "position" : 4,
+    "renderTypeName" : "text",
+    "tableColumnId" : 79375189,
+    "cachedContents" : {
+      "largest" : "12 month-ending",
+      "non_null" : "88182",
+      "null" : "0",
+      "top" : [ {
+        "item" : "12 month-ending",
+        "count" : "88182"
+      } ],
+      "smallest" : "12 month-ending",
+      "count" : "88182",
+      "cardinality" : "88182"
+    },
+    "format" : { }
+  }, {
+    "id" : 404028651,
+    "name" : "Indicator",
+    "dataTypeName" : "text",
+    "description" : "",
+    "fieldName" : "indicator",
+    "position" : 5,
+    "renderTypeName" : "text",
+    "tableColumnId" : 62072571,
+    "width" : 208,
+    "cachedContents" : {
+      "largest" : "Synthetic opioids, excl. methadone (T40.4)",
+      "non_null" : "88182",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Number of Deaths",
+        "count" : "7452"
+      }, {
+        "item" : "Number of Drug Overdose Deaths",
+        "count" : "7452"
+      }, {
+        "item" : "Percent with drugs specified",
+        "count" : "7452"
+      }, {
+        "item" : "Heroin (T40.1)",
+        "count" : "7314"
+      }, {
+        "item" : "Opioids (T40.0-T40.4,T40.6)",
+        "count" : "7314"
+      }, {
+        "item" : "Methadone (T40.3)",
+        "count" : "7314"
+      }, {
+        "item" : "Natural & semi-synthetic opioids (T40.2)",
+        "count" : "7314"
+      }, {
+        "item" : "Natural, semi-synthetic, & synthetic opioids, incl. methadone (T40.2-T40.4)",
+        "count" : "7314"
+      }, {
+        "item" : "Cocaine (T40.5)",
+        "count" : "7314"
+      }, {
+        "item" : "Natural & semi-synthetic opioids, incl. methadone (T40.2, T40.3)",
+        "count" : "7314"
+      }, {
+        "item" : "Psychostimulants with abuse potential (T43.6)",
+        "count" : "7314"
+      }, {
+        "item" : "Synthetic opioids, excl. methadone (T40.4)",
+        "count" : "7314"
+      } ],
+      "smallest" : "Cocaine (T40.5)",
+      "count" : "88182",
+      "cardinality" : "88182"
+    },
+    "format" : { }
+  }, {
+    "id" : 404028652,
+    "name" : "Data Value",
+    "dataTypeName" : "number",
+    "description" : "",
+    "fieldName" : "data_value",
+    "position" : 6,
+    "renderTypeName" : "number",
+    "tableColumnId" : 62072572,
+    "width" : 220,
+    "cachedContents" : {
+      "largest" : "3538076",
+      "non_null" : "72219",
+      "null" : "15963",
+      "top" : [ {
+        "item" : "100",
+        "count" : "348"
+      }, {
+        "item" : "28",
+        "count" : "289"
+      }, {
+        "item" : "32",
+        "count" : "272"
+      }, {
+        "item" : "27",
+        "count" : "258"
+      }, {
+        "item" : "35",
+        "count" : "258"
+      }, {
+        "item" : "37",
+        "count" : "254"
+      }, {
+        "item" : "13",
+        "count" : "251"
+      }, {
+        "item" : "29",
+        "count" : "249"
+      }, {
+        "item" : "10",
+        "count" : "248"
+      }, {
+        "item" : "31",
+        "count" : "248"
+      }, {
+        "item" : "12",
+        "count" : "245"
+      }, {
+        "item" : "36",
+        "count" : "243"
+      }, {
+        "item" : "30",
+        "count" : "241"
+      }, {
+        "item" : "14",
+        "count" : "231"
+      }, {
+        "item" : "26",
+        "count" : "224"
+      }, {
+        "item" : "24",
+        "count" : "223"
+      }, {
+        "item" : "11",
+        "count" : "219"
+      }, {
+        "item" : "38",
+        "count" : "216"
+      }, {
+        "item" : "34",
+        "count" : "215"
+      }, {
+        "item" : "39",
+        "count" : "210"
+      } ],
+      "smallest" : "0",
+      "count" : "88182",
+      "cardinality" : "88182"
+    },
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ",",
+      "align" : "right"
+    }
+  }, {
+    "id" : 404028654,
+    "name" : "Percent Complete",
+    "dataTypeName" : "text",
+    "description" : "",
+    "fieldName" : "percent_complete",
+    "position" : 7,
+    "renderTypeName" : "text",
+    "tableColumnId" : 62072573,
+    "width" : 292,
+    "cachedContents" : {
+      "largest" : "99.5",
+      "non_null" : "88182",
+      "null" : "0",
+      "top" : [ {
+        "item" : "100",
+        "count" : "87990"
+      }, {
+        "item" : "99.5",
+        "count" : "180"
+      }, {
+        "item" : "99.2",
+        "count" : "12"
+      } ],
+      "smallest" : "100",
+      "count" : "88182",
+      "cardinality" : "88182"
+    },
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ",",
+      "align" : "right"
+    }
+  }, {
+    "id" : 404028655,
+    "name" : "Percent Pending Investigation",
+    "dataTypeName" : "number",
+    "description" : "",
+    "fieldName" : "percent_pending_investigation",
+    "position" : 8,
+    "renderTypeName" : "number",
+    "tableColumnId" : 62072574,
+    "width" : 448,
+    "cachedContents" : {
+      "largest" : "2.783645656",
+      "non_null" : "88182",
+      "null" : "0",
+      "top" : [ {
+        "item" : "0",
+        "count" : "11010"
+      }, {
+        "item" : "0.017619076",
+        "count" : "24"
+      }, {
+        "item" : "0.056004978",
+        "count" : "24"
+      }, {
+        "item" : "0.024026385",
+        "count" : "24"
+      }, {
+        "item" : "0.0143287",
+        "count" : "24"
+      }, {
+        "item" : "0.008805142",
+        "count" : "24"
+      }, {
+        "item" : "0.00609366",
+        "count" : "24"
+      }, {
+        "item" : "0.093720712",
+        "count" : "24"
+      }, {
+        "item" : "0.021250974",
+        "count" : "24"
+      }, {
+        "item" : "0.008415383",
+        "count" : "24"
+      }, {
+        "item" : "0.033019647",
+        "count" : "24"
+      }, {
+        "item" : "0.016139445",
+        "count" : "24"
+      }, {
+        "item" : "0.036416606",
+        "count" : "24"
+      }, {
+        "item" : "0.080321285",
+        "count" : "24"
+      }, {
+        "item" : "0.201884253",
+        "count" : "24"
+      }, {
+        "item" : "0.045672528",
+        "count" : "24"
+      }, {
+        "item" : "0.071890726",
+        "count" : "24"
+      }, {
+        "item" : "0.178236398",
+        "count" : "24"
+      }, {
+        "item" : "0.210526316",
+        "count" : "24"
+      }, {
+        "item" : "0.016580998",
+        "count" : "24"
+      } ],
+      "smallest" : "0",
+      "count" : "88182",
+      "cardinality" : "88182"
+    },
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ",",
+      "align" : "right"
+    }
+  }, {
+    "id" : 404028648,
+    "name" : "State Name",
+    "dataTypeName" : "text",
+    "description" : "",
+    "fieldName" : "state_name",
+    "position" : 9,
+    "renderTypeName" : "text",
+    "tableColumnId" : 62072567,
+    "width" : 220,
+    "cachedContents" : {
+      "largest" : "Wyoming",
+      "non_null" : "88182",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Kansas",
+        "count" : "1656"
+      }, {
+        "item" : "Oregon",
+        "count" : "1656"
+      }, {
+        "item" : "Texas",
+        "count" : "1656"
+      }, {
+        "item" : "Alabama",
+        "count" : "1656"
+      }, {
+        "item" : "Alaska",
+        "count" : "1656"
+      }, {
+        "item" : "United States",
+        "count" : "1656"
+      }, {
+        "item" : "Idaho",
+        "count" : "1656"
+      }, {
+        "item" : "North Carolina",
+        "count" : "1656"
+      }, {
+        "item" : "Colorado",
+        "count" : "1656"
+      }, {
+        "item" : "Mississippi",
+        "count" : "1656"
+      }, {
+        "item" : "Florida",
+        "count" : "1656"
+      }, {
+        "item" : "Vermont",
+        "count" : "1656"
+      }, {
+        "item" : "Delaware",
+        "count" : "1656"
+      }, {
+        "item" : "Nevada",
+        "count" : "1656"
+      }, {
+        "item" : "Oklahoma",
+        "count" : "1656"
+      }, {
+        "item" : "New York City",
+        "count" : "1656"
+      }, {
+        "item" : "New York",
+        "count" : "1656"
+      }, {
+        "item" : "West Virginia",
+        "count" : "1656"
+      }, {
+        "item" : "South Carolina",
+        "count" : "1656"
+      }, {
+        "item" : "New Jersey",
+        "count" : "1656"
+      } ],
+      "smallest" : "Alabama",
+      "count" : "88182",
+      "cardinality" : "88182"
+    },
+    "format" : { }
+  }, {
+    "id" : 404028656,
+    "name" : "Footnote",
+    "dataTypeName" : "text",
+    "description" : "",
+    "fieldName" : "footnote",
+    "position" : 10,
+    "renderTypeName" : "text",
+    "tableColumnId" : 62072575,
+    "width" : 196,
+    "cachedContents" : {
+      "largest" : "Underreported due to incomplete data.  Data suppressed (<10).",
+      "non_null" : "81070",
+      "null" : "7112",
+      "top" : [ {
+        "item" : "Numbers may differ from published reports using final data. See Technical Notes.",
+        "count" : "61591"
+      }, {
+        "item" : "Numbers may differ from published reports using final data. See Technical Notes. Data not shown due to low data quality.",
+        "count" : "13419"
+      }, {
+        "item" : "Underreported due to incomplete data.",
+        "count" : "3516"
+      }, {
+        "item" : "Numbers may differ from published reports using final data. See Technical Notes.  Data suppressed (<10).",
+        "count" : "1670"
+      }, {
+        "item" : "Data suppressed (<10).",
+        "count" : "340"
+      }, {
+        "item" : "Data not shown due to low data quality.",
+        "count" : "216"
+      }, {
+        "item" : "Underreported due to incomplete data.  Data suppressed (<10).",
+        "count" : "183"
+      }, {
+        "item" : "Underreported due to incomplete data. Data not shown due to low data quality.",
+        "count" : "135"
+      } ],
+      "smallest" : "Data not shown due to low data quality.",
+      "count" : "88182",
+      "cardinality" : "88182"
+    },
+    "format" : { }
+  }, {
+    "id" : 404028715,
+    "name" : "Footnote Symbol",
+    "dataTypeName" : "text",
+    "description" : "",
+    "fieldName" : "footnote_symbol",
+    "position" : 11,
+    "renderTypeName" : "text",
+    "tableColumnId" : 79375188,
+    "cachedContents" : {
+      "largest" : "**",
+      "non_null" : "80514",
+      "null" : "7668",
+      "top" : [ {
+        "item" : "**",
+        "count" : "76680"
+      }, {
+        "item" : "*",
+        "count" : "3834"
+      } ],
+      "smallest" : "*",
+      "count" : "88182",
+      "cardinality" : "88182"
+    },
+    "format" : { }
+  }, {
+    "id" : 404028653,
+    "name" : "Predicted Value",
+    "dataTypeName" : "number",
+    "description" : "",
+    "fieldName" : "predicted_value",
+    "position" : 12,
+    "renderTypeName" : "number",
+    "tableColumnId" : 65993550,
+    "width" : 100,
+    "cachedContents" : {
+      "largest" : "112418",
+      "non_null" : "57369",
+      "null" : "30813",
+      "top" : [ {
+        "item" : "32",
+        "count" : "272"
+      }, {
+        "item" : "28",
+        "count" : "268"
+      }, {
+        "item" : "29",
+        "count" : "255"
+      }, {
+        "item" : "27",
+        "count" : "251"
+      }, {
+        "item" : "36",
+        "count" : "251"
+      }, {
+        "item" : "31",
+        "count" : "251"
+      }, {
+        "item" : "35",
+        "count" : "250"
+      }, {
+        "item" : "10",
+        "count" : "249"
+      }, {
+        "item" : "12",
+        "count" : "247"
+      }, {
+        "item" : "30",
+        "count" : "241"
+      }, {
+        "item" : "13",
+        "count" : "238"
+      }, {
+        "item" : "37",
+        "count" : "232"
+      }, {
+        "item" : "38",
+        "count" : "231"
+      }, {
+        "item" : "24",
+        "count" : "230"
+      }, {
+        "item" : "14",
+        "count" : "229"
+      }, {
+        "item" : "34",
+        "count" : "227"
+      }, {
+        "item" : "39",
+        "count" : "227"
+      }, {
+        "item" : "11",
+        "count" : "222"
+      }, {
+        "item" : "26",
+        "count" : "216"
+      }, {
+        "item" : "33",
+        "count" : "211"
+      } ],
+      "smallest" : "0",
+      "count" : "88182",
+      "cardinality" : "88182"
+    },
+    "format" : {
+      "align" : "right"
+    }
+  } ],
+  "grants" : [ {
+    "inherited" : false,
+    "type" : "viewer",
+    "flags" : [ "public" ]
+  } ],
+  "license" : {
+    "name" : "Public Domain U.S. Government",
+    "termsLink" : "https://www.usa.gov/government-works"
+  },
+  "metadata" : {
+    "rdfSubject" : "0",
+    "rdfClass" : "",
+    "attachments" : [ {
+      "filename" : "FINALVERSION_NVSS_methods_drug_adjustment_June_Release.pdf",
+      "assetId" : "338e80c2-3497-4f93-9b55-dd45cc327cfd",
+      "name" : "FINALVERSION_NVSS_methods_drug_adjustment_June_Release.pdf"
+    } ],
+    "custom_fields" : {
+      "Data Quality" : {
+        "Suggested Citation" : " National Center for Health Statistics. VSRR Provisional Drug Overdose Death Counts. Date accessed [Last accessed date]. Available from https://data.cdc.gov/d/xkb8-kh2a.",
+        "Geographic Coverage" : "United States"
+      },
+      "Common Core" : {
+        "Contact Email" : "cdcinfo@cdc.gov",
+        "Homepage" : "https://www.cdc.gov/nchs/nvss/vsrr/drug-overdose-data.htm",
+        "Contact Name" : "National Center for Health Statistics",
+        "Issued" : "2018-03-06",
+        "Update Frequency" : "R/P1M",
+        "Temporal Applicability" : "2015-01-01/2026-06-30",
+        "Program Code" : "009:020",
+        "Geographic Coverage" : "United States",
+        "Publisher" : "National Center for Health Statistics",
+        "Bureau Code" : "009:20",
+        "Public Access Level" : "public"
+      },
+      "Common Core 3" : {
+        "Contact Email" : "cdcinfo@cdc.gov",
+        "Geographic Name" : "United States",
+        "Contact Name" : "National Center for Health Statistics",
+        "Update Frequency" : "Monthly",
+        "Temporal Applicability" : "2015-01-01/2026-06-30",
+        "Program Code" : "009:020",
+        "Restriction Status" : "Public",
+        "Publisher" : "National Center for Health Statistics",
+        "Bureau Code" : "009:20",
+        "Public Access Level" : "public"
+      }
+    },
+    "filterCondition" : {
+      "metadata" : {
+        "advanced" : true,
+        "unifiedVersion" : 2
+      },
+      "children" : [ {
+        "metadata" : {
+          "tableColumnId" : {
+            "14919580" : 62072566
+          },
+          "operator" : "EQUALS",
+          "customValues" : [ [ "VT" ] ]
+        },
+        "type" : "operator",
+        "value" : "OR"
+      }, {
+        "metadata" : {
+          "tableColumnId" : {
+            "14919580" : 62072568
+          },
+          "operator" : "EQUALS",
+          "customValues" : [ [ 2015 ] ]
+        },
+        "type" : "operator",
+        "value" : "OR"
+      } ],
+      "type" : "operator",
+      "value" : "AND"
+    },
+    "rowLabel" : "Drug overdose death counts by state, drug indicator, month and year",
+    "availableDisplayTypes" : [ "table", "fatrow", "page" ],
+    "renderTypeConfig" : {
+      "visible" : {
+        "table" : true
+      }
+    }
+  },
+  "owner" : {
+    "id" : "ki96-txhe",
+    "displayName" : "NCHS",
+    "profileImageUrlLarge" : "/api/users/ki96-txhe/profile_images/LARGE",
+    "profileImageUrlMedium" : "/api/users/ki96-txhe/profile_images/THUMB",
+    "profileImageUrlSmall" : "/api/users/ki96-txhe/profile_images/TINY",
+    "screenName" : "NCHS",
+    "type" : "interactive",
+    "flags" : [ "acceptedEula" ]
+  },
+  "query" : { },
+  "rights" : [ "read" ],
+  "tableAuthor" : {
+    "id" : "ki96-txhe",
+    "displayName" : "NCHS",
+    "profileImageUrlLarge" : "/api/users/ki96-txhe/profile_images/LARGE",
+    "profileImageUrlMedium" : "/api/users/ki96-txhe/profile_images/THUMB",
+    "profileImageUrlSmall" : "/api/users/ki96-txhe/profile_images/TINY",
+    "screenName" : "NCHS",
+    "type" : "interactive",
+    "flags" : [ "acceptedEula" ]
+  },
+  "tags" : [ "deaths", "drug", "drug overdose", "mortality", "united states", "nchs", "state", "heroin", "cocaine", "methadone", "opiate", "opioid", "psychostimulants", "nvss", "vsrr", "monthly", "provisional" ],
+  "flags" : [ "default", "ownerMayBeContacted", "restorable", "restorePossibleForType" ]
+}

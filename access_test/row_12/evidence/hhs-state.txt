@@ -1,0 +1,165 @@
+{
+  "id" : "and2-axw4",
+  "name" : "VSRR Provisional Drug Overdose Death Counts",
+  "assetType" : "href",
+  "attribution" : "data.cdc.gov",
+  "averageRating" : 0,
+  "category" : "CDC",
+  "createdAt" : 1614231065,
+  "description" : "This data presents provisional counts for drug overdose deaths based on a current flow of mortality data in the National Vital Statistics System. Counts for the most recent final annual data are provided for comparison. National provisional counts include deaths occurring within the 50 states and the District of Columbia as of the date specified and may not include all deaths that occurred during a given time period. Provisional counts are often incomplete and causes of death may be pending investigation resulting in an underestimate relative to final counts. To address this, methods were developed to adjust provisional counts for reporting delays by generating a set of predicted provisional counts.\n\nSeveral data quality metrics, including the percent completeness in overall death reporting, percentage of deaths with cause of death pending further investigation, and the percentage of drug overdose deaths with specific drugs or drug classes reported are included to aid in interpretation of provisional data as these measures are related to the accuracy of provisional counts. Reporting of the specific drugs and drug classes involved in drug overdose deaths varies by jurisdiction, and comparisons of death rates involving specific drugs across selected jurisdictions should not be made. Provisional data presented will be updated on a monthly basis as additional records are received.\n\nFor more information please visit: https://www.cdc.gov/nchs/nvss/vsrr/drug-overdose-data.htm",
+  "diciBackend" : false,
+  "displayType" : "href",
+  "domainCName" : "healthdata.gov",
+  "downloadCount" : 0,
+  "hideFromCatalog" : false,
+  "hideFromDataJson" : false,
+  "locked" : false,
+  "newBackend" : false,
+  "numberOfComments" : 0,
+  "oid" : 36542478,
+  "provenance" : "official",
+  "publicationAppendEnabled" : false,
+  "publicationDate" : 1614231065,
+  "publicationGroup" : 18075084,
+  "publicationStage" : "published",
+  "rowsUpdatedAt" : 1614231065,
+  "tableId" : 18075084,
+  "totalTimesRated" : 0,
+  "viewCount" : 10347,
+  "viewLastModified" : 1794369700,
+  "viewType" : "href",
+  "approvals" : [ {
+    "reviewedAt" : 1614231067,
+    "reviewedAutomatically" : false,
+    "state" : "approved",
+    "submissionId" : 3285420,
+    "submissionObject" : "public_audience_request",
+    "submissionOutcome" : "change_audience",
+    "submittedAt" : 1614231066,
+    "targetAudience" : "public",
+    "workflowId" : 2689,
+    "reviewer" : {
+      "id" : "a9gh-n599",
+      "displayName" : "Tyler Service Account - HHS"
+    },
+    "submissionDetails" : {
+      "permissionType" : "READ"
+    },
+    "submissionOutcomeApplication" : {
+      "endedAt" : 1614231067,
+      "failureCount" : 0,
+      "startedAt" : 1614231067,
+      "status" : "success"
+    },
+    "submitter" : {
+      "id" : "a9gh-n599",
+      "displayName" : "Tyler Service Account - HHS"
+    }
+  }, {
+    "message" : "The `strict_permissions` flag must be on to enable internal approvals.",
+    "state" : "unsubmittable",
+    "targetAudience" : "internal",
+    "workflowId" : 5133
+  } ],
+  "clientContext" : {
+    "clientContextVariables" : [ ],
+    "inheritedVariables" : { }
+  },
+  "columns" : [ ],
+  "grants" : [ {
+    "inherited" : false,
+    "type" : "viewer",
+    "flags" : [ "public" ]
+  } ],
+  "metadata" : {
+    "additionalAccessPoints" : [ {
+      "urls" : {
+        "text/csv" : "https://data.cdc.gov/api/v3/views/xkb8-kh2a/export.csv?accessType=DOWNLOAD"
+      }
+    }, {
+      "urls" : {
+        "application/json" : "https://data.cdc.gov/api/v3/views/xkb8-kh2a/query.json?accessType=DOWNLOAD"
+      },
+      "describedBy" : "https://data.cdc.gov/api/views/xkb8-kh2a/columns.json",
+      "describedByType" : "application/json"
+    }, {
+      "urls" : {
+        "application/xml" : "https://data.cdc.gov/api/v3/views/xkb8-kh2a/query.xml?accessType=DOWNLOAD"
+      },
+      "describedBy" : "https://data.cdc.gov/api/views/xkb8-kh2a/columns.xml",
+      "describedByType" : "application/xml"
+    } ],
+    "custom_fields" : {
+      "Archive" : {
+        "Archive Repository" : "https://healthdata.gov/d/w4em-6f3a"
+      },
+      "Common Core" : {
+        "Homepage" : "https://www.cdc.gov/nchs/nvss/vsrr/drug-overdose-data.htm",
+        "Contact Name" : "National Center for Health Statistics",
+        "Update Frequency" : "R/P1M",
+        "Temporal Applicability" : "2015-01-01/2026-06-30",
+        "License" : "https://www.usa.gov/government-works",
+        "Program Code" : "009:020",
+        "Publisher" : "Centers for Disease Control and Prevention",
+        "Bureau Code" : "009:20",
+        "Contact Email" : "cdcinfo@cdc.gov",
+        "Issued" : "2018-03-06",
+        "Last Update" : "2026-11-10",
+        "Theme" : "National Center for Health Statistics",
+        "Unique Identifier" : "https://data.cdc.gov/api/views/xkb8-kh2a",
+        "Geographic Coverage" : "United States",
+        "Public Access Level" : "public"
+      },
+      "Harvest Source" : {
+        "Is Harvested Data" : "Yes",
+        "Harvest Source URI" : "https://data.cdc.gov/data.json",
+        "Last Harvest Performed" : "2026-11-11T04:01:38.205658Z",
+        "Harvest Source Title" : "data.cdc.gov"
+      }
+    }
+  },
+  "owner" : {
+    "id" : "wcbi-9i57",
+    "createdAt" : 1611696827,
+    "displayName" : "Centers for Disease Control and Prevention (CDC)",
+    "screenName" : "Centers for Disease Control and Prevention (CDC)",
+    "type" : "team",
+    "members" : [ {
+      "id" : "8nk4-igws",
+      "createdAt" : 1608234263,
+      "displayName" : "Anthony.Caponiti@hhs.gov",
+      "profileImageUrlLarge" : "/api/users/8nk4-igws/profile_images/LARGE",
+      "profileImageUrlMedium" : "/api/users/8nk4-igws/profile_images/THUMB",
+      "profileImageUrlSmall" : "/api/users/8nk4-igws/profile_images/TINY",
+      "screenName" : "Anthony.Caponiti@hhs.gov",
+      "teamId" : 1349457,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    } ]
+  },
+  "query" : { },
+  "rights" : [ "read" ],
+  "tableAuthor" : {
+    "id" : "wcbi-9i57",
+    "createdAt" : 1611696827,
+    "displayName" : "Centers for Disease Control and Prevention (CDC)",
+    "screenName" : "Centers for Disease Control and Prevention (CDC)",
+    "type" : "team",
+    "members" : [ {
+      "id" : "8nk4-igws",
+      "createdAt" : 1608234263,
+      "displayName" : "Anthony.Caponiti@hhs.gov",
+      "profileImageUrlLarge" : "/api/users/8nk4-igws/profile_images/LARGE",
+      "profileImageUrlMedium" : "/api/users/8nk4-igws/profile_images/THUMB",
+      "profileImageUrlSmall" : "/api/users/8nk4-igws/profile_images/TINY",
+      "screenName" : "Anthony.Caponiti@hhs.gov",
+      "teamId" : 1349457,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    } ]
+  },
+  "tags" : [ "cocaine", "deaths", "drug", "drug overdose", "heroin", "methadone", "monthly", "mortality", "nchs", "nvss", "opiate", "opioid", "provisional", "psychostimulants", "state", "united states", "vsrr" ],
+  "flags" : [ "default", "federated", "internalToPublicFederatedView" ]
+}
