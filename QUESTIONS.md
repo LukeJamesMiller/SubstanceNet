@@ -126,7 +126,7 @@ Record the unavailable terms and documentation pages as documentation gaps. Do n
 
 Acted on: 2026-12-03, 2a309aa.
 
-## Q-007 (open)
+## Q-007 (ruled)
 
 Asked: 2026-12-03
 
@@ -143,6 +143,8 @@ Done meanwhile: Tested all three addresses from Q-003. Each returned HTTP 200 wi
 Ruling: Approved for the 2023, 2024 and 2025 national boundary archives. I authorize their access, use and public redistribution in SubstanceNet. Proceed using the official file addresses already identified. The unavailable HUD Exchange pages do not block this approval.
 
 Record the existing successful header checks and available source notices. Apply the existing rule for test files larger than 10 MB; full archive downloads belong to the collection phase. No additional permission or manual browser copy is required to approve these three archives.
+
+Acted on: 2026-12-03, 4da1d8b.
 
 
 ## Q-008 (open)
