@@ -41,7 +41,7 @@ Q-001 through Q-007 have been acted on. Q-008 through Q-010 await implementation
 
 - [Q-008](QUESTIONS.md#q-008-open): test and validate the two approved county classification files. Record coverage and the available citation and release information.
 - [Q-009](QUESTIONS.md#q-009-open): test one county and one 12-month-ending period and check coverage. The non-endorsement condition is accepted. Preserve CDC’s citation, provisional labels, suppression markers, completeness information and caveats.
-- [Q-010](QUESTIONS.md#q-010-open): validate and register the three original external browser exports and their provenance. Luke names `access_test/row_09/q010_browser_20261203/`. That directory first appeared in `2920e7b` with only `ignore.md`. Recheck the synchronized tree for the three exports and provenance before validation. Do not request another export or treat the ruling as hash verification. The droplet form refusals and the coverage check remain separate from the browser evidence.
+- [Q-010](QUESTIONS.md#q-010-open): validate and register the three original external browser exports and their provenance. Luke names `access_test/row_09/q010_browser_20261203/`. The three TSV exports and provenance arrived in `0828079`. The eight files listed in the upload manifest match its hashes, including the committed bytes. The export contents, provenance and remaining coverage limitations still need the row 9 review. Do not request another export or treat the ruling as hash verification. The droplet form refusals and the coverage check remain separate from the browser evidence.
 
 ## Blocked work
 
