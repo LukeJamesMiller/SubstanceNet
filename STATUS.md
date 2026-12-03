@@ -161,18 +161,18 @@ Test untouched candidates starting with the Census county adjacency file, IRS co
 
 - **State:** running
 - **Run:** 20261203T022819Z-35c5d659
-- **Updated (UTC):** 2026-12-03T04:05:19.733201+00:00
-- **Completed work units:** 12
-- **Source progress:** 50/61 investigated; 36 Ready; 8 Deferred; 5 Needs Luke; 0 No route; 1 Out
+- **Updated (UTC):** 2026-12-03T04:11:58.309109+00:00
+- **Completed work units:** 13
+- **Source progress:** 53/61 investigated; 37 Ready; 8 Deferred; 7 Needs Luke; 0 No route; 1 Out
 - **Run report path:** results/20261203T022819Z-35c5d659.md
-- **Run API estimate:** $34.977523
-- **Project API estimate:** $97.663027
+- **Run API estimate:** $37.832659
+- **Project API estimate:** $100.518163
 
 **Latest source investigations (subject to coordinator review)**
 
-Row 51: complete. Recommend Needs Luke. MIT Election Data and Science Lab identifies Harvard Dataverse DOI 10.7910/DVN/VOQCHQ as the official deposit. Dataverse verifies CC0 1.0 and county presidential returns spanning 2000–2024, including the 2020 and 2024 cycles. The version history lists 17 releases dated within 2017–2025 and none before January 2017. Both returns file HEAD requests returned HTTP 400. The methodology request confirmed a required guestbook, whose published configuration requires name, email, institution, and position. No vote or methodology file was obtained. Jurisdiction coverage, county definitions, and suppression remain unverified. The 24-field record, 24 request records, 22 response hashes, release inventory, size cap, and credential scan passed.
-Row 52: complete. Recommend Ready for row 52. The official Senate workbook returned HTTP 200 without credentials or consent. The publisher requests citation and states no other reuse restriction for the workbook. The April 11, 2018 release is a single cross-section, not an annual series. The verified workbook contains 3,142 distinct county and county-equivalent FIPS codes across all 50 states and DC, with no territories. It has 2,992 numerical index scores and 150 blanks. The workbook has 95 main scores without an all-four-subindices score; the report describes 103 scores obtained by omitting violent crime. The reason for the difference remains unverified. The linked record documents alternate-route failures, exact attribution, request logs, and validation. All saved response hashes and size checks passed. Credential-pattern scans found no matches.
-Row 53: partial. Source API-call limit reached. Preserved artifacts require review.
+Row 54: complete. Recommend Ready for row 54. The permitted Census Bureau file route returned the original 2025 file (1,062,648 bytes). Validation found 3,235 five-character county GEOIDs, 18,958 directed neighbor records with matching reverse records, no self-pairs, and 10 counties with blank neighbor fields. The publisher lists 2023–2025 in scope, 2010 as the preceding vintage, and 2026 outside scope. Other vintages passed header checks only. The original 2010 publication date and a fixed October release schedule remain unverified. The 24-field record, receipts, hashes, size checks, and credential-pattern scan of all 22 artifacts passed.
+Row 57: partial. Source API-call limit reached. Preserved artifacts require review.
+Row 59: blocked. Recommend Needs Luke for row 59. Official FHWA and Bureau of Transportation Statistics metadata identify two National Highway System polyline vintages: May 1, 2024 and August 8, 2025. This is the designated network, not a general highway inventory. Both vintages require the original, unmodified metadata to accompany every data transfer. No geometry query or bulk header request was made before that condition was settled. The official archive returned HTTP 403, so earlier vintages, jurisdiction coverage, and export sizes remain unverified. All 24 receipt hashes and size checks passed. The credential scan found no matches.
 
 **Reason**
 

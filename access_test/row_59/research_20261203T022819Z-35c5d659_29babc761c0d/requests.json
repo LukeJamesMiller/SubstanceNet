@@ -1,0 +1,377 @@
+[
+  {
+    "name": "fhwa-robots",
+    "role": "robots",
+    "method": "GET",
+    "url": "https://www.fhwa.dot.gov/robots.txt",
+    "time_utc": "2026-12-03T04:08:15.889463+00:00",
+    "status": 200,
+    "headers": {
+      "content-type": "text/plain",
+      "last-modified": "Fri, 09 Jan 2026 17:26:08 GMT",
+      "server": "",
+      "content-length": "2593"
+    },
+    "bytes": 2593,
+    "sha256": "ff067b9f7f861db930cefb1e46dd9a9ba945bb81aa7ffdcc90f953b679c0119d",
+    "body": "fhwa-robots.response"
+  },
+  {
+    "name": "dot-robots",
+    "role": "robots",
+    "method": "GET",
+    "url": "https://www.transportation.gov/robots.txt",
+    "time_utc": "2026-12-03T04:08:16.220786+00:00",
+    "status": 403,
+    "headers": {
+      "server": "AkamaiGHost",
+      "content-type": "text/html",
+      "content-length": "386"
+    },
+    "bytes": 386,
+    "sha256": "9aa9cd6a9e40485b8de1d386667377e7a3b0eccc2d251ee36edb3541f1250e9f",
+    "body": "dot-robots.response"
+  },
+  {
+    "name": "bts-robots",
+    "role": "robots",
+    "method": "GET",
+    "url": "https://www.bts.gov/robots.txt",
+    "time_utc": "2026-12-03T04:08:16.338166+00:00",
+    "status": 403,
+    "headers": {
+      "server": "AkamaiGHost",
+      "content-type": "text/html",
+      "content-length": "375"
+    },
+    "bytes": 375,
+    "sha256": "1abfa30a97eab826a01bf2486f4c7067d6f95bfb234861d62ad605419adbf930",
+    "body": "bts-robots.response"
+  },
+  {
+    "name": "arcgis-robots",
+    "role": "robots",
+    "method": "GET",
+    "url": "https://www.arcgis.com/robots.txt",
+    "time_utc": "2026-12-03T04:08:16.449365+00:00",
+    "status": 200,
+    "headers": {
+      "content-type": "text/plain",
+      "content-length": "61",
+      "server": "ArcGIS Online",
+      "last-modified": "Wed, 11 Nov 2026 04:38:03 GMT"
+    },
+    "bytes": 61,
+    "sha256": "d9da31493f06281ceebc4eaff54a0ba0cd4bc00f01217e6dbec7f084b263730d",
+    "body": "arcgis-robots.response"
+  },
+  {
+    "name": "geodata-robots",
+    "role": "robots",
+    "method": "GET",
+    "url": "https://geodata.bts.gov/robots.txt",
+    "time_utc": "2026-12-03T04:08:16.572671+00:00",
+    "status": 200,
+    "headers": {
+      "content-type": "text/plain; charset=utf-8",
+      "content-length": "192"
+    },
+    "bytes": 192,
+    "sha256": "19d25f23af8678792f872a55348ae6413151343e82565770171c8da5dba4eaa7",
+    "body": "geodata-robots.response"
+  },
+  {
+    "name": "fhwa-privacy",
+    "role": "terms",
+    "method": "GET",
+    "url": "https://www.fhwa.dot.gov/privacy.cfm",
+    "time_utc": "2026-12-03T04:08:24.239633+00:00",
+    "status": 301,
+    "headers": {
+      "content-type": "text/html; charset=UTF-8",
+      "location": "https://www.transportation.gov/privacy",
+      "server": "",
+      "content-length": "161"
+    },
+    "bytes": 161,
+    "sha256": "d975954793b1667f581962e1071c88435933a875ea1ce45500f1a168f01284eb",
+    "body": "fhwa-privacy.response"
+  },
+  {
+    "name": "dot-policy",
+    "role": "terms",
+    "method": "GET",
+    "url": "https://www.transportation.gov/web-policies",
+    "time_utc": "2026-12-03T04:08:24.571479+00:00",
+    "status": 403,
+    "headers": {
+      "server": "AkamaiGHost",
+      "content-type": "text/html",
+      "content-length": "388"
+    },
+    "bytes": 388,
+    "sha256": "43be995a5fa08b0f3452eaa9eb9ec85ca6f0d218c7696c95b6e9b6face870a14",
+    "body": "dot-policy.response"
+  },
+  {
+    "name": "bts-policy",
+    "role": "terms",
+    "method": "GET",
+    "url": "https://www.bts.gov/website-policies",
+    "time_utc": "2026-12-03T04:08:24.676244+00:00",
+    "status": 403,
+    "headers": {
+      "server": "AkamaiGHost",
+      "content-type": "text/html",
+      "content-length": "381"
+    },
+    "bytes": 381,
+    "sha256": "a5b3efe9dd268cd67e0d7881ffee279bd43713571d1c2bbb5c982fe54de8c0bd",
+    "body": "bts-policy.response"
+  },
+  {
+    "name": "arcgis-search",
+    "role": "documentation",
+    "method": "GET",
+    "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=30&q=title%3A%22National%20Highway%20System%22%20AND%20%28type%3A%22Feature%20Service%22%20OR%20type%3A%22Shapefile%22%29",
+    "time_utc": "2026-12-03T04:08:24.779882+00:00",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "server": "ArcGIS Online"
+    },
+    "bytes": 155485,
+    "sha256": "6d13031edd4e9b258d07b07d270400f5ecb83940a8e6b586ecdf2c22ff911702",
+    "body": "arcgis-search.response"
+  },
+  {
+    "name": "arcgis-policy",
+    "role": "terms",
+    "method": "GET",
+    "url": "https://www.arcgis.com/home/termsofuse.html",
+    "time_utc": "2026-12-03T04:08:24.926146+00:00",
+    "status": 200,
+    "headers": {
+      "content-type": "text/html",
+      "content-length": "211658",
+      "server": "ArcGIS Online",
+      "last-modified": "Tue, 01 Dec 2026 02:51:07 GMT"
+    },
+    "bytes": 211658,
+    "sha256": "726f971258824e45a58fca3a7ed5966777350e53843d726d12ea7b2bc1f84581",
+    "body": "arcgis-policy.response"
+  },
+  {
+    "name": "data-gov-robots",
+    "role": "robots",
+    "method": "GET",
+    "url": "https://catalog.data.gov/robots.txt",
+    "time_utc": "2026-12-03T04:08:25.124974+00:00",
+    "status": 200,
+    "headers": {
+      "content-type": "text/plain; charset=utf-8",
+      "content-length": "157",
+      "last-modified": "Wed, 02 Dec 2026 21:29:43 GMT"
+    },
+    "bytes": 157,
+    "sha256": "8c5ed3bd234a802efe10349b17749c514dd58315d5b7c1a8197cd589af93517d",
+    "body": "data-gov-robots.response"
+  },
+  {
+    "name": "ntad-item",
+    "role": "terms",
+    "method": "GET",
+    "url": "https://www.arcgis.com/sharing/rest/content/items/dce9f09392eb474c8ad8e6a78416279b?f=json",
+    "time_utc": "2026-12-03T04:08:34.841414+00:00",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "server": "ArcGIS Online"
+    },
+    "bytes": 3991,
+    "sha256": "d68d784446c2325418e168b3c214726c1936db3f5309bb4603fe644c60866970",
+    "body": "ntad-item.response"
+  },
+  {
+    "name": "fhwa-item",
+    "role": "terms",
+    "method": "GET",
+    "url": "https://www.arcgis.com/sharing/rest/content/items/21b8fa95d93d4669b15f73178f32545c?f=json",
+    "time_utc": "2026-12-03T04:08:34.973763+00:00",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "server": "ArcGIS Online"
+    },
+    "bytes": 4332,
+    "sha256": "6bfc351831991d729b79be6f6db64c531b0cc94a9476c0a10aad7efc18674bd9",
+    "body": "fhwa-item.response"
+  },
+  {
+    "name": "ntad-iso",
+    "role": "documentation",
+    "method": "GET",
+    "url": "https://www.arcgis.com/sharing/rest/content/items/dce9f09392eb474c8ad8e6a78416279b/info/metadata/metadata.xml?format=default",
+    "time_utc": "2026-12-03T04:08:35.098440+00:00",
+    "status": 200,
+    "headers": {
+      "content-type": "text/xml",
+      "server": "ArcGIS Online"
+    },
+    "bytes": 12141,
+    "sha256": "e4c5536a3293b319d4ac9b381ee6a2b051491471d01e39ac34a0a2a7316207c9",
+    "body": "ntad-iso.response"
+  },
+  {
+    "name": "services-robots",
+    "role": "robots",
+    "method": "GET",
+    "url": "https://services.arcgis.com/robots.txt",
+    "time_utc": "2026-12-03T04:08:35.392528+00:00",
+    "status": 403,
+    "headers": {},
+    "bytes": 11,
+    "sha256": "82e45382e7d625da9fd553fe7ffad1cc3723573f619e00b822f856bfa7919749",
+    "body": "services-robots.response"
+  },
+  {
+    "name": "data-gov-search",
+    "role": "documentation",
+    "method": "GET",
+    "url": "https://catalog.data.gov/api/3/action/package_search?q=title%3A%22National+Highway+System%22&rows=25",
+    "time_utc": "2026-12-03T04:08:45.586003+00:00",
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": "36"
+    },
+    "bytes": 36,
+    "sha256": "8645212e2a6dda613ea2084ea24cf62a4e6aac2c3a34c74d1e219337d3a1f609",
+    "body": "data-gov-search.response"
+  },
+  {
+    "name": "nts-archives",
+    "role": "documentation",
+    "method": "GET",
+    "url": "https://www.bts.gov/geospatial/national-transportation-atlas-database",
+    "time_utc": "2026-12-03T04:08:45.762575+00:00",
+    "status": 403,
+    "headers": {
+      "server": "AkamaiGHost",
+      "content-type": "text/html",
+      "content-length": "426"
+    },
+    "bytes": 426,
+    "sha256": "f9136680c74822c1df95e43445f7afbdc3fe0bc8461058d0a5bedf2e94c4f506",
+    "body": "nts-archives.response"
+  },
+  {
+    "name": "ntad-layer",
+    "role": "documentation",
+    "method": "GET",
+    "url": "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Highway_System/FeatureServer/0?f=json",
+    "time_utc": "2026-12-03T04:09:03.808423+00:00",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "content-length": "21473",
+      "last-modified": "Thu, 07 May 2026 19:49:08 GMT"
+    },
+    "bytes": 21473,
+    "sha256": "51d5a7ef7859318f0dfa2f0de5a3e4444878c40f6232b483e803c5d32f8196be",
+    "body": "ntad-layer.response"
+  },
+  {
+    "name": "fhwa-layer",
+    "role": "documentation",
+    "method": "GET",
+    "url": "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/National_Highway_System_NHS/FeatureServer/0?f=json",
+    "time_utc": "2026-12-03T04:09:04.059360+00:00",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "content-length": "97"
+    },
+    "bytes": 97,
+    "sha256": "abf924a5418691157d181a1f7dea9a24d42a3ff89056f4cf628360674d2d0513",
+    "body": "fhwa-layer.response"
+  },
+  {
+    "name": "doi-robots",
+    "role": "robots",
+    "method": "GET",
+    "url": "https://doi.org/robots.txt",
+    "time_utc": "2026-12-03T04:09:04.308049+00:00",
+    "status": 301,
+    "headers": {
+      "content-length": "0",
+      "location": "https://www.doi.org/robots.txt",
+      "server": "cloudflare"
+    },
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "body": "doi-robots.response"
+  },
+  {
+    "name": "bts-items",
+    "role": "documentation",
+    "method": "GET",
+    "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=100&q=title%3A%22National%20Highway%20System%22%20AND%20owner%3AUSDOT_BTS",
+    "time_utc": "2026-12-03T04:09:04.428089+00:00",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "server": "ArcGIS Online"
+    },
+    "bytes": 16833,
+    "sha256": "24aa563f34243b27f8682af85e5c096dfc18c885c022d7171afa81a4af2fa0a1",
+    "body": "bts-items.response"
+  },
+  {
+    "name": "ntad-portal",
+    "role": "documentation",
+    "method": "GET",
+    "url": "https://geodata.bts.gov/datasets/usdot::national-highway-system-nhs/about",
+    "time_utc": "2026-12-03T04:10:04.575817+00:00",
+    "status": 200,
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "content-length": "52468"
+    },
+    "bytes": 52468,
+    "sha256": "94df96e13bad54c0d10b9e94ebbf68c02b2366857ca889b9fecc04ce67d579c5",
+    "body": "ntad-portal.response"
+  },
+  {
+    "name": "fhwa-service",
+    "role": "documentation",
+    "method": "GET",
+    "url": "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/National_Highway_System_NHS/FeatureServer?f=json",
+    "time_utc": "2026-12-03T04:10:13.830645+00:00",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "content-length": "5115",
+      "last-modified": "Fri, 23 May 2025 22:59:20 GMT"
+    },
+    "bytes": 5115,
+    "sha256": "989334aa5667f689905300d53734a639db50125c4ee9f9ecc756e112de5cbc52",
+    "body": "fhwa-service.response"
+  },
+  {
+    "name": "bts-archive",
+    "role": "documentation",
+    "method": "GET",
+    "url": "https://www.bts.gov/geospatial/national-transportation-atlas-database/archivedata",
+    "time_utc": "2026-12-03T04:10:23.299552+00:00",
+    "status": 403,
+    "headers": {
+      "server": "AkamaiGHost",
+      "content-type": "text/html",
+      "content-length": "442"
+    },
+    "bytes": 442,
+    "sha256": "5dd19aab8d0dde183592c6de73e59cdbd0760ca189093601553916915441b82e",
+    "body": "bts-archive.response"
+  }
+]
