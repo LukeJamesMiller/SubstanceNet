@@ -193,14 +193,16 @@ Review large-source storage decisions using existing file inventories, particula
 <!-- substancenet-supervisor-status:start -->
 ## Supervisor Status
 
-- **State:** running
+- **State:** stopped
 - **Run:** 20261203T022819Z-35c5d659
-- **Updated (UTC):** 2026-12-03T04:30:45.604024+00:00
+- **Updated (UTC):** 2026-12-03T04:31:45.070617+00:00
 - **Completed work units:** 16
-- **Source progress:** 61/61 investigated; 43 Ready; 8 Deferred; 9 Needs Luke; 0 No route; 1 Out
+- **Source progress:** 61/61 investigated; 43 Ready; 7 Deferred; 10 Needs Luke; 0 No route; 1 Out
+- **Research recovery checkpoints:** /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T022819Z-35c5d659/batch_0001.json, /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T022819Z-35c5d659/batch_0002.json, /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T022819Z-35c5d659/batch_0003.json, /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T022819Z-35c5d659/batch_0004.json, /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T022819Z-35c5d659/batch_0005.json, /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T022819Z-35c5d659/batch_0006.json, /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T022819Z-35c5d659/batch_0007.json, /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T022819Z-35c5d659/batch_0008.json, /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T022819Z-35c5d659/batch_0009.json, /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T022819Z-35c5d659/batch_0010.json, /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T022819Z-35c5d659/batch_0011.json, /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T022819Z-35c5d659/batch_0012.json, /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T022819Z-35c5d659/batch_0013.json, /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T022819Z-35c5d659/batch_0014.json, /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T022819Z-35c5d659/batch_0015.json, /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T022819Z-35c5d659/batch_0016.json, /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T022819Z-35c5d659/batch_0017.json
+- **Ordinary work published:** 28 project publication operation(s) completed. Unfinished changes, if any, remain local.
 - **Run report path:** results/20261203T022819Z-35c5d659.md
-- **Run API estimate:** $45.523115
-- **Project API estimate:** $108.208619
+- **Run API estimate:** $46.118205
+- **Project API estimate:** $108.803708
 
 **Latest source investigations (subject to coordinator review)**
 
@@ -210,10 +212,10 @@ Row 60: complete. One HEAD request to the previously untested October 13, 2021 c
 
 **Reason**
 
-Source workers returned evidence for coordinator review.
+BudgetExceeded: Request reservation $3.883420 exceeds the remaining allowance $3.881795.
 
 **Next action**
 
-Review and register the imported evidence; continue with untouched sources.
+Start another manual run when ready; use --resume-incomplete if unfinished changes remain.
 
 <!-- substancenet-supervisor-status:end -->
