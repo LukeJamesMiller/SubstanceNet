@@ -477,7 +477,7 @@ Ruling: Approved, option (a). Authorize testing and distribution of the May 2024
 
 Acted on: 2026-12-03, c8c95db.
 
-## Q-023 (open)
+## Q-023 (ruled)
 
 Asked: 2026-12-03
 
@@ -493,7 +493,9 @@ Done meanwhile: Verified separate August 2020 and October 2021 releases in the p
 
 Ruling:Approved, option (a). Follow the January 2026 file’s temporary signed redirect for a HEAD request only, after checking the destination rules. Keep the signed query in memory and record sanitized provenance. Do not download the data body or include 2026 observations. Preserve the separate historical-route failures and do not repeat the already failed October 2021 request without a new lead.
 
-## Q-024 (open)
+Acted on: 2026-12-03, 12fff67.
+
+## Q-024 (ruled)
 
 Asked: 2026-12-03
 
@@ -512,6 +514,9 @@ Ruling:Approved, option (c), modified to use GitHub Release assets for the origi
 Inventory the files, calculate the total size, and prepare automated downloading and publication now. Once the source list is approved, download, verify, and publish the selected files automatically. Organize releases within GitHub’s asset limits. Preserve the original files without filtering job types or replacing observations with aggregates.
 
 No manual downloads or separate storage-provider decision are required. Record any concrete capacity or platform failure in STATUS.md, identifying the affected operation and required remedy. Continue unaffected work.
+
+Acted on: 2026-12-03, 12fff67.
+
 ## Q-025 (ruled)
 
 Asked: 2026-12-03
