@@ -409,9 +409,7 @@ Blocked: Verification of the county vote file, its geography and its markers. No
 
 Done meanwhile: Verified 17 in-period versions from public metadata. Both current return-file headers and the methodology request returned HTTP 400. The [guestbook configuration](https://dataverse.harvard.edu/api/guestbooks/458) confirms four required identity fields. No guestbook was submitted.
 
-Ruling:
-
-
+Ruling:Approved, option (a), subject to my personal acceptance of the displayed guest terms. I will complete the guestbook myself and supply the original version 17 returns CSV, file ID 13256842, if it is at most 10 MB, together with the public terms and retrieval provenance. Do not submit personal information on my behalf. Keep the file test pending until the original is received and validated. No account registration or separate API agreement is authorized. File is at: https://github.com/LukeJamesMiller/SubstanceNet/blob/main/dataverse_files.zip
 
 License/Data Use Agreement
 Our Community Norms as well as good scientific practices expect that proper credit is given via citation. Please use the data citation shown on the dataset page.
@@ -442,7 +440,7 @@ Blocked: Reading the product license and codebook on the identified route. No cr
 
 Done meanwhile: Verified the August 2022 county resource listing (717,799 advertised bytes). The license and README returned HTTP 302 to signed destinations. Neither destination was contacted. The package labels the license “Other”; that is not evidence that redistribution is either permitted or forbidden.
 
-Ruling:
+Ruling:Approved, option (a). Follow the official package’s signed redirects for its license and README after checking the destination rules. Keep signed query values in memory only. Record the unsigned public request, destination host and path, retrieval time, response hash, and a withheld-query label. Read and report the actual terms. This ruling does not accept an unknown license or authorize county-data downloads.
 
 ## Q-022 (open)
 
@@ -458,7 +456,7 @@ Blocked: A one-feature access test and publication under the metadata condition.
 
 Done meanwhile: Verified the two vintage labels and the polyline schema. The archive returned HTTP 403. No geometry was requested and no county intersection was made.
 
-Ruling:
+Ruling: Approved, option (a). Authorize testing and distribution of the May 2024 and August 2025 NHS vintages. Include each vintage’s complete original metadata, unchanged, with every full or partial distribution. Preserve the required acknowledgment. A citation alone does not replace the metadata requirement. Proceed with the one-feature access test.
 
 ## Q-023 (open)
 
@@ -474,7 +472,7 @@ Blocked: Verification of the current file’s final headers only. No data downlo
 
 Done meanwhile: Verified separate August 2020 and October 2021 releases in the publisher’s catalog history. Both historical file addresses tested returned HTTP 404. A different October 2021 resource identifier remains a technical lead.
 
-Ruling:
+Ruling:Approved, option (a). Follow the January 2026 file’s temporary signed redirect for a HEAD request only, after checking the destination rules. Keep the signed query in memory and record sanitized provenance. Do not download the data body or include 2026 observations. Preserve the separate historical-route failures and do not repeat the already failed October 2021 request without a new lead.
 
 ## Q-024 (open)
 
@@ -490,8 +488,11 @@ Blocked: The storage or scope choice for collection, not the Ready access findin
 
 Done meanwhile: Verified one Wyoming file against its publisher checksum. It contains 25,321 directed block pairs. The national total size remains unmeasured.
 
-Ruling:
+Ruling:Approved, option (c), modified to use GitHub Release assets for the original compressed files. Keep the collector, file manifest, source and release URLs, sizes, checksums, and provenance in the Git repository.
 
+Inventory the files, calculate the total size, and prepare automated downloading and publication now. Once the source list is approved, download, verify, and publish the selected files automatically. Organize releases within GitHub’s asset limits. Preserve the original files without filtering job types or replacing observations with aggregates.
+
+No manual downloads or separate storage-provider decision are required. Record any concrete capacity or platform failure in STATUS.md, identifying the affected operation and required remedy. Continue unaffected work.
 ## Q-025 (open)
 
 Asked: 2026-12-03
@@ -506,7 +507,7 @@ Blocked: Inclusion of the discontinued county-pair product in the fixed-list pro
 
 Done meanwhile: Verified HTTP 200 headers for seven county-pair workbooks and one fixed-width file. Each exceeds 10 MB; no numerical file was downloaded.
 
-Ruling:
+Ruling:Approved, option (a). Retain the original county-to-county migration product in the fixed-source-list proposal through the final 2016–2020 estimates. Leave later county-pair observations absent. Do not substitute previous-state identifiers or carry historical values forward. This retains the candidate; it does not approve the full source list or start collection.
 
 ## Q-026 (open)
 
@@ -522,4 +523,4 @@ Blocked: The original county file test and publication under these two condition
 
 Done meanwhile: Verified the 2016, 2018, 2020 and 2021 LandScan USA daytime metadata and the publisher’s attribution license. Daytime population is an adjunct field, not part of the vulnerability ranking. No numerical county file was requested.
 
-Ruling:
+Ruling:Approved, option (a). Authorize the direct county-file test and publication under the stated CDC conditions. Preserve original observations, geography, notices, and edition-specific attribution, including applicable LandScan attribution. State that the originals are available free from CDC and identify derived outputs separately as SubstanceNet calculations. Proceed with the small 2022 District of Columbia test. This does not authorize systematic Esri retrieval or extend LandScan’s license to the entire file.
