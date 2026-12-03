@@ -172,25 +172,33 @@ The dated investigations above describe the barriers before the new rulings. The
 
 - Row 59: The authorized August 2025 query returned one polyline with 3,597 coordinate pairs. Its ZIP includes the unchanged vintage metadata and required acknowledgment. The separate May layer, earlier vintages and full export sizes remain unverified. Use layer 16 for May and check metadata before any transfer. See the [access supplement](access_test/row_59/research_20261203T193537Z-9fe6a610_d86a1e87d0d7/supplement.md).
 
-Q-018, Q-020, Q-021, Q-023 and Q-024 still need implementation. Luke has ruled on all five. Review the supplied Eviction Lab HTML and Dataverse ZIP, then update their records. New row 14 and row 15 browser notes are now in the checkout. Recheck these before retrying a failed route. Inventory LEHD and prepare release automation without collecting any files. Check large-source storage for rows 18 and 47. Seven sources remain technically Deferred. Collection waits for a fixed-list ruling.
+- Row 45: Luke supplied a rendered directory with 15 objects. Two county CSVs are labeled 2000–2018 and 4 MB each. The directory declares ODC-BY 1.0. Both hosts exclude automation. The capture has no retrieval time or successful file response. Q-028 requests one manual file test. [Evidence](access_test/row_45/research_20261203T193537Z-9fe6a610_d65ac702e8ea/supplement.md).
+
+- Row 51: The supplied ZIP passed CRC checks. The returns member matches version 20, file 13573089, not version 17, file 13256842. Version 20 was published in 2026 and the original is 10,222,208 bytes. No extracted file was retained. Under Q-020 the version 17 depositor original (TSV, 8,614,032 bytes), unsigned address and retrieval time remain due. Do not submit guestbook information for Luke. [Evidence](access_test/row_51/research_20261203T193537Z-9fe6a610_6276bd2182b3/supplement.md).
+
+- Row 53: The storage robots request returned 403. Under Q-002 it sets no robots rule. The authorized license and README requests then returned 200. Their signed query strings were not retained. The license requires pass-through and prohibits use that could identify an individual. No county file was requested. Q-029 concerns use under the actual license. [Evidence](access_test/row_53/research_20261203T193537Z-9fe6a610_aeed8d4d4d9f/supplement.md).
+
+The owner uploaded `CAINC35.zip` in `ed6fd84`. It is 22,604,331 bytes. Do not copy it into the access test. Q-027 still awaits the ruling and browser provenance; the upload alone does not verify the source address or retrieval time.
+
+Q-023 and Q-024 still need implementation. Q-020 awaits the corrected original. Q-027 through Q-029 await rulings. New row 14 and row 15 browser notes are now in the checkout. Recheck these before retrying a failed route. Inventory LEHD and prepare release automation without collecting any files. Check large-source storage for rows 18 and 47. Seven sources remain technically Deferred. Collection waits for a fixed-list ruling.
 
 <!-- substancenet-supervisor-status:start -->
 ## Supervisor Status
 
 - **State:** running
 - **Run:** 20261203T193537Z-9fe6a610
-- **Updated (UTC):** 2026-12-03T19:44:51.010105+00:00
-- **Completed work units:** 1
-- **Source progress:** 61/61 investigated; 47 Ready; 7 Deferred; 6 Needs Luke; 0 No route; 1 Out
+- **Updated (UTC):** 2026-12-03T19:48:58.066620+00:00
+- **Completed work units:** 2
+- **Source progress:** 61/61 investigated; 49 Ready; 7 Deferred; 4 Needs Luke; 0 No route; 1 Out
 - **Run report path:** results/20261203T193537Z-9fe6a610.md
-- **Run API estimate:** $3.870015
-- **Project API estimate:** $112.673723
+- **Run API estimate:** $5.614776
+- **Project API estimate:** $114.418484
 
 **Latest source investigations (subject to coordinator review)**
 
-Row 36: complete. Q-017 follow-up found no permitted automated route to BEA’s historical CAINC35 table. The official archive index redirected to a robots-excluded path, which was not requested. The public iTable menu does not list CAINC35, and the same-vintage county workbook contains only per capita personal income. BEA documents detailed transfer receipts for over 3,100 counties, but the archive’s actual years and geography remain unverified. All 16 request receipts and the alternate workbook passed the applicable evidence checks. County personal income and county GDP remain Ready. No collection began.
-Row 46: complete. Recommend Ready under Q-019. Both destination HEAD requests returned HTTP 403, but one-byte range requests returned HTTP 206 and established archive sizes. The 39,597,251-byte Arrest Master File exceeded the test limit and was not downloaded; no arrest counts were checked. The original 1,830,410-byte Vermont incident ZIP passed hash, integrity, schema, and join checks and contained 1,504 suspected-drug records. All 340 records with a Not Reported unit contained the literal quantity 1.000, which does not establish a measured quantity. Signed queries stayed in memory, and no embedded key was used. Full period and jurisdiction coverage remain unverified.
-Row 59: complete. Recommend Ready for row 59. Under Q-022, the Bureau of Transportation Statistics API returned exactly one August 2025 WGS 84 polyline. The verified ZIP contains the unchanged feature response, complete original August 2025 item and layer metadata, the required acknowledgment, and request receipts. May 2024 item metadata was verified, but no May geometry was requested. Earlier vintages, national coverage, and full export sizes remain unverified. No county overlay or bulk download was performed.
+Row 45: complete. Registered and validated the Q-018 browser capture offline. It contains a rendered inventory of 15 objects, including separate county modeled-estimate and proprietary CSVs labeled 2000–2018, each listed at 4 MB. The publisher declares ODC-BY 1.0 and supplies the required citation. The capture does not establish exact file sizes, browser retrieval time, or successful file access. The documented robots exclusions still prevent an automated test. No network requests, downloads, or form submissions occurred. Q-018 can close as a documentation handoff; row 45 still needs a manual file test.
+Row 51: complete. Keep row 51 Needs Luke under Q-020. All three ZIP members passed integrity and publisher checksum checks, but the returns member is the version 20 original CSV (file 13573089), released in 2026 and 10,222,208 bytes uncompressed. The requested version 17 original (file 13256842) is an 8,614,032-byte TSV, not a CSV, and is absent. The supplement records the archive provenance, member hashes, and observed version 20 coverage and markers. The existing handoff still needs the unchanged version 17 original, unsigned source address, and browser retrieval time. No network requests were made and no guestbook answers were copied.
+Row 53: complete. Implemented Q-021 for documentation only. The storage robots request returned HTTP 403, which sets no robots rule under Q-002. Both signed document requests returned HTTP 200. The license and README PDFs were retained unchanged, parsed, and verified against their recorded sizes and SHA-256 hashes. Signed queries were not retained. No county CSV request was made. Recommend Needs Luke: the license permits redistribution but requires recipients to receive and remain subject to the license, and prohibits uses that could identify individuals, including through data linkage.
 
 **Reason**
 

@@ -100,6 +100,12 @@ For row 46 ([Q-019](../QUESTIONS.md#q-019-ruled)): For the specified Arrest Mast
 
 For row 59 ([Q-022](../QUESTIONS.md#q-022-ruled)): Test and distribute the May 2024 and August 2025 vintages only with the complete original vintage metadata unchanged in each full or partial distribution. Preserve the required acknowledgment. Test one feature.
 
+For row 45 ([Q-018](../QUESTIONS.md#q-018-ruled)): Accept the signed-out browser capture for the county inventory and public notices as documentation only. This does not accept an unknown license or authorize a data download.
+
+For row 51 ([Q-020](../QUESTIONS.md#q-020-open)): Luke may perform the signed-out guestbook download personally if he accepts the displayed terms. Verify the original version 17 returns file ID 13256842 (at most 10 MB), terms and retrieval provenance. Keep the test pending until the correct original is received and validated. Do not submit personal information on his behalf, register an account or accept a separate API agreement.
+
+For row 53 ([Q-021](../QUESTIONS.md#q-021-ruled)): Follow the official package redirects for its license and README only after checking destination rules. Keep signed queries in memory. Record the public request, destination host and path, time, hash and withheld-query label. Read and report the terms. This does not accept the license or authorize a county-data download.
+
 ### 2.4 Test fetch
 
 - A test fetch is the smallest real request that proves a route returns the data. One file is enough. One API call for one county and one period is enough.

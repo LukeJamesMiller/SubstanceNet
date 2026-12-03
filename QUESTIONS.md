@@ -374,7 +374,7 @@ Ruling:Approved, option (a). Retain CAINC35 as a historical candidate in the fix
 
 Acted on: 2026-12-03, c8c95db.
 
-## Q-018 (open)
+## Q-018 (ruled)
 
 Asked: 2026-12-03
 
@@ -389,6 +389,8 @@ Blocked: Verification of the county-file terms and route, not approval of a lice
 Done meanwhile: Verified the publisher’s documentation of the 2000–2018 national series, including two years in scope. No county file or header was requested. The separate weekly and monthly tracking files do not establish national county coverage for 2019–2025.
 
 Ruling:Approved, option (a). I will provide a signed-out browser capture of the county-file inventory and public reuse notices. Treat this as a documentation task, not acceptance of an unknown license or authorization to download data. Keep the documentation handoff pending until the capture is received and registered. Review it when supplied and continue other sources meanwhile. Saved page: https://raw.githubusercontent.com/LukeJamesMiller/SubstanceNet/refs/heads/main/Eviction%20Lab%20Data%20Downloads.html
+
+Acted on: 2026-12-03, 5ba3049.
 
 ## Q-019 (ruled)
 
@@ -439,7 +441,7 @@ Position
 NSF NRT Fellow
 
 
-## Q-021 (open)
+## Q-021 (ruled)
 
 Asked: 2026-12-03
 
@@ -454,6 +456,8 @@ Blocked: Reading the product license and codebook on the identified route. No cr
 Done meanwhile: Verified the August 2022 county resource listing (717,799 advertised bytes). The license and README returned HTTP 302 to signed destinations. Neither destination was contacted. The package labels the license “Other”; that is not evidence that redistribution is either permitted or forbidden.
 
 Ruling:Approved, option (a). Follow the official package’s signed redirects for its license and README after checking the destination rules. Keep signed query values in memory only. Record the unsigned public request, destination host and path, retrieval time, response hash, and a withheld-query label. Read and report the actual terms. This ruling does not accept an unknown license or authorize county-data downloads.
+
+Acted on: 2026-12-03, 5ba3049.
 
 ## Q-022 (ruled)
 
@@ -558,5 +562,39 @@ Blocked: Verification of CAINC35 access, size and coverage. No credential is req
 
 Done meanwhile: Checked the permitted archive index, 77-entry iTable menu and same-release county workbook. The archive index redirected to an excluded path. The workbook contains per capita income, not CAINC35. The county income and real GDP tests remain valid.
 
+
 Ruling: (a).  It's here. https://github.com/LukeJamesMiller/SubstanceNet/blob/main/CAINC35.zip 
 Accessed 202612031350.
+
+## Q-028 (open)
+
+Asked: 2026-12-03
+
+Question: Will you test the row 45 Eviction Lab county modeled-estimates CSV by hand?
+
+Options: (a) Open the [national download directory](https://data-downloads.evictionlab.org/#estimating-eviction-prevalance-across-us/) signed out. Inspect the linked README and county estimates codebook for file notices. Locate `county_eviction_estimates_2000_2018.csv`. Record the unsigned addresses, retrieval times, notices, status and exact size. If the file is at most 10 MB and no additional restriction or agreement appears, supply the unchanged original. Otherwise stop before downloading and report the headers, notice or error. Do not use the legacy email form. (b) Leave both county files untested until a permitted automated route appears.
+
+Recommendation: (a). The folder declares ODC-BY 1.0 and lists the county estimates at 4 MB. One file could establish the county identifiers, filing measures and flags for a series that overlaps 2017 and 2018.
+
+Blocked: A real county file test. Both first-party bulk hosts exclude automated access. No credential, registration or separate agreement is requested.
+
+Done meanwhile: Verified the signed-out directory capture under Q-018. It lists 15 objects, including two county CSVs. The separate proprietary series was not tested.
+
+Ruling:
+
+## Q-029 (open)
+
+Asked: 2026-12-03
+
+Question: May SubstanceNet test and redistribute the row 53 Opportunity Insights Social Capital Atlas county file subject to Meta’s license?
+
+Options: (a) Authorize the county test and use under the [actual license](access_test/row_53/research_20261203T193537Z-9fe6a610_aeed8d4d4d9f/evidence/license.pdf). It says, “Redistribution of the Dataset (or any portion of) must include and be subject to this License.” It also says, “You agree not to use the Dataset in any way (including combining the Data with other data sources) that could lead to the identification of any individual.” Keep the license with redistributed Atlas data, retain both citations, comply with applicable law and do not imply endorsement. For the one county file in the official package, handle any signed redirect as in Q-021: check destination rules, keep query values in memory and record sanitized provenance. (b) Decline use under these conditions. Do not request or redistribute the county file.
+
+Recommendation: (a). The county measures can be used at county level without identifying individuals. The license must travel with the Atlas data; ordinary citation alone is insufficient.
+
+Blocked: The numerical county test and publication under these restrictions. No sign-in, payment or owner download is requested.
+
+Done meanwhile: Retrieved and verified the two documentation PDFs under Q-021. The README reports that seven counties were excluded under disclosure restrictions. The advertised 717,799-byte CSV was not requested.
+
+Ruling:
+

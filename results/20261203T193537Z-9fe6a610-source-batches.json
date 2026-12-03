@@ -642,5 +642,186 @@
     "parallelism": 3,
     "review_required": true,
     "checkpoint_path": "/home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T193537Z-9fe6a610/batch_0002.json"
+  },
+  {
+    "results": [
+      {
+        "row": 45,
+        "status": "complete",
+        "summary": "Registered and validated the Q-018 browser capture offline. It contains a rendered inventory of 15 objects, including separate county modeled-estimate and proprietary CSVs labeled 2000\u20132018, each listed at 4 MB. The publisher declares ODC-BY 1.0 and supplies the required citation. The capture does not establish exact file sizes, browser retrieval time, or successful file access. The documented robots exclusions still prevent an automated test. No network requests, downloads, or form submissions occurred. Q-018 can close as a documentation handoff; row 45 still needs a manual file test.",
+        "record": "access_test/row_45/research_20261203T193537Z-9fe6a610_d65ac702e8ea/supplement.md",
+        "proposed_questions": [
+          "Will you test the row 45 county modeled-estimates CSV in a signed-out browser and supply the original file if it is at most 10 MB and no additional restriction or agreement is presented, along with the public addresses, retrieval times, exact sizes, and any notices in the linked README and codebook?"
+        ],
+        "api_calls": 10,
+        "review_required": true,
+        "artifact_paths": [
+          "access_test/row_45/research_20261203T193537Z-9fe6a610_d65ac702e8ea/capture-inventory.json",
+          "access_test/row_45/research_20261203T193537Z-9fe6a610_d65ac702e8ea/inspect_capture.py",
+          "access_test/row_45/research_20261203T193537Z-9fe6a610_d65ac702e8ea/supplement.md"
+        ],
+        "validation_errors": [],
+        "elapsed_seconds": 97.905,
+        "artifacts": [
+          {
+            "path": "access_test/row_45/research_20261203T193537Z-9fe6a610_d65ac702e8ea/capture-inventory.json",
+            "bytes": 6588,
+            "sha256": "62795ad89596ca0d8a7ca8ba6f22dcde704a24fbbae03275ab4eba0b0967aa85"
+          },
+          {
+            "path": "access_test/row_45/research_20261203T193537Z-9fe6a610_d65ac702e8ea/inspect_capture.py",
+            "bytes": 5669,
+            "sha256": "617c63577e6f79785c6e28b421f4479c1d244b1326d003d5342ee79a81a06581"
+          },
+          {
+            "path": "access_test/row_45/research_20261203T193537Z-9fe6a610_d65ac702e8ea/supplement.md",
+            "bytes": 7875,
+            "sha256": "4a708ff7a2988fa7a13d99248245db689a9809c2ad2cb6566a3e46fa4717422c"
+          }
+        ],
+        "recovery_path": null
+      },
+      {
+        "row": 51,
+        "status": "complete",
+        "summary": "Keep row 51 Needs Luke under Q-020. All three ZIP members passed integrity and publisher checksum checks, but the returns member is the version 20 original CSV (file 13573089), released in 2026 and 10,222,208 bytes uncompressed. The requested version 17 original (file 13256842) is an 8,614,032-byte TSV, not a CSV, and is absent. The supplement records the archive provenance, member hashes, and observed version 20 coverage and markers. The existing handoff still needs the unchanged version 17 original, unsigned source address, and browser retrieval time. No network requests were made and no guestbook answers were copied.",
+        "record": "access_test/row_51/research_20261203T193537Z-9fe6a610_6276bd2182b3/supplement.md",
+        "proposed_questions": [],
+        "api_calls": 13,
+        "review_required": true,
+        "artifact_paths": [
+          "access_test/row_51/research_20261203T193537Z-9fe6a610_6276bd2182b3/guest-notice.txt",
+          "access_test/row_51/research_20261203T193537Z-9fe6a610_6276bd2182b3/supplement.md",
+          "access_test/row_51/research_20261203T193537Z-9fe6a610_6276bd2182b3/validate_handoff.py",
+          "access_test/row_51/research_20261203T193537Z-9fe6a610_6276bd2182b3/validation.json"
+        ],
+        "validation_errors": [],
+        "elapsed_seconds": 146.644,
+        "artifacts": [
+          {
+            "path": "access_test/row_51/research_20261203T193537Z-9fe6a610_6276bd2182b3/guest-notice.txt",
+            "bytes": 260,
+            "sha256": "429be3e7394b55f14c0c22328b5ac6da345e61f314b1acc2f06fd7a25e9c9675"
+          },
+          {
+            "path": "access_test/row_51/research_20261203T193537Z-9fe6a610_6276bd2182b3/supplement.md",
+            "bytes": 8645,
+            "sha256": "e314b62099387eb76dc26a668d14edadbf509e69f599cd57f56f213fec97058a"
+          },
+          {
+            "path": "access_test/row_51/research_20261203T193537Z-9fe6a610_6276bd2182b3/validate_handoff.py",
+            "bytes": 6891,
+            "sha256": "2b01c6bc2964f163801f4944c627dcaac5ab9b68705fa0c627ce21f828e9270d"
+          },
+          {
+            "path": "access_test/row_51/research_20261203T193537Z-9fe6a610_6276bd2182b3/validation.json",
+            "bytes": 5338,
+            "sha256": "62e296b8b67c01c0fc6c0df354b2a5e96a5f0c2af8117da0be31edb451d6bd7d"
+          }
+        ],
+        "recovery_path": null
+      },
+      {
+        "row": 53,
+        "status": "complete",
+        "summary": "Implemented Q-021 for documentation only. The storage robots request returned HTTP 403, which sets no robots rule under Q-002. Both signed document requests returned HTTP 200. The license and README PDFs were retained unchanged, parsed, and verified against their recorded sizes and SHA-256 hashes. Signed queries were not retained. No county CSV request was made. Recommend Needs Luke: the license permits redistribution but requires recipients to receive and remain subject to the license, and prohibits uses that could identify individuals, including through data linkage.",
+        "record": "access_test/row_53/research_20261203T193537Z-9fe6a610_aeed8d4d4d9f/supplement.md",
+        "proposed_questions": [
+          "May SubstanceNet test and redistribute the row 53 Social Capital Atlas county file under Meta\u2019s license, keeping redistributed Atlas data subject to the included license and prohibiting uses or linkages that could identify any individual?"
+        ],
+        "api_calls": 16,
+        "review_required": true,
+        "artifact_paths": [
+          "access_test/row_53/research_20261203T193537Z-9fe6a610_aeed8d4d4d9f/check_documents.py",
+          "access_test/row_53/research_20261203T193537Z-9fe6a610_aeed8d4d4d9f/evidence/license-destination.json",
+          "access_test/row_53/research_20261203T193537Z-9fe6a610_aeed8d4d4d9f/evidence/license-public.json",
+          "access_test/row_53/research_20261203T193537Z-9fe6a610_aeed8d4d4d9f/evidence/license.extract.txt",
+          "access_test/row_53/research_20261203T193537Z-9fe6a610_aeed8d4d4d9f/evidence/license.pdf",
+          "access_test/row_53/research_20261203T193537Z-9fe6a610_aeed8d4d4d9f/evidence/readme-destination.json",
+          "access_test/row_53/research_20261203T193537Z-9fe6a610_aeed8d4d4d9f/evidence/readme-public.json",
+          "access_test/row_53/research_20261203T193537Z-9fe6a610_aeed8d4d4d9f/evidence/readme.extract.txt",
+          "access_test/row_53/research_20261203T193537Z-9fe6a610_aeed8d4d4d9f/evidence/readme.pdf",
+          "access_test/row_53/research_20261203T193537Z-9fe6a610_aeed8d4d4d9f/evidence/storage-robots.body",
+          "access_test/row_53/research_20261203T193537Z-9fe6a610_aeed8d4d4d9f/evidence/storage-robots.json",
+          "access_test/row_53/research_20261203T193537Z-9fe6a610_aeed8d4d4d9f/probe_documents.py",
+          "access_test/row_53/research_20261203T193537Z-9fe6a610_aeed8d4d4d9f/supplement.md"
+        ],
+        "validation_errors": [],
+        "elapsed_seconds": 162.106,
+        "artifacts": [
+          {
+            "path": "access_test/row_53/research_20261203T193537Z-9fe6a610_aeed8d4d4d9f/check_documents.py",
+            "bytes": 4031,
+            "sha256": "424ea4675fae886cc511f910ade815da4a0cd9c1a18accafe457a652ead65007"
+          },
+          {
+            "path": "access_test/row_53/research_20261203T193537Z-9fe6a610_aeed8d4d4d9f/evidence/license-destination.json",
+            "bytes": 612,
+            "sha256": "cc74edeaf9042b3b7bd3c22afcfb19632ed6571f9182811147c243bf7278faa2"
+          },
+          {
+            "path": "access_test/row_53/research_20261203T193537Z-9fe6a610_aeed8d4d4d9f/evidence/license-public.json",
+            "bytes": 642,
+            "sha256": "85f08b225315a08eb0569ba084430cd6a262c5c4ee11478f7e8d26d7b686abc2"
+          },
+          {
+            "path": "access_test/row_53/research_20261203T193537Z-9fe6a610_aeed8d4d4d9f/evidence/license.extract.txt",
+            "bytes": 1677,
+            "sha256": "1b1a22fb22546371ab5127c19441a94b87e4c0704b805646bff7a3c033835c40"
+          },
+          {
+            "path": "access_test/row_53/research_20261203T193537Z-9fe6a610_aeed8d4d4d9f/evidence/license.pdf",
+            "bytes": 31736,
+            "sha256": "da52166ec629b316d94f1d87f3331b0f861f8d1204cf1eb9ddf244248e5bbcd6"
+          },
+          {
+            "path": "access_test/row_53/research_20261203T193537Z-9fe6a610_aeed8d4d4d9f/evidence/readme-destination.json",
+            "bytes": 676,
+            "sha256": "1040a3a38ad470e29a80f9b0268517e692c2c6b59a4f44090c00365b22bfbca5"
+          },
+          {
+            "path": "access_test/row_53/research_20261203T193537Z-9fe6a610_aeed8d4d4d9f/evidence/readme-public.json",
+            "bytes": 706,
+            "sha256": "5fa2e3734611aa1eab3b4fb6ccd618bdad94e8b886df3d934aa46a2f5d21284c"
+          },
+          {
+            "path": "access_test/row_53/research_20261203T193537Z-9fe6a610_aeed8d4d4d9f/evidence/readme.extract.txt",
+            "bytes": 45076,
+            "sha256": "4a633ebcd8bbfdd069fda1390b5f0edfa5008d6b67cc49a7dcdb6a3302294f3f"
+          },
+          {
+            "path": "access_test/row_53/research_20261203T193537Z-9fe6a610_aeed8d4d4d9f/evidence/readme.pdf",
+            "bytes": 310184,
+            "sha256": "431f73ada2720112f6eea209377719a8ccac99766a44fa3d6b25ae55b2844723"
+          },
+          {
+            "path": "access_test/row_53/research_20261203T193537Z-9fe6a610_aeed8d4d4d9f/evidence/storage-robots.body",
+            "bytes": 263,
+            "sha256": "c90117953a1206325db41019e09d8fb3c89857fc8a54de7553262b54a19e3696"
+          },
+          {
+            "path": "access_test/row_53/research_20261203T193537Z-9fe6a610_aeed8d4d4d9f/evidence/storage-robots.json",
+            "bytes": 320,
+            "sha256": "13ad8f487e61870b9bd443b77b9689d79019fe8d415ffa0f597d04d5fbe443cf"
+          },
+          {
+            "path": "access_test/row_53/research_20261203T193537Z-9fe6a610_aeed8d4d4d9f/probe_documents.py",
+            "bytes": 7987,
+            "sha256": "23f79a94877a2c3c8163989429aa620d1be87f242a8c3ad38ed5cd570cd737fd"
+          },
+          {
+            "path": "access_test/row_53/research_20261203T193537Z-9fe6a610_aeed8d4d4d9f/supplement.md",
+            "bytes": 8495,
+            "sha256": "49b3582483c72d2f5ae115527425f0a59a7a8f92077d7d2b3815006b0e05c201"
+          }
+        ],
+        "recovery_path": null
+      }
+    ],
+    "elapsed_seconds": 166.225,
+    "api_calls": 39,
+    "parallelism": 3,
+    "review_required": true,
+    "checkpoint_path": "/home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T193537Z-9fe6a610/batch_0003.json"
   }
 ]
