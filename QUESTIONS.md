@@ -378,3 +378,18 @@ Blocked: Verification of the county-file terms and route, not approval of a lice
 Done meanwhile: Verified the publisher’s documentation of the 2000–2018 national series, including two years in scope. No county file or header was requested. The separate weekly and monthly tracking files do not establish national county coverage for 2019–2025.
 
 Ruling:
+## Q-019 (open)
+
+Asked: 2026-12-03
+
+Question: May the row 46 FBI Crime Data Explorer tests follow the download service’s temporary signed links in memory and record the storage addresses without their credential values?
+
+Options: (a) Authorize this handling only for files selected through the [FBI download service](https://cde.ucr.cjis.gov/LATEST/webapp/#/pages/downloads). Record the exact unsigned broker request, the storage host and path, and a redaction label for the signed query. Never publish the live link. Keep the 10 MB test limit. (b) Do not follow the signed links. Leave the agency arrest and incident-file tests pending an unsigned official route. The legacy national table cannot verify either product.
+
+Recommendation: (a). Both 2024 broker requests returned HTTP 200 without an account, but neither response contained data. The storage query authorizes a temporary download and cannot be recorded verbatim in public provenance.
+
+Blocked: Header or numerical tests of the Arrest Master File and the Vermont incident archive. No credential, registration or manual download is requested. This does not authorize use of the website’s embedded API key.
+
+Done meanwhile: Verified separate release selectors, FBI reuse notices and the definitions of suspected drug type and estimated quantity. Preserved sanitized link evidence. No agency arrest count or incident quantity was obtained.
+
+Ruling:
