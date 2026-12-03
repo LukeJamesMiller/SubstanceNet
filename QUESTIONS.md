@@ -299,3 +299,18 @@ Blocked: Publication of the 2022 test ZIP and approval of the public file route.
 Done meanwhile: Recorded the archive inventory, guide, terms and header reply. A worker also retrieved the 2,298,037-byte 2022 ZIP before the fee condition was settled. It was withheld from publication. Its size, hash and archive integrity have been checked. No query account was used.
 
 Ruling:
+## Q-014 (open)
+
+Asked: 2026-12-03
+
+Question: Will you provide the two older CBP nationwide drug seizures releases and their data dictionary by hand if row 23 is selected for collection?
+
+Options: (a) Authorize a manual step for those editions. If selected, open the [CBP attachment list](https://www.cbp.gov/document/stats/nationwide-drug-seizures) in a signed-out browser. Save the original FY19–FY22 and FY20–FY23 CSVs and the December 2022 data dictionary PDF without resaving them. Record each public address and retrieval time, or the error if an attachment is unavailable. No login or payment is requested. (b) Use only the robot-permitted editions. This would leave out two distinct releases and the dictionary unless CBP publishes a permitted alternative. No permitted CSV is labeled as starting before FY2021.
+
+Recommendation: (a). These two releases advertise earlier field-office and sector seizure observations not established by the tested release. Their dates must be checked from the files: the tested FY22–FY25 file actually starts in FY2023.
+
+Blocked: Access to these two CSV editions and the dictionary at their listed paths. The [robots rules](https://www.cbp.gov/robots.txt) disallow automated access. The combined advertised size of the three attachments is 2,365,430 bytes. No download is requested during this access test.
+
+Done meanwhile: Verified one permitted CSV with 7,337 rows. Registered six official CSV release links. Neither catalog search found an alternate route to the two older editions. The source is Ready by the tested route.
+
+Ruling:
