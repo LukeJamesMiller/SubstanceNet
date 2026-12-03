@@ -91,3 +91,5 @@ if __name__ == '__main__':
     parser.add_argument('end_month')
     arguments = parser.parse_args()
     collect(arguments.snapshot, arguments.end_month)
+    from nchs_resource_rates import collect_resource
+    collect_resource(arguments.snapshot, arguments.end_month)

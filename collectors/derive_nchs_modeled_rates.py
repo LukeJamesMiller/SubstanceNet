@@ -25,34 +25,38 @@ def derive(label):
     manifest = json.loads((directory/'manifest.json').read_text())
     rosters = {}
     for path in sorted(directory.glob('*.csv')):
-        code = path.stem
+        code = path.stem.removesuffix('-resource')
         metadata = json.loads((EVIDENCE/(code+'.txt')).read_text())
         sidecar = json.loads((directory/(path.name+'.sidecar.json')).read_text())
         assert digest(path.read_bytes()) == sidecar['sha256'] == manifest['files'][path.name]
-        table = directory/(code+'.long.csv.gz')
+        table = directory/(path.stem+'.long.csv.gz')
         flags, ranges, periods, keys = Counter(), Counter(), Counter(), Counter()
         codes = defaultdict(set)
         dictionary = {}
         with path.open(encoding='utf-8-sig', newline='') as source, table.open('wb') as raw:
             reader = csv.DictReader(source)
-            context = [name for name in reader.fieldnames if name not in UNITS]
+            resource = path.stem.endswith('-resource')
+            headings = {column['fieldName'] if resource else column['name']:column['name'] for column in metadata['columns']}
+            assert reader.fieldnames == list(headings)
+            year_field, code_field = ('year','fips') if resource else ('Year','FIPS')
+            context = [name for name in reader.fieldnames if headings[name] not in UNITS]
             for name in reader.fieldnames:
-                if name in UNITS:
-                    dictionary[name] = dict(source_name=name,definition=name,unit=UNITS[name],note='Publisher column heading. No separate column description in the profile.')
+                if headings[name] in UNITS:
+                    dictionary[name] = dict(source_name=name,definition=headings[name],unit=UNITS[headings[name]],note='Publisher column heading. No separate column description in the profile.')
             with gzip.GzipFile(filename='',fileobj=raw,mode='wb',mtime=0,compresslevel=4) as zipped, io.TextIOWrapper(zipped,encoding='utf-8',newline='') as stream:
                 writer = csv.writer(stream)
                 writer.writerow([*LONG_HEADER,'source_row_number',*context])
                 for number, record in enumerate(reader,1):
-                    year, identifier = record['Year'],record['FIPS']
+                    year, identifier = record[year_field],record[code_field]
                     assert re.fullmatch(r'\d{4,5}',identifier)
                     codes[year].add(identifier)
                     keys[year,identifier] += 1
                     periods[year] += 1
                     for name in dictionary:
                         text = record[name]
-                        flag = 'observed' if name=='Population' else 'modeled_by_source'
+                        flag = 'observed' if headings[name]=='Population' else 'modeled_by_source'
                         numeric = text.replace(',','')
-                        if name==RANGES:
+                        if headings[name]==RANGES:
                             assert re.fullmatch(r'(\d+(\.\d+)?-\d+(\.\d+)?|[<>]\d+|\d+\+)',text)
                             ranges[text] += 1
                             numeric = ''
@@ -68,7 +72,7 @@ def derive(label):
                 reconstructed = {}
                 for name in dictionary:
                     cell = next(cells)
-                    assert cell['variable']==name and cell['source_row_number']==str(number) and cell['geo_code']==record['FIPS']
+                    assert cell['variable']==name and cell['source_row_number']==str(number) and cell['geo_code']==record[code_field]
                     assert all(cell[field]==record[field] for field in context)
                     reconstructed.update({field:cell[field] for field in context})
                     reconstructed[name] = cell['value_as_published']
@@ -83,8 +87,8 @@ def derive(label):
             if year not in rosters:
                 rosters[year] = county_codes(reference)
             exceptions[year] = sorted(identifier for identifier in identifiers if identifier.zfill(5) not in rosters[year])
-        issues = directory/(code+'.issues.json')
-        variables = directory/(code+'.variables.json')
+        issues = directory/(path.stem+'.issues.json')
+        variables = directory/(path.stem+'.variables.json')
         save_json(variables,dictionary)
         save_json(issues,dict(source_sha256=sidecar['sha256'],source_notes=metadata['description'],citation=sidecar['notes'],
             records_by_year=periods,value_flags=flags,range_frequencies=ranges,duplicate_county_year_keys=sum(count>1 for count in keys.values()),
