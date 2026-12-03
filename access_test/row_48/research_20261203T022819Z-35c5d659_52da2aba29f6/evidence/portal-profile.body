@@ -1,0 +1,394 @@
+{
+  "id" : "ypqf-r5qs",
+  "name" : "Social Vulnerability Index",
+  "assetType" : "map",
+  "attribution" : "HHS ASPE",
+  "averageRating" : 0,
+  "category" : "Vaccinations",
+  "createdAt" : 1617999626,
+  "description" : "This map shows estimates of COVID-19 vaccine hesitancy rates using data from the U.S. Census Bureau’s Household Pulse Survey (HPS). We estimate hesitancy rates in two steps. First, we estimate hesitancy rates at the state level using the HPS for the collection period March 3, 2021 – March 15, 2021, which is referred to as Week 26. Then, we utilize the estimated values to predict hesitancy rates in more granular areas using the Census Bureau’s 2019 American Community Survey (ACS) 1-year Public Use Microdata Sample (PUMS). To create county-level estimates, we used a PUMA-to-county crosswalk from the Missouri Census Data Center. PUMAs spanning multiple counties had their estimates apportioned across those counties based on overall 2010 Census populations. \n\nWe use the HPS survey question, “Once a vaccine to prevent COVID-19 is available to you, would you…get a vaccine?”, which provides the following options: 1) “definitely get a vaccine”; 2) “probably get a vaccine”; 3) “probably not get a vaccine”; 4) “definitely not get a vaccine”. COVID-19 vaccine hesitancy was defined as follows: \n\nhesitancy: includes survey responses indicating that they would “probably not” or “definitely not” receive a COVID-19 vaccine when available.\nstrong hesitancy: include only survey responses indicating that they would “definitely not” receive a COVID-19 vaccine when available.\nFull methodology for estimates of COVID-19 vaccine hesitancy is available here.\nDemographic data were obtained from the 2019 American Community Survey (ACS) 5-year estimates. \n \nOverall social vulnerability index was obtained from the 2018 CDC Social Vulnerability Index.  The CDC's Social Vulnerability Index (SVI) summarizes the extent to which a community is socially vulnerable to disaster. The factors considered in developing the SVI include economic data as well as data regarding education, family characteristics, housing language ability, ethnicity, and vehicle access. SVI values range from 0 (least vulnerable) to 1 (most vulnerable). The SVI can also be categorized as follows: Very Low (0.0-0.19), Low (0.20-0.39); Moderate (0.40-0.59); High (0.60-0.79); Very High (0.80-1.0).\n\nThe ability to handle a COVID-19 outbreak was obtained from the Surgo Covid-19 Vaccine Coverage Index (CVAC).  The Covid-19 Vaccine Coverage (CVAC) Index measures how well a community may be able to handle the repercussions of a COVID-19 outbreak. CVAC is based on a community's access to health care, affordable housing, transportation, childcare, or safe and secure employment. CVAC Index values range from 0 (least vulnerable) to 1 (most vulnerable). The CVAC Index can also be categorized as follows: Very Low (0.0-0.19), Low (0.20-0.39); Moderate (0.40-0.59); High (0.60-0.79); Very High (0.80-1.0).\n\nThe percent of adults (18+) in the population who are fully vaccinated was obtained from the CDC COVID-19 Data Tracker, Integrated County View as of March 30, 2021.  Vaccination rate data may not be available for all states.  Systematic missing data in some states may result in vaccination coverage by county appearing artificially low.",
+  "diciBackend" : false,
+  "displayType" : "visualization_canvas_map",
+  "downloadCount" : 289,
+  "hideFromCatalog" : false,
+  "hideFromDataJson" : false,
+  "licenseId" : "USGOV_WORKS",
+  "locked" : false,
+  "modifyingViewUid" : "q9mh-h2tw",
+  "newBackend" : true,
+  "numberOfComments" : 0,
+  "oid" : 37190624,
+  "provenance" : "official",
+  "publicationAppendEnabled" : false,
+  "publicationDate" : 1618399537,
+  "publicationGroup" : 18208908,
+  "publicationStage" : "published",
+  "rowsUpdatedAt" : 1623960041,
+  "tableId" : 18306684,
+  "totalTimesRated" : 0,
+  "viewCount" : 60735,
+  "viewLastModified" : 1788996606,
+  "viewType" : "tabular",
+  "approvals" : [ {
+    "reviewedAt" : 1618342970,
+    "reviewedAutomatically" : true,
+    "state" : "approved",
+    "submissionId" : 3621091,
+    "submissionObject" : "public_audience_request",
+    "submissionOutcome" : "change_audience",
+    "submittedAt" : 1618342970,
+    "targetAudience" : "public",
+    "workflowId" : 2100,
+    "submissionDetails" : {
+      "permissionType" : "READ"
+    },
+    "submissionOutcomeApplication" : {
+      "endedAt" : 1618342970,
+      "failureCount" : 0,
+      "startedAt" : 1618342970,
+      "status" : "success"
+    },
+    "submitter" : {
+      "id" : "tjyw-xtku",
+      "displayName" : "HHS ASPA"
+    }
+  } ],
+  "clientContext" : {
+    "clientContextVariables" : [ ],
+    "inheritedVariables" : { }
+  },
+  "columns" : [ ],
+  "displayFormat" : {
+    "visualizationCanvasMetadata" : {
+      "vifs" : [ {
+        "configuration" : {
+          "viewSourceDataLink" : true,
+          "mapCenterAndZoom" : {
+            "center" : {
+              "lng" : -98.81288209268774,
+              "lat" : 39.98830120935142
+            },
+            "zoom" : 3.3354323837968227
+          },
+          "basemapOptions" : {
+            "searchBoundaryLowerRightLongitude" : 179.859681,
+            "searchBoundaryUpperLeftLongitude" : -179.230233,
+            "searchBoundaryUpperLeftLatitude" : 71.439786,
+            "navigationControl" : false,
+            "basemapStyle" : "mapbox://styles/mapbox/basic-v9",
+            "geoCoderControl" : false,
+            "geoLocateControl" : false,
+            "searchBoundaryLowerRightLatitude" : 18.86546
+          },
+          "mapPitchAndBearing" : {
+            "bearing" : 0,
+            "pitch" : 0
+          },
+          "datasetMetadata" : false,
+          "showLegendOpened" : true,
+          "panAndZoom" : true,
+          "showMultiplePointsSymbolInLegend" : true,
+          "locateUser" : false
+        },
+        "series" : [ {
+          "unit" : {
+            "other" : "County reporting datas",
+            "one" : "County reporting data"
+          },
+          "visible" : false,
+          "color" : {
+            "palette" : "custom",
+            "customPalette" : {
+              "svi_category" : {
+                "Very Low Vulnerability" : {
+                  "dashed" : false,
+                  "color" : "#FFFFCC",
+                  "charmName" : "",
+                  "index" : 4,
+                  "id" : "Very Low Vulnerability",
+                  "label" : "Very Low Vulnerability"
+                },
+                "Very High Vulnerability" : {
+                  "dashed" : false,
+                  "color" : "#253494",
+                  "charmName" : "",
+                  "index" : 0,
+                  "id" : "Very High Vulnerability",
+                  "label" : "Very High Vulnerability"
+                },
+                "Moderate Vulnerability" : {
+                  "dashed" : false,
+                  "color" : "#41B6C4",
+                  "charmName" : "",
+                  "index" : 2,
+                  "id" : "Moderate Vulnerability",
+                  "label" : "Moderate Vulnerability"
+                },
+                "High Vulnerability" : {
+                  "dashed" : false,
+                  "color" : "#2C7FB8",
+                  "charmName" : "",
+                  "index" : 1,
+                  "id" : "High Vulnerability",
+                  "label" : "High Vulnerability"
+                },
+                "Low Vulnerability" : {
+                  "dashed" : false,
+                  "color" : "#A1DAB4",
+                  "charmName" : "",
+                  "index" : 3,
+                  "id" : "Low Vulnerability",
+                  "label" : "Low Vulnerability"
+                }
+              }
+            },
+            "primary" : "#eb6900"
+          },
+          "mapOptions" : {
+            "shapeOutlineColor" : "#252525",
+            "colorByQuantificationMethod" : "category",
+            "simplificationLevel" : "1",
+            "mapFlyoutTitleColumnName" : "county_name",
+            "shapeFillOpacity" : 83,
+            "colorBoundariesBy" : "svi_category",
+            "mapType" : "boundaryMap",
+            "shapeOutlineWidth" : 0.5,
+            "colorByBucketsCount" : 7,
+            "additionalFlyoutColumns" : [ "svi_category", "percent_hispanic", "percent_non_hispanic_american", "percent_non_hispanic_asian", "percent_non_hispanic_black", "percent_non_hispanic_native", "percent_non_hispanic_white" ]
+          },
+          "showLegend" : true,
+          "type" : "map",
+          "dataSource" : {
+            "measure" : {
+              "aggregationFunction" : "count"
+            },
+            "name" : "Social Vulnerability Index Category",
+            "filters" : [ {
+              "function" : "noop",
+              "orderBy" : {
+                "parameter" : "alphabetical",
+                "sort" : "asc"
+              },
+              "isDrilldown" : false,
+              "columnName" : "state",
+              "isHidden" : false
+            }, {
+              "function" : "noop",
+              "orderBy" : {
+                "parameter" : "alphabetical",
+                "sort" : "asc"
+              },
+              "isDrilldown" : false,
+              "columnName" : "county_name",
+              "isHidden" : false
+            } ],
+            "type" : "socrata.soql",
+            "datasetUid" : "q9mh-h2tw",
+            "dimension" : {
+              "columnName" : "county_boundary"
+            }
+          },
+          "primary" : true
+        }, {
+          "unit" : {
+            "other" : "County reporting datas",
+            "one" : "County reporting data"
+          },
+          "visible" : true,
+          "color" : {
+            "palette" : "custom",
+            "customPalette" : {
+              "social_vulnerability_index" : {
+                "0.56 - 0.7" : {
+                  "dashed" : false,
+                  "color" : "#1D91C0",
+                  "start" : 0.56,
+                  "charmName" : "",
+                  "index" : 2,
+                  "end" : 0.7,
+                  "id" : 0.56,
+                  "label" : "0.56 - 0.7"
+                },
+                "0.14 - 0.28" : {
+                  "dashed" : false,
+                  "color" : "#C7E9B4",
+                  "start" : 0.14,
+                  "charmName" : "",
+                  "index" : 5,
+                  "end" : 0.28,
+                  "id" : 0.14,
+                  "label" : "0.14 - 0.28"
+                },
+                "0.28 - 0.42" : {
+                  "dashed" : false,
+                  "color" : "#7FCDBB",
+                  "start" : 0.28,
+                  "charmName" : "",
+                  "index" : 4,
+                  "end" : 0.42,
+                  "id" : 0.28,
+                  "label" : "0.28 - 0.42"
+                },
+                "0.42 - 0.56" : {
+                  "dashed" : false,
+                  "color" : "#41B6C4",
+                  "start" : 0.42,
+                  "charmName" : "",
+                  "index" : 3,
+                  "end" : 0.56,
+                  "id" : 0.42,
+                  "label" : "0.42 - 0.56"
+                },
+                "0 - 0.14" : {
+                  "dashed" : false,
+                  "color" : "#FFFFCC",
+                  "start" : 0,
+                  "charmName" : "",
+                  "index" : 6,
+                  "end" : 0.14,
+                  "id" : 0,
+                  "label" : "0 - 0.14"
+                },
+                "0.7 - 0.84" : {
+                  "dashed" : false,
+                  "color" : "#225EA8",
+                  "start" : 0.7,
+                  "charmName" : "",
+                  "index" : 1,
+                  "end" : 0.84,
+                  "id" : 0.7,
+                  "label" : "0.7 - 0.84"
+                },
+                "0.84 - 1" : {
+                  "dashed" : false,
+                  "color" : "#0C2C84",
+                  "start" : 0.84,
+                  "charmName" : "",
+                  "index" : 0,
+                  "end" : 1,
+                  "id" : 0.84,
+                  "label" : "0.84 - 1"
+                },
+                "(No value)" : {
+                  "dashed" : false,
+                  "color" : "#cccccc",
+                  "charmName" : "",
+                  "index" : 7,
+                  "id" : "__empty_value__",
+                  "label" : "(No value)"
+                }
+              }
+            },
+            "primary" : "#eb6900"
+          },
+          "mapOptions" : {
+            "shapeOutlineColor" : "#252525",
+            "colorByQuantificationMethod" : "linear",
+            "simplificationLevel" : "1",
+            "mapFlyoutTitleColumnName" : "county_name",
+            "colorBoundariesBy" : "social_vulnerability_index",
+            "mapType" : "boundaryMap",
+            "shapeOutlineWidth" : 0.5,
+            "colorByBucketsCount" : 7,
+            "additionalFlyoutColumns" : [ "social_vulnerability_index", "percent_hispanic", "percent_non_hispanic_american", "percent_non_hispanic_asian", "percent_non_hispanic_black", "percent_non_hispanic_native", "percent_non_hispanic_white" ]
+          },
+          "showLegend" : true,
+          "type" : "map",
+          "dataSource" : {
+            "measure" : {
+              "aggregationFunction" : "count"
+            },
+            "name" : "Social Vulnerability Index (SVI)",
+            "type" : "socrata.soql",
+            "datasetUid" : "q9mh-h2tw",
+            "dimension" : {
+              "columnName" : "county_boundary"
+            }
+          },
+          "primary" : false
+        } ],
+        "format" : {
+          "type" : "visualization_interchange_format",
+          "version" : 3
+        },
+        "description" : "",
+        "id" : "1ff8ff82-8c08-43a6-8d13-34a4cc798963",
+        "title" : "Social Vulnerability Index (SVI)",
+        "currentMapLayerIndex" : 0
+      } ],
+      "filters" : [ {
+        "function" : "noop",
+        "orderBy" : {
+          "parameter" : "alphabetical",
+          "sort" : "asc"
+        },
+        "isDrilldown" : false,
+        "columnName" : "state",
+        "isHidden" : false
+      }, {
+        "function" : "noop",
+        "orderBy" : {
+          "parameter" : "alphabetical",
+          "sort" : "asc"
+        },
+        "isDrilldown" : false,
+        "columnName" : "county_name",
+        "isHidden" : false
+      } ],
+      "version" : 1
+    }
+  },
+  "grants" : [ {
+    "inherited" : true,
+    "type" : "viewer",
+    "flags" : [ "public" ]
+  } ],
+  "license" : {
+    "name" : "Public Domain U.S. Government",
+    "termsLink" : "https://www.usa.gov/government-works"
+  },
+  "metadata" : {
+    "custom_fields" : {
+      "Data Quality" : {
+        "Update Frequency" : "Monthly",
+        "Geographic Coverage" : "US"
+      },
+      "Common Core" : {
+        "Contact Email" : "joel.ruhter@hhs.gov",
+        "Homepage" : "https://aspe.hhs.gov/pdf-report/vaccine-hesitancy",
+        "Footnotes" : "Blank data represent data that was not reported",
+        "Contact Name" : "HHS",
+        "Program Code" : "009:020",
+        "Publisher" : "HHS/ASPE",
+        "Bureau Code" : "009:00"
+      },
+      "Common Core 3" : {
+        "Contact Email" : "joel.ruhter@hhs.gov",
+        "Contact Name" : "HHS",
+        "Program Code" : "009:020",
+        "Publisher" : "HHS/ASPE",
+        "Bureau Code" : "009:00"
+      }
+    },
+    "availableDisplayTypes" : [ "visualization" ]
+  },
+  "owner" : {
+    "id" : "tjyw-xtku",
+    "disabledAt" : 1686698377,
+    "displayName" : "HHS ASPA",
+    "screenName" : "HHS ASPA",
+    "type" : "interactive",
+    "flags" : [ "acceptedEula", "mayBeStoriesCoOwner" ]
+  },
+  "query" : { },
+  "rights" : [ "read" ],
+  "tableAuthor" : {
+    "id" : "tjyw-xtku",
+    "disabledAt" : 1686698377,
+    "displayName" : "HHS ASPA",
+    "screenName" : "HHS ASPA",
+    "type" : "interactive",
+    "flags" : [ "acceptedEula", "mayBeStoriesCoOwner" ]
+  },
+  "flags" : [ "ownerMayBeContacted", "restorable", "restorePossibleForType" ]
+}

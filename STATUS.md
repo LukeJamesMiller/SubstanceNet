@@ -139,18 +139,18 @@ Test untouched candidates starting with the Census Building Permits Survey and F
 
 - **State:** running
 - **Run:** 20261203T022819Z-35c5d659
-- **Updated (UTC):** 2026-12-03T03:42:30.914319+00:00
-- **Completed work units:** 9
-- **Source progress:** 41/61 investigated; 30 Ready; 7 Deferred; 3 Needs Luke; 0 No route; 1 Out
+- **Updated (UTC):** 2026-12-03T03:50:41.860621+00:00
+- **Completed work units:** 10
+- **Source progress:** 44/61 investigated; 32 Ready; 7 Deferred; 4 Needs Luke; 0 No route; 1 Out
 - **Run report path:** results/20261203T022819Z-35c5d659.md
-- **Run API estimate:** $26.367749
-- **Project API estimate:** $89.053253
+- **Run API estimate:** $28.808462
+- **Project API estimate:** $91.493966
 
 **Latest source investigations (subject to coordinator review)**
 
-Row 39: complete. Recommend Ready for row 39 by the official Census file route. The uncredentialed CSV request returned 786,292 bytes with 3,214 distinct geography records and seven in-scope July columns (2017–2023). These are administratively sourced estimates of SNAP recipients, adjusted to state totals for the SAIPE poverty model—not modeled poverty outcomes or ACS household counts. The current listing is dated January 2026, but July 2024 and 2025 observations were not verified. The CSV also retains a conflicting December 2022 release label. Four dated treemap JSON files returned successful headers, but their dates do not establish original publication vintages. The release history, latest release before January 2017, and missing-marker definitions remain unverified. The 24-field record, request and file provenance, CSV checks, and credential scan passed.
-Row 44: complete. Recommend Ready via HUD’s public Continuum of Care PDF reports. The original 2025 District of Columbia report returned HTTP 200 and reported 3,275 people in emergency shelter, 1,065 in transitional housing, 798 unsheltered, and 5,138 total on January 29, 2025. Separate PDFs for this Continuum of Care returned HTTP 200 headers for all nine count years from 2017 through 2025. The national workbook, full geographic coverage, original publication dates, latest pre-2017 release, and 2021 unsheltered-count comparability remain unverified. The 24-field record, request provenance, response hashes, and credential scan passed. Two error pages are explicitly labeled as sanitized; the originals are privately quarantined. No bulk data or API credentials were used.
-Row 45: blocked. Recommend Needs Luke for row 45. Eviction Lab documents a July 2022 national county release covering 2000–2018, including 2017–2018 in the collection period. It combines court observations with modeled estimates for missing counties. The original national release ends in 2016, and the separate weekly and monthly Eviction Tracking System does not establish nationwide annual county coverage for 2019–2025. Both official download hosts prohibit automated access, the legacy form requires an email address, and county-file reuse terms could not be verified. No data or data headers were requested. Validation passed for all 24 record fields and 23 saved documentation responses.
+Row 42: complete. Recommend Ready by the Census Bureau’s public annual county file route. The final 2025 file returned 3,029 distinct county and county-equivalent records across all 50 states and the District of Columbia, with no territory rows. The county directory lists all nine annual files for 2017–2025. The 2025 final release was published May 14, 2026; the October lead does not match the annual schedule. The 2015 file passed a header check and is the latest annual edition evidenced before January 2017, though its original release date was not verified. Two documentation leads returned HTTP 404; neither blocks the file route. The 24-field record, response hashes and size limits, county data checks, and configured credential scan passed. Historical county rosters, some release dates, and exact Island Areas coverage remain unverified.
+Row 46: partial. Source API-call limit reached. Preserved artifacts require review.
+Row 48: partial. Source API-call limit reached. Preserved artifacts require review.
 
 **Reason**
 

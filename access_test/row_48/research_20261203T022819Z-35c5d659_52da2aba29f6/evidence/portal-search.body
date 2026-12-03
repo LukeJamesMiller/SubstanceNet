@@ -1,0 +1,758 @@
+{
+  "results" :
+    [
+      {
+        "resource" :
+          {
+            "name" : "Social Vulnerability Index",
+            "id" : "ypqf-r5qs",
+            "resource_name" : null,
+            "parent_fxf" : [ "q9mh-h2tw" ],
+            "description" : "This map shows estimates of COVID-19 vaccine hesitancy rates using data from the U.S. Census Bureau’s Household Pulse Survey (HPS). We estimate hesitancy rates in two steps. First, we estimate hesitancy rates at the state level using the HPS for the collection period March 3, 2021 – March 15, 2021, which is referred to as Week 26. Then, we utilize the estimated values to predict hesitancy rates in more granular areas using the Census Bureau’s 2019 American Community Survey (ACS) 1-year Public Use Microdata Sample (PUMS). To create county-level estimates, we used a PUMA-to-county crosswalk from the Missouri Census Data Center. PUMAs spanning multiple counties had their estimates apportioned across those counties based on overall 2010 Census populations. \n\nWe use the HPS survey question, “Once a vaccine to prevent COVID-19 is available to you, would you…get a vaccine?”, which provides the following options: 1) “definitely get a vaccine”; 2) “probably get a vaccine”; 3) “probably not get a vaccine”; 4) “definitely not get a vaccine”. COVID-19 vaccine hesitancy was defined as follows: \n\nhesitancy: includes survey responses indicating that they would “probably not” or “definitely not” receive a COVID-19 vaccine when available.\nstrong hesitancy: include only survey responses indicating that they would “definitely not” receive a COVID-19 vaccine when available.\nFull methodology for estimates of COVID-19 vaccine hesitancy is available here.\nDemographic data were obtained from the 2019 American Community Survey (ACS) 5-year estimates. \n \nOverall social vulnerability index was obtained from the 2018 CDC Social Vulnerability Index.  The CDC's Social Vulnerability Index (SVI) summarizes the extent to which a community is socially vulnerable to disaster. The factors considered in developing the SVI include economic data as well as data regarding education, family characteristics, housing language ability, ethnicity, and vehicle access. SVI values range from 0 (least vulnerable) to 1 (most vulnerable). The SVI can also be categorized as follows: Very Low (0.0-0.19), Low (0.20-0.39); Moderate (0.40-0.59); High (0.60-0.79); Very High (0.80-1.0).\n\nThe ability to handle a COVID-19 outbreak was obtained from the Surgo Covid-19 Vaccine Coverage Index (CVAC).  The Covid-19 Vaccine Coverage (CVAC) Index measures how well a community may be able to handle the repercussions of a COVID-19 outbreak. CVAC is based on a community's access to health care, affordable housing, transportation, childcare, or safe and secure employment. CVAC Index values range from 0 (least vulnerable) to 1 (most vulnerable). The CVAC Index can also be categorized as follows: Very Low (0.0-0.19), Low (0.20-0.39); Moderate (0.40-0.59); High (0.60-0.79); Very High (0.80-1.0).\n\nThe percent of adults (18+) in the population who are fully vaccinated was obtained from the CDC COVID-19 Data Tracker, Integrated County View as of March 30, 2021.  Vaccination rate data may not be available for all states.  Systematic missing data in some states may result in vaccination coverage by county appearing artificially low.",
+            "attribution" : "HHS ASPE",
+            "attribution_link" : null,
+            "contact_email" : "joel.ruhter@hhs.gov",
+            "type" : "map",
+            "updatedAt" : "2026-09-09T23:30:06.000Z",
+            "createdAt" : "2021-04-09T20:20:26.000Z",
+            "metadata_updated_at" : "2026-09-09T23:30:06.000Z",
+            "data_updated_at" : "2021-06-17T20:00:41.000Z",
+            "page_views" :
+              {
+                "page_views_last_week" : 313,
+                "page_views_last_month" : 1035,
+                "page_views_total" : 60735,
+                "page_views_last_week_log" : 8.294620748891626,
+                "page_views_last_month_log" : 10.016808287686555,
+                "page_views_total_log" : 15.89026427702111
+              },
+            "columns_name" : [],
+            "columns_field_name" : [],
+            "columns_datatype" : [],
+            "columns_description" : [],
+            "columns_format" : [],
+            "download_count" : 289,
+            "provenance" : "official",
+            "lens_view_type" : "tabular",
+            "lens_display_type" : "visualization_canvas_map",
+            "locked" : false,
+            "backend" : "nbe",
+            "blob_mime_type" : null,
+            "hide_from_data_json" : false,
+            "publication_date" : "2021-04-14T11:25:37.000Z"
+          },
+        "classification" :
+          {
+            "categories" : [],
+            "tags" : [],
+            "domain_category" : "Vaccinations",
+            "domain_tags" : [],
+            "domain_metadata" :
+              [
+                {
+                  "key" : "Common-Core_Contact-Email",
+                  "value" : "joel.ruhter@hhs.gov"
+                },
+                { "key" : "Common-Core_Program-Code", "value" : "009:020" },
+                { "key" : "Common-Core_Publisher", "value" : "HHS/ASPE" },
+                {
+                  "key" : "Common-Core_Homepage",
+                  "value" : "https://aspe.hhs.gov/pdf-report/vaccine-hesitancy"
+                },
+                {
+                  "key" : "Common-Core_Footnotes",
+                  "value" : "Blank data represent data that was not reported"
+                },
+                { "key" : "Common-Core_Bureau-Code", "value" : "009:00" },
+                { "key" : "Common-Core_Contact-Name", "value" : "HHS" },
+                {
+                  "key" : "Data-Quality_Update-Frequency",
+                  "value" : "Monthly"
+                },
+                { "key" : "Data-Quality_Geographic-Coverage", "value" : "US" },
+                {
+                  "key" : "Common-Core-3_Contact-Email",
+                  "value" : "joel.ruhter@hhs.gov"
+                },
+                { "key" : "Common-Core-3_Program-Code", "value" : "009:020" },
+                { "key" : "Common-Core-3_Publisher", "value" : "HHS/ASPE" },
+                { "key" : "Common-Core-3_Bureau-Code", "value" : "009:00" },
+                { "key" : "Common-Core-3_Contact-Name", "value" : "HHS" }
+              ]
+          },
+        "metadata" :
+          {
+            "domain" : "data.cdc.gov",
+            "license" : "Public Domain U.S. Government"
+          },
+        "permalink" : "https://data.cdc.gov/d/ypqf-r5qs",
+        "link" : "https://data.cdc.gov/Vaccinations/Social-Vulnerability-Index/ypqf-r5qs",
+        "owner" :
+          {
+            "id" : "tjyw-xtku",
+            "user_type" : "interactive",
+            "display_name" : "HHS ASPA"
+          },
+        "creator" :
+          {
+            "id" : "tjyw-xtku",
+            "user_type" : "interactive",
+            "display_name" : "HHS ASPA"
+          }
+      },
+      {
+        "resource" :
+          {
+            "name" : "Provisional COVID-19 Deaths by Week and County Social Vulnerability Index",
+            "id" : "9hdi-ekmb",
+            "resource_name" : null,
+            "parent_fxf" : [],
+            "description" : "Effective September 27, 2023, this dataset will no longer be updated. Similar data are accessible from wonder.cdc.gov.\n\nDeaths involving COVID-19 reported to NCHS by week and county Social Vulnerability Index (SVI) in the United States. SVI scores are from CDC/ASTDR's Geospatial Research, Analysis & Service Program 2018 database. These scores range from 0 to 1, and categorized as low (0-0.333), moderate (0.334-0.666) or high (0.667-1).\n\nMore information on SVI can be found here: https://www.atsdr.cdc.gov/placeandhealth/svi/index.html",
+            "attribution" : "NCHS/DVS",
+            "attribution_link" : "https://www.cdc.gov/nchs/covid19/covid-19-mortality-data-files.htm",
+            "contact_email" : "cdcinfo@cdc.gov",
+            "type" : "dataset",
+            "updatedAt" : "2026-09-22T23:19:03.000Z",
+            "createdAt" : "2021-05-25T17:19:18.000Z",
+            "metadata_updated_at" : "2026-09-22T23:19:03.000Z",
+            "data_updated_at" : "2023-09-27T14:43:29.000Z",
+            "page_views" :
+              {
+                "page_views_last_week" : 60,
+                "page_views_last_month" : 210,
+                "page_views_total" : 8299,
+                "page_views_last_week_log" : 5.930737337562887,
+                "page_views_last_month_log" : 7.721099188707186,
+                "page_views_total_log" : 13.01889562112165
+              },
+            "columns_name" :
+              [
+                "MMWR Week",
+                "Start Date",
+                "Week-Ending Date",
+                "End Date",
+                "Footnote",
+                "Total Deaths",
+                "MMWR Year",
+                "Data As Of",
+                "Social Vulnerability Index",
+                "COVID-19 Deaths"
+              ],
+            "columns_field_name" :
+              [
+                "mmwr_week",
+                "start_date",
+                "week_ending_date",
+                "end_date",
+                "footnote",
+                "total_deaths",
+                "mmwr_year",
+                "data_as_of",
+                "social_vulnerability_index",
+                "covid_19_deaths"
+              ],
+            "columns_datatype" :
+              [
+                "Number",
+                "Calendar date",
+                "Calendar date",
+                "Calendar date",
+                "Text",
+                "Number",
+                "Text",
+                "Calendar date",
+                "Text",
+                "Number"
+              ],
+            "columns_description" :
+              [
+                "MMWR week of reporting",
+                "First date of data period",
+                "Week-ending date for the week of reporting",
+                "Last date of data period",
+                "Suppressed counts (1-9)",
+                "Deaths from all causes of death",
+                "MMWR year of reporting",
+                "Date of analysis",
+                "County Social Vulnerability Index score",
+                "Deaths involving COVID-19 (ICD-10 code U07.1)"
+              ],
+            "columns_format" :
+              [
+                {},
+                { "view" : "date" },
+                { "view" : "date" },
+                { "view" : "date" },
+                {},
+                {},
+                {},
+                { "view" : "date" },
+                {},
+                {}
+              ],
+            "download_count" : 3263,
+            "provenance" : "official",
+            "lens_view_type" : "tabular",
+            "lens_display_type" : "table",
+            "locked" : false,
+            "backend" : "nbe",
+            "blob_mime_type" : null,
+            "hide_from_data_json" : false,
+            "publication_date" : "2021-05-25T17:41:02.000Z"
+          },
+        "classification" :
+          {
+            "categories" : [],
+            "tags" : [],
+            "domain_category" : "National Center for Health Statistics",
+            "domain_tags" :
+              [
+                "deaths",
+                "all causes",
+                "coronavirus",
+                "covid-19",
+                "mortality",
+                "nchs",
+                "nvss",
+                "provisional",
+                "sdoh-environmental",
+                "social vulnerability index",
+                "united states",
+                "weekly"
+              ],
+            "domain_metadata" :
+              [
+                {
+                  "key" : "Common-Core_Contact-Email",
+                  "value" : "cdcinfo@cdc.gov"
+                },
+                { "key" : "Common-Core_Program-Code", "value" : "009:020" },
+                {
+                  "key" : "Common-Core_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core_Temporal-Applicability",
+                  "value" : "2019-12-29/2023-07-29"
+                },
+                {
+                  "key" : "Common-Core_Geographic-Coverage",
+                  "value" : "United States"
+                },
+                {
+                  "key" : "Common-Core_Publisher",
+                  "value" : "National Center for Health Statistics"
+                },
+                {
+                  "key" : "Common-Core_Update-Frequency",
+                  "value" : "irregular"
+                },
+                {
+                  "key" : "Common-Core_Homepage",
+                  "value" : "https://www.cdc.gov/nchs/covid19/covid-19-mortality-data-files.htm"
+                },
+                { "key" : "Common-Core_Bureau-Code", "value" : "009:20" },
+                { "key" : "Common-Core_Issued", "value" : "2021-05-25" },
+                {
+                  "key" : "Common-Core_Contact-Name",
+                  "value" : "National Center for Health Statistics"
+                },
+                {
+                  "key" : "Data-Quality_Footnotes",
+                  "value" : "Number of deaths reported in this table are the total number of deaths received and coded as of the date of analysis, and do not represent all deaths that occurred in that period. Data during this period are incomplete because of the lag in time between when the death occurred and when the death certificate is completed, submitted to NCHS and processed for reporting purposes. This delay can range from 1 week to 8 weeks or more.  Rio Arriba County, New Mexico does not have an SVI score (-999) and was not included in the SVI categorization."
+                },
+                {
+                  "key" : "Data-Quality_Suggested-Citation",
+                  "value" : "National Center for Health Statistics. Provisional COVID-19 Deaths by Week and County Social Vulnerability Index. Date accessed [Last accessed date]. Available from https://data.cdc.gov/d/9hdi-ekmb."
+                },
+                {
+                  "key" : "Common-Core-3_Restriction-Status",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core-3_Contact-Email",
+                  "value" : "cdcinfo@cdc.gov"
+                },
+                {
+                  "key" : "Common-Core-3_Geographic-Name",
+                  "value" : "United States"
+                },
+                { "key" : "Common-Core-3_Program-Code", "value" : "009:020" },
+                {
+                  "key" : "Common-Core-3_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core-3_Temporal-Applicability",
+                  "value" : "2019-12-29/2023-07-29"
+                },
+                {
+                  "key" : "Common-Core-3_Publisher",
+                  "value" : "National Center for Health Statistics"
+                },
+                {
+                  "key" : "Common-Core-3_Update-Frequency",
+                  "value" : "irregular"
+                },
+                { "key" : "Common-Core-3_Bureau-Code", "value" : "009:20" },
+                {
+                  "key" : "Common-Core-3_Contact-Name",
+                  "value" : "National Center for Health Statistics"
+                }
+              ]
+          },
+        "metadata" :
+          {
+            "domain" : "data.cdc.gov",
+            "license" : "Public Domain U.S. Government"
+          },
+        "permalink" : "https://data.cdc.gov/d/9hdi-ekmb",
+        "link" : "https://data.cdc.gov/National-Center-for-Health-Statistics/Provisional-COVID-19-Deaths-by-Week-and-County-Soc/9hdi-ekmb",
+        "owner" :
+          {
+            "id" : "w4rt-y7k5",
+            "user_type" : "interactive",
+            "display_name" : "NCHS"
+          },
+        "creator" :
+          {
+            "id" : "w4rt-y7k5",
+            "user_type" : "interactive",
+            "display_name" : "NCHS"
+          }
+      },
+      {
+        "resource" :
+          {
+            "name" : "COVID-19 County Hesitancy",
+            "id" : "c4bi-8ytd",
+            "resource_name" : null,
+            "parent_fxf" : [ "q9mh-h2tw" ],
+            "description" : "This map shows estimates of COVID-19 vaccine hesitancy rates using data from the U.S. Census Bureau’s Household Pulse Survey (HPS). We estimate hesitancy rates in two steps. First, we estimate hesitancy rates at the state level using the HPS for the collection period March 3, 2021 – March 15, 2021, which is referred to as Week 26. Then, we utilize the estimated values to predict hesitancy rates in more granular areas using the Census Bureau’s 2019 American Community Survey (ACS) 1-year Public Use Microdata Sample (PUMS). To create county-level estimates, we used a PUMA-to-county crosswalk from the Missouri Census Data Center. PUMAs spanning multiple counties had their estimates apportioned across those counties based on overall 2010 Census populations. \n\nWe use the HPS survey question, “Once a vaccine to prevent COVID-19 is available to you, would you…get a vaccine?”, which provides the following options: 1) “definitely get a vaccine”; 2) “probably get a vaccine”; 3) “probably not get a vaccine”; 4) “definitely not get a vaccine”. COVID-19 vaccine hesitancy was defined as follows: \n\nhesitancy: includes survey responses indicating that they would “probably not” or “definitely not” receive a COVID-19 vaccine when available.\nstrong hesitancy: include only survey responses indicating that they would “definitely not” receive a COVID-19 vaccine when available.\nFull methodology for estimates of COVID-19 vaccine hesitancy is available here.\nDemographic data were obtained from the 2019 American Community Survey (ACS) 5-year estimates. \n \nOverall social vulnerability index was obtained from the 2018 CDC Social Vulnerability Index.  The CDC's Social Vulnerability Index (SVI) summarizes the extent to which a community is socially vulnerable to disaster. The factors considered in developing the SVI include economic data as well as data regarding education, family characteristics, housing language ability, ethnicity, and vehicle access. SVI values range from 0 (least vulnerable) to 1 (most vulnerable). The SVI can also be categorized as follows: Very Low (0.0-0.19), Low (0.20-0.39); Moderate (0.40-0.59); High (0.60-0.79); Very High (0.80-1.0).\n\nThe ability to handle a COVID-19 outbreak was obtained from the Surgo Covid-19 Vaccine Coverage Index (CVAC).  The Covid-19 Vaccine Coverage (CVAC) Index measures how well a community may be able to handle the repercussions of a COVID-19 outbreak. CVAC is based on a community's access to health care, affordable housing, transportation, childcare, or safe and secure employment. CVAC Index values range from 0 (least vulnerable) to 1 (most vulnerable). The CVAC Index can also be categorized as follows: Very Low (0.0-0.19), Low (0.20-0.39); Moderate (0.40-0.59); High (0.60-0.79); Very High (0.80-1.0).\n\nThe percent of adults (18+) in the population who are fully vaccinated was obtained from the CDC COVID-19 Data Tracker, Integrated County View as of March 30, 2021.  Vaccination rate data may not be available for all states.  Systematic missing data in some states may result in vaccination coverage by county appearing artificially low.",
+            "attribution" : "HHS ASPE",
+            "attribution_link" : null,
+            "contact_email" : "joel.ruhter@hhs.gov",
+            "type" : "map",
+            "updatedAt" : "2026-09-10T00:42:50.000Z",
+            "createdAt" : "2021-04-09T20:27:12.000Z",
+            "metadata_updated_at" : "2026-09-10T00:42:50.000Z",
+            "data_updated_at" : "2021-06-17T20:00:41.000Z",
+            "page_views" :
+              {
+                "page_views_last_week" : 200,
+                "page_views_last_month" : 456,
+                "page_views_total" : 26473,
+                "page_views_last_week_log" : 7.651051691178929,
+                "page_views_last_month_log" : 8.83605035505807,
+                "page_views_total_log" : 14.692288570007367
+              },
+            "columns_name" : [],
+            "columns_field_name" : [],
+            "columns_datatype" : [],
+            "columns_description" : [],
+            "columns_format" : [],
+            "download_count" : 161,
+            "provenance" : "official",
+            "lens_view_type" : "tabular",
+            "lens_display_type" : "visualization_canvas_map",
+            "locked" : false,
+            "backend" : "nbe",
+            "blob_mime_type" : null,
+            "hide_from_data_json" : false,
+            "publication_date" : "2021-05-17T15:46:48.000Z"
+          },
+        "classification" :
+          {
+            "categories" : [ "health", "demographics", "public safety" ],
+            "tags" : [],
+            "domain_category" : "Vaccinations",
+            "domain_tags" : [],
+            "domain_metadata" :
+              [
+                {
+                  "key" : "Common-Core_Contact-Email",
+                  "value" : "joel.ruhter@hhs.gov"
+                },
+                { "key" : "Common-Core_Program-Code", "value" : "009:020" },
+                { "key" : "Common-Core_Publisher", "value" : "HHS/ASPE" },
+                {
+                  "key" : "Common-Core_Homepage",
+                  "value" : "https://aspe.hhs.gov/pdf-report/vaccine-hesitancy"
+                },
+                {
+                  "key" : "Common-Core_Footnotes",
+                  "value" : "Blank data represent data that was not reported"
+                },
+                { "key" : "Common-Core_Bureau-Code", "value" : "009:00" },
+                { "key" : "Common-Core_Contact-Name", "value" : "HHS" },
+                {
+                  "key" : "Data-Quality_Update-Frequency",
+                  "value" : "Monthly"
+                },
+                { "key" : "Data-Quality_Geographic-Coverage", "value" : "US" },
+                {
+                  "key" : "Common-Core-3_Contact-Email",
+                  "value" : "joel.ruhter@hhs.gov"
+                },
+                { "key" : "Common-Core-3_Program-Code", "value" : "009:020" },
+                { "key" : "Common-Core-3_Publisher", "value" : "HHS/ASPE" },
+                { "key" : "Common-Core-3_Bureau-Code", "value" : "009:00" },
+                { "key" : "Common-Core-3_Contact-Name", "value" : "HHS" }
+              ]
+          },
+        "metadata" :
+          {
+            "domain" : "data.cdc.gov",
+            "license" : "Public Domain U.S. Government"
+          },
+        "permalink" : "https://data.cdc.gov/d/c4bi-8ytd",
+        "link" : "https://data.cdc.gov/Vaccinations/COVID-19-County-Hesitancy/c4bi-8ytd",
+        "owner" :
+          {
+            "id" : "tjyw-xtku",
+            "user_type" : "interactive",
+            "display_name" : "HHS ASPA"
+          },
+        "creator" :
+          {
+            "id" : "tjyw-xtku",
+            "user_type" : "interactive",
+            "display_name" : "HHS ASPA"
+          }
+      },
+      {
+        "resource" :
+          {
+            "name" : "Ability to handle a COVID-19 outbreak (CVAC)",
+            "id" : "s5hu-2eck",
+            "resource_name" : null,
+            "parent_fxf" : [ "q9mh-h2tw" ],
+            "description" : "This map shows estimates of COVID-19 vaccine hesitancy rates using data from the U.S. Census Bureau’s Household Pulse Survey (HPS). We estimate hesitancy rates in two steps. First, we estimate hesitancy rates at the state level using the HPS for the collection period March 3, 2021 – March 15, 2021, which is referred to as Week 26. Then, we utilize the estimated values to predict hesitancy rates in more granular areas using the Census Bureau’s 2019 American Community Survey (ACS) 1-year Public Use Microdata Sample (PUMS). To create county-level estimates, we used a PUMA-to-county crosswalk from the Missouri Census Data Center. PUMAs spanning multiple counties had their estimates apportioned across those counties based on overall 2010 Census populations. \n\nWe use the HPS survey question, “Once a vaccine to prevent COVID-19 is available to you, would you…get a vaccine?”, which provides the following options: 1) “definitely get a vaccine”; 2) “probably get a vaccine”; 3) “probably not get a vaccine”; 4) “definitely not get a vaccine”. COVID-19 vaccine hesitancy was defined as follows: \n\nhesitancy: includes survey responses indicating that they would “probably not” or “definitely not” receive a COVID-19 vaccine when available.\nstrong hesitancy: include only survey responses indicating that they would “definitely not” receive a COVID-19 vaccine when available.\nFull methodology for estimates of COVID-19 vaccine hesitancy is available here.\nDemographic data were obtained from the 2019 American Community Survey (ACS) 5-year estimates. \n \nOverall social vulnerability index was obtained from the 2018 CDC Social Vulnerability Index.  The CDC's Social Vulnerability Index (SVI) summarizes the extent to which a community is socially vulnerable to disaster. The factors considered in developing the SVI include economic data as well as data regarding education, family characteristics, housing language ability, ethnicity, and vehicle access. SVI values range from 0 (least vulnerable) to 1 (most vulnerable). The SVI can also be categorized as follows: Very Low (0.0-0.19), Low (0.20-0.39); Moderate (0.40-0.59); High (0.60-0.79); Very High (0.80-1.0).\n\nThe ability to handle a COVID-19 outbreak was obtained from the Surgo Covid-19 Vaccine Coverage Index (CVAC).  The Covid-19 Vaccine Coverage (CVAC) Index measures how well a community may be able to handle the repercussions of a COVID-19 outbreak. CVAC is based on a community's access to health care, affordable housing, transportation, childcare, or safe and secure employment. CVAC Index values range from 0 (least vulnerable) to 1 (most vulnerable). The CVAC Index can also be categorized as follows: Very Low (0.0-0.19), Low (0.20-0.39); Moderate (0.40-0.59); High (0.60-0.79); Very High (0.80-1.0).\n\nThe percent of adults (18+) in the population who are fully vaccinated was obtained from the CDC COVID-19 Data Tracker, Integrated County View as of March 30, 2021.  Vaccination rate data may not be available for all states.  Systematic missing data in some states may result in vaccination coverage by county appearing artificially low.",
+            "attribution" : "HHS ASPE",
+            "attribution_link" : null,
+            "contact_email" : "joel.ruhter@hhs.gov",
+            "type" : "map",
+            "updatedAt" : "2026-09-09T22:59:08.000Z",
+            "createdAt" : "2021-04-09T20:30:58.000Z",
+            "metadata_updated_at" : "2026-09-09T22:59:08.000Z",
+            "data_updated_at" : "2021-06-17T20:00:41.000Z",
+            "page_views" :
+              {
+                "page_views_last_week" : 184,
+                "page_views_last_month" : 405,
+                "page_views_total" : 9365,
+                "page_views_last_week_log" : 7.531381460516312,
+                "page_views_last_month_log" : 8.665335917185176,
+                "page_views_total_log" : 13.193217322699065
+              },
+            "columns_name" : [],
+            "columns_field_name" : [],
+            "columns_datatype" : [],
+            "columns_description" : [],
+            "columns_format" : [],
+            "download_count" : 110,
+            "provenance" : "official",
+            "lens_view_type" : "tabular",
+            "lens_display_type" : "visualization_canvas_map",
+            "locked" : false,
+            "backend" : "nbe",
+            "blob_mime_type" : null,
+            "hide_from_data_json" : false,
+            "publication_date" : "2021-04-28T18:48:46.000Z"
+          },
+        "classification" :
+          {
+            "categories" : [],
+            "tags" : [],
+            "domain_category" : "Vaccinations",
+            "domain_tags" : [],
+            "domain_metadata" :
+              [
+                {
+                  "key" : "Common-Core_Contact-Email",
+                  "value" : "joel.ruhter@hhs.gov"
+                },
+                { "key" : "Common-Core_Program-Code", "value" : "009:020" },
+                { "key" : "Common-Core_Publisher", "value" : "HHS/ASPE" },
+                {
+                  "key" : "Common-Core_Homepage",
+                  "value" : "https://aspe.hhs.gov/pdf-report/vaccine-hesitancy"
+                },
+                {
+                  "key" : "Common-Core_Footnotes",
+                  "value" : "Blank data represent data that was not reported"
+                },
+                { "key" : "Common-Core_Bureau-Code", "value" : "009:00" },
+                { "key" : "Common-Core_Contact-Name", "value" : "HHS" },
+                {
+                  "key" : "Data-Quality_Update-Frequency",
+                  "value" : "Monthly"
+                },
+                { "key" : "Data-Quality_Geographic-Coverage", "value" : "US" },
+                {
+                  "key" : "Common-Core-3_Contact-Email",
+                  "value" : "joel.ruhter@hhs.gov"
+                },
+                { "key" : "Common-Core-3_Program-Code", "value" : "009:020" },
+                { "key" : "Common-Core-3_Publisher", "value" : "HHS/ASPE" },
+                { "key" : "Common-Core-3_Bureau-Code", "value" : "009:00" },
+                { "key" : "Common-Core-3_Contact-Name", "value" : "HHS" }
+              ]
+          },
+        "metadata" :
+          {
+            "domain" : "data.cdc.gov",
+            "license" : "Public Domain U.S. Government"
+          },
+        "permalink" : "https://data.cdc.gov/d/s5hu-2eck",
+        "link" : "https://data.cdc.gov/Vaccinations/Ability-to-handle-a-COVID-19-outbreak-CVAC-/s5hu-2eck",
+        "owner" :
+          {
+            "id" : "tjyw-xtku",
+            "user_type" : "interactive",
+            "display_name" : "HHS ASPA"
+          },
+        "creator" :
+          {
+            "id" : "tjyw-xtku",
+            "user_type" : "interactive",
+            "display_name" : "HHS ASPA"
+          }
+      },
+      {
+        "resource" :
+          {
+            "name" : "Vaccine Hesitancy for COVID-19: County and local estimates",
+            "id" : "q9mh-h2tw",
+            "resource_name" : null,
+            "parent_fxf" : [],
+            "description" : "Due to the change in the survey instrument regarding intention to vaccinate, our estimates for “hesitant or unsure” or “hesitant” derived from April 14-26, 2021, are not directly comparable with prior Household Pulse Survey data and should not be used to examine trends in hesitancy.\n\nTo support state and local communication and outreach efforts, ASPE developed state, county, and sub-state level predictions of hesitancy rates (https://aspe.hhs.gov/pdf-report/vaccine-hesitancy) using the most recently available federal survey data.\n\nWe estimate hesitancy rates at the state level using the U.S. Census Bureau’s Household Pulse Survey (HPS) (https://www.census.gov/programs-surveys/household-pulse-survey.html) data and utilize the estimated values to predict hesitancy rates at the Public Use Microdata Areas (PUMA) level using the Census Bureau’s 2019 American Community Survey (ACS) 1-year Public Use Microdata Sample (PUMS)(https://www.census.gov/programs-surveys/acs/microdata.html). To create county-level estimates, we used a PUMA-to-county crosswalk from the Missouri Census Data Center(https://mcdc.missouri.edu/applications/geocorr2014.html). PUMAs spanning multiple counties had their estimates apportioned across those counties based on overall 2010 Census populations.\n\nThe HPS is nationally representative and includes information on U.S. residents’ intentions to receive the COVID-19 vaccine when available, as well as other sociodemographic and geographic (state, region and metropolitan statistical areas) information. The ACS is a nationally representative survey, and it provides key sociodemographic and geographic (state, region, PUMAs, county) information. We utilized data for the survey collection period May 26, 2021 – June 7, 2021, which the HPS refers to as Week 31..\n\nPUMA COVID-19 Hesitancy Data - https://data.cdc.gov/Vaccinations/Vaccine-Hesitancy-for-COVID-19-Public-Use-Microdat/djj9-kh3p",
+            "attribution" : "HHS ASPE",
+            "attribution_link" : null,
+            "contact_email" : "joel.ruhter@hhs.gov",
+            "type" : "dataset",
+            "updatedAt" : "2026-09-10T00:44:15.000Z",
+            "createdAt" : "2021-04-09T18:17:41.000Z",
+            "metadata_updated_at" : "2026-09-10T00:44:15.000Z",
+            "data_updated_at" : "2021-06-17T20:00:41.000Z",
+            "page_views" :
+              {
+                "page_views_last_week" : 509,
+                "page_views_last_month" : 1096,
+                "page_views_total" : 60397,
+                "page_views_last_week_log" : 8.994353436858859,
+                "page_views_last_month_log" : 10.099347810403193,
+                "page_views_total_log" : 15.882213156949902
+              },
+            "columns_name" :
+              [
+                "Estimated hesitant or unsure",
+                "Percent non-Hispanic American Indian/Alaska Native",
+                "Geographical Point",
+                "State",
+                "SVI Category",
+                "State Boundary",
+                "Percent non-Hispanic Black",
+                "County Name",
+                "Estimated strongly hesitant",
+                "Social Vulnerability Index (SVI)",
+                "CVAC level of concern for vaccination rollout",
+                "Estimated hesitant",
+                "States",
+                "Counties",
+                "County Boundary",
+                "FIPS Code",
+                "CVAC Level Of Concern",
+                "Percent adults fully vaccinated against COVID-19 (as of 6/10/21)",
+                "Percent Hispanic",
+                "Percent non-Hispanic Asian",
+                "Percent non-Hispanic Native Hawaiian/Pacific Islander",
+                "Percent non-Hispanic White",
+                "State Code"
+              ],
+            "columns_field_name" :
+              [
+                "estimated_hesitant_or_unsure",
+                "percent_non_hispanic_american",
+                "geographical_point",
+                "state",
+                "svi_category",
+                "state_boundary",
+                "percent_non_hispanic_black",
+                "county_name",
+                "estimated_strongly_hesitant",
+                "social_vulnerability_index",
+                "ability_to_handle_a_covid",
+                "estimated_hesitant",
+                ":@computed_region_hjsp_umg2",
+                ":@computed_region_skr5_azej",
+                "county_boundary",
+                "fips_code",
+                "cvac_category",
+                "percent_adults_fully",
+                "percent_hispanic",
+                "percent_non_hispanic_asian",
+                "percent_non_hispanic_native",
+                "percent_non_hispanic_white",
+                "state_code"
+              ],
+            "columns_datatype" :
+              [
+                "Number",
+                "Number",
+                "Point",
+                "Text",
+                "Text",
+                "MultiPolygon",
+                "Number",
+                "Text",
+                "Number",
+                "Number",
+                "Number",
+                "Number",
+                "Number",
+                "Number",
+                "MultiPolygon",
+                "Text",
+                "Text",
+                "Number",
+                "Number",
+                "Number",
+                "Number",
+                "Number",
+                "Text"
+              ],
+            "columns_description" :
+              [
+                "Estimate of percentage of adults who describe themselves as “unsure”, “probably not”, or “definitely not” going to get a COVID-19 vaccine once one is available to them, based on national survey data.",
+                "Percent of county population that is non-Hispanic American Indian/Alaska Native",
+                "",
+                "State",
+                "SVI categorized as follows: Very Low (0.0-0.19), Low (0.20-0.39); Moderate (0.40-0.59); High (0.60-0.79); Very High (0.80-1.0)",
+                "",
+                "Percent of county population that is non-Hispanic Black",
+                "Name of County",
+                "Estimate of percentage of adults who describe themselves as “definitely not” going to get a COVID-19 vaccine once one is available to them, based on national survey data.",
+                "SVI values range from 0 (least vulnerable) to 1 (most vulnerable).",
+                "CVAC Index values range from 0 (lowest concern) to 1 (highest concern)",
+                "Estimate of percentage of adults who describe themselves as “probably not” or “definitely not” going to get a COVID-19 vaccine once one is available to them, based on national survey data.",
+                "This column was automatically created in order to record in what polygon from the dataset 'States' (hjsp-umg2) the point in column 'geographical_point' is located.  This enables the creation of region maps (choropleths) in the visualization canvas and data lens.",
+                "This column was automatically created in order to record in what polygon from the dataset 'Counties' (skr5-azej) the point in column 'geographical_point' is located.  This enables the creation of region maps (choropleths) in the visualization canvas and data lens.",
+                "",
+                "FIPS codes are numbers which uniquely identify geographic areas",
+                "CVAC categorized as follows: Very Low (0.0-0.19), Low (0.20-0.39); Moderate (0.40-0.59); High (0.60-0.79); Very High (0.80-1.0)",
+                "Percent of Adults fully vaccinated against COVID-19",
+                "Percent of county population that is Hispanic  ",
+                "Percent of county population that is non-Hispanic Asian",
+                "Percent of county population that is non-Hispanic Native Hawaiian/Pacific Islander",
+                "Percent of county population that is non-Hispanic White",
+                ""
+              ],
+            "columns_format" :
+              [
+                { "precisionStyle" : "percentage", "percentScale" : "1" },
+                { "precisionStyle" : "percentage", "percentScale" : "1" },
+                {},
+                {},
+                {},
+                {},
+                { "precisionStyle" : "percentage", "percentScale" : "1" },
+                {},
+                { "precisionStyle" : "percentage", "percentScale" : "1" },
+                {},
+                {},
+                { "precisionStyle" : "percentage", "percentScale" : "1" },
+                {},
+                {},
+                {},
+                { "precisionStyle" : "standard", "groupSeparator" : "" },
+                {},
+                { "precisionStyle" : "percentage", "percentScale" : "1" },
+                { "precisionStyle" : "percentage", "percentScale" : "1" },
+                { "precisionStyle" : "percentage", "percentScale" : "1" },
+                { "precisionStyle" : "percentage", "percentScale" : "1" },
+                { "precisionStyle" : "percentage", "percentScale" : "1" },
+                {}
+              ],
+            "download_count" : 44150,
+            "provenance" : "official",
+            "lens_view_type" : "tabular",
+            "lens_display_type" : "table",
+            "locked" : false,
+            "backend" : "nbe",
+            "blob_mime_type" : null,
+            "hide_from_data_json" : false,
+            "publication_date" : "2021-05-17T15:17:28.000Z"
+          },
+        "classification" :
+          {
+            "categories" : [ "demographics", "public safety", "health" ],
+            "tags" : [],
+            "domain_category" : "Vaccinations",
+            "domain_tags" : [ "coronavirus", "vaccine hesitancy", "covid-19" ],
+            "domain_metadata" :
+              [
+                {
+                  "key" : "Common-Core_Contact-Email",
+                  "value" : "joel.ruhter@hhs.gov"
+                },
+                { "key" : "Common-Core_Program-Code", "value" : "009:020" },
+                { "key" : "Common-Core_Publisher", "value" : "HHS/ASPE" },
+                {
+                  "key" : "Common-Core_Homepage",
+                  "value" : "https://aspe.hhs.gov/pdf-report/vaccine-hesitancy"
+                },
+                {
+                  "key" : "Common-Core_Footnotes",
+                  "value" : "Blank data represent data that was not reported"
+                },
+                { "key" : "Common-Core_Bureau-Code", "value" : "009:00" },
+                { "key" : "Common-Core_Contact-Name", "value" : "HHS" },
+                {
+                  "key" : "Data-Quality_Update-Frequency",
+                  "value" : "Monthly"
+                },
+                { "key" : "Data-Quality_Geographic-Coverage", "value" : "US" },
+                {
+                  "key" : "Data-Quality_Geospatial-Resolution",
+                  "value" : "County"
+                },
+                {
+                  "key" : "Data-Quality_Temporal-Applicability",
+                  "value" : "2021-03-03/2021-03-15"
+                },
+                {
+                  "key" : "Common-Core-3_Contact-Email",
+                  "value" : "joel.ruhter@hhs.gov"
+                },
+                { "key" : "Common-Core-3_Program-Code", "value" : "009:020" },
+                { "key" : "Common-Core-3_Publisher", "value" : "HHS/ASPE" },
+                { "key" : "Common-Core-3_Bureau-Code", "value" : "009:00" },
+                { "key" : "Common-Core-3_Contact-Name", "value" : "HHS" }
+              ]
+          },
+        "metadata" :
+          {
+            "domain" : "data.cdc.gov",
+            "license" : "Public Domain U.S. Government"
+          },
+        "permalink" : "https://data.cdc.gov/d/q9mh-h2tw",
+        "link" : "https://data.cdc.gov/Vaccinations/Vaccine-Hesitancy-for-COVID-19-County-and-local-es/q9mh-h2tw",
+        "owner" :
+          {
+            "id" : "tjyw-xtku",
+            "user_type" : "interactive",
+            "display_name" : "HHS ASPA"
+          },
+        "creator" :
+          {
+            "id" : "tjyw-xtku",
+            "user_type" : "interactive",
+            "display_name" : "HHS ASPA"
+          }
+      }
+    ],
+  "resultSetSize" : 5,
+  "timings" : { "serviceMillis" : 30, "searchMillis" : [ 16, 7 ] },
+  "warnings" : []
+}

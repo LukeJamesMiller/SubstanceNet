@@ -1,0 +1,36 @@
+(function(){let e=document.createElement(`link`).relList;if(e&&e.supports&&e.supports(`modulepreload`))return;for(let e of document.querySelectorAll(`link[rel="modulepreload"]`))n(e);new MutationObserver(e=>{for(let t of e)if(t.type===`childList`)for(let e of t.addedNodes)e.tagName===`LINK`&&e.rel===`modulepreload`&&n(e)}).observe(document,{childList:!0,subtree:!0});function t(e){let t={};return e.integrity&&(t.integrity=e.integrity),e.referrerPolicy&&(t.referrerPolicy=e.referrerPolicy),e.crossOrigin===`use-credentials`?t.credentials=`include`:e.crossOrigin===`anonymous`?t.credentials=`omit`:t.credentials=`same-origin`,t}function n(e){if(e.ep)return;e.ep=!0;let n=t(e);fetch(e.href,n)}})();var e=()=>`https://svi2.cdc.gov/webapi`,t={title:`Data`,docsTitle:`Documentation`,year:`Year`,geography:`Geography`,geographyType:`Geography Type`,fileType:`File Type`,selectGeographyFirst:`-- Select Geography First --`,counties:`Counties`,census:`Census Tracts`,zcta:`ZIP Code Tabulation Areas`,csv:`CSV File (table data)`,db:`ESRI Geodatabase (map data)`,go:`Go`,alertText:`Please select geography first`,descriptions:[`If you choose "United States" as your option under Geography, all U.S. census tracts, or counties, are ranked against one another. Use "United States" for U.S.-wide or multi-state mapping and analysis.`,`If you choose an individual state, or "District of Columbia," or "Puerto Rico," tracts or counties are ranked against other tracts or counties in that state/district/territory.`,`If you choose Tribal Tracts, the database contains only estimates, percentages and their respective margins of error, and adjunct variables. Tribal tracts are not ranked against each other nor against standard census tracts and are not available for 2000 or 2010.`,`ZIP Code Tabulation Areas are currently only available for 2022.`],docs:[[`${e()}/documents/publication?filename=SVI2022Documentation_ZCTA`,`CDC/ATSDR SVI Documentation 2022`],[`${e()}/documents/publication?filename=SVI2020Documentation_08.05.22`,`CDC/ATSDR SVI Documentation 2020`],[`${e()}/documents/publication?filename=SVI2018Documentation_01192022_1`,`CDC/ATSDR SVI Documentation 2018`],[`${e()}/documents/publication?filename=SVI2016Documentation_01192022`,`CDC/ATSDR SVI Documentation 2016`],[`${e()}/documents/publication?filename=SVI2014Documentation_01192022`,`CDC/ATSDR SVI Documentation 2014`],[`${e()}/documents/publication?filename=SVI-2010-Documentation-H`,`CDC/ATSDR SVI Documentation 2010`],[`${e()}/documents/publication?filename=SVI2000Documentation-H`,`CDC/ATSDR SVI Documentation 2000`]]},n={2e3:{tribal:0,pr:0},2010:{tribal:0,pr:0},2014:{tribal:1,pr:1},2016:{tribal:1,pr:1},2018:{tribal:1,pr:1},2020:{tribal:1,pr:1},2022:{tribal:1,pr:1}},r=[`2022`,`2020`,`2018`,`2016`,`2014`,`2010`,`2000`],i,a,o,s,c;function l(e){if(typeof e!=`string`)return``;let t=e.trim();return t?t.endsWith(`/`)?t:`${t}/`:``}function u(){let e=l(`https://svi2.cdc.gov/data-downloads`);if(e)return e;let t=l(`/data-downloads/`);return`${window.location.origin}${t}`}function d(){let e=document.querySelector(`#svi-data-download-root`),n=t.docs.map(([e,t])=>`<li><a href="${e}" target="_blank" rel="noreferrer">${t}</a></li>`).join(``),i=r.map(e=>`<option value="${e}">${e}</option>`).join(``);e.innerHTML=`
+<div id="sviDataDownloadContainer">
+<div class="sviDataDownloadChild" id="svi-data-download">
+<h3 tabindex="0">${t.title}</h3>
+<label for="Year">${t.year}</label>
+<select id="Year" name="Year">${i}</select>
+<label for="territory">${t.geography}</label>
+<select id="territory"></select>
+<label id="lblGeoType" for="GeographyType">${t.geographyType}</label>
+<select id="GeographyType">
+<option value="">${t.selectGeographyFirst}</option>
+<option value="Counties">${t.counties}</option>
+<option value="census">${t.census}</option>
+<option value="zcta">${t.zcta}</option>
+</select>
+<label for="FileType">${t.fileType}</label>
+<fieldset id="FileType" name="FileType">
+<input id="csv" type="radio" name="filetype" value="csv" checked />
+<label for="csv" class="inline">${t.csv}</label>
+<br />
+<input id="shp" type="radio" name="filetype" value="db" />
+<label for="shp" class="inline">${t.db}</label>
+<br />
+</fieldset>
+<p class="descr" tabindex="0">${t.descriptions[0]}</p>
+<p class="descr" tabindex="0">${t.descriptions[1]}</p>
+<p class="descr" tabindex="0">${t.descriptions[2]}</p>
+<p class="descr" tabindex="0">${t.descriptions[3]}</p>
+<input type="button" id="goButton" name="btnGo" value="${t.go}" />
+</div>
+<div class="sviDataDownloadChild">
+<h3 tabindex="0">${t.docsTitle}</h3>
+<ul class="sviDataDownloadList">${n}</ul>
+</div>
+</div>
+`}async function f(){let e=`SVI_StatesForDownload.xml`,t=`${u()}xmldata/${e}`,n=`${window.location.origin}/xmldata/${e}`,r=await fetch(t),i=t;if(r.ok||(r=await fetch(n),i=n),!r.ok)throw Error(`Failed to load states XML from ${t} or ${n}`);let a=await r.text();if(c=new DOMParser().parseFromString(a,`text/xml`),!c.getElementsByTagName(`Data`)[0])throw Error(`States XML was loaded but had unexpected format: ${i}`);p(),_()}function p(){a.options.length=0;let e=c.getElementsByTagName(`Data`)[0].getElementsByTagName(`State`);for(let t=0;t<e.length;t+=1){let n=document.createElement(`option`);n.value=e[t].getAttribute(`value`)||``,n.textContent=e[t].textContent||``,e[t].getAttribute(`disabled`)&&(n.disabled=!0),a.options.add(n)}}function m(){let e=o.querySelector(`option[value=zcta]`);e.disabled=i.value!==`2022`}function h(){a.value=`NA`;let e=n[i.value],t=a.querySelector(`option[value=TRIBAL_TRACTS]`),r=a.querySelector(`option[value=PuertoRico]`);t&&(t.disabled=e.tribal!==1),r&&(r.disabled=e.pr!==1)}function g(){o.value=``,o.disabled=!1,a.value===`TRIBAL_TRACTS`&&(o.value=`census`,o.disabled=!0),s.checked=!0}function _(){h(),g(),m()}function v(){let n=i.value,r=a.value.replace(/\s+/g,``),s=t.alertText;if(r===`NA`){window.alert(s);return}r===`US`&&(r=`SVI_${n}_US`);let c,l;switch(o.value){case`census`:c=`states`,l=r;break;case`zcta`:c=`zcta`,l=`${r}_ZCTA`;break;default:c=`states_counties`,l=`${r}_county`;break}let u=document.querySelector(`input[name=filetype]:checked`)?.value||`csv`,d=`${e()}/Documents/download?year=${n}&type=${u}&category=${c}&name=${l.toUpperCase()}`;window.open(d,`_blank`,`noopener`)}function y(){i.addEventListener(`change`,_),i.addEventListener(`change`,m),a.addEventListener(`change`,g),document.querySelector(`#goButton`).addEventListener(`click`,v)}async function b(){d(),i=document.querySelector(`#Year`),a=document.querySelector(`#territory`),o=document.querySelector(`#GeographyType`),s=document.querySelector(`#csv`),y(),await f()}b();

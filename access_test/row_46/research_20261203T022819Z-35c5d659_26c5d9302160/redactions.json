@@ -1,0 +1,38 @@
+[
+  {
+    "label": "webapp-js",
+    "url": "https://cde.ucr.cjis.gov/LATEST/webapp/main.3b78afe6a803d4e1.js",
+    "time_utc": "2026-12-03T03:44:34.515897+00:00",
+    "original_bytes": 2105344,
+    "original_sha256": "8e9a795387763ff2866b29ea0961e60b1e627d3e7beda02c8a1df91709b1812a",
+    "public_path": "webapp-js.sanitized.js",
+    "public_bytes": 2105336,
+    "public_sha256": "582e91559081eef0e13d42d8b48390c177ae470bb2ed841d444d55c95beb040a",
+    "redactions": 1,
+    "method": "Exact replacement of incidental client credential strings only; original retained in account-only local quarantine."
+  },
+  {
+    "label": "arrest-link",
+    "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=master_files%2Fasr%2Fasr-2024.zip",
+    "time_utc": "2026-12-03T03:48:03.054148+00:00",
+    "original_bytes": 1656,
+    "original_sha256": "648373b26129304b2b7270896665f5165398e4487f849e3bc068c0a3aa1a7409",
+    "public_path": "arrest-link.sanitized.json",
+    "public_bytes": 150,
+    "public_sha256": "36197326453487ea9d2b656b102d8031b418b8af7c11e9cefdbbaa4381dea156",
+    "redactions": 1,
+    "method": "Exact replacement of the signed URL query; original in account-only quarantine."
+  },
+  {
+    "label": "nibrs-link",
+    "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=nibrs%2Fincident%2F2024%2FVT-2024.zip",
+    "time_utc": "2026-12-03T03:48:03.317259+00:00",
+    "original_bytes": 1660,
+    "original_sha256": "153242d9b987ae0f46190912e0452fdaaf7f66f6c2759aec65ed39663ba96dbf",
+    "public_path": "nibrs-link.sanitized.json",
+    "public_bytes": 154,
+    "public_sha256": "ad7d5105ee37abb53ae33a569578ac94d48264191247471c183a685f55cbc2b2",
+    "redactions": 1,
+    "method": "Exact replacement of the signed URL query; original in account-only quarantine."
+  }
+]
