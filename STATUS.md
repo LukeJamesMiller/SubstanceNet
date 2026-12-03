@@ -192,25 +192,31 @@ The owner uploaded `CAINC35.zip` in `ed6fd84`. It is 22,604,331 bytes. Do not co
 
 - Row 53: The broker returned HTTP 302 and storage returned HTTP 200 with the 717,799-byte county CSV. Its 3,089 county identifiers span 50 states and DC. Preserve the four- and five-digit source strings and 3,734 blank cells. The precise boundary vintage and reasons for individual blanks are not stated. Retain Meta’s unchanged license and both citations with the data. [Evidence](access_test/row_53/research_20261203T193537Z-9fe6a610_82846d8c00d9/supplement.md).
 
-Q-020 awaits the correct version 17 original. Next: register the row 14 browser documentation and address storage for rows 18 and 47. No collection before the fixed-list ruling.
+- Row 14: The supplied signed-out notes document the 2019 change from pharmacy location to prescriber location. The archived page title says 2019 but the caption says 2018. Do not use that table pending publisher corroboration. The current CSV button was not activated and the earlier HTTP 403 stands. Check a verified export address or changed access; no new permission is needed. [Evidence](access_test/row_14/research_20261203T193537Z-9fe6a610_9e83e397fcca/supplement.md).
+
+- Row 18: The eight current CSVs for data years 2017–2024 total 5,611,680,182 advertised bytes. No 2025 file was listed. The current 2014 reissue does not verify the original pre-2017 release. The largest sized file is 786,130,236 bytes. No live asset transfer was tested. Storage awaits a separate owner decision; the public API access result remains Ready. [Evidence](access_test/row_18/research_20261203T193537Z-9fe6a610_ea921ee0e76c/supplement.md).
+
+- Row 47: The national 2020–2024 ZIP advertises 12,370,801,169 bytes. The 1,198 loose table files are a separate route, not additional bytes to add to the ZIP. This edition was released in January 2026. Earlier editions differ in format and their total size is unmeasured. Seven lossless parts would fit the planned release-asset size limit for the measured ZIP. No live upload was tested. Storage awaits a separate owner decision; file access remains Ready. [Evidence](access_test/row_47/research_20261203T193537Z-9fe6a610_0b1947e551e9/supplement.md).
+
+Q-020 awaits the correct version 17 original. Next: assess storage for the CMS Provider of Services file and review the remaining large-source estimates. No collection before the fixed-list ruling.
 
 <!-- substancenet-supervisor-status:start -->
 ## Supervisor Status
 
 - **State:** running
 - **Run:** 20261203T193537Z-9fe6a610
-- **Updated (UTC):** 2026-12-03T20:04:14.568109+00:00
-- **Completed work units:** 4
-- **Source progress:** 61/61 investigated; 49 Ready; 8 Deferred; 3 Needs Luke; 0 No route; 1 Out
+- **Updated (UTC):** 2026-12-03T20:09:02.386209+00:00
+- **Completed work units:** 5
+- **Source progress:** 61/61 investigated; 51 Ready; 8 Deferred; 1 Needs Luke; 0 No route; 1 Out
 - **Run report path:** results/20261203T193537Z-9fe6a610.md
-- **Run API estimate:** $11.046294
-- **Project API estimate:** $119.850002
+- **Run API estimate:** $13.654714
+- **Project API estimate:** $122.458423
 
 **Latest source investigations (subject to coordinator review)**
 
-Row 36: complete. Verified the existing 22,604,331-byte CAINC35.zip in place under Q-027. It matches the owner-uploaded Git blob, and all 60 ZIP members passed CRC checks. The archive contains annual columns for 1969–2022, including 2017–2022 but not 2023–2025, and 3,140 county and county-equivalent codes, including historical and combined areas. No request, copy, or extraction to disk was made. The ZIP exceeds the access-test limit, and the publisher response headers and browser retrieval time remain unverified. Row 36 remains Ready on its separately tested county income and GDP routes.
-Row 45: complete. Validated Luke’s Q-028 handoff offline without downloading or duplicating the CSV. The 4,193,454-byte file matches the committed Git blob and contains 59,717 unique county-year records, including 6,286 for 2017–2018. The Q-018 capture identifies the publisher’s object and its folder-level ODC-BY 1.0 notice. The publisher’s retrieval time, HTTP response, README, and codebook were not supplied, so exact flag definitions and any file-specific notices remain unverified. Both publisher hosts still disallow automation.
-Row 53: complete. Recommend Ready under Q-029. The official bulk link returned HTTP 302, and the authorized storage request returned the unchanged 717,799-byte county CSV. The signed query was never saved or printed. Offline checks verified the CSV hash, 3,089 unique county identifiers, 26 columns, coverage of all 50 states and DC with no territories, and 3,734 blank cells. The original four- and five-digit identifiers were preserved. The August 2022 release is static, and its exact county boundary vintage is not stated. The unchanged Meta license, both citations, sanitized receipts, probe, and validator are included. No further owner action is needed for this access route.
+Row 14: complete. Registered the supplied Q-011 browser documentation, verified all six package checksums, and independently revalidated the archived 2018 test with 2,881 unique county identifiers. Row 14 remains Ready on the official CDC Archives route. The browser notes document the 2019 shift from pharmacy to prescriber location, but the archived page title says 2019 and its table caption says 2018. That table remains unusable until the conflict is resolved. The current CSV button was not activated, so no export address or numerical response was verified. The earlier droplet HTTP 403 stands. No HTTP requests were made.
+Row 18: complete. Validated ten CMS resource receipts against the saved catalog. The eight current 2017–2024 provider CSVs total 5,611,680,182 advertised bytes. The largest is 786,130,236 bytes, below GitHub’s 2 GiB per-release-asset cap. Adding the current 2014 reissue gives a planning total of 6,191,276,688 bytes, but that reissue is not the verified original predecessor. No 2025 CSV was listed, and the full historical release inventory remains unverified. Recommend publishing selected original CSVs unchanged as GitHub Release assets, subject to Luke’s storage ruling and fixed-source-list approval. No network requests, collection, or uploads occurred.
+Row 47: complete. Validated the retained evidence offline. The 2020–2024 national ZIP advertises 12,370,801,169 bytes. The 1,198 separately listed table files total about 48.39 GB uncompressed. These are alternative delivery routes, not additive storage requirements; exact ZIP membership and revision equivalence remain unverified. The measured ZIP would require 132 ordinary Git parts, which fixes the file limit but not repository size, or seven lossless GitHub Release assets if Luke approves. The supplement quantifies whole-table and county-row filters, explains what aggregation would discard, and distinguishes the January 2026 publication from the 2017–2025 release window. Total historical storage remains unmeasured. The existing bulk route remains Ready. No network requests or downloads were made.
 
 **Reason**
 

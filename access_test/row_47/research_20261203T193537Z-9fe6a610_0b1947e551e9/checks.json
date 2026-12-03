@@ -1,0 +1,75 @@
+{
+  "validated_body_count": 12,
+  "validated_archive_head_count": 1,
+  "new_network_requests": 0,
+  "auxiliary_urls_unmeasured": {
+    "Geos20245YR.txt": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/documentation/Geos20245YR.txt",
+    "ACS20245YR_Table_Shells.txt": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/documentation/ACS20245YR_Table_Shells.txt"
+  },
+  "loose_tables": {
+    "listing_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/",
+    "files": 1198,
+    "estimated_bytes": 48387208179,
+    "display_above_100_mib": 95,
+    "display_at_100_mib": 3,
+    "largest_listed": {
+      "display_size": "374M",
+      "estimated_bytes": 392167424,
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b24022.dat"
+    },
+    "shortlist": {
+      "B01001": {
+        "display_size": "191M",
+        "estimated_bytes": 200278016,
+        "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01001.dat"
+      },
+      "B15003": {
+        "display_size": "88M",
+        "estimated_bytes": 92274688,
+        "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b15003.dat"
+      },
+      "B25003": {
+        "display_size": "26M",
+        "estimated_bytes": 27262976,
+        "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25003.dat"
+      },
+      "B08301": {
+        "display_size": "84M",
+        "estimated_bytes": 88080384,
+        "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b08301.dat"
+      },
+      "B21001": {
+        "display_size": "145M",
+        "estimated_bytes": 152043520,
+        "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b21001.dat"
+      },
+      "B18101": {
+        "display_size": "82M",
+        "estimated_bytes": 85983232,
+        "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b18101.dat"
+      }
+    },
+    "shortlist_estimated_bytes": 645922816
+  },
+  "test_table": {
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b08503.dat",
+    "bytes": 3039296,
+    "rows": 28462,
+    "retained_county_rows": 3199,
+    "omitted_noncounty_rows": 25263,
+    "retained_county_raw_bytes_including_header": 285168,
+    "omitted_raw_bytes": 2754128
+  },
+  "national_zip": {
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/5YRData.zip",
+    "advertised_bytes": 12370801169,
+    "comparison_nine_editions_at_this_size_only_bytes": 111337210521,
+    "git_part_bytes": 94371840,
+    "git_part_count": 132,
+    "git_last_part_bytes": 8090129,
+    "release_part_bytes": 1900000000,
+    "release_part_count": 7,
+    "release_last_part_bytes": 970801169
+  },
+  "synthetic_reassembly_and_wrong_order_detection": "passed"
+}

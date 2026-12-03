@@ -1729,5 +1729,126 @@
     "parallelism": 3,
     "review_required": true,
     "checkpoint_path": "/home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T193537Z-9fe6a610/batch_0005.json"
+  },
+  {
+    "results": [
+      {
+        "row": 14,
+        "status": "complete",
+        "summary": "Registered the supplied Q-011 browser documentation, verified all six package checksums, and independently revalidated the archived 2018 test with 2,881 unique county identifiers. Row 14 remains Ready on the official CDC Archives route. The browser notes document the 2019 shift from pharmacy to prescriber location, but the archived page title says 2019 and its table caption says 2018. That table remains unusable until the conflict is resolved. The current CSV button was not activated, so no export address or numerical response was verified. The earlier droplet HTTP 403 stands. No HTTP requests were made.",
+        "record": "access_test/row_14/research_20261203T193537Z-9fe6a610_9e83e397fcca/supplement.md",
+        "proposed_questions": [],
+        "api_calls": 8,
+        "review_required": true,
+        "artifact_paths": [
+          "access_test/row_14/research_20261203T193537Z-9fe6a610_9e83e397fcca/supplement.md",
+          "access_test/row_14/research_20261203T193537Z-9fe6a610_9e83e397fcca/validate_browser.py",
+          "access_test/row_14/research_20261203T193537Z-9fe6a610_9e83e397fcca/validation.txt"
+        ],
+        "validation_errors": [],
+        "elapsed_seconds": 102.774,
+        "artifacts": [
+          {
+            "path": "access_test/row_14/research_20261203T193537Z-9fe6a610_9e83e397fcca/supplement.md",
+            "bytes": 10808,
+            "sha256": "66f15a05a7c65154779b8fed9ac3ffc137e133decc86e845bbce57be08d555dd"
+          },
+          {
+            "path": "access_test/row_14/research_20261203T193537Z-9fe6a610_9e83e397fcca/validate_browser.py",
+            "bytes": 7110,
+            "sha256": "03396c15835b984c1660421d76c4a755d55d1f82fee80d598d56dedfdecdcf09"
+          },
+          {
+            "path": "access_test/row_14/research_20261203T193537Z-9fe6a610_9e83e397fcca/validation.txt",
+            "bytes": 1605,
+            "sha256": "295020e4a6804dffc2457b3f797225300e47c0a7725b712085e2c0af493f4e92"
+          }
+        ],
+        "recovery_path": null
+      },
+      {
+        "row": 18,
+        "status": "complete",
+        "summary": "Validated ten CMS resource receipts against the saved catalog. The eight current 2017\u20132024 provider CSVs total 5,611,680,182 advertised bytes. The largest is 786,130,236 bytes, below GitHub\u2019s 2 GiB per-release-asset cap. Adding the current 2014 reissue gives a planning total of 6,191,276,688 bytes, but that reissue is not the verified original predecessor. No 2025 CSV was listed, and the full historical release inventory remains unverified. Recommend publishing selected original CSVs unchanged as GitHub Release assets, subject to Luke\u2019s storage ruling and fixed-source-list approval. No network requests, collection, or uploads occurred.",
+        "record": "access_test/row_18/research_20261203T193537Z-9fe6a610_ea921ee0e76c/supplement.md",
+        "proposed_questions": [
+          "If row 18 is selected, should SubstanceNet publish the unchanged CMS Medicare Part D prescriber CSVs as GitHub Release assets, filter the source, replace provider records with aggregates, or leave the source out?"
+        ],
+        "api_calls": 15,
+        "review_required": true,
+        "artifact_paths": [
+          "access_test/row_18/research_20261203T193537Z-9fe6a610_ea921ee0e76c/audit_receipts.py",
+          "access_test/row_18/research_20261203T193537Z-9fe6a610_ea921ee0e76c/checks.txt",
+          "access_test/row_18/research_20261203T193537Z-9fe6a610_ea921ee0e76c/inventory.csv",
+          "access_test/row_18/research_20261203T193537Z-9fe6a610_ea921ee0e76c/supplement.md"
+        ],
+        "validation_errors": [],
+        "elapsed_seconds": 151.617,
+        "artifacts": [
+          {
+            "path": "access_test/row_18/research_20261203T193537Z-9fe6a610_ea921ee0e76c/audit_receipts.py",
+            "bytes": 8790,
+            "sha256": "b54c7365d974b379e222c2322b98d1f0b87425db26475cb7bad63d4687ae424b"
+          },
+          {
+            "path": "access_test/row_18/research_20261203T193537Z-9fe6a610_ea921ee0e76c/checks.txt",
+            "bytes": 1303,
+            "sha256": "a22e5a63355e3e3ca471c2b366f9371fd7a93c1b254266995fe7a2f19164d51e"
+          },
+          {
+            "path": "access_test/row_18/research_20261203T193537Z-9fe6a610_ea921ee0e76c/inventory.csv",
+            "bytes": 6864,
+            "sha256": "5a4b43b525d16503705eabd49c907941fe38df6751745b84c48e1f1af9b91b42"
+          },
+          {
+            "path": "access_test/row_18/research_20261203T193537Z-9fe6a610_ea921ee0e76c/supplement.md",
+            "bytes": 9764,
+            "sha256": "e67f1fa59df1a9ec74b645b3d722d7b70b0e2c42d92455ed78135f782d8064b4"
+          }
+        ],
+        "recovery_path": null
+      },
+      {
+        "row": 47,
+        "status": "complete",
+        "summary": "Validated the retained evidence offline. The 2020\u20132024 national ZIP advertises 12,370,801,169 bytes. The 1,198 separately listed table files total about 48.39 GB uncompressed. These are alternative delivery routes, not additive storage requirements; exact ZIP membership and revision equivalence remain unverified. The measured ZIP would require 132 ordinary Git parts, which fixes the file limit but not repository size, or seven lossless GitHub Release assets if Luke approves. The supplement quantifies whole-table and county-row filters, explains what aggregation would discard, and distinguishes the January 2026 publication from the 2017\u20132025 release window. Total historical storage remains unmeasured. The existing bulk route remains Ready. No network requests or downloads were made.",
+        "record": "access_test/row_47/research_20261203T193537Z-9fe6a610_0b1947e551e9/supplement.md",
+        "proposed_questions": [
+          "If row 47 is selected, how should SubstanceNet store the ACS five-year county tables given the size of the national originals?"
+        ],
+        "api_calls": 13,
+        "review_required": true,
+        "artifact_paths": [
+          "access_test/row_47/research_20261203T193537Z-9fe6a610_0b1947e551e9/check_storage.py",
+          "access_test/row_47/research_20261203T193537Z-9fe6a610_0b1947e551e9/checks.json",
+          "access_test/row_47/research_20261203T193537Z-9fe6a610_0b1947e551e9/supplement.md"
+        ],
+        "validation_errors": [],
+        "elapsed_seconds": 167.842,
+        "artifacts": [
+          {
+            "path": "access_test/row_47/research_20261203T193537Z-9fe6a610_0b1947e551e9/check_storage.py",
+            "bytes": 8454,
+            "sha256": "3f54130bfeaa598efa85ae88002d8ffb4852b74b50066a8ca9c467038192f0e6"
+          },
+          {
+            "path": "access_test/row_47/research_20261203T193537Z-9fe6a610_0b1947e551e9/checks.json",
+            "bytes": 3206,
+            "sha256": "9894eae75816a4638baa993e41df3b158009ff7ba17d4df2858b17876359510b"
+          },
+          {
+            "path": "access_test/row_47/research_20261203T193537Z-9fe6a610_0b1947e551e9/supplement.md",
+            "bytes": 14839,
+            "sha256": "d90dd736720bab83adfcd99661c071494b298b71d95ddf0063549001635d5960"
+          }
+        ],
+        "recovery_path": null
+      }
+    ],
+    "elapsed_seconds": 172.247,
+    "api_calls": 36,
+    "parallelism": 3,
+    "review_required": true,
+    "checkpoint_path": "/home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T193537Z-9fe6a610/batch_0006.json"
   }
 ]

@@ -1,0 +1,12 @@
+PASS: catalog SHA-256; one exact provider product; 12 annual CSV/API pairs and one current API alias.
+PASS: 10 original resource receipt sizes and SHA-256 hashes; 10 resource and catalog URL joins.
+PASS: 11 unique associated documents/reports in those receipts, 822,440 advertised bytes, not included in the CSV subtotal.
+PASS: sanitized August 18, 2016 announcement provenance: https://www.cms.gov/newsroom/fact-sheets/updated-prescriber-level-medicare-data
+PASS: 2024 CSV HEAD receipt is HTTP 200 with no Content-Length; no CSV body.
+PASS: dated API receipt and SHA-256; 1 row, 6 fields, observed zero; 145 original bytes.
+PASS: 8 in-period CSVs, 5,611,680,182 bytes; adding current 2014 reissue gives 9 CSVs, 6,191,276,688 bytes (sizing scenario only).
+PASS: largest measured CSV listing 2024, 786,130,236 bytes; margin to the 2 GiB cap 1,361,353,412 bytes.
+PASS: hypothetical 99 MiB git split needs 59 parts, or 65 with the current 2014 reissue.
+Not run: any network request, bulk data download, release upload, or coverage check on full CSVs.
+PASS: fresh audit outputs matched inventory.csv and the check output above. All 12 inventory rows, all ten receipt paths and advertised sizes, and supplement local inline links were checked.
+PASS: no Mapbox secret-token pattern matched the new artifacts.

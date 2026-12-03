@@ -121,3 +121,7 @@ Each manifest gives the UTC request time, exact URL, HTTP status and response he
 ## Checks run
 
 `validate.py` passed for the 24 populated record fields and their reference labels, the 24 request manifests and 23 original body hashes, the 10 MB per-response cap, the configured credential pattern scan, and the 15-column sample with 3,199 unique county identifiers. An independent hash check passed for all seven reused policy and robots files. The estimate and margin-of-error markers occurred in their respective column types. The repository-wide 61-source checks are outside this worktree's task. The older release days, complete suppression definitions, and total period storage have not passed verification.
+
+## Storage assessment
+
+The national 2020–2024 ZIP advertises 12,370,801,169 bytes. The 1,198 loose table files are a separate route, not additional bytes to add to the ZIP. This edition was released in January 2026. Earlier editions differ in format and their total size is unmeasured. Seven lossless parts would fit the planned release-asset size limit for the measured ZIP. No live upload was tested. Storage awaits a separate owner decision; file access remains Ready. See the [evidence](../research_20261203T193537Z-9fe6a610_0b1947e551e9/supplement.md).
