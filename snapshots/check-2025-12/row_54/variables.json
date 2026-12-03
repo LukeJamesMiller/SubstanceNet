@@ -1,0 +1,138 @@
+[
+  {
+    "variable": "County Name",
+    "source_name": "County Name",
+    "definition": "2010 state and county name",
+    "unit": "text",
+    "reference": "https://www.census.gov/geographies/reference-files/2010/geo/county-adjacency.html",
+    "release": 2010
+  },
+  {
+    "variable": "County GEOID",
+    "source_name": "County GEOID",
+    "definition": "2010 state and county FIPS codes",
+    "unit": "code",
+    "reference": "https://www.census.gov/geographies/reference-files/2010/geo/county-adjacency.html",
+    "release": 2010
+  },
+  {
+    "variable": "Neighbor Name",
+    "source_name": "Neighbor Name",
+    "definition": "2010 state and county name of each neighboring county or county equivalent",
+    "unit": "text",
+    "reference": "https://www.census.gov/geographies/reference-files/2010/geo/county-adjacency.html",
+    "release": 2010
+  },
+  {
+    "variable": "Neighbor GEOID",
+    "source_name": "Neighbor GEOID",
+    "definition": "2010 state and county FIPS codes of each neighboring county or county equivalent",
+    "unit": "code",
+    "reference": "https://www.census.gov/geographies/reference-files/2010/geo/county-adjacency.html",
+    "release": 2010
+  },
+  {
+    "variable": "County Name",
+    "source_name": "County Name",
+    "definition": "2023 state and county name",
+    "unit": "text",
+    "reference": "https://www.census.gov/geographies/reference-files/2023/geo/county-adjacency.html",
+    "release": 2023
+  },
+  {
+    "variable": "County GEOID",
+    "source_name": "County GEOID",
+    "definition": "2023 state and county FIPS codes",
+    "unit": "code",
+    "reference": "https://www.census.gov/geographies/reference-files/2023/geo/county-adjacency.html",
+    "release": 2023
+  },
+  {
+    "variable": "Neighbor Name",
+    "source_name": "Neighbor Name",
+    "definition": "2023 state and county name of each neighboring county or county equivalent",
+    "unit": "text",
+    "reference": "https://www.census.gov/geographies/reference-files/2023/geo/county-adjacency.html",
+    "release": 2023
+  },
+  {
+    "variable": "Neighbor GEOID",
+    "source_name": "Neighbor GEOID",
+    "definition": "2023 state and county FIPS codes of each neighboring county or county equivalent",
+    "unit": "code",
+    "reference": "https://www.census.gov/geographies/reference-files/2023/geo/county-adjacency.html",
+    "release": 2023
+  },
+  {
+    "variable": "County Name",
+    "source_name": "County Name",
+    "definition": "2024 state and county name",
+    "unit": "text",
+    "reference": "https://www.census.gov/geographies/reference-files/2024/geo/county-adjacency.html",
+    "release": 2024
+  },
+  {
+    "variable": "County GEOID",
+    "source_name": "County GEOID",
+    "definition": "2024 state and county FIPS codes",
+    "unit": "code",
+    "reference": "https://www.census.gov/geographies/reference-files/2024/geo/county-adjacency.html",
+    "release": 2024
+  },
+  {
+    "variable": "Neighbor Name",
+    "source_name": "Neighbor Name",
+    "definition": "2024 state and county name of each neighboring county or county equivalent",
+    "unit": "text",
+    "reference": "https://www.census.gov/geographies/reference-files/2024/geo/county-adjacency.html",
+    "release": 2024
+  },
+  {
+    "variable": "Neighbor GEOID",
+    "source_name": "Neighbor GEOID",
+    "definition": "2024 state and county FIPS codes of each neighboring county or county equivalent",
+    "unit": "code",
+    "reference": "https://www.census.gov/geographies/reference-files/2024/geo/county-adjacency.html",
+    "release": 2024
+  },
+  {
+    "variable": "County Name",
+    "source_name": "County Name",
+    "definition": "2025 county name and state abbreviation",
+    "unit": "text",
+    "reference": "https://www.census.gov/geographies/reference-files/2025/geo/county-adjacency.html",
+    "release": 2025
+  },
+  {
+    "variable": "County GEOID",
+    "source_name": "County GEOID",
+    "definition": "Concatenation of the 2025 two-digit state FIPS and three-digit county FIPS codes",
+    "unit": "code",
+    "reference": "https://www.census.gov/geographies/reference-files/2025/geo/county-adjacency.html",
+    "release": 2025
+  },
+  {
+    "variable": "Neighbor Name",
+    "source_name": "Neighbor Name",
+    "definition": "2025 county name and state abbreviation of the neighboring county or county equivalent",
+    "unit": "text",
+    "reference": "https://www.census.gov/geographies/reference-files/2025/geo/county-adjacency.html",
+    "release": 2025
+  },
+  {
+    "variable": "Neighbor GEOID",
+    "source_name": "Neighbor GEOID",
+    "definition": "Concatenation of the 2025 two-digit state FIPS and three-digit county FIPS codes of the neighboring county or county equivalent",
+    "unit": "code",
+    "reference": "https://www.census.gov/geographies/reference-files/2025/geo/county-adjacency.html",
+    "release": 2025
+  },
+  {
+    "variable": "Length",
+    "source_name": "Length",
+    "definition": "Length, in meters, of shared boundary edges of the neighboring counties",
+    "unit": "meters",
+    "reference": "https://www.census.gov/geographies/reference-files/2025/geo/county-adjacency.html",
+    "release": 2025
+  }
+]

@@ -1,0 +1,107 @@
+{
+  "notes": "Vintage-year dates label an edition, not a measured duration. No edge is inferred in another year. group_label_omitted means the original 2010 row continues the preceding county group. no_adjacent_county means the 2025 file explicitly lists no neighbor. Neither flag means suppression. The group key is decoded only for geo_code. Each original blank remains blank. A record without a neighbor has geo_type county and its originating code; it is not a self-pair. No edges were removed or symmetrized.",
+  "editions": [
+    {
+      "year": 2010,
+      "records": 22200,
+      "distinct_codes": 3234,
+      "codes_outside_row_1": [],
+      "self_pairs": 3234,
+      "no_neighbor": 0,
+      "repeated_pairs": 0,
+      "zero_lengths": 0,
+      "flags": {
+        "observed": 50867,
+        "group_label_omitted": 37932,
+        "missing_in_source": 1
+      },
+      "pairs_without_reverse": 0
+    },
+    {
+      "year": 2023,
+      "records": 22197,
+      "distinct_codes": 3235,
+      "codes_outside_row_1": [
+        "60010",
+        "60020",
+        "60030",
+        "60040",
+        "60050",
+        "66010",
+        "69085",
+        "69100",
+        "69110",
+        "69120",
+        "78010",
+        "78020",
+        "78030"
+      ],
+      "self_pairs": 3235,
+      "no_neighbor": 0,
+      "repeated_pairs": 0,
+      "zero_lengths": 0,
+      "flags": {
+        "observed": 88788
+      },
+      "pairs_without_reverse": 0
+    },
+    {
+      "year": 2024,
+      "records": 22196,
+      "distinct_codes": 3236,
+      "codes_outside_row_1": [
+        "60010",
+        "60020",
+        "60030",
+        "60040",
+        "60050",
+        "66010",
+        "69085",
+        "69100",
+        "69110",
+        "69120",
+        "74300",
+        "78010",
+        "78020",
+        "78030"
+      ],
+      "self_pairs": 3236,
+      "no_neighbor": 0,
+      "repeated_pairs": 0,
+      "zero_lengths": 0,
+      "flags": {
+        "observed": 88784
+      },
+      "pairs_without_reverse": 0
+    },
+    {
+      "year": 2025,
+      "records": 18968,
+      "distinct_codes": 3235,
+      "codes_outside_row_1": [
+        "60010",
+        "60020",
+        "60030",
+        "60040",
+        "60050",
+        "66010",
+        "69085",
+        "69100",
+        "69110",
+        "69120",
+        "78010",
+        "78020",
+        "78030"
+      ],
+      "self_pairs": 0,
+      "no_neighbor": 10,
+      "repeated_pairs": 0,
+      "zero_lengths": 700,
+      "flags": {
+        "observed": 94810,
+        "no_adjacent_county": 30
+      },
+      "pairs_without_reverse": 0
+    }
+  ]
+}

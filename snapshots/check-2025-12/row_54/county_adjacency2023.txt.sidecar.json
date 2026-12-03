@@ -1,0 +1,35 @@
+{
+  "source_row": 54,
+  "source_name": "Census county adjacency file",
+  "source_address": "https://www2.census.gov/geo/docs/reference/county_adjacency/county_adjacency2023.txt",
+  "request": "GET; no query or form",
+  "retrieved_utc": "2026-12-03T21:33:14.357477+00:00",
+  "sha256": "df62fedd7d27528af7fd870c7ec92232fb2d6bea3ec6cbc9928946b78e128f64",
+  "file_name": "county_adjacency2023.txt",
+  "file_bytes": 1116106,
+  "release": "2023",
+  "status_in_source": "not stated",
+  "terms_file": [
+    {
+      "path": "access_test/row_04/evidence/open-gov.html",
+      "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_04/evidence/citation.html",
+      "sha256": "799b93deac114ef8cf7388545b0b17cd9f210004ff3674cde173df33c710361c",
+      "accepted": false
+    }
+  ],
+  "native_geography": "county pair",
+  "native_time_step": "per vintage",
+  "coverage_start": "2023",
+  "coverage_end": "2023",
+  "collector": {
+    "path": "collectors/census_adjacency.py",
+    "commit": "592dea092e096038502acc022423c3dfa0fc1030"
+  },
+  "snapshot": "check-2025-12",
+  "manual_steps": "none",
+  "notes": "Source: U.S. Census Bureau, County Adjacency File, 2023 vintage."
+}
