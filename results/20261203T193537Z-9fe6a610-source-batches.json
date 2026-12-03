@@ -241,5 +241,406 @@
     "parallelism": 3,
     "review_required": true,
     "checkpoint_path": "/home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T193537Z-9fe6a610/batch_0001.json"
+  },
+  {
+    "results": [
+      {
+        "row": 36,
+        "status": "complete",
+        "summary": "Q-017 follow-up found no permitted automated route to BEA\u2019s historical CAINC35 table. The official archive index redirected to a robots-excluded path, which was not requested. The public iTable menu does not list CAINC35, and the same-vintage county workbook contains only per capita personal income. BEA documents detailed transfer receipts for over 3,100 counties, but the archive\u2019s actual years and geography remain unverified. All 16 request receipts and the alternate workbook passed the applicable evidence checks. County personal income and county GDP remain Ready. No collection began.",
+        "record": "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/record.md",
+        "proposed_questions": [
+          "Will you test the official CAINC35 archive in a signed-out browser and provide the original ZIP only if the advertised size is at most 10 MB, otherwise providing only the available headers and size? Start from BEA\u2019s discontinued statistics list at https://www.bea.gov/data/discontinued-or-delayed-statistics, use its CAINC35 link, and record the public address, retrieval time, and any file-specific notices or errors. If the size cannot be confirmed, do not download. No account, credential, or payment is requested."
+        ],
+        "api_calls": 23,
+        "review_required": true,
+        "artifact_paths": [
+          "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/county-income-2015-release.html",
+          "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/county-income-2015-release.html.json",
+          "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/county-income-2020-release.html",
+          "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/county-income-2020-release.html.json",
+          "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/county-income-2022-release-workbook.head.json",
+          "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/county-income-2022-release-workbook.xlsx",
+          "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/county-income-2022-release-workbook.xlsx.json",
+          "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/county-income-2022-release.html",
+          "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/county-income-2022-release.html.json",
+          "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/county-income-archive-search.html",
+          "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/county-income-archive-search.html.json",
+          "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/local-income-2015-release.html",
+          "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/local-income-2015-release.html.json",
+          "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/local-income-archive-search.html",
+          "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/local-income-archive-search.html.json",
+          "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/regional-archive.html",
+          "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/regional-archive.html.json",
+          "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/scb-2023-comprehensive-update.html",
+          "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/scb-2023-comprehensive-update.html.json",
+          "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/scb-2023-update-preview.html",
+          "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/scb-2023-update-preview.html.json",
+          "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/scb-county-income-2020.html",
+          "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/scb-county-income-2020.html.json",
+          "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/scb-issues.html",
+          "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/scb-issues.html.json",
+          "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/scb-state-local.html",
+          "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/scb-state-local.html.json",
+          "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/scb-subjects.html",
+          "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/scb-subjects.html.json",
+          "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/survey-of-current-business.html",
+          "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/survey-of-current-business.html.json",
+          "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/probe_cainc35.py",
+          "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/record.md",
+          "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/verify_cainc35.py"
+        ],
+        "validation_errors": [],
+        "elapsed_seconds": 180.394,
+        "artifacts": [
+          {
+            "path": "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/county-income-2015-release.html",
+            "bytes": 36188,
+            "sha256": "ca7d062b3bbe6c1298b28476a2117e804f7000bbf5cb73dac997b41001fbb9df"
+          },
+          {
+            "path": "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/county-income-2015-release.html.json",
+            "bytes": 541,
+            "sha256": "d99fc2b8754f8f1c286d7bf7c88dd2803b5bb7742067b7b60c4d61d67871fde2"
+          },
+          {
+            "path": "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/county-income-2020-release.html",
+            "bytes": 50928,
+            "sha256": "1bb30a6ceaa6b3f9ea5e62cde408d548ff43176af0b19605f148a37ccec78915"
+          },
+          {
+            "path": "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/county-income-2020-release.html.json",
+            "bytes": 541,
+            "sha256": "10c560fd9db29cf265371751700171f8bb8b3126effc048eff1a30cb9febf447"
+          },
+          {
+            "path": "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/county-income-2022-release-workbook.head.json",
+            "bytes": 422,
+            "sha256": "d6927405624a2b7528ad0c0269dc576177d0a3b72648a00d56260c44c60327cc"
+          },
+          {
+            "path": "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/county-income-2022-release-workbook.xlsx",
+            "bytes": 204596,
+            "sha256": "13fd3479cd3cb17a4c130cf95fa1578f4e700feb1be2629cbbf5b1e8962f52cf"
+          },
+          {
+            "path": "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/county-income-2022-release-workbook.xlsx.json",
+            "bytes": 575,
+            "sha256": "770c08611adf38d7ae9cedab3035c22814248de62b49c2355d2751f5763ed1b6"
+          },
+          {
+            "path": "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/county-income-2022-release.html",
+            "bytes": 48602,
+            "sha256": "596fdb7f7fa1431d9cf0806d78b326d078863eb4428fb24f477258c39268a788"
+          },
+          {
+            "path": "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/county-income-2022-release.html.json",
+            "bytes": 541,
+            "sha256": "b47d9e39a6a164291e13056bd7e99e60c2883a28eae9449e89577d93923a230c"
+          },
+          {
+            "path": "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/county-income-archive-search.html",
+            "bytes": 68821,
+            "sha256": "f0ba5919e3df7de79d99b2810d812021176ed674b0401dd9d4a100c3a191218a"
+          },
+          {
+            "path": "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/county-income-archive-search.html.json",
+            "bytes": 578,
+            "sha256": "86d91f2c5b19aa0931469c6f79346deb9a6a082f17ce16ddb23514c0fd728d14"
+          },
+          {
+            "path": "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/local-income-2015-release.html",
+            "bytes": 48700,
+            "sha256": "3fc4aad1a92e780e833e49ae71230f8788fb1560220617ba63cecae7454ee44b"
+          },
+          {
+            "path": "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/local-income-2015-release.html.json",
+            "bytes": 522,
+            "sha256": "c694fc29289aa8602737238a707fd59ec3297f8b03aa7380061778174a05c35b"
+          },
+          {
+            "path": "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/local-income-archive-search.html",
+            "bytes": 75245,
+            "sha256": "e1495a0be819d1c2f0b240694340e9dd18583e4b0d8b622f3c728b5e66e83cde"
+          },
+          {
+            "path": "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/local-income-archive-search.html.json",
+            "bytes": 578,
+            "sha256": "bfc0a9f4cad56e80e94060bff4fecce9076238e123bd47338f6c9155c8f55182"
+          },
+          {
+            "path": "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/regional-archive.html",
+            "bytes": 179,
+            "sha256": "28b72710ff0a65b67af984ae6e31580905b02c4abac95a46e5b0935554415f53"
+          },
+          {
+            "path": "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/regional-archive.html.json",
+            "bytes": 530,
+            "sha256": "efcf9deee8e229ca31a0c1a5ed35b58e6c2b59aee91e54a092bed800e8fb9b08"
+          },
+          {
+            "path": "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/scb-2023-comprehensive-update.html",
+            "bytes": 240928,
+            "sha256": "9a67250727ba3a6eae04358e6bc12ddc8d6c318d61852817f63f65460cd07706"
+          },
+          {
+            "path": "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/scb-2023-comprehensive-update.html.json",
+            "bytes": 487,
+            "sha256": "91048a5758c664de824933eda7b70eb45f15edc2e9baa7d61963e93dbb826501"
+          },
+          {
+            "path": "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/scb-2023-update-preview.html",
+            "bytes": 50320,
+            "sha256": "8932dd97e7b51ed14e4e0de87d987c2f3e728d394fb355f05c110d9660b634d0"
+          },
+          {
+            "path": "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/scb-2023-update-preview.html.json",
+            "bytes": 459,
+            "sha256": "bc5ddba2bb6529f3ced0795e823dc0dd359edb3ffc6d1fa43325ccb8836fba89"
+          },
+          {
+            "path": "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/scb-county-income-2020.html",
+            "bytes": 89442,
+            "sha256": "3733e2ef6e041f60dbe9eb531469742838e74e43dae8b00333f7ff96de2a9052"
+          },
+          {
+            "path": "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/scb-county-income-2020.html.json",
+            "bytes": 456,
+            "sha256": "90abe1faeb4510279491e4ca1e451f8a4398ddafa0ad04db08b46bcbd5b92e56"
+          },
+          {
+            "path": "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/scb-issues.html",
+            "bytes": 181208,
+            "sha256": "ca18191179b0d71fe240949acb1be12f6b36907e06cd5892d5884de0c8dbc9af"
+          },
+          {
+            "path": "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/scb-issues.html.json",
+            "bytes": 416,
+            "sha256": "42c58a17b98d67b3cb08734e6d224d5ffd224b100ad00f117bd57f2d7b234c27"
+          },
+          {
+            "path": "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/scb-state-local.html",
+            "bytes": 45362,
+            "sha256": "a9c4d9362127c41d86cb6a550605c530e438af006f0b000c4a26285b53f71b25"
+          },
+          {
+            "path": "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/scb-state-local.html.json",
+            "bytes": 433,
+            "sha256": "784ae4a2585f58a439ab263fbcc6f9733b68e2dce25e0f82d77b960338a9ffac"
+          },
+          {
+            "path": "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/scb-subjects.html",
+            "bytes": 32631,
+            "sha256": "a0757d262c7007bfaa796f86e08a24241754aa10444f9ed8328f25a254da7070"
+          },
+          {
+            "path": "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/scb-subjects.html.json",
+            "bytes": 418,
+            "sha256": "48fe186fbcade7e20d7dbc2770a4e400d4ff17f1c7034399e37d669071aacaaa"
+          },
+          {
+            "path": "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/survey-of-current-business.html",
+            "bytes": 42325,
+            "sha256": "59aaa5460f4aa74d4b7b9300b63702a57b96e505c0de6dc73113fff4ddba7331"
+          },
+          {
+            "path": "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/evidence/survey-of-current-business.html.json",
+            "bytes": 420,
+            "sha256": "289a6b69d8aee2175918a89a5b6c45d7fe0bdc6921a3c0c9f59c9f40b4eb845d"
+          },
+          {
+            "path": "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/probe_cainc35.py",
+            "bytes": 3030,
+            "sha256": "f8744492bcbcff0a6ea15bae9f23cc524e16f5297ced9201f5a407ab7aa35f99"
+          },
+          {
+            "path": "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/record.md",
+            "bytes": 9963,
+            "sha256": "7a9bcb564520cde9c92dd72d7f54aa74dc917b2f2071035d15b2ac170cead5c5"
+          },
+          {
+            "path": "access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/verify_cainc35.py",
+            "bytes": 4690,
+            "sha256": "d58ea0e3f4e3aff3bf387eda67ac4654be0f33c7bcb42fb7237034c5e7441803"
+          }
+        ],
+        "recovery_path": null
+      },
+      {
+        "row": 46,
+        "status": "complete",
+        "summary": "Recommend Ready under Q-019. Both destination HEAD requests returned HTTP 403, but one-byte range requests returned HTTP 206 and established archive sizes. The 39,597,251-byte Arrest Master File exceeded the test limit and was not downloaded; no arrest counts were checked. The original 1,830,410-byte Vermont incident ZIP passed hash, integrity, schema, and join checks and contained 1,504 suspected-drug records. All 340 records with a Not Reported unit contained the literal quantity 1.000, which does not establish a measured quantity. Signed queries stayed in memory, and no embedded key was used. Full period and jurisdiction coverage remain unverified.",
+        "record": "access_test/row_46/research_20261203T193537Z-9fe6a610_dedc04fa9170/record.md",
+        "proposed_questions": [],
+        "api_calls": 11,
+        "review_required": true,
+        "artifact_paths": [
+          "access_test/row_46/research_20261203T193537Z-9fe6a610_dedc04fa9170/arrest-broker.sanitized.json",
+          "access_test/row_46/research_20261203T193537Z-9fe6a610_dedc04fa9170/incident-2024.zip",
+          "access_test/row_46/research_20261203T193537Z-9fe6a610_dedc04fa9170/incident-broker.sanitized.json",
+          "access_test/row_46/research_20261203T193537Z-9fe6a610_dedc04fa9170/receipts.jsonl",
+          "access_test/row_46/research_20261203T193537Z-9fe6a610_dedc04fa9170/record.md",
+          "access_test/row_46/research_20261203T193537Z-9fe6a610_dedc04fa9170/test_signed_links.py",
+          "access_test/row_46/research_20261203T193537Z-9fe6a610_dedc04fa9170/validate.py"
+        ],
+        "validation_errors": [],
+        "elapsed_seconds": 125.891,
+        "artifacts": [
+          {
+            "path": "access_test/row_46/research_20261203T193537Z-9fe6a610_dedc04fa9170/arrest-broker.sanitized.json",
+            "bytes": 141,
+            "sha256": "5d35b9185193eb6aabecf6c7c755d0b4dc02ec444afc1c2fdaa8c6482fa45b81"
+          },
+          {
+            "path": "access_test/row_46/research_20261203T193537Z-9fe6a610_dedc04fa9170/incident-2024.zip",
+            "bytes": 1830410,
+            "sha256": "403e801fb92517d23f426a1e082d692787a8145f0c8371c1dd93c75cc2646e8e"
+          },
+          {
+            "path": "access_test/row_46/research_20261203T193537Z-9fe6a610_dedc04fa9170/incident-broker.sanitized.json",
+            "bytes": 145,
+            "sha256": "954f0f41c5c0ababab4afbd9435aff779fe4594f84ae1483c16f72197f20b31d"
+          },
+          {
+            "path": "access_test/row_46/research_20261203T193537Z-9fe6a610_dedc04fa9170/receipts.jsonl",
+            "bytes": 4797,
+            "sha256": "4056f2ae5e5fe65a11b308b210b2219e014952610cc05e65df971210af81e2ea"
+          },
+          {
+            "path": "access_test/row_46/research_20261203T193537Z-9fe6a610_dedc04fa9170/record.md",
+            "bytes": 9303,
+            "sha256": "dbe63a1d4cca9b146c499a0f2c8ccfad35a66fe3701a716bbeb7050ee0fe7c62"
+          },
+          {
+            "path": "access_test/row_46/research_20261203T193537Z-9fe6a610_dedc04fa9170/test_signed_links.py",
+            "bytes": 9173,
+            "sha256": "b7b00e3b8ef6c3a4ae37b481574e3bc738d5288b2fb9ea9b0e06b4bf92f2e410"
+          },
+          {
+            "path": "access_test/row_46/research_20261203T193537Z-9fe6a610_dedc04fa9170/validate.py",
+            "bytes": 7146,
+            "sha256": "bcf5bd351ce6a96b79d8f70819a2e02bb60a72e69ed035b30f75e975424a911d"
+          }
+        ],
+        "recovery_path": null
+      },
+      {
+        "row": 59,
+        "status": "complete",
+        "summary": "Recommend Ready for row 59. Under Q-022, the Bureau of Transportation Statistics API returned exactly one August 2025 WGS 84 polyline. The verified ZIP contains the unchanged feature response, complete original August 2025 item and layer metadata, the required acknowledgment, and request receipts. May 2024 item metadata was verified, but no May geometry was requested. Earlier vintages, national coverage, and full export sizes remain unverified. No county overlay or bulk download was performed.",
+        "record": "access_test/row_59/research_20261203T193537Z-9fe6a610_d86a1e87d0d7/supplement.md",
+        "proposed_questions": [],
+        "api_calls": 11,
+        "review_required": true,
+        "artifact_paths": [
+          "access_test/row_59/research_20261203T193537Z-9fe6a610_d86a1e87d0d7/arcgis-policy.response",
+          "access_test/row_59/research_20261203T193537Z-9fe6a610_d86a1e87d0d7/arcgis-robots.response",
+          "access_test/row_59/research_20261203T193537Z-9fe6a610_d86a1e87d0d7/august-layer-xml.response",
+          "access_test/row_59/research_20261203T193537Z-9fe6a610_d86a1e87d0d7/checks.txt",
+          "access_test/row_59/research_20261203T193537Z-9fe6a610_d86a1e87d0d7/data_terms.json",
+          "access_test/row_59/research_20261203T193537Z-9fe6a610_d86a1e87d0d7/fhwa-item.response",
+          "access_test/row_59/research_20261203T193537Z-9fe6a610_d86a1e87d0d7/may-item-xml.response",
+          "access_test/row_59/research_20261203T193537Z-9fe6a610_d86a1e87d0d7/nhs-2025-08-08-one-feature.zip",
+          "access_test/row_59/research_20261203T193537Z-9fe6a610_d86a1e87d0d7/ntad-iso.response",
+          "access_test/row_59/research_20261203T193537Z-9fe6a610_d86a1e87d0d7/ntad-item.response",
+          "access_test/row_59/research_20261203T193537Z-9fe6a610_d86a1e87d0d7/ntad-layer.response",
+          "access_test/row_59/research_20261203T193537Z-9fe6a610_d86a1e87d0d7/package_evidence.py",
+          "access_test/row_59/research_20261203T193537Z-9fe6a610_d86a1e87d0d7/probe_followup.py",
+          "access_test/row_59/research_20261203T193537Z-9fe6a610_d86a1e87d0d7/requests.json",
+          "access_test/row_59/research_20261203T193537Z-9fe6a610_d86a1e87d0d7/services-robots.response",
+          "access_test/row_59/research_20261203T193537Z-9fe6a610_d86a1e87d0d7/supplement.md"
+        ],
+        "validation_errors": [],
+        "elapsed_seconds": 115.936,
+        "artifacts": [
+          {
+            "path": "access_test/row_59/research_20261203T193537Z-9fe6a610_d86a1e87d0d7/arcgis-policy.response",
+            "bytes": 211658,
+            "sha256": "726f971258824e45a58fca3a7ed5966777350e53843d726d12ea7b2bc1f84581"
+          },
+          {
+            "path": "access_test/row_59/research_20261203T193537Z-9fe6a610_d86a1e87d0d7/arcgis-robots.response",
+            "bytes": 61,
+            "sha256": "d9da31493f06281ceebc4eaff54a0ba0cd4bc00f01217e6dbec7f084b263730d"
+          },
+          {
+            "path": "access_test/row_59/research_20261203T193537Z-9fe6a610_d86a1e87d0d7/august-layer-xml.response",
+            "bytes": 12678,
+            "sha256": "57e44127f70445c5d1bc86e0d67a21373b0af7a4f31ad28b07e9cf3c9984b813"
+          },
+          {
+            "path": "access_test/row_59/research_20261203T193537Z-9fe6a610_d86a1e87d0d7/checks.txt",
+            "bytes": 1235,
+            "sha256": "c5cce5e0dc37bf99ecec4b8766d809597dfd79d61580be12e0d840c3d828a2fe"
+          },
+          {
+            "path": "access_test/row_59/research_20261203T193537Z-9fe6a610_d86a1e87d0d7/data_terms.json",
+            "bytes": 112,
+            "sha256": "330c6ca83ee14d334b0e0c1afa63d2bb6b9556f8cd99f4546765d632d33b7b69"
+          },
+          {
+            "path": "access_test/row_59/research_20261203T193537Z-9fe6a610_d86a1e87d0d7/fhwa-item.response",
+            "bytes": 4332,
+            "sha256": "6bfc351831991d729b79be6f6db64c531b0cc94a9476c0a10aad7efc18674bd9"
+          },
+          {
+            "path": "access_test/row_59/research_20261203T193537Z-9fe6a610_d86a1e87d0d7/may-item-xml.response",
+            "bytes": 9242,
+            "sha256": "cd7be8d4343d12b05ea2b9b7840e729dab469f7b99c76ef7fa384e93c4dd3c95"
+          },
+          {
+            "path": "access_test/row_59/research_20261203T193537Z-9fe6a610_d86a1e87d0d7/nhs-2025-08-08-one-feature.zip",
+            "bytes": 57569,
+            "sha256": "bd654b3be98c927c894c9f5272ce3102c5e21b130e6220a372582e35e4fc2c47"
+          },
+          {
+            "path": "access_test/row_59/research_20261203T193537Z-9fe6a610_d86a1e87d0d7/ntad-iso.response",
+            "bytes": 12141,
+            "sha256": "e4c5536a3293b319d4ac9b381ee6a2b051491471d01e39ac34a0a2a7316207c9"
+          },
+          {
+            "path": "access_test/row_59/research_20261203T193537Z-9fe6a610_d86a1e87d0d7/ntad-item.response",
+            "bytes": 3991,
+            "sha256": "d68d784446c2325418e168b3c214726c1936db3f5309bb4603fe644c60866970"
+          },
+          {
+            "path": "access_test/row_59/research_20261203T193537Z-9fe6a610_d86a1e87d0d7/ntad-layer.response",
+            "bytes": 21473,
+            "sha256": "51d5a7ef7859318f0dfa2f0de5a3e4444878c40f6232b483e803c5d32f8196be"
+          },
+          {
+            "path": "access_test/row_59/research_20261203T193537Z-9fe6a610_d86a1e87d0d7/package_evidence.py",
+            "bytes": 6742,
+            "sha256": "20c09db8ad8343b88dc258e3b0b92015a211826e07cfa0bd759dfff4d3ed5230"
+          },
+          {
+            "path": "access_test/row_59/research_20261203T193537Z-9fe6a610_d86a1e87d0d7/probe_followup.py",
+            "bytes": 4242,
+            "sha256": "45c0c2192194380137129fda5db5a29d4b6151d8996d0ea459b7fa0f65b3ce7c"
+          },
+          {
+            "path": "access_test/row_59/research_20261203T193537Z-9fe6a610_d86a1e87d0d7/requests.json",
+            "bytes": 5323,
+            "sha256": "718af61d099d8a358370ca43fb83500a2d49466df0356c13a6a06b2b1cc7fb55"
+          },
+          {
+            "path": "access_test/row_59/research_20261203T193537Z-9fe6a610_d86a1e87d0d7/services-robots.response",
+            "bytes": 11,
+            "sha256": "82e45382e7d625da9fd553fe7ffad1cc3723573f619e00b822f856bfa7919749"
+          },
+          {
+            "path": "access_test/row_59/research_20261203T193537Z-9fe6a610_d86a1e87d0d7/supplement.md",
+            "bytes": 6245,
+            "sha256": "d82ea887fd5cba79b5227e5dea8b63cc404a6ed7effcbdac46194caaa0d465e7"
+          }
+        ],
+        "recovery_path": null
+      }
+    ],
+    "elapsed_seconds": 184.579,
+    "api_calls": 45,
+    "parallelism": 3,
+    "review_required": true,
+    "checkpoint_path": "/home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T193537Z-9fe6a610/batch_0002.json"
   }
 ]

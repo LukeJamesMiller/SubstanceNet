@@ -24,8 +24,8 @@
 | Definition breaks | **Arrests:** The [FBI site's 2021 notes][pagebundle] identify a transition to NIBRS and explicitly mention reduced participation by agencies not yet reporting through NIBRS in the 2021 Expanded Homicide presentation. This supports a program reporting break, but not a drug-arrest-specific coverage estimate. The [2024 release][release2024] documents inputs from both NIBRS and the Summary Reporting System. Year-by-year participation is linked in the [arrest resources][arrestresources]; no matched arrest panel was verified. **Extension:** The [Crime Data Explorer glossary][mainbundle] defines “Suspected Drug Type” as “Identifies the types of drugs or narcotics the LEA seized in a drug case.” It defines “Estimated Drug Quantity” as “Used to indicate the quantity of drugs or narcotics seized in a drug case.” These fields describe law enforcement seizure reports, not consumption, dispensing or all drug arrests. The [2025 report page][report2025] publishes drug types counted by seizure incidents, not incident-level measured quantities. No in-period change to the quantity definition or units was verified. |
 | Size | Not stated for either archive in the [download form][downloads], [master file index][masters] or the two [broker replies](requests.jsonl). No archive HEAD or body was requested. Total and largest size remain unverified. |
 | Rate limits | The [legacy UCR robots file][ucrRobots] specifies a five-second generic crawl delay. No Crime Data Explorer archive broker or storage limit was stated in the tested pages. A gateway quota for a supplied [API key][apidocs] was not verified. |
-| Needs from Luke | [Q-019](../../../QUESTIONS.md#q-019-open): may the tests use only the FBI's own short-lived signed URLs in memory, with signature values omitted from all publishable evidence and a signed link template or redacted address in provenance? This is authorization for the test, not an account or new credential request. If a later test needs agency API data not available through files, document the distinct data first and use `FBI_CDE_API_KEY` only if supplied. No registration or manual test is requested now. |
-| Result | **Needs Luke**: the [arrest][asr] and [incident][incident] brokers worked but final numerical or header tests for the requested products did not run because both paths need credential-bearing URLs. The [legacy national summary][table29] is successful but does not supply police-agency arrest values. Neither product is Ready yet. |
+| Needs from Luke | None for these tests. See the [verified follow-up](../research_20261203T193537Z-9fe6a610_dedc04fa9170/supplement.md). |
+| Result | Ready. See the [verified follow-up](../research_20261203T193537Z-9fe6a610_dedc04fa9170/supplement.md). |
 
 ## Separate test outcomes and next steps
 
@@ -59,3 +59,7 @@ The [local validation](validate.py) passed all 24 required field labels and none
 [cdeRobots]: https://cde.ucr.cjis.gov/robots.txt
 [storageRobots]: https://cde-prd-data.s3.us-gov-east-1.amazonaws.com/robots.txt
 [apiRobots]: https://api.usa.gov/robots.txt
+
+## Current access finding
+
+Both destination HEAD requests returned HTTP 403. Range requests returned HTTP 206. The 2024 Arrest Master File advertises 39,597,251 bytes; no arrest counts were downloaded. The 1,830,410-byte Vermont incident archive contains 1,504 suspected-drug rows. Preserve the 340 literal quantities of 1.000 with unit Not Reported. Verify national coverage and the 2021 transition if selected. See the [verified follow-up](../research_20261203T193537Z-9fe6a610_dedc04fa9170/supplement.md) for the requests, terms and checks. Earlier tests above are retained as history.

@@ -10,7 +10,7 @@ Access test. No source list has been fixed. No collector, snapshot, or dataset c
 
 ## Finished
 
-61 of 61 candidates have been investigated. Of 54 assessed rows, 47 are Ready, one is Out and six have owner handoffs or newly approved tests pending. Seven additional rows are technically Deferred.
+61 of 61 candidates have been investigated. Of 54 assessed rows, 49 are Ready, one is Out and four have owner handoffs or newly approved tests pending. Seven additional rows are technically Deferred.
 
 - [Row 1: Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk](access_test/row_01/record.md). Ready. Four file requests returned data.
 - [Row 2: Census county population estimates](access_test/row_02/record.md). Ready by bulk file. The main workbook and the suggested extension for age, sex, and race returned data in separate tests. Neither file route needs a key.
@@ -39,7 +39,7 @@ Access test. No source list has been fixed. No collector, snapshot, or dataset c
 
 - [Row 21: DEA NFLIS-Drug public data](access_test/row_21/research_20261203T022819Z-35c5d659_32f1cda76e12/record.md). Needs Luke. The public archive index lists 16 years (2007–2022). The publication guide requires written authorization for distribution for a fee. Q-013 concerns free redistribution only. No account is needed for the ZIP.
 
-[`access_test/progress.json`](access_test/progress.json) indexes investigated rows. [`access_test/SUMMARY.md`](access_test/SUMMARY.md) lists all 61 candidates. No candidate is untouched. All four suggested extensions have been investigated. The row 46 incident archive itself has not been fetched.
+[`access_test/progress.json`](access_test/progress.json) indexes investigated rows. [`access_test/SUMMARY.md`](access_test/SUMMARY.md) lists all 61 candidates. No candidate is untouched. All four suggested extensions have been investigated. The Vermont 2024 incident archive passed the row 46 extension test.
 
 ## Recovery
 
@@ -166,25 +166,31 @@ The dated investigations above describe the barriers before the new rulings. The
 - Row 48 (Q-026): Ready. The direct 2022 District of Columbia county CSV has one row and 158 columns. Preserve M_GROUPQ as -555555555; check its meaning against edition-specific ACS notes. National and historical coverage were not tested.
 - Row 58 (Q-025): Ready. Retain the original county-pair product through its final 2016–2020 edition for the fixed-list proposal. Leave later county pairs absent; do not substitute previous-state identifiers or carry values forward.
 
-Q-017 through Q-024 still need implementation. Luke has ruled on all eight. Review the supplied Eviction Lab HTML and Dataverse ZIP, then update their records. New row 14 and row 15 browser notes are now in the checkout. Recheck these before retrying a failed route. Inventory LEHD and prepare release automation without collecting any files. Check large-source storage for rows 18 and 47. Seven sources remain technically Deferred. Collection waits for a fixed-list ruling.
+- Row 36: BEA retains CAINC35 as a historical candidate under Q-017. The archive index redirected to an excluded path; the permitted release workbook contains per capita income only. A guessed release slug returned 404. No CAINC35 years or counties were verified. Q-027 requests a signed-out manual test of the listed archive. Do not substitute total transfers. See the [access supplement](access_test/row_36/research_20261203T193537Z-9fe6a610_d8ef5905a3b1/supplement.md).
+
+- Row 46: Both destination HEAD requests returned HTTP 403. Range requests returned HTTP 206. The 2024 Arrest Master File advertises 39,597,251 bytes; no arrest counts were downloaded. The 1,830,410-byte Vermont incident archive contains 1,504 suspected-drug rows. Preserve the 340 literal quantities of 1.000 with unit Not Reported. Verify national coverage and the 2021 transition if selected. See the [access supplement](access_test/row_46/research_20261203T193537Z-9fe6a610_dedc04fa9170/supplement.md).
+
+- Row 59: The authorized August 2025 query returned one polyline with 3,597 coordinate pairs. Its ZIP includes the unchanged vintage metadata and required acknowledgment. The separate May layer, earlier vintages and full export sizes remain unverified. Use layer 16 for May and check metadata before any transfer. See the [access supplement](access_test/row_59/research_20261203T193537Z-9fe6a610_d86a1e87d0d7/supplement.md).
+
+Q-018, Q-020, Q-021, Q-023 and Q-024 still need implementation. Luke has ruled on all five. Review the supplied Eviction Lab HTML and Dataverse ZIP, then update their records. New row 14 and row 15 browser notes are now in the checkout. Recheck these before retrying a failed route. Inventory LEHD and prepare release automation without collecting any files. Check large-source storage for rows 18 and 47. Seven sources remain technically Deferred. Collection waits for a fixed-list ruling.
 
 <!-- substancenet-supervisor-status:start -->
 ## Supervisor Status
 
 - **State:** running
 - **Run:** 20261203T193537Z-9fe6a610
-- **Updated (UTC):** 2026-12-03T19:39:55.866517+00:00
-- **Completed work units:** 0
-- **Source progress:** 61/61 investigated; 43 Ready; 7 Deferred; 10 Needs Luke; 0 No route; 1 Out
+- **Updated (UTC):** 2026-12-03T19:44:51.010105+00:00
+- **Completed work units:** 1
+- **Source progress:** 61/61 investigated; 47 Ready; 7 Deferred; 6 Needs Luke; 0 No route; 1 Out
 - **Run report path:** results/20261203T193537Z-9fe6a610.md
-- **Run API estimate:** $1.608965
-- **Project API estimate:** $110.412673
+- **Run API estimate:** $3.870015
+- **Project API estimate:** $112.673723
 
 **Latest source investigations (subject to coordinator review)**
 
-Row 24: complete. Row 24 is Ready under Q-015. Separate CDC AtlasPlus table and CSV requests returned one released 2023 observation each: HIV diagnoses for Los Angeles County (06037) and acute hepatitis C for California (06). The saved CSVs match the numerical values in the original JSON responses and retain the export notices and leading-zero FIPS codes. Receipt, hash, size, and content checks passed. No suppressed values were inferred. The selectors advertise county HIV for 2008–2026 and state acute hepatitis C for 2000–2023; only the two 2023 observations were verified numerically. Historical releases and complete geographic coverage remain unverified.
-Row 27: complete. Row 27 is Ready for the two October 2024 HRSA workbook routes under Q-016. Both unauthenticated GETs returned HTTP 200. The primary care workbook contains 7,687 data rows; the mental health workbook contains 7,690. Both original files passed separate size, SHA-256, workbook integrity, schema, discipline, and credential screening checks. The receipts and ODbL notice accompany the files. Earlier workbooks, 2025 coverage, current daily tables, and component geometries remain unverified.
-Row 48: complete. Recommend Ready under Q-026. The direct CDC/ATSDR CSV returned HTTP 200 and contained one District of Columbia county-equivalent record (FIPS 11001) with 158 columns. The original 2,200 bytes, receipt, and SHA-256 were preserved and verified. No blanks or -999 values appeared. The CSV retains M_GROUPQ as -555555555; the 2022 CDC guide does not explain that marker. The supplement records CDC’s publication conditions and the edition-specific LandScan attribution. National and historical coverage remain unverified. No Esri retrieval was attempted.
+Row 36: complete. Q-017 follow-up found no permitted automated route to BEA’s historical CAINC35 table. The official archive index redirected to a robots-excluded path, which was not requested. The public iTable menu does not list CAINC35, and the same-vintage county workbook contains only per capita personal income. BEA documents detailed transfer receipts for over 3,100 counties, but the archive’s actual years and geography remain unverified. All 16 request receipts and the alternate workbook passed the applicable evidence checks. County personal income and county GDP remain Ready. No collection began.
+Row 46: complete. Recommend Ready under Q-019. Both destination HEAD requests returned HTTP 403, but one-byte range requests returned HTTP 206 and established archive sizes. The 39,597,251-byte Arrest Master File exceeded the test limit and was not downloaded; no arrest counts were checked. The original 1,830,410-byte Vermont incident ZIP passed hash, integrity, schema, and join checks and contained 1,504 suspected-drug records. All 340 records with a Not Reported unit contained the literal quantity 1.000, which does not establish a measured quantity. Signed queries stayed in memory, and no embedded key was used. Full period and jurisdiction coverage remain unverified.
+Row 59: complete. Recommend Ready for row 59. Under Q-022, the Bureau of Transportation Statistics API returned exactly one August 2025 WGS 84 polyline. The verified ZIP contains the unchanged feature response, complete original August 2025 item and layer metadata, the required acknowledgment, and request receipts. May 2024 item metadata was verified, but no May geometry was requested. Earlier vintages, national coverage, and full export sizes remain unverified. No county overlay or bulk download was performed.
 
 **Reason**
 

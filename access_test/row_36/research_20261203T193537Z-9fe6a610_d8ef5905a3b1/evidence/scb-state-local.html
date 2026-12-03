@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html  lang="en" dir="ltr" prefix="content: https://purl.org/rss/1.0/modules/content/  dc: https://purl.org/dc/terms/  foaf: https://xmlns.com/foaf/0.1/  og: https://ogp.me/ns#  rdfs: http://www.w3.org/2000/01/rdf-schema#  schema: https://schema.org/  sioc: https://rdfs.org/sioc/ns#  sioct: https://rdfs.org/sioc/types#  skos: https://www.w3.org/2004/02/skos/core#  xsd: https://www.w3.org/2001/XMLSchema# ">
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta charset="utf-8" />
+<link rel="canonical" href="https://apps.bea.gov/" />
+<link rel="shortlink" href="https://apps.bea.gov/" />
+<meta name="MobileOptimized" content="width" />
+<meta name="HandheldFriendly" content="false" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<script src="https://code.jquery.com/jquery-3.2.1.min.js" integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4=" crossorigin="anonymous"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+<!--[if lte IE 8]>
+<script src="/_scripts/apps-scripts-ie8-shiv.js"></script>
+<![endif]-->
+<script>
+	$(document).ready(function () {
+		jQuery.extend(jQuery.expr[":"], { BEAExternal: function (e) { return "" != e.href.replace(/[ #]/g, "") && (!/^mailto\:/.test(e.href) && (/exit_site\.asp\?link=.+?\.gov/i.test(e.href) ? (e.href = /\?link=(.*)/i.exec(e.href)[1], !1) : /exit_site\.asp\?link=/i.test(e.href) ? (e.href = /\?link=(.*)/i.exec(e.href)[1], !0) : e.hostname != location.hostname && !/\.gov/i.test(e.hostname))) } }); $("a:BEAExternal").addClass("link-external").attr("rel", "external").on("click", function (e) { confirm("You are leaving the BEA web-site and going to a non-governmental web-site.") && (window.location = $(e.target).attr("href")), e.preventDefault(), e.stopPropagation() }), $('a[target*="_blank"]').addClass("link-new-window");
+
+		$('.panel-heading a').click(function() {
+			$('.panel-heading').removeClass('active');
+			//If the panel was open and would be closed by this click, do not active it
+			if(!$(this).closest('.panel').find('.panel-collapse').hasClass('in'))
+				$(this).parents('.panel-heading').addClass('active');
+		});
+	});
+</script>
+<script async type="text/javascript" id="_fed_an_ua_tag" src="https://dap.digitalgov.gov/Universal-Federated-Analytics-Min.js?agency=DOC&subagency=BEA"></script>
+<link href="/_framework/font-awesome-4.7.0/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lato:300,400,400i,700" media="all" />
+<link rel="stylesheet" href="/_css/style.css" media="all" />
+
+<meta name="description" content="Official site of the Survey of Current Business, SCB, a publication of the Bureau of Economic Analysis, BEA. Source of articles examining U.S. economic statistics, including National Income and Product Accounts, NIPAs, gross domestic product, GDP, and related measures of national, regional, industry, international, and satellite accounts.">
+<meta name="keywords" content="Survey of Current Business, SCB, Survey, Bureau of Economic Analysis, BEA">
+<title>SCB State and Local Articles</title>
+<link rel="stylesheet" type="text/css" media="screen" href="/scb/_css/lightbox.css">
+<link rel="stylesheet" type="text/css" media="screen" href="/scb/_css/scb-styles.css">
+<link rel="stylesheet" type="text/css" media="print" href="/scb/_css/scb-styles-print.css">
+<link rel="stylesheet" type="text/css" media="screen" href="/scb/_css/offcanvas-menu.css">
+<script src="/scb/_scripts/lightbox.js"></script> 
+<script src="/scb/_scripts/scb-javascripts.js"></script> 
+</head>
+<body class="apps-bea-gov path-dummynotfoundhtm navbar-is-fixed-top has-glyphicons">
+<a href="#main-content" class="sr-only focusable skip-link"> Skip to main content </a>
+<header class="navbar shadow navbar-default navbar-fixed-top" id="navbar" role="banner" data-for="nav">
+     <div class="usa-banner">
+          <div class="usa-banner-header container">
+               <div class="usa-grid usa-banner-inner"> <img src="/sites/default/files/favicon-57.png" alt="U.S. flag">
+                    <p>An official website of the United States government</p>
+               </div>
+          </div>
+     </div>
+     <div class="container">
+          <div class="navbar-header"> <a class="navbar-brand" href="https://www.bea.gov/" aria-label="homepage link"> </a>
+               <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-collapse"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar"></span> <span class="icon-bar"></span> <span class="icon-bar"></span> </button>
+          </div>
+          <div id="navbar-collapse" class="navbar-collapse collapse">
+               <div class="region region-navigation-collapsible">
+                    <nav role="navigation" aria-labelledby="block-beagov-theme-main-menu-menu" id="block-beagov-theme-main-menu" data-block-plugin-id="system_menu_block:main">
+                         <h2 class="sr-only" id="block-beagov-theme-main-menu-menu">Main navigation</h2>
+                         <!-- ========================================================================================== --> <!-- START | Site navigation dropdowns ======================================================== --> <!-- ========================================================================================== -->
+                         <ul region="navigation_collapsible" class="menu nav navbar-nav">
+                              <li class="expanded dropdown"> <a href="https://www.bea.gov/data" class="dropdown-toggle" data-target="#" data-hover="dropdown" aria-haspopup="true" aria-expanded="false"> Data <span class="caret"></span> </a>
+                                   <ul region="navigation_collapsible" class="menu dropdown-menu">
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/data/gdp" data-drupal-link-system-path="node/13541">by Topic</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/data/by-place-us" data-drupal-link-system-path="node/13656">by Place</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/data/economic-accounts" data-drupal-link-system-path="node/13646">by Economic Account</a> </li>
+                                   </ul>
+                              </li>
+                              <li class="expanded dropdown"> <a href="https://www.bea.gov/tools" class="dropdown-toggle" data-target="#" data-hover="dropdown" aria-haspopup="true" aria-expanded="false"> Tools <span class="caret"></span> </a>
+                                   <ul region="navigation_collapsible" class="menu dropdown-menu">
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/itable" data-drupal-link-system-path="node/33356">Interactive Data</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://apps.bea.gov/API/signup/">Application Programming Interface (API)</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://apps.bea.gov/iTable/?reqid=158&amp;step=1">Global Value Chain Analyzer</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://tools.bea.gov/pidv/">Income Distribution Analysis Tool (IDAT)</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://apps.bea.gov/international/factsheet/">Country Facts</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://apps.bea.gov/regional/bearfacts/">BEARFACTS</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://apps.bea.gov/industry/factsheet/">Industry Facts</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://apps.bea.gov/itable/?ReqID=99&amp;step=1">GDP &amp; Personal Income Mapping</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://apps.bea.gov/regional/rims/rimsii/">RIMS II</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://apps.bea.gov/efile">eFile</a> </li>
+                                   </ul>
+                              </li>
+                              <li class="expanded dropdown"> <a href="https://www.bea.gov/news" class="dropdown-toggle" data-target="#" data-hover="dropdown" aria-haspopup="true" aria-expanded="false"> News <span class="caret"></span> </a>
+                                   <ul region="navigation_collapsible" class="menu dropdown-menu">
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/news/glance" data-drupal-link-system-path="node/20292">Economy at a Glance</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/news/current-releases" data-drupal-link-system-path="news/current-releases">News Releases</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/news/schedule" data-drupal-link-system-path="news/schedule">Release Schedule</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/news/blog" data-drupal-link-system-path="news/blog">The BEA Wire | BEA's Official Blog</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://apps.bea.gov/scb/">Survey of Current Business</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/news/archive?field_related_product_target_id=All&amp;created_1=All&amp;title=" data-drupal-link-query="{&quot;created_1&quot;:&quot;All&quot;,&quot;field_related_product_target_id&quot;:&quot;All&quot;,&quot;title&quot;:&quot;&quot;}" data-drupal-link-system-path="news/archive">Archive</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/news/for-journalists" data-drupal-link-system-path="node/23916">For Journalists</a> </li>
+                                   </ul>
+                              </li>
+                              <li class="expanded dropdown"> <a href="https://www.bea.gov/research" class="dropdown-toggle" data-target="#" data-hover="dropdown" aria-haspopup="true" aria-expanded="false"> Research <span class="caret"></span> </a>
+                                   <ul region="navigation_collapsible" class="menu dropdown-menu">
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/research/offices-of-research" data-drupal-link-system-path="node/8126">Offices of Research</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/research/meet-the-researchers" data-drupal-link-system-path="research/meet-the-researchers">Meet the Researchers</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/research/papers" data-drupal-link-system-path="research/papers">Papers</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/research/special-sworn-researcher-program" data-drupal-link-system-path="node/8131">Special Sworn Researcher Program</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/research/special-sworn-researcher-program/papers" data-drupal-link-system-path="node/8211">Research Using Company-Level Data</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/research/fellowship-program" data-drupal-link-system-path="node/8136">Fellowship Program</a> </li>
+                                   </ul>
+                              </li>
+                              <li class="expanded dropdown"> <a href="https://www.bea.gov/resources" class="dropdown-toggle" data-target="#" data-hover="dropdown" aria-haspopup="true" aria-expanded="false"> Resources <span class="caret"></span> </a>
+                                   <ul region="navigation_collapsible" class="menu dropdown-menu">
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/resources/learning-center" data-drupal-link-system-path="node/14796">Learning Center</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/resources/methodologies" data-drupal-link-system-path="resources/methodologies">Methodologies</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/resources/multimedia" data-drupal-link-system-path="resources/multimedia">Multimedia</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://apps.bea.gov/scb/subjects.htm">Article Collections</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/congressional-users" title="congressional users">For Congressional Users</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/resources/for-developers" data-drupal-link-system-path="node/9396">For Developers</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/resources/learning-center/bea-in-the-classroom" data-drupal-link-system-path="node/22426">For Students</a> </li>
+                                   </ul>
+                              </li>
+                              <li class="expanded dropdown"> <a href="https://www.bea.gov/about" class="dropdown-toggle" data-target="#" data-hover="dropdown" aria-haspopup="true" aria-expanded="false"> About <span class="caret"></span> </a>
+                                   <ul region="navigation_collapsible" class="menu dropdown-menu">
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/about/who-we-are" data-drupal-link-system-path="node/24146">Who We Are</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/about/leadership" data-drupal-link-system-path="node/24691">BEA Leadership</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/about/innovation-bea" data-drupal-link-system-path="node/42904">Innovation at BEA</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/about/advisory-committees" data-drupal-link-system-path="node/6426">Advisory Committees</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/about/budget-and-performance" data-drupal-link-system-path="node/6431">Budget and Performance</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/about/policies-and-information" data-drupal-link-system-path="node/6436">Policies and Information</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/about/working-at-bea">Working at BEA</a> </li>
+                                   </ul>
+                              </li>
+                              <li class="expanded dropdown"> <a href="https://www.bea.gov/help" class="dropdown-toggle" data-target="#" data-hover="dropdown" aria-haspopup="true" aria-expanded="false"> Help <span class="caret"></span> </a>
+                                   <ul region="navigation_collapsible" class="menu dropdown-menu">
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/help/contact-us" data-drupal-link-system-path="node/9106">Contact Us</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/form/ask-an-expert" data-drupal-link-system-path="webform/ask_an_expert">Ask an Expert</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/help/information-for-survey-respondents" data-drupal-link-system-path="node/9356">For Survey Respondents</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/help/faq" data-drupal-link-system-path="help/faq">Frequently Asked Questions (FAQ)</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/help/glossary" data-drupal-link-system-path="help/glossary">Glossary</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/help/guidelines-for-citing-bea" data-drupal-link-system-path="node/10936">Guidelines for Citing BEA</a> </li>
+                                   </ul>
+                              </li>
+                         </ul>
+                         <!-- ========================================================================================== --> <!-- END | Site navigation dropdowns ======================================================== --> <!-- ========================================================================================== --> 
+                    </nav>
+                    <section id="block-beagovsearchblock" class="block block-beagov-search block-beagov-search-block clearfix" data-block-plugin-id="beagov_search_block">
+                         <form id="search-block-form" class="navbar-form navbar-right" role="search" action="https://search.bea.gov/search" method="get" accept-charset="UTF-8" data-drupal-form-fields="edit-keys">
+                              <input id="affiliate" name="affiliate" type="hidden" value="u.s.bureauofeconomicanalysis" autocomplete="off" >
+                              <div class="form-group form-group-sm js-form-item form-item js-form-type-search form-item-keys js-form-item-keys form-no-label">
+                                   <input id="edit-keys" class="form-search form-control usagov-search-autocomplete ui-autocomplete-input" title="" data-drupal-selector="edit-keys" placeholder="Search" name="query" value="" type="search" aria-labelledby="btnSearch" autocomplete="off">
+                              </div>
+                              <button id="btnSearch" class="btn btn-default js-form-submit button" type="submit" aria-label="Search" value="Search" data-disable-with="Search"> <span class="glyphicon glyphicon-search" aria-hidden="true"></span> </button>
+                              <div id="edit-actions" class="form-actions form-group js-form-wrapper form-wrapper" data-drupal-selector="edit-actions"> </div>
+                         </form>
+                    </section>
+               </div>
+          </div>
+     </div>
+</header>
+<style data-for="header">
+  .panel-emergency{
+    border: solid 1px #f44336;
+    margin: 25px;
+    -webkit-box-shadow: 10px 10px 68px -9px rgba(0,0,0,0.75);
+    -moz-box-shadow: 10px 10px 68px -9px rgba(0,0,0,0.75);
+    box-shadow: 10px 10px 68px -9px rgba(0,0,0,0.75);
+  }
+  .panel-emergency .panel-body{
+    background-color: #f44336;
+    color: #ffffff !important;
+  }
+  .panel-emergency .panel-body h1{
+    color: #ffffff !important;
+    margin-top: 0px;
+	  font-size: 36px !important;
+	  font-weight: bold !important;
+  }
+  </style>
+<!-- <div class="container">
+  <div class="panel panel-emergency">
+    <div class="panel-body">
+      <h1>Notice</h1>
+      <p>Due to a lapse in appropriations, this website is not being updated.</p>
+ </div>
+  </div>
+</div>-->
+<div id="main-content" role="main" class="bea-application main-container container-fluid">
+
+
+<article id="scb" class="container">
+	
+	<!-- Masthead row -->
+	
+<div id="scb-masthead" class="row">
+
+<!-- Logo column -->
+	<div id="scb-logo" class="col-sm-4 col-xs-12">
+		<span class="center-position"></span><a href="/scb/index.htm"><img style="vertical-align: middle; max-height: 72px;" src="/scb/_images/scb-banner-logo.svg" alt="SCB, the Survey of Current Business"></a>
+	</div>
+
+<!-- Slogan/nav column -->
+	<div id="scb-slogan-nav-container" class="col-sm-8 col-xs-12">
+		<div id="scb-slogan-nav-row" class="row">
+			
+	<!-- Slogan -->
+			<div id="scb-slogan" class="col-xs-12">
+				<p>The Journal of the U.S. Bureau of Economic Analysis</p>
+			</div>
+			
+	<!-- Nav menu -->
+			<div class="scb-nav-first scb-nav col-xs-3 dropdown">
+				<a class="dropdown-toggle" data-toggle="dropdown" href="/scb/issues.htm">Browse <span class="caret"></span></a>
+				<ul class="dropdown-menu menu" style="width: 100%;">
+					<li><a href="/scb/issues.htm">Articles by Date</a></li>
+					<li><a href="/scb/subjects.htm">Articles by Subject</a></li>
+					<li><a href="/scb/infographics/index.htm">Infographics</a></li>
+					<li><a href="/scb/spotlights/index.htm">Research Spotlights</a></li>
+                    <li><a href="/scb/in-focus/gsc/index.htm">In Focus: Global<br>Supply Chains</a></li>
+				</ul>
+			</div>
+			<div class="scb-nav col-xs-3"><a href="/scb/about-the-scb.htm">About</a></div>
+			<div class="scb-nav col-xs-3"><a href="/scb/contact.htm">Contact</a></div>
+			<div class="scb-nav-last scb-nav col-xs-3"><a href="/scb/subscribe.htm">Subscribe</a></div>
+		</div>
+	</div>
+	
+</div> 
+	<!-- Sub-nav -->
+	<div id="scb-subnav" class="row">
+		<div class="col-xs-hidden col-sm-4"></div>
+		<div class="col-xs-12 col-sm-8 nav-item"> <a href="/scb/subjects.htm"><i class="fa fa-angle-left" aria-hidden="true"></i> Back to Subjects</a> </div>
+	</div>
+	<div class="offcanvas-menu">
+		<input type="checkbox" id="toogle-menu" />
+		<label for="toogle-menu" class="toogle-open"> <span>State and Local Subjects <i class="fa fa-angle-down" aria-hidden="true"></i></span> </label>
+		<nav>
+			<div>
+				<label for="toogle-menu" class="toogle-close"> <span>State and Local Subjects <i class="fa fa-angle-up" aria-hidden="true"></i></span> </label>
+			</div>
+			<h3>State and Local Subjects</h3>
+			<ul id="toc">
+				<li class="nav-item"><a class="nav-link" href="#scb">Regional Economic Accounts</a></li>
+				<li class="nav-item"><a class="nav-link" href="#gdp">Gross Domestic Product &#40;GDP&#41;</a></li>
+				<ul>
+					<li style="margin-top: 0;"><a href="#gdp-state">By state</a></li>
+					<li style="margin-top: 0;"><a href="#gdp-county">By county/local area</a></li>
+					<li style="margin-top: 0;"><a href="#gdp-territory">U.S. territorial economic accounts</a></li>
+				</ul>
+				<li class="nav-item"><a class="nav-link" href="#pi">Personal Income</a></li>
+				<ul>
+					<li style="margin-top: 0;"><a href="#pi-state">By state</a></li>
+					<li style="margin-top: 0;"><a href="#pi-county">By county/local area</a></li>
+				</ul>
+				<li class="nav-item"><a class="nav-link" href="#pce">Personal Consumption Expenditures &#40;PCE&#41;</a></li>
+				<li class="nav-item"><a class="nav-link" href="#rpp">Regional Price Parities</a></li>
+				<!--
+				<li class="nav-item"><a class="nav-link" href="#orsa">Outdoor Recreation Satellite Account</a></li>
+				<li class="nav-item"><a class="nav-link" href="#acpsa">Arts and Cultural Production Satellite Account</a></li>
+				-->
+			</ul>
+		</nav>
+	</div>
+	
+	<!-- Webpage body row -->
+	<div id="scb-body" class="row">
+		<div class="col-xs-12">
+			<div class="row">
+				<div class="col-xs-12 scb-col">
+					<section id="intro">
+						<h1>State and Local Articles</h1>
+						<p>Articles published in the <em>Survey of Current Business</em> from February 2018 to the present. <a href="/scb/issues.htm">For earlier articles, browse by date</a>.</p>
+					</section>
+				</div>
+			</div>
+			<div class="row">
+				<div id="articles-list" class="col-xs-12 col-md-9">
+					
+					<section id="rea">
+						<div class="banner">
+							<h2>Regional Economic Accounts</h2>
+						</div>
+						<ul>
+							<li><a href="/scb/issues/2026/11-november/1126-regional-annual-update.htm">The 2026 Annual Update of the Regional Economic Accounts &#40;November 2026&#41;</a></li>
+							<li><a href="/scb/issues/2026/09-september/0926-revisions-to-state-pi-gdp.htm">Revisions to Personal Income and Gross Domestic Product by State &#40;September 2026&#41;</a></li>
+							<li><a href="/scb/issues/2026/08-august/0826-regional-annual-revision-preview.htm">Preview of the 2026 Annual Update of the Regional Economic Accounts &#40;August 2026&#41;</a></li>
+							<li><a href="/scb/issues/2026/01-january/0126-regional-annual-update.htm">Regional Economic Accounts: Results of the 2025 Annual Update &#40;January 2026&#41;</a></li>
+							<li><a href="/scb/issues/2024/12-december/1224-regional-annual-update.htm">New and Updated State Estimates of the Regional Economic Accounts &#40;December 2024&#41;</a></li>
+							<li><a href="/scb/issues/2023/12-december/1223-regional-comprehensive-update.htm">New and Updated Estimates of the Regional Economic Accounts &#40;December 2023&#41;</a></li>
+							<li><a href="/scb/issues/2023/08-august/0823-rea-preview.htm">Preview of the 2023 Comprehensive Update of the Regional Economic Accounts &#40;August 2023&#41;</a></li>
+							<li><a href="/scb/issues/2022/11-november/1122-regional-annual-update.htm">The 2022 Annual Update of the Regional Economic Accounts &#40;November 2022&#41;</a></li>
+							<li><a href="/scb/issues/2021/07-july/0721-regional-annual-revision-preview.htm">Preview of the 2021 Annual Update of the Regional Economic Accounts &#40;July 2021&#41;</a></li>
+							<li><a href="/scb/issues/2020/07-july/0720-state-pension-estimates.htm">Transactions of State and Local Government Defined Benefit Pension Plans &#40;July 2020&#41;</a></li>
+							<li><a href="/scb/issues/2019/12-december/1219-rims2.htm">Benchmark Update of the Regional Input-Output Modeling System &#40;December 2019&#41;</a></li>
+							<li><a href="/scb/issues/2018/08-august/0818-regional-quarterly-report.htm">Preview of the 2018 Comprehensive Update of the Regional Economic Accounts &#40;August 2018&#41;</a></li>
+						</ul>
+					</section>
+					
+					<section id="gdp">
+						<div class="banner">
+							<h2>Gross Domestic Product &#40;GDP&#41;</h2>
+						</div>
+						<section id="gdp-state">
+							<h3>By state</h3>
+							<ul>
+								<li><a href="/scb/issues/2021/11-november/1121-regional-quarterly-report.htm">GDP by State for 2020 &#40;November 2021&#41;</a></li>
+								<li><a href="/scb/issues/2020/11-november/1120-regional-quarterly-report.htm">GDP by State for 2019 &#40;November 2020&#41;</a></li>
+								<li><a href="/scb/issues/2019/05-may/0519-regional-quarterly-report.htm">Real GDP by State for 2018 &#40;May 2019&#41;</a></li>
+								<li><a href="/scb/issues/2019/03-march/0319-regional-quarterly-report.htm">Real GDP by State for the Third Quarter of 2018 &#40;March 2019&#41;</a></li>
+								<li><a href="/scb/issues/2018/06-june/0618-regional-quarterly-report.htm">Real GDP by State for 2017 &#40;June 2018&#41;</a></li>
+								<li><a href="/scb/issues/2018/03-march/0318-regional-quarterly-report.htm">Real GDP by State for the Third Quarter of 2017 &#40;March 2018&#41;</a></li>
+							</ul>
+						</section>
+						<section id="gdp-county">
+							<h3>By county/local area</h3>
+							<ul>
+								<li><a href="/scb/issues/2026/07-july/0726-county-gdp.htm">County Gross Domestic Product and Personal Income, 2024 &#40;July 2026&#41;</a></li>
+								<li><a href="/scb/issues/2023/05-may/0523-county-gdp.htm">GDP and Personal Income by County: New Statistics for 2021 and Updated Statistics for 2014&ndash;2020 &#40;May 2023&#41;</a></li>
+								<li><a href="/scb/issues/2022/03-march/0322-county-gdp.htm">New and Updated County Statistics: GDP for 2020 and 2001&ndash;2019 &#40;March 2022&#41;</a></li>
+								<li><a href="/scb/issues/2021/02-february/0221-regional-quarterly-report.htm">GDP by County for 2019 and Updates for 2001&ndash;2018 &#40;February 2021&#41;</a></li>
+								<li><a href="/scb/issues/2020/03-march/0320-county-level-gdp.htm">A Primer on Local Area Gross Domestic Product Methodology &#40;March 2020&#41;</a></li>
+								<li><a href="/scb/issues/2020/01-january/0120-regional-quarterly-report.htm">Local Area GDP for 2018 &#40;January 2020&#41;</a></li>
+								<li><a href="/scb/issues/2019/03-march/0319-county-level-gdp.htm">New County-Level Gross Domestic Product &#40;March 2019&#41;</a></li>
+							</ul>
+						</section>
+						<section id="gdp-territory">
+							<h3>U.S. territorial economic accounts</h3>
+							<ul>
+								<li><a href="/scb/issues/2025/01-january/0125-territories.htm">Territorial Economic Accounts for American Samoa, the Commonwealth of the Northern Mariana Islands, Guam, and the U.S. Virgin Islands: Estimates of GDP for 2022 and Estimates of GDP by Industry and Compensation by Industry for 2021 &#40;January 2024 &#41;</a></li>
+								<li><a href="/scb/issues/2024/08-august/0824-puerto-rico-pib.htm">La exportación de productos intensivos en propiedad intelectual es el factor clave del PIB de Puerto Rico &#40;12 de agosto de 2024 &#41;</a></li>
+								<li><a href="/scb/issues/2024/07-july/0724-puerto-rico-gdp.htm">Exports of Intellectual Property-Intensive Products Are Key Drivers of Puerto Rico GDP &#40;July 2024&#41;</a></li>
+								<li><a href="/scb/issues/2023/06-june/0623-territories.htm">New Estimates of GDP for 2021, New Estimates of GDP by Industry and Compensation by Industry for 2020 &#40;June 2023&#41;</a></li>
+								<li><a href="/scb/issues/2022/10-October/1022-territories.htm">New Estimates of GDP for 2020, New Estimates of GDP by Industry and Compensation by Industry for 2019 &#40;October 2022&#41;</a></li>
+								<li><a href="/scb/issues/2021/06-june/0621-territories.htm">New Estimates of GDP for 2019, New Estimates of GDP by Industry and Compensation by Industry for 2018, Revised Estimates for 2002&ndash;2018 &#40;June 2021&#41;</a></li>
+								<li><a href="/scb/issues/2020/02-february/0220-territories.htm">New Estimates of GDP for 2018, New Estimates of GDP by Industry and Compensation by Industry for 2017 &#40;February 2020&#41;</a></li>
+								<li><a href="/scb/issues/2019/02-february/0219-territories.htm">New Estimates of GDP for 2017, New Estimates of GDP by Industry and Compensation by Industry for 2016 &#40;February 2019&#41;</a></li>
+								<li><a href="/scb/issues/2018/02-february/0218-territorial-economic-accounts.htm">New Estimates of GDP for 2016 and New Estimates of GDP by Industry and Compensation for Industry for 2015 &#40;February 2018&#41;</a></li>
+							</ul>
+						</section>
+					</section>
+					
+					<section id="pi">
+						<div class="banner">
+							<h2>Personal Income</h2>
+						</div>
+						<section id="pi-state">
+							<h3>By state</h3>
+							<ul>
+								<li><a href="/scb/issues/2025/08-august/0825-gini-primer.htm">Measuring Income Distribution: A Primer on the Gini Coefficient &#40;July  2025&#41;</a></li>
+								<li><a href="/scb/issues/2021/11-november/1121-regional-quarterly-report.htm">State Personal Income for 2020 &#40;November 2021&#41;</a></li>
+								<li><a href="/scb/issues/2020/11-november/1120-regional-quarterly-report.htm">State Personal Income for 2019 &#40;November 2020&#41;</a></li>
+								<li><a href="/scb/issues/2019/10-october/1019-regional-quarterly-report.htm">State Personal Income for 2018 &#40;October 2019&#41;</a></li>
+								<li><a href="/scb/issues/2019/03-march/0319-regional-quarterly-report.htm">State Personal Income for the Third Quarter of 2018 &#40;March 2019&#41;</a></li>
+								<li><a href="/scb/issues/2018/10-october/1018-regional-quarterly-report.htm">State Personal Income for 2017, Updates to State Personal Income &#40;October 2018&#41;</a></li>
+								<li><a href="/scb/issues/2018/03-march/0318-regional-quarterly-report.htm">State Personal Income for the Third Quarter of 2017 &#40;March 2018&#41;</a></li>
+							</ul>
+						</section>
+						<section id="pi-county">
+							<h3>By county/local area</h3>
+							<ul>
+								<li><a href="/scb/issues/2022/03-march/0322-county-gdp.htm">New and Updated County Statistics: Personal Income for 2020 and 1998&ndash;2019 &#40;March 2022&#41;</a></li>
+								<li><a href="/scb/issues/2021/02-february/0221-regional-quarterly-report.htm">Personal Income by County for 2019 and Updates 2013&ndash;2018 &#40;February 2021&#41;</a></li>
+								<li><a href="/scb/issues/2020/01-january/0120-regional-quarterly-report.htm">Local Area Personal Income for 2018 and Updates 1998&ndash;2017 &#40;January 2020&#41;</a></li>
+							</ul>
+						</section>
+					</section>
+					
+					<section id="pce">
+						<div class="banner">
+							<h2>Personal Consumption Expenditures &#40;PCE&#41;</h2>
+						</div>
+						<ul>
+							<li><a href="/scb/issues/2021/11-november/1121-regional-quarterly-report.htm">Personal Consumption Expenditures by State for 2020 &#40;November 2021&#41;</a></li>
+							<li><a href="/scb/issues/2020/11-november/1120-regional-quarterly-report.htm">Personal Consumption Expenditures by State for 2019 &#40;November 2020&#41;</a></li>
+							<li><a href="/scb/issues/2020/09-september/0920-regional-price-parities.htm">Experimental Estimates of PCE-Weighted Regional Price Parities and Real PCE by State &#40;September 2020&#41;</a></li>
+							<li><a href="/scb/issues/2020/01-january/0120-regional-quarterly-report.htm">Personal Consumption Expenditures by State for 2018 &#40;January 2020&#41;</a></li>
+							<li><a href="/scb/issues/2018/12-december/1218-personal-consumption-expenditures.htm">Results of the 2018 Comprehensive Update of Personal Consumption Expenditures by State &#40;December 2018&#41;</a></li>
+						</ul>
+					</section>
+					
+					<section id="rpp">
+						<div class="banner">
+							<h2>Regional Price Parities</h2>
+						</div>
+						<ul>
+							<li><a href="/scb/issues/2024/05-may/0524-regional-price-parities.htm">Price Adjustment Using Regional Price Parities: New RPPs for 2022 and Revisions Back to 2008</a></li>
+							<li><a href="/scb/issues/2023/04-april/0423-rpp.htm">Revisions to Source Data for Regional Price Parities: Updates Back to 2017</a></li>
+							<li><a href="/scb/issues/2022/03-march/0322-rpp.htm">Revisions to Estimation Methods for Regional Price Parities &#40;March 2022&#41;</a></li>
+							<li><a href="/scb/issues/2020/09-september/0920-regional-price-parities.htm">Experimental Estimates of PCE-Weighted Regional Price Parities and Real PCE by State &#40;September 2020&#41;</a></li>
+							<li><a href="/scb/issues/2019/06-june/0619-regional-price-parities.htm">Estimating Price Levels for Housing Rents in the Regional Price Parities &#40;June 2019&#41;</a></li>
+							<li><a href="/scb/issues/2018/06-june/0618-regional-quarterly-report.htm">Regional Price Parities and Real Per Capita Personal Income for 2016 &#40;June 2018&#41;</a></li>
+						</ul>
+					</section>
+					
+					<!--
+					
+					<section id="orsa">
+						<div class="banner">
+							<h2>Outdoor Recreation Satellite Account</h2>
+						</div>
+						<ul>
+							<li><a href="/scb/issues/2023/02-february/0223-outdoor-recreation.htm">New Statistics for 2021 and Updated Statistics for 2017&ndash;2020 &#40;February 2023&#41;</a></li>
+							<li><a href="/scb/issues/2022/03-march/0322-outdoor-recreation.htm">National and State-Level Statistics for 2020 &#40;March 2022&#41;</a></li>
+							<li><a href="/scb/issues/2021/02-february/0221-outdoor-recreation.htm">National and State-Level Statistics for 2019 &#40;February 2021&#41;</a></li>
+							<li><a href="/scb/issues/2019/10-october/1019-outdoor-recreation-account.htm">Updated National Statistics and Prototype State-Level Statistics for 2012&ndash;2017 &#40;October 2019&#41;</a></li>
+							<li><a href="/scb/issues/2018/09-september/0918-outdoor-recreation.htm">Updated Statistics &#40;September 2018&#41;</a></li>
+							<li><a href="/scb/issues/2018/03-march/0318-protytype-statistics-for-the-outdoor-recreation-satellite-account.htm">Introducing the Outdoor Recreation Satellite Account &#40;March 2018&#41;</a></li>
+						</ul>
+					</section>
+						
+					<section id="acpsa">
+						<div class="banner">
+							<h2>Arts and Cultural Production Satellite Account</h2>
+						</div>
+						<ul>
+							<li><a href="/scb/issues/2020/09-september/0920-arts-culture-production.htm">New Statistics for 2017 and Updated Statistics from 1998 to 2016 &#40;September 2020&#41;</a></li>
+							<li><a href="/scb/issues/2019/06-june/0619-arts-cultural.htm">Arts and Cultural Production Satellite Account: New Statistics for 2016 &#40;June 2019&#41;</a></li>
+							<li><a href="/scb/issues/2018/06-june/0618-regional-quarterly-report.htm">New Statistics for 2015 and Updated Statistics for 2013 and 2014 &#40;June 2018&#41;</a></li>
+						</ul>
+					</section>
+					
+					--> 
+					
+				</div>
+				
+				<!-- Ads -->
+				<div class="col-xs-12 col-md-3 scb-col">
+					<div style="margin-top: 32px;"> 
+						<aside class="scb-advert">
+	<a href="/scb/index.htm">
+		<div class="scb-ad-tile" style="background-image: url(/scb/_images/scb-issue-icon.svg);">
+			<p class="scb-ad-text" style="text-align: right;">Check out<br>our latest<br>articles <i class="fa fa-angle-right" aria-hidden="true"></i></p>
+		</div>
+	</a>
+</aside>
+
+<aside class="scb-advert">
+	<p style="text-align: center"><a href="/scb/centennial/index.htm"><img src="/scb/_images/scb100-logo-v2.svg" alt="SCB 100 Logo"></a></p>
+	<p style="text-align: center;"><a href="/scb/centennial/index.htm">Visit the <em>SCB</em><br>centennial website</a></p>
+</aside> 
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- /#scb-body --> 
+	
+	<!-- Footer row --> 
+	<div id="scb-footer" class="row">
+	<div id="scb-footer-logo" class="col-xs-3 col-md-2">
+		<img src="/scb/_images/bea-logo.svg" alt="Bureau of Economic Analysis" width="100%;" />
+	</div>
+	<div id="scb-footer-ccol" class="col-xs-5 col-md-7">
+		<p class="footer-title footer-link"><a href="/scb/subscribe.htm">Subscribe to the <em>SCB</em></a></p>
+		<p class="footer-text footer-link">The <em>Survey of Current Business</em> is published by the U.S.&nbsp;Bureau of Economic Analysis.<br>
+		<a href="https://www.bea.gov/help/guidelines-for-citing-bea">Guidelines for citing BEA information.</a></p>
+	</div>
+	<div id="scb-footer-rcol" class="col-xs-4 col-md-3">
+		<p class="footer-title" style="text-align: right;"><em>Survey of Current Business</em></p>
+		<p class="footer-text footer-link" style="text-align: right;"><a href="https://apps.bea.gov/scb/">bea.gov/scb</a><br>
+			<a href="mailto: scb@bea.gov">scb@bea.gov</a><br></p>
+	</div>
+</div>
+
+<div id="scb-to-top">
+	<a href="#scb"> <i class="fa fa-chevron-up" style="margin-right: 0;" aria-hidden="true"></i> </a>
+</div> 
+	
+</article>
+<!-- /#scb -->
+
+
+<div class="full-width">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="last-modified">&nbsp;</div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="footer container" role="contentinfo">
+  <div class="region region-footer">
+    <section id="block-beagovfooter"  class="block block-block-content clearfix">
+      <div class="field field--name-body field--type-text-with-summary field--label-hidden field--item">
+        <div class="container">
+          <div class="row">
+            <div class="col-lg-12">
+              <h4>Bureau of Economic Analysis <span> 4600 Silver Hill Road &bull; Suitland, MD 20746 </span></h4>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-sm-4">
+              <ul class="footer-links">
+                <li class="text-large"><a href="//www.bea.gov/contact-us">Contact Us</a></li>
+                <li class="text-large"><a href="//www.bea.gov/about/working-at-bea">Working at BEA</a></li>
+                <li class="text-large"><a href="//www.bea.gov/help/faq">Frequently Asked Questions</a></li>
+                <li class="text-large"><a href="//www.bea.gov/about/policies-and-information">Our Policies</a></li>
+                <li class="text-large"><a href="/privacy">Privacy</a></li>
+              </ul>
+            </div>
+            <div class="col-sm-4">
+              <ul class="footer-links">
+                <li><a href="//www.bea.gov/statement-commitment-scientific-integrity-principal-statistical-agencies">Commitment to Scientific Integrity</a></li>
+                <li><a href="//www.bea.gov/about/policies-and-information/data-dissemination">Data Dissemination Practices</a></li>
+                <li><a href="//www.bea.gov/open-data">Open Data</a></li>
+                <li><a href="https://www.usa.gov/">USA.gov</a></li>
+                <li><a href="https://business.usa.gov">Business USA</a></li>
+                <li><a href="http://www.osec.doc.gov/ocr/nofear/nofear.htm">No FEAR Act</a></li>
+                <li><a href="https://www.commerce.gov/opog">FOIA</a></li>
+                <li><a href="https://www.commerce.gov/">U.S. Department of Commerce</a></li>
+                <li><a href="https://apps.bea.gov/status/">Emergency Status </a></li>
+              </ul>
+            </div>
+            <div class="col-sm-4">
+              <ul class="footer-links">
+                <li><a href="//www.bea.gov/news/blog">The BEA Wire | BEA's Official Blog</a></li>
+                <li><a href="https://apps.bea.gov/rss/rss.xml" title="BEA's RSS Feeds">News Release Feed (RSS)</a></li>
+                <li><a href="/_subscribe/" title="Email Subscription Service">Sign up for Email Notifications</a></li>
+              </ul>
+              <div class="footer-links-toolbar"> <a class="footer-icon-social-instagram" href="https://www.instagram.com/usbeagov/"></a> <a class="footer-icon-social-twitter" href="https://x.com/bea_news"></a> <a class="footer-icon-social-facebook" href="https://www.facebook.com/usbeagov"></a> <a class="footer-icon-social-linkedin" href="https://www.linkedin.com/company/bureau-of-economic-analysis"></a> <a class="footer-icon-social-youtube" href="https://www.youtube.com/channel/UCCP9QD1x_z__duUivA6Yb5w"></a> </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</footer>
+<style>
+    footer ul li[class*="footer-icon-social"] a {
+        color: rgba(255,255,255,1) !important;
+        opacity: 0.75;
+        background-repeat: no-repeat;
+        background-position: left;
+        padding: 2px 0px 3px 30px;
+    } 
+    footer ul.contextual-links li a {
+        color: rgba(0,0,0,1) !important;
+    } 
+    footer ul li[class*="footer-icon-social"] a:hover {
+        opacity: 1.00;
+    }     
+    .footer-links  .footer-icon-social{
+        vertical-align: middle;
+    }
+    
+    .footer-links-toolbar a{
+        display: inline-block;
+        height: 21px;
+        width: 21px;
+        background-size: 21px auto;
+        background-repeat: no-repeat;
+        background-position: top left;
+        padding: 3px 21px 3px 0px;
+        margin-right: 7px;
+        opacity: 0.75;
+
+    }
+    .footer-links-toolbar a:hover{
+        opacity: 1.0;
+
+    }
+        .footer-links-toolbar a.footer-icon-social-youtube{
+        display: inline-block;
+        width: 30px;
+        background-size: 30px auto;
+        padding: 3px 30px 3px 0px;
+    }
+    
+    
+    
+    .footer-links-toolbar svg.ext{
+        display: none;
+    }
+    
+    .footer-icon-social-twitter{
+        background-image: url("/sites/default/files/logo-x-600-white.png");
+    }    
+    .footer-icon-social-facebook{
+        background-image: url("/sites/default/files/logo-facebook-600-white.png");
+    }    
+    .footer-icon-social-instagram{
+        background-image: url("/sites/default/files/logo-instagram-600-white.png");
+    }    
+    .footer-icon-social-linkedin{
+        background-image: url("/sites/default/files/logo-linkedin-600-white.png");
+    }    
+    .footer-icon-social-youtube{
+        background-image: url("/sites/default/files/logo-youtube-600-white.png");
+    }    
+</style>
+
+<!-- Global site tag (gtag.js) - Google Analytics --> 
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J4698JNNFT"></script> 
+<script>
+ window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-J4698JNNFT');
+</script> 
+<!-- Global site Survey Code --> 
+<script>
+(function () {
+   var a = document.createElement('script');
+   a.type = 'text/javascript';
+   a.async = true;
+   a.src = 'https://cdn.app.cfigroup.com/webmon/s/source/webmon/dfe491ef841123/webmon.js';
+   var b = document.getElementsByTagName('script')[0];
+   b.parentNode.insertBefore(a, b);
+})(); 
+</script> 
+<script type="text/javascript" src="/_scripts/uaevents.js"></script>
+</body></html>

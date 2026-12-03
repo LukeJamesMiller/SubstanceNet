@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html  lang="en" dir="ltr" prefix="content: https://purl.org/rss/1.0/modules/content/  dc: https://purl.org/dc/terms/  foaf: https://xmlns.com/foaf/0.1/  og: https://ogp.me/ns#  rdfs: http://www.w3.org/2000/01/rdf-schema#  schema: https://schema.org/  sioc: https://rdfs.org/sioc/ns#  sioct: https://rdfs.org/sioc/types#  skos: https://www.w3.org/2004/02/skos/core#  xsd: https://www.w3.org/2001/XMLSchema# ">
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta charset="utf-8" />
+<link rel="canonical" href="https://apps.bea.gov/" />
+<link rel="shortlink" href="https://apps.bea.gov/" />
+<meta name="MobileOptimized" content="width" />
+<meta name="HandheldFriendly" content="false" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<script src="https://code.jquery.com/jquery-3.2.1.min.js" integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4=" crossorigin="anonymous"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+<!--[if lte IE 8]>
+<script src="/_scripts/apps-scripts-ie8-shiv.js"></script>
+<![endif]-->
+<script>
+	$(document).ready(function () {
+		jQuery.extend(jQuery.expr[":"], { BEAExternal: function (e) { return "" != e.href.replace(/[ #]/g, "") && (!/^mailto\:/.test(e.href) && (/exit_site\.asp\?link=.+?\.gov/i.test(e.href) ? (e.href = /\?link=(.*)/i.exec(e.href)[1], !1) : /exit_site\.asp\?link=/i.test(e.href) ? (e.href = /\?link=(.*)/i.exec(e.href)[1], !0) : e.hostname != location.hostname && !/\.gov/i.test(e.hostname))) } }); $("a:BEAExternal").addClass("link-external").attr("rel", "external").on("click", function (e) { confirm("You are leaving the BEA web-site and going to a non-governmental web-site.") && (window.location = $(e.target).attr("href")), e.preventDefault(), e.stopPropagation() }), $('a[target*="_blank"]').addClass("link-new-window");
+
+		$('.panel-heading a').click(function() {
+			$('.panel-heading').removeClass('active');
+			//If the panel was open and would be closed by this click, do not active it
+			if(!$(this).closest('.panel').find('.panel-collapse').hasClass('in'))
+				$(this).parents('.panel-heading').addClass('active');
+		});
+	});
+</script>
+<script async type="text/javascript" id="_fed_an_ua_tag" src="https://dap.digitalgov.gov/Universal-Federated-Analytics-Min.js?agency=DOC&subagency=BEA"></script>
+<link href="/_framework/font-awesome-4.7.0/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lato:300,400,400i,700" media="all" />
+<link rel="stylesheet" href="/_css/style.css" media="all" />
+
+<!-- Update metadata -->
+<meta name="description" content="Description">
+<meta name="keywords" content="Keywords, Survey of Current Business, SCB, August 2023">
+<meta name="author" content="By Ledia Guci, Bureau of Economic Analysis">
+<title>SCB, Preview of the 2023 Comprehensive Update of the Regional Economic Accounts, August 2023</title>
+
+<link rel="stylesheet" type="text/css" media="screen" href="/scb/_css/lightbox.css">
+<link rel="stylesheet" type="text/css" media="screen" href="/scb/_css/scb-styles.css">
+<link rel="stylesheet" type="text/css" media="print" href="/scb/_css/scb-styles-print.css">
+<link rel="stylesheet" type="text/css" media="screen" href="/scb/_css/offcanvas-menu.css">
+<script src="/scb/_scripts/lightbox.js"></script> 
+<script src="/scb/_scripts/scb-javascripts.js"></script>
+</head>
+<body class="apps-bea-gov path-dummynotfoundhtm navbar-is-fixed-top has-glyphicons">
+<a href="#main-content" class="sr-only focusable skip-link"> Skip to main content </a>
+<header class="navbar shadow navbar-default navbar-fixed-top" id="navbar" role="banner" data-for="nav">
+     <div class="usa-banner">
+          <div class="usa-banner-header container">
+               <div class="usa-grid usa-banner-inner"> <img src="/sites/default/files/favicon-57.png" alt="U.S. flag">
+                    <p>An official website of the United States government</p>
+               </div>
+          </div>
+     </div>
+     <div class="container">
+          <div class="navbar-header"> <a class="navbar-brand" href="https://www.bea.gov/" aria-label="homepage link"> </a>
+               <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-collapse"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar"></span> <span class="icon-bar"></span> <span class="icon-bar"></span> </button>
+          </div>
+          <div id="navbar-collapse" class="navbar-collapse collapse">
+               <div class="region region-navigation-collapsible">
+                    <nav role="navigation" aria-labelledby="block-beagov-theme-main-menu-menu" id="block-beagov-theme-main-menu" data-block-plugin-id="system_menu_block:main">
+                         <h2 class="sr-only" id="block-beagov-theme-main-menu-menu">Main navigation</h2>
+                         <!-- ========================================================================================== --> <!-- START | Site navigation dropdowns ======================================================== --> <!-- ========================================================================================== -->
+                         <ul region="navigation_collapsible" class="menu nav navbar-nav">
+                              <li class="expanded dropdown"> <a href="https://www.bea.gov/data" class="dropdown-toggle" data-target="#" data-hover="dropdown" aria-haspopup="true" aria-expanded="false"> Data <span class="caret"></span> </a>
+                                   <ul region="navigation_collapsible" class="menu dropdown-menu">
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/data/gdp" data-drupal-link-system-path="node/13541">by Topic</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/data/by-place-us" data-drupal-link-system-path="node/13656">by Place</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/data/economic-accounts" data-drupal-link-system-path="node/13646">by Economic Account</a> </li>
+                                   </ul>
+                              </li>
+                              <li class="expanded dropdown"> <a href="https://www.bea.gov/tools" class="dropdown-toggle" data-target="#" data-hover="dropdown" aria-haspopup="true" aria-expanded="false"> Tools <span class="caret"></span> </a>
+                                   <ul region="navigation_collapsible" class="menu dropdown-menu">
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/itable" data-drupal-link-system-path="node/33356">Interactive Data</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://apps.bea.gov/API/signup/">Application Programming Interface (API)</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://apps.bea.gov/iTable/?reqid=158&amp;step=1">Global Value Chain Analyzer</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://tools.bea.gov/pidv/">Income Distribution Analysis Tool (IDAT)</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://apps.bea.gov/international/factsheet/">Country Facts</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://apps.bea.gov/regional/bearfacts/">BEARFACTS</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://apps.bea.gov/industry/factsheet/">Industry Facts</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://apps.bea.gov/itable/?ReqID=99&amp;step=1">GDP &amp; Personal Income Mapping</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://apps.bea.gov/regional/rims/rimsii/">RIMS II</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://apps.bea.gov/efile">eFile</a> </li>
+                                   </ul>
+                              </li>
+                              <li class="expanded dropdown"> <a href="https://www.bea.gov/news" class="dropdown-toggle" data-target="#" data-hover="dropdown" aria-haspopup="true" aria-expanded="false"> News <span class="caret"></span> </a>
+                                   <ul region="navigation_collapsible" class="menu dropdown-menu">
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/news/glance" data-drupal-link-system-path="node/20292">Economy at a Glance</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/news/current-releases" data-drupal-link-system-path="news/current-releases">News Releases</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/news/schedule" data-drupal-link-system-path="news/schedule">Release Schedule</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/news/blog" data-drupal-link-system-path="news/blog">The BEA Wire | BEA's Official Blog</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://apps.bea.gov/scb/">Survey of Current Business</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/news/archive?field_related_product_target_id=All&amp;created_1=All&amp;title=" data-drupal-link-query="{&quot;created_1&quot;:&quot;All&quot;,&quot;field_related_product_target_id&quot;:&quot;All&quot;,&quot;title&quot;:&quot;&quot;}" data-drupal-link-system-path="news/archive">Archive</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/news/for-journalists" data-drupal-link-system-path="node/23916">For Journalists</a> </li>
+                                   </ul>
+                              </li>
+                              <li class="expanded dropdown"> <a href="https://www.bea.gov/research" class="dropdown-toggle" data-target="#" data-hover="dropdown" aria-haspopup="true" aria-expanded="false"> Research <span class="caret"></span> </a>
+                                   <ul region="navigation_collapsible" class="menu dropdown-menu">
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/research/offices-of-research" data-drupal-link-system-path="node/8126">Offices of Research</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/research/meet-the-researchers" data-drupal-link-system-path="research/meet-the-researchers">Meet the Researchers</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/research/papers" data-drupal-link-system-path="research/papers">Papers</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/research/special-sworn-researcher-program" data-drupal-link-system-path="node/8131">Special Sworn Researcher Program</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/research/special-sworn-researcher-program/papers" data-drupal-link-system-path="node/8211">Research Using Company-Level Data</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/research/fellowship-program" data-drupal-link-system-path="node/8136">Fellowship Program</a> </li>
+                                   </ul>
+                              </li>
+                              <li class="expanded dropdown"> <a href="https://www.bea.gov/resources" class="dropdown-toggle" data-target="#" data-hover="dropdown" aria-haspopup="true" aria-expanded="false"> Resources <span class="caret"></span> </a>
+                                   <ul region="navigation_collapsible" class="menu dropdown-menu">
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/resources/learning-center" data-drupal-link-system-path="node/14796">Learning Center</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/resources/methodologies" data-drupal-link-system-path="resources/methodologies">Methodologies</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/resources/multimedia" data-drupal-link-system-path="resources/multimedia">Multimedia</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://apps.bea.gov/scb/subjects.htm">Article Collections</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/congressional-users" title="congressional users">For Congressional Users</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/resources/for-developers" data-drupal-link-system-path="node/9396">For Developers</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/resources/learning-center/bea-in-the-classroom" data-drupal-link-system-path="node/22426">For Students</a> </li>
+                                   </ul>
+                              </li>
+                              <li class="expanded dropdown"> <a href="https://www.bea.gov/about" class="dropdown-toggle" data-target="#" data-hover="dropdown" aria-haspopup="true" aria-expanded="false"> About <span class="caret"></span> </a>
+                                   <ul region="navigation_collapsible" class="menu dropdown-menu">
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/about/who-we-are" data-drupal-link-system-path="node/24146">Who We Are</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/about/leadership" data-drupal-link-system-path="node/24691">BEA Leadership</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/about/innovation-bea" data-drupal-link-system-path="node/42904">Innovation at BEA</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/about/advisory-committees" data-drupal-link-system-path="node/6426">Advisory Committees</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/about/budget-and-performance" data-drupal-link-system-path="node/6431">Budget and Performance</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/about/policies-and-information" data-drupal-link-system-path="node/6436">Policies and Information</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/about/working-at-bea">Working at BEA</a> </li>
+                                   </ul>
+                              </li>
+                              <li class="expanded dropdown"> <a href="https://www.bea.gov/help" class="dropdown-toggle" data-target="#" data-hover="dropdown" aria-haspopup="true" aria-expanded="false"> Help <span class="caret"></span> </a>
+                                   <ul region="navigation_collapsible" class="menu dropdown-menu">
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/help/contact-us" data-drupal-link-system-path="node/9106">Contact Us</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/form/ask-an-expert" data-drupal-link-system-path="webform/ask_an_expert">Ask an Expert</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/help/information-for-survey-respondents" data-drupal-link-system-path="node/9356">For Survey Respondents</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/help/faq" data-drupal-link-system-path="help/faq">Frequently Asked Questions (FAQ)</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/help/glossary" data-drupal-link-system-path="help/glossary">Glossary</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/help/guidelines-for-citing-bea" data-drupal-link-system-path="node/10936">Guidelines for Citing BEA</a> </li>
+                                   </ul>
+                              </li>
+                         </ul>
+                         <!-- ========================================================================================== --> <!-- END | Site navigation dropdowns ======================================================== --> <!-- ========================================================================================== --> 
+                    </nav>
+                    <section id="block-beagovsearchblock" class="block block-beagov-search block-beagov-search-block clearfix" data-block-plugin-id="beagov_search_block">
+                         <form id="search-block-form" class="navbar-form navbar-right" role="search" action="https://search.bea.gov/search" method="get" accept-charset="UTF-8" data-drupal-form-fields="edit-keys">
+                              <input id="affiliate" name="affiliate" type="hidden" value="u.s.bureauofeconomicanalysis" autocomplete="off" >
+                              <div class="form-group form-group-sm js-form-item form-item js-form-type-search form-item-keys js-form-item-keys form-no-label">
+                                   <input id="edit-keys" class="form-search form-control usagov-search-autocomplete ui-autocomplete-input" title="" data-drupal-selector="edit-keys" placeholder="Search" name="query" value="" type="search" aria-labelledby="btnSearch" autocomplete="off">
+                              </div>
+                              <button id="btnSearch" class="btn btn-default js-form-submit button" type="submit" aria-label="Search" value="Search" data-disable-with="Search"> <span class="glyphicon glyphicon-search" aria-hidden="true"></span> </button>
+                              <div id="edit-actions" class="form-actions form-group js-form-wrapper form-wrapper" data-drupal-selector="edit-actions"> </div>
+                         </form>
+                    </section>
+               </div>
+          </div>
+     </div>
+</header>
+<style data-for="header">
+  .panel-emergency{
+    border: solid 1px #f44336;
+    margin: 25px;
+    -webkit-box-shadow: 10px 10px 68px -9px rgba(0,0,0,0.75);
+    -moz-box-shadow: 10px 10px 68px -9px rgba(0,0,0,0.75);
+    box-shadow: 10px 10px 68px -9px rgba(0,0,0,0.75);
+  }
+  .panel-emergency .panel-body{
+    background-color: #f44336;
+    color: #ffffff !important;
+  }
+  .panel-emergency .panel-body h1{
+    color: #ffffff !important;
+    margin-top: 0px;
+	  font-size: 36px !important;
+	  font-weight: bold !important;
+  }
+  </style>
+<!-- <div class="container">
+  <div class="panel panel-emergency">
+    <div class="panel-body">
+      <h1>Notice</h1>
+      <p>Due to a lapse in appropriations, this website is not being updated.</p>
+ </div>
+  </div>
+</div>-->
+<div id="main-content" role="main" class="bea-application main-container container-fluid">
+
+
+<article id="scb" class="container">
+	
+	<!-- Masthead row -->
+	
+<div id="scb-masthead" class="row">
+
+<!-- Logo column -->
+	<div id="scb-logo" class="col-sm-4 col-xs-12">
+		<span class="center-position"></span><a href="/scb/index.htm"><img style="vertical-align: middle; max-height: 72px;" src="/scb/_images/scb-banner-logo.svg" alt="SCB, the Survey of Current Business"></a>
+	</div>
+
+<!-- Slogan/nav column -->
+	<div id="scb-slogan-nav-container" class="col-sm-8 col-xs-12">
+		<div id="scb-slogan-nav-row" class="row">
+			
+	<!-- Slogan -->
+			<div id="scb-slogan" class="col-xs-12">
+				<p>The Journal of the U.S. Bureau of Economic Analysis</p>
+			</div>
+			
+	<!-- Nav menu -->
+			<div class="scb-nav-first scb-nav col-xs-3 dropdown">
+				<a class="dropdown-toggle" data-toggle="dropdown" href="/scb/issues.htm">Browse <span class="caret"></span></a>
+				<ul class="dropdown-menu menu" style="width: 100%;">
+					<li><a href="/scb/issues.htm">Articles by Date</a></li>
+					<li><a href="/scb/subjects.htm">Articles by Subject</a></li>
+					<li><a href="/scb/infographics/index.htm">Infographics</a></li>
+					<li><a href="/scb/spotlights/index.htm">Research Spotlights</a></li>
+                    <li><a href="/scb/in-focus/gsc/index.htm">In Focus: Global<br>Supply Chains</a></li>
+				</ul>
+			</div>
+			<div class="scb-nav col-xs-3"><a href="/scb/about-the-scb.htm">About</a></div>
+			<div class="scb-nav col-xs-3"><a href="/scb/contact.htm">Contact</a></div>
+			<div class="scb-nav-last scb-nav col-xs-3"><a href="/scb/subscribe.htm">Subscribe</a></div>
+		</div>
+	</div>
+	
+</div>
+	<div id="scb-subnav" class="row">
+		<div class="col-xs-hidden col-sm-4"></div>
+		
+		<div class="col-xs-6 col-sm-4 nav-item">
+			
+			<!-- Update href and text for current month -->
+			<a href="/scb/issues/2023/08-august/index.htm"><i class="fa fa-angle-left" aria-hidden="true"></i> August 2023 Articles</a>
+		</div>
+		<div class="col-xs-6 col-sm-4 nav-item">
+			
+			<!-- Choose one subject, delete the others: -->
+            <a href="/scb/subjects/state-local.htm"><i class="fa fa-angle-left" aria-hidden="true"></i> State and Local Articles</a>
+        </div>
+	</div>
+	
+	<!-- Update off canvas TOC menu -->
+	<div class="offcanvas-menu">
+		<input type="checkbox" id="toogle-menu" />
+		<label for="toogle-menu" class="toogle-open">
+			<span>Article Contents <i class="fa fa-angle-down" aria-hidden="true"></i></span>
+		</label>
+		<nav>
+			<div>
+				<label for="toogle-menu" class="toogle-close">
+					<span>Article Contents <i class="fa fa-angle-up" aria-hidden="true"></i></span>
+				</label>
+			</div>
+			<h3>Article Contents</h3>
+			<ul id="toc">
+				<li class="nav-item"><a class="nav-link" href="#scb">Introduction</a></li>
+				<li class="nav-item"><a class="nav-link" href="#section-1">Changes in Methodology</a></li>
+			</ul>
+		</nav>
+	</div>
+
+		
+	<!-- Article contents -->	
+	<div id="scb-body" class="row"> 
+		<div class="col-xs-12">
+
+			<section id="intro">
+				<h1>Preview of the 2023 Comprehensive Update of the Regional Economic Accounts</h1>
+				<p class="byline">By Ledia Guci&nbsp;&#124;&nbsp; August 15, 2023</p>
+				<p class="pdf-link"><a href="/scb/issues/2023/08-august/pdf/0823-REA-preview.pdf"><i class="fa fa-file-pdf-o" aria-hidden="true"></i>Download PDF</a></p>
+				
+				<p>This fall, the U.S. Bureau of Economic Analysis &#40;BEA&#41; will release the results of the comprehensive update of the Regional Economic Accounts &#40;REAs&#41;. These results will be published concurrently with the results of the comprehensive update of the National Economic Accounts &#40;NEAs&#41;, which include the National Income and Product Accounts &#40;NIPAs&#41; and the Industry Economic Accounts &#40;IEAs&#41;. This concurrent release is a result of a multiyear effort across the Agency to harmonize the statistics and synchronize the release of these accounts.  </p>
+                <p>BEA periodically updates its statistics to ensure its economic accounts reflect the best available data and accurately measure the dynamic U.S. economy. During annual updates, BEA revises its statistics to incorporate newly available and revised source data and new and improved methodologies, with the revisions typically focusing on more recent years. Every 5 years, BEA conducts comprehensive updates to integrate updated statistics from its benchmark Input-Output Accounts, which are based on the quinquennial Economic Census, and to introduce more complex and comprehensive improvements to its accounts, with the revisions typically extending back for many years. In addition to incorporating the most complete source data and methodology improvements, comprehensive updates provide an opportunity to introduce necessary changes to definitions and classifications and presentational changes to the published tables.</p>
+                <p>With the 2023 comprehensive update, the REAs will incorporate the results of the 2023 comprehensive update of the NEAs.<abbr tabindex="0" data-toggle="popover" data-trigger="focus" data-placement="auto" data-content="For a discussion of changes planned for the comprehensive update of the NEAs, see Stephanie H. McCulla, Dorian L. Turner, and Lisa Mataloni, &ldquo;<a class='pop-link' href='https://apps.bea.gov/scb/issues/2023/06-june/0623-nea-preview.htm'>Preview of the 2023 Comprehensive Update of the National Economic Accounts: Changes in Methods, Definitions, and Presentations</a>,&rdquo; <em>Survey of Current Business</em> &#40;June 23, 2023&#41;, and Robert J. Kornfeld, &ldquo;<a class='pop-link' href='https://apps.bea.gov/scb/issues/2023/05-may/0523-ric-reit.htm'>Improved Measures of Regulated Investment Companies and Real Estate Investment Trusts for the U.S. National Economic Accounts</a>,&rdquo; <em>Survey</em> &#40;May 12, 2023&#41;."><sup>1</sup></abbr> In addition, they will incorporate regional source data that are more complete and more detailed than those previously available as well as methodology improvements, of which the most notable are described in this article. These statistical improvements will not result in presentational changes to the published REA tables. </p>
+                <p>The release of the updated REAs will start with the publication of personal income by state, personal consumption expenditures by state, and gross domestic product &#40;GDP&#41; by state. The results of the comprehensive update for other regional statistics including GDP by county, personal income by county, and regional price parities will be released later in 2023 according to the dates outlined in the <a href="https://www.bea.gov/news/schedule">BEA news release schedule</a>. </p>
+                <p>The annual personal income by state statistics will be revised from 1979 to 2022. Quarterly personal income by state will be revised from the first quarter of 1979 through the first quarter of 2023. Annual personal consumption expenditures by state will be revised from 1997 to 2021. The annual current-dollar measures of GDP by state and related components will be revised from 1997 to 2022. Quarterly GDP by state statistics will be revised from the first quarter of 2005 through the first quarter of 2023. In addition, the reference year for chained-dollar GDP measures will be changed from 2012 to 2017.</p>
+                <p>The industry classification of regional measures will be updated to follow the 2017 North American Industry Classification System &#40;NAICS&#41;. A notable change related to industry classification involves the regional income statistics for 2022. BEA prepares regional income statistics in accordance with the NAICS edition applicable to a given time period. For example, the 2002 edition of NAICS is used to prepare regional income statistics for the years 2002&ndash;2006, the 2007 edition is used for the years 2007&ndash;2011, the 2012 edition is used for the years 2012&ndash;2016, and the 2017 edition is used for more recent years. This year marks the first time BEA will prepare the 2022 regional income statistics on a 2017 NAICS basis for time series consistency as well as consistency with the GDP by state statistics and other BEA industry statistics. </p>
+                <p>The regional estimates will incorporate newly available and revised regional source data, including data from the U.S. Census Bureau 2017 Economic Census and annual source data that have become available since the last annual update of the REAs in September 2022. These data include Census Bureau Annual Survey of Manufactures and Annual Survey of State and Local Government Finances statistics, U.S. Bureau of Labor Statistics &#40;BLS&#41; Quarterly Census of Employment and Wages statistics, Internal Revenue Service tabulations of tax returns, and U.S. Department of Agriculture farm statistics.</p>
+                <p>The remainder of this article describes some of the major methodology changes that will be introduced in the REAs as part of the upcoming comprehensive update. The results of the update and the effects of these changes on the regional estimates will be described in an upcoming <em>Survey of Current Business</em> article following the publication of the updated REAs.</p>
+
+                
+                
+			</section>
+			<div class="break"></div>
+			
+			<section id="section-1">
+				<div class="banner"><h2>Changes in Methodology</h2></div>
+				<h3>Housing services </h3>
+                <p>With the 2021 annual update, BEA introduced a new methodology for estimating housing services using microdata on housing units from the American Community Survey &#40;ACS&#41;. Housing services for both tenant- and owner-occupied housing are now estimated at the housing unit level based on observed rent expenditures &#40;contract rent&#41; and detailed housing characteristics &#40;structure type, number of bedrooms, number of rooms, and age of structure&#41;, which are then aggregated at the state and national levels.<abbr tabindex="0" data-toggle="popover" data-trigger="focus" data-placement="auto" data-content=" For a detailed description of this methodology, see Dylan G. Rassier, Bettina H. Aten, Eric B. Figueroa, Solomon Kublashvili, Brian J. Smith, and Jack York, &ldquo;<a class='pop-link' href='https://apps.bea.gov/scb/issues/2021/05-may/0521-housing-services.htm'>Improved Measures of Housing Services for the U.S. Economic Accounts</a>,&rdquo; <em>Survey</em> 101 &#40;May 2021&#41;."><sup>2</sup></abbr> The use of the ACS data as a single transparent source not only improves the accuracy and reliability of BEA’s housing measures but also provides a fully integrated approach to estimating housing services at the national and regional levels. </p>
+                <p>This year, BEA will further improve the measures of housing services by using a more detailed adjustment for utilities that are included in the contract rent. With the current methodology, ACS data for units with separate charges for rent and utilities are used to derive estimates of utility costs &#40;electricity, gas, and water&#41; as a share of the contract rent. The utility shares are then applied to contract rent observations that include utilities in similar housing units&mdash;those in the same location &#40;ACS Public Use Microdata Areas &#40;PUMAs&#41;&#41; sharing the same housing characteristics&mdash;to estimate and remove the cost of those utilities.<abbr tabindex="0" data-toggle="popover" data-trigger="focus" data-placement="auto" data-content=" PUMAs are nonoverlapping Census Bureau statistical geographical areas that are built on census tracts and counties and contain at least 100,000 people. PUMAs cover the entire United States and do not span more than one state."><sup>3</sup></abbr> This adjustment is only made to housing units where expenditures on both electricity and gas are included in the contract rent.  </p>
+                <p>BEA will apply a more detailed utility adjustment that, in addition to electricity, gas, and water, includes expenditures on other fuels, such as heating oil and propane. Accounting for other fuels is important regionally, particularly for Alaska and states in the northeast. The new adjustment will be made to each housing unit where one or more utilities are included in the rent and will exclude only the utilities that are included in any given unit. Housing estimates will be revised from 1997 to 2021 and will impact regional measures of GDP, personal income, personal consumption expenditures, and regional price parities.<abbr tabindex="0" data-toggle="popover" data-trigger="focus" data-placement="auto" data-content=" BEA introduced the improvements to the housing rents and utility expenditures outlined in this section with the release of the regional price parities &#40;RPPs&#41; on December 15, 2022, for the period 2017&ndash;2021. With the 2023 comprehensive update, these improvements to the RPPs will be extended to prior years. For more information, see Bettina Aten and Eric Figueroa, &ldquo;<a class='pop-link' href='https://apps.bea.gov/scb/issues/2023/04-april/0423-rpp.htm'>Revisions to Source Data for Regional Price Parities: Updates Back to 2017</a>,&rdquo; <em>Survey</em> &#40;April 20, 2023&#41;."><sup>4</sup></abbr> </p>
+                
+                <h3>Chained-dollar measures of GDP by state and GDP by county</h3>
+                <p>BEA will improve the calculation of chained-dollar measures of annual and quarterly GDP by state and annual GDP by county statistics. In the REAs, chained-dollar measures of GDP are computed using national chain-type indexes following the same processes used in the national accounts to compute annual estimates of real &#40;inflation-adjusted&#41; GDP. For real quarterly GDP by state statistics, BEA uses Denton interpolation, also used in the national accounts, to compute the quarterly estimates of real GDP. </p>
+                <p>BEA uses the Fisher Price Index formula in the calculation of real GDP estimates. This formula fails in the presence of zero and negative values and causes breaks in the chain-type indexes that are computed. While zero and negative values rarely occur in GDP by state estimates, they are more prevalent in the GDP by county estimates. This year, BEA will implement a more systematic approach to address these occurrences using a rearrangement of the Fisher formula that uses the current-dollar estimates and ratios of prices in adjacent time periods &#40;i.e., price relatives&#41;. Depending on the location and prevalence of the breaks in the price index series, BEA will either use geometric interpolation between two existing price relatives to impute the missing values or use a price index value from the closest related series to complete the index. </p>
+                <p>This approach provides a consistent solution to the problem while preserving the desired index properties. This methodology change will result in small overall revisions, but it will streamline the calculations and improve the consistency of the regional and national accounts. This change will have limited impact on the annual estimates of GDP by state, but its impact will be more widespread in the quarterly GDP by state estimates from the first quarter of 2005 forward and in the annual GDP by county estimates from 2001 forward. </p>
+                <h3>GDP by county measures of management of companies and enterprises </h3>
+                <p>Management of companies and enterprises is a sector for which BEA prepares and publishes county GDP estimates. GDP by county statistics for most industries are estimated using the income approach to GDP&mdash;the sum of compensation, taxes on production and imports less subsidies, and gross operating surplus, which includes consumption of fixed capital, proprietors’ income, corporate profits, and business current transfer payments &#40;net&#41;.<abbr tabindex="0" data-toggle="popover" data-trigger="focus" data-placement="auto" data-content=" For more information, see Kirubel D. Aysheshim, Jacob R. Hinson, and Sharon D. Panek, &ldquo;<a class='pop-link' href='https://apps.bea.gov/scb/issues/2020/03-march/0320-county-level-gdp.htm'>A Primer on Local Area Gross Domestic Product Methodology: First Official Release of Gross Domestic Product by County, 2001&ndash;2018</a>,&rdquo; <em>Survey</em> 100 &#40;March 2020&#41;."><sup>5</sup></abbr> The current methodology for the county estimates of management of companies and enterprises uses a combination of compensation and proprietors’ income data to form an allocator series for this industry. The volatility in the proprietors’ income data for this industry introduces high volatility in the estimates and makes its estimation particularly challenging. At the national level, gross operating surplus for management of companies and enterprises consists only of consumption of fixed capital.<abbr tabindex="0" data-toggle="popover" data-trigger="focus" data-placement="auto" data-content=" Detailed national statistics on <a class='pop-link' href='https://apps.bea.gov/industry/Release/XLS/CompByInd/ComponentsOfVa.xlsx'>value-added components for the management of companies and enterprises industry</a> are available on the BEA website."><sup>6</sup></abbr></p>
+                <p>BEA will change the allocator series used for this industry to rely only on compensation data. This change will improve consistency with the corresponding measures at the national level and provide more stability to this estimate. It will impact the annual GDP by county estimates from 2001 forward. </p>
+                <h3>County measures of state unemployment insurance benefits</h3>
+                <p>State unemployment insurance benefit payments mainly consist of the compensation received by individuals under state-administered unemployment insurance &#40;UI&#41; programs, including the extended benefits that are authorized by federal legislation for periods of high unemployment. For most states, BEA allocates the state unemployment insurance compensation to counties using the number of unemployed by county from the BLS Local Area Unemployment Statistics &#40;LAUS&#41; program. For the remaining states, county-level administrative data have been used for this allocation. Unfortunately, the routine and timely availability of the county-level administrative data for these states has deteriorated considerably.</p>
+                <p>To improve comparability and consistency across the county measures, BEA will use the number of unemployed by county from LAUS to allocate state totals of unemployment insurance benefits to counties for all states. This methodology change will be implemented from 2013 to 2022 and will impact the county personal income estimates. </p>
+                <h3>Discount rate for private and state and local defined benefit pension plans</h3>
+                <p>BEA uses a common discount rate for privately sponsored defined benefit pension plans and state and local government defined benefit pension plans that is based on the average AAA corporate bond rate published by Moody’s Investors Service. Currently BEA is using a 4 percent discount rate. During a comprehensive update, BEA routinely assesses whether the discount rate needs to be adjusted. BEA is raising the discount rate for these pension plans in 2022. The increase, largely guided by the recent rise in the AAA corporate bond rate, will be in line with the historical returns of the AAA bond from 1929 to 2008, averaging 5 to 7 percent. </p>
+                <p>Raising the discount rate lowers liabilities &#40;benefit entitlements&#41; and employers’ normal cost. For regional statistics, this change will impact supplements to wages, more specifically employer contributions to employee pension and insurance funds, which incorporate employers’ normal cost and pension service charges. Thus, it will lower the regional compensation estimates. In addition, the lower liabilities will increase the funded ratio in the transactions of state and local government defined benefit pension plans tables.</p>
+			</section>
+		
+			
+			<!-- Content that may be at the end of articles, always order as follows:  Conclusion, Appendices, Acknowledgments (box), Endnotes/Footnotes -->
+			
+			
+			<section id="endnotes">
+				<div class="footnotes">
+					<hr>
+					<h4>Footnotes</h4>
+					<ol>
+						<li>For a discussion of changes planned for the comprehensive update of the NEAs, see Stephanie H. McCulla, Dorian L. Turner, and Lisa Mataloni, &ldquo;<a href="https://apps.bea.gov/scb/issues/2023/06-june/0623-nea-preview.htm">Preview of the 2023 Comprehensive Update of the National Economic Accounts: Changes in Methods, Definitions, and Presentations</a>,&rdquo; <em>Survey of Current Business</em> &#40;June 23, 2023&#41;, and Robert J. Kornfeld, &ldquo;<a href="https://apps.bea.gov/scb/issues/2023/05-may/0523-ric-reit.htm">Improved Measures of Regulated Investment Companies and Real Estate Investment Trusts for the U.S. National Economic Accounts</a>,&rdquo; <em>Survey</em> &#40;May 12, 2023&#41;.</li>
+						<li>For a detailed description of this methodology, see Dylan G. Rassier, Bettina H. Aten, Eric B. Figueroa, Solomon Kublashvili, Brian J. Smith, and Jack York, &ldquo;<a href="https://apps.bea.gov/scb/issues/2021/05-may/0521-housing-services.htm">Improved Measures of Housing Services for the U.S. Economic Accounts</a>,&rdquo; <em>Survey</em> 101 &#40;May 2021&#41;.</li>
+						<li>PUMAs are nonoverlapping Census Bureau statistical geographical areas that are built on census tracts and counties and contain at least 100,000 people. PUMAs cover the entire United States and do not span more than one state.</li>
+                        <li>BEA introduced the improvements to the housing rents and utility expenditures outlined in this section with the release of the regional price parities &#40;RPPs&#41; on December 15, 2022, for the period 2017&ndash;2021. With the 2023 comprehensive update, these improvements to the RPPs will be extended to prior years. For more information, see Bettina Aten and Eric Figueroa, &ldquo;<a href="https://apps.bea.gov/scb/issues/2023/04-april/0423-rpp.htm">Revisions to Source Data for Regional Price Parities: Updates Back to 2017</a>,&rdquo; <em>Survey</em> &#40;April 20, 2023&#41;.</li>
+                        <li>For more information, see Kirubel D. Aysheshim, Jacob R. Hinson, and Sharon D. Panek, &ldquo;<a href="https://apps.bea.gov/scb/issues/2020/03-march/0320-county-level-gdp.htm">A Primer on Local Area Gross Domestic Product Methodology: First Official Release of Gross Domestic Product by County, 2001&ndash;2018</a>,&rdquo; <em>Survey</em> 100 &#40;March 2020&#41;.</li>
+                        <li>Detailed national statistics on <a href="https://apps.bea.gov/industry/Release/XLS/CompByInd/ComponentsOfVa.xlsx">value-added components for the management of companies and enterprises industry</a> are available on the BEA website.</li>
+					</ol>
+					<p>&nbsp;</p>
+				</div>
+			</section>
+			
+		</div>
+	</div><!-- /#scb-body -->
+	
+	<!-- Footer row --> 
+	<div id="scb-footer" class="row">
+	<div id="scb-footer-logo" class="col-xs-3 col-md-2">
+		<img src="/scb/_images/bea-logo.svg" alt="Bureau of Economic Analysis" width="100%;" />
+	</div>
+	<div id="scb-footer-ccol" class="col-xs-5 col-md-7">
+		<p class="footer-title footer-link"><a href="/scb/subscribe.htm">Subscribe to the <em>SCB</em></a></p>
+		<p class="footer-text footer-link">The <em>Survey of Current Business</em> is published by the U.S.&nbsp;Bureau of Economic Analysis.<br>
+		<a href="https://www.bea.gov/help/guidelines-for-citing-bea">Guidelines for citing BEA information.</a></p>
+	</div>
+	<div id="scb-footer-rcol" class="col-xs-4 col-md-3">
+		<p class="footer-title" style="text-align: right;"><em>Survey of Current Business</em></p>
+		<p class="footer-text footer-link" style="text-align: right;"><a href="https://apps.bea.gov/scb/">bea.gov/scb</a><br>
+			<a href="mailto: scb@bea.gov">scb@bea.gov</a><br></p>
+	</div>
+</div>
+
+<div id="scb-to-top">
+	<a href="#scb"> <i class="fa fa-chevron-up" style="margin-right: 0;" aria-hidden="true"></i> </a>
+</div> 
+	
+</article><!-- /#scb -->
+
+
+<div class="full-width">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="last-modified">&nbsp;</div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="footer container" role="contentinfo">
+  <div class="region region-footer">
+    <section id="block-beagovfooter"  class="block block-block-content clearfix">
+      <div class="field field--name-body field--type-text-with-summary field--label-hidden field--item">
+        <div class="container">
+          <div class="row">
+            <div class="col-lg-12">
+              <h4>Bureau of Economic Analysis <span> 4600 Silver Hill Road &bull; Suitland, MD 20746 </span></h4>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-sm-4">
+              <ul class="footer-links">
+                <li class="text-large"><a href="//www.bea.gov/contact-us">Contact Us</a></li>
+                <li class="text-large"><a href="//www.bea.gov/about/working-at-bea">Working at BEA</a></li>
+                <li class="text-large"><a href="//www.bea.gov/help/faq">Frequently Asked Questions</a></li>
+                <li class="text-large"><a href="//www.bea.gov/about/policies-and-information">Our Policies</a></li>
+                <li class="text-large"><a href="/privacy">Privacy</a></li>
+              </ul>
+            </div>
+            <div class="col-sm-4">
+              <ul class="footer-links">
+                <li><a href="//www.bea.gov/statement-commitment-scientific-integrity-principal-statistical-agencies">Commitment to Scientific Integrity</a></li>
+                <li><a href="//www.bea.gov/about/policies-and-information/data-dissemination">Data Dissemination Practices</a></li>
+                <li><a href="//www.bea.gov/open-data">Open Data</a></li>
+                <li><a href="https://www.usa.gov/">USA.gov</a></li>
+                <li><a href="https://business.usa.gov">Business USA</a></li>
+                <li><a href="http://www.osec.doc.gov/ocr/nofear/nofear.htm">No FEAR Act</a></li>
+                <li><a href="https://www.commerce.gov/opog">FOIA</a></li>
+                <li><a href="https://www.commerce.gov/">U.S. Department of Commerce</a></li>
+                <li><a href="https://apps.bea.gov/status/">Emergency Status </a></li>
+              </ul>
+            </div>
+            <div class="col-sm-4">
+              <ul class="footer-links">
+                <li><a href="//www.bea.gov/news/blog">The BEA Wire | BEA's Official Blog</a></li>
+                <li><a href="https://apps.bea.gov/rss/rss.xml" title="BEA's RSS Feeds">News Release Feed (RSS)</a></li>
+                <li><a href="/_subscribe/" title="Email Subscription Service">Sign up for Email Notifications</a></li>
+              </ul>
+              <div class="footer-links-toolbar"> <a class="footer-icon-social-instagram" href="https://www.instagram.com/usbeagov/"></a> <a class="footer-icon-social-twitter" href="https://x.com/bea_news"></a> <a class="footer-icon-social-facebook" href="https://www.facebook.com/usbeagov"></a> <a class="footer-icon-social-linkedin" href="https://www.linkedin.com/company/bureau-of-economic-analysis"></a> <a class="footer-icon-social-youtube" href="https://www.youtube.com/channel/UCCP9QD1x_z__duUivA6Yb5w"></a> </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</footer>
+<style>
+    footer ul li[class*="footer-icon-social"] a {
+        color: rgba(255,255,255,1) !important;
+        opacity: 0.75;
+        background-repeat: no-repeat;
+        background-position: left;
+        padding: 2px 0px 3px 30px;
+    } 
+    footer ul.contextual-links li a {
+        color: rgba(0,0,0,1) !important;
+    } 
+    footer ul li[class*="footer-icon-social"] a:hover {
+        opacity: 1.00;
+    }     
+    .footer-links  .footer-icon-social{
+        vertical-align: middle;
+    }
+    
+    .footer-links-toolbar a{
+        display: inline-block;
+        height: 21px;
+        width: 21px;
+        background-size: 21px auto;
+        background-repeat: no-repeat;
+        background-position: top left;
+        padding: 3px 21px 3px 0px;
+        margin-right: 7px;
+        opacity: 0.75;
+
+    }
+    .footer-links-toolbar a:hover{
+        opacity: 1.0;
+
+    }
+        .footer-links-toolbar a.footer-icon-social-youtube{
+        display: inline-block;
+        width: 30px;
+        background-size: 30px auto;
+        padding: 3px 30px 3px 0px;
+    }
+    
+    
+    
+    .footer-links-toolbar svg.ext{
+        display: none;
+    }
+    
+    .footer-icon-social-twitter{
+        background-image: url("/sites/default/files/logo-x-600-white.png");
+    }    
+    .footer-icon-social-facebook{
+        background-image: url("/sites/default/files/logo-facebook-600-white.png");
+    }    
+    .footer-icon-social-instagram{
+        background-image: url("/sites/default/files/logo-instagram-600-white.png");
+    }    
+    .footer-icon-social-linkedin{
+        background-image: url("/sites/default/files/logo-linkedin-600-white.png");
+    }    
+    .footer-icon-social-youtube{
+        background-image: url("/sites/default/files/logo-youtube-600-white.png");
+    }    
+</style>
+
+<!-- Global site tag (gtag.js) - Google Analytics --> 
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J4698JNNFT"></script> 
+<script>
+ window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-J4698JNNFT');
+</script> 
+<!-- Global site Survey Code --> 
+<script>
+(function () {
+   var a = document.createElement('script');
+   a.type = 'text/javascript';
+   a.async = true;
+   a.src = 'https://cdn.app.cfigroup.com/webmon/s/source/webmon/dfe491ef841123/webmon.js';
+   var b = document.getElementsByTagName('script')[0];
+   b.parentNode.insertBefore(a, b);
+})(); 
+</script> 
+<script type="text/javascript" src="/_scripts/uaevents.js"></script>
+</body></html>

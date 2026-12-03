@@ -1,0 +1,156 @@
+[
+  {
+    "name": "arcgis-robots",
+    "role": "robots",
+    "method": "GET",
+    "url": "https://www.arcgis.com/robots.txt",
+    "time_utc": "2026-12-03T04:08:16.449365+00:00",
+    "status": 200,
+    "headers": {
+      "content-type": "text/plain",
+      "content-length": "61",
+      "server": "ArcGIS Online",
+      "last-modified": "Wed, 11 Nov 2026 04:38:03 GMT"
+    },
+    "bytes": 61,
+    "sha256": "d9da31493f06281ceebc4eaff54a0ba0cd4bc00f01217e6dbec7f084b263730d",
+    "body": "arcgis-robots.response"
+  },
+  {
+    "name": "arcgis-policy",
+    "role": "terms",
+    "method": "GET",
+    "url": "https://www.arcgis.com/home/termsofuse.html",
+    "time_utc": "2026-12-03T04:08:24.926146+00:00",
+    "status": 200,
+    "headers": {
+      "content-type": "text/html",
+      "content-length": "211658",
+      "server": "ArcGIS Online",
+      "last-modified": "Tue, 01 Dec 2026 02:51:07 GMT"
+    },
+    "bytes": 211658,
+    "sha256": "726f971258824e45a58fca3a7ed5966777350e53843d726d12ea7b2bc1f84581",
+    "body": "arcgis-policy.response"
+  },
+  {
+    "name": "ntad-item",
+    "role": "terms",
+    "method": "GET",
+    "url": "https://www.arcgis.com/sharing/rest/content/items/dce9f09392eb474c8ad8e6a78416279b?f=json",
+    "time_utc": "2026-12-03T04:08:34.841414+00:00",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "server": "ArcGIS Online"
+    },
+    "bytes": 3991,
+    "sha256": "d68d784446c2325418e168b3c214726c1936db3f5309bb4603fe644c60866970",
+    "body": "ntad-item.response"
+  },
+  {
+    "name": "fhwa-item",
+    "role": "terms",
+    "method": "GET",
+    "url": "https://www.arcgis.com/sharing/rest/content/items/21b8fa95d93d4669b15f73178f32545c?f=json",
+    "time_utc": "2026-12-03T04:08:34.973763+00:00",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "server": "ArcGIS Online"
+    },
+    "bytes": 4332,
+    "sha256": "6bfc351831991d729b79be6f6db64c531b0cc94a9476c0a10aad7efc18674bd9",
+    "body": "fhwa-item.response"
+  },
+  {
+    "name": "ntad-iso",
+    "role": "documentation",
+    "method": "GET",
+    "url": "https://www.arcgis.com/sharing/rest/content/items/dce9f09392eb474c8ad8e6a78416279b/info/metadata/metadata.xml?format=default",
+    "time_utc": "2026-12-03T04:08:35.098440+00:00",
+    "status": 200,
+    "headers": {
+      "content-type": "text/xml",
+      "server": "ArcGIS Online"
+    },
+    "bytes": 12141,
+    "sha256": "e4c5536a3293b319d4ac9b381ee6a2b051491471d01e39ac34a0a2a7316207c9",
+    "body": "ntad-iso.response"
+  },
+  {
+    "name": "services-robots",
+    "role": "robots",
+    "method": "GET",
+    "url": "https://services.arcgis.com/robots.txt",
+    "time_utc": "2026-12-03T04:08:35.392528+00:00",
+    "status": 403,
+    "headers": {},
+    "bytes": 11,
+    "sha256": "82e45382e7d625da9fd553fe7ffad1cc3723573f619e00b822f856bfa7919749",
+    "body": "services-robots.response"
+  },
+  {
+    "name": "ntad-layer",
+    "role": "documentation",
+    "method": "GET",
+    "url": "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Highway_System/FeatureServer/0?f=json",
+    "time_utc": "2026-12-03T04:09:03.808423+00:00",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "content-length": "21473",
+      "last-modified": "Thu, 07 May 2026 19:49:08 GMT"
+    },
+    "bytes": 21473,
+    "sha256": "51d5a7ef7859318f0dfa2f0de5a3e4444878c40f6232b483e803c5d32f8196be",
+    "body": "ntad-layer.response"
+  },
+  {
+    "name": "may-item-xml",
+    "role": "documentation",
+    "method": "GET",
+    "url": "https://www.arcgis.com/sharing/rest/content/items/21b8fa95d93d4669b15f73178f32545c/info/metadata/metadata.xml?format=default",
+    "time_utc": "2026-12-03T19:42:27.725821+00:00",
+    "status": 200,
+    "headers": {
+      "content-type": "text/xml",
+      "server": "ArcGIS Online"
+    },
+    "bytes": 9242,
+    "sha256": "cd7be8d4343d12b05ea2b9b7840e729dab469f7b99c76ef7fa384e93c4dd3c95",
+    "body": "may-item-xml.response"
+  },
+  {
+    "name": "august-layer-xml",
+    "role": "documentation",
+    "method": "GET",
+    "url": "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Highway_System/FeatureServer/0/metadata",
+    "time_utc": "2026-12-03T19:42:28.157493+00:00",
+    "status": 200,
+    "headers": {
+      "content-type": "application/xml",
+      "content-length": "12678",
+      "last-modified": "Thu, 07 May 2026 19:49:08 GMT"
+    },
+    "bytes": 12678,
+    "sha256": "57e44127f70445c5d1bc86e0d67a21373b0af7a4f31ad28b07e9cf3c9984b813",
+    "body": "august-layer-xml.response"
+  },
+  {
+    "name": "august-feature",
+    "role": "data",
+    "method": "GET",
+    "url": "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Highway_System/FeatureServer/0/query?f=json&where=1%3D1&orderByFields=OBJECTID+ASC&resultRecordCount=1&outFields=%2A&returnGeometry=true",
+    "time_utc": "2026-12-03T19:42:36.908654+00:00",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "content-length": "137810",
+      "last-modified": "Thu, 07 May 2026 19:49:08 GMT"
+    },
+    "bytes": 137810,
+    "sha256": "34b9a1dae3f0963277059a0d132653ebe1676cf8c68681581a9f1d7afbf92e62",
+    "body": "august-feature.response"
+  }
+]

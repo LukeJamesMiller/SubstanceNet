@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html  lang="en" dir="ltr" prefix="content: https://purl.org/rss/1.0/modules/content/  dc: https://purl.org/dc/terms/  foaf: https://xmlns.com/foaf/0.1/  og: https://ogp.me/ns#  rdfs: http://www.w3.org/2000/01/rdf-schema#  schema: https://schema.org/  sioc: https://rdfs.org/sioc/ns#  sioct: https://rdfs.org/sioc/types#  skos: https://www.w3.org/2004/02/skos/core#  xsd: https://www.w3.org/2001/XMLSchema# ">
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta charset="utf-8" />
+<link rel="canonical" href="https://apps.bea.gov/" />
+<link rel="shortlink" href="https://apps.bea.gov/" />
+<meta name="MobileOptimized" content="width" />
+<meta name="HandheldFriendly" content="false" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<script src="https://code.jquery.com/jquery-3.2.1.min.js" integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4=" crossorigin="anonymous"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+<!--[if lte IE 8]>
+<script src="/_scripts/apps-scripts-ie8-shiv.js"></script>
+<![endif]-->
+<script>
+	$(document).ready(function () {
+		jQuery.extend(jQuery.expr[":"], { BEAExternal: function (e) { return "" != e.href.replace(/[ #]/g, "") && (!/^mailto\:/.test(e.href) && (/exit_site\.asp\?link=.+?\.gov/i.test(e.href) ? (e.href = /\?link=(.*)/i.exec(e.href)[1], !1) : /exit_site\.asp\?link=/i.test(e.href) ? (e.href = /\?link=(.*)/i.exec(e.href)[1], !0) : e.hostname != location.hostname && !/\.gov/i.test(e.hostname))) } }); $("a:BEAExternal").addClass("link-external").attr("rel", "external").on("click", function (e) { confirm("You are leaving the BEA web-site and going to a non-governmental web-site.") && (window.location = $(e.target).attr("href")), e.preventDefault(), e.stopPropagation() }), $('a[target*="_blank"]').addClass("link-new-window");
+
+		$('.panel-heading a').click(function() {
+			$('.panel-heading').removeClass('active');
+			//If the panel was open and would be closed by this click, do not active it
+			if(!$(this).closest('.panel').find('.panel-collapse').hasClass('in'))
+				$(this).parents('.panel-heading').addClass('active');
+		});
+	});
+</script>
+<script async type="text/javascript" id="_fed_an_ua_tag" src="https://dap.digitalgov.gov/Universal-Federated-Analytics-Min.js?agency=DOC&subagency=BEA"></script>
+<link href="/_framework/font-awesome-4.7.0/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lato:300,400,400i,700" media="all" />
+<link rel="stylesheet" href="/_css/style.css" media="all" />
+
+<!-- Update metadata -->
+<meta name="description" content="New and Updated County Statistics; GDP for 2020 and 2001&ndash;2019 and Personal Income for 2020 and 1998&ndash;2019">
+<meta name="keywords" content="Survey of Current Business, March 2022, SCB, Bureau of Economic Analysis, BEA, local area GDP, county GDP, county gross domestic product, local area gross domestic product, methodology, 2001&ndash;2019, goods, services, county economy, production, metropolitan, micropolitan, local economies">
+<meta name="author" content="By David Guo and Paul K. Medzerian">
+<title>SCB, New and Updated County Statistics, March 2022</title>
+
+<link rel="stylesheet" type="text/css" media="screen" href="/scb/_css/lightbox.css">
+<link rel="stylesheet" type="text/css" media="screen" href="/scb/_css/scb-styles.css">
+<link rel="stylesheet" type="text/css" media="print" href="/scb/_css/scb-styles-print.css">
+<link rel="stylesheet" type="text/css" media="screen" href="/scb/_css/offcanvas-menu.css">
+<script src="/scb/_scripts/lightbox.js"></script> 
+<script src="/scb/_scripts/scb-javascripts.js"></script>
+</head>
+<body class="apps-bea-gov path-dummynotfoundhtm navbar-is-fixed-top has-glyphicons">
+<a href="#main-content" class="sr-only focusable skip-link"> Skip to main content </a>
+<header class="navbar shadow navbar-default navbar-fixed-top" id="navbar" role="banner" data-for="nav">
+     <div class="usa-banner">
+          <div class="usa-banner-header container">
+               <div class="usa-grid usa-banner-inner"> <img src="/sites/default/files/favicon-57.png" alt="U.S. flag">
+                    <p>An official website of the United States government</p>
+               </div>
+          </div>
+     </div>
+     <div class="container">
+          <div class="navbar-header"> <a class="navbar-brand" href="https://www.bea.gov/" aria-label="homepage link"> </a>
+               <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-collapse"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar"></span> <span class="icon-bar"></span> <span class="icon-bar"></span> </button>
+          </div>
+          <div id="navbar-collapse" class="navbar-collapse collapse">
+               <div class="region region-navigation-collapsible">
+                    <nav role="navigation" aria-labelledby="block-beagov-theme-main-menu-menu" id="block-beagov-theme-main-menu" data-block-plugin-id="system_menu_block:main">
+                         <h2 class="sr-only" id="block-beagov-theme-main-menu-menu">Main navigation</h2>
+                         <!-- ========================================================================================== --> <!-- START | Site navigation dropdowns ======================================================== --> <!-- ========================================================================================== -->
+                         <ul region="navigation_collapsible" class="menu nav navbar-nav">
+                              <li class="expanded dropdown"> <a href="https://www.bea.gov/data" class="dropdown-toggle" data-target="#" data-hover="dropdown" aria-haspopup="true" aria-expanded="false"> Data <span class="caret"></span> </a>
+                                   <ul region="navigation_collapsible" class="menu dropdown-menu">
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/data/gdp" data-drupal-link-system-path="node/13541">by Topic</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/data/by-place-us" data-drupal-link-system-path="node/13656">by Place</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/data/economic-accounts" data-drupal-link-system-path="node/13646">by Economic Account</a> </li>
+                                   </ul>
+                              </li>
+                              <li class="expanded dropdown"> <a href="https://www.bea.gov/tools" class="dropdown-toggle" data-target="#" data-hover="dropdown" aria-haspopup="true" aria-expanded="false"> Tools <span class="caret"></span> </a>
+                                   <ul region="navigation_collapsible" class="menu dropdown-menu">
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/itable" data-drupal-link-system-path="node/33356">Interactive Data</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://apps.bea.gov/API/signup/">Application Programming Interface (API)</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://apps.bea.gov/iTable/?reqid=158&amp;step=1">Global Value Chain Analyzer</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://tools.bea.gov/pidv/">Income Distribution Analysis Tool (IDAT)</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://apps.bea.gov/international/factsheet/">Country Facts</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://apps.bea.gov/regional/bearfacts/">BEARFACTS</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://apps.bea.gov/industry/factsheet/">Industry Facts</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://apps.bea.gov/itable/?ReqID=99&amp;step=1">GDP &amp; Personal Income Mapping</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://apps.bea.gov/regional/rims/rimsii/">RIMS II</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://apps.bea.gov/efile">eFile</a> </li>
+                                   </ul>
+                              </li>
+                              <li class="expanded dropdown"> <a href="https://www.bea.gov/news" class="dropdown-toggle" data-target="#" data-hover="dropdown" aria-haspopup="true" aria-expanded="false"> News <span class="caret"></span> </a>
+                                   <ul region="navigation_collapsible" class="menu dropdown-menu">
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/news/glance" data-drupal-link-system-path="node/20292">Economy at a Glance</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/news/current-releases" data-drupal-link-system-path="news/current-releases">News Releases</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/news/schedule" data-drupal-link-system-path="news/schedule">Release Schedule</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/news/blog" data-drupal-link-system-path="news/blog">The BEA Wire | BEA's Official Blog</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://apps.bea.gov/scb/">Survey of Current Business</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/news/archive?field_related_product_target_id=All&amp;created_1=All&amp;title=" data-drupal-link-query="{&quot;created_1&quot;:&quot;All&quot;,&quot;field_related_product_target_id&quot;:&quot;All&quot;,&quot;title&quot;:&quot;&quot;}" data-drupal-link-system-path="news/archive">Archive</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/news/for-journalists" data-drupal-link-system-path="node/23916">For Journalists</a> </li>
+                                   </ul>
+                              </li>
+                              <li class="expanded dropdown"> <a href="https://www.bea.gov/research" class="dropdown-toggle" data-target="#" data-hover="dropdown" aria-haspopup="true" aria-expanded="false"> Research <span class="caret"></span> </a>
+                                   <ul region="navigation_collapsible" class="menu dropdown-menu">
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/research/offices-of-research" data-drupal-link-system-path="node/8126">Offices of Research</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/research/meet-the-researchers" data-drupal-link-system-path="research/meet-the-researchers">Meet the Researchers</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/research/papers" data-drupal-link-system-path="research/papers">Papers</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/research/special-sworn-researcher-program" data-drupal-link-system-path="node/8131">Special Sworn Researcher Program</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/research/special-sworn-researcher-program/papers" data-drupal-link-system-path="node/8211">Research Using Company-Level Data</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/research/fellowship-program" data-drupal-link-system-path="node/8136">Fellowship Program</a> </li>
+                                   </ul>
+                              </li>
+                              <li class="expanded dropdown"> <a href="https://www.bea.gov/resources" class="dropdown-toggle" data-target="#" data-hover="dropdown" aria-haspopup="true" aria-expanded="false"> Resources <span class="caret"></span> </a>
+                                   <ul region="navigation_collapsible" class="menu dropdown-menu">
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/resources/learning-center" data-drupal-link-system-path="node/14796">Learning Center</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/resources/methodologies" data-drupal-link-system-path="resources/methodologies">Methodologies</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/resources/multimedia" data-drupal-link-system-path="resources/multimedia">Multimedia</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://apps.bea.gov/scb/subjects.htm">Article Collections</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/congressional-users" title="congressional users">For Congressional Users</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/resources/for-developers" data-drupal-link-system-path="node/9396">For Developers</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/resources/learning-center/bea-in-the-classroom" data-drupal-link-system-path="node/22426">For Students</a> </li>
+                                   </ul>
+                              </li>
+                              <li class="expanded dropdown"> <a href="https://www.bea.gov/about" class="dropdown-toggle" data-target="#" data-hover="dropdown" aria-haspopup="true" aria-expanded="false"> About <span class="caret"></span> </a>
+                                   <ul region="navigation_collapsible" class="menu dropdown-menu">
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/about/who-we-are" data-drupal-link-system-path="node/24146">Who We Are</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/about/leadership" data-drupal-link-system-path="node/24691">BEA Leadership</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/about/innovation-bea" data-drupal-link-system-path="node/42904">Innovation at BEA</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/about/advisory-committees" data-drupal-link-system-path="node/6426">Advisory Committees</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/about/budget-and-performance" data-drupal-link-system-path="node/6431">Budget and Performance</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/about/policies-and-information" data-drupal-link-system-path="node/6436">Policies and Information</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/about/working-at-bea">Working at BEA</a> </li>
+                                   </ul>
+                              </li>
+                              <li class="expanded dropdown"> <a href="https://www.bea.gov/help" class="dropdown-toggle" data-target="#" data-hover="dropdown" aria-haspopup="true" aria-expanded="false"> Help <span class="caret"></span> </a>
+                                   <ul region="navigation_collapsible" class="menu dropdown-menu">
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/help/contact-us" data-drupal-link-system-path="node/9106">Contact Us</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/form/ask-an-expert" data-drupal-link-system-path="webform/ask_an_expert">Ask an Expert</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/help/information-for-survey-respondents" data-drupal-link-system-path="node/9356">For Survey Respondents</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/help/faq" data-drupal-link-system-path="help/faq">Frequently Asked Questions (FAQ)</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/help/glossary" data-drupal-link-system-path="help/glossary">Glossary</a> </li>
+                                        <li class="expanded dropdown"> <a href="https://www.bea.gov/help/guidelines-for-citing-bea" data-drupal-link-system-path="node/10936">Guidelines for Citing BEA</a> </li>
+                                   </ul>
+                              </li>
+                         </ul>
+                         <!-- ========================================================================================== --> <!-- END | Site navigation dropdowns ======================================================== --> <!-- ========================================================================================== --> 
+                    </nav>
+                    <section id="block-beagovsearchblock" class="block block-beagov-search block-beagov-search-block clearfix" data-block-plugin-id="beagov_search_block">
+                         <form id="search-block-form" class="navbar-form navbar-right" role="search" action="https://search.bea.gov/search" method="get" accept-charset="UTF-8" data-drupal-form-fields="edit-keys">
+                              <input id="affiliate" name="affiliate" type="hidden" value="u.s.bureauofeconomicanalysis" autocomplete="off" >
+                              <div class="form-group form-group-sm js-form-item form-item js-form-type-search form-item-keys js-form-item-keys form-no-label">
+                                   <input id="edit-keys" class="form-search form-control usagov-search-autocomplete ui-autocomplete-input" title="" data-drupal-selector="edit-keys" placeholder="Search" name="query" value="" type="search" aria-labelledby="btnSearch" autocomplete="off">
+                              </div>
+                              <button id="btnSearch" class="btn btn-default js-form-submit button" type="submit" aria-label="Search" value="Search" data-disable-with="Search"> <span class="glyphicon glyphicon-search" aria-hidden="true"></span> </button>
+                              <div id="edit-actions" class="form-actions form-group js-form-wrapper form-wrapper" data-drupal-selector="edit-actions"> </div>
+                         </form>
+                    </section>
+               </div>
+          </div>
+     </div>
+</header>
+<style data-for="header">
+  .panel-emergency{
+    border: solid 1px #f44336;
+    margin: 25px;
+    -webkit-box-shadow: 10px 10px 68px -9px rgba(0,0,0,0.75);
+    -moz-box-shadow: 10px 10px 68px -9px rgba(0,0,0,0.75);
+    box-shadow: 10px 10px 68px -9px rgba(0,0,0,0.75);
+  }
+  .panel-emergency .panel-body{
+    background-color: #f44336;
+    color: #ffffff !important;
+  }
+  .panel-emergency .panel-body h1{
+    color: #ffffff !important;
+    margin-top: 0px;
+	  font-size: 36px !important;
+	  font-weight: bold !important;
+  }
+  </style>
+<!-- <div class="container">
+  <div class="panel panel-emergency">
+    <div class="panel-body">
+      <h1>Notice</h1>
+      <p>Due to a lapse in appropriations, this website is not being updated.</p>
+ </div>
+  </div>
+</div>-->
+<div id="main-content" role="main" class="bea-application main-container container-fluid">
+
+
+<article id="scb" class="container">
+	
+	<!-- Masthead row -->
+	
+<div id="scb-masthead" class="row">
+
+<!-- Logo column -->
+	<div id="scb-logo" class="col-sm-4 col-xs-12">
+		<span class="center-position"></span><a href="/scb/index.htm"><img style="vertical-align: middle; max-height: 72px;" src="/scb/_images/scb-banner-logo.svg" alt="SCB, the Survey of Current Business"></a>
+	</div>
+
+<!-- Slogan/nav column -->
+	<div id="scb-slogan-nav-container" class="col-sm-8 col-xs-12">
+		<div id="scb-slogan-nav-row" class="row">
+			
+	<!-- Slogan -->
+			<div id="scb-slogan" class="col-xs-12">
+				<p>The Journal of the U.S. Bureau of Economic Analysis</p>
+			</div>
+			
+	<!-- Nav menu -->
+			<div class="scb-nav-first scb-nav col-xs-3 dropdown">
+				<a class="dropdown-toggle" data-toggle="dropdown" href="/scb/issues.htm">Browse <span class="caret"></span></a>
+				<ul class="dropdown-menu menu" style="width: 100%;">
+					<li><a href="/scb/issues.htm">Articles by Date</a></li>
+					<li><a href="/scb/subjects.htm">Articles by Subject</a></li>
+					<li><a href="/scb/infographics/index.htm">Infographics</a></li>
+					<li><a href="/scb/spotlights/index.htm">Research Spotlights</a></li>
+                    <li><a href="/scb/in-focus/gsc/index.htm">In Focus: Global<br>Supply Chains</a></li>
+				</ul>
+			</div>
+			<div class="scb-nav col-xs-3"><a href="/scb/about-the-scb.htm">About</a></div>
+			<div class="scb-nav col-xs-3"><a href="/scb/contact.htm">Contact</a></div>
+			<div class="scb-nav-last scb-nav col-xs-3"><a href="/scb/subscribe.htm">Subscribe</a></div>
+		</div>
+	</div>
+	
+</div>
+	<div id="scb-subnav" class="row">
+		<div class="col-xs-hidden col-sm-4"></div>
+		<div class="col-xs-6 col-sm-4 nav-item">
+			
+			<!-- Update href and text for current month -->
+			<a href="/scb/issues/2022/03-march/index.htm"><i class="fa fa-angle-left" aria-hidden="true"></i> March 2022 Articles</a>
+		</div>
+		<div class="col-xs-6 col-sm-4 nav-item">
+			<a href="/scb/subjects/state-local.htm"><i class="fa fa-angle-left" aria-hidden="true"></i> State and Local Articles</a>
+		</div>
+	</div>
+
+	
+	<!-- Update off canvas TOC menu -->
+	<div class="offcanvas-menu">
+		<input type="checkbox" id="toogle-menu" />
+		<label for="toogle-menu" class="toogle-open">
+			<span>Article Contents <i class="fa fa-angle-down" aria-hidden="true"></i></span>
+		</label>
+		<nav>
+			<div>
+				<label for="toogle-menu" class="toogle-close">
+					<span>Article Contents <i class="fa fa-angle-up" aria-hidden="true"></i></span>
+				</label>
+			</div>
+			<h3>Article Contents</h3>
+			<ul id="toc">
+				<li class="nav-item"><a class="nav-link" href="#scb">Introduction</a></li>
+				<li class="nav-item"><a class="nav-link" href="#highlights">Highlights</a></li>
+				<li class="nav-item"><a class="nav-link" href="#review">Review of County Statistics</a></li>
+				<li class="nav-item"><a class="nav-link" href="#methodology">Methodology</a></li>
+				<li class="nav-item"><a class="nav-link" href="#revised">Revised Statistics</a></li>
+			</ul>
+		</nav>
+	</div>
+
+		
+	<!-- Article contents -->	
+	<div id="scb-body" class="row"> 
+		<div class="col-xs-12">
+
+			<section id="intro">
+				<h1>New and Updated County Statistics</h1>
+				<h1 class="subtitle">GDP for 2020 and 2001&ndash;2019 and Personal Income for 2020 and 1998&ndash;2019</h1>
+				<p class="byline">By David Guo and Paul K. Medzerian &nbsp;&#124;&nbsp; Volume 102, Number 3 &nbsp;&#124;&nbsp; March 16, 2022</p>
+				<p class="pdf-link"><a href="/scb/issues/2022/03-march/pdf/0322-county-gdp.pdf"><i class="fa fa-file-pdf-o" aria-hidden="true"></i>Download PDF</a></p>
+				
+				<p>On December 8, 2021, the Bureau of Economic Analysis &#40;BEA&#41; released gross domestic product &#40;GDP&#41; statistics by county for 2020 and updated GDP statistics for 2001&ndash;2019. On November 16, 2021, BEA released personal income statistics by county for 2020 and updated personal income statistics for 1998&ndash;2019. These annual county estimates incorporate the results of the July 2021 annual revision to the National Income and Production Accounts &#40;NIPAs&#41;, the September 2021 annual update to the personal income by state estimates, and the October 2021 annual update to the GDP by state estimates.</p>
+				<p>GDP by county measures the value of goods and services produced within a county.<abbr tabindex="0" data-toggle="popover" data-trigger="focus" data-placement="auto" data-content="See Kirubel D. Aysheshim, Jacob R. Hinson, and Sharon D. Panek, &ldquo;<a class='pop-link' href='https://apps.bea.gov/scb/issues/2020/03-march/0320-county-level-gdp.htm'>A Primer on Local Area Gross Domestic Product Methodology</a>,” <em>Survey of Current Business</em> 100 &#40;March 2020&#41;."><sup>1</sup></abbr> Personal income by county measures the income received by, or on behalf of, all persons from all sources within a county.<abbr tabindex="0" data-toggle="popover" data-trigger="focus" data-placement="auto" data-content="See <a class='pop-link' href='https://www.bea.gov/resources/methodologies/local-area-personal-income-employment'><em>Local Area Personal Income and Employment Methodology</em></a> on the BEA website."><sup>2</sup></abbr> Sources of income include participation as laborers in production and income from owning a home or business, ownership of financial assets, and transfers from government and business, whether such source of income is foreign or domestic. Not included in personal income are realized or unrealized capital gains or loses. Conceptually, GDP is by place of work, whereas personal income is by place of residence. The key difference between GDP and personal income is that corporate income and taxes on production and imports less subsidies are only included in GDP, while personal dividend and interest income and personal current transfer receipts are only included in personal income.</p>
+			</section>
+			
+			<div class="break"></div>
+			<section id="highlights">
+				<div class="banner"><h2>Highlights</h2></div>
+				<p>Real GDP decreased 3.4 percent in 2020 after increasing 2.3 percent in 2019. Real GDP by county across the United States ranged from $18.8 million in Petroleum County, MT, to $659.3 billion in Los Angeles County, CA. Real GDP increased in 864 counties, decreased in 2,234 counties, and was unchanged in 14 counties in 2020. The percent change in real GDP ranged from 91.0 percent in Foard County, TX, to <nobr>&minus;29.0</nobr> percent in Skagway Municipality, AK. Chart 1 illustrates the percent change in real GDP by county for 2020.</p>
+				
+				<div class="row">
+					<div class="col-xs-12 scb-col gallery" style="text-align: center;">
+   				 		<a href="//apps.bea.gov/scb/issues/2022/03-march/images/0322-county-gdp-chart-1-lg.png" data-lightbox="charts">
+							<img src="/scb/issues/2022/03-march/images/0322-county-gdp-chart-1.png" alt="Chart 1. Real GDP: Percent Change for Counties, 2019&ndash;2020"></a>
+    			   		 <p class="figsubcaption">&#91;Click chart to expand&#93;</p>
+					</div>
+				</div>
+				
+				<div class="break"></div>
+				<p>Personal income increased 6.6 percent in 2020 after increasing 4.1 percent in 2019. Personal income by county ranged from $8.9 million in Loving County, TX, to $678.8 billion in Los Angeles County, CA. Personal income in 2020 increased in 3,040 counties, decreased in 69 counties, and remained unchanged in 3 counties. The percent change in personal income ranged from 57.3 percent in Clark County, SD, to <nobr>&minus;18.9</nobr> percent in Skagway Municipality, AK. Chart 2 illustrates the percent change in personal income by county for 2020.</p>
+				
+				<div class="row">
+					<div class="col-xs-12 scb-col gallery" style="text-align: center;">
+   				 		<a href="//apps.bea.gov/scb/issues/2022/03-march/images/0322-county-gdp-chart-2-lg.png" data-lightbox="charts">
+							<img src="/scb/issues/2022/03-march/images/0322-county-gdp-chart-2.png" alt="Chart 2. Personal Income: Percent Change for Counties, 2019&ndash;2020"></a>
+    			   		 <p class="figsubcaption">&#91;Click chart to expand&#93;</p>
+					</div>
+				</div>
+				
+			</section>
+			
+			<div class="break"></div>
+			<section id="review">
+				<div class="banner"><h2>Review of County Statistics</h2></div>
+				<p>Real GDP in the United States declined by 3.4 percent in 2020, while personal income increased 6.6 percent, as the country faced economic impacts due to the COVID-19 pandemic. The pandemic&#39;s impact and the response to it varied by region and jurisdiction over time. County-level statistics for GDP and personal income are aggregated across the year, however, which presents a challenge for analyzing the impact of the COVID-19 pandemic on both county statistics. For analysis purposes, therefore, it is useful to approach the data at an industry level for GDP and an income-type level for personal income.</p>
+				<h3>Real GDP</h3>
+				<p>Table 1 presents real value added by industry at the national level for 2019 and 2020. The largest declines in 2020 were in mining &#40;which includes oil and gas extraction&#41;; transportation and warehousing; arts, entertainment, recreation, accommodation, and food services; and other services except government. Within mining, the largest decline was in support activities for mining. Within transportation and warehousing, the largest decline was in air transportation. Within arts, entertainment, recreation, accommodation, and food services, the largest decline was in food services and drinking places; significant declines also occurred in performing arts, spectator sports, museums and related services, and accommodation.</p>
+				
+								<div class="row">
+					<div class="col-xs-12 scb-col gallery">
+					<!-- Master Table Div and Table Place-Holder -->
+						<div class="table-responsive">
+							
+							<table id="CPSTable40842" class="scbtable"><caption>Table 1. U.S. Real Value Added by Industry<br /><span class="subcaption">&#40;Billions of 2012 U.S. chained dollars&#41;</span></caption>
+<thead>
+	<tr>
+		<th id="H40842R1C1" scope="col" rowspan="2">Industrial sector</th>
+		<th id="H40842R1C2" scope="col" colspan="2">Year</th>
+		<th id="H40842R1C4" scope="col" rowspan="2">Percent change</th>
+	</tr>
+	<tr>
+		<th id="H40842R2C2" scope="col">2019</th>
+		<th id="H40842R2C3" scope="col">2020</th>
+	</tr>
+</thead>
+<tbody>
+	<tr>
+		<th scope="row" class="table-stubs">Agriculture, forestry, fishing, and hunting</th>
+		<td headers="H40842R1C2 H40842R2C2" class="table-data">223.3</td>
+		<td headers="H40842R1C2 H40842R2C3" class="table-data">254.7</td>
+		<td headers="H40842R1C4" class="table-data">14.0</td>
+	</tr>
+	<tr>
+		<th scope="row" class="table-stubs">Mining</th>
+		<td headers="H40842R1C2 H40842R2C2" class="table-data">488.3</td>
+		<td headers="H40842R1C2 H40842R2C3" class="table-data">438.6</td>
+		<td headers="H40842R1C4" class="table-data">&minus;10.2</td>
+	</tr>
+	<tr>
+		<th scope="row" class="table-stubs">Utilities</th>
+		<td headers="H40842R1C2 H40842R2C2" class="table-data">286.6</td>
+		<td headers="H40842R1C2 H40842R2C3" class="table-data">298.6</td>
+		<td headers="H40842R1C4" class="table-data">4.2</td>
+	</tr>
+	<tr>
+		<th scope="row" class="table-stubs">Construction</th>
+		<td headers="H40842R1C2 H40842R2C2" class="table-data">674.7</td>
+		<td headers="H40842R1C2 H40842R2C3" class="table-data">650.4</td>
+		<td headers="H40842R1C4" class="table-data">&minus;3.6</td>
+	</tr>
+	<tr>
+		<th scope="row" class="table-stubs">Manufacturing</th>
+		<td headers="H40842R1C2 H40842R2C2" class="table-data">2,233.9</td>
+		<td headers="H40842R1C2 H40842R2C3" class="table-data">2,167.8</td>
+		<td headers="H40842R1C4" class="table-data">&minus;3.0</td>
+	</tr>
+	<tr>
+		<th scope="row" class="table-stubs">Wholesale trade</th>
+		<td headers="H40842R1C2 H40842R2C2" class="table-data">1,104.6</td>
+		<td headers="H40842R1C2 H40842R2C3" class="table-data">1,083.9</td>
+		<td headers="H40842R1C4" class="table-data">&minus;1.9</td>
+	</tr>
+	<tr>
+		<th scope="row" class="table-stubs">Retail trade</th>
+		<td headers="H40842R1C2 H40842R2C2" class="table-data">1,122.9</td>
+		<td headers="H40842R1C2 H40842R2C3" class="table-data">1,090.5</td>
+		<td headers="H40842R1C4" class="table-data">&minus;2.9</td>
+	</tr>
+	<tr>
+		<th scope="row" class="table-stubs">Transportation and warehousing</th>
+		<td headers="H40842R1C2 H40842R2C2" class="table-data">566.1</td>
+		<td headers="H40842R1C2 H40842R2C3" class="table-data">490.3</td>
+		<td headers="H40842R1C4" class="table-data">&minus;13.4</td>
+	</tr>
+	<tr>
+		<th scope="row" class="table-stubs">Information</th>
+		<td headers="H40842R1C2 H40842R2C2" class="table-data">1,252.9</td>
+		<td headers="H40842R1C2 H40842R2C3" class="table-data">1,296.5</td>
+		<td headers="H40842R1C4" class="table-data">3.5</td>
+	</tr>
+	<tr>
+		<th scope="row" class="table-stubs">Finance, insurance, real estate, rental, and leasing</th>
+		<td headers="H40842R1C2 H40842R2C2" class="table-data">3,558.2</td>
+		<td headers="H40842R1C2 H40842R2C3" class="table-data">3,568.6</td>
+		<td headers="H40842R1C4" class="table-data">0.3</td>
+	</tr>
+	<tr>
+		<th scope="row" class="table-stubs">Professional and business services</th>
+		<td headers="H40842R1C2 H40842R2C2" class="table-data">2,543.8</td>
+		<td headers="H40842R1C2 H40842R2C3" class="table-data">2,483.9</td>
+		<td headers="H40842R1C4" class="table-data">&minus;2.4</td>
+	</tr>
+	<tr>
+		<th scope="row" class="table-stubs">Educational services, health care, and social assistance</th>
+		<td headers="H40842R1C2 H40842R2C2" class="table-data">1,666.4</td>
+		<td headers="H40842R1C2 H40842R2C3" class="table-data">1,560.5</td>
+		<td headers="H40842R1C4" class="table-data">&minus;6.4</td>
+	</tr>
+	<tr>
+		<th scope="row" class="table-stubs">Arts, entertainment, recreation, accommodation, and food services</th>
+		<td headers="H40842R1C2 H40842R2C2" class="table-data">734.9</td>
+		<td headers="H40842R1C2 H40842R2C3" class="table-data">516.2</td>
+		<td headers="H40842R1C4" class="table-data">&minus;29.8</td>
+	</tr>
+	<tr>
+		<th scope="row" class="table-stubs">Other services, except government</th>
+		<td headers="H40842R1C2 H40842R2C2" class="table-data">368.8</td>
+		<td headers="H40842R1C2 H40842R2C3" class="table-data">323.0</td>
+		<td headers="H40842R1C4" class="table-data">&minus;12.4</td>
+	</tr>
+	<tr>
+		<th scope="row" class="table-stubs">Government</th>
+		<td headers="H40842R1C2 H40842R2C2" class="table-data">2,216.3</td>
+		<td headers="H40842R1C2 H40842R2C3" class="table-data">2,195.5</td>
+		<td headers="H40842R1C4" class="table-data">&minus;0.9</td>
+	</tr>
+</tbody>
+</table>
+							
+							<div class="footnotes">
+								<p>Note. Chained &#40;2012&#41; dollar series are calculated as the product of the chain-type quantity index and the 2012 current-dollar value of the corresponding series, divided by 100. Because the formula for the chain-type quantity indexes uses weights of more than one period, the corresponding chained-dollar estimates are usually not additive.</p>
+							</div>
+						</div><!-- /end table-responsive -->
+					</div><!-- /end table col -->
+				</div><!-- /end table row -->
+				
+				<p>Table 2 shows the 10 largest declines in real GDP by county for 2020. The largest was in Skagway Municipality, AK.<abbr tabindex="0" data-toggle="popover" data-trigger="focus" data-placement="auto" data-content="Before 2008, Skagway Municipality and Hoonah-Angoon Census Area reported as Skagway-Hoonah-Angoon Census Area."><sup>3</sup></abbr> The county has a population of 1,179, making it the third smallest in the state by population. Its port is a popular stop for cruise lines. While cruise companies&#39; economic activity is not reported within the county, much of the county&#39;s economic activity is related to tourism. Reduced tourism resulted in economic declines across Skagway&#39;s largest industries.</p>
+				
+								<div class="row">
+					<div class="col-xs-12 scb-col gallery">
+					<!-- Master Table Div and Table Place-Holder -->
+						<div class="table-responsive">
+							
+						<table id="CPSTable40835" class="scbtable"><caption>Table 2. Ten Largest Percent-Change Declines in Real GDP by County<br /><span class="subcaption"></span></caption>
+<thead>
+	<tr>
+		<th id="H40835R1C1" scope="col">County</th>
+		<th id="H40835R1C2" scope="col">2019&ndash;2020</th>
+	</tr>
+</thead>
+<tbody>
+	<tr>
+		<th scope="row" class="table-stubs">Skagway Municipality, AK</th>
+		<td headers="H40835R1C2" class="table-data">&minus;29.0</td>
+	</tr>
+	<tr>
+		<th scope="row" class="table-stubs">Dimmit, TX</th>
+		<td headers="H40835R1C2" class="table-data">&minus;28.7</td>
+	</tr>
+	<tr>
+		<th scope="row" class="table-stubs">McMullen, TX</th>
+		<td headers="H40835R1C2" class="table-data">&minus;28.1</td>
+	</tr>
+	<tr>
+		<th scope="row" class="table-stubs">King, TX</th>
+		<td headers="H40835R1C2" class="table-data">&minus;27.1</td>
+	</tr>
+	<tr>
+		<th scope="row" class="table-stubs">Karnes, TX</th>
+		<td headers="H40835R1C2" class="table-data">&minus;25.4</td>
+	</tr>
+	<tr>
+		<th scope="row" class="table-stubs">Ward, TX</th>
+		<td headers="H40835R1C2" class="table-data">&minus;25.2</td>
+	</tr>
+	<tr>
+		<th scope="row" class="table-stubs">Stonewall, TX</th>
+		<td headers="H40835R1C2" class="table-data">&minus;24.6</td>
+	</tr>
+	<tr>
+		<th scope="row" class="table-stubs">Clayton, GA</th>
+		<td headers="H40835R1C2" class="table-data">&minus;24.3</td>
+	</tr>
+	<tr>
+		<th scope="row" class="table-stubs">Jim Wells, TX</th>
+		<td headers="H40835R1C2" class="table-data">&minus;24.3</td>
+	</tr>
+	<tr>
+		<th scope="row" class="table-stubs">Mingo, WV</th>
+		<td headers="H40835R1C2" class="table-data">&minus;24.3</td>
+	</tr>
+</tbody>
+</table>
+							
+						</div><!-- /end table-responsive -->
+					</div><!-- /end table col -->
+				</div><!-- /end table row -->
+				
+				<p>Of the 10 largest county declines in GDP, 7 are in Texas, in different regions of the state. In all seven counties, the largest contribution to percent change in real GDP came from declines in mining. Oil production declined across the United States following the steep drop in world oil prices in April 2020. At the same time, the largest increase in county GDP also occurred in Texas and was related to energy production. Foard County &#40;population 1,135&#41; is the site of the Foard City Wind Project. This wind farm, which came online in late 2019, is classified in the utilities sector. The utilities sector accounted for 81 percent out of the 91 percent total change in real GDP in Foard County.</p>
+				
+				
+				<h3>Relationship between GDP and personal income</h3>
+				<p>As mentioned previously, some of the key differences between GDP and personal income are that GDP, unlike personal income, includes &#40;1&#41; elements of gross operating surplus, including corporate profits, and &#40;2&#41; taxes on production and imports less subsidies, while personal income instead includes &#40;1&#41; personal dividend and interest income and &#40;2&#41; personal current transfer receipts. In 2020, real GDP decreased by 3.4 percent, while personal income increased by 6.6 percent. This difference in growth between GDP and personal income can be explained by the differences in their composition.</p>
+				
+				<div class="break"></div>
+				<p>Table 3 lays out the relationship between nominal GDP and personal income on a national level.</p>
+				
+								<div class="row">
+					<div class="col-xs-12 scb-col gallery">
+					<!-- Master Table Div and Table Place-Holder -->
+						<div class="table-responsive">
+							
+						<table id="CPSTable40836" class="scbtable"><caption>Table 3. Change in GDP and Personal Income by Selected Components, 2019&ndash;2020<br /><span class="subcaption">&#40;Billions of dollars&#41;</span></caption>
+<thead>
+	<tr>
+		<th id="H40836R1C1" scope="col">Components</th>
+		<th id="H40836R1C2" scope="col">GDP<abbr tabindex="0" data-toggle="popover" data-trigger="focus" data-placement="auto" data-content="Data refer to nominal gross domestic product."><sup class="theadlink"> 1</sup></abbr></th>
+		<th id="H40836R1C3" scope="col">Personal Income<abbr tabindex="0" data-toggle="popover" data-trigger="focus" data-placement="auto" data-content="The measure of personal income in the National Income and Product Accounts is usually higher than in the Regional Economic Accounts. The former encompass a broader concept of residency while the latter excludes, for example, personal income earned by federal civilian and military personnel stationed abroad and U.S. citizens living abroad for less than one year."><sup class="theadlink"> 2</sup></abbr></th>
+	</tr>
+</thead>
+<tbody>
+	<tr>
+		<th scope="row" class="table-stubs">Compensation of employees</th>
+		<td headers="H40836R1C2" class="table-data">124.4</td>
+		<td headers="H40836R1C3" class="table-data">124.4</td>
+	</tr>
+	<tr>
+		<th scope="row" class="table-stubs-2">Wages and salaries</th>
+		<td headers="H40836R1C2" class="table-data">120.6</td>
+		<td headers="H40836R1C3" class="table-data">120.6</td>
+	</tr>
+	<tr>
+		<th scope="row" class="table-stubs-2">Supplements to wages and salaries</th>
+		<td headers="H40836R1C2" class="table-data">3.9</td>
+		<td headers="H40836R1C3" class="table-data">3.9</td>
+	</tr>
+	<tr>
+		<th scope="row" class="table-stubs">Less: Rest of the world &#40;compensation of employees&#41;</th>
+		<td headers="H40836R1C2" class="table-data">3.8</td>
+		<td headers="H40836R1C3" class="table-data">-</td>
+	</tr>
+	<tr>
+		<th scope="row" class="table-stubs">Taxes on production and imports less subsidies</th>
+		<td headers="H40836R1C2" class="table-data">&minus;686.1</td>
+		<td headers="H40836R1C3" class="table-data">-</td>
+	</tr>
+	<tr>
+		<th scope="row" class="table-stubs">Gross operating surplus</th>
+		<td headers="H40836R1C2" class="table-data">86.7</td>
+		<td headers="H40836R1C3" class="table-data">-</td>
+	</tr>
+	<tr>
+		<th scope="row" class="table-stubs-2">Proprietors&#39; income<abbr tabindex="0" data-toggle="popover" data-trigger="focus" data-placement="auto" data-content="Statistics include inventory valuation adjustment."><sup> 3</sup></abbr><sup>, </sup><abbr tabindex="0" data-toggle="popover" data-trigger="focus" data-placement="auto" data-content="Statistics include capital consumption adjustment."><sup>4</sup></abbr></th>
+		<td headers="H40836R1C2" class="table-data">51.1</td>
+		<td headers="H40836R1C3" class="table-data">51.1</td>
+	</tr>
+	<tr>
+		<th scope="row" class="table-stubs-2">Corporate profits<abbr tabindex="0" data-toggle="popover" data-trigger="focus" data-placement="auto" data-content="Statistics include inventory valuation adjustment."><sup> 3</sup></abbr><sup>, </sup><abbr tabindex="0" data-toggle="popover" data-trigger="focus" data-placement="auto" data-content="Statistics include capital consumption adjustment."><sup>4</sup></abbr><sup>, </sup><abbr tabindex="0" data-toggle="popover" data-trigger="focus" data-placement="auto" data-content="Statistics are limited to domestic industries or contributions."><sup>5</sup></abbr></th>
+		<td headers="H40836R1C2" class="table-data">&minus;65.4</td>
+		<td headers="H40836R1C3" class="table-data">-</td>
+	</tr>
+	<tr>
+		<th scope="row" class="table-stubs-2">Rental income of persons<abbr tabindex="0" data-toggle="popover" data-trigger="focus" data-placement="auto" data-content="Statistics include capital consumption adjustment."><sup> 4</sup></abbr></th>
+		<td headers="H40836R1C2" class="table-data">19.5</td>
+		<td headers="H40836R1C3" class="table-data">19.5</td>
+	</tr>
+	<tr>
+		<th scope="row" class="table-stubs-2">Other</th>
+		<td headers="H40836R1C2" class="table-data">81.4</td>
+		<td headers="H40836R1C3" class="table-data">-</td>
+	</tr>
+	<tr>
+		<th scope="row" class="table-stubs">Personal current transfer receipts</th>
+		<td headers="H40836R1C2" class="table-data">-</td>
+		<td headers="H40836R1C3" class="table-data">1102.0</td>
+	</tr>
+	<tr>
+		<th scope="row" class="table-stubs">Personal income receipts on assets</th>
+		<td headers="H40836R1C2" class="table-data">-</td>
+		<td headers="H40836R1C3" class="table-data">&minus;55.9</td>
+	</tr>
+	<tr>
+		<th scope="row" class="table-stubs-2">Personal dividend income</th>
+		<td headers="H40836R1C2" class="table-data">-</td>
+		<td headers="H40836R1C3" class="table-data">&minus;18.2</td>
+	</tr>
+	<tr>
+		<th scope="row" class="table-stubs-2">Personal interest income</th>
+		<td headers="H40836R1C2" class="table-data">-</td>
+		<td headers="H40836R1C3" class="table-data">&minus;37.7</td>
+	</tr>
+	<tr>
+		<th scope="row" class="table-stubs">Less: Contributions for government social insurance<abbr tabindex="0" data-toggle="popover" data-trigger="focus" data-placement="auto" data-content="Statistics are limited to domestic industries or contributions."><sup> 5</sup></abbr></th>
+		<td headers="H40836R1C2" class="table-data">-</td>
+		<td headers="H40836R1C3" class="table-data">38.0</td>
+	</tr>
+	<tr class="bolded">
+		<th scope="row" class="table-stubs">Total</th>
+		<td headers="H40836R1C2" class="table-data">&minus;478.8</td>
+		<td headers="H40836R1C3" class="table-data">1,203.2</td>
+	</tr>
+</tbody>
+</table>
+							
+						
+							<div class="footnotes print-only">
+								<ol>
+									<li>Data refer to nominal gross domestic product.</li>
+									<li>The measure of personal income in the National Income and Product Accounts is usually higher than in the Regional Economic Accounts. The former encompass a broader concept of residency while the latter excludes, for example, personal income earned by federal civilian and military personnel stationed abroad and U.S. citizens living abroad for less than one year.</li>
+									<li>Statistics include inventory valuation adjustment.</li>
+									<li>Statistics include capital consumption adjustment.</li>
+									<li>Statistics are limited to domestic industries or contributions.</li>
+								</ol>
+							</div>
+						</div><!-- /end table-responsive -->
+					</div><!-- /end table col -->
+				</div><!-- /end table row -->
+				
+				<p>Nominal GDP in 2020 decreased $478.8 billion from the previous year at the national level, while personal income increased $1.2 trillion. Of all the components listed, personal current transfers receipts had the largest change, with a $1.1 trillion increase. Since personal current transfer receipts is not included in GDP but is included in personal income, it serves as the primary driver for the increase in personal income from 2019 to 2020.</p>
+				
+				<div class="break"></div>
+				<h3>Personal income</h3>
+				<div class="row">
+						<div class="col-md-6 scb-col">
+							<p>Personal income can be broken down into three components: &#40;1&#41; net earnings, which include wages and salaries, proprietors&#39; income and employer contributions to employee pension and insurance funds; &#40;2&#41; personal dividends, interest, and rent, and &#40;3&#41; personal current transfer receipts. Chart 3 illustrates the breakdown of the increase in personal income from 2019 to 2020.</p>
+							<p>In 2020, personal income increased from $18.4 trillion to $19.6 trillion, an increase of $1.2 trillion. Net earnings increased $139.9 billion; personal dividends, interest, and rent decreased by $36.5 billion; and personal current transfer receipts increased by $1.1 trillion. Personal current transfer receipts contributed 91.4 percent to the growth in personal income.</p>
+						</div>
+					<div class="col-md-6 scb-colspace" style="text-align: center;">
+						<a href="//apps.bea.gov/scb/issues/2022/03-march/images/0322-county-gdp-chart-3-lg.png" data-lightbox="charts">
+						<img src="/scb/issues/2022/03-march/images/0322-county-gdp-chart-3.png" alt="Chart 3. U.S. Personal Income by Major Component"></a>
+       				 <p class="figsubcaption">&#91;Click chart to expand&#93;</p>
+					</div>
+				</div>
+				
+				<p>The increase in personal current transfer receipts can be explained by the effects of several federal COVID-19 pandemic response programs, many of which were established under the Coronavirus Aid, Relief, and Economic Security Act. See Table 4 for an overview of the programs involved. For additional information, see also &ldquo;<a href="http://www.bea.gov/recovery">Federal Recovery Program and BEA Statistics</a>.&rdquo;</p>
+				
+				<div class="break"></div>
+								<div class="row">
+					<div class="col-xs-12 scb-col gallery">
+					<!-- Master Table Div and Table Place-Holder -->
+						<div class="table-responsive">
+							
+							<table id="CPSTable40837"><caption>Table 4. Pandemic Response Programs Affecting Personal Current Transfer Receipts<br /><span class="subcaption"></span></caption>
+<thead>
+	<tr>
+		<th id="H40837R1C1" scope="col">Component</th>
+		<th id="H40837R1C2" scope="col">Program</th>
+	</tr>
+</thead>
+<tbody>
+	<tr>
+		<th scope="row" class="table-stubs">Medicare</th>
+		<td headers="H40837R1C2" class="table-stubs">Increase in Medicare reimbursement rates<abbr tabindex="0" data-toggle="popover" data-trigger="focus" data-placement="auto" data-content="A 2 percent reduction in reimbursements paid to Medicare service providers that went into effect in 2013 was initially suspended by the Coronavirus Aid, Relief, and Economic Security Act. The resulting increased reimbursement rates went into effect May 1, 2020."><sup>1</sup></abbr></td>
+	</tr>
+	<tr style="border-top: thin solid !important;">
+		<th rowspan="4" class="table-stubs" scope="row">State unemployment insurance</th>
+		<td headers="H40837R1C2" class="table-stubs">Extended unemployment benefits<abbr tabindex="0" data-toggle="popover" data-trigger="focus" data-placement="auto" data-content="The Frequently Asked Question, &ldquo;<a class='pop-link' href='https://www.bea.gov/help/faq/1415'>How will the expansion of unemployment benefits in response to the COVID-19 pandemic be recorded in the NIPAs?</a>&rdquo; is available on BEA's website."><sup>2</sup></abbr></td>
+				
+	</tr>
+	<tr>
+		<td headers="H40837R1C2" class="table-stubs">Pandemic Emergency Unemployment Compensation<abbr tabindex="0" data-toggle="popover" data-trigger="focus" data-placement="auto" data-content="The Frequently Asked Question, &ldquo;<a class='pop-link' href='https://www.bea.gov/help/faq/1415'>How will the expansion of unemployment benefits in response to the COVID-19 pandemic be recorded in the NIPAs?</a>&rdquo; is available on BEA's website."><sup>2</sup></abbr></td>
+	</tr>
+	<tr>
+		<td headers="H40837R1C2" class="table-stubs">Pandemic Unemployment Assistance<abbr tabindex="0" data-toggle="popover" data-trigger="focus" data-placement="auto" data-content="The Frequently Asked Question, &ldquo;<a class='pop-link' href='https://www.bea.gov/help/faq/1415'>How will the expansion of unemployment benefits in response to the COVID-19 pandemic be recorded in the NIPAs?</a>&rdquo; is available on BEA's website."><sup>2</sup></abbr></td>
+	</tr>
+	<tr>
+		<td headers="H40837R1C2" class="table-stubs">Pandemic Unemployment Compensation payments<abbr tabindex="0" data-toggle="popover" data-trigger="focus" data-placement="auto" data-content="The Frequently Asked Question, &ldquo;<a class='pop-link' href='https://www.bea.gov/help/faq/1415'>How will the expansion of unemployment benefits in response to the COVID-19 pandemic be recorded in the NIPAs?</a>&rdquo; is available on BEA's website."><sup>2</sup></abbr></td>
+	</tr>
+	<tr style="border-top: thin solid !important;">
+		<th rowspan="4" class="table-stubs" scope="row">All other personal current transfer receipts</th>
+		<td headers="H40837R1C2" class="table-stubs">Economic impact payments<abbr tabindex="0" data-toggle="popover" data-trigger="focus" data-placement="auto" data-content="The Frequently Asked Question, &ldquo;<a class='pop-link' href='https://www.bea.gov/help/faq/1409'>How are federal economic impact payments to support individuals during the COVID-19 pandemic recorded in the NIPAs?</a>&rdquo; is available on BEA's website."><sup>3</sup></abbr></td>
+		
+	</tr>
+	<tr>
+		<td headers="H40837R1C2" class="table-stubs">Lost wages supplemental payments<abbr tabindex="0" data-toggle="popover" data-trigger="focus" data-placement="auto" data-content="The Federal Emergency Management Agency was authorized to make payments from the Disaster Relief Fund to supplement wages lost as a result of the COVID-19 pandemic."><sup>4</sup></abbr></td>	
+	</tr>
+	<tr>
+		<td headers="H40837R1C2" class="table-stubs">Paycheck Protection Program loans to nonprofit institutions serving households &#40;NPISH&#41;<abbr tabindex="0" data-toggle="popover" data-trigger="focus" data-placement="auto" data-content="The Frequently Asked Question, &ldquo;<a class='pop-link' href='https://www.bea.gov/help/faq/1408'>How does the Paycheck Protection Program impact the national income and product accounts &#40;NIPAs&#41;?</a>&rdquo; is available on BEA's website."><sup>5</sup></abbr></td>
+	</tr>
+	<tr>
+		<td headers="H40837R1C2" class="table-stubs">Provider Relief Fund to NPISH<abbr tabindex="0" data-toggle="popover" data-trigger="focus" data-placement="auto" data-content="The Department of Health and Human Services distributes money from the Provider Relief Fund to hospitals and health care providers on the front lines of the coronavirus response. This funding supports health care-related expenses or lost revenue attributable to COVID-19 and ensures uninsured Americans can get treatment for COVID-19. In the NIPAs, funds provided to nonprofit hospitals are recorded as social benefits."><sup>6</sup></abbr></td>
+	</tr>
+</tbody>
+</table>
+							
+							<div class="footnotes print-only">
+									<ol>
+									<li>A 2 percent reduction in reimbursements paid to Medicare service providers that went into effect in 2013 was initially suspended by the Coronavirus Aid, Relief, and Economic Security Act. The resulting increased reimbursement rates went into effect May 1, 2020.</li>
+									
+									<li>The Frequently Asked Question, &ldquo;<a href="https://www.bea.gov/help/faq/1415">How will the expansion of unemployment benefits in response to the COVID-19 pandemic be recorded in the NIPAs?</a>&rdquo; is available on BEA's website.</li>
+										
+									<li>The Frequently Asked Question, &ldquo;<a href="https://www.bea.gov/help/faq/1409">How are federal economic impact payments to support individuals during the COVID-19 pandemic recorded in the NIPAs?</a>&rdquo; is available on BEA's website.</li>
+										
+									<li>The Federal Emergency Management Agency was authorized to make payments from the Disaster Relief Fund to supplement wages lost as a result of the COVID-19 pandemic.</li>
+										
+									<li>The Frequently Asked Question, &ldquo;<a href="https://www.bea.gov/help/faq/1408">How does the Paycheck Protection Program impact the national income and product accounts &#40;NIPAs&#41;?</a>&rdquo; is available on BEA's website.</li>
+										
+									<li> The Department of Health and Human Services distributes money from the Provider Relief Fund to hospitals and health care providers on the front lines of the coronavirus response. This funding supports health care-related expenses or lost revenue attributable to COVID-19 and ensures uninsured Americans can get treatment for COVID-19. In the NIPAs, funds provided to nonprofit hospitals are recorded as social benefits.</li>
+										
+									</ol>
+								</div>
+						</div><!-- /end table-responsive -->
+					</div><!-- /end table col -->
+				</div><!-- /end table row -->
+				
+				<div class="break"></div>
+				<p>Chart 4 illustrates how these programs impacted the growth of personal current transfer receipts from 2019&ndash;2020.</p>
+				<div class="row">
+					<div class="col-xs-12 scb-col gallery" style="text-align: center;">
+   				 		<a href="//apps.bea.gov/scb/issues/2022/03-march/images/0322-county-gdp-chart-4-lg.png" data-lightbox="charts">
+							<img src="/scb/issues/2022/03-march/images/0322-county-gdp-chart-4.png" alt="Chart 4. Growth in Personal Current Transfer Receipts and Impact of Selected U.S. Pandemic Response Programs, 2019&ndash;2020"></a>
+    			   		 <p class="figsubcaption">&#91;Click chart to expand&#93;</p>
+					</div>
+				</div>
+				
+				<p>The components that contributed the most to the $1.1 trillion increase in personal current transfer receipts were the Pandemic Unemployment Compensation payments under state unemployment insurance, which increased $281.9 billion, and economic impact payments, which contributed $274.7 billion to the increase in all other personal current transfer receipts. Overall, a significant portion of the national growth in personal current transfer receipts can be attributed to the effects of pandemic response legislation. Maui &amp; Kalawao County, HI, encapsulates how the increase in personal current transfer receipts offset declines caused by the COVID-19 pandemic.</p>
+				
+				<div class="break"></div>
+				<div class="row">
+					<div class="col-md-6 scb-col">
+						<p>Maui &amp; Kalawao County real GDP decreased 20.4 percent in 2020 due to declines in the tourism, accommodation, and food service industries during the pandemic. Meanwhile, personal income in Maui &amp; Kalawao County increased 2.7 percent from $8.48 billion in 2019 to $8.71 billion in 2020 &#40;chart 5&#41;. This is notable because, despite the county&#39;s decrease in real GDP, personal income increased. Net earnings decreased 14.8 percent from $5.45 billion to $4.64 billion. Personal dividends, interest, and rent decreased 2.0 percent from $1.65 billion to $1.61 billion. However, personal current transfer receipts increased 77.4 percent from $1.38 billion to $2.46 billion. It ranks as the county with the fifth-highest growth rate in the nation for personal current transfer receipts.</p>
+					</div>
+					<div class="col-md-6 scb-colspace" style="text-align: center;">
+						<a href="//apps.bea.gov/scb/issues/2022/03-march/images/0322-county-gdp-chart-5-lg.png" data-lightbox="charts">
+						<img src="/scb/issues/2022/03-march/images/0322-county-gdp-chart-5.png" alt="Chart 5. Personal Income by Major Component: Maui and Kalawao, HI"></a>
+       					 <p class="figsubcaption">&#91;Click chart to expand&#93;</p>
+					</div>
+				</div>
+				
+				<p>Personal current transfer receipts in Maui &amp; Kalawao County grew by $1.1 billion in 2020 from the previous year &#40;chart 6&#41;. Unemployment insurance compensation, which increased $742.9 million, was the primary contributor to the increase. Other transfer receipts of individuals from governments, which increased $203.3 million, was the second largest contributor to the increase. Like its impact on the national figures, pandemic-related legislation contributed to these increases at the county level. Most of the growth in unemployment insurance compensation was due to the various COVID-19-related unemployment insurance benefits, while growth in other transfer receipts of individuals was driven by programs such as economic impact payments and lost wages supplemental payments.</p>
+				
+					<div class="row">
+					<div class="col-xs-12 scb-col gallery" style="text-align: center;">
+   				 		<a href="//apps.bea.gov/scb/issues/2022/03-march/images/0322-county-gdp-chart-6-lg.png" data-lightbox="charts">
+							<img src="/scb/issues/2022/03-march/images/0322-county-gdp-chart-6.png" alt="Chart 6. Growth in Personal Current Transfer Receipts and Select Components, Maui and Kalawao, HI, 2019&ndash;2020"></a>
+    			   		 <p class="figsubcaption">&#91;Click chart to expand&#93;</p>
+					</div>
+				</div>
+				
+				
+			</section>
+			
+			<div class="break"></div>
+			<section id="methodology">
+				<div class="banner"><h2>Methodology Improvements and Data</h2></div>
+				<p>Included with the release of 2020 statistics of GDP and personal income by county were two significant improvements to the estimation methodologies for both sets of statistics. One improvement affected the estimation of housing services, and the other improvement impacted the estimation of military wages. Both changes involved the incorporation of new data sources. Additionally, new and revised data were incorporated into the estimates where available, in both the new 2020 estimates and the updated estimates for earlier years.</p>
+				<h3>Methodology improvements</h3>
+				<p>The improvement to the measurement of housing services involved incorporating microdata for U.S. housing units from the annual American Community Survey &#40;ACS&#41; produced by the U.S. Bureau of the Census, which replaced the long-form decennial census questions on housing. The ACS data have several advantages for improving the accuracy of the housing services estimates. ACS data are inclusive of all categories of housing &#40;that is, owner, tenant, permanent site, mobile, farm, and nonfarm&#41;, so they provide a single statistical source that allows estimates to be made for individual housing units and then aggregated directly to national and state levels. ACS data are a large nationally and regionally representative sample with regional information, so they can facilitate a fully integrated approach to estimating housing services across BEA's national and regional programs. Finally, ACS data support a stratified rental equivalence methodology for imputed owner-occupied housing services, which is a transparent methodology that is favored by statistical agencies for practical purposes and is used by the Bureau of Labor Statistics to construct the Consumer Price Index for owners' equivalent rent.<abbr tabindex="0" data-toggle="popover" data-trigger="focus" data-placement="auto" data-content="For details, see Dylan G. Rassier, Bettina H. Aten, Eric B. Figueroa, Solomon Kublashvili, Brian J. Smith, and Jack York, &ldquo;<a class='pop-link' href='https://apps.bea.gov/scb/issues/2021/05-may/0521-housing-services.htm'>Improved Measures of Housing Services for the U.S. Economic Accounts</a>,&rdquo; <em>Survey 101</em> &#40;May 2021&#41;."><sup>4</sup></abbr> GDP estimates were revised back to 2001, and personal income estimates were revised back to 1998.</p>
+				<p>The improvement to the measurement of military wages involved incorporating data provided by the Defense Manpower Data Center. The Defense Manpower Data Center is the authoritative source for personnel and financial data for the Department of Defense. The new data and methodology provides greater efficiency and consistency across all five military services. Previous estimates relied on strength data provided by contacts at each of the five service branches. The new methodology was implemented back to 2016, impacting both the GDP and personal income estimates at the state and county levels.</p>
+				
+				<div class="break"></div>
+				<h3>Data&mdash;GDP by county</h3>
+				<p>In October 2021, BEA revised its annual GDP by state estimates from 2001 to 2019 to incorporate the annual revision of the NIPAs in July, the annual revisions of the GDP by industry and personal income by state statistics in September, and new and revised source data that are more complete and more detailed than previously available. In December, BEA incorporated the October updates to the GDP by state statistics to revise the GDP by county statistics and to publish the 2020 GDP by county estimates. The December release of GDP by county estimates was also an opportunity for BEA to incorporate new and revised county-level source data.</p>
+				<p>Revised source data for GDP by county included 2016&ndash;2019 Quarterly Census of Employment and Wages &#40;QCEW&#41; data published by the U.S. Bureau of Labor Statistics; airline statistics from the Bureau of Transportation Statistics; and net electricity generation data the U.S. Energy Information Administration. Several sources, including QCEW, additionally had new data for 2020. Table 5 lists the updated data sources used to estimate GDP by county and the years updated. The table also includes new data sources that were introduced as part of methodological improvements.</p>
+				
+								<div class="row">
+					<div class="col-xs-12 scb-col gallery">
+					<!-- Master Table Div and Table Place-Holder -->
+						<div class="table-responsive">
+							
+							<table id="CPSTable40838" class="scbtable"><caption>Table 5. Major Source Data Updates Used for Gross Domestic Product by County<br /><span class="subcaption"></span></caption>
+<thead>
+	<tr>
+		<th id="H40838R1C1" scope="col">Data</th>
+		<th id="H40838R1C2" scope="col">Source</th>
+		<th id="H40838R1C3" scope="col">Years updated</th>
+	</tr>
+</thead>
+<tbody>
+	<tr>
+		<th scope="row" class="table-stubs">Quarterly Census of Employment and Wages</th>
+		<td headers="H40838R1C2" class="table-stubs">U.S. Bureau of Labor Statistics</td>
+		<td headers="H40838R1C3" class="table-stubs"><nobr>2016&ndash;2019; 2020</nobr><abbr tabindex="0" data-toggle="popover" data-trigger="focus" data-placement="auto" data-content="Newly-available data were obtained for the most current year."><sup>1</sup></abbr></td>
+	</tr>
+	<tr>
+		<th scope="row" class="table-stubs">Local area personal income</th>
+		<td headers="H40838R1C2" class="table-stubs">Bureau of Economic Analysis</td>
+		<td headers="H40838R1C3" class="table-stubs"><nobr>2001&ndash;2019; 2020</nobr><abbr tabindex="0" data-toggle="popover" data-trigger="focus" data-placement="auto" data-content="Newly-available data were obtained for the most current year."><sup>1</sup></abbr></td>
+	</tr>
+	<tr>
+		<th scope="row" class="table-stubs">National Establishment Time Series</th>
+		<td headers="H40838R1C2" class="table-stubs">Dun &amp; Bradstreet</td>
+		<td headers="H40838R1C3" class="table-stubs">2001&ndash;2018; 2019<abbr tabindex="0" data-toggle="popover" data-trigger="focus" data-placement="auto" data-content="Newly-available data were obtained for the most current year."><sup>1</sup></abbr></td>
+	</tr>
+	<tr>
+		<th scope="row" class="table-stubs">Net electricity generation data</th>
+		<td headers="H40838R1C2" class="table-stubs">Energy Information Administration</td>
+		<td headers="H40838R1C3" class="table-stubs">2019; 2020<abbr tabindex="0" data-toggle="popover" data-trigger="focus" data-placement="auto" data-content="Newly-available data were obtained for the most current year."><sup>1</sup></abbr></td>
+	</tr>
+	<tr>
+		<th scope="row" class="table-stubs">Coal production</th>
+		<td headers="H40838R1C2" class="table-stubs">Energy Information Administration</td>
+		<td headers="H40838R1C3" class="table-stubs">2020<abbr tabindex="0" data-toggle="popover" data-trigger="focus" data-placement="auto" data-content="Newly-available data were obtained for the most current year."><sup>1</sup></abbr></td>
+	</tr>
+	<tr>
+		<th scope="row" class="table-stubs">Value of Construction Put in Place</th>
+		<td headers="H40838R1C2" class="table-stubs">Dodge Data &amp; Analytics, LLC</td>
+		<td headers="H40838R1C3" class="table-stubs">2005&ndash;2019; 2020<abbr tabindex="0" data-toggle="popover" data-trigger="focus" data-placement="auto" data-content="Newly-available data were obtained for the most current year."><sup>1</sup></abbr></td>
+	</tr>
+	<tr>
+		<th scope="row" class="table-stubs">Oil and gas production</th>
+		<td headers="H40838R1C2" class="table-stubs">DrillingEdge</td>
+		<td headers="H40838R1C3" class="table-stubs">2001&ndash;2019; 2020<abbr tabindex="0" data-toggle="popover" data-trigger="focus" data-placement="auto" data-content="Newly-available data were obtained for the most current year."><sup>1</sup></abbr></td>
+	</tr>
+	<tr>
+		<th scope="row" class="table-stubs">U.S. Airline Financial Data &#40;Schedule P-1.2&#41;</th>
+		<td headers="H40838R1C2" class="table-stubs">Bureau of Transportation Statistics</td>
+		<td headers="H40838R1C3" class="table-stubs">2019; 2020<abbr tabindex="0" data-toggle="popover" data-trigger="focus" data-placement="auto" data-content="Newly-available data were obtained for the most current year."><sup>1</sup></abbr></td>
+	</tr>
+	<tr>
+		<th scope="row" class="table-stubs">U.S Air Carrier Traffic Statistics &#40;T-100 Domestic and International Segments&#41;</th>
+		<td headers="H40838R1C2" class="table-stubs">Bureau of Transportation Statistics</td>
+		<td headers="H40838R1C3" class="table-stubs">2019; 2020<abbr tabindex="0" data-toggle="popover" data-trigger="focus" data-placement="auto" data-content="Newly-available data were obtained for the most current year."><sup>1</sup></abbr></td>
+	</tr>
+	<tr>
+		<th scope="row" class="table-stubs">Carload Waybill Sample</th>
+		<td headers="H40838R1C2" class="table-stubs">Surface Transportation Board</td>
+		<td headers="H40838R1C3" class="table-stubs">2019<abbr tabindex="0" data-toggle="popover" data-trigger="focus" data-placement="auto" data-content="Newly-available data were obtained for the most current year."><sup>1</sup></abbr></td>
+	</tr>
+	<tr>
+		<th scope="row" class="table-stubs">Summary of Bank Deposits</th>
+		<td headers="H40838R1C2" class="table-stubs">Federal Deposit Insurance Corporation</td>
+		<td headers="H40838R1C3" class="table-stubs">2020<abbr tabindex="0" data-toggle="popover" data-trigger="focus" data-placement="auto" data-content="Newly-available data were obtained for the most current year."><sup>1</sup></abbr></td>
+	</tr>
+	<tr>
+		<th scope="row" class="table-stubs">International banking facilities deposits</th>
+		<td headers="H40838R1C2" class="table-stubs">Federal Reserve Bank of Chicago</td>
+		<td headers="H40838R1C3" class="table-stubs">2020<abbr tabindex="0" data-toggle="popover" data-trigger="focus" data-placement="auto" data-content="Newly-available data were obtained for the most current year."><sup>1</sup></abbr></td>
+	</tr>
+	<tr>
+		<th scope="row" class="table-stubs">American Community Survey, 1-year Public Data Microdata Sample file</th>
+		<td headers="H40838R1C2" class="table-stubs">U.S. Bureau of the Census</td>
+		<td headers="H40838R1C3" class="table-stubs">2001&ndash;2019</td>
+	</tr>
+</tbody>
+</table>
+							
+						
+							<div class="footnotes print-only">
+								<ol>
+									<li>Newly-available data were obtained for the most current year.</li>
+								</ol>
+							</div>
+						</div><!-- /end table-responsive -->
+					</div><!-- /end table col -->
+				</div><!-- /end table row -->
+				
+				<div class="break"></div>
+				<h3>Data&mdash;personal income by county</h3>
+				<p>In September 2021, BEA revised its preliminary annual personal income by state estimates from 1998 to 2019 to incorporate the annual revision of the NIPAs in July and new and revised source data that are more complete and more detailed than previously available. In November, BEA incorporated the September updates to personal income by state statistics to revise the personal income by county statistics and to publish the 2020 personal income by county estimates. The November release of personal income by county estimates was also an opportunity for BEA to incorporate new and revised county-level source data.</p>
+				<p>Revised source data for personal income by county included 2016&ndash;2019 data from the QCEW; 2017 Census of Agriculture data from the U.S. Department of Agriculture; and veterans benefits data from the U.S. Department of Veterans Affairs. Several sources, including QCEW, additionally had new data for 2020. Table 6 lists the updated data sources used to estimate personal income by county and the years updated. The table also includes new data sources that were introduced as part of methodological improvements.</p>
+				
+								<div class="row">
+					<div class="col-xs-12 scb-col gallery">
+					<!-- Master Table Div and Table Place-Holder -->
+						<div class="table-responsive">
+							
+							<table id="CPSTable40839" class="scbtable"><caption>Table 6. Major Source Data Updates Used for Personal Income by County<br /><span class="subcaption"></span></caption>
+<thead>
+	<tr>
+		<th id="H40839R1C1" scope="col">Data</th>
+		<th id="H40839R1C2" scope="col">Source</th>
+		<th id="H40839R1C3" scope="col">Years updated</th>
+	</tr>
+</thead>
+<tbody>
+	<tr>
+		<th scope="row" class="table-stubs">Quarterly Census of Employment and Wages</th>
+		<td headers="H40839R1C2" class="table-stubs">U.S. Bureau of Labor Statistics</td>
+		<td headers="H40839R1C3" class="table-stubs"><nobr>2016&ndash;2019; 2020</nobr><abbr tabindex="0" data-toggle="popover" data-trigger="focus" data-placement="auto" data-content="Newly-available data were obtained for the most current year."><sup>1</sup></abbr></td>
+	</tr>
+	<tr>
+		<th scope="row" class="table-stubs">Census of Agriculture</th>
+		<td headers="H40839R1C2" class="table-stubs">National Agricultural Statistics Service, U.S. Department of Agriculture</td>
+		<td headers="H40839R1C3" class="table-stubs">2017<abbr tabindex="0" data-toggle="popover" data-trigger="focus" data-placement="auto" data-content="Newly-available data were obtained for the most current year."><sup>1</sup></abbr></td>
+	</tr>
+	<tr>
+		<th scope="row" class="table-stubs">Statistics of Income</th>
+		<td headers="H40839R1C2" class="table-stubs">Internal Revenue Service</td>
+		<td headers="H40839R1C3" class="table-stubs">2019<abbr tabindex="0" data-toggle="popover" data-trigger="focus" data-placement="auto" data-content="Newly-available data were obtained for the most current year."><sup>1</sup></abbr></td>
+	</tr>
+	<tr>
+		<th scope="row" class="table-stubs">Veterans pension, disability, life insurance, and readjustment benefits data; number of pension and disability beneficiaries</th>
+		<td headers="H40839R1C2" class="table-stubs">U.S. Department of Veterans Affairs</td>
+		<td headers="H40839R1C3" class="table-stubs">2016&ndash;2019; 2020<abbr tabindex="0" data-toggle="popover" data-trigger="focus" data-placement="auto" data-content="Newly-available data were obtained for the most current year."><sup>1</sup></abbr></td>
+	</tr>
+	<tr>
+		<th scope="row" class="table-stubs">Medicare Advantage fee-for-services expenditure data; enrollment data for Medicare hospital insurance, Supplement Health Insurance, and Medicare Parts B and D</th>
+		<td headers="H40839R1C2" class="table-stubs">Centers for Medicare and Medicaid Services</td>
+		<td headers="H40839R1C3" class="table-stubs">2020<abbr tabindex="0" data-toggle="popover" data-trigger="focus" data-placement="auto" data-content="Newly-available data were obtained for the most current year."><sup>1</sup></abbr></td>
+	</tr>
+	<tr>
+		<th scope="row" class="table-stubs">American Community Survey, 1-year Public Data Microdata Sample file</th>
+		<td headers="H40839R1C2" class="table-stubs">U.S. Bureau of the Census</td>
+		<td headers="H40839R1C3" class="table-stubs">2001&ndash;2019</td>
+	</tr>
+	<tr>
+		<th scope="row" class="table-stubs">Military strength by service and location</th>
+		<td headers="H40839R1C2" class="table-stubs">Defense Manpower Data Center, U.S. Department of Defense</td>
+		<td headers="H40839R1C3" class="table-stubs">2016&ndash;2020</td>
+	</tr>
+</tbody>
+</table>
+							
+							
+							<div class="footnotes print-only">
+								<ol>
+									<li>Newly-available data were obtained for the most current year.</li>
+								</ol>
+							</div>
+							
+						</div><!-- /end table-responsive -->
+					</div><!-- /end table col -->
+				</div><!-- /end table row -->
+				
+				
+			</section>
+
+			<div class="break"></div>
+			<section id="revised">
+				<div class="banner"><h2>Revised Statistics</h2></div>
+                <p>The updates to the personal income statistics, measured as a percentage of the previously published statistics, were modest for most counties. Compared to personal income revisions, counties experienced a higher mean absolute revision &#40;MAR&#41; in real GDP &#40;table 7&#41;. This can be explained by the incorporation of the larger number of revised source data used to estimate real GDP.</p>
+				
+								<div class="row">
+					<div class="col-xs-12 scb-col gallery">
+					<!-- Master Table Div and Table Place-Holder -->
+						<div class="table-responsive">
+							
+						<table id="CPSTable40840" class="scbtable"><caption>Table 7. Mean Absolute Revisions to All Periods Open to Revision<br /><span class="subcaption"></span></caption>
+<thead>
+	<tr>
+		<th id="H40840R1C1" scope="col" rowspan="2">Mean absolute revision &#40;percent&#41;</th>
+		<th id="H40840R1C2" scope="col" colspan="2">Number of counties</th>
+	</tr>
+	<tr>
+		<th id="H40840R2C2" scope="col">Revisions to real gross domestic product by county &#40;2001&ndash;2019&#41;</th>
+		<th id="H40840R2C3" scope="col">Revisions to personal income by county &#40;1998&ndash;2019&#41;</th>
+	</tr>
+</thead>
+<tbody>
+	<tr>
+		<th scope="row" class="table-stubs">0.0&ndash;4.9</th>
+		<td headers="H40840R1C2 H40840R2C2" class="table-data">2,550</td>
+		<td headers="H40840R1C2 H40840R2C3" class="table-data">3,069</td>
+	</tr>
+	<tr>
+		<th scope="row" class="table-stubs">5.0&ndash;9.9</th>
+		<td headers="H40840R1C2 H40840R2C2" class="table-data">444</td>
+		<td headers="H40840R1C2 H40840R2C3" class="table-data">33</td>
+	</tr>
+	<tr>
+		<th scope="row" class="table-stubs">10.0 or greater</th>
+		<td headers="H40840R1C2 H40840R2C2" class="table-data">119</td>
+		<td headers="H40840R1C2 H40840R2C3" class="table-data">10</td>
+	</tr>
+</tbody>
+</table>
+						
+						</div><!-- /end table-responsive -->
+					</div><!-- /end table col -->
+				</div><!-- /end table row -->
+				
+				
+				<p>The MAR to real GDP across all periods open to revision from 2001 to 2019 was 3.1 percent. MAR was less than 5.0 percent in 2,550 counties, between 5.0 and 9.9 percent in 444 counties, and equal to or greater than 10.0 percent in 119 counties.</p>
+				<p>The MAR to personal income across all periods open to revision from 1998 to 2019 was 1.0 percent. MAR was less than 5.0 percent in 3,069 counties, between 5.0 and 9.9 percent in 33 counties, and equal to or greater than 10.0 percent in 10 counties.</p>
+					
+			</section>
+				
+			<section id="footnotes">
+				<div class="footnotes">
+					<p>&nbsp;</p>
+					<hr>
+					<ol>
+						<li>See Kirubel D. Aysheshim, Jacob R. Hinson, and Sharon D. Panek, &ldquo;<a href="https://apps.bea.gov/scb/issues/2020/03-march/0320-county-level-gdp.htm">A Primer on Local Area Gross Domestic Product Methodology</a>,” <em>Survey of Current Business</em> 100 &#40;March 2020&#41;.</li>
+						<li>See <a href="https://www.bea.gov/resources/methodologies/local-area-personal-income-employment"><em>Local Area Personal Income and Employment Methodology</em></a> on the BEA website.</li>
+						<li>Before 2008, Skagway Municipality and Hoonah-Angoon Census Area reported as Skagway-Hoonah-Angoon Census Area.</li>
+						<li>For details, see Dylan G. Rassier, Bettina H. Aten, Eric B. Figueroa, Solomon Kublashvili, Brian J. Smith, and Jack York, &ldquo;<a href="https://apps.bea.gov/scb/issues/2021/05-may/0521-housing-services.htm">Improved Measures of Housing Services for the U.S. Economic Accounts</a>,&rdquo; <em>Survey 101</em> &#40;May 2021&#41;</li>
+					</ol>
+					<p>&nbsp;</p>
+				</div>
+			</section>
+
+			<div class="break"></div>
+			<section id="acknowledgments">
+				<div class="row">
+					<div class="col-xs-12 scb-col">
+						<aside class="panel scb-panel gallery">
+							<div class="panel-heading scb-panel-title">Acknowledgments</div>
+							<div class="panel-body">
+								<p>The Regional Income Division and Regional Product Division &#40;RPD&#41; prepared the annual estimates of GDP by county and personal income by county under the direction of Mauricio Ortiz, Associate Director for Regional Economic Accounts, and Christian Awuku-Budu, Chief of RPD. The preparation of the estimates was a directorate-wide effort.</p>
+								<p>The estimates of wages and salaries, supplements to wages and salaries, farm proprietors&#39; income, personal current transfer receipts, the adjustment for residence, and taxes on production and imports were prepared by the Compensation Branch under the supervision of Marcelo Yoon, Chief. Major responsibilities were assigned to Alexander Adams, Kendra Asher, Peter Battikha, Michael Berry, John Laffman, and Matthew von Kerczek. Contributing staff members were Michael Bentley, Suet Boudhraa, John Broda, Ernie Enriquez, Terence Fallon, David Guo, Hong Han, Elizabeth McCormack, Paul Medzerian, Russell Moncrief, Krishna Parajuli, Jesse Park, Ross Stepp, Troy Watson, and Nicholas Wetzler.</p>
+								<p>The estimates of GDP by county, nonfarm proprietors&#39; income, property income &#40;personal dividends, interest, rents, and royalties&#41;, and employee contributions for government social insurance were prepared by the Regional GDP Branch under the supervision of Cliff Woodruff, Chief. Major responsibilities were assigned to Brian Maisano, Matthew von Kerczek, and Zheng Wang. Contributing staff members were Frank Baumgardner, Michael Bentley, Taylor Grant, Jacob Hinson, Solomon Kublashvili, Toan Ly, W. Timothy McKeel, JD Montgomery, and Ralph Rodriguez.</p>
+								<p>The public use tabulations and data files were assembled and the tables were prepared by the Data and Administrative Systems Branch under the direction of Elizabeth Cologer and Nicholas Empey. Major responsibilities were assigned to Jeffrey Newman, Michael Paris, and Callan Swenson. Contributing staff members were Melanie Carrales, Jake Dillion, and Jonas Wilson.</p>
+							</div>
+						</aside>
+					</div>
+				</div>
+			</section>
+			
+		</div>
+	</div><!-- /#scb-body --> 
+	
+	<!-- Footer row --> 
+	<div id="scb-footer" class="row">
+	<div id="scb-footer-logo" class="col-xs-3 col-md-2">
+		<img src="/scb/_images/bea-logo.svg" alt="Bureau of Economic Analysis" width="100%;" />
+	</div>
+	<div id="scb-footer-ccol" class="col-xs-5 col-md-7">
+		<p class="footer-title footer-link"><a href="/scb/subscribe.htm">Subscribe to the <em>SCB</em></a></p>
+		<p class="footer-text footer-link">The <em>Survey of Current Business</em> is published by the U.S.&nbsp;Bureau of Economic Analysis.<br>
+		<a href="https://www.bea.gov/help/guidelines-for-citing-bea">Guidelines for citing BEA information.</a></p>
+	</div>
+	<div id="scb-footer-rcol" class="col-xs-4 col-md-3">
+		<p class="footer-title" style="text-align: right;"><em>Survey of Current Business</em></p>
+		<p class="footer-text footer-link" style="text-align: right;"><a href="https://apps.bea.gov/scb/">bea.gov/scb</a><br>
+			<a href="mailto: scb@bea.gov">scb@bea.gov</a><br></p>
+	</div>
+</div>
+
+<div id="scb-to-top">
+	<a href="#scb"> <i class="fa fa-chevron-up" style="margin-right: 0;" aria-hidden="true"></i> </a>
+</div> 
+	
+</article><!-- /#scb -->
+
+
+<div class="full-width">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="last-modified">&nbsp;</div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="footer container" role="contentinfo">
+  <div class="region region-footer">
+    <section id="block-beagovfooter"  class="block block-block-content clearfix">
+      <div class="field field--name-body field--type-text-with-summary field--label-hidden field--item">
+        <div class="container">
+          <div class="row">
+            <div class="col-lg-12">
+              <h4>Bureau of Economic Analysis <span> 4600 Silver Hill Road &bull; Suitland, MD 20746 </span></h4>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-sm-4">
+              <ul class="footer-links">
+                <li class="text-large"><a href="//www.bea.gov/contact-us">Contact Us</a></li>
+                <li class="text-large"><a href="//www.bea.gov/about/working-at-bea">Working at BEA</a></li>
+                <li class="text-large"><a href="//www.bea.gov/help/faq">Frequently Asked Questions</a></li>
+                <li class="text-large"><a href="//www.bea.gov/about/policies-and-information">Our Policies</a></li>
+                <li class="text-large"><a href="/privacy">Privacy</a></li>
+              </ul>
+            </div>
+            <div class="col-sm-4">
+              <ul class="footer-links">
+                <li><a href="//www.bea.gov/statement-commitment-scientific-integrity-principal-statistical-agencies">Commitment to Scientific Integrity</a></li>
+                <li><a href="//www.bea.gov/about/policies-and-information/data-dissemination">Data Dissemination Practices</a></li>
+                <li><a href="//www.bea.gov/open-data">Open Data</a></li>
+                <li><a href="https://www.usa.gov/">USA.gov</a></li>
+                <li><a href="https://business.usa.gov">Business USA</a></li>
+                <li><a href="http://www.osec.doc.gov/ocr/nofear/nofear.htm">No FEAR Act</a></li>
+                <li><a href="https://www.commerce.gov/opog">FOIA</a></li>
+                <li><a href="https://www.commerce.gov/">U.S. Department of Commerce</a></li>
+                <li><a href="https://apps.bea.gov/status/">Emergency Status </a></li>
+              </ul>
+            </div>
+            <div class="col-sm-4">
+              <ul class="footer-links">
+                <li><a href="//www.bea.gov/news/blog">The BEA Wire | BEA's Official Blog</a></li>
+                <li><a href="https://apps.bea.gov/rss/rss.xml" title="BEA's RSS Feeds">News Release Feed (RSS)</a></li>
+                <li><a href="/_subscribe/" title="Email Subscription Service">Sign up for Email Notifications</a></li>
+              </ul>
+              <div class="footer-links-toolbar"> <a class="footer-icon-social-instagram" href="https://www.instagram.com/usbeagov/"></a> <a class="footer-icon-social-twitter" href="https://x.com/bea_news"></a> <a class="footer-icon-social-facebook" href="https://www.facebook.com/usbeagov"></a> <a class="footer-icon-social-linkedin" href="https://www.linkedin.com/company/bureau-of-economic-analysis"></a> <a class="footer-icon-social-youtube" href="https://www.youtube.com/channel/UCCP9QD1x_z__duUivA6Yb5w"></a> </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</footer>
+<style>
+    footer ul li[class*="footer-icon-social"] a {
+        color: rgba(255,255,255,1) !important;
+        opacity: 0.75;
+        background-repeat: no-repeat;
+        background-position: left;
+        padding: 2px 0px 3px 30px;
+    } 
+    footer ul.contextual-links li a {
+        color: rgba(0,0,0,1) !important;
+    } 
+    footer ul li[class*="footer-icon-social"] a:hover {
+        opacity: 1.00;
+    }     
+    .footer-links  .footer-icon-social{
+        vertical-align: middle;
+    }
+    
+    .footer-links-toolbar a{
+        display: inline-block;
+        height: 21px;
+        width: 21px;
+        background-size: 21px auto;
+        background-repeat: no-repeat;
+        background-position: top left;
+        padding: 3px 21px 3px 0px;
+        margin-right: 7px;
+        opacity: 0.75;
+
+    }
+    .footer-links-toolbar a:hover{
+        opacity: 1.0;
+
+    }
+        .footer-links-toolbar a.footer-icon-social-youtube{
+        display: inline-block;
+        width: 30px;
+        background-size: 30px auto;
+        padding: 3px 30px 3px 0px;
+    }
+    
+    
+    
+    .footer-links-toolbar svg.ext{
+        display: none;
+    }
+    
+    .footer-icon-social-twitter{
+        background-image: url("/sites/default/files/logo-x-600-white.png");
+    }    
+    .footer-icon-social-facebook{
+        background-image: url("/sites/default/files/logo-facebook-600-white.png");
+    }    
+    .footer-icon-social-instagram{
+        background-image: url("/sites/default/files/logo-instagram-600-white.png");
+    }    
+    .footer-icon-social-linkedin{
+        background-image: url("/sites/default/files/logo-linkedin-600-white.png");
+    }    
+    .footer-icon-social-youtube{
+        background-image: url("/sites/default/files/logo-youtube-600-white.png");
+    }    
+</style>
+
+<!-- Global site tag (gtag.js) - Google Analytics --> 
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J4698JNNFT"></script> 
+<script>
+ window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-J4698JNNFT');
+</script> 
+<!-- Global site Survey Code --> 
+<script>
+(function () {
+   var a = document.createElement('script');
+   a.type = 'text/javascript';
+   a.async = true;
+   a.src = 'https://cdn.app.cfigroup.com/webmon/s/source/webmon/dfe491ef841123/webmon.js';
+   var b = document.getElementsByTagName('script')[0];
+   b.parentNode.insertBefore(a, b);
+})(); 
+</script> 
+<script type="text/javascript" src="/_scripts/uaevents.js"></script>
+</body></html>

@@ -26,8 +26,8 @@ The National Highway System is a designated road network, not a general highway 
 | Definition breaks | In-period formal definition changes: not stated. The [August 2025 metadata](ntad-iso.response) identifies Interstates, Other Principal Arterials, Strategic Highway Network, Major Strategic Highway Network Connectors and Intermodal Connectors. One route can belong to more than one subsystem. The metadata distinguishes this designated network from the broader Highway Performance Monitoring System and All Roads Network of Linear-Referenced Data, used to support technical corrections. Check the [dictionary](https://doi.org/10.21949/1529838) before interpreting designation status codes. |
 | Size | Collection size and largest export: not stated. The [May 2024 ArcGIS item](fhwa-item.response) reports an item size of 487,858,176 bytes. This is not the HTTP length of a downloadable archive. The [August 2025 ArcGIS item](ntad-item.response) reports item size zero, not an empty feature layer. The [August 2025 metadata](ntad-iso.response) reports a geometric object count of 491,781, not a tested feature count or a byte count. No export head request was made. |
 | Rate limits | Request rate: not stated in [layer documentation](ntad-layer.response). The August 2025 service advertises at most 2,000 records per standard query response. This is a response record limit, not a rate limit. The Geospatial Data Catalog and Data.gov catalog robots delays are noted above. |
-| Needs from Luke | A ruling on preserving the version-specific original metadata with every distribution of the National Highway System data. See [Q-022](../../../QUESTIONS.md#q-022-open). No environment variable, account, or manual download is presently requested. |
-| Result | **Needs Luke.** The terms require a decision under [Q-022](../../../QUESTIONS.md#q-022-open). An HTTP 200 schema response is not a passing data test. |
+| Needs from Luke | None for these tests. See the [verified follow-up](../research_20261203T193537Z-9fe6a610_d86a1e87d0d7/supplement.md). |
+| Result | Ready. See the [verified follow-up](../research_20261203T193537Z-9fe6a610_d86a1e87d0d7/supplement.md). |
 
 ## Next steps and checks
 
@@ -36,3 +36,7 @@ After an approving ruling, query one geometry from layer 0 using a bounded recor
 The first local launch used `python`, which was not installed; it sent no requests. The rerun used `python3`. A first attempt to display the Esri agreement as UTF-8 failed. Reading the same saved bytes as Windows-1252 allowed review without resaving the response.
 
 The [test program](probe.py) adapts the existing [CBP access probe](../../row_23/research_20261203T022819Z-35c5d659_e09f04be5661/probe.py). The [validation program](check_evidence.py) checks the local record, receipts, response sizes, receipt URLs and times, expected metadata and absence of feature requests. [Validation output](checks.txt) records the checks actually run. Whole-project counts and question registration are coordinator checks. Metadata claims are not substitutes for the blocked data checks.
+
+## Current access finding
+
+The authorized August 2025 query returned one polyline with 3,597 coordinate pairs. Its ZIP includes the unchanged vintage metadata and required acknowledgment. The separate May layer, earlier vintages and full export sizes remain unverified. Use layer 16 for May and check metadata before any transfer. See the [verified follow-up](../research_20261203T193537Z-9fe6a610_d86a1e87d0d7/supplement.md) for the requests, terms and checks. Earlier tests above are retained as history.

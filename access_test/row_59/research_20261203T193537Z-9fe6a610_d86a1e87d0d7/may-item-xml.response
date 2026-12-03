@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8"?><metadata>
+    <idinfo>
+        <citation>
+            <citeinfo>
+                <title>National_Highway_System_NHS</title>
+                <geoform>vector digital data</geoform>
+            </citeinfo>
+        </citation>
+        <descript>
+            <abstract>The National Highway System (NHS) dataset and its geometries was updated on May 01, 2024 from the Federal Highway Administration (FHWA) and is part of the U.S. Department of Transportation (USDOT)/Bureau of Transportation Statistics (BTS) National Transportation Atlas Database (NTAD). The National Highway System consists of roadways important to the nation’s economy, defense, and mobility. The National Highway System (NHS) includes the following subsystems of roadways: Interstate - The Eisenhower Interstate System of highways, Other Principal Arterials - highways in rural and urban areas which provide access between an arterial and a major port, airport, public transportation facility, or other intermodal transportation facility, Strategic Highway Network (STRAHNET) - a network of highways which are important to the United States’ strategic defense policy and which provide defense access, continuity and emergency capabilities for defense purposes, Major Strategic Highway Network Connectors - highways which provide access between major military installations and highways which are part of the Strategic Highway Network, Intermodal Connectors - highways providing access between major intermodal facilities and the other four subsystems making up the National Highway System. A specific highway route may be on more than one subsystem.</abstract>
+            <purpose>The dataset exists to serve the Federal Highway Administration (FHWA) needs in highway planning, policy analysis, and visualization of the NHS database. It is intended for use in understanding and managing the National Highway System, which includes roadways crucial to the nation's economy, defense, and mobility. Also, the dataset is being used by the US DOT to reflect the FHWA-approved technical correction for NHS and STRAHNET.</purpose>
+        </descript>
+        <keywords>
+            <theme>
+                <themekt>None</themekt>
+                <themekey>transportation</themekey>
+                <themekey>National</themekey>
+                <themekey>United States</themekey>
+                <themekey>USA</themekey>
+                <themekey>NTAD</themekey>
+                <themekey>National Transportation Atlas Database</themekey>
+                <themekey>Transportation</themekey>
+                <themekey>Atlas</themekey>
+                <themekey>Database</themekey>
+                <themekey>vector</themekey>
+                <themekey>line</themekey>
+                <themekey>linear Roads</themekey>
+                <themekey>Analysis</themekey>
+                <themekey>Network</themekey>
+                <themekey>Highways</themekey>
+                <themekey>NHS</themekey>
+                <themekey>Highway</themekey>
+                <themekey>Interstate</themekey>
+            </theme>
+        </keywords>
+        <accconst>None</accconst>
+        <useconst>The NHS Version 2024.05.01 database, or any portion thereof, can be freely distributed as long as this metadata entry is included with each distribution. The original metadata entry cannot be modified or deleted from any data transfer. This NTAD dataset is a work of the United States government as defined in 17 U.S.C. § 101 and as such are not protected by any U.S. copyrights. This work is available for unrestricted public use., The NHS Version 2024.05.01 database, or any portion thereof, can be freely distributed as long as this metadata entry is included with each distribution. The original metadata entry cannot be modified or deleted from any data transfer. This NTAD dataset is a work of the United States government as defined in 17 U.S.C. § 101 and as such are not protected by any U.S. copyrights. This work is available for unrestricted public use.</useconst>
+        <datacred>Acknowledgment of the Federal Highway Administration (FHWA) and Bureau of Transportation Statistics (BTS) [distributor].</datacred>
+        <native>Esri ArcGIS 13.4.0.55405</native>
+    </idinfo>
+    <spdoinfo>
+        <direct>Vector</direct>
+        <ptvctinf>
+            <sdtsterm>
+                <sdtstype>String</sdtstype>
+                <ptvctcnt>0</ptvctcnt>
+            </sdtsterm>
+        </ptvctinf>
+    </spdoinfo>
+    <eainfo>
+        <detailed>
+            <enttyp>
+                <enttypl>National_Highway_System_NHS</enttypl>
+            </enttyp>
+            <attr>
+                <attrlabl>OBJECTID</attrlabl>
+                <attrdef>Internal feature number.</attrdef>
+                <attrdefs>Esri</attrdefs>
+                <attrdomv>
+                                        
+                    <udom>Sequential unique whole numbers that are automatically generated.</udom>
+                                    
+                </attrdomv>
+            </attr>
+            <attr>
+                <attrlabl>Shape</attrlabl>
+                <attrdef>Feature geometry.</attrdef>
+                <attrdefs>Esri</attrdefs>
+                <attrdomv>
+                                        
+                    <udom>Coordinates defining the features.</udom>
+                                    
+                </attrdomv>
+            </attr>
+            <attr>
+                <attrlabl>ID</attrlabl>
+            </attr>
+            <attr>
+                <attrlabl>VERSION</attrlabl>
+            </attr>
+            <attr>
+                <attrlabl>YEAR</attrlabl>
+            </attr>
+            <attr>
+                <attrlabl>STFIPS</attrlabl>
+            </attr>
+            <attr>
+                <attrlabl>CTFIPS</attrlabl>
+            </attr>
+            <attr>
+                <attrlabl>ROUTEID</attrlabl>
+            </attr>
+            <attr>
+                <attrlabl>BEGINPOINT</attrlabl>
+            </attr>
+            <attr>
+                <attrlabl>ENDPOINT</attrlabl>
+            </attr>
+            <attr>
+                <attrlabl>SIGN1</attrlabl>
+            </attr>
+            <attr>
+                <attrlabl>SIGNT1</attrlabl>
+            </attr>
+            <attr>
+                <attrlabl>SIGNN1</attrlabl>
+            </attr>
+            <attr>
+                <attrlabl>LNAME</attrlabl>
+            </attr>
+            <attr>
+                <attrlabl>NHS</attrlabl>
+            </attr>
+            <attr>
+                <attrlabl>STATUS</attrlabl>
+            </attr>
+            <attr>
+                <attrlabl>FACID</attrlabl>
+            </attr>
+            <attr>
+                <attrlabl>CONNID</attrlabl>
+            </attr>
+            <attr>
+                <attrlabl>CONNDES</attrlabl>
+            </attr>
+            <attr>
+                <attrlabl>CONNMILES</attrlabl>
+            </attr>
+            <attr>
+                <attrlabl>ACLASS</attrlabl>
+            </attr>
+            <attr>
+                <attrlabl>FCLASS</attrlabl>
+            </attr>
+            <attr>
+                <attrlabl>FACILITYT</attrlabl>
+            </attr>
+            <attr>
+                <attrlabl>THROUGH_LA</attrlabl>
+            </attr>
+            <attr>
+                <attrlabl>SPEED_LIMI</attrlabl>
+            </attr>
+            <attr>
+                <attrlabl>OWNERSHIP</attrlabl>
+            </attr>
+            <attr>
+                <attrlabl>URBANCODE</attrlabl>
+            </attr>
+            <attr>
+                <attrlabl>AADT</attrlabl>
+            </attr>
+            <attr>
+                <attrlabl>AADT_COM</attrlabl>
+            </attr>
+            <attr>
+                <attrlabl>AADT_SINGL</attrlabl>
+            </attr>
+            <attr>
+                <attrlabl>FUT_AADT</attrlabl>
+            </attr>
+            <attr>
+                <attrlabl>FUT_YEAR</attrlabl>
+            </attr>
+            <attr>
+                <attrlabl>MILES</attrlabl>
+            </attr>
+            <attr>
+                <attrlabl>UPDATE_DAT</attrlabl>
+            </attr>
+            <attr>
+                <attrlabl>NHS_ACTION</attrlabl>
+            </attr>
+            <attr>
+                <attrlabl>FILE_NAME</attrlabl>
+            </attr>
+            <attr>
+                <attrlabl>StateName</attrlabl>
+            </attr>
+            <attr>
+                <attrlabl>State_Name</attrlabl>
+            </attr>
+            <attr>
+                <attrlabl>MPO</attrlabl>
+            </attr>
+            <attr>
+                <attrlabl>Shape_Length</attrlabl>
+                <attrdef>Length of feature in internal units.</attrdef>
+                <attrdefs>Esri</attrdefs>
+                <attrdomv>
+                                        
+                    <udom>Positive real numbers that are automatically generated.</udom>
+                                    
+                </attrdomv>
+            </attr>
+        </detailed>
+    </eainfo>
+    <metainfo>
+        <metd>20250519</metd>
+        <metstdn>FGDC Content Standard for Digital Geospatial Metadata</metstdn>
+        <metstdv>FGDC-STD-001-1998</metstdv>
+        <mettc>local time</mettc>
+    </metainfo>
+</metadata>

@@ -94,6 +94,12 @@ For row 48 ([Q-026](../QUESTIONS.md#q-026-ruled)): Test the small direct 2022 Di
 
 For row 58 ([Q-025](../QUESTIONS.md#q-025-ruled)): Retain the original county-pair product through its final 2016–2020 edition for the fixed-list proposal. Leave later county pairs absent; do not substitute previous-state identifiers or carry values forward.
 
+For row 36 ([Q-017](../QUESTIONS.md#q-017-ruled)): Retain discontinued CAINC35 as a historical candidate. Investigate permitted archive access and actual coverage. Leave unpublished later periods absent. Do not substitute total transfers.
+
+For row 46 ([Q-019](../QUESTIONS.md#q-019-ruled)): For the specified Arrest Master File and Vermont incident archive tests, follow temporary links issued by the FBI download service. Keep signed queries in memory. Record the unsigned broker request, destination host and path, retrieval time and a redaction label. Do not use the embedded API key. The 10 MB limit applies.
+
+For row 59 ([Q-022](../QUESTIONS.md#q-022-ruled)): Test and distribute the May 2024 and August 2025 vintages only with the complete original vintage metadata unchanged in each full or partial distribution. Preserve the required acknowledgment. Test one feature.
+
 ### 2.4 Test fetch
 
 - A test fetch is the smallest real request that proves a route returns the data. One file is enough. One API call for one county and one period is enough.
