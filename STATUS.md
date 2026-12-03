@@ -214,6 +214,8 @@ Q-020: Luke supplied the correct version 17 original. Its size and MD5 match Har
 
 - **Row 46:** The national arrest selector lists nine in-period years. Only the 2024 arrest and Vermont incident files have verified sizes. The 58 jurisdiction codes do not establish 522 available state-year archives. Q-019 covers the two specified signed-link tests. Check the unsigned participation inventory for actual selectable years; do not extrapolate sizes or expand the signed-link authorization. [Evidence](access_test/row_46/research_20261203T193537Z-9fe6a610_b68a704a5bb7/supplement.md).
 
+Q-032 and Q-033: Luke authorized Release assets if the two sources are selected. If selected, publish the unchanged CMS Provider of Services originals as public GitHub Release assets. Keep the manifest, addresses, sizes and hashes in Git. Split oversized assets losslessly if necessary. If selected, publish unchanged historical FCC Form 477 fixed broadband deployment originals as public GitHub Release assets. Split oversized files losslessly. Keep source and asset addresses, sizes, hashes and reassembly instructions in Git. This does not establish access or rights to the later Broadband Data Collection files. No asset was transferred. No storage ruling remains open.
+
 <!-- substancenet-supervisor-status:start -->
 ## Supervisor Status
 

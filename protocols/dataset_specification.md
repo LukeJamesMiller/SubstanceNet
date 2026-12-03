@@ -120,6 +120,10 @@ For row 18 ([Q-030](../QUESTIONS.md#q-030-ruled)): If selected, publish the unch
 
 For row 47 ([Q-031](../QUESTIONS.md#q-031-ruled)): If selected, publish the original release files as public GitHub Release assets. Split oversized files losslessly. Keep the ordered parts manifest, reassembly program, hashes, source addresses and provenance in Git.
 
+For row 29 ([Q-032](../QUESTIONS.md#q-032-ruled)): If selected, publish the unchanged CMS Provider of Services originals as public GitHub Release assets. Keep the manifest, addresses, sizes and hashes in Git. Split oversized assets losslessly if necessary.
+
+For row 50 ([Q-033](../QUESTIONS.md#q-033-ruled)): If selected, publish unchanged historical FCC Form 477 fixed broadband deployment originals as public GitHub Release assets. Split oversized files losslessly. Keep source and asset addresses, sizes, hashes and reassembly instructions in Git. This does not establish access or rights to the later Broadband Data Collection files.
+
 ### 2.4 Test fetch
 
 - A test fetch is the smallest real request that proves a route returns the data. One file is enough. One API call for one county and one period is enough.
