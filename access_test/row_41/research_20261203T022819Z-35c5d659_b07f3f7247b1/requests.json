@@ -1,0 +1,281 @@
+[
+  {
+    "name": "fhfa-robots",
+    "method": "GET",
+    "url": "https://www.fhfa.gov/robots.txt",
+    "utc": "2026-12-03T03:33:28.689165+00:00",
+    "status": 200,
+    "headers": {
+      "content-type": "text/plain",
+      "content-length": "2873",
+      "last-modified": "Wed, 18 Nov 2026 19:58:40 GMT"
+    },
+    "body": "fhfa-robots.body",
+    "bytes": 2873,
+    "sha256": "d427ea8d8b9e64bf40f59446e052b61039bd535a83bdd69c3cec1361311fa16f"
+  },
+  {
+    "name": "datasets",
+    "method": "GET",
+    "url": "https://www.fhfa.gov/data/hpi/datasets",
+    "utc": "2026-12-03T03:33:31.726838+00:00",
+    "status": 200,
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "content-length": "544496",
+      "last-modified": "Wed, 02 Dec 2026 21:37:43 GMT"
+    },
+    "body": "datasets.body",
+    "bytes": 544496,
+    "sha256": "1b4de44062ab19ac69e6e488efb60aac5cde0bf433544ea0e914363db7ffc4b8"
+  },
+  {
+    "name": "hpi",
+    "method": "GET",
+    "url": "https://www.fhfa.gov/data/hpi",
+    "utc": "2026-12-03T03:33:31.886835+00:00",
+    "status": 200,
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "content-length": "88741",
+      "last-modified": "Wed, 02 Dec 2026 21:37:05 GMT"
+    },
+    "body": "hpi.body",
+    "bytes": 88741,
+    "sha256": "703673b71975d036c04443f1095095a84c395719b20e282acd61a1759c558230"
+  },
+  {
+    "name": "policies",
+    "method": "GET",
+    "url": "https://www.fhfa.gov/about/website-policies",
+    "utc": "2026-12-03T03:33:32.018473+00:00",
+    "status": 404,
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "content-length": "74935",
+      "last-modified": "Wed, 02 Dec 2026 21:37:52 GMT"
+    },
+    "body": "policies.body",
+    "bytes": 74935,
+    "sha256": "50231d86ef298b95e35f43b20b610c427c7f52f1c1e6d67f615853ecfe45682e"
+  },
+  {
+    "name": "agency-policies",
+    "method": "GET",
+    "url": "https://www.fhfa.gov/about/fhfa-policies",
+    "utc": "2026-12-03T03:33:35.586461+00:00",
+    "status": 200,
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "content-length": "83493",
+      "last-modified": "Wed, 02 Dec 2026 21:37:57 GMT"
+    },
+    "body": "agency-policies.body",
+    "bytes": 83493,
+    "sha256": "4ce53c993244da7bb4a3cf929c8082557a358afa60dfa5a091250d715f2abbcd"
+  },
+  {
+    "name": "privacy",
+    "method": "GET",
+    "url": "https://www.fhfa.gov/about/fhfa-policies/website-privacy-policy",
+    "utc": "2026-12-03T03:33:35.711978+00:00",
+    "status": 200,
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "content-length": "99730",
+      "last-modified": "Wed, 02 Dec 2026 21:38:01 GMT"
+    },
+    "body": "privacy.body",
+    "bytes": 99730,
+    "sha256": "2052ff72714ef70e0912ba3b6323082481c866b9a5143235ac7da4a0f52d5290"
+  },
+  {
+    "name": "faq",
+    "method": "GET",
+    "url": "https://www.fhfa.gov/faqs/hpi",
+    "utc": "2026-12-03T03:33:35.845314+00:00",
+    "status": 200,
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "content-length": "133843",
+      "last-modified": "Wed, 02 Dec 2026 21:38:51 GMT"
+    },
+    "body": "faq.body",
+    "bytes": 133843,
+    "sha256": "daffa9c63904fb9069463f9e48786ff01f299e20b04d19bfd3bf4e8df533e29b"
+  },
+  {
+    "name": "county-map",
+    "method": "GET",
+    "url": "https://www.fhfa.gov/data/dashboard/fhfa-hpi-county-map",
+    "utc": "2026-12-03T03:33:35.982645+00:00",
+    "status": 200,
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "last-modified": "Thu, 03 Dec 2026 03:33:36 GMT"
+    },
+    "body": "county-map.body",
+    "bytes": 78523,
+    "sha256": "6401fa1e5c07adc6af8d07ac654fea0f1b59499744055faccd339ed8f29288d4"
+  },
+  {
+    "name": "working-paper",
+    "method": "GET",
+    "url": "https://www.fhfa.gov/research/papers/wp1601",
+    "utc": "2026-12-03T03:33:36.640980+00:00",
+    "status": 200,
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "content-length": "81380",
+      "last-modified": "Wed, 02 Dec 2026 22:26:45 GMT"
+    },
+    "body": "working-paper.body",
+    "bytes": 81380,
+    "sha256": "b473bef1bf063c7cd5111759df90adf8551c82052e1f23a9d9372670719220e4"
+  },
+  {
+    "name": "technical",
+    "method": "GET",
+    "url": "https://www.fhfa.gov/research/papers/house-price-indexes-hpi-technical-description",
+    "utc": "2026-12-03T03:33:36.767307+00:00",
+    "status": 200,
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "content-length": "77451",
+      "last-modified": "Wed, 02 Dec 2026 21:40:38 GMT"
+    },
+    "body": "technical.body",
+    "bytes": 77451,
+    "sha256": "f7125fc319bd67cad9f44a9a5e31c901cd6f1b224f0a167ca30d2a38276f67ea"
+  },
+  {
+    "name": "county-head",
+    "method": "HEAD",
+    "url": "https://www.fhfa.gov/hpi/download/annual/hpi_at_county.xlsx",
+    "utc": "2026-12-03T03:33:47.251433+00:00",
+    "status": 200,
+    "headers": {
+      "content-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "content-length": "5334194"
+    }
+  },
+  {
+    "name": "local-faq",
+    "method": "GET",
+    "url": "https://www.fhfa.gov/sites/default/files/2026-03/faqs_local_hpis-2025.pdf",
+    "utc": "2026-12-03T03:33:51.306818+00:00",
+    "status": 200,
+    "headers": {
+      "content-type": "application/pdf",
+      "content-length": "147063",
+      "last-modified": "Tue, 31 Mar 2026 13:10:16 GMT"
+    },
+    "body": "local-faq.body",
+    "bytes": 147063,
+    "sha256": "4cab0e4a21b22c1da18973fb24cec1e1db3c6e06cab10d2b8dc80fea2de418d7"
+  },
+  {
+    "name": "reports",
+    "method": "GET",
+    "url": "https://www.fhfa.gov/reports/house-price-index",
+    "utc": "2026-12-03T03:33:51.470051+00:00",
+    "status": 200,
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "content-length": "113371",
+      "last-modified": "Thu, 03 Dec 2026 03:30:09 GMT"
+    },
+    "body": "reports.body",
+    "bytes": 113371,
+    "sha256": "3fae84ec24c358dbb5bf17160a4a2a17298f6b7514c52e54f97bcb88f6b254b9"
+  },
+  {
+    "name": "focus",
+    "method": "GET",
+    "url": "https://www.fhfa.gov/data/hpi/focus-pieces",
+    "utc": "2026-12-03T03:33:51.602690+00:00",
+    "status": 200,
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "content-length": "114817",
+      "last-modified": "Wed, 02 Dec 2026 21:38:31 GMT"
+    },
+    "body": "focus.body",
+    "bytes": 114817,
+    "sha256": "9333fe38224106594a767102ed7ef0142f11f544155a7ed2a991a3d4fdc48f87"
+  },
+  {
+    "name": "related-paper",
+    "method": "GET",
+    "url": "https://www.fhfa.gov/research/papers/wp1604",
+    "utc": "2026-12-03T03:33:51.740085+00:00",
+    "status": 200,
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "content-length": "81260",
+      "last-modified": "Wed, 02 Dec 2026 21:53:25 GMT"
+    },
+    "body": "related-paper.body",
+    "bytes": 81260,
+    "sha256": "ad0735fe0216523eecd73be3251f9a2c8bb096fb7267e516d0fc373f3f894d0d"
+  },
+  {
+    "name": "county-workbook",
+    "method": "GET",
+    "url": "https://www.fhfa.gov/hpi/download/annual/hpi_at_county.xlsx",
+    "utc": "2026-12-03T03:33:51.864070+00:00",
+    "status": 200,
+    "headers": {
+      "content-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "content-length": "5334194"
+    },
+    "body": "county-workbook.body",
+    "bytes": 5334194,
+    "sha256": "534e9fd3224c4d9365300cc1be471bcfe4455b72311263a35e9cb50adf79afd1"
+  },
+  {
+    "name": "growth-paper",
+    "method": "GET",
+    "url": "https://www.fhfa.gov/research/papers/wp1602",
+    "utc": "2026-12-03T03:35:01.051198+00:00",
+    "status": 200,
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "content-length": "80420",
+      "last-modified": "Wed, 02 Dec 2026 22:26:45 GMT"
+    },
+    "body": "growth-paper.body",
+    "bytes": 80420,
+    "sha256": "a23f2e1f80c6e9a0e43e137528d810a99d2d4fbdd9d9f8bf67eb35b7db0d57dc"
+  },
+  {
+    "name": "api-terms",
+    "method": "GET",
+    "url": "https://www.fhfa.gov/about/fhfa-policies/api-terms-of-service",
+    "utc": "2026-12-03T03:35:13.607320+00:00",
+    "status": 200,
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "content-length": "83112",
+      "last-modified": "Wed, 02 Dec 2026 22:46:12 GMT"
+    },
+    "body": "api-terms.body",
+    "bytes": 83112,
+    "sha256": "464d997bd9149a7c7b576caec1ee47dcb3232fec9cd419b9b6ab9bf140f0c19d"
+  },
+  {
+    "name": "web-terms",
+    "method": "GET",
+    "url": "https://www.fhfa.gov/sites/default/files/2023-03/tos.pdf",
+    "utc": "2026-12-03T03:35:17.821185+00:00",
+    "status": 200,
+    "headers": {
+      "content-type": "application/pdf",
+      "content-length": "143908",
+      "last-modified": "Fri, 03 Mar 2023 14:44:51 GMT"
+    },
+    "body": "web-terms.body",
+    "bytes": 143908,
+    "sha256": "ebeba770c3513ec3db29963b99947c9f9b6a27d04fe70c019bf398a6a3410724"
+  }
+]

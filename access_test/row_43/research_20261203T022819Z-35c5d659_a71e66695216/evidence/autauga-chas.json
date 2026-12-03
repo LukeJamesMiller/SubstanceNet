@@ -1,0 +1,287 @@
+{
+ "displayFieldName": "NAME",
+ "fieldAliases": {
+  "OBJECTID": "OBJECTID",
+  "T8_LE50": "T8_LE50",
+  "T8_LE80": "T8_LE80",
+  "T2_LE50_HP2_PCT": "T2_LE50_HP2_PCT",
+  "T3_LE50_SUBST_PCT": "T3_LE50_SUBST_PCT",
+  "T10_LE50_OC_PCT": "T10_LE50_OC_PCT",
+  "T8_LE50_CB50_PCT": "T8_LE50_CB50_PCT",
+  "T2_LE80_HP2_PCT": "T2_LE80_HP2_PCT",
+  "T3_LE80_SUBST_PCT": "T3_LE80_SUBST_PCT",
+  "T10_LE80_OC_PCT": "T10_LE80_OC_PCT",
+  "T8_LE80_CB50_PCT": "T8_LE80_CB50_PCT",
+  "T8_LE50_PCT": "T8_LE50_PCT",
+  "T8_LE80_PCT": "T8_LE80_PCT",
+  "T2_LE30_HP2_PCT": "T2_LE30_HP2_PCT",
+  "T3_LE30_SUBST_PCT": "T3_LE30_SUBST_PCT",
+  "T10_LE30_OC_PCT": "T10_LE30_OC_PCT",
+  "T8_LE30_CB50_PCT": "T8_LE30_CB50_PCT",
+  "AFF_AVAIL_30_R_PCT": "AFF_AVAIL_30_R_PCT",
+  "AFF_AVAIL_50_R_PCT": "AFF_AVAIL_50_R_PCT",
+  "AFF_AVAIL_80_R_PCT": "AFF_AVAIL_80_R_PCT",
+  "AFF_AVAIL_50_O_PCT": "AFF_AVAIL_50_O_PCT",
+  "AFF_AVAIL_80_O_PCT": "AFF_AVAIL_80_O_PCT",
+  "AFF_AVAIL_100_O_PCT": "AFF_AVAIL_100_O_PCT",
+  "SHAPE.AREA": "SHAPE.AREA",
+  "SHAPE.LEN": "SHAPE.LEN",
+  "T8_LE30_PCT": "T8_LE30_PCT",
+  "GEOID": "GEOID",
+  "SF_ELI_CB50_R": "SF_ELI_CB50_R",
+  "SF_LI_CB50_R": "SF_LI_CB50_R",
+  "SF_MI_CB50_R": "SF_MI_CB50_R",
+  "LF_ELI_CB50_R": "LF_ELI_CB50_R",
+  "LF_LI_CB50_R": "LF_LI_CB50_R",
+  "LF_MI_CB50_R": "LF_MI_CB50_R",
+  "SF_ELI_CB50_O": "SF_ELI_CB50_O",
+  "SF_LI_CB50_O": "SF_LI_CB50_O",
+  "SF_MI_CB50_O": "SF_MI_CB50_O",
+  "LF_ELI_CB50_O": "LF_ELI_CB50_O",
+  "LF_LI_CB50_O": "LF_LI_CB50_O",
+  "LF_MI_CB50_O": "LF_MI_CB50_O"
+ },
+ "fields": [
+  {
+   "name": "OBJECTID",
+   "type": "esriFieldTypeOID",
+   "alias": "OBJECTID"
+  },
+  {
+   "name": "T8_LE50",
+   "type": "esriFieldTypeDouble",
+   "alias": "T8_LE50"
+  },
+  {
+   "name": "T8_LE80",
+   "type": "esriFieldTypeDouble",
+   "alias": "T8_LE80"
+  },
+  {
+   "name": "T2_LE50_HP2_PCT",
+   "type": "esriFieldTypeDouble",
+   "alias": "T2_LE50_HP2_PCT"
+  },
+  {
+   "name": "T3_LE50_SUBST_PCT",
+   "type": "esriFieldTypeDouble",
+   "alias": "T3_LE50_SUBST_PCT"
+  },
+  {
+   "name": "T10_LE50_OC_PCT",
+   "type": "esriFieldTypeDouble",
+   "alias": "T10_LE50_OC_PCT"
+  },
+  {
+   "name": "T8_LE50_CB50_PCT",
+   "type": "esriFieldTypeDouble",
+   "alias": "T8_LE50_CB50_PCT"
+  },
+  {
+   "name": "T2_LE80_HP2_PCT",
+   "type": "esriFieldTypeDouble",
+   "alias": "T2_LE80_HP2_PCT"
+  },
+  {
+   "name": "T3_LE80_SUBST_PCT",
+   "type": "esriFieldTypeDouble",
+   "alias": "T3_LE80_SUBST_PCT"
+  },
+  {
+   "name": "T10_LE80_OC_PCT",
+   "type": "esriFieldTypeDouble",
+   "alias": "T10_LE80_OC_PCT"
+  },
+  {
+   "name": "T8_LE80_CB50_PCT",
+   "type": "esriFieldTypeDouble",
+   "alias": "T8_LE80_CB50_PCT"
+  },
+  {
+   "name": "T8_LE50_PCT",
+   "type": "esriFieldTypeDouble",
+   "alias": "T8_LE50_PCT"
+  },
+  {
+   "name": "T8_LE80_PCT",
+   "type": "esriFieldTypeDouble",
+   "alias": "T8_LE80_PCT"
+  },
+  {
+   "name": "T2_LE30_HP2_PCT",
+   "type": "esriFieldTypeDouble",
+   "alias": "T2_LE30_HP2_PCT"
+  },
+  {
+   "name": "T3_LE30_SUBST_PCT",
+   "type": "esriFieldTypeDouble",
+   "alias": "T3_LE30_SUBST_PCT"
+  },
+  {
+   "name": "T10_LE30_OC_PCT",
+   "type": "esriFieldTypeDouble",
+   "alias": "T10_LE30_OC_PCT"
+  },
+  {
+   "name": "T8_LE30_CB50_PCT",
+   "type": "esriFieldTypeDouble",
+   "alias": "T8_LE30_CB50_PCT"
+  },
+  {
+   "name": "AFF_AVAIL_30_R_PCT",
+   "type": "esriFieldTypeDouble",
+   "alias": "AFF_AVAIL_30_R_PCT"
+  },
+  {
+   "name": "AFF_AVAIL_50_R_PCT",
+   "type": "esriFieldTypeDouble",
+   "alias": "AFF_AVAIL_50_R_PCT"
+  },
+  {
+   "name": "AFF_AVAIL_80_R_PCT",
+   "type": "esriFieldTypeDouble",
+   "alias": "AFF_AVAIL_80_R_PCT"
+  },
+  {
+   "name": "AFF_AVAIL_50_O_PCT",
+   "type": "esriFieldTypeDouble",
+   "alias": "AFF_AVAIL_50_O_PCT"
+  },
+  {
+   "name": "AFF_AVAIL_80_O_PCT",
+   "type": "esriFieldTypeDouble",
+   "alias": "AFF_AVAIL_80_O_PCT"
+  },
+  {
+   "name": "AFF_AVAIL_100_O_PCT",
+   "type": "esriFieldTypeDouble",
+   "alias": "AFF_AVAIL_100_O_PCT"
+  },
+  {
+   "name": "SHAPE.AREA",
+   "type": "esriFieldTypeDouble",
+   "alias": "SHAPE.AREA"
+  },
+  {
+   "name": "SHAPE.LEN",
+   "type": "esriFieldTypeDouble",
+   "alias": "SHAPE.LEN"
+  },
+  {
+   "name": "T8_LE30_PCT",
+   "type": "esriFieldTypeDouble",
+   "alias": "T8_LE30_PCT"
+  },
+  {
+   "name": "GEOID",
+   "type": "esriFieldTypeString",
+   "alias": "GEOID",
+   "length": 5
+  },
+  {
+   "name": "SF_ELI_CB50_R",
+   "type": "esriFieldTypeInteger",
+   "alias": "SF_ELI_CB50_R"
+  },
+  {
+   "name": "SF_LI_CB50_R",
+   "type": "esriFieldTypeInteger",
+   "alias": "SF_LI_CB50_R"
+  },
+  {
+   "name": "SF_MI_CB50_R",
+   "type": "esriFieldTypeInteger",
+   "alias": "SF_MI_CB50_R"
+  },
+  {
+   "name": "LF_ELI_CB50_R",
+   "type": "esriFieldTypeInteger",
+   "alias": "LF_ELI_CB50_R"
+  },
+  {
+   "name": "LF_LI_CB50_R",
+   "type": "esriFieldTypeInteger",
+   "alias": "LF_LI_CB50_R"
+  },
+  {
+   "name": "LF_MI_CB50_R",
+   "type": "esriFieldTypeInteger",
+   "alias": "LF_MI_CB50_R"
+  },
+  {
+   "name": "SF_ELI_CB50_O",
+   "type": "esriFieldTypeInteger",
+   "alias": "SF_ELI_CB50_O"
+  },
+  {
+   "name": "SF_LI_CB50_O",
+   "type": "esriFieldTypeInteger",
+   "alias": "SF_LI_CB50_O"
+  },
+  {
+   "name": "SF_MI_CB50_O",
+   "type": "esriFieldTypeInteger",
+   "alias": "SF_MI_CB50_O"
+  },
+  {
+   "name": "LF_ELI_CB50_O",
+   "type": "esriFieldTypeInteger",
+   "alias": "LF_ELI_CB50_O"
+  },
+  {
+   "name": "LF_LI_CB50_O",
+   "type": "esriFieldTypeInteger",
+   "alias": "LF_LI_CB50_O"
+  },
+  {
+   "name": "LF_MI_CB50_O",
+   "type": "esriFieldTypeInteger",
+   "alias": "LF_MI_CB50_O"
+  }
+ ],
+ "features": [
+  {
+   "attributes": {
+    "OBJECTID": 15,
+    "T8_LE50": 5575.0,
+    "T8_LE80": 8535.0,
+    "T2_LE50_HP2_PCT": 45.65,
+    "T3_LE50_SUBST_PCT": 1.17,
+    "T10_LE50_OC_PCT": 1.76,
+    "T8_LE50_CB50_PCT": 42.6,
+    "T2_LE80_HP2_PCT": 33.33,
+    "T3_LE80_SUBST_PCT": 0.76,
+    "T10_LE80_OC_PCT": 1.55,
+    "T8_LE80_CB50_PCT": 30.93,
+    "T8_LE50_PCT": 25.86,
+    "T8_LE80_PCT": 39.59,
+    "T2_LE30_HP2_PCT": 62.02,
+    "T3_LE30_SUBST_PCT": 1.34,
+    "T10_LE30_OC_PCT": 0.77,
+    "T8_LE30_CB50_PCT": 59.83,
+    "AFF_AVAIL_30_R_PCT": 5.15,
+    "AFF_AVAIL_50_R_PCT": 23.18,
+    "AFF_AVAIL_80_R_PCT": 46.09,
+    "AFF_AVAIL_50_O_PCT": 13.96,
+    "AFF_AVAIL_80_O_PCT": 27.43,
+    "AFF_AVAIL_100_O_PCT": 39.85,
+    "SHAPE.AREA": 2208586508.6606302,
+    "SHAPE.LEN": 249970.12054091599,
+    "T8_LE30_PCT": 13.8,
+    "GEOID": "01001",
+    "SF_ELI_CB50_R": 305,
+    "SF_LI_CB50_R": 125,
+    "SF_MI_CB50_R": 15,
+    "LF_ELI_CB50_R": 230,
+    "LF_LI_CB50_R": 0,
+    "LF_MI_CB50_R": 0,
+    "SF_ELI_CB50_O": 350,
+    "SF_LI_CB50_O": 60,
+    "SF_MI_CB50_O": 135,
+    "LF_ELI_CB50_O": 65,
+    "LF_LI_CB50_O": 0,
+    "LF_MI_CB50_O": 0
+   }
+  }
+ ]
+}

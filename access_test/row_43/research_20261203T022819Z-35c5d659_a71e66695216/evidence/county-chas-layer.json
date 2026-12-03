@@ -1,0 +1,357 @@
+{
+ "currentVersion": 10.71,
+ "id": 4,
+ "name": "CHAS",
+ "type": "Feature Layer",
+ "description": "",
+ "geometryType": "esriGeometryPolygon",
+ "sourceSpatialReference": {
+  "wkid": 102100,
+  "latestWkid": 3857
+ },
+ "copyrightText": "",
+ "parentLayer": null,
+ "subLayers": [],
+ "minScale": 9200000,
+ "maxScale": 0,
+ "drawingInfo": {
+  "renderer": {
+   "type": "simple",
+   "symbol": {
+    "type": "esriSFS",
+    "style": "esriSFSSolid",
+    "color": [
+     246,
+     250,
+     205,
+     255
+    ],
+    "outline": {
+     "type": "esriSLS",
+     "style": "esriSLSSolid",
+     "color": [
+      110,
+      110,
+      110,
+      255
+     ],
+     "width": 0.4
+    }
+   },
+   "label": "",
+   "description": ""
+  },
+  "transparency": 0,
+  "labelingInfo": null
+ },
+ "defaultVisibility": true,
+ "extent": {
+  "xmin": -1.99425905397E7,
+  "ymin": 2023662.7031,
+  "xmax": 2.00128474219E7,
+  "ymax": 1.15371273335E7,
+  "spatialReference": {
+   "wkid": 102100,
+   "latestWkid": 3857
+  }
+ },
+ "hasAttachments": false,
+ "htmlPopupType": "esriServerHTMLPopupTypeAsHTMLText",
+ "displayField": "NAME",
+ "typeIdField": null,
+ "subtypeFieldName": null,
+ "subtypeField": null,
+ "defaultSubtypeCode": null,
+ "fields": [
+  {
+   "name": "OBJECTID",
+   "type": "esriFieldTypeOID",
+   "alias": "OBJECTID",
+   "domain": null
+  },
+  {
+   "name": "T8_LE50",
+   "type": "esriFieldTypeDouble",
+   "alias": "T8_LE50",
+   "domain": null
+  },
+  {
+   "name": "T8_LE80",
+   "type": "esriFieldTypeDouble",
+   "alias": "T8_LE80",
+   "domain": null
+  },
+  {
+   "name": "T2_LE50_HP2_PCT",
+   "type": "esriFieldTypeDouble",
+   "alias": "T2_LE50_HP2_PCT",
+   "domain": null
+  },
+  {
+   "name": "T3_LE50_SUBST_PCT",
+   "type": "esriFieldTypeDouble",
+   "alias": "T3_LE50_SUBST_PCT",
+   "domain": null
+  },
+  {
+   "name": "T10_LE50_OC_PCT",
+   "type": "esriFieldTypeDouble",
+   "alias": "T10_LE50_OC_PCT",
+   "domain": null
+  },
+  {
+   "name": "T8_LE50_CB50_PCT",
+   "type": "esriFieldTypeDouble",
+   "alias": "T8_LE50_CB50_PCT",
+   "domain": null
+  },
+  {
+   "name": "T2_LE80_HP2_PCT",
+   "type": "esriFieldTypeDouble",
+   "alias": "T2_LE80_HP2_PCT",
+   "domain": null
+  },
+  {
+   "name": "T3_LE80_SUBST_PCT",
+   "type": "esriFieldTypeDouble",
+   "alias": "T3_LE80_SUBST_PCT",
+   "domain": null
+  },
+  {
+   "name": "T10_LE80_OC_PCT",
+   "type": "esriFieldTypeDouble",
+   "alias": "T10_LE80_OC_PCT",
+   "domain": null
+  },
+  {
+   "name": "T8_LE80_CB50_PCT",
+   "type": "esriFieldTypeDouble",
+   "alias": "T8_LE80_CB50_PCT",
+   "domain": null
+  },
+  {
+   "name": "T8_LE50_PCT",
+   "type": "esriFieldTypeDouble",
+   "alias": "T8_LE50_PCT",
+   "domain": null
+  },
+  {
+   "name": "T8_LE80_PCT",
+   "type": "esriFieldTypeDouble",
+   "alias": "T8_LE80_PCT",
+   "domain": null
+  },
+  {
+   "name": "T2_LE30_HP2_PCT",
+   "type": "esriFieldTypeDouble",
+   "alias": "T2_LE30_HP2_PCT",
+   "domain": null
+  },
+  {
+   "name": "T3_LE30_SUBST_PCT",
+   "type": "esriFieldTypeDouble",
+   "alias": "T3_LE30_SUBST_PCT",
+   "domain": null
+  },
+  {
+   "name": "T10_LE30_OC_PCT",
+   "type": "esriFieldTypeDouble",
+   "alias": "T10_LE30_OC_PCT",
+   "domain": null
+  },
+  {
+   "name": "T8_LE30_CB50_PCT",
+   "type": "esriFieldTypeDouble",
+   "alias": "T8_LE30_CB50_PCT",
+   "domain": null
+  },
+  {
+   "name": "AFF_AVAIL_30_R_PCT",
+   "type": "esriFieldTypeDouble",
+   "alias": "AFF_AVAIL_30_R_PCT",
+   "domain": null
+  },
+  {
+   "name": "AFF_AVAIL_50_R_PCT",
+   "type": "esriFieldTypeDouble",
+   "alias": "AFF_AVAIL_50_R_PCT",
+   "domain": null
+  },
+  {
+   "name": "AFF_AVAIL_80_R_PCT",
+   "type": "esriFieldTypeDouble",
+   "alias": "AFF_AVAIL_80_R_PCT",
+   "domain": null
+  },
+  {
+   "name": "AFF_AVAIL_50_O_PCT",
+   "type": "esriFieldTypeDouble",
+   "alias": "AFF_AVAIL_50_O_PCT",
+   "domain": null
+  },
+  {
+   "name": "AFF_AVAIL_80_O_PCT",
+   "type": "esriFieldTypeDouble",
+   "alias": "AFF_AVAIL_80_O_PCT",
+   "domain": null
+  },
+  {
+   "name": "AFF_AVAIL_100_O_PCT",
+   "type": "esriFieldTypeDouble",
+   "alias": "AFF_AVAIL_100_O_PCT",
+   "domain": null
+  },
+  {
+   "name": "SHAPE",
+   "type": "esriFieldTypeGeometry",
+   "alias": "SHAPE",
+   "domain": null
+  },
+  {
+   "name": "SHAPE.AREA",
+   "type": "esriFieldTypeDouble",
+   "alias": "SHAPE.AREA",
+   "domain": null
+  },
+  {
+   "name": "SHAPE.LEN",
+   "type": "esriFieldTypeDouble",
+   "alias": "SHAPE.LEN",
+   "domain": null
+  },
+  {
+   "name": "T8_LE30_PCT",
+   "type": "esriFieldTypeDouble",
+   "alias": "T8_LE30_PCT",
+   "domain": null
+  },
+  {
+   "name": "GEOID",
+   "type": "esriFieldTypeString",
+   "alias": "GEOID",
+   "length": 5,
+   "domain": null
+  },
+  {
+   "name": "SF_ELI_CB50_R",
+   "type": "esriFieldTypeInteger",
+   "alias": "SF_ELI_CB50_R",
+   "domain": null
+  },
+  {
+   "name": "SF_LI_CB50_R",
+   "type": "esriFieldTypeInteger",
+   "alias": "SF_LI_CB50_R",
+   "domain": null
+  },
+  {
+   "name": "SF_MI_CB50_R",
+   "type": "esriFieldTypeInteger",
+   "alias": "SF_MI_CB50_R",
+   "domain": null
+  },
+  {
+   "name": "LF_ELI_CB50_R",
+   "type": "esriFieldTypeInteger",
+   "alias": "LF_ELI_CB50_R",
+   "domain": null
+  },
+  {
+   "name": "LF_LI_CB50_R",
+   "type": "esriFieldTypeInteger",
+   "alias": "LF_LI_CB50_R",
+   "domain": null
+  },
+  {
+   "name": "LF_MI_CB50_R",
+   "type": "esriFieldTypeInteger",
+   "alias": "LF_MI_CB50_R",
+   "domain": null
+  },
+  {
+   "name": "SF_ELI_CB50_O",
+   "type": "esriFieldTypeInteger",
+   "alias": "SF_ELI_CB50_O",
+   "domain": null
+  },
+  {
+   "name": "SF_LI_CB50_O",
+   "type": "esriFieldTypeInteger",
+   "alias": "SF_LI_CB50_O",
+   "domain": null
+  },
+  {
+   "name": "SF_MI_CB50_O",
+   "type": "esriFieldTypeInteger",
+   "alias": "SF_MI_CB50_O",
+   "domain": null
+  },
+  {
+   "name": "LF_ELI_CB50_O",
+   "type": "esriFieldTypeInteger",
+   "alias": "LF_ELI_CB50_O",
+   "domain": null
+  },
+  {
+   "name": "LF_LI_CB50_O",
+   "type": "esriFieldTypeInteger",
+   "alias": "LF_LI_CB50_O",
+   "domain": null
+  },
+  {
+   "name": "LF_MI_CB50_O",
+   "type": "esriFieldTypeInteger",
+   "alias": "LF_MI_CB50_O",
+   "domain": null
+  }
+ ],
+ "geometryField": {
+  "name": "SHAPE",
+  "type": "esriFieldTypeGeometry",
+  "alias": "SHAPE"
+ },
+ "indexes": [
+  {
+   "name": "R217_SDE_ROWID_UK",
+   "fields": "OBJECTID",
+   "isAscending": true,
+   "isUnique": true,
+   "description": ""
+  },
+  {
+   "name": "A74_IX1",
+   "fields": "SHAPE",
+   "isAscending": true,
+   "isUnique": true,
+   "description": ""
+  }
+ ],
+ "subtypes": [],
+ "relationships": [],
+ "canModifyLayer": true,
+ "canScaleSymbols": false,
+ "hasLabels": false,
+ "capabilities": "Map,Query,Data",
+ "maxRecordCount": 1000,
+ "supportsStatistics": true,
+ "supportsAdvancedQueries": true,
+ "supportedQueryFormats": "JSON, geoJSON",
+ "isDataVersioned": false,
+ "ownershipBasedAccessControlForFeatures": {"allowOthersToQuery": true},
+ "useStandardizedQueries": true,
+ "advancedQueryCapabilities": {
+  "useStandardizedQueries": true,
+  "supportsStatistics": true,
+  "supportsHavingClause": true,
+  "supportsCountDistinct": true,
+  "supportsOrderBy": true,
+  "supportsDistinct": true,
+  "supportsPagination": true,
+  "supportsTrueCurve": true,
+  "supportsReturningQueryExtent": true,
+  "supportsQueryWithDistance": true,
+  "supportsSqlExpression": true
+ },
+ "supportsDatumTransformation": true,
+ "supportsCoordinatesQuantization": true
+}

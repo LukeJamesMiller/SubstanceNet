@@ -41,12 +41,12 @@ A dash means that the row has not been tested. A result applies to the access te
 | 35 | [BLS Quarterly Census of Employment and Wages](row_35/research_20261203T022819Z-35c5d659_1089209081ad/record.md) | Quarterly file; data slice; API | Files denied; slice and API disallowed by robots | CC0 for BLS files | Two HEAD replies were HTTP 403 | Not verified | Not verified | Deferred | — |
 | 36 | [BEA county personal income](row_36/research_20261203T022819Z-35c5d659_72465491415d/record.md) | Public iTable; alternate bulk files and keyed API | None on iTable | Public domain on BEA website | Separate 2025 county income and real GDP cells returned | Selectors offer 2017–2025; detailed transfer archive untested | Whole-file sizes not verified | Ready | Q-017 |
 | 37 | [Census Small Area Income and Poverty Estimates](row_37/research_20261203T022819Z-35c5d659_232b291b8bc1/record.md) | Annual files; optional API and interactive tool | None for files | Open data with source citation | HTTP 200; one state and three county rows | Estimate years 2017–2024; preceding release for 2015 | 1,060-byte test; eight national text files estimated at 6.5 MiB | Ready | — |
-| 38 | Census County Business Patterns | — | — | — | Not tested | — | — | — | — |
+| 38 | [Census County Business Patterns](row_38/research_20261203T022819Z-35c5d659_7b3dd73e37cb/record.md) | Bulk ZIP; interactive tables; API | None for files | Census open-data and citation terms | Domestic header; 16,953 territory records | 2017–2023 files listed | About 84 MiB for seven paired editions | Ready | None |
 | 39 | Census SNAP recipient estimates | — | — | — | Not tested | — | — | — | — |
 | 40 | [HUD Fair Market Rents](row_40/research_20261203T022819Z-35c5d659_592b2e656b75/record.md) | Official revision notices; national files; form; API; GIS | None for notices | Public-domain federal material | HTTP 200; five rents each for 60 areas in FY 2025 revision | FY 2017–2026 annual notices; national base values unverified | Revision 11,643 bytes; legacy archive 10,907,997 bytes | Ready | — |
-| 41 | FHFA House Price Index | — | — | — | Not tested | — | — | — | — |
+| 41 | [FHFA House Price Index](row_41/research_20261203T022819Z-35c5d659_b07f3f7247b1/record.md) | Bulk workbook; map | None for workbook | Public domain | 106,252 county-year records | 2017–2025 in current edition | 5,334,194 bytes | Ready | None |
 | 42 | Census Building Permits Survey | — | — | — | Not tested | — | — | — | — |
-| 43 | HUD Comprehensive Housing Affordability Strategy | — | — | — | Not tested | — | — | — | — |
+| 43 | [HUD Comprehensive Housing Affordability Strategy](row_43/research_20261203T022819Z-35c5d659_a71e66695216/record.md) | HUD GIS query; HUD User file and API leads | None for HUD GIS | Public domain on HUD GIS | One county; 3,221 features in count query | Tested layer undated; separate hosted metadata for 2016–2020 | 6,574-byte sample; archives unknown | Ready | None |
 | 44 | HUD Point-in-Time counts | — | — | — | Not tested | — | — | — | — |
 | 45 | Eviction Lab | — | — | — | Not tested | — | — | — | — |
 | 46 | FBI Crime Data Explorer | — | — | — | Not tested | — | — | — | — |

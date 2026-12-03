@@ -10,7 +10,7 @@ Access test. No source list has been fixed. No collector, snapshot, or dataset c
 
 ## Finished
 
-38 of 61 candidates have been investigated. Of 31 assessed rows, 27 are Ready, one is Out and three await Luke for the primary route. Seven additional rows are technically Deferred.
+41 of 61 candidates have been investigated. Of 34 assessed rows, 30 are Ready, one is Out and three await Luke for the primary route. Seven additional rows are technically Deferred.
 
 - [Row 1: Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk](access_test/row_01/record.md). Ready. Four file requests returned data.
 - [Row 2: Census county population estimates](access_test/row_02/record.md). Ready by bulk file. The main workbook and the suggested extension for age, sex, and race returned data in separate tests. Neither file route needs a key.
@@ -39,7 +39,7 @@ Access test. No source list has been fixed. No collector, snapshot, or dataset c
 
 - [Row 21: DEA NFLIS-Drug public data](access_test/row_21/research_20261203T022819Z-35c5d659_32f1cda76e12/record.md). Needs Luke. The public archive index lists 16 years (2007–2022). The publication guide requires written authorization for distribution for a fee. Q-013 concerns free redistribution only. No account is needed for the ZIP.
 
-[`access_test/progress.json`](access_test/progress.json) indexes investigated rows. [`access_test/SUMMARY.md`](access_test/SUMMARY.md) lists all 61 candidates. Rows 38, 39 and 41 through 61 remain untested. Only the row 46 suggested extension remains uninvestigated.
+[`access_test/progress.json`](access_test/progress.json) indexes investigated rows. [`access_test/SUMMARY.md`](access_test/SUMMARY.md) lists all 61 candidates. Rows 39, 42 and 44 through 61 remain untested. Only the row 46 suggested extension remains uninvestigated.
 
 ## Recovery
 
@@ -98,6 +98,12 @@ The previous run stopped on the HUD User API token exposure in `da57bab`. The CD
 
 - **[HUD Fair Market Rents](access_test/row_40/research_20261203T022819Z-35c5d659_592b2e656b75/record.md) — Ready.** The FY 2025 revision notice publishes five rents for each of 60 areas. The national release index, form, API guide and FY 2020 workbook header returned empty HTTP 202. The legacy GIS service returned application error 500; the documents host robots request returned 403. HUD and GovInfo publication policies cover the notice. Q-006 was not extended to this API. No token was used. Check a newly verified national attachment or changed HUD User access. Do not substitute revisions for the national base schedules.
 
+- **[Census County Business Patterns](access_test/row_38/research_20261203T022819Z-35c5d659_7b3dd73e37cb/record.md) — Ready.** The public Census file route returned 16,953 county-industry records for Puerto Rico and the Island Areas. The domestic ZIP exceeded 10 MB and was checked by header only. The guessed newsroom path returned 404; the API navigation redirected. The open-data and citation terms cover the files. Verify the latest publication before January 2017, historical boundary vintages and the N flag using edition-specific documentation.
+
+- **[FHFA House Price Index](access_test/row_41/research_20261203T022819Z-35c5d659_b07f3f7247b1/record.md) — Ready.** The public-domain workbook contains 25,103 county-year rows for 2017–2025, including 438 blank native indexes. The first website policy lead returned 404. The policy linked from FHFA Policies worked. The worker reached its call limit; offline review verified the workbook. Look for older publication vintages and their boundary definitions, not more years in the current file.
+
+- **[HUD Comprehensive Housing Affordability Strategy](access_test/row_43/research_20261203T022819Z-35c5d659_a71e66695216/record.md) — Ready.** HUD’s public-domain GIS service returned three cost-burden indicators for Autauga County. The tested layer is undated. Four HUD User pages and the dictionary header returned empty 202 replies. The layer metadata lead returned HTML rather than XML. Census tabulation and HUD manual leads returned 404. The Federal Register notices supplied no release inventory. Check the linked CPD Maps Desk Guide and dated county archive links. Do not assign the separate hosted layer’s dates to the test or treat the three indicators as the full county tables. Q-006 does not authorize this HUD User API.
+
 Luke’s operator controls at `0644590` approve ordinary attribution, source citation and non-endorsement conditions. Record and observe those conditions. They do not, on their own, require another permission request.
 
 ## In progress
@@ -118,25 +124,25 @@ Q-001 through Q-012 have been acted on. No owner-supplied access test evidence i
 
 ## Next work
 
-Test untouched candidates starting with Census County Business Patterns. Choose independent hosts where possible. The CDC WONDER droplet and coverage limitations remain separate technical work. Collection still waits for the fixed-source-list ruling.
+Test untouched candidates starting with Census SNAP recipient estimates. Choose independent hosts where possible. The CDC WONDER droplet and coverage limitations remain separate technical work. Collection still waits for the fixed-source-list ruling.
 
 <!-- substancenet-supervisor-status:start -->
 ## Supervisor Status
 
 - **State:** running
 - **Run:** 20261203T022819Z-35c5d659
-- **Updated (UTC):** 2026-12-03T03:31:09.282390+00:00
-- **Completed work units:** 7
-- **Source progress:** 35/61 investigated; 25 Ready; 6 Deferred; 3 Needs Luke; 0 No route; 1 Out
+- **Updated (UTC):** 2026-12-03T03:36:33.943876+00:00
+- **Completed work units:** 8
+- **Source progress:** 38/61 investigated; 27 Ready; 7 Deferred; 3 Needs Luke; 0 No route; 1 Out
 - **Run report path:** results/20261203T022819Z-35c5d659.md
-- **Run API estimate:** $21.293352
-- **Project API estimate:** $83.978856
+- **Run API estimate:** $23.903070
+- **Project API estimate:** $86.588573
 
 **Latest source investigations (subject to coordinator review)**
 
-Row 35: partial. Recommend Deferred for row 35. The BLS catalog confirms quarterly county employment and wages by industry and a CC0 license for the file distribution. Both first-party file header requests returned HTTP 403. The QCEW Open Data Access and BLS Public Data API hosts prohibit automated requests, so neither was queried. No county observations, release inventory, or data-file sizes were verified. Validation passed for all 24 access-record fields, 22 request records, and 19 public evidence files. Four documentation originals containing incidental website credentials were quarantined; the public copies contain eight verified redactions and no scientific data. Resume when an official file route is newly verified or access changes.
-Row 37: complete. Recommend Ready by official bulk file. The Census Bureau returned the 1,060-byte 2024 Delaware file without credentials or consent. Validation confirmed one state row and three county rows with poverty and median household income estimates, confidence limits, and unchanged state-only blanks. All 24 response hashes, eight reused policy and robots hashes, and the credential scan passed. The archive lists estimate years 2017–2024 but no 2025 edition; the latest identified release before January 2017 was for estimate year 2015. Historical county rosters, model changes, and exact file sizes remain unverified.
-Row 40: partial. Source API-call limit reached. Preserved artifacts require review.
+Row 38: complete. Recommend Ready for row 38 by official Census bulk files. The 2023 domestic county ZIP returned HTTP 200 headers advertising 12,919,520 bytes; no body was requested because it exceeds 10 MB. The separate 182,975-byte Puerto Rico and Island Areas ZIP returned 16,953 distinct county-code and industry records across five jurisdictions. The archive lists both county file variants for all seven verified in-scope reference years, 2017–2023. No 2024 or 2025 edition was verified. The latest release dated before January 2017, historical county boundary vintages, and the precise meaning of the observed N marker remain unverified. The 24-field record, request provenance, retained hashes, archive integrity, and credential-pattern checks passed.
+Row 41: partial. Source API-call limit reached. Preserved artifacts require review.
+Row 43: complete. Recommend Ready for HUD’s public county indicator service under Q-001. It returned one Autauga County record with three cost-burden indicators and reported 3,221 feature records overall. The tested layer does not state its data vintage. A separate hosted layer documents the 2016–2020 edition, but no hosted data were fetched under Esri’s terms. HUD User’s program, download, FAQ, and API guide requests all returned empty HTTP 202 responses. Original county files, release coverage, suppression rules, and archive sizes remain unverified. No token was used. Validation passed for all 24 required fields, 24 new request records, and 18 reused provenance records.
 
 **Reason**
 

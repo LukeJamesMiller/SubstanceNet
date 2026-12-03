@@ -1,0 +1,395 @@
+<html lang="en">
+
+<head>
+<title>Layer: CHAS (ID: 4)</title>
+<link href="/arcgis/rest/static/main.css" rel="stylesheet" type="text/css"/>
+</head>
+
+<body>
+
+<table width="100%" class="userTable">
+ <tr>
+ <td class="titlecell">
+ ArcGIS REST Services Directory
+ </td>
+ <td align="right">
+   <a href="https://egis.hud.gov/arcgis/rest/login">Login</a>
+       
+            | <a href="https://egis.hud.gov/arcgis/tokens/">Get Token</a>
+       </td>
+ </tr>
+</table>
+<table width="100%" class="navTable">
+<tr valign="top">
+<td class="breadcrumbs">
+<a href="/arcgis/rest/services">Home</a>
+
+  &gt; <a href="/arcgis/rest/services">services</a>
+  
+  &gt; <a href="/arcgis/rest/services/cpdmaps">cpdmaps</a>
+  
+  &gt; <a href="/arcgis/rest/services/cpdmaps/AcsThematicCounty/MapServer">AcsThematicCounty (MapServer)</a>
+  
+  &gt; <a href="/arcgis/rest/services/cpdmaps/AcsThematicCounty/MapServer/4">CHAS</a>
+  </td>
+<td align="right">
+<a href="https://egis.hud.gov/arcgis/sdk/rest/02ss/02ss00000057000000.htm" target="_blank">Help</a> | <a href="https://egis.hud.gov/arcgis/rest/services/cpdmaps/AcsThematicCounty/MapServer/4?f=help" target="_blank">API Reference</a>
+</td>
+</tr>
+</table><table>
+  <tr>
+  <td class="apiref">
+  <a href="?f=pjson" target="_blank">JSON</a>
+    </td>
+  </tr>
+  </table>
+  <h2>Layer: CHAS (ID: 4)</h2>
+
+<div class="rbody">
+
+<b>Name:</b> CHAS<br/><br/>
+
+<b>Display Field:</b> NAME<br/><br/>
+
+<b>Type: </b> Feature Layer<br/><br/>
+
+<b>Geometry Type:</b> esriGeometryPolygon<br/><br/>
+
+<b>Description: </b> <br/><br/>
+
+<b>Copyright Text: </b> <br/><br/>
+
+<b>Default Visibility: true</b> <br/><br/>
+<b>MaxRecordCount: </b> 1000<br/><br/>
+<b>Supported Query Formats: </b> JSON, geoJSON<br/><br/>
+<b>Min Scale: </b> 9200000<br/><br/>
+<b>Max Scale: </b> 0<br/><br/>
+<b>Supports Advanced Queries: </b> true<br/><br/>
+<b>Supports Statistics: </b> true<br/><br/>
+<b>Has Labels: </b> false<br/><br/>
+<b>Can Modify Layer: </b> true<br/><br/>
+<b>Can Scale Symbols: </b> false<br/><br/>
+<b>Use Standardized Queries: </b> true<br/><br/>
+<b>Supports Datum Transformation: </b> true<br/><br/>
+<b>Extent:</b>
+<ul>
+
+
+XMin: -1.99425905397E7<br/>
+YMin: 2023662.7031<br/>
+XMax: 2.00128474219E7<br/>
+YMax: 1.15371273335E7<br/>
+
+	Spatial Reference: 102100
+&nbsp;(3857)
+<br/><br/>
+	</ul>
+<br/>
+
+<b>Drawing Info: </b>
+<ul>
+<i>Renderer: </i>
+<ul><i>Simple Renderer:</i><br/>
+  <i>Symbol: </i> <ul><i>Style: </i> esriSFSSolid<br/>
+<i>Color: </i> 
+[246, 250, 205, 255] <br/>
+<i>Outline: </i>
+<ul>
+  <i>Style: </i> esriSLSSolid<br/>
+<i>Color: </i> 
+[110, 110, 110, 255] <br/>
+<i>Width: </i> 0</ul>
+</ul>
+<i>Label: </i> <br/>
+<i>Description: </i> </ul>
+<i>Transparency: </i> 0<br/>
+<i>Labeling Info: </i>
+<ul>
+</ul></ul>
+
+
+<b>Advanced Query Capabilities: </b>
+<ul>
+  
+
+Supports Statistics: true<br/>
+Supports OrderBy: true<br/>
+Supports Distinct: true<br/>
+Supports Pagination: true<br/>
+Supports TrueCurve: true<br/>
+Supports Returning Query Extent: true<br/>
+Supports Query With Distance: true<br/>
+Supports Sql Expression: true<br/>
+Supports Query With ResultType: false<br/>
+Supports Returning Geometry Centroid: false<br/>
+</ul>
+
+<br/>
+<b>HasZ: false</b><br/><br/>
+<b>HasM: false</b> <br/><br/>
+
+<b>Has Attachments: </b> false<br/><br/>
+
+<b>HTML Popup Type: </b> esriServerHTMLPopupTypeAsHTMLText<br/><br/>
+
+<b>Type ID Field: </b> null<br/><br/>
+
+<b>Fields: </b>
+<ul>
+<li>
+    OBJECTID<i>
+(
+type: esriFieldTypeOID, alias: OBJECTID
+)
+</i></li>
+  <li>
+    T8_LE50<i>
+(
+type: esriFieldTypeDouble, alias: T8_LE50
+)
+</i></li>
+  <li>
+    T8_LE80<i>
+(
+type: esriFieldTypeDouble, alias: T8_LE80
+)
+</i></li>
+  <li>
+    T2_LE50_HP2_PCT<i>
+(
+type: esriFieldTypeDouble, alias: T2_LE50_HP2_PCT
+)
+</i></li>
+  <li>
+    T3_LE50_SUBST_PCT<i>
+(
+type: esriFieldTypeDouble, alias: T3_LE50_SUBST_PCT
+)
+</i></li>
+  <li>
+    T10_LE50_OC_PCT<i>
+(
+type: esriFieldTypeDouble, alias: T10_LE50_OC_PCT
+)
+</i></li>
+  <li>
+    T8_LE50_CB50_PCT<i>
+(
+type: esriFieldTypeDouble, alias: T8_LE50_CB50_PCT
+)
+</i></li>
+  <li>
+    T2_LE80_HP2_PCT<i>
+(
+type: esriFieldTypeDouble, alias: T2_LE80_HP2_PCT
+)
+</i></li>
+  <li>
+    T3_LE80_SUBST_PCT<i>
+(
+type: esriFieldTypeDouble, alias: T3_LE80_SUBST_PCT
+)
+</i></li>
+  <li>
+    T10_LE80_OC_PCT<i>
+(
+type: esriFieldTypeDouble, alias: T10_LE80_OC_PCT
+)
+</i></li>
+  <li>
+    T8_LE80_CB50_PCT<i>
+(
+type: esriFieldTypeDouble, alias: T8_LE80_CB50_PCT
+)
+</i></li>
+  <li>
+    T8_LE50_PCT<i>
+(
+type: esriFieldTypeDouble, alias: T8_LE50_PCT
+)
+</i></li>
+  <li>
+    T8_LE80_PCT<i>
+(
+type: esriFieldTypeDouble, alias: T8_LE80_PCT
+)
+</i></li>
+  <li>
+    T2_LE30_HP2_PCT<i>
+(
+type: esriFieldTypeDouble, alias: T2_LE30_HP2_PCT
+)
+</i></li>
+  <li>
+    T3_LE30_SUBST_PCT<i>
+(
+type: esriFieldTypeDouble, alias: T3_LE30_SUBST_PCT
+)
+</i></li>
+  <li>
+    T10_LE30_OC_PCT<i>
+(
+type: esriFieldTypeDouble, alias: T10_LE30_OC_PCT
+)
+</i></li>
+  <li>
+    T8_LE30_CB50_PCT<i>
+(
+type: esriFieldTypeDouble, alias: T8_LE30_CB50_PCT
+)
+</i></li>
+  <li>
+    AFF_AVAIL_30_R_PCT<i>
+(
+type: esriFieldTypeDouble, alias: AFF_AVAIL_30_R_PCT
+)
+</i></li>
+  <li>
+    AFF_AVAIL_50_R_PCT<i>
+(
+type: esriFieldTypeDouble, alias: AFF_AVAIL_50_R_PCT
+)
+</i></li>
+  <li>
+    AFF_AVAIL_80_R_PCT<i>
+(
+type: esriFieldTypeDouble, alias: AFF_AVAIL_80_R_PCT
+)
+</i></li>
+  <li>
+    AFF_AVAIL_50_O_PCT<i>
+(
+type: esriFieldTypeDouble, alias: AFF_AVAIL_50_O_PCT
+)
+</i></li>
+  <li>
+    AFF_AVAIL_80_O_PCT<i>
+(
+type: esriFieldTypeDouble, alias: AFF_AVAIL_80_O_PCT
+)
+</i></li>
+  <li>
+    AFF_AVAIL_100_O_PCT<i>
+(
+type: esriFieldTypeDouble, alias: AFF_AVAIL_100_O_PCT
+)
+</i></li>
+  <li>
+    SHAPE<i>
+(
+type: esriFieldTypeGeometry, alias: SHAPE
+)
+</i></li>
+  <li>
+    SHAPE.AREA<i>
+(
+type: esriFieldTypeDouble, alias: SHAPE.AREA
+)
+</i></li>
+  <li>
+    SHAPE.LEN<i>
+(
+type: esriFieldTypeDouble, alias: SHAPE.LEN
+)
+</i></li>
+  <li>
+    T8_LE30_PCT<i>
+(
+type: esriFieldTypeDouble, alias: T8_LE30_PCT
+)
+</i></li>
+  <li>
+    GEOID<i>
+(
+type: esriFieldTypeString, alias: GEOID, length: 5
+)
+</i></li>
+  <li>
+    SF_ELI_CB50_R<i>
+(
+type: esriFieldTypeInteger, alias: SF_ELI_CB50_R
+)
+</i></li>
+  <li>
+    SF_LI_CB50_R<i>
+(
+type: esriFieldTypeInteger, alias: SF_LI_CB50_R
+)
+</i></li>
+  <li>
+    SF_MI_CB50_R<i>
+(
+type: esriFieldTypeInteger, alias: SF_MI_CB50_R
+)
+</i></li>
+  <li>
+    LF_ELI_CB50_R<i>
+(
+type: esriFieldTypeInteger, alias: LF_ELI_CB50_R
+)
+</i></li>
+  <li>
+    LF_LI_CB50_R<i>
+(
+type: esriFieldTypeInteger, alias: LF_LI_CB50_R
+)
+</i></li>
+  <li>
+    LF_MI_CB50_R<i>
+(
+type: esriFieldTypeInteger, alias: LF_MI_CB50_R
+)
+</i></li>
+  <li>
+    SF_ELI_CB50_O<i>
+(
+type: esriFieldTypeInteger, alias: SF_ELI_CB50_O
+)
+</i></li>
+  <li>
+    SF_LI_CB50_O<i>
+(
+type: esriFieldTypeInteger, alias: SF_LI_CB50_O
+)
+</i></li>
+  <li>
+    SF_MI_CB50_O<i>
+(
+type: esriFieldTypeInteger, alias: SF_MI_CB50_O
+)
+</i></li>
+  <li>
+    LF_ELI_CB50_O<i>
+(
+type: esriFieldTypeInteger, alias: LF_ELI_CB50_O
+)
+</i></li>
+  <li>
+    LF_LI_CB50_O<i>
+(
+type: esriFieldTypeInteger, alias: LF_LI_CB50_O
+)
+</i></li>
+  <li>
+    LF_MI_CB50_O<i>
+(
+type: esriFieldTypeInteger, alias: LF_MI_CB50_O
+)
+</i></li>
+  </ul><br/>
+
+<b>Supported Operations</b>:
+
+&nbsp;&nbsp;<a href="/arcgis/rest/services/cpdmaps/AcsThematicCounty/MapServer/4/query">Query</a>
+
+&nbsp;&nbsp;<a href="/arcgis/rest/services/cpdmaps/AcsThematicCounty/MapServer/4/generateRenderer">Generate Renderer</a>
+&nbsp;&nbsp;<a href="/arcgis/rest/services/cpdmaps/AcsThematicCounty/MapServer/4?f=pjson&returnUpdates=true&">Return Updates</a><br/><br/>
+&nbsp;&nbsp;<a href="/arcgis/rest/services/cpdmaps/AcsThematicCounty/MapServer/4/iteminfo">Iteminfo</a>
+&nbsp;&nbsp;<a href="/arcgis/rest/services/cpdmaps/AcsThematicCounty/MapServer/4/thumbnail">Thumbnail</a>
+&nbsp;&nbsp;<a href="/arcgis/rest/services/cpdmaps/AcsThematicCounty/MapServer/4/metadata">Metadata</a></div>
+
+<br/><br/>
+
+</body>
+
+</html>

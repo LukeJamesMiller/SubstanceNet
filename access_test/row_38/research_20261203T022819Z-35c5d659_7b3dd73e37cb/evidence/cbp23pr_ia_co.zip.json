@@ -1,0 +1,35 @@
+{
+  "url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23pr_ia_co.zip",
+  "method": "GET",
+  "utc": "2026-12-03T03:33:56.136255+00:00",
+  "user_agent": "SubstanceNet-collector (research dataset; University of Missouri-Kansas City)",
+  "status": 200,
+  "headers": {
+    "Date": "Thu, 03 Dec 2026 03:33:56 GMT",
+    "Content-Type": "application/zip",
+    "Content-Length": "182975",
+    "Connection": "close",
+    "Content-Security-Policy": "default-src 'self' 'unsafe-inline' 'unsafe-eval' census.gov *.census.gov http://www.census.gov assets.adobedtm.com www.googletagmanager.com https://dpm.demdex.net https://cm.everesttech.net https://uscensusbureau.demdex.net dap.digitalgov.gov www.google-analytics.com https://static.cloudflareinsights.com; frame-ancestors 'self';",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-Content-Type-Options": "nosniff",
+    "Cache-Control": "public, max-age=14400",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Last-Modified": "Thu, 26 Jun 2025 12:00:29 GMT",
+    "Accept-Ranges": "bytes",
+    "Server-Timing": "cfEdge;dur=18,cfOrigin;dur=0",
+    "Vary": "Accept-Encoding",
+    "X-XSS-Protection": "1; mode=block",
+    "Strict-Transport-Security": "max-age=31536000",
+    "Age": "458879",
+    "expires": "Thu, 03 Dec 2026 07:33:56 GMT",
+    "cf-cache-status": "HIT",
+    "Server": "cloudflare",
+    "CF-RAY": "a63f83423d508c5d-EWR"
+  },
+  "bytes": 182975,
+  "sha256": "d6aef1604af728969ea185db0b5aaa197bed95d40cf83354a7dc315d24f37d31",
+  "body": "cbp23pr_ia_co.zip",
+  "omitted_response_headers": [
+    "set-cookie"
+  ]
+}

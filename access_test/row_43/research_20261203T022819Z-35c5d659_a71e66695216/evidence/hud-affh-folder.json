@@ -1,0 +1,34 @@
+{
+ "currentVersion": 10.71,
+ "folders": [],
+ "services": [
+  {
+   "name": "affh/AffhtMapService",
+   "type": "MapServer"
+  },
+  {
+   "name": "affh/AFFHTReportService",
+   "type": "MapServer"
+  },
+  {
+   "name": "affh/AFFHTReports",
+   "type": "GPServer"
+  },
+  {
+   "name": "affh/createWebMap",
+   "type": "GPServer"
+  },
+  {
+   "name": "affh/SaveMaps",
+   "type": "FeatureServer"
+  },
+  {
+   "name": "affh/SaveMaps",
+   "type": "MapServer"
+  },
+  {
+   "name": "affh/WebMaps",
+   "type": "MapServer"
+  }
+ ]
+}

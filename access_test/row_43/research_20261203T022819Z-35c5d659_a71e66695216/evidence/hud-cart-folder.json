@@ -1,0 +1,26 @@
+{
+ "currentVersion": 10.71,
+ "folders": [],
+ "services": [
+  {
+   "name": "cart/CARTMapService",
+   "type": "MapServer"
+  },
+  {
+   "name": "cart/CARTReports",
+   "type": "GPServer"
+  },
+  {
+   "name": "cart/ConfigService",
+   "type": "FeatureServer"
+  },
+  {
+   "name": "cart/ConfigService",
+   "type": "MapServer"
+  },
+  {
+   "name": "cart/WebMaps",
+   "type": "MapServer"
+  }
+ ]
+}

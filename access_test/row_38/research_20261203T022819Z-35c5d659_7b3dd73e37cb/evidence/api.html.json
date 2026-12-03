@@ -1,0 +1,36 @@
+{
+  "url": "https://www.census.gov/programs-surveys/cbp/data/api.html",
+  "method": "GET",
+  "utc": "2026-12-03T03:33:25.223489+00:00",
+  "user_agent": "SubstanceNet-collector (research dataset; University of Missouri-Kansas City)",
+  "status": 301,
+  "headers": {
+    "Date": "Thu, 03 Dec 2026 03:33:25 GMT",
+    "Content-Type": "text/html;charset=utf-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "close",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "SAMEORIGIN",
+    "Location": "https://www.census.gov/data/developers/data-sets/cbp-zbp/cbp-api.html",
+    "Access-Control-Allow-Origin": "*",
+    "Speculation-Rules": "\"/cdn-cgi/speculation\"",
+    "Content-Security-Policy": "default-src 'self' 'unsafe-inline' 'unsafe-eval' mailto: data: census.gov *.census.gov http://www.census.gov house.gov *.house.gov senate.gov *.senate.gov *.ssa.gov *.shorthand.com *.ytimg.com *.youtube.com *.twitter.com *.facebook.net *.facebook.com touchpoints.app.cloud.gov *.google-analytics.com *.google.com *.gstatic.com *.googleapis.com *.googlecode.com *.googletagmanager.com *.doubleclick.net *.jquery.com *.govdelivery.com *.highcharts.com *.adobe.com *.adobedtm.com *.amsadobe.com *.demdex.net *.omtrdc.net *.everesttech.net *.arcgisonline.com *.digitalgov.gov *.tableau.com *.instagram.com *.static.cloudflareinsights.com https://static.cloudflareinsights.com *.go-mpulse.net *.askstat.io *.c-span.org sitecatalyst.omniture.com authorize.omniture.com;",
+    "X-XSS-Protection": "1; mode=block",
+    "Cache-Control": "no-store",
+    "Vary": "Origin",
+    "expect-ct": "max-age=86400, enforce",
+    "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "cf-cache-status": "DYNAMIC",
+    "Server-Timing": "cfEdge;dur=9,cfOrigin;dur=140",
+    "Server": "cloudflare",
+    "CF-RAY": "a63f8280df0142a0-EWR"
+  },
+  "bytes": 320520,
+  "sha256": "2da52a3b59a2583aa7c1c720651a89511fe019be3b1bf9a1e9a00f6a50b2258f",
+  "body": "api.html",
+  "omitted_response_headers": [
+    "set-cookie",
+    "set-cookie"
+  ]
+}

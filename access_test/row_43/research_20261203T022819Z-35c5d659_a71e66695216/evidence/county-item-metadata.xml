@@ -1,0 +1,2207 @@
+<?xml version="1.0" encoding="UTF-8"?><metadata>
+    <idinfo>
+        <citation>
+            <citeinfo>
+                <pubdate>20230821</pubdate>
+                <title>ACS 5YR CHAS Estimate Data by County</title>
+                <geoform>vector digital data</geoform>
+            </citeinfo>
+        </citation>
+        <descript>
+            <abstract>The U.S. Department of Housing and Urban Development (HUD) periodically receives &amp;quot;custom tabulations&amp;quot; of Census data from the U.S. Census Bureau that are largely not available through standard Census products. These datasets, known as &amp;quot;CHAS&amp;quot; (Comprehensive Housing Affordability Strategy) data, demonstrate the extent of housing problems and housing needs, particularly for low income households. The primary purpose of CHAS data is to demonstrate the number of households in need of housing assistance. This is estimated by the number of households that have certain housing problems and have income low enough to qualify for HUD’s programs (primarily 30, 50, and 80 percent of median income). CHAS data provides counts of the numbers of households that fit these HUD-specified characteristics in a variety of geographic areas. In addition to estimating low-income housing needs, CHAS data contributes to a more comprehensive market analysis by documenting issues like lead paint risks, &amp;quot;affordability mismatch,&amp;quot; and the interaction of affordability with variables like age of homes, number of bedrooms, and type of building.This dataset is a special tabulation of the 2016-2020 American Community Survey (ACS) and reflects conditions over that time period. The dataset uses custom HUD Area Median Family Income (HAMFI) figures calculated by HUD PDR staff based on 2016-2020 ACS income data. CHAS datasets are used by Federal, State, and Local governments to plan how to spend, and distribute HUD program funds. To learn more about the Comprehensive Housing Affordability Strategy (CHAS), visit: https://www.huduser.gov/portal/datasets/cp.html, for questions about the spatial attribution of this dataset, please reach out to us at GISHelpdesk@hud.gov. To learn more about the American Community Survey (ACS), and associated datasets visit: https://www.census.gov/programs-surveys/acs  Data Dictionary: DD_ACS 5-Year CHAS Estimate Data by County Date of Coverage: 2016-2020</abstract>
+            <purpose>Comprehensive Housing Affordability Strategy (CHAS) data documenting the extent of housing problems and housing needs, particularly for low income households, at the County level. This is estimated by the number of households that have certain housing problems and have income low enough to qualify for HUD’s programs (primarily 30, 50, and 80 percent of median income).</purpose>
+        </descript>
+        <status>
+            <progress>In work</progress>
+            <update>Biannually</update>
+        </status>
+        <spdom>
+            <bounding>
+                <westbc>-179.147339</westbc>
+                <eastbc>179.778467</eastbc>
+                <northbc>71.390482</northbc>
+                <southbc>17.881327</southbc>
+            </bounding>
+        </spdom>
+        <keywords>
+            <theme>
+                <themekt>None</themekt>
+                <themekey>U.S. Department of Housing and Urban Development</themekey>
+                <themekey>HUD</themekey>
+                <themekey>Census</themekey>
+                <themekey>American Community Survey</themekey>
+                <themekey>ACS</themekey>
+                <themekey>Comprehensive Housing Affordability Strategy</themekey>
+                <themekey>CHAS</themekey>
+                <themekey>Estimates</themekey>
+                <themekey>Community Indicators</themekey>
+                <themekey>County</themekey>
+                <themekey>hud.official.content</themekey>
+            </theme>
+            <theme>
+                <themekt>ISO 19115 Topic Category</themekt>
+                <themekey>Boundaries</themekey>
+                <themekey>Economy</themekey>
+                <themekey>Location</themekey>
+                <themekey>Society</themekey>
+            </theme>
+            <theme>
+                <themekt>NGDA Portfolio Themes</themekt>
+                <themekey>Governmental Units</themekey>
+                <themekey>Administrative and Statistical Boundaries</themekey>
+            </theme>
+            <place>
+                <placekt>None</placekt>
+                <placekey>United States</placekey>
+                <placekey>Puerto Rico</placekey>
+                <placekey>and U.S. Island Areas</placekey>
+            </place>
+        </keywords>
+        <accconst>Other Constraints</accconst>
+        <useconst>HUD and the dataset and metadata authors assume no responsibility for the use or misuse of the dataset. No warranty, expressed or implied is made with regard to the accuracy of the spatial accuracy, and no liability is assumed by the U.S. Government in general, the dataset creators or the U.S. Department of Housing and Urban Development specifically, as to the spatial or attribute accuracy of the data.</useconst>
+        <ptcontac>
+            <cntinfo>
+                <cntorgp>
+                    <cntorg>Department of Housing and Urban Development, Office of Policy Development and Research</cntorg>
+                    <cntper>HUD eGIS Team</cntper>
+                </cntorgp>
+                <cntaddr>
+                    <addrtype>mailing</addrtype>
+                    <address>451 7th Street SW rm. 8126</address>
+                    <city>Washington</city>
+                    <state>D.C.</state>
+                    <postal>20410-0001</postal>
+                    <country>US</country>
+                </cntaddr>
+                <cntvoice>202-708-1112</cntvoice>
+                <cntemail>GIShelpdesk@hud.gov</cntemail>
+            </cntinfo>
+        </ptcontac>
+        <browse>
+            <browsen>https://hud.maps.arcgis.com/sharing/rest/content/items/dbcc9ba4a4144a6d823b4d429d2b97c6/info/thumbnail/thumbnail.png?</browsen>
+            <browsed>Marginal and subscript text featuring image of geographic feature content. Department of Housing and Urban Development and eGIS logo in bottom right.</browsed>
+            <browset>PNG</browset>
+        </browse>
+        <datacred>U.S. Department of Housing and Urban Development,
+
+U.S. Census Bureau</datacred>
+        <secinfo>
+            <secsys>United States Federal Classification System</secsys>
+            <secclass>Unclassified</secclass>
+            <sechandl>At will.</sechandl>
+        </secinfo>
+        <native>Esri ArcGIS 12.9.3.32739</native>
+    </idinfo>
+    <spdoinfo>
+        <direct>Vector</direct>
+        <ptvctinf>
+            <sdtsterm>
+                <sdtstype>GT-polygon composed of chains</sdtstype>
+                <ptvctcnt>3221</ptvctcnt>
+            </sdtsterm>
+        </ptvctinf>
+    </spdoinfo>
+    <eainfo>
+        <detailed>
+            <enttyp>
+                <enttypl>ACS 5YR CHAS Estimate Data by County</enttypl>
+                <enttypd>Comprehensive Housing Affordability Strategy (CHAS) data documenting the extent of housing problems and housing needs, particularly for low income households, at the County level.</enttypd>
+                <enttypds>U.S. Department of Housing and Urban Development</enttypds>
+            </enttyp>
+            <attr>
+                <attrlabl>OBJECTID</attrlabl>
+                <attrdef>In ArcGIS, a system-managed value that uniquely identifies a record or feature.</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+                <attrdomv>
+                                        
+                    <udom>Sequential unique whole numbers that are automatically generated.</udom>
+                                    
+                </attrdomv>
+            </attr>
+            <attr>
+                <attrlabl>GEOID</attrlabl>
+                <attrdef>Geographic Identifier - fully concatenated geographic code (State FIPS and district number)</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>STATE</attrlabl>
+                <attrdef>Census 2-digit FIPS State Code</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>COUNTY</attrlabl>
+                <attrdef>Census 5-digit FIPS County Code</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>NAME</attrlabl>
+                <attrdef>Name of County</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>SHAPE</attrlabl>
+                <attrdef>The characteristic appearance or visible form of a geographic object as represented on a map</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+                <attrdomv>
+                                        
+                    <udom>Coordinates defining the features.</udom>
+                                    
+                </attrdomv>
+            </attr>
+            <attr>
+                <attrlabl>T2_EST1</attrlabl>
+                <attrdef>Total: Occupied housing units</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T8_EST69</attrlabl>
+                <attrdef>Renter occupied AND household income is less than or equal to 30% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T8_EST82</attrlabl>
+                <attrdef>Renter occupied AND household income is greater than 30% but less than or equal to 50% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T8_EST95</attrlabl>
+                <attrdef>Renter occupied AND household income is greater than 50% but less than or equal to 80% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T8_EST108</attrlabl>
+                <attrdef>Renter occupied AND household income is greater than 80% but less than or equal to 100% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T8_EST68</attrlabl>
+                <attrdef>Renter occupied</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T8_EST3</attrlabl>
+                <attrdef>Owner occupied AND household income is less than or equal to 30% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T8_EST16</attrlabl>
+                <attrdef>Owner occupied AND household income is greater than 30% but less than or equal to 50% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T8_EST29</attrlabl>
+                <attrdef>Owner occupied AND household income is greater than 50% but less than or equal to 80% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T8_EST42</attrlabl>
+                <attrdef>Owner occupied AND household income is greater than 80% but less than or equal to 100% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T8_EST2</attrlabl>
+                <attrdef>Owner occupied</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_EST47</attrlabl>
+                <attrdef>Renter occupied AND lacking complete plumbing or kitchen facilities AND household income is less than or equal to 30% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_EST48</attrlabl>
+                <attrdef>Renter occupied AND lacking complete plumbing or kitchen facilities AND household income is greater than 30% but less than or equal to 50% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_EST49</attrlabl>
+                <attrdef>Renter occupied AND lacking complete plumbing or kitchen facilities AND household income is greater than 50% but less than or equal to 80% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_EST50</attrlabl>
+                <attrdef>Renter occupied AND lacking complete plumbing or kitchen facilities AND household income is greater than 80% but less than or equal to 100% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_EST46</attrlabl>
+                <attrdef>Renter occupied AND lacking complete plumbing or kitchen facilities</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_EST4</attrlabl>
+                <attrdef>Owner occupied AND lacking complete plumbing or kitchen facilities AND household income is less than or equal to 30% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_EST5</attrlabl>
+                <attrdef>Owner occupied AND lacking complete plumbing or kitchen facilities AND household income is greater than 30% but less than or equal to 50% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_EST6</attrlabl>
+                <attrdef>Owner occupied AND lacking complete plumbing or kitchen facilities AND household income is greater than 50% but less than or equal to 80% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_EST7</attrlabl>
+                <attrdef>Owner occupied AND lacking complete plumbing or kitchen facilities AND household income is greater than 80% but less than or equal to 100% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_EST3</attrlabl>
+                <attrdef>Owner occupied AND lacking complete plumbing or kitchen facilities</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_EST53</attrlabl>
+                <attrdef>Renter occupied AND with more than 1.5 persons per room, None of the needs above AND household income is less than or equal to 30% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_EST54</attrlabl>
+                <attrdef>Renter occupied AND with more than 1.5 persons per room, None of the needs above AND household income is greater than 30% but less than or equal to 50% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_EST55</attrlabl>
+                <attrdef>Renter occupied AND with more than 1.5 persons per room, None of the needs above AND household income is greater than 50% but less than or equal to 80% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_EST56</attrlabl>
+                <attrdef>Renter occupied AND with more than 1.5 persons per room, None of the needs above AND household income is greater than 80% but less than or equal to 100% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_EST52</attrlabl>
+                <attrdef>Renter occupied AND with more than 1.5 persons per room, None of the needs above</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_EST10</attrlabl>
+                <attrdef>Owner occupied AND with more than 1.5 persons per room, None of the needs above AND household income is less than or equal to 30% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_EST11</attrlabl>
+                <attrdef>Owner occupied AND with more than 1.5 persons per room, None of the needs above AND household income is greater than 30% but less than or equal to 50% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_EST12</attrlabl>
+                <attrdef>Owner occupied AND with more than 1.5 persons per room, None of the needs above AND household income is greater than 50% but less than or equal to 80% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_EST13</attrlabl>
+                <attrdef>Owner occupied AND with more than 1.5 persons per room, None of the needs above AND household income is greater than 80% but less than or equal to 100% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_EST9</attrlabl>
+                <attrdef>Owner occupied AND with more than 1.5 persons per room, None of the needs above</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_EST59</attrlabl>
+                <attrdef>Renter occupied AND with more than 1 but less than or equal to 1.5 persons per room, None of the needs above AND household income is less than or equal to 30% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_EST60</attrlabl>
+                <attrdef>Renter occupied AND with more than 1 but less than or equal to 1.5 persons per room, None of the needs above AND household income is greater than 30% but less than or equal to 50% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_EST61</attrlabl>
+                <attrdef>Renter occupied AND with more than 1 but less than or equal to 1.5 persons per room, None of the needs above AND household income is greater than 50% but less than or equal to 80% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_EST62</attrlabl>
+                <attrdef>Renter occupied AND with more than 1 but less than or equal to 1.5 persons per room, None of the needs above AND household income is greater than 80% but less than or equal to 100% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_EST58</attrlabl>
+                <attrdef>Renter occupied AND with more than 1 but less than or equal to 1.5 persons per room, None of the needs above</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_EST16</attrlabl>
+                <attrdef>Owner occupied AND with more than 1 but less than or equal to 1.5 persons per room, None of the needs above AND household income is less than or equal to 30% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_EST17</attrlabl>
+                <attrdef>Owner occupied AND with more than 1 but less than or equal to 1.5 persons per room, None of the needs above AND household income is greater than 30% but less than or equal to 50% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_EST18</attrlabl>
+                <attrdef>Owner occupied AND with more than 1 but less than or equal to 1.5 persons per room, None of the needs above AND household income is greater than 50% but less than or equal to 80% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_EST19</attrlabl>
+                <attrdef>Owner occupied AND with more than 1 but less than or equal to 1.5 persons per room, None of the needs above AND household income is greater than 80% but less than or equal to 100% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_EST15</attrlabl>
+                <attrdef>Owner occupied AND with more than 1 but less than or equal to 1.5 persons per room, None of the needs above</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_EST65</attrlabl>
+                <attrdef>Renter occupied AND with housing cost burden greater than 50%, None of the needs above AND household income is less than or equal to 30% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_EST66</attrlabl>
+                <attrdef>Renter occupied AND with housing cost burden greater than 50%, None of the needs above AND household income is greater than 30% but less than or equal to 50% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_EST67</attrlabl>
+                <attrdef>Renter occupied AND with housing cost burden greater than 50%, None of the needs above AND household income is greater than 50% but less than or equal to 80% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_EST68</attrlabl>
+                <attrdef>Renter occupied AND with housing cost burden greater than 50%, None of the needs above AND household income is greater than 80% but less than or equal to 100% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_EST64</attrlabl>
+                <attrdef>Renter occupied AND with housing cost burden greater than 50%, None of the needs above</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_EST22</attrlabl>
+                <attrdef>Owner occupied AND with housing cost burden greater than 50%, None of the needs above AND household income is less than or equal to 30% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_EST23</attrlabl>
+                <attrdef>Owner occupied AND with housing cost burden greater than 50%, None of the needs above AND household income is greater than 30% but less than or equal to 50% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_EST24</attrlabl>
+                <attrdef>Owner occupied AND with housing cost burden greater than 50%, None of the needs above AND household income is greater than 50% but less than or equal to 80% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_EST25</attrlabl>
+                <attrdef>Owner occupied AND with housing cost burden greater than 50%, None of the needs above AND household income is greater than 80% but less than or equal to 100% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_EST21</attrlabl>
+                <attrdef>Owner occupied AND with housing cost burden greater than 50%, None of the needs above</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_EST71</attrlabl>
+                <attrdef>Renter occupied AND with housing cost burden greater than 30% but less than or equal to 50%, None of the needs above AND household income is less than or equal to 30% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_EST72</attrlabl>
+                <attrdef>Renter occupied AND with housing cost burden greater than 30% but less than or equal to 50%, None of the needs above AND household income is greater than 30% but less than or equal to 50% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_EST73</attrlabl>
+                <attrdef>Renter occupied AND with housing cost burden greater than 30% but less than or equal to 50%, None of the needs above AND household income is greater than 50% but less than or equal to 80% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_EST74</attrlabl>
+                <attrdef>Renter occupied AND with housing cost burden greater than 30% but less than or equal to 50%, None of the needs above AND household income is greater than 80% but less than or equal to 100% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_EST70</attrlabl>
+                <attrdef>Renter occupied AND with housing cost burden greater than 30% but less than or equal to 50%, None of the needs above</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_EST28</attrlabl>
+                <attrdef>Owner occupied AND with housing cost burden greater than 30% but less than or equal to 50%, None of the needs above AND household income is less than or equal to 30% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_EST29</attrlabl>
+                <attrdef>Owner occupied AND with housing cost burden greater than 30% but less than or equal to 50%, None of the needs above AND household income is greater than 30% but less than or equal to 50% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_EST30</attrlabl>
+                <attrdef>Owner occupied AND with housing cost burden greater than 30% but less than or equal to 50%, None of the needs above AND household income is greater than 50% but less than or equal to 80% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_EST31</attrlabl>
+                <attrdef>Owner occupied AND with housing cost burden greater than 30% but less than or equal to 50%, None of the needs above AND household income is greater than 80% but less than or equal to 100% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_EST27</attrlabl>
+                <attrdef>Owner occupied AND with housing cost burden greater than 30% but less than or equal to 50%, None of the needs above</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_EST77</attrlabl>
+                <attrdef>Renter occupied AND housing cost burden not computed, None of the needs above AND household income is less than or equal to 30% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_EST78</attrlabl>
+                <attrdef>Renter occupied AND housing cost burden not computed, None of the needs above AND household income is greater than 30% but less than or equal to 50% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_EST79</attrlabl>
+                <attrdef>Renter occupied AND housing cost burden not computed, None of the needs above AND household income is greater than 50% but less than or equal to 80% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_EST80</attrlabl>
+                <attrdef>Renter occupied AND housing cost burden not computed, None of the needs above AND household income is greater than 80% but less than or equal to 100% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_EST76</attrlabl>
+                <attrdef>Renter occupied AND housing cost burden not computed, None of the needs above</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_EST34</attrlabl>
+                <attrdef>Owner occupied AND housing cost burden not computed, None of the needs above AND household income is less than or equal to 30% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_EST35</attrlabl>
+                <attrdef>Owner occupied AND housing cost burden not computed, None of the needs above AND household income is greater than 30% but less than or equal to 50% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_EST36</attrlabl>
+                <attrdef>Owner occupied AND housing cost burden not computed, None of the needs above AND household income is greater than 50% but less than or equal to 80% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_EST37</attrlabl>
+                <attrdef>Owner occupied AND housing cost burden not computed, None of the needs above AND household income is greater than 80% but less than or equal to 100% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_EST33</attrlabl>
+                <attrdef>Owner occupied AND housing cost burden not computed, None of the needs above</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T2_EST128</attrlabl>
+                <attrdef>Renter occupied AND has 1 or more of the 4 severe housing unit problems AND household income is less than or equal to 30% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T2_EST136</attrlabl>
+                <attrdef>Renter occupied AND has 1 or more of the 4 severe housing unit problems AND household income is greater than 30% but less than or equal to 50% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T2_EST144</attrlabl>
+                <attrdef>Renter occupied AND has 1 or more of the 4 severe housing unit problems AND household income is greater than 50% but less than or equal to 80% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T2_EST152</attrlabl>
+                <attrdef>Renter occupied AND has 1 or more of the 4 severe housing unit problems AND household income is greater than 80% but less than or equal to 100% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T2_EST127</attrlabl>
+                <attrdef>Renter occupied AND has 1 or more of the 4 severe housing unit problems</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T2_EST4</attrlabl>
+                <attrdef>Owner occupied AND has 1 or more of the 4 severe housing unit problems AND household income is less than or equal to 30% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T2_EST12</attrlabl>
+                <attrdef>Owner occupied AND has 1 or more of the 4 severe housing unit problems AND household income is greater than 30% but less than or equal to 50% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T2_EST20</attrlabl>
+                <attrdef>Owner occupied AND has 1 or more of the 4 severe housing unit problems AND household income is greater than 50% but less than or equal to 80% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T2_EST28</attrlabl>
+                <attrdef>Owner occupied AND has 1 or more of the 4 severe housing unit problems AND household income is greater than 80% but less than or equal to 100% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T2_EST3</attrlabl>
+                <attrdef>Owner occupied AND has 1 or more of the 4 severe housing unit problems</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T2_EST169</attrlabl>
+                <attrdef>Renter occupied AND has None of the 4 severe housing unit problems AND household income is less than or equal to 30% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T2_EST177</attrlabl>
+                <attrdef>Renter occupied AND has None of the 4 severe housing unit problems AND household income is greater than 30% but less than or equal to 50% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T2_EST185</attrlabl>
+                <attrdef>Renter occupied AND has None of the 4 severe housing unit problems AND household income is greater than 50% but less than or equal to 80% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T2_EST193</attrlabl>
+                <attrdef>Renter occupied AND has None of the 4 severe housing unit problems AND household income is greater than 80% but less than or equal to 100% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T2_EST168</attrlabl>
+                <attrdef>Renter occupied AND has None of the 4 severe housing unit problems</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T2_EST45</attrlabl>
+                <attrdef>Owner occupied AND has None of the 4 severe housing unit problems AND household income is less than or equal to 30% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T2_EST53</attrlabl>
+                <attrdef>Owner occupied AND has None of the 4 severe housing unit problems AND household income is greater than 30% but less than or equal to 50% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T2_EST61</attrlabl>
+                <attrdef>Owner occupied AND has None of the 4 severe housing unit problems AND household income is greater than 50% but less than or equal to 80% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T2_EST69</attrlabl>
+                <attrdef>Owner occupied AND has None of the 4 severe housing unit problems AND household income is greater than 80% but less than or equal to 100% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T2_EST44</attrlabl>
+                <attrdef>Owner occupied AND has None of the 4 severe housing unit problems</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T2_EST210</attrlabl>
+                <attrdef>Renter occupied AND cost burden not computed, household has None of the other severe housing problems AND household income is less than or equal to 30% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T2_EST218</attrlabl>
+                <attrdef>Renter occupied AND cost burden not computed, household has None of the other severe housing problems AND household income is greater than 30% but less than or equal to 50% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T2_EST226</attrlabl>
+                <attrdef>Renter occupied AND cost burden not computed, household has None of the other severe housing problems AND household income is greater than 50% but less than or equal to 80% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T2_EST234</attrlabl>
+                <attrdef>Renter occupied AND cost burden not computed, household has None of the other severe housing problems AND household income is greater than 80% but less than or equal to 100% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T2_EST209</attrlabl>
+                <attrdef>Renter occupied AND cost burden not computed, household has None of the other severe housing problems</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T2_EST86</attrlabl>
+                <attrdef>Owner occupied AND cost burden not computed, household has None of the other severe housing problems AND household income is less than or equal to 30% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T2_EST94</attrlabl>
+                <attrdef>Owner occupied AND cost burden not computed, household has None of the other severe housing problems AND household income is greater than 30% but less than or equal to 50% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T2_EST102</attrlabl>
+                <attrdef>Owner occupied AND cost burden not computed, household has None of the other severe housing problems AND household income is greater than 50% but less than or equal to 80% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T2_EST110</attrlabl>
+                <attrdef>Owner occupied AND cost burden not computed, household has None of the other severe housing problems AND household income is greater than 80% but less than or equal to 100% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T2_EST85</attrlabl>
+                <attrdef>Owner occupied AND cost burden not computed, household has None of the other severe housing problems</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_LE30_SF_CB_R</attrlabl>
+                <attrdef>Renter occupied AND household income is less than or equal to 30% of HAMFI AND household type is small family (2 persons, neither person 62 years or over, or 3 or 4 persons) AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_GT30_LE50_SF_CB_R</attrlabl>
+                <attrdef>Renter occupied AND household income is greater than 30% but less than or equal to 50% of HAMFI AND household type is small family (2 persons, neither person 62 years or over, or 3 or 4 persons) AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_GT50_LE80_SF_CB_R</attrlabl>
+                <attrdef>Renter occupied AND household income is greater than 50% but less than or equal to 80% of HAMFI AND household type is small family (2 persons, neither person 62 years or over, or 3 or 4 persons) AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_SF_CB_R</attrlabl>
+                <attrdef>Renter occupied AND household type is small family (2 persons, neither person 62 years or over, or 3 or 4 persons) AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_LE30_SF_CB_O</attrlabl>
+                <attrdef>Owner occupied AND household income is less than or equal to 30% of HAMFI AND household type is small family (2 persons, neither person 62 years or over, or 3 or 4 persons) AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_GT30_LE50_SF_CB_O</attrlabl>
+                <attrdef>Owner occupied AND household income is greater than 30% but less than or equal to 50% of HAMFI AND household type is small family (2 persons, neither person 62 years or over, or 3 or 4 persons) AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_GT50_LE80_SF_CB_O</attrlabl>
+                <attrdef>Owner occupied AND household income is greater than 50% but less than or equal to 80% of HAMFI AND household type is small family (2 persons, neither person 62 years or over, or 3 or 4 persons) AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_SF_CB_O</attrlabl>
+                <attrdef>Owner occupied AND household type is small family (2 persons, neither person 62 years or over, or 3 or 4 persons) AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_LE30_LF_CB_R</attrlabl>
+                <attrdef>Renter occupied AND household income is less than or equal to 30% of HAMFI AND household type is large family (5 or more persons) AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_GT30_LE50_LF_CB_R</attrlabl>
+                <attrdef>Renter occupied AND household income is greater than 30% but less than or equal to 50% of HAMFI AND household type is large family (5 or more persons) AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_GT50_LE80_LF_CB_R</attrlabl>
+                <attrdef>Renter occupied AND household income is greater than 50% but less than or equal to 80% of HAMFI AND household type is large family (5 or more persons) AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_LF_CB_R</attrlabl>
+                <attrdef>Renter occupied AND household type is large family (5 or more persons) AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_LE30_LF_CB_O</attrlabl>
+                <attrdef>Owner occupied AND household type is large family (5 or more persons) AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_GT30_LE50_LF_CB_O</attrlabl>
+                <attrdef>Owner occupied AND household income is greater than 30% but less than or equal to 50% of HAMFI AND household type is large family (5 or more persons) AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_GT50_LE80_LF_CB_O</attrlabl>
+                <attrdef>Owner occupied AND household income is greater than 50% but less than or equal to 80% of HAMFI AND household type is large family (5 or more persons) AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_LF_CB_O</attrlabl>
+                <attrdef>Owner occupied AND household type is large family (5 or more persons) AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_LE30_ELD_CB_R</attrlabl>
+                <attrdef>Renter occupied AND household income is less than or equal to 30% of HAMFI AND household type is elderly (elderly non-family household or family household with 2 people, at least one of which is elderly) AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_GT30_LE50_ELD_CB_R</attrlabl>
+                <attrdef>Renter occupied AND household income is greater than 30% but less than or equal to 50% of HAMFI AND household type is elderly (elderly non-family household or family household with 2 people, at least one of which is elderly) AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_GT50_LE80_ELD_CB_R</attrlabl>
+                <attrdef>Renter occupied AND household income is greater than 50% but less than or equal to 80% of HAMFI AND household type is elderly (elderly non-family household or family household with 2 people, at least one of which is elderly) AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_ELD_CB_R</attrlabl>
+                <attrdef>Renter occupied AND household type is elderly (elderly non-family household or family household with 2 people, at least one of which is elderly) AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_LE30_ELD_CB_O</attrlabl>
+                <attrdef>Owner occupied AND household income is less than or equal to 30% of HAMFI AND household type is elderly (elderly non-family household or family household with 2 people, at least one of which is elderly) AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_GT30_LE50_ELD_CB_O</attrlabl>
+                <attrdef>Owner occupied AND household income is greater than 30% but less than or equal to 50% of HAMFI AND household type is elderly (elderly non-family household or family household with 2 people, at least one of which is elderly) AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_GT50_LE80_ELD_CB_O</attrlabl>
+                <attrdef>Owner occupied AND household income is greater than 50% but less than or equal to 80% of HAMFI AND household type is elderly (elderly non-family household or family household with 2 people, at least one of which is elderly) AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_ELD_CB_O</attrlabl>
+                <attrdef>Owner occupied AND household type is elderly (elderly non-family household or family household with 2 people, at least one of which is elderly) AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_LE30_OTHER_CB_R</attrlabl>
+                <attrdef>Renter occupied AND household income is less than or equal to 30% of HAMFI AND other household type (non-elderly non-family) AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_GT30_LE50_OTHER_CB_R</attrlabl>
+                <attrdef>Renter occupied AND household income is greater than 30% but less than or equal to 50% of HAMFI AND other household type (non-elderly non-family) AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_GT50_LE80_OTHER_CB_R</attrlabl>
+                <attrdef>Renter occupied AND household income is greater than 50% but less than or equal to 80% of HAMFI AND other household type (non-elderly non-family) AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_OTHER_CB_R</attrlabl>
+                <attrdef>Renter occupied AND other household type (non-elderly non-family) AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_LE30_OTHER_CB_O</attrlabl>
+                <attrdef>Owner occupied AND household income is less than or equal to 30% of HAMFI AND other household type (non-elderly non-family) AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_GT30_LE50_OTHER_CB_O</attrlabl>
+                <attrdef>Owner occupied AND household income is greater than 30% but less than or equal to 50% of HAMFI AND other household type (non-elderly non-family) AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_GT50_LE80_OTHER_CB_O</attrlabl>
+                <attrdef>Owner occupied AND household income is greater than 50% but less than or equal to 80% of HAMFI AND other household type (non-elderly non-family) AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_OTHER_CB_O</attrlabl>
+                <attrdef>Owner occupied AND other household type (non-elderly non-family) AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_EST117</attrlabl>
+                <attrdef>Renter occupied AND household income is less than or equal to 30% of HAMFI AND household type is small family (2 persons, neither person 62 years or over, or 3 or 4 persons) AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_EST143</attrlabl>
+                <attrdef>Renter occupied AND household income is greater than 30% but less than or equal to 50% of HAMFI AND household type is small family (2 persons, neither person 62 years or over, or 3 or 4 persons) AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_EST169</attrlabl>
+                <attrdef>Renter occupied AND household income is greater than 50% but less than or equal to 80% of HAMFI AND household type is small family (2 persons, neither person 62 years or over, or 3 or 4 persons) AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_SF_CB50_R</attrlabl>
+                <attrdef>Renter occupied AND household type is small family (2 persons, neither person 62 years or over, or 3 or 4 persons) AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_EST12</attrlabl>
+                <attrdef>Owner occupied AND household income is less than or equal to 30% of HAMFI AND household type is small family (2 persons, neither person 62 years or over, or 3 or 4 persons) AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_EST38</attrlabl>
+                <attrdef>Owner occupied AND household income is greater than 30% but less than or equal to 50% of HAMFI AND household type is small family (2 persons, neither person 62 years or over, or 3 or 4 persons) AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_EST64</attrlabl>
+                <attrdef>Owner occupied AND household income is greater than 50% but less than or equal to 80% of HAMFI AND household type is small family (2 persons, neither person 62 years or over, or 3 or 4 persons) AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_SF_CB50_O</attrlabl>
+                <attrdef>Owner occupied AND household type is small family (2 persons, neither person 62 years or over, or 3 or 4 persons) AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_EST122</attrlabl>
+                <attrdef>Renter occupied AND household income is less than or equal to 30% of HAMFI AND household type is large family (5 or more persons) AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_EST148</attrlabl>
+                <attrdef>Renter occupied AND household income is greater than 30% but less than or equal to 50% of HAMFI AND household type is large family (5 or more persons) AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_EST174</attrlabl>
+                <attrdef>Renter occupied AND household income is greater than 50% but less than or equal to 80% of HAMFI AND household type is large family (5 or more persons) AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_LF_CB50_R</attrlabl>
+                <attrdef>Renter occupied AND household type is large family (5 or more persons) AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_EST17</attrlabl>
+                <attrdef>Owner occupied AND household income is less than or equal to 30% of HAMFI AND household type is large family (5 or more persons) AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_EST43</attrlabl>
+                <attrdef>Owner occupied AND household income is greater than 30% but less than or equal to 50% of HAMFI AND household type is large family (5 or more persons) AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_EST69</attrlabl>
+                <attrdef>Owner occupied AND household income is greater than 50% but less than or equal to 80% of HAMFI AND household type is large family (5 or more persons) AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_LF_CB50_O</attrlabl>
+                <attrdef>Owner occupied AND household type is large family (5 or more persons) AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_LE30_ELD_CB50_R</attrlabl>
+                <attrdef>Renter occupied AND household income is less than or equal to 30% of HAMFI AND household type is elderly (elderly non-family household or family household with 2 people, at least one of which is elderly) AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_GT30_LE50_ELD_CB50_R</attrlabl>
+                <attrdef>Renter occupied AND household income is greater than 30% but less than or equal to 50% of HAMFI AND household type is elderly (elderly non-family household or family household with 2 people, at least one of which is elderly) AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_GT50_LE80_ELD_CB50_R</attrlabl>
+                <attrdef>Renter occupied AND household income is greater than 50% but less than or equal to 80% of HAMFI AND household type is elderly (elderly non-family household or family household with 2 people, at least one of which is elderly) AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_ELD_CB50_R</attrlabl>
+                <attrdef>Renter occupied AND household type is elderly (elderly non-family household or family household with 2 people, at least one of which is elderly) AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_LE30_ELD_CB50_O</attrlabl>
+                <attrdef>Owner occupied AND household income is less than or equal to 30% of HAMFI AND household type is elderly (elderly non-family household or family household with 2 people, at least one of which is elderly) AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_GT30_LE50_ELD_CB50_O</attrlabl>
+                <attrdef>Owner occupied AND household income is greater than 30% but less than or equal to 50% of HAMFI AND household type is elderly (elderly non-family household or family household with 2 people, at least one of which is elderly) AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_GT50_LE80_ELD_CB50_O</attrlabl>
+                <attrdef>Owner occupied AND household income is greater than 50% but less than or equal to 80% of HAMFI AND household type is elderly (elderly non-family household or family household with 2 people, at least one of which is elderly) AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_ELD_CB50_O</attrlabl>
+                <attrdef>Owner occupied AND household type is elderly (elderly non-family household or family household with 2 people, at least one of which is elderly) AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_EST132</attrlabl>
+                <attrdef>Renter occupied AND household income is less than or equal to 30% of HAMFI AND other household type (non-elderly non-family) AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_EST158</attrlabl>
+                <attrdef>Renter occupied AND household income is greater than 30% but less than or equal to 50% of HAMFI AND other household type (non-elderly non-family) AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_EST184</attrlabl>
+                <attrdef>Renter occupied AND household income is greater than 50% but less than or equal to 80% of HAMFI AND other household type (non-elderly non-family) AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_OTHER_CB50_R</attrlabl>
+                <attrdef>Renter occupied AND other household type (non-elderly non-family) AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_EST27</attrlabl>
+                <attrdef>Owner occupied AND household income is less than or equal to 30% of HAMFI AND other household type (non-elderly non-family) AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_EST53</attrlabl>
+                <attrdef>Owner occupied AND household income is greater than 30% but less than or equal to 50% of HAMFI AND other household type (non-elderly non-family) AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_EST79</attrlabl>
+                <attrdef>Owner occupied AND household income is greater than 50% but less than or equal to 80% of HAMFI AND other household type (non-elderly non-family) AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_OTHER_CB50_O</attrlabl>
+                <attrdef>Owner occupied AND other household type (non-elderly non-family) AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T10_OC_LE30_HHT1_R</attrlabl>
+                <attrdef>Renter occupied AND persons per room is greater than 1 AND household income is less than or equal to 30% of HAMFI AND household type is one family with no subfamilies</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T10_OC_GT30_LE50_HHT1_R</attrlabl>
+                <attrdef>Renter occupied AND persons per room is greater than 1 AND household income is greater than 30% but less than or equal to 50% of HAMFI AND household type is one family with no subfamilies</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T10_OC_GT50_LE80_HHT1_R</attrlabl>
+                <attrdef>Renter occupied AND persons per room is greater than 1 AND household income is greater than 50% but less than or equal to 80% of HAMFI AND household type is one family with no subfamilies</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T10_OC_GT80_LE100_HHT1_R</attrlabl>
+                <attrdef>Renter occupied AND persons per room is greater than 1 AND household income is greater than 80% but less than or equal to 100% of HAMFI AND household type is one family with no subfamilies</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T10_OC_HHT1_R</attrlabl>
+                <attrdef>Renter occupied AND persons per room is greater than 1 AND household type is one family with no subfamilies</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T10_OC_LE30_HHT1_O</attrlabl>
+                <attrdef>Owner occupied AND persons per room is greater than 1 AND household income is less than or equal to 30% of HAMFI AND household type is one family with no subfamilies</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T10_OC_GT30_LE50_HHT1_O</attrlabl>
+                <attrdef>Owner occupied AND persons per room is greater than 1 AND household income is greater than 30% but less than or equal to 50% of HAMFI AND household type is one family with no subfamilies</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T10_OC_GT50_LE80_HHT1_O</attrlabl>
+                <attrdef>Owner occupied AND persons per room is greater than 1 AND household income is greater than 50% but less than or equal to 80% of HAMFI AND household type is one family with no subfamilies</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T10_OC_GT80_LE100_HHT1_O</attrlabl>
+                <attrdef>Owner occupied AND persons per room is greater than 1 AND household income is greater than 80% but less than or equal to 100% of HAMFI AND household type is one family with no subfamilies</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T10_OC_HHT1_O</attrlabl>
+                <attrdef>Owner occupied AND persons per room is greater than 1 AND household type is one family with no subfamilies</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T10_OC_LE30_HHT2_R</attrlabl>
+                <attrdef>Renter occupied AND persons per room is greater than 1 AND household income is less than or equal to 30% of HAMFI AND household type is one family with at least one subfamily or more than one family</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T10_OC_GT30_LE50_HHT2_R</attrlabl>
+                <attrdef>Renter occupied AND persons per room is greater than 1 AND household income is greater than 30% but less than or equal to 50% of HAMFI AND household type is one family with at least one subfamily or more than one family</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T10_OC_GT50_LE80_HHT2_R</attrlabl>
+                <attrdef>Renter occupied AND persons per room is greater than 1 AND household income is greater than 50% but less than or equal to 80% of HAMFI AND household type is one family with at least one subfamily or more than one family</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T10_OC_GT80_LE100_HHT2_R</attrlabl>
+                <attrdef>Renter occupied AND persons per room is greater than 1 AND household income is greater than 80% but less than or equal to 100% of HAMFI AND household type is one family with at least one subfamily or more than one family</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T10_OC_HHT2_R</attrlabl>
+                <attrdef>Renter occupied AND persons per room is greater than 1 AND household type is one family with at least one subfamily or more than one family</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T10_OC_LE30_HHT2_O</attrlabl>
+                <attrdef>Owner occupied AND persons per room is greater than 1 AND household income is less than or equal to 30% of HAMFI AND household type is one family with at least one subfamily or more than one family</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T10_OC_GT30_LE50_HHT2_O</attrlabl>
+                <attrdef>Owner occupied AND persons per room is greater than 1 AND household income is greater than 30% but less than or equal to 50% of HAMFI AND household type is one family with at least one subfamily or more than one family</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T10_OC_GT50_LE80_HHT2_O</attrlabl>
+                <attrdef>Owner occupied AND persons per room is greater than 1 AND household income is greater than 50% but less than or equal to 80% of HAMFI AND household type is one family with at least one subfamily or more than one family</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T10_OC_GT80_LE100_HHT2_O</attrlabl>
+                <attrdef>Owner occupied AND persons per room is greater than 1 AND household income is greater than 80% but less than or equal to 100% of HAMFI AND household type is one family with at least one subfamily or more than one family</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T10_OC_HHT2_O</attrlabl>
+                <attrdef>Owner occupied AND persons per room is greater than 1 AND household type is one family with at least one subfamily or more than one family</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T10_OC_LE30_HHT3_R</attrlabl>
+                <attrdef>Renter occupied AND persons per room is greater than 1 AND household income is less than or equal to 30% of HAMFI AND household type is non-family</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T10_OC_GT30_LE50_HHT3_R</attrlabl>
+                <attrdef>Renter occupied AND persons per room is greater than 1 AND household income is greater than 30% but less than or equal to 50% of HAMFI AND household type is non-family</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T10_OC_GT50_LE80_HHT3_R</attrlabl>
+                <attrdef>Renter occupied AND persons per room is greater than 1 AND household income is greater than 50% but less than or equal to 80% of HAMFI AND household type is non-family</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T10_OC_GT80_LE100_HHT3_R</attrlabl>
+                <attrdef>Renter occupied AND persons per room is greater than 1 AND household income is greater than 80% but less than or equal to 100% of HAMFI AND household type is non-family</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T10_OC_HHT3_R</attrlabl>
+                <attrdef>Renter occupied AND persons per room is greater than 1 AND household type is non-family</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T10_OC_LE30_HHT3_O</attrlabl>
+                <attrdef>Owner occupied AND persons per room is greater than 1 AND household income is less than or equal to 30% of HAMFI AND household type is non-family</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T10_OC_GT30_LE50_HHT3_O</attrlabl>
+                <attrdef>Owner occupied AND persons per room is greater than 1 AND household income is greater than 30% but less than or equal to 50% of HAMFI AND household type is non-family</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T10_OC_GT50_LE80_HHT3_O</attrlabl>
+                <attrdef>Owner occupied AND persons per room is greater than 1 AND household income is greater than 50% but less than or equal to 80% of HAMFI AND household type is non-family</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T10_OC_GT80_LE100_HHT3_O</attrlabl>
+                <attrdef>Owner occupied AND persons per room is greater than 1 AND household income is greater than 80% but less than or equal to 100% of HAMFI AND household type is non-family</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T10_OC_HHT3_O</attrlabl>
+                <attrdef>Owner occupied AND persons per room is greater than 1 AND household type is non-family</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T8_LE30</attrlabl>
+                <attrdef>Household income is less than or equal to 30% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T1_LE30_HP</attrlabl>
+                <attrdef>Household income is less than or equal to 30% of HAMFI AND has 1 or more of the 4 housing unit problems</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T2_LE30_HP2</attrlabl>
+                <attrdef>Household income is less than or equal to 30% of HAMFI AND has 1 or more of the 4 severe housing unit problems</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_LE30_SUBST</attrlabl>
+                <attrdef>Household income is less than or equal to 30% of HAMFI AND lacking complete plumbing or kitchen facilities</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T10_LE30_OC</attrlabl>
+                <attrdef>Household income is less than or equal to 30% of HAMFI AND persons per room is greater than 1</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T8_LE30_CB</attrlabl>
+                <attrdef>Household income is less than or equal to 30% of HAMFI AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T8_LE30_CB50</attrlabl>
+                <attrdef>Household income is less than or equal to 30% of HAMFI AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T8_LE50</attrlabl>
+                <attrdef>Household income is less than or equal to 50% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T1_LE50_HP</attrlabl>
+                <attrdef>Household income is less than or equal to 50% of HAMFI AND has 1 or more of the 4 housing unit problems</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T2_LE50_HP2</attrlabl>
+                <attrdef>Household income is less than or equal to 50% of HAMFI AND has 1 or more of the 4 severe housing unit problems</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_LE50_SUBST</attrlabl>
+                <attrdef>Household income is less than or equal to 50% of HAMFI AND lacking complete plumbing or kitchen facilities</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T10_LE50_OC</attrlabl>
+                <attrdef>Household income is less than or equal to 50% of HAMFI AND persons per room is greater than 1</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T8_LE50_CB</attrlabl>
+                <attrdef>Household income is less than or equal to 50% of HAMFI AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T8_LE50_CB50</attrlabl>
+                <attrdef>Household income is less than or equal to 50% of HAMFI AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T8_LE80</attrlabl>
+                <attrdef>Household income is less than or equal to 80% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T1_LE80_HP</attrlabl>
+                <attrdef>Household income is less than or equal to 80% of HAMFI AND has 1 or more of the 4 housing unit problems</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T2_LE80_HP2</attrlabl>
+                <attrdef>Household income is less than or equal to 80% of HAMFI AND has 1 or more of the 4 severe housing unit problems</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_LE80_SUBST</attrlabl>
+                <attrdef>Household income is less than or equal to 80% of HAMFI AND lacking complete plumbing or kitchen facilities</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T10_LE80_OC</attrlabl>
+                <attrdef>Household income is less than or equal to 80% of HAMFI AND persons per room is greater than 1</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T8_LE80_CB</attrlabl>
+                <attrdef>Household income is less than or equal to 80% of HAMFI AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T8_LE80_CB50</attrlabl>
+                <attrdef>Household income is less than or equal to 80% of HAMFI AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T1_LE30_HP_PCT</attrlabl>
+                <attrdef>Percent of extremely low income households (household income less than or equal to 30% HAMFI) with any of the 4 housing problems</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T2_LE30_HP2_PCT</attrlabl>
+                <attrdef>Percent of extremely low income households (household income less than or equal to 30% HAMFI) with any of the 4 severe housing problems</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_LE30_SUBST_PCT</attrlabl>
+                <attrdef>Percent of extremely low income households (household income less than or equal to 30% HAMFI) without complete kitchen and plumbing</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T10_LE30_OC_PCT</attrlabl>
+                <attrdef>Percent of extremely low income households (household income less than or equal to 30% HAMFI) with more than one person per room</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T8_LE30_CB_PCT</attrlabl>
+                <attrdef>Percent of extremely low income households (household income less than or equal to 30% HAMFI) with cost burden over 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T8_LE30_CB50_PCT</attrlabl>
+                <attrdef>Percent of extremely low income households (household income less than or equal to 30% HAMFI) with cost burden over 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T1_LE50_HP_PCT</attrlabl>
+                <attrdef>Percent of low income households (household income less than or equal to 50% HAMFI) with any of the 4 housing problems</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T2_LE50_HP2_PCT</attrlabl>
+                <attrdef>Percent of low income households (household income less than or equal to 50% HAMFI) with any of the 4 severe housing problems</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_LE50_SUBST_PCT</attrlabl>
+                <attrdef>Percent of low income households (household income less than or equal to 50% HAMFI) without complete kitchen and plumbing</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T10_LE50_OC_PCT</attrlabl>
+                <attrdef>Percent of low income households (household income less than or equal to 50% HAMFI) with more than one person per room</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T8_LE50_CB_PCT</attrlabl>
+                <attrdef>Percent of low income households (household income less than or equal to 50% HAMFI) with cost burden over 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T8_LE50_CB50_PCT</attrlabl>
+                <attrdef>Percent of low income households (household income less than or equal to 50% HAMFI) with cost burden over 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T1_LE80_HP_PCT</attrlabl>
+                <attrdef>Percent of low and moderate income households (household income less than or equal to 80% HAMFI) with any of the 4 housing problems</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T2_LE80_HP2_PCT</attrlabl>
+                <attrdef>Percent of low and moderate income households (household income less than or equal to 80% HAMFI) with any of the 4 severe housing problems</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_LE80_SUBST_PCT</attrlabl>
+                <attrdef>Percent of low and moderate income households (household income less than or equal to 80% HAMFI) without complete kitchen and plumbing</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T10_LE80_OC_PCT</attrlabl>
+                <attrdef>Percent of low and moderate income households (household income less than or equal to 80% HAMFI) with more than one person per room</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T8_LE80_CB_PCT</attrlabl>
+                <attrdef>Percent of low and moderate income households (household income less than or equal to 80% HAMFI) with cost burden over 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T8_LE80_CB50_PCT</attrlabl>
+                <attrdef>Percent of low and moderate income households (household income less than or equal to 80% HAMFI) with cost burden over 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_SF_LE30</attrlabl>
+                <attrdef>Household income is less than or equal to 30% of HAMFI AND household type is small family (2 persons, neither person 62 years or over, or 3 or 4 persons)</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_LF_LE30</attrlabl>
+                <attrdef>Household income is less than or equal to 30% of HAMFI AND household type is large family (5 or more persons)</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_SF_GT30_LE50</attrlabl>
+                <attrdef>Household income is greater than 30% but less than or equal to 50% of HAMFI AND household type is small family (2 persons, neither person 62 years or over, or 3 or 4 persons)</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_LF_GT30_LE50</attrlabl>
+                <attrdef>Household income is greater than 30% but less than or equal to 50% of HAMFI AND household type is large family (5 or more persons)</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_SF_GT50_LE80</attrlabl>
+                <attrdef>Household income is greater than 50% but less than or equal to 80% of HAMFI AND household type is small family (2 persons, neither person 62 years or over, or 3 or 4 persons)</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_LF_GT50_LE80</attrlabl>
+                <attrdef>Household income is greater than 50% but less than or equal to 80% of HAMFI AND household type is large family (5 or more persons)</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_SF_GT80_LE100</attrlabl>
+                <attrdef>Household income is greater than 80% but less than or equal to 100% of HAMFI AND household type is small family (2 persons, neither person 62 years or over, or 3 or 4 persons)</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_LF_GT80_LE100</attrlabl>
+                <attrdef>Household income is greater than 80% but less than or equal to 100% of HAMFI AND household type is large family (5 or more persons)</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_SF_GT100</attrlabl>
+                <attrdef>Household income is greater than 100% of HAMFI AND household type is small family (2 persons, neither person 62 years or over, or 3 or 4 persons)</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_LF_GT100</attrlabl>
+                <attrdef>Household income is greater than 100% of HAMFI AND household type is large family (5 or more persons)</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T13_LE30_CHL</attrlabl>
+                <attrdef>Household income is less than or equal to 30% of HAMFI AND household contains 1 or more children age 6 or younger</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T13_GT30_LE50_CHL</attrlabl>
+                <attrdef>Household income is greater than 30% but less than or equal to 50% of HAMFI AND household contains 1 or more children age 6 or younger</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T13_GT50_LE80_CHL</attrlabl>
+                <attrdef>Household income is greater than 50% but less than or equal to 80% of HAMFI AND household contains 1 or more children age 6 or younger</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T13_GT80_LE100_CHL</attrlabl>
+                <attrdef>Household income is greater than 80% but less than or equal to 100% of HAMFI  AND household contains 1 or more children age 6 or younger</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T13_GT100_CHL</attrlabl>
+                <attrdef>Household income is greater than 100% of HAMFI  AND household contains 1 or more children age 6 or younger</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T5_LE30_ELD</attrlabl>
+                <attrdef>Household income is less than or equal to 30% of HAMFI AND household contains at least 1 person age 62-74 but no one age 75+</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T5_GT30_LE50_ELD</attrlabl>
+                <attrdef>Household income is greater than 30% but less than or equal to 50% of HAMFI AND household contains at least 1 person age 62-74 but no one age 75+</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T5_GT50_LE80_ELD</attrlabl>
+                <attrdef>Household income is greater than 50% but less than or equal to 80% of HAMFI AND household contains at least 1 person age 62-74 but no one age 75+</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T5_GT80_LE100_ELD</attrlabl>
+                <attrdef>Household income is greater than 80% but less than or equal to 100% of HAMFI AND household contains at least 1 person age 62-74 but no one age 75+</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T5_GT100_ELD</attrlabl>
+                <attrdef>Household income is greater than 100% of HAMFI AND household contains at least 1 person age 62-74 but no one age 75+</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T5_LE30_XELD</attrlabl>
+                <attrdef>Household income is less than or equal to 30% of HAMFI AND household contains at least 1 person age 75+</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T5_GT30_LE50_XELD</attrlabl>
+                <attrdef>Household income is greater than 30% but less than or equal to 50% of HAMFI AND household contains at least 1 person age 75+</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T5_GT50_LE80_XELD</attrlabl>
+                <attrdef>Household income is greater than 50% but less than or equal to 80% of HAMFI AND household contains at least 1 person age 75+</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T5_GT80_LE100_XELD</attrlabl>
+                <attrdef>Household income is greater than 80% but less than or equal to 100% of HAMFI AND household contains at least 1 person age 75+</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T5_GT100_XELD</attrlabl>
+                <attrdef>Household income is greater than 100% of HAMFI AND household contains at least 1 person age 75+</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T1_HP</attrlabl>
+                <attrdef>Has one of the 4 housing unit problems</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T2_HP2</attrlabl>
+                <attrdef>Has one of the 4 severe housing unit problems</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_SUBST</attrlabl>
+                <attrdef>Lacks complete plumbing or kitchen facilities</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T8_CB50</attrlabl>
+                <attrdef>Housing cost burden greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T8_CB</attrlabl>
+                <attrdef>Housing cost burden greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T8_EST23</attrlabl>
+                <attrdef>Owner occupied AND household income is greater than 30% but less than or equal to 50% of HAMFI AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T8_EST89</attrlabl>
+                <attrdef>Renter occupied AND household income is greater than 30% but less than or equal to 50% of HAMFI AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T8_GT30_LE50_CB50</attrlabl>
+                <attrdef>Household income is greater than 30% but less than or equal to 50% of HAMFI AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T8_EST36</attrlabl>
+                <attrdef>Owner occupied AND household income is greater than 50% but less than or equal to 80% of HAMFI AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T8_EST102</attrlabl>
+                <attrdef>Renter occupied AND household income is greater than 50% but less than or equal to 80% of HAMFI AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T8_GT50_LE80_CB50</attrlabl>
+                <attrdef>Household income is greater than 50% but less than or equal to 80% of HAMFI AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T8_EST49</attrlabl>
+                <attrdef>Owner occupied AND household income is greater than 80% but less than or equal to 100% of HAMFI AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T8_EST115</attrlabl>
+                <attrdef>Renter occupied AND household income is greater than 80% but less than or equal to 100% of HAMFI AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T8_GT80_LE100_CB50</attrlabl>
+                <attrdef>Household income is greater than 80% but less than or equal to 100% of HAMFI AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T8_GT30_LE50_CB_O</attrlabl>
+                <attrdef>Owner occupied AND household income is greater than 30% but less than or equal to 50% of HAMFI AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T8_GT30_LE50_CB_R</attrlabl>
+                <attrdef>Renter occupied AND household income is greater than 30% but less than or equal to 50% of HAMFI AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T8_GT30_LE50_CB</attrlabl>
+                <attrdef>Household income is greater than 30% but less than or equal to 50% of HAMFI AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T8_GT50_LE80_CB_O</attrlabl>
+                <attrdef>Owner occupied AND household income is greater than 50% but less than or equal to 80% of HAMFI AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T8_GT50_LE80_CB_R</attrlabl>
+                <attrdef>Renter occupied AND household income is greater than 50% but less than or equal to 80% of HAMFI AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T8_GT50_LE80_CB</attrlabl>
+                <attrdef>Household income is greater than 50% but less than or equal to 80% of HAMFI AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T8_GT80_LE100_CB_O</attrlabl>
+                <attrdef>Owner occupied AND household income is greater than 80% but less than or equal to 100% of HAMFI AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T8_GT80_LE100_CB_R</attrlabl>
+                <attrdef>Renter occupied AND household income is greater than 80% but less than or equal to 100% of HAMFI AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T8_GT80_LE100_CB</attrlabl>
+                <attrdef>Household income is greater than 80% but less than or equal to 100% of HAMFI AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T10_GT30_LE50_OC_O</attrlabl>
+                <attrdef>Owner occupied AND persons per room is greater than 1 AND household income is greater than 30% but less than or equal to 50% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T10_GT30_LE50_OC_R</attrlabl>
+                <attrdef>Renter occupied AND persons per room is greater than 1 AND household income is greater than 30% but less than or equal to 50% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T10_GT30_LE50_OC</attrlabl>
+                <attrdef>Persons per room is greater than 1 AND household income is greater than 30% but less than or equal to 50% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T10_GT50_LE80_OC_O</attrlabl>
+                <attrdef>Owner occupied AND persons per room is greater than 1 AND household income is greater than 50% but less than or equal to 80% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T10_GT50_LE80_OC_R</attrlabl>
+                <attrdef>Renter occupied AND persons per room is greater than 1 AND household income is greater than 50% but less than or equal to 80% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T10_GT50_LE80_OC</attrlabl>
+                <attrdef>Persons per room is greater than 1 AND household income is greater than 50% but less than or equal to 80% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T10_GT80_LE100_OC_O</attrlabl>
+                <attrdef>Owner occupied AND persons per room is greater than 1 AND household income is greater than 80% but less than or equal to 100% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T10_GT80_LE100_OC_R</attrlabl>
+                <attrdef>Renter occupied AND persons per room is greater than 1 AND household income is greater than 80% but less than or equal to 100% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T10_GT80_LE100_OC</attrlabl>
+                <attrdef>Persons per room is greater than 1 AND household income is greater than 80% but less than or equal to 100% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T8_GT30_LE50</attrlabl>
+                <attrdef>Household income is greater than 30% but less than or equal to 50% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T8_GT50_LE80</attrlabl>
+                <attrdef>Household income is greater than 50% but less than or equal to 80% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T8_GT80_LE100</attrlabl>
+                <attrdef>Household income is greater than 80% but less than or equal to 100% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T8_GT100</attrlabl>
+                <attrdef>Household income is greater than 100% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T8_LE100</attrlabl>
+                <attrdef>Household income is less than or equal to 100% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T13_LBP1</attrlabl>
+                <attrdef>Structure built in 1979 or earlier AND household contains 1 or more children age 6 or younger</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T13_LBP2</attrlabl>
+                <attrdef>Owner occupiedStructure built in 1979 or earlier AND household contains 1 or more children age 6 or younger</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T13_LBP3</attrlabl>
+                <attrdef>Renter occupiedStructure built in 1979 or earlier AND household contains 1 or more children age 6 or younger</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T10_HOMELESS_RISK1</attrlabl>
+                <attrdef>Renter occupied AND persons per room is greater than 1 AND household income is less than or equal to 50% of HAMFI AND household type at risk of homelessness (non-family household or family household with at least one subfamily)</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T8_LE30_PCT</attrlabl>
+                <attrdef>Percent of all households with household income less than or equal to 30% of HAMFI (extremely low income)</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T8_LE50_PCT</attrlabl>
+                <attrdef>Percent of all households with household income less than or equal to 50% of HAMFI (low income)</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T8_LE80_PCT</attrlabl>
+                <attrdef>Percent of all households with household income less than or equal to 80% of HAMFI (moderate income)</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T8_LE100_PCT</attrlabl>
+                <attrdef>Percent of all households with household income less than or equal to 100% of HAMFI</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T3_SUBST_PCT</attrlabl>
+                <attrdef>Percent of all households without complete kitchen and plumbing</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T1_HP_PCT</attrlabl>
+                <attrdef>Percent of all households with any of the 4 housing problems</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T2_HP2_PCT</attrlabl>
+                <attrdef>Percent of all households with any of the 4 severe housing problems</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T8_CB50_PCT</attrlabl>
+                <attrdef>Percent of all households with cost burden over 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T8_CB_PCT</attrlabl>
+                <attrdef>Percent of all households with cost burden over 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>AFF_AVAIL_30_R</attrlabl>
+                <attrdef>Renter occupied OR vacant for rent AND gross rent would be affordable to a household with income equal to 30% of HAMFI AND unit is vacant (available) or occupied by a household with income less than or equal to 30% of HAMFI.</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>AFF_AVAIL_50_R</attrlabl>
+                <attrdef>Renter occupied OR vacant for rent AND gross rent would be affordable to a household with income equal to 50% of HAMFI AND unit is vacant (available) or occupied by a household with income less than or equal to 50% of HAMFI.</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>AFF_AVAIL_80_R</attrlabl>
+                <attrdef>Renter occupied OR vacant for rent AND gross rent would be affordable to a household with income equal to 80% of HAMFI AND unit is vacant (available) or occupied by a household with income less than or equal to 80% of HAMFI.</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>AFF_AVAIL_50_O</attrlabl>
+                <attrdef>Owner occupied OR vacant for sale AND home value would be affordable to a household with income equal to 50% of HAMFI AND unit is vacant (available) or occupied by a household with income less than or equal to 50% of HAMFI.</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>AFF_AVAIL_80_O</attrlabl>
+                <attrdef>Owner occupied OR vacant for sale AND home value would be affordable to a household with income equal to 80% of HAMFI AND unit is vacant (available) or occupied by a household with income less than or equal to 80% of HAMFI.</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>AFF_AVAIL_100_O</attrlabl>
+                <attrdef>Owner occupied OR vacant for sale AND home value would be affordable to a household with income equal to 100% of HAMFI AND unit is vacant (available) or occupied by a household with income less than or equal to 100% of HAMFI.</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>RENT_DENOM</attrlabl>
+                <attrdef>Renter occupied OR vacant for rent</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>OWN_DENOM</attrlabl>
+                <attrdef>Owner occupied OR vacant for sale</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>AFF_AVAIL_30_R_PCT</attrlabl>
+                <attrdef>AFF_AVAIL_30_R as a percentage of all renter occupied or vacant-for-rent units</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>AFF_AVAIL_50_R_PCT</attrlabl>
+                <attrdef>AFF_AVAIL_50_R as a percentage of all renter occupied or vacant-for-rent units</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>AFF_AVAIL_80_R_PCT</attrlabl>
+                <attrdef>AFF_AVAIL_80_R as a percentage of all renter occupied or vacant-for-rent units</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>AFF_AVAIL_50_O_PCT</attrlabl>
+                <attrdef>AFF_AVAIL_50_O as a percentage of all owner occupied or vacant-for-sale units</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>AFF_AVAIL_80_O_PCT</attrlabl>
+                <attrdef>AFF_AVAIL_80_O as a percentage of all owner occupied or vacant-for-sale units</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>AFF_AVAIL_100_O_PCT</attrlabl>
+                <attrdef>AFF_AVAIL_100_O as a percentage of all owner occupied or vacant-for-sale units</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_GT80_LE100_SF_CB_r</attrlabl>
+                <attrdef>Renter occupied AND household income is greater than 80% but less than or equal to 100% of HAMFI AND household type is small family (2 persons, neither person 62 years or over, or 3 or 4 persons) AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_GT100_SF_CB_r</attrlabl>
+                <attrdef>Renter occupied AND household income is greater than 100% of HAMFI AND household type is small family (2 persons, neither person 62 years or over, or 3 or 4 persons) AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_GT80_LE100_SF_CB_o</attrlabl>
+                <attrdef>Owner occupied AND household income is greater than 80% but less than or equal to 100% of HAMFI AND household type is small family (2 persons, neither person 62 years or over, or 3 or 4 persons) AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_GT100_SF_CB_o</attrlabl>
+                <attrdef>Owner occupied AND household income is greater than 100% of HAMFI AND household type is small family (2 persons, neither person 62 years or over, or 3 or 4 persons) AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_GT80_LE100_LF_CB_r</attrlabl>
+                <attrdef>Renter occupied AND household income is greater than 80% but less than or equal to 100% of HAMFI AND household type is large family (5 or more persons) AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_GT100_LF_CB_r</attrlabl>
+                <attrdef>Renter occupied AND household income is greater than 100% of HAMFI AND household type is large family (5 or more persons) AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_GT80_LE100_LF_CB_o</attrlabl>
+                <attrdef>Owner occupied AND household income is greater than 80% but less than or equal to 100% of HAMFI AND household type is large family (5 or more persons) AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_GT100_LF_CB_o</attrlabl>
+                <attrdef>Owner occupied AND household income is greater than 100% of HAMFI AND household type is large family (5 or more persons) AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_GT80_LE100_Eld_CB_r</attrlabl>
+                <attrdef>Renter occupied AND household income is greater than 80% but less than or equal to 100% of HAMFI AND household type is elderly (elderly non-family household or family household with 2 people, at least one of which is elderly) AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_GT100_Eld_CB_r</attrlabl>
+                <attrdef>Renter occupied AND household income is greater than 100% of HAMFI AND household type is elderly (elderly non-family household or family household with 2 people, at least one of which is elderly) AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_GT80_LE100_Eld_CB_o</attrlabl>
+                <attrdef>Owner occupied AND household income is greater than 80% but less than or equal to 100% of HAMFI AND household type is elderly (elderly non-family household or family household with 2 people, at least one of which is elderly) AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_GT100_Eld_CB_o</attrlabl>
+                <attrdef>Owner occupied AND household income is greater than 100% of HAMFI AND household type is elderly (elderly non-family household or family household with 2 people, at least one of which is elderly) AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_GT80_LE100_Other_CB_r</attrlabl>
+                <attrdef>Renter occupied AND household income is greater than 80% but less than or equal to 100% of HAMFI AND other household type (non-elderly non-family) AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_GT100_Other_CB_r</attrlabl>
+                <attrdef>Renter occupied AND household income is greater than 100% of HAMFI AND other household type (non-elderly non-family) AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_GT80_LE100_Other_CB_o</attrlabl>
+                <attrdef>Owner occupied AND household income is greater than 80% but less than or equal to 100% of HAMFI AND other household type (non-elderly non-family) AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_GT100_Other_CB_o</attrlabl>
+                <attrdef>Owner occupied AND household income is greater than 100% of HAMFI AND other household type (non-elderly non-family) AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_GT80_LE100_Eld_CB50_r</attrlabl>
+                <attrdef>Renter occupied AND household income is greater than 80% but less than or equal to 100% of HAMFI AND household type is elderly (elderly non-family household or family household with 2 people, at least one of which is elderly) AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_GT100_Eld_CB50_r</attrlabl>
+                <attrdef>Renter occupied AND household income is greater than 100% of HAMFI AND household type is elderly (elderly non-family household or family household with 2 people, at least one of which is elderly) AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_GT80_LE100_Eld_CB50_o</attrlabl>
+                <attrdef>Owner occupied AND household income is greater than 80% but less than or equal to 100% of HAMFI AND household type is elderly (elderly non-family household or family household with 2 people, at least one of which is elderly) AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_GT100_Eld_CB50_o</attrlabl>
+                <attrdef>Owner occupied AND household income is greater than 100% of HAMFI AND household type is elderly (elderly non-family household or family household with 2 people, at least one of which is elderly) AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_est221</attrlabl>
+                <attrdef>Renter occupied AND household income is greater than 80% but less than or equal to 100% of HAMFI AND household type is small family (2 persons, neither person 62 years or over, or 3 or 4 persons) AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_est247</attrlabl>
+                <attrdef>Renter occupied AND household income is greater than 100% of HAMFI AND household type is small family (2 persons, neither person 62 years or over, or 3 or 4 persons) AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_est90</attrlabl>
+                <attrdef>Owner occupied AND household income is greater than 80% but less than or equal to 100% of HAMFI AND household type is small family (2 persons, neither person 62 years or over, or 3 or 4 persons) AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_est116</attrlabl>
+                <attrdef>Owner occupied AND household income is greater than 100% of HAMFI AND household type is small family (2 persons, neither person 62 years or over, or 3 or 4 persons) AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_est226</attrlabl>
+                <attrdef>Renter occupied AND household income is greater than 80% but less than or equal to 100% of HAMFI AND household type is large family (5 or more persons) AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_est252</attrlabl>
+                <attrdef>Renter occupied AND household income is greater than 100% of HAMFI AND household type is large family (5 or more persons) AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_est95</attrlabl>
+                <attrdef>Owner occupied AND household income is greater than 80% but less than or equal to 100% of HAMFI AND household type is large family (5 or more persons) AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_est121</attrlabl>
+                <attrdef>Owner occupied AND household income is greater than 100% of HAMFI AND household type is large family (5 or more persons) AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_est236</attrlabl>
+                <attrdef>Renter occupied AND household income is greater than 80% but less than or equal to 100% of HAMFI AND other household type (non-elderly non-family) AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_est262</attrlabl>
+                <attrdef>Renter occupied AND household income is greater than 100% of HAMFI AND other household type (non-elderly non-family) AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_est105</attrlabl>
+                <attrdef>Owner occupied AND household income is greater than 80% but less than or equal to 100% of HAMFI AND other household type (non-elderly non-family) AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T7_est131</attrlabl>
+                <attrdef>Owner occupied AND household income is greater than 100% of HAMFI AND other household type (non-elderly non-family) AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T8_LE30_CB_o</attrlabl>
+                <attrdef>Owner occupied AND household income is less than or equal to 30% of HAMFI AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T8_LE30_CB_r</attrlabl>
+                <attrdef>Renter occupied AND household income is less than or equal to 30% of HAMFI AND housing cost burden is greater than 30%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T13_LE30_chl_r</attrlabl>
+                <attrdef>Renter occupiedHousehold income is less than or equal to 30% of HAMFI AND household contains 1 or more children age 6 or younger</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T13_GT30_LE50_chl_r</attrlabl>
+                <attrdef>Renter occupiedHousehold income is greater than 30% but less than or equal to 50% of HAMFI AND household contains 1 or more children age 6 or younger</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T13_GT50_LE80_chl_r</attrlabl>
+                <attrdef>Renter occupiedHousehold income is greater than 50% but less than or equal to 80% of HAMFI AND household contains 1 or more children age 6 or younger</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T13_GT80_LE100_chl_r</attrlabl>
+                <attrdef>Renter occupiedHousehold income is greater than 80% but less than or equal to 100% of HAMFI  AND household contains 1 or more children age 6 or younger</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T13_GT100_chl_r</attrlabl>
+                <attrdef>Renter occupiedHousehold income is greater than 100% of HAMFI  AND household contains 1 or more children age 6 or younger</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T13_chl_r</attrlabl>
+                <attrdef>Renter occupied AND household contains 1 or more children age 6 or younger</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T13_LE30_chl_o</attrlabl>
+                <attrdef>Owner occupiedHousehold income is less than or equal to 30% of HAMFI AND household contains 1 or more children age 6 or younger</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T13_GT30_LE50_chl_o</attrlabl>
+                <attrdef>Owner occupiedHousehold income is greater than 30% but less than or equal to 50% of HAMFI AND household contains 1 or more children age 6 or younger</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T13_GT50_LE80_chl_o</attrlabl>
+                <attrdef>Owner occupiedHousehold income is greater than 50% but less than or equal to 80% of HAMFI AND household contains 1 or more children age 6 or younger</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T13_GT80_LE100_chl_o</attrlabl>
+                <attrdef>Owner occupiedHousehold income is greater than 80% but less than or equal to 100% of HAMFI  AND household contains 1 or more children age 6 or younger</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T13_GT100_chl_o</attrlabl>
+                <attrdef>Owner occupiedHousehold income is greater than 100% of HAMFI  AND household contains 1 or more children age 6 or younger</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T13_chl_o</attrlabl>
+                <attrdef>Owner occupied AND household contains 1 or more children age 6 or younger</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T5_LE30_eld_r</attrlabl>
+                <attrdef>Renter occupied AND household income is less than or equal to 30% of HAMFI AND household contains at least 1 person age 62-74 but no one age 75+</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T5_GT30_LE50_eld_r</attrlabl>
+                <attrdef>Renter occupied AND household income is greater than 30% but less than or equal to 50% of HAMFI AND household contains at least 1 person age 62-74 but no one age 75+</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T5_GT50_LE80_eld_r</attrlabl>
+                <attrdef>Renter occupied AND household income is greater than 50% but less than or equal to 80% of HAMFI AND household contains at least 1 person age 62-74 but no one age 75+</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T5_GT80_LE100_eld_r</attrlabl>
+                <attrdef>Renter occupied AND household income is greater than 80% but less than or equal to 100% of HAMFI AND household contains at least 1 person age 62-74 but no one age 75+</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T5_GT100_eld_r</attrlabl>
+                <attrdef>Renter occupied AND household income is greater than 100% of HAMFI AND household contains at least 1 person age 62-74 but no one age 75+</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T5_LE30_Xeld_r</attrlabl>
+                <attrdef>Renter occupied AND household income is less than or equal to 30% of HAMFI AND household contains at least 1 person age 75+</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T5_GT30_LE50_Xeld_r</attrlabl>
+                <attrdef>Renter occupied AND household income is greater than 30% but less than or equal to 50% of HAMFI AND household contains at least 1 person age 75+</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T5_GT50_LE80_Xeld_r</attrlabl>
+                <attrdef>Renter occupied AND household income is greater than 50% but less than or equal to 80% of HAMFI AND household contains at least 1 person age 75+</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T5_GT80_LE100_Xeld_r</attrlabl>
+                <attrdef>Renter occupied AND household income is greater than 80% but less than or equal to 100% of HAMFI AND household contains at least 1 person age 75+</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T5_GT100_XELD_R</attrlabl>
+                <attrdef>Renter occupied AND household income is greater than 100% of HAMFI AND household contains at least 1 person age 75+</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T5_LE30_eld_o</attrlabl>
+                <attrdef>Owner occupied AND household income is less than or equal to 30% of HAMFI AND household contains at least 1 person age 62-74 but no one age 75+</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T5_GT30_LE50_eld_o</attrlabl>
+                <attrdef>Owner occupied AND household income is greater than 30% but less than or equal to 50% of HAMFI AND household contains at least 1 person age 62-74 but no one age 75+</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T5_GT50_LE80_eld_o</attrlabl>
+                <attrdef>Owner occupied AND household income is greater than 50% but less than or equal to 80% of HAMFI AND household contains at least 1 person age 62-74 but no one age 75+</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T5_GT80_LE100_eld_o</attrlabl>
+                <attrdef>Owner occupied AND household income is greater than 80% but less than or equal to 100% of HAMFI AND household contains at least 1 person age 62-74 but no one age 75+</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T5_GT100_eld_o</attrlabl>
+                <attrdef>Owner occupied AND household income is greater than 100% of HAMFI AND household contains at least 1 person age 62-74 but no one age 75+</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T5_LE30_Xeld_o</attrlabl>
+                <attrdef>Owner occupied AND household income is less than or equal to 30% of HAMFI AND household contains at least 1 person age 75+</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T5_GT30_LE50_Xeld_o</attrlabl>
+                <attrdef>Owner occupied AND household income is greater than 30% but less than or equal to 50% of HAMFI AND household contains at least 1 person age 75+</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T5_GT50_LE80_Xeld_o</attrlabl>
+                <attrdef>Owner occupied AND household income is greater than 50% but less than or equal to 80% of HAMFI AND household contains at least 1 person age 75+</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T5_GT80_LE100_Xeld_o</attrlabl>
+                <attrdef>Owner occupied AND household income is greater than 80% but less than or equal to 100% of HAMFI AND household contains at least 1 person age 75+</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>T5_GT100_Xeld_o</attrlabl>
+                <attrdef>Owner occupied AND household income is greater than 100% of HAMFI AND household contains at least 1 person age 75+</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>SF_ELI_CB50_R</attrlabl>
+                <attrdef>Renter occupied AND household income is less than or equal to 30% of HAMFI AND household type is small family (2 persons, neither person 62 years or over, or 3 or 4 persons) AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>SF_LI_CB50_R</attrlabl>
+                <attrdef>Renter occupied AND household income is greater than 30% but less than or equal to 50% of HAMFI AND household type is small family (2 persons, neither person 62 years or over, or 3 or 4 persons) AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>SF_MI_CB50_R</attrlabl>
+                <attrdef>Renter occupied AND household income is greater than 50% but less than or equal to 80% of HAMFI AND household type is small family (2 persons, neither person 62 years or over, or 3 or 4 persons) AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>LF_ELI_CB50_R</attrlabl>
+                <attrdef>Renter occupied AND household income is less than or equal to 30% of HAMFI AND household type is large family (5 or more persons) AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>LF_LI_CB50_R</attrlabl>
+                <attrdef>Renter occupied AND household income is greater than 30% but less than or equal to 50% of HAMFI AND household type is large family (5 or more persons) AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>LF_MI_CB50_R</attrlabl>
+                <attrdef>Renter occupied AND household income is greater than 50% but less than or equal to 80% of HAMFI AND household type is large family (5 or more persons) AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>SF_ELI_CB50_O</attrlabl>
+                <attrdef>Owner occupied AND household income is less than or equal to 30% of HAMFI AND household type is large family (5 or more persons) AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>SF_LI_CB50_O</attrlabl>
+                <attrdef>Owner occupied AND household income is greater than 30% but less than or equal to 50% of HAMFI AND household type is large family (5 or more persons) AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>SF_MI_CB50_O</attrlabl>
+                <attrdef>Owner occupied AND household income is greater than 50% but less than or equal to 80% of HAMFI AND household type is large family (5 or more persons) AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>LF_ELI_CB50_O</attrlabl>
+                <attrdef>Renter occupied AND household income is less than or equal to 30% of HAMFI AND other household type (non-elderly non-family) AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>LF_LI_CB50_O</attrlabl>
+                <attrdef>Renter occupied AND household income is greater than 30% but less than or equal to 50% of HAMFI AND other household type (non-elderly non-family) AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>LF_MI_CB50_O</attrlabl>
+                <attrdef>Renter occupied AND household income is greater than 50% but less than or equal to 80% of HAMFI AND other household type (non-elderly non-family) AND housing cost burden is greater than 50%</attrdef>
+                <attrdefs>HUD Authors</attrdefs>
+            </attr>
+            <attr>
+                <attrlabl>Shape_Length</attrlabl>
+                <attrdef>Length of feature in internal units.</attrdef>
+                <attrdefs>Esri</attrdefs>
+                <attrdomv>
+                                        
+                    <udom>Positive real numbers that are automatically generated.</udom>
+                                    
+                </attrdomv>
+            </attr>
+            <attr>
+                <attrlabl>Shape_Area</attrlabl>
+                <attrdef>Area of feature in internal units squared.</attrdef>
+                <attrdefs>Esri</attrdefs>
+                <attrdomv>
+                                        
+                    <udom>Positive real numbers that are automatically generated.</udom>
+                                    
+                </attrdomv>
+            </attr>
+        </detailed>
+    </eainfo>
+    <metainfo>
+        <metd>20230821</metd>
+        <metc>
+            <cntinfo>
+                <cntorgp>
+                    <cntorg>U.S. Department of Housing and Urban Development</cntorg>
+                    <cntper>HUD eGIS Team</cntper>
+                </cntorgp>
+                <cntaddr>
+                    <addrtype>mailing</addrtype>
+                    <address>451 7th Street SW rm. 8126</address>
+                    <city>Washington</city>
+                    <state>D.C.</state>
+                    <postal>20410-0001</postal>
+                    <country>US</country>
+                </cntaddr>
+                <cntvoice>202-708-1112</cntvoice>
+                <cntemail>GIShelpdesk@hud.gov</cntemail>
+            </cntinfo>
+        </metc>
+        <metstdn>FGDC Content Standard for Digital Geospatial Metadata</metstdn>
+        <metstdv>FGDC-STD-001-1998</metstdv>
+        <mettc>local time</mettc>
+        <metsi>
+            <metscs>United States Federal Classification System</metscs>
+            <metsc>Unclassified</metsc>
+            <metshd>At will.</metshd>
+        </metsi>
+    </metainfo>
+</metadata>
