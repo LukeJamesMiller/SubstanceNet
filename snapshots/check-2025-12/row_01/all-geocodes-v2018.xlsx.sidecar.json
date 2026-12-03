@@ -1,0 +1,35 @@
+{
+  "source_row": 1,
+  "source_name": "Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk",
+  "source_address": "https://www2.census.gov/programs-surveys/popest/geographies/2018/all-geocodes-v2018.xlsx",
+  "request": "GET; no query or form",
+  "retrieved_utc": "2026-12-03T21:24:33.813652+00:00",
+  "sha256": "07d463209c6c0329010b914e799f2f7a9062351ebf29c666175d042f8003c8bc",
+  "file_name": "all-geocodes-v2018.xlsx",
+  "file_bytes": 1776091,
+  "release": "2018",
+  "status_in_source": "not stated",
+  "terms_file": [
+    {
+      "path": "access_test/row_01/evidence/open-gov.html",
+      "sha256": "d852565863684ce5a7f9f9d97d620cd40499889b16cd4e9e49f5d307173c0f71",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_01/evidence/citation.html",
+      "sha256": "57fc505296550fa204f2aef22e9c1fc0e54553f9b8e3e6fb2f3d7223c8199137",
+      "accepted": false
+    }
+  ],
+  "native_geography": "multiple administrative levels",
+  "native_time_step": "annual vintage",
+  "coverage_start": "2018",
+  "coverage_end": "2018",
+  "collector": {
+    "path": "collectors/census_county_geography.py",
+    "commit": "75dea3032c1fc991dce885d64dcde39be0ae4b73"
+  },
+  "snapshot": "check-2025-12",
+  "manual_steps": "none",
+  "notes": "Source: U.S. Census Bureau. Years are reference periods, not posting dates."
+}

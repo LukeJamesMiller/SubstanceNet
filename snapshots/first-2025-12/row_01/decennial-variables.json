@@ -1,0 +1,51 @@
+[
+  {
+    "variable": "STATE",
+    "source_name": "STATE",
+    "definition": "State abbreviation",
+    "unit": "text",
+    "notes": "Identifier or label, not a numerical measure."
+  },
+  {
+    "variable": "STATEFP",
+    "source_name": "STATEFP",
+    "definition": "State FIPS Code",
+    "unit": "text",
+    "notes": "Identifier or label, not a numerical measure."
+  },
+  {
+    "variable": "COUNTYFP",
+    "source_name": "COUNTYFP",
+    "definition": "County FIPS Code",
+    "unit": "text",
+    "notes": "Identifier or label, not a numerical measure."
+  },
+  {
+    "variable": "COUNTYNS",
+    "source_name": "COUNTYNS",
+    "definition": "County National Standard (NS) Code",
+    "unit": "text",
+    "notes": "Identifier or label, not a numerical measure."
+  },
+  {
+    "variable": "COUNTYNAME",
+    "source_name": "COUNTYNAME",
+    "definition": "County Name",
+    "unit": "text",
+    "notes": "Identifier or label, not a numerical measure."
+  },
+  {
+    "variable": "CLASSFP",
+    "source_name": "CLASSFP",
+    "definition": "FIPS Class Code",
+    "unit": "text",
+    "notes": "Identifier or label, not a numerical measure."
+  },
+  {
+    "variable": "FUNCSTAT",
+    "source_name": "FUNCSTAT",
+    "definition": "Functional Status",
+    "unit": "text",
+    "notes": "Identifier or label, not a numerical measure."
+  }
+]
