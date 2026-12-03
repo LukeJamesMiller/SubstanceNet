@@ -1,0 +1,225 @@
+{
+  "archive_bytes": 837285,
+  "archive_sha256": "5c9fc55d0c4a712d0a1e321408312a86acd332773a4c529201c66c72fe168ad3",
+  "members": {
+    "County Presidential Returns 2000-2024.md": {
+      "bytes": 2604,
+      "md5": "bb49e28faf9b18266665ab01dccf295f",
+      "sha256": "12447fa5e7a7a823bc4416f34a6c624313cc703b745fcbfb2fe64902d2b37c70",
+      "version_and_file_id": [
+        [
+          20,
+          11723285
+        ],
+        [
+          19,
+          11723285
+        ],
+        [
+          18,
+          11723285
+        ],
+        [
+          17,
+          11723285
+        ],
+        [
+          16,
+          11723285
+        ],
+        [
+          15,
+          11723285
+        ],
+        [
+          14,
+          11723285
+        ]
+      ]
+    },
+    "countypres_2000-2024.csv": {
+      "bytes": 10222208,
+      "md5": "bd6661282936006b4ef4f5ee71418f3e",
+      "sha256": "9299583148f5f8264baf50b5d929c260699c46d915909b13ea3c3850918946f8",
+      "version_and_file_id": [
+        [
+          20,
+          13573089
+        ]
+      ]
+    },
+    "sources-president.csv": {
+      "bytes": 4580,
+      "md5": "ee979c4c5ea7a6df903db86dab3f869e",
+      "sha256": "427a44a3c35eb63536780ff31a9abfaef87cd11b9c8d0adff444c34adaed8e94",
+      "version_and_file_id": [
+        [
+          20,
+          10493708
+        ],
+        [
+          19,
+          10493708
+        ],
+        [
+          18,
+          10493708
+        ],
+        [
+          17,
+          10493708
+        ],
+        [
+          16,
+          10493708
+        ],
+        [
+          15,
+          10493708
+        ],
+        [
+          14,
+          10493708
+        ],
+        [
+          13,
+          10493708
+        ]
+      ]
+    }
+  },
+  "returns_profile": {
+    "embedded_versions": {
+      "20260225": 94151
+    },
+    "modes": {
+      "2000": {
+        "TOTAL": 12628
+      },
+      "2004": {
+        "TOTAL": 9474
+      },
+      "2008": {
+        "TOTAL": 9474
+      },
+      "2012": {
+        "TOTAL": 9474
+      },
+      "2016": {
+        "TOTAL": 9474
+      },
+      "2020": {
+        "2ND ABSENTEE": 120,
+        "ABSENTEE": 1995,
+        "ABSENTEE BY MAIL": 1038,
+        "ADVANCED VOTING": 477,
+        "EARLY": 453,
+        "EARLY VOTE": 450,
+        "EARLY VOTING": 120,
+        "ELECTION DAY": 3737,
+        "FAILSAFE": 230,
+        "FAILSAFE PROVISIONAL": 230,
+        "IN-PERSON ABSENTEE": 230,
+        "MAIL": 145,
+        "ONE STOP": 500,
+        "PROV": 477,
+        "PROVISIONAL": 1832,
+        "TOTAL": 10059
+      },
+      "2024": {
+        "": 2795,
+        "ABSENTEE": 1518,
+        "EARLY": 132,
+        "EARLY VOTING": 2150,
+        "ELECTION DAY": 1872,
+        "FAILSAFE PROVISIONAL": 322,
+        "LATE EARLY VOTING": 18,
+        "MAIL-IN": 268,
+        "PROVISIONAL": 1094,
+        "TOTAL": 11329,
+        "VOTE CENTER": 36
+      }
+    },
+    "raw_counts": {
+      "2000": {
+        "candidatevotes_literal_0": 296,
+        "county_fips_digits_4": 1308,
+        "county_fips_digits_5": 11304,
+        "county_fips_digits_7": 4,
+        "county_fips_literal_NA": 12,
+        "distinct_state_name_code_triples": 3157,
+        "jurisdictions": 51,
+        "totalvotes_literal_0": 20
+      },
+      "2004": {
+        "candidatevotes_literal_0": 95,
+        "county_fips_digits_4": 984,
+        "county_fips_digits_5": 8478,
+        "county_fips_digits_7": 3,
+        "county_fips_literal_NA": 9,
+        "distinct_state_name_code_triples": 3158,
+        "jurisdictions": 51,
+        "totalvotes_literal_0": 12
+      },
+      "2008": {
+        "candidatevotes_literal_0": 92,
+        "county_fips_digits_4": 984,
+        "county_fips_digits_5": 8478,
+        "county_fips_digits_7": 3,
+        "county_fips_literal_NA": 9,
+        "distinct_state_name_code_triples": 3158,
+        "jurisdictions": 51,
+        "totalvotes_literal_0": 12
+      },
+      "2012": {
+        "candidatevotes_literal_0": 82,
+        "county_fips_digits_4": 984,
+        "county_fips_digits_5": 8478,
+        "county_fips_digits_7": 3,
+        "county_fips_literal_NA": 9,
+        "distinct_state_name_code_triples": 3158,
+        "jurisdictions": 51,
+        "totalvotes_literal_0": 3
+      },
+      "2016": {
+        "candidatevotes_literal_0": 5,
+        "county_fips_digits_4": 984,
+        "county_fips_digits_5": 8478,
+        "county_fips_digits_7": 3,
+        "county_fips_literal_NA": 9,
+        "distinct_state_name_code_triples": 3158,
+        "jurisdictions": 51,
+        "totalvotes_literal_0": 3
+      },
+      "2020": {
+        "candidatevotes_literal_0": 2113,
+        "county_fips_digits_4": 2781,
+        "county_fips_digits_5": 19303,
+        "county_fips_digits_7": 5,
+        "county_fips_literal_NA": 4,
+        "distinct_state_name_code_triples": 3155,
+        "jurisdictions": 51
+      },
+      "2024": {
+        "candidatevotes_literal_0": 1225,
+        "candidatevotes_literal_NA": 37,
+        "county_fips_digits_4": 2833,
+        "county_fips_digits_5": 18701,
+        "distinct_state_name_code_triples": 3154,
+        "jurisdictions": 51,
+        "party_empty": 501
+      }
+    },
+    "years": {
+      "2000": 12628,
+      "2004": 9474,
+      "2008": 9474,
+      "2012": 9474,
+      "2016": 9474,
+      "2020": 22093,
+      "2024": 21534
+    }
+  },
+  "v17_requested_original_matches": false,
+  "v20_original_exceeds_cap": true
+}
