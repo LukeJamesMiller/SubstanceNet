@@ -1,0 +1,42 @@
+{
+  "State": {
+    "source_name": "State",
+    "definition": "the state",
+    "unit": "abbreviation"
+  },
+  "County": {
+    "source_name": "County",
+    "definition": "the county name",
+    "unit": "name"
+  },
+  "FIPS code": {
+    "source_name": "FIPS code",
+    "definition": "the county's FIPS code",
+    "unit": "identifier"
+  },
+  "Year": {
+    "source_name": "Year",
+    "definition": "the year",
+    "unit": "year"
+  },
+  "Annual Change (%)": {
+    "source_name": "Annual Change (%)",
+    "definition": "the annual change",
+    "unit": "percent"
+  },
+  "HPI": {
+    "source_name": "HPI",
+    "definition": "the index value with a base of 100 when first recorded",
+    "unit": "index"
+  },
+  "HPI with 1990 base": {
+    "source_name": "HPI with 1990 base",
+    "definition": "the index value with a base of 100 in 1990",
+    "unit": "index"
+  },
+  "HPI with 2000 base": {
+    "source_name": "HPI with 2000 base",
+    "definition": "the index value with a base of 100 in 2000",
+    "unit": "index"
+  }
+}

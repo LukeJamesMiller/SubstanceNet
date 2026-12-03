@@ -17,3 +17,5 @@ Run `python3 collectors/derive_gazetteer.py LABEL` after collecting the Gazettee
 `python3 collectors/building_permits.py LABEL 2025-12` collects the inventoried annual county and Island Areas text files from the Census Building Permits Survey. `python3 collectors/derive_building_permits.py LABEL` verifies the long table and compares identifiers with the row 1 observation-year rosters. It retains reported-only figures separately from estimates with imputation.
 
 `python3 collectors/omb_delineations.py LABEL 2025-12` collects the six Census county workbooks and six OMB bulletins. `python3 collectors/derive_delineations.py LABEL` verifies the twelve native membership fields per county and compares the codes with the row 1 release-year rosters. It uses the same FreeXL library as the USDA workbook reader. Workbook publication dates and OMB delineation dates are distinct.
+
+`python3 collectors/fhfa_house_prices.py LABEL 2025-12` collects and reconstructs the FHFA annual county house price workbook. The developmental indexes are not seasonally adjusted. A workbook covering historical years does not replace the corresponding historical releases.

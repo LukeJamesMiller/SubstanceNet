@@ -1,0 +1,28 @@
+{
+  "source_row": 41,
+  "source_name": "FHFA House Price Index",
+  "source_address": "https://www.fhfa.gov/hpi/download/annual/hpi_at_county.xlsx",
+  "request": "GET; no query or form",
+  "retrieved_utc": "2026-12-03T21:45:44.511394+00:00",
+  "sha256": "534e9fd3224c4d9365300cc1be471bcfe4455b72311263a35e9cb50adf79afd1",
+  "file_name": "hpi_at_county.xlsx",
+  "file_bytes": 5334194,
+  "release": "March 31, 2026",
+  "status_in_source": "developmental",
+  "terms_file": {
+    "path": "access_test/row_41/research_20261203T022819Z-35c5d659_b07f3f7247b1/privacy.body",
+    "sha256": "2052ff72714ef70e0912ba3b6323082481c866b9a5143235ac7da4a0f52d5290",
+    "accepted": false
+  },
+  "native_geography": "county",
+  "native_time_step": "annual",
+  "coverage_start": "1975",
+  "coverage_end": "2025",
+  "collector": {
+    "path": "collectors/fhfa_house_prices.py",
+    "commit": "0ee753df029c8b8a62c9754bcdb7a99121938fda"
+  },
+  "snapshot": "check-2025-12",
+  "manual_steps": "none",
+  "notes": "Source:  FHFA HPI®. Annual county all-transactions indexes, not seasonally adjusted. No FHFA endorsement is implied."
+}
