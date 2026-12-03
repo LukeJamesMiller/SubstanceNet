@@ -284,7 +284,7 @@ Register the documentation and record test results and technical failures in STA
 
 Acted on: 2026-12-03, 1454baf.
 
-## Q-013 (open)
+## Q-013 (ruled)
 
 Asked: 2026-12-03
 
@@ -299,7 +299,10 @@ Blocked: Publication of the 2022 test ZIP and approval of the public file route.
 Done meanwhile: Recorded the archive inventory, guide, terms and header reply. A worker also retrieved the 2,298,037-byte 2022 ZIP before the fee condition was settled. It was withheld from publication. Its size, hash and archive integrity have been checked. No query account was used.
 
 Ruling:Approved, option (a). SubstanceNet may reproduce and redistribute the signed-out NFLIS-Drug public archives without charge. Retain the DEA citation and restriction on distribution for a fee with the files; do not grant broader downstream rights. The held 2022 ZIP may be published after the ordinary evidence checks. This authorizes the public archive route, not the registered query system.
-## Q-014 (open)
+
+Acted on: 2026-12-03, 4a56c46.
+
+## Q-014 (ruled)
 
 Asked: 2026-12-03
 
@@ -315,7 +318,9 @@ Done meanwhile: Verified one permitted CSV with 7,337 rows. Registered six offic
 
 Ruling:Approved, option (a). If row 23 is selected for collection, I will provide the original FY19–FY22 and FY20–FY23 CSVs and the December 2022 data dictionary, with public addresses and retrieval times. Record this as a conditional manual task. No download is required now. Preserve the existing Ready finding and continue other work.
 
-## Q-015 (open)
+Acted on: 2026-12-03, 4a56c46.
+
+## Q-015 (ruled)
 
 Asked: 2026-12-03
 
@@ -331,7 +336,9 @@ Done meanwhile: Verified the public table interface, indicator notes and separat
 
 Ruling:Approved, option (a). Authorize the county-year HIV diagnosis and state-year acute hepatitis C export tests and publication of their released values. Preserve the original observations, geography, periods, labels, suppression and unavailability markers, and caveats. Retain attribution, nonendorsement, and the notice that the originals are available free from CDC. Identify derived outputs separately as SubstanceNet calculations. Proceed without another permission request for these same conditions.
 
-## Q-016 (open)
+Acted on: 2026-12-03, 4a56c46.
+
+## Q-016 (ruled)
 
 Asked: 2026-12-03
 
@@ -346,6 +353,8 @@ Blocked: Tests of primary care and mental health designation data under the ware
 Done meanwhile: Verified both file links in the publishing page, the component dictionary and ten in-period notice dates. The two workbooks are advertised at about 284 KB and 280 KB. Neither was requested.
 
 Ruling:(a) Apply the [warehouse license](https://healthdata.gov/d/b9j7-b9an) to these files, retain its notices and comply with its share-alike condition where applicable.
+
+Acted on: 2026-12-03, 4a56c46.
 
 ## Q-017 (open)
 
@@ -493,7 +502,7 @@ Ruling:Approved, option (c), modified to use GitHub Release assets for the origi
 Inventory the files, calculate the total size, and prepare automated downloading and publication now. Once the source list is approved, download, verify, and publish the selected files automatically. Organize releases within GitHub’s asset limits. Preserve the original files without filtering job types or replacing observations with aggregates.
 
 No manual downloads or separate storage-provider decision are required. Record any concrete capacity or platform failure in STATUS.md, identifying the affected operation and required remedy. Continue unaffected work.
-## Q-025 (open)
+## Q-025 (ruled)
 
 Asked: 2026-12-03
 
@@ -509,7 +518,9 @@ Done meanwhile: Verified HTTP 200 headers for seven county-pair workbooks and on
 
 Ruling:Approved, option (a). Retain the original county-to-county migration product in the fixed-source-list proposal through the final 2016–2020 estimates. Leave later county-pair observations absent. Do not substitute previous-state identifiers or carry historical values forward. This retains the candidate; it does not approve the full source list or start collection.
 
-## Q-026 (open)
+Acted on: 2026-12-03, 4a56c46.
+
+## Q-026 (ruled)
 
 Asked: 2026-12-03
 
@@ -524,3 +535,5 @@ Blocked: The original county file test and publication under these two condition
 Done meanwhile: Verified the 2016, 2018, 2020 and 2021 LandScan USA daytime metadata and the publisher’s attribution license. Daytime population is an adjunct field, not part of the vulnerability ranking. No numerical county file was requested.
 
 Ruling:Approved, option (a). Authorize the direct county-file test and publication under the stated CDC conditions. Preserve original observations, geography, notices, and edition-specific attribution, including applicable LandScan attribution. State that the originals are available free from CDC and identify derived outputs separately as SubstanceNet calculations. Proceed with the small 2022 District of Columbia test. This does not authorize systematic Esri retrieval or extend LandScan’s license to the entire file.
+
+Acted on: 2026-12-03, 4a56c46.
