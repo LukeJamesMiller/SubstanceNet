@@ -1,0 +1,35 @@
+{
+  "source_row": 37,
+  "source_name": "Census Small Area Income and Poverty Estimates",
+  "source_address": "https://www2.census.gov/programs-surveys/saipe/datasets/2019/2019-state-and-county/est19all.txt",
+  "request": "GET; no query or form",
+  "retrieved_utc": "2026-12-03T22:32:13.160905+00:00",
+  "sha256": "f8a517bacddbe4d0561672a118d73a3209858fdf160df084264317b47b390a80",
+  "file_name": "est19all.txt",
+  "file_bytes": 846410,
+  "release": "2019",
+  "status_in_source": "not stated",
+  "terms_file": [
+    {
+      "path": "access_test/row_04/evidence/open-gov.html",
+      "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_04/evidence/citation.html",
+      "sha256": "799b93deac114ef8cf7388545b0b17cd9f210004ff3674cde173df33c710361c",
+      "accepted": false
+    }
+  ],
+  "native_geography": "United States, state and county",
+  "native_time_step": "annual",
+  "coverage_start": "2019",
+  "coverage_end": "2019",
+  "collector": {
+    "path": "collectors/census_saipe.py",
+    "commit": "566b7acfaf702e0fbb594df7c3fa419300579e40"
+  },
+  "snapshot": "check-2025-12",
+  "manual_steps": "none",
+  "notes": "2019 SAIPE: U.S. Census Bureau, Small Area Income and Poverty Estimates (SAIPE) Program, December 2020, Project No. P-7502872 / Approval CBDRB FY20-328."
+}
