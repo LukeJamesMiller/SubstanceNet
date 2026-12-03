@@ -283,3 +283,19 @@ Preserve state-level and prescriber-location attribution, the exclusion of pain-
 Register the documentation and record test results and technical failures in STATUS.md and the access record. Do not reopen this permission question solely because IQVIA is credited or a separate IQVIA license is absent from the page.
 
 Acted on: 2026-12-03, 1454baf.
+
+## Q-013 (open)
+
+Asked: 2026-12-03
+
+Question: May SubstanceNet redistribute the signed-out DEA NFLIS-Drug public data publications in row 21 at no charge while retaining DEA’s condition on distribution for a fee?
+
+Options: (a) Authorize no-fee publication of the public archives and retain the citation and fee condition with them. The [DEA citation guide](https://www.nflis.deadiversion.usdoj.gov/nflisdata/docs/2k17NFLISCitationsGuide.pdf) says, “However, publications may not be reproduced or distributed for a fee without the specific, written authorization of the DEA within the U.S. Department of Justice.” Do not grant downstream users a broader right or seek permission to charge. (b) Decline this use. Do not publish the retrieved archive or use the public archive route. Neither option authorizes the [separate registered query system](https://www.nflis.deadiversion.usdoj.gov/terms-of-use.xhtml).
+
+Recommendation: (a). The project can provide the archives without charge and pass along DEA’s actual notice. The signed-out publication list contains 16 data years, including 2017 through 2022.
+
+Blocked: Publication of the 2022 test ZIP and approval of the public file route. No credential, registration, payment or signed agreement is requested.
+
+Done meanwhile: Recorded the archive inventory, guide, terms and header reply. A worker also retrieved the 2,298,037-byte 2022 ZIP before the fee condition was settled. It was withheld from publication. Its size, hash and archive integrity have been checked. No query account was used.
+
+Ruling:
