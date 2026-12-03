@@ -1,0 +1,49 @@
+{
+  "source_row": 7,
+  "source_name": "NCHS Urban-Rural Classification Scheme for Counties",
+  "source_address": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/OAE/urbanrural/NCHSURCodes2013-Past-Version.xlsx",
+  "request": "GET; no query or form",
+  "retrieved_utc": "2026-12-03T21:36:28.887100+00:00",
+  "sha256": "6a6bb9a4ccfcd195b1cb985343b4d1fa513cac5e33cd1b8f0fac20a3de8143f4",
+  "file_bytes": 180735,
+  "file_name": "NCHSURCodes2013-Past-Version.xlsx",
+  "release": "2013",
+  "status_in_source": "not stated",
+  "terms_file": [
+    {
+      "path": "protocols/dataset_specification.md",
+      "sha256": "fd84117678fb42964611a82f9fb083a57c983b46d59c487ed9827c5e331eaf46",
+      "authority": "For row 7, request the CDC classification page, the reuse policy, and the 2023 CSV and 2013 workbook named in [Q-004](../QUESTIONS.md#q-004-ruled). Luke authorizes download, use and public redistribution of the identified 2013 workbook and 2023 CSV ([Q-008](../QUESTIONS.md#q-008-ruled)). Test and validate the two county assignment files. Record their classification years, coverage, citations and release information. The HTTP 403 documentation failures are documentation gaps. No browser copies or further permission are needed before fetching these two files. Do not substitute classes from a health outcome table.",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_07/evidence/q004-reuse.txt",
+      "sha256": "9311e2b4db267b3861a53ac1c1dafd8963a26bc9c0526fe6c380db52e036f6f6",
+      "status": 403,
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_07/evidence/q004-classification.txt",
+      "sha256": "2450e9a50ea7c696b7545a2bcf4eb6a5185dba0e485a684247e46c16908d733d",
+      "status": 403,
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_07/evidence/q004-file-robots.txt",
+      "sha256": "809e99b16b50d12d34452e9f91f5a8658153afb712e3f64f1e0eb86397b2b026",
+      "status": 200,
+      "accepted": false
+    }
+  ],
+  "native_geography": "county or county equivalent",
+  "native_time_step": "classification edition",
+  "coverage_start": "1990-based",
+  "coverage_end": "2013",
+  "collector": {
+    "path": "collectors/nchs_classifications.py",
+    "commit": "61a7638c7fd25a8100e9400086f60ab2a61fd2b8"
+  },
+  "snapshot": "check-2025-12",
+  "manual_steps": "none",
+  "notes": "Source: National Center for Health Statistics. 2013 NCHS Urban-Rural Classification Scheme for Counties, NCHSURCodes2013-Past-Version.xlsx. Edition labels are not publication dates."
+}

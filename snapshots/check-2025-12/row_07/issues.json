@@ -1,0 +1,46 @@
+{
+  "unspecified_source_marker": "A literal period without documented meaning.",
+  "editions": {
+    "2013": {
+      "input_sha256": "6a6bb9a4ccfcd195b1cb985343b4d1fa513cac5e33cd1b8f0fac20a3de8143f4",
+      "records": 3149,
+      "cells": 28341,
+      "flags": {
+        "observed": 25649,
+        "missing_in_source": 1341,
+        "unspecified_source_marker": 1351
+      },
+      "periods": "Edition labels are not dates of validity. Population reference dates are not supplied except for the 2012 population columns.",
+      "geography": "Geographic vintage not stated. No county code, source value or boundary was replaced.",
+      "suppression": "No suppression marker documented. Literal periods have unspecified meaning.",
+      "reference_check": "No 2013 reference in the row 1 annual workbook inventory."
+    },
+    "2023": {
+      "input_sha256": "d5daafc8b6485f1171d1e7855cab294b671632118cd89cc4cf8d488d35a2099f",
+      "records": 3156,
+      "cells": 25248,
+      "flags": {
+        "observed": 22621,
+        "missing_in_source": 2627
+      },
+      "periods": "Edition labels are not dates of validity. Population reference dates are not supplied except for the 2012 population columns.",
+      "geography": "Geographic vintage not stated. No county code, source value or boundary was replaced.",
+      "suppression": "No suppression marker documented. Literal periods have unspecified meaning.",
+      "outside_2023_census_roster_by_fips_components": [
+        "2_261",
+        "2_270",
+        "46_113",
+        "51_515",
+        "9_1",
+        "9_11",
+        "9_13",
+        "9_15",
+        "9_3",
+        "9_5",
+        "9_7",
+        "9_9"
+      ],
+      "connecticut": "Eight counties and nine planning regions in the same edition."
+    }
+  }
+}
