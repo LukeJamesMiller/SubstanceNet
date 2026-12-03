@@ -272,28 +272,22 @@ All eight Deferred rows await new official routes or changed access. No individu
 <!-- substancenet-supervisor-status:start -->
 ## Supervisor Status
 
-- **State:** stopped
-- **Run:** 20261203T210841Z-8a6345a0
-- **Updated (UTC):** 2026-12-03T22:38:31.612079+00:00
-- **Completed work units:** 34
+- **State:** running
+- **Run:** 20261203T230425Z-a70d0066
+- **Updated (UTC):** 2026-12-03T23:04:26.814061+00:00
+- **Completed work units:** 0
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Research recovery checkpoints:** /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T210841Z-8a6345a0/batch_0001.json, /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T210841Z-8a6345a0/batch_0002.json, /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T210841Z-8a6345a0/batch_0003.json
-- **Ordinary work published:** 35 project publication operation(s) completed. Unfinished changes, if any, remain local.
-- **Run report path:** results/20261203T210841Z-8a6345a0.md
-- **Run API estimate:** $50.570703
+- **Ordinary work published:** No publication has been attempted in this run yet.
+- **Run report path:** results/20261203T230425Z-a70d0066.md
+- **Run API estimate:** $0.000000
 - **Project API estimate:** $187.139842
-
-**Latest source investigations (subject to coordinator review)**
-
-Row 30: complete. Row 30 remains Deferred. The new SAMHSA 2024 directory page returned HTTP 403 before exposing an Excel attachment or reuse notice. The receipt, response size, SHA-256, and credential screen passed validation. No previously failed request was repeated and no facility data were downloaded. The retained HHS catalog documents 2017–2024 edition labels and three possible 2016 predecessors, but does not verify original release dates or a 2025 edition. Historical facility addresses and service listings will be absent from the first collection. No concrete next file request is verified; retry only with a publisher-confirmed attachment and applicable notices or materially changed access.
-Row 60: complete. Row 60 remains Deferred under Q-034. The publisher-linked example scripts point back to HDX and do not provide an original county-pair file. Three new HDX resource metadata lookups and the historical Data Notes PDF returned HTTP 404. The archive metadata distinguish August 2020 and October 2021 release labels, but do not establish two distinct October snapshots or a new 2024 county release. No previously failed bulk URL was retried, and no numerical data or substitute was fetched. The first collection will lack these historical county-pair scores. All 20 receipts passed size and hash checks; the original Meta methodology response was quarantined and the labeled sanitized copy passed credential-pattern checks. No concrete next request exists without a new publisher-confirmed historical address or materially changed access.
 
 **Reason**
 
-paused: Published commit 3efca93. Indexed all 60 report sections in the ten 2016–2025 DEA ARCOS PDFs, verified all ten original hashes, and checked all 445 files in the first-snapshot manifest. Collection remains partial. The run paused near its $50 spending limit. Next: extract and reconstruct the quarterly state quantities in Report 2 using the verified page ranges. No owner decision is needed for that work.
+The manually initiated supervisor run is active.
 
 **Next action**
 
-Review recorded technical follow-up and source evidence, then initiate the next run. Existing approvals remain in force.
+See the project progress below and the current run report.
 
 <!-- substancenet-supervisor-status:end -->
