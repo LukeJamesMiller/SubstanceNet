@@ -594,4 +594,4 @@ Blocked: The numerical county test and publication under these restrictions. No 
 
 Done meanwhile: Retrieved and verified the two documentation PDFs under Q-021. The README reports that seven counties were excluded under disclosure restrictions. The advertised 717,799-byte CSV was not requested.
 
-Ruling:
+Ruling:option a
