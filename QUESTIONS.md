@@ -96,7 +96,14 @@ Blocked: Acceptance of any agreement and all three county test fetches. The cata
 
 Done meanwhile: Checked the web-form and API leads. Found separate catalog evidence for drug-related causes, alcohol-related causes and injury intent. Preserved the publisher's three license declarations and the license text. No mortality data were requested or saved.
 
-Ruling:
+Ruling: Authorized. Accept CDC's data-use terms and conduct the county-level test fetches for overdose deaths by drug type, alcohol-induced deaths, and suicides through the documented web-form route.
+
+I authorize SubstanceNet's use of the released mortality data for health statistical analysis, forecasting, and machine-learning research. My interpretation is that the robots.txt AI-training language addresses training on website content and does not prohibit these uses of the released data. Do not keep this source blocked or reopen this question solely because of that language.
+
+Public redistribution is authorized subject to CDC's data-use conditions. Preserve suppression and reliability flags, source citations, footnotes, and caveats. Do not reconstruct or disclose suppressed counts. Record each release's coverage and provisional or final status. Apply the documented CDC terms; do not infer an ODbL requirement solely from catalog metadata.
+
+Record Q-005 as authorized. Report the actual test results and any remaining technical access failure in STATUS.md and the access-test record. Continue other unblocked work if the county route remains technically inaccessible.
+
 
 ## Q-006 (open)
 
