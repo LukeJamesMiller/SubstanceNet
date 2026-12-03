@@ -24,8 +24,8 @@
 | Definition breaks | [BEA][discontinued-tables.html] discontinued CAINC35 (detailed personal current transfer receipts); its [announcement list][discontinued.html] gives November 1, 2024. The 2024 release implemented Connecticut planning regions; do not splice old counties onto them. A total transfer measure does not replace a missing type. |
 | Size | Both sample sizes above come from the [form][itable.html]. Total collection-period and largest original bulk file sizes not established; do not infer from sample lengths. |
 | Rate limits | No numeric form limit stated on [iTable][itable.html]. The separate [API guide][api-guide.pdf] lists 100 requests, 100 MB and 30 errors per minute. |
-| Needs from Luke | Q-027 concerns manual CAINC35 access only. See the [verified follow-up](../research_20261203T193537Z-9fe6a610_d8ef5905a3b1/supplement.md). |
-| Result | Ready. See the [verified follow-up](../research_20261203T193537Z-9fe6a610_d8ef5905a3b1/supplement.md). |
+| Needs from Luke | No additional archive copy for this test. Browser provenance was not supplied. See the [verification](../research_20261203T193537Z-9fe6a610_a479263934e0/supplement.md). |
+| Result | Ready on iTable for income and GDP. The CAINC35 evidence is an owner handoff, not a successful unattended request. See the [verification](../research_20261203T193537Z-9fe6a610_a479263934e0/supplement.md). |
 
 ## Request inventory
 
@@ -106,3 +106,7 @@ The API guide PDF contains an example UserID. The original PDF remains in accoun
 ## Current access finding
 
 BEA retains CAINC35 as a historical candidate under Q-017. The archive index redirected to an excluded path; the permitted release workbook contains per capita income only. A guessed release slug returned 404. No CAINC35 years or counties were verified. Q-027 requests a signed-out manual test of the listed archive. Do not substitute total transfers. See the [verified follow-up](../research_20261203T193537Z-9fe6a610_d8ef5905a3b1/supplement.md) for the requests, terms and checks. Earlier tests above are retained as history.
+
+## Current finding after Q-027
+
+The 22,604,331-byte owner upload passed all 60 member CRC checks in place. It holds 1969–2022 annual columns, including six years in scope. The publisher path remains excluded by robots. No request, second copy or disk extraction was made. Publisher response headers and retrieval time remain unverified. Do not fill 2023–2025. See the [verification](../research_20261203T193537Z-9fe6a610_a479263934e0/supplement.md).

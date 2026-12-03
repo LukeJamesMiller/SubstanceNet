@@ -110,6 +110,12 @@ For row 60 ([Q-023](../QUESTIONS.md#q-023-ruled)): Follow the January 2026 signe
 
 For row 56 ([Q-024](../QUESTIONS.md#q-024-ruled)): Inventory and size the original compressed files and prepare automated downloading and publication. If selected, verify and publish the originals automatically as GitHub Release assets within platform limits. Keep the collector, file manifest, source and release addresses, sizes, checksums and provenance in Git. Do not filter job types or replace observations with aggregates. No manual download or further storage decision is required. Record concrete capacity or platform failures and the required remedy in `STATUS.md`. Continue unaffected work.
 
+For row 36 ([Q-027](../QUESTIONS.md#q-027-ruled)): Use the signed-out manual CAINC35 archive test in option (a). Record the public address, retrieval time, notices and size or the error. Request only headers and notices above 10 MB. Do not sign in, pay or accept an agreement.
+
+For row 45 ([Q-028](../QUESTIONS.md#q-028-ruled)): Use the signed-out manual county modeled-estimates test in option (a). Inspect the README and codebook for notices. Record unsigned addresses, times, notices, status and exact size. Supply the unchanged original only if at most 10 MB and no additional restriction or agreement appears; otherwise report headers, notice or error. Do not use the legacy email form.
+
+For row 53 ([Q-029](../QUESTIONS.md#q-029-ruled)): Test and redistribute the county file under Meta’s license. Include the license with redistributed Atlas data and retain both citations. Comply with applicable law, avoid implying endorsement and do not use the data in any way that could identify an individual. For this county file check destination rules and handle any signed redirect in memory as in Q-021.
+
 ### 2.4 Test fetch
 
 - A test fetch is the smallest real request that proves a route returns the data. One file is enough. One API call for one county and one period is enough.

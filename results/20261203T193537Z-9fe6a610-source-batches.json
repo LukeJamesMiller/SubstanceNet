@@ -1594,5 +1594,140 @@
     "parallelism": 3,
     "review_required": true,
     "checkpoint_path": "/home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T193537Z-9fe6a610/batch_0004.json"
+  },
+  {
+    "results": [
+      {
+        "row": 36,
+        "status": "complete",
+        "summary": "Verified the existing 22,604,331-byte CAINC35.zip in place under Q-027. It matches the owner-uploaded Git blob, and all 60 ZIP members passed CRC checks. The archive contains annual columns for 1969\u20132022, including 2017\u20132022 but not 2023\u20132025, and 3,140 county and county-equivalent codes, including historical and combined areas. No request, copy, or extraction to disk was made. The ZIP exceeds the access-test limit, and the publisher response headers and browser retrieval time remain unverified. Row 36 remains Ready on its separately tested county income and GDP routes.",
+        "record": "access_test/row_36/research_20261203T193537Z-9fe6a610_a479263934e0/supplement.md",
+        "proposed_questions": [],
+        "api_calls": 9,
+        "review_required": true,
+        "artifact_paths": [
+          "access_test/row_36/research_20261203T193537Z-9fe6a610_a479263934e0/supplement.md",
+          "access_test/row_36/research_20261203T193537Z-9fe6a610_a479263934e0/verification.json",
+          "access_test/row_36/research_20261203T193537Z-9fe6a610_a479263934e0/verify_owner_cainc35.py"
+        ],
+        "validation_errors": [],
+        "elapsed_seconds": 101.729,
+        "artifacts": [
+          {
+            "path": "access_test/row_36/research_20261203T193537Z-9fe6a610_a479263934e0/supplement.md",
+            "bytes": 7623,
+            "sha256": "37adf6897bdb282ec7632d121ca349ffad310f47fe0a5d00faefbbef20e21956"
+          },
+          {
+            "path": "access_test/row_36/research_20261203T193537Z-9fe6a610_a479263934e0/verification.json",
+            "bytes": 1361,
+            "sha256": "2f702f0d189b0a371d55b21a7146d4a814607d9e1b616ed687a7ab0891816c92"
+          },
+          {
+            "path": "access_test/row_36/research_20261203T193537Z-9fe6a610_a479263934e0/verify_owner_cainc35.py",
+            "bytes": 10698,
+            "sha256": "c8d0b3cd87f9ec5ac4873cb15a088304f60ef69cbe37102b5f9acd5cc1148664"
+          }
+        ],
+        "recovery_path": null
+      },
+      {
+        "row": 45,
+        "status": "complete",
+        "summary": "Validated Luke\u2019s Q-028 handoff offline without downloading or duplicating the CSV. The 4,193,454-byte file matches the committed Git blob and contains 59,717 unique county-year records, including 6,286 for 2017\u20132018. The Q-018 capture identifies the publisher\u2019s object and its folder-level ODC-BY 1.0 notice. The publisher\u2019s retrieval time, HTTP response, README, and codebook were not supplied, so exact flag definitions and any file-specific notices remain unverified. Both publisher hosts still disallow automation.",
+        "record": "access_test/row_45/research_20261203T193537Z-9fe6a610_01992d4d9e96/supplement.md",
+        "proposed_questions": [],
+        "api_calls": 9,
+        "review_required": true,
+        "artifact_paths": [
+          "access_test/row_45/research_20261203T193537Z-9fe6a610_01992d4d9e96/supplement.md",
+          "access_test/row_45/research_20261203T193537Z-9fe6a610_01992d4d9e96/validate_handoff.py"
+        ],
+        "validation_errors": [],
+        "elapsed_seconds": 98.616,
+        "artifacts": [
+          {
+            "path": "access_test/row_45/research_20261203T193537Z-9fe6a610_01992d4d9e96/supplement.md",
+            "bytes": 9084,
+            "sha256": "f6366f25bd70466a14b7ba82850cdfb305a37ffe1fe5a5926e04dd02a2fc4cd6"
+          },
+          {
+            "path": "access_test/row_45/research_20261203T193537Z-9fe6a610_01992d4d9e96/validate_handoff.py",
+            "bytes": 7905,
+            "sha256": "7deee3db1196cb3906e10fd8447c72c292adceb3e8e24d686d2393868b988f36"
+          }
+        ],
+        "recovery_path": null
+      },
+      {
+        "row": 53,
+        "status": "complete",
+        "summary": "Recommend Ready under Q-029. The official bulk link returned HTTP 302, and the authorized storage request returned the unchanged 717,799-byte county CSV. The signed query was never saved or printed. Offline checks verified the CSV hash, 3,089 unique county identifiers, 26 columns, coverage of all 50 states and DC with no territories, and 3,734 blank cells. The original four- and five-digit identifiers were preserved. The August 2022 release is static, and its exact county boundary vintage is not stated. The unchanged Meta license, both citations, sanitized receipts, probe, and validator are included. No further owner action is needed for this access route.",
+        "record": "access_test/row_53/research_20261203T193537Z-9fe6a610_82846d8c00d9/supplement.md",
+        "proposed_questions": [],
+        "api_calls": 11,
+        "review_required": true,
+        "artifact_paths": [
+          "access_test/row_53/research_20261203T193537Z-9fe6a610_82846d8c00d9/check_county.py",
+          "access_test/row_53/research_20261203T193537Z-9fe6a610_82846d8c00d9/citations.md",
+          "access_test/row_53/research_20261203T193537Z-9fe6a610_82846d8c00d9/evidence/county-destination.json",
+          "access_test/row_53/research_20261203T193537Z-9fe6a610_82846d8c00d9/evidence/county-public.json",
+          "access_test/row_53/research_20261203T193537Z-9fe6a610_82846d8c00d9/evidence/license.pdf",
+          "access_test/row_53/research_20261203T193537Z-9fe6a610_82846d8c00d9/evidence/social_capital_county.csv",
+          "access_test/row_53/research_20261203T193537Z-9fe6a610_82846d8c00d9/probe_county.py",
+          "access_test/row_53/research_20261203T193537Z-9fe6a610_82846d8c00d9/supplement.md"
+        ],
+        "validation_errors": [],
+        "elapsed_seconds": 129.251,
+        "artifacts": [
+          {
+            "path": "access_test/row_53/research_20261203T193537Z-9fe6a610_82846d8c00d9/check_county.py",
+            "bytes": 7522,
+            "sha256": "e7c81934cae35ae47c675f0bb4472d7ec506076dc49c24e4b5816d7efadf5ea9"
+          },
+          {
+            "path": "access_test/row_53/research_20261203T193537Z-9fe6a610_82846d8c00d9/citations.md",
+            "bytes": 1679,
+            "sha256": "882b9c33b0d90415bd0dd4c98a7a1d3882a2ea45e2f9d2e8678b5b09a565e156"
+          },
+          {
+            "path": "access_test/row_53/research_20261203T193537Z-9fe6a610_82846d8c00d9/evidence/county-destination.json",
+            "bytes": 648,
+            "sha256": "67668561f29b29058b857903f0fbe51616c7b43ad50d1f205bcfc9fad5814d4e"
+          },
+          {
+            "path": "access_test/row_53/research_20261203T193537Z-9fe6a610_82846d8c00d9/evidence/county-public.json",
+            "bytes": 673,
+            "sha256": "27bf320771b8808fa4816ecf6f6d5ca327f3fff23df47a8e9f6c2d4ba0370cb4"
+          },
+          {
+            "path": "access_test/row_53/research_20261203T193537Z-9fe6a610_82846d8c00d9/evidence/license.pdf",
+            "bytes": 31736,
+            "sha256": "da52166ec629b316d94f1d87f3331b0f861f8d1204cf1eb9ddf244248e5bbcd6"
+          },
+          {
+            "path": "access_test/row_53/research_20261203T193537Z-9fe6a610_82846d8c00d9/evidence/social_capital_county.csv",
+            "bytes": 717799,
+            "sha256": "69de384096214aad20d0739d522b3731d6fa9bee5cff32c66eb5df89b8fb3828"
+          },
+          {
+            "path": "access_test/row_53/research_20261203T193537Z-9fe6a610_82846d8c00d9/probe_county.py",
+            "bytes": 5005,
+            "sha256": "017e430c62a4923523a1e821aead23ed97c47aa918210fae5dfcc27482744193"
+          },
+          {
+            "path": "access_test/row_53/research_20261203T193537Z-9fe6a610_82846d8c00d9/supplement.md",
+            "bytes": 10051,
+            "sha256": "cf003574b39014eca81c5804b23e3173c83d5e35a0e20c92faf7c9c64702a09e"
+          }
+        ],
+        "recovery_path": null
+      }
+    ],
+    "elapsed_seconds": 133.904,
+    "api_calls": 29,
+    "parallelism": 3,
+    "review_required": true,
+    "checkpoint_path": "/home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T193537Z-9fe6a610/batch_0005.json"
   }
 ]

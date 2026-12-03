@@ -10,7 +10,7 @@ Access test. No source list has been fixed. No collector, snapshot, or dataset c
 
 ## Finished
 
-61 of 61 candidates have been investigated. Of 53 assessed rows, 49 are Ready, one is Out and three await Luke. Eight additional rows are technically Deferred.
+61 of 61 candidates have been investigated. Of 53 assessed rows, 51 are Ready, one is Out and one awaits Luke. Eight additional rows are technically Deferred.
 
 - [Row 1: Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk](access_test/row_01/record.md). Ready. Four file requests returned data.
 - [Row 2: Census county population estimates](access_test/row_02/record.md). Ready by bulk file. The main workbook and the suggested extension for age, sex, and race returned data in separate tests. Neither file route needs a key.
@@ -186,25 +186,31 @@ The owner uploaded `CAINC35.zip` in `ed6fd84`. It is 22,604,331 bytes. Do not co
 
 - Row 60: The authorized January 2026 HEAD returned HTTP 200, text/csv, Content-Length 245,352,210. No body was requested. All three in-period archive tests remain HTTP 404. Wait for a new publisher-confirmed historical address or changed access; do not include 2026 observations. [Evidence](access_test/row_60/research_20261203T193537Z-9fe6a610_d31519b1c9c3/supplement.md).
 
-Q-020 awaits the correct file. During publication Luke ruled on Q-027 through Q-029. Next, verify the BEA handoff without copying the oversized archive, register the supplied Eviction Lab county CSV, and test the authorized Social Capital Atlas county file. The current index does not yet reflect those three rulings. Register the row 14 browser evidence and address storage for rows 18 and 47. Collection remains gated.
+- Row 36: The 22,604,331-byte owner upload passed all 60 member CRC checks in place. It holds 1969–2022 annual columns, including six years in scope. The publisher path remains excluded by robots. No request, second copy or disk extraction was made. Publisher response headers and retrieval time remain unverified. Do not fill 2023–2025. [Evidence](access_test/row_36/research_20261203T193537Z-9fe6a610_a479263934e0/supplement.md).
+
+- Row 45: The manual handoff verified 3,143 county codes in each year from 2000 through 2018. Only 2017 and 2018 overlap the collection period. The folder declares ODC-BY 1.0. Both bulk hosts exclude automated access. The source retrieval time, response, README and codebook were not supplied. Verify flag meanings against the codebook before interpretation. No publisher request was repeated. [Evidence](access_test/row_45/research_20261203T193537Z-9fe6a610_01992d4d9e96/supplement.md).
+
+- Row 53: The broker returned HTTP 302 and storage returned HTTP 200 with the 717,799-byte county CSV. Its 3,089 county identifiers span 50 states and DC. Preserve the four- and five-digit source strings and 3,734 blank cells. The precise boundary vintage and reasons for individual blanks are not stated. Retain Meta’s unchanged license and both citations with the data. [Evidence](access_test/row_53/research_20261203T193537Z-9fe6a610_82846d8c00d9/supplement.md).
+
+Q-020 awaits the correct version 17 original. Next: register the row 14 browser documentation and address storage for rows 18 and 47. No collection before the fixed-list ruling.
 
 <!-- substancenet-supervisor-status:start -->
 ## Supervisor Status
 
 - **State:** running
 - **Run:** 20261203T193537Z-9fe6a610
-- **Updated (UTC):** 2026-12-03T19:59:38.409107+00:00
-- **Completed work units:** 3
-- **Source progress:** 61/61 investigated; 49 Ready; 7 Deferred; 4 Needs Luke; 0 No route; 1 Out
+- **Updated (UTC):** 2026-12-03T20:04:14.568109+00:00
+- **Completed work units:** 4
+- **Source progress:** 61/61 investigated; 49 Ready; 8 Deferred; 3 Needs Luke; 0 No route; 1 Out
 - **Run report path:** results/20261203T193537Z-9fe6a610.md
-- **Run API estimate:** $8.208694
-- **Project API estimate:** $117.012402
+- **Run API estimate:** $11.046294
+- **Project API estimate:** $119.850002
 
 **Latest source investigations (subject to coordinator review)**
 
-Row 15: complete. Registered the Q-012 browser notes and root provenance. The offline validator passed for each medicine and confirmed that the package contains documentation only: both CDC state tables and CSV buttons were observed, but neither button was activated and neither export URL or numerical response was supplied. The prior buprenorphine GET returned HTTP 403 (479 bytes); the prior naloxone GET returned HTTP 403 (483 bytes). Both denial receipts and hashes were verified. No routes were retried. Keep row 15 Deferred under the existing Q-012 authorization until a new official export route is identified or access conditions change.
-Row 56: partial. Source API-call limit reached. Preserved artifacts require review.
-Row 60: complete. Q-023 is implemented. After verifying the applicable robots evidence, the unsigned broker HEAD returned HTTP 302 and the signed storage HEAD returned HTTP 200 with Content-Type text/csv and Content-Length 245,352,210, matching the catalog. No data body was requested or saved, no signed query was retained, and all four offline checks passed. The January 2026 release is outside the collection period. Recommend Deferred for row 60: all three historical HTTP 404 results remain unchanged and no in-scope route has passed. Close Q-023 and retry historical access only when a new publisher-confirmed route or changed access evidence is available.
+Row 36: complete. Verified the existing 22,604,331-byte CAINC35.zip in place under Q-027. It matches the owner-uploaded Git blob, and all 60 ZIP members passed CRC checks. The archive contains annual columns for 1969–2022, including 2017–2022 but not 2023–2025, and 3,140 county and county-equivalent codes, including historical and combined areas. No request, copy, or extraction to disk was made. The ZIP exceeds the access-test limit, and the publisher response headers and browser retrieval time remain unverified. Row 36 remains Ready on its separately tested county income and GDP routes.
+Row 45: complete. Validated Luke’s Q-028 handoff offline without downloading or duplicating the CSV. The 4,193,454-byte file matches the committed Git blob and contains 59,717 unique county-year records, including 6,286 for 2017–2018. The Q-018 capture identifies the publisher’s object and its folder-level ODC-BY 1.0 notice. The publisher’s retrieval time, HTTP response, README, and codebook were not supplied, so exact flag definitions and any file-specific notices remain unverified. Both publisher hosts still disallow automation.
+Row 53: complete. Recommend Ready under Q-029. The official bulk link returned HTTP 302, and the authorized storage request returned the unchanged 717,799-byte county CSV. The signed query was never saved or printed. Offline checks verified the CSV hash, 3,089 unique county identifiers, 26 columns, coverage of all 50 states and DC with no territories, and 3,734 blank cells. The original four- and five-digit identifiers were preserved. The August 2022 release is static, and its exact county boundary vintage is not stated. The unchanged Meta license, both citations, sanitized receipts, probe, and validator are included. No further owner action is needed for this access route.
 
 **Reason**
 
