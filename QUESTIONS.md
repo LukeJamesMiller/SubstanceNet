@@ -684,3 +684,18 @@ Done meanwhile: Checked 14 [publisher profiles](access_test/row_50/research_2026
 Ruling:a
 
 Acted on: 2026-12-03, 8fdd5c6.
+## Q-034 (open)
+
+Asked: 2026-12-03
+
+Question: Which initial source list do you approve, including the disposition of the eight technically Deferred candidates in the [fixed-source-list proposal](access_test/FIXED_SOURCE_PROPOSAL.md)?
+
+Options: (a) Fix the list at all 52 Ready rows: 1–14, 16–18, 21–24, 26–29, 32–33, 36–59 and 61. Confirm row 31 (HRSA Area Health Resources Files) is Out on reproduction terms. Hold rows 15, 19, 20, 25, 30, 34, 35 and 60 outside the first collection, still Deferred and eligible for later review on new evidence. (b) Fix a modified initial list: name the Ready rows to retain and state which Deferred rows to hold for later review or omit from further consideration. Omission by choice does not change the access finding to Out. (c) Do not fix the list yet: name any Deferred rows whose access must be resolved first. Collection would wait for a new official route or materially changed access and a subsequent list ruling.
+
+Recommendation: (a). It preserves every source with a demonstrated route without promising data from the eight candidates that lack one in scope. The proposal states the missing measures and retry condition for each.
+
+Blocked: Writing section 3 of the specification and starting collection. This question does not request credentials, new downloads, or changes to any publication terms.
+
+Done meanwhile: Reconciled all 61 indexed results with the proposal. Listed the tested routes and coverage limitations in the [access summary](access_test/SUMMARY.md). No failed request was repeated.
+
+Ruling:
