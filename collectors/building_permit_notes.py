@@ -31,7 +31,7 @@ def parse(body):
         assert len(ElementTree.fromstring(archive.read('xl/workbook.xml')).findall('.//{*}sheet')) == 1
         strings = []
         for item in ElementTree.fromstring(archive.read('xl/sharedStrings.xml')):
-            strings.append(''.join(node.text or '' for node in item.iter('{*}t')))
+            strings.append(''.join(node.text or '' for node in item.findall('.//{*}t')))
         sheet = ElementTree.fromstring(archive.read('xl/worksheets/sheet1.xml'))
         records = []
         for position, row in enumerate(sheet.findall('.//{*}row'), 1):
