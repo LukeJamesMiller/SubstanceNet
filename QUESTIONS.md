@@ -701,3 +701,19 @@ Done meanwhile: Reconciled all 61 indexed results with the proposal. Listed the 
 Ruling: Under the owner decision in `288902b`, collect the 52 Ready rows and any of the eight recovery rows that meet Ready criteria in one bounded pass. Keep unresolved rows outside this collection without rejecting them permanently. Keep row 31 Out. Record the exact list in section 3 and begin collection without another approval.
 
 Acted on: 2026-12-03, owner decision `288902b`.
+
+## Q-035 (open)
+
+Asked: 2026-12-03
+
+Question: Will you supply the 19 remaining depositor originals for row 51, MIT Election Lab county presidential returns, through the Harvard Dataverse guestbook?
+
+Options: (a) Use the [file inventory and manual steps](manual/row_51/README.md) to supply the 19 distinct originals shared across versions 1–16, totaling 96,579,961 advertised bytes. (b) Leave the historical handoff pending. Version 17 remains available, but its vote counts do not preserve earlier published revisions.
+
+Recommendation: (a). The earlier releases permit comparisons of revisions without treating the latest counts as known at earlier dates.
+
+Blocked: Collection of the remaining historical files through the personal guestbook. No account, API agreement or credential is requested.
+
+Done meanwhile: Verified all three version 17 originals and reconstructed all 94,409 election records. No guestbook details were submitted for you.
+
+Ruling:
