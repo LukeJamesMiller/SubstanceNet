@@ -330,3 +330,19 @@ Blocked: One county-year HIV diagnosis export and one state-year acute hepatitis
 Done meanwhile: Verified the public table interface, indicator notes and separate treatment of suppressed HIV cells and unavailable hepatitis reports. No numerical export was requested. No suppressed value will be inferred.
 
 Ruling:
+
+## Q-016 (open)
+
+Asked: 2026-12-03
+
+Question: May SubstanceNet use the primary care and mental health shortage designation files in row 27 under the Open Database License 1.0 identified in the HRSA Data Warehouse catalog record?
+
+Options: (a) Apply the [warehouse license](https://healthdata.gov/d/b9j7-b9an) to these files, retain its notices and comply with its share-alike condition where applicable. [Section 4.4(a)](https://opendatacommons.org/licenses/odbl/odbl-10.txt) says, “Any Derivative Database that You Publicly Use must be only under the terms of: i. This License; ii. A later version of this License similar in spirit to this License; or iii. A compatible license.” This would allow separate tests of the two [October 2024 listings](https://data.hrsa.gov/topics/health-workforce/shortage-areas/frn). (b) Do not accept that condition. Leave tests on hold unless more specific official terms establish a passing route. The two workbooks have no separate license on their listing page.
+
+Recommendation: (b). The warehouse record does not establish a file-specific license, and share-alike could affect publication of a derivative database.
+
+Blocked: Tests of primary care and mental health designation data under the warehouse terms. No fee, credential or manual download is requested.
+
+Done meanwhile: Verified both file links in the publishing page, the component dictionary and ten in-period notice dates. The two workbooks are advertised at about 284 KB and 280 KB. Neither was requested.
+
+Ruling:
