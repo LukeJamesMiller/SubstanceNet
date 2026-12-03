@@ -20,7 +20,7 @@ EXPORT = 'https://data.cdc.gov/api/v3/views/gb4e-yj24/export.csv?accessType=DOWN
 POLICY = 'https://www.usa.gov/government-copyright'
 CITATION = ('Ahmad FB, Anderson RN, Cisewski JA, Rossen LM, Sutton P. County-level provisional drug overdose death counts. '
             'National Center for Health Statistics. DOI: https://dx.doi.org/10.15620/cdc/20250305009. No federal endorsement is implied.')
-POLICY_BODY = re.compile(rb'<main\b.*?</main>', re.S)
+POLICY_BODY = re.compile(rb'<div class="content-wrapper">\s*<div class="usa-prose">.*?<div class="usa-prose body-copy">.*?</div>', re.S)
 
 
 def checked_host(host, paths, delay):
