@@ -1,0 +1,53 @@
+{
+  "input_sha256": "c8c1c4c30395799079bb85741714fc5543cf68c4ce460abf6339a22461312971",
+  "county_years": 59717,
+  "collection_county_years": 6286,
+  "years_without_reference": [
+    "2000",
+    "2001",
+    "2002",
+    "2003",
+    "2004",
+    "2005",
+    "2006",
+    "2007",
+    "2008",
+    "2009",
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2014"
+  ],
+  "exceptions_by_observation_year": {
+    "2015": [
+      "02270",
+      "46113",
+      "51515"
+    ],
+    "2016": [
+      "02270",
+      "46113",
+      "51515"
+    ],
+    "2017": [
+      "02270",
+      "46113",
+      "51515"
+    ],
+    "2018": [
+      "02270",
+      "46113",
+      "51515"
+    ]
+  },
+  "boundary_vintage": "not stated",
+  "value_flags": {
+    "observed": 212398,
+    "published_estimate_or_bound": 358302,
+    "missing_in_source": 26470
+  },
+  "suppression_markers": 0,
+  "published_estimate_or_bound": "Published point or interval endpoint in the combined court-record and modeled series. Specific estimation status is not inferred.",
+  "notes": "Indicators describe source data availability. LT coding and blank meanings are unverified. Filings are cases, not unique households or completed evictions. No observation after 2018."
+}

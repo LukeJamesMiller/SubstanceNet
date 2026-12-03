@@ -1,0 +1,30 @@
+{
+  "source_row": 45,
+  "source_name": "Eviction Lab",
+  "file_name": "county_eviction_estimates_2000_2018.csv",
+  "file_bytes": 4193454,
+  "sha256": "c8c1c4c30395799079bb85741714fc5543cf68c4ce460abf6339a22461312971",
+  "source_address": "https://eviction-lab-data-downloads.s3.amazonaws.com/estimating-eviction-prevalance-across-us/county_eviction_estimates_2000_2018.csv",
+  "request": "Listed public file address; exact manual request not supplied.",
+  "retrieved_utc": "Not supplied.",
+  "release": "Estimating Eviction Prevalence across the United States. Deposited May 13, 2022.",
+  "status_in_source": "not stated",
+  "terms_file": {
+    "path": "Eviction Lab Data Downloads.html",
+    "sha256": "559d9bebcdef8f5e1a67d44f38ce1d62c06c0066365acc240f542b884ef240b5",
+    "accepted": false,
+    "notice": "This data is shared under the terms of the Open Data Commons Attribution License (ODC-BY 1.0).",
+    "url": "https://opendatacommons.org/licenses/by/1-0/"
+  },
+  "native_geography": "county",
+  "native_time_step": "year",
+  "coverage_start": "2000",
+  "coverage_end": "2018",
+  "snapshot": "check-2025-12",
+  "collector": {
+    "path": "collectors/eviction_lab.py",
+    "commit": "9886b880998d859892ba45872220c8db6f3a205a"
+  },
+  "manual_steps": "Owner supplied the unchanged county CSV under Q-028. Current publisher headers and terms were not obtained.",
+  "notes": "Gromis, Ashley, Ian Fellows, James R. Hendrickson, Lavar Edmonds, Lillian Leung, Adam Porton, and Matthew Desmond. Estimating Eviction Prevalence across the United States. Princeton University Eviction Lab. https://data-downloads.evictionlab.org/#estimating-eviction-prevalance-across-us/. Deposited May 13, 2022."
+}
