@@ -1,0 +1,65 @@
+{
+  "originals": {
+    "OMT_MDCD_RY26_P02_V10_YTD24_GEO.csv": "e56df57e78fd3312e3ac6429999e6dac6ef33dfb0afe5465c3fc711dffff284f",
+    "Medicaid Opioid Prescribing Rates by Geography Data Dictionary 508.pdf": "942ddb605112a36e0960b507a3b9669ff7648aaaff92c4078879277ba0e8f008",
+    "Medicaid Opioid Prescribing Mapping Tool Methodology 508.pdf": "078140a81806e8b38789018df3416f85c67514623d25d975a51341b6f9c45169"
+  },
+  "annual_record_counts": {
+    "2024": 58560,
+    "2023": 72150,
+    "2022": 71967,
+    "2021": 70170,
+    "2020": 71229,
+    "2019": 64026,
+    "2018": 73077,
+    "2017": 63852,
+    "2016": 51798,
+    "2015": 156,
+    "2014": 156,
+    "2013": 156
+  },
+  "county_codes_outside_observation_year_roster": {
+    "2016": [],
+    "2017": [],
+    "2018": [],
+    "2019": [],
+    "2020": [],
+    "2021": [],
+    "2022": [],
+    "2023": [],
+    "2024": []
+  },
+  "zero_counts": {
+    "Tot_Opioid_Clms": 46693,
+    "Tot_Clms": 19612,
+    "Opioid_Prscrbng_Rate": 32184,
+    "Opioid_Prscrbng_Rate_5Y_Chg": 2079,
+    "Opioid_Prscrbng_Rate_1Y_Chg": 11635,
+    "LA_Tot_Opioid_Clms": 130862,
+    "LA_Opioid_Prscrbng_Rate": 89015,
+    "LA_Opioid_Prscrbng_Rate_5Y_Chg": 9491,
+    "LA_Opioid_Prscrbng_Rate_1Y_Chg": 35786
+  },
+  "blank_counts": {
+    "Tot_Opioid_Clms": 183914,
+    "Tot_Clms": 34299,
+    "Opioid_Prscrbng_Rate": 198430,
+    "Opioid_Prscrbng_Rate_5Y_Chg": 492243,
+    "Opioid_Prscrbng_Rate_1Y_Chg": 328625,
+    "LA_Tot_Opioid_Clms": 302540,
+    "LA_Opioid_Prscrbng_Rate": 344432,
+    "LA_Opioid_Prscrbng_Rate_5Y_Chg": 544494,
+    "LA_Opioid_Prscrbng_Rate_1Y_Chg": 456940
+  },
+  "long_cells": 5375673,
+  "flag_definition": {
+    "missing_or_suppressed_in_source": "Empty measure. CMS represents primary and secondary suppression with missing values. The CSV does not identify the cause of each blank."
+  },
+  "explicit_distinct_suppression_markers": 0,
+  "notes": [
+    "No suppressed amount was inferred. No attribution to counties was made.",
+    "Period bounds denote the data year. Change variables refer to the previous year or five years earlier, not cumulative counts.",
+    "The county reference year is not stated. The row 1 comparison uses the observation year only.",
+    "Medicare geography describes prescribers; Medicaid geography describes beneficiaries."
+  ]
+}

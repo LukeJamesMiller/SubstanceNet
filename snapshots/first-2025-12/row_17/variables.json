@@ -1,0 +1,56 @@
+{
+  "Tot_Opioid_Clms": {
+    "source_name": "Opioid Claims",
+    "definition": "The number of opioid prescriptions include any opioid prescription for which Medicaid paid a portion of the claim, as well as those opioid prescriptions for which Medicaid paid the claim in full.",
+    "unit": "claims",
+    "source_document": "Medicaid Opioid Prescribing Rates by Geography Data Dictionary 508.pdf"
+  },
+  "Tot_Clms": {
+    "source_name": "Overall Claims",
+    "definition": "The number of prescriptions include any prescription for which Medicaid paid a portion of the claim, as well as those prescriptions for which Medicaid paid the claim in full.",
+    "unit": "claims",
+    "source_document": "Medicaid Opioid Prescribing Rates by Geography Data Dictionary 508.pdf"
+  },
+  "Opioid_Prscrbng_Rate": {
+    "source_name": "Opioid Prescribing Rate",
+    "definition": "The number of Opioid Claims divided by the Overall Claims and multiplied by 100.",
+    "unit": "percent",
+    "source_document": "Medicaid Opioid Prescribing Rates by Geography Data Dictionary 508.pdf"
+  },
+  "Opioid_Prscrbng_Rate_5Y_Chg": {
+    "source_name": "Five Year Change in Opioid Prescribing Rate",
+    "definition": "The percentage point difference in the rate from five years previous to the data year, which is calculated by subtracting the rate five years previous from the rate in the data year. The change in the prescribing rate is displayed as an increase, decrease, or no change. An increase reflects a percentage point difference of at least 0.10 and a decrease reflects a difference of at least -0.10.",
+    "unit": "percentage points",
+    "source_document": "Medicaid Opioid Prescribing Rates by Geography Data Dictionary 508.pdf"
+  },
+  "Opioid_Prscrbng_Rate_1Y_Chg": {
+    "source_name": "One Year Change in Opioid Prescribing Rate",
+    "definition": "The percentage point difference in the rate from one year previous to the data year, which is calculated by subtracting the rate one year previous from the rate in the data year. The change in the prescribing rate is displayed as an increase, decrease, or no change. An increase reflects a percentage point difference of at least 0.10 and a decrease reflects a difference of at least -0.10.",
+    "unit": "percentage points",
+    "source_document": "Medicaid Opioid Prescribing Rates by Geography Data Dictionary 508.pdf"
+  },
+  "LA_Tot_Opioid_Clms": {
+    "source_name": "Long-Acting Opioid Claims",
+    "definition": "The number of long-acting opioid prescriptions include any long-acting opioid prescription for which Medicaid paid a portion of the claim, as well as those long-acting opioid prescriptions for which Medicaid paid the claim in full.",
+    "unit": "claims",
+    "source_document": "Medicaid Opioid Prescribing Rates by Geography Data Dictionary 508.pdf"
+  },
+  "LA_Opioid_Prscrbng_Rate": {
+    "source_name": "Long-Acting Opioid Prescribing Rate",
+    "definition": "The number of Long-Acting Opioid Claims divided by the Opioid Claims and multiplied by 100.",
+    "unit": "percent",
+    "source_document": "Medicaid Opioid Prescribing Rates by Geography Data Dictionary 508.pdf"
+  },
+  "LA_Opioid_Prscrbng_Rate_5Y_Chg": {
+    "source_name": "Five Year Change in Long-Acting Opioid Prescribing Rate",
+    "definition": "The percentage point difference in the rate from five years previous to the data year, which is calculated by subtracting the rate five years previous from the rate in the data year. The change in the prescribing rate is displayed as an increase, decrease, or no change. An increase reflects a percentage point difference of at least 0.10 and a decrease reflects a difference of at least -0.10.",
+    "unit": "percentage points",
+    "source_document": "Medicaid Opioid Prescribing Rates by Geography Data Dictionary 508.pdf"
+  },
+  "LA_Opioid_Prscrbng_Rate_1Y_Chg": {
+    "source_name": "One Year Change in Long-Acting Opioid Prescribing Rate",
+    "definition": "The percentage point difference in the rate from one year previous to the data year, which is calculated by subtracting the rate one year previous from the rate in the data year. The change in the prescribing rate is displayed as an increase, decrease, or no change. An increase reflects a percentage point difference of at least 0.10 and a decrease reflects a difference of at least -0.10.",
+    "unit": "percentage points",
+    "source_document": "Medicaid Opioid Prescribing Rates by Geography Data Dictionary 508.pdf"
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "originals": {
+    "OMT_MDCR_RY26_P04_V10_Y24_GEO.csv": "0dd5f8cc71b463bd0e4d6d7026b72ef7458b685df2e455702c7a98627a449847",
+    "OMT_MDCR_RY23_230526_DD.pdf": "5128fa615da56b8e7672f54bf4d50b6c608a8b3f3ceb925d310dcfc2812225ad",
+    "OMT_MDCR_RY23_20230512_Methodology_508.pdf": "bb314a5a271fd2890c97d31ba3134243d29579a2651faa0817c16fa750e32245"
+  },
+  "annual_record_counts": {
+    "2024": 31097,
+    "2023": 30054,
+    "2022": 29987,
+    "2021": 29868,
+    "2020": 29849,
+    "2019": 29792,
+    "2018": 29770,
+    "2017": 29778,
+    "2016": 29813,
+    "2015": 29842,
+    "2014": 29859,
+    "2013": 29430
+  },
+  "county_codes_outside_observation_year_roster": {
+    "2013": "no matching year roster",
+    "2014": "no matching year roster",
+    "2015": [
+      "02270",
+      "46113",
+      "66010",
+      "78010",
+      "78030"
+    ],
+    "2016": [
+      "66010",
+      "78010",
+      "78020",
+      "78030"
+    ],
+    "2017": [
+      "66010",
+      "78010",
+      "78020",
+      "78030"
+    ],
+    "2018": [
+      "66010",
+      "78010",
+      "78020",
+      "78030"
+    ],
+    "2019": [
+      "60010",
+      "66010",
+      "69110",
+      "78010",
+      "78020",
+      "78030"
+    ],
+    "2020": [
+      "60010",
+      "66010",
+      "69100",
+      "69110",
+      "69120",
+      "78010",
+      "78020",
+      "78030"
+    ],
+    "2021": [
+      "60010",
+      "66010",
+      "69100",
+      "69110",
+      "69120",
+      "78010",
+      "78020",
+      "78030"
+    ],
+    "2022": [
+      "09001",
+      "09003",
+      "09005",
+      "09007",
+      "09009",
+      "09011",
+      "09013",
+      "09015",
+      "60010",
+      "66010",
+      "69100",
+      "69110",
+      "69120",
+      "78010",
+      "78020",
+      "78030"
+    ],
+    "2023": [
+      "60010",
+      "66010",
+      "69110",
+      "69120",
+      "78010",
+      "78020",
+      "78030"
+    ],
+    "2024": [
+      "09001",
+      "09003",
+      "09005",
+      "09007",
+      "09009",
+      "09011",
+      "09013",
+      "09015",
+      "60010",
+      "66010",
+      "69100",
+      "69110",
+      "69120",
+      "78010",
+      "78020",
+      "78030"
+    ]
+  },
+  "zero_counts": {
+    "Tot_Prscrbrs": 29158,
+    "Tot_Opioid_Prscrbrs": 45150,
+    "Tot_Opioid_Clms": 44890,
+    "Tot_Clms": 29158,
+    "Opioid_Prscrbng_Rate": 15989,
+    "Opioid_Prscrbng_Rate_5Y_Chg": 1252,
+    "Opioid_Prscrbng_Rate_1Y_Chg": 10946,
+    "LA_Tot_Opioid_Clms": 77433,
+    "LA_Opioid_Prscrbng_Rate": 34049,
+    "LA_Opioid_Prscrbng_Rate_5Y_Chg": 3458,
+    "LA_Opioid_Prscrbng_Rate_1Y_Chg": 20937
+  },
+  "blank_counts": {
+    "Tot_Prscrbrs": 5388,
+    "Tot_Opioid_Prscrbrs": 5388,
+    "Tot_Opioid_Clms": 22460,
+    "Tot_Clms": 5388,
+    "Opioid_Prscrbng_Rate": 51361,
+    "Opioid_Prscrbng_Rate_5Y_Chg": 202047,
+    "Opioid_Prscrbng_Rate_1Y_Chg": 86991,
+    "LA_Tot_Opioid_Clms": 52973,
+    "LA_Opioid_Prscrbng_Rate": 96357,
+    "LA_Opioid_Prscrbng_Rate_5Y_Chg": 242016,
+    "LA_Opioid_Prscrbng_Rate_1Y_Chg": 135415
+  },
+  "long_cells": 3950529,
+  "flag_definition": {
+    "missing_or_suppressed_in_source": "Empty measure. CMS represents primary and secondary suppression with missing values. The CSV does not identify the cause of each blank."
+  },
+  "explicit_distinct_suppression_markers": 0,
+  "notes": [
+    "No suppressed amount was inferred. No attribution to counties was made.",
+    "Period bounds denote the data year. Change variables refer to the previous year or five years earlier, not cumulative counts.",
+    "The county reference year is not stated. The row 1 comparison uses the observation year only.",
+    "Medicare geography describes prescribers; Medicaid geography describes beneficiaries."
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "Tot_Prscrbrs": {
+    "source_name": "Part D Prescribers",
+    "definition": "The number of providers prescribing Medicare Part D drugs.",
+    "unit": "prescribers",
+    "source_document": "OMT_MDCR_RY23_230526_DD.pdf"
+  },
+  "Tot_Opioid_Prscrbrs": {
+    "source_name": "Part D Opioid Prescribers",
+    "definition": "The number of Medicare Part D providers prescribing opioid drugs.",
+    "unit": "prescribers",
+    "source_document": "OMT_MDCR_RY23_230526_DD.pdf"
+  },
+  "Tot_Opioid_Clms": {
+    "source_name": "Opioid Claims",
+    "definition": "The number of Medicare Part D opioid drug claims, including original prescriptions and refills.",
+    "unit": "claims",
+    "source_document": "OMT_MDCR_RY23_230526_DD.pdf"
+  },
+  "Tot_Clms": {
+    "source_name": "Overall Claims",
+    "definition": "The number of Medicare Part D drug claims, including original prescriptions and refills.",
+    "unit": "claims",
+    "source_document": "OMT_MDCR_RY23_230526_DD.pdf"
+  },
+  "Opioid_Prscrbng_Rate": {
+    "source_name": "Opioid Prescribing Rate",
+    "definition": "The number of Opioid Claims divided by the Overall Claims and multiplied by 100.",
+    "unit": "percent",
+    "source_document": "OMT_MDCR_RY23_230526_DD.pdf"
+  },
+  "Opioid_Prscrbng_Rate_5Y_Chg": {
+    "source_name": "Five Year Change in Opioid Prescribing Rate",
+    "definition": "The percentage point difference in the opioid prescribing rate from five years previous to the data year, which is calculated by subtracting the rate five years previous from the rate in the data year. At each geographic level, the change in the prescribing rate is displayed as an increase, decrease, or no change. At the state level, an increase reflects a percentage point difference of at least 0.10 and a decrease reflects a difference of at least -0.10; at the county and ZIP code-levels, an increase reflects a difference of at least 1.0 and a decrease reflects a difference of at least -1.0.",
+    "unit": "percentage points",
+    "source_document": "OMT_MDCR_RY23_230526_DD.pdf"
+  },
+  "Opioid_Prscrbng_Rate_1Y_Chg": {
+    "source_name": "One Year Change in Opioid Prescribing Rate",
+    "definition": "The percentage point difference in the opioid prescribing rate from one year previous to the data year, which is calculated by subtracting the rate one year previous from the rate in the data year. At each geographic level, the change in the prescribing rate is displayed as an increase, decrease, or no change. At the state level, an increase reflects a percentage point difference of at least 0.10 and a decrease reflects a difference of at least -0.10; at the county and ZIP code-levels, an increase reflects a difference of at least 1.0 and a decrease reflects a difference of at least -1.0.",
+    "unit": "percentage points",
+    "source_document": "OMT_MDCR_RY23_230526_DD.pdf"
+  },
+  "LA_Tot_Opioid_Clms": {
+    "source_name": "Long-Acting Opioid Claims",
+    "definition": "The number of Medicare Part D opioid drug claims that are considered long-acting, including original prescriptions and refills.",
+    "unit": "claims",
+    "source_document": "OMT_MDCR_RY23_230526_DD.pdf"
+  },
+  "LA_Opioid_Prscrbng_Rate": {
+    "source_name": "Long-Acting Opioid Prescribing Rate",
+    "definition": "The number of Long-Acting Opioid Claims divided by the Opioid Claims and multiplied by 100.",
+    "unit": "percent",
+    "source_document": "OMT_MDCR_RY23_230526_DD.pdf"
+  },
+  "LA_Opioid_Prscrbng_Rate_5Y_Chg": {
+    "source_name": "Five Year Change in Long-Acting Opioid Prescribing Rate",
+    "definition": "The percentage point difference in the long-acting opioid prescribing rate from five years previous to the data year, which is calculated by subtracting the rate five years previous from the rate in the data year. At each geographic level, the change in the prescribing rate is displayed as an increase, decrease, or no change. At the state level, an increase reflects a percentage point difference of at least 0.10 and a decrease reflects a difference of at least -0.10; at the county and ZIP code-levels, an increase reflects a difference of at least 1.0 and a decrease reflects a difference of at least -1.0.",
+    "unit": "percentage points",
+    "source_document": "OMT_MDCR_RY23_230526_DD.pdf"
+  },
+  "LA_Opioid_Prscrbng_Rate_1Y_Chg": {
+    "source_name": "One Year Change in Long-Acting Opioid Prescribing Rate",
+    "definition": "The percentage point difference in the long-acting opioid prescribing rate from one year previous to the data year, which is calculated by subtracting the rate one year previous from the rate in the data year. At each geographic level, the change in the prescribing rate is displayed as an increase, decrease, or no change. At the state level, an increase reflects a percentage point difference of at least 0.10 and a decrease reflects a difference of at least -0.10; at the county and ZIP code-levels, an increase reflects a difference of at least 1.0 and a decrease reflects a difference of at least -1.0.",
+    "unit": "percentage points",
+    "source_document": "OMT_MDCR_RY23_230526_DD.pdf"
+  }
+}
