@@ -1,0 +1,148 @@
+{
+  "id" : "fr5x-k794",
+  "name" : "2021 Treatment Episode Data Set (TEDS) Detailed Tables",
+  "assetType" : "href",
+  "averageRating" : 0,
+  "category" : "SAMHSA",
+  "createdAt" : 1752448771,
+  "description" : "The Annual Detailed Tables provide data on age, sex, race, and ethnicity of admissions to and discharges from substance use treatment services in 2021. The TEDS data set can also observe these demographic categories across National Outcome Measures (NOMs) which include stability in housing, employment status, criminal justice involvement, social support, retention in treatment, and abstinence. Data presented in the tables provide consolidated information about access to substance use treatment services across the United States, the District of Columbia, and Puerto Rico among clients aged 12 years and older in facilities that report to singe state agencies.",
+  "diciBackend" : false,
+  "displayType" : "href",
+  "domainCName" : "healthdata.gov",
+  "downloadCount" : 0,
+  "hideFromCatalog" : false,
+  "hideFromDataJson" : false,
+  "locked" : false,
+  "newBackend" : false,
+  "numberOfComments" : 0,
+  "oid" : 41441139,
+  "provenance" : "official",
+  "publicationAppendEnabled" : false,
+  "publicationDate" : 1752448771,
+  "publicationGroup" : 19958399,
+  "publicationStage" : "published",
+  "rowsUpdatedAt" : 1752448771,
+  "tableId" : 19958399,
+  "totalTimesRated" : 0,
+  "viewCount" : 416,
+  "viewLastModified" : 1757119143,
+  "viewType" : "href",
+  "approvals" : [ {
+    "reviewedAt" : 1753239555,
+    "reviewedAutomatically" : false,
+    "state" : "approved",
+    "submissionId" : 6994798,
+    "submissionObject" : "public_audience_request",
+    "submissionOutcome" : "change_audience",
+    "submittedAt" : 1753239554,
+    "targetAudience" : "public",
+    "workflowId" : 2689,
+    "reviewer" : {
+      "id" : "c5nq-nikh",
+      "displayName" : "HDAdminAccount"
+    },
+    "submissionDetails" : {
+      "permissionType" : "READ"
+    },
+    "submissionOutcomeApplication" : {
+      "endedAt" : 1753239555,
+      "failureCount" : 0,
+      "startedAt" : 1753239555,
+      "status" : "success"
+    },
+    "submitter" : {
+      "id" : "c5nq-nikh",
+      "displayName" : "HDAdminAccount"
+    }
+  }, {
+    "message" : "The `strict_permissions` flag must be on to enable internal approvals.",
+    "state" : "unsubmittable",
+    "targetAudience" : "internal",
+    "workflowId" : 5133
+  } ],
+  "clientContext" : {
+    "clientContextVariables" : [ ],
+    "inheritedVariables" : { }
+  },
+  "columns" : [ ],
+  "grants" : [ {
+    "inherited" : false,
+    "type" : "viewer",
+    "flags" : [ "public" ]
+  } ],
+  "metadata" : {
+    "additionalAccessPoints" : [ {
+      "urls" : {
+        "View Data Source" : "https://www.samhsa.gov/data/report/2021-teds-detailed-tables"
+      },
+      "description" : "Visit the original government dataset for complete information, documentation, and data access.",
+      "title" : "Official Government Data Source"
+    } ],
+    "custom_fields" : {
+      "Archive" : {
+        "Archive Repository" : "https://healthdata.gov/d/km7z-bdca"
+      },
+      "Common Core" : {
+        "Contact Email" : "SAMHSAInfo@samhsa.hhs.gov",
+        "Contact Name" : "SAMHSA",
+        "Program Code" : "009:070",
+        "Publisher" : "Substance Abuse and Mental Health Services Administration",
+        "Bureau Code" : "009:30",
+        "Public Access Level" : "public"
+      },
+      "Harvest Source" : {
+        "Harvest Source URI" : "https://www.samhsa.gov/data/report/2021-teds-detailed-tables",
+        "Last Harvest Performed" : "2025-07-13 23:19:31",
+        "Harvest Source Title" : "samhsa.gov"
+      },
+      "DCAT 2.0" : {
+        "Type" : "ArchivedData",
+        "Owner" : "SAMHSA",
+        "Language" : "en-US",
+        "Access Rights" : "Public - No restrictions on access"
+      }
+    },
+    "accessPoints" : {
+      "View Data Source" : "https://www.samhsa.gov/data/report/2021-teds-detailed-tables"
+    },
+    "availableDisplayTypes" : [ "table", "fatrow", "page" ]
+  },
+  "owner" : {
+    "id" : "qe8w-2vr9",
+    "createdAt" : 1618181209,
+    "displayName" : "Substance Abuse and Mental Health Services Administration (SAMHSA)",
+    "screenName" : "Substance Abuse and Mental Health Services Administration (SAMHSA)",
+    "type" : "team",
+    "members" : [ {
+      "id" : "kcam-qbxz",
+      "createdAt" : 1611767956,
+      "displayName" : "Jason Knight",
+      "screenName" : "Jason Knight",
+      "teamId" : 1364833,
+      "teamRole" : "owner",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    } ]
+  },
+  "query" : { },
+  "rights" : [ "read" ],
+  "tableAuthor" : {
+    "id" : "qe8w-2vr9",
+    "createdAt" : 1618181209,
+    "displayName" : "Substance Abuse and Mental Health Services Administration (SAMHSA)",
+    "screenName" : "Substance Abuse and Mental Health Services Administration (SAMHSA)",
+    "type" : "team",
+    "members" : [ {
+      "id" : "kcam-qbxz",
+      "createdAt" : 1611767956,
+      "displayName" : "Jason Knight",
+      "screenName" : "Jason Knight",
+      "teamId" : 1364833,
+      "teamRole" : "owner",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    } ]
+  },
+  "tags" : [ "samhsa", "substance-use-treatment", "teds-data", "national-outcome-measures", "addiction-treatment" ],
+  "flags" : [ "default", "federated", "internalToPublicFederatedView" ]
+}

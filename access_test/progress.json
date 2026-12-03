@@ -124,8 +124,8 @@
     "record": "access_test/row_20/research_20261203T022819Z-35c5d659_0d8801ba93bb/record.md",
     "result": "Deferred",
     "question_numbers": [],
-    "reason": "SAMHSA product and terms pages returned HTTP 403. No numerical file URL was verified. The two HHS change records contain no alternate distribution.",
-    "next_action": "Check the product terms and test a minimal file on discovery of a verified attachment or changed access."
+    "reason": "The 2022 detailed tables and year-specific admissions interface returned HTTP 403. Four HHS metadata replies established neither a permitted attachment nor redistribution terms.",
+    "next_action": "Wait for an official aggregate attachment with applicable terms or materially changed access."
   },
   "21": {
     "record": "access_test/row_21/research_20261203T022819Z-35c5d659_32f1cda76e12/record.md",
@@ -157,8 +157,8 @@
     "record": "access_test/row_25/research_20261203T022819Z-35c5d659_e81f99eafd70/record.md",
     "result": "Deferred",
     "question_numbers": [],
-    "reason": "PDAPS terms are non-commercial. The RAND project and terms pages returned 403; the USC partner page did not identify a dated release or applicable license.",
-    "next_action": "Wait for a dated official OPTIC release address or changed RAND access. Do not substitute study replication files or repeat the tested links."
+    "reason": "The RAND package index and newsletter returned HTTP 403. The USC search timed out. OPTIC package terms remain unverified; the PDAPS non-commercial restriction applies only to PDAPS.",
+    "next_action": "Wait for a publisher-confirmed OPTIC package link and notices or changed access."
   },
   "26": {
     "record": "access_test/row_26/research_20261203T022819Z-35c5d659_2880855c15ca/record.md",
@@ -217,8 +217,8 @@
     "record": "access_test/row_35/research_20261203T022819Z-35c5d659_1089209081ad/record.md",
     "result": "Deferred",
     "question_numbers": [],
-    "reason": "Both official file headers returned HTTP 403. The data slice and API hosts disallow automated requests.",
-    "next_action": "Check a newly verified official file link or changed file access under the applicable robots rules."
+    "reason": "The 2017 and 2025 quarterly By Area archive HEADs and the CSV-slice documentation GET returned HTTP 403. CC0 applies to the files, but neither archive size nor coverage was verified.",
+    "next_action": "Wait for a newly documented permitted historical file route or materially changed access."
   },
   "36": {
     "record": "access_test/row_36/research_20261203T022819Z-35c5d659_72465491415d/record.md",

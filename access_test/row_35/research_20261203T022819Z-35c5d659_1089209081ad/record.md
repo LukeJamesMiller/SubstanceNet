@@ -99,3 +99,7 @@ Timestamps are UTC. A hash is the SHA-256 of the linked public copy. For every s
 | GET release-archive | <https://www.bls.gov/bls/news-release/cewqtr.htm> | 2026-12-03T03:28:44.515695+00:00 | 403 | 1325 | [evidence/release-archive.body](evidence/release-archive.body) `4f698873777543a5746b0095c84928a10214f1de78bbaa527f3551afc2e32c47` |
 | HEAD national-zip | <https://www.bls.gov/cew/data/files/2025/csv/2025_qtrly_singlefile.zip> | 2026-12-03T03:28:44.550489+00:00 | 403 | 1325 | [Header reply](requests.json); denial length, no body |
 | HEAD en-data | <https://download.bls.gov/pub/time.series/en/en.data.1.AllData> | 2026-12-03T03:28:44.593871+00:00 | 403 | 1325 | [Header reply](requests.json); denial length, no body |
+
+### Q-034 recovery pass
+
+Deferred. The 2017 and 2025 quarterly By Area archive HEADs and the CSV-slice documentation GET returned HTTP 403. CC0 applies to the files, but neither archive size nor coverage was verified. Quarterly county-by-industry employment and wages will be absent from the first collection. Wait for a newly documented permitted historical file route or materially changed access. [Request evidence](../research_20261203T210841Z-8a6345a0_b137cf88407f/supplement.md).

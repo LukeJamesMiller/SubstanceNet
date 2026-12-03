@@ -13,6 +13,12 @@ Q-034 conditionally approves the 52 Ready sources and any recovery candidates th
 - [Row 19](access_test/row_19/research_20261203T210841Z-8a6345a0_071e931bb15e/supplement.md): Six new SAMHSA documentation requests returned HTTP 403. Neither HHS catalog response supplied a verified attachment or applicable reuse terms. Wait for a publisher-confirmed table attachment or changed access. No substate prevalence estimates or region definitions enter collection.
 - [Row 34](access_test/row_34/research_20261203T210841Z-8a6345a0_863e0a0b11a2/supplement.md): The Delaware bulk HEAD and two BLS documentation GETs returned HTTP 403. CC0 still applies; the error size is not the data-file size. Wait for a newly documented permitted bulk file or changed access. No county-month unemployment or labor-force data enter collection.
 
+- [Row 20](access_test/row_20/research_20261203T210841Z-8a6345a0_2f4ec2a2f2da/supplement.md): The 2022 detailed tables and year-specific admissions interface returned HTTP 403. Four HHS metadata replies established neither a permitted attachment nor redistribution terms. Annual state and any published metro admissions counts by primary substance will be absent from the first collection. Wait for an official aggregate attachment with applicable terms or materially changed access.
+- [Row 25](access_test/row_25/research_20261203T210841Z-8a6345a0_def60905ac6e/supplement.md): The RAND package index and newsletter returned HTTP 403. The USC search timed out. OPTIC package terms remain unverified; the PDAPS non-commercial restriction applies only to PDAPS. State effective dates for Good Samaritan, naloxone, monitoring and medical marijuana laws will be absent from the first collection. Wait for a publisher-confirmed OPTIC package link and notices or changed access.
+- [Row 35](access_test/row_35/research_20261203T210841Z-8a6345a0_b137cf88407f/supplement.md): The 2017 and 2025 quarterly By Area archive HEADs and the CSV-slice documentation GET returned HTTP 403. CC0 applies to the files, but neither archive size nor coverage was verified. Quarterly county-by-industry employment and wages will be absent from the first collection. Wait for a newly documented permitted historical file route or materially changed access.
+
+Six of eight Q-034 recovery passes are finished. Rows 30 and 60 remain. No source has been added.
+
 ## Historical access-test log
 
 Entries below preserve the sequence of tests and rulings. Earlier status labels and requests for owner action are historical, not outstanding decisions.
@@ -228,25 +234,25 @@ Q-032 and Q-033: Luke authorized Release assets if the two sources are selected.
 - **SAMHSA Treatment Episode Data Set, admissions (row 20):** The two HHS catalog changes for the 2022 admissions report point to the same SAMHSA landing page that returned HTTP 403. Neither supplies an attachment or product reuse terms. No data request ran. Check applicable terms and the smallest file when a new official attachment or a material change in access is verified. [Evidence](access_test/row_20/research_20261203T193537Z-9fe6a610_ba9b22f4d79d/supplement.md).
 - **SAMHSA treatment facility listings (row 30):** The two HHS catalog changes for the 2024 substance use treatment directory point to the same SAMHSA landing page that returned HTTP 403. Neither supplies an attachment or product reuse terms. No data request ran. Check applicable terms and the smallest file when a new official attachment or a material change in access is verified. [Evidence](access_test/row_30/research_20261203T193537Z-9fe6a610_77fc8dbccffc/supplement.md).
 
-All eight Deferred rows await new official routes or changed access. No individual access handoff is pending. Q-034 is the only pending list decision. Do not repeat failed requests on unchanged evidence.
+All eight Deferred rows await new official routes or changed access. No individual access handoff is pending. Q-034 was pending at that point; the conditional ruling above now governs. Do not repeat failed requests on unchanged evidence.
 
 <!-- substancenet-supervisor-status:start -->
 ## Supervisor Status
 
 - **State:** running
 - **Run:** 20261203T210841Z-8a6345a0
-- **Updated (UTC):** 2026-12-03T21:11:28.847778+00:00
-- **Completed work units:** 0
+- **Updated (UTC):** 2026-12-03T21:14:32.968467+00:00
+- **Completed work units:** 1
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
 - **Run report path:** results/20261203T210841Z-8a6345a0.md
-- **Run API estimate:** $1.460002
-- **Project API estimate:** $138.029142
+- **Run API estimate:** $3.234076
+- **Project API estimate:** $139.803216
 
 **Latest source investigations (subject to coordinator review)**
 
-Row 15: complete. Row 15 remains Deferred. The Q-012 captures verified both public CSV controls, but neither was clicked and neither exposed a file address. Prior map requests returned HTTP 403 before reaching the controls; those requests were not repeated. One new CDC Search query for official attachments timed out before receiving headers. No CSV was obtained, so both 2019–2024 state series remain outside the first collection. The supplement records the receipt checks, definitions, exclusions, and a precise signed-out browser handoff for a later attempt.
-Row 19: complete. Row 19 remains Deferred. Six new SAMHSA documentation requests returned HTTP 403, including the 2016–2018 edition page and the 2021–2023 edition and geography leads. Two HHS catalog searches supplied no verified 2021–2023 substate release or direct attachment. No failed URL was repeated. Applicable reuse terms and an original numerical file could not be verified, so no data test ran. Receipt sizes and hashes passed validation. The first collection will lack this source’s substate prevalence and mental-health estimates, confidence intervals, and region definitions. A publisher-confirmed attachment or material change in access is needed before another attempt.
-Row 34: complete. Row 34 remains Deferred. The Delaware bulk file HEAD and both new BLS documentation GETs returned HTTP 403. The Delaware reply did not establish file size or prove county-month observations. The bulk route stopped at that denial; no dictionaries or data bodies were downloaded, and no API call was made. The BLS catalog’s CC0 reuse finding still applies. Monthly county unemployment rates and labor-force estimates remain absent from initial collection. No concrete next attempt is available without a new official bulk route or materially changed access.
+Row 20: complete. Row 20 remains Deferred after the Q-034 recovery pass. The new 2022 detailed-tables page and a year-specific TEDS-A interface lead both returned HTTP 403. Four HHS metadata responses did not establish a working numerical attachment, public redistribution terms, metropolitan coverage, or releases for 2023–2025. All six receipts passed size, hash, and credential-pattern checks. No previously tested row-20 URL was repeated, no admissions data were downloaded, and no substitute aggregates were constructed. The first collection will lack this source’s annual state and any published metropolitan counts by primary substance. No concrete next file request is verified; wait for a publisher-confirmed attachment or materially changed access.
+Row 25: complete. Row 25 remains Deferred. The owner-supplied RAND OPTIC package listing and a separately linked newsletter both returned HTTP 403. A targeted USC Schaeffer search timed out before headers. No original ZIP, package terms, observation coverage, or release dates were verified for any of the four policy topics. The 2022 citation documents historical use, not a release date or observation window. No data was requested. The first collection will lack these state policy dates. PDAPS remains Out under its own non-commercial terms. The receipts and saved response hashes passed validation. Retry only with a publisher-confirmed package address and notices or a material change in access.
+Row 35: complete. Row 35 remains Deferred. The new BLS CSV-slice documentation request and the 2017 and 2025 quarterly By Area archive header requests all returned HTTP 403. Prior CC0 and robots evidence passed validation. No request went to an excluded host, and no data were downloaded. Neither historical coverage nor current rolling slice coverage was verified. The first collection will lack BLS county-by-industry quarterly employment and wage observations. No concrete permitted retry is available without a publisher-confirmed route or changed access.
 
 **Reason**
 

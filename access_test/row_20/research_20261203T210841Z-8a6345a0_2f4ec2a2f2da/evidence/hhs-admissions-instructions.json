@@ -1,0 +1,148 @@
+{
+  "id" : "stew-ipwj",
+  "name" : "TEDS State Instruction Manual - Admission Data",
+  "assetType" : "href",
+  "averageRating" : 0,
+  "category" : "SAMHSA",
+  "createdAt" : 1752479056,
+  "description" : "This document is the State Instruction Manual for reporting admissions data to the Substance Abuse and Mental Health Services Administration’s (SAMHSA) Treatment Episode Data Set (TEDS), including the National Outcomes Measures (NOMS) data elements.",
+  "diciBackend" : false,
+  "displayType" : "href",
+  "domainCName" : "healthdata.gov",
+  "downloadCount" : 0,
+  "hideFromCatalog" : false,
+  "hideFromDataJson" : false,
+  "locked" : false,
+  "newBackend" : false,
+  "numberOfComments" : 0,
+  "oid" : 41445503,
+  "provenance" : "official",
+  "publicationAppendEnabled" : false,
+  "publicationDate" : 1752479057,
+  "publicationGroup" : 19962398,
+  "publicationStage" : "published",
+  "rowsUpdatedAt" : 1752479056,
+  "tableId" : 19962398,
+  "totalTimesRated" : 0,
+  "viewCount" : 265,
+  "viewLastModified" : 1757117879,
+  "viewType" : "href",
+  "approvals" : [ {
+    "reviewedAt" : 1753235859,
+    "reviewedAutomatically" : false,
+    "state" : "approved",
+    "submissionId" : 6992188,
+    "submissionObject" : "public_audience_request",
+    "submissionOutcome" : "change_audience",
+    "submittedAt" : 1753235857,
+    "targetAudience" : "public",
+    "workflowId" : 2689,
+    "reviewer" : {
+      "id" : "c5nq-nikh",
+      "displayName" : "HDAdminAccount"
+    },
+    "submissionDetails" : {
+      "permissionType" : "READ"
+    },
+    "submissionOutcomeApplication" : {
+      "endedAt" : 1753235859,
+      "failureCount" : 0,
+      "startedAt" : 1753235859,
+      "status" : "success"
+    },
+    "submitter" : {
+      "id" : "c5nq-nikh",
+      "displayName" : "HDAdminAccount"
+    }
+  }, {
+    "message" : "The `strict_permissions` flag must be on to enable internal approvals.",
+    "state" : "unsubmittable",
+    "targetAudience" : "internal",
+    "workflowId" : 5133
+  } ],
+  "clientContext" : {
+    "clientContextVariables" : [ ],
+    "inheritedVariables" : { }
+  },
+  "columns" : [ ],
+  "grants" : [ {
+    "inherited" : false,
+    "type" : "viewer",
+    "flags" : [ "public" ]
+  } ],
+  "metadata" : {
+    "additionalAccessPoints" : [ {
+      "urls" : {
+        "View Data Source" : "https://www.samhsa.gov/data/report/teds-state-instruction-manual-admission-data"
+      },
+      "description" : "Visit the original government dataset for complete information, documentation, and data access.",
+      "title" : "Official Government Data Source"
+    } ],
+    "custom_fields" : {
+      "Archive" : {
+        "Archive Repository" : "https://healthdata.gov/d/sacu-qgwe"
+      },
+      "Common Core" : {
+        "Contact Email" : "SAMHSAInfo@samhsa.hhs.gov",
+        "Contact Name" : "SAMHSA",
+        "Program Code" : "009:070",
+        "Publisher" : "Substance Abuse and Mental Health Services Administration",
+        "Bureau Code" : "009:30",
+        "Public Access Level" : "public"
+      },
+      "Harvest Source" : {
+        "Harvest Source URI" : "https://www.samhsa.gov/data/report/teds-state-instruction-manual-admission-data",
+        "Last Harvest Performed" : "2025-07-14 07:44:16",
+        "Harvest Source Title" : "samhsa.gov"
+      },
+      "DCAT 2.0" : {
+        "Type" : "ArchivedData",
+        "Owner" : "SAMHSA",
+        "Language" : "en-US",
+        "Access Rights" : "Public - No restrictions on access"
+      }
+    },
+    "accessPoints" : {
+      "View Data Source" : "https://www.samhsa.gov/data/report/teds-state-instruction-manual-admission-data"
+    },
+    "availableDisplayTypes" : [ "table", "fatrow", "page" ]
+  },
+  "owner" : {
+    "id" : "qe8w-2vr9",
+    "createdAt" : 1618181209,
+    "displayName" : "Substance Abuse and Mental Health Services Administration (SAMHSA)",
+    "screenName" : "Substance Abuse and Mental Health Services Administration (SAMHSA)",
+    "type" : "team",
+    "members" : [ {
+      "id" : "kcam-qbxz",
+      "createdAt" : 1611767956,
+      "displayName" : "Jason Knight",
+      "screenName" : "Jason Knight",
+      "teamId" : 1364833,
+      "teamRole" : "owner",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    } ]
+  },
+  "query" : { },
+  "rights" : [ "read" ],
+  "tableAuthor" : {
+    "id" : "qe8w-2vr9",
+    "createdAt" : 1618181209,
+    "displayName" : "Substance Abuse and Mental Health Services Administration (SAMHSA)",
+    "screenName" : "Substance Abuse and Mental Health Services Administration (SAMHSA)",
+    "type" : "team",
+    "members" : [ {
+      "id" : "kcam-qbxz",
+      "createdAt" : 1611767956,
+      "displayName" : "Jason Knight",
+      "screenName" : "Jason Knight",
+      "teamId" : 1364833,
+      "teamRole" : "owner",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    } ]
+  },
+  "tags" : [ "samhsa", "substance-abuse-treatment", "mental-health-treatment", "teds-admissions", "national-outcomes-measures" ],
+  "flags" : [ "default", "federated", "internalToPublicFederatedView" ]
+}

@@ -63,3 +63,7 @@ The [USC research index check](../research_20261203T022819Z-35c5d659_3c4d03b8745
 ## Latest route check
 
 Two NBER papers document use of OPTIC policy data. One cites a 2022 edition obtained on November 30, 2022. Neither provides an official release file or reuse terms. Wiley returned HTTP 403 before its data availability notice. PDAPS remains Out under its non-commercial terms. Wait for a publisher-confirmed release or changed RAND access; do not substitute replication files. [Follow-up evidence](../research_20261203T022819Z-35c5d659_30864b2f0829/follow-up.md).
+
+### Q-034 recovery pass
+
+Deferred. The RAND package index and newsletter returned HTTP 403. The USC search timed out. OPTIC package terms remain unverified; the PDAPS non-commercial restriction applies only to PDAPS. State effective dates for Good Samaritan, naloxone, monitoring and medical marijuana laws will be absent from the first collection. Wait for a publisher-confirmed OPTIC package link and notices or changed access. [Request evidence](../research_20261203T210841Z-8a6345a0_def60905ac6e/supplement.md).

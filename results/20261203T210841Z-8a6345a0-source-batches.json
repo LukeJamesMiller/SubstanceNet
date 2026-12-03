@@ -175,5 +175,188 @@
     "parallelism": 3,
     "review_required": true,
     "checkpoint_path": "/home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T210841Z-8a6345a0/batch_0001.json"
+  },
+  {
+    "results": [
+      {
+        "row": 20,
+        "status": "complete",
+        "summary": "Row 20 remains Deferred after the Q-034 recovery pass. The new 2022 detailed-tables page and a year-specific TEDS-A interface lead both returned HTTP 403. Four HHS metadata responses did not establish a working numerical attachment, public redistribution terms, metropolitan coverage, or releases for 2023\u20132025. All six receipts passed size, hash, and credential-pattern checks. No previously tested row-20 URL was repeated, no admissions data were downloaded, and no substitute aggregates were constructed. The first collection will lack this source\u2019s annual state and any published metropolitan counts by primary substance. No concrete next file request is verified; wait for a publisher-confirmed attachment or materially changed access.",
+        "record": "access_test/row_20/research_20261203T210841Z-8a6345a0_2f4ec2a2f2da/supplement.md",
+        "proposed_questions": [],
+        "api_calls": 11,
+        "review_required": true,
+        "artifact_paths": [
+          "access_test/row_20/research_20261203T210841Z-8a6345a0_2f4ec2a2f2da/evidence/detailed-2022.html",
+          "access_test/row_20/research_20261203T210841Z-8a6345a0_2f4ec2a2f2da/evidence/hhs-2021-tables-profile.json",
+          "access_test/row_20/research_20261203T210841Z-8a6345a0_2f4ec2a2f2da/evidence/hhs-2023-2024-search.json",
+          "access_test/row_20/research_20261203T210841Z-8a6345a0_2f4ec2a2f2da/evidence/hhs-admissions-instructions.json",
+          "access_test/row_20/research_20261203T210841Z-8a6345a0_2f4ec2a2f2da/evidence/hhs-teds-a-profile.json",
+          "access_test/row_20/research_20261203T210841Z-8a6345a0_2f4ec2a2f2da/evidence/teds-datafiles-2022.html",
+          "access_test/row_20/research_20261203T210841Z-8a6345a0_2f4ec2a2f2da/probe.py",
+          "access_test/row_20/research_20261203T210841Z-8a6345a0_2f4ec2a2f2da/requests.jsonl",
+          "access_test/row_20/research_20261203T210841Z-8a6345a0_2f4ec2a2f2da/supplement.md",
+          "access_test/row_20/research_20261203T210841Z-8a6345a0_2f4ec2a2f2da/validate.py"
+        ],
+        "validation_errors": [],
+        "elapsed_seconds": 108.76,
+        "artifacts": [
+          {
+            "path": "access_test/row_20/research_20261203T210841Z-8a6345a0_2f4ec2a2f2da/evidence/detailed-2022.html",
+            "bytes": 118,
+            "sha256": "58bf2215b395dcac74c009aa98701854e43cbe54a1cd3a95fee6a647ca9910d4"
+          },
+          {
+            "path": "access_test/row_20/research_20261203T210841Z-8a6345a0_2f4ec2a2f2da/evidence/hhs-2021-tables-profile.json",
+            "bytes": 5354,
+            "sha256": "9515d36bf03fc08ecd2cba2342f50004b5303e44f7626f53d0b6d483c19a3892"
+          },
+          {
+            "path": "access_test/row_20/research_20261203T210841Z-8a6345a0_2f4ec2a2f2da/evidence/hhs-2023-2024-search.json",
+            "bytes": 590268,
+            "sha256": "6e44279ba50a8538c235cf3d42e3c4e4d309620a4ec9a95c4aee2395c03890ac"
+          },
+          {
+            "path": "access_test/row_20/research_20261203T210841Z-8a6345a0_2f4ec2a2f2da/evidence/hhs-admissions-instructions.json",
+            "bytes": 5003,
+            "sha256": "4fce44560b00cdbf60824c62ff702d3ee1fe441e42388802b3388e928c093bea"
+          },
+          {
+            "path": "access_test/row_20/research_20261203T210841Z-8a6345a0_2f4ec2a2f2da/evidence/hhs-teds-a-profile.json",
+            "bytes": 8615,
+            "sha256": "45b54e344442b016def3ae77c592f19fef3b459d7d095e7644b4f062c2da4932"
+          },
+          {
+            "path": "access_test/row_20/research_20261203T210841Z-8a6345a0_2f4ec2a2f2da/evidence/teds-datafiles-2022.html",
+            "bytes": 118,
+            "sha256": "58bf2215b395dcac74c009aa98701854e43cbe54a1cd3a95fee6a647ca9910d4"
+          },
+          {
+            "path": "access_test/row_20/research_20261203T210841Z-8a6345a0_2f4ec2a2f2da/probe.py",
+            "bytes": 4421,
+            "sha256": "705e847eefabf041fe11320447085bfd6e69236cd33382d94e50e635d7fe09ad"
+          },
+          {
+            "path": "access_test/row_20/research_20261203T210841Z-8a6345a0_2f4ec2a2f2da/requests.jsonl",
+            "bytes": 2401,
+            "sha256": "33e44073e2d7c2d127c3be29f85d4babf5bc40a61471ba83c48a1110f6e7528b"
+          },
+          {
+            "path": "access_test/row_20/research_20261203T210841Z-8a6345a0_2f4ec2a2f2da/supplement.md",
+            "bytes": 7486,
+            "sha256": "047c678b2ce2a71129ec8530edab8e7aa024231d7685e67c2542eb342a4a3aca"
+          },
+          {
+            "path": "access_test/row_20/research_20261203T210841Z-8a6345a0_2f4ec2a2f2da/validate.py",
+            "bytes": 2667,
+            "sha256": "01c082133ab7d187ab319522c8c4882d1fdcf20d5e68291b20f52feaa9781429"
+          }
+        ],
+        "recovery_path": null
+      },
+      {
+        "row": 25,
+        "status": "complete",
+        "summary": "Row 25 remains Deferred. The owner-supplied RAND OPTIC package listing and a separately linked newsletter both returned HTTP 403. A targeted USC Schaeffer search timed out before headers. No original ZIP, package terms, observation coverage, or release dates were verified for any of the four policy topics. The 2022 citation documents historical use, not a release date or observation window. No data was requested. The first collection will lack these state policy dates. PDAPS remains Out under its own non-commercial terms. The receipts and saved response hashes passed validation. Retry only with a publisher-confirmed package address and notices or a material change in access.",
+        "record": "access_test/row_25/research_20261203T210841Z-8a6345a0_def60905ac6e/supplement.md",
+        "proposed_questions": [],
+        "api_calls": 13,
+        "review_required": true,
+        "artifact_paths": [
+          "access_test/row_25/research_20261203T210841Z-8a6345a0_def60905ac6e/linked-newsletter.body",
+          "access_test/row_25/research_20261203T210841Z-8a6345a0_def60905ac6e/listing.body",
+          "access_test/row_25/research_20261203T210841Z-8a6345a0_def60905ac6e/probe.py",
+          "access_test/row_25/research_20261203T210841Z-8a6345a0_def60905ac6e/requests.jsonl",
+          "access_test/row_25/research_20261203T210841Z-8a6345a0_def60905ac6e/sanitize_evidence.py",
+          "access_test/row_25/research_20261203T210841Z-8a6345a0_def60905ac6e/supplement.md"
+        ],
+        "validation_errors": [],
+        "elapsed_seconds": 129.005,
+        "artifacts": [
+          {
+            "path": "access_test/row_25/research_20261203T210841Z-8a6345a0_def60905ac6e/linked-newsletter.body",
+            "bytes": 919,
+            "sha256": "f0e02ce75beb6f4566069b2a5229e709defc81f8313da34aa65fb91512d87d34"
+          },
+          {
+            "path": "access_test/row_25/research_20261203T210841Z-8a6345a0_def60905ac6e/listing.body",
+            "bytes": 919,
+            "sha256": "a2d30401a5aaae9ac088add9abcc8b9397b83262387403f438afe77e6752e6fd"
+          },
+          {
+            "path": "access_test/row_25/research_20261203T210841Z-8a6345a0_def60905ac6e/probe.py",
+            "bytes": 5913,
+            "sha256": "292f09fc00fc8e0866c9ccbf86dd4cac83541050d85fbf9614c4ead61307eb2f"
+          },
+          {
+            "path": "access_test/row_25/research_20261203T210841Z-8a6345a0_def60905ac6e/requests.jsonl",
+            "bytes": 915,
+            "sha256": "89402027dbedca2f323f981815777c5b801ba74daca806d56d04423bfeb6f9e6"
+          },
+          {
+            "path": "access_test/row_25/research_20261203T210841Z-8a6345a0_def60905ac6e/sanitize_evidence.py",
+            "bytes": 3005,
+            "sha256": "7619bfeb36a45684596371601dcfe9a761c0ebd44ec4a5891abb934c268305e7"
+          },
+          {
+            "path": "access_test/row_25/research_20261203T210841Z-8a6345a0_def60905ac6e/supplement.md",
+            "bytes": 8429,
+            "sha256": "80b3ca879786d05ba071878bfc4ae99d3a113462e90942b0a18766ede6d37498"
+          }
+        ],
+        "recovery_path": null
+      },
+      {
+        "row": 35,
+        "status": "complete",
+        "summary": "Row 35 remains Deferred. The new BLS CSV-slice documentation request and the 2017 and 2025 quarterly By Area archive header requests all returned HTTP 403. Prior CC0 and robots evidence passed validation. No request went to an excluded host, and no data were downloaded. Neither historical coverage nor current rolling slice coverage was verified. The first collection will lack BLS county-by-industry quarterly employment and wage observations. No concrete permitted retry is available without a publisher-confirmed route or changed access.",
+        "record": "access_test/row_35/research_20261203T210841Z-8a6345a0_b137cf88407f/supplement.md",
+        "proposed_questions": [],
+        "api_calls": 8,
+        "review_required": true,
+        "artifact_paths": [
+          "access_test/row_35/research_20261203T210841Z-8a6345a0_b137cf88407f/evidence/csv-slice-documentation.body",
+          "access_test/row_35/research_20261203T210841Z-8a6345a0_b137cf88407f/probe.py",
+          "access_test/row_35/research_20261203T210841Z-8a6345a0_b137cf88407f/requests.json",
+          "access_test/row_35/research_20261203T210841Z-8a6345a0_b137cf88407f/supplement.md",
+          "access_test/row_35/research_20261203T210841Z-8a6345a0_b137cf88407f/validate.py"
+        ],
+        "validation_errors": [],
+        "elapsed_seconds": 83.257,
+        "artifacts": [
+          {
+            "path": "access_test/row_35/research_20261203T210841Z-8a6345a0_b137cf88407f/evidence/csv-slice-documentation.body",
+            "bytes": 1325,
+            "sha256": "9ef78c8197074bde6a38eff9c465927ec12d21d8e0deca342bea37b3f25bfa94"
+          },
+          {
+            "path": "access_test/row_35/research_20261203T210841Z-8a6345a0_b137cf88407f/probe.py",
+            "bytes": 5436,
+            "sha256": "6f39b0809dc6cae74f81862963fa0a279caca5699b3034578b4a49ab0a8779aa"
+          },
+          {
+            "path": "access_test/row_35/research_20261203T210841Z-8a6345a0_b137cf88407f/requests.json",
+            "bytes": 1122,
+            "sha256": "10de30ee1760b891448b60457e3e4ca5c5423514cda6be8a95fca503e11ff822"
+          },
+          {
+            "path": "access_test/row_35/research_20261203T210841Z-8a6345a0_b137cf88407f/supplement.md",
+            "bytes": 5586,
+            "sha256": "8db423692c4b95fbe64a3e74cbc10740e86fa378ced7bf842248369cc09f9e61"
+          },
+          {
+            "path": "access_test/row_35/research_20261203T210841Z-8a6345a0_b137cf88407f/validate.py",
+            "bytes": 2628,
+            "sha256": "fd77f28b7883c6fe4ef5378d1ebaba3e159bacf86b2924c3f38deb1b114e486b"
+          }
+        ],
+        "recovery_path": null
+      }
+    ],
+    "elapsed_seconds": 133.873,
+    "api_calls": 32,
+    "parallelism": 3,
+    "review_required": true,
+    "checkpoint_path": "/home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T210841Z-8a6345a0/batch_0002.json"
   }
 ]

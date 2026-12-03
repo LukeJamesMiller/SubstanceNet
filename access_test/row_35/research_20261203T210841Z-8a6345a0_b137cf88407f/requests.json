@@ -1,0 +1,38 @@
+[
+  {
+    "label": "csv-slice-documentation",
+    "method": "GET",
+    "url": "https://www.bls.gov/cew/additional-resources/open-data/csv-data-slices.htm",
+    "requested_at_utc": "2026-12-03T21:12:57.244720+00:00",
+    "status": 403,
+    "headers": {
+      "Content-Type": "text/html",
+      "Content-Length": "1325"
+    },
+    "path": "evidence/csv-slice-documentation.body",
+    "bytes": 1325,
+    "sha256": "9ef78c8197074bde6a38eff9c465927ec12d21d8e0deca342bea37b3f25bfa94"
+  },
+  {
+    "label": "quarterly-by-area-2017",
+    "method": "HEAD",
+    "url": "https://www.bls.gov/cew/data/files/2017/csv/2017_qtrly_by_area.zip",
+    "requested_at_utc": "2026-12-03T21:13:00.287428+00:00",
+    "status": 403,
+    "headers": {
+      "Content-Type": "text/html",
+      "Content-Length": "1325"
+    }
+  },
+  {
+    "label": "quarterly-by-area-2025",
+    "method": "HEAD",
+    "url": "https://www.bls.gov/cew/data/files/2025/csv/2025_qtrly_by_area.zip",
+    "requested_at_utc": "2026-12-03T21:13:03.322754+00:00",
+    "status": 403,
+    "headers": {
+      "Content-Type": "text/html",
+      "Content-Length": "1325"
+    }
+  }
+]

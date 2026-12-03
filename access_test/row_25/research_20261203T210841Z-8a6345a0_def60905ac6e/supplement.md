@@ -1,0 +1,42 @@
+# Row 25: State drug policy dates, from PDAPS and from RAND-USC OPTIC
+
+**Q-034 recovery result: Deferred.** The original package listing was a new route specified by Luke. The RAND listing and a separately linked RAND newsletter returned HTTP 403. A targeted search on the University of Southern California Schaeffer Center site timed out before headers. No listing content, original ZIP address, separate package notice, or data headers were verified. No previously failed address was requested again.
+
+**Effect on the first collection:** This row supplies no state law effective dates or associated policy definitions for naloxone access, Good Samaritan protections, prescription drug monitoring, or cannabis. The Prescription Drug Abuse Policy System route remains Out under its [own non-commercial terms](https://pdaps.org/terms). The RAND-USC Schaeffer Opioid Policy Tools and Information Center route is Deferred, not Out. The Prescription Drug Abuse Policy System terms do not determine OPTIC's terms.
+
+**Next action:** There is no currently verified package address to try. If access changes or the publisher supplies a working original listing or direct ZIP address with accompanying notices, check the applicable publication and automated access terms first. Verify the edition and observation windows independently. Check the smallest permitted real package, using headers only if it exceeds 10 MB. Do not repeat the denied listing or newsletter on unchanged access. No owner credential, consent, browser-only route, or manual action was established. No question is proposed.
+
+## New documentation requests
+
+All times are UTC. All requests used the required SubstanceNet User-Agent. No redirects were followed. [Machine-readable receipts](requests.jsonl) and the [probe](probe.py) preserve the request details.
+
+| Official address | Time (2026-12-03) | Result | Evidence |
+|---|---|---|---|
+| [RAND OPTIC original package listing](https://www.rand.org/health/centers/optic/resources/datasets.html) | 21:12:46.633372 | HTTP 403. 919-byte HTML denial. The rendered error says “Request blocked.” | [Exact response](listing.body); SHA-256 `a2d30401a5aaae9ac088add9abcc8b9397b83262387403f438afe77e6752e6fd`. |
+| [RAND OPTIC newsletter](https://www.rand.org/health-care/centers/optic/newsletters/2025/15.html), linked by the [USC OPTIC project page](https://schaeffer.usc.edu/topics/public-health/rand-usc-schaeffer-opioid-policy-tools-and-information-center/) | 21:13:00.275340 | HTTP 403. 919-byte HTML denial. It supplied no product update or link. | [Exact response](linked-newsletter.body); SHA-256 `f0e02ce75beb6f4566069b2a5229e709defc81f8313da34aa65fb91512d87d34`. |
+| [USC Schaeffer publication search for OPTIC policy data](https://schaeffer.usc.edu/?s=OPTIC+policy+data) | 21:13:17.664419 | TimeoutError at the 12-second timeout. No headers or body were received. | [Request receipt](requests.jsonl). |
+
+## Known references and remaining gaps by product
+
+These are the prior documented reference findings, not new validation of the four packages. See the [earlier paper review](../research_20261203T022819Z-35c5d659_30864b2f0829/follow-up.md) and the [publisher's research summaries](../research_20261203T022819Z-35c5d659_3c4d03b87450/usc-follow-up.md). No study replication file was substituted for an original OPTIC package.
+
+| Policy topic | What the documentation supports | What the package listing did not resolve |
+|---|---|---|
+| Good Samaritan laws | [NBER working paper 31142](https://www.nber.org/papers/w31142) attributes a Good Samaritan law measure to OPTIC. [NBER working paper 33105](https://www.nber.org/papers/w33105) describes the use of Good Samaritan law information alongside its discussion of state and District of Columbia policy timing. | The original ZIP and notice, exact effective date fields, the observation start and end, the editions and publication dates, and the inclusion rules are unverified. |
+| Naloxone access laws | [NBER working paper 33105](https://www.nber.org/papers/w33105) discusses naloxone law timing and reconciliation of multiple inputs, including OPTIC. Do not read the 2010–2018 analysis window from [NBER working paper 31142](https://www.nber.org/papers/w31142) as OPTIC coverage. That study uses the Prescription Drug Abuse Policy System and original legal research for its naloxone measures. | The original ZIP and notice, effective date fields by legal mechanism, observations, and release dates are unverified. |
+| Prescription drug monitoring laws | [NBER working paper 31142](https://www.nber.org/papers/w31142) attributes a mandatory-access measure to OPTIC. A mandatory-access date does not establish enactment, implementation, or operation dates for the underlying program. | The original ZIP and notice, available actions and their observation dates, release dates, and whether implementation as well as mandates is coded are unverified. |
+| Medical marijuana laws | [NBER working paper 31142](https://www.nber.org/papers/w31142) attributes active and legal cannabis dispensary information to OPTIC. This does not identify the scope of an original medical marijuana policy package. Do not equate an active dispensary, effective law, or adult-use law. | The original ZIP and notice, medical law scope, dated observations, and release dates are unverified. |
+
+The reference in [NBER working paper 31142](https://www.nber.org/papers/w31142) names *RAND-USC Schaeffer OPTIC Policy Data* (2022) and cites access on November 30, 2022. That is evidence of historical use, not the original publication day or the latest observation date for any package. No 2017–2025 release inventory or pre-2017 predecessor was verified. No county boundary vintage applies to the proposed state-law source. File identifier format, complete jurisdiction and territory coverage, native date precision, cadence, revision and history retention practices, suppression or missing markers, definition breaks, and package and total sizes could not be checked. The [original row record](../research_20261203T022819Z-35c5d659_e81f99eafd70/record.md) retains the separate findings for the Prescription Drug Abuse Policy System.
+
+## Terms, automation, and test outcome
+
+- The [saved RAND robots receipt](../research_20261203T022819Z-35c5d659_e81f99eafd70/request-evidence.md) records a 403 from <https://www.rand.org/robots.txt>. Under Q-002 that sets no robots rule. The same evidence also records prior RAND terms leads returning HTTP 403. No package terms or required citation language could be read. This is not a finding of silence about reuse or a determination that the license passes. The listing denial does not establish a permission requirement or show that the packages do not exist.
+- The [saved USC Schaeffer robots file](../research_20261203T022819Z-35c5d659_e81f99eafd70/schaeffer-robots.body) from <https://schaeffer.usc.edu/robots.txt> says `Crawl-delay: 10`, `User-agent: *` and an empty `Disallow:`. Its address, time and hash are in the [prior receipts](../research_20261203T022819Z-35c5d659_e81f99eafd70/request-evidence.md). The probe used a 10-second minimum between same-host requests. There was one USC Schaeffer request. The two RAND requests started 13.642 seconds apart. A RAND rate limit was not stated in the available documentation.
+- No numerical test was permissible on the evidence obtained. No ZIP was requested by GET or HEAD. No data response was saved. No registration, payment, sign-in or terms acceptance occurred.
+
+## Checks and limitations
+
+- The three documented addresses are distinct and were not present in earlier row request logs. Both stored responses matched their recorded size and SHA-256. The largest saved response was 919 bytes. The timeout has an error receipt and no saved body. Source output passed the credential-pattern scan. The probe and its inherited evidence helper passed syntax validation.
+- The initial local USC robots-delay assertion failed before any network request because the library ignored the host-wide line placed before the user-agent group. The probe was corrected to enforce the 10-second minimum explicitly and run once for the USC search. The search still timed out.
+- The data response, reuse, geographic and temporal coverage, and release inventory checks did not pass. No source status was promoted. Global counts and the summary inventory were not changed or checked in the worker worktree.

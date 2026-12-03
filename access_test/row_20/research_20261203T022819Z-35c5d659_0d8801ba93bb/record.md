@@ -85,3 +85,7 @@
 ## Catalog history check
 
 The two HHS catalog changes for the 2022 admissions report point to the same SAMHSA landing page that returned HTTP 403. Neither supplies an attachment or product reuse terms. No data request ran. Check applicable terms and the smallest file when a new official attachment or a material change in access is verified. See the [request and verification](../research_20261203T193537Z-9fe6a610_ba9b22f4d79d/supplement.md).
+
+### Q-034 recovery pass
+
+Deferred. The 2022 detailed tables and year-specific admissions interface returned HTTP 403. Four HHS metadata replies established neither a permitted attachment nor redistribution terms. Annual state and any published metro admissions counts by primary substance will be absent from the first collection. Wait for an official aggregate attachment with applicable terms or materially changed access. [Request evidence](../research_20261203T210841Z-8a6345a0_2f4ec2a2f2da/supplement.md).
