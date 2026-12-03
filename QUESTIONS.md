@@ -663,7 +663,7 @@ Blocked: Storage or scope for collection, not the Ready access result. No transf
 
 Done meanwhile: The [inventory](access_test/row_29/research_20261203T193537Z-9fe6a610_33c6f4b00351/supplement.md) identifies 69 family-quarters. CMS advertises 3,203,754,769 bytes for 29 of them. The remaining 40 are unsized. No bulk file was downloaded.
 
-Ruling:
+Ruling:a
 
 ## Q-033 (open)
 
@@ -679,4 +679,4 @@ Blocked: Storage or scope for collection of historical releases, not the Ready h
 
 Done meanwhile: Checked 14 [publisher profiles](access_test/row_50/research_20261203T193537Z-9fe6a610_93497959a100/supplement.md), including ten versions for nine dates in 2017–2021. Neither compressed archive sizes nor a working later county file were verified. No bulk data were downloaded.
 
-Ruling:
+Ruling:a
