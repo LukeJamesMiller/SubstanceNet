@@ -25,6 +25,15 @@ Ten of 61 candidate rows have access records.
 
 The previous run stopped on the HUD User API token exposure in `da57bab`. The CDC WONDER access test was unfinished when it stopped. Luke's override at `e777b95` authorizes continuation without rewriting history or requiring replacement. Merged both branches. Use the environment variable `HUD_API_TOKEN` for the authorized HUD User API test. Do not record its value.
 
+## Access problems and next technical steps
+
+- **HUD-USPS ZIP Code Crosswalk:** the terms, API guide and file selector returned empty HTTP 202 replies. Under Q-006 these are documentation gaps. The attempted release-list path `/hudapi/public/usps/list` returned a 60-byte JSON 404. The federal catalog search returned three unrelated titles. The [dated ZIP-to-county queries](access_test/row_04/record.md#hud-api-and-quarterly-coverage) worked for every requested quarter. Use the dated API, not the list path. If the source is selected, verify national enumeration and size during collection. The one-ZIP test does not establish either. No new permission or manual copy is needed.
+- **HUD Continuum of Care boundary files and NCHS Urban-Rural Classification Scheme for Counties:** the former's HUD Exchange documentation could not be read. The latter's CDC classification and policy pages returned HTTP 403. Q-007 and Q-008 approve the identified files. Keep the three oversized boundary archive tests header-only. Test the two small classification files under the existing approval.
+- **CDC WONDER multiple cause of death:** the droplet's three form entry pages returned HTTP 403. Q-005 authorizes the tests. Q-010 approves external browser evidence for validation. Do not infer unattended access or complete period coverage from the ruling. Recheck the evidence handoff below.
+- **CDC provisional county overdose counts:** the CSV returned HTTP 200 to HEAD with no usable size. Its CDC website documentation requests were refused. Q-009 authorizes the one-county data test and coverage check using the portal. Use the returned period and provisional labels, not the zero-length header, to evaluate the table.
+
+Luke’s operator controls at `0644590` approve ordinary attribution, source citation and non-endorsement conditions. Record and observe those conditions. They do not, on their own, require another permission request.
+
 ## In progress
 
 Q-001 through Q-006 have been acted on. Q-007 through Q-010 await implementation. No new permission is needed. The current access records for rows 5, 7, 9 and 10 predate implementation of these rulings.

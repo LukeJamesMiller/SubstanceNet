@@ -94,6 +94,8 @@ To verify the quarters individually, each GET used `type=2`, `query=02108` and o
 | 2025 Q3 | [GET](https://www.huduser.gov/hudapi/public/usps?type=2&query=02108&year=2025&quarter=3) | 2026-12-03T00:32:40+00:00 | 213 | [JSON](evidence/q006-2025q3.txt) · [request](evidence/q006-2025q3.txt.json) |
 | 2025 Q4 | [GET](https://www.huduser.gov/hudapi/public/usps?type=2&query=02108&year=2025&quarter=4) | 2026-12-03T00:25:39+00:00 | 213 | [JSON](evidence/q006-zip-county.txt) · [request](evidence/q006-zip-county.txt.json) |
 
+**Technical handoff.** Use the [dated HUD API queries][hudsample], not the failed [inventory lead][hudlist]. The documentation gaps do not block that route under [Q-006](../../QUESTIONS.md#q-006-ruled). National enumeration and size still need verification if this source enters collection. No bulk request belongs in the access test.
+
 ## File evidence
 
 The [2010 release][release10] and [2020 release][release20] link one national ZCTA-to-county file apiece. These are not the ZCTA-to-ZCTA comparability files. [Header replies](file-headers.json) from December 2, 2026:
