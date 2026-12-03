@@ -152,7 +152,7 @@ def main():
         assert len(body) <= LIMIT and (length is None or len(body) == int(length))
         media_type = response.headers.get_content_type()
         metadata = dict(address=address, utc=datetime.now(UTC).isoformat(timespec='seconds'),
-                        method=request.get_method(), status=response.status,
+                        method=request.get_method(), user_agent=AGENT, status=response.status,
                         content_type=response.headers.get('Content-Type'), content_length=length,
                         bytes=len(body), sha256=hashlib.sha256(body).hexdigest())
         location = response.headers.get('Location')

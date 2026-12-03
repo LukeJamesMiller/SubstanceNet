@@ -56,6 +56,8 @@ For row 5, test the three national HUD Continuum of Care boundary file links for
 
 For row 7, request the CDC classification page, the reuse policy, and the 2023 CSV and 2013 workbook named in [Q-004](../QUESTIONS.md#q-004-ruled). If CDC refuses access, ask a question listing the manual steps. Do not substitute classes from a health outcome table.
 
+For row 9, accept CDC's data-use terms and test the county web form for overdose deaths by drug type, alcohol-induced deaths and suicides ([Q-005](../QUESTIONS.md#q-005-ruled)). Luke authorizes use of released mortality data for health statistical analysis, forecasting and machine-learning research. He interprets the robots.txt AI-training language as applying to website content, not those uses of released data. Public redistribution is authorized subject to CDC's data-use conditions. Preserve suppression and reliability flags, citations, footnotes and caveats. Never reconstruct or disclose suppressed counts. Record each release's coverage and provisional or final status. Do not infer an Open Database License requirement solely from catalog metadata. Report any technical failure in the access record and `STATUS.md` and continue other unblocked work.
+
 ### 2.4 Test fetch
 
 - A test fetch is the smallest real request that proves a route returns the data. One file is enough. One API call for one county and one period is enough.

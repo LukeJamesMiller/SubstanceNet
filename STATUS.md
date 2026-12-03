@@ -27,7 +27,7 @@ The previous run stopped on the HUD User API token exposure in `da57bab`. The CD
 
 ## In progress
 
-No unfinished row 10 edits. Luke answered Q-005 during the row 10 test. Its ruling is the next unit to act on. Q-001 through Q-004 have been acted on.
+Unit 6 is testing the county web-form entry pages under Q-005. Luke has authorized the terms. A working query route has not yet been shown. Q-001 through Q-004 have been acted on.
 
 ## Blocked work
 
