@@ -187,6 +187,11 @@
     "reason": "The two annual directory pages and library search returned HTTP 403. No direct attachment or applicable license was verified.",
     "next_action": "Check a newly identified official annual attachment or changed access, verify its terms and size, and test the smallest directory file."
   },
+  "31": {
+    "record": "access_test/row_31/research_20261203T022819Z-35c5d659_1c657481661a/record.md",
+    "result": "Out",
+    "question_numbers": []
+  },
   "32": {
     "record": "access_test/row_32/research_20261203T022819Z-35c5d659_61f630071b82/record.md",
     "result": "Ready",
@@ -194,6 +199,18 @@
   },
   "33": {
     "record": "access_test/row_33/research_20261203T022819Z-35c5d659_87ca2ee69467/record.md",
+    "result": "Ready",
+    "question_numbers": []
+  },
+  "34": {
+    "record": "access_test/row_34/research_20261203T022819Z-35c5d659_f0b6a9e2fcce/record.md",
+    "result": "Deferred",
+    "question_numbers": [],
+    "reason": "Both county file header requests returned HTTP 403. The API and interactive robots files prohibit automated requests.",
+    "next_action": "Test a newly verified first-party file link or changed file access after checking the host rules."
+  },
+  "36": {
+    "record": "access_test/row_36/research_20261203T022819Z-35c5d659_72465491415d/record.md",
     "result": "Ready",
     "question_numbers": []
   }

@@ -1,0 +1,21 @@
+{
+  "address": "https://apps.bea.gov/api/_pdf/bea_web_service_api_user_guide.pdf",
+  "utc": "2026-12-03T03:19:08+00:00",
+  "method": "GET",
+  "user_agent": "SubstanceNet-collector (research dataset; University of Missouri-Kansas City)",
+  "status": 200,
+  "content-length": "1376062",
+  "content-type": "application/pdf",
+  "last-modified": "Fri, 24 Apr 2026 20:01:56 GMT",
+  "bytes": 1376062,
+  "sha256": "21f9a5fa68aafb2eca35f2ff85948b415cdde9b72478594dd0064988b73d2ca0",
+  "quarantined_original": "api-guide.pdf",
+  "sanitized_evidence": {
+    "path": "api-guide.sanitized-text.txt",
+    "format": "text extraction with an example request UserID redacted; not original PDF bytes",
+    "bytes": 176092,
+    "sha256": "a8a4efb2866a8affb5ab0fbadea2cba3eede215a79c188a1cfa8f80a6d88502b",
+    "redaction_count": 1,
+    "extraction": "Poppler TextOutputDev using read_pdf.cpp"
+  }
+}

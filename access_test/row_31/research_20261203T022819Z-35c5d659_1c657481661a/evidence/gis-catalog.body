@@ -1,0 +1,59 @@
+{
+ "currentVersion": 11.3,
+ "folders": [
+  "ACA",
+  "AnalyzerTool",
+  "BHW",
+  "Demographics",
+  "FactSheets",
+  "GaiaBuilder",
+  "Grants",
+  "HealthCareFacilities",
+  "HealthCareProviders",
+  "HealthCareShortage",
+  "HealthEquity",
+  "HealthProfessions",
+  "Hosted",
+  "MapGallery",
+  "MCHB",
+  "Opioids",
+  "Organs",
+  "PersistantPovertyCounties",
+  "Places",
+  "Print",
+  "QuickMaps",
+  "Sanam",
+  "Shortage",
+  "SpecialInitiatives",
+  "UDS",
+  "udsmapper",
+  "Universities",
+  "Utilities"
+ ],
+ "services": [
+  {
+   "name": "AdministrativeBoundaries",
+   "type": "MapServer"
+  },
+  {
+   "name": "ArcGISPro_Print",
+   "type": "GPServer"
+  },
+  {
+   "name": "HRSAPrint",
+   "type": "GPServer"
+  },
+  {
+   "name": "MapToolPrint",
+   "type": "GPServer"
+  },
+  {
+   "name": "NURSE_Corps",
+   "type": "MapServer"
+  },
+  {
+   "name": "QM_Boundaries",
+   "type": "MapServer"
+  }
+ ]
+}

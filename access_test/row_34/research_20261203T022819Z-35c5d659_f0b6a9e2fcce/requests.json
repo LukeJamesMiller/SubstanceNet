@@ -1,0 +1,363 @@
+[
+  {
+    "name": "www-robots",
+    "method": "GET",
+    "url": "https://www.bls.gov/robots.txt",
+    "requested_at": "2026-12-03T03:18:42.893283+00:00",
+    "kind": "robots",
+    "status": 403,
+    "headers": {
+      "Content-Length": "1325",
+      "Content-Type": "text/html"
+    },
+    "path": "evidence/www-robots.body",
+    "size": 1325,
+    "sha256": "3ce85d400f07b32f49d3a06b30572df99eb3ecd427f3cabe58aae2477baab0a1"
+  },
+  {
+    "name": "download-robots",
+    "method": "GET",
+    "url": "https://download.bls.gov/robots.txt",
+    "requested_at": "2026-12-03T03:18:42.939503+00:00",
+    "kind": "robots",
+    "status": 403,
+    "headers": {
+      "Content-Length": "1325",
+      "Content-Type": "text/html"
+    },
+    "path": "evidence/download-robots.body",
+    "size": 1325,
+    "sha256": "c6bbf7a1e26862a85c8dbf376806699412c4021692731480dc38ec6b93ed5eaa"
+  },
+  {
+    "name": "api-robots",
+    "method": "GET",
+    "url": "https://api.bls.gov/robots.txt",
+    "requested_at": "2026-12-03T03:18:42.986377+00:00",
+    "kind": "robots",
+    "status": 200,
+    "headers": {
+      "Content-Length": "26",
+      "Content-Type": "text/html"
+    },
+    "path": "evidence/api-robots.body",
+    "size": 26,
+    "sha256": "331ea9090db0c9f6f597bd9840fd5b171830f6e0b3ba1cb24dfa91f0c95aedc1"
+  },
+  {
+    "name": "data-robots",
+    "method": "GET",
+    "url": "https://data.bls.gov/robots.txt",
+    "requested_at": "2026-12-03T03:18:43.112563+00:00",
+    "kind": "robots",
+    "status": 200,
+    "headers": {
+      "Content-Length": "26",
+      "Content-Type": "text/html"
+    },
+    "path": "evidence/data-robots.body",
+    "size": 26,
+    "sha256": "331ea9090db0c9f6f597bd9840fd5b171830f6e0b3ba1cb24dfa91f0c95aedc1"
+  },
+  {
+    "name": "copyright",
+    "method": "GET",
+    "url": "https://www.bls.gov/bls/linksite.htm",
+    "requested_at": "2026-12-03T03:18:46.956216+00:00",
+    "kind": "terms",
+    "status": 403,
+    "headers": {
+      "Content-Length": "1325",
+      "Content-Type": "text/html"
+    },
+    "path": "evidence/copyright.body",
+    "size": 1325,
+    "sha256": "10047cd16d814d2a853425a83f9ce551d83237162acc970f444e8ad978842628"
+  },
+  {
+    "name": "program",
+    "method": "GET",
+    "url": "https://www.bls.gov/lau/",
+    "requested_at": "2026-12-03T03:18:46.992074+00:00",
+    "kind": "documentation",
+    "status": 403,
+    "headers": {
+      "Content-Length": "1325",
+      "Content-Type": "text/html"
+    },
+    "path": "evidence/program.body",
+    "size": 1325,
+    "sha256": "0bb98f7d4203c38e7145f21325d04b3695e1a72f994d208f43f3fb91ae3169f8"
+  },
+  {
+    "name": "api-terms",
+    "method": "GET",
+    "url": "https://www.bls.gov/developers/termsOfService.htm",
+    "requested_at": "2026-12-03T03:18:47.026700+00:00",
+    "kind": "terms",
+    "status": 403,
+    "headers": {
+      "Content-Length": "1325",
+      "Content-Type": "text/html"
+    },
+    "path": "evidence/api-terms.body",
+    "size": 1325,
+    "sha256": "ffd2f97746ef63f7a67e572f72afd4f1223a8565079b3ef97e62f13e19c4c8de"
+  },
+  {
+    "name": "api-faq",
+    "method": "GET",
+    "url": "https://www.bls.gov/developers/api_faqs.htm",
+    "requested_at": "2026-12-03T03:18:47.064379+00:00",
+    "kind": "documentation",
+    "status": 403,
+    "headers": {
+      "Content-Length": "1325",
+      "Content-Type": "text/html"
+    },
+    "path": "evidence/api-faq.body",
+    "size": 1325,
+    "sha256": "63a401bb73bf81783fc64bd234ff6ee0d763d8182fca082bffa55abdbc3b8238"
+  },
+  {
+    "name": "bulk-index",
+    "method": "GET",
+    "url": "https://download.bls.gov/pub/time.series/la/",
+    "requested_at": "2026-12-03T03:18:47.098474+00:00",
+    "kind": "documentation",
+    "status": 403,
+    "headers": {
+      "Content-Length": "1325",
+      "Content-Type": "text/html"
+    },
+    "path": "evidence/bulk-index.body",
+    "size": 1325,
+    "sha256": "a96f2144973dbb00934f982f5677dc231311c6558a15319224eb9af593453d37"
+  },
+  {
+    "name": "bulk-readme",
+    "method": "GET",
+    "url": "https://download.bls.gov/pub/time.series/la/la.txt",
+    "requested_at": "2026-12-03T03:18:47.137292+00:00",
+    "kind": "documentation",
+    "status": 403,
+    "headers": {
+      "Content-Length": "1325",
+      "Content-Type": "text/html"
+    },
+    "path": "evidence/bulk-readme.body",
+    "size": 1325,
+    "sha256": "28b5ba510b87a924aa8a94c92261c54efbc6db544aa8534127fc7eaa321e7191"
+  },
+  {
+    "name": "faq",
+    "method": "GET",
+    "url": "https://www.bls.gov/lau/laufaq.htm",
+    "requested_at": "2026-12-03T03:18:47.171832+00:00",
+    "kind": "documentation",
+    "status": 403,
+    "headers": {
+      "Content-Length": "1325",
+      "Content-Type": "text/html"
+    },
+    "path": "evidence/faq.body",
+    "size": 1325,
+    "sha256": "6b4a74a4b6f9bc44903dbdc60fce0ffd4472a86e063d65b2d492dbec7434208a"
+  },
+  {
+    "name": "methodology",
+    "method": "GET",
+    "url": "https://www.bls.gov/opub/hom/lau/home.htm",
+    "requested_at": "2026-12-03T03:18:47.205927+00:00",
+    "kind": "documentation",
+    "status": 403,
+    "headers": {
+      "Content-Length": "1325",
+      "Content-Type": "text/html"
+    },
+    "path": "evidence/methodology.body",
+    "size": 1325,
+    "sha256": "b88cbd4150cdd999b021c4127efc89529faa6af3807774d0a7aaf4c25705590e"
+  },
+  {
+    "name": "dol-robots",
+    "method": "GET",
+    "url": "https://www.dol.gov/robots.txt",
+    "requested_at": "2026-12-03T03:18:56.460954+00:00",
+    "kind": "robots",
+    "status": 403,
+    "headers": {
+      "Content-Length": "379",
+      "Content-Type": "text/html"
+    },
+    "path": "evidence/dol-robots.body",
+    "size": 379,
+    "sha256": "1f8507b7f0935b4d098451495e9b84d28c5c34090f62265efbe6e3eaefdc5f96"
+  },
+  {
+    "name": "catalog-robots",
+    "method": "GET",
+    "url": "https://catalog.data.gov/robots.txt",
+    "requested_at": "2026-12-03T03:18:56.503228+00:00",
+    "kind": "robots",
+    "status": 200,
+    "headers": {
+      "Content-Length": "157",
+      "Content-Type": "text/plain; charset=utf-8",
+      "Last-Modified": "Wed, 02 Dec 2026 21:29:43 GMT"
+    },
+    "path": "evidence/catalog-robots.body",
+    "size": 157,
+    "sha256": "8c5ed3bd234a802efe10349b17749c514dd58315d5b7c1a8197cd589af93517d"
+  },
+  {
+    "name": "dol-copyright",
+    "method": "GET",
+    "url": "https://www.dol.gov/general/aboutdol/copyright",
+    "requested_at": "2026-12-03T03:19:00.615187+00:00",
+    "kind": "terms",
+    "status": 403,
+    "headers": {
+      "Content-Length": "399",
+      "Content-Type": "text/html"
+    },
+    "path": "evidence/dol-copyright.body",
+    "size": 399,
+    "sha256": "1cb5a9b8d821b4b914389bbc5fd28aa01cc841e27395f5b9f8e95584e99da1e2"
+  },
+  {
+    "name": "dol-disclaim",
+    "method": "GET",
+    "url": "https://www.dol.gov/general/aboutdol/disclaim",
+    "requested_at": "2026-12-03T03:19:00.653837+00:00",
+    "kind": "terms",
+    "status": 403,
+    "headers": {
+      "Content-Length": "398",
+      "Content-Type": "text/html"
+    },
+    "path": "evidence/dol-disclaim.body",
+    "size": 398,
+    "sha256": "8a0759bc9ac7bfc124b98a5e2bbddbb613a5cff531893b6b868fa62bff9bc137"
+  },
+  {
+    "name": "dol-catalog",
+    "method": "GET",
+    "url": "https://www.dol.gov/data.json",
+    "requested_at": "2026-12-03T03:19:00.694938+00:00",
+    "kind": "documentation",
+    "status": 403,
+    "headers": {
+      "Content-Length": "378",
+      "Content-Type": "text/html"
+    },
+    "path": "evidence/dol-catalog.body",
+    "size": 378,
+    "sha256": "756f75f0f60b4ea190d12e5030684eea4f2cef2786de10edcbd8730b8bb2a128"
+  },
+  {
+    "name": "federal-catalog",
+    "method": "GET",
+    "url": "https://catalog.data.gov/api/3/action/package_search?q=%22Local%20Area%20Unemployment%20Statistics%22&rows=20",
+    "requested_at": "2026-12-03T03:19:00.742161+00:00",
+    "kind": "documentation",
+    "status": 404,
+    "headers": {
+      "Content-Length": "36",
+      "Content-Type": "application/json"
+    },
+    "path": "evidence/federal-catalog.body",
+    "size": 36,
+    "sha256": "8645212e2a6dda613ea2084ea24cf62a4e6aac2c3a34c74d1e219337d3a1f609"
+  },
+  {
+    "name": "federal-catalog-product",
+    "method": "GET",
+    "url": "https://catalog.data.gov/dataset/local-area-unemployment-statistics",
+    "requested_at": "2026-12-03T03:19:17.435909+00:00",
+    "kind": "documentation",
+    "status": 200,
+    "headers": {
+      "Content-Length": "137244",
+      "Content-Type": "text/html; charset=utf-8"
+    },
+    "size": 137244,
+    "sha256": "c3d8734a7e0e8a9ffd41fe7ae0810dae0bb68c1393b842a8dd91c8c476dc6017",
+    "quarantine": "substancenet-row34-quarantine-l9tsgbbh",
+    "redaction_count": 2,
+    "redaction_method": "Replace every occurrence of detected incidental credential values only.",
+    "sanitized_size": 137304,
+    "sanitized_sha256": "8fea8fe040fccdd9710b791640b3301057a392d6175fc9a8b623f3035e8f26a9",
+    "sanitized_path": "evidence/federal-catalog-product.sanitized.body"
+  },
+  {
+    "name": "search-robots",
+    "method": "GET",
+    "url": "https://search.usa.gov/robots.txt",
+    "requested_at": "2026-12-03T03:19:17.641772+00:00",
+    "kind": "robots",
+    "status": 404,
+    "headers": {
+      "Content-Length": "708",
+      "Content-Type": "text/html",
+      "Last-Modified": "Tue, 22 Sep 2026 19:09:40 GMT"
+    },
+    "path": "evidence/search-robots.body",
+    "size": 708,
+    "sha256": "0a8a078711a2335ab0d60ff66019d0308de2661e19daa598e5f8ab6c121976c7"
+  },
+  {
+    "name": "usage-policy",
+    "method": "GET",
+    "url": "https://www.bls.gov/bls/pss.htm",
+    "requested_at": "2026-12-03T03:19:17.722798+00:00",
+    "kind": "terms",
+    "status": 403,
+    "headers": {
+      "Content-Length": "1325",
+      "Content-Type": "text/html"
+    },
+    "path": "evidence/usage-policy.body",
+    "size": 1325,
+    "sha256": "c844f90c174906c2571b8bc33531f6d42634c3be0cb54b940ed73a9b6f7fe91b"
+  },
+  {
+    "name": "bls-federal-search",
+    "method": "GET",
+    "url": "https://search.usa.gov/search?affiliate=bls&query=Local+Area+Unemployment+Statistics+county",
+    "requested_at": "2026-12-03T03:19:20.231089+00:00",
+    "kind": "documentation",
+    "status": 202,
+    "headers": {
+      "Content-Length": "0",
+      "Content-Type": "text/html; charset=UTF-8"
+    },
+    "path": "evidence/bls-federal-search.body",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "county-current-head",
+    "method": "HEAD",
+    "url": "https://www.bls.gov/web/metro/laucntycur14.txt",
+    "requested_at": "2026-12-03T03:19:38.913846+00:00",
+    "kind": "data",
+    "status": 403,
+    "headers": {
+      "Content-Length": "1325",
+      "Content-Type": "text/html"
+    }
+  },
+  {
+    "name": "county-bulk-head",
+    "method": "HEAD",
+    "url": "https://download.bls.gov/pub/time.series/la/la.data.64.County",
+    "requested_at": "2026-12-03T03:19:38.954099+00:00",
+    "kind": "data",
+    "status": 403,
+    "headers": {
+      "Content-Length": "1325",
+      "Content-Type": "text/html"
+    }
+  }
+]

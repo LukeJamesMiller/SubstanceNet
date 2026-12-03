@@ -1,0 +1,12 @@
+{
+  "address": "https://apps.bea.gov/iTable/core/data/app/GetSteps",
+  "utc": "2026-12-03T03:20:51+00:00",
+  "method": "POST",
+  "user_agent": "SubstanceNet-collector (research dataset; University of Missouri-Kansas City)",
+  "request_body": "{\"appid\":70,\"steps\":[1,29,25,31,26,27,30,30],\"data\":[[\"TableId\",\"533\"],[\"Major_Area\",\"4\"],[\"State\",\"01\"],[\"Area\",\"01001\"],[\"Statistic\",\"1\"],[\"Unit_of_measure\",\"Levels\"],[\"Year\",\"2025\"],[\"YearBegin\",\"-1\"],[\"Year_End\",\"-1\"]]}",
+  "status": 200,
+  "content-type": "text/plain; charset=utf-8",
+  "saved": "gdp-one.json",
+  "bytes": 29465,
+  "sha256": "52cf05b5dfae704263ee914ebbc8ddda9a8951293423735deb7318613805635b"
+}

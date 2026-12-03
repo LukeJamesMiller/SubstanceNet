@@ -1,0 +1,201 @@
+﻿
+$(document).ready(function () {
+    //Change event on AHRF release year dropdown list
+    $("#AHRFReleaseYear").change(function (event) {
+        var AHRFReleaseYearID = $(this).find(":selected").data("id");
+        if (AHRFReleaseYearID != 0) {
+            $("#healthProfession").prop("disabled", false);
+        //If no value is selected
+        }
+        ResetParentCategory("all");
+    });
+
+    //Change event on dropdown lists for parent categories: Health Profession & Population
+    //Health Profession
+    $("#healthProfession").change(function (event) {
+        var healthProfessionSelectedDom = $(this).find(":selected");
+        var subCategoryDom = $("#healthProfessionSub");
+        //Update healthprofession subcategory dropdown list
+        UpdateSubCategoryDropdownList(healthProfessionSelectedDom, subCategoryDom);
+        //Update population category dropdown list
+        UpdatePopulationDropdownList(healthProfessionSelectedDom);
+    });
+
+    //Population category
+    $("#populationDisplay").change(function (event) {
+        var populationSelectedDom = $(this).find(":selected");
+        var subCategoryDom = $("#populationSub");
+        UpdateSubCategoryDropdownList(populationSelectedDom, subCategoryDom);
+    });
+
+    //Change event on subcategory dropdown lists
+    //Health Profession subcategory
+    $("#healthProfessionSub").change(function (event) {
+        IsEnabledSubmit();
+    });
+    //Population subcategory
+    $("#populationSub").change(function (event) {
+        IsEnabledSubmit();
+    });
+
+    //Change event on State dropdown list
+    $("#stateSelection").change(function (event) {
+        IsEnabledSubmit();
+    });
+
+    //Update Population category triggered by Health Profession category
+    function UpdatePopulationDropdownList(healthProfessionSelectedDom) {
+        //Get selected Health Profession option's class and value
+        var selectedHealthProfessionType = healthProfessionSelectedDom.data("type");
+        var selectedHealthProfessionValue = healthProfessionSelectedDom.val();
+
+        //Value is "0", reset population dropdown list
+        if (selectedHealthProfessionValue == 0) {
+            ResetParentCategory("population");
+        } else {
+            //Get selected Population type option's class
+            var populationSelectedType = $("#populationDisplay").find(":selected").data("type");
+         
+            //The types for options in both Health Profession and Population should be the same: both "state" or both "county", if they don't match population dropdown list will get repopulated 
+            if (!populationSelectedType || (populationSelectedType && populationSelectedType.toLowerCase() != selectedHealthProfessionType.toLowerCase())) {
+                //Empty the population dropdown list
+                $("#populationDisplay").empty().append('<option value="0">Select</option>');
+                if (selectedHealthProfessionType.toLowerCase() == "state") {
+                    //Create filtered dropdown list and make it enabled to select
+                    //AHRFCategory.forEach(categoryObj => {
+                    //    if (categoryObj.AHRFCatType.toLowerCase() == "population" && categoryObj.AHRFArgType.toLowerCase() == "state") {
+                    //        $("#populationDisplay").append('<option data-id="' + categoryObj.AHRFCatID + '"data-type="' + categoryObj.AHRFArgType + '" value="' + categoryObj.AHRFCatLabel + '">' + categoryObj.AHRFCatLabel + '</option>');
+                    //    }
+                    //})
+                    for (var i = 0; i < AHRFCategory.length; i++) {
+                        var objCategory = AHRFCategory[i];
+                        if (objCategory.AHRFCatType.toLowerCase() == "population" && objCategory.AHRFArgType.toLowerCase() == "state") {
+                            $("#populationDisplay").append('<option data-id="' + objCategory.AHRFCatID + '"data-type="' + objCategory.AHRFArgType + '" value="' + objCategory.AHRFCatLabel + '">' + objCategory.AHRFCatLabel + '</option>');
+                        }
+                    }
+                } else {
+                    //Create filtered dropdown list and make it enabled to select
+                    //AHRFCategory.forEach(categoryObj => {
+                    //    if (categoryObj.AHRFCatType.toLowerCase() == "population" && categoryObj.AHRFArgType.toLowerCase() == "county") {
+                    //        $("#populationDisplay").append('<option data-id="' + categoryObj.AHRFCatID + '"data-type="' + categoryObj.AHRFArgType + '" value="' + categoryObj.AHRFCatLabel + '">' + categoryObj.AHRFCatLabel + '</option>');
+                    //    }
+                    //})
+                    for (var i = 0; i < AHRFCategory.length; i++) {
+                        var objCategory = AHRFCategory[i];
+                        if (objCategory.AHRFCatType.toLowerCase() == "population" && objCategory.AHRFArgType.toLowerCase() == "county") {
+                            $("#populationDisplay").append('<option data-id="' + objCategory.AHRFCatID + '"data-type="' + objCategory.AHRFArgType + '" value="' + objCategory.AHRFCatLabel + '">' + objCategory.AHRFCatLabel + '</option>');
+                        }
+                    }
+                }
+                $("#populationDisplay").prop("disabled", false);
+                $("#populationDisplay").trigger("change");
+            } 
+        }
+
+    }
+
+    //Update subcategory dropdown lists according to the value change in the parent category dropdown lists
+    function UpdateSubCategoryDropdownList(parentCategorySelectedDom, subCategoryDom) {
+        //Disable the sumbit button
+        DisableSubmit(false);
+        //Get selected option's ID and value on parent category dropdown lists 
+        var selectedParentCateDomID = parentCategorySelectedDom.data("id");
+        var selectedParentCateDomVal = parentCategorySelectedDom.val();
+
+        //Empty the subcategory dropdown list and make it disabled
+        subCategoryDom.empty().append('<option value="0">Select</option>');
+        
+        //If parent category's value equals 0, make the subcategory's dropdown list value also 0
+        //If not 0, the provided options in subcategory's dropdown list will change according to the value of selected parent category
+        if (selectedParentCateDomVal != 0) {
+            // Create filtered dropdown list and make it enabled to select
+            //AHRFSubCategory.forEach(subCategoryObj => {
+            //    if (subCategoryObj.AHRFCatID == selectedParentCateDomID) {
+            //        subCategoryDom.append('<option data-id="' + subCategoryObj.AHRFSubCatID + '" data-code="' + subCategoryObj.AHRFVarCode + '" value="' + subCategoryObj.AHRFSubCatLabel + '">' + subCategoryObj.AHRFSubCatLabel + '</option>');
+            //        subCategoryDom.prop("disabled", false);
+            //    }
+            //})
+            for (var i = 0; i < AHRFSubCategory.length; i++) {
+                var objSubCategory = AHRFSubCategory[i];
+                if (objSubCategory.AHRFCatID == selectedParentCateDomID) {
+                    if (objSubCategory.AHRFSubCatID == 13 || objSubCategory.AHRFSubCatID == 11) {
+                        subCategoryDom.append('<option data-id="' + objSubCategory.AHRFSubCatID + '" data-code="' + objSubCategory.AHRFVarCode + '" value="' + objSubCategory.AHRFSubCatLabel + '" selected>' + objSubCategory.AHRFSubCatLabel + '</option>');
+                    } else {
+                        subCategoryDom.append('<option data-id="' + objSubCategory.AHRFSubCatID + '" data-code="' + objSubCategory.AHRFVarCode + '" value="' + objSubCategory.AHRFSubCatLabel + '">' + objSubCategory.AHRFSubCatLabel + '</option>');
+                    }
+                    subCategoryDom.prop("disabled", false);
+                }
+            }
+        } else {
+            subCategoryDom.prop("disabled", true);
+        }
+        //Reset state dropdown list
+        UpdateState();
+    }
+
+    //Reset parent category dropdown lists
+    function ResetParentCategory(category) {
+        //Reset for parent category dropdown lists
+        if (category == "all") {
+            //Health Profession
+            $("#healthProfession").val("M.D. (County Level File)");
+            $("#healthProfession").prop("disabled", false);
+            $("#healthProfession").trigger("change");
+        }
+        //Population Category
+        $("#populationDisplay").val("All (County Level File)");
+        $("#populationDisplay").prop("disabled", false);
+        $("#populationDisplay").trigger("change");
+    }
+
+    //Reset for state dropdown list
+    function UpdateState() {
+        //Get the value types for parent categories health profession and population
+        var healthProfessionType = $("#healthProfession").find(":selected").data("type");
+        var populationType = $("#populationDisplay").find(":selected").data("type");
+
+        //If types for both healthProfession and population are county, this dropdown list will be enabled to select a state
+        if (healthProfessionType && healthProfessionType.toLowerCase() == "county" && populationType && populationType.toLowerCase() == "county") {
+            $("#stateSelection").val("All States");
+            $("#stateSelection").prop("disabled", false);
+        //If both types are state, it will be disabled
+        } else if (healthProfessionType && healthProfessionType.toLowerCase() == "state" && populationType && populationType.toLowerCase() == "state") {
+            $("#stateSelection").val("All States");
+            $("#stateSelection").prop("disabled", true);
+        } else {
+            $("#stateSelection").val("All States");
+            $("#stateSelection").prop("disabled", false);
+        }
+    }
+
+    //Judge if the submit button should be enabled or disabled
+    function IsEnabledSubmit() {
+        //If all three dropdowns list have selections, the submit will be enabled to click
+        var healthProfessionType = $("#healthProfession").find(":selected").data("type");
+        var subHealthProfessionVal = $("#healthProfessionSub").val();
+        var subPopulationVal = $("#populationSub").val();
+        var stateOrCountyVal = $("#stateSelection").val();
+
+        if (healthProfessionType.toLowerCase() == "county") {
+            if (subHealthProfessionVal == 0 || subPopulationVal == 0 || stateOrCountyVal == 0) {
+                DisableSubmit(true);
+            } else {
+                DisableSubmit(false);
+            }
+        } else {
+            if (subHealthProfessionVal == 0 || subPopulationVal == 0) {
+                DisableSubmit(true);
+            } else {
+                DisableSubmit(false);
+            }
+        }
+    }
+    //Enable or disable the submit button
+    function DisableSubmit(isDisabled) {
+        $("#AHRFFilter").prop("disabled", isDisabled);
+        
+    }
+
+});
+
+
