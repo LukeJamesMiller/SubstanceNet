@@ -1,0 +1,25 @@
+{
+  "county_year_keys": 59584,
+  "resource_sha256": "c8670856bcdc103b2d8d2c0ad4ce817fe1965667ee138abbb73fda9e51cb0173",
+  "bulk_sha256": "a033cbed3ca5fe74d63b44e7ff88a2ba1c7190f5ab36541d653558c2de387366",
+  "different_text": {
+    "population": 58922,
+    "model_based_death_rate": 26883,
+    "standard_deviation": 55905,
+    "lower95ci": 33019,
+    "upper95ci": 19167
+  },
+  "different_numeric_values": {
+    "model_based_death_rate": 23243,
+    "standard_deviation": 55486,
+    "lower95ci": 30125,
+    "upper95ci": 14569
+  },
+  "maximum_absolute_difference": {
+    "population": "0",
+    "model_based_death_rate": "0.000005",
+    "standard_deviation": "0.000005",
+    "lower95ci": "0.000005",
+    "upper95ci": "0.000005"
+  }
+}

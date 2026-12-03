@@ -1,0 +1,32 @@
+{
+  "population": {
+    "source_name": "population",
+    "definition": "Population",
+    "unit": "persons",
+    "note": "Publisher column heading. No separate column description in the profile."
+  },
+  "model_based_death_rate": {
+    "source_name": "model_based_death_rate",
+    "definition": "Model-based Death Rate",
+    "unit": "age-adjusted deaths per 100,000",
+    "note": "Publisher column heading. No separate column description in the profile."
+  },
+  "standard_deviation": {
+    "source_name": "standard_deviation",
+    "definition": "Standard Deviation",
+    "unit": "deaths per 100,000",
+    "note": "Publisher column heading. No separate column description in the profile."
+  },
+  "lower95ci": {
+    "source_name": "lower95ci",
+    "definition": "Lower Confidence Limit",
+    "unit": "deaths per 100,000",
+    "note": "Publisher column heading. No separate column description in the profile."
+  },
+  "upper95ci": {
+    "source_name": "upper95ci",
+    "definition": "Upper Confidence Limit",
+    "unit": "deaths per 100,000",
+    "note": "Publisher column heading. No separate column description in the profile."
+  }
+}

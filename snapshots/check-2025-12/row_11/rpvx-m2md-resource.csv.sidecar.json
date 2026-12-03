@@ -1,0 +1,38 @@
+{
+  "source_row": 11,
+  "source_name": "NCHS model-based county overdose rates",
+  "source_address": "https://data.cdc.gov/resource/rpvx-m2md.csv?%24limit=59585&%24order=fips%2Cyear",
+  "request": {
+    "$limit": "59585",
+    "$order": "fips,year"
+  },
+  "retrieved_utc": "2026-12-03T23:45:46.959425+00:00",
+  "sha256": "c8670856bcdc103b2d8d2c0ad4ce817fe1965667ee138abbb73fda9e51cb0173",
+  "file_name": "rpvx-m2md-resource.csv",
+  "file_bytes": 7187429,
+  "release": "rpvx-m2md; issued 2019-04-29; rows updated 2023-04-20",
+  "status_in_source": "not stated",
+  "terms_file": [
+    {
+      "path": "access_test/row_11/evidence/rpvx-m2md.txt",
+      "sha256": "892d34d3bcd8396cafbe8435798f6b30a4eadd28da86866abe46d01e55b9e28b",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_11/evidence/works-current.txt",
+      "sha256": "b70ac3de52031e945744df6d12fa064043584fc3d2e74877dec9bdaa992bfa38",
+      "accepted": false
+    }
+  ],
+  "native_geography": "county or equivalent",
+  "native_time_step": "annual",
+  "coverage_start": "2003-01-01",
+  "coverage_end": "2021-12-31",
+  "collector": {
+    "path": "collectors/nchs_resource_rates.py",
+    "commit": "8e1254cba46e6aac47a7b9caf6a72c10a721d204"
+  },
+  "snapshot": "check-2025-12",
+  "manual_steps": "none",
+  "notes": "National Center for Health Statistics. NCHS - Drug Poisoning Mortality by County: United States. Date accessed 2026-12-03. Available from https://data.cdc.gov/d/rpvx-m2md. No federal endorsement is implied."
+}
