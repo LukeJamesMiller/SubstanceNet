@@ -16,8 +16,8 @@ Ten of 61 candidate rows have access records.
 - [Row 6: Census Gazetteer county file](access_test/row_06/record.md). Ready. One 195-byte text file returned the District of Columbia identifiers, areas and internal point. Ten national archives cover all nine annual vintages plus 2016.
 - [Row 7: NCHS Urban-Rural Classification Scheme for Counties](access_test/row_07/record.md). The 2023 CSV and 2013 workbook both returned HTTP 200 headers. Their documentation was refused. Q-008 now authorizes both file tests. Neither file has yet been downloaded.
 - [Row 8: HIDTA county designations](access_test/row_08/record.md). Ready. Federal publications name designated areas. Nine in-period Federal Register notices and a separate September 2025 release document changes. Notice publication dates are not necessarily county effective dates.
-- [Row 9: CDC WONDER multiple cause of death](access_test/row_09/record.md). Authorized under Q-005. Needs Luke only for a browser test under Q-010. All three form entry pages returned HTTP 403. No form agreement could be accepted, and no county query or export was made for overdose deaths by drug type, alcohol-induced deaths or suicides.
-- [Row 10: CDC provisional county overdose counts](access_test/row_10/record.md). Needs Luke under Q-009. Current ending months start in January 2020, not January 2015. The 2015 date is verified as historical catalog metadata. The CSV header request succeeded. No county counts were fetched.
+- [Row 9: CDC WONDER multiple cause of death](access_test/row_09/record.md). Authorized under Q-005. Q-010 approves external browser exports as test evidence; their validation is pending. Luke need not perform another browser test. All three form entry pages returned HTTP 403. On the droplet no form agreement could be accepted, and no county query or export was made for overdose deaths by drug type, alcohol-induced deaths or suicides.
+- [Row 10: CDC provisional county overdose counts](access_test/row_10/record.md). Q-009 now authorizes the one-county test and coverage check. Current ending months start in January 2020, not January 2015. The 2015 date is verified as historical catalog metadata. The CSV header request succeeded. No county counts were fetched.
 
 [`access_test/progress.json`](access_test/progress.json) indexes investigated rows. [`access_test/SUMMARY.md`](access_test/SUMMARY.md) lists all 61 candidates. Rows 11 through 61 remain untested. Two suggested extensions remain uninvestigated: rows 36 and 46.
 
@@ -27,22 +27,20 @@ The previous run stopped on the HUD User API token exposure in `da57bab`. The CD
 
 ## In progress
 
-Q-001 through Q-006 have been acted on. Q-007 and Q-008 await implementation. Neither requires another decision or a copy of an unread page.
+Q-001 through Q-006 have been acted on. Q-007 through Q-010 await implementation. No new permission is needed. The current access records for rows 5, 7, 9 and 10 predate implementation of these rulings.
 
 - [Q-007](QUESTIONS.md#q-007-open): record approval for the three national boundary archives and the existing headers. Each exceeds 10 MB. Do not download the archives in the access test.
 - [Q-008](QUESTIONS.md#q-008-open): test and validate the two approved county classification files. Record coverage and the available citation and release information.
+- [Q-009](QUESTIONS.md#q-009-open): test one county and one 12-month-ending period and check coverage. The non-endorsement condition is accepted. Preserve CDC’s citation, provisional labels, suppression markers, completeness information and caveats.
+- [Q-010](QUESTIONS.md#q-010-open): validate and register the three original external browser exports and their provenance. Luke names `access_test/row_09/q010_browser_20261203/`. That directory was absent at `eca8404`. Check the synchronized tree before validation. Do not request another export or treat the ruling as hash verification. The droplet form refusals and the coverage check remain separate from the browser evidence.
 
 ## Blocked work
-
-[Q-009](QUESTIONS.md#q-009-open) blocks the row 10 data test. CDC declares the county table public domain. Its linked terms state a non-endorsement condition. No credential or browser download is requested.
-
-[Q-010](QUESTIONS.md#q-010-open) asks for manual browser tests of the CDC WONDER county exports. The post-authorization requests all returned HTTP 403, including the index, agreement, and three form entry pages. The [Q-005 authorization](QUESTIONS.md#q-005-ruled) stands. No credential is requested.
 
 [Q-001](QUESTIONS.md#q-001-ruled) declines the separate Census Data API agreement for row 2. No Census API key is needed. Ask again only if a collection-period vintage exists only through the API. Collection waits for Luke to fix the source list.
 
 ## Next work
 
-Apply Q-007 and Q-008 in separate units before testing row 11, NCHS model-based county overdose rates. Luke’s override at `46f9309` treats unavailable documentation on these sources and CDC WONDER as a documentation gap, not a reason to request permission. Collection waits for the fixed-source-list ruling.
+Apply Q-007 through Q-010 in separate units before testing row 11, NCHS model-based county overdose rates. Luke’s override at `46f9309` treats unavailable documentation on these sources and CDC WONDER as a documentation gap, not a reason to request permission. Collection waits for the fixed-source-list ruling.
 
 <!-- substancenet-supervisor-status:start -->
 ## Supervisor Status
