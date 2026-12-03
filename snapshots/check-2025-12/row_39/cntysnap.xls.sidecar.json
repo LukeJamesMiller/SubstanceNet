@@ -1,0 +1,35 @@
+{
+  "source_row": 39,
+  "source_name": "Census SNAP recipient estimates",
+  "source_address": "https://www2.census.gov/programs-surveys/saipe/datasets/time-series/model-tables/cntysnap.xls",
+  "request": "GET; no query or form",
+  "retrieved_utc": "2026-12-03T21:56:34.638395+00:00",
+  "sha256": "69fbc38d1ac804fb79cfcfeeef5caa97f5839b00753faaf497fd85bc5b5ab0a4",
+  "file_name": "cntysnap.xls",
+  "file_bytes": 900096,
+  "release": "Table:  County SNAP benefits recipients\nSource: U.S. Census Bureau, Small Area Income and Poverty Estimates (SAIPE) Program, January 2026, Project No. P-7502872 / Approval CBDRB-FY25-0429.",
+  "status_in_source": "not stated",
+  "terms_file": [
+    {
+      "path": "access_test/row_01/evidence/open-gov.html",
+      "sha256": "d852565863684ce5a7f9f9d97d620cd40499889b16cd4e9e49f5d307173c0f71",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_01/evidence/citation.html",
+      "sha256": "57fc505296550fa204f2aef22e9c1fc0e54553f9b8e3e6fb2f3d7223c8199137",
+      "accepted": false
+    }
+  ],
+  "native_geography": "state and county",
+  "native_time_step": "annual July reference",
+  "coverage_start": "1989-07",
+  "coverage_end": "2023-07",
+  "collector": {
+    "path": "collectors/census_snap.py",
+    "commit": "84841186beaa3bd9fe532ef41fe613b02513e7f8"
+  },
+  "snapshot": "check-2025-12",
+  "manual_steps": "none",
+  "notes": "See the separate release-date line in the original. Edition dates and observation dates differ."
+}

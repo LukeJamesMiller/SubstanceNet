@@ -1,0 +1,24 @@
+{
+  "inputs": {
+    "cntysnap.csv": "0382741f56d958553dfb2733b741b0b0eb8d1a2c1ab97f615701422b6aae819e",
+    "cntysnap.xls": "69fbc38d1ac804fb79cfcfeeef5caa97f5839b00753faaf497fd85bc5b5ab0a4"
+  },
+  "flags": {
+    "cntysnap.csv": {
+      "observed": 95723,
+      "missing_in_source": 662,
+      "unexplained_dash": 35
+    },
+    "cntysnap.xls": {
+      "observed": 95758,
+      "missing_in_source": 662
+    }
+  },
+  "format_differences": {
+    "(' -   ', 0)": 35
+  },
+  "unexplained_dash": "Literal CSV dash with surrounding spaces. No suppression rule documented. Not recoded to zero.",
+  "geography": "State rows and county rows coexist. Boundary year not specified. No exact-vintage roster check possible.",
+  "time": "July labels represent reference periods. Some states report nearby periods. No July 2024 or 2025 column.",
+  "release": "CSV has a December 2022 release line and a January 2026 citation. Do not infer historical editions from the columns."
+}
