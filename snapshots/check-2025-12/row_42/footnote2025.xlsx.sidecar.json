@@ -1,0 +1,35 @@
+{
+  "source_row": 42,
+  "source_name": "Census Building Permits Survey",
+  "source_address": "https://www.census.gov/construction/bps/xls/footnote2025.xlsx",
+  "request": "GET; no query or form",
+  "retrieved_utc": "2026-12-03T22:36:33.487176+00:00",
+  "sha256": "0a6d08fb13b1bd513dad8bad6d173b86c1188b999bb2cf92d88f18a9a133b251",
+  "file_name": "footnote2025.xlsx",
+  "file_bytes": 192923,
+  "release": "2025",
+  "status_in_source": "annual coverage notes; status not stated",
+  "terms_file": [
+    {
+      "path": "access_test/row_04/evidence/open-gov.html",
+      "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_04/evidence/citation.html",
+      "sha256": "799b93deac114ef8cf7388545b0b17cd9f210004ff3674cde173df33c710361c",
+      "accepted": false
+    }
+  ],
+  "native_geography": "permit-issuing place and county",
+  "native_time_step": "annual",
+  "coverage_start": "2025",
+  "coverage_end": "2025",
+  "collector": {
+    "path": "collectors/building_permit_notes.py",
+    "commit": "d01d0bb60412b144282d19e57f7fd66eeb412d71"
+  },
+  "snapshot": "check-2025-12",
+  "manual_steps": "none",
+  "notes": "Source: U.S. Census Bureau, Building Permits Survey, 2025 annual footnotes. No endorsement implied."
+}
