@@ -1,0 +1,39 @@
+{
+  "source_row": 13,
+  "source_name": "NCHS provisional COVID-19 deaths by county",
+  "source_address": "https://data.cdc.gov/resource/ite7-j2w7.csv?%24order=week_ending_date%2Cfips_code&%24limit=100000&%24offset=400000",
+  "request": {
+    "$order": "week_ending_date,fips_code",
+    "$limit": "100000",
+    "$offset": "400000"
+  },
+  "retrieved_utc": "2026-12-03T23:50:39.379086+00:00",
+  "sha256": "4d7dfe85e2d08c1df28f9f714089b52e0cec13fe1ad702287289083d8106301d",
+  "file_name": "ite7-j2w7-offset-400000.csv",
+  "file_bytes": 22769570,
+  "release": "Analysis date 2023-04-05",
+  "status_in_source": "provisional",
+  "terms_file": [
+    {
+      "path": "access_test/row_13/evidence/weekly-profile.txt",
+      "sha256": "0b509798a30d58a2433805e3f88a67c9b23b3958a457ff5da2a8684c3b93c9aa",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_13/evidence/works-current.txt",
+      "sha256": "b70ac3de52031e945744df6d12fa064043584fc3d2e74877dec9bdaa992bfa38",
+      "accepted": false
+    }
+  ],
+  "native_geography": "county of occurrence",
+  "native_time_step": "MMWR week",
+  "coverage_start": "2022-06-05",
+  "coverage_end": "2023-01-21",
+  "collector": {
+    "path": "collectors/nchs_weekly_covid.py",
+    "commit": "c4f89ba1fffee9580b30290bfa8796c57caedb40"
+  },
+  "snapshot": "first-2025-12",
+  "manual_steps": "none",
+  "notes": "National Center for Health Statistics. AH COVID-19 Death Counts by County and Week, 2020-present. Date accessed 2026-12-03. Available from https://data.cdc.gov/d/ite7-j2w7. No federal endorsement is implied."
+}
