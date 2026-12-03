@@ -11,7 +11,7 @@
 | Terms result | The LandScan input passes with attribution. The whole original CSV is subject to CDC’s substantive-content and free-source conditions. [Follow-up evidence](../research_20261203T022819Z-35c5d659_ef127aaca021/follow-up.md). |
 | Automated access | [ATSDR robots][atsdr-robots] excludes `/cgi-bin/`, `/usage/`, `/jobs/`, `/gsql/` and `/CHEM/`, not the product page. The [file host][svi2-robots] returned HTML with no robots rules. The [legacy host][svi-robots] returned 404 and [LandScan robots][landscan-robots] returned 403. |
 | Attribution wording | [Suggested citation][download-page]: “Centersfor Disease Control and Prevention/ Agency for Toxic Substances and Disease Registry/ Geospatial Research, Analysis, and Services Program. CDC/ATSDR Social Vulnerability Index [Insert 2022, 2020, 2018, 2016, 2014, 2010, or 2000] Database [Insert U.S. or State] . https://www.atsdr.cdc.gov/placeandhealth/svi/data_documentation_download.html Accessed on [Insert date] .” |
-| Test fetch | No data requested pending a decision on the direct county CSV. The verified selector identifies the 2022 District of Columbia file. [Follow-up evidence](../research_20261203T022819Z-35c5d659_ef127aaca021/follow-up.md). |
+| Test fetch | Ready. The direct 2022 District of Columbia county CSV has one row and 158 columns. Preserve M_GROUPQ as -555555555; check its meaning against edition-specific ACS notes. National and historical coverage were not tested. [Q-026](../../../QUESTIONS.md#q-026-ruled). [Test evidence](../research_20261203T193537Z-9fe6a610_6f206b2636c4/follow-up.md). |
 | Native geography | County and county equivalent; five-character combined state and county FIPS. [2022 guide][documentation-2022]. Edition-specific boundary years not fully verified. |
 | Area covered | The [selector][inventory-script] distinguishes U.S. rankings and rankings within states, DC and Puerto Rico. The [FAQ][product-faq] says Puerto Rico is ranked separately and is the only territory represented. County roster not tested. |
 | Native time step | [Edition-based index][product-faq], updated every two years using overlapping five-year ACS inputs in recent releases. Not an annual prevalence measurement. |
@@ -24,8 +24,8 @@
 | Definition breaks | [Edition comparison][download-page]: from 2020, below-150%-of-poverty, housing cost burden and no health insurance are theme 1 variables. Input definitions, reference populations and ranking cohorts can differ across editions. Keep the geographic comparison group and edition. |
 | Size | Not stated in the [selector][inventory-script]. No data headers were requested. |
 | Rate limits | Not stated on the [download page][download-page] or [file-host robots response][svi2-robots]. |
-| Needs from Luke | Decide whether to use the original county CSVs under the two CDC conditions. No credential or manual step. [Follow-up evidence](../research_20261203T022819Z-35c5d659_ef127aaca021/follow-up.md). |
-| Result | **Needs Luke.** Permission for the original files is unresolved; the LandScan attribution condition alone needs no ruling. [Follow-up evidence](../research_20261203T022819Z-35c5d659_ef127aaca021/follow-up.md). |
+| Needs from Luke | None for the tested route. [Q-026](../../../QUESTIONS.md#q-026-ruled). [Test evidence](../research_20261203T193537Z-9fe6a610_6f206b2636c4/follow-up.md). |
+| Result | Ready. The direct 2022 District of Columbia county CSV has one row and 158 columns. Preserve M_GROUPQ as -555555555; check its meaning against edition-specific ACS notes. National and historical coverage were not tested. [Q-026](../../../QUESTIONS.md#q-026-ruled). [Test evidence](../research_20261203T193537Z-9fe6a610_6f206b2636c4/follow-up.md). |
 
 ## Request evidence
 

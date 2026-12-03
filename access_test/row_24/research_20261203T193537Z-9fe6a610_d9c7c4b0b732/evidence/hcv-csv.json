@@ -1,0 +1,18 @@
+{
+  "address": "https://gis.cdc.gov/grasp/nchhstpatlas/tableExport.aspx",
+  "method": "POST",
+  "user_agent": "SubstanceNet-collector (research dataset; University of Missouri-Kansas City)",
+  "referer": "https://gis.cdc.gov/grasp/nchhstpatlas/tables.html",
+  "utc": "2026-12-03T19:38:17+00:00",
+  "request_body_sha256": "371be1cbe4e6b135f06a8cb1ebfa5d93ff64eabc60138c7ff347e9a5efb43143",
+  "request_fields_except_timestamp": {
+    "json": "eyJUaXRsZSI6IlwiQWN1dGUgVmlyYWwgSGVwYXRpdGlzIEMgfCAyMDIzIHwgQ2FsaWZvcm5pYSB8IEFsbCByYWNlcy9ldGhuaWNpdGllcyB8IEJvdGggc2V4ZXMgfCBBbGwgYWdlIGdyb3Vwc1wiIiwidGFibGVIVE1MIjoiaHRtbCIsIk51bU9mSGVhZGVyUm93cyI6MSwiTnVtT2ZDb2x1bW5zIjoxLCJub3RlcyI6IlxyXG4gICBOQSAtIE5vdCBBcHBsaWNhYmxlLiIsImFkZGl0aW9uYWxOb3RlcyI6IiJ9",
+    "tabledata": "{\"dataForExport\":[[\"Acute Viral Hepatitis C\",\"2023\",\"California\",\"06\",\"All age groups\",\"All races/ethnicities\",\"Both sexes\",\"231\",\"0.6\",\"38,965,193\"]],\"headerText\":\"Indicator,Year,Geography,FIPS,Age Group,Race/Ethnicity,Sex,Cases,Rate per 100000,Population\\r\\n\",\"nestingLevel\":1}"
+  },
+  "status": 200,
+  "content_type": "application/csv;charset=utf8",
+  "content_length": "437",
+  "bytes_read": 437,
+  "body": "hcv-csv.body",
+  "sha256": "77a55fe1ccbada254e695586ebb588c41e07da75259526c164a64c5a8bf8d816"
+}

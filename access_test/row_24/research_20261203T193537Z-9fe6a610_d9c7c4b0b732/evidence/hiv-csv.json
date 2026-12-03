@@ -1,0 +1,18 @@
+{
+  "address": "https://gis.cdc.gov/grasp/nchhstpatlas/tableExport.aspx",
+  "method": "POST",
+  "user_agent": "SubstanceNet-collector (research dataset; University of Missouri-Kansas City)",
+  "referer": "https://gis.cdc.gov/grasp/nchhstpatlas/tables.html",
+  "utc": "2026-12-03T19:38:14+00:00",
+  "request_body_sha256": "c0f9dd07e26b1f4240b595f32b6371768edfbc728161caecae750836deaa0375",
+  "request_fields_except_timestamp": {
+    "json": "eyJUaXRsZSI6IlwiSElWIGRpYWdub3NlcyB8IDIwMjMgfCBMb3MgQW5nZWxlcyBDb3VudHksIENBIHwgQWxsIHJhY2VzL2V0aG5pY2l0aWVzIHwgQm90aCBzZXhlcyB8IEFnZXMgMTMgeWVhcnMgYW5kIG9sZGVyXCIiLCJ0YWJsZUhUTUwiOiJodG1sIiwiTnVtT2ZIZWFkZXJSb3dzIjoxLCJOdW1PZkNvbHVtbnMiOjEsIm5vdGVzIjoiRGF0YSBmb3IgMjAyNSBhbmQgMjAyNiBhcmUgY29uc2lkZXJlZCBwcmVsaW1pbmFyeSAoc3ViamVjdCB0byBhIDEyLW1vbnRoIHJlcG9ydGluZyBkZWxheSkuIEluY2x1c2lvbiBvZiBwcmVsaW1pbmFyeSBkYXRhIGluIHRyZW5kIGFzc2Vzc21lbnRzIGlzIGRpc2NvdXJhZ2VkLiBTbWFsbCBudW1iZXJzzbUgYW5kIHJhdGVzIGFuZCBwZXJjZW50YWdlcyBiYXNlZCBvbiB0aGVzZSBudW1iZXJzzbUgc2hvdWxkIGJlIGludGVycHJldGVkIHdpdGggY2F1dGlvbi4gSElWIGRpYWdub3NlcyBhbmQgUHJFUCBkYXRhIGZvciB0aGUgeWVhciAyMDIwzbUgd2hpY2ggY29pbmNpZGVkIHdpdGggdGhlIG9uc2V0IG9mIHRoZSBDT1ZJRC0xOSBwYW5kZW1pY821IHNob3VsZCBiZSBpbnRlcnByZXRlZCB3aXRoIGNhdXRpb24gZHVlIHRvIHRoZSBpbXBhY3Qgb2YgdGhlIHBhbmRlbWljIG9uIGFjY2VzcyB0byBISVYgdGVzdGluZ821IFByRVAgcHJlc2NyaXB0aW9uc821IGFuZCBjYXJlLXJlbGF0ZWQgc2VydmljZXMuIERhdGEgYnkgdHJhbnNtaXNzaW9uIGNhdGVnb3J5IGFyZSBhZGp1c3RlZCBmb3IgbWlzc2luZyBpbmZvcm1hdGlvbi4gU2VlIFRlY2huaWNhbCBub3RlcyBmb3IgbW9yZSBkZXRhaWxzIG9uIGRhdGEgYXZhaWxhYmlsaXR5IGFuZCBzdHJhdGlmaWNhdGlvbnMuXHJcbiAgIE5BIC0gTm90IEFwcGxpY2FibGUuIiwiYWRkaXRpb25hbE5vdGVzIjoiIn0=",
+    "tabledata": "{\"dataForExport\":[[\"HIV diagnoses\",\"2023\",\"CA\",\"Los Angeles County\",\"Los Angeles County, CA\",\"06037\",\"Ages 13 years and older\",\"All races/ethnicities\",\"Both sexes\",\"1,672\",\"20.0\",\"8,366,396\"]],\"headerText\":\"Indicator,Year,State,County,Geography,FIPS,Age Group,Race/Ethnicity,Sex,Cases,Rate per 100000,Population\\r\\n\",\"nestingLevel\":1}"
+  },
+  "status": 200,
+  "content_type": "application/csv;charset=utf8",
+  "content_length": "1160",
+  "bytes_read": 1160,
+  "body": "hiv-csv.body",
+  "sha256": "b2986f533af7c9f78ee75e231d8214d60912d5b02d185f660ca38d54593ad250"
+}

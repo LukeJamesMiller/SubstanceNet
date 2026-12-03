@@ -82,6 +82,18 @@ For row 15 ([Q-012](../QUESTIONS.md#q-012-ruled)), Luke ruled:
 
 > Register the documentation and record test results and technical failures in STATUS.md and the access record. Do not reopen this permission question solely because IQVIA is credited or a separate IQVIA license is absent from the page.
 
+For row 21 ([Q-013](../QUESTIONS.md#q-013-ruled)): Publish the signed-out NFLIS-Drug public archives without charge. Retain the DEA citation and restriction on distribution for a fee. Grant no broader rights. The held 2022 ZIP may be published after evidence checks. Do not use the registered query system.
+
+For row 23 ([Q-014](../QUESTIONS.md#q-014-ruled)): If selected, Luke will supply the original FY19–FY22 and FY20–FY23 CSVs and December 2022 dictionary with public addresses and retrieval times. No download is due during access testing.
+
+For row 24 ([Q-015](../QUESTIONS.md#q-015-ruled)): Test the county-year HIV diagnosis and state-year acute hepatitis C exports and publish their released values. Preserve observations, geography, periods, labels, suppression and unavailability markers, and caveats. Retain attribution, nonendorsement and the notice of free originals from CDC. Label derived outputs separately as SubstanceNet calculations.
+
+For row 27 ([Q-016](../QUESTIONS.md#q-016-ruled)): Apply the HRSA Data Warehouse Open Database License 1.0 to the primary care and mental health designation files. Retain its notices and comply with share-alike where applicable.
+
+For row 48 ([Q-026](../QUESTIONS.md#q-026-ruled)): Test the small direct 2022 District of Columbia county file. Publication is authorized under the stated CDC conditions. Preserve observations, geography, notices and edition-specific attribution, including applicable LandScan attribution. Note that originals are available free from CDC. Identify derived outputs as SubstanceNet calculations. Do not retrieve systematically from Esri or extend LandScan’s license to the whole file.
+
+For row 58 ([Q-025](../QUESTIONS.md#q-025-ruled)): Retain the original county-pair product through its final 2016–2020 edition for the fixed-list proposal. Leave later county pairs absent; do not substitute previous-state identifiers or carry values forward.
+
 ### 2.4 Test fetch
 
 - A test fetch is the smallest real request that proves a route returns the data. One file is enough. One API call for one county and one period is enough.

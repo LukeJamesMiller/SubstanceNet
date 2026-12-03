@@ -10,7 +10,7 @@ Access test. No source list has been fixed. No collector, snapshot, or dataset c
 
 ## Finished
 
-61 of 61 candidates have been investigated. Of 54 assessed rows, 43 are Ready, one is Out and ten await Luke for the primary route. Seven additional rows are technically Deferred.
+61 of 61 candidates have been investigated. Of 54 assessed rows, 47 are Ready, one is Out and six have owner handoffs or newly approved tests pending. Seven additional rows are technically Deferred.
 
 - [Row 1: Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk](access_test/row_01/record.md). Ready. Four file requests returned data.
 - [Row 2: Census county population estimates](access_test/row_02/record.md). Ready by bulk file. The main workbook and the suggested extension for age, sex, and race returned data in separate tests. Neither file route needs a key.
@@ -155,60 +155,43 @@ The previous run stopped on the HUD User API token exposure in `da57bab`. The CD
 
 Luke’s operator controls at `0644590` approve ordinary attribution, source citation and non-endorsement conditions. Record and observe those conditions. They do not, on their own, require another permission request.
 
-## In progress
+## Current rulings and next work
 
-Q-001 through Q-012 have been acted on. No owner-supplied access test evidence is awaiting review.
+The dated investigations above describe the barriers before the new rulings. The following findings supersede those entries.
 
-## Blocked work
+- Row 21 (Q-013): Ready. The held 2022 public ZIP matches its original receipt. Distribute without charge, retain DEA’s citation and fee restriction, and do not use the registered system.
+- Row 23 (Q-014): Ready. If selected, Luke will supply the original FY19–FY22 and FY20–FY23 CSVs and December 2022 dictionary with public addresses and retrieval times. No download is due during access testing.
+- Row 24 (Q-015): Ready. The two 2023 AtlasPlus table queries and CSV exports verified released values for county HIV diagnoses and state acute hepatitis C. Historical vintages and complete geography remain unverified.
+- Row 27 (Q-016): Ready. The two October 2024 workbooks contain 7,687 primary care and 7,690 mental health designation records. Earlier workbooks, 2025 coverage and component geometries remain unverified.
+- Row 48 (Q-026): Ready. The direct 2022 District of Columbia county CSV has one row and 158 columns. Preserve M_GROUPQ as -555555555; check its meaning against edition-specific ACS notes. National and historical coverage were not tested.
+- Row 58 (Q-025): Ready. Retain the original county-pair product through its final 2016–2020 edition for the fixed-list proposal. Leave later county pairs absent; do not substitute previous-state identifiers or carry values forward.
 
-Q-024: Choose storage or scope for the large block-pair files. The file route remains Ready.
-
-Q-025: Decide whether to retain the discontinued county-pair series. The file route remains Ready.
-
-
-Q-023 blocks the January 2026 Meta county file header test.
-
-Q-022 blocks the FHWA National Highway System geometry test.
-
-Q-020 blocks the MIT Election Lab guestbook download. Q-021 blocks signed documentation links for the Opportunity Insights Social Capital Atlas.
-
-[Q-019](QUESTIONS.md#q-019-open) blocks the FBI signed archive routes.
-
-[Q-018](QUESTIONS.md#q-018-open) blocks the Eviction Lab county-file route.
-
-[Q-017](QUESTIONS.md#q-017-open) concerns only the discontinued BEA county transfer detail table.
-
-[Q-016](QUESTIONS.md#q-016-open) blocks the HRSA shortage designation tests.
-
-[Q-015](QUESTIONS.md#q-015-open) blocks the two CDC AtlasPlus export tests.
-
-[Q-014](QUESTIONS.md#q-014-open) concerns only the historical CBP attachments, not the working CSV route. [Q-013](QUESTIONS.md#q-013-open) blocks public use of the DEA NFLIS-Drug ZIP route. Rows 15, 19, 20, 25, 30, 34 and 35 remain technically Deferred.
-
-[Q-001](QUESTIONS.md#q-001-ruled) declines the separate Census Data API agreement for row 2. No Census API key is needed. Ask again only if a collection-period vintage exists only through the API. Collection waits for Luke to fix the source list.
-
-## Next work
-
-Review large-source storage decisions using existing file inventories, particularly rows 18 and 47. Revisit Deferred rows only on a concrete new route. Do not repeat tests without new routes or changed input. The CDC WONDER droplet and coverage limitations remain separate technical work. Collection still waits for the fixed-source-list ruling.
+Q-017 through Q-024 still need implementation. Luke has ruled on all eight. Review the supplied Eviction Lab HTML and Dataverse ZIP, then update their records. New row 14 and row 15 browser notes are now in the checkout. Recheck these before retrying a failed route. Inventory LEHD and prepare release automation without collecting any files. Check large-source storage for rows 18 and 47. Seven sources remain technically Deferred. Collection waits for a fixed-list ruling.
 
 <!-- substancenet-supervisor-status:start -->
 ## Supervisor Status
 
 - **State:** running
 - **Run:** 20261203T193537Z-9fe6a610
-- **Updated (UTC):** 2026-12-03T19:35:38.696486+00:00
+- **Updated (UTC):** 2026-12-03T19:39:55.866517+00:00
 - **Completed work units:** 0
 - **Source progress:** 61/61 investigated; 43 Ready; 7 Deferred; 10 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** No publication has been attempted in this run yet.
 - **Run report path:** results/20261203T193537Z-9fe6a610.md
-- **Run API estimate:** $0.000000
-- **Project API estimate:** $108.803708
+- **Run API estimate:** $1.608965
+- **Project API estimate:** $110.412673
+
+**Latest source investigations (subject to coordinator review)**
+
+Row 24: complete. Row 24 is Ready under Q-015. Separate CDC AtlasPlus table and CSV requests returned one released 2023 observation each: HIV diagnoses for Los Angeles County (06037) and acute hepatitis C for California (06). The saved CSVs match the numerical values in the original JSON responses and retain the export notices and leading-zero FIPS codes. Receipt, hash, size, and content checks passed. No suppressed values were inferred. The selectors advertise county HIV for 2008–2026 and state acute hepatitis C for 2000–2023; only the two 2023 observations were verified numerically. Historical releases and complete geographic coverage remain unverified.
+Row 27: complete. Row 27 is Ready for the two October 2024 HRSA workbook routes under Q-016. Both unauthenticated GETs returned HTTP 200. The primary care workbook contains 7,687 data rows; the mental health workbook contains 7,690. Both original files passed separate size, SHA-256, workbook integrity, schema, discipline, and credential screening checks. The receipts and ODbL notice accompany the files. Earlier workbooks, 2025 coverage, current daily tables, and component geometries remain unverified.
+Row 48: complete. Recommend Ready under Q-026. The direct CDC/ATSDR CSV returned HTTP 200 and contained one District of Columbia county-equivalent record (FIPS 11001) with 158 columns. The original 2,200 bytes, receipt, and SHA-256 were preserved and verified. No blanks or -999 values appeared. The CSV retains M_GROUPQ as -555555555; the 2022 CDC guide does not explain that marker. The supplement records CDC’s publication conditions and the edition-specific LandScan attribution. National and historical coverage remain unverified. No Esri retrieval was attempted.
 
 **Reason**
 
-The manually initiated supervisor run is active.
+Source workers returned evidence for coordinator review.
 
 **Next action**
 
-See the project progress below and the current run report.
+Review and register the imported evidence; continue with untouched sources.
 
 <!-- substancenet-supervisor-status:end -->

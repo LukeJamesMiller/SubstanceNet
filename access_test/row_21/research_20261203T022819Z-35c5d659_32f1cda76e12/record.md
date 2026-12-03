@@ -11,7 +11,7 @@
 | Terms result | Publications: other publication condition, not routine attribution. The [citation guide][nflis-citation] says “All material appearing in NFLIS publications and on the DEA’s website is in the public domain and may be reproduced or copied without permission from the DEA. However, publications may not be reproduced or distributed for a fee without the specific, written authorization of the DEA within the U.S. Department of Justice.” The [agreement][nflis-terms-retried] defines an Authorized User as “An individual granted login credentials by DEA for legitimate professional use.” It forbids “Use NFLIS data for any commercial purposes or financial gain.” and “Share NFLIS data with unauthorized third parties.” Do not use the registered route. |
 | Automated access | [NFLIS robots][nflis-robots] returned 404 (no rule under Q-002). Automation of the signed-out publication downloads not addressed in the [citation guide][nflis-citation]. The [DEA robots][dea-robots] returned 403; [DOJ robots][justice-robots] returned 200. |
 | Attribution wording | The [citation guide][nflis-citation] gives this format: “U.S. Drug Enforcement Administration. (Year that webpage was last updated). NFLIS-Drug public use data table title. Retrieved from the NFLIS Public Resource Library here: nflis.deadiversion.usdoj.gov/publicationsRedesign.xhtml.” Retain each table’s suggested citation. |
-| Test fetch | [2022 ZIP][zip-2022]: HEAD 200; GET 200, 2,298,037 bytes, application/zip at 02:41:49 UTC December 3, 2026. Five XLSX tables, five PDF counterparts and one public-use PDF. The GET occurred before Luke settled the fee condition. This was premature. The response is not public; its hash and time are in the [ledger](requests.json). No further data request or publication pending the ruling. |
+| Test fetch | Ready. The held 2022 public ZIP matches its original receipt. Distribute without charge, retain DEA’s citation and fee restriction, and do not use the registered system. [Q-013](../../../QUESTIONS.md#q-013-ruled). [Original ZIP](evidence/zip-2022.zip) and [request ledger](requests.json). |
 | Native geography | [Public-use tables][zip-2022] report national estimates and state report counts by drug. State names, not county identifiers. Laboratory submissions, not population prevalence. County vintage not applicable. |
 | Area covered | The [public-use note][zip-2022] describes 50 participating state systems. The 2022 tables include named states and DC. Complete geographic coverage per table and year, including territories, not verified. |
 | Native time step | Annual [public data sets][inventory-filter]. Monthly submissions by participating laboratories are not monthly public observations. |
@@ -24,12 +24,12 @@
 | Definition breaks | No comprehensive change history verified. The [2022 package][zip-2022] includes a May 2023 public-use note describing 2007–2021 and CSV. The actual package contains tables labeled 2022 in XLSX and PDF. |
 | Size | [2022 ZIP][zip-2022-head] advertised 2,298,037 bytes, matching the GET. Total size for the collection period and largest file across releases not verified. |
 | Rate limits | Not stated for the signed-out archive; [NFLIS robots][nflis-robots] returned 404. |
-| Needs from Luke | [Q-013](../../../QUESTIONS.md#q-013-open): decide on no-fee publication subject to the [guide][nflis-citation]. No credentials, registration or contact with DEA are requested. |
-| Result | **Needs Luke.** ZIP transport works; [publication terms][nflis-citation] are not yet approved. No public data test artifact or passing assessment is claimed. |
+| Needs from Luke | None for the tested route. [Q-013](../../../QUESTIONS.md#q-013-ruled). [Original ZIP](evidence/zip-2022.zip) and [request ledger](requests.json). |
+| Result | Ready. The held 2022 public ZIP matches its original receipt. Distribute without charge, retain DEA’s citation and fee restriction, and do not use the registered system. [Q-013](../../../QUESTIONS.md#q-013-ruled). [Original ZIP](evidence/zip-2022.zip) and [request ledger](requests.json). |
 
 ## Request evidence
 
-The [request ledger](requests.json) records each address, UTC time, status, available headers and original or public hash. For labeled sanitized copies, it records both sizes and hashes and counts by replaced session field. The original session-bearing responses remain in account-only quarantine. Numerical data were not redacted. The ZIP was not imported.
+The [request ledger](requests.json) records each address, UTC time, status, available headers and original or public hash. For labeled sanitized copies, it records both sizes and hashes and counts by replaced session field. The original session-bearing responses remain in account-only quarantine. Numerical data were not redacted. The ZIP was initially withheld.
 
 | Request | UTC | Status | Saved evidence |
 |---|---|---|---|
@@ -52,7 +52,7 @@ The [request ledger](requests.json) records each address, UTC time, status, avai
 | [inventory-form][inventory-form] | 2026-12-03T02:41:19.953960+00:00 | 200 | [sanitized copy](evidence/inventory-form.sanitized.body) |
 | [inventory-filter][inventory-filter] | 2026-12-03T02:41:21.728822+00:00 | 200 | [sanitized copy](evidence/inventory-filter.sanitized.body) |
 | [zip-2022-head][zip-2022-head] | 2026-12-03T02:41:44.263300+00:00 | 200 | Headers in request ledger |
-| [zip-2022][zip-2022] | 2026-12-03T02:41:49.094003+00:00 | 200 | Not public pending Q-013 |
+| [zip-2022][zip-2022] | 2026-12-03T02:41:49.094003+00:00 | 200 | Held until Q-013; now public |
 | [inventory-paging-form][inventory-paging-form] | 2026-12-03T02:42:16.880696+00:00 | 200 | [sanitized copy](evidence/inventory-paging-form.sanitized.body) |
 | [inventory-paging-filter][inventory-paging-filter] | 2026-12-03T02:42:18.645568+00:00 | 200 | [sanitized copy](evidence/inventory-paging-filter.sanitized.body) |
 | [inventory-page-two][inventory-page-two] | 2026-12-03T02:42:21.821859+00:00 | 200 | [sanitized copy](evidence/inventory-page-two.sanitized.body) |

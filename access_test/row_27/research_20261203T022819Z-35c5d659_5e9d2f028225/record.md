@@ -4,7 +4,7 @@
 
 **Source:** [HRSA shortage area designations](https://data.hrsa.gov/topics/health-workforce/shortage-areas). This record covers primary medical care and mental health. It does not test dental designations or Medically Underserved Areas and Populations.
 
-**Result:** Needs Luke. HHS publisher metadata identifies the Open Database License for the HRSA Data Warehouse and a separate address tool. The directly published data and notice pages do not specify the license for each file. The share-alike condition is a substantive decision. No designation table, geographic feature or form result was downloaded. See [Q-016](../../../QUESTIONS.md#q-016-open). Historical coverage remains a separate technical gap.
+**Result:** Ready. The two October 2024 workbooks contain 7,687 primary care and 7,690 mental health designation records. Earlier workbooks, 2025 coverage and component geometries remain unverified. [Q-016](../../../QUESTIONS.md#q-016-ruled). [Test evidence](../research_20261203T193537Z-9fe6a610_cfa7132117a3/supplement.md).
 
 **Official pages:** [Shortage areas](https://data.hrsa.gov/topics/health-workforce/shortage-areas) and the linked pages below.
 
@@ -63,7 +63,7 @@ The data download page and notice page state no separate reuse terms for these p
 
 ## Test fetch and data facts
 
-**Test fetch:** Neither designation product was requested. The recommended first real tests are the two smallest in-period XLSX links on the [HRSA Federal Register Notice page](https://data.hrsa.gov/topics/health-workforce/shortage-areas/frn) after terms pass. Inspect the workbook headers and observed component codes for both. Do not treat these dated files as a test of the current daily bulk tables or component polygons. The documentation-only [dictionary GET](requests/dictionary.json) returned HTTP 200 at 2026-12-03T03:03:15+00:00 with 27,297 bytes in XLSX format at [evidence/dictionary.body](evidence/dictionary.body). The [form shell GET](requests/form-current.json) returned HTTP 200 but contains no requested designation results. The [request directory](requests/) records 24 requests including failures. The denied [Bureau program lead](requests/workforce.json) was HTTP 403; use the working product pages instead.
+**Test fetch:** Ready. The two October 2024 workbooks contain 7,687 primary care and 7,690 mental health designation records. Earlier workbooks, 2025 coverage and component geometries remain unverified. [Q-016](../../../QUESTIONS.md#q-016-ruled). [Test evidence](../research_20261203T193537Z-9fe6a610_cfa7132117a3/supplement.md).
 
 **Native geography:** The [HRSA product page](https://data.hrsa.gov/topics/health-workforce/shortage-areas) distinguishes geographic areas, population groups and facilities. The [metadata workbook](https://data.hrsa.gov/DataDownload/DD_Files/HPSA_DATAMART_METADATA.XLSX) says components share the HPSA Source Identification Number. Its first character identifies discipline, with `1` for primary care and `7` for mental health. The geography code is text. The workbook documents separate geography code and geography type fields and five-character state-county FIPS, plus examples of census tract and county subdivision codes. Its geography code examples span several HRSA products; they do not establish the observed components or vintages of these downloads. The [download index](https://data.hrsa.gov/data/download) separates area component boundaries from designation boundaries and facility points. A component need not be a whole county. A facility or population group does not designate the full enclosing county. The county and tract boundary years used in these two products are not stated in the pages inspected.
 
@@ -101,7 +101,7 @@ The data download page and notice page state no separate reuse terms for these p
 
 **Size:** The [notice index](https://data.hrsa.gov/topics/health-workforce/shortage-areas/frn) advertises approximately 564 KB combined for the two in-period XLSX tests and approximately 3236 KB combined for the two PDFs. The largest single file shown for these two notice listings is approximately 2185 KB. The [live download index](https://data.hrsa.gov/data/download) does not state sizes for the current tables and boundary files. Overall collection-period size and largest bulk file size are not stated. If selected, check data headers before choosing a test body.
 
-**Needs from Luke:** A ruling on whether SubstanceNet will accept the Open Database License 1.0 share-alike condition if it applies to the two designation products. See [Q-016](../../../QUESTIONS.md#q-016-open). No credential, registration, fee or owner download is needed now. A failed policy page is not itself a request for permission. Next technical steps are to obtain file-level terms or a documented scope clarification, run two separate tests once terms pass, and identify official historic releases and component vintages. A passing dated file test will not establish daily series coverage.
+**Needs from Luke:** None for the tested route. [Q-016](../../../QUESTIONS.md#q-016-ruled). [Test evidence](../research_20261203T193537Z-9fe6a610_cfa7132117a3/supplement.md).
 
 ## Checks before import
 

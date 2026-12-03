@@ -1,0 +1,245 @@
+[
+  {
+    "results": [
+      {
+        "row": 24,
+        "status": "complete",
+        "summary": "Row 24 is Ready under Q-015. Separate CDC AtlasPlus table and CSV requests returned one released 2023 observation each: HIV diagnoses for Los Angeles County (06037) and acute hepatitis C for California (06). The saved CSVs match the numerical values in the original JSON responses and retain the export notices and leading-zero FIPS codes. Receipt, hash, size, and content checks passed. No suppressed values were inferred. The selectors advertise county HIV for 2008\u20132026 and state acute hepatitis C for 2000\u20132023; only the two 2023 observations were verified numerically. Historical releases and complete geographic coverage remain unverified.",
+        "record": "access_test/row_24/research_20261203T193537Z-9fe6a610_d9c7c4b0b732/record.md",
+        "proposed_questions": [],
+        "api_calls": 23,
+        "review_required": true,
+        "artifact_paths": [
+          "access_test/row_24/research_20261203T193537Z-9fe6a610_d9c7c4b0b732/check_evidence.py",
+          "access_test/row_24/research_20261203T193537Z-9fe6a610_d9c7c4b0b732/evidence/hcv-csv.body",
+          "access_test/row_24/research_20261203T193537Z-9fe6a610_d9c7c4b0b732/evidence/hcv-csv.json",
+          "access_test/row_24/research_20261203T193537Z-9fe6a610_d9c7c4b0b732/evidence/hcv-table.body",
+          "access_test/row_24/research_20261203T193537Z-9fe6a610_d9c7c4b0b732/evidence/hcv-table.json",
+          "access_test/row_24/research_20261203T193537Z-9fe6a610_d9c7c4b0b732/evidence/hiv-csv.body",
+          "access_test/row_24/research_20261203T193537Z-9fe6a610_d9c7c4b0b732/evidence/hiv-csv.json",
+          "access_test/row_24/research_20261203T193537Z-9fe6a610_d9c7c4b0b732/evidence/hiv-table.body",
+          "access_test/row_24/research_20261203T193537Z-9fe6a610_d9c7c4b0b732/evidence/hiv-table.json",
+          "access_test/row_24/research_20261203T193537Z-9fe6a610_d9c7c4b0b732/evidence/table-choices.body",
+          "access_test/row_24/research_20261203T193537Z-9fe6a610_d9c7c4b0b732/evidence/table-choices.json",
+          "access_test/row_24/research_20261203T193537Z-9fe6a610_d9c7c4b0b732/evidence/table-script.body",
+          "access_test/row_24/research_20261203T193537Z-9fe6a610_d9c7c4b0b732/evidence/table-script.json",
+          "access_test/row_24/research_20261203T193537Z-9fe6a610_d9c7c4b0b732/export_form.py",
+          "access_test/row_24/research_20261203T193537Z-9fe6a610_d9c7c4b0b732/probe.py",
+          "access_test/row_24/research_20261203T193537Z-9fe6a610_d9c7c4b0b732/record.md",
+          "access_test/row_24/research_20261203T193537Z-9fe6a610_d9c7c4b0b732/validation.txt"
+        ],
+        "validation_errors": [],
+        "elapsed_seconds": 226.44,
+        "artifacts": [
+          {
+            "path": "access_test/row_24/research_20261203T193537Z-9fe6a610_d9c7c4b0b732/check_evidence.py",
+            "bytes": 4752,
+            "sha256": "9c77bcb32cf99e99b29edcb557a4a7261962315bd49ae29f46ddadd7d4ccbd7a"
+          },
+          {
+            "path": "access_test/row_24/research_20261203T193537Z-9fe6a610_d9c7c4b0b732/evidence/hcv-csv.body",
+            "bytes": 437,
+            "sha256": "77a55fe1ccbada254e695586ebb588c41e07da75259526c164a64c5a8bf8d816"
+          },
+          {
+            "path": "access_test/row_24/research_20261203T193537Z-9fe6a610_d9c7c4b0b732/evidence/hcv-csv.json",
+            "bytes": 1304,
+            "sha256": "36b31e81e3fb0943258f954fc2030ef31ff2a9638741149f81e83c9aee6789be"
+          },
+          {
+            "path": "access_test/row_24/research_20261203T193537Z-9fe6a610_d9c7c4b0b732/evidence/hcv-table.body",
+            "bytes": 93,
+            "sha256": "9514580c311a7f8d65c8884b1b46c1d320cde00de9f461d1f685da235b0991a6"
+          },
+          {
+            "path": "access_test/row_24/research_20261203T193537Z-9fe6a610_d9c7c4b0b732/evidence/hcv-table.json",
+            "bytes": 512,
+            "sha256": "30b670b0ea8d36f97e76ed150f719e62aa7702e42f90aa6406bf095c1ec8bd94"
+          },
+          {
+            "path": "access_test/row_24/research_20261203T193537Z-9fe6a610_d9c7c4b0b732/evidence/hiv-csv.body",
+            "bytes": 1160,
+            "sha256": "b2986f533af7c9f78ee75e231d8214d60912d5b02d185f660ca38d54593ad250"
+          },
+          {
+            "path": "access_test/row_24/research_20261203T193537Z-9fe6a610_d9c7c4b0b732/evidence/hiv-csv.json",
+            "bytes": 2257,
+            "sha256": "fdf5c9c5629e6ef8fdc7cb24d8e841981e66b0e3c6cb0d319840f559effde092"
+          },
+          {
+            "path": "access_test/row_24/research_20261203T193537Z-9fe6a610_d9c7c4b0b732/evidence/hiv-table.body",
+            "bytes": 94,
+            "sha256": "2cf65debbedcadb2b351576d8bc99649014867ca48032da7a755bc45defd3824"
+          },
+          {
+            "path": "access_test/row_24/research_20261203T193537Z-9fe6a610_d9c7c4b0b732/evidence/hiv-table.json",
+            "bytes": 512,
+            "sha256": "d4798c8cf333b88dbc82336e96839b68a6236f92852ae28abf46fd332999994a"
+          },
+          {
+            "path": "access_test/row_24/research_20261203T193537Z-9fe6a610_d9c7c4b0b732/evidence/table-choices.body",
+            "bytes": 2652218,
+            "sha256": "240a44b2fa47466dd3f75d181d6ac51df6b1e305fa0f0c90078c8aaa5c04e4d1"
+          },
+          {
+            "path": "access_test/row_24/research_20261203T193537Z-9fe6a610_d9c7c4b0b732/evidence/table-choices.json",
+            "bytes": 450,
+            "sha256": "416661d70c72166bae36c91149153285c3eff92d7a8d8370a3d35407e8ad92ef"
+          },
+          {
+            "path": "access_test/row_24/research_20261203T193537Z-9fe6a610_d9c7c4b0b732/evidence/table-script.body",
+            "bytes": 389782,
+            "sha256": "324530a832937869bcd51455afe156f86e56f4b6a67e7bc7cd6c860f0c595315"
+          },
+          {
+            "path": "access_test/row_24/research_20261203T193537Z-9fe6a610_d9c7c4b0b732/evidence/table-script.json",
+            "bytes": 451,
+            "sha256": "2df3f0ddf4b0bc38a57218c7b7f39ee0816bf8b4336f4d262bd2affe3774f036"
+          },
+          {
+            "path": "access_test/row_24/research_20261203T193537Z-9fe6a610_d9c7c4b0b732/export_form.py",
+            "bytes": 6255,
+            "sha256": "9a771aade45c35f383a39f3c6918db1b5e970b5be36673815a8de17e238da532"
+          },
+          {
+            "path": "access_test/row_24/research_20261203T193537Z-9fe6a610_d9c7c4b0b732/probe.py",
+            "bytes": 4298,
+            "sha256": "907cf4d32fe9bffd786d23cd71c9a76a7f237c534c7c5c6093057d654fee9bdb"
+          },
+          {
+            "path": "access_test/row_24/research_20261203T193537Z-9fe6a610_d9c7c4b0b732/record.md",
+            "bytes": 8304,
+            "sha256": "6050cc59960bba33e39b73a6cf77754d6a83d792972ad1ca3972db47e44c7433"
+          },
+          {
+            "path": "access_test/row_24/research_20261203T193537Z-9fe6a610_d9c7c4b0b732/validation.txt",
+            "bytes": 450,
+            "sha256": "5bfc84b17db80e2f58bb1c9ae7703dac85f9410aee39787e21de08da5e3a9a60"
+          }
+        ],
+        "recovery_path": null
+      },
+      {
+        "row": 27,
+        "status": "complete",
+        "summary": "Row 27 is Ready for the two October 2024 HRSA workbook routes under Q-016. Both unauthenticated GETs returned HTTP 200. The primary care workbook contains 7,687 data rows; the mental health workbook contains 7,690. Both original files passed separate size, SHA-256, workbook integrity, schema, discipline, and credential screening checks. The receipts and ODbL notice accompany the files. Earlier workbooks, 2025 coverage, current daily tables, and component geometries remain unverified.",
+        "record": "access_test/row_27/research_20261203T193537Z-9fe6a610_cfa7132117a3/supplement.md",
+        "proposed_questions": [],
+        "api_calls": 10,
+        "review_required": true,
+        "artifact_paths": [
+          "access_test/row_27/research_20261203T193537Z-9fe6a610_cfa7132117a3/ODbL-NOTICE.md",
+          "access_test/row_27/research_20261203T193537Z-9fe6a610_cfa7132117a3/check_results.txt",
+          "access_test/row_27/research_20261203T193537Z-9fe6a610_cfa7132117a3/mental-health-receipt.json",
+          "access_test/row_27/research_20261203T193537Z-9fe6a610_cfa7132117a3/mental-health.xlsx",
+          "access_test/row_27/research_20261203T193537Z-9fe6a610_cfa7132117a3/primary-care-receipt.json",
+          "access_test/row_27/research_20261203T193537Z-9fe6a610_cfa7132117a3/primary-care.xlsx",
+          "access_test/row_27/research_20261203T193537Z-9fe6a610_cfa7132117a3/supplement.md",
+          "access_test/row_27/research_20261203T193537Z-9fe6a610_cfa7132117a3/test_workbooks.py",
+          "access_test/row_27/research_20261203T193537Z-9fe6a610_cfa7132117a3/validate_workbooks.py"
+        ],
+        "validation_errors": [],
+        "elapsed_seconds": 135.026,
+        "artifacts": [
+          {
+            "path": "access_test/row_27/research_20261203T193537Z-9fe6a610_cfa7132117a3/ODbL-NOTICE.md",
+            "bytes": 1042,
+            "sha256": "df8de9c958562621740e1deb6576bd3ec5215b12c64d10cccf2d2f3eac58806e"
+          },
+          {
+            "path": "access_test/row_27/research_20261203T193537Z-9fe6a610_cfa7132117a3/check_results.txt",
+            "bytes": 3574,
+            "sha256": "317a23871f66dd80fb8cc479fa452caf9b1a2c30869f08aaac1298e3b752731f"
+          },
+          {
+            "path": "access_test/row_27/research_20261203T193537Z-9fe6a610_cfa7132117a3/mental-health-receipt.json",
+            "bytes": 902,
+            "sha256": "5a02bd0594fd8c80683f0cb198c2fff50c66bf12176ed78c9379c7272a174381"
+          },
+          {
+            "path": "access_test/row_27/research_20261203T193537Z-9fe6a610_cfa7132117a3/mental-health.xlsx",
+            "bytes": 286220,
+            "sha256": "7fe1868c275712cb71e4782ee3d927bf59cce2703ab28a54cd4962c7229dc4a4"
+          },
+          {
+            "path": "access_test/row_27/research_20261203T193537Z-9fe6a610_cfa7132117a3/primary-care-receipt.json",
+            "bytes": 901,
+            "sha256": "21b8eeb4b4723050508deeae4e8c0afa7c35e2fb3f275010f240ca04e56db42b"
+          },
+          {
+            "path": "access_test/row_27/research_20261203T193537Z-9fe6a610_cfa7132117a3/primary-care.xlsx",
+            "bytes": 290757,
+            "sha256": "1a071d00c97335412a92b30d33f0da9d7f241dcdbfec2ddcfcef8f101064e9bb"
+          },
+          {
+            "path": "access_test/row_27/research_20261203T193537Z-9fe6a610_cfa7132117a3/supplement.md",
+            "bytes": 7603,
+            "sha256": "e4dc03a319d8539e4c64dc2204c6262ef8144b8a0d405719a03124bae6d9d423"
+          },
+          {
+            "path": "access_test/row_27/research_20261203T193537Z-9fe6a610_cfa7132117a3/test_workbooks.py",
+            "bytes": 6562,
+            "sha256": "35e72d25c30391019c15349e4928146724ae89aeeb39be30a8dcc9958fec3b82"
+          },
+          {
+            "path": "access_test/row_27/research_20261203T193537Z-9fe6a610_cfa7132117a3/validate_workbooks.py",
+            "bytes": 5876,
+            "sha256": "1893fa8e1e21a95d13bc23950e4361cae71e2589e79fccabcbcb09f702ba8a90"
+          }
+        ],
+        "recovery_path": null
+      },
+      {
+        "row": 48,
+        "status": "complete",
+        "summary": "Recommend Ready under Q-026. The direct CDC/ATSDR CSV returned HTTP 200 and contained one District of Columbia county-equivalent record (FIPS 11001) with 158 columns. The original 2,200 bytes, receipt, and SHA-256 were preserved and verified. No blanks or -999 values appeared. The CSV retains M_GROUPQ as -555555555; the 2022 CDC guide does not explain that marker. The supplement records CDC\u2019s publication conditions and the edition-specific LandScan attribution. National and historical coverage remain unverified. No Esri retrieval was attempted.",
+        "record": "access_test/row_48/research_20261203T193537Z-9fe6a610_6f206b2636c4/follow-up.md",
+        "proposed_questions": [],
+        "api_calls": 15,
+        "review_required": true,
+        "artifact_paths": [
+          "access_test/row_48/research_20261203T193537Z-9fe6a610_6f206b2636c4/check_dc_county.py",
+          "access_test/row_48/research_20261203T193537Z-9fe6a610_6f206b2636c4/evidence/svi-2022-district-of-columbia-county.body",
+          "access_test/row_48/research_20261203T193537Z-9fe6a610_6f206b2636c4/evidence/svi-2022-district-of-columbia-county.request.json",
+          "access_test/row_48/research_20261203T193537Z-9fe6a610_6f206b2636c4/follow-up.md",
+          "access_test/row_48/research_20261203T193537Z-9fe6a610_6f206b2636c4/test_dc_county.py"
+        ],
+        "validation_errors": [],
+        "elapsed_seconds": 138.703,
+        "artifacts": [
+          {
+            "path": "access_test/row_48/research_20261203T193537Z-9fe6a610_6f206b2636c4/check_dc_county.py",
+            "bytes": 4203,
+            "sha256": "8a500c6a25704f841aac4b48a5f54c9c2e3879e3e9efe6d03f9b3b319c6c7cf7"
+          },
+          {
+            "path": "access_test/row_48/research_20261203T193537Z-9fe6a610_6f206b2636c4/evidence/svi-2022-district-of-columbia-county.body",
+            "bytes": 2200,
+            "sha256": "50170533bbf5790f6b05ec296d5565eadb6c0e22db5eddb12cb845b7b0a45878"
+          },
+          {
+            "path": "access_test/row_48/research_20261203T193537Z-9fe6a610_6f206b2636c4/evidence/svi-2022-district-of-columbia-county.request.json",
+            "bytes": 499,
+            "sha256": "286cb1950391fd6913f942f36895c5e069a24402b38c72d6a114fc5b64d831f6"
+          },
+          {
+            "path": "access_test/row_48/research_20261203T193537Z-9fe6a610_6f206b2636c4/follow-up.md",
+            "bytes": 9069,
+            "sha256": "207196c50372126ad027172f85b24dc2307ad660965a3a42c8d6fb2ecc8b80f2"
+          },
+          {
+            "path": "access_test/row_48/research_20261203T193537Z-9fe6a610_6f206b2636c4/test_dc_county.py",
+            "bytes": 795,
+            "sha256": "d48a660e4fd0aaad78af66f2b74bb70491cbfdefbb75e020db6b4ce3ec2c091d"
+          }
+        ],
+        "recovery_path": null
+      }
+    ],
+    "elapsed_seconds": 230.486,
+    "api_calls": 48,
+    "parallelism": 3,
+    "review_required": true,
+    "checkpoint_path": "/home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T193537Z-9fe6a610/batch_0001.json"
+  }
+]
