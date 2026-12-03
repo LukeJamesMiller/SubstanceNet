@@ -249,7 +249,13 @@ Blocked: The terms finding and first county-rate request. Ordinary citation and 
 
 Done meanwhile: CDC Search documents county maps for 2019–2024 covering approximately 98% of U.S. counties in each year. The CDC Archives sitemap lists county pages for 2006–2020, including 2016 and two years that overlap the current maps. The live map and both CDC website policy requests returned HTTP 403. No county table was requested.
 
-Ruling:
+Ruling: Approved. I authorize access, analysis, machine-learning use, and redistribution of CDC’s published county opioid dispensing aggregates for SubstanceNet. Accept the supplied browser documentation and proceed with the row-14 access test. Official CDC Archive pages are authorized for historical editions, with their archive status recorded.
+
+Preserve the original values, definitions, units, geography, and caveats. Retain CDC/IQVIA attribution, the nonendorsement disclaimer, and notice that the originals are available free from CDC. Label derived outputs as SubstanceNet calculations and retain the source observations separately.
+
+Record the geographic-attribution change in 2019. Resolve the conflicting year labels before using the archived 2019 table. That issue does not block testing the current edition or other verified years.
+
+Register the documentation, perform the access test, and record results and technical failures in STATUS.md and the access record. Do not reopen this permission question solely because IQVIA is credited, a separate IQVIA license is absent from the page, or the droplet cannot read a documentation page.
 
 ## Q-012 (open)
 
@@ -265,4 +271,10 @@ Blocked: Terms findings and numerical tests for these two state series. This is 
 
 Done meanwhile: CDC Search identified both state maps and the national overview. No county table for either medicine was verified. Both map header requests returned HTTP 403. The CDC and HHS catalogs and CDC syndication lookup did not identify an alternate numerical route for these series. Q-011 concerns the separate opioid county tables.
 
-Ruling:
+Ruling: Approved. I authorize access, analysis, machine-learning use, and redistribution of CDC’s published state buprenorphine and naloxone dispensing aggregates for SubstanceNet. Accept the supplied browser documentation and perform the two access tests separately.
+
+Preserve the original values, definitions, units, geography, and caveats. Retain CDC/IQVIA attribution, the nonendorsement disclaimer, and notice that the originals are available free from CDC. Label derived outputs as SubstanceNet calculations and retain the source observations separately.
+
+Preserve state-level and prescriber-location attribution, the exclusion of pain-specific buprenorphine formulations, and the exclusion of over-the-counter naloxone. Do not represent a state observation as an independently measured county value.
+
+Register the documentation and record test results and technical failures in STATUS.md and the access record. Do not reopen this permission question solely because IQVIA is credited or a separate IQVIA license is absent from the page.
