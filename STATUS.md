@@ -82,7 +82,7 @@ Q-001 through Q-012 have been acted on. No owner-supplied access test evidence i
 
 ## Blocked work
 
-[Q-013](QUESTIONS.md#q-013-open) blocks public use of the DEA NFLIS-Drug ZIP route. Rows 15, 19 and 20 remain technically Deferred.
+[Q-014](QUESTIONS.md#q-014-open) concerns only the historical CBP attachments, not the working CSV route. [Q-013](QUESTIONS.md#q-013-open) blocks public use of the DEA NFLIS-Drug ZIP route. Rows 15, 19 and 20 remain technically Deferred.
 
 [Q-001](QUESTIONS.md#q-001-ruled) declines the separate Census Data API agreement for row 2. No Census API key is needed. Ask again only if a collection-period vintage exists only through the API. Collection waits for Luke to fix the source list.
 

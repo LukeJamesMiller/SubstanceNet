@@ -26,7 +26,7 @@ A dash means that the row has not been tested. A result applies to the access te
 | 20 | [SAMHSA Treatment Episode Data Set, admissions](row_20/research_20261203T022819Z-35c5d659_0d8801ba93bb/record.md) | Report tables; public-use study leads | File barrier unverified | Product terms unavailable | No numerical request; HTTP 403 on landing pages | 2017–2022 annual reports documented, not verified observations | Not stated | Deferred | None |
 | 21 | [DEA NFLIS-Drug public data](row_21/research_20261203T022819Z-35c5d659_32f1cda76e12/record.md) | Annual ZIP; registered query system | None for ZIP; sign-in and agreement for query system | Fee condition on publications; query route prohibits commercial use | ZIP HEAD and premature GET 200; ZIP not published | 2017–2022 by data year; none later listed | 2,298,037 bytes for 2022; series size unknown | Needs Luke | [Q-013](../QUESTIONS.md#q-013-open) |
 | 22 | [DEA ARCOS retail drug summary reports](row_22/research_20261203T022819Z-35c5d659_13c714513598/record.md) | Bulk PDF | None | Public domain | 2024 PDF HTTP 200; 178 pages | 2017–2025 reporting-year headers; four quarters observed in 2024 | 128,675,252 bytes across nine PDFs; largest 65,983,544 | Ready | None |
-| 23 | [CBP nationwide drug seizures](row_23/research_20261203T022819Z-35c5d659_e09f04be5661/record.md) | Bulk CSV | None on tested file; two older CSV paths disallowed | Public domain; credit CBP | HTTP 200; 7,337 rows | FY2023–FY2025 observed; no FY2022 despite label | 778,350 bytes tested; six indexed CSVs total 5,762,869 | Ready | None |
+| 23 | [CBP nationwide drug seizures](row_23/research_20261203T022819Z-35c5d659_e09f04be5661/record.md) | Bulk CSV | None on tested file; two older CSV paths disallowed | Public domain; credit CBP | HTTP 200; 7,337 rows | FY2023–FY2025 observed; no FY2022 despite label | 778,350 bytes tested; six indexed CSVs total 5,762,869 | Ready | [Q-014](../QUESTIONS.md#q-014-open) (older editions only) |
 | 24 | CDC AtlasPlus | — | — | — | Not tested | — | — | — | — |
 | 25 | State drug policy dates, from PDAPS and from RAND-USC OPTIC | — | — | — | Not tested | — | — | — | — |
 | 26 | CMS NPPES provider registry | — | — | — | Not tested | — | — | — | — |
@@ -68,8 +68,9 @@ A dash means that the row has not been tested. A result applies to the access te
 
 ## What Luke must supply
 
-One publication condition needs an owner decision. No credential is requested.
+One publication condition and one manual historical access route need owner decisions. No credential is requested.
 
 | Source | What is needed | Where to get it | Environment variable | Question |
 |---|---|---|---|---|
 | DEA NFLIS-Drug public data | Decide whether to publish the signed-out archives at no charge, retaining the fee condition | [DEA citation guide](https://www.nflis.deadiversion.usdoj.gov/nflisdata/docs/2k17NFLISCitationsGuide.pdf) | None | [Q-013](../QUESTIONS.md#q-013-open) |
+| CBP nationwide drug seizures | Decide whether to supply two historical releases and the dictionary by hand if selected | [CBP attachment list](https://www.cbp.gov/document/stats/nationwide-drug-seizures) | None | [Q-014](../QUESTIONS.md#q-014-open) |
