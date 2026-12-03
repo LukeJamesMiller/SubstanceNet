@@ -10,7 +10,7 @@ Access test. No source list has been fixed. No collector, snapshot, or dataset c
 
 ## Finished
 
-41 of 61 candidates have been investigated. Of 34 assessed rows, 30 are Ready, one is Out and three await Luke for the primary route. Seven additional rows are technically Deferred.
+44 of 61 candidates have been investigated. Of 37 assessed rows, 32 are Ready, one is Out and four await Luke for the primary route. Seven additional rows are technically Deferred.
 
 - [Row 1: Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk](access_test/row_01/record.md). Ready. Four file requests returned data.
 - [Row 2: Census county population estimates](access_test/row_02/record.md). Ready by bulk file. The main workbook and the suggested extension for age, sex, and race returned data in separate tests. Neither file route needs a key.
@@ -39,7 +39,7 @@ Access test. No source list has been fixed. No collector, snapshot, or dataset c
 
 - [Row 21: DEA NFLIS-Drug public data](access_test/row_21/research_20261203T022819Z-35c5d659_32f1cda76e12/record.md). Needs Luke. The public archive index lists 16 years (2007–2022). The publication guide requires written authorization for distribution for a fee. Q-013 concerns free redistribution only. No account is needed for the ZIP.
 
-[`access_test/progress.json`](access_test/progress.json) indexes investigated rows. [`access_test/SUMMARY.md`](access_test/SUMMARY.md) lists all 61 candidates. Rows 39, 42 and 44 through 61 remain untested. Only the row 46 suggested extension remains uninvestigated.
+[`access_test/progress.json`](access_test/progress.json) indexes investigated rows. [`access_test/SUMMARY.md`](access_test/SUMMARY.md) lists all 61 candidates. Rows 42 and 46 through 61 remain untested. Only the row 46 suggested extension remains uninvestigated.
 
 ## Recovery
 
@@ -104,6 +104,12 @@ The previous run stopped on the HUD User API token exposure in `da57bab`. The CD
 
 - **[HUD Comprehensive Housing Affordability Strategy](access_test/row_43/research_20261203T022819Z-35c5d659_a71e66695216/record.md) — Ready.** HUD’s public-domain GIS service returned three cost-burden indicators for Autauga County. The tested layer is undated. Four HUD User pages and the dictionary header returned empty 202 replies. The layer metadata lead returned HTML rather than XML. Census tabulation and HUD manual leads returned 404. The Federal Register notices supplied no release inventory. Check the linked CPD Maps Desk Guide and dated county archive links. Do not assign the separate hosted layer’s dates to the test or treat the three indicators as the full county tables. Q-006 does not authorize this HUD User API.
 
+- **[Census SNAP recipient estimates](access_test/row_39/research_20261203T022819Z-35c5d659_34daddaa4e11/record.md) — Ready.** The administrative estimates count recipients, not households. The January 2026 listing links a CSV ending in July 2023. Its internal December 2022 release label conflicts with its data. The Census open-data and citation policies apply. Check release dates, marker definitions and later July observations against dated Census inventories.
+
+- **[HUD Point-in-Time counts](access_test/row_44/research_20261203T022819Z-35c5d659_f03954fab8a2/record.md) — Ready.** The 2025 District of Columbia report returned sheltered and unsheltered counts. HUD’s publication standards cover this report. The HUD User index and workbook lead returned empty 202 replies. The Exchange indexes, later workbook leads and 2016 local report returned 404. Two document-host leads returned 403. Two historical leads redirected. Use the 2016 landing page and annual rosters to verify older release dates, geographic coverage and the 2021 enumeration rules. Two error responses are public only as labeled sanitized copies.
+
+- **[Eviction Lab](access_test/row_45/research_20261203T022819Z-35c5d659_c9ed6c0211b8/record.md) — Needs Luke.** Both download hosts disallow automated retrieval. The main documentation and terms leads returned 403. A data subdomain failed DNS and a guessed documentation branch returned 404. The publisher’s development branch describes court observations and modeled estimates but does not establish current county-file reuse rights. Q-018 asks for a signed-out documentation check only. Do not request the data or submit the legacy email form.
+
 Luke’s operator controls at `0644590` approve ordinary attribution, source citation and non-endorsement conditions. Record and observe those conditions. They do not, on their own, require another permission request.
 
 ## In progress
@@ -111,6 +117,8 @@ Luke’s operator controls at `0644590` approve ordinary attribution, source cit
 Q-001 through Q-012 have been acted on. No owner-supplied access test evidence is awaiting review.
 
 ## Blocked work
+
+[Q-018](QUESTIONS.md#q-018-open) blocks the Eviction Lab county-file route.
 
 [Q-017](QUESTIONS.md#q-017-open) concerns only the discontinued BEA county transfer detail table.
 
@@ -124,7 +132,7 @@ Q-001 through Q-012 have been acted on. No owner-supplied access test evidence i
 
 ## Next work
 
-Test untouched candidates starting with Census SNAP recipient estimates. Choose independent hosts where possible. The CDC WONDER droplet and coverage limitations remain separate technical work. Collection still waits for the fixed-source-list ruling.
+Test untouched candidates starting with the Census Building Permits Survey and FBI Crime Data Explorer, including the incident-level extension. Choose independent hosts where possible. The CDC WONDER droplet and coverage limitations remain separate technical work. Collection still waits for the fixed-source-list ruling.
 
 <!-- substancenet-supervisor-status:start -->
 ## Supervisor Status
