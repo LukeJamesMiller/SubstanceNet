@@ -111,3 +111,16 @@ Retain affected original responses byte for byte in private quarantine. Publish 
 Scan every newly reachable unpublished Git object, generated report, and preserved artifact that may be reimported for the detected credential and Mapbox secret-token patterns. Report paths and counts without token values. Verify that the contaminated commit is not an ancestor of the clean HEAD. Publish only the clean main branch through the supervisor's normal publication tool. Do not push backups, tags, or all refs, and do not force-push.
 Record the incident, recovery actions, clean replacement commit, and remaining technical work in STATUS.md and the run report. Confirm ordinary publication succeeds, then continue unblocked sources without requesting another authorization for this same incident.
 For future incidental website-infrastructure credentials, perform the same quarantine, minimal redaction, provenance recording, and unpublished-history repair automatically. Scan downloaded website responses before committing them. This standing authorization applies to credentials carried by fetched website content; it does not classify project credentials supplied through the environment as third-party content or authorize changing scientific data values.
+
+
+Prepare the fixed-source-list proposal for my review now.
+
+For the purpose of preparing this proposal, unresolved technical deferrals do not require further access testing. This overrides the requirement in specification section 2.9.4 to wait until no row waits on anything before proposing the list.
+
+List all 52 Ready sources, the one Out source, and all eight Deferred sources. For each Deferred source, state the remaining technical barrier, what data would be absent from the first collection, and whether a concrete next access attempt exists.
+
+Recommend an initial source list and write one question asking me to approve that list and decide the disposition of the Deferred sources. Do not silently exclude a source or relabel a technical deferral as Out.
+
+Run the applicable access-test checks and report unresolved gaps honestly. Update SUMMARY.md and STATUS.md so their current sections agree.
+
+Do not begin collection before my source-list ruling. Do not repeat failed requests without a new route or changed access.
