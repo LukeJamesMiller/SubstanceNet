@@ -1,0 +1,35 @@
+{
+  "source_row": 51,
+  "source_name": "MIT Election Lab county presidential returns",
+  "source_address": "https://dataverse.harvard.edu/api/access/datafile/13256842?format=original",
+  "request": "Unsigned publisher identifier. Exact browser request not supplied.",
+  "retrieved_utc": "Not stated. Owner reported 202612031415 without a zone.",
+  "sha256": "729e7b70dac3368b251d87b1bdc1ecc589ff5ce17e3c4398da45665ef629c336",
+  "file_name": "countypres_2000-2024.tab",
+  "file_bytes": 8614032,
+  "release": "V17",
+  "status_in_source": "RELEASED; vote certification not stated",
+  "terms_file": [
+    {
+      "path": "access_test/row_51/research_20261203T193537Z-9fe6a610_6276bd2182b3/guest-notice.txt",
+      "sha256": "429be3e7394b55f14c0c22328b5ac6da345e61f314b1acc2f06fd7a25e9c9675",
+      "accepted": "Owner guestbook download; collector accepted nothing."
+    },
+    {
+      "path": "access_test/row_51/research_20261203T022819Z-35c5d659_7c8699b13d42/evidence/cc0.body",
+      "sha256": "ead3ed533e9a2e2a9db04dac3ce360d769996092ebe533232026f961fd9fdf55",
+      "accepted": "Owner guestbook download; collector accepted nothing."
+    }
+  ],
+  "native_geography": "county and other election reporting areas",
+  "native_time_step": "presidential election year",
+  "coverage_start": "2000",
+  "coverage_end": "2024",
+  "collector": {
+    "path": "collectors/mit_election_returns.py",
+    "commit": "cb250726717af00379b08da1c1cf6db82c96878b"
+  },
+  "snapshot": "check-2025-12",
+  "manual_steps": "Owner supplied depositor original via Q-020.",
+  "notes": "MIT Election Data and Science Lab, 2018, \"County Presidential Election Returns 2000-2024\", https://doi.org/10.7910/DVN/VOQCHQ, Harvard Dataverse, V17."
+}
