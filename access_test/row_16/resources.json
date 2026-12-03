@@ -1,0 +1,150 @@
+{
+  "data-robots": [
+    "robots",
+    "https://data.cms.gov/robots.txt"
+  ],
+  "cms-robots": [
+    "robots",
+    "https://www.cms.gov/robots.txt"
+  ],
+  "product": [
+    "document",
+    "https://data.cms.gov/summary-statistics-on-use-and-payments/medicare-medicaid-opioid-prescribing-rates/medicare-part-d-opioid-prescribing-rates-by-geography"
+  ],
+  "cms-policies": [
+    "policy",
+    "https://www.cms.gov/about-cms/web-policies-important-links"
+  ],
+  "api-guide": [
+    "document",
+    "https://data.cms.gov/api-docs"
+  ],
+  "metadata-search": [
+    "document",
+    "https://data.cms.gov/data-api/v1/search?keyword=Medicare%20Part%20D%20Opioid%20Prescribing%20Rates%20-%20by%20Geography"
+  ],
+  "data-robots-final": [
+    "robots",
+    "https://data.cms.gov/sites/default/files/2026-12/9f019a63-c465-44f1-9d27-20d673c9e140/robots.txt"
+  ],
+  "cms-notices": [
+    "policy",
+    "https://www.cms.gov/about-cms/web-policies-important-links/policies-and-other-websites"
+  ],
+  "api-faq": [
+    "document",
+    "https://data.cms.gov/sites/default/files/2026-09/e5bb2f9f-313c-4943-8705-69bc21b8ec42/api-faq-1-7.txt"
+  ],
+  "cms-privacy": [
+    "policy",
+    "https://www.cms.gov/about-cms/web-policies-important-links/web-policies/privacy"
+  ],
+  "cms-web-policies": [
+    "policy",
+    "https://www.cms.gov/about-cms/web-policies-important-links/web-policies"
+  ],
+  "hhs-robots": [
+    "robots",
+    "https://healthdata.gov/robots.txt"
+  ],
+  "hhs-search": [
+    "license metadata",
+    "https://healthdata.gov/api/catalog/v1?search_context=healthdata.gov&q=Medicare%20Part%20D%20Opioid%20Prescribing%20Rates&limit=20"
+  ],
+  "legacy-catalog-headers": [
+    "file headers",
+    "https://data.cms.gov/v1-1-data.json"
+  ],
+  "catalog-headers": [
+    "file headers",
+    "https://data.cms.gov/data.json"
+  ],
+  "legacy-catalog": [
+    "license metadata",
+    "https://data.cms.gov/v1-1-data.json"
+  ],
+  "product-slash": [
+    "document",
+    "https://data.cms.gov/summary-statistics-on-use-and-payments/medicare-medicaid-opioid-prescribing-rates/medicare-part-d-opioid-prescribing-rates-by-geography/"
+  ],
+  "works-robots": [
+    "robots",
+    "https://www.usa.gov/robots.txt"
+  ],
+  "works-policy": [
+    "policy",
+    "https://www.usa.gov/government-works"
+  ],
+  "works-current": [
+    "policy",
+    "https://www.usa.gov/government-copyright"
+  ],
+  "resources": [
+    "document",
+    "https://data.cms.gov/data-api/v1/dataset-resources/841fa537-5f35-4e53-b6ed-25a906132d39"
+  ],
+  "fields": [
+    "document",
+    "https://data.cms.gov/data-api/v1/dataset/841fa537-5f35-4e53-b6ed-25a906132d39/dictionary"
+  ],
+  "csv-headers": [
+    "file headers",
+    "https://data.cms.gov/sites/default/files/2026-06/9b59e852-c8a0-4c8d-a13a-8fb087211bdd/OMT_MDCR_RY26_P04_V10_Y24_GEO.csv"
+  ],
+  "methodology": [
+    "document",
+    "https://data.cms.gov/sites/default/files/2023-05/c85faaf8-d155-42c6-a0e7-1cf038a976e4/OMT_MDCR_RY23_20230512_Methodology_508.pdf"
+  ],
+  "county-test": [
+    "API test",
+    "https://data.cms.gov/data-api/v1/dataset/841fa537-5f35-4e53-b6ed-25a906132d39/data?filter%5BPrscrbr_Geo_Lvl%5D=County&filter%5BPrscrbr_Geo_Cd%5D=01001&filter%5BBreakout%5D=Overall&filter%5BYear%5D=2024&size=1"
+  ],
+  "county-years": [
+    "coverage",
+    "https://data.cms.gov/data-api/v1/dataset/841fa537-5f35-4e53-b6ed-25a906132d39/data?filter%5BPrscrbr_Geo_Lvl%5D=County&filter%5BPrscrbr_Geo_Cd%5D=01001&filter%5BBreakout%5D=Overall&column=Year&size=50"
+  ],
+  "state-coverage": [
+    "coverage",
+    "https://data.cms.gov/data-api/v1/dataset/841fa537-5f35-4e53-b6ed-25a906132d39/data?filter%5BPrscrbr_Geo_Lvl%5D=State&filter%5BYear%5D=2024&filter%5BBreakout%5D=Overall&column=Prscrbr_Geo_Cd%2CPrscrbr_Geo_Desc&size=100"
+  ],
+  "news-index": [
+    "document",
+    "https://www.cms.gov/sitemap-newsroom.xml"
+  ],
+  "mapping-tool": [
+    "document",
+    "https://data.cms.gov/tools/medicare-part-d-opioid-prescribing-mapping-tool"
+  ],
+  "news-1": [
+    "document",
+    "https://www.cms.gov/sitemap-newsroom.xml?page=1"
+  ],
+  "news-2": [
+    "document",
+    "https://www.cms.gov/sitemap-newsroom.xml?page=2"
+  ],
+  "news-3": [
+    "document",
+    "https://www.cms.gov/sitemap-newsroom.xml?page=3"
+  ],
+  "launch": [
+    "document",
+    "https://www.cms.gov/newsroom/press-releases/new-medicare-part-d-opioid-drug-mapping-tool-available"
+  ],
+  "update": [
+    "document",
+    "https://www.cms.gov/newsroom/press-releases/updated-medicare-part-d-opioid-drug-mapping-tool-unveiled"
+  ],
+  "rural": [
+    "document",
+    "https://www.cms.gov/newsroom/press-releases/opioid-prescribing-mapping-tool-improved-medicaid-rural-data"
+  ],
+  "site-index": [
+    "document",
+    "https://data.cms.gov/sitemap.xml"
+  ],
+  "product-api-guide": [
+    "document",
+    "https://data.cms.gov/summary-statistics-on-use-and-payments/medicare-medicaid-opioid-prescribing-rates/medicare-part-d-opioid-prescribing-rates-by-geography/api-docs"
+  ]
+}

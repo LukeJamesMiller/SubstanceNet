@@ -1,0 +1,82 @@
+[
+  {
+    "original_response": {
+      "address": "https://www.cms.gov/about-cms/web-policies-important-links/web-policies/privacy",
+      "method": "GET",
+      "user_agent": "SubstanceNet-collector (research dataset; University of Missouri-Kansas City)",
+      "status": 200,
+      "utc": "2026-12-03T01:32:28+00:00",
+      "content_length": null,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 215949,
+      "sha256": "a31f4c1b47db6c41970cc2922402d3b9038486fcebd007ceb891b3f4d50da4e6",
+      "kind": "policy",
+      "body_saved": true
+    },
+    "published_copy": "access_test/row_16/evidence/cms-privacy.sanitized.txt",
+    "sanitized_sha256": "5e4e225cd6082743a86cfa1b1a2a9d5ca7a9967a0898574d063bf242b377a598",
+    "sanitized_bytes": 215888,
+    "redaction_count": 1,
+    "method": "Replace only the quoted Mapbox credential value with [REDACTED MAPBOX CREDENTIAL]."
+  },
+  {
+    "original_response": {
+      "address": "https://www.cms.gov/newsroom/press-releases/new-medicare-part-d-opioid-drug-mapping-tool-available",
+      "method": "GET",
+      "user_agent": "SubstanceNet-collector (research dataset; University of Missouri-Kansas City)",
+      "status": 200,
+      "utc": "2026-12-03T01:36:13+00:00",
+      "content_length": null,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 55554,
+      "sha256": "eadb92e5a1665e60c2d6fbc72262a94fcea9a36b78353d49dc0031dfc786d768",
+      "kind": "document",
+      "body_saved": true
+    },
+    "published_copy": "access_test/row_16/evidence/launch.sanitized.txt",
+    "sanitized_sha256": "7918ebbedac2445495712ee7c43138049704a9c6014dd9e9bb8d553ec8793afd",
+    "sanitized_bytes": 55493,
+    "redaction_count": 1,
+    "method": "Replace only the quoted Mapbox credential value with [REDACTED MAPBOX CREDENTIAL]."
+  },
+  {
+    "original_response": {
+      "address": "https://www.cms.gov/newsroom/press-releases/opioid-prescribing-mapping-tool-improved-medicaid-rural-data",
+      "method": "GET",
+      "user_agent": "SubstanceNet-collector (research dataset; University of Missouri-Kansas City)",
+      "status": 200,
+      "utc": "2026-12-03T01:36:16+00:00",
+      "content_length": null,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 57763,
+      "sha256": "14e160a146c0349b8dae7434d060542bf4b42fe24b3ec3f01a6bac049c9d4e7d",
+      "kind": "document",
+      "body_saved": true
+    },
+    "published_copy": "access_test/row_16/evidence/rural.sanitized.txt",
+    "sanitized_sha256": "e2064a0d252a0750bee3d643c4b430bd64b9edbefa7ab438d8372a885d78a5ff",
+    "sanitized_bytes": 57702,
+    "redaction_count": 1,
+    "method": "Replace only the quoted Mapbox credential value with [REDACTED MAPBOX CREDENTIAL]."
+  },
+  {
+    "original_response": {
+      "address": "https://www.cms.gov/newsroom/press-releases/updated-medicare-part-d-opioid-drug-mapping-tool-unveiled",
+      "method": "GET",
+      "user_agent": "SubstanceNet-collector (research dataset; University of Missouri-Kansas City)",
+      "status": 200,
+      "utc": "2026-12-03T01:36:14+00:00",
+      "content_length": null,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 52523,
+      "sha256": "e4e25750c7801adebe9ab8c19d4b376d9d059c82c130fe291962d2b38f804e01",
+      "kind": "document",
+      "body_saved": true
+    },
+    "published_copy": "access_test/row_16/evidence/update.sanitized.txt",
+    "sanitized_sha256": "3c7605885dbfebe1fb72b45115444a6a9e2a12a9ff71857fa852901dcc387e08",
+    "sanitized_bytes": 52462,
+    "redaction_count": 1,
+    "method": "Replace only the quoted Mapbox credential value with [REDACTED MAPBOX CREDENTIAL]."
+  }
+]

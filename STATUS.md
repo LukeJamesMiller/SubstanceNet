@@ -1,12 +1,16 @@
 # SubstanceNet status
 
+## Publication recovery
+
+GitHub rejected unpublished commit `7a82898` because four CMS.gov documentation responses carried a Mapbox credential. Under the recovery instructions at `71b28e7`, the original local history, working tree and worker artifacts were backed up outside the repository with account-only access. The replacement starts at the published status and owner history. Four explicitly labeled sanitized copies replace the original website responses. The [manifest](access_test/row_16/redactions.json) distinguishes the original and public hashes and sizes. No scientific data were redacted. Q-011 and Q-012 now have owner rulings; their tests are next, not waiting for permission.
+
 ## Current phase
 
 Access test. No source list has been fixed. No collector, snapshot, or dataset class exists.
 
 ## Finished
 
-Fifteen of 61 candidate rows have access records.
+Sixteen of 61 candidate rows have access records.
 
 - [Row 1: Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk](access_test/row_01/record.md). Ready. Four file requests returned data.
 - [Row 2: Census county population estimates](access_test/row_02/record.md). Ready by bulk file. The main workbook and the suggested extension for age, sex, and race returned data in separate tests. Neither file route needs a key.
@@ -25,7 +29,9 @@ Fifteen of 61 candidate rows have access records.
 
 - [Row 15: CDC buprenorphine and naloxone dispensing rates](access_test/row_15/record.md). Needs Luke. Both state maps cover six annual periods, 2019–2024. Neither map description identifies a county table. The reuse notices and numerical tests wait on Q-012.
 
-[`access_test/progress.json`](access_test/progress.json) indexes investigated rows. [`access_test/SUMMARY.md`](access_test/SUMMARY.md) lists all 61 candidates. Rows 16 through 61 remain untested. Two suggested extensions remain uninvestigated: rows 36 and 46.
+- [Row 16: CMS Medicare Part D opioid prescribing rates by geography](access_test/row_16/record.md). Ready. The dated API returned one overall rate for Autauga County in 2024. It returned 12 annual labels for that county (2013–2024), eight in scope. The public CSV covers multiple data years and is 34,083,649 bytes.
+
+[`access_test/progress.json`](access_test/progress.json) indexes investigated rows. [`access_test/SUMMARY.md`](access_test/SUMMARY.md) lists all 61 candidates. Rows 17 through 61 remain untested. Two suggested extensions remain uninvestigated: rows 36 and 46.
 
 ## Recovery
 
@@ -46,6 +52,8 @@ The previous run stopped on the HUD User API token exposure in `da57bab`. The CD
 
 - **CDC buprenorphine and naloxone dispensing rates:** the national overview, both CDC website policy pages and CDC website robots returned HTTP 403. Header requests for both state map pages also returned 403. CDC Search robots returned 404. CDC Search describes 50 states and the District of Columbia in both maps, 2019–2024. It does not identify a county table for either medicine. The portal and syndication searches found no matching numerical route. The agency materials policy excerpt includes substantive-content and free-availability requirements beyond the approved ordinary attribution and non-endorsement. Neither table’s own reuse notice was accessible. No state data export or data API request was made. [Q-012](QUESTIONS.md#q-012-open) asks for a signed-out check of the table notices and links. Reassess the terms before testing either state series. See the [request log](access_test/row_15/record.md#request-log) for each response.
 
+- **CMS Medicare Part D opioid prescribing rates by geography:** the first data portal robots GET returned HTTP 302. The probe stopped three documentation actions locally until the linked rules returned HTTP 200. Three CMS.gov policy leads and one metadata search returned 404. The product, alternate product path, map lead and product API documentation returned only JavaScript shells. The HHS catalog search did not identify the product in the returned page. The current CMS catalog GET stopped at the 10 MB reader's size/length check without a saved body. Both catalog HEADs and the CSV HEAD returned no length. The [CMS version 1.1 catalog, API FAQ and government works notice](access_test/row_16/record.md#permission-and-attribution) establish the license; ordinary non-endorsement is approved. The resources API supplies the CSV size. All three data API tests passed. If selected, rediscover the dated file before collection; the legacy catalog is scheduled to retire March 31, 2027. Check county coverage, suppression markers and earlier release files. The year projection verifies observations, not historical publication vintages. No owner action is needed.
+
 Luke’s operator controls at `0644590` approve ordinary attribution, source citation and non-endorsement conditions. Record and observe those conditions. They do not, on their own, require another permission request.
 
 ## In progress
@@ -60,27 +68,27 @@ Q-001 through Q-010 have been acted on. No owner-supplied access test evidence i
 
 ## Next work
 
-Test row 16, CMS Medicare Part D opioid prescribing rates by geography. It is the first untested candidate. The CDC WONDER droplet and coverage limitations remain separate technical work. Collection still waits for the fixed-source-list ruling.
+Test row 17, CMS Medicaid opioid prescribing rates by geography. It is the first untested candidate. The CDC WONDER droplet and coverage limitations remain separate technical work. Collection still waits for the fixed-source-list ruling.
 
 <!-- substancenet-supervisor-status:start -->
 ## Supervisor Status
 
-- **State:** failed
-- **Run:** 20261203T021829Z-52352a4b
-- **Updated (UTC):** 2026-12-03T02:18:53.539540+00:00
+- **State:** running
+- **Run:** 20261203T022819Z-35c5d659
+- **Updated (UTC):** 2026-12-03T02:28:20.822166+00:00
 - **Completed work units:** 0
 - **Source progress:** 16/61 investigated; 14 Ready; 0 Deferred; 2 Needs Luke; 0 No route; 0 Out
-- **Ordinary work published:** 0 project publication operation(s) completed. Unfinished changes, if any, remain local.
-- **Run report path:** results/20261203T021829Z-52352a4b.md
-- **Run API estimate:** $0.357218
+- **Ordinary work published:** No publication has been attempted in this run yet.
+- **Run report path:** results/20261203T022819Z-35c5d659.md
+- **Run API estimate:** $0.000000
 - **Project API estimate:** $62.685504
 
 **Reason**
 
-IntegrityFailure: Stopped before merging or publishing. GitHub push protection identified a Mapbox secret access token in four CMS.gov responses in local commit 7a82898. The owner override covers only the separate HUD incident in da57bab. Status and run reports were preserved locally in ba802d9; no history was rewritten. Owner recovery is required before source testing resumes.
+The manually initiated supervisor run is active.
 
 **Next action**
 
-Resolve or explicitly override the reported blocker, then rerun with --resume-incomplete.
+See the project progress below and the current run report.
 
 <!-- substancenet-supervisor-status:end -->

@@ -1,0 +1,3112 @@
+{
+  "results" :
+    [
+      {
+        "resource" :
+          {
+            "name" : "Hospital General Information",
+            "id" : "n7m7-8qpq",
+            "resource_name" : null,
+            "parent_fxf" : [],
+            "description" : "A list of all hospitals that have been registered with Medicare. The list includes addresses, phone numbers, hospital type, and overall hospital rating.",
+            "attribution" : null,
+            "attribution_link" : null,
+            "contact_email" : "pfs@cms.gov",
+            "type" : "href",
+            "updatedAt" : "2025-07-23T00:13:01.000Z",
+            "createdAt" : "2025-07-14T10:23:26.000Z",
+            "metadata_updated_at" : "2025-07-23T00:13:01.000Z",
+            "data_updated_at" : "2025-07-14T10:23:26.000Z",
+            "page_views" :
+              {
+                "page_views_last_week" : 81,
+                "page_views_last_month" : 341,
+                "page_views_total" : 4767,
+                "page_views_last_week_log" : 6.357552004618085,
+                "page_views_last_month_log" : 8.417852514885897,
+                "page_views_total_log" : 12.219168520462162
+              },
+            "columns_name" : [],
+            "columns_field_name" : [],
+            "columns_datatype" : [],
+            "columns_description" : [],
+            "columns_format" : [],
+            "download_count" : 0,
+            "provenance" : "official",
+            "lens_view_type" : "href",
+            "lens_display_type" : "href",
+            "locked" : false,
+            "backend" : "not_a_dataset",
+            "blob_mime_type" : null,
+            "hide_from_data_json" : false,
+            "publication_date" : "2025-07-14T10:23:27.000Z"
+          },
+        "classification" :
+          {
+            "categories" : [],
+            "tags" : [],
+            "domain_category" : "CMS",
+            "domain_tags" :
+              [
+                "cms",
+                "medicare-providers",
+                "hospital-directory",
+                "hospital-locations",
+                "hospital-ratings"
+              ],
+            "domain_metadata" :
+              [
+                {
+                  "key" : "Archive_Archive-Repository",
+                  "value" : "https://healthdata.gov/d/aggt-sye7"
+                },
+                {
+                  "key" : "DCAT-2.0_Type",
+                  "value" : "AdministrativeRecordData"
+                },
+                { "key" : "DCAT-2.0_Owner", "value" : "CMS" },
+                { "key" : "DCAT-2.0_Language", "value" : "en-US" },
+                {
+                  "key" : "DCAT-2.0_Access-Rights",
+                  "value" : "Public - No restrictions on access"
+                },
+                {
+                  "key" : "Common-Core_Contact-Email",
+                  "value" : "pfs@cms.gov"
+                },
+                { "key" : "Common-Core_Program-Code", "value" : "009:078" },
+                {
+                  "key" : "Common-Core_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core_Publisher",
+                  "value" : "Centers for Medicare & Medicaid Services (CMS)"
+                },
+                { "key" : "Common-Core_Bureau-Code", "value" : "009:38" },
+                { "key" : "Common-Core_Contact-Name", "value" : "CMS" }
+              ]
+          },
+        "metadata" :
+          {
+            "domain" : "healthdata.gov",
+            "additional_access_points" :
+              [
+                {
+                  "urls" :
+                    {
+                      "Download Official Source ⬇️ (CSV)" : "https://data.cms.gov/provider-data/sites/default/files/resources/893c372430d9d71a1c52737d01239d47_1745467507/Hospital_General_Information.csv"
+                    },
+                  "description" : "Visit the original government dataset for complete information, documentation, and data access.",
+                  "title" : "Official Government Data Source"
+                }
+              ],
+            "access_points" :
+              {
+                "Download Official Source ⬇️ (CSV)" : "https://data.cms.gov/provider-data/sites/default/files/resources/893c372430d9d71a1c52737d01239d47_1745467507/Hospital_General_Information.csv"
+              }
+          },
+        "permalink" : "https://healthdata.gov/d/n7m7-8qpq",
+        "link" : "https://healthdata.gov/CMS/Hospital-General-Information/n7m7-8qpq",
+        "owner" :
+          {
+            "id" : "i4xc-kysp",
+            "user_type" : "team",
+            "display_name" : "Centers for Medicare & Medicaid Services (CMS)"
+          },
+        "creator" :
+          {
+            "id" : "i4xc-kysp",
+            "user_type" : "team",
+            "display_name" : "Centers for Medicare & Medicaid Services (CMS)"
+          }
+      },
+      {
+        "resource" :
+          {
+            "name" : "Benzodiazepines in Combination with Opioid Pain Relievers or Alcohol: Greater Risk of More Serious ED Visit Outcomes",
+            "id" : "9dw6-tcew",
+            "resource_name" : null,
+            "parent_fxf" : [],
+            "description" : "This short report examines emergency department (ED) visits involving benzodiazepines, which are medications prescribed to relieve symptoms of anxiety, panic attacks and seizures.  It looks at the effect of combining benzodiazepines with opioid pain relievers or alcohol, both substances that also depress the central nervous system.  The report quantifies the increased risk of more serious outcomes such as hospitalization or, rarely, death in the ED, when benzodiazepines are combined with alcohol or opioid pain relievers.  The relationship between the patient’s age and the risk of more serious outcomes  between the risk of more serious outcomes and the age of the patient is also described.",
+            "attribution" : null,
+            "attribution_link" : null,
+            "contact_email" : "SAMHSAInfo@samhsa.hhs.gov",
+            "type" : "href",
+            "updatedAt" : "2025-09-06T00:33:01.000Z",
+            "createdAt" : "2025-07-14T01:27:21.000Z",
+            "metadata_updated_at" : "2025-09-06T00:33:01.000Z",
+            "data_updated_at" : "2025-07-14T01:27:21.000Z",
+            "page_views" :
+              {
+                "page_views_last_week" : 11,
+                "page_views_last_month" : 55,
+                "page_views_total" : 928,
+                "page_views_last_week_log" : 3.5849625007211565,
+                "page_views_last_month_log" : 5.807354922057605,
+                "page_views_total_log" : 9.859534786382653
+              },
+            "columns_name" : [],
+            "columns_field_name" : [],
+            "columns_datatype" : [],
+            "columns_description" : [],
+            "columns_format" : [],
+            "download_count" : 0,
+            "provenance" : "official",
+            "lens_view_type" : "href",
+            "lens_display_type" : "href",
+            "locked" : false,
+            "backend" : "not_a_dataset",
+            "blob_mime_type" : null,
+            "hide_from_data_json" : false,
+            "publication_date" : "2025-07-14T01:27:21.000Z"
+          },
+        "classification" :
+          {
+            "categories" : [],
+            "tags" : [],
+            "domain_category" : "SAMHSA",
+            "domain_tags" :
+              [
+                "benzodiazepine-overdose",
+                "substance-use-outcomes",
+                "samhsa",
+                "opioid-benzodiazepine",
+                "emergency-department-visits"
+              ],
+            "domain_metadata" :
+              [
+                {
+                  "key" : "Archive_Archive-Repository",
+                  "value" : "https://healthdata.gov/d/vhmd-r2fq"
+                },
+                { "key" : "DCAT-2.0_Type", "value" : "ArchivedData" },
+                { "key" : "DCAT-2.0_Owner", "value" : "SAMHSA" },
+                { "key" : "DCAT-2.0_Language", "value" : "en-US" },
+                {
+                  "key" : "DCAT-2.0_Access-Rights",
+                  "value" : "Public - No restrictions on access"
+                },
+                {
+                  "key" : "Common-Core_Contact-Email",
+                  "value" : "SAMHSAInfo@samhsa.hhs.gov"
+                },
+                { "key" : "Common-Core_Program-Code", "value" : "009:068" },
+                {
+                  "key" : "Common-Core_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core_Publisher",
+                  "value" : "Substance Abuse and Mental Health Services Administration"
+                },
+                { "key" : "Common-Core_Bureau-Code", "value" : "009:30" },
+                { "key" : "Common-Core_Contact-Name", "value" : "SAMHSA" },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-URI",
+                  "value" : "https://www.samhsa.gov/data/report/benzodiazepines-combination-opioid-pain-relievers-or-alcohol-greater-risk-more-serious-ed"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-Title",
+                  "value" : "samhsa.gov"
+                },
+                {
+                  "key" : "Harvest-Source_Last-Harvest-Performed",
+                  "value" : "2025-07-14 01:27:21"
+                }
+              ]
+          },
+        "metadata" :
+          {
+            "domain" : "healthdata.gov",
+            "additional_access_points" :
+              [
+                {
+                  "urls" :
+                    {
+                      "View Data Source" : "https://www.samhsa.gov/data/report/benzodiazepines-combination-opioid-pain-relievers-or-alcohol-greater-risk-more-serious-ed"
+                    },
+                  "description" : "Visit the original government dataset for complete information, documentation, and data access.",
+                  "title" : "Official Government Data Source"
+                }
+              ],
+            "access_points" :
+              {
+                "View Data Source" : "https://www.samhsa.gov/data/report/benzodiazepines-combination-opioid-pain-relievers-or-alcohol-greater-risk-more-serious-ed"
+              }
+          },
+        "permalink" : "https://healthdata.gov/d/9dw6-tcew",
+        "link" : "https://healthdata.gov/SAMHSA/Benzodiazepines-in-Combination-with-Opioid-Pain-Re/9dw6-tcew",
+        "owner" :
+          {
+            "id" : "qe8w-2vr9",
+            "user_type" : "team",
+            "display_name" : "Substance Abuse and Mental Health Services Administration (SAMHSA)"
+          },
+        "creator" :
+          {
+            "id" : "qe8w-2vr9",
+            "user_type" : "team",
+            "display_name" : "Substance Abuse and Mental Health Services Administration (SAMHSA)"
+          }
+      },
+      {
+        "resource" :
+          {
+            "name" : "Medicare Appeals Council Decisions",
+            "id" : "b8ey-rqrx",
+            "resource_name" : null,
+            "parent_fxf" : [],
+            "description" : "<p>Decisions of the Departmental Appeals Board's Medicare Appeals Council involving claims for entitlement to Medicare and individual claims for Medicare coverage and payment filed by beneficiaries or health care providers/suppliers.</p>",
+            "attribution" : null,
+            "attribution_link" : null,
+            "contact_email" : "mailto:HealthData@hhs.gov",
+            "type" : "href",
+            "updatedAt" : "2023-07-25T20:47:22.000Z",
+            "createdAt" : "2021-02-13T06:30:47.000Z",
+            "metadata_updated_at" : "2023-07-25T20:47:22.000Z",
+            "data_updated_at" : "2021-02-13T06:30:47.000Z",
+            "page_views" :
+              {
+                "page_views_last_week" : 16,
+                "page_views_last_month" : 95,
+                "page_views_total" : 2658,
+                "page_views_last_week_log" : 4.08746284125034,
+                "page_views_last_month_log" : 6.584962500721156,
+                "page_views_total_log" : 11.376668061857668
+              },
+            "columns_name" : [],
+            "columns_field_name" : [],
+            "columns_datatype" : [],
+            "columns_description" : [],
+            "columns_format" : [],
+            "download_count" : 0,
+            "provenance" : "official",
+            "lens_view_type" : "href",
+            "lens_display_type" : "href",
+            "locked" : false,
+            "backend" : "not_a_dataset",
+            "blob_mime_type" : null,
+            "hide_from_data_json" : false,
+            "publication_date" : "2021-02-13T06:30:47.000Z"
+          },
+        "classification" :
+          {
+            "categories" : [],
+            "tags" : [],
+            "domain_tags" :
+              [
+                "physician",
+                "administrative",
+                "adopt",
+                "affirm",
+                "alj",
+                "ambulance",
+                "appeal",
+                "appropriate",
+                "approval",
+                "beneficiary",
+                "benefit",
+                "billing",
+                "bipa",
+                "charge",
+                "claim",
+                "cmp",
+                "cms",
+                "code",
+                "collect",
+                "contractor",
+                "coverage",
+                "dab",
+                "decision",
+                "determination",
+                "device",
+                "disallow",
+                "dismiss",
+                "doctor",
+                "drug",
+                "emergency",
+                "enrollee",
+                "enrollment",
+                "entitlement",
+                "fee",
+                "health care",
+                "hearing",
+                "hmo",
+                "home health",
+                "hospice",
+                "hospital",
+                "insurance",
+                "irmaa",
+                "judge",
+                "law",
+                "lcd",
+                "mac",
+                "medical equipment",
+                "medically necessary",
+                "medicare",
+                "modify",
+                "ncd",
+                "plan",
+                "nursing facility",
+                "nursing home",
+                "omha",
+                "part a",
+                "part b",
+                "part c",
+                "part d",
+                "participation",
+                "patient",
+                "surgery",
+                "supplier",
+                "stabilization",
+                "ssa",
+                "service",
+                "schip",
+                "review",
+                "repay",
+                "reimbursement",
+                "recipient",
+                "reasonable",
+                "qic",
+                "provider",
+                "procedure",
+                "prescription",
+                "payment"
+              ],
+            "domain_metadata" :
+              [
+                {
+                  "key" : "Archive_Archive-Repository",
+                  "value" : "https://healthdata.gov/d/pgg2-pexj"
+                },
+                {
+                  "key" : "Common-Core_Contact-Email",
+                  "value" : "mailto:HealthData@hhs.gov"
+                },
+                {
+                  "key" : "Common-Core_License",
+                  "value" : "https://opendatacommons.org/licenses/odbl/1.0/"
+                },
+                { "key" : "Common-Core_Program-Code", "value" : "009:078" },
+                {
+                  "key" : "Common-Core_Described-By",
+                  "value" : "http://www.hhs.gov/dab/divisions/medicareoperations/macdecisions/mac_decisions.html#overpayment_claims"
+                },
+                {
+                  "key" : "Common-Core_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core_Temporal-Applicability",
+                  "value" : "2003-06-11T00:00:00-04:00/2003-06-11T00:00:00-04:00"
+                },
+                { "key" : "Common-Core_Is-Quality-Data", "value" : "true" },
+                {
+                  "key" : "Common-Core_Unique-Identifier",
+                  "value" : "22ed0b95-e0da-4838-88bf-4e37c931b3f3"
+                },
+                {
+                  "key" : "Common-Core_Publisher",
+                  "value" : "Department of Health & Human Services"
+                },
+                {
+                  "key" : "Common-Core_Homepage",
+                  "value" : "https://healthdata.gov/dataset/medicare-appeals-council-decisions"
+                },
+                {
+                  "key" : "Common-Core_Theme",
+                  "value" : "Health,Medicare,Hospital"
+                },
+                { "key" : "Common-Core_Bureau-Code", "value" : "009:00" },
+                { "key" : "Common-Core_Issued", "value" : "2012-05-30" },
+                { "key" : "Common-Core_Contact-Name", "value" : "admin" },
+                {
+                  "key" : "Additional-Info_Technical-Documentation",
+                  "value" : "http://www.hhs.gov/dab/divisions/medicareoperations/index.html"
+                },
+                {
+                  "key" : "Additional-Info_Migration-Notes-JSON",
+                  "value" : "{\"datadotgovid1\": \"5450\", \"datadotgovid2\": \"5nkw-p3cy\", \"Coverage Period End\": \"09/22/2010 (or present)\"}"
+                },
+                {
+                  "key" : "Additional-Info_Agency-Program-URL",
+                  "value" : "http://www.hhs.gov/dab"
+                },
+                {
+                  "key" : "Additional-Info_Date-Released",
+                  "value" : "2003-01-01 00:00:00"
+                },
+                {
+                  "key" : "Additional-Info_Date-Updated",
+                  "value" : "2010-09-22 00:00:00"
+                },
+                {
+                  "key" : "Additional-Info_Unit-of-Analysis",
+                  "value" : "decision"
+                },
+                { "key" : "Additional-Info_hd2-workflow-id", "value" : "701" },
+                {
+                  "key" : "Dataset-Information_Author",
+                  "value" : "Department of Health & Human Services"
+                },
+                {
+                  "key" : "Dataset-Information_Granularity",
+                  "value" : "City"
+                }
+              ]
+          },
+        "metadata" :
+          {
+            "domain" : "healthdata.gov",
+            "additional_access_points" :
+              [
+                {
+                  "urls" :
+                    {
+                      "query tool" : "http://www.hhs.gov/dab/divisions/medicareoperations/macdecisions/mac_decisions.html#overpayment_claims"
+                    },
+                  "title" : "Query Tool "
+                }
+              ]
+          },
+        "permalink" : "https://healthdata.gov/d/b8ey-rqrx",
+        "link" : "https://healthdata.gov/dataset/Medicare-Appeals-Council-Decisions/b8ey-rqrx",
+        "owner" :
+          {
+            "id" : "taan-vh9z",
+            "user_type" : "team",
+            "display_name" : "HHS Office of the Chief Data Officer"
+          },
+        "creator" :
+          {
+            "id" : "taan-vh9z",
+            "user_type" : "team",
+            "display_name" : "HHS Office of the Chief Data Officer"
+          }
+      },
+      {
+        "resource" :
+          {
+            "name" : "Home Health Care Agencies",
+            "id" : "h8ke-ii5g",
+            "resource_name" : null,
+            "parent_fxf" : [],
+            "description" : "A list of all Home Health Agencies that have been registered with Medicare. The list includes addresses, phone numbers, and quality measure ratings for each agency.",
+            "attribution" : null,
+            "attribution_link" : null,
+            "contact_email" : "pfs@cms.gov",
+            "type" : "href",
+            "updatedAt" : "2025-07-23T00:12:23.000Z",
+            "createdAt" : "2025-07-14T10:14:47.000Z",
+            "metadata_updated_at" : "2025-07-23T00:12:23.000Z",
+            "data_updated_at" : "2025-07-14T10:14:47.000Z",
+            "page_views" :
+              {
+                "page_views_last_week" : 74,
+                "page_views_last_month" : 254,
+                "page_views_total" : 2414,
+                "page_views_last_week_log" : 6.22881869049588,
+                "page_views_last_month_log" : 7.994353436858858,
+                "page_views_total_log" : 11.237807473723135
+              },
+            "columns_name" : [],
+            "columns_field_name" : [],
+            "columns_datatype" : [],
+            "columns_description" : [],
+            "columns_format" : [],
+            "download_count" : 0,
+            "provenance" : "official",
+            "lens_view_type" : "href",
+            "lens_display_type" : "href",
+            "locked" : false,
+            "backend" : "not_a_dataset",
+            "blob_mime_type" : null,
+            "hide_from_data_json" : false,
+            "publication_date" : "2025-07-14T10:14:48.000Z"
+          },
+        "classification" :
+          {
+            "categories" : [],
+            "tags" : [],
+            "domain_category" : "CMS",
+            "domain_tags" :
+              [
+                "cms",
+                "healthcare-facilities",
+                "home-health",
+                "medicare-providers",
+                "quality-measures"
+              ],
+            "domain_metadata" :
+              [
+                {
+                  "key" : "Archive_Archive-Repository",
+                  "value" : "https://healthdata.gov/d/sdi8-yjfa"
+                },
+                {
+                  "key" : "DCAT-2.0_Type",
+                  "value" : "AdministrativeRecordData"
+                },
+                { "key" : "DCAT-2.0_Owner", "value" : "CMS" },
+                { "key" : "DCAT-2.0_Language", "value" : "en-US" },
+                {
+                  "key" : "DCAT-2.0_Access-Rights",
+                  "value" : "Public - No restrictions on access"
+                },
+                {
+                  "key" : "Common-Core_Contact-Email",
+                  "value" : "pfs@cms.gov"
+                },
+                { "key" : "Common-Core_Program-Code", "value" : "009:078" },
+                {
+                  "key" : "Common-Core_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core_Publisher",
+                  "value" : "Centers for Medicare & Medicaid Services (CMS)"
+                },
+                { "key" : "Common-Core_Bureau-Code", "value" : "009:38" },
+                { "key" : "Common-Core_Contact-Name", "value" : "CMS" }
+              ]
+          },
+        "metadata" :
+          {
+            "domain" : "healthdata.gov",
+            "additional_access_points" :
+              [
+                {
+                  "urls" :
+                    {
+                      "Download Official Source ⬇️ (CSV)" : "https://data.cms.gov/provider-data/sites/default/files/resources/26acbb8100e45f6662dea5e7e82711a3_1744063506/HH_Provider_Apr2025.csv"
+                    },
+                  "description" : "Visit the original government dataset for complete information, documentation, and data access.",
+                  "title" : "Official Government Data Source"
+                }
+              ],
+            "access_points" :
+              {
+                "Download Official Source ⬇️ (CSV)" : "https://data.cms.gov/provider-data/sites/default/files/resources/26acbb8100e45f6662dea5e7e82711a3_1744063506/HH_Provider_Apr2025.csv"
+              }
+          },
+        "permalink" : "https://healthdata.gov/d/h8ke-ii5g",
+        "link" : "https://healthdata.gov/CMS/Home-Health-Care-Agencies/h8ke-ii5g",
+        "owner" :
+          {
+            "id" : "i4xc-kysp",
+            "user_type" : "team",
+            "display_name" : "Centers for Medicare & Medicaid Services (CMS)"
+          },
+        "creator" :
+          {
+            "id" : "i4xc-kysp",
+            "user_type" : "team",
+            "display_name" : "Centers for Medicare & Medicaid Services (CMS)"
+          }
+      },
+      {
+        "resource" :
+          {
+            "name" : "Medicare Appeals Council Decisions",
+            "id" : "muyb-7t3h",
+            "resource_name" : null,
+            "parent_fxf" : [],
+            "description" : "<p>Decisions of the Departmental Appeals Board's Medicare Appeals Council involving claims for entitlement to Medicare and individual claims for Medicare coverage and payment filed by beneficiaries or health care providers/suppliers.</p>",
+            "attribution" : null,
+            "attribution_link" : null,
+            "contact_email" : "mailto:HealthData@hhs.gov",
+            "type" : "href",
+            "updatedAt" : "2023-07-25T16:03:18.000Z",
+            "createdAt" : "2021-02-13T06:32:45.000Z",
+            "metadata_updated_at" : "2023-07-25T16:03:18.000Z",
+            "data_updated_at" : "2021-02-13T06:32:45.000Z",
+            "page_views" :
+              {
+                "page_views_last_week" : 12,
+                "page_views_last_month" : 122,
+                "page_views_total" : 995,
+                "page_views_last_week_log" : 3.700439718141092,
+                "page_views_last_month_log" : 6.94251450533924,
+                "page_views_total_log" : 9.960001932068081
+              },
+            "columns_name" : [],
+            "columns_field_name" : [],
+            "columns_datatype" : [],
+            "columns_description" : [],
+            "columns_format" : [],
+            "download_count" : 0,
+            "provenance" : "official",
+            "lens_view_type" : "href",
+            "lens_display_type" : "href",
+            "locked" : false,
+            "backend" : "not_a_dataset",
+            "blob_mime_type" : null,
+            "hide_from_data_json" : false,
+            "publication_date" : "2021-02-13T06:32:45.000Z"
+          },
+        "classification" :
+          {
+            "categories" : [],
+            "tags" : [],
+            "domain_tags" :
+              [
+                "hmo",
+                "hospice",
+                "hospital",
+                "insurance",
+                "irmaa",
+                "judge",
+                "law",
+                "lcd",
+                "mac",
+                "medical equipment",
+                "medically necessary",
+                "medicare",
+                "modify",
+                "ncd",
+                "nursing facility",
+                "nursing home",
+                "omha",
+                "part a",
+                "part b",
+                "part c",
+                "part d",
+                "participation",
+                "patient",
+                "payment",
+                "physician",
+                "supplier",
+                "stabilization",
+                "ssa",
+                "service",
+                "schip",
+                "review",
+                "repay",
+                "reimbursement",
+                "recipient",
+                "reasonable",
+                "qic",
+                "provider",
+                "procedure",
+                "prescription",
+                "plan",
+                "surgery",
+                "administrative",
+                "adopt",
+                "affirm",
+                "alj",
+                "ambulance",
+                "appeal",
+                "appropriate",
+                "approval",
+                "beneficiary",
+                "benefit",
+                "billing",
+                "bipa",
+                "charge",
+                "claim",
+                "cmp",
+                "cms",
+                "code",
+                "collect",
+                "contractor",
+                "coverage",
+                "dab",
+                "decision",
+                "determination",
+                "device",
+                "disallow",
+                "dismiss",
+                "doctor",
+                "drug",
+                "emergency",
+                "enrollee",
+                "enrollment",
+                "entitlement",
+                "fee",
+                "health care",
+                "hearing",
+                "home health"
+              ],
+            "domain_metadata" :
+              [
+                {
+                  "key" : "Archive_Archive-Repository",
+                  "value" : "https://healthdata.gov/d/ewhd-en8z"
+                },
+                {
+                  "key" : "Common-Core_Contact-Email",
+                  "value" : "mailto:HealthData@hhs.gov"
+                },
+                {
+                  "key" : "Common-Core_License",
+                  "value" : "https://opendatacommons.org/licenses/odbl/1.0/"
+                },
+                { "key" : "Common-Core_Program-Code", "value" : "009:111" },
+                {
+                  "key" : "Common-Core_Described-By",
+                  "value" : "http://www.hhs.gov/dab/divisions/medicareoperations/macdecisions/mac_decisions.html#overpayment_claims"
+                },
+                {
+                  "key" : "Common-Core_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core_Temporal-Applicability",
+                  "value" : "2003-06-11T00:00:00-04:00/2003-06-11T00:00:00-04:00"
+                },
+                { "key" : "Common-Core_Is-Quality-Data", "value" : "true" },
+                {
+                  "key" : "Common-Core_Unique-Identifier",
+                  "value" : "92cece16-e224-4a1d-92ae-d48f2b18bfb3"
+                },
+                {
+                  "key" : "Common-Core_Publisher",
+                  "value" : "Department of Health & Human Services"
+                },
+                {
+                  "key" : "Common-Core_Homepage",
+                  "value" : "https://healthdata.gov/dataset/medicare-appeals-council-decisions-0"
+                },
+                {
+                  "key" : "Common-Core_Theme",
+                  "value" : "Health,Medicare,Hospital"
+                },
+                { "key" : "Common-Core_Bureau-Code", "value" : "009:00" },
+                { "key" : "Common-Core_Issued", "value" : "2012-05-30" },
+                { "key" : "Common-Core_Contact-Name", "value" : "admin" },
+                {
+                  "key" : "Additional-Info_Technical-Documentation",
+                  "value" : "http://www.hhs.gov/dab/divisions/medicareoperations/index.html"
+                },
+                {
+                  "key" : "Additional-Info_Migration-Notes-JSON",
+                  "value" : "{\"datadotgovid1\": \"4155\", \"datadotgovid2\": \"hvtn-fpgs\", \"Coverage Period End\": \"09/22/2010 (or present)\"}"
+                },
+                {
+                  "key" : "Additional-Info_Agency-Program-URL",
+                  "value" : "http://www.hhs.gov/dab"
+                },
+                {
+                  "key" : "Additional-Info_Date-Released",
+                  "value" : "2003-01-01 00:00:00"
+                },
+                {
+                  "key" : "Additional-Info_Date-Updated",
+                  "value" : "2010-09-22 00:00:00"
+                },
+                {
+                  "key" : "Additional-Info_Unit-of-Analysis",
+                  "value" : "decision"
+                },
+                { "key" : "Additional-Info_hd2-workflow-id", "value" : "597" },
+                {
+                  "key" : "Dataset-Information_Author",
+                  "value" : "Department of Health & Human Services"
+                },
+                {
+                  "key" : "Dataset-Information_Granularity",
+                  "value" : "City"
+                }
+              ]
+          },
+        "metadata" :
+          {
+            "domain" : "healthdata.gov",
+            "additional_access_points" :
+              [
+                {
+                  "urls" :
+                    {
+                      "query tool" : "http://www.hhs.gov/dab/divisions/medicareoperations/macdecisions/mac_decisions.html#overpayment_claims"
+                    },
+                  "title" : "Query Tool "
+                }
+              ]
+          },
+        "permalink" : "https://healthdata.gov/d/muyb-7t3h",
+        "link" : "https://healthdata.gov/dataset/Medicare-Appeals-Council-Decisions/muyb-7t3h",
+        "owner" :
+          {
+            "id" : "taan-vh9z",
+            "user_type" : "team",
+            "display_name" : "HHS Office of the Chief Data Officer"
+          },
+        "creator" :
+          {
+            "id" : "taan-vh9z",
+            "user_type" : "team",
+            "display_name" : "HHS Office of the Chief Data Officer"
+          }
+      },
+      {
+        "resource" :
+          {
+            "name" : "VEHSS Medicare Fee for Service + Advantage (100%)",
+            "id" : "xnp2-hute",
+            "resource_name" : null,
+            "parent_fxf" : [],
+            "description" : "2021. This dataset is a de-identified summary table of vision and eye health data indicators from Medicare claims and encounters, stratified by all available combinations of age group, race/ethnicity, gender, and state. Medicare FFS + Advantage data for VEHSS includes beneficiaries who were fully enrolled in Medicare Part B (Fee-for-Service (FFS)) or Medicare Part C (Medicare Advantage) for the duration of the year. Medicare claims provide a convenience sample that is approximately representative of the US population aged 65 and older, and contains data for certain individuals younger than age 65 who are eligible for Medicare for other reasons, including disability due to blindness.  Medicare data for VEHSS include Service Utilization and Medical Diagnoses indicators. Data were suppressed for de-identification to ensure protection of patient privacy. Data will be updated as it becomes available. Historical data for Medicare FFS only is available on VEHSS from 2014.  Detailed information on VEHSS Medicare analyses can be found on the VEHSS Medicare webpage (cdc.gov/visionhealth/vehss/data/claims/medicare.html). Information on available Medicare claims data can be found on the ResDac website (www.resdac.org). The VEHSS Medicare dataset was last updated May 2025.",
+            "attribution" : "data.cdc.gov",
+            "attribution_link" : null,
+            "contact_email" : "ddtpubsmailbox@cdc.gov",
+            "type" : "href",
+            "updatedAt" : "2026-09-23T04:00:42.000Z",
+            "createdAt" : "2025-07-12T04:00:17.000Z",
+            "metadata_updated_at" : "2026-09-23T04:00:42.000Z",
+            "data_updated_at" : "2025-07-12T04:00:17.000Z",
+            "page_views" :
+              {
+                "page_views_last_week" : 1,
+                "page_views_last_month" : 9,
+                "page_views_total" : 673,
+                "page_views_last_week_log" : 1.0,
+                "page_views_last_month_log" : 3.3219280948873626,
+                "page_views_total_log" : 9.396604781181859
+              },
+            "columns_name" : [],
+            "columns_field_name" : [],
+            "columns_datatype" : [],
+            "columns_description" : [],
+            "columns_format" : [],
+            "download_count" : 0,
+            "provenance" : "official",
+            "lens_view_type" : "href",
+            "lens_display_type" : "href",
+            "locked" : false,
+            "backend" : "not_a_dataset",
+            "blob_mime_type" : null,
+            "hide_from_data_json" : false,
+            "publication_date" : "2025-07-12T04:00:17.000Z"
+          },
+        "classification" :
+          {
+            "categories" : [],
+            "tags" : [],
+            "domain_category" : "CDC",
+            "domain_tags" : [],
+            "domain_metadata" :
+              [
+                {
+                  "key" : "Archive_Archive-Repository",
+                  "value" : "https://healthdata.gov/d/psm4-pv4x"
+                },
+                {
+                  "key" : "Common-Core_Contact-Email",
+                  "value" : "ddtpubsmailbox@cdc.gov"
+                },
+                { "key" : "Common-Core_Last-Update", "value" : "2026-09-22" },
+                {
+                  "key" : "Common-Core_License",
+                  "value" : "http://opendatacommons.org/licenses/odbl/1.0/"
+                },
+                { "key" : "Common-Core_Program-Code", "value" : "009:020" },
+                {
+                  "key" : "Common-Core_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core_Unique-Identifier",
+                  "value" : "https://data.cdc.gov/api/views/8gpz-j2fr"
+                },
+                {
+                  "key" : "Common-Core_Publisher",
+                  "value" : "Centers for Disease Control and Prevention"
+                },
+                {
+                  "key" : "Common-Core_Homepage",
+                  "value" : "https://data.cdc.gov/d/8gpz-j2fr"
+                },
+                {
+                  "key" : "Common-Core_Theme",
+                  "value" : "Vision & Eye Health"
+                },
+                { "key" : "Common-Core_Bureau-Code", "value" : "009:20" },
+                { "key" : "Common-Core_Issued", "value" : "2025-07-16" },
+                {
+                  "key" : "Common-Core_Data-Standard",
+                  "value" : "More information on Medicare restricted files can be found at https://resdac.org/"
+                },
+                {
+                  "key" : "Common-Core_Contact-Name",
+                  "value" : "DDT Public Inquiries"
+                },
+                {
+                  "key" : "Harvest-Source_Is-Harvested-Data",
+                  "value" : "Yes"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-URI",
+                  "value" : "https://data.cdc.gov/data.json"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-Title",
+                  "value" : "data.cdc.gov"
+                },
+                {
+                  "key" : "Harvest-Source_Last-Harvest-Performed",
+                  "value" : "2026-09-23T04:00:11.180456Z"
+                }
+              ]
+          },
+        "metadata" :
+          {
+            "domain" : "healthdata.gov",
+            "additional_access_points" :
+              [
+                {
+                  "urls" :
+                    {
+                      "text/csv" : "https://data.cdc.gov/api/v3/views/8gpz-j2fr/export.csv?accessType=DOWNLOAD"
+                    }
+                },
+                {
+                  "urls" :
+                    {
+                      "application/json" : "https://data.cdc.gov/api/v3/views/8gpz-j2fr/query.json?accessType=DOWNLOAD"
+                    },
+                  "described_by" : "https://data.cdc.gov/api/views/8gpz-j2fr/columns.json",
+                  "described_by_type" : "application/json"
+                },
+                {
+                  "urls" :
+                    {
+                      "application/xml" : "https://data.cdc.gov/api/v3/views/8gpz-j2fr/query.xml?accessType=DOWNLOAD"
+                    },
+                  "described_by" : "https://data.cdc.gov/api/views/8gpz-j2fr/columns.xml",
+                  "described_by_type" : "application/xml"
+                },
+                {
+                  "urls" :
+                    {
+                      "application/geo+json" : "https://data.cdc.gov/api/v3/views/8gpz-j2fr/query.geojson?accessType=DOWNLOAD"
+                    }
+                },
+                {
+                  "urls" :
+                    {
+                      "application/vnd.google-earth.kml+xml" : "https://data.cdc.gov/api/v3/views/8gpz-j2fr/export.kml?accessType=DOWNLOAD"
+                    }
+                },
+                {
+                  "urls" :
+                    {
+                      "application/vnd.google-earth.kmz" : "https://data.cdc.gov/api/v3/views/8gpz-j2fr/export.kmz?accessType=DOWNLOAD"
+                    }
+                }
+              ]
+          },
+        "permalink" : "https://healthdata.gov/d/xnp2-hute",
+        "link" : "https://healthdata.gov/CDC/VEHSS-Medicare-Fee-for-Service-Advantage-100-/xnp2-hute",
+        "owner" :
+          {
+            "id" : "wcbi-9i57",
+            "user_type" : "team",
+            "display_name" : "Centers for Disease Control and Prevention (CDC)"
+          },
+        "creator" :
+          {
+            "id" : "wcbi-9i57",
+            "user_type" : "team",
+            "display_name" : "Centers for Disease Control and Prevention (CDC)"
+          }
+      },
+      {
+        "resource" :
+          {
+            "name" : "Office of Inspector General List of Excluded Individuals and Entities",
+            "id" : "ak3u-q8bd",
+            "resource_name" : null,
+            "parent_fxf" : [],
+            "description" : "<p>The objective is to ensure that providers who bill Federal health care programs do not submit claims for services furnished, ordered or prescribed by an excluded individual or entity.  The LEIE is updated monthly with all individuals and entities who have been excluded from participation in Federal health care programs.  Providers who bill Medicare, Medicaid, or other Federal health care programs must ensure that they know what individuals or entities are excluded and not bill for their services (e.g., a pharmacy should not bill Medicaid for a drug prescribed by an excluded physician nor for drugs dispensed by an excluded pharmacist).</p>",
+            "attribution" : null,
+            "attribution_link" : null,
+            "contact_email" : "mailto:HealthData@hhs.gov",
+            "type" : "href",
+            "updatedAt" : "2023-07-26T12:25:30.000Z",
+            "createdAt" : "2021-02-13T06:29:36.000Z",
+            "metadata_updated_at" : "2023-07-26T12:25:30.000Z",
+            "data_updated_at" : "2021-02-13T06:29:36.000Z",
+            "page_views" :
+              {
+                "page_views_last_week" : 33,
+                "page_views_last_month" : 219,
+                "page_views_total" : 3219,
+                "page_views_last_week_log" : 5.08746284125034,
+                "page_views_last_month_log" : 7.781359713524661,
+                "page_views_total_log" : 11.65284497300198
+              },
+            "columns_name" : [],
+            "columns_field_name" : [],
+            "columns_datatype" : [],
+            "columns_description" : [],
+            "columns_format" : [],
+            "download_count" : 0,
+            "provenance" : "official",
+            "lens_view_type" : "href",
+            "lens_display_type" : "href",
+            "locked" : false,
+            "backend" : "not_a_dataset",
+            "blob_mime_type" : null,
+            "hide_from_data_json" : false,
+            "publication_date" : "2021-02-13T06:29:36.000Z"
+          },
+        "classification" :
+          {
+            "categories" : [],
+            "tags" : [],
+            "domain_tags" :
+              [ "department-of-health-human-services", "administrative" ],
+            "domain_metadata" :
+              [
+                {
+                  "key" : "Archive_Archive-Repository",
+                  "value" : "https://healthdata.gov/d/g2b5-cqc2"
+                },
+                {
+                  "key" : "Common-Core_Contact-Email",
+                  "value" : "mailto:HealthData@hhs.gov"
+                },
+                {
+                  "key" : "Common-Core_License",
+                  "value" : "https://opendatacommons.org/licenses/odbl/1.0/"
+                },
+                { "key" : "Common-Core_Program-Code", "value" : "009:076" },
+                {
+                  "key" : "Common-Core_Described-By",
+                  "value" : "http://oig.hhs.gov/exclusions/files/leie_record_layout.pdf"
+                },
+                {
+                  "key" : "Common-Core_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core_Temporal-Applicability",
+                  "value" : "2012-05-25T00:00:00-04:00/2012-05-25T00:00:00-04:00"
+                },
+                { "key" : "Common-Core_Is-Quality-Data", "value" : "true" },
+                {
+                  "key" : "Common-Core_Unique-Identifier",
+                  "value" : "924f5959-002c-48cd-a3ed-4e34eaf6e867"
+                },
+                {
+                  "key" : "Common-Core_Publisher",
+                  "value" : "Department of Health & Human Services"
+                },
+                {
+                  "key" : "Common-Core_Homepage",
+                  "value" : "https://healthdata.gov/dataset/office-inspector-general-list-excluded-individuals-and-entities"
+                },
+                { "key" : "Common-Core_Bureau-Code", "value" : "009:00" },
+                { "key" : "Common-Core_Issued", "value" : "2012-05-30" },
+                { "key" : "Common-Core_Contact-Name", "value" : "admin" },
+                {
+                  "key" : "Additional-Info_Technical-Documentation",
+                  "value" : "http://oig.hhs.gov/exclusions/exclusions_list.asp"
+                },
+                {
+                  "key" : "Additional-Info_Migration-Notes-JSON",
+                  "value" : "{\"Coverage Period Start\": \"Pre 1996\", \"Coverage Period End\": \"present\", \"datadotgovid1\": \"6224\", \"datadotgovid2\": \"a6u8-zzbe\", \"Date Updated\": \"Updated Monthly\", \"Date Released\": \"FY 2001\"}"
+                },
+                {
+                  "key" : "Additional-Info_Agency-Program-URL",
+                  "value" : "http://oig.hhs.gov/exclusions/index.asp"
+                },
+                {
+                  "key" : "Additional-Info_Unit-of-Analysis",
+                  "value" : "OIG has the authority to exclude individuals and entities fr"
+                },
+                { "key" : "Additional-Info_hd2-workflow-id", "value" : "665" },
+                {
+                  "key" : "Dataset-Information_Author",
+                  "value" : "Department of Health & Human Services"
+                }
+              ]
+          },
+        "metadata" :
+          {
+            "domain" : "healthdata.gov",
+            "additional_access_points" :
+              [
+                {
+                  "description" : "This dataset does not contain any distributions. To learn more, please see this dataset's metadata."
+                }
+              ]
+          },
+        "permalink" : "https://healthdata.gov/d/ak3u-q8bd",
+        "link" : "https://healthdata.gov/dataset/Office-of-Inspector-General-List-of-Excluded-Indiv/ak3u-q8bd",
+        "owner" :
+          {
+            "id" : "taan-vh9z",
+            "user_type" : "team",
+            "display_name" : "HHS Office of the Chief Data Officer"
+          },
+        "creator" :
+          {
+            "id" : "taan-vh9z",
+            "user_type" : "team",
+            "display_name" : "HHS Office of the Chief Data Officer"
+          }
+      },
+      {
+        "resource" :
+          {
+            "name" : "List of Excluded Individuals and Entities",
+            "id" : "su9a-vkmz",
+            "resource_name" : null,
+            "parent_fxf" : [],
+            "description" : "<p>Our objective is to ensure that providers who bill Federal health care programs do not submit claims for services furnished, ordered or prescribed by an excluded individual or entity.  The LEIE is updated monthly with all individuals and entities who have been excluded from participation in Federal health care programs.  Providers who bill Medicare, Medicaid, or other Federal health care programs must ensure that they know what individuals or entities are excluded and not bill for their services (e.g., a pharmacy should not bill Medicaid for a drug prescribed by an excluded physician nor for drugs dispensed by an excluded pharmacist).</p>",
+            "attribution" : null,
+            "attribution_link" : null,
+            "contact_email" : "mailto:public.affairs@oig.hhs.gov",
+            "type" : "href",
+            "updatedAt" : "2023-07-25T18:55:17.000Z",
+            "createdAt" : "2021-02-13T06:34:55.000Z",
+            "metadata_updated_at" : "2023-07-25T18:55:17.000Z",
+            "data_updated_at" : "2021-02-13T06:34:55.000Z",
+            "page_views" :
+              {
+                "page_views_last_week" : 15,
+                "page_views_last_month" : 78,
+                "page_views_total" : 672,
+                "page_views_last_week_log" : 4.0,
+                "page_views_last_month_log" : 6.303780748177103,
+                "page_views_total_log" : 9.394462694610317
+              },
+            "columns_name" : [],
+            "columns_field_name" : [],
+            "columns_datatype" : [],
+            "columns_description" : [],
+            "columns_format" : [],
+            "download_count" : 0,
+            "provenance" : "official",
+            "lens_view_type" : "href",
+            "lens_display_type" : "href",
+            "locked" : false,
+            "backend" : "not_a_dataset",
+            "blob_mime_type" : null,
+            "hide_from_data_json" : false,
+            "publication_date" : "2021-02-13T06:34:55.000Z"
+          },
+        "classification" :
+          {
+            "categories" : [],
+            "tags" : [],
+            "domain_tags" :
+              [
+                "medicare",
+                "health care providers",
+                "medicaid",
+                "providers",
+                "pharmacy"
+              ],
+            "domain_metadata" :
+              [
+                {
+                  "key" : "Archive_Archive-Repository",
+                  "value" : "https://healthdata.gov/d/gjpz-mhdz"
+                },
+                {
+                  "key" : "Common-Core_Contact-Email",
+                  "value" : "mailto:public.affairs@oig.hhs.gov"
+                },
+                {
+                  "key" : "Common-Core_License",
+                  "value" : "https://opendatacommons.org/licenses/odbl/1.0/"
+                },
+                { "key" : "Common-Core_Program-Code", "value" : "009:109" },
+                {
+                  "key" : "Common-Core_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core_Temporal-Applicability",
+                  "value" : "1998-01-01T00:00:00-05:00/1998-01-01T00:00:00-05:00"
+                },
+                { "key" : "Common-Core_Is-Quality-Data", "value" : "true" },
+                {
+                  "key" : "Common-Core_Unique-Identifier",
+                  "value" : "848cbb44-cd74-4265-b2c5-54f5bcacfb55"
+                },
+                {
+                  "key" : "Common-Core_Publisher",
+                  "value" : "Office of Inspector General"
+                },
+                {
+                  "key" : "Common-Core_Homepage",
+                  "value" : "https://healthdata.gov/dataset/list-excluded-individuals-and-entities"
+                },
+                { "key" : "Common-Core_Bureau-Code", "value" : "009:92" },
+                { "key" : "Common-Core_Issued", "value" : "2013-03-25" },
+                {
+                  "key" : "Common-Core_Contact-Name",
+                  "value" : "OIG Public Affairs"
+                },
+                {
+                  "key" : "Additional-Info_License-Agreement-Required",
+                  "value" : "0"
+                },
+                {
+                  "key" : "Additional-Info_Agency-Program-URL",
+                  "value" : "https://oig.hhs.gov/exclusions/index.asp"
+                },
+                {
+                  "key" : "Additional-Info_Date-Released",
+                  "value" : "2012-11-30 00:00:00"
+                },
+                {
+                  "key" : "Additional-Info_Date-Updated",
+                  "value" : "2014-09-10 00:00:00"
+                },
+                {
+                  "key" : "Additional-Info_hd2-workflow-id",
+                  "value" : "23930"
+                },
+                {
+                  "key" : "Dataset-Information_Author",
+                  "value" : "Office of Inspector General"
+                }
+              ]
+          },
+        "metadata" :
+          {
+            "domain" : "healthdata.gov",
+            "additional_access_points" :
+              [
+                {
+                  "urls" :
+                    {
+                      "application/unknown" : "http://oig.hhs.gov/exclusions/exclusions_list.asp"
+                    },
+                  "title" : " "
+                }
+              ]
+          },
+        "permalink" : "https://healthdata.gov/d/su9a-vkmz",
+        "link" : "https://healthdata.gov/dataset/List-of-Excluded-Individuals-and-Entities/su9a-vkmz",
+        "owner" :
+          {
+            "id" : "taan-vh9z",
+            "user_type" : "team",
+            "display_name" : "HHS Office of the Chief Data Officer"
+          },
+        "creator" :
+          {
+            "id" : "taan-vh9z",
+            "user_type" : "team",
+            "display_name" : "HHS Office of the Chief Data Officer"
+          }
+      },
+      {
+        "resource" :
+          {
+            "name" : "Prescription Monitoring Program (PMP) Public Use Data",
+            "id" : "s95r-vyft",
+            "resource_name" : null,
+            "parent_fxf" : [],
+            "description" : "Washington’s PMP was created (RCW 70.225 (2007)) to improve patient care and prevent harmful effects with using controlled substance prescription drugs by collecting dispensing records for Schedule II, III, IV and V drugs, and by making the information available to medical providers and pharmacists as a patient care tool. Program rules, WAC 246-470, took effect August 27, 2011. The program started data collection from all dispensers October 7, 2011. This public data only includes dispensations starting from January 1, 2012 to the latest data available.\n\nUnder RCW 70.225.040(5)(a), the department is authorized to publish public data after removing information that could be used directly or indirectly to identify individual patients, requestors, dispensers, prescribers, and persons who received prescriptions from dispensers. The data available here are de-identified, and exclude patient, prescriber, and dispenser related information in alignment with program rules WAC 246-470-080. No requestor information is available here.\n\nPrescriptions excluded from the PMP include those dispensed outside of WA State, those prescribed for less than or equal to 24 hours, those administered or given to a patient in the hospital, and those dispensed from a Department of Corrections pharmacy (unless an offender is released with a prescription), an Opioid Treatment Program, and some federally operated pharmacies (Indian Health Services and Veterans Affairs report voluntarily since 2015). \n\nFurther information on collection and management of PMP data at DOH can be found at https://doh.wa.gov/public-health-provider-resources/healthcare-professions-and-facilities/prescription-monitoring-program-pmp/data.",
+            "attribution" : "data.wa.gov",
+            "attribution_link" : null,
+            "contact_email" : "no-reply@data.wa.gov",
+            "type" : "href",
+            "updatedAt" : "2026-10-24T04:00:46.000Z",
+            "createdAt" : "2025-12-19T04:00:52.000Z",
+            "metadata_updated_at" : "2026-10-24T04:00:46.000Z",
+            "data_updated_at" : "2025-12-19T04:00:52.000Z",
+            "page_views" :
+              {
+                "page_views_last_week" : 9,
+                "page_views_last_month" : 38,
+                "page_views_total" : 437,
+                "page_views_last_week_log" : 3.3219280948873626,
+                "page_views_last_month_log" : 5.285402218862249,
+                "page_views_total_log" : 8.774787059601174
+              },
+            "columns_name" : [],
+            "columns_field_name" : [],
+            "columns_datatype" : [],
+            "columns_description" : [],
+            "columns_format" : [],
+            "download_count" : 0,
+            "provenance" : "official",
+            "lens_view_type" : "href",
+            "lens_display_type" : "href",
+            "locked" : false,
+            "backend" : "not_a_dataset",
+            "blob_mime_type" : null,
+            "hide_from_data_json" : true,
+            "publication_date" : "2025-12-19T04:00:52.000Z"
+          },
+        "classification" :
+          {
+            "categories" : [],
+            "tags" : [],
+            "domain_category" : "State",
+            "domain_tags" :
+              [
+                "amphetamine",
+                "stimulants",
+                "oxycodone",
+                "opioid",
+                "hydrocodone",
+                "washington state department of health",
+                "drugs",
+                "dispensation",
+                "diazepam",
+                "controlled substances",
+                "benzodiazepine",
+                "alprazolam",
+                "public health",
+                "prescription drug monitoring program",
+                "prescription",
+                "pmp",
+                "pdmp",
+                "sedative"
+              ],
+            "domain_metadata" :
+              [
+                {
+                  "key" : "Archive_Archive-Repository",
+                  "value" : "https://healthdata.gov/d/9thu-kauz"
+                },
+                {
+                  "key" : "Common-Core_Contact-Email",
+                  "value" : "no-reply@data.wa.gov"
+                },
+                { "key" : "Common-Core_Last-Update", "value" : "2026-10-23" },
+                {
+                  "key" : "Common-Core_License",
+                  "value" : "http://opendefinition.org/licenses/odc-odbl/"
+                },
+                {
+                  "key" : "Common-Core_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core_Unique-Identifier",
+                  "value" : "https://data.wa.gov/api/views/8y5c-ekcc"
+                },
+                {
+                  "key" : "Common-Core_Publisher",
+                  "value" : "State of Washington"
+                },
+                {
+                  "key" : "Common-Core_Homepage",
+                  "value" : "https://data.wa.gov/d/8y5c-ekcc"
+                },
+                { "key" : "Common-Core_Theme", "value" : "health" },
+                { "key" : "Common-Core_Issued", "value" : "2019-08-16" },
+                { "key" : "Common-Core_Contact-Name", "value" : "WA PMP" },
+                {
+                  "key" : "Harvest-Source_Is-Harvested-Data",
+                  "value" : "Yes"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-URI",
+                  "value" : "https://data.wa.gov/data.json"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-Title",
+                  "value" : "data.wa.gov"
+                },
+                {
+                  "key" : "Harvest-Source_Last-Harvest-Performed",
+                  "value" : "2026-10-24T04:00:45.367233Z"
+                }
+              ]
+          },
+        "metadata" :
+          {
+            "domain" : "healthdata.gov",
+            "additional_access_points" :
+              [
+                {
+                  "urls" :
+                    {
+                      "text/csv" : "https://data.wa.gov/api/v3/views/8y5c-ekcc/export.csv?accessType=DOWNLOAD"
+                    }
+                },
+                {
+                  "urls" :
+                    {
+                      "application/json" : "https://data.wa.gov/api/v3/views/8y5c-ekcc/query.json?accessType=DOWNLOAD"
+                    },
+                  "described_by" : "https://data.wa.gov/api/views/8y5c-ekcc/columns.json",
+                  "described_by_type" : "application/json"
+                },
+                {
+                  "urls" :
+                    {
+                      "application/xml" : "https://data.wa.gov/api/v3/views/8y5c-ekcc/query.xml?accessType=DOWNLOAD"
+                    },
+                  "described_by" : "https://data.wa.gov/api/views/8y5c-ekcc/columns.xml",
+                  "described_by_type" : "application/xml"
+                }
+              ]
+          },
+        "permalink" : "https://healthdata.gov/d/s95r-vyft",
+        "link" : "https://healthdata.gov/State/Prescription-Monitoring-Program-PMP-Public-Use-Dat/s95r-vyft",
+        "owner" :
+          {
+            "id" : "taan-vh9z",
+            "user_type" : "team",
+            "display_name" : "HHS Office of the Chief Data Officer"
+          },
+        "creator" :
+          {
+            "id" : "taan-vh9z",
+            "user_type" : "team",
+            "display_name" : "HHS Office of the Chief Data Officer"
+          }
+      },
+      {
+        "resource" :
+          {
+            "name" : "Medicare Preventable Hospitalizations",
+            "id" : "diea-drm6",
+            "resource_name" : null,
+            "parent_fxf" : [],
+            "description" : "<p>Decrease the rate of preventable hospitalizations among Medicare beneficiaries from 76.9 per 1,000 in 2013 to 69.21 per 1,000 by 2019.</p>",
+            "attribution" : "data.ok.gov",
+            "attribution_link" : null,
+            "contact_email" : "noemailprovided@usa.gov",
+            "type" : "href",
+            "updatedAt" : "2025-06-03T04:10:13.000Z",
+            "createdAt" : "2025-06-03T04:00:54.000Z",
+            "metadata_updated_at" : "2025-06-03T04:10:13.000Z",
+            "data_updated_at" : "2025-06-03T04:00:54.000Z",
+            "page_views" :
+              {
+                "page_views_last_week" : 6,
+                "page_views_last_month" : 22,
+                "page_views_total" : 1366,
+                "page_views_last_week_log" : 2.807354922057604,
+                "page_views_last_month_log" : 4.523561956057013,
+                "page_views_total_log" : 10.41679752760606
+              },
+            "columns_name" : [],
+            "columns_field_name" : [],
+            "columns_datatype" : [],
+            "columns_description" : [],
+            "columns_format" : [],
+            "download_count" : 0,
+            "provenance" : "official",
+            "lens_view_type" : "href",
+            "lens_display_type" : "href",
+            "locked" : false,
+            "backend" : "not_a_dataset",
+            "blob_mime_type" : null,
+            "hide_from_data_json" : true,
+            "publication_date" : "2025-06-03T04:00:54.000Z"
+          },
+        "classification" :
+          {
+            "categories" : [],
+            "tags" : [],
+            "domain_category" : "State",
+            "domain_tags" : [ "medicare", "department", "services", "health" ],
+            "domain_metadata" :
+              [
+                {
+                  "key" : "Archive_Archive-Repository",
+                  "value" : "https://healthdata.gov/d/6whm-ta6f"
+                },
+                {
+                  "key" : "Common-Core_Contact-Email",
+                  "value" : "noemailprovided@usa.gov"
+                },
+                {
+                  "key" : "Common-Core_Last-Update",
+                  "value" : "2019-10-31T19:59:04.832203"
+                },
+                {
+                  "key" : "Common-Core_License",
+                  "value" : "http://opendefinition.org/licenses/odc-odbl/"
+                },
+                {
+                  "key" : "Common-Core_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core_Unique-Identifier",
+                  "value" : "533e1b3d-b52d-4dd5-af60-143ad3fae19b"
+                },
+                {
+                  "key" : "Common-Core_Publisher",
+                  "value" : "State of Oklahoma"
+                },
+                {
+                  "key" : "Common-Core_Issued",
+                  "value" : "2019-10-31T19:59:02.350306"
+                },
+                { "key" : "Common-Core_Contact-Name", "value" : "nucivic" },
+                {
+                  "key" : "Harvest-Source_Is-Harvested-Data",
+                  "value" : "Yes"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-URI",
+                  "value" : "https://data.ok.gov/data.json"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-Title",
+                  "value" : "data.ok.gov"
+                },
+                {
+                  "key" : "Harvest-Source_Last-Harvest-Performed",
+                  "value" : "2025-06-03T04:00:54.317365Z"
+                }
+              ]
+          },
+        "metadata" :
+          {
+            "domain" : "healthdata.gov",
+            "additional_access_points" :
+              [
+                {
+                  "urls" :
+                    {
+                      "text/csv" : "https://data.ok.gov/dataset/533e1b3d-b52d-4dd5-af60-143ad3fae19b/resource/968d1a58-dc49-4c89-86b0-65a263a10668/download/data-medicare-preventable-hospitalizations.csv"
+                    },
+                  "description" : "<p>Decrease the rate of preventable hospitalizations among Medicare beneficiaries from 76.9 per 1,000 in 2013 to 69.21 per 1,000 by 2019.</p>",
+                  "title" : "Data - Medicare Preventable Hospitalizations",
+                  "described_by" : "https://data.ok.gov/api/action/datastore_search?resource_id=968d1a58-dc49-4c89-86b0-65a263a10668&limit=0",
+                  "described_by_type" : "application/json"
+                },
+                {
+                  "urls" :
+                    {
+                      "text/csv" : "https://data.ok.gov/dataset/533e1b3d-b52d-4dd5-af60-143ad3fae19b/resource/04403cfd-bbd5-4ed9-b9a0-52a61a1cf369/download/c-medicare-preventable-hospitalizations-line-chart.csv"
+                    },
+                  "description" : "<p>Decrease the rate of preventable hospitalizations among Medicare beneficiaries from 76.9 per 1,000 in 2013 to 69.21 per 1,000 by 2019.</p>",
+                  "title" : "(C) - Medicare Preventable Hospitalizations - Line Chart",
+                  "described_by" : "https://data.ok.gov/api/action/datastore_search?resource_id=04403cfd-bbd5-4ed9-b9a0-52a61a1cf369&limit=0",
+                  "described_by_type" : "application/json"
+                }
+              ]
+          },
+        "permalink" : "https://healthdata.gov/d/diea-drm6",
+        "link" : "https://healthdata.gov/State/Medicare-Preventable-Hospitalizations/diea-drm6",
+        "owner" :
+          {
+            "id" : "taan-vh9z",
+            "user_type" : "team",
+            "display_name" : "HHS Office of the Chief Data Officer"
+          },
+        "creator" :
+          {
+            "id" : "taan-vh9z",
+            "user_type" : "team",
+            "display_name" : "HHS Office of the Chief Data Officer"
+          }
+      },
+      {
+        "resource" :
+          {
+            "name" : "Provider Suspended and Ineligible List (S&I List)",
+            "id" : "57sa-3es2",
+            "resource_name" : null,
+            "parent_fxf" : [],
+            "description" : "Medi-Cal law, _Welfare and Institutions Code_ (W&I Code), sections 14043.6 and 14123, mandate that the Department of Health Care Services (DHCS) suspend a Medi-Cal provider of health care services (provider) from participation in the Medi-Cal program when the individual or entity has:\r\n\r\n* Been convicted of a felony;\r\n* Been convicted of a misdemeanor involving fraud, abuse of the Medi-Cal program or any patient, or otherwise substantially related to the qualifications, functions, or duties of a provider of service;\r\n* Been suspended from the federal Medicare or Medicaid programs for any reason;\r\n* Lost or surrendered a license, certificate, or approval to provide health care; or\r\n* Breached a contractual agreement with the Department that explicitly specifies inclusion on this list as a consequence of the breach.\r\n\r\n__Suspension of Entities Submitting Claims for Suspended Providers__\r\n\r\nSuspension is automatic when any of the above events occurs, and suspended Medi-Cal providers will not be entitled to a hearing under the _California Administrative Procedures Act_.\r\n\r\nServices rendered, prescribed or ordered by a suspended Medi-Cal provider shall not be covered by the Medi-Cal program while the suspension is in effect. _California Code of Regulations_, title 22, section 51303, subdivision (k), provides that at least fifteen (15) days written notice be given to all affected providers. This list constitutes such written notice. Although the period of suspension may have expired, reinstatement rights are not automatic. The provider must petition for reinstatement and re-enroll with DHCS before being reimbursed for services rendered. Providers suspended as a result of a Medicare action must appeal through the Medicare office before applying for re-enrollment with Medi-Cal.\r\n\r\nIn accordance with W&I Code, section 14043.61, subdivision (a), a provider of health care services shall be subject to suspension if claims for payment are submitted under any provider number used by the provider to obtain reimbursement from the Medi-Cal program for the services, goods, supplies or merchandise provided, directly or indirectly to a Medi-Cal beneficiary, by an individual or entity that is suspended, excluded or otherwise ineligible because of a sanction to receive, directly or indirectly, reimbursement from the Medi-Cal program and the individual or entity is listed on either the _Medi-Cal Suspended and Ineligible Provider List_ (S&I List) published by DHCS to identify suspended and otherwise ineligible providers, or any list published by the federal Office of Inspector General regarding the suspension or exclusion of individuals or entities from the federal Medicare and Medicaid programs, to identify suspended, excluded or otherwise ineligible providers.\r\n\r\nExamples of providers who need to be aware of the provisions of this law, and could be suspended if violating the law are:\r\n\r\n1. Billing services that submit claims for Medi-Cal providers who are suspended;\r\n2. Pharmacies that fill prescriptions and bill for services prescribed by a suspended provider;\r\n3. Providers who bill for services under referral or prescription of a provider who is suspended;\r\n4. Providers who employ and submit claims for the services of an individual who is a suspended provider;\r\n5. Physician groups, clinics and institutions that employ and submit claims for the services of an individual who is a suspended provider;\r\n6. Any individuals or entities that enter into a business arrangement and submit claims for or in conjunction with an individual or entity that is suspended.\r\n\r\nAlways refer to the S&I List when verifying ineligibility. Eligibility or ineligibility must also be verified through the Health and Human Services (HHS) Federal Office of Inspector General (OIG) [List of Excluded Individuals/Entities](https://oig.hhs.gov/exclusions/exclusions_list.asp). Cross-referencing both lists is recommended to help identify providers who have already been suspended or sa",
+            "attribution" : "chhs.data.ca.gov",
+            "attribution_link" : null,
+            "contact_email" : "DHCSMandatorySuspensionsDesk@dhcs.ca.gov",
+            "type" : "href",
+            "updatedAt" : "2026-11-10T04:00:11.000Z",
+            "createdAt" : "2025-05-10T04:00:16.000Z",
+            "metadata_updated_at" : "2026-11-10T04:00:11.000Z",
+            "data_updated_at" : "2025-05-10T04:00:16.000Z",
+            "page_views" :
+              {
+                "page_views_last_week" : 47,
+                "page_views_last_month" : 299,
+                "page_views_total" : 6203,
+                "page_views_last_week_log" : 5.584962500721157,
+                "page_views_last_month_log" : 8.228818690495881,
+                "page_views_total_log" : 12.598982971036092
+              },
+            "columns_name" : [],
+            "columns_field_name" : [],
+            "columns_datatype" : [],
+            "columns_description" : [],
+            "columns_format" : [],
+            "download_count" : 0,
+            "provenance" : "official",
+            "lens_view_type" : "href",
+            "lens_display_type" : "href",
+            "locked" : false,
+            "backend" : "not_a_dataset",
+            "blob_mime_type" : null,
+            "hide_from_data_json" : true,
+            "publication_date" : "2025-05-10T04:00:16.000Z"
+          },
+        "classification" :
+          {
+            "categories" : [],
+            "tags" : [],
+            "domain_category" : "State",
+            "domain_tags" :
+              [
+                "excluded",
+                "dhcs",
+                "ineligible",
+                "medi-cal",
+                "provider",
+                "reinstatement",
+                "s and i",
+                "state exclusions list",
+                "suspended",
+                "exclusions"
+              ],
+            "domain_metadata" :
+              [
+                {
+                  "key" : "Archive_Archive-Repository",
+                  "value" : "https://healthdata.gov/d/awyh-j97e"
+                },
+                {
+                  "key" : "Common-Core_Contact-Email",
+                  "value" : "DHCSMandatorySuspensionsDesk@dhcs.ca.gov"
+                },
+                {
+                  "key" : "Common-Core_Last-Update",
+                  "value" : "2026-11-09T22:07:28.394979"
+                },
+                {
+                  "key" : "Common-Core_License",
+                  "value" : "http://opendefinition.org/licenses/odc-odbl/"
+                },
+                {
+                  "key" : "Common-Core_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core_Temporal-Applicability",
+                  "value" : "October 2026"
+                },
+                {
+                  "key" : "Common-Core_Unique-Identifier",
+                  "value" : "8f70e05d-baa5-4296-a5ab-36318d530670"
+                },
+                {
+                  "key" : "Common-Core_Publisher",
+                  "value" : "State of California"
+                },
+                { "key" : "Common-Core_Update-Frequency", "value" : "R/P1M" },
+                {
+                  "key" : "Common-Core_Homepage",
+                  "value" : "http://www.dhcs.ca.gov/Pages/default.aspx"
+                },
+                { "key" : "Common-Core_Theme", "value" : "Healthcare" },
+                {
+                  "key" : "Common-Core_Issued",
+                  "value" : "2017-09-19T21:34:03.205910"
+                },
+                {
+                  "key" : "Common-Core_Contact-Name",
+                  "value" : "Office of Legal Services"
+                },
+                {
+                  "key" : "Harvest-Source_Is-Harvested-Data",
+                  "value" : "Yes"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-URI",
+                  "value" : "https://data.chhs.ca.gov/data.json"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-Title",
+                  "value" : "chhs.data.ca.gov"
+                },
+                {
+                  "key" : "Harvest-Source_Last-Harvest-Performed",
+                  "value" : "2026-11-10T04:00:07.753327Z"
+                }
+              ]
+          },
+        "metadata" :
+          {
+            "domain" : "healthdata.gov",
+            "additional_access_points" :
+              [
+                {
+                  "urls" :
+                    {
+                      "text/csv" : "https://data.chhs.ca.gov/dataset/8f70e05d-baa5-4296-a5ab-36318d530670/resource/48630a37-b5ba-4d3d-af54-e82b30e658a0/download/suspended-ineligible-list-october-2026.csv"
+                    },
+                  "description" : "The Suspended and Ineligible List is a list reflecting all providers of service who the Department has suspended. Pursuant to Welfare and Institution Code sections 14123, subdivision (a) (convictions), 14123, subdivision (b) (federal exclusions) and 14043.6 (license loss) these suspensions are automatic and non-discretionary.  Please see legal description and legal introduction notice attached.",
+                  "title" : "Provider Suspended and Ineligible List (S&I List)",
+                  "described_by" : "https://data.chhs.ca.gov/api/action/datastore_search?resource_id=48630a37-b5ba-4d3d-af54-e82b30e658a0&limit=0",
+                  "described_by_type" : "application/json"
+                },
+                {
+                  "urls" :
+                    {
+                      "text/csv" : "https://data.chhs.ca.gov/datastore/dictionary_download/48630a37-b5ba-4d3d-af54-e82b30e658a0"
+                    },
+                  "description" : "Data Dictionary for https://data.chhs.ca.gov/dataset/8f70e05d-baa5-4296-a5ab-36318d530670/resource/48630a37-b5ba-4d3d-af54-e82b30e658a0/download/suspended-ineligible-list-october-2026.csv",
+                  "title" : "Data Dictionary - Provider Suspended and Ineligible List (S&I List)"
+                },
+                {
+                  "urls" :
+                    {
+                      "application/zip" : "https://data.chhs.ca.gov/dataset/8f70e05d-baa5-4296-a5ab-36318d530670/resource/066e6dbf-b51a-4082-ac1b-a10baccd0724/download/provider-suspended-and-ineligible-list-s-i-list-2bv5dbqj.zip"
+                    },
+                  "title" : "All resource data"
+                }
+              ]
+          },
+        "permalink" : "https://healthdata.gov/d/57sa-3es2",
+        "link" : "https://healthdata.gov/State/Provider-Suspended-and-Ineligible-List-S-I-List-/57sa-3es2",
+        "owner" :
+          {
+            "id" : "taan-vh9z",
+            "user_type" : "team",
+            "display_name" : "HHS Office of the Chief Data Officer"
+          },
+        "creator" :
+          {
+            "id" : "taan-vh9z",
+            "user_type" : "team",
+            "display_name" : "HHS Office of the Chief Data Officer"
+          }
+      },
+      {
+        "resource" :
+          {
+            "name" : "Dual Medi-Cal Enrollment and Medicare Advantage Enrollment in the Medicare Population in California Counties",
+            "id" : "v4y5-zsqz",
+            "resource_name" : null,
+            "parent_fxf" : [],
+            "description" : "This data set accompanies the Profile of the California Medicare Population chartbook, published by the Office of Medicare Innovation and Integration in February 2022, and available at (https://www.dhcs.ca.gov/services/Documents/OMII-Medicare-Databook-February-18-2022.pdf). The three data files in this data set were analyzed from federal administrative data (the Medicare Master Beneficiary Summary File) for beneficiary characteristics as of March 2021. These datasets include: Medicare enrollment, Medicare Advantage enrollment (and its converse fee-for-service Medicare enrollment), dual Medi-Cal eligibility and enrollment (and its converse Medicare-only enrollment), by county. Medicare Savings Program enrollees were considered Medicare-only and not dually enrolled in Medi-Cal. All Medicare Part C beneficiaries, including PACE, Cal MediConnect and Special Needs Plans, were considered to have Medicare Advantage.\r\n\r\nDHCS partnered with The SCAN Foundation and ATI Advisory in 2021 and 2022 to develop a series of chartbooks that provide information about Medicare beneficiaries in California. This work is supported by a grant from The SCAN Foundation to advance a coordinated and easily navigated system of high-quality services for older adults that preserve dignity and independence. For more information, visit www.TheSCANFoundation.org.",
+            "attribution" : "chhs.data.ca.gov",
+            "attribution_link" : null,
+            "contact_email" : "opendata@dhcs.ca.gov",
+            "type" : "href",
+            "updatedAt" : "2025-11-07T04:00:54.000Z",
+            "createdAt" : "2025-04-08T14:23:01.000Z",
+            "metadata_updated_at" : "2025-11-07T04:00:54.000Z",
+            "data_updated_at" : "2025-04-08T14:23:01.000Z",
+            "page_views" :
+              {
+                "page_views_last_week" : 3,
+                "page_views_last_month" : 26,
+                "page_views_total" : 652,
+                "page_views_last_week_log" : 2.0,
+                "page_views_last_month_log" : 4.754887502163469,
+                "page_views_total_log" : 9.350939181546432
+              },
+            "columns_name" : [],
+            "columns_field_name" : [],
+            "columns_datatype" : [],
+            "columns_description" : [],
+            "columns_format" : [],
+            "download_count" : 0,
+            "provenance" : "official",
+            "lens_view_type" : "href",
+            "lens_display_type" : "href",
+            "locked" : false,
+            "backend" : "not_a_dataset",
+            "blob_mime_type" : null,
+            "hide_from_data_json" : true,
+            "publication_date" : "2025-04-08T14:23:01.000Z"
+          },
+        "classification" :
+          {
+            "categories" : [],
+            "tags" : [],
+            "domain_category" : "State",
+            "domain_tags" :
+              [
+                "mme",
+                "dhcs",
+                "dua eligibiles",
+                "dual eligibility",
+                "duals",
+                "fee-for-service",
+                "ffs medicare",
+                "ma",
+                "ma penetration",
+                "medicare",
+                "medicare advantage",
+                "medicare ffs",
+                "medicare-medicaid enrollees",
+                "part c",
+                "traditional medicare"
+              ],
+            "domain_metadata" :
+              [
+                {
+                  "key" : "Archive_Archive-Repository",
+                  "value" : "https://healthdata.gov/d/n4kz-y2rw"
+                },
+                {
+                  "key" : "Common-Core_Contact-Email",
+                  "value" : "opendata@dhcs.ca.gov"
+                },
+                {
+                  "key" : "Common-Core_Last-Update",
+                  "value" : "2025-11-07T00:39:17.153841"
+                },
+                {
+                  "key" : "Common-Core_License",
+                  "value" : "http://opendefinition.org/licenses/odc-odbl/"
+                },
+                {
+                  "key" : "Common-Core_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core_Temporal-Applicability",
+                  "value" : "March 2021"
+                },
+                {
+                  "key" : "Common-Core_Unique-Identifier",
+                  "value" : "045e8278-218f-4d26-8b47-366f7204dc86"
+                },
+                {
+                  "key" : "Common-Core_Publisher",
+                  "value" : "State of California"
+                },
+                {
+                  "key" : "Common-Core_Update-Frequency",
+                  "value" : "irregular"
+                },
+                {
+                  "key" : "Common-Core_Homepage",
+                  "value" : "https://www.dhcs.ca.gov/services/Pages/OMII.aspx"
+                },
+                { "key" : "Common-Core_Theme", "value" : "Demographics" },
+                {
+                  "key" : "Common-Core_Issued",
+                  "value" : "2022-03-11T16:24:26.426265"
+                },
+                {
+                  "key" : "Common-Core_Contact-Name",
+                  "value" : "Office of Medicare Innovation and Integration"
+                },
+                {
+                  "key" : "Harvest-Source_Is-Harvested-Data",
+                  "value" : "Yes"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-URI",
+                  "value" : "https://data.chhs.ca.gov/data.json"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-Title",
+                  "value" : "chhs.data.ca.gov"
+                },
+                {
+                  "key" : "Harvest-Source_Last-Harvest-Performed",
+                  "value" : "2025-11-07T04:00:09.324169Z"
+                }
+              ]
+          },
+        "metadata" :
+          {
+            "domain" : "healthdata.gov",
+            "additional_access_points" :
+              [
+                {
+                  "urls" :
+                    {
+                      "application/zip" : "https://data.chhs.ca.gov/dataset/045e8278-218f-4d26-8b47-366f7204dc86/resource/8181b17a-e0f4-44b7-b7ac-687984c97b1d/download/dual-medi-cal-and-medicare-advantage-enrollment-in-the-medicare-population-in-californian-counti.zip"
+                    },
+                  "title" : "All resource data"
+                },
+                {
+                  "urls" :
+                    {
+                      "text/csv" : "https://data.chhs.ca.gov/dataset/045e8278-218f-4d26-8b47-366f7204dc86/resource/25351745-2a4d-48e1-bc85-9eb90c11bf29/download/omii_ati_databook1_odp_workbook_2022.02.17_1_clean.csv"
+                    },
+                  "description" : "This data set provides headcounts of Medicare beneficiaries in each California county in March 2021, and the subset of these beneficiaries who were dually eligible and enrolled in Medi-Cal and Medicare (not including Medicare Savings Program enrollment).",
+                  "title" : "Dual Eligibility in the California Medicare Population by County",
+                  "described_by" : "https://data.chhs.ca.gov/api/action/datastore_search?resource_id=25351745-2a4d-48e1-bc85-9eb90c11bf29&limit=0",
+                  "described_by_type" : "application/json"
+                },
+                {
+                  "urls" :
+                    {
+                      "text/csv" : "https://data.chhs.ca.gov/dataset/045e8278-218f-4d26-8b47-366f7204dc86/resource/a32762eb-f7fa-4441-9ccf-f2abe71c94ed/download/omii_ati_databook1_odp_workbook_2023.02.22_2.csv"
+                    },
+                  "description" : "This dataset provides headcounts of Medicare-only beneficiaries (i.e., not Medi-Cal enrolled) in each California county in 2021 (including MSP enrollment), and then headcounts of the subset of these Medicare beneficiaries who were enrolled in Medicare Advantage as opposed to fee-for-service Medicare.",
+                  "title" : "Medicare Advantage Enrollment among California’s Medicare-Only Beneficiaries by County",
+                  "described_by" : "https://data.chhs.ca.gov/api/action/datastore_search?resource_id=a32762eb-f7fa-4441-9ccf-f2abe71c94ed&limit=0",
+                  "described_by_type" : "application/json"
+                },
+                {
+                  "urls" :
+                    {
+                      "text/csv" : "https://data.chhs.ca.gov/dataset/045e8278-218f-4d26-8b47-366f7204dc86/resource/63e1fda7-ed34-488e-b5e3-cc0bf0b6280b/download/omii_ati_databook1_odp_workbook_2023.02.22_3.csv"
+                    },
+                  "description" : "This dataset provides headcounts of full-benefit dual Medicare/Medi-Cal beneficiaries in each California county in 2021 (not including MSP enrollment), and then headcounts of the subset of these Medicare beneficiaries who were enrolled in Medicare Advantage as opposed to fee-for-service Medicare.",
+                  "title" : "Medicare Advantage Enrollment among California’s Dual Medicare/Medi-Cal Beneficiaries by County",
+                  "described_by" : "https://data.chhs.ca.gov/api/action/datastore_search?resource_id=63e1fda7-ed34-488e-b5e3-cc0bf0b6280b&limit=0",
+                  "described_by_type" : "application/json"
+                },
+                {
+                  "urls" :
+                    {
+                      "application/pdf" : "https://data.chhs.ca.gov/dataset/045e8278-218f-4d26-8b47-366f7204dc86/resource/dda45999-786b-4b02-b336-cb6f22447b9e/download/omii-medicare-databook.pdf"
+                    },
+                  "description" : "DHCS is partnering with The SCAN Foundation and ATI Advisory to develop a series of chart books that provide information about Medicare beneficiaries in California. The first chartbook, Profile of the California Medicare Population. [1] This dataset provides headcounts of Medicare beneficiaries in each California county in March 2021, and headcounts of the subset of these beneficiaries who were dually eligible and enrolled in Medi-Cal as well as Medicare (not including MSP enrollment). [2] This dataset provides headcounts of Medicare-only beneficiaries (i.e., not Medi-Cal enrolled) in each California county in 2021 (including MSP enrollment), and then headcounts of the subset of these Medicare beneficiaries who were enrolled in Medicare Advantage as opposed to fee-for-service Medicare. [3] This dataset provides headcounts of full-benefit dual Medicare/Medi-Cal beneficiaries in each California county in 2021 (not including MSP enrollment), and then headcounts of the subset of these Medicare beneficiaries who were enrolled in Medicare Advantage as opposed to fee-for-service Medicare.",
+                  "title" : "Profile of the California Medicare Population"
+                }
+              ]
+          },
+        "permalink" : "https://healthdata.gov/d/v4y5-zsqz",
+        "link" : "https://healthdata.gov/State/Dual-Medi-Cal-Enrollment-and-Medicare-Advantage-En/v4y5-zsqz",
+        "owner" :
+          {
+            "id" : "taan-vh9z",
+            "user_type" : "team",
+            "display_name" : "HHS Office of the Chief Data Officer"
+          },
+        "creator" :
+          {
+            "id" : "taan-vh9z",
+            "user_type" : "team",
+            "display_name" : "HHS Office of the Chief Data Officer"
+          }
+      },
+      {
+        "resource" :
+          {
+            "name" : "Patient survey (HCAHPS) - Hospital",
+            "id" : "q4qu-kipj",
+            "resource_name" : null,
+            "parent_fxf" : [],
+            "description" : "A list of hospital ratings for the Hospital Consumer Assessment of Healthcare Providers and Systems (HCAHPS). HCAHPS is a national, standardized survey of hospital patients about their experiences during a recent inpatient hospital stay.",
+            "attribution" : null,
+            "attribution_link" : null,
+            "contact_email" : "pfs@cms.gov",
+            "type" : "href",
+            "updatedAt" : "2025-07-23T00:13:26.000Z",
+            "createdAt" : "2025-07-14T10:21:05.000Z",
+            "metadata_updated_at" : "2025-07-23T00:13:26.000Z",
+            "data_updated_at" : "2025-07-14T10:21:05.000Z",
+            "page_views" :
+              {
+                "page_views_last_week" : 48,
+                "page_views_last_month" : 130,
+                "page_views_total" : 1717,
+                "page_views_last_week_log" : 5.614709844115208,
+                "page_views_last_month_log" : 7.03342300153745,
+                "page_views_total_log" : 10.746514321138463
+              },
+            "columns_name" : [],
+            "columns_field_name" : [],
+            "columns_datatype" : [],
+            "columns_description" : [],
+            "columns_format" : [],
+            "download_count" : 0,
+            "provenance" : "official",
+            "lens_view_type" : "href",
+            "lens_display_type" : "href",
+            "locked" : false,
+            "backend" : "not_a_dataset",
+            "blob_mime_type" : null,
+            "hide_from_data_json" : false,
+            "publication_date" : "2025-07-14T10:21:06.000Z"
+          },
+        "classification" :
+          {
+            "categories" : [],
+            "tags" : [],
+            "domain_category" : "CMS",
+            "domain_tags" :
+              [
+                "inpatient-care",
+                "cms",
+                "hcahps-survey",
+                "hospital-ratings",
+                "patient-experience"
+              ],
+            "domain_metadata" :
+              [
+                {
+                  "key" : "Archive_Archive-Repository",
+                  "value" : "https://healthdata.gov/d/vf45-vjwh"
+                },
+                {
+                  "key" : "DCAT-2.0_Type",
+                  "value" : "AdministrativeRecordData"
+                },
+                { "key" : "DCAT-2.0_Owner", "value" : "CMS" },
+                { "key" : "DCAT-2.0_Language", "value" : "en-US" },
+                {
+                  "key" : "DCAT-2.0_Access-Rights",
+                  "value" : "Public - No restrictions on access"
+                },
+                {
+                  "key" : "Common-Core_Contact-Email",
+                  "value" : "pfs@cms.gov"
+                },
+                { "key" : "Common-Core_Program-Code", "value" : "009:076" },
+                {
+                  "key" : "Common-Core_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core_Publisher",
+                  "value" : "Centers for Medicare & Medicaid Services (CMS)"
+                },
+                { "key" : "Common-Core_Bureau-Code", "value" : "009:38" },
+                { "key" : "Common-Core_Contact-Name", "value" : "CMS" }
+              ]
+          },
+        "metadata" :
+          {
+            "domain" : "healthdata.gov",
+            "additional_access_points" :
+              [
+                {
+                  "urls" :
+                    {
+                      "Download Official Source ⬇️ (CSV)" : "https://data.cms.gov/provider-data/sites/default/files/resources/78a50346fbe828ea0ce2837847af6a7c_1744668321/HCAHPS-Hospital.csv"
+                    },
+                  "description" : "Visit the original government dataset for complete information, documentation, and data access.",
+                  "title" : "Official Government Data Source"
+                }
+              ],
+            "access_points" :
+              {
+                "Download Official Source ⬇️ (CSV)" : "https://data.cms.gov/provider-data/sites/default/files/resources/78a50346fbe828ea0ce2837847af6a7c_1744668321/HCAHPS-Hospital.csv"
+              }
+          },
+        "permalink" : "https://healthdata.gov/d/q4qu-kipj",
+        "link" : "https://healthdata.gov/CMS/Patient-survey-HCAHPS-Hospital/q4qu-kipj",
+        "owner" :
+          {
+            "id" : "i4xc-kysp",
+            "user_type" : "team",
+            "display_name" : "Centers for Medicare & Medicaid Services (CMS)"
+          },
+        "creator" :
+          {
+            "id" : "i4xc-kysp",
+            "user_type" : "team",
+            "display_name" : "Centers for Medicare & Medicaid Services (CMS)"
+          }
+      },
+      {
+        "resource" :
+          {
+            "name" : "Localities for 2025",
+            "id" : "g2d6-ds8c",
+            "resource_name" : null,
+            "parent_fxf" : [],
+            "description" : "2025: The CY 2025 Medicare Physician Fee Schedule has been updated by the annual PFS Final Rule for various new policies and for new and existing CPT/HCPCS codes for this latest calendar year, which becomes effective starting January 1, 2025, with PFS conversion factor of $32.3465.",
+            "attribution" : null,
+            "attribution_link" : null,
+            "contact_email" : "pfs@cms.gov",
+            "type" : "href",
+            "updatedAt" : "2025-07-23T00:12:17.000Z",
+            "createdAt" : "2025-07-14T10:12:56.000Z",
+            "metadata_updated_at" : "2025-07-23T00:12:17.000Z",
+            "data_updated_at" : "2025-07-14T10:12:56.000Z",
+            "page_views" :
+              {
+                "page_views_last_week" : 18,
+                "page_views_last_month" : 110,
+                "page_views_total" : 886,
+                "page_views_last_week_log" : 4.247927513443585,
+                "page_views_last_month_log" : 6.794415866350106,
+                "page_views_total_log" : 9.792790294301064
+              },
+            "columns_name" : [],
+            "columns_field_name" : [],
+            "columns_datatype" : [],
+            "columns_description" : [],
+            "columns_format" : [],
+            "download_count" : 0,
+            "provenance" : "official",
+            "lens_view_type" : "href",
+            "lens_display_type" : "href",
+            "locked" : false,
+            "backend" : "not_a_dataset",
+            "blob_mime_type" : null,
+            "hide_from_data_json" : false,
+            "publication_date" : "2025-07-14T10:12:57.000Z"
+          },
+        "classification" :
+          {
+            "categories" : [],
+            "tags" : [],
+            "domain_category" : "CMS",
+            "domain_tags" :
+              [
+                "cpt-hcpcs-codes",
+                "cms",
+                "physician-payments",
+                "payment-rates",
+                "medicare-fee-schedule"
+              ],
+            "domain_metadata" :
+              [
+                {
+                  "key" : "Archive_Archive-Repository",
+                  "value" : "https://healthdata.gov/d/8dqk-m2su"
+                },
+                {
+                  "key" : "DCAT-2.0_Type",
+                  "value" : "AdministrativeRecordData"
+                },
+                { "key" : "DCAT-2.0_Owner", "value" : "CMS" },
+                { "key" : "DCAT-2.0_Language", "value" : "en-US" },
+                {
+                  "key" : "DCAT-2.0_Access-Rights",
+                  "value" : "Public - No restrictions on access"
+                },
+                {
+                  "key" : "Common-Core_Contact-Email",
+                  "value" : "pfs@cms.gov"
+                },
+                { "key" : "Common-Core_Program-Code", "value" : "009:078" },
+                {
+                  "key" : "Common-Core_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core_Publisher",
+                  "value" : "Centers for Medicare & Medicaid Services (CMS)"
+                },
+                { "key" : "Common-Core_Bureau-Code", "value" : "009:38" },
+                { "key" : "Common-Core_Contact-Name", "value" : "CMS" }
+              ]
+          },
+        "metadata" :
+          {
+            "domain" : "healthdata.gov",
+            "additional_access_points" :
+              [
+                {
+                  "urls" :
+                    {
+                      "Download Official Source ⬇️ (CSV)" : "https://pfs.data.cms.gov/sites/default/files/data/localities2025.csv"
+                    },
+                  "description" : "Visit the original government dataset for complete information, documentation, and data access.",
+                  "title" : "Official Government Data Source"
+                }
+              ],
+            "access_points" :
+              {
+                "Download Official Source ⬇️ (CSV)" : "https://pfs.data.cms.gov/sites/default/files/data/localities2025.csv"
+              }
+          },
+        "permalink" : "https://healthdata.gov/d/g2d6-ds8c",
+        "link" : "https://healthdata.gov/CMS/Localities-for-2025/g2d6-ds8c",
+        "owner" :
+          {
+            "id" : "i4xc-kysp",
+            "user_type" : "team",
+            "display_name" : "Centers for Medicare & Medicaid Services (CMS)"
+          },
+        "creator" :
+          {
+            "id" : "i4xc-kysp",
+            "user_type" : "team",
+            "display_name" : "Centers for Medicare & Medicaid Services (CMS)"
+          }
+      },
+      {
+        "resource" :
+          {
+            "name" : "Medicare Spending Per Beneficiary - Hospital Additional Decimal Places",
+            "id" : "vevz-324h",
+            "resource_name" : null,
+            "parent_fxf" : [],
+            "description" : "The Medicare Spending Per Beneficiary (MSPB) Measure shows whether Medicare spends more, less, or about the same for an episode of care (episode) at a specific hospital compared to all hospitals nationally. An MSPB episode includes Medicare Part A and Part B payments for services provided by hospitals and other healthcare providers the 3 days prior to, during, and 30 days following a patient's inpatient stay. This measure evaluates hospitals' costs compared to the costs of the national median (or midpoint) hospital. This measure takes into account important factors like patient age and health status (risk adjustment) and geographic payment differences (payment-standardization). The data displayed here are identical to the data displayed in the Medicare Spending per Beneficiary file, except that this file displays hospitals measure values out to six decimal places instead of two decimal places.",
+            "attribution" : null,
+            "attribution_link" : null,
+            "contact_email" : "pfs@cms.gov",
+            "type" : "href",
+            "updatedAt" : "2025-07-23T00:00:24.000Z",
+            "createdAt" : "2025-07-14T10:24:29.000Z",
+            "metadata_updated_at" : "2025-07-23T00:00:24.000Z",
+            "data_updated_at" : "2025-07-14T10:24:29.000Z",
+            "page_views" :
+              {
+                "page_views_last_week" : 12,
+                "page_views_last_month" : 35,
+                "page_views_total" : 445,
+                "page_views_last_week_log" : 3.700439718141092,
+                "page_views_last_month_log" : 5.169925001442312,
+                "page_views_total_log" : 8.800899899920305
+              },
+            "columns_name" : [],
+            "columns_field_name" : [],
+            "columns_datatype" : [],
+            "columns_description" : [],
+            "columns_format" : [],
+            "download_count" : 0,
+            "provenance" : "official",
+            "lens_view_type" : "href",
+            "lens_display_type" : "href",
+            "locked" : false,
+            "backend" : "not_a_dataset",
+            "blob_mime_type" : null,
+            "hide_from_data_json" : false,
+            "publication_date" : "2025-07-14T10:24:29.000Z"
+          },
+        "classification" :
+          {
+            "categories" : [],
+            "tags" : [],
+            "domain_category" : "CMS",
+            "domain_tags" :
+              [
+                "episode-of-care",
+                "hospital-cost",
+                "cms",
+                "medicare-spending",
+                "mspb-measure"
+              ],
+            "domain_metadata" :
+              [
+                {
+                  "key" : "Archive_Archive-Repository",
+                  "value" : "https://healthdata.gov/d/wqpm-75ds"
+                },
+                {
+                  "key" : "DCAT-2.0_Type",
+                  "value" : "AdministrativeRecordData"
+                },
+                { "key" : "DCAT-2.0_Owner", "value" : "CMS" },
+                { "key" : "DCAT-2.0_Language", "value" : "en-US" },
+                {
+                  "key" : "DCAT-2.0_Access-Rights",
+                  "value" : "Public - No restrictions on access"
+                },
+                {
+                  "key" : "Common-Core_Contact-Email",
+                  "value" : "pfs@cms.gov"
+                },
+                { "key" : "Common-Core_Program-Code", "value" : "009:078" },
+                {
+                  "key" : "Common-Core_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core_Publisher",
+                  "value" : "Centers for Medicare & Medicaid Services (CMS)"
+                },
+                { "key" : "Common-Core_Bureau-Code", "value" : "009:38" },
+                { "key" : "Common-Core_Contact-Name", "value" : "CMS" }
+              ]
+          },
+        "metadata" :
+          {
+            "domain" : "healthdata.gov",
+            "additional_access_points" :
+              [
+                {
+                  "urls" :
+                    {
+                      "Download Official Source ⬇️ (CSV)" : "https://data.cms.gov/provider-data/sites/default/files/resources/500f70bcb6c65433c00a96af0e0c0430_1736791533/HOSPITAL_QUARTERLY_MSPB_6_DECIMALS.csv"
+                    },
+                  "description" : "Visit the original government dataset for complete information, documentation, and data access.",
+                  "title" : "Official Government Data Source"
+                }
+              ],
+            "access_points" :
+              {
+                "Download Official Source ⬇️ (CSV)" : "https://data.cms.gov/provider-data/sites/default/files/resources/500f70bcb6c65433c00a96af0e0c0430_1736791533/HOSPITAL_QUARTERLY_MSPB_6_DECIMALS.csv"
+              }
+          },
+        "permalink" : "https://healthdata.gov/d/vevz-324h",
+        "link" : "https://healthdata.gov/CMS/Medicare-Spending-Per-Beneficiary-Hospital-Additio/vevz-324h",
+        "owner" :
+          {
+            "id" : "i4xc-kysp",
+            "user_type" : "team",
+            "display_name" : "Centers for Medicare & Medicaid Services (CMS)"
+          },
+        "creator" :
+          {
+            "id" : "i4xc-kysp",
+            "user_type" : "team",
+            "display_name" : "Centers for Medicare & Medicaid Services (CMS)"
+          }
+      },
+      {
+        "resource" :
+          {
+            "name" : "Medication Prescribing and Behavioral Treatment for Substance Use Disorders in Physician Office Settings",
+            "id" : "mdsi-im93",
+            "resource_name" : null,
+            "parent_fxf" : [],
+            "description" : "This report looks at costs for substance use disorder treatment reported in the 2010 National Ambulatory Medical Care Survey. These data include costs for prescriptions for medications and behavioral treatment used to treat alcohol use disorders and opioid use disorders made in office visits to general and family practice physicians as well as specialty practitioners.",
+            "attribution" : null,
+            "attribution_link" : null,
+            "contact_email" : "SAMHSAInfo@samhsa.hhs.gov",
+            "type" : "href",
+            "updatedAt" : "2025-09-06T00:13:44.000Z",
+            "createdAt" : "2025-07-14T09:35:36.000Z",
+            "metadata_updated_at" : "2025-09-06T00:13:44.000Z",
+            "data_updated_at" : "2025-07-14T09:35:36.000Z",
+            "page_views" :
+              {
+                "page_views_last_week" : 5,
+                "page_views_last_month" : 26,
+                "page_views_total" : 185,
+                "page_views_last_week_log" : 2.584962500721156,
+                "page_views_last_month_log" : 4.754887502163469,
+                "page_views_total_log" : 7.539158811108032
+              },
+            "columns_name" : [],
+            "columns_field_name" : [],
+            "columns_datatype" : [],
+            "columns_description" : [],
+            "columns_format" : [],
+            "download_count" : 0,
+            "provenance" : "official",
+            "lens_view_type" : "href",
+            "lens_display_type" : "href",
+            "locked" : false,
+            "backend" : "not_a_dataset",
+            "blob_mime_type" : null,
+            "hide_from_data_json" : false,
+            "publication_date" : "2025-07-14T09:35:36.000Z"
+          },
+        "classification" :
+          {
+            "categories" : [],
+            "tags" : [],
+            "domain_category" : "SAMHSA",
+            "domain_tags" :
+              [
+                "behavioral-therapy",
+                "substance-use-disorders",
+                "samhsa",
+                "ambulatory-care",
+                "prescription-medications"
+              ],
+            "domain_metadata" :
+              [
+                {
+                  "key" : "Archive_Archive-Repository",
+                  "value" : "https://healthdata.gov/d/xtzv-nnuu"
+                },
+                { "key" : "DCAT-2.0_Type", "value" : "ArchivedData" },
+                { "key" : "DCAT-2.0_Owner", "value" : "SAMHSA" },
+                { "key" : "DCAT-2.0_Language", "value" : "en-US" },
+                {
+                  "key" : "DCAT-2.0_Access-Rights",
+                  "value" : "Public - No restrictions on access"
+                },
+                {
+                  "key" : "Common-Core_Contact-Email",
+                  "value" : "SAMHSAInfo@samhsa.hhs.gov"
+                },
+                { "key" : "Common-Core_Program-Code", "value" : "009:061" },
+                {
+                  "key" : "Common-Core_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core_Publisher",
+                  "value" : "Substance Abuse and Mental Health Services Administration"
+                },
+                { "key" : "Common-Core_Bureau-Code", "value" : "009:30" },
+                { "key" : "Common-Core_Contact-Name", "value" : "SAMHSA" },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-URI",
+                  "value" : "https://www.samhsa.gov/data/report/medication-prescribing-and-behavioral-treatment-substance-use-disorders-physician-office"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-Title",
+                  "value" : "samhsa.gov"
+                },
+                {
+                  "key" : "Harvest-Source_Last-Harvest-Performed",
+                  "value" : "2025-07-14 09:35:36"
+                }
+              ]
+          },
+        "metadata" :
+          {
+            "domain" : "healthdata.gov",
+            "additional_access_points" :
+              [
+                {
+                  "urls" :
+                    {
+                      "View Data Source" : "https://www.samhsa.gov/data/report/medication-prescribing-and-behavioral-treatment-substance-use-disorders-physician-office"
+                    },
+                  "description" : "Visit the original government dataset for complete information, documentation, and data access.",
+                  "title" : "Official Government Data Source"
+                }
+              ],
+            "access_points" :
+              {
+                "View Data Source" : "https://www.samhsa.gov/data/report/medication-prescribing-and-behavioral-treatment-substance-use-disorders-physician-office"
+              }
+          },
+        "permalink" : "https://healthdata.gov/d/mdsi-im93",
+        "link" : "https://healthdata.gov/SAMHSA/Medication-Prescribing-and-Behavioral-Treatment-fo/mdsi-im93",
+        "owner" :
+          {
+            "id" : "qe8w-2vr9",
+            "user_type" : "team",
+            "display_name" : "Substance Abuse and Mental Health Services Administration (SAMHSA)"
+          },
+        "creator" :
+          {
+            "id" : "qe8w-2vr9",
+            "user_type" : "team",
+            "display_name" : "Substance Abuse and Mental Health Services Administration (SAMHSA)"
+          }
+      },
+      {
+        "resource" :
+          {
+            "name" : "Medicare Fee for Service (FFS) claims (100%) – Vision and Eye Health Surveillance",
+            "id" : "5ijk-a3ig",
+            "resource_name" : null,
+            "parent_fxf" : [],
+            "description" : "2014-2019. This dataset is a de-identified summary table of vision and eye health data indicators from Medicare claims, stratified by all available combinations of age group, race/ethnicity, gender, and state. Medicare claims for VEHSS includes beneficiaries who were fully enrolled in Medicare Part B Fee-for-Service (FFS) for the duration of the year. Medicare claims provide a convenience sample that includes approximately 30 million individuals annually, which represents nearly 89% of the US population aged 65 and older and 3.3% of the US population younger than 65, including persons disabled due to blindness. Medicare data for VEHSS include Service Utilization and Medical Diagnoses indicators. Data were suppressed for de-identification to ensure protection of patient privacy. Data will be updated as it becomes available. Detailed information on VEHSS Medicare analyses can be found on the VEHSS Medicare webpage (cdc.gov/visionhealth/vehss/data/claims/medicare.html). Information on available Medicare claims data can be found on the ResDac website (www.resdac.org). The VEHSS Medicare dataset was last updated May 2023.",
+            "attribution" : "data.cdc.gov",
+            "attribution_link" : null,
+            "contact_email" : "ddtpubsmailbox@cdc.gov",
+            "type" : "href",
+            "updatedAt" : "2026-09-23T04:01:05.000Z",
+            "createdAt" : "2025-04-11T04:01:23.000Z",
+            "metadata_updated_at" : "2026-09-23T04:01:05.000Z",
+            "data_updated_at" : "2025-04-11T04:01:23.000Z",
+            "page_views" :
+              {
+                "page_views_last_week" : 7,
+                "page_views_last_month" : 41,
+                "page_views_total" : 565,
+                "page_views_last_week_log" : 3.0,
+                "page_views_last_month_log" : 5.392317422778761,
+                "page_views_total_log" : 9.144658242831882
+              },
+            "columns_name" : [],
+            "columns_field_name" : [],
+            "columns_datatype" : [],
+            "columns_description" : [],
+            "columns_format" : [],
+            "download_count" : 0,
+            "provenance" : "official",
+            "lens_view_type" : "href",
+            "lens_display_type" : "href",
+            "locked" : false,
+            "backend" : "not_a_dataset",
+            "blob_mime_type" : null,
+            "hide_from_data_json" : false,
+            "publication_date" : "2025-04-11T04:01:23.000Z"
+          },
+        "classification" :
+          {
+            "categories" : [],
+            "tags" : [],
+            "domain_category" : "CDC",
+            "domain_tags" :
+              [
+                "treated prevalence",
+                "eye exams",
+                "claims",
+                "service utilization",
+                "medicare",
+                "medical diagnoses"
+              ],
+            "domain_metadata" :
+              [
+                {
+                  "key" : "Archive_Archive-Repository",
+                  "value" : "https://healthdata.gov/d/7tk7-xvgp"
+                },
+                {
+                  "key" : "Common-Core_Contact-Email",
+                  "value" : "ddtpubsmailbox@cdc.gov"
+                },
+                { "key" : "Common-Core_Last-Update", "value" : "2026-09-22" },
+                {
+                  "key" : "Common-Core_License",
+                  "value" : "http://opendatacommons.org/licenses/by/1.0/"
+                },
+                { "key" : "Common-Core_Program-Code", "value" : "009:020" },
+                {
+                  "key" : "Common-Core_Described-By",
+                  "value" : "https://chronicdata.cdc.gov/d/e28h-tx85"
+                },
+                {
+                  "key" : "Common-Core_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core_References",
+                  "value" : "https://www.resdac.org, https://www.cdc.gov/visionhealth/vehss/data/claims/medicare.html"
+                },
+                {
+                  "key" : "Common-Core_Unique-Identifier",
+                  "value" : "https://data.cdc.gov/api/views/e28h-tx85"
+                },
+                {
+                  "key" : "Common-Core_Publisher",
+                  "value" : "Centers for Disease Control and Prevention"
+                },
+                {
+                  "key" : "Common-Core_Homepage",
+                  "value" : "https://www.cdc.gov/visionhealth/vehss/index.html"
+                },
+                {
+                  "key" : "Common-Core_Theme",
+                  "value" : "Vision & Eye Health"
+                },
+                { "key" : "Common-Core_Bureau-Code", "value" : "009:20" },
+                { "key" : "Common-Core_Issued", "value" : "2025-05-15" },
+                {
+                  "key" : "Common-Core_Contact-Name",
+                  "value" : "DDT Public Inquiries"
+                },
+                {
+                  "key" : "Harvest-Source_Is-Harvested-Data",
+                  "value" : "Yes"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-URI",
+                  "value" : "https://data.cdc.gov/data.json"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-Title",
+                  "value" : "data.cdc.gov"
+                },
+                {
+                  "key" : "Harvest-Source_Last-Harvest-Performed",
+                  "value" : "2026-09-23T04:00:11.417453Z"
+                }
+              ]
+          },
+        "metadata" :
+          {
+            "domain" : "healthdata.gov",
+            "additional_access_points" :
+              [
+                {
+                  "urls" :
+                    {
+                      "text/csv" : "https://data.cdc.gov/api/v3/views/e28h-tx85/export.csv?accessType=DOWNLOAD"
+                    }
+                },
+                {
+                  "urls" :
+                    {
+                      "application/json" : "https://data.cdc.gov/api/v3/views/e28h-tx85/query.json?accessType=DOWNLOAD"
+                    },
+                  "described_by" : "https://data.cdc.gov/api/views/e28h-tx85/columns.json",
+                  "described_by_type" : "application/json"
+                },
+                {
+                  "urls" :
+                    {
+                      "application/xml" : "https://data.cdc.gov/api/v3/views/e28h-tx85/query.xml?accessType=DOWNLOAD"
+                    },
+                  "described_by" : "https://data.cdc.gov/api/views/e28h-tx85/columns.xml",
+                  "described_by_type" : "application/xml"
+                },
+                {
+                  "urls" :
+                    {
+                      "application/geo+json" : "https://data.cdc.gov/api/v3/views/e28h-tx85/query.geojson?accessType=DOWNLOAD"
+                    }
+                },
+                {
+                  "urls" :
+                    {
+                      "application/vnd.google-earth.kml+xml" : "https://data.cdc.gov/api/v3/views/e28h-tx85/export.kml?accessType=DOWNLOAD"
+                    }
+                },
+                {
+                  "urls" :
+                    {
+                      "application/vnd.google-earth.kmz" : "https://data.cdc.gov/api/v3/views/e28h-tx85/export.kmz?accessType=DOWNLOAD"
+                    }
+                }
+              ]
+          },
+        "permalink" : "https://healthdata.gov/d/5ijk-a3ig",
+        "link" : "https://healthdata.gov/CDC/Medicare-Fee-for-Service-FFS-claims-100-Vision-and/5ijk-a3ig",
+        "owner" :
+          {
+            "id" : "wcbi-9i57",
+            "user_type" : "team",
+            "display_name" : "Centers for Disease Control and Prevention (CDC)"
+          },
+        "creator" :
+          {
+            "id" : "wcbi-9i57",
+            "user_type" : "team",
+            "display_name" : "Centers for Disease Control and Prevention (CDC)"
+          }
+      },
+      {
+        "resource" :
+          {
+            "name" : "2022 Final Assisted Reproductive Technology (ART) Summary",
+            "id" : "8pgx-i9ud",
+            "resource_name" : null,
+            "parent_fxf" : [],
+            "description" : "ART data are made available as part of the National ART Surveillance System (NASS) that collects success rates, services, profiles and annual summary data from fertility clinics across the U.S. There are four datasets available: ART Services and Profiles, ART Patient and Cycle Characteristics, ART Success Rates, and ART Summary. All four datasets may be linked by “ClinicID.” ClinicID is a unique identifier for each clinic that reported cycles. The Summary dataset provides a full snapshot of clinic services and profile, patient characteristics, and ART success rates. It is worth noting that patient medical characteristics, such as age, diagnosis, and ovarian reserve, affect ART treatment’s success. Comparison of success rates across clinics may not be meaningful because of differences in patient populations and ART treatment methods. The success rates displayed in this dataset do not reflect any one patient’s chance of success. Patients should consult with a doctor to understand their chance of success based on their own characteristics.",
+            "attribution" : "data.cdc.gov",
+            "attribution_link" : null,
+            "contact_email" : "ARTINFO@cdc.gov",
+            "type" : "href",
+            "updatedAt" : "2026-11-20T04:00:51.000Z",
+            "createdAt" : "2023-03-03T04:00:21.000Z",
+            "metadata_updated_at" : "2026-11-20T04:00:51.000Z",
+            "data_updated_at" : "2023-03-03T04:00:21.000Z",
+            "page_views" :
+              {
+                "page_views_last_week" : 50,
+                "page_views_last_month" : 341,
+                "page_views_total" : 20763,
+                "page_views_last_week_log" : 5.672425341971496,
+                "page_views_last_month_log" : 8.417852514885897,
+                "page_views_total_log" : 14.34179677239183
+              },
+            "columns_name" : [],
+            "columns_field_name" : [],
+            "columns_datatype" : [],
+            "columns_description" : [],
+            "columns_format" : [],
+            "download_count" : 0,
+            "provenance" : "official",
+            "lens_view_type" : "href",
+            "lens_display_type" : "href",
+            "locked" : false,
+            "backend" : "not_a_dataset",
+            "blob_mime_type" : null,
+            "hide_from_data_json" : false,
+            "publication_date" : "2023-03-03T04:00:21.000Z"
+          },
+        "classification" :
+          {
+            "categories" : [],
+            "tags" : [],
+            "domain_category" : "CDC",
+            "domain_tags" :
+              [
+                "infertility",
+                "art",
+                "assisted reproductive technology",
+                "clinic",
+                "fertility",
+                "services",
+                "success rates"
+              ],
+            "domain_metadata" :
+              [
+                {
+                  "key" : "Archive_Archive-Repository",
+                  "value" : "https://healthdata.gov/d/w8ia-incq"
+                },
+                {
+                  "key" : "Common-Core_Contact-Email",
+                  "value" : "ARTINFO@cdc.gov"
+                },
+                { "key" : "Common-Core_Last-Update", "value" : "2026-11-19" },
+                {
+                  "key" : "Common-Core_License",
+                  "value" : "http://opendefinition.org/licenses/odc-odbl/"
+                },
+                { "key" : "Common-Core_Program-Code", "value" : "009:020" },
+                {
+                  "key" : "Common-Core_Described-By",
+                  "value" : "https://data.cdc.gov/dataset/2020-Final-Assisted-Reproductive-Technology-ART-Su/9tjt-seye"
+                },
+                {
+                  "key" : "Common-Core_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core_Unique-Identifier",
+                  "value" : "https://data.cdc.gov/api/views/9tjt-seye"
+                },
+                {
+                  "key" : "Common-Core_Publisher",
+                  "value" : "Centers for Disease Control and Prevention"
+                },
+                {
+                  "key" : "Common-Core_Homepage",
+                  "value" : "https://www.cdc.gov/art/index.html"
+                },
+                {
+                  "key" : "Common-Core_Theme",
+                  "value" : "Assisted Reproductive Technology (ART)"
+                },
+                { "key" : "Common-Core_Bureau-Code", "value" : "009:20" },
+                { "key" : "Common-Core_Issued", "value" : "2026-11-19" },
+                { "key" : "Common-Core_Contact-Name", "value" : "ARTINFO" },
+                {
+                  "key" : "Harvest-Source_Is-Harvested-Data",
+                  "value" : "Yes"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-URI",
+                  "value" : "https://data.cdc.gov/data.json"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-Title",
+                  "value" : "data.cdc.gov"
+                },
+                {
+                  "key" : "Harvest-Source_Last-Harvest-Performed",
+                  "value" : "2026-11-20T04:00:48.500982Z"
+                }
+              ]
+          },
+        "metadata" :
+          {
+            "domain" : "healthdata.gov",
+            "additional_access_points" :
+              [
+                {
+                  "urls" :
+                    {
+                      "text/csv" : "https://data.cdc.gov/api/v3/views/9tjt-seye/export.csv?accessType=DOWNLOAD"
+                    }
+                },
+                {
+                  "urls" :
+                    {
+                      "application/json" : "https://data.cdc.gov/api/v3/views/9tjt-seye/query.json?accessType=DOWNLOAD"
+                    },
+                  "described_by" : "https://data.cdc.gov/api/views/9tjt-seye/columns.json",
+                  "described_by_type" : "application/json"
+                },
+                {
+                  "urls" :
+                    {
+                      "application/xml" : "https://data.cdc.gov/api/v3/views/9tjt-seye/query.xml?accessType=DOWNLOAD"
+                    },
+                  "described_by" : "https://data.cdc.gov/api/views/9tjt-seye/columns.xml",
+                  "described_by_type" : "application/xml"
+                },
+                {
+                  "urls" :
+                    {
+                      "application/geo+json" : "https://data.cdc.gov/api/v3/views/9tjt-seye/query.geojson?accessType=DOWNLOAD"
+                    }
+                },
+                {
+                  "urls" :
+                    {
+                      "application/vnd.google-earth.kml+xml" : "https://data.cdc.gov/api/v3/views/9tjt-seye/export.kml?accessType=DOWNLOAD"
+                    }
+                },
+                {
+                  "urls" :
+                    {
+                      "application/vnd.google-earth.kmz" : "https://data.cdc.gov/api/v3/views/9tjt-seye/export.kmz?accessType=DOWNLOAD"
+                    }
+                }
+              ]
+          },
+        "permalink" : "https://healthdata.gov/d/8pgx-i9ud",
+        "link" : "https://healthdata.gov/CDC/2022-Final-Assisted-Reproductive-Technology-ART-Su/8pgx-i9ud",
+        "owner" :
+          {
+            "id" : "wcbi-9i57",
+            "user_type" : "team",
+            "display_name" : "Centers for Disease Control and Prevention (CDC)"
+          },
+        "creator" :
+          {
+            "id" : "wcbi-9i57",
+            "user_type" : "team",
+            "display_name" : "Centers for Disease Control and Prevention (CDC)"
+          }
+      },
+      {
+        "resource" :
+          {
+            "name" : "Medicaid Enrolled Provider Listing",
+            "id" : "4xx6-j38s",
+            "resource_name" : null,
+            "parent_fxf" : [],
+            "description" : "<b>Revalidation disclaimer</b>:  The next anticipated revalidation date is an <b>estimated date that may be subject to change</b> based on factors such as a timing lag, updates made to an enrollment file prior to revalidation, and the State’s ability to extend the date for certain providers.  Therefore, providers should make sure the correspondence address on their enrollment file is current, and <b>providers should not submit a revalidation package until they receive a notice in the mail to do so</b>.  The notice will contain the deadline for submitting the revalidation.\n\nThis is a list of active Medicaid fee-for-service (FFS), Managed Care Only and Ordering, Prescribing, Referring, Attending (OPRA) providers.  Data elements include the provider’s Medicaid Provider ID, NPI, provider or facility name, Medicaid type, profession or service, provider specialty, service address, city, state, zip code, county, telephone number, latitude, longitude, enrollment begin date, next anticipated revalidation date, date the file was extracted from the data warehouse and a Medically Fragile Children and Adults Directory Indicator.",
+            "attribution" : "health.data.ny.gov",
+            "attribution_link" : null,
+            "contact_email" : "no-reply@health.data.ny.gov",
+            "type" : "href",
+            "updatedAt" : "2026-12-01T04:00:45.000Z",
+            "createdAt" : "2025-04-08T14:30:05.000Z",
+            "metadata_updated_at" : "2026-12-01T04:00:45.000Z",
+            "data_updated_at" : "2025-04-08T14:30:05.000Z",
+            "page_views" :
+              {
+                "page_views_last_week" : 228,
+                "page_views_last_month" : 732,
+                "page_views_total" : 9049,
+                "page_views_last_week_log" : 7.8392037880969445,
+                "page_views_last_month_log" : 9.517669388133811,
+                "page_views_total_log" : 13.143702076857931
+              },
+            "columns_name" : [],
+            "columns_field_name" : [],
+            "columns_datatype" : [],
+            "columns_description" : [],
+            "columns_format" : [],
+            "download_count" : 0,
+            "provenance" : "official",
+            "lens_view_type" : "href",
+            "lens_display_type" : "href",
+            "locked" : false,
+            "backend" : "not_a_dataset",
+            "blob_mime_type" : null,
+            "hide_from_data_json" : true,
+            "publication_date" : "2025-04-08T14:30:05.000Z"
+          },
+        "classification" :
+          {
+            "categories" : [],
+            "tags" : [],
+            "domain_category" : "State",
+            "domain_tags" :
+              [
+                "medicaid",
+                "ffs",
+                "fee-for-service",
+                "21st century cures act",
+                "children’s health insurance",
+                "community health and chronic disease",
+                "consumer resources",
+                "emedny",
+                "strategic initiatives",
+                "provider enrollment",
+                "part 438",
+                "opra",
+                "npi",
+                "mmis",
+                "mmc",
+                "managed care"
+              ],
+            "domain_metadata" :
+              [
+                {
+                  "key" : "Archive_Archive-Repository",
+                  "value" : "https://healthdata.gov/d/sps9-bcte"
+                },
+                {
+                  "key" : "Common-Core_Contact-Email",
+                  "value" : "no-reply@health.data.ny.gov"
+                },
+                { "key" : "Common-Core_Last-Update", "value" : "2026-11-30" },
+                {
+                  "key" : "Common-Core_License",
+                  "value" : "http://opendefinition.org/licenses/odc-odbl/"
+                },
+                {
+                  "key" : "Common-Core_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core_Unique-Identifier",
+                  "value" : "https://health.data.ny.gov/api/views/keti-qx5t"
+                },
+                {
+                  "key" : "Common-Core_Publisher",
+                  "value" : "State of New York"
+                },
+                {
+                  "key" : "Common-Core_Homepage",
+                  "value" : "https://health.data.ny.gov/d/keti-qx5t"
+                },
+                { "key" : "Common-Core_Theme", "value" : "Health" },
+                { "key" : "Common-Core_Issued", "value" : "2020-12-28" },
+                {
+                  "key" : "Common-Core_Contact-Name",
+                  "value" : "Open Data NY - DOH"
+                },
+                {
+                  "key" : "Harvest-Source_Is-Harvested-Data",
+                  "value" : "Yes"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-URI",
+                  "value" : "https://health.data.ny.gov/data.json"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-Title",
+                  "value" : "health.data.ny.gov"
+                },
+                {
+                  "key" : "Harvest-Source_Last-Harvest-Performed",
+                  "value" : "2026-12-01T04:00:40.542536Z"
+                }
+              ]
+          },
+        "metadata" :
+          {
+            "domain" : "healthdata.gov",
+            "additional_access_points" :
+              [
+                {
+                  "urls" :
+                    {
+                      "text/csv" : "https://health.data.ny.gov/api/v3/views/keti-qx5t/export.csv?accessType=DOWNLOAD"
+                    }
+                },
+                {
+                  "urls" :
+                    {
+                      "application/json" : "https://health.data.ny.gov/api/v3/views/keti-qx5t/query.json?accessType=DOWNLOAD"
+                    },
+                  "described_by" : "https://health.data.ny.gov/api/views/keti-qx5t/columns.json",
+                  "described_by_type" : "application/json"
+                },
+                {
+                  "urls" :
+                    {
+                      "application/xml" : "https://health.data.ny.gov/api/v3/views/keti-qx5t/query.xml?accessType=DOWNLOAD"
+                    },
+                  "described_by" : "https://health.data.ny.gov/api/views/keti-qx5t/columns.xml",
+                  "described_by_type" : "application/xml"
+                }
+              ]
+          },
+        "permalink" : "https://healthdata.gov/d/4xx6-j38s",
+        "link" : "https://healthdata.gov/State/Medicaid-Enrolled-Provider-Listing/4xx6-j38s",
+        "owner" :
+          {
+            "id" : "taan-vh9z",
+            "user_type" : "team",
+            "display_name" : "HHS Office of the Chief Data Officer"
+          },
+        "creator" :
+          {
+            "id" : "taan-vh9z",
+            "user_type" : "team",
+            "display_name" : "HHS Office of the Chief Data Officer"
+          }
+      },
+      {
+        "resource" :
+          {
+            "name" : "Localities for 2012A",
+            "id" : "5c8z-h6vb",
+            "resource_name" : null,
+            "parent_fxf" : [],
+            "description" : "Physician Fee Schedule - March 2012 release. This file contains the revisions identified in the Middle Class Tax Relief and Job Creation Act of 2012 (MCTRJCA). Medicare payment rates under the Medicare Physician Fee Schedule (MPFS) are set according to statutory criteria. The following 2012 MPFS payment rates are reflective of the CY 2012 Medicare Physician Fee Schedule Final Rule, which was published in the Federal Register on November 28, 2011, and the CY 2012 Medicare Physician Fee Schedule Final Rule Correction Notice, which was published in the Federal Register on January 4, 2012. These payment rates are based on current law, including the Middle Class Tax Relief and Job Creation Act of 2012 (MCTRJCA), which provides for a zero percent update through December 31, 2012. The MCTRJCA extends several provisions of the Temporary Payroll Tax Cut Continuation Act of 2011 (TPTCCA). Please note that MCTRJCA does NOT extend add-on payments for mental health services and minimum payment for bone mass measurement (sections 307 and 309 of the TPTCCA, respectively). As such, effective March 1, 2012, the MPFS payment rates for these services have changed. 2012A: Medicare payment rates under the Medicare Physician Fee Schedule (MPFS) are set according to statutory criteria. The following 2012 MPFS payment rates are reflective of the CY 2012 Medicare Physician Fee Schedule Final Rule, which was published in the Federal Register on November 28, 2011, and the CY 2012 Medicare Physician Fee Schedule Final Rule Correction Notice that was put on display at the Office of the Federal Register on December 30, 2011. These payment rates are based on current law, including the Temporary Payroll Tax Cut Continuation Act of 2011, which provides for a zero percent update for the period of January 1, 2012 to February 29, 2012. The Centers for Medicare and Medicaid Services will work quickly to update MPFS payment rates in the event Congress passes legislation to prevent the negative update from going into effect on March 1, 2012. Please be on the alert for more information about the 2012 physician update as it becomes available.",
+            "attribution" : null,
+            "attribution_link" : null,
+            "contact_email" : "pfs@cms.gov",
+            "type" : "href",
+            "updatedAt" : "2025-07-23T00:10:34.000Z",
+            "createdAt" : "2025-07-14T10:08:13.000Z",
+            "metadata_updated_at" : "2025-07-23T00:10:34.000Z",
+            "data_updated_at" : "2025-07-14T10:08:13.000Z",
+            "page_views" :
+              {
+                "page_views_last_week" : 7,
+                "page_views_last_month" : 30,
+                "page_views_total" : 351,
+                "page_views_last_week_log" : 3.0,
+                "page_views_last_month_log" : 4.954196310386876,
+                "page_views_total_log" : 8.459431618637296
+              },
+            "columns_name" : [],
+            "columns_field_name" : [],
+            "columns_datatype" : [],
+            "columns_description" : [],
+            "columns_format" : [],
+            "download_count" : 0,
+            "provenance" : "official",
+            "lens_view_type" : "href",
+            "lens_display_type" : "href",
+            "locked" : false,
+            "backend" : "not_a_dataset",
+            "blob_mime_type" : null,
+            "hide_from_data_json" : false,
+            "publication_date" : "2025-07-14T10:08:13.000Z"
+          },
+        "classification" :
+          {
+            "categories" : [],
+            "tags" : [],
+            "domain_category" : "CMS",
+            "domain_tags" :
+              [
+                "mcrjca-impact",
+                "physician-fee-schedule",
+                "medicare-payment-rates",
+                "healthcare-economics",
+                "cms"
+              ],
+            "domain_metadata" :
+              [
+                {
+                  "key" : "Archive_Archive-Repository",
+                  "value" : "https://healthdata.gov/d/kdy7-qspy"
+                },
+                {
+                  "key" : "DCAT-2.0_Type",
+                  "value" : "AdministrativeRecordData"
+                },
+                { "key" : "DCAT-2.0_Owner", "value" : "CMS" },
+                { "key" : "DCAT-2.0_Language", "value" : "en-US" },
+                {
+                  "key" : "DCAT-2.0_Access-Rights",
+                  "value" : "Public - No restrictions on access"
+                },
+                {
+                  "key" : "Common-Core_Contact-Email",
+                  "value" : "pfs@cms.gov"
+                },
+                { "key" : "Common-Core_Program-Code", "value" : "009:076" },
+                {
+                  "key" : "Common-Core_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core_Publisher",
+                  "value" : "Centers for Medicare & Medicaid Services (CMS)"
+                },
+                { "key" : "Common-Core_Bureau-Code", "value" : "009:38" },
+                { "key" : "Common-Core_Contact-Name", "value" : "CMS" }
+              ]
+          },
+        "metadata" :
+          {
+            "domain" : "healthdata.gov",
+            "additional_access_points" :
+              [
+                {
+                  "urls" :
+                    {
+                      "Download Official Source ⬇️ (CSV)" : "https://pfs.data.cms.gov/sites/default/files/data/localities212a.csv"
+                    },
+                  "description" : "Visit the original government dataset for complete information, documentation, and data access.",
+                  "title" : "Official Government Data Source"
+                }
+              ],
+            "access_points" :
+              {
+                "Download Official Source ⬇️ (CSV)" : "https://pfs.data.cms.gov/sites/default/files/data/localities212a.csv"
+              }
+          },
+        "permalink" : "https://healthdata.gov/d/5c8z-h6vb",
+        "link" : "https://healthdata.gov/CMS/Localities-for-2012A/5c8z-h6vb",
+        "owner" :
+          {
+            "id" : "i4xc-kysp",
+            "user_type" : "team",
+            "display_name" : "Centers for Medicare & Medicaid Services (CMS)"
+          },
+        "creator" :
+          {
+            "id" : "i4xc-kysp",
+            "user_type" : "team",
+            "display_name" : "Centers for Medicare & Medicaid Services (CMS)"
+          }
+      }
+    ],
+  "resultSetSize" : 225,
+  "timings" : { "serviceMillis" : 27, "searchMillis" : [ 9, 8 ] },
+  "warnings" : []
+}

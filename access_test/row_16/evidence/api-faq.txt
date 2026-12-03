@@ -1,0 +1,544 @@
+﻿# API FAQ for Data.CMS.gov
+
+*SEPTEMBER 2026 | Version 1.7*
+
+Prepared by The Centers for Medicare and Medicaid Services, Office of Enterprise Data and Analytics.
+
+## Revision History
+
+| **Version** | **Date** | **Organization/Point of Contact** | **Description of Changes** |
+|----|----|----|----|
+| 1.0 | 2022-08-08 | OEDA | Baseline Version |
+| 1.1 | 2022-12-06 | OEDA | Adding Alt Text to Images |
+| 1.2 | 2022-12-16 | OEDA | Functional FAQ Reference |
+| 1.3 | 2023-11-08 | OEDA | Contact Email Update |
+| 1.4 | 2024-01-18 | OEDA | API Download Documentation |
+| 1.5 | 2024-05-01 | OEDA | Changed Example Dataset |
+| 1.6 | 2024-10-01 | OEDA | Adding Details on Resources API |
+| 1.7 | 2026-09-30 | OEDA | DCAT-US v3.0 |
+
+## Getting Started
+
+### Do I need to register for an API key?
+
+No, you do not need to register for an API key. Providing a custom user-agent with organization name, application name, and contact email is optional.
+
+### Do I need permission to use the data?
+
+Some datasets may have license agreements restricting the use of the data, but otherwise you may generally use the data on this site. Works of the U.S. Government are in the public domain, and you don’t need permission to reuse them, but an attribution to the agency as the source is appreciated. Your materials, however, shouldn’t give the false impression that the government’s endorsing your commercial products or services. See [42 U.S.C 1320b-10](https://www.ssa.gov/OP_Home/ssact/title11/1140.htm).
+
+### What is DCAT-US v3.0?
+
+DCAT-US v3.0 is the federal metadata standard for open data catalogs and replaces the legacy DCAT-US v1.1 standard. This update aligns with requirements established under the Office of Management and Budget (OMB) Memorandum M-25-05 and supports the goals of the Evidence Act and government-wide open data policies by improving the consistency, interoperability, and discoverability of CMS data assets.
+
+### What is changing with DCAT-US v3.0?
+
+The familiar catalog, dataset, and distribution concepts remain. DCAT-US v3.0 introduces [dataset series](https://resources.data.gov/standards/catalog/dcat-us-3/dataset-series/) for datasets that are published separately but belong together, such as annual or quarterly releases. This improvement provides a clear and consistent method for agencies to represent recurring data releases.
+
+Previously, Data.CMS.gov used distributions to represent recurring releases. Under DCAT-US v3.0, each release is represented as a separate dataset within a series. For example, annual releases for 2024, 2025, and 2026 would previously have been represented as distributions of a single dataset. Under the new structure, each annual release is represented as a separate dataset, and a parent dataset series groups the related releases. Each dataset may have one or more distributions representing the available formats for that release.
+
+You can read the official DCAT-US documentation for a full list of changes.
+
+Examples in this guide have been updated to DCAT-US v3.0.
+
+### What is not changing with DCAT-US v3.0?
+
+The [data-api](https://data.cms.gov/data-api) is not changing. Existing API calls to data endpoints, including those to endpoints which always provide the latest data, will continue to work. There are no changes to the data-api responses or query parameters.
+
+The website will continue to have a single page for each dataset, with the ability to view and/or download available historical releases. Each dataset page will correspond with a dataset series entry in the data.json.
+
+## Finding Data
+
+### Is there a catalog of available data?
+
+Yes, the [data.json](https://data.cms.gov/data.json) is an [Open Data](https://resources.data.gov/resources/dcat-us3/) inventory containing the datasets available on our site. As new data is released, it is automatically added to the data.json.
+
+In the data.json, there is an array called *dataset*. Each entry in this array represents a data release. There is also an array called *datasetSeries*, which is a grouping of related releases. To maintain backwards compatibility, every dataset will be part of a dataset series, even if there is only one release of the dataset.
+
+### How do I get a link to an API endpoint from a dataset page?
+
+If data is available via API, you will see an *Access API* button at the top of the dataset page. Clicking on the button will launch a pop-up with a link to the API endpoint.
+
+For example, on the [Order and Referring page](https://data.cms.gov/provider-characteristics/medicare-provider-supplier-enrollment/order-and-referring), you can click the button and copy the link.
+
+Selecting the default “Latest” option gives you an endpoint that always points to the most recent data release, so you do not need to update the endpoint when new releases become available.
+
+### Is there a way to always get the latest data with the data.json?
+
+The best way to find the latest data is to use the dataset series.
+
+1.  In the [data.json](https://data.cms.gov/data.json) start with the *datasetSeries* array.
+
+1.  Filter using the *title* field to find the series you are interested in, such as “Opt Out. Affidavits”. This title will match the name of the corresponding dataset page on the website.
+
+1.  The series will have a field called *@id* and the value for this field is a URL that always points to the latest data.
+
+1.  Example: <https://data.cms.gov/data-api/v1/dataset/9887a515-7552-4693-bf58-735c77af46d7/data>
+
+#### Latest Data Code Example
+
+```python
+"""
+Find the DatasetSeries ID for the latest Order and Referring data.
+https://data.cms.gov/provider-characteristics/medicare-provider-supplier-enrollment/order-and-referring
+"""
+
+import requests
+
+catalog_url = "https://data.cms.gov/data.json"
+series_title = "Order and Referring"
+
+response = requests.get(catalog_url)
+catalog = response.json()
+
+for series in catalog["datasetSeries"]:
+    if series["title"] == series_title:
+        series_id = series["@id"]
+
+print(f"The DatasetSeries ID for {series_title} is {series_id}")
+```
+
+### How can I get an earlier release of the data?
+
+If your dataset has earlier versions available, there are multiple ways to find earlier releases.
+
+On the dataset page, there will be an *Access API* button at the top. Clicking on the button will launch a pop-up with a link to the API endpoint and a drop down with available time periods.
+
+For example, on the [Order and Referring page](https://data.cms.gov/provider-characteristics/medicare-provider-supplier-enrollment/order-and-referring), you can click the *Access API* button and select a year from the *Time Period* drop down.
+
+You can also use the [data.json](https://data.cms.gov/data.json). Each dataset has a *temporal* value which indicates the time period the data covers. The Dataset Series also indicates the first (earliest) and last (latest) release of a dataset.
+
+#### Older Version Code Example
+
+```python
+"""
+Find the API link for the 2017 Medicare Inpatient Hospitals by Provider
+and Service data.
+https://data.cms.gov/provider-summary-by-type-of-service/medicare-inpatient-hospitals/medicare-inpatient-hospitals-by-provider-and-service
+"""
+
+import requests
+
+catalog_url = "https://data.cms.gov/data.json"
+series_title = "Medicare Inpatient Hospitals - by Provider and Service"
+start_date = "2017-01-01"
+end_date = "2017-12-31"
+
+response = requests.get(catalog_url)
+catalog = response.json()
+
+for dataset in catalog["dataset"]:
+    period = dataset["temporal"][0]
+
+    if (
+        dataset["inSeries"][0]["title"] == series_title
+        and period["startDate"] == start_date
+        and period["endDate"] == end_date
+    ):
+        for distribution in dataset["distribution"]:
+            if distribution.get("format") == "API":
+                api_url = distribution["accessURL"]
+
+print(
+    f"API link for {series_title} from {start_date} through {end_date}: "
+    f"{api_url}"
+)
+```
+
+## Using the API
+
+### What formats are available for the data?
+
+Data is available on the API in JSON and JSON:API formats. You can also download the source data files directly.
+
+### I only get 1,000 rows; how do I get the entire dataset?
+
+The default is to provide the first 1,000 rows per request. However, there is an ability to increase the limit to 5,000 rows per request. Before using the API to access an entire dataset, consider if downloading the data file will suit your needs. Downloading a data file can be done in a single request, which is faster and more efficient. See the question [How do I download the data automatically?](#how-do-i-download-the-data-automatically) for details.
+
+You can use pagination to retrieve the entire dataset. For example, with our [Opt Out Affidavits dataset](https://data.cms.gov/provider-characteristics/medicare-provider-supplier-enrollment/opt-out-affidavits):
+
+1.  Start with this request to get the number of rows <https://data.cms.gov/data-api/v1/dataset/9887a515-7552-4693-bf58-735c77af46d7/data/stats>.
+
+1.  Make a request for the first 5,000 rows <https://data.cms.gov/data-api/v1/dataset/9887a515-7552-4693-bf58-735c77af46d7/data?size=5000&offset=0>.
+
+1.  Make a request for the next 5,000 rows <https://data.cms.gov/data-api/v1/dataset/9887a515-7552-4693-bf58-735c77af46d7/data?size=5000&offset=5000>.
+
+1.  Continue increasing the offset until you reach the count from step 1.
+
+#### Pagination Code Example
+
+```python
+"""
+Retrieve all rows from the latest Opt Out Affidavits data.
+https://data.cms.gov/provider-characteristics/medicare-provider-supplier-enrollment/opt-out-affidavits
+"""
+
+import requests
+
+catalog_url = "https://data.cms.gov/data.json"
+series_title = "Opt Out Affidavits"
+page_size = 5000
+
+response = requests.get(catalog_url)
+catalog = response.json()
+
+for series in catalog["datasetSeries"]:
+    if series["title"] == series_title:
+        series_id = series["@id"]
+
+stats = requests.get(f"{series_id}/stats").json()
+total_rows = stats["total_rows"]
+
+for offset in range(0, total_rows, page_size):
+    rows = requests.get(
+        series_id,
+        params={"size": page_size, "offset": offset},
+    ).json()
+    print(f"Retrieved {len(rows)} rows at offset {offset}")
+    # Save or process the rows here.
+```
+
+### How can I find the number of rows in a dataset?
+
+You can use the data-viewer/stats or data/stats endpoint to accomplish this, such as <https://data.cms.gov/data-api/v1/dataset/9887a515-7552-4693-bf58-735c77af46d7/data-viewer/stats> or <https://data.cms.gov/data-api/v1/dataset/9887a515-7552-4693-bf58-735c77af46d7/data/stats>.
+
+### How do I download the data automatically?
+
+You can use the download URL in the [data.json](https://data.cms.gov/data.json) to automatically download a dataset.
+
+1.  Start with a request to the [data.json](https://data.cms.gov/data.json). Always start with the catalog, do not hard code or try to predict the download URL. The catalog will update automatically when new data is available.
+
+1.  Find the dataset within the catalog.
+
+1.  Within each dataset, there is an array called *distribution* which will contain all the available formats of the data.
+
+1.  Datasets are available for download as either CSV or ZIP files; this will be designated in the `mediaType` field.
+
+1.  The *downloadURL* will provide a direct download link for the data.
+
+#### CSV Download Link Code Example
+
+```python
+"""
+Find the CSV download link for the latest Order and Referring data.
+https://data.cms.gov/provider-characteristics/medicare-provider-supplier-enrollment/order-and-referring
+"""
+
+import requests
+
+catalog_url = "https://data.cms.gov/data.json"
+series_title = "Order and Referring"
+
+response = requests.get(catalog_url)
+catalog = response.json()
+
+for series in catalog["datasetSeries"]:
+    if series["title"] == series_title:
+        latest_dataset_id = series["last"]["@id"]
+
+for dataset in catalog["dataset"]:
+    if dataset["@id"] == latest_dataset_id:
+        for distribution in dataset["distribution"]:
+            if distribution.get("mediaType") == "text/csv":
+                download_url = distribution["downloadURL"]
+
+print(f"The latest CSV download link for {series_title} is {download_url}")
+```
+
+#### ZIP Download Link Code Example
+
+```python
+"""
+Find the ZIP download link for the latest Monthly Prescription Drug Plan
+Formulary and Pharmacy Network Information data.
+https://data.cms.gov/provider-summary-by-type-of-service/medicare-part-d-prescribers/monthly-prescription-drug-plan-formulary-and-pharmacy-network-information
+"""
+
+import requests
+
+catalog_url = "https://data.cms.gov/data.json"
+series_title = (
+    "Monthly Prescription Drug Plan Formulary and Pharmacy Network "
+    "Information"
+)
+
+response = requests.get(catalog_url)
+catalog = response.json()
+
+for series in catalog["datasetSeries"]:
+    if series["title"] == series_title:
+        latest_dataset_id = series["last"]["@id"]
+
+for dataset in catalog["dataset"]:
+    if dataset["@id"] == latest_dataset_id:
+        for distribution in dataset["distribution"]:
+            if distribution.get("mediaType") == "application/zip":
+                download_url = distribution["downloadURL"]
+
+print(f"The latest ZIP download link for {series_title} is {download_url}")
+```
+
+### How do I download the additional resources from the API?
+
+The [data.json](https://data.cms.gov/data.json) includes a resources API that allows you to easily find the download URL for resources, such as data dictionaries and methodologies, which are supplemental documents to the main dataset.
+
+1.  Start with a request to the [data.json](https://data.cms.gov/data.json). Always start with the catalog, do not hard code or try to predict the download URL. The catalog will update automatically when new resources are available.
+
+1.  Find the dataset within the catalog.
+
+1.  Within each dataset, there is an array called *distribution* which will contain all available formats for that release.
+
+1.  The *resourcesAPI* is a secondary API endpoint within the distribution that will provide a link for the resources connected to the dataset and the download URLs for the supporting documents.
+
+#### Resource File Download URL Link for Latest Dataset Code Example
+
+```python
+"""
+Find the Reassignment Sub-File download link for the latest Medicare
+Fee-For-Service Public Provider Enrollment data.
+https://data.cms.gov/provider-characteristics/medicare-provider-supplier-enrollment/medicare-fee-for-service-public-provider-enrollment
+"""
+
+import requests
+
+catalog_url = "https://data.cms.gov/data.json"
+series_title = "Medicare Fee-For-Service Public Provider Enrollment"
+resource_name = "Reassignment Sub-File"
+
+response = requests.get(catalog_url)
+catalog = response.json()
+
+for series in catalog["datasetSeries"]:
+    if series["title"] == series_title:
+        latest_dataset_id = series["last"]["@id"]
+
+for dataset in catalog["dataset"]:
+    if dataset["@id"] == latest_dataset_id:
+        resources_api_url = dataset["distribution"][0]["resourcesAPI"]
+
+resources = requests.get(resources_api_url).json()["data"]
+
+for resource in resources:
+    if resource_name in resource["name"]:
+        download_url = resource["downloadURL"]
+
+print(f"The latest {resource_name} is {download_url}")
+```
+
+### What is the difference between the /data and /data-viewer endpoints?
+
+Both endpoints will return the same data in different formats. The /data endpoint will return the data as a standard JSON while the /data-viewer endpoint will return data in a JSON:API format, which has a different response structure that includes metadata about the dataset.
+
+### Can I join across datasets?
+
+You cannot join directly in the API. You can download the data independently or combine requests together to accomplish this, however, be aware that variable names and formats may vary between datasets.
+
+### Where can I find more information about the variables in the data?
+
+The [data.json](https://data.cms.gov/data.json) now includes a machine-readable data dictionary for most datasets. You can also access a downloadable copy, typically a PDF, of the dictionary via the resources API.
+
+#### Dictionary Code Example
+
+```python
+"""
+Find the definition of NPI in the latest Order and Referring data dictionary.
+https://data.cms.gov/provider-characteristics/medicare-provider-supplier-enrollment/order-and-referring
+"""
+
+import requests
+
+catalog_url = "https://data.cms.gov/data.json"
+series_title = "Order and Referring"
+field_name = "NPI"
+
+response = requests.get(catalog_url)
+catalog = response.json()
+
+for series in catalog["datasetSeries"]:
+    if series["title"] == series_title:
+        latest_dataset_id = series["last"]["@id"]
+
+for dataset in catalog["dataset"]:
+    if dataset["@id"] == latest_dataset_id:
+        dictionary_url = dataset["distribution"][0]["describedBy"]["downloadURL"]
+
+fields = requests.get(dictionary_url).json()["data"]["fields"]
+
+for field in fields:
+    if field["name"] == field_name:
+        print(f"{field_name}: {field['description']}")
+```
+
+### Can I make GraphQL, OData, or SOAP requests to the API?
+
+Currently, the API does not support those request types.
+
+## Filtering and Manipulating Data
+
+### Do you have examples of filters?
+
+#### Equals
+
+This example is an equals filter searching the [Accountable Care Organizations](https://data.cms.gov/medicare-shared-savings-program/accountable-care-organizations) 2021 dataset for a single ID.
+
+<https://data.cms.gov/data-api/v1/dataset/0ece71c6-1112-47b3-8f7a-5385087e7041/data?filter%5bfilter-0-0%5d%5bcondition%5d%5bpath%5d=aco_id&filter%5bfilter-0-0%5d%5bcondition%5d%5boperator%5d=%3D&filter%5bfilter-0-0%5d%5bcondition%5d%5bvalue%5d=A4807>
+
+An Equals filter can be simplified like this:
+
+<https://data.cms.gov/data-api/v1/dataset/0ece71c6-1112-47b3-8f7a-5385087e7041/data?filter%5baco_id%5d=A4807>
+
+#### Keyword
+
+The keyword search will look for matching words in every column. This example will check for "Alex" in the [Order and Referring](https://data.cms.gov/provider-characteristics/medicare-provider-supplier-enrollment/order-and-referring) dataset. Notice that it finds matches on both the first and last name fields.
+
+<https://data.cms.gov/data-api/v1/dataset/c99b5865-1119-4436-bb80-c5af2773ea1f/data?keyword=alex>
+
+#### Multiple Conditions at Once
+
+This search returns results from the [Medicare Fee-For-Service Public Provider Enrollment](https://data.cms.gov/provider-characteristics/medicare-provider-supplier-enrollment/medicare-fee-for-service-public-provider-enrollment) dataset where the provider specialty is "PRACTITIONER - OPTOMETRY" and the location is Virginia.
+
+<https://data.cms.gov/data-api/v1/dataset/2457ea29-fc82-48b0-86ec-3b0755de7515/data?&filter%5broot-group%5d%5bgroup%5d%5bconjunction%5d=AND&filter%5bgroup-0%5d%5bgroup%5d%5bconjunction%5d=AND&filter%5bgroup-0%5d%5bgroup%5d%5bmemberOf%5d=root-group&filter%5bfilter-0-0%5d%5bcondition%5d%5bpath%5d=PROVIDER_TYPE_DESC&filter%5bfilter-0-0%5d%5bcondition%5d%5boperator%5d=%3D&filter%5bfilter-0-0%5d%5bcondition%5d%5bvalue%5d=PRACTITIONER%20-%20OPTOMETRY&filter%5bfilter-0-0%5d%5bcondition%5d%5bmemberOf%5d=group-0&filter%5bfilter-0-1%5d%5bcondition%5d%5bpath%5d=STATE_CD&filter%5bfilter-0-1%5d%5bcondition%5d%5boperator%5d=%3D&filter%5bfilter-0-1%5d%5bcondition%5d%5bvalue%5d=VA&filter%5bfilter-0-1%5d%5bcondition%5d%5bmemberOf%5d=group-0>
+
+#### In
+
+This search returns results from the [Opioid Treatment Program Providers](https://data.cms.gov/provider-characteristics/medicare-provider-supplier-enrollment/opioid-treatment-program-providers) dataset where the provider is located from MD, MI, or VA with the results sorted by NPI.
+
+<https://data.cms.gov/data-api/v1/dataset/f1a8c197-b53d-4c24-9770-aea5d5a97dfb/data?filter%5bcondition%5d%5bpath%5d=STATE&filter%5bcondition%5d%5boperator%5d=IN&filter%5bcondition%5d%5bvalue%5d%5b%5d=MI&filter%5bcondition%5d%5bvalue%5d%5b%5d=VA&filter%5bcondition%5d%5bvalue%5d%5b%5d=MD&sort=NPI>
+
+### Where can I find detailed documentation on filters?
+
+You can find detailed documentation on building filter conditions in the [Drupal JSON-API Filtering documentation](http://www.drupal.org/docs/core-modules-and-themes/core-modules/jsonapi-module/filtering).
+
+### How can I sort my results?
+
+You can use the *sort* query parameter to specify which column the results should be sorted by. These examples show how to sort the [Opt Out Affidavits](https://data.cms.gov/provider-characteristics/medicare-provider-supplier-enrollment/opt-out-affidavits) dataset by NPI.
+
+Lowest first <https://data.cms.gov/data-api/v1/dataset/9887a515-7552-4693-bf58-735c77af46d7/data?sort=NPI>
+
+Highest first <https://data.cms.gov/data-api/v1/dataset/9887a515-7552-4693-bf58-735c77af46d7/data?sort=-NPI>
+
+### I only want some of the columns, how do I do that?
+
+You can use the *column* query parameter to limit the columns that are returned to you by providing a comma-separated list of the columns to include.
+
+This example will return just the NPI, First Name, and Last Name from the [Order and Referring](https://data.cms.gov/provider-characteristics/medicare-provider-supplier-enrollment/order-and-referring) dataset.
+
+<https://data.cms.gov/data-api/v1/dataset/c99b5865-1119-4436-bb80-c5af2773ea1f/data?column=NPI,FIRST_NAME,LAST_NAME>
+
+### How do I specify the number of results I want?
+
+You can use the *size* and *offset* parameters to accomplish this.
+
+The size parameter specifies the number of results to return (up to 5,000 at a time), and the offset parameter specifies a starting point.
+
+For example, this query will return results 501-600 <https://data.cms.gov/data-api/v1/dataset/c99b5865-1119-4436-bb80-c5af2773ea1f/data?size=100&offset=500>.
+
+### What filter conditions are available?
+
+Our API supports the following:
+
+- = — Equals
+
+- \<\> — Does not equal
+
+- \> — Greater than
+
+- \>= — Greater than or equal to
+
+- \< — Less than
+
+- \<= — Less than or equal to
+
+- STARTS_WITH — Starts with
+
+- CONTAINS — Contains
+
+- ENDS_WITH — Ends with
+
+- IN — Matches any value in a list
+
+- NOT IN — Does not match any value in a list
+
+- BETWEEN — Falls between two values
+
+- NOT BETWEEN — Falls outside two values
+
+- IS NULL — Has no value
+
+- IS NOT NULL — Has a value
+
+## Troubleshooting
+
+### Why does my request that worked last week fail now?
+
+You may be using a version of the data that is no longer available. Refer to the question on [“Is there a way to always get the latest data.”](#is-there-a-way-to-always-get-the-latest-data-with-the-datajson)
+
+### I received an error when attempting to make a request.
+
+Protection measures are in place to ensure availability and reliability of the data.
+
+If you encounter a 403-response code and believe you have been blocked in error, contact data.support@cms.hhs.gov for assistance and include the reference number from the error message in your email.
+
+If you encounter a 429-response code, please limit the volume of your requests. You can download the underlying data files directly rather than using many API calls to limit the total number of requests, especially for datasets that are updated infrequently.
+
+If you encounter a 5xx response code, please use an incremental and randomized back-off to retry your request.
+
+Attempts to circumvent access controls are prohibited. CMS may restrict or terminate access in response. Conduct that constitutes unauthorized access, causes damage, or otherwise violates applicable law may be referred to law enforcement and may result in civil or criminal penalties, including under 18 U.S.C. § 1030.
+
+### Why isn't this dataset available via the API?
+
+Some datasets are non-interactive and can only be downloaded, either from the dataset page or from the [data.json](https://data.cms.gov/data.json).
+
+### Why is my script pulling a supporting document from the Resource API that is not working anymore?
+
+It is possible that the name of the resource has changed, or it is no longer available. Please check the dataset page to see if the resource name is different from the name in your script.
+
+### Who can I contact if I have a question about the data or found an error in the data?
+
+Please use the “Contact Email” on the dataset's page to contact the data owner. The data owner email is also listed on the [data.json](https://data.cms.gov/data.json) in the *contactPoint* field for each dataset.
+
+### When will the data be updated next?
+
+The dataset landing page will include information on the update interval and when the data was last published. If you have further questions on the timing of the next release, please contact the data owners using the “Contact Email” on the dataset's page.
+
+### Why do some datasets have multiple versions, but others do not?
+
+This is at the discretion of the dataset owner. Please contact the data owner using the “Contact Email” on the dataset page if you have feedback. Some datasets include historical data and the most recent data in a single version, so historical data may still be available to you.
+
+### Why are fields different between versions?
+
+Data can differ between versions for several reasons, such as different standards, identifying new data to be collected, determining existing variables are no longer needed, and different collection methods. This is at the discretion of the data owner. Please contact the data owner using the “Contact Email” on the dataset page if you have feedback.
+
+### Why is all data represented as a string?
+
+This is to ensure backwards compatibility with legacy systems.
+
+### Can you help me write code to use the API?
+
+No, we can provide explanations on how to access the data, but we do not provide development support.
+
+### I have a long request that is not working?
+
+We have a limit of 8,192 characters in the URL. If you encounter this limit, please contact <data.support@cms.hhs.gov> for assistance with simplifying your query.
+
+### How do I search for fields with spaces in the name?
+
+You can replace spaces with %20. Additional documentation on other encodings can be found in the [URL Encoding Reference](https://www.eso.org/~ndelmott/url_encode.html).
+
+For example this filter for "PROVIDER TYPE TEXT - BUYER" equaling "PART A PROVIDER - HOSPITAL" for the [Hospital Change of Ownership](https://data.cms.gov/provider-characteristics/hospitals-and-other-facilities/hospital-change-of-ownership) dataset could be accomplished as <https://data.cms.gov/data-api/v1/dataset/c04031db-54ce-461c-85d1-d2613d71f167/data?&filter%5bPROVIDER%20TYPE%20TEXT%20-%20BUYER%5d=PART%20A%20PROVIDER%20-%20HOSPITAL>
+
+### Do you have a fixed IP Address?
+
+No, Data.CMS.gov is delivered through distributed CDN infrastructure, so the IP addresses returned by DNS may change and may differ between DNS resolvers.
+
+### My application received an SSL error when connecting to Data.CMS.gov?
+
+Please work with your infrastructure and security team to verify that the application’s CA trust store and runtime are current and check whether a corporate proxy, VPN, or SSL-inspection service is preventing your application from connecting.
+
+### How can I find answers to general site related questions?
+
+The "[About Us](https://data.cms.gov/about)" page provides general information on using the site.
+
+### Who can I contact if I have additional questions about using the API?
+
+Please contact <data.support@cms.hhs.gov> for technical questions.
