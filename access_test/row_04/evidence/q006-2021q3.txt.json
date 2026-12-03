@@ -1,0 +1,17 @@
+{
+  "address": "https://www.huduser.gov/hudapi/public/usps?type=2&query=02108&year=2021&quarter=3",
+  "method": "GET",
+  "user_agent": "SubstanceNet-collector (research dataset; University of Missouri-Kansas City)",
+  "utc": "2026-12-03T00:31:20+00:00",
+  "status": 200,
+  "content_type": "application/json",
+  "content_length": null,
+  "bytes": 213,
+  "sha256": "b57b7dfb0235b09840ddaec24176a78662be0b8af31a6f3c6459cf92d2b8ab07",
+  "authorization_variable": "HUD_API_TOKEN",
+  "approval": "Q-006",
+  "notices": {
+    "X-RateLimit-Limit": "60",
+    "X-RateLimit-Remaining": "53"
+  }
+}

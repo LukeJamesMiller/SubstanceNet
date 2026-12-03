@@ -50,7 +50,7 @@ For every source ([Q-002](../QUESTIONS.md#q-002-ruled), replacing the third rule
 
 For row 2, do not authorize the alternate Census Data API agreement. If a vintage in the collection period exists only through the API, write a new question ([Q-001](../QUESTIONS.md#q-001-ruled)).
 
-For row 4, Luke registered at HUD User and accepts the HUD User API Terms of Service. Test the HUD-USPS ZIP Code Crosswalk API with `HUD_API_TOKEN` in the Authorization header. If the droplet cannot read the API documentation or the terms, ask Luke to save those pages by hand ([Q-002](../QUESTIONS.md#q-002-ruled)).
+For row 4, Luke registered at HUD User and accepted the HUD User API Terms of Service ([Q-002](../QUESTIONS.md#q-002-ruled)). His registration and acceptance satisfy the owner approval for the HUD-USPS ZIP Code Crosswalk API. Use `HUD_API_TOKEN` from the environment in the Authorization header. Make the smallest ZIP Code-and-quarter test and check quarterly coverage. Luke authorizes use and public redistribution of the returned crosswalk data. Treat the unavailable terms and documentation as documentation gaps; their empty replies do not require browser copies or another permission request. Record the actual API response, available attribution and rate-limit information, and any remaining technical access problems ([Q-006](../QUESTIONS.md#q-006-ruled)).
 
 For row 5, test the three national HUD Continuum of Care boundary file links for 2023, 2024 and 2025 that Luke found on the HUD Exchange GIS Tools page ([Q-003](../QUESTIONS.md#q-003-ruled)).
 
