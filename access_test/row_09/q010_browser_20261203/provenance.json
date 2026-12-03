@@ -1,0 +1,278 @@
+{
+  "project": "SubstanceNet",
+  "question": "Q-010",
+  "authorization_question": "Q-005",
+  "method": "CDC WONDER browser request form followed by Export > TSV > Download",
+  "executor_environment": "external browser; not the DigitalOcean droplet",
+  "test_scope": {
+    "county_of_residence": "Los Angeles County, CA",
+    "county_fips": "06037",
+    "year_of_death": "2019",
+    "test_inputs_only": true
+  },
+  "dataset": {
+    "title": "Multiple Cause of Death, 2018-2024, Single Race",
+    "publisher_status": "current final",
+    "release_year_in_export_citation": "2026",
+    "public_entry_url": "https://wonder.cdc.gov/mcd-icd10-expanded.html",
+    "public_form_url": "https://wonder.cdc.gov/controller/datarequest/D157",
+    "documentation_url": "https://wonder.cdc.gov/wonder/help/mcd-expanded.html"
+  },
+  "agreement": {
+    "public_url": "https://wonder.cdc.gov/mcd-icd10-expanded.html",
+    "rendered_text_file": "data_use_agreement.txt",
+    "text_captured_before_acceptance": true,
+    "acceptance_click_initiated_at_utc": "2026-12-03T00:24:23.979Z",
+    "acceptance_result": "request form opened successfully",
+    "authority": "existing Q-005 owner approval",
+    "scope": "dataset-specific agreement for the final 2018-2024 single-race database",
+    "bytes": 3662,
+    "sha256": "3753effe87ab219e4ce79fc2e75870c56dc92845cd0ec5d2c6fb78e8be14738a"
+  },
+  "shared_form_settings": {
+    "group_by": {
+      "SB_1": "D157.V9-level2",
+      "SB_2": "D157.V1-level1",
+      "SB_3": "*None*",
+      "SB_4": "*None*",
+      "SB_5": "*None*"
+    },
+    "location_mode": "D157.V9",
+    "codes-D157.V9": [
+      "06037"
+    ],
+    "codes-D157.V1": [
+      "2019"
+    ],
+    "all_population_groups_combined": true,
+    "all_value_selectors": {
+      "SD157.V19": [
+        "*All*"
+      ],
+      "SD157.V5": [
+        "*All*"
+      ],
+      "SD157.V7": [
+        "*All*"
+      ],
+      "SD157.V17": [
+        "*All*"
+      ],
+      "SD157.V42": [
+        "*All*"
+      ],
+      "SD157.V45": [
+        "*All*"
+      ],
+      "SD157.V24": [
+        "*All*"
+      ],
+      "SD157.V20": [
+        "*All*"
+      ],
+      "SD157.V21": [
+        "*All*"
+      ]
+    },
+    "urbanization_scheme": "2013",
+    "race_selector": "Single Race 6, all races",
+    "age_selector": "Ten-Year Age Groups, all ages",
+    "measure_controls_checked": [
+      "CM_1",
+      "CM_2",
+      "CM_3",
+      "CM_32"
+    ],
+    "measure_labels_returned": [
+      "Deaths",
+      "Population",
+      "Crude Rate",
+      "Crude Rate Lower 95% Confidence Interval",
+      "Crude Rate Upper 95% Confidence Interval"
+    ],
+    "show_totals": true,
+    "show_zero_values": false,
+    "show_suppressed_values": true,
+    "rate_per": 100000,
+    "rate_precision": 1
+  },
+  "public_page_captures": [
+    {
+      "file": "mortality_index_page.txt",
+      "url": "https://wonder.cdc.gov/mcd.html",
+      "observed_at_utc": "2026-12-03T00:30:03.614Z",
+      "method": "browser document.body.innerText",
+      "bytes": 3918,
+      "sha256": "1e129db96754765f8d223cbb17e426b103b906d2c3da1d3d30a5f9706e6fa882"
+    },
+    {
+      "file": "public_datause_page.txt",
+      "url": "https://wonder.cdc.gov/datause.html",
+      "observed_at_utc": "2026-12-03T00:30:09.136Z",
+      "method": "browser document.body.innerText",
+      "bytes": 3422,
+      "sha256": "36f013790f023d416d4657094ccde9def0f4ee9f6430d2606d0e878cd914070d"
+    }
+  ],
+  "documented_study_period_coverage": [
+    {
+      "study_years": "2017",
+      "database_coverage": "1999-2020",
+      "race_type": "bridged",
+      "publisher_status": "current final",
+      "public_url": "https://wonder.cdc.gov/mcd-icd10.html"
+    },
+    {
+      "study_years": "2018-2024",
+      "database_coverage": "2018-2024",
+      "race_type": "single",
+      "publisher_status": "current final",
+      "public_url": "https://wonder.cdc.gov/mcd-icd10-expanded.html"
+    },
+    {
+      "study_years": "2025",
+      "database_coverage": "2018-Last Week",
+      "race_type": "single",
+      "publisher_status": "provisional",
+      "public_url": "https://wonder.cdc.gov/mcd-icd10-provisional.html"
+    }
+  ],
+  "time_note": "Operational timestamps are UTC. Publisher query dates are preserved literally; the exported strings contain no timezone. Local calendar date during collection was December 2, 2026, America/Chicago.",
+  "original_export_handling": "Completed download bytes copied unchanged; descriptive local filenames assigned for packaging.",
+  "tests": [
+    {
+      "id": "heroin_involved_overdose",
+      "file": "heroin_overdose_los_angeles_2019.tsv",
+      "bytes": 5723,
+      "sha256": "5bcfaade0f4cdecdc2514d932a7cfd7bf099c9820b04eb3eb0ec0aee619c8462",
+      "submitted_at_utc": "2026-12-03T00:27:06.581Z",
+      "result_observed_at_utc": "2026-12-03T00:27:16.611Z",
+      "download_completed_at_utc": "2026-12-03T00:27:23.752Z",
+      "publisher_query_date_literal": "Dec 3, 2026 12:27:07 AM",
+      "cause_selection": {
+        "ucd_selector_mode": "D157.V25",
+        "selected_values": [
+          "D1",
+          "D2",
+          "D3",
+          "D4"
+        ],
+        "published_label": "Heroin-involved drug poisoning (overdose)",
+        "manual_ucd_code_entry_used": false,
+        "mcd_selector_mode": "D157.V13",
+        "TD157.V13-AND1": "T40.1",
+        "TD157.V13-AND2": "",
+        "published_underlying_cause_code_ranges": [
+          "X40-X44",
+          "X60-X64",
+          "X85",
+          "Y10-Y14"
+        ]
+      },
+      "observation": {
+        "Notes": "",
+        "County": "Los Angeles County, CA",
+        "County Code": "06037",
+        "Year": "2019",
+        "Year Code": "2019",
+        "Deaths": "237",
+        "Population": "10039107",
+        "Crude Rate": "2.4",
+        "Crude Rate Lower 95% Confidence Interval": "2.1",
+        "Crude Rate Upper 95% Confidence Interval": "2.7"
+      },
+      "observation_count": 1,
+      "total_row_count": 2,
+      "suppression_flag_present_on_observation": false,
+      "unreliable_rate_flag_present_on_observation": false
+    },
+    {
+      "id": "alcohol_induced_deaths",
+      "file": "alcohol_induced_los_angeles_2019.tsv",
+      "bytes": 5367,
+      "sha256": "fb5f620e486de2f8951832b78739b36ea4b4b64b3667e028a113bd6d8efb772c",
+      "submitted_at_utc": "2026-12-03T00:27:55.222Z",
+      "result_observed_at_utc": "2026-12-03T00:28:02.893Z",
+      "download_completed_at_utc": "2026-12-03T00:28:12.628Z",
+      "publisher_query_date_literal": "Dec 3, 2026 12:27:56 AM",
+      "cause_selection": {
+        "ucd_selector_mode": "D157.V25",
+        "selected_values": [
+          "A"
+        ],
+        "published_label": "Alcohol-induced causes",
+        "manual_ucd_code_entry_used": false,
+        "mcd_selector_mode": "D157.V13",
+        "TD157.V13-AND1": "",
+        "TD157.V13-AND2": ""
+      },
+      "observation": {
+        "Notes": "",
+        "County": "Los Angeles County, CA",
+        "County Code": "06037",
+        "Year": "2019",
+        "Year Code": "2019",
+        "Deaths": "1261",
+        "Population": "10039107",
+        "Crude Rate": "12.6",
+        "Crude Rate Lower 95% Confidence Interval": "11.9",
+        "Crude Rate Upper 95% Confidence Interval": "13.3"
+      },
+      "observation_count": 1,
+      "total_row_count": 2,
+      "suppression_flag_present_on_observation": false,
+      "unreliable_rate_flag_present_on_observation": false
+    },
+    {
+      "id": "suicide_deaths",
+      "file": "suicide_los_angeles_2019.tsv",
+      "bytes": 5318,
+      "sha256": "63a78c17d86b0ecc237fc82d538861e3bda1eb5c5162d3eaec35828e758ed593",
+      "submitted_at_utc": "2026-12-03T00:28:30.330Z",
+      "result_observed_at_utc": "2026-12-03T00:28:35.945Z",
+      "download_completed_at_utc": "2026-12-03T00:28:58.963Z",
+      "publisher_query_date_literal": "Dec 3, 2026 12:28:31 AM",
+      "cause_selection": {
+        "ucd_selector_mode": "D157.V22",
+        "selected_values": [
+          "2"
+        ],
+        "published_label": "Injury Intent: Suicide",
+        "manual_ucd_code_entry_used": false,
+        "mcd_selector_mode": "D157.V13",
+        "TD157.V13-AND1": "",
+        "TD157.V13-AND2": "",
+        "SD157.V23": [
+          "*All*"
+        ],
+        "previous_drug_alcohol_filter_reset_to_all": true
+      },
+      "observation": {
+        "Notes": "",
+        "County": "Los Angeles County, CA",
+        "County Code": "06037",
+        "Year": "2019",
+        "Year Code": "2019",
+        "Deaths": "865",
+        "Population": "10039107",
+        "Crude Rate": "8.6",
+        "Crude Rate Lower 95% Confidence Interval": "8.0",
+        "Crude Rate Upper 95% Confidence Interval": "9.2"
+      },
+      "observation_count": 1,
+      "total_row_count": 2,
+      "suppression_flag_present_on_observation": false,
+      "unreliable_rate_flag_present_on_observation": false
+    }
+  ],
+  "limits": [
+    "One county-year tested for each indicator.",
+    "Heroin is one drug-type test input; result is not all drug-overdose deaths.",
+    "Two publisher total rows repeat each observation and must not be counted as additional observations.",
+    "All three observations are unsuppressed; suppression behavior was not exercised.",
+    "Show Zero Values was false; absent cells cannot be assumed to be zero.",
+    "Browser success does not establish unattended droplet access or full study-period coverage.",
+    "Retain the separately recorded droplet HTTP 403 failures."
+  ],
+  "row_10_test_performed_in_this_package": false
+}
