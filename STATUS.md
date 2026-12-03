@@ -26,7 +26,7 @@ The previous run stopped on the HUD User API token exposure in `da57bab`. The CD
 
 ## In progress
 
-No unfinished source edits. The row 4 public-page check is finished. The data test waits on documentation.
+The three HUD Exchange national archive addresses returned successful header replies. Each archive exceeds 10 MB. The access record and the documentation question are being updated. The earlier HUD GIS service tests for row 5 still stand.
 
 ## Rulings ready for follow-up
 

@@ -52,6 +52,8 @@ For row 2, do not authorize the alternate Census Data API agreement. If a vintag
 
 For row 4, Luke registered at HUD User and accepts the HUD User API Terms of Service. Test the HUD-USPS ZIP Code Crosswalk API with `HUD_API_TOKEN` in the Authorization header. If the droplet cannot read the API documentation or the terms, ask Luke to save those pages by hand ([Q-002](../QUESTIONS.md#q-002-ruled)).
 
+For row 5, test the three national HUD Continuum of Care boundary file links for 2023, 2024 and 2025 that Luke found on the HUD Exchange GIS Tools page ([Q-003](../QUESTIONS.md#q-003-ruled)).
+
 ### 2.4 Test fetch
 
 - A test fetch is the smallest real request that proves a route returns the data. One file is enough. One API call for one county and one period is enough.
