@@ -578,7 +578,7 @@ Blocked: A real county file test. Both first-party bulk hosts exclude automated 
 
 Done meanwhile: Verified the signed-out directory capture under Q-018. It lists 15 objects, including two county CSVs. The separate proprietary series was not tested.
 
-Ruling:
+Ruling: option a.  It's here: https://raw.githubusercontent.com/LukeJamesMiller/SubstanceNet/refs/heads/main/county_eviction_estimates_2000_2018.csv
 
 ## Q-029 (open)
 
