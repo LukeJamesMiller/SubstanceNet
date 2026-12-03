@@ -66,17 +66,18 @@ Test row 16, CMS Medicare Part D opioid prescribing rates by geography. It is th
 ## Supervisor Status
 
 - **State:** failed
-- **Run:** 20261202T235009Z-607a44a9
-- **Updated (UTC):** 2026-12-03T01:40:41.670291+00:00
-- **Completed work units:** 16
-- **Ordinary work published:** 31 project publication operation(s) completed. Unfinished changes, if any, remain local.
-- **Run report path:** results/20261202T235009Z-607a44a9.md
-- **Run API estimate:** $35.065523
-- **Project API estimate:** $62.328286
+- **Run:** 20261203T021829Z-52352a4b
+- **Updated (UTC):** 2026-12-03T02:18:53.539540+00:00
+- **Completed work units:** 0
+- **Source progress:** 16/61 investigated; 14 Ready; 0 Deferred; 2 Needs Luke; 0 No route; 0 Out
+- **Ordinary work published:** 0 project publication operation(s) completed. Unfinished changes, if any, remain local.
+- **Run report path:** results/20261203T021829Z-52352a4b.md
+- **Run API estimate:** $0.357218
+- **Project API estimate:** $62.685504
 
 **Reason**
 
-IntegrityFailure: The row 16 CMS Medicare Part D access test passed locally, but GitHub rejected commit 7a828984 because four saved CMS.gov pages contain a Mapbox Secret Access Token. This new incident is not covered by the historical HUD override. The unit was not published. The failure is recorded in STATUS.md and the run report. Work stopped without a bypass, push retry, or history rewrite.
+IntegrityFailure: Stopped before merging or publishing. GitHub push protection identified a Mapbox secret access token in four CMS.gov responses in local commit 7a82898. The owner override covers only the separate HUD incident in da57bab. Status and run reports were preserved locally in ba802d9; no history was rewritten. Owner recovery is required before source testing resumes.
 
 **Next action**
 
