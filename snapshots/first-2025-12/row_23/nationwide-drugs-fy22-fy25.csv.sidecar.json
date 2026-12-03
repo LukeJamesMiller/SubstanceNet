@@ -1,0 +1,40 @@
+{
+  "source_row": 23,
+  "source_name": "CBP nationwide drug seizures",
+  "source_address": "https://www.cbp.gov/sites/default/files/2025-11/nationwide-drugs-fy22-fy25.csv",
+  "request": "GET without query",
+  "retrieved_utc": "2026-12-03T22:09:06.921674+00:00",
+  "sha256": "18bfc4d35541a1a060e1fcbe1c29a2a25ce3a3146f82f719ee60840b3b3318cc",
+  "file_name": "nationwide-drugs-fy22-fy25.csv",
+  "file_bytes": 778350,
+  "release": "Nationwide Drug Seizures Dataset FY22 - FY25",
+  "status_in_source": "subject to change; no row-level final status assigned",
+  "terms_file": [
+    {
+      "path": "access_test/row_23/research_20261203T022819Z-35c5d659_e09f04be5661/cbp-robots.response",
+      "sha256": "07151bb4dfddb54087bfdd9ed293791340386eea4e2f54cf899eb395da6d3055",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_23/research_20261203T022819Z-35c5d659_e09f04be5661/cbp-policy.response",
+      "sha256": "4feff896cabdf11cf6386125fbb0eb29d8683cf753a218819a9af91c1f97216a",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_23/research_20261203T022819Z-35c5d659_e09f04be5661/copyright.response",
+      "sha256": "537506ed2a39a55a5110c5e15848a743c61b6caf66a367501361ad2403393a9e",
+      "accepted": false
+    }
+  ],
+  "native_geography": "CBP field office or sector",
+  "native_time_step": "month in fiscal year",
+  "coverage_start": "2022-10",
+  "coverage_end": "2025-09",
+  "collector": {
+    "path": "collectors/cbp_seizures.py",
+    "commit": "5132d726231b0d23ed2fa527cf6ae2446379da2b"
+  },
+  "snapshot": "first-2025-12",
+  "manual_steps": "none for this attachment",
+  "notes": "Source: U.S. Customs and Border Protection, Nationwide Drug Seizures, Nationwide Drug Seizures Dataset FY22 - FY25. Edition date: 10/15/2025. Fiscal-year labels are not calendar years."
+}

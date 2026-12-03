@@ -1,0 +1,65 @@
+{
+  "inputs": {
+    "nationwide-drugs-fy21-fy24.csv": "199340776d566535da20c1fe0614f6be95a4f51a2e44d9e2d1ce2a0af4ef74a1",
+    "nationwide-drugs-fy22-fy25.csv": "18bfc4d35541a1a060e1fcbe1c29a2a25ce3a3146f82f719ee60840b3b3318cc",
+    "nationwide-drugs-fy23-fy26-sep.csv": "871ac1d27821a8c8af78ed2e161b77bc1068a03d18869ce3c989dd448f479966",
+    "nationwide-drugs-fy24-fy27-oct_0.csv": "9392ce82d4720308c8279c88b6db847eaf1c95372f8bbb766b9e9655e5d3a5d2"
+  },
+  "editions": {
+    "nationwide-drugs-fy21-fy24.csv": {
+      "areas": 41,
+      "months": 48,
+      "records": 9866,
+      "start": "2020-10",
+      "end": "2024-09"
+    },
+    "nationwide-drugs-fy22-fy25.csv": {
+      "areas": 41,
+      "months": 36,
+      "records": 7337,
+      "start": "2022-10",
+      "end": "2025-09"
+    },
+    "nationwide-drugs-fy23-fy26-sep.csv": {
+      "areas": 41,
+      "months": 48,
+      "records": 9597,
+      "start": "2022-10",
+      "end": "2026-09"
+    },
+    "nationwide-drugs-fy24-fy27-oct_0.csv": {
+      "areas": 41,
+      "months": 37,
+      "records": 7420,
+      "start": "2023-10",
+      "end": "2026-10"
+    }
+  },
+  "consecutive_editions": [
+    {
+      "older": "nationwide-drugs-fy21-fy24.csv",
+      "newer": "nationwide-drugs-fy22-fy25.csv",
+      "identical_dimensions": 4846,
+      "different_measure_text": 131
+    },
+    {
+      "older": "nationwide-drugs-fy22-fy25.csv",
+      "newer": "nationwide-drugs-fy23-fy26-sep.csv",
+      "identical_dimensions": 7337,
+      "different_measure_text": 2
+    },
+    {
+      "older": "nationwide-drugs-fy23-fy26-sep.csv",
+      "newer": "nationwide-drugs-fy24-fy27-oct_0.csv",
+      "identical_dimensions": 7232,
+      "different_measure_text": 4
+    }
+  ],
+  "flags": {
+    "observed": 68440
+  },
+  "markers": "All measures numeric; no printed suppression. Absent combinations are not zero.",
+  "geography": "Area names identify offices and sectors. No county attribution or boundary vintage assigned.",
+  "calendar": "Source months are nested in October–September fiscal years. FYTD is preserved. Release dates differ from observations.",
+  "definitions": "Counting across drug categories and the Other Drugs** footnote remain unverified. No aggregation."
+}
