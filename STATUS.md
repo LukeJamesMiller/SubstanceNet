@@ -14,7 +14,7 @@ Nine of 61 candidate rows have access records.
 - [Row 4: HUD-USPS ZIP Code Crosswalk and Census ZCTA relationship files](access_test/row_04/record.md). Needs Luke for the two public HUD User API pages under Q-006. The token was supplied but not sent. The Census Bureau product is Ready. Two national releases are posted. The 2010 test file has 44,410 ZCTA–county pairs.
 - [Row 5: HUD Continuum of Care boundary files](access_test/row_05/record.md). Ready on HUD’s GIS server. Verified two polygon layers. The historical layer has 2016 as the preceding vintage and two vintage dates for records labeled 2022. Three national ZIP addresses labeled 2023, 2024 and 2025 returned HTTP 200 headers. Q-007 concerns the terms for these three files only.
 - [Row 6: Census Gazetteer county file](access_test/row_06/record.md). Ready. One 195-byte text file returned the District of Columbia identifiers, areas and internal point. Ten national archives cover all nine annual vintages plus 2016.
-- [Row 7: NCHS Urban-Rural Classification Scheme for Counties](access_test/row_07/record.md). Needs Luke. The CDC catalog confirms the six 2013 class names and their use in overdose reporting, but no county assignment file route passed.
+- [Row 7: NCHS Urban-Rural Classification Scheme for Counties](access_test/row_07/record.md). Needs Luke. The 2023 CSV and 2013 workbook both returned HTTP 200 headers. Their reuse terms remain unverified. No classification file was downloaded.
 - [Row 8: HIDTA county designations](access_test/row_08/record.md). Ready. Federal publications name designated areas. Nine in-period Federal Register notices and a separate September 2025 release document changes. Notice publication dates are not necessarily county effective dates.
 - [Row 9: CDC WONDER multiple cause of death](access_test/row_09/record.md). Needs Luke. The current agreement and route documentation returned HTTP 403. The three catalog license declarations do not establish the terms of current county exports. No data request was made for overdose by drug type, alcohol-induced deaths or suicides.
 
@@ -26,15 +26,11 @@ The previous run stopped on the HUD User API token exposure in `da57bab`. The CD
 
 ## In progress
 
-Applying Q-004 to the two NCHS Urban-Rural Classification Scheme for Counties files. Check both public pages and both file addresses under Q-002.
-
-## Rulings ready for follow-up
-
-Luke answered Q-004. The row 7 access test is ready for follow-up by the operator. Use the robots and User-Agent rules in [Q-002](QUESTIONS.md#q-002-ruled) for every new request.
-
-- [Q-004](QUESTIONS.md#q-004-open), row 7: check the CDC classification page, reuse policy, and the two supplied file links. If CDC refuses, ask about the manual steps. Do not use classes from an outcome table.
+No unfinished source edits. All four answered questions have been acted on.
 
 ## Blocked work
+
+[Q-008](QUESTIONS.md#q-008-open) blocks the row 7 NCHS Urban-Rural Classification Scheme for Counties data test. The files advertise 341,380 bytes combined. The classification and reuse pages returned HTTP 403. Luke can supply those public pages without downloading either file.
 
 [Q-007](QUESTIONS.md#q-007-open) requests the public reuse notices for the 2023, 2024 and 2025 HUD Continuum of Care national boundary archives. The file headers account for 94,033,106 bytes. The file index and policy page returned 404 on the droplet. No ZIP download is needed in this phase. Row 5 remains Ready on the HUD GIS server.
 
@@ -46,7 +42,7 @@ Luke answered Q-004. The row 7 access test is ready for follow-up by the operato
 
 ## Next work
 
-Next unit: test the two NCHS Urban-Rural Classification Scheme for Counties file links for row 7 under Q-004. Check `QUESTIONS.md` first. Row 10 is the first untested candidate. Collection waits for the fixed-source-list ruling.
+Check `QUESTIONS.md` for new rulings. Otherwise test row 10, CDC provisional county overdose counts, including its start date and its monthly 12-month-ending periods. Use the robots and User-Agent rules in Q-002. Collection waits for the fixed-source-list ruling.
 
 <!-- substancenet-supervisor-status:start -->
 ## Supervisor Status
