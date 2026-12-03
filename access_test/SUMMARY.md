@@ -45,13 +45,13 @@ A dash means that the row has not been tested. A result applies to the access te
 | 39 | [Census SNAP recipient estimates](row_39/research_20261203T022819Z-35c5d659_34daddaa4e11/record.md) | County CSV and workbook; treemap | None | Pass: attribution | CSV returned 3,214 geography records | Seven July columns, 2017–2023 | CSV 786,292 bytes; workbook 900,096 bytes | Ready | None |
 | 40 | [HUD Fair Market Rents](row_40/research_20261203T022819Z-35c5d659_592b2e656b75/record.md) | Official revision notices; national files; form; API; GIS | None for notices | Public-domain federal material | HTTP 200; five rents each for 60 areas in FY 2025 revision | FY 2017–2026 annual notices; national base values unverified | Revision 11,643 bytes; legacy archive 10,907,997 bytes | Ready | — |
 | 41 | [FHFA House Price Index](row_41/research_20261203T022819Z-35c5d659_b07f3f7247b1/record.md) | Bulk workbook; map | None for workbook | Public domain | 106,252 county-year records | 2017–2025 in current edition | 5,334,194 bytes | Ready | None |
-| 42 | Census Building Permits Survey | — | — | — | Not tested | — | — | — | — |
+| 42 | [Census Building Permits Survey](row_42/research_20261203T022819Z-35c5d659_992de5b12ed6/record.md) | Annual county file | None | Open data; attribution | Final 2025 file returned 3,029 county records | 2017–2025 files listed | About 3,265 KiB; 2025 file 375,314 bytes | Ready | None |
 | 43 | [HUD Comprehensive Housing Affordability Strategy](row_43/research_20261203T022819Z-35c5d659_a71e66695216/record.md) | HUD GIS query; HUD User file and API leads | None for HUD GIS | Public domain on HUD GIS | One county; 3,221 features in count query | Tested layer undated; separate hosted metadata for 2016–2020 | 6,574-byte sample; archives unknown | Ready | None |
 | 44 | [HUD Point-in-Time counts](row_44/research_20261203T022819Z-35c5d659_f03954fab8a2/record.md) | Annual Continuum of Care PDF | None for report | Pass: public domain | 2025 DC-500 report returned 5,138 people on January 29 | Nine annual DC-500 headers for 2017–2025; national coverage unverified | Nine reports total 1,084,181 bytes; largest 194,857 bytes | Ready | None |
 | 45 | [Eviction Lab](row_45/research_20261203T022819Z-35c5d659_c9ed6c0211b8/record.md) | Manual download; legacy email form | Download by hand | County-file terms unverified | No data request | July 2022 national update documents 2017–2018 | Not stated | Needs Luke | [Q-018](../QUESTIONS.md#q-018-open) |
-| 46 | FBI Crime Data Explorer | — | — | — | Not tested | — | — | — | — |
+| 46 | [FBI Crime Data Explorer](row_46/research_20261203T022819Z-35c5d659_26c5d9302160/record.md) | Annual file broker; agency API | Temporary signed file link; key for API | FBI reuse notice; do not imply endorsement | Separate 2024 arrest and incident links returned, no archives requested | Both selectors list 2017–2025; agency coverage not verified | Not stated | Needs Luke | [Q-019](../QUESTIONS.md#q-019-open) |
 | 47 | ACS 5-year county tables | — | — | — | Not tested | — | — | — | — |
-| 48 | CDC Social Vulnerability Index | — | — | — | Not tested | — | — | — | — |
+| 48 | [CDC Social Vulnerability Index](row_48/research_20261203T022819Z-35c5d659_52da2aba29f6/record.md) | County CSV or geodatabase selector | None apparent | Whole-file terms unverified | No county file requested | 2018, 2020 and 2022 reference years; release inventory incomplete | Not stated | Deferred | None |
 | 49 | USDA rural-urban continuum codes | — | — | — | Not tested | — | — | — | — |
 | 50 | FCC broadband data | — | — | — | Not tested | — | — | — | — |
 | 51 | MIT Election Lab county presidential returns | — | — | — | Not tested | — | — | — | — |
@@ -68,7 +68,7 @@ A dash means that the row has not been tested. A result applies to the access te
 
 ## What Luke must supply
 
-Three publication decisions, one historical series scope decision, one manual documentation check and one manual historical access route need owner decisions. No credential is requested.
+Three publication decisions, one historical series scope decision, one signed-link handling decision, one manual documentation check and one manual historical access route need owner decisions. No credential is requested.
 
 | Source | What is needed | Where to get it | Environment variable | Question |
 |---|---|---|---|---|
@@ -78,3 +78,4 @@ Three publication decisions, one historical series scope decision, one manual do
 | HRSA shortage area designations | Decide whether to proceed under the warehouse share-alike condition | [HHS warehouse record](https://healthdata.gov/d/b9j7-b9an) | None | [Q-016](../QUESTIONS.md#q-016-open) |
 | BEA county personal income | Decide whether to retain the discontinued transfer detail table as a candidate | [BEA discontinued tables](https://www.bea.gov/itable/discontinued-data-tables) | None | [Q-017](../QUESTIONS.md#q-017-open) |
 | Eviction Lab | Inspect national county-file inventory and reuse notices; download nothing | [National download index](https://data-downloads.evictionlab.org/#estimating-eviction-prevalance-across-us/) | None | [Q-018](../QUESTIONS.md#q-018-open) |
+| FBI Crime Data Explorer | Decide how to handle temporary signed links for two archives | [FBI download service](https://cde.ucr.cjis.gov/LATEST/webapp/#/pages/downloads) | None | [Q-019](../QUESTIONS.md#q-019-open) |

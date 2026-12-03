@@ -10,7 +10,7 @@ Access test. No source list has been fixed. No collector, snapshot, or dataset c
 
 ## Finished
 
-44 of 61 candidates have been investigated. Of 37 assessed rows, 32 are Ready, one is Out and four await Luke for the primary route. Seven additional rows are technically Deferred.
+47 of 61 candidates have been investigated. Of 39 assessed rows, 33 are Ready, one is Out and five await Luke for the primary route. Eight additional rows are technically Deferred.
 
 - [Row 1: Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk](access_test/row_01/record.md). Ready. Four file requests returned data.
 - [Row 2: Census county population estimates](access_test/row_02/record.md). Ready by bulk file. The main workbook and the suggested extension for age, sex, and race returned data in separate tests. Neither file route needs a key.
@@ -39,7 +39,7 @@ Access test. No source list has been fixed. No collector, snapshot, or dataset c
 
 - [Row 21: DEA NFLIS-Drug public data](access_test/row_21/research_20261203T022819Z-35c5d659_32f1cda76e12/record.md). Needs Luke. The public archive index lists 16 years (2007–2022). The publication guide requires written authorization for distribution for a fee. Q-013 concerns free redistribution only. No account is needed for the ZIP.
 
-[`access_test/progress.json`](access_test/progress.json) indexes investigated rows. [`access_test/SUMMARY.md`](access_test/SUMMARY.md) lists all 61 candidates. Rows 42 and 46 through 61 remain untested. Only the row 46 suggested extension remains uninvestigated.
+[`access_test/progress.json`](access_test/progress.json) indexes investigated rows. [`access_test/SUMMARY.md`](access_test/SUMMARY.md) lists all 61 candidates. Rows 47 and 49 through 61 remain untested. All four suggested extensions have been investigated. The row 46 incident archive itself has not been fetched.
 
 ## Recovery
 
@@ -110,6 +110,12 @@ The previous run stopped on the HUD User API token exposure in `da57bab`. The CD
 
 - **[Eviction Lab](access_test/row_45/research_20261203T022819Z-35c5d659_c9ed6c0211b8/record.md) — Needs Luke.** Both download hosts disallow automated retrieval. The main documentation and terms leads returned 403. A data subdomain failed DNS and a guessed documentation branch returned 404. The publisher’s development branch describes court observations and modeled estimates but does not establish current county-file reuse rights. Q-018 asks for a signed-out documentation check only. Do not request the data or submit the legacy email form.
 
+- **[Census Building Permits Survey](access_test/row_42/research_20261203T022819Z-35c5d659_992de5b12ed6/record.md) — Ready.** The final 2025 file contains 3,029 county records across 50 states and DC. The historical directory and developer leads returned 404. Census open-data and citation terms apply. Use the linked county file directory; verify historical county rosters, release dates and separate island coverage.
+
+- **[FBI Crime Data Explorer](access_test/row_46/research_20261203T022819Z-35c5d659_26c5d9302160/record.md) — Needs Luke.** Both 2024 file-link requests returned temporary signed URLs. No agency arrest record or incident-level drug quantity was obtained. Two program pages returned 403; release leads returned 404 or timed out, and a manual lead returned 503. FBI public information may be copied without implying endorsement. Q-019 concerns signed-link handling only. After a favorable ruling, check archive sizes, the data dictionary and coverage, including the 2021 transition. Three website responses are public only as sanitized copies.
+
+- **[CDC Social Vulnerability Index](access_test/row_48/research_20261203T022819Z-35c5d659_52da2aba29f6/record.md) — Deferred.** The legacy page, GIS directory and first FAQ lead returned 404. The ATSDR privacy lead returned a redirect page; LandScan returned an application shell. The CDC catalog map concerns vaccine hesitancy and does not license this file. Routine citation is authorized. The worker reached its call limit before verifying whole-file terms and testing a county CSV. Check the cited LandScan release terms and their scope for the county file. Use the verified county selector for a small test once terms pass. The CDC map script is public only as a sanitized copy.
+
 Luke’s operator controls at `0644590` approve ordinary attribution, source citation and non-endorsement conditions. Record and observe those conditions. They do not, on their own, require another permission request.
 
 ## In progress
@@ -117,6 +123,8 @@ Luke’s operator controls at `0644590` approve ordinary attribution, source cit
 Q-001 through Q-012 have been acted on. No owner-supplied access test evidence is awaiting review.
 
 ## Blocked work
+
+[Q-019](QUESTIONS.md#q-019-open) blocks the FBI signed archive routes.
 
 [Q-018](QUESTIONS.md#q-018-open) blocks the Eviction Lab county-file route.
 
@@ -126,13 +134,13 @@ Q-001 through Q-012 have been acted on. No owner-supplied access test evidence i
 
 [Q-015](QUESTIONS.md#q-015-open) blocks the two CDC AtlasPlus export tests.
 
-[Q-014](QUESTIONS.md#q-014-open) concerns only the historical CBP attachments, not the working CSV route. [Q-013](QUESTIONS.md#q-013-open) blocks public use of the DEA NFLIS-Drug ZIP route. Rows 15, 19, 20, 25, 30, 34 and 35 remain technically Deferred.
+[Q-014](QUESTIONS.md#q-014-open) concerns only the historical CBP attachments, not the working CSV route. [Q-013](QUESTIONS.md#q-013-open) blocks public use of the DEA NFLIS-Drug ZIP route. Rows 15, 19, 20, 25, 30, 34, 35 and 48 remain technically Deferred.
 
 [Q-001](QUESTIONS.md#q-001-ruled) declines the separate Census Data API agreement for row 2. No Census API key is needed. Ask again only if a collection-period vintage exists only through the API. Collection waits for Luke to fix the source list.
 
 ## Next work
 
-Test untouched candidates starting with the Census Building Permits Survey and FBI Crime Data Explorer, including the incident-level extension. Choose independent hosts where possible. The CDC WONDER droplet and coverage limitations remain separate technical work. Collection still waits for the fixed-source-list ruling.
+Test untouched candidates starting with ACS 5-year county tables, USDA rural-urban continuum codes and FCC broadband data. Choose independent hosts where possible. The CDC WONDER droplet and coverage limitations remain separate technical work. Collection still waits for the fixed-source-list ruling.
 
 <!-- substancenet-supervisor-status:start -->
 ## Supervisor Status

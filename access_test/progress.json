@@ -248,6 +248,11 @@
     "result": "Ready",
     "question_numbers": []
   },
+  "42": {
+    "record": "access_test/row_42/research_20261203T022819Z-35c5d659_992de5b12ed6/record.md",
+    "result": "Ready",
+    "question_numbers": []
+  },
   "43": {
     "record": "access_test/row_43/research_20261203T022819Z-35c5d659_a71e66695216/record.md",
     "result": "Ready",
@@ -264,5 +269,19 @@
     "question_numbers": [
       "Q-018"
     ]
+  },
+  "46": {
+    "record": "access_test/row_46/research_20261203T022819Z-35c5d659_26c5d9302160/record.md",
+    "result": "Needs Luke",
+    "question_numbers": [
+      "Q-019"
+    ]
+  },
+  "48": {
+    "record": "access_test/row_48/research_20261203T022819Z-35c5d659_52da2aba29f6/record.md",
+    "result": "Deferred",
+    "question_numbers": [],
+    "reason": "The worker reached its call limit before verifying whole-file terms and testing a county CSV.",
+    "next_action": "Check the cited LandScan release terms and their scope for the county file. Use the verified county selector for a small test once terms pass."
   }
 }
