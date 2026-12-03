@@ -250,3 +250,19 @@ Blocked: The terms finding and first county-rate request. Ordinary citation and 
 Done meanwhile: CDC Search documents county maps for 2019–2024 covering approximately 98% of U.S. counties in each year. The CDC Archives sitemap lists county pages for 2006–2020, including 2016 and two years that overlap the current maps. The live map and both CDC website policy requests returned HTTP 403. No county table was requested.
 
 Ruling:
+
+## Q-012 (open)
+
+Asked: 2026-12-03
+
+Question: Will you check the public table notices and access links for row 15, CDC buprenorphine and naloxone dispensing rates, in a signed-out browser?
+
+Options: (a) Open the [buprenorphine map](https://www.cdc.gov/overdose-prevention/data-research/facts-stats/buprenorphine-dispensing-maps.html) and the [naloxone map](https://www.cdc.gov/overdose-prevention/data-research/facts-stats/naloxone-dispensing-rate-maps.html). Under each state map, inspect the corresponding table, source notes and any link to documentation or a public export. Record the wording on reuse, changes, redistribution and source credit for each table, with the public addresses and time. If the wording or link is absent, or a page fails, say so. Do not sign in, accept terms or download data. (b) Leave both state-table tests on hold. Other candidates can proceed.
+
+Recommendation: (a). CDC describes six years of retail pharmacy dispensing rates for 50 states and the District of Columbia for each medicine. The [agency materials policy excerpt](access_test/row_15/evidence/notice-rights.txt) says “You may not change the substantive content of the materials” and “You must state that the material is otherwise available on the agency website for no charge.” The two table notices are needed to establish the applicable conditions.
+
+Blocked: Terms findings and numerical tests for these two state series. This is not a request for permission for ordinary attribution or non-endorsement. No credential, data export or change in geographic attribution is requested.
+
+Done meanwhile: CDC Search identified both state maps and the national overview. No county table for either medicine was verified. Both map header requests returned HTTP 403. The CDC and HHS catalogs and CDC syndication lookup did not identify an alternate numerical route for these series. Q-011 concerns the separate opioid county tables.
+
+Ruling:
