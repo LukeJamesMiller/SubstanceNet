@@ -1,0 +1,40 @@
+{
+  "source_row": 17,
+  "source_name": "CMS Medicaid opioid prescribing rates by geography",
+  "source_address": "https://data.cms.gov/sites/default/files/2026-06/c92a8cf8-2b55-43d2-a135-82e46dce3196/OMT_MDCD_RY26_P02_V10_YTD24_GEO.csv",
+  "request": "GET; no query",
+  "retrieved_utc": "2026-12-03T23:54:55.014020+00:00",
+  "sha256": "e56df57e78fd3312e3ac6429999e6dac6ef33dfb0afe5465c3fc711dffff284f",
+  "file_name": "OMT_MDCD_RY26_P02_V10_YTD24_GEO.csv",
+  "file_bytes": 41882695,
+  "release": "Medicaid Opioid Prescribing Rates - by Geography 2024",
+  "status_in_source": "not stated",
+  "terms_file": [
+    {
+      "path": "access_test/row_16/evidence/legacy-catalog.txt",
+      "sha256": "65f01ebf4e634d2b81b8f4f178d4d2716a6442a8eacec013efbad22bfdedad78",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_16/evidence/api-faq.txt",
+      "sha256": "e252f0c5f8b62d73b3c0929a0264e8c5a4a3cdef0c0ced0be42d70b3d5298153",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_16/evidence/works-current.txt",
+      "sha256": "b70ac3de52031e945744df6d12fa064043584fc3d2e74877dec9bdaa992bfa38",
+      "accepted": false
+    }
+  ],
+  "native_geography": "as documented for the CMS geographic rate product",
+  "native_time_step": "annual",
+  "coverage_start": "2013",
+  "coverage_end": "2024",
+  "collector": {
+    "path": "collectors/cms_geographic_rates.py",
+    "commit": "58e6c8db22d13e6487eaf30adcb78c78c05f1cfa"
+  },
+  "snapshot": "first-2025-12",
+  "manual_steps": "none",
+  "notes": "Source: Centers for Medicare & Medicaid Services. No endorsement is implied. Medicaid Opioid Prescribing Rates - by Geography : 2024-01-01"
+}
