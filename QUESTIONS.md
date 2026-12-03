@@ -684,7 +684,7 @@ Done meanwhile: Checked 14 [publisher profiles](access_test/row_50/research_2026
 Ruling:a
 
 Acted on: 2026-12-03, 8fdd5c6.
-## Q-034 (open)
+## Q-034 (ruled)
 
 Asked: 2026-12-03
 
@@ -698,4 +698,6 @@ Blocked: Writing section 3 of the specification and starting collection. This qu
 
 Done meanwhile: Reconciled all 61 indexed results with the proposal. Listed the tested routes and coverage limitations in the [access summary](access_test/SUMMARY.md). No failed request was repeated.
 
-Ruling:
+Ruling: Under the owner decision in `288902b`, collect the 52 Ready rows and any of the eight recovery rows that meet Ready criteria in one bounded pass. Keep unresolved rows outside this collection without rejecting them permanently. Keep row 31 Out. Record the exact list in section 3 and begin collection without another approval.
+
+Acted on: 2026-12-03, owner decision `288902b`.
