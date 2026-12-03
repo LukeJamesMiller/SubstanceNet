@@ -193,29 +193,22 @@ Review large-source storage decisions using existing file inventories, particula
 <!-- substancenet-supervisor-status:start -->
 ## Supervisor Status
 
-- **State:** stopped
-- **Run:** 20261203T022819Z-35c5d659
-- **Updated (UTC):** 2026-12-03T04:31:45.070617+00:00
-- **Completed work units:** 16
+- **State:** running
+- **Run:** 20261203T193537Z-9fe6a610
+- **Updated (UTC):** 2026-12-03T19:35:38.696486+00:00
+- **Completed work units:** 0
 - **Source progress:** 61/61 investigated; 43 Ready; 7 Deferred; 10 Needs Luke; 0 No route; 1 Out
-- **Research recovery checkpoints:** /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T022819Z-35c5d659/batch_0001.json, /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T022819Z-35c5d659/batch_0002.json, /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T022819Z-35c5d659/batch_0003.json, /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T022819Z-35c5d659/batch_0004.json, /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T022819Z-35c5d659/batch_0005.json, /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T022819Z-35c5d659/batch_0006.json, /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T022819Z-35c5d659/batch_0007.json, /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T022819Z-35c5d659/batch_0008.json, /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T022819Z-35c5d659/batch_0009.json, /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T022819Z-35c5d659/batch_0010.json, /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T022819Z-35c5d659/batch_0011.json, /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T022819Z-35c5d659/batch_0012.json, /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T022819Z-35c5d659/batch_0013.json, /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T022819Z-35c5d659/batch_0014.json, /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T022819Z-35c5d659/batch_0015.json, /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T022819Z-35c5d659/batch_0016.json, /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T022819Z-35c5d659/batch_0017.json
-- **Ordinary work published:** 28 project publication operation(s) completed. Unfinished changes, if any, remain local.
-- **Run report path:** results/20261203T022819Z-35c5d659.md
-- **Run API estimate:** $46.118205
+- **Ordinary work published:** No publication has been attempted in this run yet.
+- **Run report path:** results/20261203T193537Z-9fe6a610.md
+- **Run API estimate:** $0.000000
 - **Project API estimate:** $108.803708
-
-**Latest source investigations (subject to coordinator review)**
-
-Row 25: complete. The two NBER papers confirm historical use of the RAND-USC OPTIC policy database. One cites the 2022 data and records that the authors obtained it on November 30, 2022. Neither paper verified a downloadable first-party edition or reuse terms. The Health Economics article returned HTTP 403, so its data availability notice could not be read. No policy data or replication files were requested, and no failed RAND URL was retried. Evidence checks passed. Row 25 remains Deferred; the separate PDAPS route remains Out under its non-commercial terms.
-Row 48: complete. ORNL’s CC BY 4.0 notice covers the dated LandScan USA inputs identified for the 2016–2022 CDC/ATSDR editions. LandScan supplies an adjunct daytime population estimate and does not affect the vulnerability rankings. CDC documentation confirms a 2010 county edition without that field, but it is not a substitute for the in-period releases. Recommend Needs Luke for the original county CSV because CDC’s agency policy adds conditions beyond attribution and non-endorsement. The separate CDC-published ArcGIS item permits reuse of its data, but that notice does not establish permission for systematic collection through Esri. No numerical data were requested. All 24 new request receipts passed hash, size, and credential-pattern checks.
-Row 60: complete. One HEAD request to the previously untested October 13, 2021 county ZIP URL returned HTTP 404. The archived catalog advertises 57,227,380 bytes under its public-domain declaration, but the reply did not verify file delivery. No body was saved, no redirect was followed, and no other URL was requested. Local provenance and artifact checks passed. No working historical route is verified; Q-023 remains unchanged for the separate January 2026 route.
 
 **Reason**
 
-BudgetExceeded: Request reservation $3.883420 exceeds the remaining allowance $3.881795.
+The manually initiated supervisor run is active.
 
 **Next action**
 
-Start another manual run when ready; use --resume-incomplete if unfinished changes remain.
+See the project progress below and the current run report.
 
 <!-- substancenet-supervisor-status:end -->
