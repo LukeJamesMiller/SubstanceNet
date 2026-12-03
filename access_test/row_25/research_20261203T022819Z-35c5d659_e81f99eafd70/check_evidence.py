@@ -12,8 +12,8 @@ EXPECTED_BODIES = 22
 EXPECTED_ERRORS = 2
 INDEX = ROOT / 'request-evidence.md'
 REQUEST_LABELS_WITHOUT_BODIES = {'schaeffer-search', 'usc-optic-robots'}
-REQUIRED_SECTIONS = ('Official pages, routes, barriers', 'Terms, automated access and attribution',
-                     'Remaining data fields', 'Result:', 'Reason:', 'Next action:', 'Needs from Luke')
+REQUIRED_SECTIONS = ('Official pages, routes, barriers', 'terms, automated access and attribution',
+                     'Collection period held', 'Result:', 'Reason:', 'Next action:', 'Needs from Luke')
 
 
 def validate_rows(rows):
