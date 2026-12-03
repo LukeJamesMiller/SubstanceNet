@@ -124,7 +124,7 @@
     "record": "access_test/row_20/research_20261203T022819Z-35c5d659_0d8801ba93bb/record.md",
     "result": "Deferred",
     "question_numbers": [],
-    "reason": "SAMHSA product and terms pages returned HTTP 403. No numerical file URL was verified.",
+    "reason": "SAMHSA product and terms pages returned HTTP 403. No numerical file URL was verified. The two HHS change records contain no alternate distribution.",
     "next_action": "Check the product terms and test a minimal file on discovery of a verified attachment or changed access."
   },
   "21": {
@@ -188,7 +188,7 @@
     "record": "access_test/row_30/research_20261203T022819Z-35c5d659_9645a24ca7ae/record.md",
     "result": "Deferred",
     "question_numbers": [],
-    "reason": "The two annual directory pages and library search returned HTTP 403. No direct attachment or applicable license was verified.",
+    "reason": "The two annual directory pages and library search returned HTTP 403. No direct attachment or applicable license was verified. The two HHS change records contain no alternate distribution.",
     "next_action": "Check a newly identified official annual attachment or changed access, verify its terms and size, and test the smallest directory file."
   },
   "31": {

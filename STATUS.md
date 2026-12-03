@@ -220,23 +220,27 @@ Q-032 and Q-033: Luke authorized Release assets if the two sources are selected.
 - **CDC PLACES (row 32):** Six public-domain county editions labeled 2020–2025 have 1,251,074 rows covering survey years 2017–2023. Portal publication timestamps do not date the original edition launches. Six CSV headers gave no usable sizes. Measure the complete exports if selected; these row counts alone do not require a storage ruling. [Evidence](access_test/row_32/research_20261203T193537Z-9fe6a610_ef8381d93f44/supplement.md).
 - **FBI Crime Data Explorer (row 46):** The unsigned FBI participation inventory and selector identify 428 incident archive choices across the 50 states and District of Columbia for 2017–2025. They do not verify 428 files. Neither that inventory nor the Additional Datasets index gives sizes for these archives. Seek an unsigned publisher size manifest. Q-019 remains limited to the two specified tests. [Evidence](access_test/row_46/research_20261203T193537Z-9fe6a610_616231054810/supplement.md).
 
+- **SAMHSA Treatment Episode Data Set, admissions (row 20):** The two HHS catalog changes for the 2022 admissions report point to the same SAMHSA landing page that returned HTTP 403. Neither supplies an attachment or product reuse terms. No data request ran. Check applicable terms and the smallest file when a new official attachment or a material change in access is verified. [Evidence](access_test/row_20/research_20261203T193537Z-9fe6a610_ba9b22f4d79d/supplement.md).
+- **SAMHSA treatment facility listings (row 30):** The two HHS catalog changes for the 2024 substance use treatment directory point to the same SAMHSA landing page that returned HTTP 403. Neither supplies an attachment or product reuse terms. No data request ran. Check applicable terms and the smallest file when a new official attachment or a material change in access is verified. [Evidence](access_test/row_30/research_20261203T193537Z-9fe6a610_77fc8dbccffc/supplement.md).
+
+All eight Deferred rows await new official routes or changed access. No owner handoff is pending. Do not repeat failed requests on unchanged evidence.
+
 <!-- substancenet-supervisor-status:start -->
 ## Supervisor Status
 
 - **State:** running
 - **Run:** 20261203T193537Z-9fe6a610
-- **Updated (UTC):** 2026-12-03T20:30:46.969729+00:00
-- **Completed work units:** 8
+- **Updated (UTC):** 2026-12-03T20:33:47.762220+00:00
+- **Completed work units:** 9
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
 - **Run report path:** results/20261203T193537Z-9fe6a610.md
-- **Run API estimate:** $23.054694
-- **Project API estimate:** $131.858402
+- **Run API estimate:** $24.533329
+- **Project API estimate:** $133.337037
 
 **Latest source investigations (subject to coordinator review)**
 
-Row 19: complete. Three HHS archive endpoints returned six metadata history records. The September 2025 entries added harvest information but no new distribution links. All three archives point to the same 2016–2018 SAMHSA report pages that previously returned HTTP 403. Those pages were not retried, and no numerical estimates or geography files were requested. Response hashes and record counts passed offline validation. Row 19 remains Deferred pending a new official attachment or publication address, or a change in access.
-Row 32: complete. Validated six CDC PLACES county editions labeled 2020–2025, with 1,251,074 rows covering BRFSS survey years 2017–2023. The inventory distinguishes portal publication and update dates from original edition launch dates, which remain unverified. The retained metadata link no compressed county package with a documented size, and the six CSV headers provide no usable byte counts. No owner storage decision is warranted on current evidence. Both validators passed offline; no new requests or downloads were made.
-Row 46: complete. The unsigned FBI participation inventory and retained selector code show 428 incident archive choices for 2017–2025 across 50 states and the District of Columbia. These are displayed choices, not verified files or reporting coverage. The official Additional Datasets index lists sizes for eight separate products, but neither it nor the other reviewed documentation gives sizes for the requested archives. The collection total and largest archive remain unknown. Both unsigned JSON responses were saved unchanged and passed offline validation and credential scanning. No keys, signed links, broker calls, or archive requests were used.
+Row 20: complete. The HHS history for rjf5-hf6f returned HTTP 200 with two metadata records. Both point to the same SAMHSA 2022 TEDS report page that previously returned HTTP 403. Neither supplies a direct distribution link or product reuse terms. Offline checks verified the response hash, size, record count, links, and request spacing. No failed URL was retried and no numerical data were requested. Row 20 remains Deferred pending a new official attachment or a material change in access.
+Row 30: complete. HHS returned two catalog change records for the 2024 SAMHSA substance use treatment directory, not historical facility listings. Both point to the same SAMHSA report page that previously returned HTTP 403. Neither provides a direct attachment or redistribution terms. The saved response passed offline verification, and the request started 21.08 seconds after the concurrent row 20 request. No failed endpoint was retried and no facility data were requested. Row 30 remains Deferred pending a new official annual attachment or changed access.
 
 **Reason**
 

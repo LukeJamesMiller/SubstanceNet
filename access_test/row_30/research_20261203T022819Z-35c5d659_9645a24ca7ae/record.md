@@ -95,3 +95,7 @@ These are title years or years explicitly stated in the edition descriptions. Th
 [mh2022]: https://healthdata.gov/d/vyhi-q9v4
 [mh2023]: https://healthdata.gov/d/e2vu-6y6k
 [mh2024]: https://healthdata.gov/d/xy4t-vs86
+
+## Catalog history check
+
+The two HHS catalog changes for the 2024 substance use treatment directory point to the same SAMHSA landing page that returned HTTP 403. Neither supplies an attachment or product reuse terms. No data request ran. Check applicable terms and the smallest file when a new official attachment or a material change in access is verified. See the [request and verification](../research_20261203T193537Z-9fe6a610_77fc8dbccffc/supplement.md).

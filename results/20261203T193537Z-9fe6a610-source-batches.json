@@ -3367,5 +3367,106 @@
     "parallelism": 3,
     "review_required": true,
     "checkpoint_path": "/home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T193537Z-9fe6a610/batch_0009.json"
+  },
+  {
+    "results": [
+      {
+        "row": 20,
+        "status": "complete",
+        "summary": "The HHS history for rjf5-hf6f returned HTTP 200 with two metadata records. Both point to the same SAMHSA 2022 TEDS report page that previously returned HTTP 403. Neither supplies a direct distribution link or product reuse terms. Offline checks verified the response hash, size, record count, links, and request spacing. No failed URL was retried and no numerical data were requested. Row 20 remains Deferred pending a new official attachment or a material change in access.",
+        "record": "access_test/row_20/research_20261203T193537Z-9fe6a610_ba9b22f4d79d/supplement.md",
+        "proposed_questions": [],
+        "api_calls": 9,
+        "review_required": true,
+        "artifact_paths": [
+          "access_test/row_20/research_20261203T193537Z-9fe6a610_ba9b22f4d79d/evidence/report-history.body",
+          "access_test/row_20/research_20261203T193537Z-9fe6a610_ba9b22f4d79d/history_probe.py",
+          "access_test/row_20/research_20261203T193537Z-9fe6a610_ba9b22f4d79d/requests.jsonl",
+          "access_test/row_20/research_20261203T193537Z-9fe6a610_ba9b22f4d79d/supplement.md",
+          "access_test/row_20/research_20261203T193537Z-9fe6a610_ba9b22f4d79d/validate_history.py"
+        ],
+        "validation_errors": [],
+        "elapsed_seconds": 68.977,
+        "artifacts": [
+          {
+            "path": "access_test/row_20/research_20261203T193537Z-9fe6a610_ba9b22f4d79d/evidence/report-history.body",
+            "bytes": 4462,
+            "sha256": "261919633594ced94e450bccf0af980f9653ce03361dd76c6eec5d51b8e4551d"
+          },
+          {
+            "path": "access_test/row_20/research_20261203T193537Z-9fe6a610_ba9b22f4d79d/history_probe.py",
+            "bytes": 3635,
+            "sha256": "eab67dcd91af5ff6b7477b4e50e142275a2f4e1d1b84f10d7973510b95f379fa"
+          },
+          {
+            "path": "access_test/row_20/research_20261203T193537Z-9fe6a610_ba9b22f4d79d/requests.jsonl",
+            "bytes": 453,
+            "sha256": "1c31dff5d9295ea2af2c7d1561b491220f5e90c5f5feb86b4e165b9ae5e6eeba"
+          },
+          {
+            "path": "access_test/row_20/research_20261203T193537Z-9fe6a610_ba9b22f4d79d/supplement.md",
+            "bytes": 3704,
+            "sha256": "d0c638679194e14064e3b89c571cadc8fd3aca2e4a691de4ba4222d21d8437c8"
+          },
+          {
+            "path": "access_test/row_20/research_20261203T193537Z-9fe6a610_ba9b22f4d79d/validate_history.py",
+            "bytes": 5808,
+            "sha256": "6ff37ec27c545f711eed82e9ae9283c0c866cfbc2c6e5e791a57e2cc9631d324"
+          }
+        ],
+        "recovery_path": null
+      },
+      {
+        "row": 30,
+        "status": "complete",
+        "summary": "HHS returned two catalog change records for the 2024 SAMHSA substance use treatment directory, not historical facility listings. Both point to the same SAMHSA report page that previously returned HTTP 403. Neither provides a direct attachment or redistribution terms. The saved response passed offline verification, and the request started 21.08 seconds after the concurrent row 20 request. No failed endpoint was retried and no facility data were requested. Row 30 remains Deferred pending a new official annual attachment or changed access.",
+        "record": "access_test/row_30/research_20261203T193537Z-9fe6a610_77fc8dbccffc/supplement.md",
+        "proposed_questions": [],
+        "api_calls": 12,
+        "review_required": true,
+        "artifact_paths": [
+          "access_test/row_30/research_20261203T193537Z-9fe6a610_77fc8dbccffc/evidence/directory-2024-history.body",
+          "access_test/row_30/research_20261203T193537Z-9fe6a610_77fc8dbccffc/history_probe.py",
+          "access_test/row_30/research_20261203T193537Z-9fe6a610_77fc8dbccffc/requests.jsonl",
+          "access_test/row_30/research_20261203T193537Z-9fe6a610_77fc8dbccffc/supplement.md",
+          "access_test/row_30/research_20261203T193537Z-9fe6a610_77fc8dbccffc/validate_history.py"
+        ],
+        "validation_errors": [],
+        "elapsed_seconds": 107.987,
+        "artifacts": [
+          {
+            "path": "access_test/row_30/research_20261203T193537Z-9fe6a610_77fc8dbccffc/evidence/directory-2024-history.body",
+            "bytes": 5854,
+            "sha256": "7876ce67702988bb20bd9d8c1d811f68fef7a8b5b8711aecc7fe4d51e729d374"
+          },
+          {
+            "path": "access_test/row_30/research_20261203T193537Z-9fe6a610_77fc8dbccffc/history_probe.py",
+            "bytes": 3969,
+            "sha256": "13a9cf9bebcfc557ae0b8d022d7fd93b1cbe261183a8dfe69d4a31e85bc75cb5"
+          },
+          {
+            "path": "access_test/row_30/research_20261203T193537Z-9fe6a610_77fc8dbccffc/requests.jsonl",
+            "bytes": 461,
+            "sha256": "2ff0862ccc01a91acdbb4907bf850574e8e91bea1eecf3d4fd65544c3e4cce82"
+          },
+          {
+            "path": "access_test/row_30/research_20261203T193537Z-9fe6a610_77fc8dbccffc/supplement.md",
+            "bytes": 5747,
+            "sha256": "f0c217d3c281e247a90c35b94dc4fe2d75ae0e5e795a52901aa30765d0d82e79"
+          },
+          {
+            "path": "access_test/row_30/research_20261203T193537Z-9fe6a610_77fc8dbccffc/validate_history.py",
+            "bytes": 6689,
+            "sha256": "b700951e237451ebc9e76828f154e1d2400f21d0596004b315d1d60580bae8dd"
+          }
+        ],
+        "recovery_path": null
+      }
+    ],
+    "elapsed_seconds": 111.07,
+    "api_calls": 21,
+    "parallelism": 2,
+    "review_required": true,
+    "checkpoint_path": "/home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T193537Z-9fe6a610/batch_0010.json"
   }
 ]
