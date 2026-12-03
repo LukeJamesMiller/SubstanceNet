@@ -82,7 +82,7 @@ Ruling:Neither option. Request these leads yourself. Page: https://www.cdc.gov/n
 
 Acted on: 2026-12-03, 02a4ef0.
 
-## Q-005 (open)
+## Q-005 (ruled)
 
 Asked: 2026-12-02
 
@@ -104,6 +104,7 @@ Public redistribution is authorized subject to CDC's data-use conditions. Preser
 
 Record Q-005 as authorized. Report the actual test results and any remaining technical access failure in STATUS.md and the access-test record. Continue other unblocked work if the county route remains technically inaccessible.
 
+Acted on: 2026-12-03, a7bc75d.
 
 ## Q-006 (open)
 
@@ -166,5 +167,26 @@ Recommendation: (a). The table has an explicit public-domain declaration. Publis
 Blocked: The row 10 data test. This decision concerns the named county table, not the separate CDC WONDER data-use agreement. No credential, signed agreement or manual data download is requested.
 
 Done meanwhile: Verified the publisher's 17-column profile, technical notes and suggested citations. The current profile contains 235,800 records with ending dates from January 2020 through March 2026. The 2025 metadata cited January 2015, but it does not supply the missing county records. The CSV export answered a header request. No mortality values were requested from the data API.
+
+Ruling:
+
+## Q-010 (open)
+
+Asked: 2026-12-03
+
+Question: Will you make the three small row 9 CDC WONDER test exports in a browser since the droplet cannot open the county query forms?
+
+Options: (a) Use the manual steps below for the access test only. (b) Leave the county exports unverified on technical grounds. Neither option changes the use authorization in [Q-005](#q-005-ruled).
+
+1. Open the [multiple cause of death index](https://wonder.cdc.gov/mcd.html) and [data-use page](https://wonder.cdc.gov/datause.html). Record the listed databases covering 2017–2025, their stated coverage and whether CDC labels each final or provisional. Select a database covering 2019. Save the exact public agreement text, public page address and time of acceptance. Do not send cookies, session URLs or account details.
+2. On the Request Form, choose Los Angeles County, California, as county of residence, 2019 as year of death, and deaths as the measure. Use CDC's documented overdose definition and one drug type identified by multiple cause. Submit that test alone and export the result as published. Record the exact selections, including the cause codes. The county, year and drug type are test inputs only.
+3. For the same county and year, reset the cause filters and repeat once for the published alcohol-induced category. Reset them again and repeat once for suicide. Keep all other population groups together. If the form lacks a documented selection, report that instead of substituting one.
+4. Supply the three original exports, each no larger than 10 MB, with the release label, public form address and retrieval time. Retain the citation, footnotes, suppression and reliability flags, and all caveats. Do not reconstruct a suppressed count or request extra cells to infer it. If access fails, report the step and message instead. No credential is requested.
+
+Recommendation: (a). One county-year for each measure would show whether CDC returns county counts with the notices needed for publication.
+
+Blocked: Verification of the county exports for overdose deaths by drug type, alcohol-induced deaths and suicides. No decision about machine learning, redistribution or catalog licensing is pending.
+
+Done meanwhile: The [eight requests](access_test/row_09/requests-q005.json) all returned HTTP 403. The three form entry pages returned HTML denials before an agreement or a query could be submitted. No mortality data were obtained.
 
 Ruling:
