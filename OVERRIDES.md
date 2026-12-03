@@ -8,6 +8,22 @@
 
 ## Instructions
 
+Ordinary attribution, source-citation and non-endorsement conditions
+are approved for SubstanceNet's data sources. Apply them in source
+documentation and outputs. Do not open or reopen an owner-permission
+question solely because these conditions apply.
+
+Apply the specific authorizations in Q-005 through Q-009. Failed
+documentation requests do not revoke those approvals. Record
+unavailable pages as documentation gaps and failed data requests
+as technical access failures.
+
+Write source-access errors, failed tests and unresolved technical
+limitations to STATUS.md as well as the detailed access record.
+Include the affected source, attempted action, response or error,
+current authorization, and next technical step. Continue other
+unblocked work.
+
 Continue despite the HUD User API token exposure recorded in commit da57bab.
 
 This known incident must not block merging, committing, publishing,
