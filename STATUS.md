@@ -4,13 +4,15 @@
 
 GitHub rejected unpublished commit `7a82898` because four CMS.gov documentation responses carried a Mapbox credential. Under the recovery instructions at `71b28e7`, the original local history, working tree and worker artifacts were backed up outside the repository with account-only access. The replacement starts at the published status and owner history. Four explicitly labeled sanitized copies replace the original website responses. The [manifest](access_test/row_16/redactions.json) distinguishes the original and public hashes and sizes. No scientific data were redacted. Clean replacement `551086b` passed ordinary publication. The rejected commit is not its ancestor.
 
-## Current phase
+## Current phase and decision
 
-Access test. No source list has been fixed. No collector, snapshot, or dataset class exists.
+Access test. **Awaiting Luke’s fixed-source-list ruling in [Q-034](QUESTIONS.md#q-034-open).** All 61 candidates have been investigated. Of 53 assessed rows, 52 are Ready and one is Out (row 31). Eight are technically Deferred (rows 15, 19, 20, 25, 30, 34, 35 and 60). None awaits an individual access-test handoff. The [proposal](access_test/FIXED_SOURCE_PROPOSAL.md) names every source, the data at stake and the conditions for another attempt. It recommends collecting the 52 Ready sources first and holding all eight Deferred sources for later review. No new attempt is available for those eight on unchanged evidence.
 
-## Finished
+The [access summary](access_test/SUMMARY.md) and [source index](access_test/progress.json) give the current row results. Collection is blocked on Q-034. Section 3 is empty. No collector, snapshot or dataset class exists.
 
-61 of 61 candidates have been investigated. Of 53 assessed rows, 52 are Ready and one is Out. No access-test handoff awaits Luke. Eight additional rows are technically Deferred.
+## Historical access-test log
+
+Entries below preserve the sequence of tests and rulings. Earlier status labels and requests for owner action are historical, not outstanding decisions.
 
 - [Row 1: Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk](access_test/row_01/record.md). Ready. Four file requests returned data.
 - [Row 2: Census county population estimates](access_test/row_02/record.md). Ready by bulk file. The main workbook and the suggested extension for age, sex, and race returned data in separate tests. Neither file route needs a key.
@@ -155,7 +157,7 @@ The previous run stopped on the HUD User API token exposure in `da57bab`. The CD
 
 Luke’s operator controls at `0644590` approve ordinary attribution, source citation and non-endorsement conditions. Record and observe those conditions. They do not, on their own, require another permission request.
 
-## Current rulings and next work
+## Subsequent rulings and tests (historical)
 
 The dated investigations above describe the barriers before the new rulings. The following findings supersede those entries.
 
@@ -223,7 +225,7 @@ Q-032 and Q-033: Luke authorized Release assets if the two sources are selected.
 - **SAMHSA Treatment Episode Data Set, admissions (row 20):** The two HHS catalog changes for the 2022 admissions report point to the same SAMHSA landing page that returned HTTP 403. Neither supplies an attachment or product reuse terms. No data request ran. Check applicable terms and the smallest file when a new official attachment or a material change in access is verified. [Evidence](access_test/row_20/research_20261203T193537Z-9fe6a610_ba9b22f4d79d/supplement.md).
 - **SAMHSA treatment facility listings (row 30):** The two HHS catalog changes for the 2024 substance use treatment directory point to the same SAMHSA landing page that returned HTTP 403. Neither supplies an attachment or product reuse terms. No data request ran. Check applicable terms and the smallest file when a new official attachment or a material change in access is verified. [Evidence](access_test/row_30/research_20261203T193537Z-9fe6a610_77fc8dbccffc/supplement.md).
 
-All eight Deferred rows await new official routes or changed access. No owner handoff is pending. Do not repeat failed requests on unchanged evidence.
+All eight Deferred rows await new official routes or changed access. No individual access handoff is pending. Q-034 is the only pending list decision. Do not repeat failed requests on unchanged evidence.
 
 <!-- substancenet-supervisor-status:start -->
 ## Supervisor Status
