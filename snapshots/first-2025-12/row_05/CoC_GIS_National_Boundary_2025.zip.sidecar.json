@@ -1,0 +1,37 @@
+{
+  "source_row": 5,
+  "source_name": "HUD Continuum of Care boundary files",
+  "source_address": "https://files.hudexchange.info/resources/documents/CoC_GIS_National_Boundary_2025.zip",
+  "request": "GET; no query or form",
+  "retrieved_utc": "2026-12-03T22:10:44.324965+00:00",
+  "file_name": "CoC_GIS_National_Boundary_2025.zip",
+  "file_bytes": 30414787,
+  "sha256": "be8273223a0088144b96475cbe7af46019ac232d5ed8e424466689e7009fbb15",
+  "release": "CoC_GIS_National_Boundary_2025",
+  "status_in_source": "not stated",
+  "terms_file": [
+    {
+      "path": "access_test/row_05/evidence/hud-govern.pdf",
+      "sha256": "27a2d9568da1953bcad8347d1ba7a635474bfd075627f595d7f8efe7cf329a9a",
+      "accepted": false,
+      "authority": "Q-007"
+    },
+    {
+      "path": "access_test/row_05/evidence/hud-pub.pdf",
+      "sha256": "a3c7695daad70e117c64d3522fe4855e1689ccde744e7dbe88258e7cecdf12f8",
+      "accepted": false,
+      "authority": "Q-007"
+    }
+  ],
+  "native_geography": "continuum of care",
+  "native_time_step": "annual boundary edition",
+  "coverage_start": "2025",
+  "coverage_end": "2025",
+  "collector": {
+    "path": "collectors/hud_coc_boundaries.py",
+    "commit": "9d1e84aaf0d8352a24afacbab93eaea9442eeeb4"
+  },
+  "snapshot": "first-2025-12",
+  "manual_steps": "none",
+  "notes": "Year in national archive label, not an inferred period of validity. HUD Exchange documentation gaps do not revoke Q-007."
+}
