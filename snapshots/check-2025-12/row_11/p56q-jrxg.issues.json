@@ -1,0 +1,88 @@
+{
+  "source_sha256": "31a4bf07ae2582153d6fb66e88d1a1e5f7c83ab7f12b4c7c3967def4c9ee7d9b",
+  "source_notes": "This dataset contains model-based county estimates for drug-poisoning mortality. \r\n\r\nDeaths are classified using the International Classification of Diseases, Tenth Revision (ICD–10). Drug-poisoning deaths are defined as having ICD–10 underlying cause-of-death codes X40–X44 (unintentional), X60–X64 (suicide), X85 (homicide), or Y10–Y14 (undetermined intent).\r\n\r\nEstimates are based on the National Vital Statistics System multiple cause-of-death mortality files (1). Age-adjusted death rates (deaths per 100,000 U.S. standard population for 2000) are calculated using the direct method. Populations used for computing death rates for 2011–2016 are postcensal estimates based on the 2010 U.S. census. Rates for census years are based on populations enumerated in the corresponding censuses. Rates for noncensus years before 2010 are revised using updated intercensal population estimates and may differ from rates previously published.\r\n\r\nDeath rates for some states and years may be low due to a high number of unresolved pending cases or misclassification of ICD–10 codes for unintentional poisoning as R99, “Other ill-defined and unspecified causes of mortality” (2). For example, this issue is known to affect New Jersey in 2009 and West Virginia in 2005 and 2009 but also may affect other years and other states. Drug poisoning death rates may be underestimated in those instances.\r\n\r\nSmoothed county age-adjusted death rates (deaths per 100,000 population) were obtained according to methods described elsewhere (3–5). Briefly, two-stage hierarchical models were used to generate empirical Bayes estimates of county age-adjusted death rates due to drug poisoning for each year. These annual county-level estimates “borrow strength” across counties to generate stable estimates of death rates where data are sparse due to small population size (3,5). Estimates for 1999-2015 have been updated, and may differ slightly from previously published estimates. Differences are expected to be minimal, and may result from different county boundaries used in this release (see below) and from the inclusion of an additional year of data. Previously published estimates can be found here for comparison.(6) Estimates are unavailable for Broomfield County, Colorado, and Denali County, Alaska, before 2003 (7,8). Additionally, Clifton Forge County, Virginia only appears on the mortality files prior to 2003, while Bedford City, Virginia was added to Bedford County in 2015 and no longer appears in the mortality file in 2015. These counties were therefore merged with adjacent counties where necessary to create a consistent set of geographic units across the time period. County boundaries are largely consistent with the vintage 2005-2007 bridged-race population file geographies, with the modifications noted previously (7,8).\r\n\r\nREFERENCES\r\n1. National Center for Health Statistics. National Vital Statistics System: Mortality data. Available from: http://www.cdc.gov/nchs/deaths.htm.\r\n\r\n2. CDC. CDC Wonder: Underlying cause of death 1999–2016. Available from: http://wonder.cdc.gov/wonder/help/ucd.html.\r\n\r\n3. Rossen LM, Khan D, Warner M. Trends and geographic patterns in drug-poisoning death rates in the U.S., 1999–2009. Am J Prev Med 45(6):e19–25. 2013.\r\n\r\n4. Rossen LM, Khan D, Warner M. Hot spots in mortality from drug poisoning in the United States, 2007–2009. Health Place 26:14–20. 2014.\r\n\r\n5. Rossen LM, Khan D, Hamilton B, Warner M. Spatiotemporal variation in selected health outcomes from the National Vital Statistics System. Presented at: 2015 National Conference on Health Statistics, August 25, 2015, Bethesda, MD. Available from: http://www.cdc.gov/nchs/ppt/nchs2015/Rossen_Tuesday_WhiteOak_BB3.pdf.\r\n\r\n6. Rossen LM, Bastian B, Warner M, and Khan D. NCHS – Drug Poisoning Mortality by County: United States, 1999-2015. Available from: https://data.cdc.gov/NCHS/NCHS-Drug-Poisoning-Mortality-by-County-United-Sta/pbkm-d27e.\r\n\r\n7. National Center for Health Statistics. County geography changes: 1990–2012. Available from: http://www.cdc.gov/nchs/data/nvss/bridged_race/County_Geography_Changes.pdf.\r\n\r\n8. National Center for Health Statistics. County geography changes: 1990–2015. Available from:  https://www.cdc.gov/nchs/nvss/bridged_race/county_geography-_changes2015.pdf.",
+  "citation": "National Center for Health Statistics. NCHS - Drug Poisoning Mortality by County: United States. Date accessed 2026-12-03. Available from https://data.cdc.gov/d/p56q-jrxg. No CDC or NCHS endorsement is implied.",
+  "records_by_year": {
+    "1999": 3136,
+    "2000": 3136,
+    "2001": 3136,
+    "2002": 3136,
+    "2003": 3136,
+    "2004": 3136,
+    "2005": 3136,
+    "2006": 3136,
+    "2007": 3136,
+    "2008": 3136,
+    "2009": 3136,
+    "2010": 3136,
+    "2011": 3136,
+    "2012": 3136,
+    "2013": 3136,
+    "2014": 3136,
+    "2015": 3136,
+    "2016": 3136
+  },
+  "value_flags": {
+    "observed": 56448,
+    "modeled_by_source": 56448
+  },
+  "range_frequencies": {
+    "2-3.9": 6592,
+    "4-5.9": 8267,
+    "6-7.9": 8424,
+    "12-13.9": 4361,
+    "14-15.9": 3247,
+    "16-17.9": 2285,
+    "18-19.9": 1609,
+    "20-21.9": 1163,
+    "<2": 4739,
+    "22-23.9": 785,
+    "24-25.9": 568,
+    "26-27.9": 382,
+    "28-29.9": 269,
+    "30+": 704,
+    "10-11.9": 5766,
+    "8-9.9": 7287
+  },
+  "duplicate_county_year_keys": 0,
+  "code_check": "Observation year only; padding used for comparison only. Historical bridged-race boundaries are not an annual Census roster.",
+  "roster_exceptions": {
+    "1999": "no reference",
+    "2000": "no reference",
+    "2001": "no reference",
+    "2002": "no reference",
+    "2003": "no reference",
+    "2004": "no reference",
+    "2005": "no reference",
+    "2006": "no reference",
+    "2007": "no reference",
+    "2008": "no reference",
+    "2009": "no reference",
+    "2010": "no reference",
+    "2011": "no reference",
+    "2012": "no reference",
+    "2013": "no reference",
+    "2014": "no reference",
+    "2015": [
+      "2201",
+      "2232",
+      "2270",
+      "2280",
+      "46113"
+    ],
+    "2016": [
+      "2201",
+      "2232",
+      "2270",
+      "2280",
+      "46113"
+    ]
+  },
+  "source_context_columns": [
+    "FIPS",
+    "Year",
+    "State",
+    "FIPS State",
+    "County"
+  ]
+}

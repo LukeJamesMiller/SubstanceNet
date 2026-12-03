@@ -1,0 +1,107 @@
+{
+  "source_sha256": "162a1a1757bd1117b1af2ff094ea020aa1799252a71f6ddcbe07f99b306edbd2",
+  "source_notes": "This dataset describes drug poisoning deaths at the U.S. and state level by selected demographic characteristics, and includes age-adjusted death rates for drug poisoning. \n\nDeaths are classified using the International Classification of Diseases, Tenth Revision (ICD–10). Drug-poisoning deaths are defined as having ICD–10 underlying cause-of-death codes X40–X44 (unintentional), X60–X64 (suicide), X85 (homicide), or Y10–Y14 (undetermined intent).\n\nEstimates are based on the National Vital Statistics System multiple cause-of-death mortality files (1). Age-adjusted death rates (deaths per 100,000 U.S. standard population for 2000) are calculated using the direct method. Populations used for computing death rates for 2011–2017 are postcensal estimates based on the 2010 U.S. census. Rates for census years are based on populations enumerated in the corresponding censuses. Rates for noncensus years before 2010 are revised using updated intercensal population estimates and may differ from rates previously published.\n\nDeath rates for some states and years may be low due to a high number of unresolved pending cases or misclassification of ICD–10 codes for unintentional poisoning as R99, “Other ill-defined and unspecified causes of mortality” (2). For example, this issue is known to affect New Jersey in 2009 and West Virginia in 2005 and 2009 but also may affect other years and other states. Drug poisoning death rates may be underestimated in those instances.\n\nREFERENCES\n1. National Center for Health Statistics. National Vital Statistics System: Mortality data. Available from: http://www.cdc.gov/nchs/deaths.htm.\n\n2. CDC. CDC Wonder: Underlying cause of death 1999–2016. Available from: http://wonder.cdc.gov/wonder/help/ucd.html.",
+  "citation": "National Center for Health Statistics. NCHS - Drug Poisoning Mortality by County: United States. Date accessed 2026-12-03. Available from https://data.cdc.gov/d/rpvx-m2md. No CDC or NCHS endorsement is implied.",
+  "records_by_year": {
+    "2017": 3136,
+    "2018": 3136,
+    "2019": 3136,
+    "2012": 3136,
+    "2013": 3136,
+    "2014": 3136,
+    "2015": 3136,
+    "2016": 3136,
+    "2003": 3136,
+    "2004": 3136,
+    "2005": 3136,
+    "2020": 3136,
+    "2021": 3136,
+    "2008": 3136,
+    "2009": 3136,
+    "2010": 3136,
+    "2011": 3136,
+    "2007": 3136,
+    "2006": 3136
+  },
+  "value_flags": {
+    "observed": 59584,
+    "modeled_by_source": 238336
+  },
+  "range_frequencies": {},
+  "duplicate_county_year_keys": 0,
+  "code_check": "Observation year only; padding used for comparison only. Historical bridged-race boundaries are not an annual Census roster.",
+  "roster_exceptions": {
+    "2003": "no reference",
+    "2004": "no reference",
+    "2005": "no reference",
+    "2006": "no reference",
+    "2007": "no reference",
+    "2008": "no reference",
+    "2009": "no reference",
+    "2010": "no reference",
+    "2011": "no reference",
+    "2012": "no reference",
+    "2013": "no reference",
+    "2014": "no reference",
+    "2015": [
+      "2201",
+      "2232",
+      "2270",
+      "2280",
+      "46113"
+    ],
+    "2016": [
+      "2201",
+      "2232",
+      "2270",
+      "2280",
+      "46113"
+    ],
+    "2017": [
+      "2201",
+      "2232",
+      "2270",
+      "2280",
+      "46113"
+    ],
+    "2018": [
+      "2201",
+      "2232",
+      "2270",
+      "2280",
+      "46113"
+    ],
+    "2019": [
+      "2201",
+      "2232",
+      "2270",
+      "2280",
+      "46113"
+    ],
+    "2020": [
+      "2201",
+      "2232",
+      "2261",
+      "2270",
+      "2280",
+      "46113"
+    ],
+    "2021": [
+      "2201",
+      "2232",
+      "2261",
+      "2270",
+      "2280",
+      "46113"
+    ]
+  },
+  "source_context_columns": [
+    "FIPS",
+    "Year",
+    "State",
+    "FIPS State",
+    "County",
+    "Urban/Rural Category",
+    "Census Division"
+  ]
+}
