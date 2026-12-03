@@ -16,6 +16,7 @@ from derive_arcos_early_combined import derive as derive_early_report_two
 from derive_arcos_later_combined import derive as derive_later_report_two
 from derive_arcos_population_rates import derive as derive_population_rates
 from derive_arcos_combined_rankings import derive as derive_combined_rankings
+from derive_arcos_national_buyers import derive as derive_national_buyers
 from census_gazetteer import ROOT, SNAPSHOTS, digest, download, save_json
 
 EVIDENCE = ROOT / 'access_test/row_22/research_20261203T022819Z-35c5d659_13c714513598'
@@ -90,6 +91,7 @@ def collect(label, end_month):
     derive_later_report_two(label)
     derive_population_rates(label)
     derive_combined_rankings(label)
+    derive_national_buyers(label)
 
 
 if __name__ == '__main__':
