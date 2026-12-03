@@ -314,3 +314,19 @@ Blocked: Access to these two CSV editions and the dictionary at their listed pat
 Done meanwhile: Verified one permitted CSV with 7,337 rows. Registered six official CSV release links. Neither catalog search found an alternate route to the two older editions. The source is Ready by the tested route.
 
 Ruling:
+
+## Q-015 (open)
+
+Asked: 2026-12-03
+
+Question: May SubstanceNet use and publish the released row 24 CDC AtlasPlus county HIV diagnosis and state acute hepatitis C exports under CDC’s substantive-content and free-source notice conditions?
+
+Options: (a) Authorize the two export tests and publication of released values under the [CDC materials policy](https://www.cdc.gov/other/agencymaterials.html). The [saved CDC Search extract](access_test/row_14/evidence/notice-rights.txt) says “You may not change the substantive content of the materials” and “You must state that the material is otherwise available on the agency website for no charge.” Preserve the published indicators, geography, periods, labels and caveats. Identify any later derived output as a SubstanceNet calculation and keep it separate from CDC’s observations. (b) Decline use under those conditions. Do not request or publish the numerical exports.
+
+Recommendation: (a). SubstanceNet can preserve the original exports and carry the free-source notice without presenting its calculations as CDC results. The [technical notes](https://gis.cdc.gov/api/AtlasPlus/getFootnotes) document county HIV diagnoses across all nine years in scope; state hepatitis C coverage still needs a numerical check.
+
+Blocked: One county-year HIV diagnosis export and one state-year acute hepatitis C export. No credential, browser download or new ruling on ordinary attribution or non-endorsement is requested.
+
+Done meanwhile: Verified the public table interface, indicator notes and separate treatment of suppressed HIV cells and unavailable hepatitis reports. No numerical export was requested. No suppressed value will be inferred.
+
+Ruling:
