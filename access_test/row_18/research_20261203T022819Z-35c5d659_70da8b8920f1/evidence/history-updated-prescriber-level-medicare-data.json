@@ -1,0 +1,18 @@
+{
+  "url": "https://www.cms.gov/newsroom/fact-sheets/updated-prescriber-level-medicare-data",
+  "method": "GET",
+  "retrieved_utc": "2026-12-03T02:43:24.513834+00:00",
+  "status": 200,
+  "headers": {
+    "Content-Type": "text/html; charset=utf-8"
+  },
+  "bytes": 68465,
+  "sha256": "42b72f9236931f873fea7fc32cd363ad5f1e683eda1914b6e86525864fbd9653",
+  "saved_body": "history-updated-prescriber-level-medicare-data.sanitized.body",
+  "sanitization": {
+    "method": "Replace each incidental Mapbox credential span only.",
+    "count": 1,
+    "bytes": 68404,
+    "sha256": "0d91d7c8e62c3cb3abfea771064282f2ade29f87b11756b4aa954fa87d43fc5f"
+  }
+}

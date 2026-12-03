@@ -21,10 +21,10 @@ A dash means that the row has not been tested. A result applies to the access te
 | 15 | [CDC buprenorphine and naloxone dispensing rates](row_15/research_20261203T022819Z-35c5d659_adcdb67934bb/record.md) | Two state web tables | None documented | Q-012 authorized | Both GETs HTTP 403 | Map descriptions: 2019–2024; no verified observations | Not stated | Deferred | [Q-012](../QUESTIONS.md#q-012-ruled) |
 | 16 | [CMS Medicare Part D opioid prescribing rates by geography](row_16/record.md) | Public API and CSV; interactive map documented | None | Public domain; no implied endorsement | HTTP 200; Autauga County, 2024: 9.63 opioid claims per 100 Part D claims | Eight annual data years, 2017–2024; current file also holds 2013–2016 | 34,083,649 bytes (one cumulative CSV) | Ready | None |
 | 17 | [CMS Medicaid opioid prescribing rates by geography](row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/record.md) | API; CSV | None | Public domain; non-endorsement | One county-year HTTP 200; CSV headers only | 2017–2024 county observations in current release | 41,882,695-byte CSV | Ready | None |
-| 18 | CMS Medicare Part D prescribers | — | — | — | Not tested | — | — | — | — |
-| 19 | [SAMHSA NSDUH substate estimates](https://www.samhsa.gov/data/data-we-collect/nsduh-national-survey-drug-use-and-health/substate-releases) | — | — | — | Not tested | — | — | — | — |
+| 18 | [CMS Medicare Part D prescribers](row_18/research_20261203T022819Z-35c5d659_70da8b8920f1/record.md) | Dated API; annual CSVs | None | Public domain; non-endorsement | 2024 sample HTTP 200; CSV HEAD only | 2017–2024; 2014 release announced in 2016 | 5,611,680,182 bytes for eight in-period CSVs | Ready | None |
+| 19 | [SAMHSA NSDUH substate estimates](row_19/research_20261203T022819Z-35c5d659_d396bbe929ef/record.md) | Published tables, definitions and shapefiles | No owner barrier established | Unverified; policy pages inaccessible | No file test; documented pages returned 403 | 2016–2018 metadata only; 2018–2020 withdrawn; 2021–2023 unverified | Not stated | Deferred | None |
 | 20 | SAMHSA Treatment Episode Data Set, admissions | — | — | — | Not tested | — | — | — | — |
-| 21 | [DEA NFLIS-Drug public data](https://www.nflis.deadiversion.usdoj.gov/publicDQSinfo.xhtml) | — | — | — | Not tested | — | — | — | — |
+| 21 | [DEA NFLIS-Drug public data](row_21/research_20261203T022819Z-35c5d659_32f1cda76e12/record.md) | Annual ZIP; registered query system | None for ZIP; sign-in and agreement for query system | Fee condition on publications; query route prohibits commercial use | ZIP HEAD and premature GET 200; ZIP not published | 2017–2022 by data year; none later listed | 2,298,037 bytes for 2022; series size unknown | Needs Luke | [Q-013](../QUESTIONS.md#q-013-open) |
 | 22 | DEA ARCOS retail drug summary reports | — | — | — | Not tested | — | — | — | — |
 | 23 | [CBP nationwide drug seizures](https://www.cbp.gov/document/stats/nationwide-drug-seizures) | — | — | — | Not tested | — | — | — | — |
 | 24 | CDC AtlasPlus | — | — | — | Not tested | — | — | — | — |
@@ -68,7 +68,8 @@ A dash means that the row has not been tested. A result applies to the access te
 
 ## What Luke must supply
 
-No owner action is pending for the 17 investigated candidates.
+One publication condition needs an owner decision. No credential is requested.
 
 | Source | What is needed | Where to get it | Environment variable | Question |
 |---|---|---|---|---|
+| DEA NFLIS-Drug public data | Decide whether to publish the signed-out archives at no charge, retaining the fee condition | [DEA citation guide](https://www.nflis.deadiversion.usdoj.gov/nflisdata/docs/2k17NFLISCitationsGuide.pdf) | None | [Q-013](../QUESTIONS.md#q-013-open) |

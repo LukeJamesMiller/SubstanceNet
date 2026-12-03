@@ -10,7 +10,7 @@ Access test. No source list has been fixed. No collector, snapshot, or dataset c
 
 ## Finished
 
-17 of 61 candidate rows have been investigated: 16 Ready, one Deferred and none awaiting Luke.
+20 of 61 candidate rows have been investigated: 17 Ready, two Deferred and one awaiting Luke.
 
 - [Row 1: Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk](access_test/row_01/record.md). Ready. Four file requests returned data.
 - [Row 2: Census county population estimates](access_test/row_02/record.md). Ready by bulk file. The main workbook and the suggested extension for age, sex, and race returned data in separate tests. Neither file route needs a key.
@@ -33,7 +33,13 @@ Access test. No source list has been fixed. No collector, snapshot, or dataset c
 
 - [Row 17: CMS Medicaid opioid prescribing rates by geography](access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/record.md). Ready. The public CMS API returned 1,338 opioid claims among 90,186 Medicaid claims for beneficiaries in Autauga County in 2024. The released rate is 1.48 per 100 claims. The CMS product pages returned JavaScript shells and the CSV HEAD supplied no usable size. Use the resources API (41,882,695 bytes). If selected, verify county coverage, suppression markers and superseded releases.
 
-[`access_test/progress.json`](access_test/progress.json) indexes investigated rows. [`access_test/SUMMARY.md`](access_test/SUMMARY.md) lists all 61 candidates. Rows 18 through 61 remain untested. Two suggested extensions remain uninvestigated: rows 36 and 46.
+- [Row 18: CMS Medicare Part D prescribers](access_test/row_18/research_20261203T022819Z-35c5d659_70da8b8920f1/record.md). Ready. The public provider API returned one prescriber-year with an observed zero opioid claim count. Eight annual CSVs for 2017–2024 total 5,611,680,182 advertised bytes. No CSV was downloaded.
+
+- [Row 19: SAMHSA NSDUH substate estimates](access_test/row_19/research_20261203T022819Z-35c5d659_d396bbe929ef/record.md). Deferred. SAMHSA’s release index, terms lead and 2016–2018 table and geography pages returned HTTP 403. HHS documented the 2018–2020 withdrawal, not numerical data or a 2021–2023 release.
+
+- [Row 21: DEA NFLIS-Drug public data](access_test/row_21/research_20261203T022819Z-35c5d659_32f1cda76e12/record.md). Needs Luke. The public archive index lists 16 years (2007–2022). The publication guide requires written authorization for distribution for a fee. Q-013 concerns free redistribution only. No account is needed for the ZIP.
+
+[`access_test/progress.json`](access_test/progress.json) indexes investigated rows. [`access_test/SUMMARY.md`](access_test/SUMMARY.md) lists all 61 candidates. Row 20 and rows 22 through 61 remain untested. Two suggested extensions remain uninvestigated: rows 36 and 46.
 
 ## Recovery
 
@@ -58,6 +64,12 @@ The previous run stopped on the HUD User API token exposure in `da57bab`. The CD
 
 - **CMS Medicaid opioid prescribing rates by geography:** Ready. The public CMS API returned 1,338 opioid claims among 90,186 Medicaid claims for beneficiaries in Autauga County in 2024. The released rate is 1.48 per 100 claims. The CMS product pages returned JavaScript shells and the CSV HEAD supplied no usable size. Use the resources API (41,882,695 bytes). If selected, verify county coverage, suppression markers and superseded releases.
 
+- **CMS Medicare Part D prescribers:** The product page returned a JavaScript shell. The CSV HEAD returned no length. The public-domain declaration in the CMS catalog applies to this title. Use the dated API and the sizes from the resources endpoints. The worker reached its call limit before writing the record. Offline review established a passing route. Check release history, all jurisdictions and feasible lossless storage before collection. Two CMS newsroom responses contained incidental Mapbox credentials; only labeled sanitized copies were imported. See the [request evidence](access_test/row_18/research_20261203T022819Z-35c5d659_70da8b8920f1/record.md#test-evidence).
+
+- **SAMHSA NSDUH substate estimates:** SAMHSA’s release index, terms lead and 2016–2018 table and geography pages returned HTTP 403. HHS documented the 2018–2020 withdrawal, not numerical data or a 2021–2023 release. SAMHSA robots and HHS policy requests returned 403. The legacy catalog path returned 404 and a separate catalog search redirected to its root. Search.gov returned empty HTTP 202; the data subdomain failed DNS. These failures do not establish a prohibition or a need for credentials. No product-use approval beyond ordinary attribution and non-endorsement is established. Wait for a verified official attachment or changed access and check terms before a numerical test. See [additional outcomes](access_test/row_19/research_20261203T022819Z-35c5d659_d396bbe929ef/record.md#additional-technical-outcomes).
+
+- **DEA NFLIS-Drug public data:** DEA’s policy and robots leads returned 403. The NFLIS terms, drug and publications pages initially returned 200 without retained bodies; sanitized retries were retained. The worker reached its call limit without an access record. A GET of the 2022 ZIP returned 200 **before** the nonroutine fee condition was decided. The archive was withheld from publication. Do not repeat the request or import the data pending Q-013. The ZIP is not evidence of permission. The registered query terms forbid commercial use and unauthorized sharing. No registration or separate agreement was accepted. Check the retained archive against its recorded hash if no-fee publication is approved. See the [record](access_test/row_21/research_20261203T022819Z-35c5d659_32f1cda76e12/record.md).
+
 Luke’s operator controls at `0644590` approve ordinary attribution, source citation and non-endorsement conditions. Record and observe those conditions. They do not, on their own, require another permission request.
 
 ## In progress
@@ -66,31 +78,31 @@ Q-001 through Q-012 have been acted on. No owner-supplied access test evidence i
 
 ## Blocked work
 
-No source waits for owner action. The two state dispensing tests remain technically deferred.
+[Q-013](QUESTIONS.md#q-013-open) blocks public use of the DEA NFLIS-Drug ZIP route. Rows 15 and 19 remain technically Deferred.
 
 [Q-001](QUESTIONS.md#q-001-ruled) declines the separate Census Data API agreement for row 2. No Census API key is needed. Ask again only if a collection-period vintage exists only through the API. Collection waits for Luke to fix the source list.
 
 ## Next work
 
-Test row 18, CMS Medicare Part D prescribers, alongside independent untouched candidates. It is the first untested candidate. The CDC WONDER droplet and coverage limitations remain separate technical work. Collection still waits for the fixed-source-list ruling.
+Test row 20, SAMHSA Treatment Episode Data Set, admissions, alongside independent untouched candidates on other hosts. Reuse the confirmed SAMHSA host responses and HHS catalog route from row 19 where applicable. The CDC WONDER droplet and coverage limitations remain separate technical work. Collection still waits for the fixed-source-list ruling.
 
 <!-- substancenet-supervisor-status:start -->
 ## Supervisor Status
 
 - **State:** running
 - **Run:** 20261203T022819Z-35c5d659
-- **Updated (UTC):** 2026-12-03T02:37:29.284265+00:00
-- **Completed work units:** 0
-- **Source progress:** 16/61 investigated; 14 Ready; 0 Deferred; 2 Needs Luke; 0 No route; 0 Out
+- **Updated (UTC):** 2026-12-03T02:44:07.046115+00:00
+- **Completed work units:** 1
+- **Source progress:** 17/61 investigated; 16 Ready; 1 Deferred; 0 Needs Luke; 0 No route; 0 Out
 - **Run report path:** results/20261203T022819Z-35c5d659.md
-- **Run API estimate:** $1.787378
-- **Project API estimate:** $64.472882
+- **Run API estimate:** $3.877226
+- **Project API estimate:** $66.562729
 
 **Latest source investigations (subject to coordinator review)**
 
-Row 14: complete. Applied Q-011 and recommend Ready on the authorized CDC Archives route. The original 2018 HTML returned HTTP 200 and contained 2,881 unique county records across all 50 states and the District of Columbia. Hash, size, and table checks passed. The current CDC page returned HTTP 403 and yielded no county data. Archive pages labeled 2016, 2017, and 2020 returned HTTP 200 headers only. The archived 2019 page was not requested because its year labels conflict. No separate signed-out browser documentation was found. The record identifies the 2019 geographic-attribution change noted in Q-011; the exact methods before and after the change remain unverified.
-Row 15: complete. Applied Q-012 and tested the two CDC state dispensing series separately. The buprenorphine and naloxone map GET requests both returned HTTP 403. The original HTML denials were saved and their sizes and SHA-256 hashes verified. Neither response contained numerical data. No Q-012 browser documentation was found in either checkout. Recommend Deferred, not Needs Luke. Look for a CDC-hosted export in any subsequently available browser documentation before retrying.
-Row 17: complete. Row 17 is recommended Ready. The public CMS API returned a 2024 Medicaid opioid prescribing rate of 1.48 opioid claims per 100 claims for beneficiaries in Autauga County, Alabama. The current release contains county observations for 2017–2024 and 2024 state-level rows for all 50 states and the District of Columbia. The catalog identifies one 41,882,695-byte CSV. Complete county coverage, superseded releases, and the literal suppression marker remain unverified. All 23 request records passed validation, and credential screening found no matches. No bulk data were downloaded or shared files edited.
+Row 18: partial. Source API-call limit reached. Preserved artifacts require review.
+Row 19: complete. Recommend Deferred for row 19. SAMHSA’s release index and its catalog-confirmed 2016–2018 tables, region definitions, and shapefile pages returned HTTP 403. Official HHS metadata confirm the 2016–2018 pooled release and state that 2018–2020 estimates are no longer available because of survey-mode concerns. The 2021–2023 lead and the latest publication dated before January 2017 remain unverified. No numerical or boundary file was fetched, no counties were joined, and no owner action is established. Retry when there is a verified official file URL or a change in access. The 24-field record and all 23 saved response bodies passed local provenance, size, hash, and credential-pattern checks.
+Row 21: partial. Source API-call limit reached. Preserved artifacts require review.
 
 **Reason**
 

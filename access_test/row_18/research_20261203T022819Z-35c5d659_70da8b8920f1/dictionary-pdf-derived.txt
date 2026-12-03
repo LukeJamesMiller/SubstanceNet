@@ -1,0 +1,559 @@
+                                               Medicare Part D Prescribers - by Provider Data Dictionary
+                Term Name                                       Variable Name                                   Definition
+                                                                                   National Provider Identifier (NPI) for the performing provider on
+National Provider Identifier                     Prscrbr_NPI
+                                                                                   the claim.
+                                                                                   When the provider is registered in NPPES as an individual
+Last Name/Organization Name of the                                                 (Prscrbr_Ent_Cd = “I”), this is the provider’s last name. When the
+                                                 Prscrbr_Last_Org_Name
+Provider                                                                           provider is registered as an organization (Prscrbr_Ent_Cd = “O”),
+                                                                                   this is the organization name.
+                                                                                   When the provider is registered in NPPES as an individual
+                                                                                   (Prscrbr_Ent_Cd = “I”), this is the provider’s first name. When the
+First Name of the Provider                       Prscrbr_First_Name
+                                                                                   provider is registered as an organization (Prscrbr_Ent_Cd = “O”),
+                                                                                   this will be blank.
+                                                                                   When the referring provider is registered in NPPES as an individual
+                                                                                   (Prscrbr_Ent_Cd=’I’), this is the referring provider’s middle initial.
+Middle Initial of the Provider                   Prscrbr_MI
+                                                                                   When the referring provider is registered as an organization
+                                                                                   (Prscrbr_Ent_Cd = ‘O’), this will be blank.
+                                                                                   When the referring provider is registered in NPPES as an individual
+                                                                                   (Prscrbr_Ent_Cd=’I’), these are the referring provider’s credentials.
+Credentials of the Provider                      Prscrbr_Crdntls
+                                                                                   When the referring provider is registered as an organization
+                                                                                   (Prscrbr_Ent_Cd = ‘O’), this will be blank.
+                                                                                   Type of entity reported in NPPES. An entity code of ‘I’ identifies
+                                                                                   referring providers registered as individuals and an Prscrbr_Ent_Cd
+Entity Type of the Provider                      Prscrbr_Ent_Cd
+                                                                                   of ‘O’ identifies referring providers registered as organizations.
+
+                                                                                   The first line of the prescriber’s street address, as reported in
+Street Address 1 of the Provider                 Prscrbr_St1
+                                                                                   NPPES.
+                                                                                   The second line of the prescriber’s street address, as reported in
+Street Address 2 of the Provider                 Prscrbr_St2
+                                                                                   NPPES.
+City of the Provider                             Prscrbr_City                      The city where the provider is located, as reported in NPPES.
+                                                                                   The state where the provider is located, as reported in NPPES. The
+                                                                                   fifty U.S. states and the District of Columbia are reported by the
+State Code of the Provider                       Prscrbr_State_Abrvtn
+                                                                                   state postal abbreviation. The following values are used for other
+                                                                                   areas:
+Prescriber State FIPS Code                       Prscrbr_State_FIPS                FIPS code for referring providers state.
+Zip Code of the Provider (first five digits)     Prscrbr_Zip5                      The first 5 digits of the provider’s ZIP code, as reported in NPPES.
+                                                                                   Rural-Urban Commuting Area Codes (RUCAs) are a Census tract-
+                                                                                   based classification scheme that utilizes the standard Bureau of
+                                                                                   Census Urbanized Area and Urban Cluster definitions in
+                                                                                   combination with work commuting information to characterize all
+                                                                                   of the nation's Census tracts regarding their rural and urban status
+Prescriber RUCA                                  Prscrbr_RUCA
+                                                                                   and relationships. The Referring Provider ZIP code was cross
+                                                                                   walked to the United States Department of Agriculture (USDA)
+                                                                                   2010 Rural-Urban Commuting Area Codes published here:
+                                                                                   https://www.ers.usda.gov/data-products/rural-urban-commuting-
+                                                                                   area-codes.
+Prescriber RUCA Description                      Prscrbr_RUCA_Desc                 Description of Rural-Urban Commuting Area (RUCA) Code
+                                                                                   The country where the provider is located, as reported in NPPES.
+                                                                                   The country code will be “US” for any state or U.S. territory. For
+Country Code of the Provider                     Prscrbr_Cntry
+                                                                                   foreign countries (i.e., Prscrbr_State_Abrvtn = “ZZ”), the provider
+                                                                                   country values may include the following:
+                                           Medicare Part D Prescribers - by Provider Data Dictionary
+               Term Name                                 Variable Name                                     Definition
+                                                                               Derived from the Medicare provider/supplier specialty code
+                                                                               reported on the NPI’s Part B claims. For providers that have more
+                                                                               than one Medicare specialty code reported on their claims, the
+                                                                               Medicare specialty code associated with the largest number of
+                                                                               services is reported. Where a prescriber’s NPI did not have
+                                                                               associated Part B claims, the taxonomy code associated with the
+                                                                               NPI in NPPES is mapped to a Medicare specialty code using an
+                                                                               external crosswalk published here: https://data.cms.gov/provider-
+Provider Specialty Type                      Prscrbr_Type                      characteristics/medicare-provider-supplier-enrollment/medicare-
+                                                                               provider-and-supplier-taxonomy-crosswalk.
+
+                                                                               For any taxonomy codes that could not be mapped to a Medicare
+                                                                               specialty code, the taxonomy classification description from the
+                                                                               National Uniform Claim Committee (NUCC) taxonomy code set is
+                                                                               used. For more information on the NUCC taxonomy code set,
+                                                                               please visit: http://www.nucc.org
+
+Source of Provider Specialty                 Prscrbr_Type_Src                  A flag that indicates the source of the specialty_description.
+                                                                               The number of Medicare Part D claims. This includes original
+Number of Medicare Part D Claims,
+                                             Tot_Clms                          prescriptions and refills. Aggregated records based on
+Including Refills
+                                                                               total_claim_count fewer than 11 are not included in the data file.
+                                                                               The aggregate number of Medicare Part D standardized 30-day
+                                                                               fills. The standardized 30-day fill is derived from the number of
+Number of Standardized 30-Day Fills,                                           days supplied on each Part D claim divided by 30. Standardized 30-
+                                             Tot_30day_Fills
+Including Refills                                                              day fill values less than 1.0 were bottom-coded with a value of 1.0
+                                                                               and standardized 30-day fill values greater than 12.0 were top-
+                                                                               coded with a value of 12.0.
+                                                                               The aggregate drug cost paid for all associated claims. This amount
+                                                                               includes ingredient cost, dispensing fee, sales tax, and any
+Aggregate Cost Paid for All Claims           Tot_Drug_Cst                      applicable vaccine administration fees and is based on the
+                                                                               amounts paid by the Part D plan, Medicare beneficiary,
+                                                                               government subsidies, and any other third-party payers.
+                                                                               The aggregate number of day’s supply for which this drug was
+Number of Day’s Supply for All Claims        Tot_Day_Suply
+                                                                               dispensed.
+                                                                               The total number of unique Medicare Part D beneficiaries with at
+Number of Medicare Beneficiaries             Tot_Benes                         least one claim for the drug. Counts fewer than 11 are suppressed
+                                                                               and are indicated by a blank.
+Reason for Suppression of                                                      A flag that indicates the reason the GE65_Tot_Clms,
+GE65_Tot_Clms, GE65_Tot_30day_Fills,                                           GE65_Tot_30day_Fills, GE65_Tot_Drug_Cst and
+                                             GE65_Sprsn_Flag
+GE65_Tot_Drug_Cst and                                                          GE65_Tot_Day_Suply variables are suppressed
+GE65_Tot_Day_Suply
+                                                                               The number of Medicare Part D claims for beneficiaries age 65 and
+Number of Claims, Including Refills, for                                       older. This includes original prescriptions and refills. A blank
+                                             GE65_Tot_Clms
+Beneficiaries Age 65+                                                          indicates the value is suppressed. See GE65_Sprsn_Flag regarding
+                                                                               suppression of data.
+                                                                               The number of Medicare Part D standardized 30-day fills for
+                                                                               beneficiaries age 65 and older. The standardized 30-day fill is
+                                                                               derived from the number of days supplied on each Part D claim
+                                                                               divided by 30. Standardized 30-day fill values less than 1.0 were
+Number of Standardized 30-Day Fills,
+                                             GE65_Tot_30day_Fills              bottom-coded with a value of 1.0 and standardized 30-day fill
+Including Refills, for Beneficiaries Age 65+
+                                                                               values greater than 12.0 were top-coded with a value of 12.0. If
+                                                                               GE65_Tot_Clms is suppressed, this variable is suppressed. A blank
+                                                                               indicates the value is suppressed. See GE65_Sprsn_Flag regarding
+                                                                               suppression of data.
+                                                                               The aggregate total drug cost paid for all associated claims for
+                                                                               beneficiaries age 65 and older. This amount includes ingredient
+                                                                               cost, dispensing fee, sales tax, and any applicable vaccine
+Aggregate Cost Paid for All Claims for                                         administration fees and is based on the amounts paid by the Part
+                                             GE65_Tot_Drug_Cst
+Beneficiaries Age 65+                                                          D plan, Medicare beneficiary, government subsidies, and any other
+                                                                               third-party payers. If GE65_Tot_Clms is suppressed, this variable is
+                                                                               suppressed. A blank indicates the value is suppressed. See
+                                                                               GE65_Sprsn_Flag regarding suppression of data.
+                                           Medicare Part D Prescribers - by Provider Data Dictionary
+              Term Name                                 Variable Name                                        Definition
+                                                                               The aggregate number of day’s supply for which this drug was
+                                                                               dispensed, for beneficiaries age 65 and older. If GE65_Tot_Clms is
+Number of Day’s Supply for All Claims for
+                                          GE65_Tot_Day_Suply                   suppressed, this variable is suppressed. A blank indicates the value
+Beneficaries Age 65+
+                                                                               is suppressed. See GE65_Sprsn_Flag regarding suppression of data.
+
+Reason for Suppression of                                                      A flag indicating the reason the GE65_Tot_Benes variable is
+                                             GE65_Bene_Sprsn_Flag
+GE65_Tot_Benes                                                                 suppressed.
+                                                                               The total number of unique Medicare Part D beneficiaries age 65
+Number of Medicare Beneficiaries Age                                           and older with at least one claim for the drug. A blank indicates the
+                                             GE65_Tot_Benes
+65+                                                                            value is suppressed. See GE65_Bene_Sprsn_Flag regarding
+                                                                               suppression of data.
+Reason for Suppression of Brnd_Tot_Clms                                        A flag indicating the reason the Brnd_Tot_Clms
+                                        Brnd_Sprsn_Flag
+and Brnd_Tot_Drug_Cst                                                          andBrnd_Tot_Drug_Cst variables are suppressed.
+                                                                               Total claims of brand-name drugs, including refills. A drug is
+                                                                               classified as “brand” using the Food and Drug Administration (FDA)
+Total Claims of Brand-Name Drugs,                                              approval category of New Drug Application (NDA), NDA authorized
+                                             Brnd_Tot_Clms
+Including Refills                                                              generic, or Biologic License Application (BLA). A blank indicates the
+                                                                               value is suppressed. See Brnd_Sprsn_Flag regarding suppression of
+                                                                               data.
+                                                                               Aggregate drug cost paid for brand-name drugs. This amount
+                                                                               includes ingredient cost, dispensing fee, sales tax, and any
+                                                                               applicable vaccine administration fees and is based on the
+                                                                               amounts paid by the Part D plan, Medicare beneficiary,
+Aggregate Cost Paid for Brand-Name
+                                             Brnd_Tot_Drug_Cst                 government subsidies, and any other third-party payers. A drug is
+Drugs
+                                                                               classified as “brand” using the FDA approval category of NDA, NDA
+                                                                               authorized generic, or BLA. If Brnd_Tot_Clms is suppressed this
+                                                                               variable is suppressed. A blank indicates the value is suppressed.
+                                                                               See Brnd_Sprsn_Flag regarding suppression of data.
+Reason for Suppression of Gnrc_Tot_Clms                                        A flag indicating the reason the Gnrc_Tot_Clms and
+                                        Gnrc_Sprsn_Flag
+and Gnrc_Tot_Drug_Cst                                                          Gnrc_Tot_Drug_Cst variables are suppressed.
+                                                                               Total claims of generic drugs, including refills. A drug is classified as
+Total Claims of Generic Drugs, Including                                       “generic” using the FDA approval category of Abbreviated New
+                                             Gnrc_Tot_Clms
+Refills                                                                        Drug Application (ANDA). A blank indicates the value is
+                                                                               suppressed. See Gnrc_Sprsn_Flag regarding suppression of data.
+                                                                               Aggregate cost paid for generic drugs. This amount includes
+                                                                               ingredient cost, dispensing fee, sales tax, and any applicable
+                                                                               vaccine administration fees and is based on the amounts paid by
+                                                                               the Part D plan, Medicare beneficiary, government subsidies, and
+Aggregate Cost Paid for Generic Drugs        Gnrc_Tot_Drug_Cst
+                                                                               any other third-party payers. A drug is classified as “generic” using
+                                                                               the FDA approval category of ANDA. If Gnrc_Tot_Clms is
+                                                                               suppressed this variable is suppressed. A blank indicates the value
+                                                                               is suppressed. See Gnrc_Sprsn_Flag regarding suppression of data.
+Reason for Suppression of Othr_Tot_Clms                                        A flag indicating the reason other_claim_count and
+                                        Othr_Sprsn_Flag
+and Othr_Tot_Drug_Cst                                                          other_drug_cost variables are suppressed.
+                                                                               Total claims of other drugs, including refills. A drug is classified as
+Total Claims of Other Drugs, Including                                         “other” using any FDA approval categories not included in the
+                                             Othr_Tot_Clms
+Refills                                                                        brand or generic definitions above. A blank indicates the value is
+                                                                               suppressed. See Othr_Sprsn_Flag regarding suppression of data.
+                                                                               Aggregate cost paid for all other drugs not classified as brand or
+                                                                               generic. This amount includes ingredient cost, dispensing fee, sales
+                                                                               tax, and any applicable vaccine administration fees and is based on
+                                                                               the amounts paid by the Part D plan, Medicare beneficiary,
+                                                                               government subsidies, and any other third-party payers. A drug is
+Aggregate Cost Paid for Other Drugs          Othr_Tot_Drug_Cst
+                                                                               classified as “other” using any FDA approval categories not
+                                                                               included in the brand or generic definitions above. If
+                                                                               other_claim_count is suppressed this variable is suppressed. A
+                                                                               blank indicates the value is suppressed. See Othr_Sprsn_Flag
+                                                                               regarding suppression of data.
+Reason for Suppression of                                                       A flag indicating the reason the MAPD_Tot_Clms and
+MAPD_Tot_Clms and                            MAPD_Sprsn_Flag                   MAPD_Tot_Drug_Cst variables are suppressed.
+MAPD_Tot_Drug_Cst
+                                           Medicare Part D Prescribers - by Provider Data Dictionary
+               Term Name                                 Variable Name                                     Definition
+                                                                               The number of claims for beneficiaries covered by MAPD plans. A
+Number of Claims for Beneficiaries
+                                             MAPD_Tot_Clms                     blank indicates the value is suppressed. See MAPD_Sprsn_Flag
+Covered by MAPD Plans
+                                                                               regarding suppression of data.
+                                                                               Aggregate cost paid for claims filled by beneficiaries in MAPD
+                                                                               plans. This amount includes ingredient cost, dispensing fee, sales
+                                                                               tax, and any applicable vaccine administration fees and is based on
+Aggregate Cost Paid for Claims Filled by                                       the amounts paid by the Part D plan, Medicare beneficiary,
+                                             MAPD_Tot_Drug_Cst
+Beneficiaries in MAPD Plans                                                    government subsidies, and any other third-party payers. If
+                                                                               MAPD_Tot_Clms is suppressed this variable is suppressed. A blank
+                                                                               indicates the value is suppressed. See MAPD_Sprsn_Flag regarding
+                                                                               suppression of data.
+Reason for Suppression of PDP_Tot_Clms                                         A flag indicating the reason the PDP_Tot_Clms and
+                                       PDP_Sprsn_Flag
+and PDP_Tot_Drug_Cst                                                           PDP_Tot_Drug_Cst variables are suppressed.
+                                                                               The number of claims for beneficiaries covered by standalone
+Number of Claims for Beneficiaries
+                                             PDP_Tot_Clms                      PDPs. A blank indicates the value is suppressed. See
+Covered by Standalone PDP Plans
+                                                                               PDP_Sprsn_Flag regarding suppression of data.
+                                                                               Aggregate drug cost paid for claims filled by beneficiaries in
+                                                                               standalone PDPs. This amount includes ingredient cost, dispensing
+                                                                               fee, sales tax, and any applicable vaccine administration fees and is
+Aggregate Cost Paid for Claims Filled by                                       based on the amounts paid by the Part D plan, Medicare
+                                             PDP_Tot_Drug_Cst
+Beneficiaries in Standalone PDP Plans                                          beneficiary, government subsidies, and any other third-party
+                                                                               payers. If PDP_Tot_Clms is suppressed this variable is suppressed.
+                                                                               A blank indicates the value is suppressed. See PDP_Sprsn_Flag
+                                                                               regarding suppression of data
+Reason for Suppression of LIS_Tot_Clms                                         A flag indicating the reason the LIS_Tot_Clms and LIS_Drug_Cst
+                                             LIS_Sprsn_Flag
+and LIS_Drug_Cst                                                               variables are suppressed.
+                                                                               Total number of claims from this prescriber, including refills, for
+Number of Claims for Beneficiaries                                             beneficiaries with a Part D low-income subsidy. A blank indicates
+                                             LIS_Tot_Clms
+Covered by Low-Income Subsidy                                                  the value is suppressed. SeeLIS_Sprsn_Flag regarding suppression
+                                                                               of data.
+                                                                               Aggregate drug cost paid for claims for beneficiaries with a Part D
+                                                                               low-income subsidy. This amount includes ingredient cost,
+                                                                               dispensing fee, sales tax, and any applicable vaccine administration
+Aggregate Cost Paid for Claims Covered by                                      fees and is based on the amounts paid by the Part D plan,
+                                          LIS_Drug_Cst
+Low-Income Subsidy                                                             Medicare beneficiary, government subsidies, and any other third-
+                                                                               party payers. If LIS_Tot_Clms is suppressed this variable is
+                                                                               suppressed. A blank indicates the value is suppressed. See
+                                                                               LIS_Sprsn_Flag regarding suppression of data.
+Reason for Suppression of                                                      A flag indicating the reason the NonLIS_Tot_Clms and
+                                             NonLIS_Sprsn_Flag
+NonLIS_Tot_Clms and NonLIS_Drug_Cst                                            NonLIS_Drug_Cst variables are suppressed.
+                                                                               Total number of claims from this prescriber, including refills, for
+Number of Claims for Beneficiaries Not                                         beneficiaries without a Part D low-income subsidy. A blank
+                                             NonLIS_Tot_Clms
+Covered by Low-Income Subsidy                                                  indicates the value is suppressed. See NonLIS_Sprsn_Flag regarding
+                                                                               suppression of data.
+                                                                               Aggregate drug cost paid for claims for beneficiaries without a Part
+                                                                               D low-income subsidy. This amount includes ingredient cost,
+                                                                               dispensing fee, sales tax, and any applicable vaccine administration
+Aggregate Cost Paid for Claims Not                                             fees and is based on the amounts paid by the Part D plan,
+                                             NonLIS_Drug_Cst
+Covered by Low-Income Subsidy                                                  Medicare beneficiary, government subsidies, and any other third-
+                                                                               party payers. If NonLIS_Tot_Clms is suppressed this variable is
+                                                                               suppressed. A blank indicates the value is suppressed. See
+                                                                               NonLIS_Sprsn_Flag regarding suppression of data.
+                                                                               Total claims of opioid drugs, including refills. The Opioid_Tot_Clms
+                                                                               is suppressed when Opioid_Tot_Clms is between 1 and 10. A blank
+                                                                               indicates the value is suppressed. For a list of drug names that
+Total Claims of Opioid Drugs, Including                                        include opioids, see the “Drug Category Lists” available within the
+                                             Opioid_Tot_Clms
+Refills                                                                        “NPI Summary Table” Section of each calendar year’s web page.
+                                                                               Please refer to the “Additional Information” section of this
+                                                                               document for more details about the source used in classifying
+                                                                               opioids.
+                                           Medicare Part D Prescribers - by Provider Data Dictionary
+              Term Name                                 Variable Name                                      Definition
+                                                                               Aggregate cost paid for opioid drugs. This amount includes
+                                                                               ingredient cost, dispensing fee, sales tax, and any applicable
+                                                                               vaccine administration fees and is based on the amounts paid by
+                                                                               the Part D plan, Medicare beneficiary, government subsidies, and
+                                                                               any other third-party payers. If Opioid_Tot_Clms is suppressed this
+Aggregate Cost Paid for Opioid Drugs         Opioid_Tot_Drug_Cst               variable is suppressed. A blank indicates the value is suppressed.
+                                                                               For a list of drug names that include opioids, see the “Drug
+                                                                               Category Lists” available within the “NPI Summary Table” Section
+                                                                               of each calendar year’s web page. Please refer to the “Additional
+                                                                               Information” section of this document for more details about the
+                                                                               source used in classifying opioids.
+                                                                               The aggregate number of day’s supply for opioid drugs. If
+                                                                               Opioid_Tot_Clms is suppressed this variable is suppressed. A blank
+                                                                               indicates the value is suppressed. For a list of drug names that
+Number of Day's Supply of All Opioid                                           include opioids, see the “Drug Category Lists” available within the
+                                             Opioid_Tot_Suply
+Drugs                                                                          “NPI Summary Table” Section of each calendar year’s web page.
+                                                                               Please refer to the “Additional Information” section of this
+                                                                               document for more details about the source used in classifying
+                                                                               opioids.
+                                                                               The total number of unique Medicare Part D beneficiaries with at
+                                                                               least one opioid claim. The Opioid_Tot_Benes is suppressed when
+                                                                               Opioid_Tot_Benes is between 1 and 10. A blank indicates the value
+Number of Medicare Beneficiaries Filling                                       is suppressed. For a list of drug names that include opioids, see the
+                                             Opioid_Tot_Benes
+Opioid Claims                                                                  “Drug Category Lists” available within the “NPI Summary Table”
+                                                                               Section of each calendar year’s web page. Please refer to the
+                                                                               “Additional Information” section of this document for more details
+                                                                               about the source used in classifying opioids
+                                                                               The percent of the Tot_Clms represented by the Opioid_Tot_Clms.
+                                                                               If Opioid_Tot_Clms is suppressed this variable is suppressed. A
+                                                                               blank indicates the value is suppressed. For a list of drug names
+Opioid_Tot_Clms divided by the Tot_Clms,                                       that include opioids, see the “Drug Category Lists” available within
+                                         Opioid_Prscrbr_Rate
+multiplied by 100                                                              the “NPI Summary Table” Section of each calendar year’s web
+                                                                               page. Please refer to the “Additional Information” section of this
+                                                                               document for more details about the source used in classifying
+                                                                               opioids.
+                                                                               Total claims of long-acting opioid drugs, including refills. The
+                                                                               Opioid_LA_Tot_Clms is suppressed when Opioid_LA_Tot_Clms is
+                                                                               between 1 and 10. A blank indicates the value is suppressed. For a
+Total Claims of Long-Acting Opioid Drugs,                                      list of drug names that include long-acting opioids, see the “Drug
+                                          Opioid_LA_Tot_Clms
+Including Refills                                                              Category Lists” available within the “NPI Summary Table” Section
+                                                                               of each calendar year’s web page. Please refer to the “Additional
+                                                                               Information” section of this document for more details about the
+                                                                               source used in classifying opioids.
+                                                                               Aggregate cost paid for long-acting opioid drugs. This amount
+                                                                               includes ingredient cost, dispensing fee, sales tax, and any
+                                                                               applicable vaccine administration fees and is based on the
+                                                                               amounts paid by the Part D plan, Medicare beneficiary,
+                                                                               government subsidies, and any other third-party payers. If
+Aggregate Cost Paid for Long-Acting                                            Opioid_LA_Tot_Clms is suppressed this variable is suppressed. A
+                                             Opioid_LA_Tot_Drug_Cst
+Opioid Drugs                                                                   blank indicates the value is suppressed. For a list of drug names
+                                                                               that include long-acting opioids, see the “Drug Category Lists”
+                                                                               available within the “NPI Summary Table” Section of each calendar
+                                                                               year’s web page. Please refer to the “Additional Information”
+                                                                               section of this document for more details about the source used in
+                                                                               classifying opioids.
+                                           Medicare Part D Prescribers - by Provider Data Dictionary
+              Term Name                                 Variable Name                                      Definition
+                                                                               The aggregate number of day’s supply for long-acting opioid drugs.
+                                                                               If Opioid_LA_Tot_Clms is suppressed this variable is suppressed. A
+                                                                               blank indicates the value is suppressed. For a list of drug names
+Number of Day's Supply of All Long-Acting                                      that include long-acting opioids, see the “Drug Category Lists”
+                                          Opioid_LA_Tot_Suply
+Opioid Drugs                                                                   available within the “NPI Summary Table” Section of each calendar
+                                                                               year’s web page. Please refer to the “Additional Information”
+                                                                               section of this document for more details about the source used in
+                                                                               classifying opioids.
+                                                                               The total number of unique Medicare Part D beneficiaries with at
+                                                                               least one long-acting opioid claim. The Opioid_LA_Tot_Benes is
+                                                                               suppressed when Opioid_LA_Tot_Benes is between 1 and 10. A
+                                                                               blank indicates the value is suppressed. For a list of drug names
+Number of Medicare Beneficiaries Filling
+                                             Opioid_LA_Tot_Benes               that include long-acting opioids, see the “Drug Category Lists”
+Long-Acting Opioid Claims
+                                                                               available within the “NPI Summary Table” Section of each calendar
+                                                                               year’s web page. Please refer to the “Additional Information”
+                                                                               section of this document for more details about the source used in
+                                                                               classifying opioids.
+                                                                               The percent of the Opioid_Tot_Clms represented by the
+                                                                               Opioid_LA_Tot_Clms. If Opioid_LA_Tot_Clms is suppressed this
+                                                                               variable is suppressed. A blank indicates the value is suppressed.
+Opioid_LA_Tot_Clms divided by the                                              For a list of drug names that include long-acting opioids, see the
+                                             Opioid_LA_Prscrbr_Rate
+Opioid_Tot_Clms, multiplied by 100                                             “Drug Category Lists” available within the “NPI Summary Table”
+                                                                               Section of each calendar year’s web page. Please refer to the
+                                                                               “Additional Information” section of this document for more details
+                                                                               about the source used in classifying opioids.
+                                                                               Total claims of antibiotic drugs, including refills. The
+                                                                               Antbtc_Tot_Clms is suppressed when Antbtc_Tot_Clms is between
+Total Claims of Antibiotic Drugs, Including                                    1 and 10. A blank indicates the value is suppressed. For a list of
+                                            Antbtc_Tot_Clms
+Refills                                                                        drug names that include antibiotics, see the “Drug Category Lists”
+                                                                               available within the “NPI Summary Table” Section of each calendar
+                                                                               year’s web page.
+                                                                               Aggregate cost paid for antibiotic drugs. This amount includes
+                                                                               ingredient cost, dispensing fee, sales tax, and any applicable
+                                                                               vaccine administration fees and is based on the amounts paid by
+                                                                               the Part D plan, Medicare beneficiary, government subsidies, and
+Aggregate Cost Paid for Antibiotic Drugs     Antbtc_Tot_Drug_Cst               any other third-party payers. If Antbtc_Tot_Clms is suppressed this
+                                                                               variable is suppressed. A blank indicates the value is suppressed.
+                                                                               For a list of drug names that include antibiotics, see the “Drug
+                                                                               Category Lists” available within the “NPI Summary Table” Section
+                                                                               of each calendar year’s web page.
+                                                                               The total number of unique Medicare Part D beneficiaries with at
+                                                                               least one antibiotic claim. The Antbtc_Tot_Benes is suppressed
+Number of Medicare Beneficiaries Filling                                       when Antbtc_Tot_Benes is between 1 and 10. A blank indicates the
+                                             Antbtc_Tot_Benes
+Antibiotic Claims                                                              value is suppressed. For a list of drug names that include
+                                                                               antibiotics, see the “Drug Category Lists” available within the “NPI
+                                                                               Summary Table” Section of each calendar year’s web page.
+                                                                               A flag indicating the reason the Antpsyct_GE65_Tot_Clms and
+Reason for Suppression of                                                      Antpsyct_GE65_Tot_Drug_Cst variables are suppressed. For a list
+Antpsyct_GE65_Tot_Clms and                   Antpsyct_GE65_Sprsn_Flag          of drug names that include antipsychotics in the elderly, see the
+Antpsyct_GE65_Tot_Drug_Cst                                                     “Drug Category Lists” available within the “NPI Summary Table”
+                                                                               Section of each calendar year’s web page.
+                                                                               Total claims of antipsychotic drugs, including refills, for
+                                                                               beneficiaries age 65 and older. A blank indicates the value is
+Total Claims of Antipsychotic Drugs,                                           suppressed. See Antpsyct_GE65_Sprsn_Flag regarding suppression
+                                             Antpsyct_GE65_Tot_Clms
+Including Refills, for Beneficiaries Age 65+                                   of data. For a list of drug names that include antipsychotics in the
+                                                                               elderly, see the “Drug Category Lists” available within the “NPI
+                                                                               Summary Table” Section of each calendar year’s web page.
+                                        Medicare Part D Prescribers - by Provider Data Dictionary
+              Term Name                              Variable Name                                      Definition
+                                                                            Aggregate cost paid for antipsychotic drugs for beneficiaries age 65
+                                                                            and older. This amount includes ingredient cost, dispensing fee,
+                                                                            sales tax, and any applicable vaccine administration fees and is
+                                                                            based on the amounts paid by the Part D plan, Medicare
+                                                                            beneficiary, government subsidies, and any other third-party
+Aggregate Cost Paid for Antipsychotic
+                                          Antpsyct_GE65_Tot_Drug_Cst        payers. If Antpsyct_GE65_Tot_Clms is suppressed this variable is
+Drugs for Beneficiaries Age 65+
+                                                                            suppressed. A blank indicates the value is suppressed. See
+                                                                            Antpsyct_GE65_Sprsn_Flag regarding suppression of data. For a list
+                                                                            of drug names that include antipsychotics in the elderly, see the
+                                                                            “Drug Category Lists” available within the “NPI Summary Table”
+                                                                            Section of each calendar year’s web page.
+                                                                            A flag indicating the reason the Antpsyct_GE65_Tot_Benes variable
+                                                                            is suppressed. For a list of drug names that include antipsychotics
+Reason for Suppression of
+                                          Antpsyct_GE65_Bene_Suprsn_Flag    in the elderly, see the “Drug Category Lists” available within the
+Antpsyct_GE65_Tot_Benes
+                                                                            “NPI Summary Table” Section of each calendar year’s web page.
+
+                                                                            The total number of unique Medicare Part D beneficiaries age 65
+                                                                            and older with at least one antipsychotic claim. A blank indicates
+                                                                            the value is suppressed. See Antpsyct_GE65_Bene_Suprsn_Flag
+Number of Medicare Beneficiaries Age
+                                          Antpsyct_GE65_Tot_Benes           regarding suppression of data. For a list of drug names that include
+65+ Filling Antipsychotic Claims
+                                                                            antipsychotics in the elderly, see the “Drug Category Lists”
+                                                                            available within the “NPI Summary Table” Section of each calendar
+                                                                            year’s web page.
+                                                                            Average age of beneficiaries. Beneficiary age is calculated at the
+                                                                            end of the calendar year or at the time of death. The
+Average Age of Beneficiaries              Bene_Avg_Age
+                                                                            Bene_Avg_Age is suppressed when Tot_Benes is between 1 and
+                                                                            10. A blank indicates the value is suppressed.
+                                                                            Number of beneficiaries under the age of 65. Beneficiary age is
+                                                                            calculated at the end of the calendar year or at the time of death.
+                                                                            The value is suppressed when Bene_Age_LT_65_Cnt is between 1
+Number of Beneficiaries Age Less Than 65 Bene_Age_LT_65_Cnt                 and 10 and may be counter suppressed when a count in one of the
+                                                                            other age categories is suppressed or when the GE65_Tot_Benes is
+                                                                            suppressed. A blank indicates the value is suppressed.
+
+                                                                            Number of beneficiaries between the ages of 65 and 74.
+                                                                            Beneficiary age is calculated at the end of the calendar year or at
+                                                                            the time of death. The value is suppressed when
+Number of Beneficiaries Age 65 to 74      Bene_Age_65_74_Cnt
+                                                                            Bene_Age_65_74_Cnt is between 1 and 10 and may be counter
+                                                                            suppressed when a count in one of the other age categories is
+                                                                            suppressed.
+                                                                            Number of beneficiaries between the ages of 75 and 84.
+                                                                            Beneficiary age is calculated at the end of the calendar year or at
+                                                                            the time of death. The value is suppressed when
+Number of Beneficiaries Age 75 to 84      Bene_Age_75_84_Cnt                Bene_Age_75_84_Cnt is between 1 and 10 and may be counter
+                                                                            suppressed when a count in one of the other age categories is
+                                                                            suppressed or when the GE65_Tot_Benes is suppressed. A blank
+                                                                            indicates the value is suppressed.
+                                                                            Number of beneficiaries over the age of 84. Beneficiary age is
+                                                                            calculated at the end of the calendar year or at the time of death.
+                                                                            The value is suppressed when Bene_Age_GT_84_Cnt is between 1
+Number of Beneficiaries Age Greater Than
+                                         Bene_Age_GT_84_Cnt                 and 10 and may be counter suppressed when a count in one of the
+84
+                                                                            other age categories is suppressed or when the GE65_Tot_Benes is
+                                                                            suppressed. A blank indicates the value is suppressed.
+
+                                                                            Number of female beneficiaries. The Bene_Feml_Cnt is suppressed
+                                                                            when Bene_Feml_Cntt is between 1 and 10 and counter
+Number of Female Beneficiaries            Bene_Feml_Cnt
+                                                                            suppressed when Bene_Male_Cnt is between 1 and 10. A blank
+                                                                            indicates the value is suppressed.
+                                                                            Number of female beneficiaries. The Bene_Male_Cnt is
+                                                                            suppressed when Bene_Male_Cnt is between 1 and 10 and
+Number of Male Beneficiaries              Bene_Male_Cnt
+                                                                            counter suppressed when Bene_Feml_Cnt is between 1 and 10. A
+                                                                            blank indicates the value is suppressed.
+                                          Medicare Part D Prescribers - by Provider Data Dictionary
+              Term Name                                Variable Name                                      Definition
+                                                                              Number of non-Hispanic white beneficiaries. The
+                                                                              Bene_Race_Wht_Cnt is suppressed when Bene_Race_Wht_Cnt is
+Number of Non-Hispanic White
+                                            Bene_Race_Wht_Cnt                 between 1 and 10 and may be counter suppressed when a count in
+Beneficiaries
+                                                                              one of the other race categories is suppressed. A blank indicates
+                                                                              the value is suppressed.
+                                                                              Number of non-Hispanic black or African American beneficiaries.
+                                                                              The Bene_Race_Black_Cnt is suppressed when
+Number of Black or African American
+                                            Bene_Race_Black_Cnt               Bene_Race_Black_Cnt is between 1 and 10 and may be counter
+Beneficiaries
+                                                                              suppressed when a count in one of the other race categories is
+                                                                              suppressed. A blank indicates the value is suppressed.
+                                                                              Number of Asian or Pacific Islander beneficiaries. The
+                                                                              Bene_Race_Api_Cnt is suppressed when Bene_Race_Api_Cnt is
+Number of Asian Pacific Islander
+                                            Bene_Race_Api_Cnt                 between 1 and 10 and may be counter suppressed when a count in
+Beneficiaries
+                                                                              one of the other race categories is suppressed. A blank indicates
+                                                                              the value is suppressed.
+                                                                              Number of Hispanic beneficiaries. The Bene_Race_Hspnc_Cnt is
+                                                                              suppressed when Bene_Race_Hspnc_Cnt is between 1 and 10 and
+Number of Hispanic Beneficiaries            Bene_Race_Hspnc_Cnt               may be counter suppressed when a count in one of the other race
+                                                                              categories is suppressed. A blank indicates the value is suppressed.
+
+                                                                              Number of American Indian or Alaska Native beneficiaries. The
+                                                                              Bene_Race_Natind_Cnt is suppressed when
+Number of American Indian/Alaskan
+                                            Bene_Race_Natind_Cnt              Bene_Race_Natind_Cnt is between 1 and 10 and may be counter
+Native Beneficiaries
+                                                                              suppressed when a count in one of the other race categories is
+                                                                              suppressed. A blank indicates the value is suppressed.
+                                                                              Number of beneficiaries with race not elsewhere classified. The
+                                                                              Bene_Race_Othr_Cnt is suppressed when Bene_Race_Othr_Cnt is
+Number of Beneficiaries with Race Not
+                                            Bene_Race_Othr_Cnt                between 1 and 10 and may be counter suppressed when a count in
+Elsewhere Classified
+                                                                              one of the other race categories is suppressed. A blank indicates
+                                                                              the value is suppressed.
+                                                                              Number of Medicare beneficiaries qualified to receive Medicare
+                                                                              and Medicaid benefits. Beneficiaries are classified as Medicare and
+                                                                              Medicaid entitlement if in any month in the given calendar year
+Number of Beneficiaries with Medicare &
+                                        Bene_Dual_Cnt                         they were receiving full or partial Medicaid benefits. The
+Medicaid Entitlement
+                                                                              Bene_Dual_Cnt is suppressed when Bene_Dual_Cnt is between 1
+                                                                              and 10 and counter suppressed when Bene_Ndual_Cnt is between
+                                                                              1 and 10. A blank indicates the value is suppressed.
+                                                                              Number of Medicare beneficiaries qualified to receive Medicare
+                                                                              only benefits. Beneficiaries are classified as Medicare only
+                                                                              entitlement if they received zero months of any Medicaid benefits
+Number of Beneficiaries with Medicare
+                                            Bene_Ndual_Cnt                    (full or partial) in the given calendar year. The Bene_Ndual_Cnt is
+Only Entitlement
+                                                                              suppressed when Bene_Ndual_Cnt is between 1 and 10 and
+                                                                              counter suppressed when Bene_Dual_Cnt is between 1 and 10. A
+                                                                              blank indicates the value is suppressed.
+                                                                              Average Hierarchical Condition Category (HCC) risk score of
+                                                                              beneficiaries. Please refer to the “Additional Information” section
+Average Hierarchical Condition Category
+                                            Bene_Avg_Risk_Scre                of this document for more details on HCC risk scores. The
+(HCC) Risk Score of Beneficiaries
+                                                                              Bene_Avg_Risk_Scre is suppressed when bene_count is between 1
+                                                                              and 10. A blank indicates the value is suppressed.
+

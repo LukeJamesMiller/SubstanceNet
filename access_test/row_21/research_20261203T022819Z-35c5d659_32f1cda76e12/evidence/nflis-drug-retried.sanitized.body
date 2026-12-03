@@ -1,0 +1,518 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US"><head id="j_idt2"><script type="text/javascript" src="/ruxitagentjs_ICANQVfgqrux_10347260902154543.js" data-dtconfig="app=bf28f5a225205bac|srtbv=4|owasp=1|featureHash=ICANQVfgqrux|msl=153600|srsr=10000|rdnt=1|uxrgce=1|cuc=auguxo2y|srms=2,2,1,|mel=100000|dpvc=1|lastModification=1794961793775|tp=500,50,0|srbbv=3|agentUri=/ruxitagentjs_ICANQVfgqrux_10347260902154543.js|reportUrl=/rb_a0a184c9-a222-4b26-9b1f-f49096cf43ab|rid=RID_1050376829|rpid=521930971|domain=usdoj.gov"></script><link type="text/css" rel="stylesheet" href="/javax.faces.resource/theme.css.xhtml?ln=primefaces-nflistheme" /><link type="text/css" rel="stylesheet" href="/javax.faces.resource/fa/font-awesome.css.xhtml?ln=primefaces&amp;v=7.0&amp;v=7.0" /><link type="text/css" rel="stylesheet" href="/javax.faces.resource/components.css.xhtml;jsessionid=[REDACTED]?ln=primefaces&amp;v=7.0&amp;v=7.0" /><script type="text/javascript" src="/javax.faces.resource/jquery/jquery.js.xhtml;jsessionid=[REDACTED]?ln=primefaces&amp;v=7.0&amp;v=7.0"></script><script type="text/javascript" src="/javax.faces.resource/jquery/jquery-plugins.js.xhtml;jsessionid=[REDACTED]?ln=primefaces&amp;v=7.0&amp;v=7.0"></script><script type="text/javascript" src="/javax.faces.resource/core.js.xhtml;jsessionid=[REDACTED]?ln=primefaces&amp;v=7.0&amp;v=7.0"></script><script type="text/javascript" src="/javax.faces.resource/components.js.xhtml;jsessionid=[REDACTED]?ln=primefaces&amp;v=7.0&amp;v=7.0"></script><script type="text/javascript" src="/javax.faces.resource/idlemonitor/idlemonitor.js.xhtml;jsessionid=[REDACTED]?ln=primefaces&amp;v=7.0&amp;v=7.0"></script><script type="text/javascript" src="/javax.faces.resource/primefaces-extensions.js.xhtml;jsessionid=[REDACTED]?ln=primefaces-extensions&amp;v=7.0.3"></script><link type="text/css" rel="stylesheet" href="/javax.faces.resource/timer/timer.css.xhtml;jsessionid=[REDACTED]?ln=primefaces-extensions&amp;v=7.0.3" /><script type="text/javascript" src="/javax.faces.resource/timer/timer.js.xhtml;jsessionid=[REDACTED]?ln=primefaces-extensions&amp;v=7.0.3"></script><script type="text/javascript" src="/javax.faces.resource/js/fiveoeight.js.xhtml;jsessionid=[REDACTED]"></script><link type="text/css" rel="stylesheet" href="/javax.faces.resource/nflis.css.xhtml;jsessionid=[REDACTED]?ln=css" /><link type="text/css" rel="stylesheet" href="/javax.faces.resource/header_rw.css.xhtml;jsessionid=[REDACTED]?ln=css" /><link type="text/css" rel="stylesheet" href="/javax.faces.resource/font-awesome.min.css.xhtml;jsessionid=[REDACTED]?ln=css" /><script type="text/javascript" src="/javax.faces.resource/js/setup.js.xhtml;jsessionid=[REDACTED]"></script><link type="text/css" rel="stylesheet" href="/javax.faces.resource/dmt_rw.css.xhtml;jsessionid=[REDACTED]?ln=css&amp;v=1.2" /><link type="text/css" rel="stylesheet" href="/javax.faces.resource/drug.css.xhtml;jsessionid=[REDACTED]?ln=css" /><script type="text/javascript" src="/javax.faces.resource/fiveoeight.js.xhtml;jsessionid=[REDACTED]?ln=js"></script><link type="text/css" rel="stylesheet" href="/javax.faces.resource/footer_rw.css.xhtml;jsessionid=[REDACTED]?ln=css" /><script type="text/javascript" src="/javax.faces.resource/validation/validation.js.xhtml?ln=primefaces&amp;v=7.0&amp;v=7.0"></script><script type="text/javascript" src="/javax.faces.resource/validation/beanvalidation.js.xhtml?ln=primefaces&amp;v=7.0&amp;v=7.0"></script><script type="text/javascript">if(window.PrimeFaces){PrimeFaces.settings.locale='en';PrimeFaces.settings.validateEmptyFields=true;PrimeFaces.settings.considerEmptyStringNull=true;}</script>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta name="format-detection" content="telephone=no" />
+	<title>NFLIS-DRUG</title></head><body>
+
+	<a href="#main" class="skip-link">Skip to main content</a>
+	<header class="ui-g">
+
+	<div class="ui-g-12 ui-md-4 logo">
+<form id="j_idt8" name="j_idt8" method="post" action="/drug.xhtml;jsessionid=[REDACTED]?jfwid=[REDACTED]" enctype="application/x-www-form-urlencoded">
+<input type="hidden" name="j_idt8" value="j_idt8" />
+<button id="j_idt8:noOpButton" name="j_idt8:noOpButton" class="ui-button ui-widget ui-state-default ui-corner-all ui-button-text-only" onclick="PrimeFaces.bcn(this,event,[function(event){return false;},function(event){}]);" style="display:none;" type="submit"><span class="ui-button-text ui-c"></span></button><script id="j_idt8:noOpButton_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandButton","widget_j_idt8_noOpButton",{id:"j_idt8:noOpButton"});});</script><script id="j_idt8:j_idt9_s" type="text/javascript">$(function(){PrimeFaces.cw("DefaultCommand","widget_j_idt8_j_idt9",{id:"j_idt8:j_idt9",target:"j_idt8:noOpButton"});});</script><a id="j_idt8:j_idt10" href="#" class="ui-commandlink ui-widget" onclick="PrimeFaces.ab({s:&quot;j_idt8:j_idt10&quot;,f:&quot;j_idt8&quot;});return false;"><img src="resources/images/nflis-dea-logo.svg;jsessionid=[REDACTED]" alt="NFLIS National Forensic Laboratory Information System. U.S. Department of Justice Drug Enforcement Administration Diversion Control Division" /></a><input type="hidden" name="javax.faces.ViewState" id="j_id1:javax.faces.ViewState:0" value="[REDACTED]" autocomplete="off" /><input type="hidden" name="javax.faces.ClientWindow" id="j_id1:javax.faces.ClientWindow:0" value="[REDACTED]" autocomplete="off" />
+</form>
+	</div>
+
+
+	<div class="ui-g-12 ui-md-8 text-right">
+		<div class="ui-g-12">
+<form id="j_idt13" name="j_idt13" method="post" action="/drug.xhtml;jsessionid=[REDACTED]?jfwid=[REDACTED]" enctype="application/x-www-form-urlencoded">
+<input type="hidden" name="j_idt13" value="j_idt13" />
+<button id="j_idt13:j_idt14" name="j_idt13:j_idt14" class="ui-button ui-widget ui-state-default ui-corner-all ui-button-text-only header_banner_login" onclick="" tabindex="0" type="submit"><span class="ui-button-text ui-c">Login</span></button><script id="j_idt13:j_idt14_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandButton","widget_j_idt13_j_idt14",{id:"j_idt13:j_idt14"});});</script><input type="hidden" name="javax.faces.ViewState" id="j_id1:javax.faces.ViewState:1" value="[REDACTED]" autocomplete="off" /><input type="hidden" name="javax.faces.ClientWindow" id="j_id1:javax.faces.ClientWindow:1" value="[REDACTED]" autocomplete="off" />
+</form>
+		</div>
+		<div class="ui-g-12">
+<form id="j_idt16" name="j_idt16" method="post" action="/drug.xhtml;jsessionid=[REDACTED]?jfwid=[REDACTED]" enctype="application/x-www-form-urlencoded">
+<input type="hidden" name="j_idt16" value="j_idt16" />
+<div id="j_idt16:j_idt17" class="ui-menu ui-menubar ui-widget ui-widget-content ui-corner-all ui-helper-clearfix" role="menubar"><div tabindex="0" class="ui-helper-hidden-accessible"></div><ul class="ui-menu-list ui-helper-reset"><li class="ui-widget ui-menuitem ui-corner-all ui-menu-parent" role="menuitem" aria-haspopup="true"><a href="#" tabindex="-1" class="ui-menuitem-link ui-submenu-link ui-corner-all"><span class="ui-menuitem-text">NFLIS COMPONENTS</span><span class="ui-icon ui-icon-triangle-1-s"></span></a><ul class="ui-widget-content ui-menu-list ui-corner-all ui-helper-clearfix ui-menu-child ui-shadow" role="menu"><li class="ui-menuitem ui-widget ui-corner-all" role="menuitem"><a tabindex="-1" class="ui-menuitem-link ui-corner-all" href="drug.xhtml?jfwid=[REDACTED]"><span class="ui-menuitem-text">NFLIS-DRUG</span></a></li><li class="ui-menuitem ui-widget ui-corner-all" role="menuitem"><a tabindex="-1" class="ui-menuitem-link ui-corner-all" href="tox.xhtml?jfwid=[REDACTED]"><span class="ui-menuitem-text">NFLIS-TOX</span></a></li><li class="ui-menuitem ui-widget ui-corner-all" role="menuitem"><a tabindex="-1" class="ui-menuitem-link ui-corner-all" href="mec.xhtml?jfwid=[REDACTED]"><span class="ui-menuitem-text">NFLIS-MEC</span></a></li></ul></li><li class="ui-widget ui-menuitem ui-corner-all ui-menu-parent" role="menuitem" aria-haspopup="true"><a href="#" tabindex="-1" class="ui-menuitem-link ui-submenu-link ui-corner-all"><span class="ui-menuitem-text">DATA RESOURCES</span><span class="ui-icon ui-icon-triangle-1-s"></span></a><ul class="ui-widget-content ui-menu-list ui-corner-all ui-helper-clearfix ui-menu-child ui-shadow" role="menu"><li class="ui-menuitem ui-widget ui-corner-all" role="menuitem"><a tabindex="-1" class="ui-menuitem-link ui-corner-all" href="publicDQSinfo.xhtml?jfwid=[REDACTED]"><span class="ui-menuitem-text">Data Query System Overview</span></a></li><li class="ui-menuitem ui-widget ui-corner-all" role="menuitem"><a tabindex="-1" class="ui-menuitem-link ui-corner-all" href="publicationsRedesign.xhtml?jfwid=[REDACTED]"><span class="ui-menuitem-text">Publications</span></a></li><li class="ui-menuitem ui-widget ui-corner-all" role="menuitem"><a tabindex="-1" class="ui-menuitem-link ui-corner-all" href="substance-view.xhtml?jfwid=[REDACTED]"><span class="ui-menuitem-text">NFLIS Substances</span></a></li><li class="ui-menuitem ui-widget ui-corner-all" role="menuitem"><a tabindex="-1" class="ui-menuitem-link ui-corner-all" href="nflisdata/docs/NFLIS-Drug-Data-Submission-Guidelines.pdf?jfwid=[REDACTED]" target="_blank"><span class="ui-menuitem-text">NFLIS-DRUG DATA SUBMISSION GUIDELINES</span></a></li><li class="ui-menuitem ui-widget ui-corner-all" role="menuitem"><a tabindex="-1" class="ui-menuitem-link ui-corner-all" href="relatedlinks.xhtml?jfwid=[REDACTED]"><span class="ui-menuitem-text">Related Links</span></a></li><li class="ui-menuitem ui-widget ui-corner-all" role="menuitem"><a tabindex="-1" class="ui-menuitem-link ui-corner-all" href="faq.xhtml?jfwid=[REDACTED]"><span class="ui-menuitem-text">FAQ</span></a></li></ul></li><li class="ui-widget ui-menuitem ui-corner-all ui-menu-parent" role="menuitem" aria-haspopup="true"><a href="#" tabindex="-1" class="ui-menuitem-link ui-submenu-link ui-corner-all"><span class="ui-menuitem-text">QUICK LINKS</span><span class="ui-icon ui-icon-triangle-1-s"></span></a><ul class="ui-widget-content ui-menu-list ui-corner-all ui-helper-clearfix ui-menu-child ui-shadow" role="menu"><li class="ui-menuitem ui-widget ui-corner-all" role="menuitem"><a tabindex="-1" class="ui-menuitem-link ui-corner-all" href="overview.xhtml?jfwid=[REDACTED]"><span class="ui-menuitem-text">Overview</span></a></li><li class="ui-menuitem ui-widget ui-corner-all" role="menuitem"><a tabindex="-1" class="ui-menuitem-link ui-corner-all" href="https://forensec.nflis.deadiversion.usdoj.gov?jfwid=[REDACTED]" target="_blank"><span class="ui-menuitem-text">NFLIS DEA Synth-Opioids</span></a></li><li class="ui-menuitem ui-widget ui-corner-all" role="menuitem"><a tabindex="-1" class="ui-menuitem-link ui-corner-all" href="https://www.deadiversion.usdoj.gov?jfwid=[REDACTED]" target="_blank"><span class="ui-menuitem-text">DEA Diversion Website</span></a></li></ul></li><li class="ui-menuitem ui-widget ui-corner-all" role="menuitem"><a tabindex="-1" class="ui-menuitem-link ui-corner-all contact_us" href="contact.xhtml?jfwid=[REDACTED]"><span class="ui-menuitem-text">CONTACT US</span></a></li></ul></div><script id="j_idt16:j_idt17_s" type="text/javascript">$(function(){PrimeFaces.cw("Menubar","widget_j_idt16_j_idt17",{id:"j_idt16:j_idt17",autoDisplay:true});});</script><input type="hidden" name="javax.faces.ViewState" id="j_id1:javax.faces.ViewState:2" value="[REDACTED]" autocomplete="off" /><input type="hidden" name="javax.faces.ClientWindow" id="j_id1:javax.faces.ClientWindow:2" value="[REDACTED]" autocomplete="off" />
+</form>
+		</div>
+	</div>
+
+	</header>
+	<script type="text/javascript">
+
+				function showPass(){
+					$('input').each(function(){
+						if($(this).attr('type') == 'password'){							
+							$(this).attr("type", "text");
+							$(this).css("border", "red solid 1px");
+						}else{										
+							if($(this).css("borderTopColor") == 'rgb(255, 0, 0)'){								
+								$(this).attr("type", "password");
+								$(this).css("border", "none");	
+							}						
+						}		
+					})				
+				}
+
+				function setHiddenComponentStatus(key, value){
+					sessionStorage.setItem(key, value);
+				}
+
+				function getHiddenComponentStatus(key){					
+					return sessionStorage.getItem(key);
+				}		
+
+				function removeHiddenComponentStatus(key){
+					sessionStorage.removeItem(key);
+				}
+
+				function showHiddenLinks(value){				
+					var object = getHiddenComponentStatus(value);
+					if(object){						
+						$(".homeLink").show();
+						$(".loginLink").show();
+						removeHiddenComponentStatus(value)
+					}
+				} 		
+
+				function setPermUser(name){					
+				 	localStorage.setItem("user", name);
+				}
+			
+				function getPermUser(){
+					recallUser([
+					    { name: 'user',  value: localStorage.getItem("user") }		    
+					 ]);		
+				}				
+			
+				function removePermUser(){
+					localStorage.removeItem("user");
+				}			
+
+				function setUser(name){					
+				 	sessionStorage.setItem("user", name);
+				}
+			
+				function getUser(){
+					recallUser([
+					    { name: 'user',  value: sessionStorage.getItem("user") }		    
+					 ]);		
+				}				
+			
+				function removeUser(){									
+					sessionStorage.removeItem("user");
+				}
+								
+			    function redirect(url, time=3000) {				   
+			    	 $(".ui-dialog .ui-dialog-titlebar-close, .ui-dialog .ui-dialog-titlebar-minimize, .ui-dialog .ui-dialog-titlebar-maximize").hide();
+				    setTimeout(function(){					   
+				    	//$('#primefacesmessagedlg').hide();
+				    	
+				    	if(isExplorer()){				    		
+				    		window.location = url;
+					    }else{
+					    	window.location.href = url;
+						}
+					}, time);			    	
+			    }	
+
+			    function doRedirect(url) {			    						   	    	
+				   window.location = url;							    	
+			    }	
+
+			    function isExplorer() {
+			    	  var ua = window.navigator.userAgent;
+
+			    	  var msie = ua.indexOf('MSIE ');
+			    	   if (msie > 0) {				    	   
+			    	     return true;
+			    	   }
+
+			    	  var trident = ua.indexOf('Trident/');
+			    	   if (trident > 0) {
+			    	    return true;
+			    	   }
+
+			    	  var edge = ua.indexOf('Edge/');
+			    	  if (edge > 0) {			    		 
+			    	   return true;
+			    	  }
+		    	  
+			    	  return false;
+			    	}
+
+			    $(document).ready(function(){
+			    	
+			   	 menuName = null;
+			   	 previousEle = null;
+
+			   	$("li a[class*='ui-menuitem-link ui-submenu-link ui-corner-all'], li a[class*='ui-menuitem-link ui-corner-all contact_us']").parent().each(function(){
+			   		var tabIndex = null;
+			   		$(this).attr('tabindex', '0');
+				   	$(this).find("ul, a").each(function(){
+					  tabIndex = $(this).attr("tabindex");
+					  if(tabIndex){						 
+						  if(tabIndex == '-1'){							 
+							  $(this).attr('tabindex','0');					  
+						  }
+					  }					  
+					 });					 	 
+				  });
+
+			   	$(window).bind("load", function () {		 
+					  
+			   		$("ul.ui-widget-content.ui-menu-list.ui-corner-all.ui-helper-clearfix.ui-menu-child.ui-shadow").parent().find('span').each(function(){
+				   		$(this).attr("tabindex","-1");					 	 
+					  });
+
+			   		$("li a[class*='ui-menuitem-link ui-corner-all contact_us']").parent().find('span').each(function(){
+			   			$(this).attr("tabindex","-1");
+				   	});	  	
+				});	 		   	
+			   	
+			   	 $("li a[class*='ui-menuitem-link ui-submenu-link ui-corner-all'], li a[class*='ui-menuitem-link ui-corner-all contact_us']").focus(function(){		    
+			   		 
+			   		 	 var ul = null;
+			   		 
+			   			 if($(this).attr("class") != 'ui-menuitem-link ui-corner-all contact_us'){
+			   				 
+			   			 	if(menuName == null){			    	
+			   			    	 menuName = $(this).text();
+			   			    	 previousEle = $(this);		    	 
+			   			    	 $(this).click();
+			   			    }else{
+			   			    	if(menuName != $(this).text()){				    		
+			   			    		menuName = $(this).text();
+			   			    		ul = $(previousEle).parent().find("ul");				    		
+			   			    		if($(ul).css("display") != 'none'){			    			
+			   			    			$(previousEle).click();
+			   			    		}
+			   			    		ul = $(this).parent().find("ul");			    		
+			   			    		if($(ul).css("display") == 'none'){			    		
+			   			    			$(this).click();			    			
+			   			    		}			    		
+			   			    		previousEle = $(this);		    		
+			   			    	}else{			    		
+			   			    		 menuName = $(this).text();
+			   				    	 previousEle = $(this);		    	 
+			   				    	 $(this).click();
+			   			    	}
+			   			    }	
+			   			 }else{				
+			   				 if(previousEle != null){
+			   					ul = $(previousEle).parent().find("ul");				    		
+			   		    		if($(ul).css("display") != 'none'){			    			
+			   		    			$(previousEle).click();
+			   		    		}					 
+			   					menuName = null;
+			   					previousEle = null;
+			   				 }
+			   			 }
+			   		 
+			   		 });
+
+		   		 	$(".password-expiration").attr("tabindex","0");
+		   		 	$("input[id*='header_banner_input']").attr("aria-label","search");
+			   });
+			    		
+		</script>
+<form id="j_idt37" name="j_idt37" method="post" action="/drug.xhtml;jsessionid=[REDACTED]?jfwid=[REDACTED]" enctype="application/x-www-form-urlencoded">
+<input type="hidden" name="j_idt37" value="j_idt37" />
+<script id="j_idt37:j_idt38_s" type="text/javascript">$(function(){PrimeFaces.cw("IdleMonitor","idleMonitorTimer",{id:"j_idt37:j_idt38",timeout:0,multiWindowSupport:false,contextPath:"",onidle:function(){PF('idleDialog').show();PF('timeoutTimer').start();}});});</script><div id="j_idt37:timeoutDialog" class="ui-dialog ui-widget ui-widget-content ui-corner-all ui-shadow ui-hidden-container"><div class="ui-dialog-titlebar ui-widget-header ui-helper-clearfix ui-corner-top"><span id="j_idt37:timeoutDialog_title" class="ui-dialog-title">Session Idle Alert</span></div><div class="ui-dialog-content ui-widget-content" id="j_idt37:timeoutDialog_content"><div id="j_idt37:panel-text" class="ui-panel ui-widget ui-widget-content ui-corner-all" style="border: none" data-widget="widget_j_idt37_panel_text"><div id="j_idt37:panel-text_content" class="ui-panel-content ui-widget-content">		                   		                        
+		                        <p id="idleMsg" tabindex="0">You will be logged out in 		                         
+				                      <span id="j_idt37:timeoutTimer" class="ui-timer ui-widget ui-widget-header ui-corner-all " style=""></span><script id="j_idt37:timeoutTimer_s" type="text/javascript">$(function(){PrimeFaces.cw("ExtTimer","timeoutTimer",{id:"j_idt37:timeoutTimer",timeout:300,interval:1000,singleRun:true,format:"mm:ss",autoStart:false,forward:false,listener:function(){PrimeFaces.ab({s:"j_idt37:timeoutTimer",f:"j_idt37",onco:function(xhr,status,args){PF('timeoutTimer').stop(true); PF('idleDialog').hide(); doRedirect('/login.xhtml');;}});},formatFunction:function(value){return format(value);}});});</script>due to inactivity.  
+		                           Please click Ok to extend the session or select Log Out to end the session.</p></div></div><script id="j_idt37:panel-text_s" type="text/javascript">$(function(){PrimeFaces.cw("Panel","widget_j_idt37_panel_text",{id:"j_idt37:panel-text"});});</script><div id="j_idt37:button-panel" class="ui-panel ui-widget ui-widget-content ui-corner-all" style="border: none; text-align: center" data-widget="widget_j_idt37_button_panel"><div id="j_idt37:button-panel_content" class="ui-panel-content ui-widget-content"><button id="j_idt37:confirm" name="j_idt37:confirm" class="ui-button ui-widget ui-state-default ui-corner-all ui-button-text-only" onclick="PrimeFaces.bcn(this,event,[function(event){PF('timeoutTimer').stop(true);},function(event){PrimeFaces.ab({s:&quot;j_idt37:confirm&quot;,f:&quot;j_idt37&quot;,p:&quot;j_idt37:confirm&quot;,onco:function(xhr,status,args){PF('idleDialog').hide();;}});return false;}]);" type="submit"><span class="ui-button-text ui-c">Ok</span></button><script id="j_idt37:confirm_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandButton","widget_j_idt37_confirm",{id:"j_idt37:confirm"});});</script><img id="j_idt37:button-spacer" width="10" alt="" src="/javax.faces.resource/spacer/dot_clear.gif.xhtml?ln=primefaces&amp;v=7.0&amp;v=7.0" title="space" /><button id="j_idt37:timeoutLogout" name="j_idt37:timeoutLogout" class="ui-button ui-widget ui-state-default ui-corner-all ui-button-text-only" onclick="PrimeFaces.ab({s:&quot;j_idt37:timeoutLogout&quot;,f:&quot;j_idt37&quot;,onco:function(xhr,status,args){PF('timeoutTimer').stop(true); PF('idleDialog').hide(); removeUser(); location.reload(true); doRedirect('/login.xhtml');;}});return false;" type="submit"><span class="ui-button-text ui-c">Log Out</span></button><script id="j_idt37:timeoutLogout_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandButton","timeoutLogoutWV",{id:"j_idt37:timeoutLogout"});});</script></div></div><script id="j_idt37:button-panel_s" type="text/javascript">$(function(){PrimeFaces.cw("Panel","widget_j_idt37_button_panel",{id:"j_idt37:button-panel"});});</script></div></div><script id="j_idt37:timeoutDialog_s" type="text/javascript">$(function(){PrimeFaces.cw("Dialog","idleDialog",{id:"j_idt37:timeoutDialog",draggable:false,resizable:false,modal:true,onShow:function(){focusDialog()}});});</script><input type="hidden" name="javax.faces.ViewState" id="j_id1:javax.faces.ViewState:3" value="[REDACTED]" autocomplete="off" /><input type="hidden" name="javax.faces.ClientWindow" id="j_id1:javax.faces.ClientWindow:3" value="[REDACTED]" autocomplete="off" />
+</form>	
+		       
+		       
+		       <style>
+		       	
+					.ui-dialog .ui-dialog-titlebar {
+					    padding: .4em .4em .4em 1em;
+					    position: relative;
+					    border: 0;
+					    background-color: #8080803d;
+					}
+					
+					.ui-dialog {
+					    position : fixed;	
+					    top : 33%;,						 		   	   
+			 		    width :  50%;					 		   
+			 		    height : 33%;
+			 		    left :  25%;					 	   
+					 }	
+		       
+		       
+		       </style>
+		       
+		       
+		       <script type="text/javascript">	
+
+					format = function (value) {
+					    var numDays = Math.floor(value / 86400);
+					    var numHours = Math.floor((value % 86400) / 3600);
+					    var numMinutes = Math.floor(((value % 86400) % 3600) / 60);
+					    var numSeconds = ((value % 86400) % 3600) % 60;
+					    return pad(numHours, 2) + " : "
+					        + pad(numMinutes, 2) + " : " + pad(numSeconds, 2) + " ";
+					}
+
+
+					function pad(num, size) {
+					    var s = num+"";
+					    while (s.length < size) s = "0" + s;
+					    return s;
+					}
+
+					function focusDialog(){
+						$('#idleMsg').focus()						 				
+					}		      
+									    
+		       </script>
+	<div id="main">
+<form id="j_idt47" name="j_idt47" method="post" action="/drug.xhtml;jsessionid=[REDACTED]?jfwid=[REDACTED]" enctype="application/x-www-form-urlencoded">
+<input type="hidden" name="j_idt47" value="j_idt47" />
+
+			<div class="ui-g breadcrumbs">
+				<div class="ui-g-12 ui-md-8">
+					<h2 class="g-color-white" tabindex="0">NFLIS-Drug <span>Forensic Laboratories with Drug Chemistry Sections</span></h2>
+				</div>
+				<div class="ui-g-12 ui-md-4 text-right">
+					<nav aria-label="breadcrumbs">
+						<ol>
+							<li><a href="home.xhtml">Home</a></li>
+							<li><a href="drug.xhtml" aria-current="location">NFLIS-DRUG</a></li>
+						</ol>
+					</nav>
+				</div>
+			</div>
+		<div class="drug-page-content">
+		<div class="drug-main">
+			<div class="drug-list-column">
+			<section class="drug-section">
+			<h2>Drug Cases Submitted to Participating Federal, State, and Local Laboratories</h2>
+			<p class="section-subtitle">Cases with a submission date between January 1, 2025 and December 31, 2025</p>
+			
+			<table class="drug-table-cases">
+				<tbody>
+					<tr>
+					<td>Number of cases submitted to labs in 2025</td>
+					<td>666,357</td>
+					</tr>
+					<tr>
+					<td>Number of reports (substance identifications) associated with the cases above. </td>
+					<td>1,126,178 </td>
+					</tr>
+				</tbody>
+			</table>
+			
+			
+			<p class="drug-table substance-percent-table">
+			The most frequently identified substances in selected categories (percentage of all reports):</p>
+			
+			<table class="drug-table substance-percent-table">
+			<thead>
+				<tr>
+				<th>Category</th>
+				<th>Substance</th>
+				<th>Percentage</th>
+				</tr>
+			</thead>
+			
+			<tbody>
+			<tr>
+				<td>Drug</td>
+				<td>Methamphetamine</td>
+				<td>
+				<div class="percent-wrap">
+				<span>28.72%</span>
+				<div class="bar-bg">
+				<div class="bar-fill drug-bar" style="width: 28.72%">
+				</div>
+				</div>
+				</div></td>
+			</tr>
+			
+			<tr>
+				<td>Narcotic Analgesic</td>
+				<td>Fentanyl</td>
+				<td>
+				<div class="percent-wrap">
+				<span>11.74%</span>
+				<div class="bar-bg">
+				<div class="bar-fill narcotic-bar" style="width: 11.74%">
+				</div>
+				</div>
+				</div></td>
+			</tr>
+			
+			<tr>
+				<td>Tranquilizer/Depressant</td>
+				<td>Xylazine</td>
+				<td>
+				<div class="percent-wrap">
+				<span>1.61%</span>
+				<div class="bar-bg">
+				<div class="bar-fill tranquilizer-bar" style="width: 1.61%">
+				</div>
+				</div>
+				</div></td>
+			</tr>
+			
+			<tr>
+				<td>Synthetic Cannabinoid</td>
+				<td>MDMB-4en-PINACA</td>
+				<td>
+				<div class="percent-wrap">
+				<span>0.42%</span>
+				<div class="bar-bg">
+				<div class="bar-fill synthetic-bar" style="width: 0.42%">
+				</div>
+				</div>
+				</div></td>
+			</tr>
+			</tbody>
+			
+			</table>
+			</section>
+			
+			<section class="drug-section" style="background-color: #f1f4f9">
+			<h2>New Substances Reported in 2025 </h2>
+			<ul class="drug-list">
+				<li>1-Benzoylpiperazine </li>
+				<li>1-Boc-4-hydroxypiperidine </li>
+				<li>2,2,6,6-Tetramethyl-4-piperidinol  </li>
+				<li>2,2,6,6-Tetramethyl-<i>N</i>-phenylpiperidin-4-amine (TM-4-AP)  </li>
+				<li>2,5-Dimethoxy-<i>beta</i>-nitrostyrene   </li>
+				<li>2-bromo-4'-chloropropiophenone  </li>
+				<li>2-Methyl-3-phenyloxirane-2-carboxylic acid (BMK Glycidic Acid)   </li>
+				<li>2-Methyl-<i>alpha</i>-PiHP  </li>
+				<li>3,4,5-Trimethoxy-<i>beta</i>-nitrostyrene  </li>
+				<li>4-Propanoyloxy DMT  </li>
+				<li>7-Hydroxymitragynine  </li>
+				<li>9(R)-Hexahydrocannabiphorol  </li>
+				<li>AB-MDMSBA </li>
+				<li><i>alpha</i>-Pyrrolidinoisoheptanophenone (<i>iso</i>-PV8; <i>alpha</i>-PiHPP)  </li>
+				<li>Cinazepam   </li>
+				<li>CUMYL-PINACA   </li>
+				<li>Daridorexant   </li>
+				<li>Decahydronaphthalene  </li>
+				<li>Deflazacort  </li>
+				<li><i>delta</i>-4(8)-Isotetrahydrocannabinol (<i>delta</i>-4(8)-<i>iso</i>-THC)  </li>
+				<li><i>delta</i>-8-Tetrahydrocannabivarin (<i>delta</i>-8-THCV)  </li>
+				<li>Ethylbromazolam  </li>
+				<li>fluoro-<i>alpha</i>-PPP, isomer undetermined  </li>
+				<li>Lauric acid (dodecanoic acid)  </li>
+				<li>Lemborexant  </li>
+				<li>MDMB-MINACA   </li>
+				<li><i>meta</i>-Fluorobutyryl fentanyl (<i>m</i>-Fluorobutyryl Fentanyl; <i>m</i>-FBF)  </li>
+				<li><i>meta</i>-Methylfentanyl (<i>m</i>-Methyl Fentanyl) </li>
+				<li>Methyl <i>N</i>-Boc-4-oxopiperidine-3-carboxylate  </li>
+				<li>Methyl-<i>alpha</i>-PiHP, isomer undetermined  </li>			
+				<li>Mitragynine pseudoindoxyl </li>
+				<li><i>N,N</i>-Dimethylamino Etonitazene  </li>
+				<li>Naldemedine (Symproic) </li>
+				<li><i>N</i>-benzyl-<i>N</i>-(1-phenethylpiperidin-4-yl)propionamide (Fentanyl methylene homolog) </li>
+				<li><i>N</i>-cyclohexyl Pentylone    </li>
+				<li>Nifoxipam  </li>
+				<li>Nilotinib    </li>
+				<li><i>N</i>-isobutyl Methylone (3,4-Methylenedioxy-<i>N</i>-isobutyl cathinone) </li>
+				<li><i>N</i>-isopropyl-<i>N</i>-methyl Methylone  </li>
+				<li><i>N</i>-Methyl hexylone  </li>
+				<li><i>N</i>-Phenethyl Tetramethyl-4-AP (PE-TM-4-AP)  </li>
+				<li><i>N</i>-Phenethylmorpholine (4-(2-phenylethyl) Morpholine) </li>
+				<li><i>N</i>-Phenethyl-<i>N</i>-phenylpropionamide  </li>
+				<li><i>N</i>-propionyl <i>para</i>-fluoro Norfentanyl  </li>
+				<li><i>N</i>-Pyrrolidino Isotonitazene  </li>
+				<li><i>ortho</i>-Methylfentanyl (<i>o</i>-Methyl Fentanyl)  </li>
+				<li><i>para</i>-fluoro Norfentanyl  </li>
+				<li>Protodesnitazene </li>
+				<li>Rilmazolam  </li>
+				<li>Savaysa (Edoxaban)  </li>			
+				<li>Spirochlorphine (R-6890)  </li>
+				<li>SR 17018 (5,6-Dichloro Desmethylchlorphine) </li>
+				<li>W-19 (<i>N</i>-[1-[2-(4-aminophenyl)ethyl]-2-piperidinylidene]-4-chloro-benzenesulfonamide)  </li>
+			</ul>
+			</section>
+			</div>
+			
+			<div class="drug-table-column">
+			<section class="drug-section">
+				<h2>Top 25 Most Frequently Identified Drugs in 2025 </h2>
+				<table class="drug-table top25-table">
+			<thead>
+			<tr>
+				<th>Rank</th>
+				<th>Drug</th>
+				<th>Number of Reports</th>
+			</tr>
+			</thead>
+				<tbody>
+				<tr><td>1</td><td>Methamphetamine </td><td>323,404</td></tr>
+				<tr><td>2</td><td>Cocaine  </td><td>195,317</td></tr>
+				<tr><td>3</td><td>Cannabis  </td><td>143,689</td></tr>
+				<tr><td>4</td><td>Fentanyl  </td><td>132,210</td></tr>
+				<tr><td>5</td><td>Heroin  </td><td>27,286</td></tr>
+				<tr><td>6</td><td>Xylazine</td><td>18,138</td></tr>
+				<tr><td>7</td><td>Oxycodone  </td><td>12,792</td></tr>
+				<tr><td>8</td><td>Alprazolam  </td><td>12,373</td></tr>
+				<tr><td>9</td><td>Buprenorphine</td><td>11,225</td></tr>
+				<tr><td>10</td><td>Medetomidine</td><td>8,980</td></tr>
+				<tr><td>11</td><td>BTMPS</td><td>8,138</td></tr>
+				<tr><td>12</td><td>4-ANPP (Fentanyl precursor)</td><td>8,031</td></tr>
+				<tr><td>13</td><td>Amphetamine</td><td>7,496</td></tr>
+				<tr><td>14</td><td>Psilocin</td><td>7,370</td></tr>
+				<tr><td>15</td><td>MDMA  </td><td>7,161</td></tr>
+				<tr><td>16</td><td>Fluorofentanyl</td><td>6,708</td></tr>
+				<tr><td></td><td><i>para</i>-Fluorofentanyl</td><td>3,535</td></tr>
+				<tr><td></td><td>Fluorofentanyl (unspecified isomer) </td><td>3,157</td></tr>
+				<tr><td></td><td><i>ortho</i>-Fluorofentanyl </td><td>14</td></tr>
+				<tr><td></td><td><i>meta</i>-Fluorofentanyl  </td><td>2</td></tr>
+				<tr><td>17</td><td>Ketamine </td><td>6,567</td></tr>
+				<tr><td>18</td><td>Dimethylsulfone </td><td>6,051</td></tr>
+				<tr><td>19</td><td><i>delta</i>-8-Tetrahydrocannabinol </td><td>5,665</td></tr>
+				<tr><td>20</td><td>Hydrocodone </td><td>4,875</td></tr>
+				<tr><td>21</td><td>MDMB-4en-PINACA </td><td>4,726</td></tr>
+				<tr><td>22</td><td>Tramadol </td><td>4,336</td></tr>
+				<tr><td>23</td><td>Clonazepam  </td><td>4,155</td></tr>
+				<tr><td>24</td><td>Gabapentin  </td><td>2,949</td></tr>
+				<tr><td>25</td><td>Naloxone  </td><td>2,827</td></tr>
+				
+				</tbody>
+			</table>
+			
+			</section>
+			
+			</div>
+			</div>
+			<aside class="drug-links">				
+				<a href="publicationsRedesign.xhtml" class="big-btn">NFLIS-Publications</a>				
+								    
+				<a href="nflisdata/docs/NFLIS-Drug-Data-Submission-Guidelines.pdf" target="_blank" class="big-btn">NFLIS-Drug Data Submission Guidelines</a>
+				
+			</aside>
+		</div><input type="hidden" name="javax.faces.ViewState" id="j_id1:javax.faces.ViewState:4" value="[REDACTED]" autocomplete="off" /><input type="hidden" name="javax.faces.ClientWindow" id="j_id1:javax.faces.ClientWindow:4" value="[REDACTED]" autocomplete="off" />
+</form>
+	</div>
+	<footer class="ui-g">
+		<div class="ui-g-12 ui-md-6 ui-lg-4">
+			<ul class="footer-links">
+				<li><a id="NFLIS-Privacy-Statement" href="/privacy-statement.xhtml">Privacy-Statement</a></li>
+				<li><a id="NFLIS-Terms Of Use" href="terms-of-use.xhtml">Terms-of-Use</a></li>
+				<li><a id="NFLIS-Section-508-Accessibility" href="/section-508-accessibililty.xhtml">Section-508-Accessibility</a></li>
+			</ul>
+		</div>
+		<div class="ui-g-12 ui-md-6 ui-lg-4"><img src="resources/images/section508-tested.gif;jsessionid=[REDACTED]" alt="American flag with the numbers 508" />
+			Website accessibility rating Section 508 approved by section508.info
+			<ul class="footer-links">
+				<li><a id="NFLIS-Home" href="/home.xhtml">NFLIS Home</a></li>
+				<li><a id="NFLIS-Publications" aria-label="NFLIS-Publication" href="/publicationsRedesign.xhtml">Publications</a></li>
+				<li><a id="NFLIS-Substances" aria-label="Substances Search" href="/substance-view.xhtml">Substances Search</a></li>
+						
+				<li><a id="NFLIS-Related-Links" aria-label="NFLIS-Related-Links" href="/relatedlinks.xhtml">Related Links</a></li>
+				<li><a id="NFLIS-Contacts" href="contact.xhtml">Contact NFLIS </a></li>
+				<li><a id="NFLIS-FAQ" aria-label="NFLIS-FAQ" href="/faq.xhtml">FAQ</a></li>
+				
+				
+				
+			</ul>
+		</div>
+		<div class="ui-g-12 ui-lg-4">
+			<p id="footer-usrMsg" tabindex="0" style="margin: 0px 0px 0px auto;">If you need assistance logging in, please contact the help desk at <a href="mailto:NFLIS@dea.gov" style="color: #f7f7f7">NFLIS@dea.gov</a></p>
+		</div>					
+	</footer><script type="text/javascript">$(function(){PF('idleMonitorTimer').pause();});</script></body>
+</html>

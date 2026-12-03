@@ -1,0 +1,411 @@
+{
+  "id" : "4rnq-haht",
+  "name" : "2016-2018 NSDUH Substate Region Definitions - pvqa-v9a4 - Archive Repository",
+  "assetType" : "dataset",
+  "averageRating" : 0,
+  "createdAt" : 1753908020,
+  "description" : "This dataset tracks the updates made on the dataset \"2016-2018 NSDUH Substate Region Definitions\" as a repository for previous versions of the data and metadata.",
+  "diciBackend" : false,
+  "displayType" : "table",
+  "downloadCount" : 3,
+  "hideFromCatalog" : true,
+  "hideFromDataJson" : true,
+  "locked" : false,
+  "newBackend" : true,
+  "numberOfComments" : 0,
+  "oid" : 41501793,
+  "provenance" : "official",
+  "publicationAppendEnabled" : false,
+  "publicationDate" : 1753908021,
+  "publicationGroup" : 19999749,
+  "publicationStage" : "published",
+  "rowIdentifierColumnId" : 615180192,
+  "rowsUpdatedAt" : 1758301492,
+  "rowsUpdatedBy" : "a9gh-n599",
+  "tableId" : 19999749,
+  "totalTimesRated" : 0,
+  "viewCount" : 23,
+  "viewLastModified" : 1753908023,
+  "viewType" : "tabular",
+  "approvals" : [ {
+    "reviewedAt" : 1753908022,
+    "reviewedAutomatically" : false,
+    "state" : "approved",
+    "submissionId" : 7018156,
+    "submissionObject" : "public_audience_request",
+    "submissionOutcome" : "change_audience",
+    "submittedAt" : 1753908022,
+    "targetAudience" : "public",
+    "workflowId" : 2688,
+    "reviewer" : {
+      "id" : "a9gh-n599",
+      "displayName" : "Tyler Service Account - HHS"
+    },
+    "submissionDetails" : {
+      "permissionType" : "READ"
+    },
+    "submissionOutcomeApplication" : {
+      "endedAt" : 1753908022,
+      "failureCount" : 0,
+      "startedAt" : 1753908022,
+      "status" : "success"
+    },
+    "submitter" : {
+      "id" : "a9gh-n599",
+      "displayName" : "Tyler Service Account - HHS"
+    }
+  } ],
+  "clientContext" : {
+    "clientContextVariables" : [ ],
+    "inheritedVariables" : { }
+  },
+  "columns" : [ {
+    "id" : 615180192,
+    "name" : "Update Date",
+    "dataTypeName" : "calendar_date",
+    "description" : "Date dataset was updated (in US Eastern time)",
+    "fieldName" : "update_date",
+    "position" : 1,
+    "renderTypeName" : "calendar_date",
+    "tableColumnId" : 160566550,
+    "cachedContents" : {
+      "non_null" : "2",
+      "largest" : "2025-09-05T20:32:33.000",
+      "null" : "0",
+      "top" : [ {
+        "item" : "2025-09-05T20:32:33.000",
+        "count" : "1"
+      }, {
+        "item" : "2025-07-30T16:40:23.000",
+        "count" : "1"
+      } ],
+      "smallest" : "2025-07-30T16:40:23.000",
+      "count" : "2",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 615180193,
+    "name" : "Days Since Update",
+    "dataTypeName" : "number",
+    "description" : "Days between updates (reported in whole days)",
+    "fieldName" : "days_since_update",
+    "position" : 2,
+    "renderTypeName" : "number",
+    "tableColumnId" : 160566551,
+    "cachedContents" : {
+      "non_null" : "2",
+      "largest" : "37",
+      "null" : "0",
+      "top" : [ {
+        "item" : "0",
+        "count" : "1"
+      }, {
+        "item" : "37",
+        "count" : "1"
+      } ],
+      "smallest" : "0",
+      "count" : "2",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 615180194,
+    "name" : "User",
+    "dataTypeName" : "text",
+    "description" : "User who made the update",
+    "fieldName" : "user",
+    "position" : 3,
+    "renderTypeName" : "text",
+    "tableColumnId" : 160566552,
+    "cachedContents" : {
+      "non_null" : "2",
+      "largest" : "",
+      "null" : "0",
+      "top" : [ {
+        "item" : "",
+        "count" : "2"
+      } ],
+      "smallest" : "",
+      "count" : "2",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 615180195,
+    "name" : "Rows",
+    "dataTypeName" : "number",
+    "description" : "Count of rows in the update",
+    "fieldName" : "rows",
+    "position" : 4,
+    "renderTypeName" : "number",
+    "tableColumnId" : 160566553,
+    "cachedContents" : {
+      "non_null" : "0",
+      "null" : "2",
+      "count" : "2",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 615180196,
+    "name" : "Row Change",
+    "dataTypeName" : "number",
+    "description" : "Difference in row count",
+    "fieldName" : "row_change",
+    "position" : 5,
+    "renderTypeName" : "number",
+    "tableColumnId" : 160566554,
+    "cachedContents" : {
+      "non_null" : "0",
+      "null" : "2",
+      "count" : "2",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 615180197,
+    "name" : "Columns",
+    "dataTypeName" : "number",
+    "description" : "Count of columns in the update",
+    "fieldName" : "columns",
+    "position" : 6,
+    "renderTypeName" : "number",
+    "tableColumnId" : 160566555,
+    "cachedContents" : {
+      "non_null" : "0",
+      "null" : "2",
+      "count" : "2",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 615180198,
+    "name" : "Column Change",
+    "dataTypeName" : "number",
+    "description" : "Difference in column count",
+    "fieldName" : "column_change",
+    "position" : 7,
+    "renderTypeName" : "number",
+    "tableColumnId" : 160566556,
+    "cachedContents" : {
+      "non_null" : "0",
+      "null" : "2",
+      "count" : "2",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 615180199,
+    "name" : "Metadata Published",
+    "dataTypeName" : "text",
+    "description" : "Metadata in update",
+    "fieldName" : "metadata_published",
+    "position" : 8,
+    "renderTypeName" : "text",
+    "tableColumnId" : 160566557,
+    "cachedContents" : {
+      "non_null" : "2",
+      "largest" : "{\"name\": \"2016-2018 NSDUH Substate Region Definitions\", \"description\": \"Use these maps and tables to understand the geographic boundaries used in the2016-2018 National Surveys on Drug Use and Health (NSDUH) substate estimates. The resource is available as a PDF or HTM file. There is also additional documentation in SAS and Excel.\", \"additionalAccessPoints\": [{\"urls\": {\"View Data Source\": \"https://www.samhsa.gov/data/report/2016-2018-nsduh-substate-region-definitions\"}, \"description\": \"Visit the original government dataset for complete information, documentation, and data access.\", \"title\": \"Official Government Data Source\"}], \"Archive Repository\": \"https://healthdata.gov/d/4rnq-haht\", \"Contact Email\": \"SAMHSAInfo@samhsa.hhs.gov\", \"Contact Name\": \"SAMHSA\", \"Program Code\": \"009:061\", \"Publisher\": \"Substance Abuse and Mental Health Services Administration\", \"Bureau Code\": \"009:30\", \"Public Access Level\": \"public\", \"Type\": \"ArchivedData\", \"Owner\": \"SAMHSA\", \"Language\": \"en-US\", \"Access Rights\": \"Public - No restrictions on access\", \"View Data Source\": \"https://www.samhsa.gov/data/report/2016-2018-nsduh-substate-region-definitions\"}",
+      "null" : "0",
+      "top" : [ {
+        "item" : "{\"name\": \"2016-2018 NSDUH Substate Region Definitions\", \"description\": \"Use these maps and tables to understand the geographic boundaries used in the2016-2018 National Surveys on Drug Use and Health (NSDUH) substate estimates. The resource is available as a PDF or HTM file. There is also additional documentation in SAS and Excel.\", \"additionalAccessPoints\": [{\"urls\": {\"View Data Source\": \"https://www.samhsa.gov/data/report/2016-2018-nsduh-substate-region-definitions\"}, \"description\": \"Visit the original government dataset for complete information, documentation, and data access.\", \"title\": \"Official Government Data Source\"}], \"Archive Repository\": \"https://healthdata.gov/d/4rnq-haht\", \"Contact Email\": \"SAMHSAInfo@samhsa.hhs.gov\", \"Contact Name\": \"SAMHSA\", \"Program Code\": \"009:061\", \"Publisher\": \"Substance Abuse and Mental Health Services Administration\", \"Bureau Code\": \"009:30\", \"Public Access Level\": \"public\", \"Type\": \"ArchivedData\", \"Owner\": \"SAMHSA\", \"Language\": \"en-US\", \"Access Rights\": \"Public - No restrictions on access\", \"View Data Source\": \"https://www.samhsa.gov/data/report/2016-2018-nsduh-substate-region-definitions\"}",
+        "count" : "1"
+      }, {
+        "item" : "{\"name\": \"2016-2018 NSDUH Substate Region Definitions\", \"description\": \"Use these maps and tables to understand the geographic boundaries used in the2016-2018 National Surveys on Drug Use and Health (NSDUH) substate estimates. The resource is available as a PDF or HTM file. There is also additional documentation in SAS and Excel.\", \"additionalAccessPoints\": [{\"urls\": {\"View Data Source\": \"https://www.samhsa.gov/data/report/2016-2018-nsduh-substate-region-definitions\"}, \"description\": \"Visit the original government dataset for complete information, documentation, and data access.\", \"title\": \"Official Government Data Source\"}], \"Archive Repository\": \"https://healthdata.gov/d/4rnq-haht\", \"Contact Email\": \"SAMHSAInfo@samhsa.hhs.gov\", \"Contact Name\": \"SAMHSA\", \"Program Code\": \"009:061\", \"Publisher\": \"Substance Abuse and Mental Health Services Administration\", \"Bureau Code\": \"009:30\", \"Public Access Level\": \"public\", \"Harvest Source URI\": \"https://www.samhsa.gov/data/report/2016-2018-nsduh-substate-region-definitions\", \"Last Harvest Performed\": \"2025-07-14 01:38:59\", \"Harvest Source Title\": \"samhsa.gov\", \"Type\": \"ArchivedData\", \"Owner\": \"SAMHSA\", \"Language\": \"en-US\", \"Access Rights\": \"Public - No restrictions on access\", \"View Data Source\": \"https://www.samhsa.gov/data/report/2016-2018-nsduh-substate-region-definitions\"}",
+        "count" : "1"
+      } ],
+      "smallest" : "{\"name\": \"2016-2018 NSDUH Substate Region Definitions\", \"description\": \"Use these maps and tables to understand the geographic boundaries used in the2016-2018 National Surveys on Drug Use and Health (NSDUH) substate estimates. The resource is available as a PDF or HTM file. There is also additional documentation in SAS and Excel.\", \"additionalAccessPoints\": [{\"urls\": {\"View Data Source\": \"https://www.samhsa.gov/data/report/2016-2018-nsduh-substate-region-definitions\"}, \"description\": \"Visit the original government dataset for complete information, documentation, and data access.\", \"title\": \"Official Government Data Source\"}], \"Archive Repository\": \"https://healthdata.gov/d/4rnq-haht\", \"Contact Email\": \"SAMHSAInfo@samhsa.hhs.gov\", \"Contact Name\": \"SAMHSA\", \"Program Code\": \"009:061\", \"Publisher\": \"Substance Abuse and Mental Health Services Administration\", \"Bureau Code\": \"009:30\", \"Public Access Level\": \"public\", \"Harvest Source URI\": \"https://www.samhsa.gov/data/report/2016-2018-nsduh-substate-region-definitions\", \"Last Harvest Performed\": \"2025-07-14 01:38:59\", \"Harvest Source Title\": \"samhsa.gov\", \"Type\": \"ArchivedData\", \"Owner\": \"SAMHSA\", \"Language\": \"en-US\", \"Access Rights\": \"Public - No restrictions on access\", \"View Data Source\": \"https://www.samhsa.gov/data/report/2016-2018-nsduh-substate-region-definitions\"}",
+      "count" : "2",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 615180200,
+    "name" : "Metadata Updates",
+    "dataTypeName" : "text",
+    "description" : "Metadata fields that changed since previous update",
+    "fieldName" : "metadata_updates",
+    "position" : 9,
+    "renderTypeName" : "text",
+    "tableColumnId" : 160566558,
+    "cachedContents" : {
+      "non_null" : "2",
+      "largest" : "{\"updates\": {}, \"additions\": {\"Harvest Source Title\": \"samhsa.gov\", \"Harvest Source URI\": \"https://www.samhsa.gov/data/report/2016-2018-nsduh-substate-region-definitions\", \"Last Harvest Performed\": \"2025-07-14 01:38:59\"}, \"deletions\": {}}",
+      "null" : "0",
+      "top" : [ {
+        "item" : "{\"updates\": {}, \"additions\": {}, \"deletions\": {}}",
+        "count" : "1"
+      }, {
+        "item" : "{\"updates\": {}, \"additions\": {\"Harvest Source Title\": \"samhsa.gov\", \"Harvest Source URI\": \"https://www.samhsa.gov/data/report/2016-2018-nsduh-substate-region-definitions\", \"Last Harvest Performed\": \"2025-07-14 01:38:59\"}, \"deletions\": {}}",
+        "count" : "1"
+      } ],
+      "smallest" : "{\"updates\": {}, \"additions\": {}, \"deletions\": {}}",
+      "count" : "2",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 615180201,
+    "name" : "Column Level Metadata",
+    "dataTypeName" : "text",
+    "description" : "Column level metadata in update",
+    "fieldName" : "column_level_metadata",
+    "position" : 10,
+    "renderTypeName" : "text",
+    "tableColumnId" : 160566559,
+    "cachedContents" : {
+      "non_null" : "2",
+      "largest" : "[]",
+      "null" : "0",
+      "top" : [ {
+        "item" : "[]",
+        "count" : "2"
+      } ],
+      "smallest" : "[]",
+      "count" : "2",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 615180202,
+    "name" : "Column Level Metadata Updates",
+    "dataTypeName" : "text",
+    "description" : "Column level metadata fields that changed since previous update",
+    "fieldName" : "column_level_metadata_updates",
+    "position" : 11,
+    "renderTypeName" : "text",
+    "tableColumnId" : 160566560,
+    "cachedContents" : {
+      "non_null" : "2",
+      "largest" : "[]",
+      "null" : "0",
+      "top" : [ {
+        "item" : "[]",
+        "count" : "2"
+      } ],
+      "smallest" : "[]",
+      "count" : "2",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 615180203,
+    "name" : "Archive Link",
+    "dataTypeName" : "url",
+    "description" : "Link to data that was updated",
+    "fieldName" : "archive_link",
+    "position" : 12,
+    "renderTypeName" : "url",
+    "tableColumnId" : 160566561,
+    "format" : { },
+    "subColumnTypes" : [ "url", "description" ]
+  } ],
+  "grants" : [ {
+    "inherited" : false,
+    "type" : "viewer",
+    "flags" : [ "public" ]
+  } ],
+  "metadata" : {
+    "rowIdentifier" : 615180192
+  },
+  "owner" : {
+    "id" : "taan-vh9z",
+    "createdAt" : 1614043008,
+    "displayName" : "HHS Office of the Chief Data Officer",
+    "screenName" : "HHS Office of the Chief Data Officer",
+    "type" : "team",
+    "members" : [ {
+      "id" : "6md3-j47u",
+      "createdAt" : 1627317712,
+      "displayName" : "Alec Blase",
+      "screenName" : "Alec Blase",
+      "teamId" : 1355175,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "8nk4-igws",
+      "createdAt" : 1608234263,
+      "displayName" : "Anthony.Caponiti@hhs.gov",
+      "profileImageUrlLarge" : "/api/users/8nk4-igws/profile_images/LARGE",
+      "profileImageUrlMedium" : "/api/users/8nk4-igws/profile_images/THUMB",
+      "profileImageUrlSmall" : "/api/users/8nk4-igws/profile_images/TINY",
+      "screenName" : "Anthony.Caponiti@hhs.gov",
+      "teamId" : 1355175,
+      "teamRole" : "owner",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "3vn2-zwg4",
+      "createdAt" : 1766070346,
+      "displayName" : "JESSE ISAACMAN-BECK",
+      "screenName" : "JESSE ISAACMAN-BECK",
+      "teamId" : 1355175,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "4tk6-ykfq",
+      "createdAt" : 1704727173,
+      "disabledAt" : 1752009823,
+      "displayName" : "M. Miles",
+      "screenName" : "M. Miles",
+      "teamId" : 1355175,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    } ]
+  },
+  "query" : { },
+  "rights" : [ "read" ],
+  "tableAuthor" : {
+    "id" : "taan-vh9z",
+    "createdAt" : 1614043008,
+    "displayName" : "HHS Office of the Chief Data Officer",
+    "screenName" : "HHS Office of the Chief Data Officer",
+    "type" : "team",
+    "members" : [ {
+      "id" : "6md3-j47u",
+      "createdAt" : 1627317712,
+      "displayName" : "Alec Blase",
+      "screenName" : "Alec Blase",
+      "teamId" : 1355175,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "8nk4-igws",
+      "createdAt" : 1608234263,
+      "displayName" : "Anthony.Caponiti@hhs.gov",
+      "profileImageUrlLarge" : "/api/users/8nk4-igws/profile_images/LARGE",
+      "profileImageUrlMedium" : "/api/users/8nk4-igws/profile_images/THUMB",
+      "profileImageUrlSmall" : "/api/users/8nk4-igws/profile_images/TINY",
+      "screenName" : "Anthony.Caponiti@hhs.gov",
+      "teamId" : 1355175,
+      "teamRole" : "owner",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "3vn2-zwg4",
+      "createdAt" : 1766070346,
+      "displayName" : "JESSE ISAACMAN-BECK",
+      "screenName" : "JESSE ISAACMAN-BECK",
+      "teamId" : 1355175,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "4tk6-ykfq",
+      "createdAt" : 1704727173,
+      "disabledAt" : 1752009823,
+      "displayName" : "M. Miles",
+      "screenName" : "M. Miles",
+      "teamId" : 1355175,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    } ]
+  },
+  "flags" : [ "default", "ownerMayBeContacted", "restorable", "restorePossibleForType" ]
+}

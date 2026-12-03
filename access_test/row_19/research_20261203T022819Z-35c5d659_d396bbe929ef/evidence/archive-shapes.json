@@ -1,0 +1,411 @@
+{
+  "id" : "5bna-vb8z",
+  "name" : "2016-2018 NSDUH Substate Region Shapefile - tzbx-w9xp - Archive Repository",
+  "assetType" : "dataset",
+  "averageRating" : 0,
+  "createdAt" : 1753909529,
+  "description" : "This dataset tracks the updates made on the dataset \"2016-2018 NSDUH Substate Region Shapefile\" as a repository for previous versions of the data and metadata.",
+  "diciBackend" : false,
+  "displayType" : "table",
+  "downloadCount" : 11,
+  "hideFromCatalog" : true,
+  "hideFromDataJson" : true,
+  "locked" : false,
+  "newBackend" : true,
+  "numberOfComments" : 0,
+  "oid" : 41502232,
+  "provenance" : "official",
+  "publicationAppendEnabled" : false,
+  "publicationDate" : 1753909530,
+  "publicationGroup" : 20000183,
+  "publicationStage" : "published",
+  "rowIdentifierColumnId" : 615185449,
+  "rowsUpdatedAt" : 1758333009,
+  "rowsUpdatedBy" : "a9gh-n599",
+  "tableId" : 20000183,
+  "totalTimesRated" : 0,
+  "viewCount" : 25,
+  "viewLastModified" : 1753909531,
+  "viewType" : "tabular",
+  "approvals" : [ {
+    "reviewedAt" : 1753909531,
+    "reviewedAutomatically" : false,
+    "state" : "approved",
+    "submissionId" : 7018584,
+    "submissionObject" : "public_audience_request",
+    "submissionOutcome" : "change_audience",
+    "submittedAt" : 1753909530,
+    "targetAudience" : "public",
+    "workflowId" : 2688,
+    "reviewer" : {
+      "id" : "a9gh-n599",
+      "displayName" : "Tyler Service Account - HHS"
+    },
+    "submissionDetails" : {
+      "permissionType" : "READ"
+    },
+    "submissionOutcomeApplication" : {
+      "endedAt" : 1753909531,
+      "failureCount" : 0,
+      "startedAt" : 1753909531,
+      "status" : "success"
+    },
+    "submitter" : {
+      "id" : "a9gh-n599",
+      "displayName" : "Tyler Service Account - HHS"
+    }
+  } ],
+  "clientContext" : {
+    "clientContextVariables" : [ ],
+    "inheritedVariables" : { }
+  },
+  "columns" : [ {
+    "id" : 615185449,
+    "name" : "Update Date",
+    "dataTypeName" : "calendar_date",
+    "description" : "Date dataset was updated (in US Eastern time)",
+    "fieldName" : "update_date",
+    "position" : 1,
+    "renderTypeName" : "calendar_date",
+    "tableColumnId" : 160571740,
+    "cachedContents" : {
+      "non_null" : "2",
+      "largest" : "2025-09-05T20:09:20.000",
+      "null" : "0",
+      "top" : [ {
+        "item" : "2025-09-05T20:09:20.000",
+        "count" : "1"
+      }, {
+        "item" : "2025-07-30T17:05:32.000",
+        "count" : "1"
+      } ],
+      "smallest" : "2025-07-30T17:05:32.000",
+      "count" : "2",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 615185450,
+    "name" : "Days Since Update",
+    "dataTypeName" : "number",
+    "description" : "Days between updates (reported in whole days)",
+    "fieldName" : "days_since_update",
+    "position" : 2,
+    "renderTypeName" : "number",
+    "tableColumnId" : 160571741,
+    "cachedContents" : {
+      "non_null" : "2",
+      "largest" : "37",
+      "null" : "0",
+      "top" : [ {
+        "item" : "0",
+        "count" : "1"
+      }, {
+        "item" : "37",
+        "count" : "1"
+      } ],
+      "smallest" : "0",
+      "count" : "2",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 615185451,
+    "name" : "User",
+    "dataTypeName" : "text",
+    "description" : "User who made the update",
+    "fieldName" : "user",
+    "position" : 3,
+    "renderTypeName" : "text",
+    "tableColumnId" : 160571742,
+    "cachedContents" : {
+      "non_null" : "2",
+      "largest" : "",
+      "null" : "0",
+      "top" : [ {
+        "item" : "",
+        "count" : "2"
+      } ],
+      "smallest" : "",
+      "count" : "2",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 615185452,
+    "name" : "Rows",
+    "dataTypeName" : "number",
+    "description" : "Count of rows in the update",
+    "fieldName" : "rows",
+    "position" : 4,
+    "renderTypeName" : "number",
+    "tableColumnId" : 160571743,
+    "cachedContents" : {
+      "non_null" : "0",
+      "null" : "2",
+      "count" : "2",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 615185453,
+    "name" : "Row Change",
+    "dataTypeName" : "number",
+    "description" : "Difference in row count",
+    "fieldName" : "row_change",
+    "position" : 5,
+    "renderTypeName" : "number",
+    "tableColumnId" : 160571744,
+    "cachedContents" : {
+      "non_null" : "0",
+      "null" : "2",
+      "count" : "2",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 615185454,
+    "name" : "Columns",
+    "dataTypeName" : "number",
+    "description" : "Count of columns in the update",
+    "fieldName" : "columns",
+    "position" : 6,
+    "renderTypeName" : "number",
+    "tableColumnId" : 160571745,
+    "cachedContents" : {
+      "non_null" : "0",
+      "null" : "2",
+      "count" : "2",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 615185455,
+    "name" : "Column Change",
+    "dataTypeName" : "number",
+    "description" : "Difference in column count",
+    "fieldName" : "column_change",
+    "position" : 7,
+    "renderTypeName" : "number",
+    "tableColumnId" : 160571746,
+    "cachedContents" : {
+      "non_null" : "0",
+      "null" : "2",
+      "count" : "2",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 615185456,
+    "name" : "Metadata Published",
+    "dataTypeName" : "text",
+    "description" : "Metadata in update",
+    "fieldName" : "metadata_published",
+    "position" : 8,
+    "renderTypeName" : "text",
+    "tableColumnId" : 160571747,
+    "cachedContents" : {
+      "non_null" : "2",
+      "largest" : "{\"name\": \"2016-2018 NSDUH Substate Region Shapefile\", \"description\": \"This report provides a guide to the development and presentation of 2016-2018 NSDUH substate estimates. A summary of the estimation methodology is included as well as sample sizes, response rates, and population estimates. This shapefile includes geographic boundaries of the 2016-2018 NSDUH substate regions along with prevalence rates, map group values, and the upper and lower bounds found in the map legends. It can be used for analysis and data display with Geographic Information Systems (GIS) software.\", \"additionalAccessPoints\": [{\"urls\": {\"View Data Source\": \"https://www.samhsa.gov/data/report/2016-2018-nsduh-substate-region-shapefile\"}, \"description\": \"Visit the original government dataset for complete information, documentation, and data access.\", \"title\": \"Official Government Data Source\"}], \"Archive Repository\": \"https://healthdata.gov/d/5bna-vb8z\", \"Contact Email\": \"SAMHSAInfo@samhsa.hhs.gov\", \"Contact Name\": \"SAMHSA\", \"Program Code\": \"009:061\", \"Publisher\": \"Substance Abuse and Mental Health Services Administration\", \"Bureau Code\": \"009:30\", \"Public Access Level\": \"public\", \"Type\": \"ArchivedData\", \"Owner\": \"SAMHSA\", \"Language\": \"en-US\", \"Access Rights\": \"Public - No restrictions on access\", \"View Data Source\": \"https://www.samhsa.gov/data/report/2016-2018-nsduh-substate-region-shapefile\"}",
+      "null" : "0",
+      "top" : [ {
+        "item" : "{\"name\": \"2016-2018 NSDUH Substate Region Shapefile\", \"description\": \"This report provides a guide to the development and presentation of 2016-2018 NSDUH substate estimates. A summary of the estimation methodology is included as well as sample sizes, response rates, and population estimates. This shapefile includes geographic boundaries of the 2016-2018 NSDUH substate regions along with prevalence rates, map group values, and the upper and lower bounds found in the map legends. It can be used for analysis and data display with Geographic Information Systems (GIS) software.\", \"additionalAccessPoints\": [{\"urls\": {\"View Data Source\": \"https://www.samhsa.gov/data/report/2016-2018-nsduh-substate-region-shapefile\"}, \"description\": \"Visit the original government dataset for complete information, documentation, and data access.\", \"title\": \"Official Government Data Source\"}], \"Archive Repository\": \"https://healthdata.gov/d/5bna-vb8z\", \"Contact Email\": \"SAMHSAInfo@samhsa.hhs.gov\", \"Contact Name\": \"SAMHSA\", \"Program Code\": \"009:061\", \"Publisher\": \"Substance Abuse and Mental Health Services Administration\", \"Bureau Code\": \"009:30\", \"Public Access Level\": \"public\", \"Harvest Source URI\": \"https://www.samhsa.gov/data/report/2016-2018-nsduh-substate-region-shapefile\", \"Last Harvest Performed\": \"2025-07-14 11:26:18\", \"Harvest Source Title\": \"samhsa.gov\", \"Type\": \"ArchivedData\", \"Owner\": \"SAMHSA\", \"Language\": \"en-US\", \"Access Rights\": \"Public - No restrictions on access\", \"View Data Source\": \"https://www.samhsa.gov/data/report/2016-2018-nsduh-substate-region-shapefile\"}",
+        "count" : "1"
+      }, {
+        "item" : "{\"name\": \"2016-2018 NSDUH Substate Region Shapefile\", \"description\": \"This report provides a guide to the development and presentation of 2016-2018 NSDUH substate estimates. A summary of the estimation methodology is included as well as sample sizes, response rates, and population estimates. This shapefile includes geographic boundaries of the 2016-2018 NSDUH substate regions along with prevalence rates, map group values, and the upper and lower bounds found in the map legends. It can be used for analysis and data display with Geographic Information Systems (GIS) software.\", \"additionalAccessPoints\": [{\"urls\": {\"View Data Source\": \"https://www.samhsa.gov/data/report/2016-2018-nsduh-substate-region-shapefile\"}, \"description\": \"Visit the original government dataset for complete information, documentation, and data access.\", \"title\": \"Official Government Data Source\"}], \"Archive Repository\": \"https://healthdata.gov/d/5bna-vb8z\", \"Contact Email\": \"SAMHSAInfo@samhsa.hhs.gov\", \"Contact Name\": \"SAMHSA\", \"Program Code\": \"009:061\", \"Publisher\": \"Substance Abuse and Mental Health Services Administration\", \"Bureau Code\": \"009:30\", \"Public Access Level\": \"public\", \"Type\": \"ArchivedData\", \"Owner\": \"SAMHSA\", \"Language\": \"en-US\", \"Access Rights\": \"Public - No restrictions on access\", \"View Data Source\": \"https://www.samhsa.gov/data/report/2016-2018-nsduh-substate-region-shapefile\"}",
+        "count" : "1"
+      } ],
+      "smallest" : "{\"name\": \"2016-2018 NSDUH Substate Region Shapefile\", \"description\": \"This report provides a guide to the development and presentation of 2016-2018 NSDUH substate estimates. A summary of the estimation methodology is included as well as sample sizes, response rates, and population estimates. This shapefile includes geographic boundaries of the 2016-2018 NSDUH substate regions along with prevalence rates, map group values, and the upper and lower bounds found in the map legends. It can be used for analysis and data display with Geographic Information Systems (GIS) software.\", \"additionalAccessPoints\": [{\"urls\": {\"View Data Source\": \"https://www.samhsa.gov/data/report/2016-2018-nsduh-substate-region-shapefile\"}, \"description\": \"Visit the original government dataset for complete information, documentation, and data access.\", \"title\": \"Official Government Data Source\"}], \"Archive Repository\": \"https://healthdata.gov/d/5bna-vb8z\", \"Contact Email\": \"SAMHSAInfo@samhsa.hhs.gov\", \"Contact Name\": \"SAMHSA\", \"Program Code\": \"009:061\", \"Publisher\": \"Substance Abuse and Mental Health Services Administration\", \"Bureau Code\": \"009:30\", \"Public Access Level\": \"public\", \"Harvest Source URI\": \"https://www.samhsa.gov/data/report/2016-2018-nsduh-substate-region-shapefile\", \"Last Harvest Performed\": \"2025-07-14 11:26:18\", \"Harvest Source Title\": \"samhsa.gov\", \"Type\": \"ArchivedData\", \"Owner\": \"SAMHSA\", \"Language\": \"en-US\", \"Access Rights\": \"Public - No restrictions on access\", \"View Data Source\": \"https://www.samhsa.gov/data/report/2016-2018-nsduh-substate-region-shapefile\"}",
+      "count" : "2",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 615185457,
+    "name" : "Metadata Updates",
+    "dataTypeName" : "text",
+    "description" : "Metadata fields that changed since previous update",
+    "fieldName" : "metadata_updates",
+    "position" : 9,
+    "renderTypeName" : "text",
+    "tableColumnId" : 160571748,
+    "cachedContents" : {
+      "non_null" : "2",
+      "largest" : "{\"updates\": {}, \"additions\": {\"Harvest Source Title\": \"samhsa.gov\", \"Harvest Source URI\": \"https://www.samhsa.gov/data/report/2016-2018-nsduh-substate-region-shapefile\", \"Last Harvest Performed\": \"2025-07-14 11:26:18\"}, \"deletions\": {}}",
+      "null" : "0",
+      "top" : [ {
+        "item" : "{\"updates\": {}, \"additions\": {}, \"deletions\": {}}",
+        "count" : "1"
+      }, {
+        "item" : "{\"updates\": {}, \"additions\": {\"Harvest Source Title\": \"samhsa.gov\", \"Harvest Source URI\": \"https://www.samhsa.gov/data/report/2016-2018-nsduh-substate-region-shapefile\", \"Last Harvest Performed\": \"2025-07-14 11:26:18\"}, \"deletions\": {}}",
+        "count" : "1"
+      } ],
+      "smallest" : "{\"updates\": {}, \"additions\": {}, \"deletions\": {}}",
+      "count" : "2",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 615185458,
+    "name" : "Column Level Metadata",
+    "dataTypeName" : "text",
+    "description" : "Column level metadata in update",
+    "fieldName" : "column_level_metadata",
+    "position" : 10,
+    "renderTypeName" : "text",
+    "tableColumnId" : 160571749,
+    "cachedContents" : {
+      "non_null" : "2",
+      "largest" : "[]",
+      "null" : "0",
+      "top" : [ {
+        "item" : "[]",
+        "count" : "2"
+      } ],
+      "smallest" : "[]",
+      "count" : "2",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 615185459,
+    "name" : "Column Level Metadata Updates",
+    "dataTypeName" : "text",
+    "description" : "Column level metadata fields that changed since previous update",
+    "fieldName" : "column_level_metadata_updates",
+    "position" : 11,
+    "renderTypeName" : "text",
+    "tableColumnId" : 160571750,
+    "cachedContents" : {
+      "non_null" : "2",
+      "largest" : "[]",
+      "null" : "0",
+      "top" : [ {
+        "item" : "[]",
+        "count" : "2"
+      } ],
+      "smallest" : "[]",
+      "count" : "2",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 615185460,
+    "name" : "Archive Link",
+    "dataTypeName" : "url",
+    "description" : "Link to data that was updated",
+    "fieldName" : "archive_link",
+    "position" : 12,
+    "renderTypeName" : "url",
+    "tableColumnId" : 160571751,
+    "format" : { },
+    "subColumnTypes" : [ "url", "description" ]
+  } ],
+  "grants" : [ {
+    "inherited" : false,
+    "type" : "viewer",
+    "flags" : [ "public" ]
+  } ],
+  "metadata" : {
+    "rowIdentifier" : 615185449
+  },
+  "owner" : {
+    "id" : "taan-vh9z",
+    "createdAt" : 1614043008,
+    "displayName" : "HHS Office of the Chief Data Officer",
+    "screenName" : "HHS Office of the Chief Data Officer",
+    "type" : "team",
+    "members" : [ {
+      "id" : "6md3-j47u",
+      "createdAt" : 1627317712,
+      "displayName" : "Alec Blase",
+      "screenName" : "Alec Blase",
+      "teamId" : 1355175,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "8nk4-igws",
+      "createdAt" : 1608234263,
+      "displayName" : "Anthony.Caponiti@hhs.gov",
+      "profileImageUrlLarge" : "/api/users/8nk4-igws/profile_images/LARGE",
+      "profileImageUrlMedium" : "/api/users/8nk4-igws/profile_images/THUMB",
+      "profileImageUrlSmall" : "/api/users/8nk4-igws/profile_images/TINY",
+      "screenName" : "Anthony.Caponiti@hhs.gov",
+      "teamId" : 1355175,
+      "teamRole" : "owner",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "3vn2-zwg4",
+      "createdAt" : 1766070346,
+      "displayName" : "JESSE ISAACMAN-BECK",
+      "screenName" : "JESSE ISAACMAN-BECK",
+      "teamId" : 1355175,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "4tk6-ykfq",
+      "createdAt" : 1704727173,
+      "disabledAt" : 1752009823,
+      "displayName" : "M. Miles",
+      "screenName" : "M. Miles",
+      "teamId" : 1355175,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    } ]
+  },
+  "query" : { },
+  "rights" : [ "read" ],
+  "tableAuthor" : {
+    "id" : "taan-vh9z",
+    "createdAt" : 1614043008,
+    "displayName" : "HHS Office of the Chief Data Officer",
+    "screenName" : "HHS Office of the Chief Data Officer",
+    "type" : "team",
+    "members" : [ {
+      "id" : "6md3-j47u",
+      "createdAt" : 1627317712,
+      "displayName" : "Alec Blase",
+      "screenName" : "Alec Blase",
+      "teamId" : 1355175,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "8nk4-igws",
+      "createdAt" : 1608234263,
+      "displayName" : "Anthony.Caponiti@hhs.gov",
+      "profileImageUrlLarge" : "/api/users/8nk4-igws/profile_images/LARGE",
+      "profileImageUrlMedium" : "/api/users/8nk4-igws/profile_images/THUMB",
+      "profileImageUrlSmall" : "/api/users/8nk4-igws/profile_images/TINY",
+      "screenName" : "Anthony.Caponiti@hhs.gov",
+      "teamId" : 1355175,
+      "teamRole" : "owner",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "3vn2-zwg4",
+      "createdAt" : 1766070346,
+      "displayName" : "JESSE ISAACMAN-BECK",
+      "screenName" : "JESSE ISAACMAN-BECK",
+      "teamId" : 1355175,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "4tk6-ykfq",
+      "createdAt" : 1704727173,
+      "disabledAt" : 1752009823,
+      "displayName" : "M. Miles",
+      "screenName" : "M. Miles",
+      "teamId" : 1355175,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    } ]
+  },
+  "flags" : [ "default", "ownerMayBeContacted", "restorable", "restorePossibleForType" ]
+}

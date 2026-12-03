@@ -1,0 +1,411 @@
+{
+  "id" : "x767-vwv2",
+  "name" : "2016-2018 NSDUH Substate Region Estimates - Tables - rm7a-84gv - Archive Repository",
+  "assetType" : "dataset",
+  "averageRating" : 0,
+  "createdAt" : 1753908674,
+  "description" : "This dataset tracks the updates made on the dataset \"2016-2018 NSDUH Substate Region Estimates - Tables\" as a repository for previous versions of the data and metadata.",
+  "diciBackend" : false,
+  "displayType" : "table",
+  "downloadCount" : 23,
+  "hideFromCatalog" : true,
+  "hideFromDataJson" : true,
+  "locked" : false,
+  "newBackend" : true,
+  "numberOfComments" : 0,
+  "oid" : 41501976,
+  "provenance" : "official",
+  "publicationAppendEnabled" : false,
+  "publicationDate" : 1753908675,
+  "publicationGroup" : 19999928,
+  "publicationStage" : "published",
+  "rowIdentifierColumnId" : 615182415,
+  "rowsUpdatedAt" : 1758309877,
+  "rowsUpdatedBy" : "a9gh-n599",
+  "tableId" : 19999928,
+  "totalTimesRated" : 0,
+  "viewCount" : 52,
+  "viewLastModified" : 1753908677,
+  "viewType" : "tabular",
+  "approvals" : [ {
+    "reviewedAt" : 1753908676,
+    "reviewedAutomatically" : false,
+    "state" : "approved",
+    "submissionId" : 7018334,
+    "submissionObject" : "public_audience_request",
+    "submissionOutcome" : "change_audience",
+    "submittedAt" : 1753908676,
+    "targetAudience" : "public",
+    "workflowId" : 2688,
+    "reviewer" : {
+      "id" : "a9gh-n599",
+      "displayName" : "Tyler Service Account - HHS"
+    },
+    "submissionDetails" : {
+      "permissionType" : "READ"
+    },
+    "submissionOutcomeApplication" : {
+      "endedAt" : 1753908677,
+      "failureCount" : 0,
+      "startedAt" : 1753908676,
+      "status" : "success"
+    },
+    "submitter" : {
+      "id" : "a9gh-n599",
+      "displayName" : "Tyler Service Account - HHS"
+    }
+  } ],
+  "clientContext" : {
+    "clientContextVariables" : [ ],
+    "inheritedVariables" : { }
+  },
+  "columns" : [ {
+    "id" : 615182415,
+    "name" : "Update Date",
+    "dataTypeName" : "calendar_date",
+    "description" : "Date dataset was updated (in US Eastern time)",
+    "fieldName" : "update_date",
+    "position" : 1,
+    "renderTypeName" : "calendar_date",
+    "tableColumnId" : 160568709,
+    "cachedContents" : {
+      "non_null" : "2",
+      "largest" : "2025-09-05T20:35:50.000",
+      "null" : "0",
+      "top" : [ {
+        "item" : "2025-07-30T16:51:17.000",
+        "count" : "1"
+      }, {
+        "item" : "2025-09-05T20:35:50.000",
+        "count" : "1"
+      } ],
+      "smallest" : "2025-07-30T16:51:17.000",
+      "count" : "2",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 615182416,
+    "name" : "Days Since Update",
+    "dataTypeName" : "number",
+    "description" : "Days between updates (reported in whole days)",
+    "fieldName" : "days_since_update",
+    "position" : 2,
+    "renderTypeName" : "number",
+    "tableColumnId" : 160568710,
+    "cachedContents" : {
+      "non_null" : "2",
+      "largest" : "37",
+      "null" : "0",
+      "top" : [ {
+        "item" : "0",
+        "count" : "1"
+      }, {
+        "item" : "37",
+        "count" : "1"
+      } ],
+      "smallest" : "0",
+      "count" : "2",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 615182417,
+    "name" : "User",
+    "dataTypeName" : "text",
+    "description" : "User who made the update",
+    "fieldName" : "user",
+    "position" : 3,
+    "renderTypeName" : "text",
+    "tableColumnId" : 160568711,
+    "cachedContents" : {
+      "non_null" : "2",
+      "largest" : "",
+      "null" : "0",
+      "top" : [ {
+        "item" : "",
+        "count" : "2"
+      } ],
+      "smallest" : "",
+      "count" : "2",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 615182418,
+    "name" : "Rows",
+    "dataTypeName" : "number",
+    "description" : "Count of rows in the update",
+    "fieldName" : "rows",
+    "position" : 4,
+    "renderTypeName" : "number",
+    "tableColumnId" : 160568712,
+    "cachedContents" : {
+      "non_null" : "0",
+      "null" : "2",
+      "count" : "2",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 615182419,
+    "name" : "Row Change",
+    "dataTypeName" : "number",
+    "description" : "Difference in row count",
+    "fieldName" : "row_change",
+    "position" : 5,
+    "renderTypeName" : "number",
+    "tableColumnId" : 160568713,
+    "cachedContents" : {
+      "non_null" : "0",
+      "null" : "2",
+      "count" : "2",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 615182420,
+    "name" : "Columns",
+    "dataTypeName" : "number",
+    "description" : "Count of columns in the update",
+    "fieldName" : "columns",
+    "position" : 6,
+    "renderTypeName" : "number",
+    "tableColumnId" : 160568714,
+    "cachedContents" : {
+      "non_null" : "0",
+      "null" : "2",
+      "count" : "2",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 615182421,
+    "name" : "Column Change",
+    "dataTypeName" : "number",
+    "description" : "Difference in column count",
+    "fieldName" : "column_change",
+    "position" : 7,
+    "renderTypeName" : "number",
+    "tableColumnId" : 160568715,
+    "cachedContents" : {
+      "non_null" : "0",
+      "null" : "2",
+      "count" : "2",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 615182422,
+    "name" : "Metadata Published",
+    "dataTypeName" : "text",
+    "description" : "Metadata in update",
+    "fieldName" : "metadata_published",
+    "position" : 8,
+    "renderTypeName" : "text",
+    "tableColumnId" : 160568716,
+    "cachedContents" : {
+      "non_null" : "2",
+      "largest" : "{\"name\": \"2016-2018 NSDUH Substate Region Estimates - Tables\", \"description\": \"Prevalence estimates for 15 measures of substance use and mental illness are provided along with 95% confidence intervals for persons aged 12 or older for the substance use measures, persons aged 18 or older for the mental illness measures, and persons aged 12-20 for one alcohol measure.\", \"additionalAccessPoints\": [{\"urls\": {\"View Data Source\": \"https://www.samhsa.gov/data/report/2016-2018-nsduh-substate-region-estimates-tables\"}, \"description\": \"Visit the original government dataset for complete information, documentation, and data access.\", \"title\": \"Official Government Data Source\"}], \"Archive Repository\": \"https://healthdata.gov/d/x767-vwv2\", \"Contact Email\": \"SAMHSAInfo@samhsa.hhs.gov\", \"Contact Name\": \"SAMHSA\", \"Program Code\": \"009:061\", \"Publisher\": \"Substance Abuse and Mental Health Services Administration\", \"Bureau Code\": \"009:30\", \"Public Access Level\": \"public\", \"Type\": \"ArchivedData\", \"Owner\": \"SAMHSA\", \"Language\": \"en-US\", \"Access Rights\": \"Public - No restrictions on access\", \"View Data Source\": \"https://www.samhsa.gov/data/report/2016-2018-nsduh-substate-region-estimates-tables\"}",
+      "null" : "0",
+      "top" : [ {
+        "item" : "{\"name\": \"2016-2018 NSDUH Substate Region Estimates - Tables\", \"description\": \"Prevalence estimates for 15 measures of substance use and mental illness are provided along with 95% confidence intervals for persons aged 12 or older for the substance use measures, persons aged 18 or older for the mental illness measures, and persons aged 12-20 for one alcohol measure.\", \"additionalAccessPoints\": [{\"urls\": {\"View Data Source\": \"https://www.samhsa.gov/data/report/2016-2018-nsduh-substate-region-estimates-tables\"}, \"description\": \"Visit the original government dataset for complete information, documentation, and data access.\", \"title\": \"Official Government Data Source\"}], \"Archive Repository\": \"https://healthdata.gov/d/x767-vwv2\", \"Contact Email\": \"SAMHSAInfo@samhsa.hhs.gov\", \"Contact Name\": \"SAMHSA\", \"Program Code\": \"009:061\", \"Publisher\": \"Substance Abuse and Mental Health Services Administration\", \"Bureau Code\": \"009:30\", \"Public Access Level\": \"public\", \"Type\": \"ArchivedData\", \"Owner\": \"SAMHSA\", \"Language\": \"en-US\", \"Access Rights\": \"Public - No restrictions on access\", \"View Data Source\": \"https://www.samhsa.gov/data/report/2016-2018-nsduh-substate-region-estimates-tables\"}",
+        "count" : "1"
+      }, {
+        "item" : "{\"name\": \"2016-2018 NSDUH Substate Region Estimates - Tables\", \"description\": \"Prevalence estimates for 15 measures of substance use and mental illness are provided along with 95% confidence intervals for persons aged 12 or older for the substance use measures, persons aged 18 or older for the mental illness measures, and persons aged 12-20 for one alcohol measure.\", \"additionalAccessPoints\": [{\"urls\": {\"View Data Source\": \"https://www.samhsa.gov/data/report/2016-2018-nsduh-substate-region-estimates-tables\"}, \"description\": \"Visit the original government dataset for complete information, documentation, and data access.\", \"title\": \"Official Government Data Source\"}], \"Archive Repository\": \"https://healthdata.gov/d/x767-vwv2\", \"Contact Email\": \"SAMHSAInfo@samhsa.hhs.gov\", \"Contact Name\": \"SAMHSA\", \"Program Code\": \"009:061\", \"Publisher\": \"Substance Abuse and Mental Health Services Administration\", \"Bureau Code\": \"009:30\", \"Public Access Level\": \"public\", \"Harvest Source URI\": \"https://www.samhsa.gov/data/report/2016-2018-nsduh-substate-region-estimates-tables\", \"Last Harvest Performed\": \"2025-07-14 00:19:49\", \"Harvest Source Title\": \"samhsa.gov\", \"Type\": \"ArchivedData\", \"Owner\": \"SAMHSA\", \"Language\": \"en-US\", \"Access Rights\": \"Public - No restrictions on access\", \"View Data Source\": \"https://www.samhsa.gov/data/report/2016-2018-nsduh-substate-region-estimates-tables\"}",
+        "count" : "1"
+      } ],
+      "smallest" : "{\"name\": \"2016-2018 NSDUH Substate Region Estimates - Tables\", \"description\": \"Prevalence estimates for 15 measures of substance use and mental illness are provided along with 95% confidence intervals for persons aged 12 or older for the substance use measures, persons aged 18 or older for the mental illness measures, and persons aged 12-20 for one alcohol measure.\", \"additionalAccessPoints\": [{\"urls\": {\"View Data Source\": \"https://www.samhsa.gov/data/report/2016-2018-nsduh-substate-region-estimates-tables\"}, \"description\": \"Visit the original government dataset for complete information, documentation, and data access.\", \"title\": \"Official Government Data Source\"}], \"Archive Repository\": \"https://healthdata.gov/d/x767-vwv2\", \"Contact Email\": \"SAMHSAInfo@samhsa.hhs.gov\", \"Contact Name\": \"SAMHSA\", \"Program Code\": \"009:061\", \"Publisher\": \"Substance Abuse and Mental Health Services Administration\", \"Bureau Code\": \"009:30\", \"Public Access Level\": \"public\", \"Harvest Source URI\": \"https://www.samhsa.gov/data/report/2016-2018-nsduh-substate-region-estimates-tables\", \"Last Harvest Performed\": \"2025-07-14 00:19:49\", \"Harvest Source Title\": \"samhsa.gov\", \"Type\": \"ArchivedData\", \"Owner\": \"SAMHSA\", \"Language\": \"en-US\", \"Access Rights\": \"Public - No restrictions on access\", \"View Data Source\": \"https://www.samhsa.gov/data/report/2016-2018-nsduh-substate-region-estimates-tables\"}",
+      "count" : "2",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 615182423,
+    "name" : "Metadata Updates",
+    "dataTypeName" : "text",
+    "description" : "Metadata fields that changed since previous update",
+    "fieldName" : "metadata_updates",
+    "position" : 9,
+    "renderTypeName" : "text",
+    "tableColumnId" : 160568717,
+    "cachedContents" : {
+      "non_null" : "2",
+      "largest" : "{\"updates\": {}, \"additions\": {\"Harvest Source Title\": \"samhsa.gov\", \"Harvest Source URI\": \"https://www.samhsa.gov/data/report/2016-2018-nsduh-substate-region-estimates-tables\", \"Last Harvest Performed\": \"2025-07-14 00:19:49\"}, \"deletions\": {}}",
+      "null" : "0",
+      "top" : [ {
+        "item" : "{\"updates\": {}, \"additions\": {\"Harvest Source Title\": \"samhsa.gov\", \"Harvest Source URI\": \"https://www.samhsa.gov/data/report/2016-2018-nsduh-substate-region-estimates-tables\", \"Last Harvest Performed\": \"2025-07-14 00:19:49\"}, \"deletions\": {}}",
+        "count" : "1"
+      }, {
+        "item" : "{\"updates\": {}, \"additions\": {}, \"deletions\": {}}",
+        "count" : "1"
+      } ],
+      "smallest" : "{\"updates\": {}, \"additions\": {}, \"deletions\": {}}",
+      "count" : "2",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 615182424,
+    "name" : "Column Level Metadata",
+    "dataTypeName" : "text",
+    "description" : "Column level metadata in update",
+    "fieldName" : "column_level_metadata",
+    "position" : 10,
+    "renderTypeName" : "text",
+    "tableColumnId" : 160568718,
+    "cachedContents" : {
+      "non_null" : "2",
+      "largest" : "[]",
+      "null" : "0",
+      "top" : [ {
+        "item" : "[]",
+        "count" : "2"
+      } ],
+      "smallest" : "[]",
+      "count" : "2",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 615182425,
+    "name" : "Column Level Metadata Updates",
+    "dataTypeName" : "text",
+    "description" : "Column level metadata fields that changed since previous update",
+    "fieldName" : "column_level_metadata_updates",
+    "position" : 11,
+    "renderTypeName" : "text",
+    "tableColumnId" : 160568719,
+    "cachedContents" : {
+      "non_null" : "2",
+      "largest" : "[]",
+      "null" : "0",
+      "top" : [ {
+        "item" : "[]",
+        "count" : "2"
+      } ],
+      "smallest" : "[]",
+      "count" : "2",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 615182426,
+    "name" : "Archive Link",
+    "dataTypeName" : "url",
+    "description" : "Link to data that was updated",
+    "fieldName" : "archive_link",
+    "position" : 12,
+    "renderTypeName" : "url",
+    "tableColumnId" : 160568720,
+    "format" : { },
+    "subColumnTypes" : [ "url", "description" ]
+  } ],
+  "grants" : [ {
+    "inherited" : false,
+    "type" : "viewer",
+    "flags" : [ "public" ]
+  } ],
+  "metadata" : {
+    "rowIdentifier" : 615182415
+  },
+  "owner" : {
+    "id" : "taan-vh9z",
+    "createdAt" : 1614043008,
+    "displayName" : "HHS Office of the Chief Data Officer",
+    "screenName" : "HHS Office of the Chief Data Officer",
+    "type" : "team",
+    "members" : [ {
+      "id" : "6md3-j47u",
+      "createdAt" : 1627317712,
+      "displayName" : "Alec Blase",
+      "screenName" : "Alec Blase",
+      "teamId" : 1355175,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "8nk4-igws",
+      "createdAt" : 1608234263,
+      "displayName" : "Anthony.Caponiti@hhs.gov",
+      "profileImageUrlLarge" : "/api/users/8nk4-igws/profile_images/LARGE",
+      "profileImageUrlMedium" : "/api/users/8nk4-igws/profile_images/THUMB",
+      "profileImageUrlSmall" : "/api/users/8nk4-igws/profile_images/TINY",
+      "screenName" : "Anthony.Caponiti@hhs.gov",
+      "teamId" : 1355175,
+      "teamRole" : "owner",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "3vn2-zwg4",
+      "createdAt" : 1766070346,
+      "displayName" : "JESSE ISAACMAN-BECK",
+      "screenName" : "JESSE ISAACMAN-BECK",
+      "teamId" : 1355175,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "4tk6-ykfq",
+      "createdAt" : 1704727173,
+      "disabledAt" : 1752009823,
+      "displayName" : "M. Miles",
+      "screenName" : "M. Miles",
+      "teamId" : 1355175,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    } ]
+  },
+  "query" : { },
+  "rights" : [ "read" ],
+  "tableAuthor" : {
+    "id" : "taan-vh9z",
+    "createdAt" : 1614043008,
+    "displayName" : "HHS Office of the Chief Data Officer",
+    "screenName" : "HHS Office of the Chief Data Officer",
+    "type" : "team",
+    "members" : [ {
+      "id" : "6md3-j47u",
+      "createdAt" : 1627317712,
+      "displayName" : "Alec Blase",
+      "screenName" : "Alec Blase",
+      "teamId" : 1355175,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "8nk4-igws",
+      "createdAt" : 1608234263,
+      "displayName" : "Anthony.Caponiti@hhs.gov",
+      "profileImageUrlLarge" : "/api/users/8nk4-igws/profile_images/LARGE",
+      "profileImageUrlMedium" : "/api/users/8nk4-igws/profile_images/THUMB",
+      "profileImageUrlSmall" : "/api/users/8nk4-igws/profile_images/TINY",
+      "screenName" : "Anthony.Caponiti@hhs.gov",
+      "teamId" : 1355175,
+      "teamRole" : "owner",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "3vn2-zwg4",
+      "createdAt" : 1766070346,
+      "displayName" : "JESSE ISAACMAN-BECK",
+      "screenName" : "JESSE ISAACMAN-BECK",
+      "teamId" : 1355175,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "4tk6-ykfq",
+      "createdAt" : 1704727173,
+      "disabledAt" : 1752009823,
+      "displayName" : "M. Miles",
+      "screenName" : "M. Miles",
+      "teamId" : 1355175,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    } ]
+  },
+  "flags" : [ "default", "ownerMayBeContacted", "restorable", "restorePossibleForType" ]
+}
