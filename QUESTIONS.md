@@ -198,7 +198,7 @@ the actual results in STATUS.md and the row-10 access record.
 
 Acted on: 2026-12-03, d35c4c7.
 
-## Q-010 (open)
+## Q-010 (ruled)
 
 Asked: 2026-12-03
 
@@ -232,3 +232,5 @@ collection from the droplet or complete 2017–2025 coverage. Record
 those remaining technical tasks separately and continue other
 unblocked work. Do not reopen Q-005 or request the same authorization
 again.
+
+Acted on: 2026-12-03, d1935f7.
