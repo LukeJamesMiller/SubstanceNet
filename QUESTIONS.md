@@ -46,7 +46,7 @@ Two rules for every source. The first replaces rule 3 of Q-001.
 
 Acted on: 2026-12-02, 40dd342.
 
-## Q-003 (open)
+## Q-003 (ruled)
 
 Asked: 2026-12-02
 
@@ -61,6 +61,8 @@ Blocked: Access to the later editions, not the row's Ready result on HUD's own G
 Done meanwhile: Tested two polygon queries for `DC-500`. The [Community Assessment Reporting Tool](https://egis.hud.gov/arcgis/rest/services/cart/CARTMapService/MapServer/4) serves 3,118 feature records labeled 2016 through 2022. Of the records labeled 2022, 384 carry a January 2023 vintage date. They were not recoded as FY 2023.
 
 Ruling:(a), changed. I did not contact the helpdesk. I opened https://www.hudexchange.info/programs/coc/gis-tools/ in a browser on 12/2/2026 17:06. National boundary files: https://files.hudexchange.info/resources/documents/CoC_GIS_National_Boundary_2023.zip, [[2024 link]](https://files.hudexchange.info/resources/documents/CoC_GIS_National_Boundary_2024.zip), [[2025 link]](https://files.hudexchange.info/resources/documents/CoC_GIS_National_Boundary_2025.zip). Test them.
+
+Acted on: 2026-12-03, 5671724.
 
 ## Q-004 (open)
 
@@ -107,5 +109,21 @@ Recommendation: (a). The droplet received zero bytes from both pages. Public cop
 Blocked: The HUD-USPS ZIP Code Crosswalk API test and its quarterly coverage check. You already registered and accepted the terms. `HUD_API_TOKEN` is available in the environment; no new token or password is requested.
 
 Done meanwhile: Applied the revised robots rule and User-Agent. The robots file, both requested pages and the crosswalk file guide all returned HTTP 202 with no body. No credential was sent and no HUD crosswalk data were fetched. The Census Bureau test already established 44,410 distinct ZCTA–county pairs in its 2010 file.
+
+Ruling:
+
+## Q-007 (open)
+
+Asked: 2026-12-03
+
+Question: Will you check the public HUD Exchange notices for the three later national boundary archives in row 5, HUD Continuum of Care boundary files?
+
+Options: (a) Open the [GIS Tools page](https://www.hudexchange.info/programs/coc/gis-tools/) in a signed-out browser. Read the notices beside the 2023, 2024 and 2025 links and any linked reuse policy. Supply the public wording, page addresses and retrieval time. If the pages say nothing about reuse, report that; if a page fails, identify it. Do not download an archive, sign in, accept terms or contact the helpdesk. (b) Leave the later file route unapproved. Retain the three header results. The two passing HUD GIS services remain available but end at the 2022 year label.
+
+Recommendation: (a). The file addresses work. What the droplet cannot read is the page that would show whether HUD's general public-domain rule has a file-specific exception or attribution notice.
+
+Blocked: The terms finding for the 2023, 2024 and 2025 national ZIP files, not the Ready result on HUD's GIS server. No credential or manual data download is needed.
+
+Done meanwhile: Tested all three addresses from Q-003. Each returned HTTP 200 with ZIP headers. They total 94,033,106 bytes. Each exceeds 10 MB, so none was downloaded. The [HUD Exchange policy address](https://www.hudexchange.info/website-privacy-policies/) and GIS Tools page both returned HTTP 404 on the droplet.
 
 Ruling:
