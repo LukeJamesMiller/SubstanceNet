@@ -702,7 +702,7 @@ Ruling: Under the owner decision in `288902b`, collect the 52 Ready rows and any
 
 Acted on: 2026-12-03, owner decision `288902b`.
 
-## Q-035 (open)
+## Q-035 (ruled)
 
 Asked: 2026-12-03
 
@@ -716,7 +716,10 @@ Blocked: Collection of the remaining historical files through the personal guest
 
 Done meanwhile: Verified all three version 17 originals and reconstructed all 94,409 election records. No guestbook details were submitted for you.
 
-Ruling:
+Ruling: Use the three validated version 17 originals only. Cancel the request for the 19 files from versions 1–16. Do not replace version 17 with version 20 or a later release.
+
+Acted on: 2026-12-03, 29ffead.
+
 ## Q-036 (open)
 
 Asked: 2026-12-04
