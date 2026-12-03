@@ -410,7 +410,7 @@ Ruling:Approved, option (a). Follow temporary download links issued by the offic
 
 Acted on: 2026-12-03, c8c95db.
 
-## Q-020 (open)
+## Q-020 (ruled)
 
 Asked: 2026-12-03
 
@@ -445,6 +445,7 @@ Version 17 is here: https://raw.githubusercontent.com/LukeJamesMiller/SubstanceN
 
 accessed 202612031415
 
+Acted on: 2026-12-03, 01517e8.
 
 ## Q-021 (ruled)
 
@@ -612,7 +613,7 @@ Ruling:option a
 
 Acted on: 2026-12-03, f1a3db8.
 
-## Q-030 (open)
+## Q-030 (ruled)
 
 Asked: 2026-12-03
 
@@ -628,7 +629,9 @@ Done meanwhile: Verified ten CMS resource receipts. The largest sized CSV is 786
 
 Ruling: option a
 
-## Q-031 (open)
+Acted on: 2026-12-03, 01517e8.
+
+## Q-031 (ruled)
 
 Asked: 2026-12-03
 
@@ -643,3 +646,37 @@ Blocked: The storage or scope decision for collection, not the Ready access find
 Done meanwhile: Verified the 12,370,801,169-byte header for the 2020–2024 ZIP and counted 1,198 separately listed tables. This edition was published in January 2026; its size is not the measured total for earlier releases. No archive was downloaded or split.
 
 Ruling: option a
+
+Acted on: 2026-12-03, 01517e8.
+
+## Q-032 (open)
+
+Asked: 2026-12-03
+
+Question: If row 29 is selected, how should SubstanceNet preserve the CMS Provider of Services file?
+
+Options: (a) Publish unchanged originals as public GitHub Release assets. Keep the manifest, addresses, sizes and hashes in Git. Split oversized assets losslessly if necessary. (b) Keep only the 21 Q4 files. They total 2,695,733,452 advertised bytes. This omits 48 quarterly files and any facility changes visible only between year ends. (c) Replace facility rows with county-by-family quarterly counts. This loses addresses, facility identifiers and certification details and requires separate geographic decisions. (d) Leave out row 29 and lose its facility and laboratory histories.
+
+Recommendation: (a). It preserves the quarterly facility records without placing an estimated 8.92 GB in Git history.
+
+Blocked: Storage or scope for collection, not the Ready access result. No transfer is requested now.
+
+Done meanwhile: The [inventory](access_test/row_29/research_20261203T193537Z-9fe6a610_33c6f4b00351/supplement.md) identifies 69 family-quarters. CMS advertises 3,203,754,769 bytes for 29 of them. The remaining 40 are unsized. No bulk file was downloaded.
+
+Ruling:
+
+## Q-033 (open)
+
+Asked: 2026-12-03
+
+Question: If row 50 is selected, how should SubstanceNet preserve the historical FCC Form 477 fixed broadband deployment releases?
+
+Options: (a) Publish unchanged originals as public GitHub Release assets. Split oversized files losslessly. Keep source and asset addresses, sizes, hashes and reassembly instructions in Git. (b) Keep only December reference dates. Among the ten [profiled versions](access_test/row_50/research_20261203T193537Z-9fe6a610_93497959a100/profile-counts.txt), this keeps four and loses six June versions, including both June 2020 revisions. (c) Replace provider, technology and block records with county availability summaries. This loses within-county coverage, provider identities and the separate advertised speeds. The summary definitions would need further decisions. (d) Leave the historical Form 477 files out and lose those block-level observations. None of these options establishes access or rights to the later Broadband Data Collection files.
+
+Recommendation: (a). The full-width CSV exports would require more than 10.89 GB for separators alone at the cached counts. Separate assets can retain every version without putting the payload in Git history.
+
+Blocked: Storage or scope for collection of historical releases, not the Ready historical API result.
+
+Done meanwhile: Checked 14 [publisher profiles](access_test/row_50/research_20261203T193537Z-9fe6a610_93497959a100/supplement.md), including ten versions for nine dates in 2017–2021. Neither compressed archive sizes nor a working later county file were verified. No bulk data were downloaded.
+
+Ruling:
