@@ -101,3 +101,5 @@ The catalog methodology URLs for [QIES](evidence/qies-method.json), [iQIES](evid
 ## Storage follow-up
 
 CMS advertises 3,203,754,769 bytes for 29 of 69 identified family-quarters. The 8.92 GB total is an estimate; 40 files are unsized. The Q1 2025 QIES filename still conflicts with its family label. Verify its contents, original release dates and remaining sizes if selected. The three public-domain API tests stand. See the [storage evidence](../research_20261203T193537Z-9fe6a610_33c6f4b00351/supplement.md).
+
+Storage or scope for collection awaits [Q-032](../../../QUESTIONS.md#q-032-open). This does not change the passing access test.

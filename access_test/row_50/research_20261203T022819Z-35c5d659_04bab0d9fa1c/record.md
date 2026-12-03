@@ -59,3 +59,5 @@ October identifies the project specification, not an FCC release month.
 ## Storage follow-up
 
 Ten historical versions have 727,842,533 cached rows. Full-width uncompressed CSV separators alone would require 10,896,938,854 bytes. Compressed sizes remain unverified. The nationwide tab returned 403 and the unsigned specification request returned 401. Three Box preview copies have sanitized receipts but their originals were not preserved in private quarantine. The worker exhausted its call limit. The historical route passes; seek an official dated county release and check its terms before testing the newer product. See the [storage evidence](../research_20261203T193537Z-9fe6a610_93497959a100/supplement.md).
+
+Storage or scope for collection awaits [Q-033](../../../QUESTIONS.md#q-033-open). This does not change the passing access test.

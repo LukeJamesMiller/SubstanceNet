@@ -12,6 +12,7 @@ SENSITIVE_FIELD = re.compile(
 )
 MARKER = b'[REDACTED INCIDENTAL WEBSITE CREDENTIAL]'
 MANIFEST = EVIDENCE / 'box-redactions.json'
+QUARANTINE = Path.home() / '.substancenet-private-quarantine' / EVIDENCE.parent.name
 
 
 def sanitize():
@@ -44,13 +45,21 @@ def sanitize():
         assert content.count(MARKER) == 0 and sanitized.count(MARKER) == sum(counts.values())
         safe_path = EVIDENCE / f'{name}.sanitized.html'
         safe_path.write_bytes(sanitized)
+        # Never remove the original before independently verifying a private copy.
+        QUARANTINE.mkdir(mode=0o700, parents=True, exist_ok=True)
+        assert QUARANTINE.stat().st_mode & 0o077 == 0
+        original = QUARANTINE / receipt['sha256']
+        with original.open('xb') as output:
+            output.write(content)
+        original.chmod(0o600)
+        assert original.read_bytes() == content
         raw_path.unlink()
         receipt['sanitized'] = {
             'path': safe_path.name, 'sha256': hashlib.sha256(sanitized).hexdigest(),
             'bytes': len(sanitized), 'counts_by_field': counts,
             'method': 'Exact-string replacement of detected values in all occurrences',
         }
-        receipt.update(body=None, note='Original website response not retained in worker artifacts. '
+        receipt.update(body=None, note='Original website response verified in private quarantine. '
                        'The outer size and hash identify the original, not the sanitized copy.')
         receipt_path.write_text(json.dumps(receipt, indent=2) + '\n')
     # Verify that no known value can escape through another worker artifact.
