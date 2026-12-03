@@ -1,5 +1,5 @@
 # SubstanceNet
 
-SubstanceNet is a county-level dataset under development for substance-use research in the United States. The current phase tests access to the 61 rows in [`protocols/candidate_sources.md`](protocols/candidate_sources.md). These are candidates, not a fixed source list.
+SubstanceNet is a county-level dataset under development for substance-use research in the United States. [Section 3 of the specification](protocols/dataset_specification.md#3-fixed-source-list) fixes 52 sources for the first collection. The [access summary](access_test/SUMMARY.md) covers all 61 candidates.
 
-See [`access_test/SUMMARY.md`](access_test/SUMMARY.md) for the results. Each investigated row links to its evidence. The [project status](STATUS.md) gives the next unit of work. The repository does not yet contain collectors, a snapshot, or a dataset class.
+Collection is in progress. `python3 collectors/census_gazetteer.py first-2025-12 2025-12` fetches the national Census Gazetteer county archives for 2016–2025 into a new snapshot directory. An existing source directory is never overwritten. The collector uses the Python standard library. See [project status](STATUS.md) for the snapshot checks and outstanding work. No dataset class or default parameters have been published.
