@@ -362,3 +362,19 @@ Blocked: Scope and further access testing of CAINC35 only. The published ZIP pat
 Done meanwhile: Verified separate 2025 county personal income and real GDP values through BEA's signed-out form. Both selectors offered all nine years from 2017 through 2025. No CAINC35 archive body was requested.
 
 Ruling:
+
+## Q-018 (open)
+
+Asked: 2026-12-03
+
+Question: Will you check the county-file inventory and reuse notices for row 45, Eviction Lab, in a signed-out browser?
+
+Options: (a) Open the [national download index](https://data-downloads.evictionlab.org/#estimating-eviction-prevalance-across-us/). Find the county filing files. Record the public addresses, retrieval time, periods, which files are observed or modeled, sizes if listed, and the exact notices about analysis and redistribution. Report unavailable pages or absent notices. Do not download data, submit an email address, sign in or accept terms. (b) Leave the national county route untested unless a permitted automated route becomes available.
+
+Recommendation: (a). The [download index](https://data-downloads.evictionlab.org/robots.txt) and [file host](https://eviction-lab-data-downloads.s3.amazonaws.com/robots.txt) both disallow automated access. The older FAQ warns against statistical analysis of its modeled estimates; it does not establish the conditions on the July 2022 edition.
+
+Blocked: Verification of the county-file terms and route, not approval of a license or a manual data download. No credential is requested.
+
+Done meanwhile: Verified the publisher’s documentation of the 2000–2018 national series, including two years in scope. No county file or header was requested. The separate weekly and monthly tracking files do not establish national county coverage for 2019–2025.
+
+Ruling:
