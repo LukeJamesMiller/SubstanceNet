@@ -30,6 +30,9 @@ UNITS = ('identifier', 'abbreviation', 'name', 'people', 'classification code', 
 ARTICLE = re.compile(rb'<article\b.*?</article>', re.S)
 
 
+CHART_VERSION = re.compile(rb'(/media/28495/108333-chart-image-file\.png)\?v=[0-9]+')
+
+
 def receipt(stem):
     """Read the saved public address and evidence receipt."""
     return json.loads((EVIDENCE / (stem + '.json')).read_text())
@@ -116,7 +119,8 @@ def collect(label, end_month):
             assert rules.can_fetch(USER_AGENT, info['request'])
             baseline, = ARTICLE.findall(path.read_bytes())
             current, = ARTICLE.findall(download(info['request']))
-            if baseline != current:
+            # The chart image has a rotating cache query. Preserve its target and all policy wording.
+            if CHART_VERSION.sub(rb'\1', baseline) != CHART_VERSION.sub(rb'\1', current):
                 raise RuntimeError('Changed source article; skipped before data retrieval: ' + info['request'])
         terms.append(dict(path=str(path.relative_to(ROOT)), sha256=info['sha256'], accepted=False))
     commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
