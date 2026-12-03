@@ -2,7 +2,7 @@
 
 **Row:** [27](../../../protocols/candidate_sources.md).
 
- **Source:** [HRSA shortage area designations](https://data.hrsa.gov/topics/health-workforce/shortage-areas). This record covers primary medical care and mental health. It does not test dental designations or Medically Underserved Areas and Populations.
+**Source:** [HRSA shortage area designations](https://data.hrsa.gov/topics/health-workforce/shortage-areas). This record covers primary medical care and mental health. It does not test dental designations or Medically Underserved Areas and Populations.
 
 **Result:** Needs Luke. HHS publisher metadata identifies the Open Database License for the HRSA Data Warehouse and a separate address tool. The directly published data and notice pages do not specify the license for each file. The share-alike condition is a substantive decision. No designation table, geographic feature or form result was downloaded. See [Q-016](../../../QUESTIONS.md#q-016-open). Historical coverage remains a separate technical gap.
 

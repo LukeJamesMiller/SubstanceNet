@@ -3,7 +3,7 @@
 | Field | Finding |
 |---|---|
 | Row | 29 in [the candidate list](../../../protocols/candidate_sources.md). |
-| Source | CMS Provider of Services file. |
+| Source | CMS Provider of Services file. See [CMS catalog][catalog]. |
 | Official pages | [CMS QIES][qies], [CMS iQIES][iqies], [CMS CLIA][clia], and the [CMS version 1.1 catalog][catalog]. The [documentation and policy sections](#documentation-and-terms) identify the official methodology, dictionaries, and access policies. |
 | Routes | Public date-specific record APIs and bulk CSVs are listed by quarter in [the extracted catalog inventory](catalog-inventory.json). CMS also lists a `latest` API alias for each family. The three product pages are public browser entry points. The catalog lists no separate manual-only file or applicant route for these titles. |
 | Barrier | None for the [three tested APIs](#test-fetches) or listed direct CSV URLs. The [CMS API FAQ][faq] says, “No, you do not need to register for an API key.” An account, consent dialog, payment, signed agreement and manual download were not needed. |
@@ -24,8 +24,8 @@
 | Definition breaks | Do not concatenate the families as interchangeable facilities. CMS [iQIES resources and Q4 2025 methodology](#definition-breaks) document a change of provider categories. The exact transition and overlap for every provider category are not verified. |
 | Size | [Size evidence](#size) gives ten CMS-reported file sizes and a rough in-scope estimate of 1.54 GB QIES, 0.76 GB iQIES, and 6.52 GB CLIA (8.82 GB total if all families were selected). Largest confirmed in-period file among sizes checked: 217,293,360 bytes (CLIA Q4 2025). The true maximum and aggregate are not stated in the catalog. |
 | Rate limits | [CMS robots][robots]: `Crawl-delay: 10`. The [API FAQ][faq] says 1,000 rows by default and up to 5,000 per request, recommends fewer requests on HTTP 429, and advises incremental randomized back-off on 5xx. A requests-per-time API quota is not stated. |
-| Needs from Luke | None for the tested routes. The fixed-source-list decision still precedes collection. If selected, verify full inventory sizes and decide how to handle any repository-wide size barrier before collection. |
-| Result | **Ready.** Each catalog title has a public-domain license and a working dated API. Readiness does not establish every historical quarter, original release date, exact geography vintage, or full bulk size. |
+| Needs from Luke | None for the tested routes. The fixed-source-list decision still precedes collection. If selected, verify full inventory sizes and decide how to handle any repository-wide size barrier before collection. See [CMS API FAQ][faq]. |
+| Result | **Ready.** Each catalog title has a public-domain license and a working dated API. Readiness does not establish every historical quarter, original release date, exact geography vintage, or full bulk size. See [API tests](#test-fetches). |
 
 ## Quarterly inventory
 
