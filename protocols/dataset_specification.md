@@ -106,6 +106,10 @@ For row 51 ([Q-020](../QUESTIONS.md#q-020-open)): Luke may perform the signed-ou
 
 For row 53 ([Q-021](../QUESTIONS.md#q-021-ruled)): Follow the official package redirects for its license and README only after checking destination rules. Keep signed queries in memory. Record the public request, destination host and path, time, hash and withheld-query label. Read and report the terms. This does not accept the license or authorize a county-data download.
 
+For row 60 ([Q-023](../QUESTIONS.md#q-023-ruled)): Follow the January 2026 signed redirect in memory for a HEAD request only after checking destination rules. Record sanitized provenance. Do not download the body or include 2026 observations. Preserve historical failures. Do not repeat the failed October 2021 request without a new lead.
+
+For row 56 ([Q-024](../QUESTIONS.md#q-024-ruled)): Inventory and size the original compressed files and prepare automated downloading and publication. If selected, verify and publish the originals automatically as GitHub Release assets within platform limits. Keep the collector, file manifest, source and release addresses, sizes, checksums and provenance in Git. Do not filter job types or replace observations with aggregates. No manual download or further storage decision is required. Record concrete capacity or platform failures and the required remedy in `STATUS.md`. Continue unaffected work.
+
 ### 2.4 Test fetch
 
 - A test fetch is the smallest real request that proves a route returns the data. One file is enough. One API call for one county and one period is enough.

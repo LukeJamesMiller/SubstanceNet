@@ -10,7 +10,7 @@ Access test. No source list has been fixed. No collector, snapshot, or dataset c
 
 ## Finished
 
-61 of 61 candidates have been investigated. Of 54 assessed rows, 49 are Ready, one is Out and four have owner handoffs or newly approved tests pending. Seven additional rows are technically Deferred.
+61 of 61 candidates have been investigated. Of 53 assessed rows, 49 are Ready, one is Out and three await Luke. Eight additional rows are technically Deferred.
 
 - [Row 1: Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk](access_test/row_01/record.md). Ready. Four file requests returned data.
 - [Row 2: Census county population estimates](access_test/row_02/record.md). Ready by bulk file. The main workbook and the suggested extension for age, sex, and race returned data in separate tests. Neither file route needs a key.
@@ -180,25 +180,31 @@ The dated investigations above describe the barriers before the new rulings. The
 
 The owner uploaded `CAINC35.zip` in `ed6fd84`. It is 22,604,331 bytes. Do not copy it into the access test. Q-027 still awaits the ruling and browser provenance; the upload alone does not verify the source address or retrieval time.
 
-Q-023 and Q-024 still need implementation. Q-020 awaits the corrected original. Q-027 through Q-029 await rulings. New row 14 and row 15 browser notes are now in the checkout. Recheck these before retrying a failed route. Inventory LEHD and prepare release automation without collecting any files. Check large-source storage for rows 18 and 47. Seven sources remain technically Deferred. Collection waits for a fixed-list ruling.
+- Row 15: Both CSV controls were observed but neither was activated. Neither numerical response nor an export address was supplied. The separate droplet tests remain HTTP 403. Wait for a new official export address or a material access change; do not substitute national or county observations. [Evidence](access_test/row_15/research_20261203T193537Z-9fe6a610_fd769b89c993/supplement.md).
+
+- Row 56: The current Census directories list 4,764 original archives across 397 workplace-years. Their estimated compressed total is 22.96 GB. No 2025 file was listed. The March 2016 originals are not verified. Eight annual release groups fit the planned asset limits. A simulated transfer passed. No live GitHub Release was created or tested. [Evidence](access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/supplement.md).
+
+- Row 60: The authorized January 2026 HEAD returned HTTP 200, text/csv, Content-Length 245,352,210. No body was requested. All three in-period archive tests remain HTTP 404. Wait for a new publisher-confirmed historical address or changed access; do not include 2026 observations. [Evidence](access_test/row_60/research_20261203T193537Z-9fe6a610_d31519b1c9c3/supplement.md).
+
+Q-020 awaits the correct file. Q-027 through Q-029 await owner action. Register the row 14 browser evidence and address storage for rows 18 and 47. Collection remains gated.
 
 <!-- substancenet-supervisor-status:start -->
 ## Supervisor Status
 
 - **State:** running
 - **Run:** 20261203T193537Z-9fe6a610
-- **Updated (UTC):** 2026-12-03T19:48:58.066620+00:00
-- **Completed work units:** 2
+- **Updated (UTC):** 2026-12-03T19:59:38.409107+00:00
+- **Completed work units:** 3
 - **Source progress:** 61/61 investigated; 49 Ready; 7 Deferred; 4 Needs Luke; 0 No route; 1 Out
 - **Run report path:** results/20261203T193537Z-9fe6a610.md
-- **Run API estimate:** $5.614776
-- **Project API estimate:** $114.418484
+- **Run API estimate:** $8.208694
+- **Project API estimate:** $117.012402
 
 **Latest source investigations (subject to coordinator review)**
 
-Row 45: complete. Registered and validated the Q-018 browser capture offline. It contains a rendered inventory of 15 objects, including separate county modeled-estimate and proprietary CSVs labeled 2000–2018, each listed at 4 MB. The publisher declares ODC-BY 1.0 and supplies the required citation. The capture does not establish exact file sizes, browser retrieval time, or successful file access. The documented robots exclusions still prevent an automated test. No network requests, downloads, or form submissions occurred. Q-018 can close as a documentation handoff; row 45 still needs a manual file test.
-Row 51: complete. Keep row 51 Needs Luke under Q-020. All three ZIP members passed integrity and publisher checksum checks, but the returns member is the version 20 original CSV (file 13573089), released in 2026 and 10,222,208 bytes uncompressed. The requested version 17 original (file 13256842) is an 8,614,032-byte TSV, not a CSV, and is absent. The supplement records the archive provenance, member hashes, and observed version 20 coverage and markers. The existing handoff still needs the unchanged version 17 original, unsigned source address, and browser retrieval time. No network requests were made and no guestbook answers were copied.
-Row 53: complete. Implemented Q-021 for documentation only. The storage robots request returned HTTP 403, which sets no robots rule under Q-002. Both signed document requests returned HTTP 200. The license and README PDFs were retained unchanged, parsed, and verified against their recorded sizes and SHA-256 hashes. Signed queries were not retained. No county CSV request was made. Recommend Needs Luke: the license permits redistribution but requires recipients to receive and remain subject to the license, and prohibits uses that could identify individuals, including through data linkage.
+Row 15: complete. Registered the Q-012 browser notes and root provenance. The offline validator passed for each medicine and confirmed that the package contains documentation only: both CDC state tables and CSV buttons were observed, but neither button was activated and neither export URL or numerical response was supplied. The prior buprenorphine GET returned HTTP 403 (479 bytes); the prior naloxone GET returned HTTP 403 (483 bytes). Both denial receipts and hashes were verified. No routes were retried. Keep row 15 Deferred under the existing Q-012 authorization until a new official export route is identified or access conditions change.
+Row 56: partial. Source API-call limit reached. Preserved artifacts require review.
+Row 60: complete. Q-023 is implemented. After verifying the applicable robots evidence, the unsigned broker HEAD returned HTTP 302 and the signed storage HEAD returned HTTP 200 with Content-Type text/csv and Content-Length 245,352,210, matching the catalog. No data body was requested or saved, no signed query was retained, and all four offline checks passed. The January 2026 release is outside the collection period. Recommend Deferred for row 60: all three historical HTTP 404 results remain unchanged and no in-scope route has passed. Close Q-023 and retry historical access only when a new publisher-confirmed route or changed access evidence is available.
 
 **Reason**
 

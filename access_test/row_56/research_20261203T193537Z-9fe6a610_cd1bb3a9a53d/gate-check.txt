@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_worktrees/20261203T193537Z-9fe6a610/row_56_cd1bb3a9a53d/access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/transfer_draft.py", line 544, in <module>
+    main()
+  File "/home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_worktrees/20261203T193537Z-9fe6a610/row_56_cd1bb3a9a53d/access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/transfer_draft.py", line 535, in main
+    approved = activation(options.snapshot)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_worktrees/20261203T193537Z-9fe6a610/row_56_cd1bb3a9a53d/access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/transfer_draft.py", line 122, in activation
+    approved = json.loads(read_control_path(ACTIVATION))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_worktrees/20261203T193537Z-9fe6a610/row_56_cd1bb3a9a53d/access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/transfer_draft.py", line 117, in read_control_path
+    return read_git(['show', f'{CONTROL_REF}:{path}'])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_worktrees/20261203T193537Z-9fe6a610/row_56_cd1bb3a9a53d/access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/transfer_draft.py", line 111, in read_git
+    require(result.returncode == 0, 'Approved activation/ref is missing; no transfers authorized')
+  File "/home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_worktrees/20261203T193537Z-9fe6a610/row_56_cd1bb3a9a53d/access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/transfer_draft.py", line 51, in require
+    raise RuntimeError(message)
+RuntimeError: Approved activation/ref is missing; no transfers authorized
+Gate refusal verified; no staging directory was created.

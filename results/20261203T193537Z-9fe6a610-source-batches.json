@@ -823,5 +823,776 @@
     "parallelism": 3,
     "review_required": true,
     "checkpoint_path": "/home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T193537Z-9fe6a610/batch_0003.json"
+  },
+  {
+    "results": [
+      {
+        "row": 15,
+        "status": "complete",
+        "summary": "Registered the Q-012 browser notes and root provenance. The offline validator passed for each medicine and confirmed that the package contains documentation only: both CDC state tables and CSV buttons were observed, but neither button was activated and neither export URL or numerical response was supplied. The prior buprenorphine GET returned HTTP 403 (479 bytes); the prior naloxone GET returned HTTP 403 (483 bytes). Both denial receipts and hashes were verified. No routes were retried. Keep row 15 Deferred under the existing Q-012 authorization until a new official export route is identified or access conditions change.",
+        "record": "access_test/row_15/research_20261203T193537Z-9fe6a610_fd769b89c993/supplement.md",
+        "proposed_questions": [],
+        "api_calls": 9,
+        "review_required": true,
+        "artifact_paths": [
+          "access_test/row_15/research_20261203T193537Z-9fe6a610_fd769b89c993/supplement.md",
+          "access_test/row_15/research_20261203T193537Z-9fe6a610_fd769b89c993/validate_q012_browser.py"
+        ],
+        "validation_errors": [],
+        "elapsed_seconds": 122.204,
+        "artifacts": [
+          {
+            "path": "access_test/row_15/research_20261203T193537Z-9fe6a610_fd769b89c993/supplement.md",
+            "bytes": 10480,
+            "sha256": "c1b6b680bbfbefba7f14e0d469c18ffbb52cecd60a3e928b06cafc29b2e1e23e"
+          },
+          {
+            "path": "access_test/row_15/research_20261203T193537Z-9fe6a610_fd769b89c993/validate_q012_browser.py",
+            "bytes": 9039,
+            "sha256": "48d4ed27401a250a336b8f4ea594251e66821fea65218fa6fc5933fee924a269"
+          }
+        ],
+        "recovery_path": null
+      },
+      {
+        "row": 56,
+        "status": "partial",
+        "summary": "Source API-call limit reached. Preserved artifacts require review.",
+        "record": null,
+        "proposed_questions": [],
+        "api_calls": 24,
+        "review_required": true,
+        "artifact_paths": [
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/check_offline.py",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/checks.txt",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/dry-run.txt",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/head-ca_od_main_JT00_2018.csv.gz.json",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/head-ca_od_main_JT00_2019.csv.gz.json",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/head-ca_od_main_JT00_2022.csv.gz.json",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/head-ca_od_main_JT00_2023.csv.gz.json",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes7-ca-od.json",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes7-ca-od.response",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes7-ca-version.json",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes7-ca-version.response",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes72-technical.json",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes72-technical.response",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-ak-od.json",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-ak-od.response",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-al-od.json",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-al-od.response",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-ar-od.json",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-ar-od.response",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-az-od.json",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-az-od.response",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-ca-version.json",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-ca-version.response",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-co-od.json",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-co-od.response",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-ct-od.json",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-ct-od.response",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-de-od.json",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-de-od.response",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-ga-od.json",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-ga-od.response",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-hi-od.json",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-hi-od.response",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-ia-od.json",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-ia-od.response",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-id-od.json",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-id-od.response",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-il-od.json",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-il-od.response",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-in-od.json",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-in-od.response",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-ks-od.json",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-ks-od.response",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-ky-od.json",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-ky-od.response",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-la-od.json",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-la-od.response",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-ma-od.json",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-ma-od.response",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-md-od.json",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-md-od.response",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-me-od.json",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-me-od.response",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-mi-od.json",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-mi-od.response",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-mn-od.json",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-mn-od.response",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-mo-od.json",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-mo-od.response",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-ms-od.json",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-ms-od.response",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-mt-od.json",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-mt-od.response",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-nc-od.json",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-nc-od.response",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-nd-od.json",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-nd-od.response",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-ne-od.json",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-ne-od.response",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-nh-od.json",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-nh-od.response",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-nj-od.json",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-nj-od.response",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-nm-od.json",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-nm-od.response",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-nv-od.json",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-nv-od.response",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-oh-od.json",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-oh-od.response",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-ok-od.json",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-ok-od.response",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-or-od.json",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-or-od.response",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-pa-od.json",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-pa-od.response",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-ri-od.json",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-ri-od.response",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-sc-od.json",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-sc-od.response",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-sd-od.json",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-sd-od.response",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-tn-od.json",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-tn-od.response",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-ut-od.json",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-ut-od.response",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-va-od.json",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-va-od.response",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-vt-od.json",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-vt-od.response",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-wa-od.json",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-wa-od.response",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-wi-od.json",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-wi-od.response",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-wv-od.json",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-wv-od.response",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/gate-check.txt",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/inventory.py",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/lodes72-technical-extract.txt",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/lodes8-od-inventory.csv",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/supplement.md",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/transfer_draft.py",
+          "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/workplace-receipts.json"
+        ],
+        "validation_errors": [],
+        "elapsed_seconds": 516.223,
+        "artifacts": [
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/check_offline.py",
+            "bytes": 10308,
+            "sha256": "c0a0965b846dca6cbad106f467455ba121cd96506f287445306ccb556be2d95f"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/checks.txt",
+            "bytes": 1131,
+            "sha256": "bcb3c42286fac1bdc9f50c937df579526ed4c2a8433201c7dfc7a2df3d923966"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/dry-run.txt",
+            "bytes": 1000,
+            "sha256": "b9dfc7b339728aee05c1ef55d476b01308672e8974df19d4502e8f1a2c379631"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/head-ca_od_main_JT00_2018.csv.gz.json",
+            "bytes": 427,
+            "sha256": "cab80921d8c732e00691a6219a332bdf1c78cf32721a6472075c2f5a8834bef2"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/head-ca_od_main_JT00_2019.csv.gz.json",
+            "bytes": 427,
+            "sha256": "51d2c579bc8e550d806f725d9990098621450a2dc4e168dbd3f2ff0f8eccf8ad"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/head-ca_od_main_JT00_2022.csv.gz.json",
+            "bytes": 427,
+            "sha256": "0075ce6ba3c9931c6ec527301502d41e6bf50776cdb79f5d64204ec712958e1a"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/head-ca_od_main_JT00_2023.csv.gz.json",
+            "bytes": 427,
+            "sha256": "e16506fa1078ab3102805faef88fec04b6dba5ebc1ebd5505e9dee7189b39b3b"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes7-ca-od.json",
+            "bytes": 455,
+            "sha256": "c639063084c0f00255e544eb8a161479fe341a8099cdc0a969edcb462383db40"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes7-ca-od.response",
+            "bytes": 68631,
+            "sha256": "55ba145a6f484b14e1b7eaee9eecaf145eddf96c87caaabebb3a5c1b28b05139"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes7-ca-version.json",
+            "bytes": 546,
+            "sha256": "ea710da8be7a59494cc1b79cb3924f6fb8da941913d386e42f6d69920213f887"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes7-ca-version.response",
+            "bytes": 125,
+            "sha256": "294a7c738f2d28c43f39ee1e7483d069b4fdd835eb0aeec2ba33f6fe1449f1ad"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes72-technical.json",
+            "bytes": 545,
+            "sha256": "0acb71b5779836a450b6f6690895a3c8ee7996ef760cf34fd584b9a8d474714a"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes72-technical.response",
+            "bytes": 61494,
+            "sha256": "e0eaaad0d27af2b1daa7d801f3aaf330dbad1d438c30751ced6ae695f0bf16c7"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-ak-od.json",
+            "bytes": 455,
+            "sha256": "f1e2556808f5c3a8fac12542459830b5047a4e1f9f5381919f5760110eb14897"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-ak-od.response",
+            "bytes": 96583,
+            "sha256": "0815275eda0fb880bdb92abc504fba034450d6dbc4ea85ccd7824c791826b94d"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-al-od.json",
+            "bytes": 456,
+            "sha256": "7baefe887de58624c0dffc818cff199412fdb1486ad96c204780bde67039c2fc"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-al-od.response",
+            "bytes": 143239,
+            "sha256": "84b56aa167e807a4204b972e5c20cc51f7042f34087414a92fadf8e0b714d4b7"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-ar-od.json",
+            "bytes": 456,
+            "sha256": "48b26069fb7707cc51a2c977972eabd5fe1c5dd6a0dbacb5602f949187f73cc5"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-ar-od.response",
+            "bytes": 143239,
+            "sha256": "09eb32f65f5cf3c86895e51a5cfed261a8a24b4012131fc171e6a7e8f87655c1"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-az-od.json",
+            "bytes": 456,
+            "sha256": "fe2038ece86cd35d4e73a9f5b0fa2b0e3e1bfdef54074cbe341379e17fdd699b"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-az-od.response",
+            "bytes": 135463,
+            "sha256": "3181b57accfee5c3cc812ed8f5dd385c0b83d89c632a6415676c2e2205c2dfe8"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-ca-version.json",
+            "bytes": 546,
+            "sha256": "e16eeaee341d7ebdb2987781512ac9ffd71dcc55773111855f22ff46f91db65a"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-ca-version.response",
+            "bytes": 125,
+            "sha256": "d32ca6c60b0a8f4bc44531626af2c32430098f09278b03a12f70bf0b60d6b2e9"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-co-od.json",
+            "bytes": 456,
+            "sha256": "80a1a870d2b5c6766382550f68db263a38b0121025f89fb1a50dcfaa9fb49bb4"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-co-od.response",
+            "bytes": 143239,
+            "sha256": "323e20226704fc5657922f5a76254e2684ae49b059456c393af4be6b4d38ae5e"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-ct-od.json",
+            "bytes": 456,
+            "sha256": "0bfeada2dae13066c3cfe50a11a63802f2d31ba411ab847c88505a19dc1c70f0"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-ct-od.response",
+            "bytes": 143239,
+            "sha256": "9b74839efec95723ba605a81a5a81f0e34b18c85ff3d92e9b66024c5cedbf94e"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-de-od.json",
+            "bytes": 456,
+            "sha256": "2725b3f4b464f9aea88096a40376022e95016614992407f50fc6366d04b75b7d"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-de-od.response",
+            "bytes": 143239,
+            "sha256": "2f128f057c0516e9525487ddf349edf556b8e1e5f1a3f311629072ade2441e88"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-ga-od.json",
+            "bytes": 456,
+            "sha256": "c3365879cf99aaaa4777e4556d53bbcc4ccbce2e07fc2a59fe8e0dac09a65555"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-ga-od.response",
+            "bytes": 143239,
+            "sha256": "2d9245117f49faef873b56c56d999849c274b1ff4e745e00f0f8dd862336f8e8"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-hi-od.json",
+            "bytes": 456,
+            "sha256": "07297190b85ac60bfe6cdeb07bb3179ebc5137597630bddffcca3b8a2d74334b"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-hi-od.response",
+            "bytes": 143239,
+            "sha256": "cc1f9340fe941f8995fe8778280234b1a96bf62d0078841ffe9e1f415a333152"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-ia-od.json",
+            "bytes": 456,
+            "sha256": "c198a92df58deecdbcf65605272d8d787659ef019fb1336a1f82dab60ea23881"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-ia-od.response",
+            "bytes": 143239,
+            "sha256": "90451d7caa30aa764c1a7439d21b79ac078262d4399443eb3549737a75a3ec9d"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-id-od.json",
+            "bytes": 456,
+            "sha256": "2d7a9497b30919c893ac7bd9336168b37555f28c58a7f6d75f92cd010c619d13"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-id-od.response",
+            "bytes": 143239,
+            "sha256": "7fa417c83bb575d3210f64ea25819f1932fbed4465057b687333002268e407b6"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-il-od.json",
+            "bytes": 456,
+            "sha256": "9cefc05a630fc4f416b3f4f6add3a29de88f9c35d03db4b3fdad340bf45a05b1"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-il-od.response",
+            "bytes": 143239,
+            "sha256": "f68488ac403145e62f906e434b46f53d96bd9baffc204f2fed0ef08561dc3fc7"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-in-od.json",
+            "bytes": 456,
+            "sha256": "d4a215cff7051317960dc6296d9d86725a161003574eed572340e5f0138fd3e8"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-in-od.response",
+            "bytes": 143239,
+            "sha256": "752fca4ff3e6bfa8d34cf93acc4afb5684548cc6e1402b380f7014baf52e92ef"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-ks-od.json",
+            "bytes": 456,
+            "sha256": "1cdbef78a45119d44b24f757c61e4314bd86cf1deaa76362b1e166a483dbf803"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-ks-od.response",
+            "bytes": 143239,
+            "sha256": "670b788b52bf2a9c49d13893c22ca1be8f2bf0cdcbf1ce75db1f491a6a7fda02"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-ky-od.json",
+            "bytes": 456,
+            "sha256": "ceb91e79bdfa249b275d11e69847a684039f8a476a67075be39fc0b0ba7735f3"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-ky-od.response",
+            "bytes": 143239,
+            "sha256": "2a633a33a0661050eca4582e5f3ea640d0f3a27c13fcea90d7a8e67de0117dbe"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-la-od.json",
+            "bytes": 456,
+            "sha256": "0932bf6bb60e438261d0859f744e739520e42bc94e5160e797b5c07a2b5f3714"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-la-od.response",
+            "bytes": 143239,
+            "sha256": "ea81cd2c45e6954c5b3a684b83725e964d0ffb26595c3fd69bad3ca1501b8308"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-ma-od.json",
+            "bytes": 456,
+            "sha256": "be6b5ae111a04266a04fbddd058274602e91323028df60f026db659a254996c0"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-ma-od.response",
+            "bytes": 139343,
+            "sha256": "4217566eab8570337e05c34383dd3411c25dd958bd76ad1576c7ea97e5812d8a"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-md-od.json",
+            "bytes": 456,
+            "sha256": "2945927e36259968f90c23884bc262308d4e13b1320e1b1c5222810289ca7a37"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-md-od.response",
+            "bytes": 143239,
+            "sha256": "e196ddee7119c2e961aab0e7212b6030ed004f39ec16aa5264452b499cf2ead3"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-me-od.json",
+            "bytes": 456,
+            "sha256": "49ecd78a1329f6b65806fc6b4600211322303ff894b777806769673080c4ad92"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-me-od.response",
+            "bytes": 143239,
+            "sha256": "87a358a24d0c0ca50b4ea134d112ca8dea57f131196d7185222cd82bd51dad10"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-mi-od.json",
+            "bytes": 456,
+            "sha256": "cb739c2fa663506a6abf3e7b6c60252f62c91f7b7296f21a6f53c73dfa3d573b"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-mi-od.response",
+            "bytes": 125743,
+            "sha256": "367ae6531697ae77f488757fceb7314cff259f760c3ac0a2123ac5ac53bc21dc"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-mn-od.json",
+            "bytes": 456,
+            "sha256": "20515f0d6209a9f96c44b31e258be3b675a6a9f4a79374a843f613287a34c9f0"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-mn-od.response",
+            "bytes": 143239,
+            "sha256": "ecb8f837a5f9e3149f1f2b334e65c53497912c424918d844b34d00f942ec4435"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-mo-od.json",
+            "bytes": 456,
+            "sha256": "27976baa72a6f2f6019d6b32bcafdc70bd7e2cde2ca394c69cd6b9392a3bc1e0"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-mo-od.response",
+            "bytes": 143239,
+            "sha256": "7d6b0dfdb9a3e58862c6673112a72129d2d510310a77a087e5679f70e0394798"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-ms-od.json",
+            "bytes": 456,
+            "sha256": "33da3a4822488fd94336945d1da9cfef25c0e1b6ce443f1524795f9a55c12bc8"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-ms-od.response",
+            "bytes": 135463,
+            "sha256": "526267901ceec2849ebf50eb2ba0b325464a56542b972bbd48d638519eea4c5a"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-mt-od.json",
+            "bytes": 456,
+            "sha256": "01c1e659fe78544568f1e872a656ccffc5845a3676c99eea29361a51be892cad"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-mt-od.response",
+            "bytes": 143239,
+            "sha256": "1f5549291b8d18d21483a25c38359d155648096acea0fc3a823341bbff7d243f"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-nc-od.json",
+            "bytes": 456,
+            "sha256": "c82005eb4453e6002e9c43c846e4ce6d44f3d73c853b7dc522c9182bae92bdc8"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-nc-od.response",
+            "bytes": 143239,
+            "sha256": "e5c38d933be8c40bea125a4e44dbcca407d8d5830c2bf8634d139423cecb8170"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-nd-od.json",
+            "bytes": 456,
+            "sha256": "37325a480e3ab55d72aabb484f82f226f1f3214ed11eff80f98836a40e7dfae7"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-nd-od.response",
+            "bytes": 143239,
+            "sha256": "0e71ebaaf6a2ec934e621da3ce6a9c2cc4a2e46ff868c614e3bc3da9efd89910"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-ne-od.json",
+            "bytes": 456,
+            "sha256": "dac31f0ac25265af833be966ae4821dc4f711870b524a545cd1dbdce73d24cff"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-ne-od.response",
+            "bytes": 143239,
+            "sha256": "30bc652b8b5f241d17b3ff0a35240bfcb3ff8d11a13037765f73d575610be918"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-nh-od.json",
+            "bytes": 456,
+            "sha256": "2adb7fc790098ad7d0f62b3706d673c0b4c172a384aa063c01d1971f9b70f212"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-nh-od.response",
+            "bytes": 139351,
+            "sha256": "8588ec463547e844700bfc40592192bf1d968e3acb283b376852ecd66829126f"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-nj-od.json",
+            "bytes": 456,
+            "sha256": "ecf04ef343417227f58bb46a2790b140093305e677a7c57bd380d32487e173a6"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-nj-od.response",
+            "bytes": 143239,
+            "sha256": "02ed1df4dcbda15124a129580b3aefc01d2c243b73c946da1e9560cb6bf5ea7a"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-nm-od.json",
+            "bytes": 456,
+            "sha256": "3a5eed0d4e43edd7e549646079b649d7f920432e09674248ad813eb91d08d6b8"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-nm-od.response",
+            "bytes": 143239,
+            "sha256": "a39242258f1417e0196263ff085fd8010cfe685f49874d95a70c2c74071c5805"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-nv-od.json",
+            "bytes": 456,
+            "sha256": "6fd992fc345124af9ebb30db51ca8c76f41d94fd6f92a2ec8a8776efa14ca7e3"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-nv-od.response",
+            "bytes": 143239,
+            "sha256": "a1206b115dc6b2149d62d80bf3dfd310cb8464d0e6ecb871515837a53e86f21b"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-oh-od.json",
+            "bytes": 456,
+            "sha256": "d03d55e01cc368e363ceb30d206326cce3437fb5ccf2d159a9bf3eb88bbc638f"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-oh-od.response",
+            "bytes": 143239,
+            "sha256": "2535aebbb33c7fc8d892ec7677053b28def1567892f7ee512ad69ad963c0ba67"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-ok-od.json",
+            "bytes": 456,
+            "sha256": "48b7e211d3561fc24b519c92300dbd7795f4f6c219be2ef855f16a7101ef0e78"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-ok-od.response",
+            "bytes": 143239,
+            "sha256": "953494e016ddce26ca84f64eaf0be0a4dd3e9a515c8bdc56d7cc3a2ab6ced01e"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-or-od.json",
+            "bytes": 456,
+            "sha256": "b1b290ca1a2725dc0754e9b6a34bb1809c958c95ed61be08fed2d6b9de81c8fe"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-or-od.response",
+            "bytes": 143239,
+            "sha256": "59c5e19dc3a495a8722b025e5371561e3e0473d48c267d2db65f48db4135c7d5"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-pa-od.json",
+            "bytes": 456,
+            "sha256": "22125da1fc31b0b77147ccf949c425271e5ab961fd972841ad7545b520cefd31"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-pa-od.response",
+            "bytes": 143239,
+            "sha256": "82f0311c53082605a1b65f8b2d79855634691fce7b0795015745f82298c5d061"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-ri-od.json",
+            "bytes": 456,
+            "sha256": "22a4dd8ad0673b5e69d88874c08adba954e4d9ab42250ae4035560dcea8df9da"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-ri-od.response",
+            "bytes": 143239,
+            "sha256": "f12436bea6f91ecc745e4e2e91bbbfec1bc62a3dc8c2fa8831c06823a74902de"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-sc-od.json",
+            "bytes": 456,
+            "sha256": "c664e5bd53952ccf0628485d34dd99b0965bde7b388b47daa05dc9b51dd2eea8"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-sc-od.response",
+            "bytes": 143239,
+            "sha256": "38dc7c9d0b4f985128b2278558e0165045ed69af56e6a62cd1b36c9075901ef6"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-sd-od.json",
+            "bytes": 456,
+            "sha256": "89f2a8ca7112b2ee73b7df5b30850870d1ac537d2a14a7fe42ef1d729b9cca55"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-sd-od.response",
+            "bytes": 143239,
+            "sha256": "63d89a7f9bf0fda2cd7c145fb3fb19334ca6d665d4361e9b9a46309da7e49753"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-tn-od.json",
+            "bytes": 456,
+            "sha256": "37c4fbf40d9bb50cf6a1514ecc617b6b696a8f7fe68db39d0bef10ecb23e6b69"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-tn-od.response",
+            "bytes": 143239,
+            "sha256": "ec52e7e7fca065e8f068a822ebf5eadf07d8313a1594daa206be822d90f4d4a6"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-ut-od.json",
+            "bytes": 456,
+            "sha256": "9c93ac172c87e202a1912e878a871ce9fd9f0752f01f9788a3d47a5aad1bc755"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-ut-od.response",
+            "bytes": 143239,
+            "sha256": "20810945d5d9f9d11e6197f17eb5ebebabe25745ebbdfb899f3ad0e5387d9c40"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-va-od.json",
+            "bytes": 456,
+            "sha256": "55be165ec060b47b7dcd3b666c4aeccca018f8137b86d7039007d874d5ef615b"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-va-od.response",
+            "bytes": 143239,
+            "sha256": "70702e6244ef0ded7dbaaf5205e8dbaeee912766c999934ac1e6843f6768ee6d"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-vt-od.json",
+            "bytes": 456,
+            "sha256": "d0181a503f6004b01d35b1a81eeff979e2796123c3b4c3951761bf8318047c5b"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-vt-od.response",
+            "bytes": 143239,
+            "sha256": "932c7dc8e63482085f212cea547df1b423f76f4d40bd8ba1f7b3de8d389fd1f2"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-wa-od.json",
+            "bytes": 456,
+            "sha256": "f7978d51d0ff505265de9743236abe6abd23115406f824ef87ab667a32c1a824"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-wa-od.response",
+            "bytes": 143239,
+            "sha256": "21067291f90e00d2db3cb3790ca21ef037cf8fc53fe1865ca354b04489d56d73"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-wi-od.json",
+            "bytes": 456,
+            "sha256": "553555c00e2c1b2a963b53cba3fde2a97626dd25cfbf2764e1132af96f5f07fd"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-wi-od.response",
+            "bytes": 143239,
+            "sha256": "5684436e2315cd9cc98468d1e83a02cd53fbebf51a795b6ff29f8a08da084a2d"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-wv-od.json",
+            "bytes": 456,
+            "sha256": "f11c81aa2dfda2b940a68e3ce3dfa01da9af6b9d6b97c256125c689a1a4dddf8"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/evidence/lodes8-wv-od.response",
+            "bytes": 143239,
+            "sha256": "51ac9aaf329f3567a84114d958edf48e1d4cddbc217863ebab379750de62725e"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/gate-check.txt",
+            "bytes": 2064,
+            "sha256": "f9704e31ea1c864db13a0ae3fbfb39e4af0c8d0fec82808bbfc5ab2ff459ad0c"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/inventory.py",
+            "bytes": 12054,
+            "sha256": "556daec40c0a3d1b192d80bd64a971c75ca6eb6ca752825a874844d1e8c32794"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/lodes72-technical-extract.txt",
+            "bytes": 32092,
+            "sha256": "04a2e8bbcf1f2f01484859f3096bc93a318b9d16ad243efff521b5aeec99aca3"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/lodes8-od-inventory.csv",
+            "bytes": 1271471,
+            "sha256": "dd4a01f41fdc25f97c238af997168c4d8efd9f9a0e302e329dbb67793dd8f1c0"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/supplement.md",
+            "bytes": 121,
+            "sha256": "a5cbe718993d29e24cd2286ec4a9dc4d49749b31eb7a9859c16e60817278b5f0"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/transfer_draft.py",
+            "bytes": 30276,
+            "sha256": "d2ef3a5ff8bbb3eaf5dc4b56af4918be1097fc02d4e5b2e2abec5bf56b6e5b84"
+          },
+          {
+            "path": "access_test/row_56/research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/workplace-receipts.json",
+            "bytes": 19813,
+            "sha256": "3f1a1e13bfa2e3026dc9226c3ee14ade479af7813185055985e289cb754f9949"
+          }
+        ],
+        "recovery_path": "/home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_worktrees/20261203T193537Z-9fe6a610/row_56_cd1bb3a9a53d"
+      },
+      {
+        "row": 60,
+        "status": "complete",
+        "summary": "Q-023 is implemented. After verifying the applicable robots evidence, the unsigned broker HEAD returned HTTP 302 and the signed storage HEAD returned HTTP 200 with Content-Type text/csv and Content-Length 245,352,210, matching the catalog. No data body was requested or saved, no signed query was retained, and all four offline checks passed. The January 2026 release is outside the collection period. Recommend Deferred for row 60: all three historical HTTP 404 results remain unchanged and no in-scope route has passed. Close Q-023 and retry historical access only when a new publisher-confirmed route or changed access evidence is available.",
+        "record": "access_test/row_60/research_20261203T193537Z-9fe6a610_d31519b1c9c3/supplement.md",
+        "proposed_questions": [],
+        "api_calls": 10,
+        "review_required": true,
+        "artifact_paths": [
+          "access_test/row_60/research_20261203T193537Z-9fe6a610_d31519b1c9c3/broker-head.json",
+          "access_test/row_60/research_20261203T193537Z-9fe6a610_d31519b1c9c3/probe_head.py",
+          "access_test/row_60/research_20261203T193537Z-9fe6a610_d31519b1c9c3/storage-head.json",
+          "access_test/row_60/research_20261203T193537Z-9fe6a610_d31519b1c9c3/supplement.md",
+          "access_test/row_60/research_20261203T193537Z-9fe6a610_d31519b1c9c3/verify_evidence.py"
+        ],
+        "validation_errors": [],
+        "elapsed_seconds": 92.331,
+        "artifacts": [
+          {
+            "path": "access_test/row_60/research_20261203T193537Z-9fe6a610_d31519b1c9c3/broker-head.json",
+            "bytes": 571,
+            "sha256": "7b6ab1f4899cbd7d65bceeab5cd7874fad84278934526a0641c6277d8029a32e"
+          },
+          {
+            "path": "access_test/row_60/research_20261203T193537Z-9fe6a610_d31519b1c9c3/probe_head.py",
+            "bytes": 6416,
+            "sha256": "61ed752ea594a210b1ed033c66d9cb6bad41eed17786bb560d4e03a08781278d"
+          },
+          {
+            "path": "access_test/row_60/research_20261203T193537Z-9fe6a610_d31519b1c9c3/storage-head.json",
+            "bytes": 582,
+            "sha256": "e3c01840c74f07c49c80160f2855b79211878022c4e3d4d52965b0d9c7eae46b"
+          },
+          {
+            "path": "access_test/row_60/research_20261203T193537Z-9fe6a610_d31519b1c9c3/supplement.md",
+            "bytes": 5215,
+            "sha256": "2994d0bb9cbb271ae5251053218d84bd6bf031a6fce8740d618007d2743e9ced"
+          },
+          {
+            "path": "access_test/row_60/research_20261203T193537Z-9fe6a610_d31519b1c9c3/verify_evidence.py",
+            "bytes": 3208,
+            "sha256": "7711ef0587c5d680c8b2d2558056e1e4f8a5425d58fd7e7f2a76263e525524c7"
+          }
+        ],
+        "recovery_path": null
+      }
+    ],
+    "elapsed_seconds": 520.318,
+    "api_calls": 43,
+    "parallelism": 3,
+    "review_required": true,
+    "checkpoint_path": "/home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T193537Z-9fe6a610/batch_0004.json"
   }
 ]

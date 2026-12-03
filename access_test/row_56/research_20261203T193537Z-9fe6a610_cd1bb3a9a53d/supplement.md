@@ -1,0 +1,13 @@
+# LEHD origin-destination files: national storage inventory under Q-024
+
+The [52 workplace indexes and their receipts](workplace-receipts.json) identify 4,764 current [LODES8 files](https://lehd.ces.census.gov/data/lodes/LODES8/) for 2017–2024. The [inventory](lodes8-od-inventory.csv) records the original and checksum addresses, modification date, displayed size and size basis for every file. There are 12 files per covered workplace-year: both parts and all six job types. Alaska and Puerto Rico have no in-period files. Michigan lacks 2022–2024. No directory lists a 2025 OD file.
+
+The planning total is 22,957,966,216 bytes, **not an exact byte count**. Of the 4,764 sizes, 4,750 use rounded directory listings, eight use integer directory sizes, five use HTTP Content-Length and one uses the original Wyoming test body. The largest identified file is the 98,118,335-byte California 2024 main all-jobs archive. See the source and size basis in each inventory row.
+
+The preceding release used format 7.2. The [format guide](evidence/lodes72-technical.json) does not identify a surviving 2016 set of originals. The [California version document](evidence/lodes7-ca-version.json) for the LODES7 directory identifies format 7.5, not 7.2. Do not count current-directory sizes as the storage total for all historical vintages. Seek verified minor-version archives before activating transfers.
+
+## Transfer preparation, not collection
+
+Run `python3 transfer_draft.py offline-example` from this directory for the [offline plan](dry-run.txt). The eight groups have 588 or 600 assets each. No job types are filtered or aggregated. `python3 check_offline.py` regenerates both inventories and exercises the [transfer program](transfer_draft.py) with synthetic local services. It checks original gzip bytes, the publisher’s checksum over decompressed bytes, resumable draft uploads, and rejection of a mismatched remote digest. Its publication message refers to a simulated release only. No observation from that test is kept.
+
+Live staging and publication are separate operations. Both require a published fixed-list ruling and matching activation on the synced main branch. Stage outside Git, verify checksums, and put the provenance, sidecars and manifest in Git before promoting a draft. The prepared uploader reads `SUBSTANCENET_RELEASE_TOKEN` only from the environment. Do not supply it for the access test. The [gate check](gate-check.txt) refused staging before any transfer. Live capacity, release permission and public asset verification remain untested. No data bodies were requested in this inventory. The [offline checks](checks.txt) give the actual receipt counts and coverage.

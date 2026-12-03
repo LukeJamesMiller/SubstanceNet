@@ -94,7 +94,7 @@
       "Q-012"
     ],
     "reason": "Separate current map GETs for both medicines returned HTTP 403.",
-    "next_action": "Inspect any new CDC browser provenance for an official export; otherwise wait for changed access conditions."
+    "next_action": "Wait for a verified official state-table export address or changed access. The supplied Q-012 notes document both CSV controls but no export URLs."
   },
   "16": {
     "record": "access_test/row_16/record.md",
@@ -359,10 +359,12 @@
   },
   "60": {
     "record": "access_test/row_60/research_20261203T022819Z-35c5d659_408bb756f286/record.md",
-    "result": "Needs Luke",
+    "result": "Deferred",
     "question_numbers": [
       "Q-023"
-    ]
+    ],
+    "reason": "Only the January 2026 HEAD succeeded. The three historical file requests returned HTTP 404.",
+    "next_action": "Wait for a new publisher-confirmed historical file address or changed historical access. Do not repeat the failed URLs without a new lead."
   },
   "61": {
     "record": "access_test/row_61/research_20261203T022819Z-35c5d659_94c4d14ac47e/record.md",

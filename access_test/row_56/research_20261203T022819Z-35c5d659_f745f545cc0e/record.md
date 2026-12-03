@@ -1,6 +1,6 @@
 # Row 56: LEHD origin-destination files
 
-**Result: Ready for access.** The official Census Bureau bulk directory returned an original 209,170-byte Wyoming 2024 OD archive. The publisher's checksum matched the decompressed CSV. The raw-file route needs no credential or agreement. Full in-scope storage is a separate owner decision. The first six populated state directories checked already account for about 7.89 GB of compressed OD files. [Technical documentation][tech] · [Test receipt](evidence/wy-2024.json) · [Directory inventory](#release-inventory)
+**Result: Ready for access.** The official Census Bureau bulk directory returned an original 209,170-byte Wyoming 2024 OD archive. The publisher's checksum matched the decompressed CSV. The raw-file route needs no credential or agreement. Q-024 specifies GitHub Release assets if selected. The [national inventory](#current-finding) expands the initial six-directory estimate. [Technical documentation][tech] · [Test receipt](evidence/wy-2024.json) · [Directory inventory](#release-inventory)
 
 | Field | Finding |
 |---|---|
@@ -24,10 +24,10 @@
 | History kept | [LODES root][root] preserves four major-version directories and [LODES7][v7] and [LODES8][v8] list multiple historical version documents. Historical observations remain in the current state directories. Public retention of the original compressed file for each older release is not established. Do not use a current historical-year file as proof of the old as-released bytes. |
 | Suppression | [Technical documentation][tech], pages 1 and 4–6: disclosure avoidance review `CBDRB-FY21-249`, project `P-6000266`. The [Census quality evaluation][quality] discusses noise infusion and synthesis for LODES and distinguishes QWI's fitness-for-use flags. The OD codebook states no cell suppression marker. It explicitly allows some present but header-only files when there are no jobs for the state, year, job type and part. That is distinct from missing OD coverage. The sample has published counts of one and zero-valued demographic cells. Do not infer an unlisted pair is a numerical zero. |
 | Definition breaks | [Technical documentation 8.5][tech], pages 5 and 12, and [technical documentation 7.3][tech73]: LODES8 switched from 2010 to 2020 blocks in 2023 and back-series files were made available on the newer block geography. Version-specific TIGER/Line geography may change county attribution as well. Federal job types are available starting with 2010. The exact edition-to-edition changes in coverage and county assignments beyond these facts have not been checked. |
-| Size | For 2017–2024, **about 7.89 GB already in six measured jurisdictions**, 576 files, all six job types and both parts. All-jobs `JT00` alone accounts for about 2.16 GB in those six jurisdictions. National full complement would imply about **4,764** OD archives across 397 covered state-years, including 794 `JT00` files; total national bytes not measured. The largest OD file observed is [California 2024 main all-jobs][cafile], **98,118,335 bytes**. The nationwide maximum is not established. The separate [national geography crosswalk][us] advertises 137 MiB rounded, has not been requested, and is not an OD file. See [size evidence](#size-evidence). |
+| Size | Current in-period file inventory: 4,764 archives totaling about 22.96 GB, not an exact sum. Largest identified file: 98,118,335 bytes. Sizes exclude unverified historical releases. See the [evidence and checks](../research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/supplement.md). |
 | Rate limits | A numerical rate limit or crawl delay for this agent is not stated in [LEHD robots][lehdrobots] or the [technical documentation][tech]. The probe issued serial requests and verified at least two seconds between consecutive same-host requests in this row. No throttling was observed. |
-| Needs from Luke | None to access the [raw-file route][v8]. No environment variables or manual steps. The [size evidence](#size-evidence) warrants a separate storage/scope ruling before collection if retained. No construction option has been applied. [Q-024](../../../QUESTIONS.md#q-024-open): Choose storage or scope for the large block-pair files. |
-| Result | **Ready for access.** Public automated bulk route passes. [Unmodified original](evidence/wy-2024.response) and [publisher checksum](evidence/wy-2024-checksum.response) verify one file. Original historical vintages and national storage remain follow-up items. |
+| Needs from Luke | No manual file or storage decision. Q-024 specifies GitHub Release assets for unfiltered originals if selected. See the [evidence and checks](../research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/supplement.md). |
+| Result | **Ready for access.** Public automated bulk route passes. [Unmodified original](evidence/wy-2024.response) and [publisher checksum](evidence/wy-2024-checksum.response) verify one file. Original historical vintages remain unverified. Q-024 settles national storage if selected. |
 
 ## Release inventory
 
@@ -122,3 +122,7 @@ Before collection, seek original archived minor-version data and exact vintage l
 [cite]: https://www.census.gov/about/policies/citation.html
 [webrobots]: https://www.census.gov/robots.txt
 [filerobots]: https://www2.census.gov/robots.txt
+
+## Current finding
+
+The current Census directories list 4,764 original archives across 397 workplace-years. Their estimated compressed total is 22.96 GB. No 2025 file was listed. The March 2016 originals are not verified. Eight annual release groups fit the planned asset limits. A simulated transfer passed. No live GitHub Release was created or tested. See the [evidence and checks](../research_20261203T193537Z-9fe6a610_cd1bb3a9a53d/supplement.md).
