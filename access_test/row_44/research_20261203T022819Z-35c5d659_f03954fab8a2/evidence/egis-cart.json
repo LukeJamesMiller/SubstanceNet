@@ -1,0 +1,644 @@
+{
+ "currentVersion": 10.71,
+ "serviceDescription": "test",
+ "mapName": "Layers",
+ "description": "",
+ "copyrightText": "",
+ "supportsDynamicLayers": true,
+ "layers": [
+  {
+   "id": 0,
+   "name": "Program Data",
+   "parentLayerId": -1,
+   "defaultVisibility": true,
+   "subLayerIds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+   ],
+   "minScale": 4000000,
+   "maxScale": 0,
+   "type": "Group Layer"
+  },
+  {
+   "id": 1,
+   "name": "CDBG Grantee Area",
+   "parentLayerId": 0,
+   "defaultVisibility": false,
+   "subLayerIds": null,
+   "minScale": 0,
+   "maxScale": 0,
+   "type": "Feature Layer",
+   "geometryType": "esriGeometryPolygon"
+  },
+  {
+   "id": 2,
+   "name": "CDBG Activities",
+   "parentLayerId": 0,
+   "defaultVisibility": false,
+   "subLayerIds": null,
+   "minScale": 0,
+   "maxScale": 0,
+   "type": "Feature Layer",
+   "geometryType": "esriGeometryPoint"
+  },
+  {
+   "id": 3,
+   "name": "Choice Neighborhoods",
+   "parentLayerId": 0,
+   "defaultVisibility": false,
+   "subLayerIds": null,
+   "minScale": 0,
+   "maxScale": 0,
+   "type": "Feature Layer",
+   "geometryType": "esriGeometryPolygon"
+  },
+  {
+   "id": 4,
+   "name": "COC Grantee Area",
+   "parentLayerId": 0,
+   "defaultVisibility": false,
+   "subLayerIds": null,
+   "minScale": 0,
+   "maxScale": 0,
+   "type": "Feature Layer",
+   "geometryType": "esriGeometryPolygon"
+  },
+  {
+   "id": 5,
+   "name": "Community Needs Assessment Area",
+   "parentLayerId": 0,
+   "defaultVisibility": false,
+   "subLayerIds": null,
+   "minScale": 0,
+   "maxScale": 0,
+   "type": "Feature Layer",
+   "geometryType": "esriGeometryPolygon"
+  },
+  {
+   "id": 6,
+   "name": "DRGR Grantee Area",
+   "parentLayerId": 0,
+   "defaultVisibility": false,
+   "subLayerIds": null,
+   "minScale": 0,
+   "maxScale": 0,
+   "type": "Feature Layer",
+   "geometryType": "esriGeometryPolygon"
+  },
+  {
+   "id": 7,
+   "name": "ESG Grantee Area",
+   "parentLayerId": 0,
+   "defaultVisibility": false,
+   "subLayerIds": null,
+   "minScale": 0,
+   "maxScale": 0,
+   "type": "Feature Layer",
+   "geometryType": "esriGeometryPolygon"
+  },
+  {
+   "id": 8,
+   "name": "HOME Grantee Area",
+   "parentLayerId": 0,
+   "defaultVisibility": false,
+   "subLayerIds": null,
+   "minScale": 0,
+   "maxScale": 0,
+   "type": "Feature Layer",
+   "geometryType": "esriGeometryPolygon"
+  },
+  {
+   "id": 9,
+   "name": "HOME Activities",
+   "parentLayerId": 0,
+   "defaultVisibility": false,
+   "subLayerIds": null,
+   "minScale": 0,
+   "maxScale": 0,
+   "type": "Feature Layer",
+   "geometryType": "esriGeometryPoint"
+  },
+  {
+   "id": 10,
+   "name": "HOPWA Grantee Area",
+   "parentLayerId": 0,
+   "defaultVisibility": false,
+   "subLayerIds": null,
+   "minScale": 0,
+   "maxScale": 0,
+   "type": "Feature Layer",
+   "geometryType": "esriGeometryPolygon"
+  },
+  {
+   "id": 11,
+   "name": "Section 108 Grantee Area",
+   "parentLayerId": 0,
+   "defaultVisibility": false,
+   "subLayerIds": null,
+   "minScale": 0,
+   "maxScale": 0,
+   "type": "Feature Layer",
+   "geometryType": "esriGeometryPolygon"
+  },
+  {
+   "id": 12,
+   "name": "MSA",
+   "parentLayerId": 0,
+   "defaultVisibility": false,
+   "subLayerIds": null,
+   "minScale": 0,
+   "maxScale": 0,
+   "type": "Feature Layer",
+   "geometryType": "esriGeometryPolygon"
+  },
+  {
+   "id": 13,
+   "name": "Promise Zones",
+   "parentLayerId": 0,
+   "defaultVisibility": false,
+   "subLayerIds": null,
+   "minScale": 0,
+   "maxScale": 0,
+   "type": "Feature Layer",
+   "geometryType": "esriGeometryPolygon"
+  },
+  {
+   "id": 14,
+   "name": "Strong Cities Strong Communities Program Area",
+   "parentLayerId": 0,
+   "defaultVisibility": false,
+   "subLayerIds": null,
+   "minScale": 0,
+   "maxScale": 0,
+   "type": "Feature Layer",
+   "geometryType": "esriGeometryPolygon"
+  },
+  {
+   "id": 15,
+   "name": "Sustainability Grants",
+   "parentLayerId": 0,
+   "defaultVisibility": false,
+   "subLayerIds": null,
+   "minScale": 0,
+   "maxScale": 0,
+   "type": "Feature Layer",
+   "geometryType": "esriGeometryPolygon"
+  },
+  {
+   "id": 16,
+   "name": "UGLG",
+   "parentLayerId": 0,
+   "defaultVisibility": false,
+   "subLayerIds": null,
+   "minScale": 0,
+   "maxScale": 0,
+   "type": "Feature Layer",
+   "geometryType": "esriGeometryPolygon"
+  },
+  {
+   "id": 17,
+   "name": "Property Data",
+   "parentLayerId": -1,
+   "defaultVisibility": true,
+   "subLayerIds": [
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26
+   ],
+   "minScale": 4000000,
+   "maxScale": 0,
+   "type": "Group Layer"
+  },
+  {
+   "id": 18,
+   "name": "Multifamily Properties",
+   "parentLayerId": 17,
+   "defaultVisibility": false,
+   "subLayerIds": null,
+   "minScale": 0,
+   "maxScale": 0,
+   "type": "Feature Layer",
+   "geometryType": "esriGeometryPoint"
+  },
+  {
+   "id": 19,
+   "name": "Public Housing Developments",
+   "parentLayerId": 17,
+   "defaultVisibility": false,
+   "subLayerIds": null,
+   "minScale": 0,
+   "maxScale": 0,
+   "type": "Feature Layer",
+   "geometryType": "esriGeometryPoint"
+  },
+  {
+   "id": 20,
+   "name": "Public Housing Building",
+   "parentLayerId": 17,
+   "defaultVisibility": false,
+   "subLayerIds": null,
+   "minScale": 0,
+   "maxScale": 0,
+   "type": "Feature Layer",
+   "geometryType": "esriGeometryPoint"
+  },
+  {
+   "id": 21,
+   "name": "Public Housing Authority",
+   "parentLayerId": 17,
+   "defaultVisibility": false,
+   "subLayerIds": null,
+   "minScale": 0,
+   "maxScale": 0,
+   "type": "Feature Layer",
+   "geometryType": "esriGeometryPoint"
+  },
+  {
+   "id": 22,
+   "name": "REO",
+   "parentLayerId": 17,
+   "defaultVisibility": false,
+   "subLayerIds": null,
+   "minScale": 0,
+   "maxScale": 0,
+   "type": "Feature Layer",
+   "geometryType": "esriGeometryPoint"
+  },
+  {
+   "id": 23,
+   "name": "Housing Counseling Agencies",
+   "parentLayerId": 17,
+   "defaultVisibility": false,
+   "subLayerIds": null,
+   "minScale": 0,
+   "maxScale": 0,
+   "type": "Feature Layer",
+   "geometryType": "esriGeometryPoint"
+  },
+  {
+   "id": 24,
+   "name": "Fair Housing Assistance Program",
+   "parentLayerId": 17,
+   "defaultVisibility": false,
+   "subLayerIds": null,
+   "minScale": 0,
+   "maxScale": 0,
+   "type": "Feature Layer",
+   "geometryType": "esriGeometryPoint"
+  },
+  {
+   "id": 25,
+   "name": "Fair Housing Initiatives Program",
+   "parentLayerId": 17,
+   "defaultVisibility": false,
+   "subLayerIds": null,
+   "minScale": 0,
+   "maxScale": 0,
+   "type": "Feature Layer",
+   "geometryType": "esriGeometryPoint"
+  },
+  {
+   "id": 26,
+   "name": "Rental Assistance Demonstration",
+   "parentLayerId": 17,
+   "defaultVisibility": false,
+   "subLayerIds": null,
+   "minScale": 0,
+   "maxScale": 0,
+   "type": "Feature Layer",
+   "geometryType": "esriGeometryPoint"
+  },
+  {
+   "id": 27,
+   "name": "Thematic Layers",
+   "parentLayerId": -1,
+   "defaultVisibility": true,
+   "subLayerIds": [
+    28,
+    29,
+    30,
+    31,
+    32,
+    33
+   ],
+   "minScale": 4000000,
+   "maxScale": 0,
+   "type": "Group Layer"
+  },
+  {
+   "id": 28,
+   "name": "FHA IIF by Tract",
+   "parentLayerId": 27,
+   "defaultVisibility": false,
+   "subLayerIds": null,
+   "minScale": 0,
+   "maxScale": 0,
+   "type": "Feature Layer",
+   "geometryType": "esriGeometryPolygon"
+  },
+  {
+   "id": 29,
+   "name": "Housing Choice Vouchers by Tract",
+   "parentLayerId": 27,
+   "defaultVisibility": false,
+   "subLayerIds": null,
+   "minScale": 0,
+   "maxScale": 0,
+   "type": "Feature Layer",
+   "geometryType": "esriGeometryPolygon"
+  },
+  {
+   "id": 30,
+   "name": "CD 114",
+   "parentLayerId": 27,
+   "defaultVisibility": false,
+   "subLayerIds": null,
+   "minScale": 0,
+   "maxScale": 0,
+   "type": "Feature Layer",
+   "geometryType": "esriGeometryPolygon"
+  },
+  {
+   "id": 31,
+   "name": "County",
+   "parentLayerId": 27,
+   "defaultVisibility": false,
+   "subLayerIds": null,
+   "minScale": 0,
+   "maxScale": 0,
+   "type": "Feature Layer",
+   "geometryType": "esriGeometryPolygon"
+  },
+  {
+   "id": 32,
+   "name": "State",
+   "parentLayerId": 27,
+   "defaultVisibility": false,
+   "subLayerIds": null,
+   "minScale": 0,
+   "maxScale": 0,
+   "type": "Feature Layer",
+   "geometryType": "esriGeometryPolygon"
+  },
+  {
+   "id": 33,
+   "name": "Demographics",
+   "parentLayerId": 27,
+   "defaultVisibility": false,
+   "subLayerIds": null,
+   "minScale": 0,
+   "maxScale": 0,
+   "type": "Feature Layer",
+   "geometryType": "esriGeometryPolygon"
+  }
+ ],
+ "tables": [
+  {
+   "id": 34,
+   "name": "CART.UGLG_RENTAL_ASSIST",
+   "type": "Table"
+  },
+  {
+   "id": 35,
+   "name": "CART.STATE_RENTAL_ASSIST",
+   "type": "Table"
+  },
+  {
+   "id": 36,
+   "name": "CART.MSA_RENTAL_ASSIST",
+   "type": "Table"
+  },
+  {
+   "id": 37,
+   "name": "CART.COUNTY_RENTAL_ASSIST",
+   "type": "Table"
+  },
+  {
+   "id": 38,
+   "name": "CART.CD_RENTAL_ASSIST",
+   "type": "Table"
+  },
+  {
+   "id": 39,
+   "name": "CART.UGLG_MORTGAGE_INS",
+   "type": "Table"
+  },
+  {
+   "id": 40,
+   "name": "CART.STATE_MORTGAGE_INS",
+   "type": "Table"
+  },
+  {
+   "id": 41,
+   "name": "CART.MSA_MORTGAGE_INS",
+   "type": "Table"
+  },
+  {
+   "id": 42,
+   "name": "CART.COUNTY_MORTGAGE_INS",
+   "type": "Table"
+  },
+  {
+   "id": 43,
+   "name": "CART.CD_MORTGAGE_INS",
+   "type": "Table"
+  },
+  {
+   "id": 44,
+   "name": "CART.UGLG_FAIR_HOUSING",
+   "type": "Table"
+  },
+  {
+   "id": 45,
+   "name": "CART.STATE_FAIR_HOUSING",
+   "type": "Table"
+  },
+  {
+   "id": 46,
+   "name": "CART.MSA_FAIR_HOUSING",
+   "type": "Table"
+  },
+  {
+   "id": 47,
+   "name": "CART.COUNTY_FAIR_HOUSING",
+   "type": "Table"
+  },
+  {
+   "id": 48,
+   "name": "CART.CD_FAIR_HOUSING",
+   "type": "Table"
+  },
+  {
+   "id": 49,
+   "name": "CART.UGLG_COUNSELING",
+   "type": "Table"
+  },
+  {
+   "id": 50,
+   "name": "CART.STATE_COUNSELING",
+   "type": "Table"
+  },
+  {
+   "id": 51,
+   "name": "CART.MSA_COUNSELING",
+   "type": "Table"
+  },
+  {
+   "id": 52,
+   "name": "CART.COUNTY_COUNSELING",
+   "type": "Table"
+  },
+  {
+   "id": 53,
+   "name": "CART.CD_COUNSELING",
+   "type": "Table"
+  },
+  {
+   "id": 54,
+   "name": "CART.UGLG_SIGNATURE",
+   "type": "Table"
+  },
+  {
+   "id": 55,
+   "name": "CART.STATE_SIGNATURE",
+   "type": "Table"
+  },
+  {
+   "id": 56,
+   "name": "CART.MSA_SIGNATURE",
+   "type": "Table"
+  },
+  {
+   "id": 57,
+   "name": "CART.COUNTY_SIGNATURE",
+   "type": "Table"
+  },
+  {
+   "id": 58,
+   "name": "CART.CD_SIGNATURE",
+   "type": "Table"
+  },
+  {
+   "id": 59,
+   "name": "CART.CART_XWALK",
+   "type": "Table"
+  },
+  {
+   "id": 60,
+   "name": "CART.UGLG_DEMOGRAPHIC_CART",
+   "type": "Table"
+  },
+  {
+   "id": 61,
+   "name": "CART.STATE_DEMOGRAPHIC_CART",
+   "type": "Table"
+  },
+  {
+   "id": 62,
+   "name": "CART.NATION_DEMOGRAPHIC_CART",
+   "type": "Table"
+  },
+  {
+   "id": 63,
+   "name": "CART.COUNTY_DEMOGRAPHIC_CART",
+   "type": "Table"
+  },
+  {
+   "id": 64,
+   "name": "CART.CD_CPD_GRANTS",
+   "type": "Table"
+  },
+  {
+   "id": 65,
+   "name": "CART.COUNTY_CPD_GRANTS",
+   "type": "Table"
+  },
+  {
+   "id": 66,
+   "name": "CART.MSA_CPD_GRANTS",
+   "type": "Table"
+  },
+  {
+   "id": 67,
+   "name": "CART.STATE_CPD_GRANTS",
+   "type": "Table"
+  },
+  {
+   "id": 68,
+   "name": "CART.UGLG_CPD_GRANTS",
+   "type": "Table"
+  },
+  {
+   "id": 69,
+   "name": "CART.DRGR_GRANTS_TABLE",
+   "type": "Table"
+  }
+ ],
+ "spatialReference": {
+  "wkid": 102100,
+  "latestWkid": 3857
+ },
+ "singleFusedMapCache": false,
+ "initialExtent": {
+  "xmin": -1.3528638612734891E7,
+  "ymin": 4629051.628831535,
+  "xmax": -1.3476451134776823E7,
+  "ymax": 4699877.491774627,
+  "spatialReference": {
+   "wkid": 102100,
+   "latestWkid": 3857
+  }
+ },
+ "fullExtent": {
+  "xmin": -1.99427653261E7,
+  "ymin": -1637243.5885,
+  "xmax": 2.00128474219E7,
+  "ymax": 1.30546721017E7,
+  "spatialReference": {
+   "wkid": 102100,
+   "latestWkid": 3857
+  }
+ },
+ "minScale": 4000000,
+ "maxScale": 0,
+ "units": "esriMeters",
+ "supportedImageFormatTypes": "PNG32,PNG24,PNG,JPG,DIB,TIFF,EMF,PS,PDF,GIF,SVG,SVGZ,BMP",
+ "documentInfo": {
+  "Title": "",
+  "Author": "",
+  "Comments": "test",
+  "Subject": "test",
+  "Category": "",
+  "AntialiasingMode": "None",
+  "TextAntialiasingMode": "Force",
+  "Keywords": "test"
+ },
+ "capabilities": "Map,Query,Data",
+ "supportedQueryFormats": "JSON, geoJSON",
+ "exportTilesAllowed": false,
+ "supportsDatumTransformation": true,
+ "maxRecordCount": 2728,
+ "maxImageHeight": 4096,
+ "maxImageWidth": 4096,
+ "supportedExtensions": "ClassBreaksRestSOE, KmlServer"
+}

@@ -131,18 +131,18 @@ Test untouched candidates starting with Census SNAP recipient estimates. Choose 
 
 - **State:** running
 - **Run:** 20261203T022819Z-35c5d659
-- **Updated (UTC):** 2026-12-03T03:36:33.943876+00:00
-- **Completed work units:** 8
-- **Source progress:** 38/61 investigated; 27 Ready; 7 Deferred; 3 Needs Luke; 0 No route; 1 Out
+- **Updated (UTC):** 2026-12-03T03:42:30.914319+00:00
+- **Completed work units:** 9
+- **Source progress:** 41/61 investigated; 30 Ready; 7 Deferred; 3 Needs Luke; 0 No route; 1 Out
 - **Run report path:** results/20261203T022819Z-35c5d659.md
-- **Run API estimate:** $23.903070
-- **Project API estimate:** $86.588573
+- **Run API estimate:** $26.367749
+- **Project API estimate:** $89.053253
 
 **Latest source investigations (subject to coordinator review)**
 
-Row 38: complete. Recommend Ready for row 38 by official Census bulk files. The 2023 domestic county ZIP returned HTTP 200 headers advertising 12,919,520 bytes; no body was requested because it exceeds 10 MB. The separate 182,975-byte Puerto Rico and Island Areas ZIP returned 16,953 distinct county-code and industry records across five jurisdictions. The archive lists both county file variants for all seven verified in-scope reference years, 2017–2023. No 2024 or 2025 edition was verified. The latest release dated before January 2017, historical county boundary vintages, and the precise meaning of the observed N marker remain unverified. The 24-field record, request provenance, retained hashes, archive integrity, and credential-pattern checks passed.
-Row 41: partial. Source API-call limit reached. Preserved artifacts require review.
-Row 43: complete. Recommend Ready for HUD’s public county indicator service under Q-001. It returned one Autauga County record with three cost-burden indicators and reported 3,221 feature records overall. The tested layer does not state its data vintage. A separate hosted layer documents the 2016–2020 edition, but no hosted data were fetched under Esri’s terms. HUD User’s program, download, FAQ, and API guide requests all returned empty HTTP 202 responses. Original county files, release coverage, suppression rules, and archive sizes remain unverified. No token was used. Validation passed for all 24 required fields, 24 new request records, and 18 reused provenance records.
+Row 39: complete. Recommend Ready for row 39 by the official Census file route. The uncredentialed CSV request returned 786,292 bytes with 3,214 distinct geography records and seven in-scope July columns (2017–2023). These are administratively sourced estimates of SNAP recipients, adjusted to state totals for the SAIPE poverty model—not modeled poverty outcomes or ACS household counts. The current listing is dated January 2026, but July 2024 and 2025 observations were not verified. The CSV also retains a conflicting December 2022 release label. Four dated treemap JSON files returned successful headers, but their dates do not establish original publication vintages. The release history, latest release before January 2017, and missing-marker definitions remain unverified. The 24-field record, request and file provenance, CSV checks, and credential scan passed.
+Row 44: complete. Recommend Ready via HUD’s public Continuum of Care PDF reports. The original 2025 District of Columbia report returned HTTP 200 and reported 3,275 people in emergency shelter, 1,065 in transitional housing, 798 unsheltered, and 5,138 total on January 29, 2025. Separate PDFs for this Continuum of Care returned HTTP 200 headers for all nine count years from 2017 through 2025. The national workbook, full geographic coverage, original publication dates, latest pre-2017 release, and 2021 unsheltered-count comparability remain unverified. The 24-field record, request provenance, response hashes, and credential scan passed. Two error pages are explicitly labeled as sanitized; the originals are privately quarantined. No bulk data or API credentials were used.
+Row 45: blocked. Recommend Needs Luke for row 45. Eviction Lab documents a July 2022 national county release covering 2000–2018, including 2017–2018 in the collection period. It combines court observations with modeled estimates for missing counties. The original national release ends in 2016, and the separate weekly and monthly Eviction Tracking System does not establish nationwide annual county coverage for 2019–2025. Both official download hosts prohibit automated access, the legacy form requires an email address, and county-file reuse terms could not be verified. No data or data headers were requested. Validation passed for all 24 record fields and 23 saved documentation responses.
 
 **Reason**
 
