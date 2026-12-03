@@ -626,7 +626,7 @@ Blocked: The storage or scope decision for collection, not the Ready access find
 
 Done meanwhile: Verified ten CMS resource receipts. The largest sized CSV is 786,130,236 bytes. No bulk file was downloaded. The full historical release inventory remains unverified.
 
-Ruling:
+Ruling: option a
 
 ## Q-031 (open)
 
@@ -642,4 +642,4 @@ Blocked: The storage or scope decision for collection, not the Ready access find
 
 Done meanwhile: Verified the 12,370,801,169-byte header for the 2020–2024 ZIP and counted 1,198 separately listed tables. This edition was published in January 2026; its size is not the measured total for earlier releases. No archive was downloaded or split.
 
-Ruling:
+Ruling: option a
