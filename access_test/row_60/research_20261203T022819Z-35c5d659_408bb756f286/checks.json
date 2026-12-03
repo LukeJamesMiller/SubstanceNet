@@ -1,0 +1,25 @@
+{
+  "record_fields_present_and_nonempty": 24,
+  "relative_links_resolved": 95,
+  "request_receipts_checked": 24,
+  "unique_request_pairs": 24,
+  "saved_response_hash_and_size_checks_passed": 21,
+  "reused_policy_receipts_and_body_hashes_checked": 5,
+  "quarantined_original_hash_and_redaction_checks_passed": 2,
+  "sanitized_public_paths": [
+    "evidence/hdx-methods.sanitized.body",
+    "evidence/meta-product.sanitized.body"
+  ],
+  "public_artifact_files_scanned": 54,
+  "credential_pattern_matches_in_public_paths": 0,
+  "exact_quarantined_value_matches_in_public_paths": 0,
+  "data_header_statuses": {
+    "us-counties-2020-head": 404,
+    "us-counties-2021-head": 404,
+    "us-counties-head": 302
+  },
+  "data_responses_saved": 0,
+  "signed_destination_requests": 0,
+  "numeric_data_checks": "Not run; no numerical file was retrieved.",
+  "project_wide_inventory_and_question_checks": "Not run by worker; coordinator owns integration."
+}

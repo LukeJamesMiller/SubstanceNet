@@ -1,0 +1,12 @@
+{
+  "row": 61,
+  "source": "NOAA county climate series (nClimDiv)",
+  "route": "Official fixed-width bulk files; Climate at a Glance county form JSON export",
+  "barrier": "None on current routes. Robots excludes the separate NCEI archive.",
+  "terms_result": "Attribution required; passes. Product metadata preserve the liability notices.",
+  "test_fetch": "Two HTTP 200 JSON exports for Autauga County, Alabama, December 2025: average temperature and precipitation. Four separate HTTP 200 bulk HEAD replies; no bulk body.",
+  "collection_period_held": "January 2017–December 2025 within advertised observation ranges; complete county-month coverage and historic release inventory not verified. NOAA dates the county-file addition to November 2018.",
+  "size": "40,923,036 bytes per current bulk file; 81,846,072 bytes for average temperature and precipitation. All four temperature and precipitation files total 163,692,144 bytes. Historical edition storage unknown.",
+  "result": "Ready",
+  "question_numbers": []
+}

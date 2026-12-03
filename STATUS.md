@@ -169,18 +169,18 @@ Test untouched candidates starting with ACS county-to-county commuting flows, Me
 
 - **State:** running
 - **Run:** 20261203T022819Z-35c5d659
-- **Updated (UTC):** 2026-12-03T04:11:58.309109+00:00
-- **Completed work units:** 13
-- **Source progress:** 53/61 investigated; 37 Ready; 8 Deferred; 7 Needs Luke; 0 No route; 1 Out
+- **Updated (UTC):** 2026-12-03T04:18:52.120759+00:00
+- **Completed work units:** 14
+- **Source progress:** 56/61 investigated; 39 Ready; 8 Deferred; 8 Needs Luke; 0 No route; 1 Out
 - **Run report path:** results/20261203T022819Z-35c5d659.md
-- **Run API estimate:** $37.832659
-- **Project API estimate:** $100.518163
+- **Run API estimate:** $40.871219
+- **Project API estimate:** $103.556723
 
 **Latest source investigations (subject to coordinator review)**
 
-Row 54: complete. Recommend Ready for row 54. The permitted Census Bureau file route returned the original 2025 file (1,062,648 bytes). Validation found 3,235 five-character county GEOIDs, 18,958 directed neighbor records with matching reverse records, no self-pairs, and 10 counties with blank neighbor fields. The publisher lists 2023–2025 in scope, 2010 as the preceding vintage, and 2026 outside scope. Other vintages passed header checks only. The original 2010 publication date and a fixed October release schedule remain unverified. The 24-field record, receipts, hashes, size checks, and credential-pattern scan of all 22 artifacts passed.
-Row 57: partial. Source API-call limit reached. Preserved artifacts require review.
-Row 59: blocked. Recommend Needs Luke for row 59. Official FHWA and Bureau of Transportation Statistics metadata identify two National Highway System polyline vintages: May 1, 2024 and August 8, 2025. This is the designated network, not a general highway inventory. Both vintages require the original, unmodified metadata to accompany every data transfer. No geometry query or bulk header request was made before that condition was settled. The official archive returned HTTP 403, so earlier vintages, jurisdiction coverage, and export sizes remain unverified. All 24 receipt hashes and size checks passed. The credential scan found no matches.
+Row 55: complete. Recommend Ready for row 55. The Census Bureau’s public file route returned the original 6,082,366-byte 2016–2020 workbook. It contains 122,335 directed flow records, including 1,301 without a workplace county code. The Autauga-to-Baldwin County estimate is 8 workers with a margin of error of 12. The workbook uses Connecticut planning regions and three-character workplace state codes; no source values were changed. Seven workbook header checks passed. The 2006–2010 edition is verified to predate 2017; the first publication date of the 2009–2013 interim edition remains unresolved. No 2021–2025 flow edition was verified. Receipt hashes, size limits, record fields, and the credential scan passed.
+Row 60: partial. Source API-call limit reached. Preserved artifacts require review.
+Row 61: complete. Recommend Ready for row 61. NOAA’s Climate at a Glance returned two original JSON observations for Autauga County, Alabama, in December 2025: average temperature of 48.7 °F and precipitation of 2.53 inches. Four current nClimDiv bulk files each returned HTTP 200 headers advertising 40,923,036 bytes. No bulk body was downloaded. NOAA’s citation requirement is covered by the owner’s standing approval, and the product notices were preserved. The county selector lists 3,142 locations. The separate NOAA crosswalk confirms that bulk identifiers must not be treated as Census GEOIDs. The historical archive is excluded by robots rules, so original monthly vintages, the exact boundary vintage, and complete county-month coverage remain unverified. All 24 request receipts passed validation, and the credential-pattern scan found no matches.
 
 **Reason**
 

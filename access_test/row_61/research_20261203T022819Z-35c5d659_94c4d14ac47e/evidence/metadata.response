@@ -1,0 +1,807 @@
+<!DOCTYPE html><html lang="en">
+    <head>
+        <META http-equiv="Content-Type" content="text/html; charset=utf-8">
+        <title>Dataset Overview | National Centers for Environmental Information (NCEI)</title>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta>
+        <meta name="description" content="">
+        <meta name="keywords" content="National Centers for Environmental Information (NCEI)">
+        <meta name="author" content="National Centers for Environmental Information (NCEI)">
+        <meta name="application-name" content="">
+        <link rel="shortcut icon" href="/metadata/geoportal/app/content/details/images/favicon.ico">
+        <link rel="apple-touch-icon" sizes="144x144" href="/metadata/geoportal/app/content/details/images/apple-touch-icon-144x144.png">
+        <link rel="apple-touch-icon" sizes="114x114" href="/metadata/geoportal/app/content/details/images/apple-touch-icon-114x114.png">
+        <link rel="apple-touch-icon" sizes="72x72" href="/metadata/geoportal/app/content/details/images/apple-touch-icon-72x72.png">
+        <link rel="apple-touch-icon" sizes="57x57" href="/metadata/geoportal/app/content/details/images/apple-touch-icon-57x57.png">
+        <link rel="apple-touch-icon" href="/metadata/geoportal/app/content/details/images/apple-touch-icon.png">
+        <meta name="msapplication-tooltip" content="">
+        <meta name="msapplication-task" content="name=NCEI;action-uri=https://www.ncdc.noaa.gov/;icon-uri=https://www.ncdc.noaa.gov/favicon.ico">
+        <meta name="msapplication-TileColor" content="#007EC6">
+        <meta name="msapplication-TileImage" content="../images/apple-touch-icon-144.png">
+        <meta name="verify-v1" content="DjxBYfR0oM2KSNJl6i2BbxfTcXOGUnbglkT0QQj5KtI=">
+        <link href="/metadata/geoportal/app/content/details/css/bootstrap.min.css" rel="stylesheet" type="text/css">
+        <link rel="stylesheet" type="text/css" media="all" href="/metadata/geoportal/app/content/details/css/reset.css">
+        <link rel="stylesheet" type="text/css" media="all" href="/metadata/geoportal/app/content/details/css/application.css">
+        <link rel="stylesheet" type="text/css" media="all" href="/metadata/geoportal/app/content/details/css/metadata-display.css">
+        <link rel="stylesheet" type="text/css" media="screen and (max-width: 659px)" href="/metadata/geoportal/app/content/details/css/layout_320.css">
+        <link rel="stylesheet" type="text/css" media="screen and (min-width: 660px) and (max-width: 1023px)" href="/metadata/geoportal/app/content/details/css/layout_640.css">
+        <link rel="stylesheet" type="text/css" media="screen and (min-width: 1024px)" href="/metadata/geoportal/app/content/details/css/layout_1024.css">
+        <link rel="stylesheet" href="https://js.arcgis.com/4.11/esri/css/main.css">
+        <script src="/metadata/geoportal/lib/jquery-3.7.1.min.js"></script><script src="https://js.arcgis.com/4.11/" defer="1"></script><script type="text/javascript" src="/metadata/geoportal/app/content/details/js/lib/html5.min.js"></script><script type="text/javascript" src="/metadata/geoportal/app/content/details/js/application.js"></script><script src="/metadata/geoportal/app/content/details/js/lib/jquery-ui.min.js"></script><script src="/metadata/geoportal/app/content/details/js/metadata-display.js"></script><script type="text/javascript">var mapCoordinates = 
+[72.5,
+18.0,
+-65.0,
+172.0];</script>
+    </head>
+    <body>
+        <div id="main">
+            <header>
+                <div id="header" class="clearfix" role="banner">
+                    <div class="inset clearfix">
+                        <div class="title">
+                            <span></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="element-invisible">
+                    <a class="element-invisible element-focusable" href="#main-content">Skip to main content</a>
+                    <br>
+                    <a class="element-invisible element-focusable" href="#site-search">Skip to site search</a>
+                </div>
+                <nav id="nav" class="clearfix" role="navigation">
+                    <div class="inset">
+                        <ul class="mainNav" role="menubar">
+                            <li role="menuitem">
+                                <a href="https://www.ncei.noaa.gov" title="Home">Home</a>
+                            </li>
+                            <li role="menuitem">
+                                <a href="https://www.ncei.noaa.gov/about" title="About">About</a>
+                            </li>
+                            <li role="menuitem">
+                                <a href="https://www.ncei.noaa.gov/news" title="News">News</a>
+                            </li>
+                            <li role="menuitem">
+                                <a href="https://www.ncei.noaa.gov/access" title="Access">Access</a>
+                            </li>
+                            <li role="menuitem">
+                                <a href="https://www.ncei.noaa.gov/archive" title="Archive">Archive</a>
+                            </li>
+                            <li role="menuitem">
+                                <a href="https://www.ncei.noaa.gov/contact" title="Contact">Contact</a>
+                            </li>
+                        </ul>
+                        <div class="navSearchForm" role="search">
+                            <form name="sitesearchform" method="get" action="https://search.usa.gov/search">
+                                <a id="site-search"></a>
+                                <fieldset>
+                                    <legend>Search for articles, products, and data at the National Centers for Environmental Information</legend><input type="hidden" name="affiliate" value="NCDC"><label for="sitesearch">Search Field:</label><input type="text" name="query" class="searchtext inputbox" id="sitesearch" value="Search" maxlength="50"><label for="sitesearchbutton">Search button:</label><input type="submit" class="submitbutton" id="sitesearchbutton" value="Search">
+                                </fieldset>
+                            </form>
+                        </div>
+                    </div>
+                </nav>
+            </header>
+            <div id="breadcrumbs">
+                <div class="inset">
+                    <a href="//www.ncei.noaa.gov/" title="National Centers for Environmental Information">Home</a> &nbsp;&gt; &nbsp; 
+              
+              <a href="../../../../" title="Geoportal">Geoportal</a> &nbsp;&gt;&nbsp; Dataset Overview 
+                </div>
+            </div>
+            <div id="content" class="clearfix reset">
+                <div class="inset">
+                    <h1>NOAA Monthly U.S. Climate Divisional Database (NClimDiv)</h1>
+                    <h2>NClimDiv (Climate Indices)</h2>
+                    <div class="row">
+                        <div class="col-xs-4 col-sm-3 col-md-2">
+                            <a href="https://www.ncei.noaa.gov/pub/data/metadata/images/C00005.gif"><img alt="browse graphic" class=" img-responsive " src="https://www.ncei.noaa.gov/pub/data/metadata/images/C00005.gif"></a><small>Divisional Average Temperature Ranks, January-December 2014</small>
+                        </div>
+                        <div class="col-md-7">
+                            In March 2015, data for thirteen Alaskan climate divisions were added to the NClimDiv data set. Data for the new Alaskan climate divisions begin in 1925 through the present and are included in all monthly updates. Alaskan climate data include the following elements for divisional and statewide coverage: average temperature, maximum temperature (highs), minimum temperature (lows), and precipitation. The Alaska NClimDiv data were created and updated using similar methodology as that for the CONUS, but with a different approach to establishing the underlying climatology. The Alaska data are built upon the 1971-2000 PRISM averages whereas the CONUS values utilize a base climatology derived from the NClimGrid data set. In January 2025, the National Centers for Environmental Information (NCEI) began summarizing the State of the Climate for Hawaii. This was made possible through a collaboration between NCEI and the University of Hawaii/Hawaii Climate Data Portal and completes a long-standing gap in NCEI's ability to characterize the State of the Climate for all 50 states. NCEI maintains monthly statewide, divisional, and gridded average temperature, maximum temperatures (highs), minimum temperature (lows) and precipitation data for Hawaii over the period 1991-2025.
+                            <br>
+                            As of November 2018, NClimDiv includes county data and additional inventory files
+                            <br>
+                            In March 2015, data for thirteen Alaskan climate divisions were added to the NClimDiv data set. Data for the new Alaskan climate divisions begin in 1925 through the present and are included in all monthly updates. Alaskan climate data include the following elements for divisional and statewide coverage: average temperature, maximum temperature (highs), minimum temperature (lows), and precipitation. The Alaska NClimDiv data were created and updated using similar methodology as that for the CONUS, but with a different approach to establishing the underlying climatology. The Alaska data are built upon the 1971-2000 PRISM averages whereas the CONUS values utilize a base climatology derived from the NClimGrid data set.
+                            <br>
+                            <br>
+                            As of November 2018, NClimDiv includes county data and additional inventory files.
+                        </div>
+                        <div class="col-md-3">
+                            <div class="panel-group" id="UseAndID" aria-multiselectable="true" role="tablist">
+                                <div class="panel panel-default">
+                                    <div class="panel-heading" role="tab" id="citation">
+                                        <span class="panel-title"><a class="collapsed" role="button" data-toggle="collapse" data-parent="#UseAndID" href="#" aria-expanded="false" aria-controls="collapseCitation" onClick="$('#collapseIdentifiers').slideUp();$('#collapse19115-2').slideUp();$('#collapseCitation').slideToggle();"> Dataset Citation </a></span>
+                                    </div>
+                                    <div id="collapseCitation" class="panel-collapse collapse" role="tabpanel" aria-labelledby="citation">
+                                        <div class="panel-body">
+                                            <ul class="unstyled">
+                                                <li>Cite as: Vose, Russell S.; Applequist, Scott; Squires, Mike; Durre, Imke; Menne, Matthew J.; Williams, Claude N., Jr.; Fenimore, Chris; Gleason, Karin; Arndt, Derek (2014): NOAA Monthly U.S. Climate Divisional Database (NClimDiv). [indicate subset used]. NOAA National Climatic Data Center. doi:10.7289/V5M32STR [access date].</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="panel panel-default">
+                                    <div class="panel-heading" role="tab" id="identifiers">
+                                        <span class="panel-title"><a class="collapsed" role="button" data-toggle="collapse" data-parent="#UseAndID" href="#" aria-expanded="false" aria-controls="collapseIdentifiers" onClick="$('#collapseCitation').slideUp();$('#collapse19115-2').slideUp();$('#collapseIdentifiers').slideToggle();"> Dataset Identifiers </a></span>
+                                    </div>
+                                    <div id="collapseIdentifiers" class="panel-collapse collapse" role="tabpanel" aria-labelledby="identifiers">
+                                        <div class="panel-body">
+                                            <ul>
+                                                <li>
+                                                    <a href="https://doi.org/10.7289/V5M32STR" target="_blank">doi:10.7289/V5M32STR</a>
+                                                </li>
+                                                <li>NCEI DSI 9640_02</li>
+                                                <li>gov.noaa.ncdc:C00005</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="panel panel-default">
+                                    <div class="panel-heading" role="tab" id="19115-2">
+                                        <span class="panel-title"><a class="collapsed" role="button" data-toggle="collapse" data-parent="#UseAndID" href="#" aria-expanded="false" aria-controls="collapse19115-2" onClick="$('#collapseIdentifiers').slideUp();$('#collapseCitation').slideUp();$('#collapse19115-2').slideToggle();"> ISO 19115-2 Metadata </a></span>
+                                    </div>
+                                    <div id="collapse19115-2" class="panel-collapse collapse" role="tabpanel" aria-labelledby="19115-2">
+                                        <div class="panel-body">
+                                            <span>C00005
+                                                <!-- viewsmenu start -->
+                                                <div class="viewsmenu">
+                                                    <a class="isoLink" href="../../../metadata/item/gov.noaa.ncdc:C00005/xml" target="_blank"><span><i class="glyphicon glyphicon-share-alt"></i></span>XML</a>
+                                                </div>
+                                                <!-- viewsmenu end -->
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 ui-tabs" id="tabs">
+                            <ul class="nav nav-tabs ui-tabs-nav" role="tablist">
+                                <li role="presentation">
+                                    <a href="#OnlineAccess" aria-controls="OnlineAccess" role="tab" data-toggle="tab"><span class="ui-tabs-tab">Access</span></a>
+                                </li>
+                                <li role="presentation">
+                                    <a href="#Coverage" aria-controls="coverage" role="tab" data-toggle="tab" id="coverageTab"><span class="ui-tabs-tab">Time &amp; Location</span></a>
+                                </li>
+                                <li role="presentation">
+                                    <a href="#Documentation" aria-controls="documentation" role="tab" data-toggle="tab"><span class="ui-tabs-tab">Documentation</span></a>
+                                </li>
+                                <li role="presentation">
+                                    <a href="#Description" aria-controls="description" role="tab" data-toggle="tab"><span class="ui-tabs-tab">Description</span></a>
+                                </li>
+                                <li role="presentation">
+                                    <a href="#Credit" aria-controls="credit" role="tab" data-toggle="tab"><span class="ui-tabs-tab">Credit</span></a>
+                                </li>
+                                <li role="presentation">
+                                    <a href="#keywords" aria-controls="keywords" role="tab" data-toggle="tab"><span class="ui-tabs-tab">Keywords</span></a>
+                                </li>
+                                <li role="presentation">
+                                    <a href="#Constraints" aria-controls="constraints" role="tab" data-toggle="tab"><span class="ui-tabs-tab">Constraints</span></a>
+                                </li>
+                                <li role="presentation">
+                                    <a href="#Lineage" aria-controls="lineage" role="tab" data-toggle="tab">Lineage</a>
+                                </li>
+                            </ul>
+                            <div class="tab-content">
+                                <div role="tabpanel" class="tab-pane active ui-tabs-panel" id="OnlineAccess">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="col-md-12">
+                                                <div class="row">
+                                                    <table class="table table-condensed table-bordered">
+                                                        <thead>
+                                                            <tr>
+                                                                <th colspan="2"></th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tr>
+                                                            <td class="col-md-3">Search Data</td><td>
+                                                                <ul class="unstyled">
+                                                                    <li>
+                                                                        <a href="https://www.ncei.noaa.gov/maps/indices-beta/" target="_blank">Climate Data Online Map for Climate Indices</a> <span class="italics">(search)</span>
+                                                                        <br>
+                                                                        View Divisional Climate Data and Products via a map interface
+                                                                    </li>
+                                                                    <li>
+                                                                        <a href="https://www.ncdc.noaa.gov/cag/national/mapping" target="_blank">Climate at a Glance National Maps</a> <span class="italics">(search)</span>
+                                                                        <br>
+                                                                        Comparisons of meteorological local, state, regional, national, data in historical perspective to determine trends.
+                                                                    </li>
+                                                                </ul>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="col-md-3">Download Data</td><td>
+                                                                <ul class="unstyled">
+                                                                    <li>
+                                                                        <a href="https://www.ncei.noaa.gov/data/nclimdiv-monthly/access/" target="_blank">NCEI Direct Download (archive)</a> <span class="italics">(download)</span>
+                                                                        <br>
+                                                                        Direct download location for archive files
+                                                                    </li>
+                                                                    <li>
+                                                                        <a href="https://www.ncei.noaa.gov/pub/data/cirs/climdiv/" target="_blank">NCEI Direct Download (real-time)</a> <span class="italics">(download)</span>
+                                                                        <br>
+                                                                        Direct download location for real-time files
+                                                                    </li>
+                                                                    <li>
+                                                                        <a href="https://gis.ncdc.noaa.gov/kml/div.kmz" target="_blank">KMZ download</a> <span class="italics">(download)</span>
+                                                                        <br>
+                                                                        Direct download KMZ files for the data
+                                                                    </li>
+                                                                </ul>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="col-md-3">Distribution Formats</td><td>
+                                                                <ul>
+                                                                    <li>TXT</li>
+                                                                    <li>KMZ</li>
+                                                                </ul>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="col-md-3">Ordering Instructions</td><td>Contact NCEI for other distribution options and instructions.</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="col-md-3">Distributor</td><td><span class="italics">NOAA National Centers for Environmental Information</span>
+                                                                <br>
+                                                                <a href="mailto:ncei.info@noaa.gov?NOAA Monthly U.S. Climate Divisional Database (NClimDiv) )">ncei.info@noaa.gov</a></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="col-md-3">Dataset  Point of Contact </td><td>Customer Engagement Branch
+                                                                <br>
+                                                                <span class="italics">NOAA National Centers for Environmental Information
+                                                                    <br>
+                                                                </span>1-828-271-4800
+                                                                <br>
+                                                                <a href="mailto:ncei.orders@noaa.gov?NOAA Monthly U.S. Climate Divisional Database (NClimDiv)">ncei.orders@noaa.gov</a>
+                                                                <br>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="col-md-3">Dataset  Point of Contact </td><td>Climate Monitoring Branch
+                                                                <br>
+                                                                <span class="italics">DOC/NOAA/NESDIS/NCEI &gt; National Centers for Environmental Information, NESDIS, NOAA, U.S. Department of Commerce
+                                                                    <br>
+                                                                </span>+1 828-271-4800
+                                                                <br>
+                                                                <a href="mailto:ncei.monitoring.info@noaa.gov?NOAA Monthly U.S. Climate Divisional Database (NClimDiv)">ncei.monitoring.info@noaa.gov</a>
+                                                                <br>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div role="tabpanel" class="tab-pane ui-tabs-panel" id="Coverage">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <table class="table table-condensed table-bordered">
+                                                <thead>
+                                                    <tr>
+                                                        <th colspan="2"></th>
+                                                    </tr>
+                                                </thead>
+                                                <tr>
+                                                    <td class="col-md-3">Time Period</td><td>1895-01-01 to Present (time interval: 1-month)</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="col-md-3">Spatial Bounding Box Coordinates</td><td>
+                                                        <div class="col-md-2 bounding-box">
+                                                            <strong>N: </strong>72.5
+                                                        </div>
+                                                        <div class="col-md-2 bounding-box">
+                                                            <strong>S: </strong>18.0
+                                                        </div>
+                                                        <div class="col-md-2 bounding-box">
+                                                            <strong>E: </strong>-65.0
+                                                        </div>
+                                                        <div class="col-md-2 bounding-box">
+                                                            <strong>W: </strong>172.0
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="col-md-3">Spatial Coverage Map</td><td>
+                                                        <div id="map-canvas"></div>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div role="tabpanel" class="tab-pane ui-tabs-panel" id="Documentation">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <table class="table table-condensed table-bordered">
+                                                <thead>
+                                                    <tr>
+                                                        <th colspan="2"></th>
+                                                    </tr>
+                                                </thead>
+                                                <tr>
+                                                    <td class="col-md-3">General Documentation</td><td>
+                                                        <ul class="unstyled">
+                                                            <li>
+                                                                <a href="https://doi.org/10.7289/V5M32STR" target="_blank">NCEI Dataset Landing Page</a>
+                                                                <br>
+                                                                Landing page for the dataset.
+                                                            </li>
+                                                            <li>
+                                                                <a href="https://www.ncdc.noaa.gov/monitoring-references/maps/us-climate-divisions.php" target="_blank">U.S. Climate Divisional Data Overview Page</a>
+                                                                <br>
+                                                                Overview of the Climate Divisional Dataset
+                                                            </li>
+                                                            <li>
+                                                                <a href="https://www.hawaii.edu/climate-data-portal/" target="_blank">Hawaii Climate Data Portal</a>
+                                                                <br>
+                                                                Hawaii Climate Data Portal
+                                                            </li>
+                                                            <li>
+                                                                <a href="https://www.ncei.noaa.gov/data/nclimdiv-monthly/doc/" target="_blank">NCEI Direct Download (dataset documentation)</a>
+                                                                <br>
+                                                                Direct download location for the documentation files
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="col-md-3">Associated Resources</td><td>
+                                                        <ul class="unstyled">
+                                                            <li>
+                                                                Improved Historical Temperature and Precipitation Time Series for U.S. Climate Divisions
+                                                                <ul class="cite-url">
+                                                                    <li>
+                                                                        <a href="https://doi.org/10.1175/JAMC-D-13-0248.1" target="_blank">Science Paper</a>
+                                                                        <br>
+                                                                        Vose et al. (2014). doi:10.1175/JAMC-D-13-0248.1
+                                                                    </li>
+                                                                </ul>
+                                                            </li>
+                                                            <li>
+                                                                NOAA Monthly National Climate Report
+                                                                <ul class="cite-url">
+                                                                    <li>
+                                                                        <a href="https://www.ncdc.noaa.gov/sotc/national/" target="_blank">National State of the Climate</a>
+                                                                        <br>
+                                                                        A summary of national and regional temperatures and precipitation, placing the data into a historical perspective.
+                                                                    </li>
+                                                                </ul>
+                                                            </li>
+                                                            <li>
+                                                                U.S. Climate Divisional Dataset (TCDD)
+                                                                <ul class="cite-url">
+                                                                    <li>
+                                                                        <a href="https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ncdc:C00702" target="_blank">U.S. Climate Divisional Dataset (TCDD) (Version Superseded)</a>
+                                                                        <br>
+                                                                        For information on the previous version of NClimDiv, please refer to the U.S. Climate Divisional Dataset (TCDD)
+                                                                    </li>
+                                                                </ul>
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div role="tabpanel" class="tab-pane ui-tabs-panel" id="Description">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <table class="table table-condensed table-bordered">
+                                                <thead>
+                                                    <tr>
+                                                        <th colspan="2"></th>
+                                                    </tr>
+                                                </thead>
+                                                <tr>
+                                                    <td class="col-md-3">Publication Dates</td><td>
+                                                        <ul class="unstyled">
+                                                            <li>publication: 2014-03-01</li>
+                                                            <li>revision: 2015-03-15</li>
+                                                            <li>revision: 2018-11-15</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="col-md-3">Data Presentation Form</td><td> Digital table - digital representation of facts or figures systematically displayed, especially in columns 
+                                                        <br>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="col-md-3">Dataset Progress Status</td><td> Status not available </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="col-md-3">Data Update Frequency</td><td> Monthly </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="col-md-3">Purpose</td><td>The U.S. Climate Divisional Dataset is the only long-term temporally and spatially complete dataset from 1895 to the present for the Contiguous United States (CONUS), Alaska (1925-present), and Hawaii (1991-present) from NCEI. The dataset provides temperature, precipitation and drought indices, as well as heating and cooling degree days. Coverage is provided for U.S. climate divisions, states, multi-state regions, and the nation. Text output, and static and interactive graphs are available.</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="col-md-3">Use Limitations</td><td>
+                                                        <ul class="unstyled">
+                                                            <li>Data is derived from all observations available at the time of data production.</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div role="tabpanel" class="tab-pane ui-tabs-panel" id="Credit">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <table class="table table-condensed table-bordered">
+                                                <thead>
+                                                    <tr>
+                                                        <th colspan="2"></th>
+                                                    </tr>
+                                                </thead>
+                                                <tr>
+                                                    <td class="col-md-3"> Dataset Citation </td><td>
+                                                        <ul class="unstyled">
+                                                            <li>Cite as: Vose, Russell S.; Applequist, Scott; Squires, Mike; Durre, Imke; Menne, Matthew J.; Williams, Claude N., Jr.; Fenimore, Chris; Gleason, Karin; Arndt, Derek (2014): NOAA Monthly U.S. Climate Divisional Database (NClimDiv). [indicate subset used]. NOAA National Climatic Data Center. doi:10.7289/V5M32STR [access date].</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="col-md-3"> Cited Authors </td><td>
+                                                        <ul class="unstyled">
+                                                            <li>
+                                                                Vose, Russell S.
+                                                                <br>
+                                                                <span class="italics">NOAA National Centers for Environmental Information</span>
+                                                            </li>
+                                                            <li>
+                                                                Applequist, Scott
+                                                                <br>
+                                                                <span class="italics">NOAA National Centers for Environmental Information</span>
+                                                            </li>
+                                                            <li>
+                                                                Squires, Mike
+                                                                <br>
+                                                                <span class="italics">NOAA National Centers for Environmental Information</span>
+                                                            </li>
+                                                            <li>
+                                                                Durre, Imke
+                                                                <br>
+                                                                <span class="italics">NOAA National Centers for Environmental Information</span>
+                                                            </li>
+                                                            <li>
+                                                                Menne, Matthew J.
+                                                                <br>
+                                                                <span class="italics">NOAA National Centers for Environmental Information</span>
+                                                            </li>
+                                                            <li>
+                                                                Williams, Claude N., Jr.
+                                                                <br>
+                                                                <span class="italics">NOAA National Centers for Environmental Information</span>
+                                                            </li>
+                                                            <li>
+                                                                Fenimore, Chris
+                                                                <br>
+                                                                <span class="italics">NOAA National Centers for Environmental Information</span>
+                                                            </li>
+                                                            <li>
+                                                                Gleason, Karin
+                                                                <br>
+                                                                <span class="italics">NOAA National Centers for Environmental Information</span>
+                                                            </li>
+                                                            <li>
+                                                                Arndt, Derek
+                                                                <br>
+                                                                <span class="italics">NOAA National Centers for Environmental Information</span>
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="col-md-3"> Principal Investigators </td><td>
+                                                        <ul class="unstyled">
+                                                            <li>
+                                                                Vose, Russell S.
+                                                                <br>
+                                                                <span class="italics">NOAA National Centers for Environmental Information</span>
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="col-md-3"> Collaborators </td><td>
+                                                        <ul class="unstyled">
+                                                            <li>
+                                                                Applequist, Scott
+                                                                <br>
+                                                                <span class="italics">NOAA National Centers for Environmental Information</span>
+                                                            </li>
+                                                            <li>
+                                                                Squires, Mike
+                                                                <br>
+                                                                <span class="italics">NOAA National Centers for Environmental Information</span>
+                                                            </li>
+                                                            <li>
+                                                                Durre, Imke
+                                                                <br>
+                                                                <span class="italics">NOAA National Centers for Environmental Information</span>
+                                                            </li>
+                                                            <li>
+                                                                Menne, Matthew J.
+                                                                <br>
+                                                                <span class="italics">NOAA National Centers for Environmental Information</span>
+                                                            </li>
+                                                            <li>
+                                                                Williams, Claude N., Jr.
+                                                                <br>
+                                                                <span class="italics">NOAA National Centers for Environmental Information</span>
+                                                            </li>
+                                                            <li>
+                                                                Fenimore, Chris
+                                                                <br>
+                                                                <span class="italics">NOAA National Centers for Environmental Information</span>
+                                                            </li>
+                                                            <li>
+                                                                Gleason, Karin
+                                                                <br>
+                                                                <span class="italics">NOAA National Centers for Environmental Information</span>
+                                                            </li>
+                                                            <li>
+                                                                Arndt, Derek
+                                                                <br>
+                                                                <span class="italics">NOAA National Centers for Environmental Information</span>
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="col-md-3">Publishers</td><td>
+                                                        <ul class="unstyled">
+                                                            <li>
+                                                                <span class="italics">NOAA National Centers for Environmental Information</span>
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div role="tabpanel" class="tab-pane ui-tabs-panel" id="keywords">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <table class="table table-condensed table-bordered">
+                                                <thead>
+                                                    <tr>
+                                                        <th colspan="2"></th>
+                                                    </tr>
+                                                </thead>
+                                                <tr>
+                                                    <td class="col-md-3">Theme keywords</td><td><span class="italics">Global Change Master Directory (GCMD) Science Keywords</span>
+                                                        <ul>
+                                                            <li>Earth Science &gt; Atmosphere &gt; Atmospheric Temperature &gt; Surface Temperature &gt; Air Temperature</li>
+                                                            <li>Earth Science &gt; Atmosphere &gt; Atmospheric Temperature &gt; Degree Days</li>
+                                                            <li>Earth Science &gt; Atmosphere &gt; Atmospheric Temperature &gt; Surface Temperature &gt; Maximum/Minimum Temperature</li>
+                                                            <li>Earth Science &gt; Atmosphere &gt; Atmospheric Temperature &gt; Surface Temperature</li>
+                                                            <li>Earth Science &gt; Atmosphere &gt; Atmospheric Temperature &gt; Temperature Anomalies</li>
+                                                            <li>Earth Science &gt; Atmosphere &gt; Atmospheric Temperature &gt; Surface Temperature &gt; Temperature Tendency</li>
+                                                            <li>Earth Science &gt; Atmosphere &gt; Precipitation &gt; Precipitation Amount</li>
+                                                            <li>Earth Science &gt; Atmosphere &gt; Precipitation &gt; Precipitation Anomalies</li>
+                                                        </ul>
+                                                        <span class="italics">Global Climate Observing System (GCOS) Essential Climate Variables (ECVs)</span>
+                                                        <ul>
+                                                            <li>Atmospheric - Surface - Air Temperature</li>
+                                                            <li>Atmospheric - Surface - Precipitation</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="col-md-3">Data Center keywords</td><td><span class="italics">Global Change Master Directory (GCMD) Data Center Keywords</span>
+                                                        <ul>
+                                                            <li>DOC/NOAA/NESDIS/NCDC &gt; National Climatic Data Center, NESDIS, NOAA, U.S. Department of Commerce</li>
+                                                            <li>DOC/NOAA/NESDIS/NCEI &gt; National Centers for Environmental Information, NESDIS, NOAA, U.S. Department of Commerce</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="col-md-3">Platform keywords</td><td><span class="italics">Global Change Master Directory (GCMD) Platform Keywords</span>
+                                                        <ul>
+                                                            <li>Fixed Observation Stations</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="col-md-3">Instrument keywords</td><td><span class="italics">Global Change Master Directory (GCMD) Instrument Keywords</span>
+                                                        <ul>
+                                                            <li>Thermometers</li>
+                                                            <li>Rain Gauges</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="col-md-3">Place keywords</td><td><span class="italics">Global Change Master Directory (GCMD) Location Keywords</span>
+                                                        <ul>
+                                                            <li>Continent &gt; North America &gt; United States Of America</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="col-md-3">Data Resolution keywords</td><td><span class="italics">Global Change Master Directory (GCMD) Temporal Data Resolution Keywords</span>
+                                                        <ul>
+                                                            <li>Monthly Climatology</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div role="tabpanel" class="tab-pane ui-tabs-panel" id="Constraints">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <table class="table table-condensed table-bordered">
+                                                <thead>
+                                                    <tr>
+                                                        <th colspan="2"></th>
+                                                    </tr>
+                                                </thead>
+                                                <tr>
+                                                    <td class="col-md-3">Use Constraints</td><td>
+                                                        <ul>
+                                                            <li>Cite as: Vose, Russell S.; Applequist, Scott; Squires, Mike; Durre, Imke; Menne, Matthew J.; Williams, Claude N., Jr.; Fenimore, Chris; Gleason, Karin; Arndt, Derek (2014): NOAA Monthly U.S. Climate Divisional Database (NClimDiv). [indicate subset used]. NOAA National Climatic Data Center. doi:10.7289/V5M32STR [access date].</li>
+                                                        </ul>
+                                                        <ul>
+                                                            <li>Use liability: NOAA and NCEI cannot provide any warranty as to the accuracy, reliability, or completeness of furnished data. Users assume responsibility to determine the usability of these data. The user is responsible for the results of any application of this data for other than its intended purpose.</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="col-md-3">Access Constraints</td><td>
+                                                        <ul>
+                                                            <li>Distribution liability: NOAA and NCEI make no warranty, expressed or implied, regarding these data, nor does the fact of distribution constitute such a warranty. NOAA and NCEI cannot assume liability for any damages caused by any errors or omissions in these data. If appropriate, NCEI can only certify that the data it distributes are an authentic copy of the records that were accepted for inclusion in the NCEI archives.</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="col-md-3">Fees</td><td>
+                                                        <ul>
+                                                            <li>In most cases, electronic downloads of the data are free. However, fees may apply for custom orders, data certifications, copies of analog materials, and data distribution on physical media.</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div role="tabpanel" class="tab-pane ui-tabs-panel" id="Lineage">
+                                    <div class="row">
+                                        <div class="col-md-12 multi-table">
+                                            <table class="table table-condensed table-bordered multi-table">
+                                                <caption class="text-left"> Lineage information for: dataset</caption>
+                                                <tr>
+                                                    <td class="col-md-3">Lineage Statement</td><td>This dataset exhibits substantial differences with the previous Climate Divisional Dataset over the period 1895-2013. The first improvement is to the input data, which now include additional station records and contemporary bias adjustments (Menne and Williams, 2009). The second improvement is to the suite of climatic elements, which has been expanded to include both maximum and minimum temperature. The final (and far most extensive) improvement is to the computational methodology, which now addresses topographic and network variability via climatologically aided interpolation (Willmott and Robeson, 1995).</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Processor</td><td>
+                                                        <ul class="unstyled">
+                                                            <li>NOAA National Centers for Environmental Information</li>
+                                                            <li>NOAA National Centers for Environmental Information</li>
+                                                            <li>NOAA National Centers for Environmental Information</li>
+                                                            <li>NOAA National Centers for Environmental Information</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="col-md-3">Processing Steps</td><td>
+                                                        <ul>
+                                                            <li>Divisional values in NClimDiv were derived from area-weighted averages of grid-point estimates interpolated from station data. A nominal grid resolution of 5 km was used to ensure that all divisions had sufficient spatial sampling (only four small divisions had less than 100 points) and because the impact of elevation on precipitation is minimal below 5 km (Sharples et al., 2005). Station data were gridded via climatologically aided interpolation to minimize biases from topographic and network variability (Willmott and Robeson, 1995; Hamlet and Lettenmaier, 2005). In brief, this approach typically requires the creation of three grid types: first-guess grids of climate normals by month, and anomaly grids (i.e., departures from normal) for each year and month, and composite normal/anomaly grids for each year and month. The normal grids capture fine-scale detail using all stations whereas the anomaly grids capture broad departures from average using only the sites available at that time. Because anomalies exhibit less spatial variability than the mean field, the approach is usually viable for sparse networks (New et al., 2000), though some local features (e.g., inversions) may be understated if they do not occur on a climatological basis (Daly, 2006).</li>
+                                                            <li>In March 2015, new Alaska data was included in the NClimDiv dataset. The Alaska NclimDiv data were created and updated using similar methodology as that for the CONUS, but with a different approach to establishing the underlying climatology. The Alaska data are built upon the 1971-2000 PRISM averages whereas the CONUS values utilize a base climatology derived from the nCLIMGRID dataset. Alaska data only includes the following elements: average temperature, maximum temperature (highs), minimum temperature (lows), and precipitation. National and derived quantities and products are not available for Alaska at this time. Please review documentation for more information.</li>
+                                                            <li>In November of 2018, an additiona county-level data file was added to the NClimDiv dataset. Also, additional station inventory files were added for reference.</li>
+                                                            <li>In January 2025, the National Centers for Environmental Information (NCEI) began summarizing the State of the Climate for Hawaii. This was made possible through a collaboration between NCEI and the University of Hawaii/Hawaii Climate Data Portal and completes a long-standing gap in NCEI's ability to characterize the State of the Climate for all 50 states.</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="col-md-3">Source Datasets</td><td>
+                                                        <ul class="unstyled">
+                                                            <li>
+                                                                NOAA Monthly U.S. Climate Gridded Database (NClimGrid)
+                                                                <ul class="cite-url">
+                                                                    <li>
+                                                                        <a href="https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ncdc:C00332" target="_blank">Landing Page for NOAA Monthly U.S. Climate Gridded Database (NClimGrid)</a> <span class="italics">(download)</span>
+                                                                        <br>
+                                                                        More information for NClimGrid can be found at the dataset landing page.
+                                                                    </li>
+                                                                    <li>Description of Source: Divisions are calculated using the NOAA Monthly U.S. Climate Gridded Database (NClimGrid)</li>
+                                                                    <li>Temporal extent used: 
+		      1895-01-01 to Present</li>
+                                                                    <li>Spatial extent used:  N:71.5  S:24.0  E:-66.0  W:-180.0</li>
+                                                                </ul>
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                            <table class="table table-condensed table-bordered multi-table">
+                                                <caption class="text-left"> Lineage information for: repository</caption>
+                                                <tr>
+                                                    <td class="col-md-3">Processing Steps</td><td>
+                                                        <ul>
+                                                            <li>2015-04-22T00:00:00 - NOAA created the National Centers for Environmental Information (NCEI) by merging NOAA's National Climatic Data Center (NCDC), National Geophysical Data Center (NGDC), and National Oceanographic Data Center (NODC), including the National Coastal Data Development Center (NCDDC), per the Consolidated and Further Continuing Appropriations Act, 2015, Public Law 113-235. NCEI launched publicly on April 22, 2015.</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center"> Last Modified: 2025-04-01T22:37:12</div>
+                    <div class="text-center">
+                        For questions about the information on this page, please email: <a href="mailto:ncei.info@noaa.gov?NOAA Monthly U.S. Climate Divisional Database (NClimDiv)">ncei.info@noaa.gov</a>
+                    </div>
+                </div>
+            </div>
+            <footer id="footer" class="clearfix">
+                <div class="inset">
+                    <div class="subfooter">
+                        <a role="link" href="https://www.commerce.gov/"><img src="/metadata/geoportal/app/content/details/images/logos/logo_doc.png" alt="Click to visit the U.S. Department of Commerce Website"></a><a role="link" href="https://www.usa.gov"><img src="/metadata/geoportal/app/content/details/images/logos/logo_usagov.png" alt="Click to visit USA.gov"></a><a role="link" href="https://www.ready.gov"><img src="/metadata/geoportal/app/content/details/images/logos/logo_ready.png" alt="Click to visit Ready.gov"></a>
+                    </div>
+                    <ul class="menu">
+                        <li>
+                            <a role="link" title="About" href="https://www.ncei.noaa.gov/about">About</a>
+                        </li>
+                        <li>
+                            <a role="link" title="Contact Us" href="https://www.ncei.noaa.gov/contact">Contact</a>
+                        </li>
+                        <li>
+                            <a role="link" title="Employment" href="https://www.ncdc.noaa.gov/about/employment">Employment</a>
+                        </li>
+                        <li>
+                            <a role="link" title="Site Map of the Homepage and Support Pages" href="https://www.ncei.noaa.gov/sitemap">Site Map</a>
+                        </li>
+                    </ul>
+                    <ul class="menu">
+                        <li>
+                            <a role="link" title="NOAA's Privacy Policy" href="https://www.ncei.noaa.gov/privacy" rel="external">Privacy</a>
+                        </li>
+                        <li>
+                            <a role="link" title="Freedom of Information Act" href="https://www.noaa.gov/foia-freedom-of-information-act" rel="external">FOIA</a>
+                        </li>
+                        <li>
+                            <a role="link" title="Information Quality" href="https://www.cio.noaa.gov/services_programs/info_quality.html" rel="external">Information Quality</a>
+                        </li>
+                        <li>
+                            <a role="link" title="Disclaimer" href="https://www.noaa.gov/disclaimer.html" rel="external">Disclaimer</a>
+                        </li>
+                    </ul>
+                    <ul class="menu last">
+                        <li>
+                            <a role="link" title="Take Our Site Survey" href="https://www.ncdc.noaa.gov/survey">Take Our Survey</a>
+                        </li>
+                        <li>
+                            <a role="link" title="United States Department of Commerce" href="https://www.commerce.gov/" rel="external">Department of Commerce</a>
+                        </li>
+                        <li>
+                            <a role="link" title="NOAA" href="https://www.noaa.gov" rel="external">NOAA</a>
+                        </li>
+                        <li>
+                            <a role="link" title="NESDIS" href="https://www.nesdis.noaa.gov/" rel="external">NESDIS</a>
+                        </li>
+                    </ul>
+                    <div class="clearfix"></div>
+                    <div id="footerCrumbs" class="clearfix">
+                        <a class="ext" href="https://www.commerce.gov/" target="_blank" title="Department of Commerce">Department of Commerce</a><span class="ext">&nbsp;</span>&nbsp;&gt;&nbsp;
+					<a class="ext" href="https://www.noaa.gov/" target="_blank" title="NOAA">NOAA</a><span class="ext">&nbsp;</span>&nbsp;&gt;&nbsp;
+					<a class="ext" href="https://www.nesdis.noaa.gov/" target="_blank" title="NESDIS">NESDIS</a><span class="ext">&nbsp;</span>&nbsp;&gt;&nbsp;
+					<a href="https://www.ncei.noaa.gov/" title="NCEI">NCEI</a>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    <script id="_fed_an_ua_tag" type="text/javascript" src="https://dap.digitalgov.gov/Universal-Federated-Analytics-Min.js?agency=DOC&subagency=NOAA"></script></body>
+</html>

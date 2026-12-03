@@ -1,0 +1,7 @@
+24 receipts: 20 bodies match hashes and size cap; four large-file headers only.
+Two JSON exports pass checks for county, period, measure, unit, and published value.
+County selector: 3,142 IDs, eight Connecticut county IDs, and separate Alaska and Hawaii start years.
+Crosswalk: 3,107 distinct Postal and NCDC IDs each, 3,040 differing strings; Arizona and DC examples pass.
+Credential-pattern scan: 25 files, zero matches.
+Record check: 24 populated fields; source addresses or request-log provenance present; relative links resolve.
+Request order check: metadata preceded both data GETs and all bulk HEADs. All request starts were at least two seconds apart.

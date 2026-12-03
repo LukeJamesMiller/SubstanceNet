@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+    <head>
+        <!-- Global site tag (gtag.js) - Google Analytics -->
+        <!-------------------------------------------------->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-E1Q1BML6E5"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-E1Q1BML6E5');
+        </script>
+        <!-------------------------------------------------->
+        <!-- Global site tag (gtag.js) - Google Analytics -->
+
+        <meta charset="utf-8">
+        <title>Did You Know? | National Centers for Environmental Information (NCEI)</title>
+        <meta name="description" content="A suite of notes that attempt to explain or clarify complex climate phenomena, Climate Monitoring products and methodologies, and climate system insights">
+        <meta name="keywords" content="climate monitoring, climate assessment, temperature, precipitation, drought monitoring, snow climatology, climate map, climate index, climate extremes, global anomalies, sea surface temperature, Palmer drought index, iguanas">
+        <meta name="author" content="NCEI.Monitoring.Info@noaa.gov">
+        <!-- remove the 300ms tap delay for mobile optimization -->
+        <meta name="viewport" content="width=device-width">
+
+        <link rel="shortcut icon" href="https://www.ncei.noaa.gov/themes/custom/ncei/favicon.ico" type="image/vnd.microsoft.icon">
+
+        <link rel="stylesheet" media="all"   href="/monitoring-content/lib/css/reset.css">
+        <link rel="stylesheet" media="all"   href="/cmb-lib/assets/jquery-ui-1.13.2/jquery-ui.min.css">
+        <link rel="stylesheet" media="all"   href="/cmb-lib/assets/bootstrap-5.3.2-dist/css/bootstrap.min.css">
+        <link rel="stylesheet" media="all"   href="/cmb-lib/assets/fontawesome6/css/all.min.css">
+        <link rel="stylesheet" media="all"   href="/monitoring-content/lib/css/monitoring.css">
+        <link rel="stylesheet" media="print" href="/monitoring-content/lib/css/print.css">
+        
+        <link rel="stylesheet" href="/monitoring-content/monitoring-references/dyk/css/dyk.css">
+        <link rel="stylesheet" href="/monitoring-references/dyk/assets/tablesorter-2.31.3/css/theme.default.min.css">
+
+        <script src="/cmb-lib/assets/jquery-3.7.1.min.js"></script>
+        <script src="/cmb-lib/assets/jquery-ui-1.13.2/jquery-ui.min.js"></script>
+        <script src="/cmb-lib/assets/bootstrap-5.3.2-dist/js/bootstrap.bundle.min.js"></script>
+        <script src="/cmb-lib/js/xss-prevention.js"></script>
+        <script src="/cmb-lib/js/search-monitoring.js"></script>
+        <script src="/cmb-lib/js/img-overlay.js"></script>
+        <script src="/cmb-lib/js/alerts.js"></script>
+        <script src="/cmb-lib/js/skip-to-main.js"></script>
+        <script src="/cmb-lib/js/overflow-block.js"></script>
+        
+        <script src="/cmb-lib/js/spa-nav.js"></script>
+        <script src="/monitoring-references/dyk/assets/tablesorter-2.31.3/js/jquery.tablesorter.min.js"></script>
+        <script src="/monitoring-references/dyk/assets/tablesorter-2.31.3/js/jquery.tablesorter.widgets.min.js"></script>
+        <script src="/monitoring-references/dyk/assets/zingchart-2.9.9/zingchart.min.js"></script>
+    </head>
+    <body>
+        <a class="skip-to-main" href="#main-content" tabindex="0">Skip to main content</a>
+        <header role="banner">
+            <div class="print" id="print-head"><img alt="NOAA Logo" src="/monitoring-content/lib/images/noaa-logo.png"> NOAA's National Centers for Environmental Information</div>
+            <span id="backToTop" title="Back to Top"><span></span></span>
+            <div class="ncei-header-footer-container">
+                <div class="ncei-header-footer">
+                    <div class="ncei-header-footer-inner">
+                        <div class="ncei-footer-third-width">
+                            <div class="ncei-header-logo">
+                                <a href="https://www.ncei.noaa.gov/"><img src="/monitoring-content/lib/images/ncei/logo.svg" title="Link to NCEI's Homepage" alt="Link to NCEI's Homepage"></a>
+                            </div>
+                        </div>
+                        <div class="ncei-footer-third-width"><div class="product-name"><h1>Did You Know?</h1></div></div><div id="search-monitoring-div" class="ncei-footer-third-width"><input id="search-monitoring" name="search-monitoring" autocomplete="on" placeholder="Search Monitoring Products"><span id="monitoring-search-icon"><span></span></span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="app-container">
+                <div class="ncei-app-inner container">
+                    <div class="ncei-footer-two-thirds-width"><nav role="navigation" aria-label="Breadcrumbs"><ol class="app-breadcrumbs"><li class="app-breadcrumb-item"><a title="NCEI Home" href="/">Home</a></li><li class="app-breadcrumb-item"><a title="Climate Monitoring Home" href="/access/monitoring/products/">Climate Monitoring</a></li><li class="app-breadcrumb-item"><a title="Did You Know?" href="/access/monitoring/dyk/">Did You Know?</a></li></ol></nav></div>
+                    <div class="ncei-footer-third-width" id="next-release"><a href="/access/monitoring/dyk/monthly-releases">November U.S. Release: Tue, 8 Dec 2026, 11:00 AM EST</a></div>
+                </div>
+            </div>
+            <div class="alerts"></div>
+        </header>
+        <main role="main" id="main-content" tabindex="-1">
+            <div id="page-content-container">
+                <div id="page-content" class="container">
+
+
+<div class="arrowNav">
+    <div class="arrowLeft" id="prev"></div>
+    <div class="arrowRight" id="next"></div>
+</div>
+
+<h2 id="index-title">Index</h2>
+
+<div id="index"></div>
+
+<div id="monitoring-content"></div>
+<script>
+const content = "\/monitoring-content\/monitoring-references\/dyk";
+const dyk     = "monthly-releases";
+const dyks    = {"ak-climate-divisions":"Alaska Climate Divisions FAQs","anomalies-vs-temperature":"Anomalies vs. Temperature","arctic-ice":"Arctic Sea Ice Measurements","billions-calculations":"Billion-Dollar Disasters: Calculating the Costs","binomial-filter":"Binomial Filter","percentiles-ties-category":"Characterizing Low-Variability Data Ties in the Global Percentiles Maps","climate-division-database-transition":"Climate Division Dataset Transition","cei":"Climate Extremes Index","climat":"CLIMAT Messages","climatologically-dry":"Climatologically Dry","ranking-definition":"Climatological Rankings","coral-reef-bleaching":"Coral Reef Bleaching","deadfuelmoisture":"Dead Fuel Moisture","drought-definition":"Definition of Drought","drought-indicators":"Drought Indicators","colorado-basin-drought":"Drought in the Colorado River Basin","drought-aridity":"Drought vs. Aridity","enso":"El Ni&ntilde;o-Southern Oscillation (ENSO)","500mb-flow":"Explanation of the 500 mb Flow","future-drought":"Future Drought","global-prcp-percentiles":"Global Precipitation Percentile Maps","global-regions":"Global Regions Definitions","global-mntp-percentiles":"Global Temperature Anomaly Percentile Maps","global-precision":"Global Temperature Uncertainty","groundwater":"Groundwater Drought Indicators","hi-climate-divisions":"Hawai&#699;i Climate Divisions FAQs","loess":"LOESS","measuring-drought":"Measuring Drought","monthly-releases":"Monthly Releases","sotc-rss":"Monthly Report RSS Feed","nclimdiv-tmax-tmin":"nClimDiv Maximum and Minimum Temperatures","palmer-history":"Palmer Drought Index","potential-evapotranspiration":"Potential Evapotranspiration","bastrop-lost-pines":"Reforestation of Bastrop Lost Pines","rcc":"Regional Climate Centers","rsi":"Regional Snowfall Index (RSI)","satellite-drought":"Satellite-Based Drought Indicators","soil-moisture-models":"Soil Moisture Water Balance Models","sh-snowcover":"Southern Hemisphere Snow Cover Extent","spi-description":"Standardized Precipitation Index","streamflow-indicators":"Streamflow Drought Indicators","subtropical-highs":"Subtropical Highs","tornadocount":"Tornado Count","us-climate-divisions":"U.S. Climate Divisions","us-normals":"U.S. Climate Normals","drought-legend":"U.S. Drought Monitor Scale","ushcn-transition":"USHCN Version 2.5 Transition","water-demand-et":"Water Supply vs. Water Demand"};
+
+// variables set in spa-nav.js
+sections    = {"index":"Index","ak-climate-divisions":"Alaska Climate Divisions FAQs","anomalies-vs-temperature":"Anomalies vs. Temperature","arctic-ice":"Arctic Sea Ice Measurements","billions-calculations":"Billion-Dollar Disasters: Calculating the Costs","binomial-filter":"Binomial Filter","percentiles-ties-category":"Characterizing Low-Variability Data Ties in the Global Percentiles Maps","climate-division-database-transition":"Climate Division Dataset Transition","cei":"Climate Extremes Index","climat":"CLIMAT Messages","climatologically-dry":"Climatologically Dry","ranking-definition":"Climatological Rankings","coral-reef-bleaching":"Coral Reef Bleaching","deadfuelmoisture":"Dead Fuel Moisture","drought-definition":"Definition of Drought","drought-indicators":"Drought Indicators","colorado-basin-drought":"Drought in the Colorado River Basin","drought-aridity":"Drought vs. Aridity","enso":"El Ni&ntilde;o-Southern Oscillation (ENSO)","500mb-flow":"Explanation of the 500 mb Flow","future-drought":"Future Drought","global-prcp-percentiles":"Global Precipitation Percentile Maps","global-regions":"Global Regions Definitions","global-mntp-percentiles":"Global Temperature Anomaly Percentile Maps","global-precision":"Global Temperature Uncertainty","groundwater":"Groundwater Drought Indicators","hi-climate-divisions":"Hawai&#699;i Climate Divisions FAQs","loess":"LOESS","measuring-drought":"Measuring Drought","monthly-releases":"Monthly Releases","sotc-rss":"Monthly Report RSS Feed","nclimdiv-tmax-tmin":"nClimDiv Maximum and Minimum Temperatures","palmer-history":"Palmer Drought Index","potential-evapotranspiration":"Potential Evapotranspiration","bastrop-lost-pines":"Reforestation of Bastrop Lost Pines","rcc":"Regional Climate Centers","rsi":"Regional Snowfall Index (RSI)","satellite-drought":"Satellite-Based Drought Indicators","soil-moisture-models":"Soil Moisture Water Balance Models","sh-snowcover":"Southern Hemisphere Snow Cover Extent","spi-description":"Standardized Precipitation Index","streamflow-indicators":"Streamflow Drought Indicators","subtropical-highs":"Subtropical Highs","tornadocount":"Tornado Count","us-climate-divisions":"U.S. Climate Divisions","us-normals":"U.S. Climate Normals","drought-legend":"U.S. Drought Monitor Scale","ushcn-transition":"USHCN Version 2.5 Transition","water-demand-et":"Water Supply vs. Water Demand"};
+section     = "monthly-releases";
+base        = "\/access\/monitoring\/dyk";
+pageTitle   = "Did You Know?";
+searchReplace = {
+    'all-sections': {
+        '###BASE###': base
+    }
+};
+
+$('#monitoring-content').before('<a id="start-main" tabindex="-1"></a>');
+
+$(document).ready(function(){
+    generateIndex(dyks, dyk);
+});
+
+function generateIndex(dyks, selectedDyk) {
+    const lettersSet = new Set(['All']);
+    const letterMap = new Map();
+
+    Object.entries(dyks).forEach(([dykKey, dykTitle]) => {
+        const letter = dykTitle.charAt(0).toUpperCase();
+        lettersSet.add(letter);
+
+        if (!letterMap.has(letter)) {
+            letterMap.set(letter, []);
+        }
+
+        letterMap.get(letter).push({ key: dykKey, title: dykTitle });
+    });
+
+    const letters = Array.from(lettersSet).map(letter => `
+        <li class="indexLetter" id="index-${letter.toLowerCase()}">
+            <a title="Display articles beginning with ${letter}" href="#" data-letter="${letter.toLowerCase()}">${letter}</a>
+        </li>`).join('');
+
+    const articles = Array.from(letterMap.entries()).flatMap(([letter, articles]) =>
+        articles.map(({ key, title }) => `
+            <li class="articleTitle index-${letter.toLowerCase()}${key === selectedDyk ? ' selected' : ''}" id="show-${key}">
+                <a
+                    id="${key}-link"
+                    href="${base}/${key}"
+                    class="section-link"
+                    data-section="${key}"
+                    title="${title}"
+                >
+                    ${title}
+                </a>
+            </li>`)).join('');
+
+    const html = `
+        <ul id="indexOfLetters">${letters}</ul>
+        <div id="sections-container">
+            <span id="overflowLeftArrow" class="overflowArrow">
+                <span class="arr-left"></span>
+            </span>
+            <span id="overflowRightArrow" class="overflowArrow">
+                <span class="arr-right"></span>
+            </span>
+            <div id="sections-div">
+                <ul id="sections">${articles}</ul>
+            </div>
+        </div>
+    `;
+
+    document.getElementById('index').innerHTML = html;
+    selectIndex('all');
+    $('.indexLetter a').click(function(){selectIndex($(this).data('letter')); return false;});
+    $('#sections-div').scroll(showHideOverflowArrows);
+}
+
+function selectIndex(reqLetter) {
+    if (reqLetter === 'all'){
+        $('.articleTitle').show();
+    } else {
+        $('.articleTitle').hide();
+        $(`.index-${reqLetter}`).show();
+    }
+
+    $('.indexLetter').removeClass('selected');
+    $(`#index-${reqLetter}`).addClass('selected');
+
+    // scroll section-div all the way to left after index letter selection
+    document.getElementById('sections-div').scrollLeft = '100%';
+    showHideOverflowArrows();
+}
+
+function getLocation(){
+    return section === 'index' ? `${base}/article/${section}` : `${content}/articles/${section}.html`;
+}
+
+function preSectionLoad(){
+    // destroy zingcharts from previously loaded section before loading new section
+    $('.zingChartCanvas').each(function(){
+        zingchart.exec($(this).attr('id'), 'destroy');
+    });
+
+    // remove all section-specific CSS files
+    $.each(sections, function(thisSection, sectionInfo){
+        const stylesheet = `${content}/css/${thisSection}.css`;
+
+        $(`link[rel=stylesheet][href="${stylesheet}"]`).remove();
+    });
+
+    // add section-specific CSS file
+    const stylesheet = `${content}/css/${section}.css`;
+    $.ajax({
+        url: stylesheet
+    }).done(function(){
+        $('head').append(`<link rel="stylesheet" href="${stylesheet}"">`);
+    });
+}
+
+function onSectionLoad(){
+    // add section-specific JS file after section loads
+    const script = document.createElement('script');
+    script.src = `${base}/js/${section}.js`;
+    document.head.appendChild(script);
+
+    getPrevNext();
+    selectIndex('all');
+    if (section === 'index') {
+        $('.skip-to-main').click(function(){ skipToMain('main-content'); return false; });
+        $('.arrowNav').hide();
+        $('#page-content').css(
+            'min-height',
+            $(window).height() - ($('header').outerHeight(true) + $('footer').outerHeight(true)) + 'px'
+        );
+        $('#sections').removeClass('nowrap smallPad');
+        $('#sections-container').addClass('grid');
+        $('#index-title').html('Index');
+    } else {
+        $('.skip-to-main').click(function(){ skipToMain('start-main'); return false; });
+        $('.arrowNav').show();
+        $('#page-content').css('min-height', 'auto');
+        $('#index-title').html(`<a class="h2" data-section="index" title="${pageTitle}" href="${base}">Index</a>`);
+        $('#index-title a').click(sectionLink);
+        $('#sections').addClass('nowrap smallPad');
+        $('#sections-container').removeClass('grid');
+
+        $('#sections-div').animate(
+            { scrollLeft: $('#sections-div').scrollLeft() + $('#show-' + section).position().left-90 },
+            50
+        );
+    }
+    indexOverflowArrows();
+}
+
+function indexOverflowArrows(){
+    showHideOverflowArrows();
+
+    $('.overflowArrow').click(function(){
+        scrollPosition = 0;
+        if ($(this).is('#overflowRightArrow')) {
+            scrollPosition = $('#sections-div').scrollLeft() + $('#sections-container').width();
+            if (scrollPosition > $('#sections')[0].scrollWidth) {
+                scrollPosition = $('#sections')[0].scrollWidth;
+            }
+        } else if ($(this).is('#overflowLeftArrow')) {
+            scrollPosition = $('#sections-div').scrollLeft()-$('#sections-container').width();
+            if (scrollPosition < 0) {
+                scrollPosition = 0;
+            }
+        }
+
+        $('#sections-div').animate({scrollLeft: scrollPosition}, 500);
+        showHideOverflowArrows();
+    });
+}
+
+function showHideOverflowArrows(){
+    // Show/Hide Left Arrow
+    if ($('#sections-div').scrollLeft() > 100) {
+        $('#overflowLeftArrow').fadeIn('slow');
+    } else {
+        $('#overflowLeftArrow').fadeOut('slow');
+    }
+
+    // Show/Hide Right Arrow
+    if ($('#sections-div').scrollLeft() < $('#sections')[0].scrollWidth-$('#sections').width()-100) {
+        $('#overflowRightArrow').fadeIn('slow');
+    } else {
+        $('#overflowRightArrow').fadeOut('slow');
+    }
+}
+
+function getPrevNext() {
+    const dykKeys   = Object.keys(sections).filter(key => key !== 'index');
+    const firstKey  = dykKeys[0];
+    const lastKey   = dykKeys[dykKeys.length - 1];
+    const currIndex = dykKeys.indexOf(section);
+    const prevKey   = [firstKey, 'index', 'all'].includes(section) ? lastKey : dykKeys[currIndex - 1];
+    const nextKey   = [lastKey, 'index', 'all'].includes(section) ? firstKey : dykKeys[currIndex + 1];
+
+    const prev = `<a data-toggle="tooltip" data-section="${prevKey}" title="${sections[prevKey]}" href="${base}/${prevKey}">
+            <i class="fas fa-chevron-circle-left" aria-hidden="true"></i>
+        </a>`;
+    const next = `<a data-toggle="tooltip" data-section="${nextKey}" title="${sections[nextKey]}" href="${base}/${nextKey}">
+            <i class="fas fa-chevron-circle-right" aria-hidden="true"></i>
+        </a>`;
+
+    $('#prev').html(prev);
+    $('#next').html(next);
+    $('#prev a,#next a').click(sectionLink);
+}
+</script>
+
+                </div>
+            </div>
+        </main>
+        <footer role="contentinfo">
+            <div class="ncei-header-footer-container">
+                <div class="ncei-header-footer">
+                    <div class="ncei-header-footer-inner">
+                        <div class="ncei-footer-half-width">
+                            <div class="ncei-footer-logo">
+                                <a href="https://www.ncei.noaa.gov">
+                                    <img src="/monitoring-content/lib/images/ncei/logo_bw.svg" title="Link to NCEI's Homepage" alt="Link to NCEI's Homepage">
+                                </a>
+                            </div>
+                        </div>
+                        <div class="ncei-footer-quarter-width">
+                            <p class="ncei-header-footer-title">FOLLOW US</p>
+                            <ul>
+                                <li>
+                                    <a href="https://www.facebook.com/NOAANCEI/">
+                                        @NOAANCEI
+                                        <img src="/monitoring-content/lib/images/ncei/facebook-icon.png" width="100" height="100" title="NCEI Facebook" alt="NCEI Facebook">
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://www.instagram.com/noaadata/">
+                                        @NOAAData
+                                        <img src="/monitoring-content/lib/images/ncei/instagram-icon.png" width="100" height="100" title="NOAA Data Instagram" alt="NOAA Data Instagram">
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://twitter.com/NOAANCEI">
+                                        @NOAANCEI
+                                        <img src="/monitoring-content/lib/images/ncei/logo-x.png" width="100" height="102" title="NOAA NCEI Twitter" alt="NOAA NCEI Twitter">
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://www.ncei.noaa.gov/news.xml">
+                                        News Feed
+                                        <img src="/monitoring-content/lib/images/ncei/rss-icon.png" width="100" height="100" title="NCEI RSS Feed" alt="NCEI RSS Feed">
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="ncei-footer-quarter-width">
+                            <p class="ncei-header-footer-title">CONTACT US</p>
+                            <ul>
+                                <li><a href="mailto:ncei.info@noaa.gov">Email: ncei.info@noaa.gov</a></li>
+                                <li><a href="tel:8282714800">Phone: (828) 271-4800</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+        <script src="/cmb-lib/js/back-to-top.js"></script>
+        <script src="https://touchpoints.app.cloud.gov/touchpoints/7786849c.js" async></script>
+        <script async src="https://siteimproveanalytics.com/js/siteanalyze_6294131.js"></script>
+    <script id="_fed_an_ua_tag" type="text/javascript" src="https://dap.digitalgov.gov/Universal-Federated-Analytics-Min.js?agency=DOC&subagency=NOAA"></script></body>
+</html>

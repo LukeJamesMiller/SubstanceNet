@@ -1,0 +1,26 @@
+HTTP results: {('GET', 200): 15, ('HEAD', 200): 7, ('GET', 404): 2}
+All saved body hashes and sizes and six reused policy hashes verified.
+Header or note 1 {'A': 'Table with row headers in column A and column headers in rows 7 and 8'}
+Header or note 2 {'A': 'Table 1. Residence County to Workplace County Commuting Flows for the United States and Puerto Rico Sorted by Residence Geography: 5-Year ACS, 2016-2020'}
+Header or note 3 {'A': 'For more information on sampling and estimation methods, confidentiality protection, and sampling and nonsampling errors, see \n<https://www2.census.gov/programs-surveys/acs/tech_docs/accuracy/MultiyearACSAccuracyofData2020.pdf>. '}
+Header or note 4 {'A': 'Universe: Workers 16 years and over.'}
+Header or note 5 {'A': 'Commuting flows are sorted by residence state, residence county, workplace state, and workplace county.'}
+Header or note 7 {'A': 'Residence', 'E': 'Workplace', 'I': 'Commuting Flow'}
+Header or note 8 {'A': 'State FIPS Code', 'B': 'County FIPS Code', 'C': 'State Name', 'D': 'County Name', 'E': 'State FIPS Code', 'F': 'County FIPS Code', 'G': 'State Name', 'H': 'County Name', 'I': 'Workers in Commuting Flow', 'J': 'Margin of Error'}
+Verified row 10 (raw origin codes, raw workplace codes, estimate, margin): ('01', '001') ('001', '003') 8 12
+Header or note 122344 {'A': 'Data are based on a sample and are subject to sampling variability.  A margin of error is a measure of an estimate’s variability.  The larger the margin of error in relation to the size of the estimates, the less reliable the estimate.  When added to and subtracted from the estimate, the margin of error forms the 90 percent confidence interval.'}
+Header or note 122345 {'A': 'This table uses county equivalents (planning regions) for Connecticut.  '}
+Header or note 122346 {'A': 'The U.S. Census Bureau reviewed this data product for unauthorized disclosure of confidential information and approved the disclosure avoidance practices applied to this release. CBDRB-FY23-0183.'}
+Header or note 122347 {'A': 'Source: U.S. Census Bureau, 2016-2020 American Community Survey.'}
+Pairs, same names at both ends, origins, coded county workplaces: 122335 3222 3222 3222
+Missing workplace county codes (jurisdiction code also missing?): {True: 897, False: 404}
+Non-county workplace labels: {'Other workplace outside of the U.S.': 897, 'Mexico': 141, 'Canada': 263}
+Residence jurisdiction codes: ['01', '02', '04', '05', '06', '08', '09', '10', '11', '12', '13', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30', '31', '32', '33', '34', '35', '36', '37', '38', '39', '40', '41', '42', '44', '45', '46', '47', '48', '49', '50', '51', '53', '54', '55', '56', '72']
+Residence Connecticut: [('09', '110'), ('09', '120'), ('09', '130'), ('09', '140'), ('09', '150'), ('09', '160'), ('09', '170'), ('09', '180'), ('09', '190')]
+Residence Puerto Rico: 78
+Workplace jurisdiction codes: ['001', '002', '004', '005', '006', '008', '009', '010', '011', '012', '013', '015', '016', '017', '018', '019', '020', '021', '022', '023', '024', '025', '026', '027', '028', '029', '030', '031', '032', '033', '034', '035', '036', '037', '038', '039', '040', '041', '042', '044', '045', '046', '047', '048', '049', '050', '051', '053', '054', '055', '056', '072']
+Workplace Connecticut: [('009', '110'), ('009', '120'), ('009', '130'), ('009', '140'), ('009', '150'), ('009', '160'), ('009', '170'), ('009', '180'), ('009', '190')]
+Workplace Puerto Rico: 78
+Minimum estimate and margin: 1 1
+All 24 access-record fields populated; cited link definitions and ten summary columns checked.
+Credential scan: no matches in 46 artifacts or any of 12 XLSX members.

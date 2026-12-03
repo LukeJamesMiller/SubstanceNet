@@ -1,0 +1,25 @@
+{
+  "address": "https://data.humdata.org/dataset/e9988552-74e4-4ff4-943f-c782ac8bca87/resource/d26548fb-8935-4018-937b-4c0cacf99007/download/the-social-connectedness-index.pdf",
+  "method": "GET",
+  "retrieved_utc": "2026-12-03T04:15:11.870237+00:00",
+  "status": 302,
+  "response_headers": {
+    "Content-Type": "text/html; charset=utf-8",
+    "Content-Length": "1569",
+    "Location path (query withheld)": "https://s3.us-east-1.amazonaws.com/hdx-production-filestore/resources/d26548fb-8935-4018-937b-4c0cacf99007/the-social-connectedness-index.pdf"
+  },
+  "body": "hdx-methods.sanitized.body",
+  "bytes": 779,
+  "sha256": "d24f71a1a9041f20e2a9f5b8f5f37bb21d5821b33f0c10b08809d364c576ac09",
+  "location_query_parameter_names": [
+    "AWSAccessKeyId",
+    "Signature",
+    "x-amz-security-token",
+    "Expires"
+  ],
+  "original_bytes": 1569,
+  "original_sha256": "f750b483172a54ebbc25110727ae4da2c86ad468de0bd99e484cf8668914333e",
+  "redaction_count": 6,
+  "redaction_method": "Matched token replaced with [REDACTED INCIDENTAL CREDENTIAL]",
+  "original_credential_pattern_matches": 8
+}

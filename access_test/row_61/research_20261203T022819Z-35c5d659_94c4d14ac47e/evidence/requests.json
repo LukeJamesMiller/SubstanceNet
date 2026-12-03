@@ -1,0 +1,351 @@
+[
+  {
+    "label": "ncei-robots",
+    "method": "GET",
+    "url": "https://www.ncei.noaa.gov/robots.txt",
+    "retrieval_utc": "2026-12-03T04:14:59.012617+00:00",
+    "status": 200,
+    "headers": {
+      "Content-Type": "text/plain",
+      "Content-Length": "254",
+      "Last-Modified": "Thu, 16 May 2024 21:13:56 GMT",
+      "ETag": "\"fe-61898b6893759\"",
+      "Accept-Ranges": "bytes"
+    },
+    "file": "evidence/ncei-robots.response",
+    "bytes": 254,
+    "sha256": "33fb2a90503c56a9c49e30edcfdbacb4f4449c85ed4230fa455ed385385cda6f"
+  },
+  {
+    "label": "noaa-robots",
+    "method": "GET",
+    "url": "https://www.noaa.gov/robots.txt",
+    "retrieval_utc": "2026-12-03T04:15:01.176173+00:00",
+    "status": 200,
+    "headers": {
+      "Content-Type": "text/plain; charset=UTF-8",
+      "Content-Length": "2631",
+      "Last-Modified": "Thu, 24 Sep 2026 18:09:29 GMT",
+      "ETag": "\"a47-65c3e803e047c\"",
+      "Accept-Ranges": "bytes"
+    },
+    "file": "evidence/noaa-robots.response",
+    "bytes": 2631,
+    "sha256": "4dc218e6cf79ce2c82d17bf4e856f72baeb81bdee085d169dc5b925962ac3577"
+  },
+  {
+    "label": "ncdc-robots",
+    "method": "GET",
+    "url": "https://www.ncdc.noaa.gov/robots.txt",
+    "retrieval_utc": "2026-12-03T04:15:03.334471+00:00",
+    "status": 200,
+    "headers": {
+      "Content-Type": "text/plain",
+      "Content-Length": "2591",
+      "Last-Modified": "Thu, 16 May 2024 22:53:40 GMT",
+      "ETag": "\"a1f-6189a1b2b5efc\"",
+      "Accept-Ranges": "bytes"
+    },
+    "file": "evidence/ncdc-robots.response",
+    "bytes": 2591,
+    "sha256": "96409684d54a6f21e16e0aed02d6767e5eee72ef55a2ef53d8c429bb132eef8c"
+  },
+  {
+    "label": "noaa-disclaimer",
+    "method": "GET",
+    "url": "https://www.noaa.gov/disclaimer",
+    "retrieval_utc": "2026-12-03T04:15:09.513890+00:00",
+    "status": 403,
+    "headers": {
+      "Content-Type": "text/html",
+      "Content-Length": "919"
+    },
+    "file": "evidence/noaa-disclaimer.response",
+    "bytes": 919,
+    "sha256": "64738f1267340604ac1403dbc0a24254a0d711fb64b093545cd9813b59f720b8"
+  },
+  {
+    "label": "ncei-policy",
+    "method": "GET",
+    "url": "https://www.ncei.noaa.gov/privacy",
+    "retrieval_utc": "2026-12-03T04:15:11.615647+00:00",
+    "status": 200,
+    "headers": {
+      "Content-Type": "text/html; charset=UTF-8",
+      "Last-Modified": "Thu, 03 Dec 2026 03:32:34 GMT",
+      "ETag": "\"1796268754-gzip\""
+    },
+    "file": "evidence/ncei-policy.response",
+    "bytes": 39726,
+    "sha256": "a4e474df6b7c4fa43a45aa538125811e76dc48d3710f9433323484c32d873b40"
+  },
+  {
+    "label": "product",
+    "method": "GET",
+    "url": "https://www.ncei.noaa.gov/products/land-based-station/us-climate-divisions",
+    "retrieval_utc": "2026-12-03T04:15:13.852382+00:00",
+    "status": 404,
+    "headers": {
+      "Content-Type": "text/html; charset=UTF-8",
+      "Content-Length": "29299",
+      "Last-Modified": "Thu, 03 Dec 2026 04:15:14 GMT",
+      "ETag": "\"1796271314\""
+    },
+    "file": "evidence/product.response",
+    "bytes": 29299,
+    "sha256": "5775ce54d934a2cae84fa125d8cc76bb693e41373da3f9ad2711eb5214d0ebbf"
+  },
+  {
+    "label": "catalog",
+    "method": "GET",
+    "url": "https://www.ncei.noaa.gov/pub/data/cirs/climdiv/",
+    "retrieval_utc": "2026-12-03T04:15:16.709176+00:00",
+    "status": 301,
+    "headers": {
+      "Content-Type": "text/html; charset=iso-8859-1",
+      "Content-Length": "285",
+      "Location": "https://www.ncei.noaa.gov/monitoring-content/data/us/climdiv/monthly/current/"
+    },
+    "file": "evidence/catalog.response",
+    "bytes": 285,
+    "sha256": "76f4d9ff0aacfbd04e9e4f4679e7d18b05c5759a03e771da429aa23a8535b1b5"
+  },
+  {
+    "label": "cag-doc",
+    "method": "GET",
+    "url": "https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/county/",
+    "retrieval_utc": "2026-12-03T04:15:18.867340+00:00",
+    "status": 200,
+    "headers": {
+      "Content-Type": "text/html; charset=UTF-8"
+    },
+    "file": "evidence/cag-doc.response",
+    "bytes": 1226531,
+    "sha256": "77245436b858c82212acc4f84a22b5dc3c8be3f59181b1549fb5ad0801364443"
+  },
+  {
+    "label": "catalog-current",
+    "method": "GET",
+    "url": "https://www.ncei.noaa.gov/monitoring-content/data/us/climdiv/monthly/current/",
+    "retrieval_utc": "2026-12-03T04:15:25.229436+00:00",
+    "status": 200,
+    "headers": {
+      "Content-Type": "text/html",
+      "Last-Modified": "Thu, 05 Nov 2026 11:56:16 GMT",
+      "ETag": "\"520d-65f862ed4888a\"",
+      "Accept-Ranges": "bytes"
+    },
+    "file": "evidence/catalog-current.response",
+    "bytes": 21161,
+    "sha256": "27f10f3b03da65ba8e2f8a7fc1031913161d475c7ff7313c4f2a7cfb59f7341c"
+  },
+  {
+    "label": "product-nclimdiv",
+    "method": "GET",
+    "url": "https://www.ncei.noaa.gov/products/land-based-station/nclimdiv",
+    "retrieval_utc": "2026-12-03T04:15:27.445130+00:00",
+    "status": 404,
+    "headers": {
+      "Content-Type": "text/html; charset=UTF-8",
+      "Content-Length": "29251",
+      "Last-Modified": "Thu, 03 Dec 2026 04:15:27 GMT",
+      "ETag": "\"1796271327\""
+    },
+    "file": "evidence/product-nclimdiv.response",
+    "bytes": 29251,
+    "sha256": "946625c1b3166381e7b431c26bdb1d00d7f0b340b680e574787d8f3f89552871"
+  },
+  {
+    "label": "county-readme",
+    "method": "GET",
+    "url": "https://www.ncei.noaa.gov/monitoring-content/data/us/climdiv/monthly/current/county-readme.txt",
+    "retrieval_utc": "2026-12-03T04:15:37.313983+00:00",
+    "status": 200,
+    "headers": {
+      "Content-Type": "text/plain",
+      "Content-Length": "7807",
+      "Last-Modified": "Fri, 17 Jul 2026 16:45:44 GMT",
+      "ETag": "\"1e7f-656d149aa7b21\"",
+      "Accept-Ranges": "bytes"
+    },
+    "file": "evidence/county-readme.response",
+    "bytes": 7807,
+    "sha256": "4e208f4c090e63bdc4133de367e40635dfcb668bee17c14f8a85a6418b249810"
+  },
+  {
+    "label": "directory-parent",
+    "method": "GET",
+    "url": "https://www.ncei.noaa.gov/monitoring-content/data/us/climdiv/monthly/",
+    "retrieval_utc": "2026-12-03T04:15:39.505840+00:00",
+    "status": 200,
+    "headers": {
+      "Content-Type": "text/html",
+      "Last-Modified": "Thu, 05 Nov 2026 11:56:16 GMT",
+      "ETag": "\"47b-65f862ed3eb52\"",
+      "Accept-Ranges": "bytes"
+    },
+    "file": "evidence/directory-parent.response",
+    "bytes": 1303,
+    "sha256": "0869e1263edc9d1282ab4bd08dd7b87cf7e206c04580d420ec9291b3e2cf555d"
+  },
+  {
+    "label": "metadata",
+    "method": "GET",
+    "url": "https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ncdc:C00005/html",
+    "retrieval_utc": "2026-12-03T04:15:50.539797+00:00",
+    "status": 200,
+    "headers": {
+      "Content-Type": "text/html;charset=UTF-8"
+    },
+    "file": "evidence/metadata.response",
+    "bytes": 72213,
+    "sha256": "1f4a8bf49e4e439713bb593ed8299a0d1daec3e597f2585c3413b8ac734c4ef9"
+  },
+  {
+    "label": "cag-faq",
+    "method": "GET",
+    "url": "https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/faq",
+    "retrieval_utc": "2026-12-03T04:15:52.993860+00:00",
+    "status": 404,
+    "headers": {
+      "Content-Type": "text/html; charset=UTF-8"
+    },
+    "file": "evidence/cag-faq.response",
+    "bytes": 9877,
+    "sha256": "90d1a98835fbcd7690a0564aef975d6f611179d756b6f1eab1e161392ec93b3f"
+  },
+  {
+    "label": "release-schedule",
+    "method": "GET",
+    "url": "https://www.ncei.noaa.gov/access/monitoring/dyk/monthly-releases",
+    "retrieval_utc": "2026-12-03T04:15:55.192168+00:00",
+    "status": 200,
+    "headers": {
+      "Content-Type": "text/html; charset=UTF-8"
+    },
+    "file": "evidence/release-schedule.response",
+    "bytes": 21746,
+    "sha256": "90248a9a86ff2fcb38f7f938f74b95dc4019460a33a534f332c2dcc6d41efea8"
+  },
+  {
+    "label": "head-pcpncy",
+    "method": "HEAD",
+    "url": "https://www.ncei.noaa.gov/monitoring-content/data/us/climdiv/monthly/current/climdiv-pcpncy-v1.0.0-20261105",
+    "retrieval_utc": "2026-12-03T04:16:14.980256+00:00",
+    "status": 200,
+    "headers": {
+      "Content-Length": "40923036",
+      "Last-Modified": "Thu, 05 Nov 2026 09:56:42 GMT",
+      "ETag": "\"2706f9c-65f848344188b\"",
+      "Accept-Ranges": "bytes"
+    }
+  },
+  {
+    "label": "head-tmpccy",
+    "method": "HEAD",
+    "url": "https://www.ncei.noaa.gov/monitoring-content/data/us/climdiv/monthly/current/climdiv-tmpccy-v1.0.0-20261105",
+    "retrieval_utc": "2026-12-03T04:16:17.177822+00:00",
+    "status": 200,
+    "headers": {
+      "Content-Length": "40923036",
+      "Last-Modified": "Thu, 05 Nov 2026 09:57:06 GMT",
+      "ETag": "\"2706f9c-65f8484a9fa43\"",
+      "Accept-Ranges": "bytes"
+    }
+  },
+  {
+    "label": "head-tmaxcy",
+    "method": "HEAD",
+    "url": "https://www.ncei.noaa.gov/monitoring-content/data/us/climdiv/monthly/current/climdiv-tmaxcy-v1.0.0-20261105",
+    "retrieval_utc": "2026-12-03T04:16:19.372990+00:00",
+    "status": 200,
+    "headers": {
+      "Content-Length": "40923036",
+      "Last-Modified": "Thu, 05 Nov 2026 09:56:49 GMT",
+      "ETag": "\"2706f9c-65f8483a50530\"",
+      "Accept-Ranges": "bytes"
+    }
+  },
+  {
+    "label": "head-tmincy",
+    "method": "HEAD",
+    "url": "https://www.ncei.noaa.gov/monitoring-content/data/us/climdiv/monthly/current/climdiv-tmincy-v1.0.0-20261105",
+    "retrieval_utc": "2026-12-03T04:16:21.563109+00:00",
+    "status": 200,
+    "headers": {
+      "Content-Length": "40923036",
+      "Last-Modified": "Thu, 05 Nov 2026 09:56:57 GMT",
+      "ETag": "\"2706f9c-65f8484264351\"",
+      "Accept-Ranges": "bytes"
+    }
+  },
+  {
+    "label": "county-crosswalk",
+    "method": "GET",
+    "url": "https://www.ncei.noaa.gov/monitoring-content/data/us/climdiv/monthly/current/county-to-climdivs.txt",
+    "retrieval_utc": "2026-12-03T04:16:23.756070+00:00",
+    "status": 200,
+    "headers": {
+      "Content-Type": "text/plain",
+      "Content-Length": "53115",
+      "Last-Modified": "Fri, 17 Jul 2026 16:45:44 GMT",
+      "ETag": "\"cf7b-656d149ab4259\"",
+      "Accept-Ranges": "bytes"
+    },
+    "file": "evidence/county-crosswalk.response",
+    "bytes": 53115,
+    "sha256": "2343d4b245f7b37c092e20863ecaeb47904f99f497132610e7beafd4dcda9270"
+  },
+  {
+    "label": "cag-form",
+    "method": "GET",
+    "url": "https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/county/time-series/AL-001-tavg-1-12-2025-2025",
+    "retrieval_utc": "2026-12-03T04:16:25.996201+00:00",
+    "status": 404,
+    "headers": {
+      "Content-Type": "text/html; charset=UTF-8"
+    },
+    "file": "evidence/cag-form.response",
+    "bytes": 9877,
+    "sha256": "90d1a98835fbcd7690a0564aef975d6f611179d756b6f1eab1e161392ec93b3f"
+  },
+  {
+    "label": "sample-tavg",
+    "method": "GET",
+    "url": "https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/county/time-series/AL-001-tavg-1-12-2025-2025.json",
+    "retrieval_utc": "2026-12-03T04:16:28.192753+00:00",
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "file": "evidence/sample-tavg.response",
+    "bytes": 142,
+    "sha256": "1bfd5364f97870369ae93d1b29acd9978a6b99dbf4cae9da624de28ead7c88ce"
+  },
+  {
+    "label": "sample-pcp",
+    "method": "GET",
+    "url": "https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/county/time-series/AL-001-pcp-1-12-2025-2025.json",
+    "retrieval_utc": "2026-12-03T04:16:30.493037+00:00",
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "file": "evidence/sample-pcp.response",
+    "bytes": 124,
+    "sha256": "a1e508bc6f0b5ad109d07ab6628d67a39719a4e863601bce0f4bdda443c85ca5"
+  },
+  {
+    "label": "cag-time-series",
+    "method": "GET",
+    "url": "https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/county/time-series",
+    "retrieval_utc": "2026-12-03T04:16:38.892675+00:00",
+    "status": 200,
+    "headers": {
+      "Content-Type": "text/html; charset=UTF-8"
+    },
+    "file": "evidence/cag-time-series.response",
+    "bytes": 1230555,
+    "sha256": "a4f23bc9fd2c0ba59a7ab978c2a9bbebd1507e4c694ceeefa949e240cb449c34"
+  }
+]

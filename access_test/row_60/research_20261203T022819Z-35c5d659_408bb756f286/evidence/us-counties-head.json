@@ -1,0 +1,20 @@
+{
+  "address": "https://data.humdata.org/dataset/e9988552-74e4-4ff4-943f-c782ac8bca87/resource/97dc352f-c9c5-47d6-a6ef-88709e14006c/download/us_counties.csv",
+  "method": "HEAD",
+  "retrieved_utc": "2026-12-03T04:15:47.032955+00:00",
+  "status": 302,
+  "response_headers": {
+    "Content-Type": "text/html; charset=utf-8",
+    "Content-Length": "1527",
+    "Location path (query withheld)": "https://s3.us-east-1.amazonaws.com/hdx-production-filestore/resources/97dc352f-c9c5-47d6-a6ef-88709e14006c/us_counties.csv"
+  },
+  "body": null,
+  "bytes": null,
+  "sha256": null,
+  "location_query_parameter_names": [
+    "AWSAccessKeyId",
+    "Signature",
+    "x-amz-security-token",
+    "Expires"
+  ]
+}

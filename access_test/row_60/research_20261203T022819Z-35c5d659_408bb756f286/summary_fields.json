@@ -1,0 +1,13 @@
+{
+  "row": 60,
+  "source": "Meta Social Connectedness Index",
+  "kind_of_route": "HDX bulk TSV, ZIP and CSV; HDX API is metadata only",
+  "barrier": "Current file redirects to temporary signed storage; historical tested addresses return 404",
+  "terms_result": "Public domain or CC0; publisher package says Public Domain / No restrictions (CC0)",
+  "test_fetch": "Header-only: August 2020 HTTP 404; October 2021 HTTP 404; January 2026 HTTP 302 to signed storage, not followed. No data saved.",
+  "collection_period_held": "August 2020 and October 2021 documented, neither working at the tested URL. January 2026 snapshot released outside the period; its activity window crosses December 2025.",
+  "size": "224,993,771 advertised bytes for one listed file each for 2020 and 2021; largest 175,639,499 bytes. January 2026 CSV advertises 245,352,210 bytes. No final file size verified.",
+  "result": "Needs Luke (proposed)",
+  "question_numbers": [],
+  "needs_from_luke": "Decide whether to allow signed URL handling in memory for the January 2026 HEAD test only. No credential variable or manual download requested."
+}
