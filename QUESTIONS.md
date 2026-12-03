@@ -425,3 +425,19 @@ Blocked: Reading the product license and codebook on the identified route. No cr
 Done meanwhile: Verified the August 2022 county resource listing (717,799 advertised bytes). The license and README returned HTTP 302 to signed destinations. Neither destination was contacted. The package labels the license “Other”; that is not evidence that redistribution is either permitted or forbidden.
 
 Ruling:
+
+## Q-022 (open)
+
+Asked: 2026-12-03
+
+Question: May SubstanceNet test and distribute the row 59 FHWA National Highway System data with each vintage’s original metadata included unchanged in every transfer?
+
+Options: (a) Authorize that use for the May 2024 and August 2025 vintages. The [August 2025 item](https://www.arcgis.com/sharing/rest/content/items/dce9f09392eb474c8ad8e6a78416279b?f=json) says, “The NHS Version 2025.08.08 database, or any portion thereof, can be freely distributed as long as this metadata entry is included with each distribution. The original metadata entry cannot be modified or deleted from any data transfer.” The [May 2024 item](https://www.arcgis.com/sharing/rest/content/items/21b8fa95d93d4669b15f73178f32545c?f=json) sets the same condition for that vintage. (b) Decline this use. Do not request geometry from these distributions.
+
+Recommendation: (a). SubstanceNet can include the original metadata whenever it distributes all or part of the designated network. A citation alone would not meet the condition.
+
+Blocked: A one-feature access test and publication under the metadata condition. No credential, fee or manual download is requested.
+
+Done meanwhile: Verified the two vintage labels and the polyline schema. The archive returned HTTP 403. No geometry was requested and no county intersection was made.
+
+Ruling:
