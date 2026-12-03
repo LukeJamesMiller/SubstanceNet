@@ -1,0 +1,37 @@
+{
+  "source_row": 12,
+  "source_name": "CDC provisional overdose counts by drug class",
+  "source_address": "https://data.cdc.gov/resource/8hzs-zshh.csv?%24limit=11089",
+  "request": {
+    "$limit": "11089"
+  },
+  "retrieved_utc": "2026-12-03T23:48:13.894336+00:00",
+  "sha256": "e9dc97243a0c26c2a989ad70ffea15a8b679404a2472fac53e218d057706c735",
+  "file_name": "8hzs-zshh.csv",
+  "file_bytes": 1310668,
+  "release": "8hzs-zshh; rows updated 2026-07-15",
+  "status_in_source": "provisional; retain record footnotes",
+  "terms_file": [
+    {
+      "path": "access_test/row_12/evidence/8hzs-zshh.txt",
+      "sha256": "dd59fc06f193babf4af88335128504adfcca0af41c675bf5cc3c301912ff6162",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_12/evidence/works-current.txt",
+      "sha256": "b70ac3de52031e945744df6d12fa064043584fc3d2e74877dec9bdaa992bfa38",
+      "accepted": false
+    }
+  ],
+  "native_geography": "HHS region and national",
+  "native_time_step": "12 months ending monthly",
+  "coverage_start": "2018-02-01",
+  "coverage_end": "2025-12-31",
+  "collector": {
+    "path": "collectors/cdc_drug_class.py",
+    "commit": "1621ff60e8b4b341252e6ca532234d45d0251ca6"
+  },
+  "snapshot": "first-2025-12",
+  "manual_steps": "none",
+  "notes": "Ahmad FB, Cisewski JA, Garnett M. Provisional drug overdose death counts by specific drugs. National Center for Health Statistics. [year]. DOI: https://dx.doi.org/10.15620/cdc/20250305010 No federal endorsement is implied."
+}

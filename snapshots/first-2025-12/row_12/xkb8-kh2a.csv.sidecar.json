@@ -1,0 +1,37 @@
+{
+  "source_row": 12,
+  "source_name": "CDC provisional overdose counts by drug class",
+  "source_address": "https://data.cdc.gov/resource/xkb8-kh2a.csv?%24limit=88183",
+  "request": {
+    "$limit": "88183"
+  },
+  "retrieved_utc": "2026-12-03T23:48:05.987660+00:00",
+  "sha256": "aae9b4677694adfe69089450b5253c7419a1c32280042ebba9b0ca78b1737e23",
+  "file_name": "xkb8-kh2a.csv",
+  "file_bytes": 17866258,
+  "release": "xkb8-kh2a; rows updated 2026-11-10",
+  "status_in_source": "provisional; retain record footnotes",
+  "terms_file": [
+    {
+      "path": "access_test/row_12/evidence/xkb8-kh2a.txt",
+      "sha256": "a92344179a57fe128a5e808ea220da691981d6c52c57a5727d4f138e39256a04",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_12/evidence/works-current.txt",
+      "sha256": "b70ac3de52031e945744df6d12fa064043584fc3d2e74877dec9bdaa992bfa38",
+      "accepted": false
+    }
+  ],
+  "native_geography": "state reporting jurisdiction and national",
+  "native_time_step": "12 months ending monthly",
+  "coverage_start": "2014-02-01",
+  "coverage_end": "2026-06-30",
+  "collector": {
+    "path": "collectors/cdc_drug_class.py",
+    "commit": "1621ff60e8b4b341252e6ca532234d45d0251ca6"
+  },
+  "snapshot": "first-2025-12",
+  "manual_steps": "none",
+  "notes": " National Center for Health Statistics. VSRR Provisional Drug Overdose Death Counts. Date accessed 2026-12-03. Available from https://data.cdc.gov/d/xkb8-kh2a. No federal endorsement is implied."
+}
