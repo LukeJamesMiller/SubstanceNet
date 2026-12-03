@@ -562,7 +562,7 @@ Blocked: Verification of CAINC35 access, size and coverage. No credential is req
 
 Done meanwhile: Checked the permitted archive index, 77-entry iTable menu and same-release county workbook. The archive index redirected to an excluded path. The workbook contains per capita income, not CAINC35. The county income and real GDP tests remain valid.
 
-Ruling:
+Ruling: option a.  It's here: https://github.com/LukeJamesMiller/SubstanceNet/blob/main/CAINC35.zip
 
 ## Q-028 (open)
 
@@ -578,7 +578,7 @@ Blocked: A real county file test. Both first-party bulk hosts exclude automated 
 
 Done meanwhile: Verified the signed-out directory capture under Q-018. It lists 15 objects, including two county CSVs. The separate proprietary series was not tested.
 
-Ruling:
+Ruling: option a.  It's here: https://raw.githubusercontent.com/LukeJamesMiller/SubstanceNet/refs/heads/main/county_eviction_estimates_2000_2018.csv
 
 ## Q-029 (open)
 
@@ -594,4 +594,4 @@ Blocked: The numerical county test and publication under these restrictions. No 
 
 Done meanwhile: Retrieved and verified the two documentation PDFs under Q-021. The README reports that seven counties were excluded under disclosure restrictions. The advertised 717,799-byte CSV was not requested.
 
-Ruling:
+Ruling:option a
