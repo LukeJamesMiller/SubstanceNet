@@ -393,3 +393,35 @@ Blocked: Header or numerical tests of the Arrest Master File and the Vermont inc
 Done meanwhile: Verified separate release selectors, FBI reuse notices and the definitions of suspected drug type and estimated quantity. Preserved sanitized link evidence. No agency arrest count or incident quantity was obtained.
 
 Ruling:
+
+## Q-020 (open)
+
+Asked: 2026-12-03
+
+Question: Will you perform one guestbook download by hand to test the row 51 MIT Election Lab county presidential returns?
+
+Options: (a) Open the [official deposit](https://doi.org/10.7910/DVN/VOQCHQ) signed out. Select version 17, the last release in 2025. Read and save the public guest terms. Proceed only if you accept them and choose to provide your name, email, institution and position yourself. Select the original returns CSV, file ID `13256842` (8,614,032 advertised bytes). Save it without resaving or converting it, only if it is at most 10 MB. Supply the version, unsigned public file address and retrieval time, or the step and error. Do not send guestbook answers, cookies or temporary links. (b) Leave the file test pending. Neither option authorizes a separate API agreement or account registration.
+
+Recommendation: (a). The deposit identifies the returns as CC0. This file would test both the 2020 and 2024 cycles without disclosing guestbook answers in public provenance.
+
+Blocked: Verification of the county vote file, its geography and its markers. No credential is requested.
+
+Done meanwhile: Verified 17 in-period versions from public metadata. Both current return-file headers and the methodology request returned HTTP 400. The [guestbook configuration](https://dataverse.harvard.edu/api/guestbooks/458) confirms four required identity fields. No guestbook was submitted.
+
+Ruling:
+
+## Q-021 (open)
+
+Asked: 2026-12-03
+
+Question: May the row 53 Opportunity Insights Social Capital Atlas documentation test follow temporary signed storage redirects in memory without publishing their query strings?
+
+Options: (a) Authorize that handling for the license and README linked from the [official package](https://data.humdata.org/dataset/85ee8e10-0c66-4635-b997-79b6fad44c71). Check destination robots rules first. Record the exact public request, destination host and path, retrieval time and response hash; label the signed query as withheld. Do not retain the live URL in public evidence. (b) Leave the documentation test pending an unsigned source. Neither option accepts any license or authorizes a county data download.
+
+Recommendation: (a). The license determines whether SubstanceNet can publish the county file. The public package identifier and document hashes can identify the evidence without disclosing temporary credentials.
+
+Blocked: Reading the product license and codebook on the identified route. No credential, browser download or agreement is requested from you.
+
+Done meanwhile: Verified the August 2022 county resource listing (717,799 advertised bytes). The license and README returned HTTP 302 to signed destinations. Neither destination was contacted. The package labels the license “Other”; that is not evidence that redistribution is either permitted or forbidden.
+
+Ruling:
