@@ -1,0 +1,30 @@
+{
+  "source_row": 3,
+  "source_name": "OMB metropolitan and micropolitan delineation files",
+  "source_address": "https://www.whitehouse.gov/wp-content/uploads/2018/09/Bulletin-18-04.pdf",
+  "request": "GET; no query or form",
+  "retrieved_utc": "2026-12-03T21:42:55.187005+00:00",
+  "sha256": "0b1c51b14979081653bec3d7088a70e39b668dc87c3729a43be5385515ea43e2",
+  "file_name": "2018-09_Bulletin-18-04.pdf",
+  "file_bytes": 1081436,
+  "release": "2018-09",
+  "status_in_source": "not stated",
+  "terms_file": [
+    {
+      "path": "access_test/row_03/evidence/wh-copyright.html",
+      "sha256": "e7b6765fcb1ce6361ef983bd0ce3b96d573f49e2d4fc6a7ad4ad85258eec6cf8",
+      "accepted": false
+    }
+  ],
+  "native_geography": "multiple statistical areas and components",
+  "native_time_step": "dated delineation",
+  "coverage_start": "2018-09",
+  "coverage_end": "2018-09",
+  "collector": {
+    "path": "collectors/omb_delineations.py",
+    "commit": "a4de01a0d90002910275dd5d8ffa707019f602aa"
+  },
+  "snapshot": "check-2025-12",
+  "manual_steps": "none",
+  "notes": "Release month, not a period of validity. Source: Office of Management and Budget; workbook prepared by U.S. Census Bureau, Population Division."
+}

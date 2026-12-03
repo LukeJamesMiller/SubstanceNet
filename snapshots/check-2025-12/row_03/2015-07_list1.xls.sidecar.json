@@ -1,0 +1,35 @@
+{
+  "source_row": 3,
+  "source_name": "OMB metropolitan and micropolitan delineation files",
+  "source_address": "https://www2.census.gov/programs-surveys/metro-micro/geographies/reference-files/2015/delineation-files/list1.xls",
+  "request": "GET; no query or form",
+  "retrieved_utc": "2026-12-03T21:42:47.368132+00:00",
+  "sha256": "3f04531db0b1963c8681ad905bedd2efe2aa01084b9d90cb601f68a0b6d43323",
+  "file_name": "2015-07_list1.xls",
+  "file_bytes": 428032,
+  "release": "2015-07",
+  "status_in_source": "not stated",
+  "terms_file": [
+    {
+      "path": "access_test/row_03/evidence/open-gov.html",
+      "sha256": "99bd98cc5337ce7634b369866d491e4c7b6f9a441182c6914c40e7bca829d79c",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_03/evidence/citation.html",
+      "sha256": "8b71d110c8c5eef25675b6fb484e4f9c827fe5d872a3d3ce5d1473616c02e2e9",
+      "accepted": false
+    }
+  ],
+  "native_geography": "county",
+  "native_time_step": "dated delineation",
+  "coverage_start": "2015-07",
+  "coverage_end": "2015-07",
+  "collector": {
+    "path": "collectors/omb_delineations.py",
+    "commit": "a4de01a0d90002910275dd5d8ffa707019f602aa"
+  },
+  "snapshot": "check-2025-12",
+  "manual_steps": "none",
+  "notes": "Release month, not a period of validity. Source: Office of Management and Budget; workbook prepared by U.S. Census Bureau, Population Division."
+}
