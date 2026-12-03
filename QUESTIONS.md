@@ -168,7 +168,7 @@ Record the HTTP 403 documentation failures as documentation gaps. Do not require
 Acted on: 2026-12-03, b7a434b.
 
 
-## Q-009 (open)
+## Q-009 (ruled)
 
 Asked: 2026-12-03
 
@@ -195,6 +195,8 @@ Proceed with the one-county, one-12-month-ending-period access test
 and the coverage check. Attribution and non-endorsement are accepted
 conditions and do not require another permission request. Record
 the actual results in STATUS.md and the row-10 access record.
+
+Acted on: 2026-12-03, d35c4c7.
 
 ## Q-010 (open)
 
