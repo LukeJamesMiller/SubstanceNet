@@ -1,0 +1,62 @@
+{
+  "archives": {
+    "CoC_GIS_National_Boundary_2023.zip": {
+      "sha256": "502c5d1887c56ac2b5f4911acc7c4c1db8aa78aaee34fde3d5f663ea15befc2a",
+      "coordinate_system": "GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AXIS[\"Latitude\",NORTH],AXIS[\"Longitude\",EAST],AUTHORITY[\"EPSG\",\"4269\"]]",
+      "features": 387,
+      "distinct_codes": 387,
+      "flags": {
+        "observed": 18500,
+        "missing_in_source": 76
+      },
+      "columns": 48,
+      "tables": [
+        "CoC_GIS_National_Boundary_2023-features-0001.csv.gz",
+        "CoC_GIS_National_Boundary_2023-features-0101.csv.gz",
+        "CoC_GIS_National_Boundary_2023-features-0201.csv.gz",
+        "CoC_GIS_National_Boundary_2023-features-0301.csv.gz"
+      ]
+    },
+    "CoC_GIS_National_Boundary_2024.zip": {
+      "sha256": "e4010a3e9dc873ec99d3f13a7c76b460ec712745d0036ea4e23591e24bbd7d19",
+      "coordinate_system": "GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AXIS[\"Latitude\",NORTH],AXIS[\"Longitude\",EAST],AUTHORITY[\"EPSG\",\"4269\"]]",
+      "features": 387,
+      "distinct_codes": 387,
+      "flags": {
+        "observed": 18504,
+        "missing_in_source": 72
+      },
+      "columns": 48,
+      "tables": [
+        "CoC_GIS_National_Boundary_2024-features-0001.csv.gz",
+        "CoC_GIS_National_Boundary_2024-features-0101.csv.gz",
+        "CoC_GIS_National_Boundary_2024-features-0201.csv.gz",
+        "CoC_GIS_National_Boundary_2024-features-0301.csv.gz"
+      ]
+    },
+    "CoC_GIS_National_Boundary_2025.zip": {
+      "sha256": "be8273223a0088144b96475cbe7af46019ac232d5ed8e424466689e7009fbb15",
+      "coordinate_system": "GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AXIS[\"Latitude\",NORTH],AXIS[\"Longitude\",EAST],AUTHORITY[\"EPSG\",\"4269\"]]",
+      "features": 388,
+      "distinct_codes": 388,
+      "flags": {
+        "observed": 16137,
+        "missing_in_source": 2487
+      },
+      "columns": 48,
+      "tables": [
+        "CoC_GIS_National_Boundary_2025-features-0001.csv.gz",
+        "CoC_GIS_National_Boundary_2025-features-0101.csv.gz",
+        "CoC_GIS_National_Boundary_2025-features-0201.csv.gz",
+        "CoC_GIS_National_Boundary_2025-features-0301.csv.gz"
+      ]
+    }
+  },
+  "notes": [
+    "Geography vintage is the HUD fiscal-year boundary edition, not the Census input vintage. No county attribution was made.",
+    "No day-level period of applicability is assigned to the boundary or ancillary funding, inventory and point-in-time fields.",
+    "Shape is the unprojected-in-processing native geometry encoded in little-endian ISO WKB, then base64. The spatial reference is given per archive.",
+    "Numeric fields are binary in the originals. Real values use round-trip decimal text. Source nulls are flagged separately from present strings.",
+    "No explicit suppression marker was identified. A blank attribute is not evidence of a zero."
+  ]
+}

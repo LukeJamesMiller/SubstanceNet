@@ -1,0 +1,728 @@
+{
+  "CoC_GIS_National_Boundary_2023": {
+    "OBJECTID": {
+      "source_name": "OBJECTID",
+      "definition": "Internal feature number.",
+      "unit": "see definition; separate unit not stated"
+    },
+    "ST": {
+      "source_name": "ST",
+      "definition": "State Abbreviation",
+      "unit": "see definition; separate unit not stated"
+    },
+    "STATE_NAME": {
+      "source_name": "STATE_NAME",
+      "definition": "State Name",
+      "unit": "see definition; separate unit not stated"
+    },
+    "COCNUM": {
+      "source_name": "CoCNum",
+      "definition": "CoC Number",
+      "unit": "see definition; separate unit not stated"
+    },
+    "COCNAME": {
+      "source_name": "CoCName",
+      "definition": "CoC Name",
+      "unit": "see definition; separate unit not stated"
+    },
+    "ARD": {
+      "source_name": "ARD",
+      "definition": "Annual Renewal Demand.",
+      "unit": "see definition; separate unit not stated"
+    },
+    "PPRN": {
+      "source_name": "PPRN",
+      "definition": "Preliminary Pro-Rata Need.\n",
+      "unit": "see definition; separate unit not stated"
+    },
+    "FPRN": {
+      "source_name": "FPRN",
+      "definition": "Final Pro-Rata Need.\n",
+      "unit": "see definition; separate unit not stated"
+    },
+    "FPRN_Status": {
+      "source_name": "FPRN_Status",
+      "definition": "Pro-Rata Need Status (Final).",
+      "unit": "see definition; separate unit not stated"
+    },
+    "ES_C_HWAC": {
+      "source_name": "ES_C_HWAC",
+      "definition": "Emergency Shelter Beds - Year Round Beds for Households with Adult(s) and Child(ren).",
+      "unit": "see definition; separate unit not stated"
+    },
+    "ES_C_HWOA_TOT": {
+      "source_name": "ES_C_HWOA_TOT",
+      "definition": "Emergency Shelter Beds - Year Round Beds for Households with Only Adults ",
+      "unit": "see definition; separate unit not stated"
+    },
+    "ES_C_HWOC": {
+      "source_name": "ES_C_HWOC",
+      "definition": "Emergency Shelter Beds – Year Round Beds for Households with Only Children",
+      "unit": "see definition; separate unit not stated"
+    },
+    "ES_VSO_TOT": {
+      "source_name": "ES_VSO_TOT",
+      "definition": "Emergency Shelter Beds - Voucher/Seasonal/Overflow Beds total.",
+      "unit": "see definition; separate unit not stated"
+    },
+    "SH_C_HWOA": {
+      "source_name": "SH_C_HWOA",
+      "definition": "Safe Haven beds for Households with Only Adults.",
+      "unit": "see definition; separate unit not stated"
+    },
+    "SH_C_VET": {
+      "source_name": "SH_C_VET",
+      "definition": "Safe Haven beds designated for veterans; a subset of SH adult beds.",
+      "unit": "see definition; separate unit not stated"
+    },
+    "TH_C_HWAC_TOT": {
+      "source_name": "TH_C_HWAC_TOT",
+      "definition": "Transitional Housing Beds - Beds for Households with Adult(s) and Child(ren)",
+      "unit": "see definition; separate unit not stated"
+    },
+    "TH_C_HWOA": {
+      "source_name": "TH_C_HWOA",
+      "definition": "Transitional Housing Beds - Beds for Households with Only Adults",
+      "unit": "see definition; separate unit not stated"
+    },
+    "TH_C_HWOC": {
+      "source_name": "TH_C_HWOC",
+      "definition": "Transitional Housing Beds - Beds for Households with Only Children",
+      "unit": "see definition; separate unit not stated"
+    },
+    "TH_C_VET": {
+      "source_name": "TH_C_VET",
+      "definition": "Transitional Housing beds designated for veterans; a subset of TH adult beds.\n",
+      "unit": "see definition; separate unit not stated"
+    },
+    "PSH_C_HWAC_TOT": {
+      "source_name": "PSH_C_HWAC_TOT",
+      "definition": "Permanent Supportive Housing beds for Households with Adult(s) and Child(ren)",
+      "unit": "see definition; separate unit not stated"
+    },
+    "PSH_C_HWOA": {
+      "source_name": "PSH_C_HWOA",
+      "definition": "Permanent Supportive Housing beds for Households with Only Adults",
+      "unit": "see definition; separate unit not stated"
+    },
+    "PSH_C_HWOC": {
+      "source_name": "PSH_C_HWOC",
+      "definition": "Permanent Supportive Housing beds for Households with Only Children",
+      "unit": "see definition; separate unit not stated"
+    },
+    "PSH_C_CH": {
+      "source_name": "PSH_C_CH",
+      "definition": "Permanent Supportive Housing beds designated for chronically homeless persons; may be a subset of year round PSH adult beds.",
+      "unit": "see definition; separate unit not stated"
+    },
+    "PSH_C_VET": {
+      "source_name": "PSH_C_VET",
+      "definition": "Permanent Supportive Housing beds designated for veterans; a subset of year round PSH adult beds.",
+      "unit": "see definition; separate unit not stated"
+    },
+    "PSH_U_HWAC_TOT": {
+      "source_name": "PSH_U_HWAC_TOT",
+      "definition": "Under development Permanent Supportive Housing beds for Households with Adult(s) and Child(ren)",
+      "unit": "see definition; separate unit not stated"
+    },
+    "PSH_U_HWOA": {
+      "source_name": "PSH_U_HWOA",
+      "definition": "Under development Permanent Supportive Housing beds for Households with Only Adults",
+      "unit": "see definition; separate unit not stated"
+    },
+    "PSH_U_HWOC": {
+      "source_name": "PSH_U_HWOC",
+      "definition": "Under development Permanent Supportive Housing beds for Households with Only Children",
+      "unit": "see definition; separate unit not stated"
+    },
+    "PSH_U_CH": {
+      "source_name": "PSH_U_CH",
+      "definition": "Under development Permanent Supportive Housing beds designated for chronically homeless persons; a subset of under development PSH adult beds.",
+      "unit": "see definition; separate unit not stated"
+    },
+    "PSH_U_VET": {
+      "source_name": "PSH_U_VET",
+      "definition": "Under development Permanent Supportive Housing beds designated for veterans; a subset of under development PSH adult beds.",
+      "unit": "see definition; separate unit not stated"
+    },
+    "RRH_C_HWAC_TOT": {
+      "source_name": "RRH_C_HWAC_TOT",
+      "definition": "Rapid Re-housing Beds - Beds for Households with Adult(s) and Child(ren)",
+      "unit": "see definition; separate unit not stated"
+    },
+    "RRH_C_HWOA": {
+      "source_name": "RRH_C_HWOA",
+      "definition": "Rapid Re-housing Beds - Beds for Households with Only Adults",
+      "unit": "see definition; separate unit not stated"
+    },
+    "RRH_C_HWOC": {
+      "source_name": "RRH_C_HWOC",
+      "definition": "Rapid Re-housing Beds - Beds for Households with Only Children",
+      "unit": "see definition; separate unit not stated"
+    },
+    "RRH_C_VET": {
+      "source_name": "RRH_C_VET",
+      "definition": "Rapid Re-housing beds designated for veterans; a subset of RRH adult beds.",
+      "unit": "see definition; separate unit not stated"
+    },
+    "Sh_Pers_HWOA": {
+      "source_name": "Sh_Pers_HWOA",
+      "definition": "Sheltered persons in households with only adults\n",
+      "unit": "see definition; separate unit not stated"
+    },
+    "Unsh_Pers_HWOA": {
+      "source_name": "Unsh_Pers_HWOA",
+      "definition": "Unsheltered persons in households with only adults",
+      "unit": "see definition; separate unit not stated"
+    },
+    "Sh_Pers_HWOC": {
+      "source_name": "Sh_Pers_HWOC",
+      "definition": "Sheltered persons in households with only children",
+      "unit": "see definition; separate unit not stated"
+    },
+    "Unsh_Pers_HWOC": {
+      "source_name": "Unsh_Pers_HWOC",
+      "definition": "Unsheltered persons in households with only children",
+      "unit": "see definition; separate unit not stated"
+    },
+    "Sh_Pers_HWAC": {
+      "source_name": "Sh_Pers_HWAC",
+      "definition": "Sheltered persons in households with adults and children",
+      "unit": "see definition; separate unit not stated"
+    },
+    "Unsh_Pers_HWAC": {
+      "source_name": "Unsh_Pers_HWAC",
+      "definition": "Unsheltered persons in households with adults and children",
+      "unit": "see definition; separate unit not stated"
+    },
+    "Sh_CH": {
+      "source_name": "Sh_CH",
+      "definition": "Chronically homeless sheltered adult individuals; a subset of sheltered persons",
+      "unit": "see definition; separate unit not stated"
+    },
+    "Unsh_CH": {
+      "source_name": "Unsh_CH",
+      "definition": "Chronically homeless unsheltered adult individuals; a subset of unsheltered persons",
+      "unit": "see definition; separate unit not stated"
+    },
+    "Sh_Vets": {
+      "source_name": "Sh_Vets",
+      "definition": "Sheltered Veterans; a subset of sheltered persons",
+      "unit": "see definition; separate unit not stated"
+    },
+    "Unsh_Vets": {
+      "source_name": "Unsh_Vets",
+      "definition": "Unsheltered Veterans; a subset of unsheltered persons",
+      "unit": "see definition; separate unit not stated"
+    },
+    "Sh_Youth_Unac": {
+      "source_name": "Sh_Youth_Unac",
+      "definition": "Sheltered Unaccompanied Youth; a subset of sheltered persons",
+      "unit": "see definition; separate unit not stated"
+    },
+    "Unsh_Youth_Unac": {
+      "source_name": "Unsh_Youth_Unac",
+      "definition": "Unsheltered Unaccompanied Youth; a subset of unsheltered persons",
+      "unit": "see definition; separate unit not stated"
+    },
+    "Shape_Length": {
+      "source_name": "Shape_Length",
+      "definition": "Length of feature in internal units.",
+      "unit": "see definition; separate unit not stated"
+    },
+    "Shape_Area": {
+      "source_name": "Shape_Area",
+      "definition": "Area of feature in internal units squared.",
+      "unit": "see definition; separate unit not stated"
+    },
+    "Shape": {
+      "source_name": "Shape",
+      "definition": "Feature geometry.",
+      "unit": "see definition; separate unit not stated"
+    }
+  },
+  "CoC_GIS_National_Boundary_2024": {
+    "OBJECTID": {
+      "source_name": "OBJECTID",
+      "definition": "Internal feature number.",
+      "unit": "see definition; separate unit not stated"
+    },
+    "ST": {
+      "source_name": "ST",
+      "definition": "State Abbreviation",
+      "unit": "see definition; separate unit not stated"
+    },
+    "STATE_NAME": {
+      "source_name": "STATE_NAME",
+      "definition": "State Name",
+      "unit": "see definition; separate unit not stated"
+    },
+    "COCNUM": {
+      "source_name": "CoCNum",
+      "definition": "CoC Number",
+      "unit": "see definition; separate unit not stated"
+    },
+    "COCNAME": {
+      "source_name": "CoCName",
+      "definition": "CoC Name",
+      "unit": "see definition; separate unit not stated"
+    },
+    "ARD": {
+      "source_name": "ARD",
+      "definition": "Annual Renewal Demand.",
+      "unit": "see definition; separate unit not stated"
+    },
+    "PPRN": {
+      "source_name": "PPRN",
+      "definition": "Preliminary Pro-Rata Need.",
+      "unit": "see definition; separate unit not stated"
+    },
+    "FPRN": {
+      "source_name": "FPRN",
+      "definition": "Final Pro-Rata Need.",
+      "unit": "see definition; separate unit not stated"
+    },
+    "FPRN_Status": {
+      "source_name": "FPRN_Status",
+      "definition": "Pro-Rata Need Status (Final).",
+      "unit": "see definition; separate unit not stated"
+    },
+    "ES_C_HWAC": {
+      "source_name": "ES_C_HWAC",
+      "definition": "Emergency Shelter Beds - Year Round Beds for Households with Adult(s) and Child(ren).",
+      "unit": "see definition; separate unit not stated"
+    },
+    "ES_C_HWOA_TOT": {
+      "source_name": "ES_C_HWOA_TOT",
+      "definition": "Emergency Shelter Beds - Year Round Beds for Households with Only Adults ",
+      "unit": "see definition; separate unit not stated"
+    },
+    "ES_C_HWOC": {
+      "source_name": "ES_C_HWOC",
+      "definition": "Emergency Shelter Beds – Year Round Beds for Households with Only Children",
+      "unit": "see definition; separate unit not stated"
+    },
+    "ES_VSO_TOT": {
+      "source_name": "ES_VSO_TOT",
+      "definition": "Emergency Shelter Beds - Voucher/Seasonal/Overflow Beds total.\n",
+      "unit": "see definition; separate unit not stated"
+    },
+    "SH_C_HWOA": {
+      "source_name": "SH_C_HWOA",
+      "definition": "Safe Haven beds for Households with Only Adults.",
+      "unit": "see definition; separate unit not stated"
+    },
+    "SH_C_VET": {
+      "source_name": "SH_C_VET",
+      "definition": "Safe Haven beds designated for veterans; a subset of SH adult beds.",
+      "unit": "see definition; separate unit not stated"
+    },
+    "TH_C_HWAC_TOT": {
+      "source_name": "TH_C_HWAC_TOT",
+      "definition": "Transitional Housing Beds - Beds for Households with Adult(s) and Child(ren)",
+      "unit": "see definition; separate unit not stated"
+    },
+    "TH_C_HWOA": {
+      "source_name": "TH_C_HWOA",
+      "definition": "Transitional Housing Beds - Beds for Households with Only Adults",
+      "unit": "see definition; separate unit not stated"
+    },
+    "TH_C_HWOC": {
+      "source_name": "TH_C_HWOC",
+      "definition": "Transitional Housing Beds - Beds for Households with Only Children\n",
+      "unit": "see definition; separate unit not stated"
+    },
+    "TH_C_VET": {
+      "source_name": "TH_C_VET",
+      "definition": "Transitional Housing beds designated for veterans; a subset of TH adult beds.",
+      "unit": "see definition; separate unit not stated"
+    },
+    "PSH_C_HWAC_TOT": {
+      "source_name": "PSH_C_HWAC_TOT",
+      "definition": "Permanent Supportive Housing beds for Households with Adult(s) and Child(ren)",
+      "unit": "see definition; separate unit not stated"
+    },
+    "PSH_C_HWOA": {
+      "source_name": "PSH_C_HWOA",
+      "definition": "Permanent Supportive Housing beds for Households with Only Adults",
+      "unit": "see definition; separate unit not stated"
+    },
+    "PSH_C_HWOC": {
+      "source_name": "PSH_C_HWOC",
+      "definition": "Permanent Supportive Housing beds for Households with Only Children",
+      "unit": "see definition; separate unit not stated"
+    },
+    "PSH_C_CH": {
+      "source_name": "PSH_C_CH",
+      "definition": "Permanent Supportive Housing beds designated for chronically homeless persons; may be a subset of year round PSH adult beds.\n",
+      "unit": "see definition; separate unit not stated"
+    },
+    "PSH_C_VET": {
+      "source_name": "PSH_C_VET",
+      "definition": "Permanent Supportive Housing beds designated for veterans; a subset of year round PSH adult beds.",
+      "unit": "see definition; separate unit not stated"
+    },
+    "PSH_U_HWAC_TOT": {
+      "source_name": "PSH_U_HWAC_TOT",
+      "definition": "Under development Permanent Supportive Housing beds for Households with Adult(s) and Child(ren)",
+      "unit": "see definition; separate unit not stated"
+    },
+    "PSH_U_HWOA": {
+      "source_name": "PSH_U_HWOA",
+      "definition": "Under development Permanent Supportive Housing beds for Households with Only Adults\n",
+      "unit": "see definition; separate unit not stated"
+    },
+    "PSH_U_HWOC": {
+      "source_name": "PSH_U_HWOC",
+      "definition": "Under development Permanent Supportive Housing beds for Households with Only Children\n",
+      "unit": "see definition; separate unit not stated"
+    },
+    "PSH_U_CH": {
+      "source_name": "PSH_U_CH",
+      "definition": "Under development Permanent Supportive Housing beds designated for chronically homeless persons; a subset of under development PSH adult beds.\n",
+      "unit": "see definition; separate unit not stated"
+    },
+    "PSH_U_VET": {
+      "source_name": "PSH_U_VET",
+      "definition": "Under development Permanent Supportive Housing beds designated for veterans; a subset of under development PSH adult beds.",
+      "unit": "see definition; separate unit not stated"
+    },
+    "RRH_C_HWAC_TOT": {
+      "source_name": "RRH_C_HWAC_TOT",
+      "definition": "Rapid Re-housing Beds - Beds for Households with Adult(s) and Child(ren)",
+      "unit": "see definition; separate unit not stated"
+    },
+    "RRH_C_HWOA": {
+      "source_name": "RRH_C_HWOA",
+      "definition": "Rapid Re-housing Beds - Beds for Households with Only Adults",
+      "unit": "see definition; separate unit not stated"
+    },
+    "RRH_C_HWOC": {
+      "source_name": "RRH_C_HWOC",
+      "definition": "Rapid Re-housing Beds - Beds for Households with Only Children",
+      "unit": "see definition; separate unit not stated"
+    },
+    "RRH_C_VET": {
+      "source_name": "RRH_C_VET",
+      "definition": "Rapid Re-housing beds designated for veterans; a subset of RRH adult beds.",
+      "unit": "see definition; separate unit not stated"
+    },
+    "Sh_Pers_HWOA": {
+      "source_name": "Sh_Pers_HWOA",
+      "definition": "Sheltered persons in households with only adults\n",
+      "unit": "see definition; separate unit not stated"
+    },
+    "Unsh_Pers_HWOA": {
+      "source_name": "Unsh_Pers_HWOA",
+      "definition": "Unsheltered persons in households with only adults",
+      "unit": "see definition; separate unit not stated"
+    },
+    "Sh_Pers_HWOC": {
+      "source_name": "Sh_Pers_HWOC",
+      "definition": "Sheltered persons in households with only children",
+      "unit": "see definition; separate unit not stated"
+    },
+    "Unsh_Pers_HWOC": {
+      "source_name": "Unsh_Pers_HWOC",
+      "definition": "Unsheltered persons in households with only children",
+      "unit": "see definition; separate unit not stated"
+    },
+    "Sh_Pers_HWAC": {
+      "source_name": "Sh_Pers_HWAC",
+      "definition": "Sheltered persons in households with adults and children",
+      "unit": "see definition; separate unit not stated"
+    },
+    "Unsh_Pers_HWAC": {
+      "source_name": "Unsh_Pers_HWAC",
+      "definition": "Unsheltered persons in households with adults and children",
+      "unit": "see definition; separate unit not stated"
+    },
+    "Sh_CH": {
+      "source_name": "Sh_CH",
+      "definition": "Chronically homeless sheltered adult individuals; a subset of sheltered persons",
+      "unit": "see definition; separate unit not stated"
+    },
+    "Unsh_CH": {
+      "source_name": "Unsh_CH",
+      "definition": "Chronically homeless unsheltered adult individuals; a subset of unsheltered persons",
+      "unit": "see definition; separate unit not stated"
+    },
+    "Sh_Vets": {
+      "source_name": "Sh_Vets",
+      "definition": "Sheltered Veterans; a subset of sheltered persons",
+      "unit": "see definition; separate unit not stated"
+    },
+    "Unsh_Vets": {
+      "source_name": "Unsh_Vets",
+      "definition": "Unsheltered Veterans; a subset of unsheltered persons",
+      "unit": "see definition; separate unit not stated"
+    },
+    "Sh_Youth_Unac": {
+      "source_name": "Sh_Youth_Unac",
+      "definition": "Sheltered Unaccompanied Youth; a subset of sheltered persons",
+      "unit": "see definition; separate unit not stated"
+    },
+    "Unsh_Youth_Unac": {
+      "source_name": "Unsh_Youth_Unac",
+      "definition": "Unsheltered Unaccompanied Youth; a subset of unsheltered persons",
+      "unit": "see definition; separate unit not stated"
+    },
+    "Shape_Length": {
+      "source_name": "Shape_Length",
+      "definition": "Length of feature in internal units.",
+      "unit": "see definition; separate unit not stated"
+    },
+    "Shape_Area": {
+      "source_name": "Shape_Area",
+      "definition": "Area of feature in internal units squared.",
+      "unit": "see definition; separate unit not stated"
+    },
+    "Shape": {
+      "source_name": "Shape",
+      "definition": "Feature geometry.",
+      "unit": "see definition; separate unit not stated"
+    }
+  },
+  "CoC_GIS_National_Boundary_2025": {
+    "OBJECTID": {
+      "source_name": "OBJECTID",
+      "definition": "Internal feature number.",
+      "unit": "see definition; separate unit not stated"
+    },
+    "ST": {
+      "source_name": "ST",
+      "definition": "State Abbreviation",
+      "unit": "see definition; separate unit not stated"
+    },
+    "STATE_NAME": {
+      "source_name": "STATE_NAME",
+      "definition": "State Name",
+      "unit": "see definition; separate unit not stated"
+    },
+    "COCNUM": {
+      "source_name": "CoCNum",
+      "definition": "CoC Number",
+      "unit": "see definition; separate unit not stated"
+    },
+    "COCNAME": {
+      "source_name": "CoCName",
+      "definition": "CoC Name",
+      "unit": "see definition; separate unit not stated"
+    },
+    "ARD": {
+      "source_name": "ARD",
+      "definition": "Annual Renewal Demand.",
+      "unit": "see definition; separate unit not stated"
+    },
+    "PPRN": {
+      "source_name": "PPRN",
+      "definition": "Preliminary Pro-Rata Need.",
+      "unit": "see definition; separate unit not stated"
+    },
+    "FPRN": {
+      "source_name": "FPRN",
+      "definition": "Final Pro-Rata Need.",
+      "unit": "see definition; separate unit not stated"
+    },
+    "FPRN_Status": {
+      "source_name": "FPRN_Status",
+      "definition": "Pro-Rata Need Status (Final).",
+      "unit": "see definition; separate unit not stated"
+    },
+    "ES_C_HWAC": {
+      "source_name": "ES_C_HWAC",
+      "definition": "Emergency Shelter Beds - Year Round Beds for Households with Adult(s) and Child(ren).",
+      "unit": "see definition; separate unit not stated"
+    },
+    "ES_C_HWOA_TOT": {
+      "source_name": "ES_C_HWOA_TOT",
+      "definition": "Emergency Shelter Beds - Year Round Beds for Households with Only Adults ",
+      "unit": "see definition; separate unit not stated"
+    },
+    "ES_C_HWOC": {
+      "source_name": "ES_C_HWOC",
+      "definition": "Emergency Shelter Beds – Year Round Beds for Households with Only Children",
+      "unit": "see definition; separate unit not stated"
+    },
+    "ES_VSO_TOT": {
+      "source_name": "ES_VSO_TOT",
+      "definition": "Emergency Shelter Beds - Voucher/Seasonal/Overflow Beds total.\n",
+      "unit": "see definition; separate unit not stated"
+    },
+    "SH_C_HWOA": {
+      "source_name": "SH_C_HWOA",
+      "definition": "Safe Haven beds for Households with Only Adults.",
+      "unit": "see definition; separate unit not stated"
+    },
+    "SH_C_VET": {
+      "source_name": "SH_C_VET",
+      "definition": "Safe Haven beds designated for veterans; a subset of SH adult beds.",
+      "unit": "see definition; separate unit not stated"
+    },
+    "TH_C_HWAC_TOT": {
+      "source_name": "TH_C_HWAC_TOT",
+      "definition": "Transitional Housing Beds - Beds for Households with Adult(s) and Child(ren)",
+      "unit": "see definition; separate unit not stated"
+    },
+    "TH_C_HWOA": {
+      "source_name": "TH_C_HWOA",
+      "definition": "Transitional Housing Beds - Beds for Households with Only Adults",
+      "unit": "see definition; separate unit not stated"
+    },
+    "TH_C_HWOC": {
+      "source_name": "TH_C_HWOC",
+      "definition": "Transitional Housing Beds - Beds for Households with Only Children\n",
+      "unit": "see definition; separate unit not stated"
+    },
+    "TH_C_VET": {
+      "source_name": "TH_C_VET",
+      "definition": "Transitional Housing beds designated for veterans; a subset of TH adult beds.",
+      "unit": "see definition; separate unit not stated"
+    },
+    "PSH_C_HWAC_TOT": {
+      "source_name": "PSH_C_HWAC_TOT",
+      "definition": "Permanent Supportive Housing beds for Households with Adult(s) and Child(ren)",
+      "unit": "see definition; separate unit not stated"
+    },
+    "PSH_C_HWOA": {
+      "source_name": "PSH_C_HWOA",
+      "definition": "Permanent Supportive Housing beds for Households with Only Adults",
+      "unit": "see definition; separate unit not stated"
+    },
+    "PSH_C_HWOC": {
+      "source_name": "PSH_C_HWOC",
+      "definition": "Permanent Supportive Housing beds for Households with Only Children",
+      "unit": "see definition; separate unit not stated"
+    },
+    "PSH_C_CH": {
+      "source_name": "PSH_C_CH",
+      "definition": "Permanent Supportive Housing beds designated for chronically homeless persons; may be a subset of year round PSH adult beds.\n",
+      "unit": "see definition; separate unit not stated"
+    },
+    "PSH_C_VET": {
+      "source_name": "PSH_C_VET",
+      "definition": "Permanent Supportive Housing beds designated for veterans; a subset of year round PSH adult beds.",
+      "unit": "see definition; separate unit not stated"
+    },
+    "PSH_U_HWAC_TOT": {
+      "source_name": "PSH_U_HWAC_TOT",
+      "definition": "Under development Permanent Supportive Housing beds for Households with Adult(s) and Child(ren)",
+      "unit": "see definition; separate unit not stated"
+    },
+    "PSH_U_HWOA": {
+      "source_name": "PSH_U_HWOA",
+      "definition": "Under development Permanent Supportive Housing beds for Households with Only Adults\n",
+      "unit": "see definition; separate unit not stated"
+    },
+    "PSH_U_HWOC": {
+      "source_name": "PSH_U_HWOC",
+      "definition": "Under development Permanent Supportive Housing beds for Households with Only Children\n",
+      "unit": "see definition; separate unit not stated"
+    },
+    "PSH_U_CH": {
+      "source_name": "PSH_U_CH",
+      "definition": "Under development Permanent Supportive Housing beds designated for chronically homeless persons; a subset of under development PSH adult beds.\n",
+      "unit": "see definition; separate unit not stated"
+    },
+    "PSH_U_VET": {
+      "source_name": "PSH_U_VET",
+      "definition": "Under development Permanent Supportive Housing beds designated for veterans; a subset of under development PSH adult beds.",
+      "unit": "see definition; separate unit not stated"
+    },
+    "RRH_C_HWAC_TOT": {
+      "source_name": "RRH_C_HWAC_TOT",
+      "definition": "Rapid Re-housing Beds - Beds for Households with Adult(s) and Child(ren)",
+      "unit": "see definition; separate unit not stated"
+    },
+    "RRH_C_HWOA": {
+      "source_name": "RRH_C_HWOA",
+      "definition": "Rapid Re-housing Beds - Beds for Households with Only Adults",
+      "unit": "see definition; separate unit not stated"
+    },
+    "RRH_C_HWOC": {
+      "source_name": "RRH_C_HWOC",
+      "definition": "Rapid Re-housing Beds - Beds for Households with Only Children",
+      "unit": "see definition; separate unit not stated"
+    },
+    "RRH_C_VET": {
+      "source_name": "RRH_C_VET",
+      "definition": "Rapid Re-housing beds designated for veterans; a subset of RRH adult beds.",
+      "unit": "see definition; separate unit not stated"
+    },
+    "Sh_Pers_HWOA": {
+      "source_name": "Sh_Pers_HWOA",
+      "definition": "Sheltered persons in households with only adults\n",
+      "unit": "see definition; separate unit not stated"
+    },
+    "Unsh_Pers_HWOA": {
+      "source_name": "Unsh_Pers_HWOA",
+      "definition": "Unsheltered persons in households with only adults",
+      "unit": "see definition; separate unit not stated"
+    },
+    "Sh_Pers_HWOC": {
+      "source_name": "Sh_Pers_HWOC",
+      "definition": "Sheltered persons in households with only children",
+      "unit": "see definition; separate unit not stated"
+    },
+    "Unsh_Pers_HWOC": {
+      "source_name": "Unsh_Pers_HWOC",
+      "definition": "Unsheltered persons in households with only children",
+      "unit": "see definition; separate unit not stated"
+    },
+    "Sh_Pers_HWAC": {
+      "source_name": "Sh_Pers_HWAC",
+      "definition": "Sheltered persons in households with adults and children",
+      "unit": "see definition; separate unit not stated"
+    },
+    "Unsh_Pers_HWAC": {
+      "source_name": "Unsh_Pers_HWAC",
+      "definition": "Unsheltered persons in households with adults and children",
+      "unit": "see definition; separate unit not stated"
+    },
+    "Sh_CH": {
+      "source_name": "Sh_CH",
+      "definition": "Chronically homeless sheltered adult individuals; a subset of sheltered persons",
+      "unit": "see definition; separate unit not stated"
+    },
+    "Unsh_CH": {
+      "source_name": "Unsh_CH",
+      "definition": "Chronically homeless unsheltered adult individuals; a subset of unsheltered persons",
+      "unit": "see definition; separate unit not stated"
+    },
+    "Sh_Vets": {
+      "source_name": "Sh_Vets",
+      "definition": "Sheltered Veterans; a subset of sheltered persons",
+      "unit": "see definition; separate unit not stated"
+    },
+    "Unsh_Vets": {
+      "source_name": "Unsh_Vets",
+      "definition": "Unsheltered Veterans; a subset of unsheltered persons",
+      "unit": "see definition; separate unit not stated"
+    },
+    "Sh_Youth_Unac": {
+      "source_name": "Sh_Youth_Unac",
+      "definition": "Sheltered Unaccompanied Youth; a subset of sheltered persons",
+      "unit": "see definition; separate unit not stated"
+    },
+    "Unsh_Youth_Unac": {
+      "source_name": "Unsh_Youth_Unac",
+      "definition": "Unsheltered Unaccompanied Youth; a subset of unsheltered persons",
+      "unit": "see definition; separate unit not stated"
+    },
+    "Shape_Length": {
+      "source_name": "Shape_Length",
+      "definition": "Length of feature in internal units.",
+      "unit": "see definition; separate unit not stated"
+    },
+    "Shape_Area": {
+      "source_name": "Shape_Area",
+      "definition": "Area of feature in internal units squared.",
+      "unit": "see definition; separate unit not stated"
+    },
+    "Shape": {
+      "source_name": "Shape",
+      "definition": "Feature geometry.",
+      "unit": "see definition; separate unit not stated"
+    }
+  }
+}
