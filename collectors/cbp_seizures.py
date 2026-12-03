@@ -38,7 +38,7 @@ def periods(records):
     values = set()
     for record in records:
         month = MONTHS[record['Month (abbv)'].strip().upper()]
-        year = int(record['FY']) - int(month >= 10)
+        year = int(record['FY'].removesuffix(' (FYTD)')) - int(month >= 10)
         values.add(date(year, month, 1).isoformat()[:7])
     return sorted(values)
 
