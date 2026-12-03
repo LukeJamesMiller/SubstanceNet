@@ -1,6 +1,6 @@
 # Candidate source access tests
 
-**Awaiting the fixed-source-list ruling ([Q-034](../QUESTIONS.md#q-034-open)).** All 61 candidates have been investigated. Of 53 assessed rows, 52 are Ready and one is Out. Eight are Deferred. No individual access handoff is pending. The [proposal](FIXED_SOURCE_PROPOSAL.md) recommends the 52 Ready rows for the first collection. It names what would be missing from each Deferred row and what would make another attempt possible. A result applies only to access; it does not select the source.
+**Access testing is paused with eight technical follow-ups.** Collection awaits the fixed-source-list ruling in [Q-034](../QUESTIONS.md#q-034-open). All 61 candidates have been investigated. Of 53 assessed rows, 52 are Ready and one is Out. Eight are Deferred. No individual access handoff is pending. The [proposal](FIXED_SOURCE_PROPOSAL.md) recommends the 52 Ready rows for the first collection. It names what would be missing from each Deferred row and what would make another attempt possible. A result applies only to access; it does not select the source.
 
 | Row | Source | Kind of route | Barrier | Terms result | Test fetch | Collection period held | Size | Result | Questions |
 |---|---|---|---|---|---|---|---|---|---|

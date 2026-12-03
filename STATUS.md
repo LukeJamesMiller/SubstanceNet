@@ -6,7 +6,7 @@ GitHub rejected unpublished commit `7a82898` because four CMS.gov documentation 
 
 ## Current phase and decision
 
-Access test. **Awaiting Luke’s fixed-source-list ruling in [Q-034](QUESTIONS.md#q-034-open).** All 61 candidates have been investigated. Of 53 assessed rows, 52 are Ready and one is Out (row 31). Eight are technically Deferred (rows 15, 19, 20, 25, 30, 34, 35 and 60). None awaits an individual access-test handoff. The [proposal](access_test/FIXED_SOURCE_PROPOSAL.md) names every source, the data at stake and the conditions for another attempt. It recommends collecting the 52 Ready sources first and holding all eight Deferred sources for later review. No new attempt is available for those eight on unchanged evidence.
+**Access testing is paused with eight technical follow-ups.** Collection separately awaits Luke’s fixed-source-list ruling in [Q-034](QUESTIONS.md#q-034-open). All 61 candidates have been investigated. Of 53 assessed rows, 52 are Ready and one is Out (row 31). Eight are technically Deferred (rows 15, 19, 20, 25, 30, 34, 35 and 60). None awaits an individual access-test handoff. The [proposal](access_test/FIXED_SOURCE_PROPOSAL.md) names every source, the data at stake and the conditions for another attempt. It recommends collecting the 52 Ready sources first and holding all eight Deferred sources for later review. No new attempt is available for those eight on unchanged evidence.
 
 The [access summary](access_test/SUMMARY.md) and [source index](access_test/progress.json) give the current row results. Collection is blocked on Q-034. Section 3 is empty. No collector, snapshot or dataset class exists.
 
