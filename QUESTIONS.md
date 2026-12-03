@@ -457,3 +457,35 @@ Blocked: Verification of the current file’s final headers only. No data downlo
 Done meanwhile: Verified separate August 2020 and October 2021 releases in the publisher’s catalog history. Both historical file addresses tested returned HTTP 404. A different October 2021 resource identifier remains a technical lead.
 
 Ruling:
+
+## Q-024 (open)
+
+Asked: 2026-12-03
+
+Question: If row 56 is selected, how should SubstanceNet preserve the LEHD origin-destination files given their size?
+
+Options: (a) Keep only the all-jobs files (`JT00`), including both same-state and cross-state flows. This omits five separately published job types and still takes about 2.16 GB in the six measured jurisdictions. (b) Publish county-pair aggregates instead of originals. This loses block-pair detail and would require an exception to the snapshot rule and a later decision on aggregation. (c) Host the original compressed files in public storage outside GitHub. Publish their addresses, hashes, sizes and collector in GitHub. This loses no published values. (d) Leave the source out. This removes its block-to-block job flows entirely.
+
+Recommendation: (c). The [six measured directories](access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/record.md#size-evidence) alone list about 7.89 GB across 576 files. Splitting files would not reduce that total.
+
+Blocked: The storage or scope choice for collection, not the Ready access finding. No host has been selected and no data have been filtered or aggregated.
+
+Done meanwhile: Verified one Wyoming file against its publisher checksum. It contains 25,321 directed block pairs. The national total size remains unmeasured.
+
+Ruling:
+
+## Q-025 (open)
+
+Asked: 2026-12-03
+
+Question: Should row 58 remain a candidate as a historical ACS county-to-county migration series ending with the 2016–2020 estimates?
+
+Options: (a) Retain the original county-pair product through its final edition. Leave later county-pair estimates absent. (b) Leave the source out, losing the historical county migration edges as well. Neither option adds a new source or substitutes previous-state identifiers for previous counties.
+
+Recommendation: (a). The [Census Bureau transition notice](https://www2.census.gov/programs-surveys/demo/tables/geographic-mobility/2021/state-to-county-migration-2017-2021/state-to-county-migration-flows/migration-flows-transition-note.pdf) confirms that the next release identifies a previous state rather than a previous county. That change does not invalidate the historical observations.
+
+Blocked: Inclusion of the discontinued county-pair product in the fixed-list proposal. No permission or manual download is requested.
+
+Done meanwhile: Verified HTTP 200 headers for seven county-pair workbooks and one fixed-width file. Each exceeds 10 MB; no numerical file was downloaded.
+
+Ruling:
