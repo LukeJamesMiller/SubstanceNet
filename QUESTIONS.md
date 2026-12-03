@@ -356,7 +356,7 @@ Ruling:(a) Apply the [warehouse license](https://healthdata.gov/d/b9j7-b9an) to 
 
 Acted on: 2026-12-03, 4a56c46.
 
-## Q-017 (open)
+## Q-017 (ruled)
 
 Asked: 2026-12-03
 
@@ -371,6 +371,8 @@ Blocked: Scope and further access testing of CAINC35 only. The published ZIP pat
 Done meanwhile: Verified separate 2025 county personal income and real GDP values through BEA's signed-out form. Both selectors offered all nine years from 2017 through 2025. No CAINC35 archive body was requested.
 
 Ruling:Approved, option (a). Retain CAINC35 as a historical candidate in the fixed-source-list proposal. Investigate a permitted official archive route and verify its actual coverage. Leave unpublished later periods absent. Do not substitute total transfers for transfer-type detail. This retains the candidate; it does not approve the complete source list or begin collection.
+
+Acted on: 2026-12-03, c8c95db.
 
 ## Q-018 (open)
 
@@ -388,7 +390,7 @@ Done meanwhile: Verified the publisher’s documentation of the 2000–2018 nati
 
 Ruling:Approved, option (a). I will provide a signed-out browser capture of the county-file inventory and public reuse notices. Treat this as a documentation task, not acceptance of an unknown license or authorization to download data. Keep the documentation handoff pending until the capture is received and registered. Review it when supplied and continue other sources meanwhile. Saved page: https://raw.githubusercontent.com/LukeJamesMiller/SubstanceNet/refs/heads/main/Eviction%20Lab%20Data%20Downloads.html
 
-## Q-019 (open)
+## Q-019 (ruled)
 
 Asked: 2026-12-03
 
@@ -403,6 +405,8 @@ Blocked: Header or numerical tests of the Arrest Master File and the Vermont inc
 Done meanwhile: Verified separate release selectors, FBI reuse notices and the definitions of suspected drug type and estimated quantity. Preserved sanitized link evidence. No agency arrest count or incident quantity was obtained.
 
 Ruling:Approved, option (a). Follow temporary download links issued by the official FBI download service for the specified Arrest Master File and Vermont incident-archive tests. Handle signed query values only in memory. Record the unsigned broker request, destination host and path, retrieval time, and a redaction label. Keep the 10 MB test limit. Do not publish live signed links or use the website’s embedded API key.
+
+Acted on: 2026-12-03, c8c95db.
 
 ## Q-020 (open)
 
@@ -451,7 +455,7 @@ Done meanwhile: Verified the August 2022 county resource listing (717,799 advert
 
 Ruling:Approved, option (a). Follow the official package’s signed redirects for its license and README after checking the destination rules. Keep signed query values in memory only. Record the unsigned public request, destination host and path, retrieval time, response hash, and a withheld-query label. Read and report the actual terms. This ruling does not accept an unknown license or authorize county-data downloads.
 
-## Q-022 (open)
+## Q-022 (ruled)
 
 Asked: 2026-12-03
 
@@ -466,6 +470,8 @@ Blocked: A one-feature access test and publication under the metadata condition.
 Done meanwhile: Verified the two vintage labels and the polyline schema. The archive returned HTTP 403. No geometry was requested and no county intersection was made.
 
 Ruling: Approved, option (a). Authorize testing and distribution of the May 2024 and August 2025 NHS vintages. Include each vintage’s complete original metadata, unchanged, with every full or partial distribution. Preserve the required acknowledgment. A citation alone does not replace the metadata requirement. Proceed with the one-feature access test.
+
+Acted on: 2026-12-03, c8c95db.
 
 ## Q-023 (open)
 
@@ -537,3 +543,19 @@ Done meanwhile: Verified the 2016, 2018, 2020 and 2021 LandScan USA daytime meta
 Ruling:Approved, option (a). Authorize the direct county-file test and publication under the stated CDC conditions. Preserve original observations, geography, notices, and edition-specific attribution, including applicable LandScan attribution. State that the originals are available free from CDC and identify derived outputs separately as SubstanceNet calculations. Proceed with the small 2022 District of Columbia test. This does not authorize systematic Esri retrieval or extend LandScan’s license to the entire file.
 
 Acted on: 2026-12-03, 4a56c46.
+
+## Q-027 (open)
+
+Asked: 2026-12-03
+
+Question: Will you test BEA’s listed historical CAINC35 county transfer receipts archive for row 36 by hand?
+
+Options: (a) Open the [discontinued statistics list](https://www.bea.gov/data/discontinued-or-delayed-statistics) signed out. Locate CAINC35 and record the public ZIP address, retrieval time, file notices and size from the headers or listing. If the size is confirmed at most 10 MB and the notices permit publication, supply the original ZIP unchanged. Otherwise supply only the notices, size and headers, or the observed error. Do not sign in, pay or accept an agreement. (b) Leave the historical archive untested until BEA provides a permitted automated path. Keep it as a candidate under Q-017 without assuming any years are available.
+
+Recommendation: (a). The archive contains transfer-type detail not offered by the passing income and GDP routes. The published archive path is excluded from automated requests.
+
+Blocked: Verification of CAINC35 access, size and coverage. No credential is requested. A header alone will not verify year columns or geographic identifiers.
+
+Done meanwhile: Checked the permitted archive index, 77-entry iTable menu and same-release county workbook. The archive index redirected to an excluded path. The workbook contains per capita income, not CAINC35. The county income and real GDP tests remain valid.
+
+Ruling:
