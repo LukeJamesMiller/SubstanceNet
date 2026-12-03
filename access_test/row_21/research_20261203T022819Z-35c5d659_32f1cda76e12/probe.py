@@ -28,6 +28,7 @@ SESSION_PATTERNS = {
 USER_AGENT = 'SubstanceNet-collector (research dataset; University of Missouri-Kansas City)'
 HOSTS = {'www.nflis.deadiversion.usdoj.gov', 'www.dea.gov', 'www.justice.gov', 'www.deadiversion.usdoj.gov', 'nflis.deadiversion.usdoj.gov'}
 CAP = 10_000_000
+PENDING_PUBLICATION_PATH = '/nflisdata/docs/publications/'
 REQUEST_LIMIT = 24
 TIMEOUT = 15
 PATTERNS = [re.compile(pattern, re.I) for pattern in (
@@ -139,6 +140,9 @@ def probe(label, method, target, archive):
     """Make one request, validate the cap, and preserve the original bytes."""
     records = history()
     address = urlsplit(target)
+    # Added after the 2022 ZIP request. Q-013 must be settled before any further data GET.
+    if method == 'GET' and (archive or address.path.startswith(PENDING_PUBLICATION_PATH)):
+        raise PermissionError('Public archive downloads are on hold pending the row 21 ruling.')
     assert len(records) < REQUEST_LIMIT, 'Request budget exhausted'
     assert re.fullmatch(r'[a-zA-Z0-9_-]+', label), 'Invalid local label'
     assert all(entry['label'] != label for entry in records), 'Label already used'

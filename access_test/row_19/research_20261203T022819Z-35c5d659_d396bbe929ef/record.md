@@ -27,7 +27,7 @@
 | Size | Collection-period total and largest file not stated in the [catalog][catalog]. Sizes in the [request log](requests.jsonl) are metadata or denial bodies, not product file sizes. |
 | Rate limits | SAMHSA numerical rate limits not stated in readable material. The [HHS data portal robots file][hhs-robots] specifies a one-second crawl delay. [Data.gov's catalog robots file](evidence/catalog-robots.txt) specifies ten seconds. |
 | Needs from Luke | None established. No credentials or environment variables requested. Do not request a manual copy or special permission solely because the [website and policy lead][policy] returned HTTP 403. |
-| Result | **Deferred.** Technical failure: documented SAMHSA pages returned HTTP 403. HHS catalog responses contained leads and release descriptions, not data files. Next action: seek a newly verified official publication or direct attachment link, or recheck on changed access conditions. Establish reuse and automation terms before a small numeric test. Confirm actual release dates and availability, especially the pre-2017 release and the 2021–2023 lead. |
+| Result | **Deferred.** Technical failure: documented SAMHSA pages returned HTTP 403. HHS catalog responses contained leads and release descriptions, not data files. Next action: seek a newly verified official publication or direct attachment link, or recheck on changed access conditions. Establish reuse and automation terms before a small numeric test. Confirm actual release dates and availability, especially the pre-2017 release and the 2021–2023 lead. See the [release index][index] and [request log](requests.jsonl). |
 
 ## Additional technical outcomes
 
