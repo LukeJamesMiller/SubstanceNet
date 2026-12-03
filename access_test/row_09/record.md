@@ -1,6 +1,6 @@
 # CDC WONDER multiple cause of death
 
-**Needs Luke for a browser test, not for permission.** [Q-005](../../QUESTIONS.md#q-005-ruled) authorizes the three county tests and public redistribution subject to CDC's conditions. The [post-authorization requests](requests-q005.json) reached neither an agreement nor a form: all eight returned HTTP 403. No county query was submitted. [Q-010](../../QUESTIONS.md#q-010-open) gives the manual steps.
+**Needs Luke for a browser test, not for permission.** [Q-005](../../QUESTIONS.md#q-005-ruled) authorizes the three county tests and public redistribution subject to CDC's conditions. The [post-authorization requests](requests-q005.json) reached neither an agreement nor a form: all eight returned HTTP 403. No county query was submitted. [Q-010](../../QUESTIONS.md#q-010-open) gives the manual steps. Under [Luke’s override](../../OVERRIDES.md), the unread documentation is a gap, not a barrier to approval. The technical barrier is the refusal at the form itself.
 
 | Field | Finding |
 |---|---|
