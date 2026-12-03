@@ -10,7 +10,7 @@ Access test. No source list has been fixed. No collector, snapshot, or dataset c
 
 ## Finished
 
-59 of 61 candidates have been investigated. Of 51 assessed rows, 41 are Ready, one is Out and nine await Luke for the primary route. Eight additional rows are technically Deferred.
+61 of 61 candidates have been investigated. Of 53 assessed rows, 43 are Ready, one is Out and nine await Luke for the primary route. Eight additional rows are technically Deferred.
 
 - [Row 1: Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk](access_test/row_01/record.md). Ready. Four file requests returned data.
 - [Row 2: Census county population estimates](access_test/row_02/record.md). Ready by bulk file. The main workbook and the suggested extension for age, sex, and race returned data in separate tests. Neither file route needs a key.
@@ -39,7 +39,7 @@ Access test. No source list has been fixed. No collector, snapshot, or dataset c
 
 - [Row 21: DEA NFLIS-Drug public data](access_test/row_21/research_20261203T022819Z-35c5d659_32f1cda76e12/record.md). Needs Luke. The public archive index lists 16 years (2007–2022). The publication guide requires written authorization for distribution for a fee. Q-013 concerns free redistribution only. No account is needed for the ZIP.
 
-[`access_test/progress.json`](access_test/progress.json) indexes investigated rows. [`access_test/SUMMARY.md`](access_test/SUMMARY.md) lists all 61 candidates. Rows 56 and 58 remain untested. All four suggested extensions have been investigated. The row 46 incident archive itself has not been fetched.
+[`access_test/progress.json`](access_test/progress.json) indexes investigated rows. [`access_test/SUMMARY.md`](access_test/SUMMARY.md) lists all 61 candidates. No candidate is untouched. All four suggested extensions have been investigated. The row 46 incident archive itself has not been fetched.
 
 ## Recovery
 
@@ -140,6 +140,13 @@ The previous run stopped on the HUD User API token exposure in `da57bab`. The CD
 
 - **[NOAA county climate series (nClimDiv)](access_test/row_61/research_20261203T022819Z-35c5d659_94c4d14ac47e/record.md) — Ready.** The December 2025 Autauga County exports returned 48.7 °F and 2.53 inches. NOAA requires citation. The disclaimer returned 403 and four product or form leads returned 404. The legacy directory redirected. The archive is excluded by robots. Use the current county index and crosswalk; verify original vintages on a permitted historical route. Do not treat bulk identifiers as Census GEOIDs.
 
+
+- **[LEHD origin-destination files](access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/record.md) — Ready.** The Wyoming file matched the publisher’s decompressed checksum. The embedded selector returned 403, the guessed product page returned 404, and the catalog linked a redirect to the working bulk archive. Alaska has no workplace files in scope; Michigan lacks 2022–2024. Verify the national size and March 2016 release files. Census file citation terms apply.
+
+- **[ACS county-to-county migration flows](access_test/row_58/research_20261203T022819Z-35c5d659_9d41da024169/record.md) — Ready.** Seven workbook headers and one text file header passed. No flow value was downloaded or verified. The 2016–2020 edition was the last county-pair release. Later flows have previous state, not previous county. Census file citation terms apply. Verify first publication dates, not just file timestamps. Do not substitute state origins.
+
+- **[State drug policy dates, from PDAPS and from RAND-USC OPTIC](access_test/row_25/research_20261203T022819Z-35c5d659_3c4d03b87450/usc-follow-up.md) — Deferred.** Both USC index pages and seven linked summaries returned 200. None identified a dated first-party release with terms for the four topics. No policy data were fetched. PDAPS remains Out under non-commercial terms. Check the linked studies for first-party release notices; do not repeat the failed RAND requests.
+
 Luke’s operator controls at `0644590` approve ordinary attribution, source citation and non-endorsement conditions. Record and observe those conditions. They do not, on their own, require another permission request.
 
 ## In progress
@@ -170,25 +177,25 @@ Q-020 blocks the MIT Election Lab guestbook download. Q-021 blocks signed docume
 
 ## Next work
 
-Test untouched candidates LEHD origin-destination files and ACS county-to-county migration flows. Choose independent hosts where possible. The CDC WONDER droplet and coverage limitations remain separate technical work. Collection still waits for the fixed-source-list ruling.
+Check the identified LandScan terms lead for row 48 and the separate October 2021 historical resource identifier for row 60. Do not repeat tests without new routes or changed input. The CDC WONDER droplet and coverage limitations remain separate technical work. Collection still waits for the fixed-source-list ruling.
 
 <!-- substancenet-supervisor-status:start -->
 ## Supervisor Status
 
 - **State:** running
 - **Run:** 20261203T022819Z-35c5d659
-- **Updated (UTC):** 2026-12-03T04:18:52.120759+00:00
-- **Completed work units:** 14
-- **Source progress:** 56/61 investigated; 39 Ready; 8 Deferred; 8 Needs Luke; 0 No route; 1 Out
+- **Updated (UTC):** 2026-12-03T04:25:27.425308+00:00
+- **Completed work units:** 15
+- **Source progress:** 59/61 investigated; 41 Ready; 8 Deferred; 9 Needs Luke; 0 No route; 1 Out
 - **Run report path:** results/20261203T022819Z-35c5d659.md
-- **Run API estimate:** $40.871219
-- **Project API estimate:** $103.556723
+- **Run API estimate:** $43.377169
+- **Project API estimate:** $106.062673
 
 **Latest source investigations (subject to coordinator review)**
 
-Row 55: complete. Recommend Ready for row 55. The Census Bureau’s public file route returned the original 6,082,366-byte 2016–2020 workbook. It contains 122,335 directed flow records, including 1,301 without a workplace county code. The Autauga-to-Baldwin County estimate is 8 workers with a margin of error of 12. The workbook uses Connecticut planning regions and three-character workplace state codes; no source values were changed. Seven workbook header checks passed. The 2006–2010 edition is verified to predate 2017; the first publication date of the 2009–2013 interim edition remains unresolved. No 2021–2025 flow edition was verified. Receipt hashes, size limits, record fields, and the credential scan passed.
-Row 60: partial. Source API-call limit reached. Preserved artifacts require review.
-Row 61: complete. Recommend Ready for row 61. NOAA’s Climate at a Glance returned two original JSON observations for Autauga County, Alabama, in December 2025: average temperature of 48.7 °F and precipitation of 2.53 inches. Four current nClimDiv bulk files each returned HTTP 200 headers advertising 40,923,036 bytes. No bulk body was downloaded. NOAA’s citation requirement is covered by the owner’s standing approval, and the product notices were preserved. The county selector lists 3,142 locations. The separate NOAA crosswalk confirms that bulk identifiers must not be treated as Census GEOIDs. The historical archive is excluded by robots rules, so original monthly vintages, the exact boundary vintage, and complete county-month coverage remain unverified. All 24 request receipts passed validation, and the credential-pattern scan found no matches.
+Row 25: complete. The bounded USC follow-up is complete. Both pages of the OPTIC research index and seven linked USC summaries returned HTTP 200. The 29 index entries led to relevant naloxone and prescription monitoring papers, but the USC pages did not establish a first-party dated policy dataset or reuse terms for any of the four topics. Recommend keeping row 25 Deferred. No policy data were fetched, no failed RAND URLs were retried, and the PDAPS route remains Out under its non-commercial terms. All nine receipt, hash, size, and crawl-delay checks passed. Two incidental website nonces were redacted from labeled public copies; the originals were preserved privately.
+Row 56: complete. Recommend Ready for the public Census LEHD bulk route. The original 209,170-byte Wyoming 2024 all-jobs auxiliary file contained 25,321 directed block pairs. Its decompressed CSV matched the publisher’s SHA-256 checksum. The current archive holds 2017–2024, with no Alaska workplace files for those years and no Michigan workplace files for 2022–2024. No 2025 data were found. The publisher documents a March 2016 release, but its original files remain unverified. The embedded file selector returned HTTP 403; direct bulk access worked. Six jurisdictions alone account for about 7.89 GB of compressed 2017–2024 OD files across all job types, or 2.16 GB for the all-jobs type alone. The national total remains unmeasured. All 24 request receipts, size limits, hashes, and credential-pattern checks passed.
+Row 58: complete. Recommend Ready by the Census Bureau’s public file route. Seven county-pair workbook HEAD requests and one fixed-width file HEAD request returned HTTP 200. The files exceeded 10 MB, so no numerical body was downloaded or validated. The Census Bureau confirms that 2016–2020 was the final county-to-county release. Starting with 2017–2021, the replacement identifies the previous state rather than the previous county. File timestamps support six releases in the collection period and identify 2010–2014 as the strongest pre-2017 candidate; exact first-publication dates remain unverified. All 24 receipts, saved response hashes, reused policy hashes, and size checks passed. The credential-pattern scan found no matches.
 
 **Reason**
 

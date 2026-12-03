@@ -55,3 +55,7 @@ The [PDAPS home catalog](https://pdaps.org/) lists all four topics; [PDAPS About
 - Python syntax validation passed. The credential-pattern scan found no matches in the row artifacts. No body needed redaction.
 - The USC Schaeffer crawl-delay check failed for the two intervals reported above. The saved probe now consults earlier request timestamps and waits before any future sequential USC Schaeffer request. This change was syntax-checked, not tested against the live site. The initial command also found that `python` is not installed; all executed programs used `python3`.
 - A preliminary Markdown check falsely matched across lines. The corrected check passed. The checks for all 61 candidate rows and coordinator-owned files are outside this worker’s scope.
+
+## Follow-up
+
+The [USC research index check](../research_20261203T022819Z-35c5d659_3c4d03b87450/usc-follow-up.md) found study summaries, not a dated policy release. No data were requested. The row remains Deferred. Check the linked studies’ data availability notices for a first-party release; otherwise wait for changed RAND access.

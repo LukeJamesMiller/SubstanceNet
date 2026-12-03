@@ -1,0 +1,1631 @@
+                   Total Error and Variability Measures for the Quarterly
+                    Workforce Indicators and LEHD Origin-Destination
+                            Employment Statistics in OnTheMap
+
+
+                                               by
+
+
+                                      Kevin L. McKinney
+                                      U.S. Census Bureau
+
+                                       Andrew S. Green
+                                           OECD
+
+                                       Lars Vilhuber
+                         Cornell University and U.S. Census Bureau
+
+                                      John M. Abowd
+                         Cornell University and U.S. Census Bureau
+
+
+
+
+                            CES 20-30               September, 2020
+
+The research program of the Center for Economic Studies (CES) produces a wide range of
+economic analyses to improve the statistical programs of the U.S. Census Bureau. Many of these
+analyses take the form of CES research papers. The papers have not undergone the review accorded
+Census Bureau publications and no endorsement should be inferred. Any opinions and conclusions
+expressed herein are those of the author(s) and do not necessarily represent the views of the U.S.
+Census Bureau. All results have been reviewed to ensure that no confidential information is
+disclosed. Republication in whole or part must be cleared with the authors.
+
+To obtain information about the series, see www.census.gov/ces or contact Christopher Goetz,
+Editor, Discussion Papers, U.S. Census Bureau, Center for Economic Studies 5K038E, 4600 Silver
+Hill Road, Washington, DC 20233, CES.Working.Papers@census.gov. To subscribe to the series,
+please click here.
+                                                   Abstract
+
+We report results from the first comprehensive total quality evaluation of five major indicators in
+the U.S. Census Bureau's Longitudinal Employer-Household Dynamics (LEHD) Program
+Quarterly Workforce Indicators (QWI): total flow-employment, beginning-of-quarter
+employment, full-quarter employment, average monthly earnings of full-quarter employees, and
+total quarterly payroll. Beginning-of-quarter employment is also the main tabulation variable in
+the LEHD Origin- Destination Employment Statistics (LODES) workplace reports as displayed in
+OnTheMap (OTM), including OnTheMap for Emergency Management. We account for errors due
+to coverage; record-level non-response; edit and imputation of item missing data; and statistical
+disclosure limitation. The analysis reveals that the five publication variables under study are
+estimated very accurately for tabulations involving at least 10 jobs. Tabulations involving three to
+nine jobs are a transition zone, where cells may be fit for use with caution. Tabulations involving
+one or two jobs, which are generally suppressed on fitness-for-use criteria in the QWI and
+synthesized in LODES, have substantial total variability but can still be used to estimate statistics
+for untabulated aggregates as long as the job count in the aggregate is more than 10.
+
+Keyword: Multiple imputation; Total quality measures; Employment statistics; Earnings
+statistics; Total survey error; Input noise infusion SDL.
+
+
+
+
+*
+
+
+
+
+*
+  This paper is based in part on the technical report McKinney et al. (2017) and the appendices therein. The work
+was supported by the U.S. Census Bureau and by the National Science Foundation [Grants SES-0922005, BCS
+0941226, TC-1012593, and SES-1131848 to Abowd and Vilhuber]. This research uses data from the U.S. Census
+Bureau's Longitudinal Employer-Household Dynamics Program, which was partially supported by the National
+Science Foundation [Grants SES-9978093, SES-0339191 and ITR-0427889]; by the National Institute on Aging
+[Grant AG018854]; and by grants from the Alfred P. Sloan Foundation. Any opinions and conclusions expressed
+herein are those of the authors and do not represent the views of the U.S. Census Bureau. All results have been
+reviewed and released by the Disclosure Review Board with approval numbers CBDRB-FY19-CED002-B0017 and
+CBDRB-FY20-CED002-B0001. Online supplemental materials are available at McKinney et al., 2020.
+1       Introduction
+
+    We undertake the first comprehensive analysis of the total error and variability for two
+Longitudinal Employer-Household Dynamics (LEHD) products from the U.S. Census Bu-
+reau: the Quarterly Workforce Indicators (QWI), which are public-use tables displayed in
+QWI Explorer, and the workplace-based LEHD Origin-Destination Employment Statis-
+tics (LODES), which are the public-use tables displayed in OnTheMap (OTM) and On-
+TheMap for Emergency Mangement. The Census Bureau produces these labor market
+indicators from a comprehensive integrated administrative record system known as the
+LEHD Infrastructure File System, which is based primarily on the linkage between em-
+ployers and employees provided by state-regulated Unemployment Insurance (UI) earnings
+records. The theoretical universe to which these earnings records correspond is all statu-
+tory jobs in the economy—private and public (excluding federal employees).1
+    In principle, the published indicators are subject to errors from coverage, record-level
+non-response, edit, imputation of item-level missing data, and statistical disclosure limita-
+tion (SDL). The SDL error is due to employer-level noise infused before tabulation. By ad-
+dressing these sources of error in our assessment of total variability, we have created com-
+prehensive total quality measures for these data.2
+    The five indicators we study are published every quarter in the QWI, stratified by own-
+ership, sub-state geography, detailed industry, worker age, gender, race, ethnicity, and ed-
+ucation. The publication tables cross-classify many of these same stratifiers. One of the
+five indicators, beginning-of-quarter employment, is also the primary tabulation variable
+in LODES for display in OnTheMap, which is released annually (reference date April 1st )
+using many of the same stratifiers as in the QWI, and tabulated at geographies as detailed
+as the census block. Overall, our comprehensive measures of the total variability of QWI
+    1
+     At the time this evaluation was first undertaken, federal employees were not covered in QWI and
+LODES, although they are now.
+   2
+     Biemer (2010) also identifies sampling, specification, measurement, and data processing errors. The
+QWI data are not sample-survey based; so, there is no sampling error in the traditional sense. We do,
+however, model record-level missing data using concepts from sampling theory.
+
+
+                                                    3
+and LODES tabulations for these five critical variables provide substantial evidence that
+the system is producing reliable data.3
+    This study contributes to the growing body of literature on total survey error. Biemer
+(2010) defines total survey error as the “accumulation of all errors that may arise in the
+design, collection, processing, and analysis of survey data.” The total error estimates un-
+dertaken in this study address errors due to coverage, record-level non-response, edit, im-
+putation, and SDL.
+    This study also contributes to a recent, if more mature, literature that uses administra-
+tive data to evaluate existing surveys, as well as an emerging literature that assesses the
+total quality of administrative data themselves. See Mulry and Keller (2017), Reid, Za-
+bala, and Holmberg (2017), and Davern, Meyer, and Mittag (2018) for recent examples.
+Our final assessment adheres closely to the best practices enumerated across many sta-
+tistical agencies when applied to current data products. See Eurostat (2014), Horrigan,
+Phipps, and Fricker (2014), and U.S. Census Bureau (2015) for examples of total quality
+frameworks applied to other statistical products.
+    The remainder of this paper is organized as follows. Section 2 provides important back-
+ground on the LEHD data, including variable sources, definitions, and characteristics re-
+lated to employers and workers. Section 3 formally defines the universes, frames, esti-
+mands, and estimators that we study for each of the five QWI statistics. Section 4 demon-
+strates that the total error bias is zero. Section 5 provides formal models for estimating
+total variability and its associated components in a manner that fully incorporates the un-
+certainty due to the SDL procedures. Section 6 discusses the detailed results and provides
+guidance for computing confidence intervals. Section 7 concludes.
+
+
+
+   3
+     By the standards in U.S. Census Bureau (2015), section 13.7, at all levels of stratification, QWI and
+LODES data are fit for use when the cells have at least 3-9 jobs, with the exact cutoff dependant on the
+set of tabulation characteristics. Cells with less than three jobs are not released in QWI, where the full set
+of aggregations is always available. However, they are released in LODES, with additional SDL, to permit
+construction of arbitrary geographic aggregates that usually contain three or more jobs.
+
+
+                                                      4
+2       Important Features of the LEHD Data, QWI and
+
+        LODES
+
+    The QWI and LODES are based on the LEHD Infrastructure File System. The orig-
+inal production version of this system is documented in Abowd et al. (2009). Enhance-
+ments to the processing of characteristics are further documented in McKinney et al.
+(2017). We focus on five of the QWI indicators:
+
+    • Total flow-employment, M , defined as the sum of all jobs with positive earnings at
+        any time in the quarter.
+    • Beginning-of-quarter employment, B, defined as the sum of all jobs with positive
+        earnings in the current quarter as well as the previous quarter.
+    • Full-quarter employment, F , defined as the sum of all jobs with positive earnings in
+        the current quarter in addition to the previous and subsequent quarters.
+    • Average monthly earnings of full-quarter jobs, Z W 3.
+    • Total payroll, W 1, defined as the total earnings at all active jobs (M ) in a quarter.
+
+In LODES, the primary tabulation variable is B using QWI definitions.4
+    UI earnings records are used to construct a job-based frame for the QWI and LODES.
+An in-scope job occurs when a worker produces at least one dollar of UI-covered earnings
+at a non-federal employer in a given quarter. The LEHD Infrastructure File System com-
+bines this information with additional survey and administrative data to associate individ-
+ual characteristics (or features) such as birth date, gender, place of birth, race, ethnicity,
+and education, as well as workplace characteristics (or features), such as workplace ad-
+dress and North American Industrial Classification System (NAICS) codes to all jobs in
+the frame. The LEHD Infrastructure File System was developed using model-based edit
+and imputation procedures. Every missing data element has been multiply-imputed using
+    4
+     In order to be consistent with the notation in most of the technical documentation of the LEHD
+data, QWI, and LODES, we use the compact notation as in Abowd et al. (2009). A crosswalk between the
+notation used here and that found on the public website can be found at Vilhuber and Hayward (2017).
+
+
+                                                 5
+an integrated set of models described in Abowd et al. (2009). There are 10 implicates for
+every missing item, subscripted l = 1, . . . , L = 10. The missing data models for most of
+the variables used in this paper, including birth date, gender, race, ethnicity, education,
+workplace geography, workplace NAICS, firm age, and firm size, have been substantially
+improved and modified since the 2009 article was written. Because the LEHD Infrastruc-
+ture File System is rebuilt every quarter from all historical records, the analysis in this
+paper incorporates all of those model improvements.
+    The five worker characteristics used in this paper are birth date, gender, race, ethnic-
+ity, and education, each of which is part of an integrated multiple-imputation model. We
+also evaluate two workplace characteristics; NAICS sector and county. Both of the work-
+place characteristics have extremely low missing data rates and are not multiply imputed,
+however, jobs at multi-unit employers must be assigned to one of the employer’s establish-
+ments. The assignment of a job to an establishment is multiply imputed and will poten-
+tially introduce variation across implicates to the extent that a workplace characteristic
+varies across workplaces (also called establishments) within the same employing firm (UI
+account). Both processes are documented in McKinney et al. (2017). The statistical dis-
+closure limitation applied to QWI and the workplace component of LODES uses employer-
+level input noise infusion (Abowd et al., 2009; Abowd et al., 2012).
+    All statistics in this paper are estimated for a given state-year-quarter. All estimation
+uses the original micro-data from the production system, which incorporates the missing
+data imputation models and provides values of all micro-data elements with and without
+SDL applied. We re-estimate the actual QWI statistics, then estimate total variability and
+its components. The analysis covers the period 1995 through 2016 for the states AK, DC,
+DE, HI, KY, ND, NH, RI, SD, VT, WV, and WY.5
+   5
+     For simplicity, we include Washington, D.C. when we say “state.” We restricted analysis to a
+subset of states to address the comments from referees and the editor to incorporate the error due to
+SDL. Using a subset of states reduces the computational burden. The longer technical paper McK-
+inney et al. (2017) uses data from all available states in the QWI release labeled R2012Q4, which
+covers 1990:1 through 2012:1, but does not contain an estimate of the contribution of the noise in-
+fusion to the total variability, and does not use the formulas developed for this paper. The schema
+
+
+                                                    6
+   Every job in the universe must have completed data for all the publication variables.
+The LEHD Infrastructure File System has a fully-integrated collection of probability mod-
+els that generate multiply-imputed values for all missing data items in the system. Most
+details are supplied in Abowd et al. (2009)—in particular, the models for imputing miss-
+ing demographic and workplace characteristics.6 The system uses the methods first pro-
+posed by Rubin (1978, 1987) and expanded in Little and Rubin (2002) for analyses using
+multiply-imputed missing data.
+   For each record in the component files of the LEHD data, variables used in the compu-
+tation of any QWI or LODES statistic are examined by an integrated set of edit and im-
+putation models. The system uses L = 10 threads for these models. Each thread generates
+its own posterior predictive samples, which are used to apply the edits and imputations to
+each record. Calculations are done for all time periods t, but for notational convenience,
+and without loss of generality, we drop the t subscript for most of our discussion below.
+   The data tabulation system infuses permanent multiplicative noise into the employer-
+level data used to produce tabular output for QWI and LODES (Abowd et al., 2009;
+Abowd et al., 2012).7 The multiplicative noise factors δj for each establishment j are
+drawn from a two-sided symmetric ramp distribution centered at unity. The draws from
+the distribution distort the original input by at least a minimum percentage, and by no
+more than a maximum percentage. Both of these values are Census confidential. This sys-
+tem is a substantial generalization of the method originally developed by Evans, Zayatz,
+and Slanta (1998). The SDL system provides protection to both an employer and all of
+its workplaces—all establishments for the same employer within a given state have input
+noise-infusion factors on the same side of unity. In addition, the release statistics are dy-
+
+for the QWI as of the R2012Q4 release are described at https://lehd.ces.census.gov/data/
+schema/v3.5/. The schema is regularly updated, and can be found at https://lehd.ces.census.
+gov/data/schema/. Availability for each state varies both historically and at any point in time, see
+https://lehd.ces.census.gov/doc/QWI data notices.pdf for available data for each state.
+     6
+       Abowd et al. (2009) does not document the replacement to the demographic variable imputation
+methods that were incorporated in 2010. Those methods are documented in McKinney et al. (2017).
+     7
+       A similar method is now used in many other Census Bureau economic data publications (Brown et
+al., 2009).
+
+
+                                                  7
+namically consistent—the same noise factor is used for an employer or workplace in every
+quarter of data.8
+    Multiplicative input noise infusion provides confidentiality protection in the follow-
+ing sense. The originally reported values of the tabulation variables are never used in the
+formation of the magnitudes (employer-level counts and dollar sums) and ratios that are
+tabulated. The input noise infusion insures that for every micro-data record tabulated,
+there is a strictly non-zero percentage difference between the value used in tabulation and
+the true confidential value. Tabulations based upon a small number of establishments (at
+the limit one) or a small number of employees (at the limit one) contain uncertainty in-
+duced by the distribution of the noise factor. This uncertainty limits a user’s ability to
+infer attributes to within a range that is confidential. Finally, the physical location of a
+workplace is not treated as confidential because it is defined as the location where an em-
+ployee must report for work, and is therefore public. While the protection system is not
+formally private in the sense of Dwork et al. (2006), it does satisfy the necessary condi-
+tions in Dinur and Nissim (2003) for resistance to database reconstruction attacks. See
+Haney et al. (2017) for a formal privacy analysis of this protection mechanism.
+
+
+
+3       Definition of Estimands and Estimators
+
+    In this section we define the statistical framework for the universes, frames, estimands,
+and estimators used in the QWI and LODES data analyzed in this paper. Because our
+focus is the estimation of total error in the spirit of Biemer (2010), the estimands defined
+here match the production system at the Census Bureau, but the estimators have been
+slightly simplified to permit estimation of their variance components.
+
+
+    8
+      Most states do not code the workplace or establishment on their UI earnings records. Consequently,
+it is the employer-level noise-infusion factors that are incorporated into the estimators in this paper. The
+establishment-level noise factors are only salient when the workplace identifier does not have to be im-
+puted on the UI earnings record. In that case an establishment and a firm are equivalent, and we call
+them both employers.
+
+
+                                                      8
+3.1     Complete Data Estimands
+
+   The theoretical universe for QWI/LODES is all statutory jobs. While this universe is
+conceptually easy to understand, implementing it in a frame via administrative records
+only—that is, without independent field work to verify the existence of businesses—is very
+tricky, as we will discuss in section 3.2. Because the universe includes statutory employ-
+ers whether or not they have positive UI-covered jobs (i.e., statutory employment) in a
+given quarter, it is possible that a particular sub-universe will have no statutory employ-
+ment in a particular quarter, but nonetheless be at risk for positive employment because
+statutory employers exist in that sub-universe. This is a sampling zero. In contrast, some
+sub-universes will never have any statutory jobs because there are no statutory employ-
+ers in that sub-universe, and we denote these as structural zeros because the probability of
+observing positive employment in these sub-universes is zero.
+   To make all of the sources of uncertainty relative to the complete data estimands clear,
+we define each component of the micro-data records completely.9 For individual i em-
+ployed by business j, a UI-covered statutory job exists in quarter t, if i has a UI-earnings
+at j, w1i,j,t , with at least $1 of earnings in quarter t; that is, w1i,j,t ≥ 1. In this case we
+say mi,j,t = 1, otherwise mi,j,t = 0. In quarter t, there is a vector of characteristics as-
+sociated with i and j, which we call xi,j,t . These characteristics include worker features
+(gender, age, race, ethnicity, and education) and employer features (workplace location,
+workplace industry, employer size, and employer age). We define the sample space of xi,j,t
+as χ.
+   Partitions of χ are denoted by the set {Ωk } having the properties
+
+
+                                        Ωk ∩ Ωk0 = ∅, k 6= k 0                                        (1)
+
+
+
+
+   9
+     Although these definitions can be found in Abowd et al. (2009), repeating them here helps properly
+distinguish the consequences of record and item missing data.
+
+
+                                                    9
+and
+                                              ∪∀k Ωk = χ.                                    (2)
+
+Hence, a partition of χ is a mutually exclusive, exhaustive stratification of the character-
+istics in the population. Although QWI and OTM use multiple partitions, the properties
+of all estimators can be understood by examining those defined on an arbitrary partition.
+When it is clear from the context, we will call one element of this partition “cell k,” which
+means all statutory jobs in the universe that belong in partition Ωk .
+   The finite-population estimands of Mk , Bk , Fk , Z W 3k , and W 1k are defined here for
+the partition {Ωk }. For the remainder of the paper, the subscript t is suppressed unless it
+is needed to define a primitive for quarter t.
+   The estimand for Mk is
+
+                                           Mj
+                                         J X
+                                         X
+                                 Mk =                 I[xi,j ∈ Ωk ]mi,j ,                    (3)
+                                            j=1 i=1
+
+              P
+where Mj =       i mi,j , I[A] is the indicator function taking the value 1 when A is true (0,
+
+otherwise), and J is the number of employers in the universe.
+   To define the estimand for Bk , we define bi,j,t = 1 when mi,j,t = 1 and mi,j,t−1 = 1,
+otherwise bi,j,t = 0; then,
+                                              Mj
+                                            J X
+                                            X
+                                  Bk =                I[xi,j ∈ Ωk ]bi,j .                    (4)
+                                            j=1 i=1
+
+   To define he estimand for Fk , we define fi,j,t = 1 when mi,j,t+1 = 1, mi,j,t = 1 and
+mi,j,t−1 = 1, otherwise fi,j,t = 0; then,
+
+                                           Mj
+                                         J X
+                                         X
+                                  Fk =                I[xi,j ∈ Ωk ]fi,j .                    (5)
+                                            j=1 i=1
+
+
+   To define the estimand for Z W 3k , we use w1i,j,t divided by 3, to define average
+
+
+
+
+                                                      10
+monthly earnings for a statutory job in quarter t. Then,
+
+                                              J   Mj
+                                      1 XX                         w1i,j
+                             Z W 3k =            I[xi,j ∈ Ωk ]fi,j       .                                (6)
+                                      Fk j=1 i=1                    3
+
+
+Note that the multiplication by fi,j inside the summation selects the correct employees—
+those employed for the full quarter.
+    Finally, the estimand for W 1k is
+
+                                              Mj
+                                            J X
+                                            X
+                                  W 1k =              I[xi,j ∈ Ωk ]w1i,j .                                (7)
+                                            j=1 i=1
+
+
+Note that multiplication by mi,j is not required, since mi,j,t = 1 if, and only if, w1i,j,t ≥ 1.
+There are no rows in the universe where mi,j,t = 0, by construction.
+
+
+3.2     Estimators for Each Estimand
+
+    If the LEHD data contained a record for every statutory job in the universe with no
+item missing data, then the finite-population estimators for Mk , Bk , F , Z W 3k , and W 1k ,
+in the absence of SDL, would be identical to the estimands in equations (3)-(7). Because
+the frame must be constructed dynamically, and because there are missing records and
+missing items in the file system, and, finally, because the released data are subject to SDL,
+we carefully construct the estimator appropriate for each estimand in this section.
+    We cannot tell by observing a single quarter of data whether the absence of employers
+in cell k means that there were no statutory jobs in that cell for that quarter (sampling
+zero) or no possibility of jobs in that cell because there were never any employers (struc-
+tural zero). Therefore, to develop a frame for estimation, we must adopt a definition of the
+effective universe that spans a broad time period.10 We define the frame to include an em-
+
+  10
+     Abowd, Crépon, and Kramarz (2001) show how the use of long sequences of mandatory tax infor-
+mation returns, collected in a distinct administrative operation from the data used for the employment
+statistics, can substitute for independent field work in modeling the birth and death of employers in a
+dynamic business frame problem similar to the one studied in this paper.
+
+
+                                                      11
+ployer if there is any evidence of statutory jobs anywhere in χ for that employer between
+the earliest quarter in the database and the most recent quarter in the database–1990 to
+2016, in this paper. Note that the tabulation quarters in this paper–1995-2016–are a tem-
+porally contiguous subset of the universe used to construct the frame. This is also how the
+employer frame is defined in the production QWI and OTM.
+   The LEHD program receives two employer-level reports of employment and earnings
+every quarter. The first is the Quarterly Census of Employment and Wages (QCEW).
+The second is the state Unemployment Insurance (UI) earnings data. The QWI/LODES
+employment and earnings measures are constructed from the state UI earnings records,
+but the QCEW data also provide an employment measure that we combine with the UI
+records to construct a proper frame. Most statutory jobs are defined by state law. At the
+state level, any employer with positive statutory employment in the QCEW or positive
+statutory employment in the UI earnings data, as long as the UI employer appears at least
+once in the QCEW in the frame window, contributes to the population of jobs.11 Using
+this definition of the frame, structural zeros occur in cells k that never have any employ-
+ers in the period 1990 to 2016. Note that structural zeros limit the sample space, χ, of
+xi,j,t but are only possible for employer features, not for individual features. For example,
+a particular county can have a structural zero for a particular NAICS sector because there
+are no employers in the frame who ever had jobs in that county and NAICS sector. When
+we report statistics for partitions of the sample space, partitions that are structural zeros
+are excluded because they have neither employers nor jobs with probability one ex ante.
+Therefore, there is no error associated with the structural zeros. This is exactly the same
+as the treatment of geographic areas or NAICS sectors where there are no employer firms
+in other economic data.
+   Record-level incomplete data occur because either the QCEW quarterly employment
+and earnings summaries for the employer or all the job-level UI earnings records for an
+  11
+   We permanently exclude all UI accounts that appear in the UI earnings data but never appear in the
+QCEW because they are very likely to be duplicates due to identifier mismatch (Benedetto et al., 2007).
+
+
+                                                  12
+employer are missing due to failure to file or late filing. The QCEW summary and UI
+individual earnings data are both collected as part of the administration of the state UI
+system. They share employer-level identifiers called SEINs in the LEHD data and UI ac-
+count numbers in the state systems. The statistical problem in determining total frame
+employment in quarter t is reconciling QCEW employment definitions (measured for
+the pay period that includes the 12th calendar day of the month for the first, second and
+third months of each quarter) and the available employment definitions in the QWI (first
+day of the quarter for B and F or any day in the quarter for M ). The QCEW data are
+edited following procedures laid out by the BLS, and employment counts generated via the
+QCEW for month-one of the quarter are most comparable to the B measure in the QWI.
+There is no employment measure in the QCEW data comparable to F or M in the QWI
+data. QCEW total quarterly earnings are exactly comparable to W 1 in the QWI.
+   To account for records missing from the LEHD system, we form a composite total
+frame employment measure based on a precedence ordering. We use QCEW month-one
+employment, if available. If not, we use QCEW month-two or month-three, in that or-
+der, if available. If no QCEW data are available, we use UI-defined B employment (ap-
+plying equation (4) directly to the raw micro-data), if available. If not, we look forward
+one quarter for B, if available. If not, we use M (again applying equation (3) directly to
+the raw micro-data), which is always available if a UI record exists in quarter t. Thus, for
+the purpose of determining the total frame employment, the UI data substitute for QCEW
+data when QCEW data are not available in quarter t, as long as a QCEW record exists for
+that employer in at least one other quarter in the frame window (1990-2016). If no QCEW
+data ever exist in the frame window, the UI earnings records for that employer are dis-
+carded from the frame.
+   For each quarter, the total employment calculated from this composite measure is the
+finite job population, which we call NB because it is based on the B definition of employ-
+ment. The employers with observed UI earnings data in that quarter are the “sampled
+
+
+                                             13
+                                                                                         P P
+jobs” from this finite population, NU B . Call this set of employers St . NU B =            j   i bi,j for
+
+j ∈ St . The weight is w = NNUBB and the observed fraction of jobs is f = w1 .12
+   As can be seen from the definitions, the weight is the ratio of total composite B-based
+employment for all employers to total composite B-employment for employers that appear
+in both the QCEW and UI earnings data. Using a consistent set of employment reports in
+both the numerator and the denominator ensures that an employer always receives a posi-
+tive weight not less than 1. The median employer-level weight is 1.007. The 75th percentile
+employer-level weight is 1.020. The 95th percentile employer-level weight is 1.092.
+   The weight that we construct from the composite B-based employment measure is cal-
+culated separately each quarter for private and public-sector employers. The variation
+in weights between employers is due entirely to the private-public classification. Public-
+sector weights are typically larger than private-sector weights with a median of 1.182.
+Both Hawaii and DC have unusually large public-sector weights (median of 6.409, max of
+7.402). The 95th percentile for the public-sector weight is 1.278, while the 95th percentile
+for the private-sector weight is 1.039.
+   There is a single weight for all private employers and a different single weight for all
+public-sector employers for each state and quarter. There is no between-employer vari-
+ance in the weight within the private or public sectors. The weight, thus, assumes that
+employers, and thus UI earnings records, not found in the LEHD file system are missing
+completely at random, given the public/private sector of the employer. We recognize that
+this is a strong assumption. Given the very small fraction of implied missing UI earnings
+records, on average 1.67%, and the importance of having implementable formulas for cer-
+tain components of total variability as derived in Section 5, we think it is a good working
+approximation.
+   The public/private status of an employer is permanent (non-time-varying) and never
+
+  12
+    We apologize for the abuse of notation in defining the weight, w, and the sampled fraction, f , using
+symbols that also appear with subscripts in the text. Whenever w and f are used without subscripts, they
+always mean the weight and the sampled fraction.
+
+
+                                                   14
+missing. Therefore, we can unambiguously permanently stratify the frame into public and
+private employers. The statistical analysis that follows is identical for these two strata ex-
+cept that the numerical value of the total job population is different in each stratum. For
+that reason, we do the theoretical analysis assuming the frame has a single stratum. This
+keeps the formulas simpler. Aggregation of the stratum-level statistics is via addition for
+M , B, F , and W 1 and weighted averages using the proportion of the total job population
+in each stratum as weights for Z W 3.
+   The LEHD micro-data also contain the permanent noise-infusion factor, δj , for each
+establishment j and the L implicates from the multiple imputation of missing characteris-
+tics. Given w, δj and the implicates l, we can define the QWI/LODES estimators M̂k , B̂k ,
+F̂k , Ẑ W 3k , and Ŵ 1k as follows.
+
+                                   J                  Mj  L
+                                   X                  X  1X            (l)
+                        M̂k = w          I[j ∈ S]δj                 I[xi,j ∈ Ωk ]mi,j ,        (8)
+                                   j=1                i=1
+                                                            L l=1
+
+         (l)
+where xi,j is the lth implicate of xi,j from the multiple imputation system. Note that mi,j
+cannot be missing if employer j is in the sampled set S for the quarter being estimated.
+The upper limit of the summation over i is therefore unaffected by item missing data, and
+the entire i summation is multiplied by zero when UI records for employer j are missing.
+
+                                   J                  Mj  L
+                                   X                  X  1X             (l)
+                         B̂k = w         I[j ∈ S]δj                 I[xi,j ∈ Ωk ]bi,j .        (9)
+                                   j=1                i=1
+                                                            L l=1
+
+
+Notice that there is no multiple imputation of the variable bi,j , just as there was not for
+mi,j , because it is always possible to define bi,j without reference to any variable except
+mi,j , which is never missing when employer j is in the observed sample. The variation due
+to item missing data occurs only because the features in xi,j , which may be missing, deter-
+
+
+
+
+                                                      15
+mine whether the job record belongs in cell k.
+
+                                 J                    Mj  L
+                                 X                    X  1X             (l)
+                       F̂k = w           I[j ∈ S]δj                 I[xi,j ∈ Ωk ]fi,j .                (10)
+                                 j=1                  i=1
+                                                            L l=1
+
+
+Notice, again, that fi,j is never missing for the same reasons as bi,j and mi,j . To define the
+estimator for Z W 3, we also need an estimator for F that does not have SDL, for use in
+the denominator:
+
+                                         J                Mj  L
+                                         X                X  1X               (l)
+                     F̂k,noSDL = w             I[j ∈ S]               I[xi,j ∈ Ωk ]fi,j .
+                                         j=1              i=1
+                                                              L l=1
+
+
+Then, the estimator for Z W 3k is
+
+                                         J                  Mj  L
+                            1            X                  X  1X                   (l)      w1i,j
+             Ẑ W 3k =               w         I[j ∈ S]δj                I[xi,j ∈ Ωk ]fi,j         .   (11)
+                         F̂k,noSDL       j=1                i=1
+                                                                L l=1                         3
+
+
+Notice, again, that w1i,j is never missing when employer j is in the observed sample. Fi-
+nally, the estimator for W 1k is
+
+                                 J                    Mj  L
+                                 X                    X  1X             (l)
+                     Ŵ 1k = w           I[j ∈ S]δj                 I[xi,j ∈ Ωk ]w1i,j .               (12)
+                                   j=1                i=1
+                                                          L l=1
+
+
+
+4     The Bias Component of Total Error
+
+    Under the maintained assumptions that UI records are missing completely at random
+and that item missing data imputed via the multiple imputation system are ignorable, we
+
+
+
+
+                                                      16
+can directly compute the bias in B. We evaluate
+
+                                 J                                  Mj  L
+                                 X                                  X  1X               (l)
+          E[B̂k − Bk |w, ρ] =w          E[I[j ∈ S]|w]E[δj |ρ]                     E[I[xi,j ∈ Ωk ]]bi,j
+                                  j=1                               i=1
+                                                                          L l=1
+                                      Mj
+                                    J X
+                                    X
+                              −               I[xi,j ∈ Ωk ]bi,j ,
+                                    j=1 i=1
+
+
+
+where w is given, and ρ are the parameters of the SDL system. E[I[j ∈ S]|w] = f = w1
+because of the assumption that UI earnings records are missing completely at random.
+By design, the SDL random variation is independent of all other sources of error, and
+E[δj |ρ] = 1 for all ρ by properties of the symmetric ramp distribution used for the input
+                              (l)
+noise infusion. Finally, E[I[xi,j ∈ Ωk ]] = I[xi,j ∈ Ωk ], because of the ignorable item missing
+data assumption and the independence of the SDL random variable. Substituting yields
+                                                                                  
+                                 J  Mj                       Mj
+                             w   X XL                        X
+         E[B̂k − Bk |w, ρ] =            I[xi,j ∈ Ωk ]bi,j −     I[xi,j ∈ Ωk ]bi,j  = 0.                (13)
+                             w j=1 i=1 L                     i=1
+
+
+
+   There is no comparable proof of unbiasedness for M̂k , F̂k , or Ẑ W 3k , because the frame
+can only be constructed using the job definition reflected in B (beginning-of-quarter em-
+ployment) due to limitations of date information on UI earnings records in comparison
+with the date information on the QCEW data. In principle, however, the same procedures
+used to compute w based on B could be used to compute a separate weight based on W 1
+because the QCEW and QWI concepts and dating conventions are identical. The alter-
+native frame would be constructed using methods comparable to those used in Section
+3.2. In order to keep our analysis of statistics related to W 1 as useful as possible in un-
+derstanding the properties of the published QWI data, which use a single weight across all
+statistics, we do not to re-weight W 1.
+
+
+
+
+                                                     17
+5        Components of Total Variability
+
+     In this section, we exploit the structure of the LEHD data to develop appropriate vari-
+ance decomposition formulas. We proceed in three steps. First, we show how earnings
+records missing due to incomplete reporting of employers in the frame introduce sim-
+ple random sampling uncertainty into the estimators for each QWI statistic. For this
+component, we exploit the assumption that these records are missing completely at ran-
+dom, leading to the conventional estimand for the variance of finite-population totals and
+means. We implement the conventional estimator for this estimand. Second, we show how
+noise infusion introduces a multiplicative random error into the employer-level component
+of each QWI statistic. The estimand does not have a simple estimator with a closed-form
+solution; hence, we exploit the independence of the noise-infusion process from all other
+components of total error to implement a simulation-based estimator. These two compo-
+nents of error would occur even if the data on characteristics of the jobs were complete.
+Finally, we show how multiple imputation of the missing job characteristics implies the
+conventional Rubin estimator for the total variation, when implemented with the standard
+ignorability assumptions. In developing this estimator, we use the first component of vari-
+ance (due to randomly missing employers) as the within-implicate estimator. The contri-
+bution of the noise infusion occurs only at the employer level. We estimate this contribu-
+tion with a simulation estimator and add it to the between-implicate variance estimator.13
+     We develop our analysis of the components of total variability for the statistic Bk first,
+
+    13
+     In previous versions of this work, including McKinney et al. (2017), we developed formulas for total
+variability and its components that also incorporated SDL in the estimators for the variance component
+estimands that were consistent with the noise infusion developed for the QWI/LODES publication sys-
+tem. This was done to permit release of sub-state total variability statistics based on our formulas. We
+are grateful to the editors and referees for urging us to incorporate the SDL uncertainty into our overall
+analysis, and to purge the total variability estimators of SDL components introduced exclusively to meet
+our original goal of releasing estimates at sub-state levels. The Census Bureau Disclosure Review Board
+cleared the release of the summary statistics in this paper, which are all aggregated across 12 states, but
+would not have approved the release of sub-state versions of the statistics because in this paper we replace
+the required noise-infusion SDL with legacy rounding and cell-size rules. The DRB did allow publication
+of the SDL component of error, which is an important contribution to data analysis in the presence of
+non-ignorable disclosure limitation (Abowd and Schmutte, 2015).
+
+
+                                                    18
+because that measure corresponds to the central job concept used to create the frame and
+generate the weights, as described in Section 3.2. We distinguish between the variance
+component estimand and its estimator. Finally, we describe how the estimator is imple-
+mented in our variance decomposition. For the other four QWI statistics, we describe only
+the changes to the components of the estimands and estimators necessary to implement
+our analysis.
+
+
+5.1    Variance Components for Bk
+
+   We begin by noting that in the absence of missing employers, disclosure limitation, and
+missing job characteristics, equation (4) is identical to equation (9), and there is no error
+due to the statistical processing. As noted in Section 3.2, there may still be error in the
+raw data production, ingestion and curation due to features of the Unemployment Insur-
+ance program administration that are not modeled in this paper.
+   Consider the randomness due to employers in the frame not reporting UI earnings
+records in a particular quarter. In this case equation (9) becomes:
+
+                                      J                     Mj
+                                      X                     X
+                           B̂1k = w         I[j ∈ S]              I[xi,j ∈ Ωk ]bi,j ,      (14)
+                                      j=1                   i=1
+
+
+where the subscript 1 indicates that this equation refers to the randomness induced by the
+missing UI earnings records; i.e., the first component of variation. Define the complete
+data estimand for cell proportions as
+
+                                                 I[xi,j ∈ Ωk ]bi,j
+                                      pi,j,k =                     .                       (15)
+                                                        NB
+
+Then, the finite population estimator for B1k can be rewritten as
+
+                                                 J                   Mj
+                                                 X                   X
+                              B̂1k = NB w              I[j ∈ S]            pi,j,k ,        (16)
+                                                 j=1                 i=1
+
+
+
+                                                       19
+and the estimator for the proportion of the jobs in cell k is
+
+                                                           B̂1k
+                                                 P̂1k =         .                               (17)
+                                                           NB
+
+Under simple random sampling, implied by the assumption that job records are missing
+completely at random, the proportions P̂1k are unbiased estimators of BN1k
+                                                                        B
+                                                                           , with variance
+given by (Cochran, 1977, p.51):
+
+                                                           
+                                     1           Bk        Bk (1 − f )NB
+                        V [P̂k ] =                      1−               .                      (18)
+                                   f NB          NB        NB   NB − 1
+
+The conventional unbiased estimator of V [P̂1k ] is (Cochran, 1977, p.52):
+
+                                               1                     
+                          V̂1 [P̂1k ] =                  P̂1k 1 − P̂1k (1 − f ),                (19)
+                                          f NB − 1
+
+where (1 − f ) is the finite population correction, and
+
+
+                                          V̂1 [B̂1k ] = NB2 V̂1 [P̂1k ].                        (20)
+
+
+   The second component of variance is due to employer-level input noise infusion. In-
+cluding SDL in equation (16) yields
+
+                                                   J                  Mj
+                                                   X                  X
+                              B̂2k = NB w                I[j ∈ S]δj         pi,j,k ,            (21)
+                                                   j=1                i=1
+
+
+where the subscript 2 indicates that this equation includes the randomness induced by
+missing UI earnings records and SDL. Rewriting equation (21) gives
+
+                                                   J                            Mj
+                                                   X                            X
+                       B̂2k = B̂1k + NB w                I[j ∈ S](δj − 1)              pi,j,k
+                                                   j=1                          i=1
+
+                            = B̂1k + SDL[B̂2k ],
+
+
+                                                         20
+where SDL[B̂2k ] is the component of B̂2k due to SDL. By the independence of I[j ∈
+S] and δj , the expectation of SDL[B̂2k ] is zero. V [B̂2k ] = V [B̂1k ] + V [SDL[B̂2k ]] +
+2Cov[B̂1k , SDL[B̂2k ]]. By the same independence, Cov[B̂1k , SDL[B̂2k ]] = 0.14 We are
+left to estimate V2 [B̂2k − B̂1k ]=VSDL [B̂2k ], where the subscript 2 on the variance indicates
+that it is the second component of variance for B̂k , i.e., the component due to independent
+noise infusion.
+   Decompose VSDL [B̂2k ] as
+
+                              h                      i   h                      i
+              VSDL [B̂2k ] = E VSDL [B̂2k ]|I[j ∈ S]] + V E[SDL[B̂2k ]|I[j ∈ S]] .                  (22)
+
+
+Note that E[SDL[B̂2k ]|I[j ∈ S]] = 0, so we only need to evaluate E[VSDL [B̂2k ]|I[j ∈
+S]]. We do this by simulating VSDL [B̂2k |I[j ∈ S]] and noting that, when job records are
+missing completely at random, our simulation estimator is unbiased if we use the same
+weights as are used for B̂1k . Let G be the number of simulations and g be the simulation
+                                                                        (g)
+index. For each simulation, and for each employer j, draw δj                  from the symmetric ramp
+                                                                                         (g)
+distribution used by the QWI SDL system.15 Compute SDL[B̂2k ](g) using δj . Then, the
+unbiased estimator of the component of variance due to SDL in B̂k is
+
+                                                               G
+                                                          1 X                 2
+                   V̂2 [B̂2k − B̂1k ] = V̂SDL [B̂2k ] =           SDL[B̂2k ](g) .                   (23)
+                                                        G − 1 g=1
+
+
+   Finally, consider the contribution to total variation arising from multiple imputation of
+the job features xi,j . We begin by noting that the proportions defined in equation (15) are
+the only place where the job features affect any of the estimators for B̂k or components of
+its error B̂k − Bk . For each implicate l, define the proportions
+
+                                                     (l)
+                                        (l)       I[xi,j ∈ Ωk ]bi,j
+                                       pi,j,k =                     .                               (24)
+                                                         NB
+  14
+     See proof OSM-1 in the supplemental online materials (McKinney et al., 2020).
+  15
+     We used the actual ramp distribution approved for the QWI data, but the parameters of that distri-
+bution have never been published because they are Census confidential.
+
+
+                                                     21
+                   (l)
+Now, substitute pi,j,k into equation (21) to get
+
+                                          J                 Mj
+                               (l)
+                                          X                 X   (l)
+                             B̂k = NB w          I[j ∈ S]δj    pi,j,k .                  (25)
+                                           j=1                  i=1
+
+
+
+Notice that equation (25) is identical to equation (9) before averaging over the L impli-
+cates of the multiple imputation. Therefore, we can apply the multiple imputation formu-
+                 (l)
+las directly to B̂k yielding the estimator in equation (9) and
+
+                                 L                          L
+                              1X          (l)   (L + 1) 1 X  (l)       2
+                  V̂ [B̂k ] =       V̂ [B̂k ] +                B̂k − B̂k .               (26)
+                              L l=1                L L − 1 l=1
+
+For completeness we define the average within-implicate variance as
+
+                                                      L
+                                                1X          (l)
+                                   V̂W [B̂k ] =       V̂ [B̂k ]                          (27)
+                                                L l=1
+
+and the between-implicate variance due to imputation as
+
+                                                 L
+                                            1 X  (l)        2
+                             V̂B [B̂k ] =           B̂k − B̂k .                          (28)
+                                          L − 1 l=1
+
+
+   In the absence of SDL, implementing equation (26) would be straightforward, given the
+formulas already derived in this section. The first term, the average within-implicate vari-
+ance, would be estimated by evaluating the variance component V̂ [B̂1k ] in equation (20)
+for each implicate and averaging. The second component would be computed by evalu-
+                                                                  (l)
+ating the estimator in equation (16) for each implicate B̂k , averaging to obtain B̂k , and
+substituting directly into the formula in equation (26).
+   In the presence of multiplicative noise infusion SDL, the answer is not so straightfor-
+                                                          (l)
+ward. We should use equation (25) to evaluate B̂k . Then, use equations (20) and (23) to
+estimate the within-component of multiple-imputation variance. But, as we showed above,
+the SDL is applied at the employer-level, and the data on bi,j are never missing. Hence,
+
+
+                                                 22
+whether VSDL [B̂2k ] is computed for each implicate, or computed once for an arbitrary im-
+plicate should not matter. Conceptually, the error in SDL[B̂2k ] is a component of total
+error independent of both the record-level and item-level missing data randomness. We
+could estimate its contribution by computing the components of variance due to missing
+UI earnings records and missing job features as described in the paragraph above but with
+δj = 1 everywhere, then add our estimate of VSDL [B̂2k ] to that. This is the method used in
+the tables of the paper.
+   Because δj multiplies the sample selection random variable I[j ∈ S] and, consequently,
+                            PM (l)
+the employer-level estimate i=1j pi,j,k , the multiple-imputation variance formulas are af-
+fected by its presence in equation (21). The expected value of this interaction is zero for
+B, M and F , but positive for Z W 3 and W 1. Consequently, we present estimates in the
+supplemental online materials that include δj in the computation of the multiple imputa-
+tion variance components (McKinney et al., 2020).16
+   To summarize, in the text tables, columns estimating the average within-implicate
+                                                                  (l)
+component of total variance average the values of V̂1 [B̂1k ] over l = 1, ..., L = 10 impli-
+                                      (l)                                                             (l)
+cates. That is, they substitute B̂1k , defined for each implicate using equation (16), for B̂k
+in equation (27). In the text tables, columns estimating the between-implicate component
+                                                            (l)         (l)
+of variance due to multiple imputation, substitute B̂1k for B̂k and compute B̂k with all
+δj = 1 in equation (28). In the text tables, columns estimating the between component
+of total variance due to noise infusion compute V̂SDL [B̂2k ] using equation (23) exactly as
+                    (l)    (1)
+defined, holding xi,j = xi,j with G = 10.
+   In the online supplemental tables, the columns estimating the average within-implicate
+component of total variance evaluate equation (27) by substituting V̂ [B̂1k ] evaluated us-
+       (l)                              (l)
+ing B̂k for each implicate for V̂ [B̂k ]. In the online supplemental tables, the columns es-
+timating the between-implicate component of variance due to multiple imputation esti-
+  16
+     We verified by small-scale simulation that the differences between the text and online supplemental
+tables were random fluctuations around the expected value of zero for B, M and F . We also verified that
+the inflation of the variance components of Z W 3 and W 1 shown in the online supplemental tables was
+consistent with the known, but still confidential, parameters of the distribution of δj .
+
+
+                                                   23
+mate equation (28) exactly as shown in the text. Finally, in the online supplemental ta-
+bles, columns estimating the between component of total variance due to noise infusion
+                                                                                   (l)   (1)
+compute V̂SDL [B̂2k ] using equation (23) exactly as defined, holding xi,j = xi,j with G = 10.
+   In all results, the total variability is estimated as
+
+                                                  L+1                        
+                         V̂T [B̂k ] = V̂W [.] +        V̂B [.] + V̂SDL [B̂2k ] ,                   (29)
+                                                   L
+
+with the appropriate estimators, as described in the paragraphs above, substituted for
+V̂W [.] and V̂B [.]. The coefficient of variation is estimated as
+
+                                                     q
+                                                      V̂T [B̂k ]
+                                            ˆ =
+                                           CV                      .                               (30)
+                                                          B̂k
+
+   To permit the estimation of approximate confidence intervals, we estimate approximate
+degrees of freedom using the moment-matching formula from Rubin and Schenker (1986)
+
+                                                                                       2 
+            ˆ [B̂k ] = min Nk − 1, (L − 1) 1 +              L           V̂W [.]
+           DF                                                                              ,   (31)
+                                                            L + 1 V̂ [.] + V̂     [ B̂   ]
+                                                                    B         SDL     2k
+
+
+
+where Nk = B̂w1k is the observed job count in cell k.
+
+
+5.2    Modifications of the Formulas for M and F
+
+   The formulas for V̂ [M̂k ] and V̂ [F̂k ], and their components, are comparable to equation
+(29); however, unlike for B-based jobs, the total populations of M - and F -based jobs are
+unknown, as explained in Section 3.2. Let NM and NF be the unknown total population of
+M - and F -based jobs, respectively. We assume that the same fraction f of these jobs are
+observed as for B, and that the missing fraction (1 − f ) of UI earnings records required
+to compute mi,j and fi,j , respectively, are missing completely at random. In each quarter,
+
+
+
+
+                                                     24
+then, let
+
+                      J                Mj                                      J                 Mj
+                      X                X                                       X                 X
+            NM = w          I[j ∈ S]          mi,j                 NF = w             I[j ∈ S]         fi,j .   (32)
+                      j=1               i=1                                     j=1              i=1
+
+
+
+     We now enumerate the modifications to equations (14)-(31) required to estimate com-
+ponents of variance for M̂k (resp., F̂k ). In all equations, substitute NM (resp., NF ) for NB ,
+substitute mi,j (resp., fi,j ) for bi,j , and substitute the symbol M (resp., F ) for the symbol
+B.
+
+
+5.3     Variance Components for Z W 3
+
+     We now explain the modifications to equations (14)-(31) required to estimate compo-
+nents of variance for Ẑ W 3k . The frame for Z W 3 is the same as the frame for F ; hence,
+the total population of F -based jobs, NF substitutes for NB . Notice that the estimand (6)
+is a sub-population average for monthly earnings of full-quarter employees; hence, we need
+to build the conventional finite-population variance estimand and estimator. Equations
+(14) -(15) are not needed because the estimator is already in the required ratio form. Re-
+place equation (16) with
+
+                                                  J                Mj
+                                    1             X                X                         w1i,j
+                  Ẑ W 31k =                  w         I[j ∈ S]         I[xi,j ∈ Ωk ]fi,j         .            (33)
+                                 F̂k,noSDL        j=1              i=1
+                                                                                              3
+
+
+We can proceed directly to the replacements for the variance equations. Because we as-
+sumed that unreported UI earnings records are missing completely at random, the finite-
+population variance of a mean from a simple random sample of the proportion f of the
+F -based jobs is given by (Cochran, 1977, p. 23):
+
+                                                                                      2
+                                   Mj                               w1
+                                 J X
+                                 X                              fi,j 3i,j − Z W 3k           (1 − f )
+              V1 [Ẑ W 31k ] =             I[xi,j ∈ Ωk ]                                                        (34)
+                                 j=1 i=1                           F̂k,noSDL − 1            f F̂k,noSDL
+
+
+
+                                                          25
+Note that F̂k,noSDL is the estimated number of Fk jobs in cell k, and, therefore, f F̂k,noSDL
+is the number of Fk jobs in the sample. The conventional unbiased estimator for a sub-
+population mean replaces equation (20) and is given by (Cochran, 1977, p. 26):
+
+                                                                                                 2
+                                               Mj                               w1i,j
+                             J
+                             X                 X                         fi,j    3
+                                                                                      − Ẑ W 3k         (1 − f )
+         V̂1 [Ẑ W 31k ] =         I[j ∈ S]          I[xi,j ∈ Ωk ]                                                   .   (35)
+                             j=1               i=1                          f F̂k,noSDL − 1            f F̂k,noSDL
+
+
+Equation (21) is replaced by its analogue for Ẑ W 32k :
+
+                                                   J                  Mj
+                                      1            X                  X                             w1i,j
+                 Ẑ W 32k =                    w         I[j ∈ S]δj             I[xi,j ∈ Ωk ]fi,j         .              (36)
+                                   F̂k,noSDL       j=1                   i=1
+                                                                                                     3
+
+
+Equation (22) and the analysis producing equation (23) are unchanged after substituting
+ẐW 31k for B̂1k and Ẑ W 32k for B̂2k . Equation (24) is not needed. Equation (25) is re-
+placed with:
+
+                                                   J                  Mj
+                       (l)            1            X                  X            (l)              w1i,j
+                 Ẑ W 3k =                     w         I[j ∈ S]δj             I[xi,j ∈ Ωk ]fi,j         .              (37)
+                                   F̂k,noSDL       j=1                   i=1
+                                                                                                     3
+
+
+Note that the divisor F̂k,noSDL has been averaged over the implicates. Equations (26)-(31)
+require only the substitution of the Z W 3 analogue of the B quantity.
+
+
+5.4    Variance Components for W 1
+
+   Finally, we explain the modifications to equations (14)-(31) required to estimate com-
+ponents of variance for Ŵ 1k . The frame for Ŵ 1k is the same as the frame for M ; hence,
+the total population of M -based jobs, NM substitutes for NB . Notice that the estimand
+(7) is a sub-population total for quarterly earnings of all employees regardless of when
+they were active during the quarter (M -based jobs); hence, we need to build the conven-
+tional finite-population variance estimand and estimator. Equations (14) -(15) are not
+
+
+
+
+                                                            26
+needed because the estimator can be derived directly. Replace equation (16) with
+
+                                              J                  Mj
+                                              X                  X
+                              Ŵ 11k = w            I[j ∈ S]           I[xi,j ∈ Ωk ]w1i,j .                           (38)
+                                              j=1                i=1
+
+
+   We can proceed directly to the replacements for the variance equations. Again, because
+we assumed that unreported UI earnings records are missing completely at random, the
+finite-population variance of a total from a simple random sample of the proportion f of
+the M -based jobs is given by (Cochran, 1977, p. 24):
+
+                                                                               2
+                                  X Mj
+                                  J X                           w1i,j − WM1kk          2
+                                                                                     M̂k,noSDL (1 − f )
+                V1 [Ŵ1k ] =                I[xi,j ∈ Ωk ]                                                             (39)
+                                  j=1 i=1                   M̂k,noSDL − 1               f M̂k,noSDL
+
+where the estimated population of M -based jobs without SDL is
+
+                                             J                  Mj  L
+                                             X                  X  1X             (l)
+                       M̂k,noSDL = w               I[j ∈ S]                   I[xi,j ∈ Ωk ]mi,j .                     (40)
+                                             j=1                i=1
+                                                                    L l=1
+
+
+Note that M̂k,noSDL is the estimated population of Mk jobs in cell k, and, therefore,
+f M̂k,noSDL is the number of Mk jobs in the sample.
+   The conventional unbiased estimator for a sub-population total replaces equation (20)
+and is given by (Cochran, 1977, p. 26):
+
+                                                                                       2
+                            J
+                            X                Mj
+                                             X                         w1i,j − ŴM1kk          2
+                                                                                             M̂k,noSDL (1 − f )
+          V̂1 [Ŵ 11k ] =         I[j ∈ S]         I[xi,j ∈ Ωk ]                                                  .   (41)
+                            j=1              i=1                    f M̂k,noSDL − 1             f M̂k,noSDL
+
+
+Equation (21) is replaced by its analogue for Ŵ 1k :
+
+                                             J                    Mj
+                                             X                    X
+                             Ŵ 12k = w            I[j ∈ S]δj           I[xi,j ∈ Ωk ]w1i,j .                          (42)
+                                             j=1                  i=1
+
+
+
+Equation (22) and the analysis producing equation (23) are unchanged after substituting
+
+
+                                                            27
+Ŵ 11k for B̂1k and Ŵ 12k for B̂2k . Equation (24) is not needed. Equation (25) is replaced
+with:
+                                    J                  Mj
+                            (l)
+                                    X                  X        (l)
+                        Ŵ 1k = w         I[j ∈ S]δj         I[xi,j ∈ Ωk ]w1i,j .          (43)
+                                    j=1                i=1
+
+Equations (26)-(31) require only the substitution of the W 1 analogue of the B quantity.
+
+
+
+6       Results
+
+    We summarize the results for all establishments in the universe in Table 1 for total
+employment, M ; in Table 2 for beginning-of-quarter employment, B; in Table 3 for full-
+quarter employment, F ; in Table 4 for average monthly earnings of full-quarter employees,
+Z W 3; and Table 5 for total payroll, W 1. In all cases, L = G = 10.
+
+
+
+
+                                                 28
+                       Table 1: Summary of Total Variability of Total Quarterly Employment (M) by Table and Count
+                                                                                                           Percent of Total Variation          Quantiles of Coefficient of
+                                                                                                                               Between                 Variation
+                                            Proportion Number of        Median        Median Total                  Between     (Noise
+   Table and Employment Count Range           of Cells   Cells          Count          Variation       Within     (Imputation) Infusion)        5th     Median     95th
+Age x Gender
+     +1000                                        1.000       12,832      28,027          39,524.62       2.75%         1.34%      95.90%       0.004     0.007     0.025
+Race x Ethnicity
+     10-99                                        0.052          499          54              30.04       5.79%        90.86%       3.36%       0.067     0.123     0.242
+     100-999                                      0.264        2,539         342             247.19       4.81%        91.09%       4.10%       0.021     0.047     0.124
+     +1000                                        0.684        6,586       6,855           6,356.77       5.04%        18.03%      76.94%       0.004     0.012     0.034
+Gender x Education
+     +1000                                        1.000        6,416      55,347        158,320.15        1.14%        29.20%      69.66%       0.004     0.008     0.033
+Industry x County
+     zero measured value, after rounding          0.002         937            0               0.29     12.52%         87.48%       0.00%       1.282     2.153     4.336
+     1-2                                          0.024      11,491            1               0.08     76.26%          0.00%      23.74%       0.154     0.221     1.219
+     3-9                                          0.059      28,370            6               0.49     43.56%          0.00%      56.44%       0.094     0.150     0.525
+     10-99                                        0.326     157,117           39               8.65     16.75%         11.94%      71.31%       0.048     0.094     0.220
+     100-999                                      0.409     197,304          278             217.29      4.82%         15.50%      79.69%       0.028     0.059     0.118
+     +1000                                        0.181      87,066        2,347           7,804.54      1.13%          5.07%      93.80%       0.013     0.034     0.095
+Age x Gender x Industry x County
+     zero measured value, after rounding          0.054 355,238                0               0.24     16.63%         83.37%       0.00%       1.385     2.751     4.483
+     1-2                                          0.195 1,272,161              1               0.18     29.66%         60.68%       9.66%       0.158     0.271     1.148
+     3-9                                          0.254 1,659,385              5               0.70     26.70%         53.05%      20.26%       0.101     0.177     0.439
+     10-99                                        0.366 2,390,229             25               5.68     16.67%         51.35%      31.98%       0.052     0.102     0.207
+     100-999                                      0.118 770,047              205              94.66      8.23%         30.74%      61.03%       0.023     0.050     0.108
+     +1000                                        0.014    90,287          1,686           2,047.29      3.60%          9.79%      86.61%       0.012     0.026     0.090
+Race x Ethnicity x Industry x County
+     zero measured value, after rounding          0.266     843,992            0               0.23     16.65%         83.36%       0.00%       1.565     3.277     4.490
+     1-2                                          0.251     795,228            1               0.39     13.77%         81.84%       4.40%       0.186     0.478     1.450
+     3-9                                          0.171     543,128            5               1.31     13.12%         78.29%       8.59%       0.117     0.248     0.553
+     10-99                                        0.186     589,961           26               6.97     14.58%         58.10%      27.31%       0.054     0.112     0.254
+     100-999                                      0.094     297,973          248             163.55      6.30%         22.54%      71.16%       0.027     0.057     0.119
+     +1000                                        0.031      97,492        2,173           6,083.49      1.51%          6.33%      92.16%       0.013     0.032     0.097
+Gender x Education x Industry x County
+     zero measured value, after rounding          0.062 228,183                0               0.30     14.23%         85.77%       0.00%       1.321     2.187     4.452
+     1-2                                          0.150 555,525                1               0.87      7.85%         90.19%       1.96%       0.283     0.742     1.449
+     3-9                                          0.223 823,694                5               3.12      6.70%         88.80%       4.50%       0.198     0.351     0.622
+     10-99                                        0.390 1,441,168             27              18.79      5.89%         83.07%      11.04%       0.088     0.162     0.299
+     100-999                                      0.153 563,390              216             214.28      4.11%         63.21%      32.68%       0.037     0.072     0.127
+     +1000                                        0.022    81,035          1,756           3,410.81      2.38%         35.28%      62.34%       0.017     0.033     0.095
+ Notes: Total employment is defined as all jobs held by a worker during the quarter. Statistics are computed for the states of AK, DC, DE, HI, KY, ND, NH, RI, SD, VT,
+ WV, and WY during the years 1995 to 2016. The analysis sample has approximately 489,330,000 jobs. Each tabulation includes implied state year quarter
+ dimensions. Not all states are available every year and only quarters with both adjacent quarters available are included. The statistics include jobs at private as well
+ as state and local government employers but exclude federal employment. Tables include all valid QWI age groups with the exception of any table including
+ education, in which case only jobs with workers age 25 and older are included. The total variation and the percent of total variation columns are calculated using
+ the median values of the separate components of variation (within, between imputation, and between noise infusion). See online supplementary files for 90%
+ confidence intervals and margins of error.
+                  Table 2: Summary of Total Variability of Beginning of Quarter Employment (B) by Table and Count
+                                                                                                      Percent of Total Variation          Quantiles of Coefficient of
+                                                                                                                         Between                  Variation
+                                           Proportion Number of     Median       Median Total                 Between     (Noise
+  Table and Employment Count Range           of Cells   Cells       Count         Variation       Within    (Imputation) Infusion)         5th     Median      95th
+Age x Gender
+     +1000                                     1.000      12,832      22,386         28,836.29      3.27%         1.01%       95.72%       0.004     0.007      0.027
+Race x Ethnicity
+     3-9                                       0.002           19           8             5.53      5.40%        93.17%        1.43%       0.193     0.270      0.532
+     10-99                                     0.074          714          55            24.28      6.88%        88.67%        4.45%       0.060     0.109      0.223
+     100-999                                   0.288        2,773         334           188.11      6.33%        88.59%        5.08%       0.017     0.044      0.096
+     +1000                                     0.636        6,118       6,567         6,613.33      5.16%        10.72%       84.12%       0.004     0.012      0.034
+Gender x Education
+     +1000                                     1.000        6,416     47,777       130,280.89       1.25%        26.69%       72.06%       0.004     0.009      0.033
+Industry x County
+     zero measured value, after rounding       0.002       1,087            0             0.30     13.17%        86.83%        0.00%       1.286     2.166      4.363
+     1-2                                       0.028      13,629            1             0.08     77.07%         0.00%       22.93%       0.155     0.225      1.182
+     3-9                                       0.068      32,869            6             0.49     45.72%         0.00%       54.28%       0.094     0.150      0.516
+     10-99                                     0.349     167,707           38             8.51     17.53%        15.94%       66.52%       0.048     0.094      0.223
+     100-999                                   0.394     189,153          269           206.64      5.19%        17.12%       77.69%       0.027     0.060      0.118
+     +1000                                     0.157      75,601        2,245         7,119.13      1.25%         5.17%       93.57%       0.013     0.034      0.095
+Age x Gender x Industry x County
+     zero measured value, after rounding       0.058 360,958                0             0.24     17.31%        82.69%        0.00%       1.388     2.766      4.514
+     1-2                                       0.213 1,339,113              1             0.07     76.25%         0.00%       23.75%       0.160     0.270      1.139
+     3-9                                       0.262 1,643,771              5             0.69     28.65%        51.15%       20.20%       0.101     0.177      0.438
+     10-99                                     0.350 2,194,356             25             5.61     17.46%        51.87%       30.67%       0.052     0.103      0.209
+     100-999                                   0.106 663,906              202            91.50      8.79%        30.17%       61.04%       0.023     0.051      0.109
+     +1000                                     0.012    73,728          1,665         2,147.11      3.60%         8.59%       87.81%       0.012     0.027      0.094
+Race x Ethnicity x Industry x County
+     zero measured value, after rounding       0.269     783,040            0             0.20     20.41%        79.59%        0.00%       1.577     3.328      4.529
+     1-2                                       0.255     743,926            1             0.37     14.95%        80.45%        4.60%       0.186     0.460      1.435
+     3-9                                       0.169     492,895            5             1.23     14.82%        75.94%        9.24%       0.116     0.242      0.542
+     10-99                                     0.185     537,501           26             6.74     16.00%        55.34%       28.67%       0.054     0.111      0.251
+     100-999                                   0.093     271,764          245           161.54      6.66%        22.51%       70.83%       0.027     0.058      0.120
+     +1000                                     0.029      83,738        2,116         5,785.28      1.61%         6.11%       92.28%       0.013     0.032      0.098
+Gender x Education x Industry x County
+     zero measured value, after rounding       0.069 253,546                0             0.30     14.78%        85.22%        0.00%       1.325     2.197      4.477
+     1-2                                       0.163 596,547                1             0.85      8.30%        89.70%        2.00%       0.277     0.737      1.451
+     3-9                                       0.229 837,074                5             3.08      7.03%        88.50%        4.47%       0.197     0.350      0.621
+     10-99                                     0.379 1,383,796             26            18.31      6.18%        82.98%       10.84%       0.088     0.163      0.300
+     100-999                                   0.139 508,542              212           208.01      4.34%        62.64%       33.02%       0.037     0.072      0.127
+     +1000                                     0.019    69,520          1,739         3,456.26      2.43%        33.20%       64.37%       0.017     0.033      0.098
+ Notes: Beginning of quarter employment is defined as all jobs held by a worker in both the current and the previous quarter. Statistics are computed for the states
+ of AK, DC, DE, HI, KY, ND, NH, RI, SD, VT, WV, and WY during the years 1995 to 2016. The analysis sample has approximately 489,330,000 jobs. Each tabulation
+ includes implied state year quarter dimensions. Not all states are available every year and only quarters with both adjacent quarters available are included. The
+ statistics include jobs at private as well as state and local government employers but exclude federal employment. Tables include all valid QWI age groups with the
+ exception of any table including education, in which case only jobs with workers age 25 and older are included. The total variation and the percent of total
+ variation columns are calculated using the median values of the separate components of variation (within, between imputation, and between noise infusion). See
+ online supplementary files for 90% confidence intervals and margins of error.
+                          Table 3: Summary of Total Variability of Full Quarter Employment (F) by Table and Count
+                                                                                                         Percent of Total Variation          Quantiles of Coefficient of
+                                                                                                                            Between                  Variation
+                                            Proportion Number of      Median       Median Total                  Between     (Noise
+   Table and Employment Count Range           of Cells   Cells        Count         Variation       Within     (Imputation) Infusion)         5th     Median      95th
+Age x Gender
+     100-999                                     0.002          21         909            648.33      57.87%        20.68%       21.46%       0.026     0.030      0.040
+     +1000                                       0.998      12,811      19,348         23,716.63       3.59%         0.85%       95.56%       0.004     0.008      0.028
+Race x Ethnicity
+     3-9                                         0.006          58            7             3.99       6.89%        90.93%        2.18%       0.166     0.290      0.524
+     10-99                                       0.093         896           56            21.17       8.84%        85.96%        5.21%       0.052     0.097      0.201
+     100-999                                     0.308       2,967          354           161.62       8.32%        85.22%        6.47%       0.012     0.043      0.089
+     +1000                                       0.593       5,703        6,894         7,205.87       5.67%         7.67%       86.66%       0.005     0.012      0.034
+Gender x Education
+     +1000                                       1.000       6,416      42,641       112,951.86        1.33%        25.79%       72.89%       0.005     0.009      0.033
+Industry x County
+     zero measured value, after rounding         0.003       1,200            0             0.30      13.72%        86.28%        0.00%       1.291     2.172      4.392
+     1-2                                         0.033      15,660            1             0.08      77.97%         0.00%       22.03%       0.156     0.228      1.178
+     3-9                                         0.078      37,266            6             0.49      47.41%         0.00%       52.59%       0.095     0.151      0.514
+     10-99                                       0.365     174,316           37             8.43      18.13%        19.31%       62.56%       0.048     0.094      0.225
+     100-999                                     0.380     181,662          263           199.26       5.46%        18.00%       76.54%       0.027     0.060      0.119
+     +1000                                       0.142      67,785        2,191         6,849.43       1.32%         5.10%       93.58%       0.013     0.034      0.095
+Age x Gender x Industry x County
+     zero measured value, after rounding         0.062 374,350                0             0.24      17.99%        82.01%        0.00%       1.391     2.778      4.541
+     1-2                                         0.228 1,384,101              1             0.08      76.88%         0.00%       23.12%       0.162     0.272      1.137
+     3-9                                         0.266 1,614,651              5             0.68      30.05%        50.02%       19.93%       0.102     0.178      0.437
+     10-99                                       0.336 2,037,932             24             5.61      18.05%        52.31%       29.65%       0.053     0.104      0.211
+     100-999                                     0.097 589,636              199            90.73       9.17%        29.24%       61.59%       0.024     0.052      0.110
+     +1000                                       0.010    62,719          1,644         2,366.92       3.42%         7.36%       89.22%       0.012     0.028      0.097
+Race x Ethnicity x Industry x County
+     zero measured value, after rounding         0.272     746,924            0             0.20      21.33%        78.67%        0.00%       1.586     3.359      4.559
+     1-2                                         0.258     706,875            1             0.37      15.52%        79.87%        4.61%       0.188     0.447      1.426
+     3-9                                         0.167     458,726            5             1.16      16.63%        73.39%        9.98%       0.116     0.238      0.537
+     10-99                                       0.183     501,192           26             6.63      17.06%        53.05%       29.89%       0.054     0.110      0.250
+     100-999                                     0.092     253,152          242           160.97       6.95%        22.47%       70.59%       0.027     0.058      0.121
+     +1000                                       0.027      74,198        2,082         5,599.85       1.70%         5.98%       92.32%       0.013     0.033      0.099
+Gender x Education x Industry x County
+     zero measured value, after rounding         0.076 274,326                0             0.30      15.18%        84.82%        0.00%       1.328     2.205      4.501
+     1-2                                         0.174 627,034                1             0.84       8.66%        89.33%        2.02%       0.275     0.735      1.453
+     3-9                                         0.234 844,540                5             3.07       7.30%        88.27%        4.43%       0.197     0.350      0.620
+     10-99                                       0.370 1,334,261             26            18.01       6.39%        82.90%       10.71%       0.089     0.164      0.301
+     100-999                                     0.130 468,981              207           204.53       4.49%        62.21%       33.31%       0.037     0.072      0.128
+     +1000                                       0.017    61,740          1,705         3,592.74       2.40%        31.05%       66.55%       0.018     0.034      0.099
+
+  Notes: Full quarter employment is defined as all jobs held by a worker in the current, previous, and subsequent quarter. Statistics are computed for the states of AK,
+  DC, DE, HI, KY, ND, NH, RI, SD, VT, WV, and WY during the years 1995 to 2016. The analysis sample has approximately 489,330,000 jobs. Each tabulation includes
+  implied state year quarter dimensions. Not all states are available every year and only quarters with both adjacent quarters available are included. The statistics
+  include jobs at private as well as state and local government employers but exclude federal employment. Tables include all valid QWI age groups with the exception
+  of any table including education, in which case only jobs with workers age 25 and older are included. The total variation and the percent of total variation columns
+  are calculated using the median values of the separate components of variation (within, between imputation, and between noise infusion). See online supplementary
+  files for 90% confidence intervals and margins of error.
+                     Table 4: Summary of Total Variability of Average Monthly Earnings (Z_W3) by Table and Count
+                                                                                                       Percent of Total Variation          Quantiles of Coefficient of
+                                                                                                                          Between                  Variation
+                                           Proportion Number of      Median       Median Total                 Between     (Noise
+    Table and Eearnings Count Range          of Cells   Cells        Earnings      Variation       Within    (Imputation) Infusion)         5th     Median      95th
+Age x Gender
+     100-999                                    0.002           21       1,251            1,450      9.82%        75.31%       14.87%       0.024      0.034     0.071
+     +1000                                      0.998       12,811       2,412              341      2.55%         0.75%       96.70%       0.005      0.009     0.030
+Race x Ethnicity
+     3-9                                        0.006           58       1,460         165,920       4.87%        92.10%        3.03%       0.156      0.264     1.061
+     10-99                                      0.093          896       2,219          33,384       4.34%        84.37%       11.30%       0.043      0.081     0.183
+     100-999                                    0.308        2,967       2,368           6,946       6.84%        81.14%       12.02%       0.012      0.039     0.091
+     +1000                                      0.593        5,703       2,780           1,082       5.89%         3.72%       90.39%       0.006      0.014     0.040
+Gender x Education
+     +1000                                      1.000        6,416       3,131              678      1.64%        23.03%       75.33%       0.005      0.010     0.034
+Industry x County
+     zero measured value, after rounding        0.003       1,200          742       2,786,671       0.03%        99.97%        0.00%       1.550      2.002     3.394
+     1-2                                        0.033      15,660        1,517          30,373       4.24%         0.00%       95.76%       0.088      0.145     1.336
+     3-9                                        0.078      37,266        1,773          30,645       4.41%         0.00%       95.59%       0.067      0.122     0.451
+     10-99                                      0.365     174,316        2,207          24,665       2.86%         6.45%       90.69%       0.042      0.089     0.192
+     100-999                                    0.380     181,662        2,510          18,033       1.56%         6.53%       91.91%       0.027      0.060     0.120
+     +1000                                      0.142      67,785        2,984          11,299       0.48%         1.83%       97.69%       0.013      0.036     0.098
+Age x Gender x Industry x County
+     zero measured value, after rounding        0.062 374,350              267         491,309       0.22%        99.78%        0.00%       1.533      2.047     3.745
+     1-2                                        0.228 1,384,101          1,269          20,897       8.47%         0.00%       91.53%       0.088      0.207     1.357
+     3-9                                        0.266 1,614,651          1,702          30,348       6.14%        33.20%       60.66%       0.066      0.131     0.409
+     10-99                                      0.336 2,037,932          2,176          22,077       4.69%        27.39%       67.92%       0.040      0.086     0.182
+     100-999                                    0.097 589,636            2,771          13,149       1.99%        10.13%       87.88%       0.020      0.047     0.110
+     +1000                                      0.010    62,719          3,540          10,520       0.90%         2.64%       96.46%       0.011      0.029     0.098
+Race x Ethnicity x Industry x County
+     zero measured value, after rounding        0.272     746,924          284         614,828       0.33%        99.67%        0.00%       1.550      2.192     3.751
+     1-2                                        0.258     706,875        1,649         185,330       1.96%        79.33%       18.71%       0.106      0.407     1.619
+     3-9                                        0.167     458,726        2,172          90,790       3.68%        63.15%       33.17%       0.075      0.157     0.512
+     10-99                                      0.183     501,192        2,319          30,011       3.50%        34.72%       61.78%       0.043      0.093     0.212
+     100-999                                    0.092     253,152        2,562          16,358       1.74%         9.40%       88.87%       0.024      0.057     0.120
+     +1000                                      0.027      74,198        3,049          11,047       0.56%         2.22%       97.22%       0.013      0.035     0.101
+Gender x Education x Industry x County
+     zero measured value, after rounding        0.076 274,326              371         705,388       0.21%        99.79%        0.00%       1.528      2.011     3.432
+     1-2                                        0.174 627,034            1,431         786,206       0.42%        96.86%        2.72%       0.149      0.722     1.596
+     3-9                                        0.234 844,540            2,116         239,485       1.65%        85.99%       12.36%       0.118      0.245     0.623
+     10-99                                      0.370 1,334,261          2,446          73,503       2.32%        69.66%       28.02%       0.066      0.124     0.270
+     100-999                                    0.130 468,981            2,890          24,550       1.43%        40.23%       58.34%       0.032      0.064     0.128
+     +1000                                      0.017    61,740          3,555          12,713       0.80%        17.12%       82.09%       0.017      0.036     0.101
+
+  Notes: Average monthly earnings in a quarter is calculated only for full quarter jobs. Statistics are computed for the states of AK, DC, DE, HI, KY, ND, NH, RI, SD,
+  VT, WV, and WY during the years 1995 to 2016. The analysis sample has approximately 489,330,000 jobs. Each tabulation includes implied state year quarter
+  dimensions. Not all states are available every year and only quarters with both adjacent quarters available are included. The statistics include jobs at private as
+  well as state and local government employers but exclude federal employment. Tables include all valid QWI age groups with the exception of any table including
+  education, in which case only jobs with workers age 25 and older are included. The total variation and the percent of total variation columns are calculated using
+  the median values of the separate components of variation (within, between imputation, and between noise infusion). See online supplementary files for 90%
+                                  Table 5: Summary of Total Variability of Quarterly Payroll (W1) by Table and Count
+                                                                                                                    Percent of Total Variation          Quantiles of Coefficient of
+                                                                                                                                   Between                      Variation
+                                            Proportion Number of         Median            Median Total                 Between     (Noise
+      Table and Payroll Count Range           of Cells   Cells           Payroll            Variation          Within (Imputation) Infusion)            5th      Median      95th
+Age x Gender
+     +1000                                       1.000       12,832 178,788,565          2,246,600,000,000       2.95%          0.65%      96.40%        0.004      0.008     0.030
+Race x Ethnicity
+     10-99                                       0.052          499        248,304             947,880,518       2.62%        92.22%        5.16%        0.077      0.148     0.419
+     100-999                                     0.264        2,539      1,813,970          11,039,150,353       2.72%        92.83%        4.44%        0.025      0.063     0.158
+     +1000                                       0.684        6,586     46,789,396         521,137,578,088       4.32%        10.91%       84.78%        0.006      0.015     0.047
+Gender x Education
+     +1000                                       1.000        6,416 475,398,880        18,619,000,000,000        1.16%        28.31%       70.54%        0.005      0.010     0.034
+Industry x County
+     zero measured value, after rounding         0.002         937           2,564              29,907,384 0.11%              99.89%        0.00%        1.585      2.107     3.430
+     1-2                                         0.024      11,491           6,739                 528,834 11.17%              0.00%       88.83%        0.094      0.149     1.698
+     3-9                                         0.059      28,370          25,336               6,317,308 5.38%               0.00%       94.62%        0.071      0.130     0.734
+     10-99                                       0.326     157,117         211,047             244,370,565 3.06%              15.24%       81.70%        0.046      0.103     0.320
+     100-999                                     0.409     197,304       1,665,986           9,838,410,108 1.71%              23.07%       75.21%        0.031      0.070     0.137
+     +1000                                       0.181      87,066      16,972,805         445,443,748,467 0.65%               7.28%       92.07%        0.014      0.039     0.100
+Age x Gender x Industry x County
+     zero measured value, after rounding         0.054 355,238                 625               2,818,839 1.53%              98.47%        0.00%        1.625      2.287     3.775
+     1-2                                         0.195 1,272,161             4,228                 265,436 28.41%              1.08%       70.51%        0.095      0.419     1.769
+     3-9                                         0.254 1,659,385            19,772               9,304,638 4.26%              68.50%       27.25%        0.073      0.190     0.705
+     10-99                                       0.366 2,390,229           126,202             152,787,665 3.61%              62.41%       33.98%        0.051      0.117     0.302
+     100-999                                     0.118 770,047           1,331,357           4,319,363,092 2.17%              34.75%       63.08%        0.025      0.059     0.123
+     +1000                                       0.014    90,287        14,762,540         186,332,921,250 1.01%               9.72%       89.27%        0.012      0.030     0.096
+Race x Ethnicity x Industry x County
+     zero measured value, after rounding         0.266     843,992             665               3,591,645       1.88%        98.12%        0.00%        1.655      2.455     3.806
+     1-2                                         0.251     795,228           5,073               7,565,939       2.21%        94.43%        3.36%        0.125      0.837     2.102
+     3-9                                         0.171     543,128          22,409              37,634,609       1.75%        89.67%        8.58%        0.092      0.301     0.896
+     10-99                                       0.186     589,961         140,898             244,223,875       2.45%        70.89%       26.67%        0.054      0.129     0.370
+     100-999                                     0.094     297,973       1,528,683           7,504,450,818       1.86%        29.94%       68.20%        0.030      0.068     0.140
+     +1000                                       0.031      97,492      16,196,796         369,419,122,893       0.76%         8.63%       90.61%        0.014      0.038     0.104
+Gender x Education x Industry x County
+     zero measured value, after rounding         0.062 228,183               1,028               5,762,538       1.00%        99.00%        0.00%        1.600      2.164     3.640
+     1-2                                         0.150 555,525               6,023              26,384,551       0.62%        98.29%        1.10%        0.266      0.946     1.863
+     3-9                                         0.223 823,694              27,208             132,499,106       0.64%        95.98%        3.39%        0.195      0.443     0.889
+     10-99                                       0.390 1,441,168           170,335           1,115,470,314       0.98%        90.25%        8.76%        0.104      0.200     0.416
+     100-999                                     0.153 563,390           1,618,122          16,895,626,599       0.94%        72.24%       26.82%        0.045      0.088     0.159
+     +1000                                       0.022    81,035        16,673,918         405,036,170,732       0.71%        42.09%       57.21%        0.021      0.041     0.104
+
+ Notes: Payroll is the total quarterly earnings for all jobs. Statistics are computed for the states of AK, DC, DE, HI, KY, ND, NH, RI, SD, VT, WV, and WY during the years 1995 to
+ 2016. The analysis sample has approximately 489,330,000 jobs. Each tabulation includes implied state year quarter dimensions. Not all states are available every year and
+ only quarters with both adjacent quarters available are included. The statistics include jobs at private as well as state and local government employers but exclude federal
+ employment. Tables include all valid QWI age groups with the exception of any table including education, in which case only jobs with workers age 25 and older are
+ included. The total variation and the percent of total variation columns are calculated using the median values of the separate components of variation (within, between
+ imputation, and between noise infusion). See online supplementary files for 90% confidence intervals and margins of error.
+6.1    Interpretation of the Tables
+
+   Tables 1-5 have the same structure. The supplemental online files contain tables A1-
+A5, which have the same structure as the analogous table in the main text. The supple-
+mental online files also contain additional columns for Tables 1-5. The major row label is
+the level of QWI tabulation. For example, the row labeled “Age × Gender” refers to the
+collection of tabulations stratified by year, quarter, state, age category, and gender. The
+data conform to the published QWI schema in Vilhuber and Hayward (2017), which con-
+tains the levels for each of the stratifying variables. The minor row label characterizes the
+publication cell by its job count size. For Tables 1 and 5 the size classes are based on total
+flow-employment M , for Table 2, on the values of beginning-of-quarter employment B, and
+for Tables 3 and 4, the classes are based on full-quarter employment F . The complete set
+of size classes we summarize are:
+
+   • Zero measured value, after rounding, which means that the estimated value is zero.
+      (All structural zeros are outside the frame.)
+   • 1-2, 3-9, 10-99, 100-999, which in each case means that the estimated value is in the
+      closed interval after rounding.
+   • +1000, which means that the estimated value is in the interval [1000, max] after
+      rounding.
+
+   We report medians rather than averages for most statistics, to avoid the influence of
+outlier cells on the results. “Median Total Variation” reports the the total variation V̂T
+at the median values of each component. This is the overall summary measure of data
+quality for the five statistics from QWI and LODES studied in this paper. The remain-
+ing columns provide additional information for interpreting total variation and attribut-
+ing components to the various sources. The next three columns report the percent of total
+variation due to “Within” (V̂W ), “Between (Imputation)” (V̂B ), and “Between (Noise In-
+fusion)” (V̂SDL ), evaluated at the median values of each component. The between compo-
+
+
+                                              34
+nents are both multiplied by (L + 1)/L so that the components sum to one when divided
+by the median total variation.
+   We also report three quantiles of the coefficient of variation, defined as a function of
+the total variance and the QWI estimator in (30). The quantile statistics on the coefficient
+of variation can be used to assess the proportionate total variation around the published
+value arising from all sources of error. They can also be used as a portmanteau “fitness for
+use” assessment of the cells in the associated row, considered as a single table.
+   We also produced statistics for the margin of error at the median total variation, calcu-
+lated at the 90% confidence level. We used the approximate degrees of freedom as defined
+in equation (31) to compute the margin of error. These statistics can be found in the sup-
+plemental online files with the same table numbers as in the text. The last column in each
+table is one-half of the 90% confidence interval width using a t-distribution with the indi-
+cated degrees of freedom.
+   We interpret the approximate margins of error as providing evidence about the overall
+reliability of each statistic for cells that lie in the indicated count range. For example, the
+median value of B associated with the Age × Gender cell in Table 2, in the +1000 row,
+is 22,385. The approximate margin of error in that row is 289. Hence, the approximate
+90% confidence interval is 22,385 +/- 289. The median coefficient of variation is 0.0074 or
+0.74%.
+
+
+6.2      Discussion of Data Quality or Fitness-for-use
+
+   The total variation or the coefficient of variation can be used to summarize the fitness-
+for-use of the published indicators for total flow-employment, beginning-of-quarter employ-
+ment, full-quarter employment, average monthly earnings of full-quarter employees, and
+total quarterly payroll. It is clear from Tables 1-5 that the coefficient of variation declines
+monotonically as the number of jobs used in the tabulation value increases for each of the
+displayed quantiles. Careful attention to the magnitudes of these coefficients of variation
+
+
+                                               35
+reveals that for even the most detailed tables and for the stratifiers associated with the
+largest noise infusion and between-implicate variance contributions to total variability, the
+tabulations are very reliable when based on job counts of at least 10, and moderately re-
+liable for job counts of three to nine. This conclusion remains valid even using the very
+conservative 95th percentile of the distribution of the coefficient of variation.17
+   By contrast, the percent of total variation due to noise infusion is not a traditional
+measure of fitness for use. It captures the contribution of the error deliberately introduced
+to protect the confidentiality of the micro-data. It is a necessary “cost of doing business”
+in the production of statistics with granularity at the level published in the QWIs and
+LODES/OnTheMap.
+   In all of the tables, the total variability declines as the number of jobs in a cell in-
+creases, however the components of variation decline at different rates. The between-
+implicate variation declines at a faster rate than the noise infusion component as the num-
+ber of jobs in a cell increases. As a result, the noise infusion component accounts for a rel-
+atively larger share of the total variability in cells that contain more jobs, but the total
+variability of those cells is smaller. In cells with many jobs (100 − 999 and +1000) the ma-
+jority of the total variability is due to noise infusion. For example, the median coefficient
+of variation is 0.0074 or 0.74% in Table 2 in the row Age × Gender +1000, which is al-
+most entirely due to noise infusion (95.1%). This implies that the 289 margin of error at
+the median associated with a 90% confidence level is due almost entirely to the confiden-
+tiality protection system, and not to any of the other sources of error.
+   Education is imputed for the vast majority (about 87%) of individuals in the LEHD
+data, based on a multistage ignorable missing data model that relies heavily on the sam-
+pling properties of the Census 2000 long form and the ACS—specifically that education
+is missing because the individual was not sampled (McKinney et al., 2017). By contrast,
+
+  17
+      The American Community Survey uses a median coefficient of variation no greater than 61% as one
+of its portmanteau fitness-for-use measures for the 1-year tabular summaries (U.S. Census Bureau, 2015,
+Section 13.7).
+
+
+                                                   36
+worker age and gender are imputed for less than seven percent of the individuals, race
+and ethnicity are imputed for about 18% of the individuals. Looking closely at the me-
+dian coefficients of variation for the Age × Gender × Industry × County table in compari-
+son with the Gender × Education × Industry × County table, we see that for every count
+range, the Age × Gender table has less total variation than the Gender × Education ta-
+ble and the percentage due to between-implicate variation is less, except for cells with
+measured zeros. Notice, in particular, that the percent of total variation due to between-
+implicate variance is substantially similar in all rows labeled +1000 when the table in-
+cludes education, indicating that the high imputation rate for education is a limiting fac-
+tor. This is not the case for tables including only age and gender or race and ethnicity.
+One conclusion is, thus, that the total quality of the QWI data could be substantially im-
+proved by investing in better education data. However, by conventional measures of gen-
+eral fitness-for-use, the tabulations involving education are of high quality but not as high
+as the quality of statistics that do not use education.
+
+
+
+7     Conclusion
+
+    We have conducted the first comprehensive total error and variability analysis of five
+major publication variables in the Quarterly Workforce Indicators, including two key
+employment indicators and the most widely used earnings indicator. The beginning-of-
+quarter employment variable from QWI is also the primary tabulation variable in the
+LEHD Origin-Destination Employment Statistics; hence, our analysis is also applicable to
+workplace tabulations directly from LODES or as displayed in OnTheMap, including On-
+TheMap for Emergency Management. Tabulations involving 10 or more jobs are very re-
+liable having median coefficients of variation that decline from a worst case of 16% (count
+range 10-99, detailed tables involving education) to a best case of less than one percent
+(count range +1000, simple tables involving education). Tabulations based on three to
+
+
+
+                                              37
+nine jobs represent a transition zone in the sense that the 90% confidence bound does not
+generally include zero, however a substantial number of cells are not statistically different
+from zero, especially for tabulations by education. Our analysis further reveals that the
+very smallest tabulations (estimated zeros and counts of one or two) are not particularly
+reliable in the sense that they could easily range from zero to three or more; however, the
+QWI tabulations already suppress estimates of one or two with a flag that warns users of
+their unreliability and LODES/OnTheMap primarily uses them to build larger aggregates
+that should be reliable by our measures. Finally, our analysis includes the deliberate error
+introduced by noise infusion for the purpose of statistical disclosure limitation; hence, our
+total variation measures promote correct inferences from the published data even in the
+presence of uncertainty due to SDL.
+   To the best of our knowledge, no other widely used statistical system based on admin-
+istrative records has produced a comprehensive total error analysis to which the results
+in this paper can be compared. As compared to survey-based estimates like those derived
+from the American Community Survey, for example, the QWI employment and earnings
+tabulations have accuracy comparable to that of the ACS (U.S. Census Bureau, 2015),
+even when comparing state and PUMA-level estimates in the ACS to county and core-
+based statistical areas in the QWI. The LODES/OTM estimates for sub-county geogra-
+phies and small sub-populations have much lower total error than estimates from the ACS
+for comparably-sized sub-populations. The ACS margins of error do not account for the
+uncertainty introduced by the edit, imputation and statistical disclosure limitation sys-
+tems, whereas ours do. Designed surveys like the ACS deliver statistics on a much broader
+set of variables and can be used for analyses that are far outside the scope of the QWIs
+or LODES/OTM. But our analyses demonstrate that the total error of an administrative-
+records based publishing system that combines data from many sources can compare very
+favorably with much more expensive survey-based systems for their common domains.
+
+
+
+
+                                              38
+References
+Abowd, J. M., Crépon, B., and Kramarz, F. (2001). “Moment Estimation with Attrition:
+   An Application to Economic Models”. In: Journal of the American Statistical Associa-
+   tion 96.456, pp. 1223–1231.
+Abowd, J. M. and Schmutte, I. M. (2015). “Economic analysis and statistical disclosure
+   limitation”. In: Brookings Papers on Economic Activity. Spring, pp. 221–267. url:
+   https://www.brookings.edu/wp-content/uploads/2015/03/AbowdText.pdf.
+Abowd, J. M., Stephens, B. E., Vilhuber, L., Andersson, F., McKinney, K. L., Roemer,
+   M., and Woodcock, S. (2009). “The LEHD Infrastructure Files and the Creation of the
+   Quarterly Workforce Indicators”. In: Producer Dyanamics: New Evidence from Micro
+   Data. Ed. by T. Dunne, J. B. Jensen, and M. J. Roberts. University of Chicago Press,
+   pp. 149–230. doi: 10.1257/0002828041301812.
+Abowd, J. M., Gittings, K., McKinney, K. L., Stephens, B. E., Vilhuber, L., and Wood-
+   cock, S. (2012). “Dynamically consistent noise infusion and partially synthetic data as
+   confidentiality protection measures for related time-series”. In: Federal Committee on
+   Statistical Methodology, 2012 Research Conference Papers. url: http://fcsm.sites.
+   usa.gov/files/2014/05/Vilhuber_2012FCSM_VIII-C.pdf.
+Benedetto, G., Haltiwanger, J., Lane, J., and Mckinney, K. (2007). “Using Worker Flows
+   to Measure Firm Dynamics”. In: Journal of Business & Economic Statistics 25.3,
+   pp. 299–313. doi: 10.1198/073500106000000620.
+Biemer, P. P. (2010). “Total Survey Error: Design, Implementation, and Evaluation”. In:
+   Public Opinion Quarterly 74.5, p. 817. doi: 10.1093/poq/nfq058.
+Brown, I., Balogh, M., Caruso, A., Schlein, B., and Thompson, K. J. (2009). “Investigation
+   of Variance Properties of Noise-Infused Estimates for the Survey of Business Owners
+   (SBO)”. In: Proceedings of the Survey Research Methods Section of the American Sta-
+   tistical Association, pp. 1708–1720. url: http://www.asasrms.org/Proceedings/
+   y2009/Files/303766.pdf.
+Cochran, W. G. (1977). Sampling Techniques. 3rd. Wiley.
+Davern, M. E., Meyer, B. D., and Mittag, N. K. (2018). “Creating Improved Survey Data
+   Products Using Linked Administrative-Survey Data”. In: Journal of Survey Statistics
+   and Methodology, smy017. doi: 10.1093/jssam/smy017.
+Dinur, I. and Nissim, K. (2003). “Revealing information while preserving privacy”. In:
+   Proceedings of the 22nd ACM SIGMOD-SIGACT-SIGART Symposium on Principles
+   of Database Systems, pp. 202–210. doi: 10.1145/773153.773173.
+Dwork, C., McSherry, F., Nissim, K., and Smith, A. (2006). “Calibrating Noise to Sensitiv-
+   ity in Private Data Analysis”. In: Theory of Cryptography. TCC 2006. Ed. by S. Halevi
+   and T. Rabin. Lecture Notes in Computer Science. Springer, pp. 265–284.
+Eurostat (2014). Quality report of the European Union Labour Force Survey 2013. Tech.
+   rep. Eurostat.
+Evans, T., Zayatz, L., and Slanta, J. (1998). “Using Noise for Disclosure Limitation of Es-
+   tablishment Tabular Data”. In: Journal of Official Statistics 14.4, pp. 537–551. url:
+   http://www.scb.se/contentassets/ca21efb41fee47d293bbee5bf7be7fb3/using-
+   noise-for-disclosure-limitation-of-establishment-tabular-data.pdf.
+
+
+                                            39
+Haney, S., Machanavajjhala, A., Abowd, J. M., Graham, M., Kutzbach, M., and Vilhuber,
+    L. (2017). “Utility Cost of Formal Privacy for Releasing National Employer-Employee
+    Statistics”. In: SIGMOD ’17 Proceedings of the 2017 International Conference on Man-
+    agement of Data. doi: 10.1145/3035918.3035940.
+Horrigan, M., Phipps, P., and Fricker, S. (2014). “Development of a Quality Framework
+    and Quality Indicators at the Bureau of Labor Statistics”. In: Joint Statistical Meetings
+    2014 -Government Statistics Section, pp. 325–338.
+Little, R. J. and Rubin, D. B. (2002). Statistical Analysis with Missing Data. 2nd. Hobo-
+    ken, NJ: Wiley.
+McKinney, K. L., Green, A., Vilhuber, L., and Abowd, J. M. (2017). Total Error and Vari-
+    ability Measures with Integrated Disclosure Limitation for Quarterly Workforce In-
+    dicators and LEHD Origin Destination Employment Statistics in On The Map. CES
+    Working Paper 17-71. Center for Economic Studies, U.S. Census Bureau. url: https:
+    //ideas.repec.org/p/cen/wpaper/17-71.html.
+McKinney, K. M., Green, A., Vilhuber, L., and Abowd, J. M. (2020). Online Supplemental
+    Materials for: ”Total Error and Variability Measures for the Quarterly Workforce In-
+    dicators and LEHD Origin Destination Employment Statistics in OnTheMap”. Supple-
+    mentary Materials v20200719. Zenodo. doi: 10.5281/zenodo.3951670. url: https:
+    //doi.org/10.5281/zenodo.3951670.
+Mulry, M. H. and Keller, A. D. (2017). “Comparison of 2010 Census Nonresponse Follow-
+    Up Proxy Responses with Administrative Records Using Census Coverage Measure-
+    ment Results”. In: Journal of Official Statistics 33.2, pp. 455–475. doi: 10.1515/jos-
+    2017-0022.
+Reid, G., Zabala, F., and Holmberg, A. (2017). “Extending TSE to Administrative Data:
+    A Quality Framework and Case Studies from Stats NZ”. In: Journal of Official Statis-
+    tics 33.2, pp. 477–511. doi: https://doi.org/10.1515/jos-2017-0023.
+Rubin, D. B. (1978). “Multiple Imputations in Sample Surveys—A Phenomenological
+    Bayesian Approach to Nonresponse”. In: Proceedings of the Survey Research Methods
+    Section of the American Statistical Association, pp. 20–34.
+— (1987). Multiple Imputation for Nonresponse in Surveys. New York: Wiley.
+Rubin, D. B. and Schenker, N. (1986). “Multiple Imputation for Interval Estimation From
+    Simple Random Samples With Ignorable Nonresponse”. In: Journal of the American
+    Statistical Association 81.394, pp. 366–374.
+U.S. Census Bureau (2015). American Community Survey Multiyear Accuracy of the Data.
+    Tech. rep., pp. 1–29. url: http://www2.census.gov/programs-surveys/acs/tech_
+    docs/accuracy/MultiyearACSAccuracyofData2014.pdf.
+Vilhuber, L. and Hayward, H. (2017). labordynamicsinstitute/qwi schemas: LEHD Schema
+    V4.1.0. doi: 10.5281/zenodo.346006.
+
+
+
+
+                                             40
+
