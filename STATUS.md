@@ -186,7 +186,7 @@ The owner uploaded `CAINC35.zip` in `ed6fd84`. It is 22,604,331 bytes. Do not co
 
 - Row 60: The authorized January 2026 HEAD returned HTTP 200, text/csv, Content-Length 245,352,210. No body was requested. All three in-period archive tests remain HTTP 404. Wait for a new publisher-confirmed historical address or changed access; do not include 2026 observations. [Evidence](access_test/row_60/research_20261203T193537Z-9fe6a610_d31519b1c9c3/supplement.md).
 
-Q-020 awaits the correct file. Q-027 through Q-029 await owner action. Register the row 14 browser evidence and address storage for rows 18 and 47. Collection remains gated.
+Q-020 awaits the correct file. During publication Luke ruled on Q-027 through Q-029. Next, verify the BEA handoff without copying the oversized archive, register the supplied Eviction Lab county CSV, and test the authorized Social Capital Atlas county file. The current index does not yet reflect those three rulings. Register the row 14 browser evidence and address storage for rows 18 and 47. Collection remains gated.
 
 <!-- substancenet-supervisor-status:start -->
 ## Supervisor Status
