@@ -1,0 +1,337 @@
+[
+  {
+    "name": "catalog",
+    "method": "GET",
+    "url": "https://catalog.data.gov/dataset/quarterly-census-of-employment-and-wages",
+    "requested_at": "2026-12-03T03:27:45.119888+00:00",
+    "kind": "documentation",
+    "status": 404,
+    "headers": {
+      "Content-Length": "109990",
+      "Content-Type": "text/html; charset=utf-8"
+    },
+    "size": 109990,
+    "sha256": "81556367b323fd0da50cccf708c9186d54745f040e8dcfc00df722bfd63b6a41",
+    "quarantine": "substancenet-row35-quarantine-upcnu5sm",
+    "redaction_count": 2,
+    "redaction_method": "Replace every occurrence of detected incidental credential values only.",
+    "sanitized_size": 110050,
+    "sanitized_sha256": "07b8f254b3a9f2573e633a8fce751bd950285edfbb2bd4242d53be1c8f258a75",
+    "sanitized_path": "evidence/catalog.sanitized.body"
+  },
+  {
+    "name": "program",
+    "method": "GET",
+    "url": "https://www.bls.gov/cew/",
+    "requested_at": "2026-12-03T03:27:45.332012+00:00",
+    "kind": "documentation",
+    "status": 403,
+    "headers": {
+      "Content-Length": "1325",
+      "Content-Type": "text/html"
+    },
+    "size": 1325,
+    "sha256": "6ea1e07fb38af3ad9f51bed92123a991a6b9e825eae9689d5be16ca1bb9dba85",
+    "path": "evidence/program.body"
+  },
+  {
+    "name": "open-data",
+    "method": "GET",
+    "url": "https://www.bls.gov/cew/additional-resources/open-data/home.htm",
+    "requested_at": "2026-12-03T03:27:45.368012+00:00",
+    "kind": "documentation",
+    "status": 403,
+    "headers": {
+      "Content-Length": "1325",
+      "Content-Type": "text/html"
+    },
+    "size": 1325,
+    "sha256": "1acc8760c801aab3a312e597877e7f90736127f7821e73924b0ec67b1fbbcfda",
+    "path": "evidence/open-data.body"
+  },
+  {
+    "name": "download-index",
+    "method": "GET",
+    "url": "https://www.bls.gov/cew/downloadable-data-files.htm",
+    "requested_at": "2026-12-03T03:27:45.405780+00:00",
+    "kind": "documentation",
+    "status": 403,
+    "headers": {
+      "Content-Length": "1325",
+      "Content-Type": "text/html"
+    },
+    "size": 1325,
+    "sha256": "6d103c93fd095e6d2c6bd7a7054274e9eeb48e393c41853acac1582071f0007e",
+    "path": "evidence/download-index.body"
+  },
+  {
+    "name": "handbook",
+    "method": "GET",
+    "url": "https://www.bls.gov/opub/hom/cew/home.htm",
+    "requested_at": "2026-12-03T03:27:45.441885+00:00",
+    "kind": "documentation",
+    "status": 403,
+    "headers": {
+      "Content-Length": "1325",
+      "Content-Type": "text/html"
+    },
+    "size": 1325,
+    "sha256": "c3925ee554626d9abe64f5d7d41bf967fa5750fe993c573acf31d85a38721eff",
+    "path": "evidence/handbook.body"
+  },
+  {
+    "name": "latest",
+    "method": "GET",
+    "url": "https://www.bls.gov/news.release/cewqtr.htm",
+    "requested_at": "2026-12-03T03:27:45.478435+00:00",
+    "kind": "documentation",
+    "status": 403,
+    "headers": {
+      "Content-Length": "1325",
+      "Content-Type": "text/html"
+    },
+    "size": 1325,
+    "sha256": "4c006c4323f51cd3f1d2709a23392b87b3bac1e0ebd6df920b7c900611b455a2",
+    "path": "evidence/latest.body"
+  },
+  {
+    "name": "en-directory",
+    "method": "GET",
+    "url": "https://download.bls.gov/pub/time.series/en/",
+    "requested_at": "2026-12-03T03:27:45.522596+00:00",
+    "kind": "documentation",
+    "status": 403,
+    "headers": {
+      "Content-Length": "1325",
+      "Content-Type": "text/html"
+    },
+    "size": 1325,
+    "sha256": "1c59b030e5aee4d5c56ad94f9595534c31e6b8549cd9d6d0cb8cdd69dcbb2e86",
+    "path": "evidence/en-directory.body"
+  },
+  {
+    "name": "en-layout",
+    "method": "GET",
+    "url": "https://download.bls.gov/pub/time.series/en/en.txt",
+    "requested_at": "2026-12-03T03:27:45.570837+00:00",
+    "kind": "documentation",
+    "status": 403,
+    "headers": {
+      "Content-Length": "1325",
+      "Content-Type": "text/html"
+    },
+    "size": 1325,
+    "sha256": "4c9cabc7603f7e6a3dd3de5cf0e2bccea43841ff2672ddd1f3c4203ac31aed07",
+    "path": "evidence/en-layout.body"
+  },
+  {
+    "name": "catalog-alternate",
+    "method": "GET",
+    "url": "https://catalog.data.gov/dataset/quarterly-census-of-employment-and-wages-qcew",
+    "requested_at": "2026-12-03T03:27:55.120059+00:00",
+    "kind": "documentation",
+    "status": 200,
+    "headers": {
+      "Content-Length": "169878",
+      "Content-Type": "text/html; charset=utf-8"
+    },
+    "size": 169878,
+    "sha256": "7806db8656ac0f0a64ee747b1539250328f81e4d9ac04387ee9c8ab85257b162",
+    "quarantine": "substancenet-row35-quarantine-hz6tlply",
+    "redaction_count": 2,
+    "redaction_method": "Replace every occurrence of detected incidental credential values only.",
+    "sanitized_size": 169938,
+    "sanitized_sha256": "510cdf385e41dafef94b35528be7080e4d31c53a98ef3ea7732aa742e0d9940b",
+    "sanitized_path": "evidence/catalog-alternate.sanitized.body"
+  },
+  {
+    "name": "catalog-api-robots",
+    "method": "GET",
+    "url": "https://api.gsa.gov/robots.txt",
+    "requested_at": "2026-12-03T03:27:55.338982+00:00",
+    "kind": "robots",
+    "status": 404,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "size": 110,
+    "sha256": "2806654d2009efa65f0c950874d2f7dccc5246bcea6623b37d72809d4941751d",
+    "path": "evidence/catalog-api-robots.body"
+  },
+  {
+    "name": "layout",
+    "method": "GET",
+    "url": "https://www.bls.gov/cew/about-data/data-files-guide.htm",
+    "requested_at": "2026-12-03T03:27:55.759824+00:00",
+    "kind": "documentation",
+    "status": 403,
+    "headers": {
+      "Content-Length": "1325",
+      "Content-Type": "text/html"
+    },
+    "size": 1325,
+    "sha256": "e3deae429b9ee43893fee311361c8232a562096e9d438e7ff9b6c1e632df89ae",
+    "path": "evidence/layout.body"
+  },
+  {
+    "name": "schedule",
+    "method": "GET",
+    "url": "https://www.bls.gov/schedule/news_release/qcew.htm",
+    "requested_at": "2026-12-03T03:27:55.794143+00:00",
+    "kind": "documentation",
+    "status": 403,
+    "headers": {
+      "Content-Length": "1325",
+      "Content-Type": "text/html"
+    },
+    "size": 1325,
+    "sha256": "3e4d5370dbb56d49889a6c762743c60684dbfb3f79df8b230d75e4aa06910b3d",
+    "path": "evidence/schedule.body"
+  },
+  {
+    "name": "catalog-search",
+    "method": "GET",
+    "url": "https://api.gsa.gov/technology/datagov/v4/datasets?q=Quarterly%20Census%20of%20Employment%20and%20Wages",
+    "requested_at": "2026-12-03T03:28:02.893843+00:00",
+    "kind": "documentation",
+    "status": 403,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "size": 128,
+    "sha256": "fd146cb926df5b7deed14fe976e3d32971df0318884efad027ba4b7a3b0c9e03",
+    "path": "evidence/catalog-search.body"
+  },
+  {
+    "name": "catalog-web-search",
+    "method": "GET",
+    "url": "https://catalog.data.gov/?q=Quarterly%20Census%20of%20Employment%20and%20Wages",
+    "requested_at": "2026-12-03T03:28:18.003076+00:00",
+    "kind": "documentation",
+    "status": 200,
+    "headers": {
+      "Content-Length": "193808",
+      "Content-Type": "text/html; charset=utf-8"
+    },
+    "size": 193808,
+    "sha256": "10cb735e1e385ebeb7d2d486beaf39b98af4501bdd05f8fabb1228deef6dff37",
+    "quarantine": "substancenet-row35-quarantine-xx_i_6z9",
+    "redaction_count": 2,
+    "redaction_method": "Replace every occurrence of detected incidental credential values only.",
+    "sanitized_size": 193868,
+    "sanitized_sha256": "7e3abbfa3d45c47ec59a68c2c838a752746e2e69b54695b61f6f5b0c9a721289",
+    "sanitized_path": "evidence/catalog-web-search.sanitized.body"
+  },
+  {
+    "name": "dol-api-doc",
+    "method": "GET",
+    "url": "https://www.dol.gov/agencies/oasam/data/DOL-API",
+    "requested_at": "2026-12-03T03:28:19.775895+00:00",
+    "kind": "documentation",
+    "status": 403,
+    "headers": {
+      "Content-Length": "408",
+      "Content-Type": "text/html"
+    },
+    "size": 408,
+    "sha256": "9cd7458030c4bfd4538ca466364814d71fcb1ec6fef4c7bbc1b10da8eb6009f9",
+    "path": "evidence/dol-api-doc.body"
+  },
+  {
+    "name": "dol-data-search",
+    "method": "GET",
+    "url": "https://www.dol.gov/agencies/oasam/data/data-catalog",
+    "requested_at": "2026-12-03T03:28:19.820241+00:00",
+    "kind": "documentation",
+    "status": 403,
+    "headers": {
+      "Content-Length": "413",
+      "Content-Type": "text/html"
+    },
+    "size": 413,
+    "sha256": "4b62693158c4728118a9fa43dd98edff79365288e019efe8284eee6761f45493",
+    "path": "evidence/dol-data-search.body"
+  },
+  {
+    "name": "beta-bls-robots",
+    "method": "GET",
+    "url": "https://beta.bls.gov/robots.txt",
+    "requested_at": "2026-12-03T03:28:19.858233+00:00",
+    "kind": "robots",
+    "error": "URLError: <urlopen error [Errno -2] Name or service not known>"
+  },
+  {
+    "name": "catalog-bls",
+    "method": "GET",
+    "url": "https://catalog.data.gov/dataset/quarterly-census-employment-and-wage-qcew",
+    "requested_at": "2026-12-03T03:28:30.714352+00:00",
+    "kind": "documentation",
+    "status": 200,
+    "headers": {
+      "Content-Length": "136580",
+      "Content-Type": "text/html; charset=utf-8"
+    },
+    "size": 136580,
+    "sha256": "c774877d7ac6adca4b0828d05523c1f2fbd1bec85a2b5a924e13d665cb8c09f5",
+    "quarantine": "substancenet-row35-quarantine-tlrx1f5w",
+    "redaction_count": 2,
+    "redaction_method": "Replace every occurrence of detected incidental credential values only.",
+    "sanitized_size": 136640,
+    "sanitized_sha256": "7d18ff24277257cc8a9fb99d5c9be8850ed001f381c16531c21900c574647d32",
+    "sanitized_path": "evidence/catalog-bls.sanitized.body"
+  },
+  {
+    "name": "product-data",
+    "method": "GET",
+    "url": "https://www.bls.gov/cew/data",
+    "requested_at": "2026-12-03T03:28:44.477195+00:00",
+    "kind": "documentation",
+    "status": 403,
+    "headers": {
+      "Content-Length": "1325",
+      "Content-Type": "text/html"
+    },
+    "size": 1325,
+    "sha256": "e139ea8e3c9ed4bc1305791f7f5eb55d632b74a737b20c2d2ac58a10d3163a33",
+    "path": "evidence/product-data.body"
+  },
+  {
+    "name": "release-archive",
+    "method": "GET",
+    "url": "https://www.bls.gov/bls/news-release/cewqtr.htm",
+    "requested_at": "2026-12-03T03:28:44.515695+00:00",
+    "kind": "documentation",
+    "status": 403,
+    "headers": {
+      "Content-Length": "1325",
+      "Content-Type": "text/html"
+    },
+    "size": 1325,
+    "sha256": "4f698873777543a5746b0095c84928a10214f1de78bbaa527f3551afc2e32c47",
+    "path": "evidence/release-archive.body"
+  },
+  {
+    "name": "national-zip",
+    "method": "HEAD",
+    "url": "https://www.bls.gov/cew/data/files/2025/csv/2025_qtrly_singlefile.zip",
+    "requested_at": "2026-12-03T03:28:44.550489+00:00",
+    "kind": "data",
+    "status": 403,
+    "headers": {
+      "Content-Length": "1325",
+      "Content-Type": "text/html"
+    }
+  },
+  {
+    "name": "en-data",
+    "method": "HEAD",
+    "url": "https://download.bls.gov/pub/time.series/en/en.data.1.AllData",
+    "requested_at": "2026-12-03T03:28:44.593871+00:00",
+    "kind": "data",
+    "status": 403,
+    "headers": {
+      "Content-Length": "1325",
+      "Content-Type": "text/html"
+    }
+  }
+]

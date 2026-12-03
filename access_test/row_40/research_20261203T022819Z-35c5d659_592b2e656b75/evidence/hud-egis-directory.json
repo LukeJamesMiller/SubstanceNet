@@ -1,0 +1,29 @@
+{
+ "currentVersion": 10.71,
+ "folders": [
+  "affh",
+  "affht",
+  "cart",
+  "cpdmaps",
+  "gotit",
+  "hrl",
+  "opendata",
+  "pmt",
+  "tdat",
+  "Utilities"
+ ],
+ "services": [
+  {
+   "name": "classBreaks",
+   "type": "GPServer"
+  },
+  {
+   "name": "locatorService",
+   "type": "MapServer"
+  },
+  {
+   "name": "SampleWorldCities",
+   "type": "MapServer"
+  }
+ ]
+}

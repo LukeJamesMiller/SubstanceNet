@@ -209,11 +209,28 @@
     "reason": "Both county file header requests returned HTTP 403. The API and interactive robots files prohibit automated requests.",
     "next_action": "Test a newly verified first-party file link or changed file access after checking the host rules."
   },
+  "35": {
+    "record": "access_test/row_35/research_20261203T022819Z-35c5d659_1089209081ad/record.md",
+    "result": "Deferred",
+    "question_numbers": [],
+    "reason": "Both official file headers returned HTTP 403. The data slice and API hosts disallow automated requests.",
+    "next_action": "Check a newly verified official file link or changed file access under the applicable robots rules."
+  },
   "36": {
     "record": "access_test/row_36/research_20261203T022819Z-35c5d659_72465491415d/record.md",
     "result": "Ready",
     "question_numbers": [
       "Q-017"
     ]
+  },
+  "37": {
+    "record": "access_test/row_37/research_20261203T022819Z-35c5d659_232b291b8bc1/record.md",
+    "result": "Ready",
+    "question_numbers": []
+  },
+  "40": {
+    "record": "access_test/row_40/research_20261203T022819Z-35c5d659_592b2e656b75/record.md",
+    "result": "Ready",
+    "question_numbers": []
   }
 }

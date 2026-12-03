@@ -10,7 +10,7 @@ Access test. No source list has been fixed. No collector, snapshot, or dataset c
 
 ## Finished
 
-35 of 61 candidates have been investigated. Of 29 assessed rows, 25 are Ready, one is Out and three await Luke for the primary route. Six additional rows are technically Deferred.
+38 of 61 candidates have been investigated. Of 31 assessed rows, 27 are Ready, one is Out and three await Luke for the primary route. Seven additional rows are technically Deferred.
 
 - [Row 1: Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk](access_test/row_01/record.md). Ready. Four file requests returned data.
 - [Row 2: Census county population estimates](access_test/row_02/record.md). Ready by bulk file. The main workbook and the suggested extension for age, sex, and race returned data in separate tests. Neither file route needs a key.
@@ -39,7 +39,7 @@ Access test. No source list has been fixed. No collector, snapshot, or dataset c
 
 - [Row 21: DEA NFLIS-Drug public data](access_test/row_21/research_20261203T022819Z-35c5d659_32f1cda76e12/record.md). Needs Luke. The public archive index lists 16 years (2007–2022). The publication guide requires written authorization for distribution for a fee. Q-013 concerns free redistribution only. No account is needed for the ZIP.
 
-[`access_test/progress.json`](access_test/progress.json) indexes investigated rows. [`access_test/SUMMARY.md`](access_test/SUMMARY.md) lists all 61 candidates. Row 35 and rows 37 through 61 remain untested. Only the row 46 suggested extension remains uninvestigated.
+[`access_test/progress.json`](access_test/progress.json) indexes investigated rows. [`access_test/SUMMARY.md`](access_test/SUMMARY.md) lists all 61 candidates. Rows 38, 39 and 41 through 61 remain untested. Only the row 46 suggested extension remains uninvestigated.
 
 ## Recovery
 
@@ -92,6 +92,12 @@ The previous run stopped on the HUD User API token exposure in `da57bab`. The CD
 
 - **[BEA county personal income](access_test/row_36/research_20261203T022819Z-35c5d659_72465491415d/record.md) — Ready.** The public-domain iTable returned separate 2025 personal income and real GDP cells for Autauga County. A state-options POST returned 500; the API host robots request failed and the archive redirected to an excluded path. BEA discontinued detailed county transfer receipts (CAINC35). Its linked ZIP is outside the allowed paths. Resolve scope before testing a permitted historical route. Do not use total transfers as the type detail.
 
+- **[BLS Quarterly Census of Employment and Wages](access_test/row_35/research_20261203T022819Z-35c5d659_1089209081ad/record.md) — Deferred.** The BLS catalog licenses the file distribution under CC0. Both file headers and the BLS program, layout, methods and release pages returned HTTP 403. The Labor Department and GSA search leads returned 403. Two discovery requests returned 404 and the beta host failed DNS. Host rules exclude the data slice and API. Wait for a new official file link or changed access; neither county coverage nor data size is verified.
+
+- **[Census Small Area Income and Poverty Estimates](access_test/row_37/research_20261203T022819Z-35c5d659_232b291b8bc1/record.md) — Ready.** The 2024 Delaware file returned county poverty and income estimates for Kent, New Castle and Sussex. All three retain blanks for the state-only fields. The open-data and citation policies apply to the file route. The old geography link returned 404 and the interactive tool redirected to an application shell. Use the direct files. Check historical county rosters, annual changes and exact file sizes if selected. The archive lists no 2025 estimates.
+
+- **[HUD Fair Market Rents](access_test/row_40/research_20261203T022819Z-35c5d659_592b2e656b75/record.md) — Ready.** The FY 2025 revision notice publishes five rents for each of 60 areas. The national release index, form, API guide and FY 2020 workbook header returned empty HTTP 202. The legacy GIS service returned application error 500; the documents host robots request returned 403. HUD and GovInfo publication policies cover the notice. Q-006 was not extended to this API. No token was used. Check a newly verified national attachment or changed HUD User access. Do not substitute revisions for the national base schedules.
+
 Luke’s operator controls at `0644590` approve ordinary attribution, source citation and non-endorsement conditions. Record and observe those conditions. They do not, on their own, require another permission request.
 
 ## In progress
@@ -106,31 +112,31 @@ Q-001 through Q-012 have been acted on. No owner-supplied access test evidence i
 
 [Q-015](QUESTIONS.md#q-015-open) blocks the two CDC AtlasPlus export tests.
 
-[Q-014](QUESTIONS.md#q-014-open) concerns only the historical CBP attachments, not the working CSV route. [Q-013](QUESTIONS.md#q-013-open) blocks public use of the DEA NFLIS-Drug ZIP route. Rows 15, 19, 20, 25, 30 and 34 remain technically Deferred.
+[Q-014](QUESTIONS.md#q-014-open) concerns only the historical CBP attachments, not the working CSV route. [Q-013](QUESTIONS.md#q-013-open) blocks public use of the DEA NFLIS-Drug ZIP route. Rows 15, 19, 20, 25, 30, 34 and 35 remain technically Deferred.
 
 [Q-001](QUESTIONS.md#q-001-ruled) declines the separate Census Data API agreement for row 2. No Census API key is needed. Ask again only if a collection-period vintage exists only through the API. Collection waits for Luke to fix the source list.
 
 ## Next work
 
-Test untouched candidates starting with BLS Quarterly Census of Employment and Wages. Choose independent hosts where possible. The CDC WONDER droplet and coverage limitations remain separate technical work. Collection still waits for the fixed-source-list ruling.
+Test untouched candidates starting with Census County Business Patterns. Choose independent hosts where possible. The CDC WONDER droplet and coverage limitations remain separate technical work. Collection still waits for the fixed-source-list ruling.
 
 <!-- substancenet-supervisor-status:start -->
 ## Supervisor Status
 
 - **State:** running
 - **Run:** 20261203T022819Z-35c5d659
-- **Updated (UTC):** 2026-12-03T03:23:19.987002+00:00
-- **Completed work units:** 6
-- **Source progress:** 32/61 investigated; 24 Ready; 5 Deferred; 3 Needs Luke; 0 No route; 0 Out
+- **Updated (UTC):** 2026-12-03T03:31:09.282390+00:00
+- **Completed work units:** 7
+- **Source progress:** 35/61 investigated; 25 Ready; 6 Deferred; 3 Needs Luke; 0 No route; 1 Out
 - **Run report path:** results/20261203T022819Z-35c5d659.md
-- **Run API estimate:** $18.170212
-- **Project API estimate:** $80.855715
+- **Run API estimate:** $21.293352
+- **Project API estimate:** $83.978856
 
 **Latest source investigations (subject to coordinator review)**
 
-Row 31: partial. Source API-call limit reached. Preserved artifacts require review.
-Row 34: partial. Recommend Deferred for row 34. BLS’s federal catalog entry confirms monthly county estimates and CC0 for the LAUS data resources. Both first-party county file header requests returned HTTP 403. The API and interactive hosts disallow automated access, so neither was queried and no API agreement was accepted. No county values, file sizes, historical coverage, revision rules, or geography changes were verified. Validation passed for 24 request records and 22 public evidence bodies, including the catalog copy sanitized to remove two occurrences of an incidental website credential. Resume when first-party file access changes or a new official file link is verified.
-Row 36: partial. Source API-call limit reached. Preserved artifacts require review.
+Row 35: partial. Recommend Deferred for row 35. The BLS catalog confirms quarterly county employment and wages by industry and a CC0 license for the file distribution. Both first-party file header requests returned HTTP 403. The QCEW Open Data Access and BLS Public Data API hosts prohibit automated requests, so neither was queried. No county observations, release inventory, or data-file sizes were verified. Validation passed for all 24 access-record fields, 22 request records, and 19 public evidence files. Four documentation originals containing incidental website credentials were quarantined; the public copies contain eight verified redactions and no scientific data. Resume when an official file route is newly verified or access changes.
+Row 37: complete. Recommend Ready by official bulk file. The Census Bureau returned the 1,060-byte 2024 Delaware file without credentials or consent. Validation confirmed one state row and three county rows with poverty and median household income estimates, confidence limits, and unchanged state-only blanks. All 24 response hashes, eight reused policy and robots hashes, and the credential scan passed. The archive lists estimate years 2017–2024 but no 2025 edition; the latest identified release before January 2017 was for estimate year 2015. Historical county rosters, model changes, and exact file sizes remain unverified.
+Row 40: partial. Source API-call limit reached. Preserved artifacts require review.
 
 **Reason**
 
