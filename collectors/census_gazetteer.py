@@ -23,6 +23,8 @@ SNAPSHOTS = ROOT / 'snapshots'
 PREDECESSOR = 2016
 LAST_VERIFIED = 2025
 TIMEOUT = 40
+PAGE_BEGIN = b'<h1 class="cmp-title__text">'
+PAGE_END = b'<footer id="data-uscb-main-footer"'
 
 
 class DirectOnly(HTTPRedirectHandler):
@@ -54,6 +56,13 @@ def save_json(path, content):
     path.write_text(json.dumps(content, indent=2, ensure_ascii=False) + '\n')
 
 
+def policy_section(document):
+    """Compare the entire policy body, including links, not navigation or footer scripts."""
+    start = document.index(PAGE_BEGIN)
+    stop = document.index(PAGE_END, start)
+    return document[start:stop]
+
+
 def collect(label, end_month):
     """Stage and publish an intact set of whole annual release archives."""
     if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]*', label):
@@ -70,7 +79,7 @@ def collect(label, end_month):
     for filename, address in POLICIES.items():
         path = EVIDENCE / filename
         saved = (ROOT / path).read_bytes()
-        if update and download(address) != saved:
+        if update and policy_section(download(address)) != policy_section(saved):
             raise RuntimeError(f'Changed terms page: {address}; skipped before data retrieval.')
         terms.append({'path': str(path), 'sha256': digest(saved), 'accepted': False})
     inventory = json.loads(HEADERS.read_text())
