@@ -16,7 +16,7 @@ Ten of 61 candidate rows have access records.
 - [Row 6: Census Gazetteer county file](access_test/row_06/record.md). Ready. One 195-byte text file returned the District of Columbia identifiers, areas and internal point. Ten national archives cover all nine annual vintages plus 2016.
 - [Row 7: NCHS Urban-Rural Classification Scheme for Counties](access_test/row_07/record.md). Needs Luke. The 2023 CSV and 2013 workbook both returned HTTP 200 headers. Their reuse terms remain unverified. No classification file was downloaded.
 - [Row 8: HIDTA county designations](access_test/row_08/record.md). Ready. Federal publications name designated areas. Nine in-period Federal Register notices and a separate September 2025 release document changes. Notice publication dates are not necessarily county effective dates.
-- [Row 9: CDC WONDER multiple cause of death](access_test/row_09/record.md). Needs Luke. The current agreement and route documentation returned HTTP 403. The three catalog license declarations do not establish the terms of current county exports. No data request was made for overdose by drug type, alcohol-induced deaths or suicides. Q-005 has since authorized those three tests.
+- [Row 9: CDC WONDER multiple cause of death](access_test/row_09/record.md). Authorized under Q-005. Needs Luke only for a browser test under Q-010. All three form entry pages returned HTTP 403. No form agreement could be accepted, and no county query or export was made for overdose deaths by drug type, alcohol-induced deaths or suicides.
 - [Row 10: CDC provisional county overdose counts](access_test/row_10/record.md). Needs Luke under Q-009. Current ending months start in January 2020, not January 2015. The 2015 date is verified as historical catalog metadata. The CSV header request succeeded. No county counts were fetched.
 
 [`access_test/progress.json`](access_test/progress.json) indexes investigated rows. [`access_test/SUMMARY.md`](access_test/SUMMARY.md) lists all 61 candidates. Rows 11 through 61 remain untested. Two suggested extensions remain uninvestigated: rows 36 and 46.
@@ -27,7 +27,7 @@ The previous run stopped on the HUD User API token exposure in `da57bab`. The CD
 
 ## In progress
 
-Unit 6 is testing the county web-form entry pages under Q-005. Luke has authorized the terms. A working query route has not yet been shown. Q-001 through Q-004 have been acted on.
+No unfinished access-test edits. Q-001 through Q-005 have been acted on.
 
 ## Blocked work
 
@@ -39,13 +39,13 @@ Unit 6 is testing the county web-form entry pages under Q-005. Luke has authoriz
 
 [Q-006](QUESTIONS.md#q-006-open) blocks the HUD product in row 4. All four HUD User GETs returned HTTP 202 with no body. Luke needs to save the public API Terms of Service and crosswalk API guide by hand. No new credential or manual data download is needed. The Census Bureau product remains Ready.
 
-The previous row 9 record predates the [Q-005 authorization](QUESTIONS.md#q-005-open). It no longer waits on Luke for that decision. Test the authorized web-form route and report any remaining technical barrier.
+[Q-010](QUESTIONS.md#q-010-open) asks for manual browser tests of the CDC WONDER county exports. The post-authorization requests all returned HTTP 403, including the index, agreement, and three form entry pages. The [Q-005 authorization](QUESTIONS.md#q-005-ruled) stands. No credential is requested.
 
 [Q-001](QUESTIONS.md#q-001-ruled) declines the separate Census Data API agreement for row 2. No Census API key is needed. Ask again only if a collection-period vintage exists only through the API. Collection waits for Luke to fix the source list.
 
 ## Next work
 
-Apply Q-005 to the CDC WONDER county web-form tests for overdose deaths by drug type, alcohol-induced deaths and suicides. Record the actual results, including any technical refusal. Then row 11, NCHS model-based county overdose rates, is the first untested candidate. Collection waits for the fixed-source-list ruling.
+Check for new rulings first. Otherwise test row 11, NCHS model-based county overdose rates. It is the first untested candidate. Collection waits for the fixed-source-list ruling.
 
 <!-- substancenet-supervisor-status:start -->
 ## Supervisor Status
