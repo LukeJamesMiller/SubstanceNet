@@ -18,6 +18,7 @@ from derive_arcos_population_rates import derive as derive_population_rates
 from derive_arcos_combined_rankings import derive as derive_combined_rankings
 from derive_arcos_national_buyers import derive as derive_national_buyers
 from derive_arcos_state_buyers import derive as derive_state_buyers
+from derive_arcos_early_zip import derive as derive_early_zip
 from derive_arcos_later_zip import derive as derive_later_zip
 from census_gazetteer import ROOT, SNAPSHOTS, digest, download, save_json
 
@@ -95,6 +96,7 @@ def collect(label, end_month):
     derive_combined_rankings(label)
     derive_national_buyers(label)
     derive_state_buyers(label)
+    derive_early_zip(label)
     derive_later_zip(label)
 
 
