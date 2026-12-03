@@ -49,23 +49,20 @@ def kind(code):
     return 'county or bea combination area'
 
 
-def derive(archive, directory, label):
+def derive_member(archive, directory, member, geography_fn, variables, layout_path, long_path, schema_path):
     """Retain every source field, annual value and trailer; check the serialized tables."""
     from contextlib import ExitStack
-    definitions = ElementTree.fromstring(archive.read(AUDIT['DEFINITIONS']))
-    variables = {}
-    for line in definitions.findall('LINE'):
-        variables[line.findtext('Code')] = dict(source_name=line.findtext('Description'), definition=line.findtext('Definition'),unit='Thousands of dollars')
     flags = Counter()
     codes = set()
     used = set()
     trailer = []
+    records = 0
     with ExitStack() as stack:
-        layout = compressed_writer(stack,directory/LAYOUT)
+        layout = compressed_writer(stack,layout_path)
         layout.writerow(HEADER[:8])
-        long = compressed_writer(stack,directory/LONG)
+        long = compressed_writer(stack,long_path)
         long.writerow(STANDARD)
-        original = stack.enter_context(io.TextIOWrapper(archive.open(MEMBER),encoding='cp1252',newline=''))
+        original = stack.enter_context(io.TextIOWrapper(archive.open(member),encoding='cp1252',newline=''))
         reader = csv.reader(original)
         assert tuple(next(reader)) == HEADER
         for position, record in enumerate(reader,1):
@@ -73,9 +70,10 @@ def derive(archive, directory, label):
                 trailer.append(record[0])
                 continue
             assert not trailer and len(record)==len(HEADER)
+            records += 1
             layout.writerow(record[:8])
             code = AUDIT['GEO_PATTERN'].fullmatch(record[0]).group(1)
-            geography = kind(code)
+            geography = geography_fn(code,record[1])
             if geography.startswith('county'):
                 codes.add(code)
             variable = record[4]
@@ -89,12 +87,12 @@ def derive(archive, directory, label):
                     value,flag = raw,'observed'
                 flags[flag] += 1
                 long.writerow([geography,code,'',year+'-01-01',year+'-12-31',variable,raw,value,flag,RELEASE,position])
-    assert tuple(trailer)==AUDIT['EXPECTED_TRAILER'] and len(codes)==3140
-    assert used==set(variables) and sum(flags.values())==73600*54 and flags['missing_in_source']==82109
+    assert tuple(trailer)==AUDIT['EXPECTED_TRAILER']
+    assert used == set(variables)
     # Compare complete reconstructed rows, not sums or samples of measures.
-    save_json(directory/'layout.json', dict(header=HEADER,trailer=trailer,input_sha256=ARCHIVE_HASH,member=MEMBER))
-    schema = json.loads((directory/'layout.json').read_text())
-    with io.TextIOWrapper(archive.open(MEMBER),encoding='cp1252',newline='') as source, gzip.open(directory/LONG,'rt',newline='') as cells, gzip.open(directory/LAYOUT,'rt',newline='') as context:
+    save_json(schema_path, dict(header=HEADER,trailer=trailer,input_sha256=ARCHIVE_HASH,member=member))
+    schema = json.loads((schema_path).read_text())
+    with io.TextIOWrapper(archive.open(member),encoding='cp1252',newline='') as source, gzip.open(long_path,'rt',newline='') as cells, gzip.open(layout_path,'rt',newline='') as context:
         rows = csv.reader(source)
         values = csv.reader(cells)
         labels = csv.reader(context)
@@ -108,6 +106,18 @@ def derive(archive, directory, label):
                 rebuilt.append(cell[6])
             assert rebuilt==next(rows)
         assert next(values,None) is None and list(rows)==[[text] for text in schema['trailer']]
+    assert sum(flags.values()) == records * len(YEARS)
+    return flags, codes, trailer, records
+
+
+def derive(archive, directory, label):
+    """Reconstruct the all-areas table and verify its reference county codes."""
+    definitions = ElementTree.fromstring(archive.read(AUDIT['DEFINITIONS']))
+    variables = {}
+    for line in definitions.findall('LINE'):
+        variables[line.findtext('Code')] = dict(source_name=line.findtext('Description'), definition=line.findtext('Definition'),unit='Thousands of dollars')
+    flags,codes,trailer,records = derive_member(archive,directory,MEMBER,lambda code,name: kind(code),variables,directory/LAYOUT,directory/LONG,directory/'layout.json')
+    assert len(codes)==3140 and records==73600 and flags['missing_in_source']==82109
     exceptions = {}
     for year in YEARS:
         path = SNAPSHOTS/label/'row_01'/f'all-geocodes-v{year}.xlsx'
@@ -116,7 +126,7 @@ def derive(archive, directory, label):
     save_json(directory/'variables.json',variables)
     save_json(directory/'issues.json',dict(original_sha256=ARCHIVE_HASH, all_areas_records=73600, county_or_equivalent_codes=len(codes), value_flags=flags,
         suppression_markers=0, observation_year_roster_exceptions_including_unavailable_series=exceptions, boundary_vintage='Not a single dated county roster. See archive footnotes for Alaska, Hawaii and Virginia.',
-        release_note=trailer[2],unpublished_years='2023–2025', other_members='57 additional CSVs are preserved in the original. Their reconstruction is pending.'))
+        release_note=trailer[2],unpublished_years='2023–2025', other_members='See companion-issues.json for the 57 separate member reconstructions.'))
 
 
 def collect(label,end_month):
@@ -137,11 +147,13 @@ def collect(label,end_month):
             assert archive.testzip() is None and len(archive.namelist())==60
             AUDIT['verify_documents'](archive)
             derive(archive,directory,label)
+            from derive_bea_companions import companions
+            companions(directory,archive)
         save_json(directory/(NAME+'.sidecar.json'), dict(source_row=36,source_name='BEA county personal income',source_address=ADDRESS,request='Listed publisher URL; exact browser request not supplied.',retrieved_utc='Not supplied.',
             sha256=ARCHIVE_HASH,file_name=NAME,file_bytes=len(body),release=RELEASE,status_in_source='2022 new; 2013–2021 revised. No provisional or final label stated.',
             terms_file=dict(path=str(TERMS.relative_to(ROOT)),sha256=receipt['sha256'],accepted=False),native_geography='county, combination area, state, region, nation and statistical areas',native_time_step='annual',coverage_start='1969',coverage_end='2022',
             collector=dict(path='collectors/bea_transfer_receipts.py',commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()),snapshot=label,manual_steps='Luke supplied the original archive under Q-027. Browser receipt unavailable.',notes='U.S. Bureau of Economic Analysis, CAINC35: Personal current transfer receipts. Do not substitute total transfers for missing years.'))
-        files = {path.name:digest(path.read_bytes()) for path in sorted(directory.iterdir())}
+        files = {str(path.relative_to(directory)):digest(path.read_bytes()) for path in sorted(directory.rglob('*')) if path.is_file()}
         save_json(directory/'manifest.json',dict(files=files,end_month=end_month,snapshot=label,snapshot_date=datetime.now(timezone.utc).date().isoformat()))
         directory.rename(destination)
 
