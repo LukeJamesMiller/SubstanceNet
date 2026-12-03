@@ -1,0 +1,16 @@
+{
+  "address": "https://data.hrsa.gov/topics/service-delivery-sites",
+  "method": "GET",
+  "utc": "2026-12-03T03:12:45+00:00",
+  "user_agent": "SubstanceNet-collector (research dataset; University of Missouri-Kansas City)",
+  "status": 200,
+  "Content-Type": "text/html; charset=utf-8",
+  "bytes": 49277,
+  "sha256": "4beb88e880fe3ba6f11f03896c34f2e8e3e01a4527299cd28f66afcbcd64e765",
+  "quarantine": "substancenet-row28-quarantine-4mdzfkna",
+  "redaction_count": 2,
+  "sanitized_sha256": "42d84af2bb417e591d37662352cb16cc310b9ae07bacd1e84a85e3886ef256ce",
+  "sanitized_bytes": 49299,
+  "redaction_method": "Replace matched incidental credential values only.",
+  "body_path": "evidence/sites-topic.sanitized.body"
+}

@@ -1,0 +1,16 @@
+{
+  "address": "https://data.hrsa.gov/tools/web-services/registration",
+  "method": "GET",
+  "utc": "2026-12-03T03:12:46+00:00",
+  "user_agent": "SubstanceNet-collector (research dataset; University of Missouri-Kansas City)",
+  "status": 200,
+  "Content-Type": "text/html; charset=utf-8",
+  "bytes": 49699,
+  "sha256": "31ab46f00ab92fd2bd0e108867734ebae3344e7274e43ec536492444028cfc09",
+  "quarantine": "substancenet-row28-quarantine-47t6gzpi",
+  "redaction_count": 3,
+  "sanitized_sha256": "3ff65b1eac62d227e8ed244c564032fb6dc59e281907b1486d02797848f4ba10",
+  "sanitized_bytes": 49653,
+  "redaction_method": "Replace matched incidental credential values only.",
+  "body_path": "evidence/web-registration.sanitized.body"
+}

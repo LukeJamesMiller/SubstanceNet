@@ -1,0 +1,824 @@
+{
+  "id" : "m35w-spkz",
+  "name" : "PLACES and 500 Cities: Data Dictionary",
+  "assetType" : "dataset",
+  "attribution" : "Centers for Disease Control and Prevention",
+  "attributionLink" : "https://www.cdc.gov/places",
+  "averageRating" : 0,
+  "category" : "500 Cities & Places",
+  "createdAt" : 1665512753,
+  "description" : "This dataset provides a data dictionary for PLACES and 500 Cities releases.  For each measure, the data dictionary provides the measure ID, measure full and short name, measure category ID and name, year of BRFSS data used to generate the estimate by release year, and frequency BRFSS collects data about the measure.",
+  "diciBackend" : false,
+  "displayType" : "table",
+  "downloadCount" : 12543,
+  "hideFromCatalog" : false,
+  "hideFromDataJson" : false,
+  "licenseId" : "USGOV_WORKS",
+  "locked" : false,
+  "newBackend" : true,
+  "numberOfComments" : 0,
+  "oid" : 40833102,
+  "provenance" : "official",
+  "publicationAppendEnabled" : false,
+  "publicationDate" : 1724683583,
+  "publicationGroup" : 18905492,
+  "publicationStage" : "published",
+  "rowsUpdatedAt" : 1724683577,
+  "tableId" : 19635795,
+  "totalTimesRated" : 0,
+  "viewCount" : 46303,
+  "viewLastModified" : 1790122187,
+  "viewType" : "tabular",
+  "approvals" : [ {
+    "reviewedAt" : 1668533059,
+    "reviewedAutomatically" : true,
+    "state" : "approved",
+    "submissionId" : 6527478,
+    "submissionObject" : "public_audience_request",
+    "submissionOutcome" : "change_audience",
+    "submittedAt" : 1668533059,
+    "targetAudience" : "public",
+    "workflowId" : 2100,
+    "submissionDetails" : {
+      "permissionType" : "READ"
+    },
+    "submissionOutcomeApplication" : {
+      "endedAt" : 1668533059,
+      "failureCount" : 0,
+      "startedAt" : 1668533059,
+      "status" : "success"
+    },
+    "submitter" : {
+      "id" : "fjjr-gap9",
+      "displayName" : "CDC UserSA"
+    }
+  } ],
+  "clientContext" : {
+    "clientContextVariables" : [ ],
+    "inheritedVariables" : { }
+  },
+  "columns" : [ {
+    "id" : 598791980,
+    "name" : "MeasureID",
+    "dataTypeName" : "text",
+    "description" : "Measure ID",
+    "fieldName" : "measureid",
+    "position" : 1,
+    "renderTypeName" : "text",
+    "tableColumnId" : 144033104,
+    "cachedContents" : {
+      "non_null" : "44",
+      "largest" : "VISION",
+      "null" : "0",
+      "top" : [ {
+        "item" : "STROKE",
+        "count" : "1"
+      }, {
+        "item" : "MHLTH",
+        "count" : "1"
+      }, {
+        "item" : "BPHIGH",
+        "count" : "1"
+      }, {
+        "item" : "HEARING",
+        "count" : "1"
+      }, {
+        "item" : "PHLTH",
+        "count" : "1"
+      }, {
+        "item" : "ARTHRITIS",
+        "count" : "1"
+      }, {
+        "item" : "EMOTIONSPT",
+        "count" : "1"
+      }, {
+        "item" : "FOODINSECU",
+        "count" : "1"
+      }, {
+        "item" : "KIDNEY",
+        "count" : "1"
+      }, {
+        "item" : "HIGHCHOL",
+        "count" : "1"
+      }, {
+        "item" : "COGNITION",
+        "count" : "1"
+      }, {
+        "item" : "CANCER",
+        "count" : "1"
+      }, {
+        "item" : "DENTAL",
+        "count" : "1"
+      }, {
+        "item" : "LACKTRPT",
+        "count" : "1"
+      }, {
+        "item" : "OBESITY",
+        "count" : "1"
+      }, {
+        "item" : "BPMED",
+        "count" : "1"
+      }, {
+        "item" : "DIABETES",
+        "count" : "1"
+      }, {
+        "item" : "ACCESS2",
+        "count" : "1"
+      }, {
+        "item" : "SLEEP",
+        "count" : "1"
+      }, {
+        "item" : "INDEPLIVE",
+        "count" : "1"
+      } ],
+      "smallest" : "ACCESS2",
+      "count" : "44",
+      "cardinality" : "44"
+    },
+    "format" : { }
+  }, {
+    "id" : 598791981,
+    "name" : "Measure full name",
+    "dataTypeName" : "text",
+    "description" : "Measure full name",
+    "fieldName" : "measure_full_name",
+    "position" : 2,
+    "renderTypeName" : "text",
+    "tableColumnId" : 144033103,
+    "cachedContents" : {
+      "non_null" : "44",
+      "largest" : "Visited dentist or dental clinic in the past year among adult",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Self-care disability among adults",
+        "count" : "1"
+      }, {
+        "item" : "Binge drinking among adults",
+        "count" : "1"
+      }, {
+        "item" : "High blood pressure among adults",
+        "count" : "1"
+      }, {
+        "item" : "Frequent mental distress among adults",
+        "count" : "1"
+      }, {
+        "item" : "Taking medicine to control high blood pressure among adults with high blood pressure",
+        "count" : "1"
+      }, {
+        "item" : "Housing insecurity in the past 12 months among adults",
+        "count" : "1"
+      }, {
+        "item" : "Vision disability among adults",
+        "count" : "1"
+      }, {
+        "item" : "Colorectal cancer screening among adults aged 45–75 years",
+        "count" : "1"
+      }, {
+        "item" : "Mammography use among women aged 50–74 years",
+        "count" : "1"
+      }, {
+        "item" : "Older adult women aged >=65 years who are up to date on a core set of clinical preventive services: Flu shot past year, PPV shot ever, Colorectal cancer screening, and Mammogram past 2 years",
+        "count" : "1"
+      }, {
+        "item" : "Obesity among adults",
+        "count" : "1"
+      }, {
+        "item" : "Lack of health insurance among adults aged 18–64 years",
+        "count" : "1"
+      }, {
+        "item" : "Arthritis among adults",
+        "count" : "1"
+      }, {
+        "item" : "Current cigarette smoking among adults",
+        "count" : "1"
+      }, {
+        "item" : "Chronic kidney disease among adults aged >=18 years",
+        "count" : "1"
+      }, {
+        "item" : "Received food stamps in the past 12 months among adults",
+        "count" : "1"
+      }, {
+        "item" : "All teeth lost among adults aged >=65 years",
+        "count" : "1"
+      }, {
+        "item" : "Independent living disability among adults",
+        "count" : "1"
+      }, {
+        "item" : "Diagnosed diabetes among adults",
+        "count" : "1"
+      }, {
+        "item" : "Hearing disability among adults",
+        "count" : "1"
+      } ],
+      "smallest" : "All teeth lost among adults aged >=65 years",
+      "count" : "44",
+      "cardinality" : "44"
+    },
+    "format" : { }
+  }, {
+    "id" : 598791982,
+    "name" : "Measure short name",
+    "dataTypeName" : "text",
+    "description" : "Measure short name",
+    "fieldName" : "measure_short_name",
+    "position" : 3,
+    "renderTypeName" : "text",
+    "tableColumnId" : 144033102,
+    "cachedContents" : {
+      "non_null" : "44",
+      "largest" : "Vision Disability",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Current Smoking",
+        "count" : "1"
+      }, {
+        "item" : "Frequent Mental Distress",
+        "count" : "1"
+      }, {
+        "item" : "Lack of Social/Emotional Support",
+        "count" : "1"
+      }, {
+        "item" : "Cognitive Disability",
+        "count" : "1"
+      }, {
+        "item" : "Vision Disability",
+        "count" : "1"
+      }, {
+        "item" : "Arthritis",
+        "count" : "1"
+      }, {
+        "item" : "Cancer (non-skin) or melanoma",
+        "count" : "1"
+      }, {
+        "item" : "Depression",
+        "count" : "1"
+      }, {
+        "item" : "Frequent Physical Distress",
+        "count" : "1"
+      }, {
+        "item" : "Independent Living Disability",
+        "count" : "1"
+      }, {
+        "item" : "General Health",
+        "count" : "1"
+      }, {
+        "item" : "Colorectal Cancer Screening",
+        "count" : "1"
+      }, {
+        "item" : "Transportation Barriers",
+        "count" : "1"
+      }, {
+        "item" : "Annual Checkup",
+        "count" : "1"
+      }, {
+        "item" : "Cholesterol Screening",
+        "count" : "1"
+      }, {
+        "item" : "Social Isolation",
+        "count" : "1"
+      }, {
+        "item" : "Core preventive services for older women",
+        "count" : "1"
+      }, {
+        "item" : "Food Stamps",
+        "count" : "1"
+      }, {
+        "item" : "Core preventive services for older men",
+        "count" : "1"
+      }, {
+        "item" : "Chronic Kidney Disease",
+        "count" : "1"
+      } ],
+      "smallest" : "All Teeth Lost",
+      "count" : "44",
+      "cardinality" : "44"
+    },
+    "format" : { }
+  }, {
+    "id" : 598791983,
+    "name" : "CategoryID",
+    "dataTypeName" : "text",
+    "description" : "Category ID",
+    "fieldName" : "categoryid",
+    "position" : 4,
+    "renderTypeName" : "text",
+    "tableColumnId" : 144033101,
+    "cachedContents" : {
+      "non_null" : "44",
+      "largest" : "SOCLNEED",
+      "null" : "0",
+      "top" : [ {
+        "item" : "HLTHOUT",
+        "count" : "13"
+      }, {
+        "item" : "PREVENT",
+        "count" : "10"
+      }, {
+        "item" : "SOCLNEED",
+        "count" : "7"
+      }, {
+        "item" : "DISABILT",
+        "count" : "7"
+      }, {
+        "item" : "RISKBEH",
+        "count" : "4"
+      }, {
+        "item" : "HLTHSTAT",
+        "count" : "3"
+      } ],
+      "smallest" : "DISABILT",
+      "count" : "44",
+      "cardinality" : "6"
+    },
+    "format" : { }
+  }, {
+    "id" : 598791984,
+    "name" : "Category name",
+    "dataTypeName" : "text",
+    "description" : "Category name",
+    "fieldName" : "category_name",
+    "position" : 5,
+    "renderTypeName" : "text",
+    "tableColumnId" : 144033100,
+    "cachedContents" : {
+      "non_null" : "44",
+      "largest" : "Prevention",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Health Outcomes",
+        "count" : "13"
+      }, {
+        "item" : "Prevention",
+        "count" : "10"
+      }, {
+        "item" : "Disability",
+        "count" : "7"
+      }, {
+        "item" : "Health-Related Social Needs",
+        "count" : "7"
+      }, {
+        "item" : "Health Risk Behaviors",
+        "count" : "4"
+      }, {
+        "item" : "Health Status",
+        "count" : "3"
+      } ],
+      "smallest" : "Disability",
+      "count" : "44",
+      "cardinality" : "6"
+    },
+    "format" : { }
+  }, {
+    "id" : 598791994,
+    "name" : "PLACES Release 2024",
+    "dataTypeName" : "text",
+    "description" : "Year of BRFSS data used for generating PLACES Release 2024 estimate",
+    "fieldName" : "places_release_2024",
+    "position" : 6,
+    "renderTypeName" : "text",
+    "tableColumnId" : 154626095,
+    "cachedContents" : {
+      "non_null" : "44",
+      "largest" : "X",
+      "null" : "0",
+      "top" : [ {
+        "item" : "2022",
+        "count" : "36"
+      }, {
+        "item" : "X",
+        "count" : "4"
+      }, {
+        "item" : "2021",
+        "count" : "4"
+      } ],
+      "smallest" : "2021",
+      "count" : "44",
+      "cardinality" : "3"
+    },
+    "format" : { }
+  }, {
+    "id" : 598791996,
+    "name" : "Measure full name 2016-2023",
+    "dataTypeName" : "text",
+    "description" : "Measure full name used in 2016-2023 releases that is different from 2024 release.",
+    "fieldName" : "measurename16_23",
+    "position" : 7,
+    "renderTypeName" : "text",
+    "tableColumnId" : 154626097,
+    "cachedContents" : {
+      "non_null" : "31",
+      "largest" : "Visits to doctor for routine checkup within the past year among adults aged >=18 years",
+      "null" : "13",
+      "top" : [ {
+        "item" : "Cholesterol screening among adults aged >=18 years",
+        "count" : "1"
+      }, {
+        "item" : "Arthritis among adults aged >=18 years",
+        "count" : "1"
+      }, {
+        "item" : "Visits to dentist or dental clinic among adults aged >=18 years",
+        "count" : "1"
+      }, {
+        "item" : "Independent living disability among adults aged >=18 years",
+        "count" : "1"
+      }, {
+        "item" : "Sleeping less than 7 hours among adults aged >=18 years",
+        "count" : "1"
+      }, {
+        "item" : "Depression among adults aged >=18 years",
+        "count" : "1"
+      }, {
+        "item" : "Physical health not good for >=14 days among adults aged >=18 years",
+        "count" : "1"
+      }, {
+        "item" : "Visits to doctor for routine checkup within the past year among adults aged >=18 years",
+        "count" : "1"
+      }, {
+        "item" : "Any disability among adults aged >=18 years",
+        "count" : "1"
+      }, {
+        "item" : "Fair or poor self-rated health status among adults aged >= 18 years",
+        "count" : "1"
+      }, {
+        "item" : "High cholesterol among adults aged >=18 years who have been screened in the past 5 years",
+        "count" : "1"
+      }, {
+        "item" : "Stroke among adults aged >=18 years",
+        "count" : "1"
+      }, {
+        "item" : "Mental health not good for >=14 days among adults aged >=18 years",
+        "count" : "1"
+      }, {
+        "item" : "Hearing disability among adults aged >=18 years",
+        "count" : "1"
+      }, {
+        "item" : "High blood pressure among adults aged >=18 years",
+        "count" : "1"
+      }, {
+        "item" : "Taking medicine for high blood pressure control among adults aged >=18 years with high blood pressure",
+        "count" : "1"
+      }, {
+        "item" : "Mobility disability among adults aged >=18 years",
+        "count" : "1"
+      }, {
+        "item" : "Current asthma among adults aged >=18 years",
+        "count" : "1"
+      }, {
+        "item" : "Current lack of health insurance among adults aged 18–64 years",
+        "count" : "1"
+      }, {
+        "item" : "No leisure-time physical activity among adults aged >=18 years",
+        "count" : "1"
+      } ],
+      "smallest" : "Any disability among adults aged >=18 years",
+      "count" : "44",
+      "cardinality" : "31"
+    },
+    "format" : { }
+  }, {
+    "id" : 598791995,
+    "name" : "Measure short name 2016-2023",
+    "dataTypeName" : "text",
+    "description" : "Measure short name used in 2016-2023 releases that is different from 2024 release.",
+    "fieldName" : "shortname16_23",
+    "position" : 8,
+    "renderTypeName" : "text",
+    "tableColumnId" : 154626096,
+    "cachedContents" : {
+      "non_null" : "5",
+      "largest" : "Taking BP Medication",
+      "null" : "39",
+      "top" : [ {
+        "item" : "Physical Health",
+        "count" : "1"
+      }, {
+        "item" : "Mental Health",
+        "count" : "1"
+      }, {
+        "item" : "Sleep <7 hours",
+        "count" : "1"
+      }, {
+        "item" : "Taking BP Medication",
+        "count" : "1"
+      }, {
+        "item" : "Cancer (except skin)",
+        "count" : "1"
+      } ],
+      "smallest" : "Cancer (except skin)",
+      "count" : "44",
+      "cardinality" : "5"
+    },
+    "format" : { }
+  }, {
+    "id" : 598791985,
+    "name" : "PLACES Release 2023",
+    "dataTypeName" : "text",
+    "description" : "Year of BRFSS data used for generating PLACES Release 2023 estimate",
+    "fieldName" : "places_release_2023",
+    "position" : 9,
+    "renderTypeName" : "text",
+    "tableColumnId" : 147376796,
+    "cachedContents" : {
+      "non_null" : "44",
+      "largest" : "X",
+      "null" : "0",
+      "top" : [ {
+        "item" : "2021",
+        "count" : "29"
+      }, {
+        "item" : "2020",
+        "count" : "8"
+      }, {
+        "item" : "X",
+        "count" : "7"
+      } ],
+      "smallest" : "2020",
+      "count" : "44",
+      "cardinality" : "3"
+    },
+    "format" : { }
+  }, {
+    "id" : 598791986,
+    "name" : "PLACES Release 2022",
+    "dataTypeName" : "text",
+    "description" : "Year of BRFSS data used for generating PLACES Release 2022 estimate",
+    "fieldName" : "places_release_2022",
+    "position" : 10,
+    "renderTypeName" : "text",
+    "tableColumnId" : 144033099,
+    "cachedContents" : {
+      "non_null" : "44",
+      "largest" : "X",
+      "null" : "0",
+      "top" : [ {
+        "item" : "2020",
+        "count" : "26"
+      }, {
+        "item" : "X",
+        "count" : "14"
+      }, {
+        "item" : "2019",
+        "count" : "4"
+      } ],
+      "smallest" : "2019",
+      "count" : "44",
+      "cardinality" : "3"
+    },
+    "format" : { }
+  }, {
+    "id" : 598791987,
+    "name" : "PLACES Release 2021",
+    "dataTypeName" : "text",
+    "description" : "Year of BRFSS data used for generating PLACES Release 2021 estimate",
+    "fieldName" : "places_release_2021",
+    "position" : 11,
+    "renderTypeName" : "text",
+    "tableColumnId" : 144033098,
+    "cachedContents" : {
+      "non_null" : "44",
+      "largest" : "X",
+      "null" : "0",
+      "top" : [ {
+        "item" : "2019",
+        "count" : "22"
+      }, {
+        "item" : "X",
+        "count" : "14"
+      }, {
+        "item" : "2018",
+        "count" : "8"
+      } ],
+      "smallest" : "2018",
+      "count" : "44",
+      "cardinality" : "3"
+    },
+    "format" : { }
+  }, {
+    "id" : 598791988,
+    "name" : "PLACES Release 2020",
+    "dataTypeName" : "text",
+    "description" : "Year of BRFSS data used for generating PLACES Release 2020 estimate",
+    "fieldName" : "places_release_2020",
+    "position" : 12,
+    "renderTypeName" : "text",
+    "tableColumnId" : 144033097,
+    "cachedContents" : {
+      "non_null" : "44",
+      "largest" : "X",
+      "null" : "0",
+      "top" : [ {
+        "item" : "2018",
+        "count" : "24"
+      }, {
+        "item" : "X",
+        "count" : "16"
+      }, {
+        "item" : "2017",
+        "count" : "4"
+      } ],
+      "smallest" : "2017",
+      "count" : "44",
+      "cardinality" : "3"
+    },
+    "format" : { }
+  }, {
+    "id" : 598791989,
+    "name" : "500 Cities Release 2019",
+    "dataTypeName" : "text",
+    "description" : "Year of BRFSS data used for generating 500 Cities Release 2019 estimate",
+    "fieldName" : "_500_cities_release_2019",
+    "position" : 13,
+    "renderTypeName" : "text",
+    "tableColumnId" : 144033096,
+    "cachedContents" : {
+      "non_null" : "44",
+      "largest" : "X",
+      "null" : "0",
+      "top" : [ {
+        "item" : "2017",
+        "count" : "20"
+      }, {
+        "item" : "X",
+        "count" : "16"
+      }, {
+        "item" : "2016",
+        "count" : "8"
+      } ],
+      "smallest" : "2016",
+      "count" : "44",
+      "cardinality" : "3"
+    },
+    "format" : { }
+  }, {
+    "id" : 598791990,
+    "name" : "500 Cities Release 2018",
+    "dataTypeName" : "text",
+    "description" : "Year of BRFSS data used for generating 500 Cities Release 2018 estimate",
+    "fieldName" : "_500_cities_release_2018",
+    "position" : 14,
+    "renderTypeName" : "text",
+    "tableColumnId" : 144033095,
+    "cachedContents" : {
+      "non_null" : "44",
+      "largest" : "X",
+      "null" : "0",
+      "top" : [ {
+        "item" : "2016",
+        "count" : "24"
+      }, {
+        "item" : "X",
+        "count" : "16"
+      }, {
+        "item" : "2015",
+        "count" : "4"
+      } ],
+      "smallest" : "2015",
+      "count" : "44",
+      "cardinality" : "3"
+    },
+    "format" : { }
+  }, {
+    "id" : 598791991,
+    "name" : "500 Cities Release 2017",
+    "dataTypeName" : "text",
+    "description" : "Year of BRFSS data used for generating 500 Cities Release 2017 estimate",
+    "fieldName" : "_500_cities_release_2017",
+    "position" : 15,
+    "renderTypeName" : "text",
+    "tableColumnId" : 144033094,
+    "cachedContents" : {
+      "non_null" : "44",
+      "largest" : "X",
+      "null" : "0",
+      "top" : [ {
+        "item" : "2015",
+        "count" : "20"
+      }, {
+        "item" : "X",
+        "count" : "16"
+      }, {
+        "item" : "2014",
+        "count" : "8"
+      } ],
+      "smallest" : "2014",
+      "count" : "44",
+      "cardinality" : "3"
+    },
+    "format" : { }
+  }, {
+    "id" : 598791992,
+    "name" : "500 Cities Release 2016",
+    "dataTypeName" : "text",
+    "description" : "Year of BRFSS data used for generating 500 Cities Release 2016 estimate",
+    "fieldName" : "_500_cities_release_2016",
+    "position" : 16,
+    "renderTypeName" : "text",
+    "tableColumnId" : 144033093,
+    "cachedContents" : {
+      "non_null" : "44",
+      "largest" : "X",
+      "null" : "0",
+      "top" : [ {
+        "item" : "2014",
+        "count" : "24"
+      }, {
+        "item" : "X",
+        "count" : "16"
+      }, {
+        "item" : "2013",
+        "count" : "4"
+      } ],
+      "smallest" : "2013",
+      "count" : "44",
+      "cardinality" : "3"
+    },
+    "format" : { }
+  }, {
+    "id" : 598791993,
+    "name" : "Frequency_BRFSS_year",
+    "dataTypeName" : "text",
+    "description" : "Frequency BRFSS collects data about the measure (Every year, Odd years, or Even years) ",
+    "fieldName" : "frequency_brfss_year",
+    "position" : 17,
+    "renderTypeName" : "text",
+    "tableColumnId" : 144033092,
+    "cachedContents" : {
+      "non_null" : "44",
+      "largest" : "Vary",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Every",
+        "count" : "25"
+      }, {
+        "item" : "Even",
+        "count" : "8"
+      }, {
+        "item" : "Vary",
+        "count" : "7"
+      }, {
+        "item" : "Odd",
+        "count" : "4"
+      } ],
+      "smallest" : "Even",
+      "count" : "44",
+      "cardinality" : "4"
+    },
+    "format" : { }
+  } ],
+  "grants" : [ {
+    "inherited" : false,
+    "type" : "viewer",
+    "flags" : [ "public" ]
+  } ],
+  "license" : {
+    "name" : "Public Domain U.S. Government",
+    "termsLink" : "https://www.usa.gov/government-works"
+  },
+  "metadata" : {
+    "custom_fields" : {
+      "Common Core" : {
+        "Contact Email" : "places@cdc.gov",
+        "Homepage" : "https://www.cdc.gov/places/index.html",
+        "Described By" : "https://chronicdata.cdc.gov/500-Cities-Places/PLACES-and-500-Cities-Data-Dictionary/m35w-spkz",
+        "Contact Name" : "PLACES Public Inquiries",
+        "Issued" : "July 27, 2023",
+        "Program Code" : "009:020",
+        "Publisher" : "Centers for Disease Control and Prevention",
+        "Bureau Code" : "009:20",
+        "Public Access Level" : "public"
+      },
+      "Common Core 3" : {
+        "Contact Email" : "places@cdc.gov",
+        "Described By" : "https://chronicdata.cdc.gov/500-Cities-Places/PLACES-and-500-Cities-Data-Dictionary/m35w-spkz",
+        "Contact Name" : "PLACES Public Inquiries",
+        "Program Code" : "009:020",
+        "Restriction Status" : "public",
+        "Publisher" : "Centers for Disease Control and Prevention",
+        "Bureau Code" : "009:20",
+        "Public Access Level" : "public"
+      },
+      "Dataset Information" : {
+        "Glossary/Methodology " : "http://www.cdc.gov/places"
+      }
+    },
+    "availableDisplayTypes" : [ "table", "fatrow", "page" ]
+  },
+  "owner" : {
+    "id" : "fjjr-gap9",
+    "displayName" : "CDC UserSA",
+    "screenName" : "CDC UserSA",
+    "type" : "interactive",
+    "flags" : [ "acceptedEula", "mayBeStoriesCoOwner" ]
+  },
+  "query" : { },
+  "rights" : [ "read" ],
+  "tableAuthor" : {
+    "id" : "fjjr-gap9",
+    "displayName" : "CDC UserSA",
+    "screenName" : "CDC UserSA",
+    "type" : "interactive",
+    "flags" : [ "acceptedEula", "mayBeStoriesCoOwner" ]
+  },
+  "tags" : [ "places", "500 cities", "500cities" ],
+  "flags" : [ "default", "ownerMayBeContacted", "restorable", "restorePossibleForType" ]
+}

@@ -1,0 +1,422 @@
+{
+  "id" : "ey7t-5cmd",
+  "name" : "data.hrsa.gov (HRSA Data Warehouse) - b9j7-b9an - Archive Repository",
+  "assetType" : "dataset",
+  "averageRating" : 0,
+  "createdAt" : 1614225875,
+  "description" : "This dataset tracks the updates made on the dataset \"data.hrsa.gov (HRSA Data Warehouse)\" as a repository for previous versions of the data and metadata.",
+  "diciBackend" : false,
+  "displayType" : "table",
+  "downloadCount" : 80,
+  "hideFromCatalog" : true,
+  "hideFromDataJson" : true,
+  "locked" : false,
+  "newBackend" : true,
+  "numberOfComments" : 0,
+  "oid" : 36541088,
+  "provenance" : "official",
+  "publicationAppendEnabled" : false,
+  "publicationDate" : 1614225877,
+  "publicationGroup" : 18073707,
+  "publicationStage" : "published",
+  "rowIdentifierColumnId" : 526541110,
+  "rowsUpdatedAt" : 1690339943,
+  "tableId" : 18073707,
+  "totalTimesRated" : 0,
+  "viewCount" : 457,
+  "viewLastModified" : 1614225879,
+  "viewType" : "tabular",
+  "approvals" : [ {
+    "reviewedAt" : 1614225879,
+    "reviewedAutomatically" : false,
+    "state" : "approved",
+    "submissionId" : 3284021,
+    "submissionObject" : "public_audience_request",
+    "submissionOutcome" : "change_audience",
+    "submittedAt" : 1614225877,
+    "targetAudience" : "public",
+    "workflowId" : 2688,
+    "reviewer" : {
+      "id" : "a9gh-n599",
+      "displayName" : "Tyler Service Account - HHS"
+    },
+    "submissionDetails" : {
+      "permissionType" : "READ"
+    },
+    "submissionOutcomeApplication" : {
+      "endedAt" : 1614225879,
+      "failureCount" : 0,
+      "startedAt" : 1614225879,
+      "status" : "success"
+    },
+    "submitter" : {
+      "id" : "a9gh-n599",
+      "displayName" : "Tyler Service Account - HHS"
+    }
+  } ],
+  "clientContext" : {
+    "clientContextVariables" : [ ],
+    "inheritedVariables" : { }
+  },
+  "columns" : [ {
+    "id" : 526541110,
+    "name" : "Update Date",
+    "dataTypeName" : "calendar_date",
+    "description" : "Date dataset was updated (in US Eastern time)",
+    "fieldName" : "update_date",
+    "position" : 1,
+    "renderTypeName" : "calendar_date",
+    "tableColumnId" : 131434548,
+    "cachedContents" : {
+      "non_null" : "3",
+      "largest" : "2023-07-25T21:52:03.000",
+      "null" : "0",
+      "top" : [ {
+        "item" : "2021-02-24T23:10:56.000",
+        "count" : "1"
+      }, {
+        "item" : "2021-03-12T18:00:32.000",
+        "count" : "1"
+      }, {
+        "item" : "2023-07-25T21:52:03.000",
+        "count" : "1"
+      } ],
+      "smallest" : "2021-02-24T23:10:56.000",
+      "count" : "3",
+      "cardinality" : "3"
+    },
+    "format" : { }
+  }, {
+    "id" : 526541111,
+    "name" : "Days Since Update",
+    "dataTypeName" : "number",
+    "description" : "Days between updates (reported in whole days)",
+    "fieldName" : "days_since_update",
+    "position" : 2,
+    "renderTypeName" : "number",
+    "tableColumnId" : 131434549,
+    "cachedContents" : {
+      "non_null" : "3",
+      "largest" : "865",
+      "null" : "0",
+      "top" : [ {
+        "item" : "0",
+        "count" : "1"
+      }, {
+        "item" : "16",
+        "count" : "1"
+      }, {
+        "item" : "865",
+        "count" : "1"
+      } ],
+      "smallest" : "0",
+      "count" : "3",
+      "cardinality" : "3"
+    },
+    "format" : { }
+  }, {
+    "id" : 526541112,
+    "name" : "User",
+    "dataTypeName" : "text",
+    "description" : "User who made the update",
+    "fieldName" : "user",
+    "position" : 3,
+    "renderTypeName" : "text",
+    "tableColumnId" : 131434550,
+    "cachedContents" : {
+      "non_null" : "3",
+      "largest" : "Veronica Giannotta",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Kelsey Holden",
+        "count" : "1"
+      }, {
+        "item" : "Tyler Service Account - HHS",
+        "count" : "1"
+      }, {
+        "item" : "Veronica Giannotta",
+        "count" : "1"
+      } ],
+      "smallest" : "Kelsey Holden",
+      "count" : "3",
+      "cardinality" : "3"
+    },
+    "format" : { }
+  }, {
+    "id" : 526541113,
+    "name" : "Rows",
+    "dataTypeName" : "number",
+    "description" : "Count of rows in the update",
+    "fieldName" : "rows",
+    "position" : 4,
+    "renderTypeName" : "number",
+    "tableColumnId" : 131434551,
+    "cachedContents" : {
+      "non_null" : "0",
+      "null" : "3",
+      "count" : "3",
+      "cardinality" : "0"
+    },
+    "format" : { }
+  }, {
+    "id" : 526541114,
+    "name" : "Row Change",
+    "dataTypeName" : "number",
+    "description" : "Difference in row count",
+    "fieldName" : "row_change",
+    "position" : 5,
+    "renderTypeName" : "number",
+    "tableColumnId" : 131434552,
+    "cachedContents" : {
+      "non_null" : "0",
+      "null" : "3",
+      "count" : "3",
+      "cardinality" : "0"
+    },
+    "format" : { }
+  }, {
+    "id" : 526541115,
+    "name" : "Columns",
+    "dataTypeName" : "number",
+    "description" : "Count of columns in the update",
+    "fieldName" : "columns",
+    "position" : 6,
+    "renderTypeName" : "number",
+    "tableColumnId" : 131434553,
+    "cachedContents" : {
+      "non_null" : "0",
+      "null" : "3",
+      "count" : "3",
+      "cardinality" : "0"
+    },
+    "format" : { }
+  }, {
+    "id" : 526541116,
+    "name" : "Column Change",
+    "dataTypeName" : "number",
+    "description" : "Difference in column count",
+    "fieldName" : "column_change",
+    "position" : 7,
+    "renderTypeName" : "number",
+    "tableColumnId" : 131434554,
+    "cachedContents" : {
+      "non_null" : "0",
+      "null" : "3",
+      "count" : "3",
+      "cardinality" : "0"
+    },
+    "format" : { }
+  }, {
+    "id" : 526541117,
+    "name" : "Metadata Published",
+    "dataTypeName" : "text",
+    "description" : "Metadata in update",
+    "fieldName" : "metadata_published",
+    "position" : 8,
+    "renderTypeName" : "text",
+    "tableColumnId" : 131434555,
+    "cachedContents" : {
+      "non_null" : "3",
+      "largest" : "{\"name\": \"data.hrsa.gov (HRSA Data Warehouse)\", \"description\": \"<p>DATA.HRSA.GOV is the go-to source for data, dashboards, maps, reports, locators, APIs and downloadable data files on HRSA's public health programs, including:</p>\\n<ul>\\n<li>HRSA-funded Health Center grants, grantees, sites, and related primary care programs</li>\\n<li>Health Professional Shortage Areas (HPSA) and Medically Underserved Areas/Populations (MUA/P)</li>\\n<li>Ryan White HIV/AIDS services, grantees, and providers</li>\\n<li>Maternal and Child Health grants (Title V, Home Visiting, Healthy Start)</li>\\n<li>National Health Service Corps (NHSC), Nurse Corps, and other workforce loan repayment/scholarship programs</li>\\n<li>Grants for workforce training programs in medicine, nursing, dentistry, and public health</li>\\n<li>Grants for rural health programs</li>\\n<li>Organ donation</li>\\n</ul>\\n<p>DATA.HRSA.GOV allows you to search by topic area, by geography, and by tool.</p>\", \"additionalAccessPoints\": [{\"urls\": {\"application/unknown\": \"https://findahealthcenter.hrsa.gov\"}, \"description\": \"HRSA Health Centers care for you, even if you have no health insurance \\u2013 you pay what you can afford based on your income. Health centers provide services that include checkups when you are well, treatment when you are sick, complete care when you are pregnant, and immunizations and checkups for your children. Some health centers also provide mental health, substance abuse, oral health, and/or vision services. Contact the health center organization directly to confirm the availability of specific services and to make an appointment. \\n\", \"title\": \"Find a Health Center\"}, {\"urls\": {\"api\": \"https://data.hrsa.gov/data/services/registration\"}, \"description\": \"data.hrsa.gov API, web services, and map services registration link \\n\", \"title\": \"data.hrsa.gov API, web services, and map services\"}], \"Archive Repository\": \"https://healthdata.gov/d/ey7t-5cmd\", \"Homepage\": \"https://data.hrsa.gov\", \"Contact Name\": \"data.hrsa.gov\", \"Temporal Applicability\": \"1999-01-01T00:00:00-05:00/1999-01-01T00:00:00-05:00\", \"License\": \"https://opendatacommons.org/licenses/odbl/1.0/\", \"Program Code\": \"009:110\", \"Publisher\": \"Health Resources and Services Administration\", \"Is Quality Data\": true, \"Bureau Code\": \"009:15\", \"Contact Email\": \"mailto:data@hrsa.gov\", \"Described By\": \"https://data.hrsa.gov/data/about\", \"Issued\": \"2012-08-03\", \"Theme\": \"Community,Health,National,State\", \"Unique Identifier\": \"518e9015-b51d-40d1-9fe5-dd1befdb8d8c\", \"Public Access Level\": \"public\", \"Technical Documentation\": \"https://data.hrsa.gov/data/about\", \"Agency Program URL\": \"https://www.hrsa.gov/\", \"License Agreement Required\": \"0\", \"Date Updated\": \"2016-12-23 00:00:00\", \"Date Released\": \"2004-03-01 00:00:00\", \"hd2-workflow-id\": \"21444\", \"Unit of Analysis\": \"National Regional State County Congressional District Street Address\", \"Author\": \"Health Resources and Services Administration, Department of Health and Human Services\", \"Granularity\": \"Street Address, Congressional district, county, state, national\", \"Spatial / Geographical Coverage Location\": \"National State Congressional District County Street Address\"}",
+      "null" : "0",
+      "top" : [ {
+        "item" : "{\"name\": \"data.hrsa.gov (HRSA Data Warehouse)\", \"description\": \"<p>DATA.HRSA.GOV is the go-to source for data, dashboards, maps, reports, locators, APIs and downloadable data files on HRSA's public health programs, including:</p>\\n<ul>\\n<li>HRSA-funded Health Center grants, grantees, sites, and related primary care programs</li>\\n<li>Health Professional Shortage Areas (HPSA) and Medically Underserved Areas/Populations (MUA/P)</li>\\n<li>Ryan White HIV/AIDS services, grantees, and providers</li>\\n<li>Maternal and Child Health grants (Title V, Home Visiting, Healthy Start)</li>\\n<li>National Health Service Corps (NHSC), Nurse Corps, and other workforce loan repayment/scholarship programs</li>\\n<li>Grants for workforce training programs in medicine, nursing, dentistry, and public health</li>\\n<li>Grants for rural health programs</li>\\n<li>Organ donation</li>\\n</ul>\\n<p>DATA.HRSA.GOV allows you to search by topic area, by geography, and by tool.</p>\", \"additionalAccessPoints\": [{\"urls\": {\"application/unknown\": \"https://findahealthcenter.hrsa.gov\"}, \"description\": \"HRSA Health Centers care for you, even if you have no health insurance \\u2013 you pay what you can afford based on your income. Health centers provide services that include checkups when you are well, treatment when you are sick, complete care when you are pregnant, and immunizations and checkups for your children. Some health centers also provide mental health, substance abuse, oral health, and/or vision services. Contact the health center organization directly to confirm the availability of specific services and to make an appointment. \\n\", \"title\": \"Find a Health Center\"}, {\"urls\": {\"api\": \"https://data.hrsa.gov/data/services/registration\"}, \"description\": \"data.hrsa.gov API, web services, and map services registration link \\n\", \"title\": \"data.hrsa.gov API, web services, and map services\"}], \"Archive Repository\": \"https://healthdata.gov/d/ey7t-5cmd\", \"Homepage\": \"https://data.hrsa.gov\", \"Contact Name\": \"data.hrsa.gov\", \"Temporal Applicability\": \"1999-01-01T00:00:00-05:00/1999-01-01T00:00:00-05:00\", \"License\": \"https://opendatacommons.org/licenses/odbl/1.0/\", \"Program Code\": \"009:110\", \"Publisher\": \"Health Resources and Services Administration\", \"Is Quality Data\": true, \"Bureau Code\": \"009:15\", \"Contact Email\": \"mailto:data@hrsa.gov\", \"Described By\": \"https://data.hrsa.gov/data/about\", \"Issued\": \"2012-08-03\", \"Theme\": \"Community,Health,National,State\", \"Unique Identifier\": \"518e9015-b51d-40d1-9fe5-dd1befdb8d8c\", \"Public Access Level\": \"public\", \"Technical Documentation\": \"https://data.hrsa.gov/data/about\", \"Agency Program URL\": \"https://www.hrsa.gov/\", \"License Agreement Required\": \"0\", \"Date Updated\": \"2016-12-23 00:00:00\", \"Date Released\": \"2004-03-01 00:00:00\", \"hd2-workflow-id\": \"21444\", \"Unit of Analysis\": \"National Regional State County Congressional District Street Address\", \"Author\": \"Health Resources and Services Administration, Department of Health and Human Services\", \"Granularity\": \"Street Address, Congressional district, county, state, national\", \"Spatial / Geographical Coverage Location\": \"National State Congressional District County Street Address\"}",
+        "count" : "2"
+      }, {
+        "item" : "{\"name\": \"data.hrsa.gov (HRSA Data Warehouse)\", \"description\": \"<p>DATA.HRSA.GOV is the go-to source for data, dashboards, maps, reports, locators, APIs and downloadable data files on HRSA's public health programs, including:</p>\\n<ul>\\n<li>HRSA-funded Health Center grants, grantees, sites, and related primary care programs</li>\\n<li>Health Professional Shortage Areas (HPSA) and Medically Underserved Areas/Populations (MUA/P)</li>\\n<li>Ryan White HIV/AIDS services, grantees, and providers</li>\\n<li>Maternal and Child Health grants (Title V, Home Visiting, Healthy Start)</li>\\n<li>National Health Service Corps (NHSC), Nurse Corps, and other workforce loan repayment/scholarship programs</li>\\n<li>Grants for workforce training programs in medicine, nursing, dentistry, and public health</li>\\n<li>Grants for rural health programs</li>\\n<li>Organ donation</li>\\n</ul>\\n<p>DATA.HRSA.GOV allows you to search by topic area, by geography, and by tool.</p>\", \"additionalAccessPoints\": [{\"urls\": {\"application/unknown\": \"https://findahealthcenter.hrsa.gov\"}, \"description\": \"HRSA Health Centers care for you, even if you have no health insurance \\u2013 you pay what you can afford based on your income. Health centers provide services that include checkups when you are well, treatment when you are sick, complete care when you are pregnant, and immunizations and checkups for your children. Some health centers also provide mental health, substance abuse, oral health, and/or vision services. Contact the health center organization directly to confirm the availability of specific services and to make an appointment. \\n\", \"title\": \"Find a Health Center\"}, {\"urls\": {\"api\": \"https://data.hrsa.gov/data/services/registration\"}, \"description\": \"data.hrsa.gov API, web services, and map services registration link \\n\", \"title\": \"data.hrsa.gov API, web services, and map services\"}], \"Archive Repository\": \"https://beta.healthdata.gov/d/ey7t-5cmd\", \"Homepage\": \"https://data.hrsa.gov\", \"Contact Name\": \"data.hrsa.gov\", \"Temporal Applicability\": \"1999-01-01T00:00:00-05:00/1999-01-01T00:00:00-05:00\", \"License\": \"https://opendatacommons.org/licenses/odbl/1.0/\", \"Program Code\": \"009:110\", \"Publisher\": \"Health Resources and Services Administration\", \"Is Quality Data\": true, \"Bureau Code\": \"009:15\", \"Contact Email\": \"mailto:data@hrsa.gov\", \"Described By\": \"https://data.hrsa.gov/data/about\", \"Issued\": \"2012-08-03\", \"Theme\": \"Community,Health,National,State\", \"Unique Identifier\": \"518e9015-b51d-40d1-9fe5-dd1befdb8d8c\", \"Public Access Level\": \"public\", \"Technical Documentation\": \"https://data.hrsa.gov/data/about\", \"Agency Program URL\": \"https://www.hrsa.gov/\", \"License Agreement Required\": \"0\", \"Date Updated\": \"2016-12-23 00:00:00\", \"Date Released\": \"2004-03-01 00:00:00\", \"hd2-workflow-id\": \"21444\", \"Unit of Analysis\": \"National Regional State County Congressional District Street Address\", \"Author\": \"Health Resources and Services Administration, Department of Health and Human Services\", \"Granularity\": \"Street Address, Congressional district, county, state, national\", \"Spatial / Geographical Coverage Location\": \"National State Congressional District County Street Address\"}",
+        "count" : "1"
+      } ],
+      "smallest" : "{\"name\": \"data.hrsa.gov (HRSA Data Warehouse)\", \"description\": \"<p>DATA.HRSA.GOV is the go-to source for data, dashboards, maps, reports, locators, APIs and downloadable data files on HRSA's public health programs, including:</p>\\n<ul>\\n<li>HRSA-funded Health Center grants, grantees, sites, and related primary care programs</li>\\n<li>Health Professional Shortage Areas (HPSA) and Medically Underserved Areas/Populations (MUA/P)</li>\\n<li>Ryan White HIV/AIDS services, grantees, and providers</li>\\n<li>Maternal and Child Health grants (Title V, Home Visiting, Healthy Start)</li>\\n<li>National Health Service Corps (NHSC), Nurse Corps, and other workforce loan repayment/scholarship programs</li>\\n<li>Grants for workforce training programs in medicine, nursing, dentistry, and public health</li>\\n<li>Grants for rural health programs</li>\\n<li>Organ donation</li>\\n</ul>\\n<p>DATA.HRSA.GOV allows you to search by topic area, by geography, and by tool.</p>\", \"additionalAccessPoints\": [{\"urls\": {\"application/unknown\": \"https://findahealthcenter.hrsa.gov\"}, \"description\": \"HRSA Health Centers care for you, even if you have no health insurance \\u2013 you pay what you can afford based on your income. Health centers provide services that include checkups when you are well, treatment when you are sick, complete care when you are pregnant, and immunizations and checkups for your children. Some health centers also provide mental health, substance abuse, oral health, and/or vision services. Contact the health center organization directly to confirm the availability of specific services and to make an appointment. \\n\", \"title\": \"Find a Health Center\"}, {\"urls\": {\"api\": \"https://data.hrsa.gov/data/services/registration\"}, \"description\": \"data.hrsa.gov API, web services, and map services registration link \\n\", \"title\": \"data.hrsa.gov API, web services, and map services\"}], \"Archive Repository\": \"https://beta.healthdata.gov/d/ey7t-5cmd\", \"Homepage\": \"https://data.hrsa.gov\", \"Contact Name\": \"data.hrsa.gov\", \"Temporal Applicability\": \"1999-01-01T00:00:00-05:00/1999-01-01T00:00:00-05:00\", \"License\": \"https://opendatacommons.org/licenses/odbl/1.0/\", \"Program Code\": \"009:110\", \"Publisher\": \"Health Resources and Services Administration\", \"Is Quality Data\": true, \"Bureau Code\": \"009:15\", \"Contact Email\": \"mailto:data@hrsa.gov\", \"Described By\": \"https://data.hrsa.gov/data/about\", \"Issued\": \"2012-08-03\", \"Theme\": \"Community,Health,National,State\", \"Unique Identifier\": \"518e9015-b51d-40d1-9fe5-dd1befdb8d8c\", \"Public Access Level\": \"public\", \"Technical Documentation\": \"https://data.hrsa.gov/data/about\", \"Agency Program URL\": \"https://www.hrsa.gov/\", \"License Agreement Required\": \"0\", \"Date Updated\": \"2016-12-23 00:00:00\", \"Date Released\": \"2004-03-01 00:00:00\", \"hd2-workflow-id\": \"21444\", \"Unit of Analysis\": \"National Regional State County Congressional District Street Address\", \"Author\": \"Health Resources and Services Administration, Department of Health and Human Services\", \"Granularity\": \"Street Address, Congressional district, county, state, national\", \"Spatial / Geographical Coverage Location\": \"National State Congressional District County Street Address\"}",
+      "count" : "3",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 526541118,
+    "name" : "Metadata Updates",
+    "dataTypeName" : "text",
+    "description" : "Metadata fields that changed since previous update",
+    "fieldName" : "metadata_updates",
+    "position" : 9,
+    "renderTypeName" : "text",
+    "tableColumnId" : 131434556,
+    "cachedContents" : {
+      "non_null" : "3",
+      "largest" : "{\"updates\": [], \"additions\": {\"name\": \"data.hrsa.gov (HRSA Data Warehouse)\", \"description\": \"<p>DATA.HRSA.GOV is the go-to source for data, dashboards, maps, reports, locators, APIs and downloadable data files on HRSA's public health programs, including:</p>\\n<ul>\\n<li>HRSA-funded Health Center grants, grantees, sites, and related primary care programs</li>\\n<li>Health Professional Shortage Areas (HPSA) and Medically Underserved Areas/Populations (MUA/P)</li>\\n<li>Ryan White HIV/AIDS services, grantees, and providers</li>\\n<li>Maternal and Child Health grants (Title V, Home Visiting, Healthy Start)</li>\\n<li>National Health Service Corps (NHSC), Nurse Corps, and other workforce loan repayment/scholarship programs</li>\\n<li>Grants for workforce training programs in medicine, nursing, dentistry, and public health</li>\\n<li>Grants for rural health programs</li>\\n<li>Organ donation</li>\\n</ul>\\n<p>DATA.HRSA.GOV allows you to search by topic area, by geography, and by tool.</p>\", \"additionalAccessPoints\": [{\"urls\": {\"application/unknown\": \"https://findahealthcenter.hrsa.gov\"}, \"description\": \"HRSA Health Centers care for you, even if you have no health insurance \\u2013 you pay what you can afford based on your income. Health centers provide services that include checkups when you are well, treatment when you are sick, complete care when you are pregnant, and immunizations and checkups for your children. Some health centers also provide mental health, substance abuse, oral health, and/or vision services. Contact the health center organization directly to confirm the availability of specific services and to make an appointment. \\n\", \"title\": \"Find a Health Center\"}, {\"urls\": {\"api\": \"https://data.hrsa.gov/data/services/registration\"}, \"description\": \"data.hrsa.gov API, web services, and map services registration link \\n\", \"title\": \"data.hrsa.gov API, web services, and map services\"}], \"Archive Repository\": \"https://beta.healthdata.gov/d/ey7t-5cmd\", \"Homepage\": \"https://data.hrsa.gov\", \"Contact Name\": \"data.hrsa.gov\", \"Temporal Applicability\": \"1999-01-01T00:00:00-05:00/1999-01-01T00:00:00-05:00\", \"License\": \"https://opendatacommons.org/licenses/odbl/1.0/\", \"Program Code\": \"009:110\", \"Publisher\": \"Health Resources and Services Administration\", \"Is Quality Data\": true, \"Bureau Code\": \"009:15\", \"Contact Email\": \"mailto:data@hrsa.gov\", \"Described By\": \"https://data.hrsa.gov/data/about\", \"Issued\": \"2012-08-03\", \"Theme\": \"Community,Health,National,State\", \"Unique Identifier\": \"518e9015-b51d-40d1-9fe5-dd1befdb8d8c\", \"Public Access Level\": \"public\", \"Technical Documentation\": \"https://data.hrsa.gov/data/about\", \"Agency Program URL\": \"https://www.hrsa.gov/\", \"License Agreement Required\": \"0\", \"Date Updated\": \"2016-12-23 00:00:00\", \"Date Released\": \"2004-03-01 00:00:00\", \"hd2-workflow-id\": \"21444\", \"Unit of Analysis\": \"National Regional State County Congressional District Street Address\", \"Author\": \"Health Resources and Services Administration, Department of Health and Human Services\", \"Granularity\": \"Street Address, Congressional district, county, state, national\", \"Spatial / Geographical Coverage Location\": \"National State Congressional District County Street Address\"}, \"deletions\": []}",
+      "null" : "0",
+      "top" : [ {
+        "item" : "{\"updates\": {}, \"additions\": {}, \"deletions\": {}}",
+        "count" : "2"
+      }, {
+        "item" : "{\"updates\": [], \"additions\": {\"name\": \"data.hrsa.gov (HRSA Data Warehouse)\", \"description\": \"<p>DATA.HRSA.GOV is the go-to source for data, dashboards, maps, reports, locators, APIs and downloadable data files on HRSA's public health programs, including:</p>\\n<ul>\\n<li>HRSA-funded Health Center grants, grantees, sites, and related primary care programs</li>\\n<li>Health Professional Shortage Areas (HPSA) and Medically Underserved Areas/Populations (MUA/P)</li>\\n<li>Ryan White HIV/AIDS services, grantees, and providers</li>\\n<li>Maternal and Child Health grants (Title V, Home Visiting, Healthy Start)</li>\\n<li>National Health Service Corps (NHSC), Nurse Corps, and other workforce loan repayment/scholarship programs</li>\\n<li>Grants for workforce training programs in medicine, nursing, dentistry, and public health</li>\\n<li>Grants for rural health programs</li>\\n<li>Organ donation</li>\\n</ul>\\n<p>DATA.HRSA.GOV allows you to search by topic area, by geography, and by tool.</p>\", \"additionalAccessPoints\": [{\"urls\": {\"application/unknown\": \"https://findahealthcenter.hrsa.gov\"}, \"description\": \"HRSA Health Centers care for you, even if you have no health insurance \\u2013 you pay what you can afford based on your income. Health centers provide services that include checkups when you are well, treatment when you are sick, complete care when you are pregnant, and immunizations and checkups for your children. Some health centers also provide mental health, substance abuse, oral health, and/or vision services. Contact the health center organization directly to confirm the availability of specific services and to make an appointment. \\n\", \"title\": \"Find a Health Center\"}, {\"urls\": {\"api\": \"https://data.hrsa.gov/data/services/registration\"}, \"description\": \"data.hrsa.gov API, web services, and map services registration link \\n\", \"title\": \"data.hrsa.gov API, web services, and map services\"}], \"Archive Repository\": \"https://beta.healthdata.gov/d/ey7t-5cmd\", \"Homepage\": \"https://data.hrsa.gov\", \"Contact Name\": \"data.hrsa.gov\", \"Temporal Applicability\": \"1999-01-01T00:00:00-05:00/1999-01-01T00:00:00-05:00\", \"License\": \"https://opendatacommons.org/licenses/odbl/1.0/\", \"Program Code\": \"009:110\", \"Publisher\": \"Health Resources and Services Administration\", \"Is Quality Data\": true, \"Bureau Code\": \"009:15\", \"Contact Email\": \"mailto:data@hrsa.gov\", \"Described By\": \"https://data.hrsa.gov/data/about\", \"Issued\": \"2012-08-03\", \"Theme\": \"Community,Health,National,State\", \"Unique Identifier\": \"518e9015-b51d-40d1-9fe5-dd1befdb8d8c\", \"Public Access Level\": \"public\", \"Technical Documentation\": \"https://data.hrsa.gov/data/about\", \"Agency Program URL\": \"https://www.hrsa.gov/\", \"License Agreement Required\": \"0\", \"Date Updated\": \"2016-12-23 00:00:00\", \"Date Released\": \"2004-03-01 00:00:00\", \"hd2-workflow-id\": \"21444\", \"Unit of Analysis\": \"National Regional State County Congressional District Street Address\", \"Author\": \"Health Resources and Services Administration, Department of Health and Human Services\", \"Granularity\": \"Street Address, Congressional district, county, state, national\", \"Spatial / Geographical Coverage Location\": \"National State Congressional District County Street Address\"}, \"deletions\": []}",
+        "count" : "1"
+      } ],
+      "smallest" : "{\"updates\": {}, \"additions\": {}, \"deletions\": {}}",
+      "count" : "3",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 526541119,
+    "name" : "Column Level Metadata",
+    "dataTypeName" : "text",
+    "description" : "Column level metadata in update",
+    "fieldName" : "column_level_metadata",
+    "position" : 10,
+    "renderTypeName" : "text",
+    "tableColumnId" : 131434557,
+    "cachedContents" : {
+      "non_null" : "3",
+      "largest" : "[]",
+      "null" : "0",
+      "top" : [ {
+        "item" : "[]",
+        "count" : "3"
+      } ],
+      "smallest" : "[]",
+      "count" : "3",
+      "cardinality" : "1"
+    },
+    "format" : { }
+  }, {
+    "id" : 526541120,
+    "name" : "Column Level Metadata Updates",
+    "dataTypeName" : "text",
+    "description" : "Column level metadata fields that changed since previous update",
+    "fieldName" : "column_level_metadata_updates",
+    "position" : 11,
+    "renderTypeName" : "text",
+    "tableColumnId" : 131434558,
+    "cachedContents" : {
+      "non_null" : "3",
+      "largest" : "[]",
+      "null" : "0",
+      "top" : [ {
+        "item" : "[]",
+        "count" : "3"
+      } ],
+      "smallest" : "[]",
+      "count" : "3",
+      "cardinality" : "1"
+    },
+    "format" : { }
+  }, {
+    "id" : 526541121,
+    "name" : "Archive Link",
+    "dataTypeName" : "url",
+    "description" : "Link to data that was updated",
+    "fieldName" : "archive_link",
+    "position" : 12,
+    "renderTypeName" : "url",
+    "tableColumnId" : 131434559,
+    "format" : { },
+    "subColumnTypes" : [ "url", "description" ]
+  } ],
+  "grants" : [ {
+    "inherited" : false,
+    "type" : "viewer",
+    "flags" : [ "public" ]
+  } ],
+  "metadata" : {
+    "rowIdentifier" : 526541110
+  },
+  "owner" : {
+    "id" : "taan-vh9z",
+    "createdAt" : 1614043008,
+    "displayName" : "HHS Office of the Chief Data Officer",
+    "screenName" : "HHS Office of the Chief Data Officer",
+    "type" : "team",
+    "members" : [ {
+      "id" : "6md3-j47u",
+      "createdAt" : 1627317712,
+      "displayName" : "Alec Blase",
+      "screenName" : "Alec Blase",
+      "teamId" : 1355175,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "8nk4-igws",
+      "createdAt" : 1608234263,
+      "displayName" : "Anthony.Caponiti@hhs.gov",
+      "profileImageUrlLarge" : "/api/users/8nk4-igws/profile_images/LARGE",
+      "profileImageUrlMedium" : "/api/users/8nk4-igws/profile_images/THUMB",
+      "profileImageUrlSmall" : "/api/users/8nk4-igws/profile_images/TINY",
+      "screenName" : "Anthony.Caponiti@hhs.gov",
+      "teamId" : 1355175,
+      "teamRole" : "owner",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "3vn2-zwg4",
+      "createdAt" : 1766070346,
+      "displayName" : "JESSE ISAACMAN-BECK",
+      "screenName" : "JESSE ISAACMAN-BECK",
+      "teamId" : 1355175,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "4tk6-ykfq",
+      "createdAt" : 1704727173,
+      "disabledAt" : 1752009823,
+      "displayName" : "M. Miles",
+      "screenName" : "M. Miles",
+      "teamId" : 1355175,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    } ]
+  },
+  "query" : { },
+  "rights" : [ "read" ],
+  "tableAuthor" : {
+    "id" : "taan-vh9z",
+    "createdAt" : 1614043008,
+    "displayName" : "HHS Office of the Chief Data Officer",
+    "screenName" : "HHS Office of the Chief Data Officer",
+    "type" : "team",
+    "members" : [ {
+      "id" : "6md3-j47u",
+      "createdAt" : 1627317712,
+      "displayName" : "Alec Blase",
+      "screenName" : "Alec Blase",
+      "teamId" : 1355175,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "8nk4-igws",
+      "createdAt" : 1608234263,
+      "displayName" : "Anthony.Caponiti@hhs.gov",
+      "profileImageUrlLarge" : "/api/users/8nk4-igws/profile_images/LARGE",
+      "profileImageUrlMedium" : "/api/users/8nk4-igws/profile_images/THUMB",
+      "profileImageUrlSmall" : "/api/users/8nk4-igws/profile_images/TINY",
+      "screenName" : "Anthony.Caponiti@hhs.gov",
+      "teamId" : 1355175,
+      "teamRole" : "owner",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "3vn2-zwg4",
+      "createdAt" : 1766070346,
+      "displayName" : "JESSE ISAACMAN-BECK",
+      "screenName" : "JESSE ISAACMAN-BECK",
+      "teamId" : 1355175,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "4tk6-ykfq",
+      "createdAt" : 1704727173,
+      "disabledAt" : 1752009823,
+      "displayName" : "M. Miles",
+      "screenName" : "M. Miles",
+      "teamId" : 1355175,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    } ]
+  },
+  "flags" : [ "default", "ownerMayBeContacted", "restorable", "restorePossibleForType" ]
+}

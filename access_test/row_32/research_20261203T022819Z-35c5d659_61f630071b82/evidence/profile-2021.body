@@ -1,0 +1,1340 @@
+{
+  "id" : "pqpp-u99h",
+  "name" : "PLACES: Local Data for Better Health, County Data 2021 release",
+  "assetType" : "dataset",
+  "attribution" : "Centers for Disease Control and Prevention, National Center for Chronic Disease Prevention and Health Promotion, Division of Population Health",
+  "attributionLink" : "http://www.cdc.gov/nccdphp/dph/",
+  "averageRating" : 0,
+  "category" : "500 Cities & Places",
+  "createdAt" : 1664886252,
+  "description" : "This dataset contains model-based county-level estimates for the PLACES 2021 release. PLACES is the expansion of the original 500 Cities Project and covers the entire United States—50 states and the District of Columbia (DC)—at county, place, census tract, and ZIP Code Tabulation Area (ZCTA) levels. It represents a first-of-its kind effort to release information uniformly on this large scale for local areas at 4 geographic levels. Estimates were provided by the Centers for Disease Control and Prevention (CDC), Division of Population Health, Epidemiology and Surveillance Branch. PLACES was funded by the Robert Wood Johnson Foundation (RWJF) in conjunction with the CDC Foundation. The dataset includes estimates for 29 measures: 4 chronic disease-related health risk behaviors, 13 health outcomes, 3 health status, and 9 on using preventive services. These estimates can be used to identify emerging health problems and to help develop and carry out effective, targeted public health prevention activities. Because the small area model cannot detect effects due to local interventions, users are cautioned against using these estimates for program or policy evaluations. Data sources used to generate these model-based estimates include Behavioral Risk Factor Surveillance System (BRFSS) 2019 or 2018 data, Census Bureau 2019 or 2018 county population estimate data, and American Community Survey (ACS) 2015–2019 or 2014–2018 estimates. The 2021 release uses 2019 BRFSS data for 22 measures and 2018 BRFSS data for 7 measures (all teeth lost, dental visits, mammograms, cervical cancer screening, colorectal cancer screening, core preventive services among older adults, and sleeping less than 7 hours a night). Seven measures are based on the 2018 BRFSS because the relevant questions are only asked every other year in the BRFSS. More information about the methodology can be found at www.cdc.gov/places.",
+  "diciBackend" : false,
+  "displayType" : "table",
+  "downloadCount" : 28589,
+  "hideFromCatalog" : false,
+  "hideFromDataJson" : false,
+  "licenseId" : "PUBLIC_DOMAIN",
+  "locked" : false,
+  "newBackend" : true,
+  "numberOfComments" : 0,
+  "oid" : 38914712,
+  "provenance" : "official",
+  "publicationAppendEnabled" : false,
+  "publicationDate" : 1665509178,
+  "publicationGroup" : 18896173,
+  "publicationStage" : "published",
+  "rowsUpdatedAt" : 1664886299,
+  "tableId" : 18896173,
+  "totalTimesRated" : 0,
+  "viewCount" : 12356,
+  "viewLastModified" : 1790120986,
+  "viewType" : "tabular",
+  "approvals" : [ {
+    "reviewedAt" : 1668513420,
+    "reviewedAutomatically" : true,
+    "state" : "approved",
+    "submissionId" : 5102773,
+    "submissionObject" : "public_audience_request",
+    "submissionOutcome" : "change_audience",
+    "submittedAt" : 1668513420,
+    "targetAudience" : "public",
+    "workflowId" : 2100,
+    "submissionDetails" : {
+      "permissionType" : "READ"
+    },
+    "submissionOutcomeApplication" : {
+      "endedAt" : 1668513420,
+      "failureCount" : 0,
+      "startedAt" : 1668513420,
+      "status" : "success"
+    },
+    "submitter" : {
+      "id" : "fjjr-gap9",
+      "displayName" : "CDC UserSA"
+    }
+  } ],
+  "clientContext" : {
+    "clientContextVariables" : [ ],
+    "inheritedVariables" : { }
+  },
+  "columns" : [ {
+    "id" : 566192162,
+    "name" : "Year",
+    "dataTypeName" : "text",
+    "description" : "Year",
+    "fieldName" : "year",
+    "position" : 1,
+    "renderTypeName" : "text",
+    "tableColumnId" : 143893252,
+    "cachedContents" : {
+      "non_null" : "187656",
+      "largest" : "2019",
+      "null" : "0",
+      "top" : [ {
+        "item" : "2019",
+        "count" : "137368"
+      }, {
+        "item" : "2018",
+        "count" : "50288"
+      } ],
+      "smallest" : "2018",
+      "count" : "187656",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 566192163,
+    "name" : "StateAbbr",
+    "dataTypeName" : "text",
+    "description" : "State abbreviation",
+    "fieldName" : "stateabbr",
+    "position" : 2,
+    "renderTypeName" : "text",
+    "tableColumnId" : 143893253,
+    "cachedContents" : {
+      "non_null" : "187656",
+      "largest" : "WY",
+      "null" : "0",
+      "top" : [ {
+        "item" : "TX",
+        "count" : "15240"
+      }, {
+        "item" : "GA",
+        "count" : "9540"
+      }, {
+        "item" : "VA",
+        "count" : "7980"
+      }, {
+        "item" : "KY",
+        "count" : "7200"
+      }, {
+        "item" : "MO",
+        "count" : "6900"
+      }, {
+        "item" : "KS",
+        "count" : "6300"
+      }, {
+        "item" : "IL",
+        "count" : "6120"
+      }, {
+        "item" : "NC",
+        "count" : "6000"
+      }, {
+        "item" : "IA",
+        "count" : "5940"
+      }, {
+        "item" : "TN",
+        "count" : "5700"
+      }, {
+        "item" : "NE",
+        "count" : "5580"
+      }, {
+        "item" : "IN",
+        "count" : "5520"
+      }, {
+        "item" : "OH",
+        "count" : "5280"
+      }, {
+        "item" : "MN",
+        "count" : "5220"
+      }, {
+        "item" : "MI",
+        "count" : "4980"
+      }, {
+        "item" : "MS",
+        "count" : "4920"
+      }, {
+        "item" : "OK",
+        "count" : "4620"
+      }, {
+        "item" : "AR",
+        "count" : "4500"
+      }, {
+        "item" : "WI",
+        "count" : "4320"
+      }, {
+        "item" : "AL",
+        "count" : "4020"
+      } ],
+      "smallest" : "AK",
+      "count" : "187656",
+      "cardinality" : "52"
+    },
+    "format" : { }
+  }, {
+    "id" : 566192164,
+    "name" : "StateDesc",
+    "dataTypeName" : "text",
+    "description" : "State Name",
+    "fieldName" : "statedesc",
+    "position" : 3,
+    "renderTypeName" : "text",
+    "tableColumnId" : 143893254,
+    "cachedContents" : {
+      "non_null" : "187656",
+      "largest" : "Wyoming",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Texas",
+        "count" : "15240"
+      }, {
+        "item" : "Georgia",
+        "count" : "9540"
+      }, {
+        "item" : "Virginia",
+        "count" : "7980"
+      }, {
+        "item" : "Kentucky",
+        "count" : "7200"
+      }, {
+        "item" : "Missouri",
+        "count" : "6900"
+      }, {
+        "item" : "Kansas",
+        "count" : "6300"
+      }, {
+        "item" : "Illinois",
+        "count" : "6120"
+      }, {
+        "item" : "North Carolina",
+        "count" : "6000"
+      }, {
+        "item" : "Iowa",
+        "count" : "5940"
+      }, {
+        "item" : "Tennessee",
+        "count" : "5700"
+      }, {
+        "item" : "Nebraska",
+        "count" : "5580"
+      }, {
+        "item" : "Indiana",
+        "count" : "5520"
+      }, {
+        "item" : "Ohio",
+        "count" : "5280"
+      }, {
+        "item" : "Minnesota",
+        "count" : "5220"
+      }, {
+        "item" : "Michigan",
+        "count" : "4980"
+      }, {
+        "item" : "Mississippi",
+        "count" : "4920"
+      }, {
+        "item" : "Oklahoma",
+        "count" : "4620"
+      }, {
+        "item" : "Arkansas",
+        "count" : "4500"
+      }, {
+        "item" : "Wisconsin",
+        "count" : "4320"
+      }, {
+        "item" : "Pennsylvania",
+        "count" : "4020"
+      } ],
+      "smallest" : "Alabama",
+      "count" : "187656",
+      "cardinality" : "52"
+    },
+    "format" : { }
+  }, {
+    "id" : 566192165,
+    "name" : "LocationName",
+    "dataTypeName" : "text",
+    "description" : "County name",
+    "fieldName" : "locationname",
+    "position" : 4,
+    "renderTypeName" : "text",
+    "tableColumnId" : 143893255,
+    "cachedContents" : {
+      "non_null" : "187596",
+      "largest" : "Ziebach",
+      "null" : "60",
+      "top" : [ {
+        "item" : "Washington",
+        "count" : "1860"
+      }, {
+        "item" : "Jefferson",
+        "count" : "1560"
+      }, {
+        "item" : "Franklin",
+        "count" : "1500"
+      }, {
+        "item" : "Jackson",
+        "count" : "1440"
+      }, {
+        "item" : "Lincoln",
+        "count" : "1440"
+      }, {
+        "item" : "Madison",
+        "count" : "1200"
+      }, {
+        "item" : "Montgomery",
+        "count" : "1080"
+      }, {
+        "item" : "Clay",
+        "count" : "1080"
+      }, {
+        "item" : "Union",
+        "count" : "1036"
+      }, {
+        "item" : "Marion",
+        "count" : "1020"
+      }, {
+        "item" : "Monroe",
+        "count" : "1020"
+      }, {
+        "item" : "Wayne",
+        "count" : "960"
+      }, {
+        "item" : "Grant",
+        "count" : "900"
+      }, {
+        "item" : "Greene",
+        "count" : "840"
+      }, {
+        "item" : "Warren",
+        "count" : "796"
+      }, {
+        "item" : "Carroll",
+        "count" : "780"
+      }, {
+        "item" : "Marshall",
+        "count" : "720"
+      }, {
+        "item" : "Adams",
+        "count" : "720"
+      }, {
+        "item" : "Lee",
+        "count" : "720"
+      }, {
+        "item" : "Polk",
+        "count" : "720"
+      } ],
+      "smallest" : "Abbeville",
+      "count" : "187656",
+      "cardinality" : "1839"
+    },
+    "format" : { }
+  }, {
+    "id" : 566192166,
+    "name" : "DataSource",
+    "dataTypeName" : "text",
+    "description" : "Data source",
+    "fieldName" : "datasource",
+    "position" : 5,
+    "renderTypeName" : "text",
+    "tableColumnId" : 143893256,
+    "cachedContents" : {
+      "non_null" : "187656",
+      "largest" : "BRFSS",
+      "null" : "0",
+      "top" : [ {
+        "item" : "BRFSS",
+        "count" : "187656"
+      } ],
+      "smallest" : "BRFSS",
+      "count" : "187656",
+      "cardinality" : "1"
+    },
+    "format" : { }
+  }, {
+    "id" : 566192167,
+    "name" : "Category",
+    "dataTypeName" : "text",
+    "description" : "Topic",
+    "fieldName" : "category",
+    "position" : 6,
+    "renderTypeName" : "text",
+    "tableColumnId" : 143893257,
+    "cachedContents" : {
+      "non_null" : "187656",
+      "largest" : "Prevention",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Health Outcomes",
+        "count" : "81214"
+      }, {
+        "item" : "Prevention",
+        "count" : "62692"
+      }, {
+        "item" : "Health Risk Behaviors",
+        "count" : "25018"
+      }, {
+        "item" : "Health Status",
+        "count" : "18732"
+      } ],
+      "smallest" : "Health Outcomes",
+      "count" : "187656",
+      "cardinality" : "4"
+    },
+    "format" : { }
+  }, {
+    "id" : 566192168,
+    "name" : "Measure",
+    "dataTypeName" : "text",
+    "description" : "Measure full name",
+    "fieldName" : "measure",
+    "position" : 7,
+    "renderTypeName" : "text",
+    "tableColumnId" : 143893258,
+    "cachedContents" : {
+      "non_null" : "187656",
+      "largest" : "Visits to doctor for routine checkup within the past year among adults aged >=18 years",
+      "null" : "0",
+      "top" : [ {
+        "item" : "All teeth lost among adults aged >=65 years",
+        "count" : "6286"
+      }, {
+        "item" : "Cervical cancer screening among adult women aged 21-65 years",
+        "count" : "6286"
+      }, {
+        "item" : "Fecal occult blood test, sigmoidoscopy, or colonoscopy among adults aged 50-75 years",
+        "count" : "6286"
+      }, {
+        "item" : "Mammography use among women aged 50-74 years",
+        "count" : "6286"
+      }, {
+        "item" : "Older adult men aged >=65 years who are up to date on a core set of clinical preventive services: Flu shot past year, PPV shot ever, Colorectal cancer screening",
+        "count" : "6286"
+      }, {
+        "item" : "Older adult women aged >=65 years who are up to date on a core set of clinical preventive services: Flu shot past year, PPV shot ever, Colorectal cancer screening, and Mammogram past 2 years",
+        "count" : "6286"
+      }, {
+        "item" : "Sleeping less than 7 hours among adults aged >=18 years",
+        "count" : "6286"
+      }, {
+        "item" : "Visits to dentist or dental clinic among adults aged >=18 years",
+        "count" : "6286"
+      }, {
+        "item" : "Coronary heart disease among adults aged >=18 years",
+        "count" : "6244"
+      }, {
+        "item" : "Current asthma among adults aged >=18 years",
+        "count" : "6244"
+      }, {
+        "item" : "Current lack of health insurance among adults aged 18-64 years",
+        "count" : "6244"
+      }, {
+        "item" : "Current smoking among adults aged >=18 years",
+        "count" : "6244"
+      }, {
+        "item" : "Depression among adults aged >=18 years",
+        "count" : "6244"
+      }, {
+        "item" : "Diagnosed diabetes among adults aged >=18 years",
+        "count" : "6244"
+      }, {
+        "item" : "Fair or poor self-rated health status among adults aged >=18 years",
+        "count" : "6244"
+      }, {
+        "item" : "Physical health not good for >=14 days among adults aged >=18 years",
+        "count" : "6244"
+      }, {
+        "item" : "High blood pressure among adults aged >=18 years",
+        "count" : "6244"
+      }, {
+        "item" : "High cholesterol among adults aged >=18 years who have been screened in the past 5 years",
+        "count" : "6244"
+      }, {
+        "item" : "Visits to doctor for routine checkup within the past year among adults aged >=18 years",
+        "count" : "6244"
+      }, {
+        "item" : "Mental health not good for >=14 days among adults aged >=18 years",
+        "count" : "6244"
+      } ],
+      "smallest" : "All teeth lost among adults aged >=65 years",
+      "count" : "187656",
+      "cardinality" : "30"
+    },
+    "format" : { }
+  }, {
+    "id" : 566192169,
+    "name" : "Data_Value_Unit",
+    "dataTypeName" : "text",
+    "description" : "The data value unit, such as \"%\" for percentage",
+    "fieldName" : "data_value_unit",
+    "position" : 8,
+    "renderTypeName" : "text",
+    "tableColumnId" : 143893259,
+    "cachedContents" : {
+      "non_null" : "187656",
+      "largest" : "%",
+      "null" : "0",
+      "top" : [ {
+        "item" : "%",
+        "count" : "187656"
+      } ],
+      "smallest" : "%",
+      "count" : "187656",
+      "cardinality" : "1"
+    },
+    "format" : { }
+  }, {
+    "id" : 566192170,
+    "name" : "Data_Value_Type",
+    "dataTypeName" : "text",
+    "description" : "The data type, such as age-adjusted prevalence or crude prevalence",
+    "fieldName" : "data_value_type",
+    "position" : 9,
+    "renderTypeName" : "text",
+    "tableColumnId" : 143893260,
+    "cachedContents" : {
+      "non_null" : "187656",
+      "largest" : "Crude prevalence",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Age-adjusted prevalence",
+        "count" : "93828"
+      }, {
+        "item" : "Crude prevalence",
+        "count" : "93828"
+      } ],
+      "smallest" : "Age-adjusted prevalence",
+      "count" : "187656",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 566192171,
+    "name" : "Data_Value",
+    "dataTypeName" : "number",
+    "description" : "Data Value, such as 14.7",
+    "fieldName" : "data_value",
+    "position" : 10,
+    "renderTypeName" : "number",
+    "tableColumnId" : 143893261,
+    "cachedContents" : {
+      "non_null" : "187656",
+      "largest" : "93.2",
+      "null" : "0",
+      "top" : [ {
+        "item" : "6.7",
+        "count" : "893"
+      }, {
+        "item" : "6.6",
+        "count" : "892"
+      }, {
+        "item" : "3.0",
+        "count" : "759"
+      }, {
+        "item" : "3.2",
+        "count" : "748"
+      }, {
+        "item" : "3.1",
+        "count" : "733"
+      }, {
+        "item" : "2.9",
+        "count" : "719"
+      }, {
+        "item" : "6.5",
+        "count" : "681"
+      }, {
+        "item" : "3.4",
+        "count" : "666"
+      }, {
+        "item" : "2.8",
+        "count" : "662"
+      }, {
+        "item" : "3.3",
+        "count" : "650"
+      }, {
+        "item" : "6.8",
+        "count" : "638"
+      }, {
+        "item" : "2.7",
+        "count" : "635"
+      }, {
+        "item" : "3.5",
+        "count" : "608"
+      }, {
+        "item" : "6.4",
+        "count" : "592"
+      }, {
+        "item" : "10.1",
+        "count" : "573"
+      }, {
+        "item" : "6.3",
+        "count" : "560"
+      }, {
+        "item" : "9.4",
+        "count" : "558"
+      }, {
+        "item" : "9.9",
+        "count" : "557"
+      }, {
+        "item" : "8.3",
+        "count" : "553"
+      }, {
+        "item" : "10.0",
+        "count" : "545"
+      } ],
+      "smallest" : "1.8",
+      "count" : "187656",
+      "cardinality" : "902"
+    },
+    "format" : { }
+  }, {
+    "id" : 566192172,
+    "name" : "Data_Value_Footnote_Symbol",
+    "dataTypeName" : "text",
+    "description" : "Footnote symbol",
+    "fieldName" : "data_value_footnote_symbol",
+    "position" : 11,
+    "renderTypeName" : "text",
+    "tableColumnId" : 143893262,
+    "cachedContents" : {
+      "non_null" : "0",
+      "null" : "187656",
+      "count" : "187656",
+      "cardinality" : "0"
+    },
+    "format" : { }
+  }, {
+    "id" : 566192173,
+    "name" : "Data_Value_Footnote",
+    "dataTypeName" : "text",
+    "description" : "Footnote text",
+    "fieldName" : "data_value_footnote",
+    "position" : 12,
+    "renderTypeName" : "text",
+    "tableColumnId" : 143893263,
+    "cachedContents" : {
+      "non_null" : "0",
+      "null" : "187656",
+      "count" : "187656",
+      "cardinality" : "0"
+    },
+    "format" : { }
+  }, {
+    "id" : 566192174,
+    "name" : "Low_Confidence_Limit",
+    "dataTypeName" : "number",
+    "description" : "Low confidence limit",
+    "fieldName" : "low_confidence_limit",
+    "position" : 13,
+    "renderTypeName" : "number",
+    "tableColumnId" : 143893264,
+    "cachedContents" : {
+      "non_null" : "187656",
+      "largest" : "92.6",
+      "null" : "0",
+      "top" : [ {
+        "item" : "6.3",
+        "count" : "1045"
+      }, {
+        "item" : "6.4",
+        "count" : "927"
+      }, {
+        "item" : "3.0",
+        "count" : "813"
+      }, {
+        "item" : "2.8",
+        "count" : "797"
+      }, {
+        "item" : "2.7",
+        "count" : "791"
+      }, {
+        "item" : "2.9",
+        "count" : "787"
+      }, {
+        "item" : "6.2",
+        "count" : "768"
+      }, {
+        "item" : "2.6",
+        "count" : "762"
+      }, {
+        "item" : "3.1",
+        "count" : "746"
+      }, {
+        "item" : "3.2",
+        "count" : "719"
+      }, {
+        "item" : "9.3",
+        "count" : "697"
+      }, {
+        "item" : "2.5",
+        "count" : "695"
+      }, {
+        "item" : "9.1",
+        "count" : "680"
+      }, {
+        "item" : "8.8",
+        "count" : "673"
+      }, {
+        "item" : "9.6",
+        "count" : "672"
+      }, {
+        "item" : "9.5",
+        "count" : "671"
+      }, {
+        "item" : "9.4",
+        "count" : "670"
+      }, {
+        "item" : "6.1",
+        "count" : "667"
+      }, {
+        "item" : "9.2",
+        "count" : "656"
+      }, {
+        "item" : "8.6",
+        "count" : "655"
+      } ],
+      "smallest" : "1.6",
+      "count" : "187656",
+      "cardinality" : "899"
+    },
+    "format" : {
+      "precision" : "1"
+    }
+  }, {
+    "id" : 566192175,
+    "name" : "High_Confidence_Limit",
+    "dataTypeName" : "number",
+    "description" : "High confidence limit",
+    "fieldName" : "high_confidence_limit",
+    "position" : 14,
+    "renderTypeName" : "number",
+    "tableColumnId" : 143893265,
+    "cachedContents" : {
+      "non_null" : "187656",
+      "largest" : "93.7",
+      "null" : "0",
+      "top" : [ {
+        "item" : "7.0",
+        "count" : "844"
+      }, {
+        "item" : "6.9",
+        "count" : "785"
+      }, {
+        "item" : "3.3",
+        "count" : "685"
+      }, {
+        "item" : "3.2",
+        "count" : "683"
+      }, {
+        "item" : "3.5",
+        "count" : "665"
+      }, {
+        "item" : "3.4",
+        "count" : "663"
+      }, {
+        "item" : "7.1",
+        "count" : "628"
+      }, {
+        "item" : "3.1",
+        "count" : "625"
+      }, {
+        "item" : "6.8",
+        "count" : "604"
+      }, {
+        "item" : "3.6",
+        "count" : "602"
+      }, {
+        "item" : "3.0",
+        "count" : "588"
+      }, {
+        "item" : "3.7",
+        "count" : "553"
+      }, {
+        "item" : "6.7",
+        "count" : "550"
+      }, {
+        "item" : "6.6",
+        "count" : "550"
+      }, {
+        "item" : "3.8",
+        "count" : "538"
+      }, {
+        "item" : "2.9",
+        "count" : "529"
+      }, {
+        "item" : "10.5",
+        "count" : "503"
+      }, {
+        "item" : "6.5",
+        "count" : "502"
+      }, {
+        "item" : "10.6",
+        "count" : "499"
+      }, {
+        "item" : "8.8",
+        "count" : "495"
+      } ],
+      "smallest" : "2.0",
+      "count" : "187656",
+      "cardinality" : "910"
+    },
+    "format" : {
+      "precision" : "1"
+    }
+  }, {
+    "id" : 566192176,
+    "name" : "TotalPopulation",
+    "dataTypeName" : "number",
+    "description" : "Total population of census 2019 estimates",
+    "fieldName" : "totalpopulation",
+    "position" : 15,
+    "renderTypeName" : "number",
+    "tableColumnId" : 143893266,
+    "cachedContents" : {
+      "non_null" : "187656",
+      "largest" : "328239523",
+      "null" : "0",
+      "top" : [ {
+        "item" : "2530",
+        "count" : "180"
+      }, {
+        "item" : "14651",
+        "count" : "180"
+      }, {
+        "item" : "3583",
+        "count" : "120"
+      }, {
+        "item" : "18582",
+        "count" : "120"
+      }, {
+        "item" : "13753",
+        "count" : "120"
+      }, {
+        "item" : "2356",
+        "count" : "120"
+      }, {
+        "item" : "17148",
+        "count" : "120"
+      }, {
+        "item" : "47188",
+        "count" : "120"
+      }, {
+        "item" : "10803",
+        "count" : "120"
+      }, {
+        "item" : "18386",
+        "count" : "120"
+      }, {
+        "item" : "7152",
+        "count" : "120"
+      }, {
+        "item" : "12873",
+        "count" : "120"
+      }, {
+        "item" : "10641",
+        "count" : "120"
+      }, {
+        "item" : "10725",
+        "count" : "120"
+      }, {
+        "item" : "6203",
+        "count" : "120"
+      }, {
+        "item" : "8600",
+        "count" : "120"
+      }, {
+        "item" : "36649",
+        "count" : "120"
+      }, {
+        "item" : "12095",
+        "count" : "120"
+      }, {
+        "item" : "19465",
+        "count" : "120"
+      }, {
+        "item" : "35734",
+        "count" : "120"
+      } ],
+      "smallest" : "86",
+      "count" : "187656",
+      "cardinality" : "3089"
+    },
+    "format" : { }
+  }, {
+    "id" : 566192179,
+    "name" : "LocationID",
+    "dataTypeName" : "text",
+    "description" : "County FIPS",
+    "fieldName" : "locationid",
+    "position" : 18,
+    "renderTypeName" : "text",
+    "tableColumnId" : 143893269,
+    "cachedContents" : {
+      "non_null" : "187656",
+      "largest" : "59",
+      "null" : "0",
+      "top" : [ {
+        "item" : "16025",
+        "count" : "60"
+      }, {
+        "item" : "48085",
+        "count" : "60"
+      }, {
+        "item" : "31007",
+        "count" : "60"
+      }, {
+        "item" : "48145",
+        "count" : "60"
+      }, {
+        "item" : "51115",
+        "count" : "60"
+      }, {
+        "item" : "50003",
+        "count" : "60"
+      }, {
+        "item" : "48181",
+        "count" : "60"
+      }, {
+        "item" : "08099",
+        "count" : "60"
+      }, {
+        "item" : "13157",
+        "count" : "60"
+      }, {
+        "item" : "36067",
+        "count" : "60"
+      }, {
+        "item" : "53063",
+        "count" : "60"
+      }, {
+        "item" : "29155",
+        "count" : "60"
+      }, {
+        "item" : "20165",
+        "count" : "60"
+      }, {
+        "item" : "51083",
+        "count" : "60"
+      }, {
+        "item" : "19095",
+        "count" : "60"
+      }, {
+        "item" : "28017",
+        "count" : "60"
+      }, {
+        "item" : "48069",
+        "count" : "60"
+      }, {
+        "item" : "48257",
+        "count" : "60"
+      }, {
+        "item" : "40001",
+        "count" : "60"
+      }, {
+        "item" : "05089",
+        "count" : "60"
+      } ],
+      "smallest" : "01001",
+      "count" : "187656",
+      "cardinality" : "3143"
+    },
+    "format" : { }
+  }, {
+    "id" : 566192180,
+    "name" : "CategoryID",
+    "dataTypeName" : "text",
+    "description" : "Identifier for Topic/Category",
+    "fieldName" : "categoryid",
+    "position" : 19,
+    "renderTypeName" : "text",
+    "tableColumnId" : 143893270,
+    "cachedContents" : {
+      "non_null" : "187656",
+      "largest" : "RISKBEH",
+      "null" : "0",
+      "top" : [ {
+        "item" : "HLTHOUT",
+        "count" : "81214"
+      }, {
+        "item" : "PREVENT",
+        "count" : "62692"
+      }, {
+        "item" : "RISKBEH",
+        "count" : "25018"
+      }, {
+        "item" : "HLTHSTAT",
+        "count" : "18732"
+      } ],
+      "smallest" : "HLTHOUT",
+      "count" : "187656",
+      "cardinality" : "4"
+    },
+    "format" : { }
+  }, {
+    "id" : 566192181,
+    "name" : "MeasureId",
+    "dataTypeName" : "text",
+    "description" : "Measure identifier",
+    "fieldName" : "measureid",
+    "position" : 20,
+    "renderTypeName" : "text",
+    "tableColumnId" : 143893271,
+    "cachedContents" : {
+      "non_null" : "187656",
+      "largest" : "TEETHLOST",
+      "null" : "0",
+      "top" : [ {
+        "item" : "CERVICAL",
+        "count" : "6286"
+      }, {
+        "item" : "MAMMOUSE",
+        "count" : "6286"
+      }, {
+        "item" : "COREM",
+        "count" : "6286"
+      }, {
+        "item" : "COREW",
+        "count" : "6286"
+      }, {
+        "item" : "COLON_SCREEN",
+        "count" : "6286"
+      }, {
+        "item" : "SLEEP",
+        "count" : "6286"
+      }, {
+        "item" : "DENTAL",
+        "count" : "6286"
+      }, {
+        "item" : "TEETHLOST",
+        "count" : "6286"
+      }, {
+        "item" : "CHECKUP",
+        "count" : "6244"
+      }, {
+        "item" : "CHOLSCREEN",
+        "count" : "6244"
+      }, {
+        "item" : "COPD",
+        "count" : "6244"
+      }, {
+        "item" : "ACCESS2",
+        "count" : "6244"
+      }, {
+        "item" : "DEPRESSION",
+        "count" : "6244"
+      }, {
+        "item" : "DIABETES",
+        "count" : "6244"
+      }, {
+        "item" : "GHLTH",
+        "count" : "6244"
+      }, {
+        "item" : "HIGHCHOL",
+        "count" : "6244"
+      }, {
+        "item" : "KIDNEY",
+        "count" : "6244"
+      }, {
+        "item" : "LPA",
+        "count" : "6244"
+      }, {
+        "item" : "MHLTH",
+        "count" : "6244"
+      }, {
+        "item" : "OBESITY",
+        "count" : "6244"
+      } ],
+      "smallest" : "ACCESS2",
+      "count" : "187656",
+      "cardinality" : "30"
+    },
+    "format" : { }
+  }, {
+    "id" : 566192182,
+    "name" : "DataValueTypeID",
+    "dataTypeName" : "text",
+    "description" : "Identifier for the data value type",
+    "fieldName" : "datavaluetypeid",
+    "position" : 21,
+    "renderTypeName" : "text",
+    "tableColumnId" : 143893272,
+    "cachedContents" : {
+      "non_null" : "187656",
+      "largest" : "CrdPrv",
+      "null" : "0",
+      "top" : [ {
+        "item" : "AgeAdjPrv",
+        "count" : "93828"
+      }, {
+        "item" : "CrdPrv",
+        "count" : "93828"
+      } ],
+      "smallest" : "AgeAdjPrv",
+      "count" : "187656",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 566192183,
+    "name" : "Short_Question_Text",
+    "dataTypeName" : "text",
+    "description" : "Measure short name",
+    "fieldName" : "short_question_text",
+    "position" : 22,
+    "renderTypeName" : "text",
+    "tableColumnId" : 143893273,
+    "cachedContents" : {
+      "non_null" : "187656",
+      "largest" : "Taking BP Medication",
+      "null" : "0",
+      "top" : [ {
+        "item" : "All Teeth Lost",
+        "count" : "6286"
+      }, {
+        "item" : "Cervical Cancer Screening",
+        "count" : "6286"
+      }, {
+        "item" : "Colorectal Cancer Screening",
+        "count" : "6286"
+      }, {
+        "item" : "Core preventive services for older men",
+        "count" : "6286"
+      }, {
+        "item" : "Core preventive services for older women",
+        "count" : "6286"
+      }, {
+        "item" : "Dental Visit",
+        "count" : "6286"
+      }, {
+        "item" : "Mammography",
+        "count" : "6286"
+      }, {
+        "item" : "Sleep <7 hours",
+        "count" : "6286"
+      }, {
+        "item" : "Obesity",
+        "count" : "6244"
+      }, {
+        "item" : "COPD",
+        "count" : "6244"
+      }, {
+        "item" : "Physical Health",
+        "count" : "6244"
+      }, {
+        "item" : "Physical Inactivity",
+        "count" : "6244"
+      }, {
+        "item" : "Coronary Heart Disease",
+        "count" : "6244"
+      }, {
+        "item" : "Current Asthma",
+        "count" : "6244"
+      }, {
+        "item" : "Current Smoking",
+        "count" : "6244"
+      }, {
+        "item" : "Taking BP Medication",
+        "count" : "6244"
+      }, {
+        "item" : "Depression",
+        "count" : "6244"
+      }, {
+        "item" : "Diabetes",
+        "count" : "6244"
+      }, {
+        "item" : "General Health",
+        "count" : "6244"
+      }, {
+        "item" : "Health Insurance",
+        "count" : "6244"
+      } ],
+      "smallest" : "All Teeth Lost",
+      "count" : "187656",
+      "cardinality" : "30"
+    },
+    "format" : { }
+  }, {
+    "id" : 566192184,
+    "name" : "Geolocation",
+    "dataTypeName" : "point",
+    "description" : "Geolocation",
+    "fieldName" : "geolocation",
+    "position" : 23,
+    "renderTypeName" : "point",
+    "tableColumnId" : 143893274,
+    "cachedContents" : {
+      "non_null" : "187596",
+      "null" : "60",
+      "top" : [ {
+        "item" : {
+          "coordinates" : [ -84.61678131, 35.42505427 ],
+          "type" : "Point"
+        },
+        "count" : "60"
+      }, {
+        "item" : {
+          "coordinates" : [ -89.91912732, 31.91319071 ],
+          "type" : "Point"
+        },
+        "count" : "60"
+      }, {
+        "item" : {
+          "coordinates" : [ -100.2700105, 34.96489439 ],
+          "type" : "Point"
+        },
+        "count" : "60"
+      }, {
+        "item" : {
+          "coordinates" : [ -95.14683174, 39.78793247 ],
+          "type" : "Point"
+        },
+        "count" : "60"
+      }, {
+        "item" : {
+          "coordinates" : [ -78.81216946, 37.37250672 ],
+          "type" : "Point"
+        },
+        "count" : "60"
+      }, {
+        "item" : {
+          "coordinates" : [ -71.71586918, 42.91527242 ],
+          "type" : "Point"
+        },
+        "count" : "60"
+      }, {
+        "item" : {
+          "coordinates" : [ -99.22629725, 30.7177995 ],
+          "type" : "Point"
+        },
+        "count" : "60"
+      }, {
+        "item" : {
+          "coordinates" : [ -123.7731891, 47.15012295 ],
+          "type" : "Point"
+        },
+        "count" : "60"
+      }, {
+        "item" : {
+          "coordinates" : [ -87.64140133, 46.4314455 ],
+          "type" : "Point"
+        },
+        "count" : "60"
+      }, {
+        "item" : {
+          "coordinates" : [ -91.73847851, 40.41042604 ],
+          "type" : "Point"
+        },
+        "count" : "60"
+      }, {
+        "item" : {
+          "coordinates" : [ -84.99898798, 41.39806132 ],
+          "type" : "Point"
+        },
+        "count" : "60"
+      }, {
+        "item" : {
+          "coordinates" : [ -78.36552402, 35.51765445 ],
+          "type" : "Point"
+        },
+        "count" : "60"
+      }, {
+        "item" : {
+          "coordinates" : [ -85.07827652, 46.07888704 ],
+          "type" : "Point"
+        },
+        "count" : "60"
+      }, {
+        "item" : {
+          "coordinates" : [ -80.56142803, 25.61427046 ],
+          "type" : "Point"
+        },
+        "count" : "60"
+      }, {
+        "item" : {
+          "coordinates" : [ -90.30893924, 35.20802432 ],
+          "type" : "Point"
+        },
+        "count" : "60"
+      }, {
+        "item" : {
+          "coordinates" : [ -93.89206062, 33.31104739 ],
+          "type" : "Point"
+        },
+        "count" : "60"
+      }, {
+        "item" : {
+          "coordinates" : [ -116.6012435, 48.2999159 ],
+          "type" : "Point"
+        },
+        "count" : "60"
+      }, {
+        "item" : {
+          "coordinates" : [ -68.64941505, 45.40052436 ],
+          "type" : "Point"
+        },
+        "count" : "60"
+      }, {
+        "item" : {
+          "coordinates" : [ -73.74944844, 41.42647155 ],
+          "type" : "Point"
+        },
+        "count" : "60"
+      }, {
+        "item" : {
+          "coordinates" : [ -94.93773575, 47.97351099 ],
+          "type" : "Point"
+        },
+        "count" : "60"
+      } ],
+      "count" : "187656",
+      "cardinality" : "3142"
+    },
+    "format" : { }
+  } ],
+  "grants" : [ {
+    "inherited" : false,
+    "type" : "viewer",
+    "flags" : [ "public" ]
+  } ],
+  "license" : {
+    "name" : "Public Domain"
+  },
+  "metadata" : {
+    "custom_fields" : {
+      "Common Core" : {
+        "Contact Email" : "places@cdc.gov",
+        "Homepage" : "http://www.cdc.gov/nccdphp/dph/",
+        "Described By" : "https://chronicdata.cdc.gov/dataset/PLACES-Local-Data-for-Better-Health-County-Data-20/swc5-untb",
+        "References" : "https://www.cdc.gov/places/measure-definitions/index.html",
+        "Contact Name" : "PLACES Public Inquiries",
+        "Issued" : "7/27/2023",
+        "Program Code" : "009:020",
+        "Publisher" : "Centers for Disease Control and Prevention",
+        "Bureau Code" : "009:20",
+        "Public Access Level" : "public"
+      },
+      "Common Core 3" : {
+        "Contact Email" : "places@cdc.gov",
+        "Described By" : "https://chronicdata.cdc.gov/dataset/PLACES-Local-Data-for-Better-Health-County-Data-20/swc5-untb",
+        "Contact Name" : "PLACES Public Inquiries",
+        "Program Code" : "009:020",
+        "Restriction Status" : "public",
+        "Publisher" : "Centers for Disease Control and Prevention",
+        "Bureau Code" : "009:20",
+        "Public Access Level" : "public"
+      },
+      "Dataset Information" : {
+        "Glossary/Methodology " : "http://www.cdc.gov/places/"
+      }
+    },
+    "availableDisplayTypes" : [ "table", "fatrow", "page" ]
+  },
+  "owner" : {
+    "id" : "fjjr-gap9",
+    "displayName" : "CDC UserSA",
+    "screenName" : "CDC UserSA",
+    "type" : "interactive",
+    "flags" : [ "acceptedEula", "mayBeStoriesCoOwner" ]
+  },
+  "query" : { },
+  "rights" : [ "read" ],
+  "tableAuthor" : {
+    "id" : "fjjr-gap9",
+    "displayName" : "CDC UserSA",
+    "screenName" : "CDC UserSA",
+    "type" : "interactive",
+    "flags" : [ "acceptedEula", "mayBeStoriesCoOwner" ]
+  },
+  "tags" : [ "places", "county", "brfss", "prevalence", "risk", "behaviors", "outcomes", "prevention", "health", "status" ],
+  "flags" : [ "default", "ownerMayBeContacted", "restorable", "restorePossibleForType" ]
+}

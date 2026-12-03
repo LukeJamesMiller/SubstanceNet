@@ -1,0 +1,14 @@
+{
+  "url": "https://data.cdc.gov/resource/swc5-untb.json?locationid=01001&year=2023&%24where=measureid%20in%20%28%27BINGE%27%2C%27DEPRESSION%27%2C%27CSMOKING%27%29&%24order=measureid%2Cdatavaluetypeid&%24limit=10",
+  "method": "GET",
+  "retrieved_at_utc": "2026-12-03T03:13:02.195468+00:00",
+  "status": 200,
+  "headers": {
+    "Content-Type": "application/json;charset=utf-8",
+    "Last-Modified": "Thu, 04 Dec 2025 10:35:59 GMT"
+  },
+  "bytes": 3543,
+  "sha256": "e4f80121c82b6851e4a5ae9dbe0bf334939988f4367a28f49913d54b236fa635",
+  "credential_pattern_matches": 0,
+  "body": "county-period.body"
+}

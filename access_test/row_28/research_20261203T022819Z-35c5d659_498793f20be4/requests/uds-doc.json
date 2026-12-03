@@ -1,0 +1,16 @@
+{
+  "address": "https://data.hrsa.gov/topics/health-centers/uds",
+  "method": "GET",
+  "utc": "2026-12-03T03:14:09+00:00",
+  "user_agent": "SubstanceNet-collector (research dataset; University of Missouri-Kansas City)",
+  "status": 200,
+  "Content-Type": "text/html; charset=utf-8",
+  "bytes": 82510,
+  "sha256": "c2a2002faa5d5a47889837df171b70d3176c230a84fa5ecd720d7972837070c8",
+  "quarantine": "substancenet-row28-quarantine-dh9ks9aw",
+  "redaction_count": 2,
+  "sanitized_sha256": "c3d81f7a48bc574cca850a48e701aaa586aa5038fd729217130f89ba5e664e48",
+  "sanitized_bytes": 82532,
+  "redaction_method": "Replace matched incidental credential values only.",
+  "body_path": "evidence/uds-doc.sanitized.body"
+}

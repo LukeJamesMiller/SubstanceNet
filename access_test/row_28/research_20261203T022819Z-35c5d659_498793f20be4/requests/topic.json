@@ -1,0 +1,16 @@
+{
+  "address": "https://data.hrsa.gov/topics/health-centers",
+  "method": "GET",
+  "utc": "2026-12-03T03:12:27+00:00",
+  "user_agent": "SubstanceNet-collector (research dataset; University of Missouri-Kansas City)",
+  "status": 200,
+  "Content-Type": "text/html; charset=utf-8",
+  "bytes": 98363,
+  "sha256": "47499bf8990cbae9ffcfbf04b99a0be05a14526363bbbd3c36d2703ac1a62f7d",
+  "quarantine": "substancenet-row28-quarantine-a3081cf0",
+  "redaction_count": 2,
+  "sanitized_sha256": "567c57db4a49219e9f2c74780153d76522c8ba33095dc120de47846ac36a71e2",
+  "sanitized_bytes": 98385,
+  "redaction_method": "Replace matched incidental credential values only.",
+  "body_path": "evidence/topic.sanitized.body"
+}

@@ -10,7 +10,7 @@ Access test. No source list has been fixed. No collector, snapshot, or dataset c
 
 ## Finished
 
-29 of 61 candidate rows have been investigated: 21 Ready, five Deferred and three awaiting Luke for the primary route.
+32 of 61 candidate rows have been investigated: 24 Ready, five Deferred and three awaiting Luke for the primary route.
 
 - [Row 1: Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk](access_test/row_01/record.md). Ready. Four file requests returned data.
 - [Row 2: Census county population estimates](access_test/row_02/record.md). Ready by bulk file. The main workbook and the suggested extension for age, sex, and race returned data in separate tests. Neither file route needs a key.
@@ -39,7 +39,7 @@ Access test. No source list has been fixed. No collector, snapshot, or dataset c
 
 - [Row 21: DEA NFLIS-Drug public data](access_test/row_21/research_20261203T022819Z-35c5d659_32f1cda76e12/record.md). Needs Luke. The public archive index lists 16 years (2007–2022). The publication guide requires written authorization for distribution for a fee. Q-013 concerns free redistribution only. No account is needed for the ZIP.
 
-[`access_test/progress.json`](access_test/progress.json) indexes investigated rows. [`access_test/SUMMARY.md`](access_test/SUMMARY.md) lists all 61 candidates. Row 28 and rows 31 through 61 remain untested. Two suggested extensions remain uninvestigated: rows 36 and 46.
+[`access_test/progress.json`](access_test/progress.json) indexes investigated rows. [`access_test/SUMMARY.md`](access_test/SUMMARY.md) lists all 61 candidates. Row 31 and rows 34 through 61 remain untested. Two suggested extensions remain uninvestigated: rows 36 and 46.
 
 ## Recovery
 
@@ -82,6 +82,10 @@ The previous run stopped on the HUD User API token exposure in `da57bab`. The CD
 - **[CMS Provider of Services file](access_test/row_29/research_20261203T022819Z-35c5d659_c5757f3d645f/record.md) — Ready.** All three dated Q4 2025 samples returned a record. The methodology pages returned application shells and the CSV header gave no length. The three catalog titles declare public-domain use. Use the methodology PDFs and resources metadata. Verify the conflicting Q1 2025 QIES CSV label before using that file. Original pre-2017 release dates, missing quarters in 2017 and 2018, jurisdiction coverage and complete storage requirements remain unverified.
 - **[SAMHSA treatment facility listings](access_test/row_30/research_20261203T022819Z-35c5d659_9645a24ca7ae/record.md) — Deferred.** The 2023 and 2024 directory pages, library search, SAMHSA policy, privacy and disclaimer requests returned HTTP 403. FindTreatment.gov returned a shell for its terms page. HHS documents annual substance use and mental health site directory editions for 2017–2024. The public access label does not establish publication terms. On discovery of an official attachment or changed access, check the annual file terms and size before a test. Do not apply for the current API or use current locations in place of historical sites.
 
+- **[HRSA health center sites](access_test/row_28/research_20261203T022819Z-35c5d659_498793f20be4/record.md) — Ready.** The direct workbook has 18,384 distinct site IDs, all refreshed December 2, 2026. The direct-file notice imposes no usage limitations. The locator shell and catalog archives did not establish a historical site release. The reused agency policy leads returned 403/404. The service guide could not be extracted locally. Seek a dated site inventory; do not backdate the current locations.
+- **[CDC PLACES](access_test/row_32/research_20261203T022819Z-35c5d659_61f630071b82/record.md) — Ready.** The public-domain county API returned crude and age-adjusted estimates for three measures in Autauga County for survey year 2023. The 2025 release lacks Kentucky and Pennsylvania for that survey year. Four CDC documentation pages returned HTTP 403; six CSV header responses reported zero length. Recheck methodology against accessible official documentation and measure release sizes if selected.
+- **[Census Small Area Health Insurance Estimates](access_test/row_33/research_20261203T022819Z-35c5d659_87ca2ee69467/record.md) — Ready.** The Census open-data and citation terms cover the annual archives. The 2013 updated file returned 245,154 county records for 3,143 county identifiers. All 78 Kalawao rows retained the published dot for percent uninsured and its margin. The old interactive address redirected to an application shell. Use the files; verify original 2014 and 2015 release dates and year-specific boundary and methodology notes. Do not count directory timestamps as original publication dates.
+
 Luke’s operator controls at `0644590` approve ordinary attribution, source citation and non-endorsement conditions. Record and observe those conditions. They do not, on their own, require another permission request.
 
 ## In progress
@@ -100,25 +104,25 @@ Q-001 through Q-012 have been acted on. No owner-supplied access test evidence i
 
 ## Next work
 
-Test untouched candidates starting with HRSA health center sites. Choose independent hosts where possible. The CDC WONDER droplet and coverage limitations remain separate technical work. Collection still waits for the fixed-source-list ruling.
+Test untouched candidates starting with HRSA Area Health Resources Files. Choose independent hosts where possible. The CDC WONDER droplet and coverage limitations remain separate technical work. Collection still waits for the fixed-source-list ruling.
 
 <!-- substancenet-supervisor-status:start -->
 ## Supervisor Status
 
 - **State:** running
 - **Run:** 20261203T022819Z-35c5d659
-- **Updated (UTC):** 2026-12-03T03:09:23.994372+00:00
-- **Completed work units:** 4
-- **Source progress:** 26/61 investigated; 20 Ready; 4 Deferred; 2 Needs Luke; 0 No route; 0 Out
+- **Updated (UTC):** 2026-12-03T03:16:16.336781+00:00
+- **Completed work units:** 5
+- **Source progress:** 29/61 investigated; 21 Ready; 5 Deferred; 3 Needs Luke; 0 No route; 0 Out
 - **Run report path:** results/20261203T022819Z-35c5d659.md
-- **Run API estimate:** $12.789839
-- **Project API estimate:** $75.475342
+- **Run API estimate:** $15.776745
+- **Project API estimate:** $78.462249
 
 **Latest source investigations (subject to coordinator review)**
 
-Row 27: partial. Source API-call limit reached. Preserved artifacts require review.
-Row 29: complete. Recommend Ready. CMS publishes separate public-domain QIES, iQIES, and Clinical Laboratories files. A dated Q4 2025 API request returned one provider or laboratory record for each family. The catalog lists 30 QIES, 9 iQIES, and 30 Clinical Laboratories quarters within 2017–2025. QIES and Clinical Laboratories lack Q1–Q3 of 2017 and 2018 in the catalog. Original pre-2017 publication dates and full bulk sizes remain unverified. The Q1 2025 QIES CSV has conflicting file and documentation labels; its dated API returned a hospital record, but the CSV was not downloaded. All 24 request records and 23 saved bodies passed offline provenance and size checks. No bulk file was downloaded.
-Row 30: partial. Recommend Deferred. Official HHS metadata identify 2017–2024 SAMHSA site directories for substance use and mental health treatment, plus 2016 candidates. These directories list facilities and services; annual survey summaries are not substitutes. The 2023 and 2024 SAMHSA report pages and the library search returned HTTP 403. No direct attachment, applicable reuse terms, 2025 edition, or latest release dated before January 2017 was verified. FindTreatment.gov documents current CSV and Excel search exports and a separate API that requires an application, but no historical route was verified. No live facility data were requested. All 24 documentation responses passed size and hash checks, and credential-pattern scans found no matches. Next step: verify reuse terms and test an official annual attachment when a new link or changed access becomes available.
+Row 28: complete. Recommend Ready for the direct HRSA workbook. The product-specific notice says “Usage limitations: None.” The workbook returned HTTP 200 and passed validation: 5,698,909 bytes, 18,384 distinct site IDs, and a single December 2, 2026 refresh date. The CSV exceeded 10 MB and was tested by headers only. No 2017–2025 or preceding site snapshot was verified. No locator, GIS feature, or registered API data were requested. Validation covered 21 request records and 19 saved bodies, including 15 credential-value redactions in seven website responses. No site data were altered.
+Row 32: complete. Recommend Ready. The public-domain CDC API returned six prevalence estimates for Autauga County, Alabama, in BRFSS year 2023, without credentials. Six county releases labeled 2020–2025 contain survey years 2017–2023. Kentucky and Pennsylvania are absent from the 2023 survey-year subset of the 2025 release. All 24 request records and 18 saved bodies passed offline validation. Four CDC documentation pages returned HTTP 403, and six CSV header checks gave no usable file sizes. No bulk data were downloaded.
+Row 33: partial. Source API-call limit reached. Preserved artifacts require review.
 
 **Reason**
 

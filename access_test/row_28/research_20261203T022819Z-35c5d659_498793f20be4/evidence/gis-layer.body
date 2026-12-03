@@ -1,0 +1,832 @@
+{
+ "currentVersion": 11.3,
+ "cimVersion": "3.3.0",
+ "id": 0,
+ "name": "Health Care Service Delivery Sites",
+ "type": "Feature Layer",
+ "description": "For more than 45 years, HRSA-supported health centers have provided comprehensive, culturally competent, quality primary health care services to medically underserved communities and vulnerable populations. Health Care Service Delivery Sites (HCSD) are community-based and patient-directed organizations that serve populations with limited access to health care, including low-income populations, the uninsured, those with limited English proficiency, migrant and seasonal farmworkers, individuals and families experiencing homelessness, and those living in public housing.",
+ "geometryType": "esriGeometryPoint",
+ "sourceSpatialReference": {
+  "wkid": 4326,
+  "latestWkid": 4326,
+  "xyTolerance": 8.983152841195215E-9,
+  "zTolerance": 0.001,
+  "mTolerance": 0.001,
+  "falseX": -400,
+  "falseY": -400,
+  "xyUnits": 9.999999999999999E8,
+  "falseZ": -100000,
+  "zUnits": 10000,
+  "falseM": -100000,
+  "mUnits": 10000
+ },
+ "copyrightText": "",
+ "parentLayer": null,
+ "subLayers": [],
+ "minScale": 0,
+ "maxScale": 0,
+ "drawingInfo": {
+  "renderer": {
+   "type": "simple",
+   "symbol": {
+    "type": "esriPMS",
+    "url": "0402af9622567614b7254b949b578059",
+    "imageData": "iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABFklEQVQokaXRu0oDQRQG4P+fnSUxpUUKiRIlTSqF9dILdpaCeGt8AKs8QHqtfAet7BQrC0nnZX0CMUOEIBYpFNRxd+bIBiPIRlD8YaozH+dwjsYfo/8FutFYKdGFJolVCAoiOPMijckr85AD11EUprrXIhBBuI1AtejcrSaX2nPV6QH6AmXd20H2GQAhCR2sByBAWZF7ADa/AYEsKlEbaeBvUq+7tZHKi7GmTpGSgjrNjUQqC/EV5dRTMXh7NjDvyqkaKEUQNg88joQ8YDaED7fC1+Dc0x33uwt2c2D88u6ws1BdBrgmRN17Z8l+KQ5T2xy61okLs34/P3UixAroZwA2HtPR/dk4ToaCQScA2ftM++fD/SYf0xhp+iJB6IYAAAAASUVORK5CYII=",
+    "contentType": "image/png",
+    "width": 9,
+    "height": 9,
+    "angle": 0,
+    "xoffset": 0,
+    "yoffset": 0
+   }
+  },
+  "scaleSymbols": false,
+  "transparency": 0,
+  "labelingInfo": null
+ },
+ "defaultVisibility": true,
+ "extent": {
+  "xmin": -180,
+  "ymin": -90,
+  "xmax": 180,
+  "ymax": 90,
+  "spatialReference": {
+   "wkid": 4326,
+   "latestWkid": 4326,
+   "xyTolerance": 8.983152841195215E-9,
+   "zTolerance": 0.001,
+   "mTolerance": 0.001,
+   "falseX": -400,
+   "falseY": -400,
+   "xyUnits": 9.999999999999999E8,
+   "falseZ": -100000,
+   "zUnits": 10000,
+   "falseM": -100000,
+   "mUnits": 10000
+  }
+ },
+ "hasAttachments": false,
+ "htmlPopupType": "esriServerHTMLPopupTypeAsHTMLText",
+ "displayField": "SITE_NM",
+ "typeIdField": null,
+ "subtypeFieldName": null,
+ "subtypeField": null,
+ "defaultSubtypeCode": null,
+ "fields": [
+  {
+   "name": "OBJECTID",
+   "type": "esriFieldTypeOID",
+   "alias": "OBJECTID",
+   "domain": null
+  },
+  {
+   "name": "SHAPE",
+   "type": "esriFieldTypeGeometry",
+   "alias": "SHAPE",
+   "domain": null
+  },
+  {
+   "name": "HCC_FCT_ID",
+   "type": "esriFieldTypeInteger",
+   "alias": "HCC_FCT_ID",
+   "domain": null
+  },
+  {
+   "name": "SITE_SOURCE_ID",
+   "type": "esriFieldTypeString",
+   "alias": "SITE_SOURCE_ID",
+   "length": 50,
+   "domain": null
+  },
+  {
+   "name": "SITE_NM",
+   "type": "esriFieldTypeString",
+   "alias": "SITE_NM",
+   "length": 255,
+   "domain": null
+  },
+  {
+   "name": "UDS_NUM",
+   "type": "esriFieldTypeString",
+   "alias": "UDS_NUM",
+   "length": 15,
+   "domain": null
+  },
+  {
+   "name": "SITE_PHONE_NUM",
+   "type": "esriFieldTypeString",
+   "alias": "SITE_PHONE_NUM",
+   "length": 25,
+   "domain": null
+  },
+  {
+   "name": "SITE_URL",
+   "type": "esriFieldTypeString",
+   "alias": "SITE_URL",
+   "length": 250,
+   "domain": null
+  },
+  {
+   "name": "TOT_OPER_HR_PER_WEEK",
+   "type": "esriFieldTypeSingle",
+   "alias": "TOT_OPER_HR_PER_WEEK",
+   "domain": null
+  },
+  {
+   "name": "HCC_GRANTEE_ID",
+   "type": "esriFieldTypeString",
+   "alias": "HCC_GRANTEE_ID",
+   "length": 1,
+   "domain": null
+  },
+  {
+   "name": "GRANTEE_SOURCE_ID",
+   "type": "esriFieldTypeString",
+   "alias": "GRANTEE_SOURCE_ID",
+   "length": 50,
+   "domain": null
+  },
+  {
+   "name": "GRANT_NUM",
+   "type": "esriFieldTypeString",
+   "alias": "GRANT_NUM",
+   "length": 10,
+   "domain": null
+  },
+  {
+   "name": "GRANTEE_NM",
+   "type": "esriFieldTypeString",
+   "alias": "GRANTEE_NM",
+   "length": 100,
+   "domain": null
+  },
+  {
+   "name": "GRANTEE_ORG_DESC",
+   "type": "esriFieldTypeString",
+   "alias": "GRANTEE_ORG_DESC",
+   "length": 100,
+   "domain": null
+  },
+  {
+   "name": "MHC_SUB_PROG_IND",
+   "type": "esriFieldTypeString",
+   "alias": "MHC_SUB_PROG_IND",
+   "length": 1,
+   "domain": null
+  },
+  {
+   "name": "CH_SUB_PROG_IND",
+   "type": "esriFieldTypeString",
+   "alias": "CH_SUB_PROG_IND",
+   "length": 1,
+   "domain": null
+  },
+  {
+   "name": "SBHC_SUB_PROG_IND",
+   "type": "esriFieldTypeString",
+   "alias": "SBHC_SUB_PROG_IND",
+   "length": 1,
+   "domain": null
+  },
+  {
+   "name": "PHPC_SUB_PROG_IND",
+   "type": "esriFieldTypeString",
+   "alias": "PHPC_SUB_PROG_IND",
+   "length": 1,
+   "domain": null
+  },
+  {
+   "name": "HCH_SUB_PROG_IND",
+   "type": "esriFieldTypeString",
+   "alias": "HCH_SUB_PROG_IND",
+   "length": 1,
+   "domain": null
+  },
+  {
+   "name": "SITE_ADDRESS_ID",
+   "type": "esriFieldTypeInteger",
+   "alias": "SITE_ADDRESS_ID",
+   "domain": null
+  },
+  {
+   "name": "SITE_ADDRESS_SOURCE_ID",
+   "type": "esriFieldTypeString",
+   "alias": "SITE_ADDRESS_SOURCE_ID",
+   "length": 50,
+   "domain": null
+  },
+  {
+   "name": "SITE_ESR_SOURCE_ID",
+   "type": "esriFieldTypeString",
+   "alias": "SITE_ESR_SOURCE_ID",
+   "length": 50,
+   "domain": null
+  },
+  {
+   "name": "SITE_DATA_SOURCE",
+   "type": "esriFieldTypeString",
+   "alias": "SITE_DATA_SOURCE",
+   "length": 10,
+   "domain": null
+  },
+  {
+   "name": "SITE_ADDRESS",
+   "type": "esriFieldTypeString",
+   "alias": "SITE_ADDRESS",
+   "length": 100,
+   "domain": null
+  },
+  {
+   "name": "SITE_CITY",
+   "type": "esriFieldTypeString",
+   "alias": "SITE_CITY",
+   "length": 50,
+   "domain": null
+  },
+  {
+   "name": "SITE_STATE_ABBR",
+   "type": "esriFieldTypeString",
+   "alias": "SITE_STATE_ABBR",
+   "length": 2,
+   "domain": null
+  },
+  {
+   "name": "SITE_ZIP_CD",
+   "type": "esriFieldTypeString",
+   "alias": "SITE_ZIP_CD",
+   "length": 25,
+   "domain": null
+  },
+  {
+   "name": "US_MEXICO_BORDER_100KM_IND",
+   "type": "esriFieldTypeString",
+   "alias": "US_MEXICO_BORDER_100KM_IND",
+   "length": 1,
+   "domain": null
+  },
+  {
+   "name": "SITE_POP_TYP_DESC",
+   "type": "esriFieldTypeString",
+   "alias": "SITE_POP_TYP_DESC",
+   "length": 150,
+   "domain": null
+  },
+  {
+   "name": "HCC_LOC_SETTING_ID",
+   "type": "esriFieldTypeInteger",
+   "alias": "HCC_LOC_SETTING_ID",
+   "domain": null
+  },
+  {
+   "name": "HCC_LOC_SETTING_DESC",
+   "type": "esriFieldTypeString",
+   "alias": "HCC_LOC_SETTING_DESC",
+   "length": 100,
+   "domain": null
+  },
+  {
+   "name": "HCC_STATUS_ID",
+   "type": "esriFieldTypeInteger",
+   "alias": "HCC_STATUS_ID",
+   "domain": null
+  },
+  {
+   "name": "HCC_STATUS_DESC",
+   "type": "esriFieldTypeString",
+   "alias": "HCC_STATUS_DESC",
+   "length": 100,
+   "domain": null
+  },
+  {
+   "name": "HCC_LOC_ID",
+   "type": "esriFieldTypeInteger",
+   "alias": "HCC_LOC_ID",
+   "domain": null
+  },
+  {
+   "name": "HCC_LOC_DESC",
+   "type": "esriFieldTypeString",
+   "alias": "HCC_LOC_DESC",
+   "length": 50,
+   "domain": null
+  },
+  {
+   "name": "HCC_TYP_ID",
+   "type": "esriFieldTypeInteger",
+   "alias": "HCC_TYP_ID",
+   "domain": null
+  },
+  {
+   "name": "HCC_TYP_DESC",
+   "type": "esriFieldTypeString",
+   "alias": "HCC_TYP_DESC",
+   "length": 50,
+   "domain": null
+  },
+  {
+   "name": "HCC_OPER_ID",
+   "type": "esriFieldTypeInteger",
+   "alias": "HCC_OPER_ID",
+   "domain": null
+  },
+  {
+   "name": "HCC_OPER_DESC",
+   "type": "esriFieldTypeString",
+   "alias": "HCC_OPER_DESC",
+   "length": 50,
+   "domain": null
+  },
+  {
+   "name": "HCC_OPER_SCHD_ID",
+   "type": "esriFieldTypeInteger",
+   "alias": "HCC_OPER_SCHD_ID",
+   "domain": null
+  },
+  {
+   "name": "HCC_OPER_SCHD_DESC",
+   "type": "esriFieldTypeString",
+   "alias": "HCC_OPER_SCHD_DESC",
+   "length": 50,
+   "domain": null
+  },
+  {
+   "name": "HCC_CLND_SCHD_ID",
+   "type": "esriFieldTypeInteger",
+   "alias": "HCC_CLND_SCHD_ID",
+   "domain": null
+  },
+  {
+   "name": "HCC_CLND_SCHD_DIM_DESC",
+   "type": "esriFieldTypeString",
+   "alias": "HCC_CLND_SCHD_DIM_DESC",
+   "length": 50,
+   "domain": null
+  },
+  {
+   "name": "COUNTY_FIPS_CD",
+   "type": "esriFieldTypeString",
+   "alias": "COUNTY_FIPS_CD",
+   "length": 3,
+   "domain": null
+  },
+  {
+   "name": "COUNTY_NM",
+   "type": "esriFieldTypeString",
+   "alias": "COUNTY_NM",
+   "length": 50,
+   "domain": null
+  },
+  {
+   "name": "COUNTY_DESC",
+   "type": "esriFieldTypeString",
+   "alias": "COUNTY_DESC",
+   "length": 50,
+   "domain": null
+  },
+  {
+   "name": "LIST_BOX_COUNTY_NM",
+   "type": "esriFieldTypeString",
+   "alias": "LIST_BOX_COUNTY_NM",
+   "length": 100,
+   "domain": null
+  },
+  {
+   "name": "STATE_COUNTY_FIPS_CD",
+   "type": "esriFieldTypeString",
+   "alias": "STATE_COUNTY_FIPS_CD",
+   "length": 5,
+   "domain": null
+  },
+  {
+   "name": "STATE_FIPS_CD",
+   "type": "esriFieldTypeString",
+   "alias": "STATE_FIPS_CD",
+   "length": 2,
+   "domain": null
+  },
+  {
+   "name": "STATE_NM",
+   "type": "esriFieldTypeString",
+   "alias": "STATE_NM",
+   "length": 50,
+   "domain": null
+  },
+  {
+   "name": "US_SENATE_NM1",
+   "type": "esriFieldTypeString",
+   "alias": "US_SENATE_NM1",
+   "length": 100,
+   "domain": null
+  },
+  {
+   "name": "US_SENATE_NM2",
+   "type": "esriFieldTypeString",
+   "alias": "US_SENATE_NM2",
+   "length": 100,
+   "domain": null
+  },
+  {
+   "name": "REGION_CD",
+   "type": "esriFieldTypeString",
+   "alias": "REGION_CD",
+   "length": 2,
+   "domain": null
+  },
+  {
+   "name": "REGION_NM",
+   "type": "esriFieldTypeString",
+   "alias": "REGION_NM",
+   "length": 50,
+   "domain": null
+  },
+  {
+   "name": "US_MEXICO_BORDER_COUNTY_IND",
+   "type": "esriFieldTypeString",
+   "alias": "US_MEXICO_BORDER_COUNTY_IND",
+   "length": 1,
+   "domain": null
+  },
+  {
+   "name": "CONG_DIST_NUM",
+   "type": "esriFieldTypeString",
+   "alias": "CONG_DIST_NUM",
+   "length": 2,
+   "domain": null
+  },
+  {
+   "name": "CONG_DIST_NM",
+   "type": "esriFieldTypeString",
+   "alias": "CONG_DIST_NM",
+   "length": 50,
+   "domain": null
+  },
+  {
+   "name": "STATE_FIPS_CD_CONG_DIST_NUM",
+   "type": "esriFieldTypeString",
+   "alias": "STATE_FIPS_CD_CONG_DIST_NUM",
+   "length": 4,
+   "domain": null
+  },
+  {
+   "name": "REPRESENTATIVE_NM",
+   "type": "esriFieldTypeString",
+   "alias": "REPRESENTATIVE_NM",
+   "length": 100,
+   "domain": null
+  },
+  {
+   "name": "REPRESENTATIVE_URL",
+   "type": "esriFieldTypeString",
+   "alias": "REPRESENTATIVE_URL",
+   "length": 250,
+   "domain": null
+  },
+  {
+   "name": "BPHC_SITE_NUM",
+   "type": "esriFieldTypeString",
+   "alias": "BPHC_SITE_NUM",
+   "length": 50,
+   "domain": null
+  },
+  {
+   "name": "BHCMISID",
+   "type": "esriFieldTypeString",
+   "alias": "BHCMISID",
+   "length": 1,
+   "domain": null
+  },
+  {
+   "name": "FQHC_LAL_NUM",
+   "type": "esriFieldTypeString",
+   "alias": "FQHC_LAL_NUM",
+   "length": 50,
+   "domain": null
+  },
+  {
+   "name": "FQHC_ORG_NM",
+   "type": "esriFieldTypeString",
+   "alias": "FQHC_ORG_NM",
+   "length": 100,
+   "domain": null
+  },
+  {
+   "name": "FQHC_ADDRESS",
+   "type": "esriFieldTypeString",
+   "alias": "FQHC_ADDRESS",
+   "length": 100,
+   "domain": null
+  },
+  {
+   "name": "FQHC_CITY",
+   "type": "esriFieldTypeString",
+   "alias": "FQHC_CITY",
+   "length": 50,
+   "domain": null
+  },
+  {
+   "name": "FQHC_STATE_ABBR",
+   "type": "esriFieldTypeString",
+   "alias": "FQHC_STATE_ABBR",
+   "length": 2,
+   "domain": null
+  },
+  {
+   "name": "FQHC_ZIP_CD",
+   "type": "esriFieldTypeString",
+   "alias": "FQHC_ZIP_CD",
+   "length": 25,
+   "domain": null
+  },
+  {
+   "name": "FQHC_ADMIN_CONTACT_NM",
+   "type": "esriFieldTypeString",
+   "alias": "FQHC_ADMIN_CONTACT_NM",
+   "length": 50,
+   "domain": null
+  },
+  {
+   "name": "FQHC_ADMIN_CONTACT_PHONE_NUM",
+   "type": "esriFieldTypeString",
+   "alias": "FQHC_ADMIN_CONTACT_PHONE_NUM",
+   "length": 1,
+   "domain": null
+  },
+  {
+   "name": "FQHC_ADMIN_CONTACT_EMAIL",
+   "type": "esriFieldTypeString",
+   "alias": "FQHC_ADMIN_CONTACT_EMAIL",
+   "length": 1,
+   "domain": null
+  },
+  {
+   "name": "RURAL_IND",
+   "type": "esriFieldTypeString",
+   "alias": "RURAL_IND",
+   "length": 1,
+   "domain": null
+  },
+  {
+   "name": "GRANT_SOURCE_ID",
+   "type": "esriFieldTypeString",
+   "alias": "GRANT_SOURCE_ID",
+   "length": 50,
+   "domain": null
+  },
+  {
+   "name": "ADMIN_PHONE_NUM",
+   "type": "esriFieldTypeString",
+   "alias": "ADMIN_PHONE_NUM",
+   "length": 1,
+   "domain": null
+  },
+  {
+   "name": "SITE_FAX_NUM",
+   "type": "esriFieldTypeString",
+   "alias": "SITE_FAX_NUM",
+   "length": 1,
+   "domain": null
+  },
+  {
+   "name": "REGION_ID",
+   "type": "esriFieldTypeInteger",
+   "alias": "REGION_ID",
+   "domain": null
+  },
+  {
+   "name": "STATE_ID",
+   "type": "esriFieldTypeInteger",
+   "alias": "STATE_ID",
+   "domain": null
+  },
+  {
+   "name": "COUNTY_ID",
+   "type": "esriFieldTypeInteger",
+   "alias": "COUNTY_ID",
+   "domain": null
+  },
+  {
+   "name": "CONG_DIST_ID",
+   "type": "esriFieldTypeInteger",
+   "alias": "CONG_DIST_ID",
+   "domain": null
+  },
+  {
+   "name": "CMN_REGION_CD",
+   "type": "esriFieldTypeString",
+   "alias": "CMN_REGION_CD",
+   "length": 2,
+   "domain": null
+  },
+  {
+   "name": "CMN_REGION_NM",
+   "type": "esriFieldTypeString",
+   "alias": "CMN_REGION_NM",
+   "length": 50,
+   "domain": null
+  },
+  {
+   "name": "CMN_STATE_NM",
+   "type": "esriFieldTypeString",
+   "alias": "CMN_STATE_NM",
+   "length": 50,
+   "domain": null
+  },
+  {
+   "name": "CMN_STATE_ABBR",
+   "type": "esriFieldTypeString",
+   "alias": "CMN_STATE_ABBR",
+   "length": 2,
+   "domain": null
+  },
+  {
+   "name": "CMN_STATE_FIPS_CD",
+   "type": "esriFieldTypeString",
+   "alias": "CMN_STATE_FIPS_CD",
+   "length": 2,
+   "domain": null
+  },
+  {
+   "name": "CMN_STATE_COUNTY_FIPS_CD",
+   "type": "esriFieldTypeString",
+   "alias": "CMN_STATE_COUNTY_FIPS_CD",
+   "length": 5,
+   "domain": null
+  },
+  {
+   "name": "CMN_COUNTY_NM_STATE_ABBR",
+   "type": "esriFieldTypeString",
+   "alias": "CMN_COUNTY_NM_STATE_ABBR",
+   "length": 200,
+   "domain": null
+  },
+  {
+   "name": "CMN_CONG_NUM",
+   "type": "esriFieldTypeString",
+   "alias": "CMN_CONG_NUM",
+   "length": 3,
+   "domain": null
+  },
+  {
+   "name": "CMN_STATE_FIPS_CONG_DIST_NUM",
+   "type": "esriFieldTypeString",
+   "alias": "CMN_STATE_FIPS_CONG_DIST_NUM",
+   "length": 4,
+   "domain": null
+  },
+  {
+   "name": "CMN_CONG_DIST_NM",
+   "type": "esriFieldTypeString",
+   "alias": "CMN_CONG_DIST_NM",
+   "length": 50,
+   "domain": null
+  },
+  {
+   "name": "CMN_ZIP_CD",
+   "type": "esriFieldTypeString",
+   "alias": "CMN_ZIP_CD",
+   "length": 5,
+   "domain": null
+  },
+  {
+   "name": "CMN_CITY_NUM",
+   "type": "esriFieldTypeString",
+   "alias": "CMN_CITY_NUM",
+   "length": 200,
+   "domain": null
+  },
+  {
+   "name": "LOC_NAME",
+   "type": "esriFieldTypeString",
+   "alias": "LOC_NAME",
+   "length": 14,
+   "domain": null
+  },
+  {
+   "name": "SCORE",
+   "type": "esriFieldTypeSmallInteger",
+   "alias": "SCORE",
+   "domain": null
+  },
+  {
+   "name": "APPROX_VALUE_CD",
+   "type": "esriFieldTypeString",
+   "alias": "APPROX_VALUE_CD",
+   "length": 1,
+   "domain": null
+  },
+  {
+   "name": "LOC_NAME_DESC",
+   "type": "esriFieldTypeString",
+   "alias": "LOC_NAME_DESC",
+   "length": 100,
+   "domain": null
+  },
+  {
+   "name": "HCP_COVID19_TEST_CAP_STATUS",
+   "type": "esriFieldTypeString",
+   "alias": "HCP_COVID19_TEST_CAP_STATUS",
+   "length": 25,
+   "domain": null
+  },
+  {
+   "name": "HCP_COVID19_DU_TEST_CAP_STATUS",
+   "type": "esriFieldTypeString",
+   "alias": "HCP_COVID19_DU_TEST_CAP_STATUS",
+   "length": 25,
+   "domain": null
+  },
+  {
+   "name": "HCP_COVID19_TELE_CAP_STATUS",
+   "type": "esriFieldTypeString",
+   "alias": "HCP_COVID19_TELE_CAP_STATUS",
+   "length": 25,
+   "domain": null
+  },
+  {
+   "name": "HCP_COVID19_TELEHEALTH_CAP_TXT",
+   "type": "esriFieldTypeString",
+   "alias": "HCP_COVID19_TELEHEALTH_CAP_TXT",
+   "length": 200,
+   "domain": null
+  },
+  {
+   "name": "HCP_COVID19_TEST_CAP",
+   "type": "esriFieldTypeString",
+   "alias": "HCP_COVID19_TEST_CAP",
+   "length": 200,
+   "domain": null
+  }
+ ],
+ "geometryField": {
+  "name": "SHAPE",
+  "type": "esriFieldTypeGeometry",
+  "alias": "SHAPE"
+ },
+ "indexes": null,
+ "subtypes": [],
+ "relationships": [],
+ "canModifyLayer": true,
+ "canScaleSymbols": false,
+ "hasLabels": false,
+ "capabilities": "Map,Query,Data",
+ "maxRecordCount": 2000,
+ "supportsStatistics": true,
+ "supportsExceedsLimitStatistics": true,
+ "supportsAdvancedQueries": true,
+ "supportedQueryFormats": "JSON, geoJSON, PBF",
+ "isDataVersioned": false,
+ "ownershipBasedAccessControlForFeatures": {"allowOthersToQuery": true},
+ "useStandardizedQueries": true,
+ "supportedSpatialRelationships": [
+  "esriSpatialRelIntersects",
+  "esriSpatialRelContains",
+  "esriSpatialRelCrosses",
+  "esriSpatialRelEnvelopeIntersects",
+  "esriSpatialRelIndexIntersects",
+  "esriSpatialRelOverlaps",
+  "esriSpatialRelTouches",
+  "esriSpatialRelWithin",
+  "esriSpatialRelRelation"
+ ],
+ "advancedQueryCapabilities": {
+  "useStandardizedQueries": true,
+  "supportsStatistics": true,
+  "supportsPercentileStatistics": true,
+  "supportsHavingClause": true,
+  "supportsOrderBy": true,
+  "supportsDistinct": true,
+  "supportsCountDistinct": true,
+  "supportsAdvancedQueryRelated": true,
+  "supportsQueryRelatedPagination": true,
+  "supportsPagination": true,
+  "supportsLod": false,
+  "supportsQueryWithLodSR": false,
+  "supportsTrueCurve": true,
+  "supportsQueryWithDatumTransformation": true,
+  "supportsReturningQueryExtent": true,
+  "supportsQueryWithDistance": true,
+  "supportsSqlExpression": true,
+  "supportsTimeRelation": true,
+  "supportsSqlFormat": false,
+  "supportsQueryAnalytic": true,
+  "supportsCurrentUserQueries": true
+ },
+ "supportsDatumTransformation": true,
+ "advancedQueryAnalyticCapabilities": {
+  "supportsLinearRegression": true,
+  "supportsAsync": false,
+  "supportsPercentileAnalytic": true
+ },
+ "dateFieldsTimeReference": null,
+ "preferredTimeReference": null,
+ "datesInUnknownTimezone": false,
+ "hasMetadata": true,
+ "isDataArchived": false,
+ "archivingInfo": {
+  "supportsQueryWithHistoricMoment": false,
+  "startArchivingMoment": -1
+ },
+ "supportsCoordinatesQuantization": true,
+ "supportsDynamicLegends": true,
+ "serviceItemId": "1356225b45994fbda49d7d43863b58ef"
+}

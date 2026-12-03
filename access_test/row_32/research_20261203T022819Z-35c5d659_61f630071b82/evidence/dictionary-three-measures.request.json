@@ -1,0 +1,14 @@
+{
+  "url": "https://data.cdc.gov/resource/m35w-spkz.json?%24where=measureid%20in%20%28%27BINGE%27%2C%27DEPRESSION%27%2C%27CSMOKING%27%29&%24order=measureid&%24limit=4",
+  "method": "GET",
+  "retrieved_at_utc": "2026-12-03T03:13:35.874269+00:00",
+  "status": 200,
+  "headers": {
+    "Content-Type": "application/json;charset=utf-8",
+    "Last-Modified": "Mon, 26 Aug 2024 14:46:23 GMT"
+  },
+  "bytes": 1642,
+  "sha256": "a38623a97b86cf81e95736fdffff9be24abd3735ead8d2d130057b5fb932d8eb",
+  "credential_pattern_matches": 0,
+  "body": "dictionary-three-measures.body"
+}

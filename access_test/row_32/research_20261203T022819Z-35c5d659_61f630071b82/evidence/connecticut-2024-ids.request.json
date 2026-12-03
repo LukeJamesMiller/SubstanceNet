@@ -1,0 +1,14 @@
+{
+  "url": "https://data.cdc.gov/resource/fu4u-a9bh.json?stateabbr=CT&%24select=locationid%2Clocationname%2Ccount%28%2A%29%20as%20source_rows&%24group=locationid%2Clocationname&%24order=locationid&%24limit=30",
+  "method": "GET",
+  "retrieved_at_utc": "2026-12-03T03:13:37.207073+00:00",
+  "status": 200,
+  "headers": {
+    "Content-Type": "application/json;charset=utf-8",
+    "Last-Modified": "Thu, 04 Dec 2025 11:51:28 GMT"
+  },
+  "bytes": 728,
+  "sha256": "1a202064ae542d805d86241a74be22183bd1a1072e8653b7ec2be91d54ac28f8",
+  "credential_pattern_matches": 0,
+  "body": "connecticut-2024-ids.body"
+}

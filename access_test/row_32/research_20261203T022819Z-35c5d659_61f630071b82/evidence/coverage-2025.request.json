@@ -1,0 +1,14 @@
+{
+  "url": "https://data.cdc.gov/resource/swc5-untb.json?%24select=year%2Cstateabbr%2Ccount%28%2A%29%20as%20source_rows%2Ccount%28distinct%20locationid%29%20as%20location_ids&%24group=year%2Cstateabbr&%24order=year%2Cstateabbr&%24limit=150",
+  "method": "GET",
+  "retrieved_at_utc": "2026-12-03T03:13:03.527477+00:00",
+  "status": 200,
+  "headers": {
+    "Content-Type": "application/json;charset=utf-8",
+    "Last-Modified": "Thu, 04 Dec 2025 10:35:59 GMT"
+  },
+  "bytes": 7595,
+  "sha256": "52ed5a33d08eb7a3c05fae522e7c961e3f541e8102217efceef1980c37dcce05",
+  "credential_pattern_matches": 0,
+  "body": "coverage-2025.body"
+}
