@@ -1,0 +1,37 @@
+{
+  "source_row": 22,
+  "source_name": "DEA ARCOS retail drug summary reports",
+  "source_address": "https://www.deadiversion.usdoj.gov/arcos/retail_drug_summary/report_yr_2025.pdf",
+  "request": "GET; no query or form",
+  "retrieved_utc": "2026-12-03T22:21:23.327343+00:00",
+  "sha256": "08d678afd1034cc787770f2c2d24af1fa66cbf444e76ddc3781732797a99770c",
+  "file_name": "report_yr_2025.pdf",
+  "file_bytes": 4907599,
+  "release": "2025 retail drug summary reports",
+  "status_in_source": "subject to updates and corrections",
+  "terms_file": {
+    "path": "access_test/row_22/research_20261203T022819Z-35c5d659_13c714513598/evidence/justice-policy.body",
+    "sha256": "6e0bdc474461049772e6d824980b967d91fd28e5c83f95ff45177b4544322d79",
+    "accepted": false
+  },
+  "native_geography": "registrant ZIP prefix, state or territory, and national",
+  "native_time_step": "quarter and cumulative report period",
+  "coverage_start": "2025-01-01",
+  "coverage_end": "2025-12-31",
+  "collector": {
+    "path": "collectors/dea_arcos.py",
+    "commit": "035f64523ae6b714d5a06b421d7e098fc8aef0b1"
+  },
+  "snapshot": "first-2025-12",
+  "manual_steps": "none",
+  "notes": {
+    "citation": "U.S. Department of Justice, Drug Enforcement Administration, Diversion Control Division, ARCOS Retail Drug Summary Reports. Tables describe distribution, not patient dispensing. Revisions may occur without notice. No agency endorsement implied.",
+    "profile": {
+      "pages": 178,
+      "heading_text_characters": 7808,
+      "first": "2025-01-01",
+      "last": "2025-12-31",
+      "pdf_created": "D:20260723091757-04'00'"
+    }
+  }
+}
