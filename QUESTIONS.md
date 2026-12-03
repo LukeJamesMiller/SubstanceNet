@@ -235,7 +235,7 @@ again.
 
 Acted on: 2026-12-03, d1935f7.
 
-## Q-011 (open)
+## Q-011 (ruled)
 
 Asked: 2026-12-03
 
@@ -257,7 +257,10 @@ Record the geographic-attribution change in 2019. Resolve the conflicting year l
 
 Register the documentation, perform the access test, and record results and technical failures in STATUS.md and the access record. Do not reopen this permission question solely because IQVIA is credited, a separate IQVIA license is absent from the page, or the droplet cannot read a documentation page.
 
-## Q-012 (open)
+Acted on: 2026-12-03, 1454baf.
+
+
+## Q-012 (ruled)
 
 Asked: 2026-12-03
 
@@ -278,3 +281,5 @@ Preserve the original values, definitions, units, geography, and caveats. Retain
 Preserve state-level and prescriber-location attribution, the exclusion of pain-specific buprenorphine formulations, and the exclusion of over-the-counter naloxone. Do not represent a state observation as an independently measured county value.
 
 Register the documentation and record test results and technical failures in STATUS.md and the access record. Do not reopen this permission question solely because IQVIA is credited or a separate IQVIA license is absent from the page.
+
+Acted on: 2026-12-03, 1454baf.
