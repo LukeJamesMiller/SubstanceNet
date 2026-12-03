@@ -1,0 +1,29 @@
+{
+  "source_row": 21,
+  "source_name": "DEA NFLIS-Drug public data",
+  "source_address": "https://www.nflis.deadiversion.usdoj.gov/nflisdata/docs/publications/2015%20Public%20Data.zip",
+  "request": "GET; no query or form",
+  "retrieved_utc": "2026-12-03T21:49:16.517971+00:00",
+  "sha256": "116769ed22e32a92ec3684ef9129c7b820c3d50af6102b2e0c44dd84e4f63704",
+  "file_name": "2015 Public Data.zip",
+  "file_bytes": 1500066,
+  "release": "2015 Public Data; published 10-2017",
+  "status_in_source": "not stated",
+  "terms_file": {
+    "path": "access_test/row_21/research_20261203T022819Z-35c5d659_32f1cda76e12/evidence/nflis-citation.body",
+    "sha256": "0d7270584b7e53f6ba62b6c478a62e39cc2b9e2db3b8a5336844b28a1b0d281e",
+    "accepted": false,
+    "ruling": "Q-013"
+  },
+  "native_geography": "United States and subnational tables; see individual table titles",
+  "native_time_step": "annual",
+  "coverage_start": "2015",
+  "coverage_end": "2015",
+  "snapshot": "check-2025-12",
+  "manual_steps": "none",
+  "notes": "U.S. Drug Enforcement Administration. NFLIS-Drug Public Data Sets. Retrieved from the NFLIS Public Resource Library: nflis.deadiversion.usdoj.gov/publicationsRedesign.xhtml. Retain the suggested citation inside each original table. “However, publications may not be reproduced or distributed for a fee without the specific, written authorization of the DEA within the U.S. Department of Justice.” SubstanceNet distributes these publications without charge.",
+  "collector": {
+    "path": "collectors/dea_nflis.py",
+    "commit": "774e088da30b7a9c5f0180b2a9bc369145cbfcb1"
+  }
+}

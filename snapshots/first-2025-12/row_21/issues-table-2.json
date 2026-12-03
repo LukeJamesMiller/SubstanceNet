@@ -1,0 +1,41 @@
+{
+  "inputs": {
+    "2007 Public Data.zip": "2f13dc47e4df9f40b562187fb047386c4f5e432c9548a0dbcaffc29a40c3377e",
+    "2008 Public Data.zip": "9e05ded9263a2894be0e756ebaddf4f82c62853597181f952c836c65de679559",
+    "2009 Public Data.zip": "097ab053b342f7612d301883e6db4f40350ef5d1a379333e9e76bbb7a5aae5e8",
+    "2010 Public Data.zip": "c709944249aec2c27537cb341d207d44f4348dee6357a9ff9a5ff26e00eee200",
+    "2011 Public Data.zip": "7e9ca4be3529466e6b54f72f535542b9527d56496064fac7f1ab6220b6b2063b",
+    "2012 Public Data.zip": "220b0bae7dba27bee3a4798007f7433fc8ce3e22428e0abc7f35d28b42d1585d",
+    "2013 Public Data.zip": "a6ce66dd77e86fc1eb3bc7736676ce10bb9844df70b9465acb9e9b30a1a9ddc5",
+    "2014 Public Data.zip": "08020fb0c7bf6f4d41abe06d3381259fd222bd634d04a00093730e39e51a7650",
+    "2015 Public Data.zip": "116769ed22e32a92ec3684ef9129c7b820c3d50af6102b2e0c44dd84e4f63704",
+    "2016 Public Data.zip": "e887b011d25e712f8ff0b007aae2d91a9f599f75afa9b02772bd66f6a56e71d1",
+    "2017 Public Data.zip": "ffaa09f0cc69a963d8b81f2328dee8e631a8593292ed1380eb51e9d3e95df411",
+    "2018 Public Data.zip": "a27903e634e258d8aec3d7f94a91031de3ec74fc27640bbab61f506f621b0daf",
+    "2019 Public Data.zip": "e594968cb190c32813e44f7d712f1671b40a8b016301eb690bc26300e9df74db",
+    "2020 Public Data.zip": "c86ef3928d1a9c5842b40af736a181f261a99d956e5872194ff627cb2bec661b",
+    "2021 Public Data.zip": "849edbcf4525a33b916adfff6c4a5579c16a2e65dc4f429827c7533e9f911be2"
+  },
+  "observations": {
+    "2007": 3060,
+    "2008": 3060,
+    "2009": 3060,
+    "2010": 3060,
+    "2011": 3060,
+    "2012": 3060,
+    "2013": 3060,
+    "2014": 3060,
+    "2015": 3060,
+    "2016": 3060,
+    "2017": 3060,
+    "2018": 3060,
+    "2019": 3060,
+    "2020": 3009,
+    "2021": 3060
+  },
+  "flags": {
+    "observed": 45849,
+    "suppressed_by_source": 0
+  },
+  "note": "Only state Table 2 CSVs. No observed count cell has a suppression marker. Preserve differences in raw drug labels across panels. States are not counties."
+}
