@@ -147,7 +147,7 @@ Record the existing successful header checks and available source notices. Apply
 Acted on: 2026-12-03, 4da1d8b.
 
 
-## Q-008 (open)
+## Q-008 (ruled)
 
 Asked: 2026-12-03
 
@@ -164,6 +164,8 @@ Done meanwhile: The two file header requests returned HTTP 200. The 2023 CSV was
 Ruling: Approved for the 2013 workbook and 2023 CSV. I authorize their download, use and public redistribution in SubstanceNet. Proceed with the county-assignment file tests, validate the files, and record their classification years, coverage, citations and release information.
 
 Record the HTTP 403 documentation failures as documentation gaps. Do not require browser copies or another permission request before fetching these approved files.
+
+Acted on: 2026-12-03, b7a434b.
 
 
 ## Q-009 (open)
