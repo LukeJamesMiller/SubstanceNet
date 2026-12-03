@@ -7,6 +7,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 import time
 
+from building_permit_notes import attach
 from census_gazetteer import ROOT, SNAPSHOTS, EVIDENCE, POLICIES, digest, download, policy_section, save_json
 
 YEARS = range(2015, 2026)
@@ -69,6 +70,7 @@ def collect(label, end_month):
         save_json(staging / 'manifest.json', dict(snapshot=label, end_month=end_month,
             snapshot_date=datetime.now(timezone.utc).date().isoformat(), files=manifest))
         staging.rename(destination)
+    attach(label, end_month)
 
 
 if __name__ == '__main__':
