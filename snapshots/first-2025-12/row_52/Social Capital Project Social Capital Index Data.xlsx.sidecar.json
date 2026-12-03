@@ -1,0 +1,35 @@
+{
+  "source_row": 52,
+  "source_name": "Joint Economic Committee social capital index",
+  "source_address": "https://www.lee.senate.gov/wp-content/uploads/media/doc/Social%20Capital%20Project%20Social%20Capital%20Index%20Data.xlsx",
+  "request": "GET; no query or form",
+  "retrieved_utc": "2026-12-03T21:58:59.909920+00:00",
+  "sha256": "6ca4ab4735c615c8962e9307614457a24908f99f82768e9fba12f9b3ea0427d2",
+  "file_name": "Social Capital Project Social Capital Index Data.xlsx",
+  "file_bytes": 2773642,
+  "release": "April 11, 2018",
+  "status_in_source": "not stated",
+  "terms_file": [
+    {
+      "path": "access_test/row_52/research_20261203T022819Z-35c5d659_f57f008f87cd/evidence/lee-privacy.body",
+      "sha256": "c2e337095cba9f63780d4bc49a2d809b18b1e5bc8eb92e632a14deb8c674db16",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_52/research_20261203T022819Z-35c5d659_f57f008f87cd/evidence/geography.body",
+      "sha256": "fc5ea0e8fd94b5f3c705861f266d2b4644a386ec66f7bc5fd53891b1162adb78",
+      "accepted": false
+    }
+  ],
+  "native_geography": "county and state",
+  "native_time_step": "cross-section",
+  "coverage_start": "mixed input periods; no common start",
+  "coverage_end": "mixed input periods; no common end",
+  "collector": {
+    "path": "collectors/jec_social_capital.py",
+    "commit": "464c01523108c30c75440e7c75124055cff02ed4"
+  },
+  "snapshot": "first-2025-12",
+  "manual_steps": "none",
+  "notes": "U.S. Congress, Joint Economic Committee, Social Capital Project. “The Geography of Social Capital in America.” Report prepared by the Vice Chairman’s staff, 115th Cong., 2nd Sess. (April 2018), http://lee.senate.gov/scp/socialcapitalindex."
+}

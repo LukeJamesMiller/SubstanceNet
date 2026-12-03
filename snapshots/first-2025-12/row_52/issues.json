@@ -1,0 +1,68 @@
+{
+  "source_sha256": "6ca4ab4735c615c8962e9307614457a24908f99f82768e9fba12f9b3ea0427d2",
+  "sheets": {
+    "State Index": {
+      "geographies": 51,
+      "flags": {
+        "observed": 714
+      }
+    },
+    "County Index": {
+      "geographies": 3142,
+      "flags": {
+        "observed": 43170,
+        "missing_in_source": 818
+      },
+      "absent_from_release_year_reference": []
+    },
+    "State Index Indicators": {
+      "geographies": 51,
+      "flags": {
+        "observed": 1479
+      }
+    },
+    "County Index Indicators": {
+      "geographies": 3142,
+      "flags": {
+        "observed": 53133,
+        "missing_in_source": 281
+      },
+      "absent_from_release_year_reference": []
+    },
+    "State Indicators Not Used": {
+      "geographies": 51,
+      "flags": {
+        "observed": 2524,
+        "missing_in_source": 26
+      }
+    },
+    "County Indicators Not Used": {
+      "geographies": 3142,
+      "flags": {
+        "observed": 58782,
+        "missing_in_source": 916
+      },
+      "absent_from_release_year_reference": []
+    },
+    "State Benchmarks": {
+      "geographies": 51,
+      "flags": {
+        "observed": 3148,
+        "suppressed_by_source": 102,
+        "missing_in_source": 14
+      }
+    },
+    "County Benchmarks": {
+      "geographies": 3142,
+      "flags": {
+        "observed": 165162,
+        "missing_in_source": 7648,
+        "suppressed_by_source": 6284
+      },
+      "absent_from_release_year_reference": []
+    }
+  },
+  "time": "One cross-section with mixed input periods. No common observation dates. April 11 is publication only.",
+  "geography": "Boundary vintage not stated. The 2018 county roster comparison does not assign a vintage. Two county indicators are state measures.",
+  "missing": "The benchmark headings mark two fields SUPPRESSED in each geography. The Contents sheet explains the omission. Other blanks are not zeros."
+}
