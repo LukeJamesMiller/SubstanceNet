@@ -198,25 +198,31 @@ The owner uploaded `CAINC35.zip` in `ed6fd84`. It is 22,604,331 bytes. Do not co
 
 - Row 47: The national 2020–2024 ZIP advertises 12,370,801,169 bytes. The 1,198 loose table files are a separate route, not additional bytes to add to the ZIP. This edition was released in January 2026. Earlier editions differ in format and their total size is unmeasured. Seven lossless parts would fit the planned release-asset size limit for the measured ZIP. No live upload was tested. Storage awaits Q-031; file access remains Ready. [Evidence](access_test/row_47/research_20261203T193537Z-9fe6a610_0b1947e551e9/supplement.md).
 
-Q-020 awaits the correct version 17 original. Next: assess storage for the CMS Provider of Services file and review the remaining large-source estimates. No collection before the fixed-list ruling.
+- **Row 26:** Two CMS documentation requests returned HTTP 200. The June 2016 enumeration report is aggregate statistics, not a provider snapshot. No in-period monthly original or qualifying predecessor was verified. The November 2026 ZIP size cannot establish historical storage. Check a newly identified dated CMS inventory; do not backdate the registry. [Evidence](access_test/row_26/research_20261203T193537Z-9fe6a610_c70acfe06496/supplement.md).
+
+- **Row 29:** CMS advertises 3,203,754,769 bytes for 29 of 69 identified family-quarters. The 8.92 GB total is an estimate; 40 files are unsized. The Q1 2025 QIES filename still conflicts with its family label. Verify its contents, original release dates and remaining sizes if selected. The three public-domain API tests stand. [Evidence](access_test/row_29/research_20261203T193537Z-9fe6a610_33c6f4b00351/supplement.md).
+
+- **Row 50:** Ten historical versions have 727,842,533 cached rows. Full-width uncompressed CSV separators alone would require 10,896,938,854 bytes. Compressed sizes remain unverified. The nationwide tab returned 403 and the unsigned specification request returned 401. Three Box preview copies have sanitized receipts but their originals were not preserved in private quarantine. The worker exhausted its call limit. The historical route passes; seek an official dated county release and check its terms before testing the newer product. [Evidence](access_test/row_50/research_20261203T193537Z-9fe6a610_93497959a100/supplement.md).
+
+Q-020 awaits the correct version 17 original. The Provider of Services and Form 477 storage decisions concern collection only. No fixed source list is approved.
 
 <!-- substancenet-supervisor-status:start -->
 ## Supervisor Status
 
 - **State:** running
 - **Run:** 20261203T193537Z-9fe6a610
-- **Updated (UTC):** 2026-12-03T20:09:02.386209+00:00
-- **Completed work units:** 5
+- **Updated (UTC):** 2026-12-03T20:17:57.592994+00:00
+- **Completed work units:** 6
 - **Source progress:** 61/61 investigated; 51 Ready; 8 Deferred; 1 Needs Luke; 0 No route; 1 Out
 - **Run report path:** results/20261203T193537Z-9fe6a610.md
-- **Run API estimate:** $13.654714
-- **Project API estimate:** $122.458423
+- **Run API estimate:** $16.308722
+- **Project API estimate:** $125.112430
 
 **Latest source investigations (subject to coordinator review)**
 
-Row 14: complete. Registered the supplied Q-011 browser documentation, verified all six package checksums, and independently revalidated the archived 2018 test with 2,881 unique county identifiers. Row 14 remains Ready on the official CDC Archives route. The browser notes document the 2019 shift from pharmacy to prescriber location, but the archived page title says 2019 and its table caption says 2018. That table remains unusable until the conflict is resolved. The current CSV button was not activated, so no export address or numerical response was verified. The earlier droplet HTTP 403 stands. No HTTP requests were made.
-Row 18: complete. Validated ten CMS resource receipts against the saved catalog. The eight current 2017–2024 provider CSVs total 5,611,680,182 advertised bytes. The largest is 786,130,236 bytes, below GitHub’s 2 GiB per-release-asset cap. Adding the current 2014 reissue gives a planning total of 6,191,276,688 bytes, but that reissue is not the verified original predecessor. No 2025 CSV was listed, and the full historical release inventory remains unverified. Recommend publishing selected original CSVs unchanged as GitHub Release assets, subject to Luke’s storage ruling and fixed-source-list approval. No network requests, collection, or uploads occurred.
-Row 47: complete. Validated the retained evidence offline. The 2020–2024 national ZIP advertises 12,370,801,169 bytes. The 1,198 separately listed table files total about 48.39 GB uncompressed. These are alternative delivery routes, not additive storage requirements; exact ZIP membership and revision equivalence remain unverified. The measured ZIP would require 132 ordinary Git parts, which fixes the file limit but not repository size, or seven lossless GitHub Release assets if Luke approves. The supplement quantifies whole-table and county-row filters, explains what aggregation would discard, and distinguishes the January 2026 publication from the 2017–2025 release window. Total historical storage remains unmeasured. The existing bulk route remains Ready. No network requests or downloads were made.
+Row 26: complete. Verified no CMS NPPES monthly provider snapshot dated January 2017–December 2025 and no preceding full release. Two official CMS documentation pages returned HTTP 200 but provided no historical snapshot inventory. The June 2016 link is for aggregate enumeration statistics, not provider records. The November 2026 ZIP advertises 1,130,479,129 bytes and fits in one GitHub Release asset. The 123.22 GB figure for 108 monthly files plus a baseline is a current-size scenario, not measured historical storage. Offline validation reproduced the calculations and found no residual detected credentials in the public artifacts. No ZIP body was requested. Defer a storage ruling until dated originals and their sizes are verified.
+Row 29: complete. Validated 10 retained receipts and obtained 24 new CMS metadata responses without downloading bulk data. CMS advertises 3,203,754,769 bytes for 29 of the 69 listed in-period CSVs; 40 remain unsized. The full payload is estimated at 8.92 GB, not measured. The 21-file Q4-only option is fully sized at 2,695,733,452 advertised bytes and omits 48 quarterly files. The supplement compares all four storage options and recommends unchanged public GitHub Release assets if Luke selects the full source. Original publication dates, qualifying predecessors, and the conflicting Q1 2025 QIES filename remain unverified. The offline validator reproduced both generated files byte for byte.
+Row 50: partial. Source API-call limit reached. Preserved artifacts require review.
 
 **Reason**
 

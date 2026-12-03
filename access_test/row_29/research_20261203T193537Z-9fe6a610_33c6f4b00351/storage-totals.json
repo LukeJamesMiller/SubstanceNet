@@ -1,0 +1,247 @@
+{
+  "new_metadata_requests": 24,
+  "retained_metadata_receipts": 10,
+  "all_catalogued": {
+    "listed_csvs": 90,
+    "sized_csvs": 34,
+    "unsized_csvs": 56,
+    "advertised_known_bytes": 3928592004,
+    "largest_known_bytes": 238101556,
+    "known_90_MiB_git_parts": 62,
+    "known_files_over_ordinary_git_blob_limit": 18,
+    "known_files_below_release_asset_limit": 34
+  },
+  "in_period_observation": {
+    "listed_csvs": 69,
+    "sized_csvs": 29,
+    "unsized_csvs": 40,
+    "advertised_known_bytes": 3203754769,
+    "largest_known_bytes": 217293360,
+    "known_90_MiB_git_parts": 51,
+    "known_files_over_ordinary_git_blob_limit": 15,
+    "known_files_below_release_asset_limit": 29
+  },
+  "candidate_predecessor_quarters": {
+    "listed_csvs": 2,
+    "sized_csvs": 2,
+    "unsized_csvs": 0,
+    "advertised_known_bytes": 253984073,
+    "largest_known_bytes": 151594704,
+    "known_90_MiB_git_parts": 4,
+    "known_files_over_ordinary_git_blob_limit": 1,
+    "known_files_below_release_asset_limit": 2
+  },
+  "catalog_modified_in_period_among_observations_in_period_not_publication_date": {
+    "listed_csvs": 37,
+    "sized_csvs": 17,
+    "unsized_csvs": 20,
+    "advertised_known_bytes": 1166866401,
+    "largest_known_bytes": 112543496,
+    "known_90_MiB_git_parts": 23,
+    "known_files_over_ordinary_git_blob_limit": 5,
+    "known_files_below_release_asset_limit": 17
+  },
+  "annual_filter": {
+    "listed_csvs": 21,
+    "sized_csvs": 21,
+    "unsized_csvs": 0,
+    "advertised_known_bytes": 2695733452,
+    "largest_known_bytes": 217293360,
+    "known_90_MiB_git_parts": 41,
+    "known_files_over_ordinary_git_blob_limit": 14,
+    "known_files_below_release_asset_limit": 21
+  },
+  "annual_filter_omits": {
+    "listed_csvs": 48,
+    "sized_csvs": 8,
+    "unsized_csvs": 40,
+    "advertised_known_bytes": 508021317,
+    "largest_known_bytes": 212639778,
+    "known_90_MiB_git_parts": 10,
+    "known_files_over_ordinary_git_blob_limit": 1,
+    "known_files_below_release_asset_limit": 8
+  },
+  "illustrative_aggregation_not_observations": {
+    "assumed_county_codes_per_family_quarter": 3235,
+    "family_quarters": 69,
+    "illustrative_rows": 223215,
+    "illustrative_max_ascii_csv_bytes": 7589356
+  },
+  "family_in_period": {
+    "qies": {
+      "listed_csvs": 30,
+      "sized_csvs": 10,
+      "unsized_csvs": 20,
+      "advertised_known_bytes": 951781153,
+      "largest_known_bytes": 112543496,
+      "known_90_MiB_git_parts": 16,
+      "known_files_over_ordinary_git_blob_limit": 5,
+      "known_files_below_release_asset_limit": 10
+    },
+    "iqies": {
+      "listed_csvs": 9,
+      "sized_csvs": 9,
+      "unsized_csvs": 0,
+      "advertised_known_bytes": 350559350,
+      "largest_known_bytes": 84037163,
+      "known_90_MiB_git_parts": 9,
+      "known_files_over_ordinary_git_blob_limit": 0,
+      "known_files_below_release_asset_limit": 9
+    },
+    "clia": {
+      "listed_csvs": 30,
+      "sized_csvs": 10,
+      "unsized_csvs": 20,
+      "advertised_known_bytes": 1901414266,
+      "largest_known_bytes": 217293360,
+      "known_90_MiB_git_parts": 26,
+      "known_files_over_ordinary_git_blob_limit": 10,
+      "known_files_below_release_asset_limit": 10
+    }
+  },
+  "strata_for_planning_estimate_only": [
+    {
+      "listed_csvs": 26,
+      "sized_csvs": 8,
+      "unsized_csvs": 18,
+      "advertised_known_bytes": 816107405,
+      "largest_known_bytes": 112543496,
+      "known_90_MiB_git_parts": 14,
+      "known_files_over_ordinary_git_blob_limit": 5,
+      "known_files_below_release_asset_limit": 8,
+      "family": "qies",
+      "observation_era": "2017\u20132024",
+      "planning_bytes": 2652349066
+    },
+    {
+      "listed_csvs": 4,
+      "sized_csvs": 2,
+      "unsized_csvs": 2,
+      "advertised_known_bytes": 135673748,
+      "largest_known_bytes": 84236809,
+      "known_90_MiB_git_parts": 2,
+      "known_files_over_ordinary_git_blob_limit": 0,
+      "known_files_below_release_asset_limit": 2,
+      "family": "qies",
+      "observation_era": "2025",
+      "planning_bytes": 271347496
+    },
+    {
+      "listed_csvs": 5,
+      "sized_csvs": 5,
+      "unsized_csvs": 0,
+      "advertised_known_bytes": 97491608,
+      "largest_known_bytes": 42165079,
+      "known_90_MiB_git_parts": 5,
+      "known_files_over_ordinary_git_blob_limit": 0,
+      "known_files_below_release_asset_limit": 5,
+      "family": "iqies",
+      "observation_era": "2017\u20132024",
+      "planning_bytes": 97491608
+    },
+    {
+      "listed_csvs": 4,
+      "sized_csvs": 4,
+      "unsized_csvs": 0,
+      "advertised_known_bytes": 253067742,
+      "largest_known_bytes": 84037163,
+      "known_90_MiB_git_parts": 4,
+      "known_files_over_ordinary_git_blob_limit": 0,
+      "known_files_below_release_asset_limit": 4,
+      "family": "iqies",
+      "observation_era": "2025",
+      "planning_bytes": 253067742
+    },
+    {
+      "listed_csvs": 26,
+      "sized_csvs": 8,
+      "unsized_csvs": 18,
+      "advertised_known_bytes": 1471481128,
+      "largest_known_bytes": 211274629,
+      "known_90_MiB_git_parts": 20,
+      "known_files_over_ordinary_git_blob_limit": 8,
+      "known_files_below_release_asset_limit": 8,
+      "family": "clia",
+      "observation_era": "2017\u20132024",
+      "planning_bytes": 4782313666
+    },
+    {
+      "listed_csvs": 4,
+      "sized_csvs": 2,
+      "unsized_csvs": 2,
+      "advertised_known_bytes": 429933138,
+      "largest_known_bytes": 217293360,
+      "known_90_MiB_git_parts": 6,
+      "known_files_over_ordinary_git_blob_limit": 2,
+      "known_files_below_release_asset_limit": 2,
+      "family": "clia",
+      "observation_era": "2025",
+      "planning_bytes": 859866276
+    }
+  ],
+  "planning_csv_bytes_not_a_measurement": 8916435854,
+  "annual_filter_family": {
+    "qies": {
+      "listed_csvs": 9,
+      "sized_csvs": 9,
+      "unsized_csvs": 0,
+      "advertised_known_bytes": 867544344,
+      "largest_known_bytes": 112543496,
+      "known_90_MiB_git_parts": 15,
+      "known_files_over_ordinary_git_blob_limit": 5,
+      "known_files_below_release_asset_limit": 9
+    },
+    "iqies": {
+      "listed_csvs": 3,
+      "sized_csvs": 3,
+      "unsized_csvs": 0,
+      "advertised_known_bytes": 139414620,
+      "largest_known_bytes": 84037163,
+      "known_90_MiB_git_parts": 3,
+      "known_files_over_ordinary_git_blob_limit": 0,
+      "known_files_below_release_asset_limit": 3
+    },
+    "clia": {
+      "listed_csvs": 9,
+      "sized_csvs": 9,
+      "unsized_csvs": 0,
+      "advertised_known_bytes": 1688774488,
+      "largest_known_bytes": 217293360,
+      "known_90_MiB_git_parts": 23,
+      "known_files_over_ordinary_git_blob_limit": 9,
+      "known_files_below_release_asset_limit": 9
+    }
+  },
+  "catalog_modified_in_period_family": {
+    "qies": {
+      "listed_csvs": 29,
+      "sized_csvs": 9,
+      "unsized_csvs": 20,
+      "advertised_known_bytes": 900344214,
+      "largest_known_bytes": 112543496,
+      "known_90_MiB_git_parts": 15,
+      "known_files_over_ordinary_git_blob_limit": 5,
+      "known_files_below_release_asset_limit": 9
+    },
+    "iqies": {
+      "listed_csvs": 8,
+      "sized_csvs": 8,
+      "unsized_csvs": 0,
+      "advertised_known_bytes": 266522187,
+      "largest_known_bytes": 83510030,
+      "known_90_MiB_git_parts": 8,
+      "known_files_over_ordinary_git_blob_limit": 0,
+      "known_files_below_release_asset_limit": 8
+    },
+    "clia": {
+      "listed_csvs": 0,
+      "sized_csvs": 0,
+      "unsized_csvs": 0,
+      "advertised_known_bytes": 0,
+      "largest_known_bytes": null,
+      "known_90_MiB_git_parts": 0,
+      "known_files_over_ordinary_git_blob_limit": 0,
+      "known_files_below_release_asset_limit": 0
+    }
+  }
+}

@@ -1,0 +1,1312 @@
+{
+  "id" : "ehbi-rr4z",
+  "name" : "Fixed Broadband Deployment Data: Jun, 2018 Status V1",
+  "assetType" : "dataset",
+  "attributionLink" : "https://www.fcc.gov/economics-analytics/industry-analysis-division/form-477-resources",
+  "averageRating" : 0,
+  "category" : "Wireline",
+  "createdAt" : 1567544806,
+  "description" : "<b>The data collected to create this dataset was in place through data as of June, 2021. For more recent broadband availability data, please see https://broadbandmap.fcc.gov; for more information about the related data collection, please see https://www.fcc.gov/BroadbandData.</b>\n\nAll facilities-based broadband providers are required to file data with the FCC twice a year (Form 477) on where they offer Internet access service at speeds exceeding 200 kbps in at least one direction. Fixed providers file lists of census blocks in which they can or do offer service to at least one location, with additional information about the service. Data Download Page: https://www.fcc.gov/general/broadband-deployment-data-fcc-form-477. Resources page: https://www.fcc.gov/general/form-477-resources-filers",
+  "diciBackend" : false,
+  "displayType" : "table",
+  "downloadCount" : 10050,
+  "hideFromCatalog" : false,
+  "hideFromDataJson" : false,
+  "indexUpdatedAt" : 1572364615,
+  "licenseId" : "USGOV_WORKS",
+  "locked" : false,
+  "newBackend" : true,
+  "numberOfComments" : 0,
+  "oid" : 32709548,
+  "provenance" : "official",
+  "publicationAppendEnabled" : false,
+  "publicationDate" : 1571965704,
+  "publicationGroup" : 16484770,
+  "publicationStage" : "published",
+  "rowsUpdatedAt" : 1572354708,
+  "tableId" : 16661575,
+  "totalTimesRated" : 0,
+  "viewCount" : 22285,
+  "viewLastModified" : 1690895727,
+  "viewType" : "tabular",
+  "approvals" : [ {
+    "reviewedAt" : 1567883765,
+    "reviewedAutomatically" : true,
+    "state" : "approved",
+    "submissionId" : 1401857,
+    "submissionObject" : "public_audience_request",
+    "submissionOutcome" : "change_audience",
+    "submittedAt" : 1567883765,
+    "targetAudience" : "public",
+    "workflowId" : 2288,
+    "submissionDetails" : {
+      "permissionType" : "READ"
+    },
+    "submissionOutcomeApplication" : {
+      "endedAt" : 1567883765,
+      "failureCount" : 0,
+      "startedAt" : 1567883765,
+      "status" : "success"
+    },
+    "submitter" : {
+      "id" : "n6fk-997k",
+      "displayName" : "Alireza Shadman"
+    }
+  } ],
+  "clientContext" : {
+    "clientContextVariables" : [ ],
+    "inheritedVariables" : { }
+  },
+  "columns" : [ {
+    "id" : 435079103,
+    "name" : "Logical Record Number",
+    "dataTypeName" : "number",
+    "description" : "A logical record number created to relate the broadband deployment tables to the Imputations Table",
+    "fieldName" : "logrecno",
+    "position" : 1,
+    "renderTypeName" : "number",
+    "tableColumnId" : 86986984,
+    "cachedContents" : {
+      "largest" : "69548702",
+      "non_null" : "69548702",
+      "null" : "0",
+      "top" : [ {
+        "item" : "2",
+        "count" : "1"
+      }, {
+        "item" : "3",
+        "count" : "1"
+      }, {
+        "item" : "4",
+        "count" : "1"
+      }, {
+        "item" : "5",
+        "count" : "1"
+      }, {
+        "item" : "6",
+        "count" : "1"
+      }, {
+        "item" : "7",
+        "count" : "1"
+      }, {
+        "item" : "8",
+        "count" : "1"
+      }, {
+        "item" : "9",
+        "count" : "1"
+      }, {
+        "item" : "10",
+        "count" : "1"
+      }, {
+        "item" : "11",
+        "count" : "1"
+      }, {
+        "item" : "12",
+        "count" : "1"
+      }, {
+        "item" : "13",
+        "count" : "1"
+      }, {
+        "item" : "14",
+        "count" : "1"
+      }, {
+        "item" : "15",
+        "count" : "1"
+      }, {
+        "item" : "16",
+        "count" : "1"
+      }, {
+        "item" : "17",
+        "count" : "1"
+      }, {
+        "item" : "18",
+        "count" : "1"
+      }, {
+        "item" : "19",
+        "count" : "1"
+      }, {
+        "item" : "20",
+        "count" : "1"
+      }, {
+        "item" : "1",
+        "count" : "1"
+      } ],
+      "smallest" : "1",
+      "count" : "69548702",
+      "cardinality" : "69548702"
+    },
+    "format" : { }
+  }, {
+    "id" : 435079104,
+    "name" : "Provider ID",
+    "dataTypeName" : "number",
+    "description" : "Filing number (assigned by FCC)",
+    "fieldName" : "provider_id",
+    "position" : 2,
+    "renderTypeName" : "number",
+    "tableColumnId" : 86986985,
+    "cachedContents" : {
+      "largest" : "51123",
+      "non_null" : "69548702",
+      "null" : "0",
+      "top" : [ {
+        "item" : "42791",
+        "count" : "11049786"
+      }, {
+        "item" : "48078",
+        "count" : "10633804"
+      }, {
+        "item" : "39708",
+        "count" : "10598951"
+      }, {
+        "item" : "39922",
+        "count" : "10548887"
+      }, {
+        "item" : "48034",
+        "count" : "2328992"
+      }, {
+        "item" : "44038",
+        "count" : "1898860"
+      }, {
+        "item" : "41942",
+        "count" : "1776554"
+      }, {
+        "item" : "47992",
+        "count" : "1520588"
+      }, {
+        "item" : "39735",
+        "count" : "1499780"
+      }, {
+        "item" : "47994",
+        "count" : "1297671"
+      }, {
+        "item" : "47993",
+        "count" : "726173"
+      }, {
+        "item" : "47988",
+        "count" : "458663"
+      }, {
+        "item" : "50894",
+        "count" : "434143"
+      }, {
+        "item" : "39807",
+        "count" : "342833"
+      }, {
+        "item" : "47990",
+        "count" : "323730"
+      }, {
+        "item" : "48098",
+        "count" : "260537"
+      }, {
+        "item" : "47995",
+        "count" : "252685"
+      }, {
+        "item" : "48110",
+        "count" : "248451"
+      }, {
+        "item" : "39331",
+        "count" : "246052"
+      }, {
+        "item" : "46102",
+        "count" : "226073"
+      } ],
+      "smallest" : "38892",
+      "count" : "69548702",
+      "cardinality" : "2867"
+    },
+    "format" : { }
+  }, {
+    "id" : 435079105,
+    "name" : "FRN",
+    "dataTypeName" : "number",
+    "description" : "FCC Registration Number",
+    "fieldName" : "frn",
+    "position" : 3,
+    "renderTypeName" : "number",
+    "tableColumnId" : 86986986,
+    "cachedContents" : {
+      "largest" : "28068567",
+      "non_null" : "69548702",
+      "null" : "0",
+      "top" : [ {
+        "item" : "4963088",
+        "count" : "11049786"
+      }, {
+        "item" : "12369286",
+        "count" : "10633804"
+      }, {
+        "item" : "18756155",
+        "count" : "10598951"
+      }, {
+        "item" : "1568880",
+        "count" : "10548887"
+      }, {
+        "item" : "25646373",
+        "count" : "2328992"
+      }, {
+        "item" : "3576352",
+        "count" : "1898955"
+      }, {
+        "item" : "3768165",
+        "count" : "1776554"
+      }, {
+        "item" : "1857952",
+        "count" : "1520588"
+      }, {
+        "item" : "18626853",
+        "count" : "1499780"
+      }, {
+        "item" : "3801651",
+        "count" : "1297671"
+      }, {
+        "item" : "1551530",
+        "count" : "726173"
+      }, {
+        "item" : "2860856",
+        "count" : "458663"
+      }, {
+        "item" : "21890777",
+        "count" : "434143"
+      }, {
+        "item" : "1834696",
+        "count" : "342833"
+      }, {
+        "item" : "2776771",
+        "count" : "323730"
+      }, {
+        "item" : "3273505",
+        "count" : "260537"
+      }, {
+        "item" : "2946986",
+        "count" : "252685"
+      }, {
+        "item" : "3469442",
+        "count" : "248451"
+      }, {
+        "item" : "4325205",
+        "count" : "246052"
+      }, {
+        "item" : "15784663",
+        "count" : "226073"
+      } ],
+      "smallest" : "10827",
+      "count" : "69548702",
+      "cardinality" : "2764"
+    },
+    "format" : { }
+  }, {
+    "id" : 435079106,
+    "name" : "Provider Name",
+    "dataTypeName" : "text",
+    "description" : "provider name",
+    "fieldName" : "providername",
+    "position" : 4,
+    "renderTypeName" : "text",
+    "tableColumnId" : 86986987,
+    "cachedContents" : {
+      "largest" : "Zumbrota Telephone Company",
+      "non_null" : "69548702",
+      "null" : "0",
+      "top" : [ {
+        "item" : "ViaSat, Inc.",
+        "count" : "11049786"
+      }, {
+        "item" : "HNS License Sub, LLC",
+        "count" : "10633804"
+      }, {
+        "item" : "VSAT Systems, LLC",
+        "count" : "10598951"
+      }, {
+        "item" : "GCI Communication Corp.",
+        "count" : "10548887"
+      }, {
+        "item" : "Charter Communications, Inc.",
+        "count" : "2328992"
+      }, {
+        "item" : "Frontier Communications Corporation",
+        "count" : "1898955"
+      }, {
+        "item" : "COMCAST CABLE COMMUNICATIONS, LLC",
+        "count" : "1776554"
+      }, {
+        "item" : "BellSouth Telecommunications, Inc.",
+        "count" : "1520588"
+      }, {
+        "item" : "CenturyLink, Inc.",
+        "count" : "1499780"
+      }, {
+        "item" : "SOUTHWESTERN BELL TELEPHONE COMPANY, L.P.",
+        "count" : "1297671"
+      }, {
+        "item" : "AT&T California",
+        "count" : "726173"
+      }, {
+        "item" : "Illinois Bell Telephone Company",
+        "count" : "458663"
+      }, {
+        "item" : "Skybeam, Inc.",
+        "count" : "434143"
+      }, {
+        "item" : "Cox Communications, Inc",
+        "count" : "342833"
+      }, {
+        "item" : "Michigan Bell Telephone Company",
+        "count" : "323730"
+      }, {
+        "item" : "Verizon Pennsylvania LLC",
+        "count" : "260537"
+      }, {
+        "item" : "The Ohio Bell Telephone Company",
+        "count" : "252685"
+      }, {
+        "item" : "Verizon New York Inc.",
+        "count" : "248451"
+      }, {
+        "item" : "Monmouth Telephone & Telegraph",
+        "count" : "246052"
+      }, {
+        "item" : "Suddenlink Communications",
+        "count" : "226073"
+      } ],
+      "smallest" : "101Netlink",
+      "count" : "69548702",
+      "cardinality" : "2755"
+    },
+    "format" : { }
+  }, {
+    "id" : 435079107,
+    "name" : "DBA Name",
+    "dataTypeName" : "text",
+    "description" : "\"Doing business as\" name. If the DBA Name field as filed contained no information that could be used to identify the provider, we replaced it with the Provider Name field.",
+    "fieldName" : "dbaname",
+    "position" : 5,
+    "renderTypeName" : "text",
+    "tableColumnId" : 86986988,
+    "cachedContents" : {
+      "largest" : "ZX4 by WebNX",
+      "non_null" : "69548702",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Viasat Inc",
+        "count" : "11049786"
+      }, {
+        "item" : "HughesNet",
+        "count" : "10633804"
+      }, {
+        "item" : "Skycasters",
+        "count" : "10598951"
+      }, {
+        "item" : "GCI Communication Corp.",
+        "count" : "10548584"
+      }, {
+        "item" : "Charter Communications Inc",
+        "count" : "2328992"
+      }, {
+        "item" : "Frontier Communications Corporation",
+        "count" : "1898860"
+      }, {
+        "item" : "Comcast",
+        "count" : "1776554"
+      }, {
+        "item" : "CenturyLink",
+        "count" : "1566757"
+      }, {
+        "item" : "AT&T Southwest",
+        "count" : "1297671"
+      }, {
+        "item" : "AT&T California",
+        "count" : "726173"
+      }, {
+        "item" : "AT&T Illinois",
+        "count" : "458663"
+      }, {
+        "item" : "Skybeam",
+        "count" : "434143"
+      }, {
+        "item" : "Cox Communications",
+        "count" : "342833"
+      }, {
+        "item" : "AT&T Michigan",
+        "count" : "323730"
+      }, {
+        "item" : "AT&T Florida",
+        "count" : "310092"
+      }, {
+        "item" : "Verizon Pennsylvania LLC",
+        "count" : "260537"
+      }, {
+        "item" : "AT&T Ohio",
+        "count" : "252685"
+      }, {
+        "item" : "Verizon New York Inc.",
+        "count" : "248451"
+      }, {
+        "item" : "Monmouth Telephone & Telegraph",
+        "count" : "246052"
+      }, {
+        "item" : "Suddenlink Communications",
+        "count" : "226073"
+      } ],
+      "smallest" : "101Netlink",
+      "count" : "69548702",
+      "cardinality" : "2822"
+    },
+    "format" : { }
+  }, {
+    "id" : 435079108,
+    "name" : "Holding Company Name",
+    "dataTypeName" : "text",
+    "description" : "Holding company name (as filed on Form 477)",
+    "fieldName" : "holdingcompanyname",
+    "position" : 6,
+    "renderTypeName" : "text",
+    "tableColumnId" : 86986989,
+    "cachedContents" : {
+      "largest" : "Zulu Internet Inc.",
+      "non_null" : "69548702",
+      "null" : "0",
+      "top" : [ {
+        "item" : "ViaSat, Inc.",
+        "count" : "11049786"
+      }, {
+        "item" : "Hughes Network Systems, LLC",
+        "count" : "10633804"
+      }, {
+        "item" : "VSAT Systems, LLC",
+        "count" : "10598951"
+      }, {
+        "item" : "GCI Holdings LLC",
+        "count" : "10549324"
+      }, {
+        "item" : "AT&T Inc.",
+        "count" : "4622065"
+      }, {
+        "item" : "Charter Communications",
+        "count" : "2328992"
+      }, {
+        "item" : "Frontier Communications Corporation",
+        "count" : "1898955"
+      }, {
+        "item" : "Comcast Corporation",
+        "count" : "1776554"
+      }, {
+        "item" : "CenturyLink, Inc.",
+        "count" : "1566757"
+      }, {
+        "item" : "Verizon Communications Inc.",
+        "count" : "1128921"
+      }, {
+        "item" : "Windstream Holdings, Inc.",
+        "count" : "574287"
+      }, {
+        "item" : "AT&T, Inc.",
+        "count" : "458663"
+      }, {
+        "item" : "JAB Wireless, Inc.",
+        "count" : "434143"
+      }, {
+        "item" : "Neptune Holdings US Corp.",
+        "count" : "399769"
+      }, {
+        "item" : "Cox Communications, Inc.",
+        "count" : "342833"
+      }, {
+        "item" : "Mediacom Communications Corp.",
+        "count" : "254015"
+      }, {
+        "item" : "Monmouth Internet Corporation",
+        "count" : "246052"
+      }, {
+        "item" : "Telephone and Data Systems, Inc.",
+        "count" : "222109"
+      }, {
+        "item" : "Consolidated Communications, Inc.",
+        "count" : "202934"
+      }, {
+        "item" : "PCC Holdings, Inc.",
+        "count" : "198150"
+      } ],
+      "smallest" : "101Netlink",
+      "count" : "69548702",
+      "cardinality" : "2125"
+    },
+    "format" : { }
+  }, {
+    "id" : 435079109,
+    "name" : "Holding Company Number",
+    "dataTypeName" : "number",
+    "description" : "Holding company number (assigned by FCC)",
+    "fieldName" : "hoconum",
+    "position" : 7,
+    "renderTypeName" : "number",
+    "tableColumnId" : 86986990,
+    "cachedContents" : {
+      "largest" : "380167",
+      "non_null" : "69548702",
+      "null" : "0",
+      "top" : [ {
+        "item" : "290111",
+        "count" : "11049786"
+      }, {
+        "item" : "130627",
+        "count" : "10633804"
+      }, {
+        "item" : "300167",
+        "count" : "10598951"
+      }, {
+        "item" : "130534",
+        "count" : "10549324"
+      }, {
+        "item" : "130077",
+        "count" : "5080728"
+      }, {
+        "item" : "130235",
+        "count" : "2328992"
+      }, {
+        "item" : "130258",
+        "count" : "1898955"
+      }, {
+        "item" : "130317",
+        "count" : "1776554"
+      }, {
+        "item" : "130228",
+        "count" : "1566757"
+      }, {
+        "item" : "131425",
+        "count" : "1128921"
+      }, {
+        "item" : "131413",
+        "count" : "588353"
+      }, {
+        "item" : "140048",
+        "count" : "434143"
+      }, {
+        "item" : "130370",
+        "count" : "402115"
+      }, {
+        "item" : "130360",
+        "count" : "342833"
+      }, {
+        "item" : "130804",
+        "count" : "254015"
+      }, {
+        "item" : "170067",
+        "count" : "246052"
+      }, {
+        "item" : "131310",
+        "count" : "222109"
+      }, {
+        "item" : "130335",
+        "count" : "214216"
+      }, {
+        "item" : "131016",
+        "count" : "198150"
+      }, {
+        "item" : "131095",
+        "count" : "174686"
+      } ],
+      "smallest" : "130002",
+      "count" : "69548702",
+      "cardinality" : "2090"
+    },
+    "format" : { }
+  }, {
+    "id" : 435079110,
+    "name" : "Holding Company Final",
+    "dataTypeName" : "text",
+    "description" : "Holding company name (attribution by FCC)",
+    "fieldName" : "hocofinal",
+    "position" : 8,
+    "renderTypeName" : "text",
+    "tableColumnId" : 86986991,
+    "cachedContents" : {
+      "largest" : "Zulu Internet Inc.",
+      "non_null" : "69548702",
+      "null" : "0",
+      "top" : [ {
+        "item" : "ViaSat, Inc.",
+        "count" : "11049786"
+      }, {
+        "item" : "Hughes Network Systems, LLC",
+        "count" : "10633804"
+      }, {
+        "item" : "VSAT Systems, LLC",
+        "count" : "10598951"
+      }, {
+        "item" : "GCI Holdings LLC",
+        "count" : "10549324"
+      }, {
+        "item" : "AT&T Inc.",
+        "count" : "5080728"
+      }, {
+        "item" : "Charter Communications",
+        "count" : "2328992"
+      }, {
+        "item" : "Frontier Communications Corporation",
+        "count" : "1898955"
+      }, {
+        "item" : "Comcast Corporation",
+        "count" : "1776554"
+      }, {
+        "item" : "CenturyLink, Inc.",
+        "count" : "1566757"
+      }, {
+        "item" : "Verizon Communications Inc.",
+        "count" : "1128921"
+      }, {
+        "item" : "Windstream Holdings, Inc.",
+        "count" : "588353"
+      }, {
+        "item" : "JAB Wireless, Inc.",
+        "count" : "434143"
+      }, {
+        "item" : "Altice",
+        "count" : "402115"
+      }, {
+        "item" : "Cox Communications, Inc.",
+        "count" : "342833"
+      }, {
+        "item" : "Mediacom Communications Corp.",
+        "count" : "254015"
+      }, {
+        "item" : "Monmouth Internet Corporation",
+        "count" : "246052"
+      }, {
+        "item" : "Telephone and Data Systems, Inc.",
+        "count" : "222109"
+      }, {
+        "item" : "Consolidated Communications, Inc.",
+        "count" : "214216"
+      }, {
+        "item" : "PCC Holdings, Inc.",
+        "count" : "198150"
+      }, {
+        "item" : "LTS Group Holdings LLC",
+        "count" : "174686"
+      } ],
+      "smallest" : "101Netlink",
+      "count" : "69548702",
+      "cardinality" : "2090"
+    },
+    "format" : { }
+  }, {
+    "id" : 435079111,
+    "name" : "State",
+    "dataTypeName" : "text",
+    "description" : "2-letter state abbreviation used by the US Postal Service",
+    "fieldName" : "stateabbr",
+    "position" : 9,
+    "renderTypeName" : "text",
+    "tableColumnId" : 86986992,
+    "cachedContents" : {
+      "largest" : "WY",
+      "non_null" : "69548702",
+      "null" : "0",
+      "top" : [ {
+        "item" : "TX",
+        "count" : "6086710"
+      }, {
+        "item" : "CA",
+        "count" : "4861224"
+      }, {
+        "item" : "IL",
+        "count" : "3108186"
+      }, {
+        "item" : "FL",
+        "count" : "3019349"
+      }, {
+        "item" : "PA",
+        "count" : "2571702"
+      }, {
+        "item" : "OH",
+        "count" : "2520590"
+      }, {
+        "item" : "MI",
+        "count" : "2208429"
+      }, {
+        "item" : "NY",
+        "count" : "2179997"
+      }, {
+        "item" : "MO",
+        "count" : "2149826"
+      }, {
+        "item" : "IN",
+        "count" : "1994818"
+      }, {
+        "item" : "NC",
+        "count" : "1779413"
+      }, {
+        "item" : "GA",
+        "count" : "1686097"
+      }, {
+        "item" : "WI",
+        "count" : "1647818"
+      }, {
+        "item" : "KS",
+        "count" : "1607617"
+      }, {
+        "item" : "MN",
+        "count" : "1586312"
+      }, {
+        "item" : "OK",
+        "count" : "1573820"
+      }, {
+        "item" : "VA",
+        "count" : "1513761"
+      }, {
+        "item" : "AL",
+        "count" : "1479978"
+      }, {
+        "item" : "TN",
+        "count" : "1471008"
+      }, {
+        "item" : "AZ",
+        "count" : "1401760"
+      } ],
+      "smallest" : "AK",
+      "count" : "69548702",
+      "cardinality" : "56"
+    },
+    "format" : { }
+  }, {
+    "id" : 435079120,
+    "name" : "Census Block FIPS Code",
+    "dataTypeName" : "text",
+    "description" : "15-digit census block code used in the 2010 US Census. A provider that reports deployment of a particular technology and bandwidth in a particular census block may not necessarily offer that particular service everywhere in the census block. Accordingly, a list of providers deployed in a census block does not necessarily reflect the number of choices available to any particular household or business location in that block, and the number of such providers in the census block does not purport to measure competition.",
+    "fieldName" : "blockcode",
+    "position" : 10,
+    "renderTypeName" : "text",
+    "tableColumnId" : 89776579,
+    "cachedContents" : {
+      "largest" : "780309900000016",
+      "non_null" : "69548702",
+      "null" : "0",
+      "top" : [ {
+        "item" : "170313301004040",
+        "count" : "46"
+      }, {
+        "item" : "131210119002049",
+        "count" : "39"
+      }, {
+        "item" : "191530111141017",
+        "count" : "37"
+      }, {
+        "item" : "511076110061011",
+        "count" : "37"
+      }, {
+        "item" : "360610096001005",
+        "count" : "36"
+      }, {
+        "item" : "060372077101037",
+        "count" : "36"
+      }, {
+        "item" : "360610033003021",
+        "count" : "33"
+      }, {
+        "item" : "484530024312009",
+        "count" : "33"
+      }, {
+        "item" : "360610109001007",
+        "count" : "32"
+      }, {
+        "item" : "131210100011007",
+        "count" : "32"
+      }, {
+        "item" : "170438446022007",
+        "count" : "32"
+      }, {
+        "item" : "360610084002000",
+        "count" : "31"
+      }, {
+        "item" : "360610113001009",
+        "count" : "31"
+      }, {
+        "item" : "360610074002002",
+        "count" : "31"
+      }, {
+        "item" : "360610084002002",
+        "count" : "31"
+      }, {
+        "item" : "261251616001002",
+        "count" : "30"
+      }, {
+        "item" : "060379800131017",
+        "count" : "30"
+      }, {
+        "item" : "360610058001006",
+        "count" : "30"
+      }, {
+        "item" : "481130100001102",
+        "count" : "30"
+      }, {
+        "item" : "360610109001002",
+        "count" : "29"
+      } ],
+      "smallest" : "010010201001000",
+      "count" : "69548702",
+      "cardinality" : "11165476"
+    },
+    "format" : { }
+  }, {
+    "id" : 435079113,
+    "name" : "Technology Code",
+    "dataTypeName" : "number",
+    "description" : "2-digit code indicating the Technology of Transmission used to offer broadband service. 10=Asymetrical xDSL | 11=ADSL2 | 12=VDSL | 20=Symetrical xDSL | 30=Other Copper Wireline | 40=Cable Modem | 41=Cable Modem-DOCSIS1,1.1, and 2.0 | 42=Cable Modem-DOCSIS 3.0 | 43=Cable Modem-DOCSIS 3.1 | 50=Optical Carrier/Fiber to the End User | 60=Satellite | 70=Terrestrial Fixed Wireless | 90=Electric Power Line | 0=All Other",
+    "fieldName" : "techcode",
+    "position" : 11,
+    "renderTypeName" : "number",
+    "tableColumnId" : 86986994,
+    "cachedContents" : {
+      "largest" : "90",
+      "non_null" : "69548702",
+      "null" : "0",
+      "top" : [ {
+        "item" : "60",
+        "count" : "42825756"
+      }, {
+        "item" : "70",
+        "count" : "6607057"
+      }, {
+        "item" : "11",
+        "count" : "4118771"
+      }, {
+        "item" : "10",
+        "count" : "3823782"
+      }, {
+        "item" : "43",
+        "count" : "3012839"
+      }, {
+        "item" : "50",
+        "count" : "2954817"
+      }, {
+        "item" : "42",
+        "count" : "2919990"
+      }, {
+        "item" : "12",
+        "count" : "2331037"
+      }, {
+        "item" : "30",
+        "count" : "623200"
+      }, {
+        "item" : "20",
+        "count" : "153563"
+      }, {
+        "item" : "40",
+        "count" : "106594"
+      }, {
+        "item" : "41",
+        "count" : "70383"
+      }, {
+        "item" : "0",
+        "count" : "564"
+      }, {
+        "item" : "90",
+        "count" : "349"
+      } ],
+      "smallest" : "0",
+      "count" : "69548702",
+      "cardinality" : "14"
+    },
+    "format" : { }
+  }, {
+    "id" : 435079114,
+    "name" : "Consumer",
+    "dataTypeName" : "number",
+    "description" : "(0/1) where 1 = Provider can or does offer consumer/mass market/residential service in the block. If indicator=1 and both bandwidths were 0, the indicator was changed to 0. If indicator=0 and both bandwidths were nonzero, the indictor was changed to 1. If indicator=0 and one of the bandwidths was zero, nonzero bandwidths were changed to 0.",
+    "fieldName" : "consumer",
+    "position" : 12,
+    "renderTypeName" : "number",
+    "tableColumnId" : 86986995,
+    "cachedContents" : {
+      "largest" : "1",
+      "non_null" : "69548702",
+      "null" : "0",
+      "top" : [ {
+        "item" : "1",
+        "count" : "56518146"
+      }, {
+        "item" : "0",
+        "count" : "13030556"
+      } ],
+      "smallest" : "0",
+      "count" : "69548702",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 435079115,
+    "name" : "Max Advertised Downstream Speed (mbps)",
+    "dataTypeName" : "number",
+    "description" : "Maximum advertised downstream speed/bandwidth offered by the provider in the block for Consumer service. IF <1 Mbps, we left the data unchanged. IF >=1 and <2 Mbps, we rounded to the nearest tenth. IF >=2 and <10 Mbps, we truncated to the nearest integer. IF >=10 and <1000 Mbps, we rounded to the nearest integer. IF >=1000 Mbps, the published bandwidth =1000 Mbps. IF =256 or 512 or 768 Mbps, we assumed the number should have been reported in kbps and divided by 1000.",
+    "fieldName" : "maxaddown",
+    "position" : 13,
+    "renderTypeName" : "number",
+    "tableColumnId" : 86986996,
+    "cachedContents" : {
+      "largest" : "1000",
+      "non_null" : "69548702",
+      "null" : "0",
+      "top" : [ {
+        "item" : "0",
+        "count" : "13030556"
+      }, {
+        "item" : "25",
+        "count" : "11932954"
+      }, {
+        "item" : "2",
+        "count" : "10687702"
+      }, {
+        "item" : "35",
+        "count" : "6432714"
+      }, {
+        "item" : "100",
+        "count" : "6080158"
+      }, {
+        "item" : "6",
+        "count" : "2280864"
+      }, {
+        "item" : "1000",
+        "count" : "1797399"
+      }, {
+        "item" : "987",
+        "count" : "1576276"
+      }, {
+        "item" : "940",
+        "count" : "1318785"
+      }, {
+        "item" : "10",
+        "count" : "1315604"
+      }, {
+        "item" : "18",
+        "count" : "1300385"
+      }, {
+        "item" : "20",
+        "count" : "1213414"
+      }, {
+        "item" : "50",
+        "count" : "1012244"
+      }, {
+        "item" : "15",
+        "count" : "917227"
+      }, {
+        "item" : "400",
+        "count" : "829525"
+      }, {
+        "item" : "30",
+        "count" : "791561"
+      }, {
+        "item" : "3",
+        "count" : "753353"
+      }, {
+        "item" : "12",
+        "count" : "746036"
+      }, {
+        "item" : "300",
+        "count" : "734334"
+      }, {
+        "item" : "5",
+        "count" : "566183"
+      } ],
+      "smallest" : "0",
+      "count" : "69548702",
+      "cardinality" : "181"
+    },
+    "format" : { }
+  }, {
+    "id" : 435079116,
+    "name" : "Max Advertised Upstream Speed (mbps)",
+    "dataTypeName" : "number",
+    "description" : "Maximum advertised downstream speed/bandwidth offered by the provider in the block for Consumer service. IF <1 Mbps, we left the data unchanged. IF >=1 and <2 Mbps, we rounded to the nearest tenth. IF >=2 and <10 Mbps, we truncated to the nearest integer. IF >=10 and <1000 Mbps, we rounded to the nearest integer. IF >=1000 Mbps, the published bandwidth =1000 Mbps. IF =256 or 512 or 768 Mbps, we assumed the number should have been reported in kbps and divided by 1000.",
+    "fieldName" : "maxadup",
+    "position" : 14,
+    "renderTypeName" : "number",
+    "tableColumnId" : 86986997,
+    "cachedContents" : {
+      "largest" : "1000",
+      "non_null" : "69548702",
+      "null" : "0",
+      "top" : [ {
+        "item" : "0",
+        "count" : "13030556"
+      }, {
+        "item" : "3",
+        "count" : "11329248"
+      }, {
+        "item" : "1.3",
+        "count" : "10601979"
+      }, {
+        "item" : "4",
+        "count" : "6978883"
+      }, {
+        "item" : "5",
+        "count" : "6370069"
+      }, {
+        "item" : "35",
+        "count" : "2797009"
+      }, {
+        "item" : "1",
+        "count" : "2590470"
+      }, {
+        "item" : "20",
+        "count" : "2434820"
+      }, {
+        "item" : "2",
+        "count" : "1920891"
+      }, {
+        "item" : "0.768",
+        "count" : "1877916"
+      }, {
+        "item" : "0.512",
+        "count" : "1621796"
+      }, {
+        "item" : "10",
+        "count" : "1446050"
+      }, {
+        "item" : "1000",
+        "count" : "912591"
+      }, {
+        "item" : "50",
+        "count" : "896732"
+      }, {
+        "item" : "30",
+        "count" : "586708"
+      }, {
+        "item" : "100",
+        "count" : "537515"
+      }, {
+        "item" : "0.384",
+        "count" : "518955"
+      }, {
+        "item" : "0.128",
+        "count" : "425538"
+      }, {
+        "item" : "1.5",
+        "count" : "315736"
+      }, {
+        "item" : "880",
+        "count" : "302304"
+      } ],
+      "smallest" : "0",
+      "count" : "69548702",
+      "cardinality" : "392"
+    },
+    "format" : { }
+  }, {
+    "id" : 435079117,
+    "name" : "Business",
+    "dataTypeName" : "number",
+    "description" : "(0/1) where 1 = Provider can or does offer business/government service in the block. If indicator=0 and both bandwidths were nonzero, the indictor was changed to 1. If indicator=0 and one of the bandwidths was zero, the nonzero bandwidth was changed to 0.",
+    "fieldName" : "business",
+    "position" : 15,
+    "renderTypeName" : "number",
+    "tableColumnId" : 86986998,
+    "cachedContents" : {
+      "largest" : "1",
+      "non_null" : "69548702",
+      "null" : "0",
+      "top" : [ {
+        "item" : "1",
+        "count" : "63429250"
+      }, {
+        "item" : "0",
+        "count" : "6119452"
+      } ],
+      "smallest" : "0",
+      "count" : "69548702",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 435079118,
+    "name" : "Max CIR Downstream Speed (mbps)",
+    "dataTypeName" : "number",
+    "description" : "Maximum contractual downstream bandwidth offered by the provider in the block for Business service (filer directed to report 0 if the contracted service is sold on a \"best efforts\" basis without a guaranteed data-throughput rate). IF <1 Mbps, we left the data unchanged. IF >=1 and <2 Mbps, we rounded to the nearest tenth. IF >=2 and <10 Mbps, we truncated to the nearest integer. IF >=10 and <1000 Mbps, we rounded to the nearest integer. IF >=1000 Mbps, the published bandwidth =1000 Mbps. IF =256 or 512 or 768 Mbps, we assumed the number should have been reported in kbps and divided by 1000.",
+    "fieldName" : "maxcirdown",
+    "position" : 16,
+    "renderTypeName" : "number",
+    "tableColumnId" : 86986999,
+    "cachedContents" : {
+      "largest" : "1000",
+      "non_null" : "69548702",
+      "null" : "0",
+      "top" : [ {
+        "item" : "0",
+        "count" : "51708212"
+      }, {
+        "item" : "2",
+        "count" : "10619160"
+      }, {
+        "item" : "1000",
+        "count" : "1923431"
+      }, {
+        "item" : "100",
+        "count" : "703673"
+      }, {
+        "item" : "50",
+        "count" : "582895"
+      }, {
+        "item" : "20",
+        "count" : "457040"
+      }, {
+        "item" : "10",
+        "count" : "456790"
+      }, {
+        "item" : "25",
+        "count" : "448546"
+      }, {
+        "item" : "1.5",
+        "count" : "330321"
+      }, {
+        "item" : "15",
+        "count" : "295408"
+      }, {
+        "item" : "200",
+        "count" : "267438"
+      }, {
+        "item" : "30",
+        "count" : "183688"
+      }, {
+        "item" : "5",
+        "count" : "156286"
+      }, {
+        "item" : "300",
+        "count" : "151511"
+      }, {
+        "item" : "3",
+        "count" : "141970"
+      }, {
+        "item" : "6",
+        "count" : "139237"
+      }, {
+        "item" : "12",
+        "count" : "105958"
+      }, {
+        "item" : "40",
+        "count" : "70438"
+      }, {
+        "item" : "9",
+        "count" : "64613"
+      }, {
+        "item" : "250",
+        "count" : "63214"
+      } ],
+      "smallest" : "0",
+      "count" : "69548702",
+      "cardinality" : "187"
+    },
+    "format" : { }
+  }, {
+    "id" : 435079119,
+    "name" : "Max CIR Upstream Speed (mbps)",
+    "dataTypeName" : "number",
+    "description" : "Maximum contractual upstream bandwidth offered by the provider in the block for Business service (filer directed to report 0 if the contracted service is sold on a \"best efforts\" basis without a guaranteed data-throughput rate). IF <1 Mbps, we left the data unchanged. IF >=1 and <2 Mbps, we rounded to the nearest tenth. IF >=2 and <10 Mbps, we truncated to the nearest integer. IF >=10 and <1000 Mbps, we rounded to the nearest integer. IF >=1000 Mbps, the published bandwidth =1000 Mbps. IF =256 or 512 or 768 Mbps, we assumed the number should have been reported in kbps and divided by 1000.",
+    "fieldName" : "maxcirup",
+    "position" : 17,
+    "renderTypeName" : "number",
+    "tableColumnId" : 86987001,
+    "cachedContents" : {
+      "largest" : "1000",
+      "non_null" : "69548702",
+      "null" : "0",
+      "top" : [ {
+        "item" : "0",
+        "count" : "51711674"
+      }, {
+        "item" : "1.3",
+        "count" : "10600411"
+      }, {
+        "item" : "1000",
+        "count" : "1856630"
+      }, {
+        "item" : "100",
+        "count" : "597464"
+      }, {
+        "item" : "1",
+        "count" : "531986"
+      }, {
+        "item" : "5",
+        "count" : "430355"
+      }, {
+        "item" : "10",
+        "count" : "424023"
+      }, {
+        "item" : "50",
+        "count" : "397326"
+      }, {
+        "item" : "1.5",
+        "count" : "331501"
+      }, {
+        "item" : "3",
+        "count" : "314830"
+      }, {
+        "item" : "2",
+        "count" : "307187"
+      }, {
+        "item" : "200",
+        "count" : "248949"
+      }, {
+        "item" : "20",
+        "count" : "233827"
+      }, {
+        "item" : "30",
+        "count" : "218046"
+      }, {
+        "item" : "4",
+        "count" : "186757"
+      }, {
+        "item" : "15",
+        "count" : "161696"
+      }, {
+        "item" : "25",
+        "count" : "118811"
+      }, {
+        "item" : "6",
+        "count" : "84199"
+      }, {
+        "item" : "8",
+        "count" : "83511"
+      }, {
+        "item" : "18",
+        "count" : "66915"
+      } ],
+      "smallest" : "0",
+      "count" : "69548702",
+      "cardinality" : "202"
+    },
+    "format" : { }
+  } ],
+  "grants" : [ {
+    "inherited" : false,
+    "type" : "viewer",
+    "flags" : [ "public" ]
+  } ],
+  "license" : {
+    "name" : "Public Domain U.S. Government",
+    "termsLink" : "https://www.usa.gov/government-works"
+  },
+  "metadata" : {
+    "custom_fields" : {
+      "Common Core" : {
+        "Program Code" : "000:000",
+        "Bureau Code" : "356:00"
+      }
+    },
+    "availableDisplayTypes" : [ "table", "fatrow", "page" ]
+  },
+  "owner" : {
+    "id" : "n6fk-997k",
+    "displayName" : "Alireza Shadman",
+    "screenName" : "Alireza Shadman",
+    "type" : "interactive"
+  },
+  "query" : { },
+  "rights" : [ "read" ],
+  "tableAuthor" : {
+    "id" : "n6fk-997k",
+    "displayName" : "Alireza Shadman",
+    "screenName" : "Alireza Shadman",
+    "type" : "interactive"
+  },
+  "tags" : [ "fcc", "wcb", "broadband", "2017" ],
+  "flags" : [ "default", "ownerMayBeContacted", "restorable", "restorePossibleForType" ]
+}

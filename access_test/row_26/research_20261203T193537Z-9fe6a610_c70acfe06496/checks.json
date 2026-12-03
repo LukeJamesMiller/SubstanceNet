@@ -1,0 +1,55 @@
+{
+  "actual_historical_total_bytes": null,
+  "catalog": {
+    "entries_checked": 159,
+    "topical_title": "Public Reporting of Missing Digital Contact Information"
+  },
+  "current_successful_headers": {
+    "bulk-current-deactivated": {
+      "address": "https://download.cms.gov/nppes/NPPES_Deactivated_NPI_Report_110926_V2.zip",
+      "advertised_bytes": 2693475,
+      "label": "NPPES Data Dissemination V.2 - Monthly Deactivation Update - November 09, 2026"
+    },
+    "bulk-current-month": {
+      "address": "https://download.cms.gov/nppes/NPPES_Data_Dissemination_November_2026_V2.zip",
+      "advertised_bytes": 1130479129,
+      "label": "NPPES Data Dissemination V.2 (November 09, 2026)"
+    },
+    "bulk-current-week": {
+      "address": "https://download.cms.gov/nppes/NPPES_Data_Dissemination_112326_112926_Weekly_V2.zip",
+      "advertised_bytes": 9425399,
+      "label": "NPPES Data Dissemination V.2 - Weekly Update - 112326_112926"
+    }
+  },
+  "current_zip_links": 6,
+  "earlier_failed_header_leads": [
+    "bulk-dec2025-v1",
+    "bulk-dec2025-v2",
+    "bulk-oct2026-v2"
+  ],
+  "in_period_or_predecessor_snapshot_originals_verified": 0,
+  "largest_historical_original_bytes": null,
+  "linked_enumeration_statistics_not_snapshot": "https://www.cms.gov/regulations-and-guidance/administrative-simplification/nationalprovidentstand/downloads/npi-enumeration-statistics-by-state.zip",
+  "scenarios": {
+    "benchmark": {
+      "git_final_part_bytes": 92388889,
+      "git_full_90_mib_parts_per_zip": 11,
+      "git_parts_per_zip": 12,
+      "monthly_zip_bytes": 1130479129,
+      "release_assets_per_zip": 1,
+      "role": "post-period benchmark only"
+    },
+    "one_per_month_plus_baseline": {
+      "bytes": 123222225061,
+      "ordinary_git_parts": 1308,
+      "release_assets": 109,
+      "zip_count": 109
+    },
+    "one_per_year_plus_baseline": {
+      "bytes": 11304791290,
+      "in_period_monthly_editions_omitted": 99,
+      "scenario_bytes_omitted": 111917433771,
+      "zip_count": 10
+    }
+  }
+}

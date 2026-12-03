@@ -112,3 +112,7 @@ From this directory, run `python3 -B validate.py` for the portable offline check
 [hhs-robots]: https://healthdata.gov/robots.txt
 [privacy]: https://www.cms.gov/about-cms/web-policies-important-links/web-policies/privacy
 [government]: https://www.usa.gov/government-copyright
+
+## Storage follow-up
+
+Two CMS documentation requests returned HTTP 200. The June 2016 enumeration report is aggregate statistics, not a provider snapshot. No in-period monthly original or qualifying predecessor was verified. The November 2026 ZIP size cannot establish historical storage. Check a newly identified dated CMS inventory; do not backdate the registry. See the [storage evidence](../research_20261203T193537Z-9fe6a610_c70acfe06496/supplement.md).

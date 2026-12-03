@@ -1,0 +1,59 @@
+# Row 26: CMS NPPES provider registry storage follow-up
+
+**No in-period monthly provider archive and no preceding full release were verified.** The total size and largest file for the historical collection are unknown, not zero. The [existing access record][prior] remains Ready for current access only. The November 2026 bulk file supplies a storage benchmark, not a substitute for a historical snapshot.
+
+## Identified releases and historical gaps
+
+| Item | Evidence and implication |
+| --- | --- |
+| Full monthly replacements published January 2017–December 2025 | No dated publisher original was verified. Two previous December 2025 filename-variant HEAD requests returned HTTP 404. They were unlinked filename leads, not a definitive archive check. The two requests were not repeated. See the [previous request log][prior-log]. |
+| Latest full publication before January 2017 | No release name, publication date or provider-level file was verified. The [Enumeration Reports page][reports] links [NPI Enumeration Statistics by State / Entity Type][statistics], labeled “Updated 6/30/2016.” It is a statistical report, not a full provider snapshot, and its ZIP was not requested. Its date does not establish the preceding snapshot. |
+| November 2026 full replacement | The [CMS NPI Files index][index] labels its [V2 ZIP][monthly] November 9, 2026. HEAD at 2026-12-03 02:55:39 UTC returned HTTP 200, `application/zip`, Content-Length **1,130,479,129 bytes** (1.13 GB; 1.05 GiB). The server Last-Modified header gives November 3; that is not the publication date. No ZIP body or content checksum was obtained. See the [previous request log][prior-log]. |
+| November 2026 companion files | The [CMS NPI Files index][index] lists four weekly increments and one monthly deactivation ZIP. HEAD verified **9,425,399** advertised bytes for the November 23–29 increment and **2,693,475** for the November 9 deactivation file. These are different products, not additional monthly full snapshots. All are outside the collection period. The historical inventory and total for companion files are unknown. See the [previous request log][prior-log]. |
+
+The [CMS dissemination page][dissemination] publishes current full replacements, monthly deactivation files, and weekly increments. The [CMS file README][readme] says the monthly file replaces the previous month’s file. The [CMS NPI Files index][index] served six current ZIP links and no historical month list. The version note says support for V1 monthly and weekly files ends March 3, 2026. It says V2 extends the first-name and legal business-name field lengths. These differences and the June 18, 2018 addition of separate reference files argue against assuming uniform historical size or membership. The [CMS dissemination page][dissemination] also warns that the data file exceeds 4 GB. Use the compressed ZIP length for public asset sizing; the warning is not an exact staging-size measurement.
+
+“October (r1)” in the [candidate list][candidates] is the origin of the row, not an October release requirement. The named native schedule is monthly. The [registry API][prior] retrieves current records. Enumeration and update dates on those records do not recover the addresses, taxonomies, deactivations, or providers present in a past edition. Do not substitute current records or backdate them. The CMS suggestion on display of deactivated NPIs is documented in the [existing access record][prior]. Confirm any edition-specific publication conditions before collecting historical originals. Do not redact or filter provider records as a storage method.
+
+## New official metadata checked
+
+The [CMS dissemination page][dissemination] links [Medicare NPI Implementation][implementation]. That page links [Enumeration Reports][reports]. Both documentation pages returned HTTP 200. Neither provides a historical provider-snapshot inventory. The latter links the June 2016 statistical summary described above. The retained [CMS public catalog][catalog] has 159 entries. The only entry mentioning “NPPES” or the full system name is **Public Reporting of Missing Digital Contact Information**. It is not a provider snapshot. The previous [HHS catalog evidence][prior] also did not establish an archive. No previously failed filename, old endpoint, data file or mirror was requested.
+
+| CMS.gov GET | UTC | Original size and SHA-256 | Public size and SHA-256 |
+| --- | --- | --- | --- |
+| [Medicare NPI Implementation][implementation] | 2026-12-03T20:12:04.178016+00:00 | 196,022 bytes; `769c050c6ca89776f42fa70dcfc95473557f34440a914196f62cea47da9e2bce` | [Sanitized copy](evidence/cms-npi-implementation.sanitized.body), 195,943 bytes; `d9501b984f4be22f244828b66ba53e6d16885970154f3811abf6e4c152f01d39` |
+| [Enumeration Reports][reports] | 2026-12-03T20:12:24.028059+00:00 | 191,863 bytes; `1ab224ae23b31f1683e77a8cc950da16481804b0fe89e49f3bbb023031dfb119` | [Sanitized copy](evidence/cms-enumeration-reports.sanitized.body), 191,784 bytes; `0a99ac673e46f358166435a376508d03e0d557688b928778e682985a7c54d84f` |
+
+The [new request log](requests.jsonl) records both documentation GETs. The program applied the previously retained [CMS.gov robots reply][robots-receipt] from 2026-12-03T01:30:47+00:00, SHA-256 `bc87c73da738796d324c1b0b76a799ea1b427cedf2af5fbbd4853bbf30e9d1`. Each page had one incidental Mapbox token value. The original bytes are in account-only quarantine outside the worktree. The two public copies replace only that value with `[REDACTED]`; they are not original response bodies. No data values, source notices, or documentation text were changed.
+
+## Storage choices and the evidence for them
+
+The [offline calculation](checks.json) models **108 month slots plus one preceding release**, assuming one full archive per month, a preceding original, and every archive exactly the same compressed size as November 2026. It gives **123,222,225,061 bytes** (123.22 GB; 114.76 GiB). This is an illustration, not an estimate or lower bound for the historical holdings. It excludes weekly and deactivation files or separate documentation. No monthly archive in the modeled set was identified. No asset upload or live capacity check was run.
+
+- **Whole originals in ordinary Git.** The measured ZIP exceeds the [GitHub 100 MiB file limit][git-files]. It fits into 11 consecutive 90 MiB parts and one 92,388,889-byte part. At the modeled scale, 109 originals would require 1,308 parts and retain the same 123.22 GB of payload in Git history before accounting for other sources. Splitting fixes only the individual file limit. It does not keep history or clones small. The measured ZIP alone does not establish that a historical collection is too large.
+- **Whole originals outside ordinary Git history.** If Luke selects this source and verified holdings warrant it, publish each untouched ZIP as a public GitHub Release asset or use an owner-approved public host. The benchmark ZIP fits under GitHub’s [2 GiB per-asset limit][releases]. One archive per asset would give 109 assets in the model. Yearly groups would each have 12 modeled monthly assets, plus one baseline asset in its own or a separately labeled group. That is below the documented 1,000-assets-per-release limit for the modeled files only. Actual size, asset count, permissions, staged disk space and end-to-end transfers still need checking. Keep original archive names, dates, source and publication addresses, response provenance, lengths, and original checksums in Git. Do not unpack or recompress as a replacement. If an actual file exceeds the asset cap, use ordered lossless parts and verify the part hashes and reassembled original. Q-024 does not authorize Release assets for row 26.
+- **Filter by whole releases.** For illustration, one monthly snapshot per year plus the preceding release retains 10 modeled archives and totals **11,304,791,290 bytes** at the benchmark size. It drops **99** in-period monthly vintages and changes the time coverage. It would miss provider changes between retained months. The hypothetical savings are **111,917,433,771 bytes**. This is not a recommended cadence and does not establish that any of the ten files is obtainable. Filtering rows or fields would instead change the original files and lose records or attributes; the magnitude is not measurable from one API record.
+- **Aggregate by county and specialty.** Replacing originals with county–specialty counts would discard provider-level addresses, taxonomies, deactivation status, changes and the ability to reconsider assignment and counting rules. It requires a snapshot exception and Luke’s decisions on matters such as geography, practice locations and multiple taxonomy codes. No historical aggregate, measured savings, or transformation was produced.
+- **Leave the source out.** Omit the NPPES provider-supply observations. This would avoid trying to reconstruct historical supply from current files; it would also forego any genuine dated snapshots later found.
+
+**Next step:** Wait for a verified CMS historical distribution list or a concrete official dated original. Check the actual vintages, terms, companions, and advertised sizes before bringing a practical storage ruling to Luke. A custom CMS disclosure route is described in the [existing access record][prior], but there is no evidence of what it would return, no request was filed, and no manual action or payment is presently needed. The supplement does not change the phase gate or select a snapshot, filter, or aggregate.
+
+## Checks run
+
+- `python3 -B check_storage.py --verify-private` verified both new original hashes privately and both sanitized sizes, hashes, and one-value redactions. It checked the linked June 2016 aggregate report, the six current publisher links, three successful and three failed prior bulk HEAD receipts, and hashes for five prior row 26 evidence bodies and two reused row 16 bodies. It reproduced the scenario calculations and scanned the new artifact directory for configured credential patterns and the exact privately detected values; no residual matches were detected.
+- `python3 -B check_storage.py | cmp checks.json -` reproduced the stored results byte for byte without access to private originals. The local links and reference labels in this supplement were checked offline. No ZIP body, numerical response, publisher archive, or GitHub asset was requested during this follow-up. The repository-wide phase checks were not run by this worker.
+
+[prior]: ../research_20261203T022819Z-35c5d659_2880855c15ca/record.md
+[prior-log]: ../research_20261203T022819Z-35c5d659_2880855c15ca/requests.jsonl
+[candidates]: ../../../protocols/candidate_sources.md
+[index]: https://download.cms.gov/nppes/NPI_Files.html
+[monthly]: https://download.cms.gov/nppes/NPPES_Data_Dissemination_November_2026_V2.zip
+[dissemination]: https://www.cms.gov/medicare/regulations-guidance/administrative-simplification/data-dissemination
+[readme]: https://www.cms.gov/regulations-and-guidance/administrative-simplification/nationalprovidentstand/downloads/data_dissemination_file-readme.pdf
+[implementation]: https://www.cms.gov/medicare/regulations-guidance/administrative-simplification/medicare-npi-implementation
+[reports]: https://www.cms.gov/medicare/regulations-guidance/administrative-simplification/enumeration-reports
+[statistics]: https://www.cms.gov/regulations-and-guidance/administrative-simplification/nationalprovidentstand/downloads/npi-enumeration-statistics-by-state.zip
+[catalog]: ../../row_16/requests/legacy-catalog.json
+[robots-receipt]: ../../row_16/requests/cms-robots.json
+[git-files]: https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github
+[releases]: https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases

@@ -1,0 +1,26 @@
+{
+  "address": "https://us-fcc.app.box.com/v/bdc-data-downloads-output",
+  "method": "GET",
+  "retrieved_utc": "2026-12-03T20:13:03.993332+00:00",
+  "status": 200,
+  "response_headers": {
+    "Content-Type": "text/html; charset=utf-8"
+  },
+  "body": null,
+  "bytes": 35839,
+  "sha256": "28eb24f47f559e137d140081bfa6ecac490da57ebd1003181cbd114c9d1842e8",
+  "sanitized": {
+    "path": "app-bdc-data-downloads-output.sanitized.html",
+    "sha256": "c178347d9b2057b7842bc65d2bcf8c2d4dc1b2286d4636e37e60b1c553c34682",
+    "bytes": 35855,
+    "counts_by_field": {
+      "amplitudeAPIKey": 1,
+      "splitIOAPIKey": 1,
+      "requestToken": 1,
+      "pendoAnalyticsAPIKey": 1,
+      "sharedName": 3
+    },
+    "method": "Exact-string replacement of detected values in all occurrences"
+  },
+  "note": "Original website response not retained in worker artifacts. The outer size and hash identify the original, not the sanitized copy."
+}
