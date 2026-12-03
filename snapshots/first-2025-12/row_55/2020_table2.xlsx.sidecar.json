@@ -1,0 +1,35 @@
+{
+  "source_row": 55,
+  "source_name": "ACS county-to-county commuting flows",
+  "source_address": "https://www2.census.gov/programs-surveys/demo/tables/metro-micro/2020/commuting-flows-2020/table2.xlsx",
+  "request": "GET; no query or form",
+  "retrieved_utc": "2026-12-03T22:00:57.181903+00:00",
+  "file_name": "2020_table2.xlsx",
+  "file_bytes": 6185542,
+  "sha256": "591b4ab24c598dde6023cc372f2718d0d50b7076b99e1ec51ff70d5500003517",
+  "release": "Table 2. Residence County to Workplace County Commuting Flows for the United States and Puerto Rico Sorted by Workplace Geography: 5-Year ACS, 2016-2020",
+  "status_in_source": "not stated",
+  "terms_file": [
+    {
+      "path": "access_test/row_04/evidence/open-gov.html",
+      "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_04/evidence/citation.html",
+      "sha256": "799b93deac114ef8cf7388545b0b17cd9f210004ff3674cde173df33c710361c",
+      "accepted": false
+    }
+  ],
+  "native_geography": "residence county and workplace geography, including foreign destinations",
+  "native_time_step": "pooled five-year estimates",
+  "coverage_start": "2016-01-01",
+  "coverage_end": "2020-12-31",
+  "collector": {
+    "path": "collectors/acs_commuting.py",
+    "commit": "dd4ae121dcc5c6345dd2b8e037d036973602374a"
+  },
+  "snapshot": "first-2025-12",
+  "manual_steps": "none",
+  "notes": "Source: U.S. Census Bureau, American Community Survey. Period is the survey window, not the release date."
+}

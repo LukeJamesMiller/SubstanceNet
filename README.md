@@ -25,3 +25,5 @@ Run `python3 collectors/derive_gazetteer.py LABEL` after collecting the Gazettee
 `python3 collectors/census_snap.py LABEL 2025-12` collects the Census SNAP recipient CSV and binary workbook. `python3 collectors/derive_census_snap.py LABEL` reconstructs and compares both tables. Binary workbook parsing uses Ubuntu libfreexl1 2.0.0-1build2. The source formats differ in their representation of 35 cells.
 
 `python3 collectors/jec_social_capital.py LABEL 2025-12` collects the Joint Economic Committee social capital index workbook. The collector reconstructs its four state tables and four county tables, including indicators not used in the index. The sidecar gives the publisher’s requested citation. The April 2018 publication date is not a common measurement period.
+
+`python3 collectors/acs_commuting.py LABEL 2025-12` collects the eight county-to-county workbooks in the four verified ACS commuting editions. `python3 collectors/profile_commuting.py LABEL` inventories worksheet cell counts. A profile is not a derived flow table. Publication dates differ from the five-year observation windows.
