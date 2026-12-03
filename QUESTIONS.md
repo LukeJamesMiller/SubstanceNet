@@ -120,7 +120,9 @@ Blocked: The HUD-USPS ZIP Code Crosswalk API test and its quarterly coverage che
 
 Done meanwhile: Applied the revised robots rule and User-Agent. The robots file, both requested pages and the crosswalk file guide all returned HTTP 202 with no body. No credential was sent and no HUD crosswalk data were fetched. The Census Bureau test already established 44,410 distinct ZCTA–county pairs in its 2010 file.
 
-Ruling:
+Ruling: Approved. My existing registration and acceptance of HUD's terms satisfy the required owner approval. Use HUD_API_TOKEN from the environment and proceed with the smallest ZIP Code-and-quarter API test and the quarterly coverage check. I authorize SubstanceNet's use and public redistribution of the returned crosswalk data.
+
+Record the unavailable terms and documentation pages as documentation gaps. Do not require browser copies or another permission request solely because those pages returned empty responses. Record the actual API response, available attribution and rate-limit information, and remaining technical access problems.
 
 ## Q-007 (open)
 
@@ -136,7 +138,10 @@ Blocked: The terms finding for the 2023, 2024 and 2025 national ZIP files, not t
 
 Done meanwhile: Tested all three addresses from Q-003. Each returned HTTP 200 with ZIP headers. They total 94,033,106 bytes. Each exceeds 10 MB, so none was downloaded. The [HUD Exchange policy address](https://www.hudexchange.info/website-privacy-policies/) and GIS Tools page both returned HTTP 404 on the droplet.
 
-Ruling:
+Ruling: Approved for the 2023, 2024 and 2025 national boundary archives. I authorize their access, use and public redistribution in SubstanceNet. Proceed using the official file addresses already identified. The unavailable HUD Exchange pages do not block this approval.
+
+Record the existing successful header checks and available source notices. Apply the existing rule for test files larger than 10 MB; full archive downloads belong to the collection phase. No additional permission or manual browser copy is required to approve these three archives.
+
 
 ## Q-008 (open)
 
@@ -152,7 +157,10 @@ Blocked: The terms finding and the first county assignment file download. If the
 
 Done meanwhile: The two file header requests returned HTTP 200. The 2023 CSV was advertised at 160,645 bytes and the 2013 workbook at 180,735 bytes. The classification page and reuse policy both returned HTTP 403. No data file was downloaded.
 
-Ruling:
+Ruling: Approved for the 2013 workbook and 2023 CSV. I authorize their download, use and public redistribution in SubstanceNet. Proceed with the county-assignment file tests, validate the files, and record their classification years, coverage, citations and release information.
+
+Record the HTTP 403 documentation failures as documentation gaps. Do not require browser copies or another permission request before fetching these approved files.
+
 
 ## Q-009 (open)
 
