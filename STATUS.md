@@ -10,7 +10,7 @@ Access test. No source list has been fixed. No collector, snapshot, or dataset c
 
 ## Finished
 
-56 of 61 candidates have been investigated. Of 48 assessed rows, 39 are Ready, one is Out and eight await Luke for the primary route. Eight additional rows are technically Deferred.
+59 of 61 candidates have been investigated. Of 51 assessed rows, 41 are Ready, one is Out and nine await Luke for the primary route. Eight additional rows are technically Deferred.
 
 - [Row 1: Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk](access_test/row_01/record.md). Ready. Four file requests returned data.
 - [Row 2: Census county population estimates](access_test/row_02/record.md). Ready by bulk file. The main workbook and the suggested extension for age, sex, and race returned data in separate tests. Neither file route needs a key.
@@ -39,7 +39,7 @@ Access test. No source list has been fixed. No collector, snapshot, or dataset c
 
 - [Row 21: DEA NFLIS-Drug public data](access_test/row_21/research_20261203T022819Z-35c5d659_32f1cda76e12/record.md). Needs Luke. The public archive index lists 16 years (2007–2022). The publication guide requires written authorization for distribution for a fee. Q-013 concerns free redistribution only. No account is needed for the ZIP.
 
-[`access_test/progress.json`](access_test/progress.json) indexes investigated rows. [`access_test/SUMMARY.md`](access_test/SUMMARY.md) lists all 61 candidates. Rows 55, 56, 58, 60 and 61 remain untested. All four suggested extensions have been investigated. The row 46 incident archive itself has not been fetched.
+[`access_test/progress.json`](access_test/progress.json) indexes investigated rows. [`access_test/SUMMARY.md`](access_test/SUMMARY.md) lists all 61 candidates. Rows 56 and 58 remain untested. All four suggested extensions have been investigated. The row 46 incident archive itself has not been fetched.
 
 ## Recovery
 
@@ -134,6 +134,12 @@ The previous run stopped on the HUD User API token exposure in `da57bab`. The CD
 
 - **[FHWA National Highway System](access_test/row_59/research_20261203T022819Z-35c5d659_29babc761c0d/record.md) — Needs Luke.** Both identified vintages require original metadata with every distribution. Routine acknowledgment is authorized; Q-022 concerns the additional condition. Both archive leads and two agency policy leads returned 403. The FHWA privacy lead redirected, and the federal catalog search returned 404. The FHWA layer 0 query for schema returned an application error; its service lists layer 16. The DOI robots lead redirected. After a favorable ruling, test a single feature from the BTS layer and verify historical vintages, jurisdictions and export sizes.
 
+- **[ACS county-to-county commuting flows](access_test/row_55/research_20261203T022819Z-35c5d659_7aa9bc56f9c5/record.md) — Ready.** The 2016–2020 workbook contains 122,335 directed flows, including 1,301 without a workplace county code. Census file citation terms apply. The alternate table index and 2021–2025 edition lead returned HTTP 404. Verify the original interim release date and later availability from the official index.
+
+- **[Meta Social Connectedness Index](access_test/row_60/research_20261203T022819Z-35c5d659_408bb756f286/record.md) — Needs Luke.** The publisher lists the county files as CC0. The August 2020 and October 2021 file headers returned 404. The January 2026 header redirected to signed storage; it was not followed. The HDX listing returned empty 202 and the methods redirect was not followed; the author-hosted methodology worked. Q-023 concerns the current header test only. Check the separate October 13, 2021 resource identifier for historical access. No county-pair values were retrieved.
+
+- **[NOAA county climate series (nClimDiv)](access_test/row_61/research_20261203T022819Z-35c5d659_94c4d14ac47e/record.md) — Ready.** The December 2025 Autauga County exports returned 48.7 °F and 2.53 inches. NOAA requires citation. The disclaimer returned 403 and four product or form leads returned 404. The legacy directory redirected. The archive is excluded by robots. Use the current county index and crosswalk; verify original vintages on a permitted historical route. Do not treat bulk identifiers as Census GEOIDs.
+
 Luke’s operator controls at `0644590` approve ordinary attribution, source citation and non-endorsement conditions. Record and observe those conditions. They do not, on their own, require another permission request.
 
 ## In progress
@@ -141,6 +147,8 @@ Luke’s operator controls at `0644590` approve ordinary attribution, source cit
 Q-001 through Q-012 have been acted on. No owner-supplied access test evidence is awaiting review.
 
 ## Blocked work
+
+Q-023 blocks the January 2026 Meta county file header test.
 
 Q-022 blocks the FHWA National Highway System geometry test.
 
@@ -162,7 +170,7 @@ Q-020 blocks the MIT Election Lab guestbook download. Q-021 blocks signed docume
 
 ## Next work
 
-Test untouched candidates starting with ACS county-to-county commuting flows, Meta Social Connectedness Index and NOAA county climate series. Choose independent hosts where possible. The CDC WONDER droplet and coverage limitations remain separate technical work. Collection still waits for the fixed-source-list ruling.
+Test untouched candidates LEHD origin-destination files and ACS county-to-county migration flows. Choose independent hosts where possible. The CDC WONDER droplet and coverage limitations remain separate technical work. Collection still waits for the fixed-source-list ruling.
 
 <!-- substancenet-supervisor-status:start -->
 ## Supervisor Status
