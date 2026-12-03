@@ -3208,5 +3208,164 @@
     "parallelism": 3,
     "review_required": true,
     "checkpoint_path": "/home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T193537Z-9fe6a610/batch_0008.json"
+  },
+  {
+    "results": [
+      {
+        "row": 19,
+        "status": "complete",
+        "summary": "Three HHS archive endpoints returned six metadata history records. The September 2025 entries added harvest information but no new distribution links. All three archives point to the same 2016\u20132018 SAMHSA report pages that previously returned HTTP 403. Those pages were not retried, and no numerical estimates or geography files were requested. Response hashes and record counts passed offline validation. Row 19 remains Deferred pending a new official attachment or publication address, or a change in access.",
+        "record": "access_test/row_19/research_20261203T193537Z-9fe6a610_3f91a7f6ae89/supplement.md",
+        "proposed_questions": [],
+        "api_calls": 10,
+        "review_required": true,
+        "artifact_paths": [
+          "access_test/row_19/research_20261203T193537Z-9fe6a610_3f91a7f6ae89/evidence/definitions.body",
+          "access_test/row_19/research_20261203T193537Z-9fe6a610_3f91a7f6ae89/evidence/shapes.body",
+          "access_test/row_19/research_20261203T193537Z-9fe6a610_3f91a7f6ae89/evidence/tables.body",
+          "access_test/row_19/research_20261203T193537Z-9fe6a610_3f91a7f6ae89/history_probe.py",
+          "access_test/row_19/research_20261203T193537Z-9fe6a610_3f91a7f6ae89/requests.jsonl",
+          "access_test/row_19/research_20261203T193537Z-9fe6a610_3f91a7f6ae89/supplement.md",
+          "access_test/row_19/research_20261203T193537Z-9fe6a610_3f91a7f6ae89/validate_history.py"
+        ],
+        "validation_errors": [],
+        "elapsed_seconds": 102.086,
+        "artifacts": [
+          {
+            "path": "access_test/row_19/research_20261203T193537Z-9fe6a610_3f91a7f6ae89/evidence/definitions.body",
+            "bytes": 3536,
+            "sha256": "b6d28e2b805479b3e0663b1419d876aadc555537143d12dee23e654e1589f757"
+          },
+          {
+            "path": "access_test/row_19/research_20261203T193537Z-9fe6a610_3f91a7f6ae89/evidence/shapes.body",
+            "bytes": 4016,
+            "sha256": "6207c4ef7963cbafa6b6c51281843d8b32669344a02f1cff436b13541116c082"
+          },
+          {
+            "path": "access_test/row_19/research_20261203T193537Z-9fe6a610_3f91a7f6ae89/evidence/tables.body",
+            "bytes": 3648,
+            "sha256": "2d57a0da6347f4b2ec77792cd72a1a57acb546fb1880958c2d71b64665b39fe3"
+          },
+          {
+            "path": "access_test/row_19/research_20261203T193537Z-9fe6a610_3f91a7f6ae89/history_probe.py",
+            "bytes": 4004,
+            "sha256": "7b43fe98a5b5c03236d649dececc550dacd0da6dab73b587a97e0616886c6d56"
+          },
+          {
+            "path": "access_test/row_19/research_20261203T193537Z-9fe6a610_3f91a7f6ae89/requests.jsonl",
+            "bytes": 1340,
+            "sha256": "fdfa64c0240b36f7c6f0f60d3c6bc65eaa215718197316955b7b02fdb79696ba"
+          },
+          {
+            "path": "access_test/row_19/research_20261203T193537Z-9fe6a610_3f91a7f6ae89/supplement.md",
+            "bytes": 4880,
+            "sha256": "59c60795c3a179c448272214c2e9b3d9308cc7fd455bced4cdd4a3010863dbf4"
+          },
+          {
+            "path": "access_test/row_19/research_20261203T193537Z-9fe6a610_3f91a7f6ae89/validate_history.py",
+            "bytes": 5534,
+            "sha256": "2127d081aa35200f2801c8842f14b9a7309864b89fc166193399e005fa5c2d00"
+          }
+        ],
+        "recovery_path": null
+      },
+      {
+        "row": 32,
+        "status": "complete",
+        "summary": "Validated six CDC PLACES county editions labeled 2020\u20132025, with 1,251,074 rows covering BRFSS survey years 2017\u20132023. The inventory distinguishes portal publication and update dates from original edition launch dates, which remain unverified. The retained metadata link no compressed county package with a documented size, and the six CSV headers provide no usable byte counts. No owner storage decision is warranted on current evidence. Both validators passed offline; no new requests or downloads were made.",
+        "record": "access_test/row_32/research_20261203T193537Z-9fe6a610_ef8381d93f44/supplement.md",
+        "proposed_questions": [],
+        "api_calls": 8,
+        "review_required": true,
+        "artifact_paths": [
+          "access_test/row_32/research_20261203T193537Z-9fe6a610_ef8381d93f44/supplement.md",
+          "access_test/row_32/research_20261203T193537Z-9fe6a610_ef8381d93f44/validate_inventory.py"
+        ],
+        "validation_errors": [],
+        "elapsed_seconds": 77.291,
+        "artifacts": [
+          {
+            "path": "access_test/row_32/research_20261203T193537Z-9fe6a610_ef8381d93f44/supplement.md",
+            "bytes": 5647,
+            "sha256": "7247f52fb722458bc343ffe5e7232454ff4bd893e9a4eed273690b429691fb84"
+          },
+          {
+            "path": "access_test/row_32/research_20261203T193537Z-9fe6a610_ef8381d93f44/validate_inventory.py",
+            "bytes": 6329,
+            "sha256": "41116649bafa1ddccf33f9e98089f2b670ad60a4306549bc6cf65478266ce03f"
+          }
+        ],
+        "recovery_path": null
+      },
+      {
+        "row": 46,
+        "status": "complete",
+        "summary": "The unsigned FBI participation inventory and retained selector code show 428 incident archive choices for 2017\u20132025 across 50 states and the District of Columbia. These are displayed choices, not verified files or reporting coverage. The official Additional Datasets index lists sizes for eight separate products, but neither it nor the other reviewed documentation gives sizes for the requested archives. The collection total and largest archive remain unknown. Both unsigned JSON responses were saved unchanged and passed offline validation and credential scanning. No keys, signed links, broker calls, or archive requests were used.",
+        "record": "access_test/row_46/research_20261203T193537Z-9fe6a610_616231054810/supplement.md",
+        "proposed_questions": [],
+        "api_calls": 17,
+        "review_required": true,
+        "artifact_paths": [
+          "access_test/row_46/research_20261203T193537Z-9fe6a610_616231054810/additional-datasets-receipt.json",
+          "access_test/row_46/research_20261203T193537Z-9fe6a610_616231054810/additional-datasets.body",
+          "access_test/row_46/research_20261203T193537Z-9fe6a610_616231054810/fetch_participation.py",
+          "access_test/row_46/research_20261203T193537Z-9fe6a610_616231054810/inventory.json",
+          "access_test/row_46/research_20261203T193537Z-9fe6a610_616231054810/participation.body",
+          "access_test/row_46/research_20261203T193537Z-9fe6a610_616231054810/receipt.json",
+          "access_test/row_46/research_20261203T193537Z-9fe6a610_616231054810/supplement.md",
+          "access_test/row_46/research_20261203T193537Z-9fe6a610_616231054810/validate_inventory.py"
+        ],
+        "validation_errors": [],
+        "elapsed_seconds": 168.922,
+        "artifacts": [
+          {
+            "path": "access_test/row_46/research_20261203T193537Z-9fe6a610_616231054810/additional-datasets-receipt.json",
+            "bytes": 729,
+            "sha256": "6293a9dd00e4d7709f604e8aca0c662732ba87d070958fb2e46511eeed8cf989"
+          },
+          {
+            "path": "access_test/row_46/research_20261203T193537Z-9fe6a610_616231054810/additional-datasets.body",
+            "bytes": 10024,
+            "sha256": "c499ea67d425ef88d6c0304a6d2bb5805accc4f06e76295c650431a121c4d5ae"
+          },
+          {
+            "path": "access_test/row_46/research_20261203T193537Z-9fe6a610_616231054810/fetch_participation.py",
+            "bytes": 7152,
+            "sha256": "ff0778c979e86d7dae3413dd5b9e4659ccbc5c28c519ace9fe0beceb528b0603"
+          },
+          {
+            "path": "access_test/row_46/research_20261203T193537Z-9fe6a610_616231054810/inventory.json",
+            "bytes": 9313,
+            "sha256": "5e8fae46c3f25f5d4aee9a05c62d632adfa180ae4fdf1516306c8579fa9a6b53"
+          },
+          {
+            "path": "access_test/row_46/research_20261203T193537Z-9fe6a610_616231054810/participation.body",
+            "bytes": 7164,
+            "sha256": "204ce161f22ddbf6d2a6a0ac6cdeeb225c04d23dabb60a2723460704119590dc"
+          },
+          {
+            "path": "access_test/row_46/research_20261203T193537Z-9fe6a610_616231054810/receipt.json",
+            "bytes": 714,
+            "sha256": "efbb22ca92632bdb9396318048bd7cc859d615cda3f4073cf2bf09473e887e70"
+          },
+          {
+            "path": "access_test/row_46/research_20261203T193537Z-9fe6a610_616231054810/supplement.md",
+            "bytes": 5176,
+            "sha256": "c759f61ebcd1f66c2de308e16ac94b28fa31de29eb20223817d6d0519338bf13"
+          },
+          {
+            "path": "access_test/row_46/research_20261203T193537Z-9fe6a610_616231054810/validate_inventory.py",
+            "bytes": 8858,
+            "sha256": "8af67259f662f2c93b3b99387411a62ea0c71ce135720446de218cfd5d391c00"
+          }
+        ],
+        "recovery_path": null
+      }
+    ],
+    "elapsed_seconds": 173.895,
+    "api_calls": 35,
+    "parallelism": 3,
+    "review_required": true,
+    "checkpoint_path": "/home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T193537Z-9fe6a610/batch_0009.json"
   }
 ]

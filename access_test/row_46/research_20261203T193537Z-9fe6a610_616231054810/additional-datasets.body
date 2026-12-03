@@ -1,0 +1,197 @@
+[
+	{
+	    "id": "srs",
+		"title": "Summary Reporting System (SRS)",
+		"description": [
+			"This dataset contains estimated data at the state and national level and was derived from the Summary Reporting System (SRS). These data reflect the estimates the FBI has traditionally included in its annual publications. Download this dataset to see the FBI's estimated crime totals for the nation and all 50 states, 1979 to current year available."
+		],
+		"href": "#",
+		"awsFile" : "additional-datasets/srs/estimated_crimes_1979_2025.csv",
+		"files": [
+			{
+				"file": "estimated_crimes_1979_2025.csv",
+				"description": "Information about estimated crimes"
+			}
+		],
+		"data_type": "Estimated crimes",
+		"year_range": "1979-2025",
+		"last_modified": "August 2026",
+		"download_type": "CSV",
+		"file_size": "222 KB",
+		"unziped_size": "222 KB unzipped",
+		"samplefile": "estimated_data_small.json"
+	},
+
+	{
+		"id": "le-assaults",
+		"title": "Assaults on Law Enforcement Officers",
+		"description": [
+			"The Assaults on Law Enforcement Officers dataset consists of reported assaults against law enforcement officers. (The Uniform Crime Reporting [UCR] Program defines law enforcement officers as individuals who ordinarily carry a firearm and a badge, have full arrest powers, and are paid from governmental funds set aside specifically to pay sworn law enforcement.) Download this dataset to see totals for officers who were assaulted in the line of duty."
+		],
+		"href": "#",
+		"awsFile" : "additional-datasets/leoka/LEOKA_1995_2025.zip",
+		"files": [
+			{
+				"file": "LEOKA_ASSAULT_TIME_WEAPON_INJURY.csv",
+				"description": "Information about LEOKA - Time of incident, weapon, and injury data"
+			},
+			{
+				"file": "LEOKA_ASSIGNMENT_ACTIVITY.csv",
+				"description": "Information about LEOKA - Assignment and activity data"
+			}
+		],
+		"data_type": "LEOKA",
+		"year_range": "1995-2025",
+		"last_modified": "August 2026",
+		"download_type": "ZIP",
+		"file_size": "10 MB",
+		"unziped_size": "79 MB unzipped"
+	},
+	{
+		"id": "pe",
+		"title": "Law Enforcement Employees Data",
+		"description": [
+			"The Law Enforcement Employees dataset is made up of data collected annually about law enforcement officers and civilians employed by law enforcement agencies.",
+			"The dataset contains information about the number of officers and civilians employed and the rate of law enforcement employees per a location’s population.<br /><br />The Uniform Crime Reporting (UCR) Program defines law enforcement officers as individuals who ordinarily carry a firearm and a badge, have full arrest powers, and are paid from governmental funds set aside specifically for sworn law enforcement representatives.<br /><br />Download this dataset to see how many full-time sworn and civilian law enforcement employees have served in each state."
+		],
+		"href": "#",
+		"awsFile" : "additional-datasets/law-enforcement/lee_1960_2025.csv",
+		"files": [
+			{
+				"file": "lee_1960_2025.csv",
+				"description": "Information about Law Enforcement Employees Data"
+			}
+		],
+		"data_type": "Law Enforcement Employees Data",
+		"year_range": "1960-2025",
+		"last_modified": "May 2026",
+		"download_type": "CSV",
+		"file_size": "104.2 MB",
+		"unziped_size": "104.2 MB unzipped",
+		"samplefile": "pe_employee_data_small.json"
+	},
+	{
+		"id": "hc",
+		"title": "Hate Crime",
+		"description": [
+			"The Hate Crime Statistics dataset provides annual statistics on the number of incidents, offenses, victims, and offenders in reported crimes that are motivated in whole, or in part, by an offender’s bias against the victim’s perceived race, gender, gender identity, religion, disability, sexual orientation, or ethnicity. Hate Crime data are captured by indicating the element of bias present in offenses already being reported to the UCR Program.",
+			"<br /><br />All law enforcement agencies, whether they submit Summary Reporting System (SRS) or National Incident-Based Reporting System (NIBRS) reports, can contribute Hate Crime Data to the UCR Program using forms specified to collect such information.",
+			"<br /><br /><a target=\"_blank\" title=\"UCR Hate Crime Link\" class=\"underline\"href=\"https://ucr.fbi.gov/hate-crime\">For more information on hate crime </a><img title=\"External Link Icon\" id=\"external-icon\" src=\"assets/images/external-link.svg\" />, download this dataset to see totals for hate crimes across the country."		],
+		"href": "#",
+		"awsFile": "additional-datasets/hate-crime/hate_crime.zip",
+		"files": [
+			{
+				"file": "Hate_Crime.csv",
+				"description": "Information about Hate Crime Data at incident level"
+			},
+			{
+				"file": "Hate Crime Methodology.pdf",
+				"description": "Information about the Hate Crime Data and rules applied to the data"
+			}
+		],
+		"year_range": "1991-2025",
+		"last_modified": "August 2026",
+		"download_type": "ZIP",
+		"file_size": "5.7 MB",
+		"unziped_size": "69 MB unzipped"
+	},
+	{
+		"id": "ht",
+		"title": "Human Trafficking",
+		"description": [
+			"The FBI began accepting data on human trafficking from states in January 2013. Human trafficking includes offenses related to commercial sex acts and involuntary servitude. Human Trafficking data available through the Crime Data Explorer include offenses and arrests recorded by state and local agencies that currently have the ability to report this crime to the national UCR Program.",
+			"<br /><br />The UCR Program began collecting Human Trafficking data in 2013. The initial Human Trafficking publication was in 2013.<br /><br />Please see the resources provided by the FBI for <a class=\"underline\"href=\"https://ucr.fbi.gov/crime-in-the-u.s/2018/crime-in-the-u.s.-2018/additional-data-collections/human-trafficking\" target=\"_blank\">more information on human trafficking </a><img title=\"External Link Icon\" id=\"external-icon\" src=\"assets/images/external-link.svg\" />. Download this dataset to see totals by state and offense for commercial sex acts and involuntary servitude."
+		],
+		"href": "#",
+		"awsFile" : "additional-datasets/human-trafficking/HT_2013-2025.zip",
+		"files": [
+			{
+				"file": "HT_2013_2025.csv",
+				"description": "Information about Human Trafficking"
+			},
+			{
+				"file": "Human Trafficking readme files",
+				"description": "Information about Human Trafficking data"
+			}
+		],
+		"data_type": "Human Trafficking",
+		"year_range": "2013-2025",
+		"last_modified": "August 2026",
+		"download_type": "ZIP",
+		"file_size": "164 KB",
+		"unziped_size": "1,345 KB unzipped",
+		"samplefile": "human_trafficking_data_small.json"
+	},
+	{
+		"id": "ucr-participation",
+		"title": "Uniform Crime Reporting Program Participation Data",
+		"description": [
+			"UCR Program participation data provides information about agencies that report data, regardless of format (summary or incident-based data), to the UCR program. These data help clarify the percentage of the population covered by reported data.",
+			"<br /><br />Please see the resources provided by the FBI for <a class=\"underline\"href=\"https://www.fbi.gov/services/cjis/ucr\" target=\"_blank\">more information on participation data </a><img title=\"External Link Icon\" id=\"external-icon\" src=\"assets/images/external-link.svg\" />. Download this dataset to see how many law enforcement agencies have reported crime data to the FBI by state and year."
+		],
+		"href": "#",
+		"awsFile": "additional-datasets/ucr/ucr_participation_1960_2025.csv",
+		"files": [
+			{
+				"file": "ucr_participation.csv",
+				"description": "Information about agency participation"
+			}
+		],
+		"data_type": "Participation Data",
+		"year_range": "1960-2025",
+		"last_modified": "August 2026",
+		"download_type": "CSV",
+		"file_size": "175 KB",
+		"unziped_size": "175 KB unzipped",
+		"samplefile": "ucr_participation_data_small.json"
+	},
+	{
+		"id": "ct",
+		"title": "Cargo Theft",
+		"description": [
+			"Cargo theft is defined as “the criminal taking of any cargo.” This includes actual physical theft as well as cyber theft and documentation fraud, which is the altering of the ownership, destination, or contents of a cargo shipment. For purposes of this definition, cargo shall be deemed as “moving in commerce” at all points between the point of origin and the final destination.",
+			"<br /><br />The UCR Program began collecting cargo theft data in 2006. The initial cargo theft publication was in 2013.<br /><br />Please see the Cargo Theft User Manual provided by the FBI for <a class=\"underline\"href=\"https://www.fbi.gov/file-repository/ucr/ucr-cargo-theft-user-manual.pdf/view\" target=\"_blank\">more information on cargo theft data </a><img title=\"External Link Icon\" id=\"external-icon\" src=\"assets/images/external-link.svg\" />. Download this dataset to see totals for cargo thefts."
+		],
+
+		"href": "#",
+		"awsFile": "additional-datasets/cargo-theft/CT_2013_2025.zip",
+		"files": [
+			{
+				"file": "CT_2013_2025.csv",
+				"description": "File containing Cargo Theft Master File Data"
+			},
+			{
+				"file": "Cargo Theft layout.docx",
+				"description": "Information about Cargo Theft Master File Data"
+			}
+		],
+		"data_type": "Cargo Theft",
+		"year_range": "2013-2025",
+		"last_modified": "August 2026",
+		"download_type": "ZIP",
+		"file_size": "5 MB",
+		"unziped_size": "82 MB unzipped"
+	},
+	{
+		"id": "territories",
+		"title": "U.S. Territory Data",
+		"description": [
+			"This dataset contains summary data from U.S. territories including Puerto Rico, American Samoa, Guam and the U.S. Virgin Islands. Download this dataset to see totals of reported crime for U.S. territories."
+		],
+		"href": "#",
+		"awsFile": "additional-datasets/territories/territories_1995_2025.csv",
+		"files": [
+			{
+				"file": "territories_1995_2025.csv",
+				"description": "Information about U.S. Territories"
+			}
+		],
+		"data_type": "Crime Data",
+		"year_range": "1995-2025",
+		"last_modified": "August 2026",
+		"download_type": "CSV",
+		"file_size": "11 KB",
+		"unziped_size": "11 KB unzipped",
+		"samplefile": "territories_data_small.json"
+	}
+]

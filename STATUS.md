@@ -216,23 +216,27 @@ Q-020: Luke supplied the correct version 17 original. Its size and MD5 match Har
 
 Q-032 and Q-033: Luke authorized Release assets if the two sources are selected. If selected, publish the unchanged CMS Provider of Services originals as public GitHub Release assets. Keep the manifest, addresses, sizes and hashes in Git. Split oversized assets losslessly if necessary. If selected, publish unchanged historical FCC Form 477 fixed broadband deployment originals as public GitHub Release assets. Split oversized files losslessly. Keep source and asset addresses, sizes, hashes and reassembly instructions in Git. This does not establish access or rights to the later Broadband Data Collection files. No asset was transferred. No storage ruling remains open.
 
+- **SAMHSA NSDUH substate estimates (row 19):** Six HHS metadata-history records returned HTTP 200. All point to the same three SAMHSA pages that returned HTTP 403. The archive supplies neither replacement links nor reuse terms. No numerical test ran. Wait for a new official attachment or changed access before testing. [Evidence](access_test/row_19/research_20261203T193537Z-9fe6a610_3f91a7f6ae89/supplement.md).
+- **CDC PLACES (row 32):** Six public-domain county editions labeled 2020–2025 have 1,251,074 rows covering survey years 2017–2023. Portal publication timestamps do not date the original edition launches. Six CSV headers gave no usable sizes. Measure the complete exports if selected; these row counts alone do not require a storage ruling. [Evidence](access_test/row_32/research_20261203T193537Z-9fe6a610_ef8381d93f44/supplement.md).
+- **FBI Crime Data Explorer (row 46):** The unsigned FBI participation inventory and selector identify 428 incident archive choices across the 50 states and District of Columbia for 2017–2025. They do not verify 428 files. Neither that inventory nor the Additional Datasets index gives sizes for these archives. Seek an unsigned publisher size manifest. Q-019 remains limited to the two specified tests. [Evidence](access_test/row_46/research_20261203T193537Z-9fe6a610_616231054810/supplement.md).
+
 <!-- substancenet-supervisor-status:start -->
 ## Supervisor Status
 
 - **State:** running
 - **Run:** 20261203T193537Z-9fe6a610
-- **Updated (UTC):** 2026-12-03T20:24:31.915390+00:00
-- **Completed work units:** 7
+- **Updated (UTC):** 2026-12-03T20:30:46.969729+00:00
+- **Completed work units:** 8
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
 - **Run report path:** results/20261203T193537Z-9fe6a610.md
-- **Run API estimate:** $19.819686
-- **Project API estimate:** $128.623394
+- **Run API estimate:** $23.054694
+- **Project API estimate:** $131.858402
 
 **Latest source investigations (subject to coordinator review)**
 
-Row 43: partial. Source API-call limit reached. Preserved artifacts require review.
-Row 44: complete. HUD’s November 17, 2016 announcement verifies the latest annual Point-in-Time edition found before January 2017. Its reference period was one night in late January 2016. HUD released the January 2021 edition on February 4, 2022, and documented the unsheltered-count waiver, 138 full counts, and 72 partial counts. The District of Columbia report confirmed published totals, em dashes in omitted breakdowns, and a different Safe Haven category from the 2025 report. The 2016 redirect destination and annual roster selector returned HTTP 404, so the original 2016 workbook and national rosters remain unverified. Validated 24 receipts and 22 saved responses. Two incidental credential-bearing originals were quarantined before redaction. No bulk data were fetched.
-Row 46: complete. The retained FBI selector lists nine in-scope Arrest Master File years. Only 2024 has a verified size: 39,597,251 bytes from range headers, with no archive body downloaded. Vermont 2024 is the only verified incident archive, at 1,830,410 bytes. The incident lookup contains 58 codes, but the participation inventory was not retained, so 522 is only a nine-year ceiling on possible path combinations, not a file count. Total collection size and the largest file remain unknown. The supplement documents storage options and what to measure before asking for a ruling. Offline checks reproduced the results and verified the Vermont ZIP. No network requests ran.
+Row 19: complete. Three HHS archive endpoints returned six metadata history records. The September 2025 entries added harvest information but no new distribution links. All three archives point to the same 2016–2018 SAMHSA report pages that previously returned HTTP 403. Those pages were not retried, and no numerical estimates or geography files were requested. Response hashes and record counts passed offline validation. Row 19 remains Deferred pending a new official attachment or publication address, or a change in access.
+Row 32: complete. Validated six CDC PLACES county editions labeled 2020–2025, with 1,251,074 rows covering BRFSS survey years 2017–2023. The inventory distinguishes portal publication and update dates from original edition launch dates, which remain unverified. The retained metadata link no compressed county package with a documented size, and the six CSV headers provide no usable byte counts. No owner storage decision is warranted on current evidence. Both validators passed offline; no new requests or downloads were made.
+Row 46: complete. The unsigned FBI participation inventory and retained selector code show 428 incident archive choices for 2017–2025 across 50 states and the District of Columbia. These are displayed choices, not verified files or reporting coverage. The official Additional Datasets index lists sizes for eight separate products, but neither it nor the other reviewed documentation gives sizes for the requested archives. The collection total and largest archive remain unknown. Both unsigned JSON responses were saved unchanged and passed offline validation and credential scanning. No keys, signed links, broker calls, or archive requests were used.
 
 **Reason**
 

@@ -62,3 +62,7 @@ The [request log](requests.jsonl) records Data.gov’s legacy-path catalog query
 [old-comparison]: https://healthdata.gov/d/9n8p-p6de
 [old-definitions]: https://healthdata.gov/d/2vev-wwcf
 [search]: https://search.usa.gov/search?affiliate=samhsa&query=NSDUH+substate
+
+## Verified release evidence
+
+Six HHS metadata-history records returned HTTP 200. All point to the same three SAMHSA pages that returned HTTP 403. The archive supplies neither replacement links nor reuse terms. No numerical test ran. Wait for a new official attachment or changed access before testing. See the [evidence and checks](../research_20261203T193537Z-9fe6a610_3f91a7f6ae89/supplement.md).

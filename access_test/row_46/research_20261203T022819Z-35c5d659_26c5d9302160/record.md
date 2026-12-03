@@ -67,3 +67,7 @@ Both destination HEAD requests returned HTTP 403. Range requests returned HTTP 2
 ## Release evidence reviewed December 3, 2026
 
 The national arrest selector lists nine in-period years. Only the 2024 arrest and Vermont incident files have verified sizes. The 58 jurisdiction codes do not establish 522 available state-year archives. Q-019 covers the two specified signed-link tests. Check the unsigned participation inventory for actual selectable years; do not extrapolate sizes or expand the signed-link authorization. [Sources and checks](../research_20261203T193537Z-9fe6a610_b68a704a5bb7/supplement.md).
+
+## Verified release evidence
+
+The unsigned FBI participation inventory and selector identify 428 incident archive choices across the 50 states and District of Columbia for 2017–2025. They do not verify 428 files. Neither that inventory nor the Additional Datasets index gives sizes for these archives. Seek an unsigned publisher size manifest. Q-019 remains limited to the two specified tests. See the [evidence and checks](../research_20261203T193537Z-9fe6a610_616231054810/supplement.md).

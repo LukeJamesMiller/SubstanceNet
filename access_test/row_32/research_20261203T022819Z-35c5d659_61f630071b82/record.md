@@ -129,3 +129,7 @@ The listed SHA-256 values are for original GET bodies, not for files named by HE
 [rate]: https://dev.socrata.com/docs/app-tokens.html
 [government-works]: https://www.usa.gov/government-works
 [government-copyright]: https://www.usa.gov/government-copyright
+
+## Verified release evidence
+
+Six public-domain county editions labeled 2020–2025 have 1,251,074 rows covering survey years 2017–2023. Portal publication timestamps do not date the original edition launches. Six CSV headers gave no usable sizes. Measure the complete exports if selected; these row counts alone do not require a storage ruling. See the [evidence and checks](../research_20261203T193537Z-9fe6a610_ef8381d93f44/supplement.md).
