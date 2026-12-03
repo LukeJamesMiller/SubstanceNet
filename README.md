@@ -11,3 +11,5 @@ Run `python3 collectors/derive_gazetteer.py LABEL` after collecting the Gazettee
 `python3 collectors/census_adjacency.py LABEL 2025-12` collects the four national Census county adjacency editions. With the row 1 county references present, `python3 collectors/derive_adjacency.py LABEL` reconstructs and checks the directed relationship tables and lists unmatched county codes. It does not construct a graph.
 
 `python3 collectors/nchs_classifications.py LABEL 2025-12` collects and reconstructs the two authorized NCHS county classification editions. It preserves native identifiers, literal periods and blanks. With row 1 available it also compares the 2023 edition with the 2023 Census roster.
+
+`python3 collectors/usda_continuum_codes.py LABEL 2025-12` collects the 2013 and 2023 USDA rural-urban continuum workbooks. It uses Python 3.12.3 and Ubuntu `libfreexl1` 2.0.0-1build2. The two classifications remain separate. The derived tables do not assign a period of validity to either edition.

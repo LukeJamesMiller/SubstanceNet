@@ -1,0 +1,32 @@
+{
+  "FIPS": {
+    "source_name": "FIPS",
+    "definition": "State-County FIPS Code",
+    "unit": "identifier"
+  },
+  "State": {
+    "source_name": "State",
+    "definition": "State abbreviation",
+    "unit": "abbreviation"
+  },
+  "County_Name": {
+    "source_name": "County_Name",
+    "definition": "County name",
+    "unit": "name"
+  },
+  "Population_2010": {
+    "source_name": "Population_2010",
+    "definition": "Total population 2010 (From 2010 Census of Population Summary File 1)",
+    "unit": "people"
+  },
+  "RUCC_2013": {
+    "source_name": "RUCC_2013",
+    "definition": "Rural-urban Continuum Codes, 2013",
+    "unit": "classification code"
+  },
+  "Description": {
+    "source_name": "Description",
+    "definition": "Description of code",
+    "unit": "description"
+  }
+}

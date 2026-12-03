@@ -1,0 +1,32 @@
+{
+  "FIPS": {
+    "source_name": "FIPS",
+    "definition": "State+county Federal Information Processing System ( FIPS) code",
+    "unit": "identifier"
+  },
+  "State": {
+    "source_name": "State",
+    "definition": "State or territory abbreviation",
+    "unit": "abbreviation"
+  },
+  "County_Name": {
+    "source_name": "County_Name",
+    "definition": "County or county-equivalent name",
+    "unit": "name"
+  },
+  "Population_2020": {
+    "source_name": "Population_2020",
+    "definition": "Total population 2020 (From the 2020 Census Demographic and Housing Characteristics File)",
+    "unit": "people"
+  },
+  "RUCC_2023": {
+    "source_name": "RUCC_2023",
+    "definition": "Rural-Urban Continuum Code, 2023",
+    "unit": "classification code"
+  },
+  "Description": {
+    "source_name": "Description",
+    "definition": "Description of code",
+    "unit": "description"
+  }
+}

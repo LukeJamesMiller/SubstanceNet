@@ -1,0 +1,40 @@
+{
+  "source_row": 49,
+  "source_name": "USDA rural-urban continuum codes",
+  "source_address": "https://www.ers.usda.gov/media/5767/2023-rural-urban-continuum-codes.xlsx?v=96675",
+  "request": "GET; v=96675",
+  "retrieved_utc": "2026-12-03T21:37:56.955522+00:00",
+  "sha256": "aeaae451663c7ea70cd15ef26fdc991bebcaf3a39d658ab2133d321530777df5",
+  "file_name": "2023-rural-urban-continuum-codes.xlsx",
+  "file_bytes": 162204,
+  "release": "2023",
+  "status_in_source": "not stated",
+  "terms_file": [
+    {
+      "path": "access_test/row_49/research_20261203T022819Z-35c5d659_eb8f5910591a/evidence/program.body",
+      "sha256": "d3deb8f6ca4ed635cf58cab409ef842f65469420ed781a7a5a35d216bd07655a",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_49/research_20261203T022819Z-35c5d659_eb8f5910591a/evidence/documentation.body",
+      "sha256": "96c947607091c0543f4a0c198e23b5af9f2c817323794d744ed9ecb7bb8ff6d6",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_49/research_20261203T022819Z-35c5d659_eb8f5910591a/evidence/website-policy.body",
+      "sha256": "053ff69cc168bbc79d1ae89bc51d32f182e914464dbd3118c8d37402b723bbf5",
+      "accepted": false
+    }
+  ],
+  "native_geography": "county or county equivalent",
+  "native_time_step": "decennial classification edition",
+  "coverage_start": "2020",
+  "coverage_end": "2023",
+  "collector": {
+    "path": "collectors/usda_continuum_codes.py",
+    "commit": "920e3a28120dee5dccf763ad11d0248494ca7fd8"
+  },
+  "snapshot": "first-2025-12",
+  "manual_steps": "none",
+  "notes": "U.S. Department of Agriculture, Economic Research Service. (January 2024). Rural-Urban Continuum Codes. Coverage labels are the population reference year and classification edition, not an interval of validity."
+}

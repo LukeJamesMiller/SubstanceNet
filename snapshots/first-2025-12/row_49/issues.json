@@ -1,0 +1,39 @@
+{
+  "2013": {
+    "source_sha256": "142dbbcf4a01f7237708ee4738c75ac4f975d49dbce36b6da240b02d5e9cd8ae",
+    "records": 3234,
+    "flags": {
+      "observed": 19402,
+      "not_applicable_in_source": 2
+    },
+    "outside_same_year_census_roster": "Reference unavailable",
+    "not_applicable_in_source": "Blank code with published Not Applicable description; not suppression.",
+    "periods": "Edition validity dates and exact geographic vintages are not stated. Population is from the census named in the column."
+  },
+  "2023": {
+    "source_sha256": "aeaae451663c7ea70cd15ef26fdc991bebcaf3a39d658ab2133d321530777df5",
+    "records": 3235,
+    "flags": {
+      "observed": 19408,
+      "not_applicable_in_source": 2
+    },
+    "outside_same_year_census_roster": [
+      "60010",
+      "60020",
+      "60030",
+      "60040",
+      "60050",
+      "66010",
+      "69085",
+      "69100",
+      "69110",
+      "69120",
+      "78010",
+      "78020",
+      "78030"
+    ],
+    "not_applicable_in_source": "Blank code with published Not Applicable description; not suppression.",
+    "periods": "Edition validity dates and exact geographic vintages are not stated. Population is from the census named in the column."
+  },
+  "definition_break": "Urban criteria changed between editions. Classification codes are not directly comparable across the two releases."
+}
