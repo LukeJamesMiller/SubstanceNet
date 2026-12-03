@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+<noscript><style>form.antibot > * { display: none !important; } form.antibot noscript { display: block !important; }</style>
+</noscript><meta name="description" content="USDA, Economic Research Service’s 2023 Rural-Urban Continuum Codes form a classification scheme that distinguishes metropolitan (metro) counties by the population size of their metro area, and nonmetropolitan (nonmetro) counties by degree of urbanization and adjacency to a metro area or areas." />
+<link rel="canonical" href="http://www.ers.usda.gov/data-products/rural-urban-continuum-codes/documentation" />
+<meta name="Generator" content="Drupal 11 (https://www.drupal.org)" />
+<meta name="MobileOptimized" content="width" />
+<meta name="HandheldFriendly" content="true" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="google-site-verification" content="gWMZ-j8KBKzSJytO2xaxEcmizd4UT6Ng04GlyACWD-c" />
+<link rel="icon" href="/themes/custom/uswds_ers/favicon.ico" type="image/vnd.microsoft.icon" />
+
+  <title>Rural-Urban Continuum Codes - Documentation | Economic Research Service</title>
+  <link rel="stylesheet" media="all" href="/core/modules/system/css/components/align.module.css?tonoqb" />
+<link rel="stylesheet" media="all" href="/core/modules/system/css/components/container-inline.module.css?tonoqb" />
+<link rel="stylesheet" media="all" href="/core/modules/system/css/components/clearfix.module.css?tonoqb" />
+<link rel="stylesheet" media="all" href="/core/modules/system/css/components/hidden.module.css?tonoqb" />
+<link rel="stylesheet" media="all" href="/core/modules/system/css/components/js.module.css?tonoqb" />
+<link rel="stylesheet" media="all" href="/themes/custom/uswds_ers/package/dist/css/uswds.css?tonoqb" />
+<link rel="stylesheet" media="all" href="/themes/custom/uswds_ers/assets/stylesheets/custom.css?tonoqb" />
+
+  <script type="application/json" data-drupal-selector="drupal-settings-json">{"path":{"baseUrl":"\/","pathPrefix":"","currentPath":"node\/3834","currentPathIsAdmin":false,"isFront":false,"currentLanguage":"en"},"pluralDelimiter":"\u0003","suppressDeprecationErrors":true,"dataLayer":{"page":{"nid":"3834","chartId":"","pubId":"","title":"Rural-Urban Continuum Codes - Documentation","date":"2025-01-07","type":"Basic Page","series":"","authors":["Austin Sanders","John Cromartie"],"division":"RRED","breadcrumbs":["Data Products","Rural-Urban Continuum Codes","Documentation"],"pageName":"","siteSectionSecondLevel":"","siteSectionThirdLevel":"","siteSectionFourthLevel":""}},"csp":{"nonce":"iB7vR9WoT5sieN3xdmpA8Q"},"user":{"uid":0,"permissionsHash":"6098fea00c5b73e7308eddae5d9abb80b7227c6555765be781c5aa4f4d699378"}}</script>
+<script src="/core/assets/vendor/once/once.min.js?v=1.0.1"></script>
+<script src="/core/misc/drupalSettingsLoader.js?v=11.4.11"></script>
+<script src="/core/misc/drupal.js?v=11.4.11"></script>
+<script src="/core/misc/drupal.init.js?v=11.4.11"></script>
+<script src="/modules/custom/ers_blocks/js/AppMeasurement.js?v=2.26.0.3"></script>
+<script src="/modules/custom/ers_blocks/js/VisitorAPI.js?v=5.5.0.1"></script>
+<script src="/modules/custom/ers_blocks/js/adobeAnalyticsUsdaErs.js?v=1.0.2"></script>
+<script src="https://dap.digitalgov.gov/Universal-Federated-Analytics-Min.js?agency=USDA&amp;subagency=ERS" async id="_fed_an_ua_tag"></script>
+<script src="/modules/custom/ers_blocks/js/google_analytics_ers.js?v=1.0.1"></script>
+
+    <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-MK4SCKB6');</script>
+  <!-- End Google Tag Manager -->
+  </head>
+<body>
+<a href="#main-content" class="usa-sr-only focusable">
+  Skip to main content
+</a>
+
+  <div class="dialog-off-canvas-main-canvas" data-off-canvas-main-canvas>
+    
+<!-- Skip link -->
+<a class="usa-skipnav" href="#main-content">Skip to main content</a>
+
+<!-- Official Website Banner -->
+<section class="usa-banner" aria-label="Official website of the United States government">
+	<div class="usa-accordion">
+		<header class="usa-banner__header">
+			<div class="usa-banner__inner">
+				<div class="grid-col-auto">
+					<img aria-hidden="true" class="usa-banner__header-flag" src="/themes/custom/uswds_ers/package/dist/img//us_flag_small.png" alt="" />
+				</div>
+				<div class="grid-col-fill tablet:grid-col-auto" aria-hidden="true">
+					<p class="usa-banner__header-text"> An official website of the United States government </p>
+					<p class="usa-banner__header-action">Here’s how you know</p>
+				</div>
+				<button type="button" class="usa-accordion__button usa-banner__button" aria-expanded="false" aria-controls="gov-banner-default-default">
+					<span class="usa-banner__button-text">Here’s how you know</span>
+				</button>
+			</div>
+		</header>
+		<div class="usa-banner__content usa-accordion__content" id="gov-banner-default-default">
+			<div class="grid-row grid-gap-lg">
+				<div class="usa-banner__guidance tablet:grid-col-6">
+					<img class="usa-banner__icon usa-media-block__img" src="/themes/custom/uswds_ers/package/dist/img//icon-dot-gov.svg" role="img" alt="" aria-hidden="true" />
+					<div class="usa-media-block__body">
+						<p>
+							<strong>Official websites use .gov</strong>
+							<br />A <strong>.gov</strong> website belongs to an official government organization in the United States.
+						</p>
+					</div>
+				</div>
+				<div class="usa-banner__guidance tablet:grid-col-6">
+					<img class="usa-banner__icon usa-media-block__img" src="/themes/custom/uswds_ers/package/dist/img//icon-https.svg" role="img" alt="" aria-hidden="true" />
+					<div class="usa-media-block__body">
+						<p>
+							<strong>Secure .gov websites use HTTPS</strong>
+							<br />A <strong>lock</strong> ( <span class="icon-lock">
+								<svg xmlns="http://www.w3.org/2000/svg" width="52" height="64" viewBox="0 0 52 64" class="usa-banner__lock-image" role="img" aria-labelledby="banner-lock-description-default" focusable="false">
+									<title id="banner-lock-title-default">Lock</title>
+									<desc id="banner-lock-description-default">Locked padlock icon</desc>
+									<path fill="#000000" fill-rule="evenodd" d="M26 0c10.493 0 19 8.507 19 19v9h3a4 4 0 0 1 4 4v28a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V32a4 4 0 0 1 4-4h3v-9C7 8.507 15.507 0 26 0zm0 8c-5.979 0-10.843 4.77-10.996 10.712L15 19v9h22v-9c0-6.075-4.925-11-11-11z" />
+								</svg>
+							</span>) or <strong>https://</strong> means you’ve safely connected to the .gov website. Share sensitive information only on official, secure websites.
+						</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- Site alert -->
+	<section id="site-alert">
+		
+	</section>
+
+<!-- Overlay -->
+<div class="usa-overlay"></div>
+
+<!-- Header & Navigation -->	
+<header class="usa-header usa-header--extended">
+	<div class="usa-navbar">
+		<div class="usa-logo" id="logo">
+			<a href="/">
+				<div class="grid-row flex-align-center grid-gap-1 desktop:grid-gap-2">
+					<div class="grid-col-auto">
+						<img class="width-6 tablet:width-7 desktop:width-8" src="/themes/custom/uswds_ers/logo.svg" alt="U.S. Department of Agriculture logo">
+					</div>
+					<div class="grid-col-fill">
+						<em class="usa-logo__text margin-bottom-05 font-sans-sm tablet:font-sans-md desktop:font-sans-lg">Economic Research Service</em>
+						<span class="font-sans-3xs tablet:font-sans-2xs desktop:font-sans-xs display-block">U.S. DEPARTMENT OF AGRICULTURE</span>
+					</div>
+				</div>
+			</a>
+		</div>
+		<button type="button" class="usa-menu-btn">Menu</button>
+	</div>
+	<nav aria-label="Primary navigation" class="usa-nav">
+		<div class="usa-nav__inner">
+			<button type="button" class="usa-nav__close">
+				<img src="/themes/custom/uswds_ers/package/dist/img//usa-icons/close.svg" role="img" alt="">
+			</button>
+			<ul class="usa-nav__primary usa-accordion">
+									<li class="usa-nav__primary-item">
+						<a href="/topics" class="usa-nav__link simple-link">Topics</a>
+					</li>
+																					<li class="usa-nav__primary-item">
+						<button type="button" class="usa-accordion__button usa-nav__link" aria-expanded="false" aria-controls="extended-mega-nav-section-2">
+							<span>Data</span>
+						</button>
+						<div id="extended-mega-nav-section-2" class="usa-nav__submenu usa-megamenu" hidden="">
+							<div class="grid-row grid-gap-4">
+								<div class="usa-col">
+									  <div>
+    
+
+<div  id="block-navdatacolumn1" class="block block-block-content block-block-content6dbf8ad9-725a-4bf7-a060-c8d76690c5b7">
+	
+						<p class="hide-mobile hide-tablet margin-top-1 margin-bottom-0 font-sans-xl text-bold text-primary-dark">Access the Data</p>
+							<p class="hide-mobile hide-tablet line-height-sans-3">Access and analyze data sets, maps, charts and graphs.</p>
+							<a href="/data-products" class="usa-button margin-top-2 desktop:margin-top-0">Browse All Data</a>
+			</div>
+  </div>
+
+								</div>
+								<div class="usa-col">
+									  <div>
+    
+
+<ul  id="block-navdatacolumn2" class="usa-nav__submenu-list block block-block-content block-block-contenta6258f45-9115-46d5-8c89-26b57c9843bd">
+	
+						<li class="usa-nav__submenu-item desktop:border-bottom">
+				<p class="desktop:margin-bottom-1 text-bold font-sans-sm">Data by Type</p>
+				<p class="hide-mobile hide-tablet margin-top-0 font-sans-3xs line-height-sans-3">Access the Data</p>
+			</li>
+																																																																																						<li class="usa-nav__submenu-item">
+					<a href="/data-products?type=charts">Charts</a>
+				</li>
+												<li class="usa-nav__submenu-item">
+					<a href="/data-products?type=downloadable-data-files">Downloadable Data Files</a>
+				</li>
+												<li class="usa-nav__submenu-item">
+					<a href="/data-products?type=queryable-data-applications">Queryable Data Applications</a>
+				</li>
+												<li class="usa-nav__submenu-item">
+					<a href="/data-products?type=maps">Maps</a>
+				</li>
+																</ul>
+  </div>
+
+								</div>
+								<div class="usa-col">
+									  <div>
+    
+
+<ul  id="block-navdatacolumn3" class="usa-nav__submenu-list block block-block-content block-block-content1f045922-8309-408f-b4be-bac727e100ee">
+	
+						<li class="usa-nav__submenu-item desktop:border-bottom">
+				<p class="desktop:margin-bottom-1 text-bold font-sans-sm">Data by Topic</p>
+				<p class="hide-mobile hide-tablet margin-top-0 font-sans-3xs line-height-sans-3">Explore the Data Repository</p>
+			</li>
+																																																																																						<li class="usa-nav__submenu-item">
+					<a href="/data-products?topic=animal-products">Animal Products</a>
+				</li>
+												<li class="usa-nav__submenu-item">
+					<a href="/data-products?topic=crops">Crops</a>
+				</li>
+												<li class="usa-nav__submenu-item">
+					<a href="/data-products?topic=farm-bill">Farm Bill</a>
+				</li>
+												<li class="usa-nav__submenu-item">
+					<a href="/data-products?topic=farm-economy">Farm Economy</a>
+				</li>
+												<li class="usa-nav__submenu-item">
+					<a href="/data-products?topic=farm-practices-management">Farm Practices &amp; Management</a>
+				</li>
+												<li class="usa-nav__submenu-item">
+					<a href="/data-products?topic=food-nutrition-assistance">Food &amp; Nutrition Assistance</a>
+				</li>
+												<li class="usa-nav__submenu-item">
+					<a href="/data-products?topic=food-choices-health">Food Choices &amp; Health</a>
+				</li>
+												<li class="usa-nav__submenu-item">
+					<a href="/data-products?topic=food-markets-prices">Food Markets &amp; Prices</a>
+				</li>
+												<li class="usa-nav__submenu-item">
+					<a href="/data-products?topic=food-safety">Food Safety</a>
+				</li>
+												<li class="usa-nav__submenu-item">
+					<a href="/data-products?topic=international-markets-us-trade">International Markets &amp; U.S. Trade</a>
+				</li>
+												<li class="usa-nav__submenu-item">
+					<a href="/data-products?topic=natural-resources-environment">Natural Resources &amp; Environment</a>
+				</li>
+												<li class="usa-nav__submenu-item">
+					<a href="/data-products?topic=rural-economy-population">Rural Economy &amp; Population</a>
+				</li>
+																</ul>
+  </div>
+
+								</div>
+								<div class="usa-col">
+									
+								</div>
+							</div>
+						</div>
+					</li>
+																	<li class="usa-nav__primary-item">
+						<button type="button" class="usa-accordion__button usa-nav__link" aria-expanded="false" aria-controls="extended-mega-nav-section-3">
+							<span>Analysis</span>
+						</button>
+						<div id="extended-mega-nav-section-3" class="usa-nav__submenu usa-megamenu" hidden="">
+							<div class="grid-row grid-gap-4">
+								<div class="usa-col">
+									  <div>
+    
+
+<div  id="block-navanalysiscolumn1" class="block block-block-content block-block-content527ff1ec-28bc-4743-9a72-47e9278baf50">
+	
+						<p class="hide-mobile hide-tablet margin-top-1 margin-bottom-0 font-sans-xl text-bold text-primary-dark">Understand the Research</p>
+							<p class="hide-mobile hide-tablet line-height-sans-3">Get insights and objective analysis from experts in the field.</p>
+							<a href="/publications" class="usa-button margin-top-2 desktop:margin-top-0">Browse All Analysis</a>
+			</div>
+  </div>
+
+								</div>
+								<div class="usa-col">
+									  <div>
+    
+
+<ul  id="block-navanalysiscolumn2" class="usa-nav__submenu-list block block-block-content block-block-content7b2f9f6c-f2fe-4753-b31b-4745e75857fd">
+	
+																																																																																													<li class="usa-nav__submenu-item desktop:border-left-05 desktop:border-primary-dark">
+					<a href="/publications?series=research-reports" class="desktop:margin-bottom-1" >
+													<span class="display-block text-bold font-sans-sm">Research Reports</span>
+																			<span class="display-block hide-mobile hide-tablet font-sans-3xs">Published Papers from ERS</span>
+											</a>
+				</li>
+																				<li class="usa-nav__submenu-item desktop:border-left-05 desktop:border-primary-dark">
+					<a href="/publications?series=outlook-reports" class="desktop:margin-bottom-1" >
+													<span class="display-block text-bold font-sans-sm">Outlook Reports</span>
+																			<span class="display-block hide-mobile hide-tablet font-sans-3xs">Agricultural Outlooks and Projections</span>
+											</a>
+				</li>
+																</ul>
+  </div>
+
+								</div>
+								<div class="usa-col">
+									  <div>
+    
+
+<ul  id="block-navanalysiscolumn3" class="usa-nav__submenu-list block block-block-content block-block-content25ac9f29-ebd7-4817-a39f-1f0ec033f7e5">
+	
+																																																																																													<li class="usa-nav__submenu-item desktop:border-left-05 desktop:border-primary-dark">
+					<a href="/amber-waves" class="desktop:margin-bottom-1" >
+													<span class="display-block text-bold font-sans-sm">Amber Waves</span>
+																			<span class="display-block hide-mobile hide-tablet font-sans-3xs">The Economics of Food, Farming, Natural Resources, and Rural Amer…</span>
+											</a>
+				</li>
+																				<li class="usa-nav__submenu-item desktop:border-left-05 desktop:border-primary-dark">
+					<a href="/data-products/charts-of-note" class="desktop:margin-bottom-1" >
+													<span class="display-block text-bold font-sans-sm">Charts of Note</span>
+																			<span class="display-block hide-mobile hide-tablet font-sans-3xs">Fast facts on U.S. agriculture</span>
+											</a>
+				</li>
+																</ul>
+  </div>
+
+								</div>
+								<div class="usa-col">
+									
+								</div>
+							</div>
+						</div>
+					</li>
+																	<li class="usa-nav__primary-item">
+						<button type="button" class="usa-accordion__button usa-nav__link" aria-expanded="false" aria-controls="extended-mega-nav-section-4">
+							<span>Newsroom</span>
+						</button>
+						<div id="extended-mega-nav-section-4" class="usa-nav__submenu usa-megamenu" hidden="">
+							<div class="grid-row grid-gap-4">
+								<div class="usa-col">
+									  <div>
+    
+
+<div  id="block-navnewsroomcolumn1" class="block block-block-content block-block-contentde5cb6af-9c19-490e-8175-c54d1ed8cf62">
+	
+						<p class="hide-mobile hide-tablet margin-top-1 margin-bottom-0 font-sans-xl text-bold text-primary-dark">Newsroom</p>
+							<p class="hide-mobile hide-tablet line-height-sans-3">See what&#039;s new and what&#039;s trending from ERS.</p>
+							<a href="/newsroom" class="usa-button margin-top-2 desktop:margin-top-0">Visit the Newsroom</a>
+			</div>
+  </div>
+
+								</div>
+								<div class="usa-col">
+									  <div>
+    
+
+<ul  id="block-navnewsroomcolumn2" class="usa-nav__submenu-list block block-block-content block-block-contenta63a75ba-34d2-41c6-a3bf-b2bd78a408f3">
+	
+																																																																																													<li class="usa-nav__submenu-item desktop:border-left-05 desktop:border-primary-dark">
+					<a href="/newsroom/events" class="desktop:margin-bottom-1" >
+													<span class="display-block text-bold font-sans-sm">Events</span>
+																	</a>
+				</li>
+																				<li class="usa-nav__submenu-item desktop:border-left-05 desktop:border-primary-dark">
+					<a href="/newsroom/trending-topics" class="desktop:margin-bottom-1" >
+													<span class="display-block text-bold font-sans-sm">Trending Topics</span>
+																	</a>
+				</li>
+																				<li class="usa-nav__submenu-item desktop:border-left-05 desktop:border-primary-dark">
+					<a href="/newsroom/contact-ers-press-office" class="desktop:margin-bottom-1" >
+													<span class="display-block text-bold font-sans-sm">Contact ERS Press Office</span>
+																	</a>
+				</li>
+																</ul>
+  </div>
+
+								</div>
+								<div class="usa-col">
+									  <div>
+    
+
+<ul  id="block-navnewsroomcolumn3" class="usa-nav__submenu-list block block-block-content block-block-content13c6d10a-517b-44e4-8ddf-b1ad696370f2">
+	
+																																																																																													<li class="usa-nav__submenu-item desktop:border-left-05 desktop:border-primary-dark">
+					<a href="/subject-specialists" class="desktop:margin-bottom-1" >
+													<span class="display-block text-bold font-sans-sm">Subject Specialists</span>
+																	</a>
+				</li>
+																</ul>
+  </div>
+
+								</div>
+								<div class="usa-col">
+									
+								</div>
+							</div>
+						</div>
+					</li>
+													<li class="usa-nav__primary-item">
+						<a href="/amber-waves" class="usa-nav__link simple-link">Amber Waves</a>
+					</li>
+							</ul>
+			<div class="usa-nav__secondary">
+				  <div>
+    
+
+<ul  id="block-navsecondarylinks" class="usa-nav__secondary-links block block-block-content block-block-content3edf4787-d591-4248-a272-95444cfb5711">
+	
+																																																																																																																								<li class="usa-nav__secondary-item">
+						<a href="/calendar">Calendar</a>
+					</li>
+																<li class="usa-nav__secondary-item">
+						<a href="/about-ers">About</a>
+					</li>
+																<li class="usa-nav__secondary-item">
+						<a href="/about-ers/careers-at-ers">Careers</a>
+					</li>
+																<li class="usa-nav__secondary-item">
+						<a href="/contact-us">Contact Us</a>
+					</li>
+																								</ul>
+  </div>
+
+				<section aria-label="Search component">
+					<form class="usa-search usa-search--small " role="search" method="GET" action="https://search.ers.usda.gov/search">
+						<input name="affiliate" type="hidden" value="ers" aria-hidden="true">
+						<label class="usa-sr-only" for="search-field">Search</label>
+						<input class="usa-input" id="search-field" type="search" name="query">
+						<button class="usa-button" type="submit">
+							<img src="/themes/custom/uswds_ers/package/dist/img//usa-icons-bg/search--white.svg" class="usa-search__submit-icon" alt="Search">
+						</button>
+					</form>
+				</section>
+			</div>
+		</div>
+	</nav>
+</header>
+
+<!-- Main content -->
+<main id="main-content">
+
+	<!-- Highlighted -->
+						<div class="grid-container-desktop-lg">
+				<div data-drupal-messages-fallback class="hidden"></div>
+
+
+			</div>
+			
+	<!-- Help -->
+						<div class="grid-container-desktop-lg">
+				
+			</div>
+			
+	<!-- Breadcrumbs -->
+						<section id="breadcrumbs" class="grid-container-desktop-lg">
+				  <div>
+    <div id="block-uswds-ers-breadcrumbs" class="block block-system block-system-breadcrumb-block">
+  
+    
+          <nav class="usa-breadcrumb" role="navigation" aria-labelledby="system-breadcrumb">
+        <h2 id="system-breadcrumb" class="usa-sr-only">Breadcrumb</h2>
+        <ol class="usa-breadcrumb__list">
+                            <li class="usa-breadcrumb__list-item">
+                                            <a href="/" class="usa-breadcrumb__link"><span>Home</span></a>
+                                    </li>
+                            <li class="usa-breadcrumb__list-item">
+                                            <a href="/data-products" class="usa-breadcrumb__link"><span>Data Products</span></a>
+                                    </li>
+                            <li class="usa-breadcrumb__list-item">
+                                            <a href="/data-products/rural-urban-continuum-codes" class="usa-breadcrumb__link"><span>Rural-Urban Continuum Codes</span></a>
+                                    </li>
+                            <li class="usa-breadcrumb__list-item">
+                                            <span>Documentation</span>
+                                    </li>
+                    </ol>
+    </nav>
+
+  </div>
+
+  </div>
+
+			</section>
+			
+	<!-- Hero full width -->
+			<div id="hero">
+			  <div>
+    
+
+<div  id="block-hero-default" class="padding-y-5 margin-bottom-4 bg-primary-darker text-white block block-ers-blocks block-hero-default">
+	
+			<div class="grid-container-desktop-lg">
+			<!-- h1 -->
+			<h1 class="desktop:font-heading-2xl section-heading-gold margin-top-0">Rural-Urban Continuum Codes - Documentation</h1>
+
+			<!-- Page Info -->
+			<ul id="pageInfo" class="usa-list usa-list--unstyled padding-top-1" aria-label="More information">
+				<li class="tablet:display-inline margin-right-2"><strong>Updated:</strong> 1/7/2025</li>
+				<li class="tablet:display-inline"><strong>Contact:</strong>
+																																			<a class="text-white" href="/authors/ers-staff-directory/austin-sanders">Austin Sanders</a>																														</li>
+			</ul>
+		</div>
+	</div>
+  </div>
+
+		</div>
+	
+	<!-- Content full width -->
+	
+	<!-- Content grid container -->
+	
+	<!-- Sidebar and Content -->
+			<div class="grid-container-desktop-lg">
+			<div class="grid-row grid-gap-3">
+
+				<!-- Left Column -->
+									<div class="desktop:grid-col-3">
+																		<div class="usa-accordion top-1 margin-bottom-3">
+							<div class="usa-accordion__heading"><button type="button" class="usa-accordion__button" aria-expanded="true" aria-controls="sectionNavigation">In this section</button></div>
+							<div id="sectionNavigation" class="usa-accordion__content padding-x-1">
+								<nav class="margin-top-4" aria-label="Secondary navigation">
+									  
+
+  
+      <ul class="usa-sidenav">
+              
+                          
+                          
+        
+                          
+        <li class="usa-sidenav__item expanded dropdown active active-trail first last">
+          <a href="/data-products/rural-urban-continuum-codes" class="link usa-current" data-drupal-link-system-path="node/3752">Rural-Urban Continuum Codes</a>
+                        
+      <ul class="usa-sidenav__sublist">
+              
+                          
+                          
+        
+                          
+        <li class="usa-sidenav__item active active-trail first last">
+          <a href="/data-products/rural-urban-continuum-codes/documentation" class="link usa-current is-active" data-drupal-link-system-path="node/3834" aria-current="page">Documentation</a>
+                  </li>
+          </ul>
+  
+                  </li>
+          </ul>
+  
+
+
+
+
+								</nav>
+							</div>
+						</div>
+											</div>
+				
+				<!-- Right Column -->
+				<div class="desktop:grid-col-fill">
+					    <div id="block-uswds-ers-content" class="block block-system block-system-main-block">
+  
+    
+      <article data-history-node-id="3834">
+
+  
+    
+
+  
+  <div>
+    
+	<div class="usa-prose">
+		<ul>
+<li><a href="#background" class="usa-link">Overview</a></li>
+<li><a href="#Scope" class="usa-link">Scope/Coverage</a></li>
+<li><a href="#Methods" data-anchor="#Methods" class="usa-link">Methods</a></li>
+<li><a href="#strengths" data-anchor="#strengths" class="usa-link">Strengths and Limitations</a></li>
+<li><a href="#DataSources" class="usa-link">Data Sources</a></li>
+<li><a href="#referencedate" class="usa-link">Recommended Citation</a></li>
+</ul>
+<h3><a name="background" class="usa-link"></a>Overview</h3>
+<p>The 2023 Rural-Urban Continuum Codes distinguish U.S. metropolitan (metro) counties by the population size of their metro area, and nonmetropolitan (nonmetro) counties by their degree of urbanization and adjacency to a metro area. The division of counties as either metro or nonmetro, based on the 2023 Office of Management and Budget (OMB) delineation of metro areas, is further subdivided into three metro and six nonmetro categories. Each county and census-designated county-equivalent in the United States, including those in outlying territories, is assigned one of these nine codes. The codes allow researchers, policy makers, and others to view county-level data by finer residential groups—beyond metro and nonmetro—when analyzing trends related to population density and metro influence.</p>
+<p>Each county and census-designated county-equivalent in the United States is assigned a code, including those in outlying territories.</p>
+<p>The topic page on <a data-entity-substitution="canonical" data-entity-type="node" data-entity-uuid="27f966fb-a056-45b5-85f6-f0f2a94a1b43" href="/topics/rural-economy-population/rural-classifications" title="Rural Classifications" class="usa-link">Rural Classifications</a> provides a summary of some of the many ways researchers and policy officials use different definitions to distinguish rural from urban areas, including the Rural Urban Continuum Codes and Urban Influence Codes.</p>
+<p><body>
+	<img class="display-block width-full maxw-65 height-auto bg-base-lightest" src="/media/28495/108333-chart-image-file.png" alt="A map shows U.S. metropolitan (metro) counties by the population size of their metro area, and nonmetropolitan (nonmetro) counties by their degree of urbanization and adjacency to a metro area." width="4168" height="4376">
+
+	<!-- Download -->
+	<p>
+		<a class="usa-link usa-link--external" href="/media/28495/108333-chart-image-file.png?v=17828" onclick="s.tl(true,'d','/media/28495/108333-chart-image-file.png');" target="_blank" rel="noopener noreferrer">Download chart image</a>
+			</p>
+</body></p>
+<h3><a name="Scope" class="usa-link"></a>Scope/Coverage</h3>
+<p>The 2023 Rural-Urban Continuum Codes classify 3,235 counties and census-designated county-equivalents in the United States, including those in Puerto Rico and other outlying territories. County-equivalents (often included in the term "county" for ease of description), include parishes in Louisiana, boroughs in Alaska, planning regions in Connecticut, independent cities in Virginia, municipios in Puerto Rico, and entities in other outlying territories. Nine Virginia independent cities were combined with their surrounding counties to determine their Rural-Urban Continuum Code. These counties and independent cities share the same code but are reported separately, resulting in the total number of entities in the 50 U.S. States and the District of Columbia being 3,144 (see the data file for details).</p>
+<p>The Rural-Urban Continuum Codes were created in 1975 by Fred K. Hines, David L. Brown, and John M. Zimmer, then of the Economic Research Service, for their report, <a rel="noopener noreferrer" href="https://ageconsearch.umn.edu/record/307517/?ln=en?url=https%3A%2F%2Fageconsearch.umn.edu%2Frecord%2F307517%2F%3Fln%3Den&amp;data=05%7C02%7Ckathleen.kassel%40usda.gov%7C39455339adaa4add9f2208dc1b75cd15%7Ced5b36e701ee4ebc867ee03cfa0d4697%7C1%7C0%7C638415439971620748%7CUnknown%7CTWFpbGZsb3d8eyJWIjoiMC4wLjAwMDAiLCJQIjoiV2luMzIiLCJBTiI6Ik1haWwiLCJXVCI6Mn0%3D%7C3000%7C%7C%7C&amp;sdata=mH9h1%2Fv%2FMch02YwL448RhJlCx3FoRwZHRs8GyHsFVxI%3D&amp;reserved=0" target="_blank" title="Social and Economic Characteristics of the Population in Metro and Nonmetro Counties, 1970" data-anchor="?url=https%3A%2F%2Fageconsearch.umn.edu%2Frecord%2F307517%2F%3Fln%3Den&amp;data=05%7C02%7Ckathleen.kassel%40usda.gov%7C39455339adaa4add9f2208dc1b75cd15%7Ced5b36e701ee4ebc867ee03cfa0d4697%7C1%7C0%7C638415439971620748%7CUnknown%7CTWFpbGZsb3d8eyJWIjoiMC4wLjAwMDAiLCJQIjoiV2luMzIiLCJBTiI6Ik1haWwiLCJXVCI6Mn0%3D%7C3000%7C%7C%7C&amp;sdata=mH9h1%2Fv%2FMch02YwL448RhJlCx3FoRwZHRs8GyHsFVxI%3D&amp;reserved=0" class="usa-link usa-link--external">Social and Economic Characteristics of the Population in Metro and Nonmetro Counties, 1970</a>. The codes have been updated after each decennial census since then (1983, 1993, 2003, 2013, 2023) with limited changes to the methods in 1983 and 2023 (described below). All five versions of the Rural-Urban Continuum Codes are in the <a data-id="15555" data-entity-substitution="canonical" data-entity-type="node" data-entity-uuid="a3b96647-22ae-45ad-88e2-48d4c177bff9" href="/data-products/rural-urban-continuum-codes" data-udi="umb://document/1aa5bdd635294421be6d8962ffc3ef33" title="Rural-Urban Continuum Codes" class="usa-link">file listing of this data product</a>.</p>
+<h3><a id="Methods" class="usa-link"></a>Methods</h3>
+<p>To create the 2023 Rural-Urban Continuum Codes, all U.S. counties and county-equivalents were first grouped according to their official metro-nonmetro status, defined by the Office of Management and Budget (OMB) as of June 2023. Metro areas are defined as broad labor-market areas that include central counties with one or more urban areas with populations of 50,000 or more people. They also include outlying counties that are economically tied to the core counties as measured by labor-force commuting. OMB determined current metro status using population and worker commuting criteria from the 2020 Census and the 2016–20 American Community Survey (ACS). A description of metro area criteria is available in this <a rel="noopener noreferrer" href="https://www.federalregister.gov/documents/2021/07/16/2021-15159/2020-standards-for-delineating-core-based-statistical-areas" target="_blank" class="usa-link usa-link--external">OMB bulletin</a>.</p>
+<p>For Rural-Urban Continuum Codes 1-3, metro counties were divided into three categories according to the total population of the metro area of which they are part: 1 million people or more (code 1), 250,000 to 1 million people (code 2), and below 250,000 (code 3). Note that all counties in a given metro area are classified according to the metro area population, not the county population. For example, despite having fewer than 4,500 residents, Calhoun County, Illinois is given a code of 1 because it is part of the St. Louis metro area.</p>
+<p>Nonmetro counties are classified along two dimensions. First, they are divided into three urban-size categories: an urban population of 20,000 or more (codes 4 and 5), 5,000 to 20,000 (codes 6 and 7), and fewer than 5,000 (codes 8 and 9), based on the total urban population in the county. Urban areas are defined by the U.S. Census Bureau as densely developed areas with 2,000 or more housing units or 5,000 people. Urban areas do not necessarily follow municipal boundaries. They are essentially densely settled territory as it might appear viewed from the air. Most counties, whether metro or nonmetro, contain a combination of urban and rural populations. A description of urban area criteria is available in this <a href="https://www.govinfo.gov/content/pkg/FR-2022-03-24/pdf/2022-06180.pdf?utm_campaign=subscription+mailing+list&amp;utm_source=federalregister.gov&amp;utm_medium=email" class="usa-link usa-link--external" target="_blank" rel="noopener noreferrer">Federal Register Notice</a>.</p>
+<p>Second, nonmetro counties in the three urban-size categories are sub-divided by whether or not the county is adjacent to one or more metro areas. A nonmetro county is defined as adjacent (codes 4, 6, and 8) if it physically adjoins one or more metro areas and has at least 2 percent of its employed labor force commuting to central metro counties. County-level commuting data come from the 2016–20 American Community Survey and represent average commuting levels during that 5-year period. Nonmetro counties that do not meet the adjacency criteria are classed as nonadjacent (codes 5, 7, and 9).</p>
+<p>Continuity in methods benefits researchers using the Rural-Urban Continuum Codes to analyze trends over time. Only two changes were made to these criteria since 1974. First, the percent of labor force commuting used to establish adjacency was raised from 1 to 2 percent in 1983. Second, the lower threshold for urban area population was raised from 2,500 to 5,000 in 2023. As described in the Strengths and Limitations section, this second change reflected a change to the Census Bureau’s urban area criteria and resulted in a large shift in county classifications.</p>
+<table border="0" class="usa-table">
+<caption>2023 Rural-Urban Continuum Codes</caption>
+<thead>
+<tr>
+<th scope="col">Code</th>
+<th scope="col">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="tablesubheader2" colspan="2" scope="colgroup">Metro counties:</th>
+</tr>
+<tr>
+<th scope="row">1</th>
+<td>Counties in metro areas of 1 million population or more</td>
+</tr>
+<tr>
+<th scope="row">2</th>
+<td>Counties in metro areas of 250,000 to 1 million population</td>
+</tr>
+<tr>
+<th scope="row">3</th>
+<td>Counties in metro areas of fewer than 250,000 population</td>
+</tr>
+<tr>
+<th class="tablesubheader2" colspan="2" scope="colgroup">Nonmetro counties:</th>
+</tr>
+<tr>
+<th scope="row">4</th>
+<td>Urban population of 20,000 or more, adjacent to a metro area</td>
+</tr>
+<tr>
+<th scope="row">5</th>
+<td>Urban population of 20,000 or more, not adjacent to a metro area</td>
+</tr>
+<tr>
+<th scope="row">6</th>
+<td>Urban population of 5,000 to 20,000, adjacent to a metro area</td>
+</tr>
+<tr>
+<th scope="row">7</th>
+<td>Urban population of 5,000 to 20,000, not adjacent to a metro area</td>
+</tr>
+<tr>
+<th scope="row">8</th>
+<td>Urban population of fewer than 5,000, adjacent to a metro area</td>
+</tr>
+<tr>
+<th scope="row">9</th>
+<td>Urban population of fewer than 5,000, not adjacent to a metro area</td>
+</tr>
+</tbody>
+<tfoot>
+<tr>
+<td colspan="9" data-label="Footnote">Source: USDA, Economic Research Service using data from the Office of Management and Budget and U.S. Department of Commerce, Bureau of the Census.</td>
+</tr>
+</tfoot>
+</table>
+<p>All told, the 2023 Rural-Urban Continuum Codes include 1,186 metro counties and 1,958 nonmetro counties in U.S. States and the District of Columbia.</p>
+<table border="0" class="usa-table">
+<caption>2023 Rural-Urban Continuum Codes, number of counties and population: U.S. States and the District of Columbia</caption>
+<thead>
+<tr>
+<th scope="col">Code</th>
+<th scope="col">Number of counties</th>
+<th scope="col">2020 population</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="tablesubheader2" scope="col">Metro</th>
+<td class="tablesubheader2">1,186</td>
+<td class="tablesubheader2">285,649,622</td>
+</tr>
+<tr>
+<th scope="row">1</th>
+<td>443</td>
+<td>189,022,706</td>
+</tr>
+<tr>
+<th scope="row">2</th>
+<td>385</td>
+<td>67,394,427</td>
+</tr>
+<tr>
+<th scope="row">3</th>
+<td>358</td>
+<td>29,232,489</td>
+</tr>
+<tr>
+<th class="tablesubheader2" scope="col">Nonmetro</th>
+<td class="tablesubheader2">1,958</td>
+<td class="tablesubheader2">45,799,659</td>
+</tr>
+<tr>
+<th scope="row">4</th>
+<td>201</td>
+<td>13,373,768</td>
+</tr>
+<tr>
+<th scope="row">5</th>
+<td>76</td>
+<td>4,174,535</td>
+</tr>
+<tr>
+<th scope="row">6</th>
+<td>379</td>
+<td>11,500,943</td>
+</tr>
+<tr>
+<th scope="row">7</th>
+<td>247</td>
+<td>6,050,425</td>
+</tr>
+<tr>
+<th scope="row">8</th>
+<td>466</td>
+<td>6,157,541</td>
+</tr>
+<tr>
+<th scope="row">9</th>
+<td>589</td>
+<td>4,542,447</td>
+</tr>
+<tr>
+<th class="tablesubheader2" scope="row">U.S. total</th>
+<td class="tablesubheader2">3,144</td>
+<td class="tablesubheader2">331,449,281</td>
+</tr>
+</tbody>
+<tfoot>
+<tr>
+<td colspan="9" data-label="Footnote">Source: USDA, Economic Research Service using data from the Office of Management and Budget and U.S. Department of Commerce, Bureau of the Census. Population comes from the 2020 Census Demographic and Housing Characteristics File.</td>
+</tr>
+</tfoot>
+</table>
+<p>Additionally, the 2023 Rural-Urban Continuum Codes include 89 county equivalents located in outlying U.S. territories.</p>
+<table border="0" class="usa-table">
+<caption>2023 Rural-Urban Continuum Codes, number of counties and population: U.S. territories</caption>
+<thead>
+<tr>
+<th scope="col">Code</th>
+<th scope="col">Number of counties</th>
+<th scope="col">2020 population</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="tablesubheader2" scope="col">Metro</th>
+<td class="tablesubheader2">66</td>
+<td class="tablesubheader2">3,078,488</td>
+</tr>
+<tr>
+<th scope="row">1</th>
+<td>40</td>
+<td>2,081,265</td>
+</tr>
+<tr>
+<th scope="row">2</th>
+<td>13</td>
+<td>532,245</td>
+</tr>
+<tr>
+<th scope="row">3</th>
+<td>13</td>
+<td>464,978</td>
+</tr>
+<tr>
+<th class="tablesubheader2" scope="col">Nonmetro</th>
+<td class="tablesubheader2">23</td>
+<td class="tablesubheader2">545,407</td>
+</tr>
+<tr>
+<th scope="row">4</th>
+<td>3</td>
+<td>88,562</td>
+</tr>
+<tr>
+<th scope="row">5</th>
+<td>5</td>
+<td>312,305</td>
+</tr>
+<tr>
+<th scope="row">6</th>
+<td>6</td>
+<td>103,403</td>
+</tr>
+<tr>
+<th scope="row">7</th>
+<td>1</td>
+<td>17,059</td>
+</tr>
+<tr>
+<th scope="row">8</th>
+<td>2</td>
+<td>13,629</td>
+</tr>
+<tr>
+<th scope="row">9</th>
+<td>6</td>
+<td>10,449</td>
+</tr>
+<tr>
+<th class="tablesubheader2" scope="row">U.S. total</th>
+<td class="tablesubheader2">89</td>
+<td class="tablesubheader2">3,623,895</td>
+</tr>
+</tbody>
+<tfoot>
+<tr>
+<td colspan="9" data-label="Footnote">Note: U.S. territories included here are American Samoa, Guam, Northern Mariana Islands, Puerto Rico, and the U.S. Virgin Islands. Two county equivalents in American Samoa were not classified because they reported zero population in 2020. <br>Source: USDA, Economic Research Service using data from the Office of Management and Budget and U.S. Department of Commerce, Bureau of the Census. Population comes from the 2020 Census Demographic and Housing Characteristics File.</td>
+</tr>
+</tfoot>
+</table>
+<h3><a id="strengths" class="usa-link"></a>Strengths and Limitations</h3>
+<p>The Rural-Urban Continuum Codes are based on counties, which are a standard building block for publishing economic data and for conducting research to track and explain regional population and economic trends. Estimates of population, employment, and income are available annually. Changes to county geography are rare compared with other geographic units used by researchers, such as census tracts or ZIP Code areas. Building on the widely used metro-nonmetro dichotomy, the Rural-Urban Continuum Codes provide a more detailed residential classification for the analysis of trends related to degree of rurality and metro proximity.</p>
+<p>For some research and policy applications, counties are too large to adequately capture the complexity of settlement patterns and labor market areas. This is especially true in western States. Many metro counties are large enough to include people who are legitimately nonmetro in terms of both population size and remoteness. Conversely, large nonmetro counties may contain a portion of population economically tied to metro areas as reflected in their commuting levels. The USDA, ERS <a data-entity-substitution="canonical" data-entity-type="node" data-entity-uuid="39c23d01-244e-45a2-ad2f-693099d13fad" href="/data-products/rural-urban-commuting-area-codes" title="Rural-Urban Commuting Area Codes" class="usa-link">Rural-Urban Commuting Area Codes</a>, based on census tracts rather than counties, were developed in large part to address this limitation.</p>
+<p>Although counties are more stable over time compared with other geographic units, changes to county boundaries do occur from time to time, which hampers longitudinal analysis. The largest such change occurred in 2022, when planning regions in Connecticut replaced counties in the Census Bureau’s county-level geography. To account for these changes, population figures for Connecticut’s planning regions were calculated using county subdivision data from the 2020 Decennial Census according to the Census Bureau’s <a rel="noopener noreferrer" href="https://www2.census.gov/geo/docs/reference/ct_change/" target="_blank" class="usa-link usa-link--external">County to County Subdivision Crosswalk file</a>. Details and timing of county changes since 1970 can be found in this technical description of <a rel="noopener noreferrer" href="https://www.census.gov/programs-surveys/geography/technical-documentation/county-changes.html" target="_blank" class="usa-link usa-link--external">Substantial Changes to Counties and County Equivalent Entities: 1970-Present</a> on the U.S. Census Bureau website.</p>
+<p>As described above, only two changes were made to the criteria used to delineate the Rural-Urban Continuum Codes, providing some helpful continuity for research looking at trends over time. However, changes to criteria used by OMB to define metro areas and by the U.S. Census Bureau to define urban areas have affected the delineation of Rural-Urban Continuum Codes over the past five decades. Between 2003 and 2013, the data source for daily commuting switched from the decennial census (measuring one point in time during 2000) to the American Community Survey (providing a 5-year average during 2006–10).</p>
+<p>Between 2013 and 2023, the U.S. Census Bureau modified its criteria for delineating urban areas in two ways. First, housing unit density replaced population density as the primary statistic to distinguish urban and rural territory. Second, the minimum size to qualify to be an urban area changed from 2,500 people to 2,000 housing units or 5,000 people. This served to increase the rural population overall and to increase the number of counties with fewer than 5,000 urban population (codes 8 and 9). As seen in the table below, the number of counties with code 8 increased from 220 to 466 between 2013 and 2023, almost entirely as a result of this change in the urban area population threshold. Similarly, the number of counties with code 9 jumped from 424 to 589. Much lower numbers are evident in codes 6 and 7.</p>
+<table border="0" class="usa-table">
+<caption>2023 Rural-Urban Continuum Codes, number of counties and population: U.S. States and the District of Columbia</caption>
+<thead>
+<tr>
+<th scope="col">Code</th>
+<th scope="col">Number of counties 2013</th>
+<th scope="col">Number of counties 2023</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">1</th>
+<td>432</td>
+<td>443</td>
+</tr>
+<tr>
+<th scope="row">2</th>
+<td>379</td>
+<td>385</td>
+</tr>
+<tr>
+<th scope="row">3</th>
+<td>356</td>
+<td>358</td>
+</tr>
+<tr>
+<th scope="row">4</th>
+<td>214</td>
+<td>201</td>
+</tr>
+<tr>
+<th scope="row">5</th>
+<td>92</td>
+<td>76</td>
+</tr>
+<tr>
+<th scope="row">6</th>
+<td>593</td>
+<td>379</td>
+</tr>
+<tr>
+<th scope="row">7</th>
+<td>433</td>
+<td>247</td>
+</tr>
+<tr>
+<th scope="row">8</th>
+<td>220</td>
+<td>466</td>
+</tr>
+<tr>
+<th scope="row">9</th>
+<td>424</td>
+<td>589</td>
+</tr>
+</tbody>
+<tfoot>
+<tr>
+<td colspan="9" data-label="Footnote">Source: USDA, Economic Research Service using data from the Office of Management and Budget and&nbsp; U.S. Department of Commerce, Bureau of the Census.</td>
+</tr>
+</tfoot>
+</table>
+<h3><a name="DataSources" class="usa-link"></a>Data Sources</h3>
+<p>Office of Management and Budget (OMB), <a rel="noopener noreferrer" href="https://www.census.gov/geographies/reference-files/time-series/demo/metro-micro/delineation-files.html" target="_blank" class="usa-link usa-link--external">Metropolitan and Micropolitan Area Delineation Files, July 2023</a></p>
+<p>U.S. Department of Commerce, Bureau of the Census, <a rel="noopener noreferrer" href="https://www.census.gov/data/tables/2023/dec/2020-census-dhc.html" target="_blank" class="usa-link usa-link--external">2020 Census Demographic and Housing Characteristics File (DHC)</a></p>
+<p>U.S. Department of Commerce, Bureau of the Census, <a rel="noopener noreferrer" href="https://www.census.gov/programs-surveys/decennial-census/decade/2020/planning-management/release/2020-island-areas-data-products.html#dhc" target="_blank" data-anchor="#dhc" class="usa-link usa-link--external">2020 Census Island Areas Demographic and Housing Characteristics File (DHC)</a></p>
+<p>U.S. Department of Commerce, Bureau of the Census, U.S. Department of Commerce, Bureau of the Census, <a rel="noopener noreferrer" href="https://www.census.gov/geographies/reference-files/time-series/geo/county-adjacency.html" target="_blank" class="usa-link usa-link--external">County Adjacency File 2023</a></p>
+<p>U.S. Department of Commerce, Bureau of the Census, <a rel="noopener noreferrer" href="https://www.census.gov/data/tables/2020/demo/metro-micro/commuting-flows-2020.html" target="_blank" class="usa-link usa-link--external">County-to-County Commuting Flows: 2016–</a><a href="https://www.census.gov/data/tables/2020/demo/metro-micro/commuting-flows-2020.html" class="usa-link usa-link--external" target="_blank" rel="noopener noreferrer">2020</a></p>
+<p>U.S. Department of Commerce, Bureau of the Census, <a rel="noopener noreferrer" href="https://www.census.gov/geographies/reference-files/2020/geo/relationship-files.html#uacomp" target="_blank" data-anchor="#uacomp" class="usa-link usa-link--external">Urban Area to County Relationship File 2020</a></p>
+<h3><a name="referencedate" class="usa-link"></a>Recommended Citation</h3>
+<p>U.S. Department of Agriculture, Economic Research Service. (January 2024). <em>Rural-Urban Continuum Codes</em>.</p>
+	</div>
+
+  </div>
+
+</article>
+
+  </div>
+
+
+				</div>
+			</div>
+		</div>
+	
+	<!-- Chart Detail -->
+	
+	<!-- AW Article -->
+	
+	<!-- Content full width 2 -->
+			<div>
+			  <div>
+    
+    
+<div id="ers-csat-survey-invite"  id="block-ers-csat-survey-invite" class="display-none margin-top-5 block block-ers-csat-survey block-ers-csat-survey-invite">
+	
+			
+
+		<!-- Template: ers-csat-survey-invite-banner -->
+		<template id="ers-csat-survey-invite-banner">
+			<div class="padding-y-3 desktop:padding-y-8" style="background-position:center; background-size:cover; background-image: url('/media/4065/bg22.jpg');">
+				<div class="grid-container-desktop-lg">
+					<div class="grid-row grid-gap-3">
+						<div class="tablet:grid-col-5 margin-bottom-2">
+							<div class="bg-white shadow-5 height-full padding-3">
+																	<h2 class="font-heading-xl section-heading-gold margin-top-0">We’d welcome your feedback!</h2>
+																									<p class="usa-prose">Would you be willing to answer a few quick questions about your experience?</p>
+																									<p class="margin-bottom-0">
+										<a class="usa-button usa-button--accent-cool" href="/survey?destination=/data-products/rural-urban-continuum-codes/documentation">Yes, I’ll give feedback</a>
+									</p>
+															</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</template>
+
+	</div>
+  </div>
+
+		</div>
+	
+</main>
+
+<!-- Footer -->
+<footer class="usa-footer usa-footer--big">
+	<div class="grid-container usa-footer__return-to-top">
+		<a href="#">Return to top</a>
+	</div>
+	<div class="usa-footer__primary-section">
+		<div class="grid-container">
+			<div class="grid-row grid-gap">
+				<div class="tablet:grid-col-8">
+					<nav class="usa-footer__nav" aria-label="Footer navigation">
+						<div class="grid-row grid-gap-4">
+							<div class="mobile-lg:grid-col-6 desktop:grid-col-3">
+								  <div>
+    
+
+<div  id="block-erslinks" class="usa-footer__primary-content usa-footer__primary-content--collapsible block block-block-content block-block-contentf13f7333-6453-4473-81d8-3036e35013d4">
+	
+						
+			<h4 class="usa-footer__primary-link">ERS Links</h4>
+							<ul class="usa-list usa-list--unstyled">
+																																																																																																																																																						<li class="usa-footer__secondary-link">
+							<a href="/help/accessibility">Accessibility</a>
+						</li>
+																				<li class="usa-footer__secondary-link">
+							<a href="/about-ers/careers-at-ers">Careers</a>
+						</li>
+																				<li class="usa-footer__secondary-link">
+							<a href="/contact-us">Contact Us</a>
+						</li>
+																				<li class="usa-footer__secondary-link">
+							<a href="/help">Help</a>
+						</li>
+																				<li class="usa-footer__secondary-link">
+							<a href="/about-ers/policies-and-standards/information-quality">Information Quality</a>
+						</li>
+																				<li class="usa-footer__secondary-link">
+							<a href="/privacy">Privacy Policy</a>
+						</li>
+																				<li class="usa-footer__secondary-link">
+							<a href="/index/sitemap.xml">Site Map</a>
+						</li>
+																														</ul>
+			</div>
+  </div>
+
+							</div>
+							<div class="mobile-lg:grid-col-6 desktop:grid-col-3">
+								  <div>
+    
+
+<div  id="block-usdalinks" class="usa-footer__primary-content usa-footer__primary-content--collapsible block block-block-content block-block-content58ec706d-11bf-4052-9069-258798fc676b">
+	
+						
+			<h4 class="usa-footer__primary-link">USDA Links</h4>
+							<ul class="usa-list usa-list--unstyled">
+																																																																																																																																																						<li class="usa-footer__secondary-link">
+							<a href="/freedom-of-information-act">FOIA</a>
+						</li>
+																				<li class="usa-footer__secondary-link">
+							<a href="https://www.usda.gov/non-discrimination-statement" rel="noopener noreferrer" class="usa-link--external" target="_blank">Non-Discrimination Statement</a>
+						</li>
+																				<li class="usa-footer__secondary-link">
+							<a href="https://www.usda.gov/plain-writing" rel="noopener noreferrer" class="usa-link--external" target="_blank">Plain Writing</a>
+						</li>
+																				<li class="usa-footer__secondary-link">
+							<a href="https://usdaoig.oversight.gov/" rel="noopener noreferrer" class="usa-link--external" target="_blank">Report Fraud</a>
+						</li>
+																				<li class="usa-footer__secondary-link">
+							<a href="https://www.usda.gov/" rel="noopener noreferrer" class="usa-link--external" target="_blank">USDA.gov</a>
+						</li>
+																				<li class="usa-footer__secondary-link">
+							<a href="https://www.usa.gov/" rel="noopener noreferrer" class="usa-link--external" target="_blank">USA.gov</a>
+						</li>
+																				<li class="usa-footer__secondary-link">
+							<a href="https://www.whitehouse.gov/" rel="noopener noreferrer" class="usa-link--external" target="_blank">White House.gov</a>
+						</li>
+																														</ul>
+			</div>
+  </div>
+
+							</div>
+							<div class="mobile-lg:grid-col-6 desktop:grid-col-3">
+								
+							</div>
+							<div class="mobile-lg:grid-col-6 desktop:grid-col-3">
+								
+							</div>
+						</div>
+					</nav>
+				</div>
+				<div class="tablet:grid-col-4">
+					  <div>
+    
+
+<div  id="block-footersignup" class="usa-sign-up block block-block-content block-block-content39783e6f-aae9-40d1-9627-10ef8db98ed3">
+	
+						<h3 class="usa-sign-up__heading">ERS E-newsletters</h3>
+							<a href="https://visitor.r20.constantcontact.com/manage/optin?v=001CPZXBN9FC9oQmIu-TWkaLC06vEWBMy1Q" class="usa-button usa-link--external" rel="noopener noreferrer" target="_blank">Subscribe</a>
+			</div>
+  </div>
+
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="usa-footer__secondary-section">
+		<div class="grid-container">
+			<div class="grid-row grid-gap">
+				<div class="usa-footer__logo grid-row mobile-lg:grid-col-6 mobile-lg:grid-gap-2">
+					<div class="mobile-lg:grid-col-auto">
+						<img class="usa-footer__logo-img width-8" src="/themes/custom/uswds_ers/logo.svg" alt="U.S. Department of Agriculture logo" />
+					</div>
+					<div class="mobile-lg:grid-col-auto">
+						<p class="usa-footer__logo-heading">Economic Research Service</p>
+					</div>
+				</div>
+				<div class="usa-footer__contact-links mobile-lg:grid-col-6">
+					  <div>
+    
+
+<div  id="block-footersociallinks" class="usa-footer__social-links grid-row grid-gap-1 block block-block-content block-block-content203b4224-078b-4f64-b252-631eece03f7d">
+	
+																																																																																																																																																																																																																																																																																																																								<div class="grid-col-auto">
+						<a class="usa-social-link" href="https://x.com/USDA_ERS" target="_blank" rel="noopener noreferrer">
+							<img class="usa-social-link__icon" src="/themes/custom/uswds_ers/package/dist/img/usa-icons/x.svg" alt="x logo" />
+						</a>
+					</div>
+																												<div class="grid-col-auto">
+						<a class="usa-social-link" href="https://www.linkedin.com/company/usda-economic-research-service/" target="_blank" rel="noopener noreferrer">
+							<img class="usa-social-link__icon" src="/themes/custom/uswds_ers/package/dist/img/usa-icons/linkedin.svg" alt="LinkedIn logo" />
+						</a>
+					</div>
+																																																</div>
+  </div>
+
+				</div>
+			</div>
+		</div>
+	</div>
+</footer>
+
+<!-- Analytics -->
+  <div>
+    
+
+<div  id="block-uswds-ers-googleanalyticsdap" class="block block-ers-blocks block-google-analytics-dap">
+	
+			
+	</div><div id="block-uswds-ers-googleanalyticsers" class="block block-ers-blocks block-google-analytics-ers">
+  
+    
+      
+  </div>
+
+
+<div  id="block-uswds-ers-adobeanalytics" class="block block-ers-blocks block-adobe-analytics">
+	
+			
+	</div>
+
+<div  id="block-uswds-ers-googlesiteverification" class="block block-ers-blocks block-google-site-verification">
+	
+			
+	</div>
+  </div>
+
+  </div>
+
+
+<script src="/modules/custom/ers_csat_survey/js/ers_csat_survey_invite.js?v=1"></script>
+<script src="/themes/custom/uswds_ers/package/dist/js/uswds.min.js?v=3.12.0"></script>
+
+</body>
+</html>

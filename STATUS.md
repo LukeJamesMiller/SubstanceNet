@@ -10,7 +10,7 @@ Access test. No source list has been fixed. No collector, snapshot, or dataset c
 
 ## Finished
 
-47 of 61 candidates have been investigated. Of 39 assessed rows, 33 are Ready, one is Out and five await Luke for the primary route. Eight additional rows are technically Deferred.
+50 of 61 candidates have been investigated. Of 42 assessed rows, 36 are Ready, one is Out and five await Luke for the primary route. Eight additional rows are technically Deferred.
 
 - [Row 1: Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk](access_test/row_01/record.md). Ready. Four file requests returned data.
 - [Row 2: Census county population estimates](access_test/row_02/record.md). Ready by bulk file. The main workbook and the suggested extension for age, sex, and race returned data in separate tests. Neither file route needs a key.
@@ -39,7 +39,7 @@ Access test. No source list has been fixed. No collector, snapshot, or dataset c
 
 - [Row 21: DEA NFLIS-Drug public data](access_test/row_21/research_20261203T022819Z-35c5d659_32f1cda76e12/record.md). Needs Luke. The public archive index lists 16 years (2007–2022). The publication guide requires written authorization for distribution for a fee. Q-013 concerns free redistribution only. No account is needed for the ZIP.
 
-[`access_test/progress.json`](access_test/progress.json) indexes investigated rows. [`access_test/SUMMARY.md`](access_test/SUMMARY.md) lists all 61 candidates. Rows 47 and 49 through 61 remain untested. All four suggested extensions have been investigated. The row 46 incident archive itself has not been fetched.
+[`access_test/progress.json`](access_test/progress.json) indexes investigated rows. [`access_test/SUMMARY.md`](access_test/SUMMARY.md) lists all 61 candidates. Rows 51 through 61 remain untested. All four suggested extensions have been investigated. The row 46 incident archive itself has not been fetched.
 
 ## Recovery
 
@@ -116,6 +116,12 @@ The previous run stopped on the HUD User API token exposure in `da57bab`. The CD
 
 - **[CDC Social Vulnerability Index](access_test/row_48/research_20261203T022819Z-35c5d659_52da2aba29f6/record.md) — Deferred.** The legacy page, GIS directory and first FAQ lead returned 404. The ATSDR privacy lead returned a redirect page; LandScan returned an application shell. The CDC catalog map concerns vaccine hesitancy and does not license this file. Routine citation is authorized. The worker reached its call limit before verifying whole-file terms and testing a county CSV. Check the cited LandScan release terms and their scope for the county file. Use the verified county selector for a small test once terms pass. The CDC map script is public only as a sanitized copy.
 
+- **[ACS 5-year county tables](access_test/row_47/research_20261203T022819Z-35c5d659_7d56790aca18/record.md) — Ready.** The 2020–2024 Detailed Table B08503 returned 3,199 county and county-equivalent records. The generic documentation and sequence overview returned HTTP 404. Census open-data and citation terms cover the files. The suppression rules PDF was not extracted. Check edition-specific rules, older sequence files and practical storage before collection. The 12.37 GB national archive was checked by header only.
+
+- **[USDA rural-urban continuum codes](access_test/row_49/research_20261203T022819Z-35c5d659_eb8f5910591a/record.md) — Ready.** The 2013 and 2023 workbooks contain 3,234 and 3,235 county identifiers respectively. ERS gives a recommended citation and states no file reuse condition. The old ERS policy and catalog search returned 404, USDA policy, catalog and robots requests returned 403, and the release search returned an empty 202. One catalog interval was 8.54 seconds against a 10-second delay. The preserved probe now enforces that delay. Verify original release dates and revision history. Only the catalog page required a sanitized copy.
+
+- **[FCC broadband data](access_test/row_50/research_20261203T022819Z-35c5d659_04bab0d9fa1c/record.md) — Ready.** The public-domain June 2017 Form 477 API returned one Alabama block record, not a county rate. The alternate API required authentication, the area query timed out, and the CSV header gave no usable size. The bulk index, policy, current map, county summary and API guide returned 403. The Help Center home page served a challenge; its public article inventory worked. Look for a dated public Broadband Data Collection county file and its notices. Do not extend the historical license to the newer files or use the licensed location Fabric.
+
 Luke’s operator controls at `0644590` approve ordinary attribution, source citation and non-endorsement conditions. Record and observe those conditions. They do not, on their own, require another permission request.
 
 ## In progress
@@ -140,25 +146,25 @@ Q-001 through Q-012 have been acted on. No owner-supplied access test evidence i
 
 ## Next work
 
-Test untouched candidates starting with ACS 5-year county tables, USDA rural-urban continuum codes and FCC broadband data. Choose independent hosts where possible. The CDC WONDER droplet and coverage limitations remain separate technical work. Collection still waits for the fixed-source-list ruling.
+Test untouched candidates starting with MIT Election Lab county presidential returns, Joint Economic Committee social capital index and Opportunity Insights Social Capital Atlas. Choose independent hosts where possible. The CDC WONDER droplet and coverage limitations remain separate technical work. Collection still waits for the fixed-source-list ruling.
 
 <!-- substancenet-supervisor-status:start -->
 ## Supervisor Status
 
 - **State:** running
 - **Run:** 20261203T022819Z-35c5d659
-- **Updated (UTC):** 2026-12-03T03:50:41.860621+00:00
-- **Completed work units:** 10
-- **Source progress:** 44/61 investigated; 32 Ready; 7 Deferred; 4 Needs Luke; 0 No route; 1 Out
+- **Updated (UTC):** 2026-12-03T03:58:26.320506+00:00
+- **Completed work units:** 11
+- **Source progress:** 47/61 investigated; 33 Ready; 8 Deferred; 5 Needs Luke; 0 No route; 1 Out
 - **Run report path:** results/20261203T022819Z-35c5d659.md
-- **Run API estimate:** $28.808462
-- **Project API estimate:** $91.493966
+- **Run API estimate:** $31.936221
+- **Project API estimate:** $94.621724
 
 **Latest source investigations (subject to coordinator review)**
 
-Row 42: complete. Recommend Ready by the Census Bureau’s public annual county file route. The final 2025 file returned 3,029 distinct county and county-equivalent records across all 50 states and the District of Columbia, with no territory rows. The county directory lists all nine annual files for 2017–2025. The 2025 final release was published May 14, 2026; the October lead does not match the annual schedule. The 2015 file passed a header check and is the latest annual edition evidenced before January 2017, though its original release date was not verified. Two documentation leads returned HTTP 404; neither blocks the file route. The 24-field record, response hashes and size limits, county data checks, and configured credential scan passed. Historical county rosters, some release dates, and exact Island Areas coverage remain unverified.
-Row 46: partial. Source API-call limit reached. Preserved artifacts require review.
-Row 48: partial. Source API-call limit reached. Preserved artifacts require review.
+Row 47: complete. Recommend Ready by the Census Bureau’s public Summary File route. The 2020–2024 ACS table returned 3,199 distinct county and county-equivalent records across all 50 states, DC, and Puerto Rico, including all nine Connecticut planning regions. The 2021–2025 five-year release was still listed as TBD. Two documentation URLs returned 404; neither blocks the tested route. The 2024 complete archive is 12.37 GB by headers only. Earlier release dates, full-period storage, and complete suppression rules remain unverified. The 24-field record, response hashes, size limits, and county sample checks passed.
+Row 49: partial. Source API-call limit reached. Preserved artifacts require review.
+Row 50: partial. Source API-call limit reached. Preserved artifacts require review.
 
 **Reason**
 
