@@ -1,0 +1,13 @@
+{
+  "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=25&q=%22Social%20Vulnerability%20Index%22%20AND%20county%20AND%20%28owner%3ACDCgov%20OR%20owner%3ACDC%20OR%20owner%3ACDC_SVI%29",
+  "method": "GET",
+  "retrieved_at_utc": "2026-12-03T04:28:33.700197+00:00",
+  "status": 200,
+  "headers": {
+    "Content-Type": "application/json;charset=utf-8"
+  },
+  "bytes": 58,
+  "sha256": "140334288acf64e9ecd4c40b8f666a21ecc5aefacb4045797857f685ef9a905f",
+  "credential_pattern_matches": 0,
+  "body": "arcgis-cdc-county-search.body"
+}

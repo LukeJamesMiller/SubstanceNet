@@ -59,3 +59,7 @@ The [PDAPS home catalog](https://pdaps.org/) lists all four topics; [PDAPS About
 ## Follow-up
 
 The [USC research index check](../research_20261203T022819Z-35c5d659_3c4d03b87450/usc-follow-up.md) found study summaries, not a dated policy release. No data were requested. The row remains Deferred. Check the linked studies’ data availability notices for a first-party release; otherwise wait for changed RAND access.
+
+## Latest route check
+
+Two NBER papers document use of OPTIC policy data. One cites a 2022 edition obtained on November 30, 2022. Neither provides an official release file or reuse terms. Wiley returned HTTP 403 before its data availability notice. PDAPS remains Out under its non-commercial terms. Wait for a publisher-confirmed release or changed RAND access; do not substitute replication files. [Follow-up evidence](../research_20261203T022819Z-35c5d659_30864b2f0829/follow-up.md).

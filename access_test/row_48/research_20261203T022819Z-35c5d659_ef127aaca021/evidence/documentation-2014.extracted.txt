@@ -1,0 +1,1957 @@
+SVI 2014 Documentation - 1/19/2022
+Please see data dictionary and SVI 2014-2010 crosswalk below.
+
+Introduction
+What is Social Vulnerability?
+Every community must prepare for and respond to hazardous events, whether a natural disaster like a tornado
+or a disease outbreak, or an anthropogenic event such as a harmful chemical spill. The degree to which a
+community exhibits certain social conditions, including high poverty, low percentage of vehicle access, or
+crowded households, may affect that community’s ability to prevent human suffering and financial loss in the
+event of disaster. These factors describe a community’s social vulnerability.
+
+What is the Social Vulnerability Index?
+ATSDR’s Geospatial Research, Analysis & Services Program (GRASP) has created a tool to help public health
+officials and emergency response planners identify and map the communities that will most likely need support
+before, during, and after a hazardous event.
+The Social Vulnerability Index (SVI) indicates the relative vulnerability of every U.S. Census tract. Census tracts
+are subdivisions of counties for which the Census collects statistical data. The SVI ranks the tracts on 15 social
+factors, including unemployment, minority status, and disability, and further groups them into four related
+themes. Thus each tract receives a ranking for each Census variable and for each of the four themes, as well as
+an overall ranking.
+In addition to tract-level rankings, SVI 2010 and SVI 2014 also have corresponding rankings at the county level.
+
+How can the SVI help communities be better prepared for hazardous events?
+The SVI provides specific socially and spatially relevant information to help public health officials and local
+planners better prepare communities to respond to emergency events such as severe weather, floods, disease
+outbreaks, or chemical exposure.
+
+The SVI can be used to:
+    •   Allocate emergency preparedness funding by community need.
+    •   Estimate the amount and type of needed supplies like food, water, medicine, and bedding.
+    •   Decide how many emergency personnel are required to assist people.
+    •   Identify areas in need of emergency shelters.
+    •   Create a plan to evacuate people, accounting for those who have special needs, such as those without
+        vehicles, the elderly, or people who do not understand English well.
+    •   Identify communities that will need continued support to recover following an emergency or natural
+        disaster.
+
+Important Notes on the SVI Database
+       For SVI 2000 and 2010, keep the data in geodatabase format. Converting to shapefile changes the field
+        names. SVI 2014 is available for download in shapefile format. The 2014 names have been changed to
+        accommodate shapefiles. A 2014 to 2010 “crosswalk” is included in this documentation.
+       For US-wide or multi-state mapping and analysis, use the US database, in which all tracts/counties are
+        ranked against one another. For individual state mapping and analysis, use the state-specific database,
+        in which tracts/counties are ranked only against other tracts/counties in the specified state.
+       Starting with SVI 2014, we’ve added a stand-alone, state-specific Commonwealth of Puerto Rico
+        database. Puerto Rico is not included in the US-wide ranking.
+                                                                                                                      1
+       Starting with SVI 2014, we’ve added a database of Tribal Census Tracts
+        (https://www.census.gov/glossary/#term_TribalCensusTract).
+       Tribal tracts are defined independently of, and in addition to, standard county-based tracts. The tribal
+        tract database contains only estimates, percentages, and their respective MOEs, along with the adjunct
+        variables described in the data dictionary below. Because of geographic separation and cultural
+        diversity, tribal tracts are not ranked against each other nor against standard census tracts.
+       Tracts with zero estimates for total population (N = 404 for U.S.) were removed during the ranking
+        process. These tracts were added back to the SVI databases after ranking. The TOTPOP field value is 0,
+        but the percentile ranking fields (RPL_THEME1, RPL_THEME2, RPL_THEME3, RPL_THEME4, and
+        RPL_THEMES) were set to -999.
+       For tracts with > 0 TOTPOP, a value of -999 in any field either means the value was unavailable from the
+        original census data or we could not calculate a derived value because of unavailable census data.
+       Any cells with a -999 were not used for further calculations. For example, total flags do not include fields
+        with a -999 value.
+       ArcGIS preserves leading 0s in the FIPS code fields of csv files. To preserve leading 0s in Excel , follow
+        these steps:
+            o Open a blank worksheet in Excel.
+            o Click the DATA tab and choose to open a file from Text
+            o Navigate to the csv file and choose to Import
+            o In the Text Import Wizard, choose the Delimited data type, then Next
+            o Choose the Comma delimiter, then Next
+            o One by one, select fields based on FIPS codes (TRACTCE, ST, STCNTY, FIPS), set the Column data
+                 format to Text, then click Finish to open the csv with leading 0s preserved.
+       See the Methods section below for further details.
+       Questions? Please visit the SVI web site at http://svi.cdc.gov for additional information.
+
+
+Methods
+Variables Used
+American Community Survey (ACS), 2010-2014 (5-year) data for the following estimates:
+
+
+
+
+Text version of overall vulnerability image:
+                                                                                                                   2
+    •   Socioeconomic Status
+            o Below Poverty
+            o Unemployed
+            o Income
+            o No High School Diploma
+    •   Household Composition & Disability
+            o Aged 65 or Older
+            o Aged 17 or Younger
+            o Civilian with a Disability
+            o Single-Parent Households
+    •   Minority Status & Language
+            o Minority
+            o Speaks English “Less than Well”
+    •   Housing Type & Transportation
+            o Multi-Unit Structures
+            o Mobile Homes
+            o Crowding
+            o No Vehicle
+            o Group Quarters
+
+
+
+For SVI 2014, we included two adjunct variables, 1) 2010-2014 ACS estimates for persons without health
+insurance, and 2) an estimate of daytime population derived from LandScan 2012 estimates. These adjunct
+variables are excluded from the SVI rankings.
+Raw data estimates and percentages for each variable, for each tract, are included in the database. In addition,
+the margins of error (MOEs) for each estimate, at the Census Bureau standard of 90%, are also included.
+Confidence intervals can be calculated by subtracting the MOE from the estimate (lower limit) and adding the
+MOE to the estimate (upper limit). Because of relatively small sample sizes, some of the MOEs are high. It’s
+important to identify the amount of error acceptable in any analysis.
+
+Rankings
+We ranked Census tracts within each state and the District of Columbia, to enable mapping and analysis of
+relative vulnerability in individual states. We also ranked tracts for the entire United States against one another,
+for mapping and analysis of relative vulnerability in multiple states, or across the U.S. as a whole. Tract rankings
+are based on percentiles. Percentile ranking values range from 0 to 1, with higher values indicating greater
+vulnerability.
+For each tract, we generated its percentile rank among all tracts for 1) the fifteen individual variables, 2) the four
+themes, and 3) Its overall position.
+Theme rankings: For each of the four themes, we summed the percentiles for the variables comprising each
+theme. We ordered the summed percentiles for each theme to determine theme-specific percentile rankings.
+The four summary theme ranking variables, detailed in the Data Dictionary below, are:
+     • Socioeconomic theme - RPL_THEME1
+     • Household Composition and Disability - RPL_THEME2
+     • Minority Status & Language - RPL_THEME3
+     • Housing & Transportation - RPL_THEME4
+Overall tract rankings: We summed the sums for each theme, ordered the tracts, and then calculated overall
+percentile rankings. Please note; taking the sum of the sums for each theme is the same as summing individual
+variable rankings. The overall tract summary ranking variable is RPL_THEMES.
+                                                                                                                     3
+Flags
+Tracts in the top 10%, i.e., at the 90th percentile of values, are given a value of 1 to indicate high vulnerability.
+Tracts below the 90th percentile are given a value of 0.
+
+For a theme, the flag value is the number of flags for variables comprising the theme. We calculated the overall
+flag value for each tract as the number of all variable flags.
+
+For a detailed description of SVI variable selection rationale and methods, see A Social Vulnerability Index for
+Disaster Management.
+
+
+
+
+                                                                                                                        4
+SVI 2014 Data Dictionary
+                                                         Variables beginning with “E_” are estimates. Variables beginning with “M_” are margins of error for
+ Themes                                                  those estimates. Values of -999 represent “null” or “no data.”
+ 1. Socioeconomic                                        The four summary theme ranking variables, detailed in the Data Dictionary below, are:
+ 2. Household Composition/Disability                     • Socioeconomic theme - RPL_THEME1
+ 3. Minority Status/Language                             • Household Composition and Disability - RPL_THEME2
+ 4. Housing Type/Transportation                          • Minority Status & Language - RPL_THEME3
+                                                         • Housing & Transportation - RPL_THEME4
+                                                         The overall tract summary ranking variable is RPL_THEMES.
+
+  2014 VARIABLE          2014                     CENSUS or
+                                         THEME                   TABLE FIELD CALCULATION            CALCULATION DESCRIPTION                                 NOTES
+      NAME           DESCRIPTION                 SVI TABLE(S)
+                  State-level FIPS                                                         In Excel, from Tract-level FIPS code, LEFT (FIPS,
+ ST                                              S0601           FIPS
+                  code                                                                     2)
+                                                                                           In Excel, use DATA| Text to Columns to extract
+ STATE            State name                     S0601           GEO.display-label
+                                                                                           state name
+ ST_ABBR          State abbreviation             N/A             N/A                       Joined from Esri state boundary shapefile
+                                                                                                                                               In the county-level SVI
+                  County-level FIPS                                                        In Excel, from Tract-level FIPS code, LEFT (FIPS,   database, the 5-digit STCNTY
+ STCNTY                                          S0601           FIPS
+                  code                                                                     5)                                                  field is the FIPS field, used for
+                                                                                                                                               joins.
+                                                                                           In Excel, use DATA| Text to Columns to extract
+ COUNTY           County name                    S0601           GEO.display-label
+                                                                                           county name
+                  Tract-level FIPS
+ FIPS                                            S0601           GEO.id                    In Excel, RIGHT (GEO.id, 11)
+                  code
+                  Text description of
+ LOCATION                                        S0601           GEO.display-label
+                  tract, county, state
+                                                 Census
+                                                 Cartographic
+                  Tract area in                                                            Conversion from square meters to square
+ AREA_SQMI                                       Boundary File   ALAND * 3.86102e-7
+                  square miles                                                             miles
+                                                 - U.S. Tracts
+                                                 2014 500K
+                  Population
+ E_TOTPOP         estimate, 2010-                S0601           HC01_EST_VC01
+                  2014 ACS
+                  Population
+ M_TOTPOP         estimate MOE,                  S0601           HC01_MOE_VC01
+                  2010-2014 ACS
+
+
+
+                                                                                                                                                                                   5
+ 2014 VARIABLE           2014                  CENSUS or
+                                      THEME                  TABLE FIELD CALCULATION   CALCULATION DESCRIPTION              NOTES
+     NAME           DESCRIPTION               SVI TABLE(S)
+                 Housing units
+E_HU             estimate, 2010-              DP04           HC01_VC03
+                 2014 ACS
+                 Housing units
+M_HU             estimate MOE,                DP04           HC02_VC03
+                 2010-2014 ACS
+                 Households
+E_HH             estimate, 2010-              DP02           HC01_VC03
+                 2014 ACS
+                 Households
+M_HH             estimate MOE,                DP02           HC02_VC03
+                 2010-2014 ACS
+                 Persons below
+E_POV            poverty estimate,    1       B17001         HD01_VD02
+                 2010-2014 ACS
+                 Persons below
+                 poverty estimate
+M_POV                                 1       B17001         HD02_VD02
+                 MOE, 2010-2014
+                 ACS
+                 Civilian (age 16+)
+                 unemployed
+E_UNEMP                               1       DP03           HC01_VC07
+                 estimate, 2010-
+                 2014 ACS
+                 Civilian (age 16+)
+                 unemployed
+M_UNEMP                               1       DP03           HC02_VC07
+                 estimate MOE,
+                 2010-2014 ACS
+                                                                                                                 Fewer rows than other
+                 Per capita income
+                                                                                                                 variables - joined to Census
+E_PCI            estimate, 2010-      1       B19301         HD01_VD01
+                                                                                                                 2014 tracts. Contains null
+                 2014 ACS.
+                                                                                                                 cells (i.e. -999).
+                 Per capita income                                                                               Fewer rows than other
+M_PCI            estimate MOE,        1       B19301         HD02_VD01                                           variables - joined to Census
+                 2010-2014 ACS                                                                                   2014 tracts
+                 Persons (age 25+)
+                 with no high
+E_NOHSDP         school diploma       1       B06009         HD01_VD03
+                 estimate, 2010-
+                 2014 ACS
+
+
+
+
+                                                                                                                                                6
+2014 VARIABLE          2014                    CENSUS or
+                                      THEME                  TABLE FIELD CALCULATION            CALCULATION DESCRIPTION               NOTES
+    NAME           DESCRIPTION                SVI TABLE(S)
+                Persons (age 25+)
+                with no high
+M_NOHSDP        school diploma        1       B06009         HD02_VD03
+                estimate MOE,
+                2010-2014 ACS
+                Persons aged 65
+                and older
+E_AGE65                               2       S1501          HC01_EST_VC31
+                estimate, 2010-
+                2014 ACS
+
+                Persons aged 65
+                and older estimate
+M_AGE65                               2       S1501          HC01_MOE_VC31
+                MOE, 2010-2014
+                ACS
+
+                Persons aged 17
+                and younger
+E_AGE17                               2       B09001         HD01_VD01
+                estimate, 2010-
+                2014 ACS
+
+                Persons aged 17
+                and younger
+M_AGE17                               2       B09001         HD02_VD01
+                estimate MOE,
+                2010-2014 ACS
+                Civilian
+                noninstitutionalize
+                d population with
+E_DISABL                              2       DP02           HC01_VC106
+                a disability
+                estimate, 2010-
+                2014 ACS
+                Civilian
+                noninstitutionalize
+                d population with
+M_DISABL                              2       DP02           HC02_VC106
+                a disability
+                estimate MOE,
+                2010-2014 ACS
+                Single parent                                                          Estimate male householder, no wife present,
+                household with                                                         family - With own children under 18 years +
+E_SNGPNT        children under 18     2       DP02           HC01_VC09 + HC01_VC11     Estimate female householder, no husband
+                estimate, 2010-                                                        present, family - With own children under 18
+                2014 ACS                                                               years
+
+                                                                                                                                              7
+2014 VARIABLE          2014                    CENSUS or
+                                      THEME                  TABLE FIELD CALCULATION            CALCULATION DESCRIPTION               NOTES
+    NAME           DESCRIPTION                SVI TABLE(S)
+                Single parent                                                          SQRT (MOE male householder, no wife
+                household with                                                         present, family - With own children under 18
+                                                             SQRT(HC02_VC09^2 +
+M_SNGPNT        children under 18     2       DP02                                     years ^2 + Estimate female householder, no
+                                                             HC02_VC11^2)
+                estimate MOE,                                                          husband present, family - With own children
+                2010-2014 ACS                                                          under 18 years ^2)
+                Minority (all
+                persons except
+E_MINRTY        white, non-           3       B01001H        E_TOTPOP - HD01_VD01
+                Hispanic) estimate,
+                2010-2014 ACS
+                Minority (all
+                persons except
+                white, non-                                  SQRT(M_TOTPOP^2 +         SQRT (MOE total population ^2 - MOE white,
+M_MINRTY                              3       B01001H
+                Hispanic) estimate                           HD02_VD01^2)              non-Hispanic ^2)
+                MOE, 2010-2014
+                ACS
+
+
+
+
+                                                                                                                                              8
+2014 VARIABLE        2014                    CENSUS or
+                                    THEME                  TABLE FIELD CALCULATION            CALCULATION DESCRIPTION                    NOTES
+    NAME          DESCRIPTION               SVI TABLE(S)
+                                                                                     Estimate; Native: - Speak Spanish: - Speak
+                                                                                     English "not well" + Estimate; Native: - Speak
+                                                                                     Spanish: - Speak English "not at all" + Estimate;
+                                                                                     Native: - Speak other Indo-European
+                                                                                     languages: - Speak English "not well" +
+                                                                                     Estimate; Native: - Speak other Indo-European
+                                                                                     languages: - Speak English "not at all" +
+                                                                                     Estimate; Native: - Speak Asian and Pacific
+                                                                                     Island languages: - Speak English "not well" +
+                                                                                     Estimate; Native: - Speak Asian and Pacific
+                                                                                     Island languages: - Speak English "not at all" +
+                                                           HD01_VD07 + HD01_VD08 +
+                                                                                     Estimate; Native: - Speak other languages: -
+                                                           HD01_VD12 + HD01_VD13 +
+                Persons (age 5+)                                                     Speak English "not well" + Estimate; Native: -
+                                                           HD01_VD17 + HD01_VD18 +
+                who speak English                                                    Speak other languages: - Speak English "not at
+                                                           HD01_VD22 + HD01_VD23 +
+E_LIMENG        "less than well"    3       B16005                                   all" + Estimate; Foreign born: - Speak Spanish: -
+                                                           HD01_VD29 + HD01_VD30 +
+                estimate, 2010-                                                      Speak English "not well" + Estimate; Foreign
+                                                           HD01_VD34 + HD01_VD35 +
+                2014 ACS                                                             born: - Speak Spanish: - Speak English "not at
+                                                           HD01_VD39 + HD01_VD40 +
+                                                                                     all" + Estimate; Foreign born: - Speak other
+                                                           HD01_VD44 + HD01_VD45
+                                                                                     Indo-European languages: - Speak English "not
+                                                                                     well" + Estimate; Foreign born: - Speak other
+                                                                                     Indo-European languages: - Speak English "not
+                                                                                     at all" + Estimate; Foreign born: - Speak Asian
+                                                                                     and Pacific Island languages: - Speak English
+                                                                                     "not well" + Estimate; Foreign born: - Speak
+                                                                                     Asian and Pacific Island languages: - Speak
+                                                                                     English "not at all" + Estimate; Foreign born: -
+                                                                                     Speak other languages: - Speak English "not
+                                                                                     well" + Estimate; Foreign born: - Speak other
+                                                                                     languages: - Speak English "not at all"
+
+
+
+
+                                                                                                                                                 9
+2014 VARIABLE        2014                     CENSUS or
+                                     THEME                  TABLE FIELD CALCULATION            CALCULATION DESCRIPTION                  NOTES
+    NAME          DESCRIPTION                SVI TABLE(S)
+                                                                                      SQRT (MOE Native: - Speak Spanish: - Speak
+                                                                                      English "not well"^2 + MOE Native: - Speak
+                                                                                      Spanish: - Speak English "not at all"^2 + MOE
+                                                                                      Native: - Speak other Indo-European
+                                                                                      languages: - Speak English "not well"^2 + MOE
+                                                                                      Native: - Speak other Indo-European
+                                                                                      languages: - Speak English "not at all"^2 + MOE
+                                                            SQRT(HD02_VD07^2 +
+                                                                                      Native: - Speak Asian and Pacific Island
+                                                            HD02_VD08^2 +
+                                                                                      languages: - Speak English "not well"^2 + MOE
+                                                            HD02_VD12^2 +
+                                                                                      Native: - Speak Asian and Pacific Island
+                                                            HD02_VD13^2 +
+                                                                                      languages: - Speak English "not at all"^2 + MOE
+                                                            HD02_VD17^2 +
+                                                                                      Native: - Speak other languages: - Speak
+                                                            HD02_VD18^2 +
+                Persons (age 5+)                                                      English "not well"^2 + MOE Native: - Speak
+                                                            HD02_VD22^2 +
+                who speak English                                                     other languages: - Speak English "not at all"^2
+                                                            HD02_VD23^2 +
+M_LIMENG        "less than well"     3       B16005                                   + MOE Foreign born: - Speak Spanish: - Speak
+                                                            HD02_VD29^2 +
+                estimate MOE,                                                         English "not well"^2 + MOE Foreign born: -
+                                                            HD02_VD30^2 +
+                2010-2014 ACS                                                         Speak Spanish: - Speak English "not at all"^2 +
+                                                            HD02_VD34^2 +
+                                                                                      MOE Foreign born: - Speak other Indo-
+                                                            HD02_VD35^2 +
+                                                                                      European languages: - Speak English "not
+                                                            HD02_VD39^2 +
+                                                                                      well"^2 + MOE Foreign born: - Speak other
+                                                            HD02_VD40^2 +
+                                                                                      Indo-European languages: - Speak English "not
+                                                            HD02_VD44^2 +
+                                                                                      at all"^2 + MOE Foreign born: - Speak Asian
+                                                            HD02_VD45^2)
+                                                                                      and Pacific Island languages: - Speak English
+                                                                                      "not well"^2 + MOE Foreign born: - Speak
+                                                                                      Asian and Pacific Island languages: - Speak
+                                                                                      English "not at all"^2 + MOE Foreign born: -
+                                                                                      Speak other languages: - Speak English "not
+                                                                                      well"^2 + MOE Foreign born: - Speak other
+                                                                                      languages: - Speak English "not at all"^2)
+                Housing in
+                                                                                      Estimate; UNITS IN STRUCTURE - Total housing
+                structures with 10
+                                                                                      units - 10 to 19 units + Estimate; UNITS IN
+E_MUNIT         or more units        4       DP04           HC01_VC19 + HC01_VC20
+                                                                                      STRUCTURE - Total housing units - 20 or more
+                estimate, 2010-
+                                                                                      units
+                2014 ACS
+                Housing in
+                                                                                      SQRT (MOE UNITS IN STRUCTURE - Total
+                structures with 10
+                                                            SQRT(HC02_VC19^2 +        housing units - 10 to 19 units^2 + MOE; UNITS
+M_MUNIT         or more units        4       DP04
+                                                            HC02_VC20^2)              IN STRUCTURE - Total housing units - 20 or
+                estimate MOE,
+                                                                                      more units^2)
+                2010-2014 ACS
+
+
+
+
+                                                                                                                                                10
+2014 VARIABLE        2014                      CENSUS or
+                                      THEME                  TABLE FIELD CALCULATION           CALCULATION DESCRIPTION            NOTES
+    NAME          DESCRIPTION                 SVI TABLE(S)
+
+                Mobile homes
+E_MOBILE        estimate, 2010-       4       DP04           HC01_VC21
+                2014 ACS
+
+
+                Mobile homes
+M_MOBILE        estimate MOE,         4       DP04           HC02_VC21
+                2010-2014 ACS
+
+                At household level
+                (occupied housing                                                      Estimate; OCCUPANTS PER ROOM - Occupied
+                units), more                                                           housing units - 1.01 to 1.50 + Estimate;
+E_CROWD                               4       DP04           HC01_VC113 + HC01_VC114
+                people than rooms                                                      OCCUPANTS PER ROOM - Occupied housing
+                estimate, 2010-                                                        units - 1.51 or more
+                2014 ACS
+                At household level
+                (occupied housing                                                      SQRT(MOE OCCUPANTS PER ROOM - Occupied
+                units), more                                 SQRT(HC02_VC113^2 +       housing units - 1.01 to 1.50^2+ MOE
+M_CROWD                               4       DP04
+                people than rooms                            HC02_VC114^2)             OCCUPANTS PER ROOM - Occupied housing
+                estimate MOE,                                                          units - 1.51 or more^2)
+                2010-2014 ACS
+                Households with
+                no vehicle
+E_NOVEH                               4       DP04           HC01_VC84
+                available estimate,
+                2010-2014 ACS
+                Households with
+                no vehicle
+M_NOVEH         available estimate    4       DP04           HC02_VC84
+                MOE, 2010-2014
+                ACS
+                Persons in
+                institutionalized
+                and
+E_GROUPQ        noninstitutionalize   4       B26001         HD01_VD01
+                d group quarters
+                estimate, 2010-
+                2014 ACS
+
+
+
+
+                                                                                                                                          11
+2014 VARIABLE           2014                   CENSUS or
+                                      THEME                  TABLE FIELD CALCULATION   CALCULATION DESCRIPTION             NOTES
+    NAME           DESCRIPTION                SVI TABLE(S)
+                Persons in
+                institutionalized
+                and
+M_GROUPQ        noninstitutionalize   4       B26001         HD02_VD01
+                d group quarters
+                estimate MOE,
+                2010-2014 ACS
+
+                Percentage of
+EP_POV          persons below         1       S0601          HC01_EST_VC67
+                poverty estimate
+
+
+                Percentage of
+                persons below
+MP_POV                                1       S0601          HC01_MOE_VC67
+                poverty estimate
+                MOE
+
+                Percentage of
+                civilian (age 16+)
+EP_UNEMP                              1       DP03           HC03_VC12
+                unemployed
+                estimate
+
+                Percentage of
+                civilian (age 16+)
+MP_UNEMP                              1       DP03           HC04_VC12
+                unemployed
+                estimate MOE
+
+
+                Per capita income
+EP_PCI          estimate, 2010-       1       B19301         HD01_VD01                                           Value is the same as E_PCI
+                2014 ACS
+
+
+                Per capita income
+MP_PCI          estimate MOE,         1       B19301         HD02_VD01                                           Value is the same as M_PCI
+                2010-2014 ACS
+
+                Percentage of
+                persons with no
+EP_NOHSDP       high school           1       S0601          HC01_EST_VC46
+                diploma (age 25+)
+                estimate
+
+                                                                                                                                              12
+2014 VARIABLE          2014                   CENSUS or
+                                     THEME                  TABLE FIELD CALCULATION             CALCULATION DESCRIPTION                           NOTES
+    NAME           DESCRIPTION               SVI TABLE(S)
+                Percentage of
+                persons with no
+MP_NOHSDP       high school          1       S0601          HC01_MOE_VC46
+                diploma (25+)
+                estimate MOE
+                Percentage of
+                persons aged 65
+EP_AGE65        and older            2       S0101          HC01_EST_VC31
+                estimate, 2010-
+                2014 ACS
+                Percentage of
+                persons aged 65
+MP_AGE65        and older estimate   2       S0101          HC01_MOE_VC31
+                MOE, 2010-2014
+                ACS
+                                                                                                                                       This calculation resulted in
+                                                                                                                                       some division by 0 errors in
+                Percentage of
+                                                                                                                                       cases where E_TOTPOP
+                persons aged 17
+                                                                                       (Persons aged 17 and younger estimate / Total   equals 0. These rows were
+EP_AGE17        and younger          2       SVI            (E_AGE17 / E_TOTPOP)*100
+                                                                                       population estimate) * 100                      revised with the estimated
+                estimate, 2010-
+                                                                                                                                       proportions set to 0 and their
+                2014 ACS
+                                                                                                                                       corresponding MOEs set to -
+                                                                                                                                       999.
+                                                                                                                                       Two MOE calculations
+                                                                                                                                       resulted in errors because the
+                                                                                                                                       value under the square root
+                                                                                                                                       was negative. For these rows,
+                                                                                                                                       as the Census Bureau
+                                                                                                                                       suggests, we used the
+                                                                                                                                       formula for derived ratios, as
+                Percentage of                                                                                                          opposed to that for derived
+                                                                                       ((SQRT(MOE Population under 18 years^2 -
+                persons aged 17                             ((SQRT(M_AGE17^2-                                                          proportions. Instead of the
+                                                                                       (Estimated proportion of persons aged 17 and
+MP_AGE17        and younger          2       SVI            ((EP_AGE17/100)^2*M_TOT                                                    subtraction in the standard
+                                                                                       younger^2 * MOE Total Population^2))) / Total
+                estimate MOE,                               POP^2)))/E_TOTPOP)*100                                                     formula, we add. See A
+                                                                                       population estimate) * 100
+                2010-2014 ACS                                                                                                          Compass for Understanding
+                                                                                                                                       and Using American
+                                                                                                                                       Community Survey Data, page
+                                                                                                                                       A-15
+                                                                                                                                       (https://www.census.gov/con
+                                                                                                                                       tent/dam/Census/library/pub
+                                                                                                                                       lications/2008/acs/ACSGener
+                                                                                                                                       alHandbook.pdf).
+
+                                                                                                                                                                    13
+2014 VARIABLE            2014                  CENSUS or
+                                      THEME                  TABLE FIELD CALCULATION            CALCULATION DESCRIPTION                          NOTES
+    NAME           DESCRIPTION                SVI TABLE(S)
+                Percentage of
+                civilian
+                noninstitutionalize
+EP_DISABL       d population with     2       DP02           HC03_VC106
+                a disability
+                estimate, 2010-
+                2014 ACS
+                Percentage of
+                civilian
+                noninstitutionalize
+MP_DISABL       d population with     2       DP02           HC04_VC106
+                a disability
+                estimate MOE,
+                2010-2014 ACS
+                                                                                                                                      This calculation resulted in
+                Percentage of
+                                                                                                                                      some division by 0 errors in
+                single parent
+                                                                                                                                      cases where E_HH equals 0.
+                households with                                                        (Single parent household with children under
+EP_SNGPNT                             2       SVI            (E_SNGPNT / E_HH) * 100                                                  These rows were revised with
+                children under 18                                                      18 estimate / Households estimate) * 100
+                                                                                                                                      the estimated proportions set
+                estimate, 2010-
+                                                                                                                                      to 0 and their corresponding
+                2014 ACS
+                                                                                                                                      MOEs set to -999.
+                                                                                                                                      Two MOE calculations
+                                                                                                                                      resulted in errors because the
+                                                                                                                                      value under the square root
+                                                                                                                                      was negative. For these rows,
+                                                                                                                                      as the Census Bureau
+                                                                                                                                      suggests, we used the
+                                                                                                                                      formula for derived ratios, as
+                Percentage of
+                                                                                                                                      opposed to that for derived
+                single parent                                                          ((SQRT(MOE Single parent households^2 -
+                                                             ((SQRT(M_SNGPNT^2-                                                       proportions. Instead of the
+                households with                                                        (Estimated proportion single parent
+MP_SNGPNT                             2       SVI            ((EP_SNGPNT/100)^2*M_H                                                   subtraction in the standard
+                children under 18                                                      households^2 * MOE Households^2))) /
+                                                             H^2)))/E_HH)*100                                                         formula, we add. See A
+                estimate MOE,                                                          Households estimate) * 100
+                                                                                                                                      Compass for Understanding
+                2010-2014 ACS
+                                                                                                                                      and Using American
+                                                                                                                                      Community Survey Data, page
+                                                                                                                                      A-15
+                                                                                                                                      (https://www.census.gov/con
+                                                                                                                                      tent/dam/Census/library/pub
+                                                                                                                                      lications/2008/acs/ACSGener
+                                                                                                                                      alHandbook.pdf).
+
+
+
+
+                                                                                                                                                                   14
+2014 VARIABLE        2014                      CENSUS or
+                                      THEME                  TABLE FIELD CALCULATION             CALCULATION DESCRIPTION                             NOTES
+    NAME          DESCRIPTION                 SVI TABLE(S)
+                                                                                                                                          This calculation resulted in
+                Percentage
+                                                                                                                                          some division by 0 errors in
+                minority (all
+                                                                                                                                          cases where E_HH equals 0.
+                persons except                                                          (Minority estimate / Total population estimate)
+EP_MINRTY                             3       SVI            (E_MINRTY/E_TOTPOP)*100                                                      These rows were revised with
+                white, non-                                                             * 100
+                                                                                                                                          the estimated proportions set
+                Hispanic) estimate,
+                                                                                                                                          to 0 and their corresponding
+                2010-2014 ACS
+                                                                                                                                          MOEs set to -999.
+                Percentage
+                minority (all
+                                                                                        ((SQRT(MOE Minority^2 - (Estimated
+                persons except                               ((SQRT(M_MINRTY^2-
+                                                                                        proportion minority^2 * MOE Total
+MP_MINRTY       white, non-           3       SVI            ((EP_MINRTY/100)^2*M_TO
+                                                                                        population^2))) / Total population estimate) *
+                Hispanic) estimate                           TPOP^2)))/E_TOTPOP)*100
+                                                                                        100
+                MOE, 2010-2014
+                ACS
+                                                                                                                                          This calculation resulted in
+                Percentage of                                                                                                             some division by 0 errors in
+                persons (age 5+)                                                                                                          cases where total population
+                                                                                        (Persons who speak English "less than well"
+                who speak English             SVI and        (E_LIMENG/HD01_VD01)*10                                                      age 5 and over equals 0.
+EP_LIMENG                             3                                                 estimate / Population age 5 and over estimate)
+                "less than well"              B16005         0                                                                            These rows were revised with
+                                                                                        * 100
+                estimate, 2010-                                                                                                           the estimated proportions set
+                2014 ACS                                                                                                                  to 0 and their corresponding
+                                                                                                                                          MOEs set to -999.
+                                                                                                                                          Two MOE calculations
+                                                                                                                                          resulted in errors because the
+                                                                                                                                          value under the square root
+                                                                                                                                          was negative. For these rows,
+                                                                                                                                          as the Census Bureau
+                                                                                                                                          suggests, we used the
+                                                                                                                                          formula for derived ratios, as
+                Percentage of
+                                                                                        ((SQRT(MOE Persons who speak English less         opposed to that for derived
+                persons (age 5+)                             ((SQRT(M_LIMENG^2-
+                                                                                        than well^2 - (Estimated proportion persons       proportions. Instead of the
+                who speak English             SVI and        ((EP_LIMENG/100)^2*HD02
+MP_LIMENG                             3                                                 who speak English less than well^2 * MOE          subtraction in the standard
+                "less than well"              B16005         _VD01^2)))/HD01_VD01)*10
+                                                                                        population age 5 and over^2))) / Population       formula, we add. See A
+                estimate MOE,                                0
+                                                                                        age 5 and over estimate) * 100                    Compass for Understanding
+                2010-2014 ACS
+                                                                                                                                          and Using American
+                                                                                                                                          Community Survey Data, page
+                                                                                                                                          A-15
+                                                                                                                                          (https://www.census.gov/con
+                                                                                                                                          tent/dam/Census/library/pub
+                                                                                                                                          lications/2008/acs/ACSGener
+                                                                                                                                          alHandbook.pdf).
+
+
+                                                                                                                                                                       15
+2014 VARIABLE        2014                     CENSUS or
+                                     THEME                  TABLE FIELD CALCULATION            CALCULATION DESCRIPTION                            NOTES
+    NAME          DESCRIPTION                SVI TABLE(S)
+                                                                                                                                       This calculation resulted in
+                Percentage of                                                                                                          some division by 0 errors in
+                housing in                                                                                                             cases where E_HU equals 0.
+                                                                                      (Housing in structures with 10 or more units
+EP_MUNIT        structures with 10   4       SVI            (E_MUNIT/E_HU)*100                                                         These rows were revised with
+                                                                                      estimate / Housing units estimate)*100
+                or more units                                                                                                          the estimated proportions set
+                estimate                                                                                                               to 0 and their corresponding
+                                                                                                                                       MOEs set to -999.
+                                                                                                                                       Two MOE calculations
+                                                                                                                                       resulted in errors because the
+                                                                                                                                       value under the square root
+                                                                                                                                       was negative. For these rows,
+                                                                                                                                       as the Census Bureau
+                                                                                                                                       suggests, we used the
+                                                                                                                                       formula for derived ratios, as
+                Percentage of                                                         ((SQRT(MOE Housing in structures with 10 or      opposed to that for derived
+                housing in                                  ((SQRT(M_MUNIT^2-         more units^2 - (Estimated proportion housing     proportions. Instead of the
+MP_MUNIT        structures with 10   4       SVI            ((EP_MUNIT/100)^2*M_HU    in structures with 10 or more units^2 * MOE      subtraction in the standard
+                or more units                               ^2)))/E_HU)*100           Housing units^2))) / Housing units estimate) *   formula, we add. See A
+                estimate MOE                                                          100                                              Compass for Understanding
+                                                                                                                                       and Using American
+                                                                                                                                       Community Survey Data, page
+                                                                                                                                       A-15
+                                                                                                                                       (https://www.census.gov/con
+                                                                                                                                       tent/dam/Census/library/pub
+                                                                                                                                       lications/2008/acs/ACSGener
+                                                                                                                                       alHandbook.pdf).
+
+                Percentage of
+EP_MOBILE       mobile homes         4       DP04           HC03_VC21
+                estimate
+
+
+                Percentage of
+MP_MOBILE       mobile homes         4       DP04           HC04_VC21
+                estimate MOE
+
+
+
+
+                                                                                                                                                                    16
+2014 VARIABLE        2014                     CENSUS or
+                                     THEME                  TABLE FIELD CALCULATION             CALCULATION DESCRIPTION                            NOTES
+    NAME          DESCRIPTION                SVI TABLE(S)
+                                                                                                                                        This calculation resulted in
+                                                                                                                                        some division by 0 errors in
+                Percentage of
+                                                                                                                                        cases where HC01_VC04
+                occupied housing                                                       (Occupied housing units with more people
+                                                            (E_CROWD/HC01_VC04)*10                                                      equals 0. These rows were
+EP_CROWD        units with more      4       SVI and DP04                              than rooms estimate / Occupied housing units
+                                                            0                                                                           revised with the estimated
+                people than rooms                                                      estimate)*100
+                                                                                                                                        proportions set to 0 and their
+                estimate
+                                                                                                                                        corresponding MOEs set to -
+                                                                                                                                        999.
+                                                                                                                                        Two MOE calculations
+                                                                                                                                        resulted in errors because the
+                                                                                                                                        value under the square root
+                                                                                                                                        was negative. For these rows,
+                                                                                                                                        as the Census Bureau
+                                                                                                                                        suggests, we used the
+                                                                                                                                        formula for derived ratios, as
+                                                                                       ((SQRT(MOE Occupied housing units with more
+                Percentage of                                                                                                           opposed to that for derived
+                                                                                       people than rooms^2 - (Estimated proportion
+                occupied housing                            ((SQRT(M_CROWD^2-                                                           proportions. Instead of the
+                                                                                       of occupied housing units with more people
+MP_CROWD        units with more      4       SVI and DP04   ((EP_CROWD/100)^2*HC02_                                                     subtraction in the standard
+                                                                                       than rooms^2 * MOE Occupied housing
+                people than rooms                           VC04^2)))/HC01_VC04)*100                                                    formula, we add. See A
+                                                                                       units^2))) /Occupied housing units estimate) *
+                estimate MOE                                                                                                            Compass for Understanding
+                                                                                       100
+                                                                                                                                        and Using American
+                                                                                                                                        Community Survey Data, page
+                                                                                                                                        A-15
+                                                                                                                                        (https://www.census.gov/con
+                                                                                                                                        tent/dam/Census/library/pub
+                                                                                                                                        lications/2008/acs/ACSGener
+                                                                                                                                        alHandbook.pdf).
+                Percentage of
+                households with
+EP_NOVEH                             4       DP04           HC03_VC84
+                no vehicle
+                available estimate
+                Percentage of
+                households with
+MP_NOVEH        no vehicle           4       DP04           HC04_VC84
+                available estimate
+                MOE
+
+
+
+
+                                                                                                                                                                     17
+2014 VARIABLE           2014                   CENSUS or
+                                      THEME                  TABLE FIELD CALCULATION              CALCULATION DESCRIPTION                            NOTES
+    NAME           DESCRIPTION                SVI TABLE(S)
+                Percentage of                                                                                                             This calculation resulted in
+                persons in                                                                                                                some division by 0 errors in
+                institutionalized                                                                                                         cases where E_TOTPOP
+                and                                          (E_GROUPQ/E_TOTPOP)*10      (Persons in group quarters estimate / Total      equals 0. These rows were
+EP_GROUPQ                             4       SVI
+                noninstitutionalize                          0                           population estimate) * 100                       revised with the estimated
+                d group quarters                                                                                                          proportions set to 0 and their
+                estimate, 2010-                                                                                                           corresponding MOEs set to -
+                2014 ACS                                                                                                                  999.
+                                                                                                                                          66 MOE calculations resulted
+                                                                                                                                          in errors because the value
+                                                                                                                                          under the square root was
+                                                                                                                                          negative. For these rows, as
+                                                                                                                                          the Census Bureau suggests,
+                Percentage of                                                                                                             we used the formula for
+                persons in                                                                                                                derived ratios, as opposed to
+                institutionalized                                                        ((SQRT(MOE Persons in group quarters^2 -         that for derived proportions.
+                                                             ((SQRT(M_GROUPQ^2-
+                and                                                                      (Estimated proportion persons in group           Instead of the subtraction in
+MP_GROUPQ                             4       SVI            ((EP_GROUPQ/100)^2*M_T
+                noninstitutionalize                                                      quarters^2 * MOE Total population^2))) / Total   the standard formula, we
+                                                             OTPOP^2)))/E_TOTPOP)*100
+                d group quarters                                                         population estimate) * 100                       add. See A Compass for
+                estimate MOE,                                                                                                             Understanding and Using
+                2010-2014 ACS                                                                                                             American Community Survey
+                                                                                                                                          Data, page A-15
+                                                                                                                                          (https://www.census.gov/con
+                                                                                                                                          tent/dam/Census/library/pub
+                                                                                                                                          lications/2008/acs/ACSGener
+                                                                                                                                          alHandbook.pdf).
+                Percentile
+                                                             In Excel: PERCENTRANK.INC
+                Percentage of
+EPL_POV                               1       SVI            on EP_POV array with 4
+                persons below
+                                                             significant digits
+                poverty estimate
+                Percentile
+                Percentage of                                In Excel: PERCENTRANK.INC
+EPL_UNEMP       civilian (age 16+)    1       SVI            on EP_UNEMP array with 4
+                unemployed                                   significant digits
+                estimate
+
+
+
+
+                                                                                                                                                                       18
+ 2014 VARIABLE        2014                      CENSUS or
+                                       THEME                  TABLE FIELD CALCULATION      CALCULATION DESCRIPTION              NOTES
+     NAME          DESCRIPTION                 SVI TABLE(S)
+                                                                                                                     Per capita income necessarily
+                                                                                                                     reversed as high income
+                                                                                                                     equates with low vulnerability
+                                                              In Excel: 1-
+                 Percentile per                                                                                      and vice versa.
+                                                              (PERCENTRANK.INC on
+EPL_PCI          capita income         1       SVI                                                                   Null values (-999) removed
+                                                              EP_PCI array with 4
+                 estimate                                                                                            from the array before
+                                                              significant digits)
+                                                                                                                     calculating output percentile
+                                                                                                                     ranks. Output for -999 input
+                                                                                                                     cells set to -999.
+                 Percentile
+                 Percentage of
+                                                              In Excel: PERCENTRANK.INC
+                 persons with no
+EPL_NOHSDP                             1       SVI            on EP_NOHSDP array with 4
+                 high school
+                                                              significant digits
+                 diploma (age 25+)
+                 estimate
+                                                                                                                     Null values (-999) removed
+                 Sum of series for                                                                                   before calculating output
+                                                              EPL_POV + EPL_UNEMP +
+SPL_THEME1       Socioeconomic         1       SVI                                                                   sum. Output for sums with
+                                                              EPL_PCI + EPL_NOHSDP
+                 theme                                                                                               null values in the same row
+                                                                                                                     set to -999.
+                                                                                                                     Null values (-999) removed
+                 Percentile ranking                           In Excel: PERCENTRANK.INC                              from the array before
+RPL_THEME1       for Socioeconomic     1       SVI            on SPL_THEME1 array with 4                             calculating output percentile
+                 theme summary                                significant digits                                     ranks. Output for -999 input
+                                                                                                                     cells set to -999.
+                 Percentile
+                                                              In Excel: PERCENTRANK.INC
+                 percentage of
+EPL_AGE65                              2       SVI            on EP_AGE65 array with 4
+                 persons aged 65
+                                                              significant digits
+                 and older estimate
+                 Percentile
+                 percentage of                                In Excel: PERCENTRANK.INC
+EPL_AGE17        persons aged 17       2       SVI            on EP_AGE17 array with 4
+                 and younger                                  significant digits
+                 estimate
+                 Percentile
+                 percentage of
+                 civilian                                     In Excel: PERCENTRANK.INC
+EPL_DISABL       noninstitutionalize   2       SVI            on EP_DISABL array with 4
+                 d population with                            significant digits
+                 a disability
+                 estimate
+
+                                                                                                                                                     19
+2014 VARIABLE           2014                  CENSUS or
+                                     THEME                  TABLE FIELD CALCULATION      CALCULATION DESCRIPTION   NOTES
+    NAME           DESCRIPTION               SVI TABLE(S)
+                Percentile
+                percentage of
+                                                            In Excel: PERCENTRANK.INC
+                single parent
+EPL_SNGPNT                           2       SVI            on EP_SNGPNT array with 4
+                households with
+                                                            significant digits
+                children under 18
+                estimate
+                Sum of series for
+                Household                                   EPL_AGE65 + EPL_AGE17 +
+SPL_THEME2                           2       SVI
+                Composition                                 EPL_DISABL + EPL_SNGPNT
+                theme
+
+                Percentile ranking
+                                                            In Excel: PERCENTRANK.INC
+                for Household
+RPL_THEME2                           2       SVI            on SPL_THEME2 array with 4
+                Composition
+                                                            significant digits
+                theme summary
+                Percentile
+                percentage
+                                                            In Excel: PERCENTRANK.INC
+                minority (all
+EPL_MINRTY                           3       SVI            on EP_MINRTY array with 4
+                persons except
+                                                            significant digits
+                white, non-
+                Hispanic) estimate
+                Percentile
+                percentage of
+                                                            In Excel: PERCENTRANK.INC
+                persons (age 5+)
+EPL_LIMENG                           3       SVI            on EP_LIMENG array with 4
+                who speak English
+                                                            significant digits
+                "less than well"
+                estimate
+                Sum of series for
+                Minority
+SPL_THEME3                           3       SVI            EPL_MINRTY + EPL_LIMENG
+                Status/Language
+                theme
+
+                Percentile ranking
+                                                            In Excel: PERCENTRANK.INC
+                for Minority
+RPL_THEME3                           3       SVI            on SPL_THEME3 array with 4
+                Status/Language
+                                                            significant digits
+                theme
+
+
+
+
+                                                                                                                           20
+2014 VARIABLE          2014                    CENSUS or
+                                      THEME                  TABLE FIELD CALCULATION      CALCULATION DESCRIPTION   NOTES
+    NAME           DESCRIPTION                SVI TABLE(S)
+                Percentile
+                percentage
+                                                             In Excel: PERCENTRANK.INC
+                housing in
+EPL_MUNIT                             4       SVI            on EP_MUNIT array with 4
+                structures with 10
+                                                             significant digits
+                or more units
+                estimate
+
+                Percentile                                   In Excel: PERCENTRANK.INC
+EPL_MOBILE      percentage mobile     4       SVI            on EP_MOBILE array with 4
+                homes estimate                               significant digits
+
+                Percentile
+                percentage                                   In Excel: PERCENTRANK.INC
+EPL_CROWD       households with       4       SVI            on EP_CROWD array with 4
+                more people than                             significant digits
+                rooms estimate
+                Percentile
+                percentage                                   In Excel: PERCENTRANK.INC
+EPL_NOVEH       households with       4       SVI            on EP_NOVEH array with 4
+                no vehicle                                   significant digits
+                available estimate
+                Percentile
+                percentage of
+                persons in
+                                                             In Excel: PERCENTRANK.INC
+                institutionalized
+EPL_GROUPQ                            4       SVI            on EP_GROUPQ array with 4
+                and
+                                                             significant digits
+                noninstitutionalize
+                d group quarters
+                estimate
+
+                Sum of series for                            EPL_MUNIT + EPL_MOBIL +
+SPL_THEME4      Housing/Transport     4       SVI            EPL_CROWD + EPL_NOVEH +
+                ation theme                                  EPL_GROUPQ
+
+
+                Percentile ranking
+                                                             In Excel: PERCENTRANK.INC
+                for
+RPL_THEME4                            4       SVI            on SPL_THEME4 array with 4
+                Housing/Transport
+                                                             significant digits
+                ation theme
+
+
+
+
+                                                                                                                            21
+ 2014 VARIABLE        2014                       CENSUS or
+                                        THEME                  TABLE FIELD CALCULATION      CALCULATION DESCRIPTION               NOTES
+     NAME          DESCRIPTION                  SVI TABLE(S)
+                                                                                                                      Null values (-999) removed
+                                                               SPL_THEME1 + SPL_THEME2                                before calculating output
+                 Sum of series
+SPL_THEMES                                      SVI            + SPL_THEME3 +                                         sum. Output for sums with
+                 themes
+                                                               SPL_THEME4                                             null values in the same row
+                                                                                                                      set to -999.
+                                                                                                                      Null values (-999) removed
+                                                               In Excel: PERCENTRANK.INC                              from the array before
+                 Overall percentile
+RPL_THEMES                                      SVI            on SPL_THEMES array with 4                             calculating output percentile
+                 ranking
+                                                               significant digits                                     ranks. Output for -999 input
+                                                                                                                      cells set to -999.
+                 Flag -the
+                 percentage of
+                 persons in poverty
+F_POV                                   1       SVI            EPL_POV >= 0.90
+                 is in the 90th
+                 percentile (1 = yes,
+                 0 = no)
+                 Flag -the
+                 percentage of
+                 civilian
+F_UNEMP          unemployed is in       1       SVI            EPL_UNEMP >= 0.90
+                 the 90th
+                 percentile (1 = yes,
+                 0 = no)
+                 Flag -per capita
+                 income is in the                                                                                     Output for -999 input cells set
+F_PCI                                   1       SVI            EPL_PCI >= 0.90
+                 90th percentile (1                                                                                   to -999.
+                 = yes, 0 = no)
+                 Flag -the
+                 percentage of
+                 persons with no
+F_NOHSDP         high school            1       SVI            EPL_NOHSDIP >= 0.90
+                 diploma is in the
+                 90th percentile (1
+                 = yes, 0 = no)
+                                                                                                                      Null values (-999) removed
+                 Sum of flags for                                                                                     before calculating output
+                                                               F_POV + F_UNEMP + F_PCI +
+F_THEME1         Socioeconomic          1       SVI                                                                   sum. Output for sums with
+                                                               F_NOHSDP
+                 Status theme                                                                                         null values in the same row
+                                                                                                                      set to -999.
+
+
+
+                                                                                                                                                      22
+2014 VARIABLE           2014                    CENSUS or
+                                       THEME                  TABLE FIELD CALCULATION   CALCULATION DESCRIPTION   NOTES
+    NAME           DESCRIPTION                 SVI TABLE(S)
+                Flag - the
+                percentage of
+                persons aged 65
+F_AGE65                                2       SVI            EPL_AGE65 >= 0.90
+                and older is in the
+                90th percentile (1
+                = yes, 0 = no)
+                Flag - the
+                percentage of
+                persons aged 17
+F_AGE17         and younger is in      2       SVI            EPL_AGE17 >= 0.90
+                the 90th
+                percentile (1 = yes,
+                0 = no)
+                Flag - the
+                percentage of
+                persons with a
+F_DISABL                               2       SVI            EPL_DISABL >= 0.90
+                disability is in the
+                90th percentile (1
+                = yes, 0 = no)
+                Flag - the
+                percentage of
+                single parent
+F_SNGPNT        households is in       2       SVI            EPL_SNGPNT >= 0.90
+                the 90th
+                percentile (1 = yes,
+                0 = no)
+                Sum of flags for
+                Household                                     F_AGE65 + F_AGE17 +
+F_THEME2                               2       SVI
+                Composition                                   F_DISABL + F_SNGPNT
+                theme
+                Flag - the
+                percentage of
+F_MINRTY        minority is in the     3       SVI            EPL_MINRTY >= 0.90
+                90th percentile (1
+                = yes, 0 = no)
+                Flag - the
+                percentage those
+                with limited
+F_LIMENG                               3       SVI            EPL_LIMENG >= 0.90
+                English is in the
+                90th percentile (1
+                = yes, 0 = no)
+
+                                                                                                                          23
+2014 VARIABLE        2014                       CENSUS or
+                                       THEME                  TABLE FIELD CALCULATION   CALCULATION DESCRIPTION   NOTES
+    NAME          DESCRIPTION                  SVI TABLE(S)
+                Sum of flags for
+                Minority
+F_THEME3                               3       SVI            F_MINRTY + F_LIMENG
+                Status/Language
+                theme
+                Flag - the
+                percentage of
+                households in
+F_MUNIT         multi-unit housing     4       SVI            EPL_MUNIT >= 0.90
+                is in the 90th
+                percentile (1 = yes,
+                0 = no)
+                Flag - the
+                percentage of
+                mobile homes is in
+F_MOBILE                               4       SVI            EPL_MOBILE >= 0.90
+                the 90th
+                percentile (1 = yes,
+                0 = no)
+                Flag - the
+                percentage of
+                crowded
+F_CROWD         households is in       4       SVI            EPL_CROWD >= 0.90
+                the 90th
+                percentile (1 = yes,
+                0 = no)
+                Flag - the
+                percentage of
+                households with
+F_NOVEH         no vehicles is in      4       SVI            EPL_NOVEH >= 0.90
+                the 90th
+                percentile (1 = yes,
+                0 = no)
+                Flag - the
+                percentage of
+                persons in
+                institutionalized
+                and
+F_GROUPQ                               4       SVI            EPL_GROUPQ >= 0.90
+                noninstitutionalize
+                d group quarters is
+                in the 90th
+                percentile (1 = yes,
+                0 = no)
+
+                                                                                                                          24
+2014 VARIABLE        2014                      CENSUS or
+                                      THEME                  TABLE FIELD CALCULATION   CALCULATION DESCRIPTION              NOTES
+    NAME          DESCRIPTION                 SVI TABLE(S)
+
+                Sum of flags for                             F_MUNIT + F_MOBILE +
+F_THEME4        Housing/Transport     4       SVI            F_CROWD + F_NOVEH +
+                ation theme                                  F_GROUPQ
+
+                                                                                                                 Null values (-999) removed
+                                                                                                                 before calculating output
+                Sum of flags for                             F_THEME1 + F_THEME2 +
+F_TOTAL                               4       SVI                                                                sum. Output for sums with
+                the four themes                              F_THEME3 + F_THEME4
+                                                                                                                 null values in the same row
+                                                                                                                 set to -999.
+                Adjunct variable -
+                Uninsured in the
+                total civilian
+E_UNINSUR       noninstitutionalize           S2701          HC02_EST_VC01
+                d population
+                estimate, 2010-
+                2014 ACS
+                Adjunct variable -
+                Uninsured in the
+                total civilian
+M_UNINSUR       noninstitutionalize           S2701          HC02_MOE_VC01
+                d population
+                estimate MOE,
+                2010-2014 ACS
+                Adjunct variable -
+                Percentage
+                uninsured in the
+                total civilian
+EP_UNINSUR                                    S2701          HC03_EST_VC01
+                noninstitutionalize
+                d population
+                estimate, 2010-
+                2014 ACS
+                Adjunct variable -
+                Percentage
+                uninsured in the
+                total civilian
+MP_UNINSUR                                    S2701          HC03_MOE_VC01
+                noninstitutionalize
+                d population
+                estimate MOE,
+                2010-2014 ACS
+
+
+
+                                                                                                                                               25
+SVI 2014 – SVI 2010 Crosswalk
+
+                                                       Variables beginning with “E_” are estimates. Variables beginning with “M_” are margins of error for
+ Themes                                                those estimates. Values of -999 represent “null” or “no data.”
+ 1. Socioeconomic
+ 2. Household Composition/Disability                   All variables for CDC SVI 2014 came from ACS 2010-2014.
+ 3. Minority Status/Language                           The blue text with a ‘*’ after indicates CDC SVI 2010 data from the 2010 decennial census.
+                                                       American Community Survey field names that changed between 2010 and 2014 are marked ‘Yes’ or
+ 4. Housing Type/Transportation                        ‘No’ in the ‘Field Name Changed Since 2014?’ column.
+
+
+
+                                                             FIELD                                                                                   FIELD
+                                                            NAME                                                                                    NAME
+     2014 DESCRIPTION         2014 VARIABLE NAME   THEME   CHANGED           2010 VARIABLE NAME                      2010 DESCRIPTION              CHANGED
+                                                             SINCE                                                                                   SINCE
+                                                            2010?                                                                                   2000?
+ State abbreviation           ST                           No        ST                                State Abbreviation                          No
+ State name                   STATE                        No        STATE                             State Name                                  No
+ County-level FIPS code       STCNTY                       No        N/A*                                                                          No
+ Tract-level FIPS code        FIPS                         No        FIPS                              Tract-level FIPS                            No
+ Text description of tract,
+                              LOCATION                     No        LOCATION                          Text description of tract, county, state    No
+ county, state
+ Tract area in square miles   AREA_SQMI                    No        CENSUSAREA                        Tract area in square miles                  No
+                              N/A*                         Yes       TOTPOP*                           Total population, 2010 SF1*                 Yes
+ Population estimate,
+                              E_TOTPOP                     No        E_TOTPOP                          Population estimate, 2006-2010 ACS          No
+ 2010-2014 ACS
+ Population estimate MOE,
+                              M_TOTPOP                     No        M_TOTPOP                          Population estimate MOE, 2006-2010 ACS      No
+ 2010-2014 ACS
+                              N/A*                         Yes       HU*                               Housing units, 2010 SF1*                    Yes
+ Housing units estimate,
+                              E_HU                         No        E_HU                              Housing units estimate, 2006-2010 ACS       No
+ 2010-2014 ACS
+ Housing units estimate
+                              M_HU                         No        M_HU                              Housing units estimate MOE, 2006-2010 ACS   No
+ MOE, 2010-2014 ACS
+ Households estimate,
+                              E_HH                         No        N/A*                                                                          Yes
+ 2010-2014 ACS
+
+                                                                                                                                                             26
+                                                           FIELD                                                                                 FIELD
+                                                          NAME                                                                                  NAME
+   2014 DESCRIPTION         2014 VARIABLE NAME   THEME   CHANGED            2010 VARIABLE NAME                2010 DESCRIPTION                 CHANGED
+                                                           SINCE                                                                                 SINCE
+                                                          2010?                                                                                 2000?
+Households estimate
+                            M_HH                         No        N/A*                                                                        Yes
+MOE, 2010-2014 ACS
+                            N/A*                         Yes       HH*                           Number of households, 2010 SF1*               Yes
+Persons below poverty                                                                            Persons below poverty estimate, 2006-2010
+                            E_POV                1       No        E_POV                                                                       No
+estimate, 2010-2014 ACS                                                                          ACS
+Persons below poverty
+                                                                                                 Persons below poverty estimate MOE, 2006-
+estimate MOE, 2010-2014     M_POV                1       No        M_POV                                                                       No
+                                                                                                 2010 ACS
+ACS
+Civilian (age 16+)
+                                                                                                 Civilian (age 16+) unemployed estimate,
+unemployed estimate,        E_UNEMP              1       No        E_UNEMP                                                                     No
+                                                                                                 2006-2010 ACS
+2010-2014 ACS
+Civilian (age 16+)
+                                                                                                 Civilian (age 16+) unemployed estimate MOE,
+unemployed estimate         M_UNEMP              1       No        M_UNEMP                                                                     No
+                                                                                                 2006-2010 ACS
+MOE, 2010-2014 ACS
+Per capita income
+                            E_PCI                1       No        E_PCI                         Per capita income estimate, 2006-2010 ACS     No
+estimate, 2010-2014 ACS
+Per capita income
+                                                                                                 Per capita income estimate MOE, 2006-2010
+estimate MOE, 2010-2014     M_PCI                1       No        M_PCI                                                                       No
+                                                                                                 ACS
+ACS
+Persons (age 25+) with no
+                                                                                                 Persons (age 25+) with no high school
+high school diploma         E_NOHSDP             1       No        E_NOHSDIP                                                                   No
+                                                                                                 diploma estimate, 2006-2010 ACS
+estimate, 2010-2014 ACS
+Persons (age 25+) with no
+high school diploma                                                                              Persons (age 25+) with no high school
+                            M_NOHSDP             1       No        M_NOHSDIP                                                                   No
+estimate MOE, 2010-2014                                                                          diploma estimate MOE, 2006-2010 ACS
+ACS
+                            N/A*                 2       Yes       AGE65*                        Persons aged 65 and older, 2010 SF1*          Yes
+                            N/A*                 2       Yes       AGE17*                        Persons aged 17 and younger, 2010 SF1*        Yes
+                                                                                                 Single parent household with children under
+                            N/A*                 2       Yes       SNGPRNT*                                                                    Yes
+                                                                                                 18, 2010 SF1*
+Persons aged 65 and older
+                            E_AGE65              2       No        N/A*                                                                        Yes
+estimate, 2010-2014 ACS
+Persons aged 65 and older
+estimate MOE, 2010-2014     M_AGE65              2       No        N/A*                                                                        Yes
+ACS
+                                                                                                                                                         27
+                                                            FIELD                                                                                 FIELD
+                                                           NAME                                                                                  NAME
+   2014 DESCRIPTION          2014 VARIABLE NAME   THEME   CHANGED          2010 VARIABLE NAME                2010 DESCRIPTION                   CHANGED
+                                                            SINCE                                                                                 SINCE
+                                                           2010?                                                                                 2000?
+Persons aged 17 and
+younger estimate, 2010-      E_AGE17              2       No        N/A*                                                                        Yes
+2014 ACS
+Persons aged 17 and
+younger estimate MOE,        M_AGE17              2       No        N/A*                                                                        Yes
+2010-2014 ACS
+Civilian
+noninstitutionalized
+population with a            E_DISABL             2       No        N/A*                                                                        Yes
+disability estimate, 2010-
+2014 ACS
+Civilian
+noninstitutionalized
+population with a            M_DISABL             2       No        N/A*                                                                        Yes
+disability estimate MOE,
+2010-2014 ACS
+Single parent household
+with children under 18       E_SNGPNT             2       No        N/A*                                                                        Yes
+estimate, 2010-2014 ACS
+Single parent household
+with children under 18
+                             M_SNGPNT             2       No        N/A*                                                                        Yes
+estimate MOE, 2010-2014
+ACS
+                                                                                                Minority (all persons except white, non-
+                             N/A*                 3       Yes       MINORITY*                                                                   Yes
+                                                                                                Hispanic), 2010 SF1*
+Minority (all persons
+except white, non-
+                             E_MINRTY             3       No        N/A*                                                                        Yes
+Hispanic) estimate, 2010-
+2014 ACS
+Minority (all persons
+except white, non-
+                             E_MINRTY             3       No        N/A*                                                                        Yes
+Hispanic) estimate MOE,
+2010-2014 ACS
+Persons (age 5+) who                                                                            Persons (age 5+) who speak English "less than
+                             E_LIMENG             3       No        E_LIMENG                                                                    No
+speak English "less than                                                                        well" estimate, 2006-2010 ACS
+
+
+                                                                                                                                                          28
+                                                             FIELD                                                                                 FIELD
+                                                            NAME                                                                                  NAME
+   2014 DESCRIPTION           2014 VARIABLE NAME   THEME   CHANGED          2010 VARIABLE NAME                2010 DESCRIPTION                   CHANGED
+                                                             SINCE                                                                                 SINCE
+                                                            2010?                                                                                 2000?
+well" estimate, 2010-2014
+ACS
+Persons (age 5+) who
+speak English "less than                                                                         Persons (age 5+) who speak English "less than
+                              M_LIMENG             3       No        M_LIMENG                                                                    No
+well" estimate MOE, 2010-                                                                        well" estimate MOE, 2006-2010 ACS
+2014 ACS
+Housing in structures with
+                                                                                                 Housing in structures with 10 or more units
+10 or more units estimate,    E_MUNIT              4       No        E_MUNIT                                                                     No
+                                                                                                 estimate, 2006-2010 ACS
+2010-2014 ACS
+Housing in structures with
+                                                                                                 Housing in structures with 10 or more units
+10 or more units estimate     M_MUNIT              4       No        M_MUNIT                                                                     No
+                                                                                                 estimate MOE, 2006-2010 ACS
+MOE, 2010-2014 ACS
+Mobile homes estimate,
+                              E_MOBILE             4       No        E_MOBILE                    Mobile homes estimate, 2006-2010 ACS            No
+2010-2014 ACS
+Mobile homes estimate
+                              M_MOBILE             4       No        M_MOBILE                    Mobile homes estimate MOE, 2006-2010 ACS        No
+MOE, 2010-2014 ACS
+At household level, more
+                                                                                                 At household level, more people than rooms
+people than rooms             E_CROWD              4       No        E_CROWD                                                                     No
+                                                                                                 estimate, 2006-2010 ACS
+estimate, 2010-2014 ACS
+At household level, more
+people than rooms                                                                                At household level, more people than rooms
+                              M_CROWD              4       No        M_CROWD                                                                     No
+estimate MOE, 2010-2014                                                                          estimate MOE, 2006-2010 ACS
+ACS
+Households with no
+                                                                                                 Households with no vehicle available
+vehicle available estimate,   E_NOVEH              4       No        E_NOVEH                                                                     No
+                                                                                                 estimate, 2006-2010 ACS
+2010-2014 ACS
+Households with no
+                                                                                                 Households with no vehicle available estimate
+vehicle available estimate    M_NOVEH              4       No        M_NOVEH                                                                     No
+                                                                                                 MOE, 2006-2010 ACS
+MOE, 2010-2014 ACS
+                                                                                                 Persons in institutionalized and
+                              N/A*                 4       Yes       GROUPQ                                                                      No
+                                                                                                 noninstitutionalized group quarters, 2010 SF1
+Persons in
+institutionalized and
+noninstitutionalized group    E_GROUPQ                     No        N/A*                                                                        Yes
+quarters estimate, 2010-
+2014 ACS
+                                                                                                                                                           29
+                                                             FIELD                                                                                FIELD
+                                                            NAME                                                                                 NAME
+   2014 DESCRIPTION           2014 VARIABLE NAME   THEME   CHANGED          2010 VARIABLE NAME                2010 DESCRIPTION                  CHANGED
+                                                             SINCE                                                                                SINCE
+                                                            2010?                                                                                2000?
+Persons in
+institutionalized group
+                              M_GROUPQ             4       No        N/A*                                                                       Yes
+quarters estimate MOE,
+2010-2014 ACS
+Percentage of persons
+                              EP_POV               1       No        E_P_POV                     Proportion of persons below poverty estimate   No
+below poverty estimate
+Percentage of persons
+                                                                                                 Proportion of persons below poverty estimate
+below poverty estimate        MP_POV               1       No        M_P_POV                                                                    No
+                                                                                                 MOE
+MOE
+Percentage of civilian (age
+                                                                                                 Proportion of civilian (age 16+) unemployed
+16+) unemployed               EP_UNEMP             1       No        E_P_UNEMP                                                                  No
+                                                                                                 estimate
+estimate
+Percentage of civilian (age
+                                                                                                 Proportion of civilian (age 16+) unemployed
+16+) unemployed               MP_UNEMP             1       No        M_P_UNEMP                                                                  No
+                                                                                                 estimate MOE
+estimate MOE
+Per capita income
+                              EP_PCI               1       No        E_P_PCI                     Per capita income estimate, 2006-2010 ACS      No
+estimate, 2010-2014 ACS
+Per capita income
+                                                                                                 Per capita income estimate MOE, 2006-2010
+estimate MOE, 2010-2014       MP_PCI               1       No        M_P_PCI                                                                    No
+                                                                                                 ACS
+ACS
+Percentage of persons
+with no high school                                                                              Proportion of persons with no high school
+                              EP_NOHSDP            1       No        E_P_NOHSDIP                                                                No
+diploma (age 25+)                                                                                diploma (age 25+) estimate
+estimate
+Percentage of persons
+with no high school                                                                              Proportion of persons with no high school
+                              MP_NOHSDP            1       No        M_P_NOHSDIP                                                                No
+diploma (25+) estimate                                                                           diploma (25+) estimate MOE
+MOE
+                              N/A*                 2       Yes       P_AGE65                     Proportion of persons aged 65 and older        No
+                              N/A*                 2       Yes       P_AGE17                     Proportion of persons aged 17 and younger      No
+                                                                                                 Proportion of single parent households with
+                              N/A*                 2       Yes       P_SNGPRNT                                                                  No
+                                                                                                 children under 18
+Percentage of persons
+aged 65 and older             EP_AGE65             2       No        N/A*                                                                       Yes
+estimate, 2010-2014 ACS
+
+                                                                                                                                                          30
+                                                            FIELD                                                                                  FIELD
+                                                           NAME                                                                                   NAME
+   2014 DESCRIPTION          2014 VARIABLE NAME   THEME   CHANGED          2010 VARIABLE NAME                2010 DESCRIPTION                    CHANGED
+                                                            SINCE                                                                                  SINCE
+                                                           2010?                                                                                  2000?
+Percentage of persons
+aged 65 and older
+                             MP_AGE65             2       No        N/A*                                                                         Yes
+estimate MOE, 2010-2014
+ACS
+Percentage of persons
+aged 17 and younger          EP_AGE17             2       No        N/A*                                                                         Yes
+estimate, 2010-2014 ACS
+Percentage of persons
+aged 17 and younger
+                             MP_AGE17             2       No        N/A*                                                                         Yes
+estimate MOE, 2010-2014
+ACS
+Percentage of civilian
+noninstitutionalized
+population with a            EP_DISABL            2       No        N/A*                                                                         Yes
+disability estimate, 2010-
+2014 ACS
+Percentage of civilian
+noninstitutionalized
+population with a            MP_DISABL            2       No        N/A                                                                          Yes
+disability estimate MOE,
+2010-2014 ACS
+Percentage of single
+parent households with
+                             EP_SNGPNT            2       No        N/A*                                                                         Yes
+children under 18
+estimate, 2010-2014 ACS
+Percentage of single
+parent households with
+children under 18            MP_SNGPNT            2       No        N/A*                                                                         Yes
+estimate MOE, 2010-2014
+ACS
+                                                                                                Proportion minority (all persons except white,
+                             N/A*                 3       Yes       P_MINORITY                                                                   No
+                                                                                                non-Hispanic)
+Percentage minority (all
+persons except white,
+                             EP_MINRTY            3       No        N/A*                                                                         Yes
+non-Hispanic) estimate,
+2010-2014 ACS
+
+                                                                                                                                                           31
+                                                            FIELD                                                                                  FIELD
+                                                           NAME                                                                                   NAME
+   2014 DESCRIPTION          2014 VARIABLE NAME   THEME   CHANGED          2010 VARIABLE NAME                2010 DESCRIPTION                    CHANGED
+                                                            SINCE                                                                                  SINCE
+                                                           2010?                                                                                  2000?
+Percentage minority (all
+persons except white,
+                             MP_MINRTY            3       No        N/A*                                                                         Yes
+non-Hispanic) estimate
+MOE, 2010-2014 ACS
+Percentage of persons
+(age 5+) who speak                                                                              Proportion of persons (age 5+) who speak
+                             EP_LIMENG            3       No        E_P_LIMENG                                                                   No
+English "less than well"                                                                        English "less than well" estimate
+estimate, 2010-2014 ACS
+Percentage of persons
+(age 5+) who speak
+                                                                                                Proportion of persons (age 5+) who speak
+English "less than well"     MP_LIMENG            3       No        M_P_LIMENG                                                                   No
+                                                                                                English "less than well" estimate MOE
+estimate MOE, 2010-2014
+ACS
+Percentage of housing in
+                                                                                                Proportion of housing in structures with 10 or
+structures with 10 or more   EP_MUNIT             4       No        E_P_MUNIT                                                                    No
+                                                                                                more units estimate
+units estimate
+Percentage of housing in
+                                                                                                Proportion of housing in structures with 10 or
+structures with 10 or more   MP_MUNIT             4       No        M_P_MUNIT                                                                    No
+                                                                                                more units estimate MOE
+units estimate MOE
+Percentage of mobile
+                             EP_MOBILE            4       No        E_P_MOBILE                  Proportion of mobile homes estimate              No
+homes estimate
+Percentage of mobile
+                             MP_MOBILE            4       No        M_P_MOBILE                  Proportion of mobile homes estimate MOE          No
+homes estimate MOE
+Percentage of households
+                                                                                                Proportion of households with more people
+with more people than        EP_CROWD             4       No        E_P_CROWD                                                                    No
+                                                                                                than rooms estimate
+rooms estimate
+Percentage of households
+                                                                                                Proportion of households with more people
+with more people than        MP_CROWD             4       No        M_P_CROWD                                                                    No
+                                                                                                than rooms estimate MOE
+rooms estimate MOE
+Percentage of households
+                                                                                                Proportion of households with no vehicle
+with no vehicle available    EP_NOVEH             4       No        E_P_NOVEH                                                                    No
+                                                                                                available estimate
+estimate
+Percentage of households
+                                                                                                Proportion of households with no vehicle
+with no vehicle available    MP_NOVEH             4       No        M_P_NOVEH                                                                    No
+                                                                                                available estimate MOE
+estimate MOE
+
+
+                                                                                                                                                           32
+                                                            FIELD                                                                                  FIELD
+                                                           NAME                                                                                   NAME
+   2014 DESCRIPTION          2014 VARIABLE NAME   THEME   CHANGED          2010 VARIABLE NAME                2010 DESCRIPTION                    CHANGED
+                                                            SINCE                                                                                  SINCE
+                                                           2010?                                                                                  2000?
+Percentage of persons in
+institutionalized and                                                                           Proportion of persons in institutionalized and
+                             N/A*                 4       Yes       P_GROUPQ                                                                     No
+noninstitutionalized group                                                                      noninstitutionalized group quarters
+quarters
+Percentage of persons in
+institutionalized and
+noninstitutionalized group   EP_GROUPQ            4       No        N/A*                                                                         Yes
+quarters estimate, 2010-
+2014 ACS
+Percentage of persons in
+institutionalized and
+noninstitutionalized group   MP_GROUPQ            4       No        N/A*                                                                         Yes
+quarters estimate MOE,
+2010-2014 ACS
+Percentile percentage of
+                                                                                                Percentile proportion of persons below
+persons below poverty        EPL_POV              1       No        E_PL_POV                                                                     No
+                                                                                                poverty estimate, no consideration of MOE
+estimate
+Percentile percentage of                                                                        Percentile proportion of civilian (age 16+)
+civilian (age 16+)           EPL_UNEMP            1       No        E_PL_UNEMP                  unemployed estimate, no consideration of         No
+unemployed estimate                                                                             MOE
+Percentile per capita                                                                           Percentile per capita income estimate, no
+                             EPL_PCI              1       No        E_PL_PCI                                                                     No
+income estimate                                                                                 consideration of MOE
+Percentile percentage of
+                                                                                                Percentile proportion of persons with no high
+persons with no high
+                             EPL_NOHSDP           1       No        E_PL_NOHSDIP                school diploma (age 25+) estimate, no            No
+school diploma (age 25+)
+                                                                                                consideration of MOE
+estimate
+Sum of series for                                                                               Sum of EPLxxx series for Socioeconomic
+                             SPL_THEME1           1       No        S_PL_THEME1                                                                  No
+Socioeconomic theme                                                                             theme
+Percentile ranking for
+                                                                                                Percentile ranking for Socioeconomic theme
+Socioeconomic theme          RPL_THEME1           1       No        R_PL_THEME1                                                                  No
+                                                                                                summary
+summary
+                                                                                                Percentile proportion of persons aged 65 and
+                             N/A*                 2       Yes       PL_AGE65                                                                     No
+                                                                                                older
+                                                                                                Percentile proportion of persons aged 17 and
+                             N/A*                 2       Yes       PL_AGE17                                                                     No
+                                                                                                younger
+
+
+                                                                                                                                                           33
+                                                            FIELD                                                                                 FIELD
+                                                           NAME                                                                                  NAME
+   2014 DESCRIPTION          2014 VARIABLE NAME   THEME   CHANGED          2010 VARIABLE NAME                2010 DESCRIPTION                   CHANGED
+                                                            SINCE                                                                                 SINCE
+                                                           2010?                                                                                 2000?
+                                                                                                Percentile proportion of single parent
+                             N/A*                 2       Yes       PL_SNGPRNT                                                                  No
+                                                                                                households with children under 18
+Percentile percentage of
+persons aged 65 and older    EPL_AGE65            2       No        N/A*                                                                        Yes
+estimate
+Percentile percentage of
+persons aged 17 and          EPL_AGE17            2       No        N/A*                                                                        Yes
+younger estimate
+Percentile percentage of
+civilian
+noninstitutionalized         EPL_DISABL           2       No        N/A*                                                                        Yes
+population with a
+disability estimate
+Percentile percentage of
+single parent households
+                             EPL_SNGPNT           2       No        N/A*                                                                        Yes
+with children under 18
+estimate
+Sum of series for
+                                                                                                Sum of PLxxx series for Household
+Household Composition        SPL_THEME2           2       No        S_PL_THEME2                                                                 No
+                                                                                                Composition theme
+theme
+Percentile ranking for
+                                                                                                Percentile ranking for Household Composition
+Household Composition        RPL_THEME2           2       No        R_PL_THEME2                                                                 No
+                                                                                                theme summary
+theme summary
+                                                                                                Percentile proportion minority (all persons
+                             N/A*                 3       Yes       PL_MINORITY                                                                 No
+                                                                                                except white, non-Hispanic)
+Percentile percentage
+minority (all persons
+                             EPL_MINRTY           3       No        N/A*                                                                        Yes
+except white, non-
+Hispanic) estimate
+Percentile percentage of
+                                                                                                Percentile proportion of persons (age 5+) who
+persons (age 5+) who
+                             EPL_LIMENG           3       No        E_PL_LIMENG                 speak English "less than well" estimate, no     No
+speak English "less than
+                                                                                                consideration of MOE
+well" estimate
+Sum of series for Minority                                                                      Sum of PLxxx series for Minority
+                             SPL_THEME3           3       No        S_PL_THEME3                                                                 No
+Status/Language theme                                                                           Status/Language theme
+
+
+                                                                                                                                                          34
+                                                            FIELD                                                                                 FIELD
+                                                           NAME                                                                                  NAME
+   2014 DESCRIPTION          2014 VARIABLE NAME   THEME   CHANGED          2010 VARIABLE NAME                2010 DESCRIPTION                   CHANGED
+                                                            SINCE                                                                                 SINCE
+                                                           2010?                                                                                 2000?
+Percentile ranking for
+                                                                                                Percentile ranking for Minority
+Minority Status/Language     RPL_THEME3           3       No        R_PL_THEME3                                                                 No
+                                                                                                Status/Language theme
+theme
+Percentile percentage
+                                                                                                Percentile proportion housing in structures
+housing in structures with   EPL_MUNIT            4       No        E_PL_MUNIT                                                                  No
+                                                                                                with 10 or more units estimate
+10 or more units estimate
+Percentile percentage
+                             EPL_MOBILE           4       No        E_PL_MOBILE                 Percentile proportion mobile homes estimate     No
+mobile homes estimate
+Percentile percentage
+households with more                                                                            Percentile proportion households with more
+                             EPL_CROWD            4       No        E_PL_CROWD                                                                  No
+people than rooms                                                                               people than rooms estimate
+estimate
+Percentile percentage
+                                                                                                Percentile proportion households with no
+households with no           EPL_NOVEH            4       No        E_PL_NOVEH                                                                  No
+                                                                                                vehicle available estimate
+vehicle available estimate
+                                                                                                Percentile proportion persons in
+                             N/A*                 4       Yes       PL_GROUPQ                   institutionalized and noninstitutionalized      No
+                                                                                                group quarters
+Percentile percentage of
+persons in
+institutionalized and        EPL_GROUPQ           4       No        N/A*                                                                        Yes
+noninstitutionalized group
+quarters estimate
+Sum of series for
+                                                                                                Sum of PLxxx series for
+Housing/Transportation       SPL_THEME4           4       No        S_PL_THEME4                                                                 No
+                                                                                                Housing/Transportation theme
+theme
+Percentile ranking for
+                                                                                                Percentile ranking for Housing/Transportation
+Housing/Transportation       RPL_THEME4           4       No        R_PL_THEME4                                                                 No
+                                                                                                theme
+theme
+Sum of series themes         SPL_THEMES                   No        S_PL_THEMES                 Sum of PLxxx series themes                      No
+Overall percentile ranking   RPL_THEMES                   No        R_PL_THEMES                 Overall percentile ranking                      No
+Flag -the percentage of
+persons in poverty is in                                                                        Flag -the proportion of persons in poverty is
+                             F_POV                1       No        F_PL_POV                                                                    No
+the 90th percentile (1 =                                                                        in the 90th percentile (1 = yes, 0 = no)
+yes, 0 = no)
+
+
+                                                                                                                                                          35
+                                                              FIELD                                                                                     FIELD
+                                                             NAME                                                                                      NAME
+    2014 DESCRIPTION           2014 VARIABLE NAME   THEME   CHANGED          2010 VARIABLE NAME                 2010 DESCRIPTION                      CHANGED
+                                                              SINCE                                                                                     SINCE
+                                                             2010?                                                                                     2000?
+Flag -the percentage of
+civilian unemployed is in                                                                         Flag -the proportion of civilian unemployed is
+                               F_UNEMP              1       No        F_PL_UNEMP                                                                      No
+the 90th percentile (1 =                                                                          in the 90th percentile (1 = yes, 0 = no)
+yes, 0 = no)
+Flag -per capita income is
+                                                                                                  Flag -per capita income is in the 90th
+in the 90th percentile (1 =    F_PCI                1       No        F_PL_PCI                                                                        No
+                                                                                                  percentile (1 = yes, 0 = no)
+yes, 0 = no)
+Flag -the percentage of
+persons with no high                                                                              Flag -the proportion of persons with no high
+school diploma is in the       F_NOHSDP             1       No        F_PL_NOHSDIP                school diploma is in the 90th percentile (1 =       No
+90th percentile (1 = yes, 0                                                                       yes, 0 = no)
+= no)
+Sum of flags for
+Socioeconomic Status           F_THEME1             1       No        F_PL_THEME1                 Sum of flags for Socioeconomic Status theme         No
+theme
+Flag - the percentage of
+persons aged 65 and older                                                                         Flag - the proportion of persons aged 65 and
+                               F_AGE65              2       No        F_PL_AGE65                                                                      No
+is in the 90th percentile (1                                                                      older is in the 90th percentile (1 = yes, 0 = no)
+= yes, 0 = no)
+Flag - the percentage of
+                                                                                                  Flag - the proportion of persons aged 17 and
+persons aged 17 and
+                               F_AGE17              2       No        F_PL_AGE17                  younger is in the 90th percentile (1 = yes, 0 =     No
+younger is in the 90th
+                                                                                                  no)
+percentile (1 = yes, 0 = no)
+Flag - the percentage of
+persons with a disability is
+                               F_DISABL             2       No        N/A*                                                                            Yes
+in the 90th percentile (1 =
+yes, 0 = no)
+Flag - the percentage of
+                                                                                                  Flag - the proportion of single parent
+single parent households
+                               F_SNGPNT             2       No        F_PL_SNGPRNT                households is in the 90th percentile (1 = yes,      No
+is in the 90th percentile (1
+                                                                                                  0 = no)
+= yes, 0 = no)
+Sum of flags for
+                                                                                                  Sum of flags for Household Composition
+Household Composition          F_THEME2             2       No        F_PL_THEME2                                                                     No
+                                                                                                  theme
+theme
+
+
+
+
+                                                                                                                                                                36
+                                                              FIELD                                                                                   FIELD
+                                                             NAME                                                                                    NAME
+    2014 DESCRIPTION           2014 VARIABLE NAME   THEME   CHANGED         2010 VARIABLE NAME                 2010 DESCRIPTION                     CHANGED
+                                                              SINCE                                                                                   SINCE
+                                                             2010?                                                                                   2000?
+Flag - the percentage of
+                                                                                                 Flag - the proportion of minority is in the 90th
+minority is in the 90th        F_MINRTY             3       No        F_PL_MINORITY                                                                 No
+                                                                                                 percentile (1 = yes, 0 = no)
+percentile (1 = yes, 0 = no)
+Flag - the percentage
+                                                                                                 Flag - the proportion those with limited
+those with limited English
+                               F_LIMENG             3       No        F_PL_LIMENG                English is in the 90th percentile (1 = yes, 0 =    No
+is in the 90th percentile (1
+                                                                                                 no)
+= yes, 0 = no)
+Sum of flags for Minority                                                                        Sum of flags for Minority Status/Language
+                               F_THEME3             3       No        F_PL_THEME3                                                                   No
+Status/Language theme                                                                            theme
+Flag - the percentage of
+                                                                                                 Flag - the proportion of households in multi-
+households in multi-unit
+                               F_MUNIT              4       No        F_PL_MUNIT                 unit housing is in the 90th percentile (1 = yes,   No
+housing is in the 90th
+                                                                                                 0 = no)
+percentile (1 = yes, 0 = no)
+Flag - the percentage of
+mobile homes is in the                                                                           Flag - the proportion of mobile homes is in
+                               F_MOBILE             4       No        F_PL_MOBILE                                                                   No
+90th percentile (1 = yes, 0                                                                      the 90th percentile (1 = yes, 0 = no)
+= no)
+Flag - the percentage of
+crowded households is in                                                                         Flag - the proportion of crowded households
+                               F_CROWD              4       No        F_PL_CROWD                                                                    No
+the 90th percentile (1 =                                                                         is in the 90th percentile (1 = yes, 0 = no)
+yes, 0 = no)
+Flag - the percentage of
+                                                                                                 Flag - the proportion of households with no
+households with no
+                               F_NOVEH              4       No        F_PL_NOVEH                 vehicles is in the 90th percentile (1 = yes, 0 =   No
+vehicles is in the 90th
+                                                                                                 no)
+percentile (1 = yes, 0 = no)
+Flag - the percentage of
+persons in                                                                                       Flag - the proportion of persons in
+institutionalized and                                                                            institutionalized and noninstitutionalized
+                               F_GROUPQ             4       No        F_PL_GROUPQ                                                                   No
+noninstitutionalized group                                                                       group quarters is in the 90th percentile (1 =
+quarters is in the 90th                                                                          yes, 0 = no)
+percentile (1 = yes, 0 = no)
+Sum of flags for
+                                                                                                 Sum of flags for Housing/Transportation
+Housing/Transportation         F_THEME4             4       No        F_PL_THEME4                                                                   No
+                                                                                                 theme
+theme
+Sum of flags for the four
+                               F_TOTAL              4       No        F_PL_TOTAL                 Sum of flags for the four themes                   No
+themes
+
+                                                                                                                                                              37
+                                                          FIELD                                                    FIELD
+                                                         NAME                                                     NAME
+   2014 DESCRIPTION        2014 VARIABLE NAME   THEME   CHANGED          2010 VARIABLE NAME   2010 DESCRIPTION   CHANGED
+                                                          SINCE                                                    SINCE
+                                                         2010?                                                    2000?
+Adjunct variable -
+Uninsured in the total
+civilian
+                           E_UNINSUR                    No        N/A*                                           Yes
+noninstitutionalized
+population estimate,
+2010-2014 ACS
+Adjunct variable -
+Uninsured in the total
+civilian
+                           M_UNINSUR                    No        N/A*                                           Yes
+noninstitutionalized
+population estimate MOE,
+2010-2014 ACS
+Adjunct variable -
+Percentage uninsured in
+the total civilian
+                           EP_UNINSUR                   No        N/A*                                           Yes
+noninstitutionalized
+population estimate,
+2010-2014 ACS
+Adjunct variable -
+Percentage uninsured in
+the total civilian
+                           MP_UNINSUR                   No        N/A*                                           Yes
+noninstitutionalized
+population estimate MOE,
+2010-2014 ACS
+Adjunct variable -
+Estimated daytime
+                           E_DAYPOP                     No        N/A*                                           Yes
+population, LandScan
+2012
+
+
+
+
+                                                                                                                           38
+

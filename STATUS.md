@@ -10,7 +10,7 @@ Access test. No source list has been fixed. No collector, snapshot, or dataset c
 
 ## Finished
 
-61 of 61 candidates have been investigated. Of 53 assessed rows, 43 are Ready, one is Out and nine await Luke for the primary route. Eight additional rows are technically Deferred.
+61 of 61 candidates have been investigated. Of 54 assessed rows, 43 are Ready, one is Out and ten await Luke for the primary route. Seven additional rows are technically Deferred.
 
 - [Row 1: Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk](access_test/row_01/record.md). Ready. Four file requests returned data.
 - [Row 2: Census county population estimates](access_test/row_02/record.md). Ready by bulk file. The main workbook and the suggested extension for age, sex, and race returned data in separate tests. Neither file route needs a key.
@@ -136,7 +136,7 @@ The previous run stopped on the HUD User API token exposure in `da57bab`. The CD
 
 - **[ACS county-to-county commuting flows](access_test/row_55/research_20261203T022819Z-35c5d659_7aa9bc56f9c5/record.md) — Ready.** The 2016–2020 workbook contains 122,335 directed flows, including 1,301 without a workplace county code. Census file citation terms apply. The alternate table index and 2021–2025 edition lead returned HTTP 404. Verify the original interim release date and later availability from the official index.
 
-- **[Meta Social Connectedness Index](access_test/row_60/research_20261203T022819Z-35c5d659_408bb756f286/record.md) — Needs Luke.** The publisher lists the county files as CC0. The August 2020 and October 2021 file headers returned 404. The January 2026 header redirected to signed storage; it was not followed. The HDX listing returned empty 202 and the methods redirect was not followed; the author-hosted methodology worked. Q-023 concerns the current header test only. Check the separate October 13, 2021 resource identifier for historical access. No county-pair values were retrieved.
+- **[Meta Social Connectedness Index](access_test/row_60/research_20261203T022819Z-35c5d659_408bb756f286/record.md) — Needs Luke.** The publisher lists the county files as CC0. The August 2020 and October 2021 file headers returned 404. The January 2026 header redirected to signed storage; it was not followed. The HDX listing returned empty 202 and the methods redirect was not followed; the author-hosted methodology worked. Q-023 concerns the current header test only. The separate October 13, 2021 identifier was checked below. No county-pair values were retrieved.
 
 - **[NOAA county climate series (nClimDiv)](access_test/row_61/research_20261203T022819Z-35c5d659_94c4d14ac47e/record.md) — Ready.** The December 2025 Autauga County exports returned 48.7 °F and 2.53 inches. NOAA requires citation. The disclaimer returned 403 and four product or form leads returned 404. The legacy directory redirected. The archive is excluded by robots. Use the current county index and crosswalk; verify original vintages on a permitted historical route. Do not treat bulk identifiers as Census GEOIDs.
 
@@ -146,6 +146,12 @@ The previous run stopped on the HUD User API token exposure in `da57bab`. The CD
 - **[ACS county-to-county migration flows](access_test/row_58/research_20261203T022819Z-35c5d659_9d41da024169/record.md) — Ready.** Seven workbook headers and one text file header passed. No flow value was downloaded or verified. The 2016–2020 edition was the last county-pair release. Later flows have previous state, not previous county. Census file citation terms apply. Verify first publication dates, not just file timestamps. Do not substitute state origins.
 
 - **[State drug policy dates, from PDAPS and from RAND-USC OPTIC](access_test/row_25/research_20261203T022819Z-35c5d659_3c4d03b87450/usc-follow-up.md) — Deferred.** Both USC index pages and seven linked summaries returned 200. None identified a dated first-party release with terms for the four topics. No policy data were fetched. PDAPS remains Out under non-commercial terms. Check the linked studies for first-party release notices; do not repeat the failed RAND requests.
+
+- **[State drug policy dates, from PDAPS and from RAND-USC OPTIC](access_test/row_25/research_20261203T022819Z-35c5d659_30864b2f0829/follow-up.md).** Two NBER papers document use of OPTIC policy data. One cites a 2022 edition obtained on November 30, 2022. Neither provides an official release file or reuse terms. Wiley returned HTTP 403 before its data availability notice. PDAPS remains Out under its non-commercial terms. Wait for a publisher-confirmed release or changed RAND access; do not substitute replication files.
+
+- **[Meta Social Connectedness Index](access_test/row_60/research_20261203T022819Z-35c5d659_106db9bbf806/follow-up.md).** The third historical header test, for the October 13, 2021 ZIP, returned HTTP 404. Its listing advertises 57,227,380 bytes, not a measured download. No body was saved. The historical public-domain declaration does not establish a working route. Wait for a new official historical address. Q-023 remains open for the separate January 2026 signed redirect.
+
+- **[CDC Social Vulnerability Index](access_test/row_48/research_20261203T022819Z-35c5d659_ef127aaca021/follow-up.md).** Oak Ridge National Laboratory’s CC BY 4.0 notice covers the dated LandScan inputs for the 2016–2022 editions. Daytime population is included but not used for ranking. The OSTI 2021 leads returned 404 and a redirect; earlier probes returned unrelated articles. DataCite robots returned 404 and the hosted service robots returned 403. The first ArcGIS search had no match. The CDC-published layer permits reuse of the data but Esri restricts systematic retrieval. No county data were requested. After a ruling on CDC’s direct-file conditions, test the 2022 District of Columbia CSV if authorized.
 
 Luke’s operator controls at `0644590` approve ordinary attribution, source citation and non-endorsement conditions. Record and observe those conditions. They do not, on their own, require another permission request.
 
@@ -176,31 +182,31 @@ Q-020 blocks the MIT Election Lab guestbook download. Q-021 blocks signed docume
 
 [Q-015](QUESTIONS.md#q-015-open) blocks the two CDC AtlasPlus export tests.
 
-[Q-014](QUESTIONS.md#q-014-open) concerns only the historical CBP attachments, not the working CSV route. [Q-013](QUESTIONS.md#q-013-open) blocks public use of the DEA NFLIS-Drug ZIP route. Rows 15, 19, 20, 25, 30, 34, 35 and 48 remain technically Deferred.
+[Q-014](QUESTIONS.md#q-014-open) concerns only the historical CBP attachments, not the working CSV route. [Q-013](QUESTIONS.md#q-013-open) blocks public use of the DEA NFLIS-Drug ZIP route. Rows 15, 19, 20, 25, 30, 34 and 35 remain technically Deferred.
 
 [Q-001](QUESTIONS.md#q-001-ruled) declines the separate Census Data API agreement for row 2. No Census API key is needed. Ask again only if a collection-period vintage exists only through the API. Collection waits for Luke to fix the source list.
 
 ## Next work
 
-Check the identified LandScan terms lead for row 48 and the separate October 2021 historical resource identifier for row 60. Do not repeat tests without new routes or changed input. The CDC WONDER droplet and coverage limitations remain separate technical work. Collection still waits for the fixed-source-list ruling.
+Review large-source storage decisions using existing file inventories, particularly rows 18 and 47. Revisit Deferred rows only on a concrete new route. Do not repeat tests without new routes or changed input. The CDC WONDER droplet and coverage limitations remain separate technical work. Collection still waits for the fixed-source-list ruling.
 
 <!-- substancenet-supervisor-status:start -->
 ## Supervisor Status
 
 - **State:** running
 - **Run:** 20261203T022819Z-35c5d659
-- **Updated (UTC):** 2026-12-03T04:25:27.425308+00:00
-- **Completed work units:** 15
-- **Source progress:** 59/61 investigated; 41 Ready; 8 Deferred; 9 Needs Luke; 0 No route; 1 Out
+- **Updated (UTC):** 2026-12-03T04:30:45.604024+00:00
+- **Completed work units:** 16
+- **Source progress:** 61/61 investigated; 43 Ready; 8 Deferred; 9 Needs Luke; 0 No route; 1 Out
 - **Run report path:** results/20261203T022819Z-35c5d659.md
-- **Run API estimate:** $43.377169
-- **Project API estimate:** $106.062673
+- **Run API estimate:** $45.523115
+- **Project API estimate:** $108.208619
 
 **Latest source investigations (subject to coordinator review)**
 
-Row 25: complete. The bounded USC follow-up is complete. Both pages of the OPTIC research index and seven linked USC summaries returned HTTP 200. The 29 index entries led to relevant naloxone and prescription monitoring papers, but the USC pages did not establish a first-party dated policy dataset or reuse terms for any of the four topics. Recommend keeping row 25 Deferred. No policy data were fetched, no failed RAND URLs were retried, and the PDAPS route remains Out under its non-commercial terms. All nine receipt, hash, size, and crawl-delay checks passed. Two incidental website nonces were redacted from labeled public copies; the originals were preserved privately.
-Row 56: complete. Recommend Ready for the public Census LEHD bulk route. The original 209,170-byte Wyoming 2024 all-jobs auxiliary file contained 25,321 directed block pairs. Its decompressed CSV matched the publisher’s SHA-256 checksum. The current archive holds 2017–2024, with no Alaska workplace files for those years and no Michigan workplace files for 2022–2024. No 2025 data were found. The publisher documents a March 2016 release, but its original files remain unverified. The embedded file selector returned HTTP 403; direct bulk access worked. Six jurisdictions alone account for about 7.89 GB of compressed 2017–2024 OD files across all job types, or 2.16 GB for the all-jobs type alone. The national total remains unmeasured. All 24 request receipts, size limits, hashes, and credential-pattern checks passed.
-Row 58: complete. Recommend Ready by the Census Bureau’s public file route. Seven county-pair workbook HEAD requests and one fixed-width file HEAD request returned HTTP 200. The files exceeded 10 MB, so no numerical body was downloaded or validated. The Census Bureau confirms that 2016–2020 was the final county-to-county release. Starting with 2017–2021, the replacement identifies the previous state rather than the previous county. File timestamps support six releases in the collection period and identify 2010–2014 as the strongest pre-2017 candidate; exact first-publication dates remain unverified. All 24 receipts, saved response hashes, reused policy hashes, and size checks passed. The credential-pattern scan found no matches.
+Row 25: complete. The two NBER papers confirm historical use of the RAND-USC OPTIC policy database. One cites the 2022 data and records that the authors obtained it on November 30, 2022. Neither paper verified a downloadable first-party edition or reuse terms. The Health Economics article returned HTTP 403, so its data availability notice could not be read. No policy data or replication files were requested, and no failed RAND URL was retried. Evidence checks passed. Row 25 remains Deferred; the separate PDAPS route remains Out under its non-commercial terms.
+Row 48: complete. ORNL’s CC BY 4.0 notice covers the dated LandScan USA inputs identified for the 2016–2022 CDC/ATSDR editions. LandScan supplies an adjunct daytime population estimate and does not affect the vulnerability rankings. CDC documentation confirms a 2010 county edition without that field, but it is not a substitute for the in-period releases. Recommend Needs Luke for the original county CSV because CDC’s agency policy adds conditions beyond attribution and non-endorsement. The separate CDC-published ArcGIS item permits reuse of its data, but that notice does not establish permission for systematic collection through Esri. No numerical data were requested. All 24 new request receipts passed hash, size, and credential-pattern checks.
+Row 60: complete. One HEAD request to the previously untested October 13, 2021 county ZIP URL returned HTTP 404. The archived catalog advertises 57,227,380 bytes under its public-domain declaration, but the reply did not verify file delivery. No body was saved, no redirect was followed, and no other URL was requested. Local provenance and artifact checks passed. No working historical route is verified; Q-023 remains unchanged for the separate January 2026 route.
 
 **Reason**
 

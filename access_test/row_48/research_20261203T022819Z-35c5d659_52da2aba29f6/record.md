@@ -8,10 +8,10 @@
 | Routes | The [selector script][inventory-script] builds county CSV and geodatabase requests at `https://svi2.cdc.gov/webapi/Documents/download` using year, type, category `states_counties` and uppercased geography name. National and within-state rankings are distinct. The [interactive map][map] is a separate display. The [CDC portal map][portal-profile] describes vaccine hesitancy; it is not the county database. |
 | Barrier | None apparent on the [download selector][inventory-script]; no sign-in, payment or agreement was observed. The numerical route was not tested. |
 | Terms files | See the provenance table below for the [ATSDR policy lead][atsdr-policy], [ATSDR robots][atsdr-robots], [file-host robots][svi2-robots], [product notices][download-page] and [LandScan lead][landscan-site]. The policy lead returned an HTML redirect, not policy text. |
-| Terms result | Unresolved. The [download page][download-page] suggests citation. The [2022 guide][documentation-2022] identifies an adjunct variable derived from LandScan 2021, not a component of the vulnerability rank. No explicit license for the whole county file was verified. The [portal map license][portal-profile] applies to a different product. The [LandScan homepage][landscan-site] returned an application shell. No restriction inferred solely from the credit. |
+| Terms result | The LandScan input passes with attribution. The whole original CSV is subject to CDC’s substantive-content and free-source conditions. [Follow-up evidence](../research_20261203T022819Z-35c5d659_ef127aaca021/follow-up.md). |
 | Automated access | [ATSDR robots][atsdr-robots] excludes `/cgi-bin/`, `/usage/`, `/jobs/`, `/gsql/` and `/CHEM/`, not the product page. The [file host][svi2-robots] returned HTML with no robots rules. The [legacy host][svi-robots] returned 404 and [LandScan robots][landscan-robots] returned 403. |
 | Attribution wording | [Suggested citation][download-page]: “Centersfor Disease Control and Prevention/ Agency for Toxic Substances and Disease Registry/ Geospatial Research, Analysis, and Services Program. CDC/ATSDR Social Vulnerability Index [Insert 2022, 2020, 2018, 2016, 2014, 2010, or 2000] Database [Insert U.S. or State] . https://www.atsdr.cdc.gov/placeandhealth/svi/data_documentation_download.html Accessed on [Insert date] .” |
-| Test fetch | No county data body or header was requested. The bounded investigation ended during terms and [route discovery][inventory-script]. The two documentation PDFs are not numerical tests. |
+| Test fetch | No data requested pending a decision on the direct county CSV. The verified selector identifies the 2022 District of Columbia file. [Follow-up evidence](../research_20261203T022819Z-35c5d659_ef127aaca021/follow-up.md). |
 | Native geography | County and county equivalent; five-character combined state and county FIPS. [2022 guide][documentation-2022]. Edition-specific boundary years not fully verified. |
 | Area covered | The [selector][inventory-script] distinguishes U.S. rankings and rankings within states, DC and Puerto Rico. The [FAQ][product-faq] says Puerto Rico is ranked separately and is the only territory represented. County roster not tested. |
 | Native time step | [Edition-based index][product-faq], updated every two years using overlapping five-year ACS inputs in recent releases. Not an annual prevalence measurement. |
@@ -24,8 +24,8 @@
 | Definition breaks | [Edition comparison][download-page]: from 2020, below-150%-of-poverty, housing cost burden and no health insurance are theme 1 variables. Input definitions, reference populations and ranking cohorts can differ across editions. Keep the geographic comparison group and edition. |
 | Size | Not stated in the [selector][inventory-script]. No data headers were requested. |
 | Rate limits | Not stated on the [download page][download-page] or [file-host robots response][svi2-robots]. |
-| Needs from Luke | None at this point. The [documentation review][download-page] did not identify a specific new condition requiring a decision. |
-| Result | **Deferred.** No county numerical test. Check the release-specific LandScan attribution and terms using the source cited in the [2022 documentation][documentation-2022]. Verify their scope for the distributed county file. Then test a small within-state county CSV through the [selector][inventory-script] if terms pass. |
+| Needs from Luke | Decide whether to use the original county CSVs under the two CDC conditions. No credential or manual step. [Follow-up evidence](../research_20261203T022819Z-35c5d659_ef127aaca021/follow-up.md). |
+| Result | **Needs Luke.** Permission for the original files is unresolved; the LandScan attribution condition alone needs no ruling. [Follow-up evidence](../research_20261203T022819Z-35c5d659_ef127aaca021/follow-up.md). |
 
 ## Request evidence
 
@@ -78,3 +78,7 @@ The guessed FAQ, legacy download page and GIS directory returned 404. The curren
 [svi-legacy]: https://svi.cdc.gov/svi-data-documentation-download.html
 [svi-robots]: https://svi.cdc.gov/robots.txt
 [svi2-robots]: https://svi2.cdc.gov/robots.txt
+
+## Latest route check
+
+Oak Ridge National Laboratory’s CC BY 4.0 notice covers the dated LandScan inputs for the 2016–2022 editions. Daytime population is included but not used for ranking. The OSTI 2021 leads returned 404 and a redirect; earlier probes returned unrelated articles. DataCite robots returned 404 and the hosted service robots returned 403. The first ArcGIS search had no match. The CDC-published layer permits reuse of the data but Esri restricts systematic retrieval. No county data were requested. After a ruling on CDC’s direct-file conditions, test the 2022 District of Columbia CSV if authorized. [Follow-up evidence](../research_20261203T022819Z-35c5d659_ef127aaca021/follow-up.md).
