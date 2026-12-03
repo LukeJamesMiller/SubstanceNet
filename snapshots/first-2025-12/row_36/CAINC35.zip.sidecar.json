@@ -1,0 +1,28 @@
+{
+  "source_row": 36,
+  "source_name": "BEA county personal income",
+  "source_address": "https://apps.bea.gov/regional/histdata/releases/1123lapi/CAINC35.zip",
+  "request": "Listed publisher URL; exact browser request not supplied.",
+  "retrieved_utc": "Not supplied.",
+  "sha256": "c4750efcb4a461a17fd6c4d1edfc815cf04c7f4bd1fa2c0d9712fbffacd5c89e",
+  "file_name": "CAINC35.zip",
+  "file_bytes": 22604331,
+  "release": "November 16, 2023",
+  "status_in_source": "2022 new; 2013–2021 revised. No provisional or final label stated.",
+  "terms_file": {
+    "path": "access_test/row_36/research_20261203T022819Z-35c5d659_72465491415d/evidence/terms.html",
+    "sha256": "b52e887593052003d41c9a197dde108ab71121b6e5dcac09ee3c008e6a7626d0",
+    "accepted": false
+  },
+  "native_geography": "county, combination area, state, region, nation and statistical areas",
+  "native_time_step": "annual",
+  "coverage_start": "1969",
+  "coverage_end": "2022",
+  "collector": {
+    "path": "collectors/bea_transfer_receipts.py",
+    "commit": "a3469afa9757a606252d63dfae653800e545c288"
+  },
+  "snapshot": "first-2025-12",
+  "manual_steps": "Luke supplied the original archive under Q-027. Browser receipt unavailable.",
+  "notes": "U.S. Bureau of Economic Analysis, CAINC35: Personal current transfer receipts. Do not substitute total transfers for missing years."
+}
