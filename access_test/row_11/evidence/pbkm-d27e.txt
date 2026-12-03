@@ -1,0 +1,753 @@
+{
+  "id" : "pbkm-d27e",
+  "name" : "NCHS - Drug Poisoning Mortality by County: United States",
+  "assetType" : "dataset",
+  "attribution" : "NCHS/DVS",
+  "attributionLink" : "https://www.cdc.gov/nchs/data-visualization/drug-poisoning-mortality/",
+  "averageRating" : 0,
+  "category" : "National Center for Health Statistics",
+  "createdAt" : 1452199472,
+  "description" : "This dataset describes drug poisoning deaths at the county level by selected demographic characteristics and includes age-adjusted death rates for drug poisoning from 1999 to 2015.\r\n\r\nDeaths are classified using the International Classification of Diseases, Tenth Revision (ICD–10). Drug-poisoning deaths are defined as having ICD–10 underlying cause-of-death codes X40–X44 (unintentional), X60–X64 (suicide), X85 (homicide), or Y10–Y14 (undetermined intent).\r\n\r\nEstimates are based on the National Vital Statistics System multiple cause-of-death mortality files (1). Age-adjusted death rates (deaths per 100,000 U.S. standard population for 2000) are calculated using the direct method. Populations used for computing death rates for 2011–2015 are postcensal estimates based on the 2010 U.S. census. Rates for census years are based on populations enumerated in the corresponding censuses. Rates for noncensus years before 2010 are revised using updated intercensal population estimates and may differ from rates previously published.\r\n\r\nEstimate does not meet standards of reliability or precision. Death rates are flagged as “Unreliable” in the chart when the rate is calculated with a numerator of 20 or less.\r\n\r\nDeath rates for some states and years may be low due to a high number of unresolved pending cases or misclassification of ICD–10 codes for unintentional poisoning as R99, “Other ill-defined and unspecified causes of mortality” (2). For example, this issue is known to affect New Jersey in 2009 and West Virginia in 2005 and 2009 but also may affect other years and other states. Estimates should be interpreted with caution.\r\n\r\nSmoothed county age-adjusted death rates (deaths per 100,000 population) were obtained according to methods described elsewhere (3–5). Briefly, two-stage hierarchical models were used to generate empirical Bayes estimates of county age-adjusted death rates due to drug poisoning for each year during 1999–2015. These annual county-level estimates “borrow strength” across counties to generate stable estimates of death rates where data are sparse due to small population size (3,5). Estimates are unavailable for Broomfield County, Colo., and Denali County, Alaska, before 2003 (6,7). Additionally, Bedford City, Virginia was added to Bedford County in 2015 and no longer appears in the mortality file in 2015. County boundaries are consistent with the vintage 2005-2007 bridged-race population file geographies (6).",
+  "diciBackend" : false,
+  "displayType" : "table",
+  "downloadCount" : 30387,
+  "hideFromCatalog" : false,
+  "hideFromDataJson" : false,
+  "indexUpdatedAt" : 1503933141,
+  "licenseId" : "USGOV_WORKS",
+  "locked" : false,
+  "newBackend" : true,
+  "numberOfComments" : 0,
+  "oid" : 25767480,
+  "provenance" : "official",
+  "publicationAppendEnabled" : false,
+  "publicationDate" : 1491874002,
+  "publicationGroup" : 6835870,
+  "publicationStage" : "published",
+  "rowClass" : "",
+  "rowsUpdatedAt" : 1491873887,
+  "tableId" : 14141853,
+  "totalTimesRated" : 0,
+  "viewCount" : 34427,
+  "viewLastModified" : 1790117818,
+  "viewType" : "tabular",
+  "approvals" : [ {
+    "reviewedAt" : 1491874002,
+    "reviewedAutomatically" : true,
+    "state" : "approved",
+    "submissionId" : 740833,
+    "submissionObject" : "public_audience_request",
+    "submissionOutcome" : "change_audience",
+    "submittedAt" : 1491874002,
+    "targetAudience" : "public",
+    "workflowId" : 2100,
+    "submissionDetails" : {
+      "permissionType" : "READ"
+    },
+    "submissionOutcomeApplication" : {
+      "failureCount" : 0,
+      "status" : "success"
+    },
+    "submitter" : {
+      "id" : "ki96-txhe",
+      "displayName" : "NCHS"
+    }
+  } ],
+  "clientContext" : {
+    "clientContextVariables" : [ ],
+    "inheritedVariables" : { }
+  },
+  "columns" : [ {
+    "id" : 297394295,
+    "name" : "FIPS",
+    "dataTypeName" : "text",
+    "fieldName" : "fips",
+    "position" : 1,
+    "renderTypeName" : "text",
+    "tableColumnId" : 33722500,
+    "width" : 148,
+    "cachedContents" : {
+      "largest" : "56045",
+      "non_null" : "53387",
+      "null" : "0",
+      "top" : [ {
+        "item" : "31007",
+        "count" : "17"
+      }, {
+        "item" : "29003",
+        "count" : "17"
+      }, {
+        "item" : "13157",
+        "count" : "17"
+      }, {
+        "item" : "36067",
+        "count" : "17"
+      }, {
+        "item" : "53063",
+        "count" : "17"
+      }, {
+        "item" : "20165",
+        "count" : "17"
+      }, {
+        "item" : "19095",
+        "count" : "17"
+      }, {
+        "item" : "05089",
+        "count" : "17"
+      }, {
+        "item" : "48181",
+        "count" : "17"
+      }, {
+        "item" : "26147",
+        "count" : "17"
+      }, {
+        "item" : "12059",
+        "count" : "17"
+      }, {
+        "item" : "29155",
+        "count" : "17"
+      }, {
+        "item" : "28039",
+        "count" : "17"
+      }, {
+        "item" : "51083",
+        "count" : "17"
+      }, {
+        "item" : "13321",
+        "count" : "17"
+      }, {
+        "item" : "28017",
+        "count" : "17"
+      }, {
+        "item" : "48257",
+        "count" : "17"
+      }, {
+        "item" : "48069",
+        "count" : "17"
+      }, {
+        "item" : "08099",
+        "count" : "17"
+      }, {
+        "item" : "41045",
+        "count" : "17"
+      } ],
+      "smallest" : "01001",
+      "count" : "53387",
+      "cardinality" : "3141"
+    },
+    "format" : { }
+  }, {
+    "id" : 297394296,
+    "name" : "Year",
+    "dataTypeName" : "number",
+    "fieldName" : "year",
+    "position" : 2,
+    "renderTypeName" : "number",
+    "tableColumnId" : 33722501,
+    "width" : 148,
+    "cachedContents" : {
+      "largest" : "2015",
+      "non_null" : "53387",
+      "average" : "2007.000693052616",
+      "null" : "0",
+      "top" : [ {
+        "item" : "2010",
+        "count" : "3141"
+      }, {
+        "item" : "2013",
+        "count" : "3141"
+      }, {
+        "item" : "2012",
+        "count" : "3141"
+      }, {
+        "item" : "2011",
+        "count" : "3141"
+      }, {
+        "item" : "2003",
+        "count" : "3141"
+      }, {
+        "item" : "2004",
+        "count" : "3141"
+      }, {
+        "item" : "2005",
+        "count" : "3141"
+      }, {
+        "item" : "2006",
+        "count" : "3141"
+      }, {
+        "item" : "2007",
+        "count" : "3141"
+      }, {
+        "item" : "2008",
+        "count" : "3141"
+      }, {
+        "item" : "2009",
+        "count" : "3141"
+      }, {
+        "item" : "2015",
+        "count" : "3140"
+      }, {
+        "item" : "2014",
+        "count" : "3140"
+      }, {
+        "item" : "2001",
+        "count" : "3139"
+      }, {
+        "item" : "2000",
+        "count" : "3139"
+      }, {
+        "item" : "1999",
+        "count" : "3139"
+      }, {
+        "item" : "2002",
+        "count" : "3139"
+      } ],
+      "smallest" : "1999",
+      "count" : "53387",
+      "sum" : "107147746",
+      "cardinality" : "17"
+    },
+    "format" : {
+      "precisionStyle" : "standard",
+      "noCommas" : "true",
+      "align" : "right"
+    }
+  }, {
+    "id" : 297394297,
+    "name" : "State",
+    "dataTypeName" : "text",
+    "fieldName" : "state",
+    "position" : 3,
+    "renderTypeName" : "text",
+    "tableColumnId" : 33722502,
+    "width" : 160,
+    "cachedContents" : {
+      "largest" : "Wyoming",
+      "non_null" : "53387",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Texas",
+        "count" : "4318"
+      }, {
+        "item" : "Georgia",
+        "count" : "2703"
+      }, {
+        "item" : "Virginia",
+        "count" : "2276"
+      }, {
+        "item" : "Kentucky",
+        "count" : "2040"
+      }, {
+        "item" : "Missouri",
+        "count" : "1955"
+      }, {
+        "item" : "Kansas",
+        "count" : "1785"
+      }, {
+        "item" : "Illinois",
+        "count" : "1734"
+      }, {
+        "item" : "North Carolina",
+        "count" : "1700"
+      }, {
+        "item" : "Iowa",
+        "count" : "1683"
+      }, {
+        "item" : "Tennessee",
+        "count" : "1615"
+      }, {
+        "item" : "Nebraska",
+        "count" : "1581"
+      }, {
+        "item" : "Indiana",
+        "count" : "1564"
+      }, {
+        "item" : "Ohio",
+        "count" : "1496"
+      }, {
+        "item" : "Minnesota",
+        "count" : "1479"
+      }, {
+        "item" : "Michigan",
+        "count" : "1411"
+      }, {
+        "item" : "Mississippi",
+        "count" : "1394"
+      }, {
+        "item" : "Oklahoma",
+        "count" : "1309"
+      }, {
+        "item" : "Arkansas",
+        "count" : "1275"
+      }, {
+        "item" : "Wisconsin",
+        "count" : "1224"
+      }, {
+        "item" : "Pennsylvania",
+        "count" : "1139"
+      } ],
+      "smallest" : "Alabama",
+      "count" : "53387",
+      "cardinality" : "51"
+    },
+    "format" : { }
+  }, {
+    "id" : 297394298,
+    "name" : "ST",
+    "dataTypeName" : "text",
+    "fieldName" : "st",
+    "position" : 4,
+    "renderTypeName" : "text",
+    "tableColumnId" : 33722503,
+    "width" : 124,
+    "cachedContents" : {
+      "largest" : "WY",
+      "non_null" : "53387",
+      "null" : "0",
+      "top" : [ {
+        "item" : "TX",
+        "count" : "4318"
+      }, {
+        "item" : "GA",
+        "count" : "2703"
+      }, {
+        "item" : "VA",
+        "count" : "2276"
+      }, {
+        "item" : "KY",
+        "count" : "2040"
+      }, {
+        "item" : "MO",
+        "count" : "1955"
+      }, {
+        "item" : "KS",
+        "count" : "1785"
+      }, {
+        "item" : "IL",
+        "count" : "1734"
+      }, {
+        "item" : "NC",
+        "count" : "1700"
+      }, {
+        "item" : "IA",
+        "count" : "1683"
+      }, {
+        "item" : "TN",
+        "count" : "1615"
+      }, {
+        "item" : "NE",
+        "count" : "1581"
+      }, {
+        "item" : "IN",
+        "count" : "1564"
+      }, {
+        "item" : "OH",
+        "count" : "1496"
+      }, {
+        "item" : "MN",
+        "count" : "1479"
+      }, {
+        "item" : "MI",
+        "count" : "1411"
+      }, {
+        "item" : "MS",
+        "count" : "1394"
+      }, {
+        "item" : "OK",
+        "count" : "1309"
+      }, {
+        "item" : "AR",
+        "count" : "1275"
+      }, {
+        "item" : "WI",
+        "count" : "1224"
+      }, {
+        "item" : "FL",
+        "count" : "1139"
+      } ],
+      "smallest" : "AK",
+      "count" : "53387",
+      "cardinality" : "51"
+    },
+    "format" : { }
+  }, {
+    "id" : 297394299,
+    "name" : "FIPS State",
+    "dataTypeName" : "text",
+    "fieldName" : "fips_state",
+    "position" : 5,
+    "renderTypeName" : "text",
+    "tableColumnId" : 33722504,
+    "width" : 220,
+    "cachedContents" : {
+      "largest" : "9",
+      "non_null" : "53387",
+      "null" : "0",
+      "top" : [ {
+        "item" : "48",
+        "count" : "4318"
+      }, {
+        "item" : "13",
+        "count" : "2703"
+      }, {
+        "item" : "51",
+        "count" : "2276"
+      }, {
+        "item" : "21",
+        "count" : "2040"
+      }, {
+        "item" : "29",
+        "count" : "1955"
+      }, {
+        "item" : "20",
+        "count" : "1785"
+      }, {
+        "item" : "17",
+        "count" : "1734"
+      }, {
+        "item" : "37",
+        "count" : "1700"
+      }, {
+        "item" : "19",
+        "count" : "1683"
+      }, {
+        "item" : "47",
+        "count" : "1615"
+      }, {
+        "item" : "31",
+        "count" : "1581"
+      }, {
+        "item" : "18",
+        "count" : "1564"
+      }, {
+        "item" : "39",
+        "count" : "1496"
+      }, {
+        "item" : "27",
+        "count" : "1479"
+      }, {
+        "item" : "26",
+        "count" : "1411"
+      }, {
+        "item" : "28",
+        "count" : "1394"
+      }, {
+        "item" : "40",
+        "count" : "1309"
+      }, {
+        "item" : "5",
+        "count" : "1275"
+      }, {
+        "item" : "55",
+        "count" : "1224"
+      }, {
+        "item" : "1",
+        "count" : "1139"
+      } ],
+      "smallest" : "1",
+      "count" : "53387",
+      "cardinality" : "51"
+    },
+    "format" : { }
+  }, {
+    "id" : 297394300,
+    "name" : "County",
+    "dataTypeName" : "text",
+    "fieldName" : "county",
+    "position" : 6,
+    "renderTypeName" : "text",
+    "tableColumnId" : 33722505,
+    "width" : 172,
+    "cachedContents" : {
+      "largest" : "Ziebach County, SD",
+      "non_null" : "53387",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Hamlin County, SD",
+        "count" : "17"
+      }, {
+        "item" : "Lee County, SC",
+        "count" : "17"
+      }, {
+        "item" : "Litchfield County, CT",
+        "count" : "17"
+      }, {
+        "item" : "Kane County, IL",
+        "count" : "17"
+      }, {
+        "item" : "Hoke County, NC",
+        "count" : "17"
+      }, {
+        "item" : "Woodward County, OK",
+        "count" : "17"
+      }, {
+        "item" : "Koochiching County, MN",
+        "count" : "17"
+      }, {
+        "item" : "Decatur County, TN",
+        "count" : "17"
+      }, {
+        "item" : "Macon County, NC",
+        "count" : "17"
+      }, {
+        "item" : "Mills County, TX",
+        "count" : "17"
+      }, {
+        "item" : "Pawnee County, NE",
+        "count" : "17"
+      }, {
+        "item" : "Walton County, FL",
+        "count" : "17"
+      }, {
+        "item" : "Clinton County, PA",
+        "count" : "17"
+      }, {
+        "item" : "Broome County, NY",
+        "count" : "17"
+      }, {
+        "item" : "Sutter County, CA",
+        "count" : "17"
+      }, {
+        "item" : "Lafayette County, AR",
+        "count" : "17"
+      }, {
+        "item" : "Greeley County, NE",
+        "count" : "17"
+      }, {
+        "item" : "Shelby County, KY",
+        "count" : "17"
+      }, {
+        "item" : "Chatham County, GA",
+        "count" : "17"
+      }, {
+        "item" : "Le Flore County, OK",
+        "count" : "17"
+      } ],
+      "smallest" : "Abbeville County, SC",
+      "count" : "53387",
+      "cardinality" : "3141"
+    },
+    "format" : { }
+  }, {
+    "id" : 297394301,
+    "name" : "Population",
+    "dataTypeName" : "number",
+    "fieldName" : "population",
+    "position" : 7,
+    "renderTypeName" : "number",
+    "tableColumnId" : 33722506,
+    "width" : 220,
+    "cachedContents" : {
+      "largest" : "10170292",
+      "non_null" : "53383",
+      "average" : "95806.48745855422",
+      "null" : "4",
+      "top" : [ {
+        "item" : "13793",
+        "count" : "8"
+      }, {
+        "item" : "3137",
+        "count" : "8"
+      }, {
+        "item" : "732",
+        "count" : "7"
+      }, {
+        "item" : "11519",
+        "count" : "7"
+      }, {
+        "item" : "15856",
+        "count" : "7"
+      }, {
+        "item" : "7786",
+        "count" : "7"
+      }, {
+        "item" : "6801",
+        "count" : "7"
+      }, {
+        "item" : "14172",
+        "count" : "6"
+      }, {
+        "item" : "2236",
+        "count" : "6"
+      }, {
+        "item" : "16869",
+        "count" : "6"
+      }, {
+        "item" : "12985",
+        "count" : "6"
+      }, {
+        "item" : "6840",
+        "count" : "6"
+      }, {
+        "item" : "7758",
+        "count" : "6"
+      }, {
+        "item" : "4823",
+        "count" : "6"
+      }, {
+        "item" : "14156",
+        "count" : "6"
+      }, {
+        "item" : "12496",
+        "count" : "6"
+      }, {
+        "item" : "16953",
+        "count" : "6"
+      }, {
+        "item" : "6873",
+        "count" : "6"
+      }, {
+        "item" : "2174",
+        "count" : "6"
+      }, {
+        "item" : "6192",
+        "count" : "6"
+      } ],
+      "smallest" : "55",
+      "count" : "53387",
+      "sum" : "5114437720",
+      "cardinality" : "40139"
+    },
+    "format" : { }
+  }, {
+    "id" : 297394302,
+    "name" : "Estimated Age-adjusted Death Rate, 16 Categories (in ranges)",
+    "dataTypeName" : "text",
+    "fieldName" : "estimated_age_adjusted_death_rate_11_categories_in_ranges",
+    "position" : 8,
+    "renderTypeName" : "text",
+    "tableColumnId" : 33722507,
+    "width" : 700,
+    "cachedContents" : {
+      "largest" : "8.1-10",
+      "non_null" : "53387",
+      "null" : "0",
+      "top" : [ {
+        "item" : "6.1-8",
+        "count" : "8222"
+      }, {
+        "item" : "4.1-6",
+        "count" : "8147"
+      }, {
+        "item" : "8.1-10",
+        "count" : "6947"
+      }, {
+        "item" : "2.1-4",
+        "count" : "6525"
+      }, {
+        "item" : "10.1-12",
+        "count" : "5427"
+      }, {
+        "item" : "0-2",
+        "count" : "4686"
+      }, {
+        "item" : "12.1-14",
+        "count" : "4012"
+      }, {
+        "item" : "14.1-16",
+        "count" : "2893"
+      }, {
+        "item" : "16.1-18",
+        "count" : "1989"
+      }, {
+        "item" : "18.1-20",
+        "count" : "1406"
+      }, {
+        "item" : "20.1-22",
+        "count" : "989"
+      }, {
+        "item" : "22.1-24",
+        "count" : "631"
+      }, {
+        "item" : ">30",
+        "count" : "551"
+      }, {
+        "item" : "24.1-26",
+        "count" : "453"
+      }, {
+        "item" : "26.1-28",
+        "count" : "296"
+      }, {
+        "item" : "28.1-30",
+        "count" : "213"
+      } ],
+      "smallest" : "0-2",
+      "count" : "53387",
+      "cardinality" : "16"
+    },
+    "format" : {
+      "displayStyle" : "plain",
+      "align" : "left"
+    }
+  } ],
+  "grants" : [ {
+    "inherited" : false,
+    "type" : "viewer",
+    "flags" : [ "public" ]
+  } ],
+  "license" : {
+    "name" : "Public Domain U.S. Government",
+    "termsLink" : "https://www.usa.gov/government-works"
+  },
+  "metadata" : {
+    "rdfSubject" : "0",
+    "rdfClass" : "",
+    "custom_fields" : {
+      "Data Quality" : {
+        "Suggested Citation" : "National Center for Health Statistics. NCHS - Drug Poisoning Mortality by County: United States. Date accessed [Last accessed date]. Available from https://data.cdc.gov/d/pbkm-d27e."
+      },
+      "Common Core" : {
+        "Contact Email" : "cdcinfo@cdc.gov",
+        "Homepage" : "https://www.cdc.gov/nchs/data-visualization/drug-poisoning-mortality/",
+        "Contact Name" : "National Center for Health Statistics",
+        "Issued" : "2016-01-07",
+        "Program Code" : "009:020",
+        "Geographic Coverage" : "United States",
+        "Publisher" : "National Center for Health Statistics",
+        "Bureau Code" : "009:20",
+        "Public Access Level" : "public"
+      },
+      "Common Core 3" : {
+        "Contact Email" : "cdcinfo@cdc.gov",
+        "Geographic Name" : "United States",
+        "Contact Name" : "National Center for Health Statistics",
+        "Program Code" : "009:020",
+        "Restriction Status" : "public",
+        "Publisher" : "National Center for Health Statistics",
+        "Bureau Code" : "009:20",
+        "Public Access Level" : "public"
+      }
+    },
+    "rowLabel" : "Age-adjusted death rate by county and year",
+    "availableDisplayTypes" : [ "table", "fatrow", "page" ],
+    "renderTypeConfig" : {
+      "visible" : {
+        "table" : true
+      }
+    }
+  },
+  "owner" : {
+    "id" : "ki96-txhe",
+    "displayName" : "NCHS",
+    "profileImageUrlLarge" : "/api/users/ki96-txhe/profile_images/LARGE",
+    "profileImageUrlMedium" : "/api/users/ki96-txhe/profile_images/THUMB",
+    "profileImageUrlSmall" : "/api/users/ki96-txhe/profile_images/TINY",
+    "screenName" : "NCHS",
+    "type" : "interactive",
+    "flags" : [ "acceptedEula" ]
+  },
+  "query" : { },
+  "rights" : [ "read" ],
+  "tableAuthor" : {
+    "id" : "ki96-txhe",
+    "displayName" : "NCHS",
+    "profileImageUrlLarge" : "/api/users/ki96-txhe/profile_images/LARGE",
+    "profileImageUrlMedium" : "/api/users/ki96-txhe/profile_images/THUMB",
+    "profileImageUrlSmall" : "/api/users/ki96-txhe/profile_images/TINY",
+    "screenName" : "NCHS",
+    "type" : "interactive",
+    "flags" : [ "acceptedEula" ]
+  },
+  "tags" : [ "deaths", "drug poisoning", "mortality", "county", "united states", "nchs" ],
+  "flags" : [ "default", "ownerMayBeContacted", "restorable", "restorePossibleForType" ]
+}

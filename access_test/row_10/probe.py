@@ -40,10 +40,11 @@ EXTRA_PATTERN = re.compile(rb'''(?:Bearer\s+[a-z0-9._-]{12,}|(?:csrf[_-]?token|p
 class PublicLinks(HTMLParser):
     """Print public same-site documentation links, never form values or script text."""
 
-    def __init__(self, address):
+    def __init__(self, address, host_rules):
         """Resolve relative links against the inspected page."""
         super().__init__()
         self.address = address
+        self.host_rules = host_rules
 
     def handle_starttag(self, tag, attrs):
         """Report only uncredentialed HTTPS links on inspected hosts."""
@@ -53,7 +54,7 @@ class PublicLinks(HTMLParser):
         if not href:
             return
         target = urlsplit(urljoin(self.address, href))
-        if (target.scheme == 'https' and target.hostname in HOST_RULES and not target.username
+        if (target.scheme == 'https' and target.hostname in self.host_rules and not target.username
                 and not target.query and not target.fragment and not sensitive(target.path.encode())):
             print('Link:', target.geturl())
 
@@ -72,11 +73,11 @@ def sensitive(content):
                 (secret and secret.encode() in content))
 
 
-def check_robots(directory, address):
+def check_robots(directory, address, host_rules, resources):
     """Read the host's recorded robots reply; enforce Q-002 and its delay."""
-    identifier = HOST_RULES[urlsplit(address).hostname]
+    identifier = host_rules[urlsplit(address).hostname]
     metadata = json.loads((directory / REPLIES / (identifier + METADATA_SUFFIX)).read_bytes())
-    assert metadata['address'] == RESOURCES[identifier][1] and metadata['user_agent'] == AGENT
+    assert metadata['address'] == resources[identifier][1] and metadata['user_agent'] == AGENT
     if 400 <= metadata['status'] < 500:
         time.sleep(MINIMUM_DELAY)
         return
@@ -91,10 +92,10 @@ def check_robots(directory, address):
     time.sleep(max(MINIMUM_DELAY, policy.crawl_delay(AGENT) or 0))
 
 
-def reviewed_body(directory, identifier):
+def reviewed_body(directory, identifier, resources=RESOURCES):
     """Read the saved public notice only if it matches its successful request record."""
     metadata = json.loads((directory / REPLIES / (identifier + METADATA_SUFFIX)).read_bytes())
-    assert metadata['address'] == RESOURCES[identifier][1] and metadata['status'] == 200
+    assert metadata['address'] == resources[identifier][1] and metadata['status'] == 200
     content = (directory / EVIDENCE / (identifier + BODY_SUFFIX)).read_bytes()
     assert hashlib.sha256(content).hexdigest() == metadata['sha256']
     return content
@@ -108,20 +109,21 @@ def check_q009(directory):
     assert NON_ENDORSEMENT in reviewed_body(directory, USE_POLICY)
 
 
-def inspect(directory, identifier):
+def inspect(directory, identifier, *, resources=RESOURCES, host_rules=HOST_RULES,
+            allowed_kinds=SAFE_KINDS, data_kinds=(APPROVED_QUERY,), preflight=check_q009):
     """Issue one allowlisted request without sign-in or redirection."""
-    kind, address = RESOURCES[identifier]
-    if kind not in SAFE_KINDS or urlsplit(address).scheme != 'https' or sensitive(address.encode()):
+    kind, address = resources[identifier]
+    if kind not in allowed_kinds or urlsplit(address).scheme != 'https' or sensitive(address.encode()):
         raise ValueError('Unexpected kind or address.')
     log = directory / REPLIES / (identifier + METADATA_SUFFIX)
     body = directory / EVIDENCE / (identifier + BODY_SUFFIX)
     sidecar = Path(str(body) + METADATA_SUFFIX)
     if log.exists() or body.exists() or sidecar.exists():
         raise FileExistsError('Use a fresh directory to repeat an inspection.')
-    if kind == APPROVED_QUERY:
-        check_q009(directory)
+    if kind in data_kinds:
+        preflight(directory)
     if kind != 'robots':
-        check_robots(directory, address)
+        check_robots(directory, address, host_rules, resources)
     method = 'HEAD' if kind == FILE_KIND else 'GET'
     request = Request(address, method=method, headers=HEADERS)
     try:
@@ -155,7 +157,7 @@ def inspect(directory, identifier):
     write_new(log, encoded)
     print(method, address, metadata['status'], 'Body saved:', metadata['body_saved'])
     if metadata['status'] == 200 and metadata['content_type'].startswith('text/html'):
-        PublicLinks(address).feed(content.decode('utf-8', errors='replace'))
+        PublicLinks(address, host_rules).feed(content.decode('utf-8', errors='replace'))
     if metadata['status'] != 200:
         raise SystemExit('Expected HTTP 200. See request metadata.')
     if method == 'GET' and not metadata['body_saved']:

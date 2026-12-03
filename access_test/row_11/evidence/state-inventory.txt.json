@@ -1,0 +1,13 @@
+{
+  "address": "https://data.cdc.gov/resource/rpvx-m2md.json?%24select=state%2Ccount%28%2A%29%20as%20source_rows&%24group=state&%24order=state&%24limit=100",
+  "method": "GET",
+  "user_agent": "SubstanceNet-collector (research dataset; University of Missouri-Kansas City)",
+  "status": 200,
+  "utc": "2026-12-03T00:59:30+00:00",
+  "content_length": null,
+  "content_type": "application/json;charset=utf-8",
+  "bytes": 2203,
+  "sha256": "0cca2dec595727d7ae12943ab7aac619892387432fd201bd7211b0f59eed9f81",
+  "kind": "county API test",
+  "body_saved": true
+}

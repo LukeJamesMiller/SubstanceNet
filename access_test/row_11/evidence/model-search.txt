@@ -1,0 +1,1093 @@
+{
+  "results" :
+    [
+      {
+        "resource" :
+          {
+            "name" : "NCHS - Drug Poisoning Mortality by County: United States",
+            "id" : "pbkm-d27e",
+            "resource_name" : null,
+            "parent_fxf" : [],
+            "description" : "This dataset describes drug poisoning deaths at the county level by selected demographic characteristics and includes age-adjusted death rates for drug poisoning from 1999 to 2015.\r\n\r\nDeaths are classified using the International Classification of Diseases, Tenth Revision (ICD–10). Drug-poisoning deaths are defined as having ICD–10 underlying cause-of-death codes X40–X44 (unintentional), X60–X64 (suicide), X85 (homicide), or Y10–Y14 (undetermined intent).\r\n\r\nEstimates are based on the National Vital Statistics System multiple cause-of-death mortality files (1). Age-adjusted death rates (deaths per 100,000 U.S. standard population for 2000) are calculated using the direct method. Populations used for computing death rates for 2011–2015 are postcensal estimates based on the 2010 U.S. census. Rates for census years are based on populations enumerated in the corresponding censuses. Rates for noncensus years before 2010 are revised using updated intercensal population estimates and may differ from rates previously published.\r\n\r\nEstimate does not meet standards of reliability or precision. Death rates are flagged as “Unreliable” in the chart when the rate is calculated with a numerator of 20 or less.\r\n\r\nDeath rates for some states and years may be low due to a high number of unresolved pending cases or misclassification of ICD–10 codes for unintentional poisoning as R99, “Other ill-defined and unspecified causes of mortality” (2). For example, this issue is known to affect New Jersey in 2009 and West Virginia in 2005 and 2009 but also may affect other years and other states. Estimates should be interpreted with caution.\r\n\r\nSmoothed county age-adjusted death rates (deaths per 100,000 population) were obtained according to methods described elsewhere (3–5). Briefly, two-stage hierarchical models were used to generate empirical Bayes estimates of county age-adjusted death rates due to drug poisoning for each year during 1999–2015. These annual county-level estimates “borrow strength” across counties to generate stable estimates of death rates where data are sparse due to small population size (3,5). Estimates are unavailable for Broomfield County, Colo., and Denali County, Alaska, before 2003 (6,7). Additionally, Bedford City, Virginia was added to Bedford County in 2015 and no longer appears in the mortality file in 2015. County boundaries are consistent with the vintage 2005-2007 bridged-race population file geographies (6).",
+            "attribution" : "NCHS/DVS",
+            "attribution_link" : "https://www.cdc.gov/nchs/data-visualization/drug-poisoning-mortality/",
+            "contact_email" : "cdcinfo@cdc.gov",
+            "type" : "dataset",
+            "updatedAt" : "2026-09-22T22:56:58.000Z",
+            "createdAt" : "2016-01-07T20:44:32.000Z",
+            "metadata_updated_at" : "2026-09-22T22:56:58.000Z",
+            "data_updated_at" : "2017-04-11T01:24:47.000Z",
+            "page_views" :
+              {
+                "page_views_last_week" : 118,
+                "page_views_last_month" : 427,
+                "page_views_total" : 34423,
+                "page_views_last_week_log" : 6.894817763307944,
+                "page_views_last_month_log" : 8.741466986401146,
+                "page_views_total_log" : 15.07112712494831
+              },
+            "columns_name" :
+              [
+                "Population",
+                "County",
+                "FIPS State",
+                "Year",
+                "ST",
+                "FIPS",
+                "State",
+                "Estimated Age-adjusted Death Rate, 16 Categories (in ranges)"
+              ],
+            "columns_field_name" :
+              [
+                "population",
+                "county",
+                "fips_state",
+                "year",
+                "st",
+                "fips",
+                "state",
+                "estimated_age_adjusted_death_rate_11_categories_in_ranges"
+              ],
+            "columns_datatype" :
+              [
+                "Number",
+                "Text",
+                "Text",
+                "Number",
+                "Text",
+                "Text",
+                "Text",
+                "Text"
+              ],
+            "columns_description" : [ "", "", "", "", "", "", "", "" ],
+            "columns_format" :
+              [
+                {},
+                {},
+                {},
+                {
+                  "precisionStyle" : "standard",
+                  "noCommas" : "true",
+                  "align" : "right"
+                },
+                {},
+                {},
+                {},
+                { "displayStyle" : "plain", "align" : "left" }
+              ],
+            "download_count" : 30381,
+            "provenance" : "official",
+            "lens_view_type" : "tabular",
+            "lens_display_type" : "table",
+            "locked" : false,
+            "backend" : "nbe",
+            "blob_mime_type" : null,
+            "hide_from_data_json" : false,
+            "publication_date" : "2017-04-11T01:26:42.000Z"
+          },
+        "classification" :
+          {
+            "categories" : [],
+            "tags" : [],
+            "domain_category" : "National Center for Health Statistics",
+            "domain_tags" :
+              [
+                "drug poisoning",
+                "united states",
+                "nchs",
+                "mortality",
+                "deaths",
+                "county"
+              ],
+            "domain_metadata" :
+              [
+                {
+                  "key" : "Common-Core_Contact-Email",
+                  "value" : "cdcinfo@cdc.gov"
+                },
+                { "key" : "Common-Core_Program-Code", "value" : "009:020" },
+                {
+                  "key" : "Common-Core_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core_Geographic-Coverage",
+                  "value" : "United States"
+                },
+                {
+                  "key" : "Common-Core_Publisher",
+                  "value" : "National Center for Health Statistics"
+                },
+                {
+                  "key" : "Common-Core_Homepage",
+                  "value" : "https://www.cdc.gov/nchs/data-visualization/drug-poisoning-mortality/"
+                },
+                { "key" : "Common-Core_Bureau-Code", "value" : "009:20" },
+                { "key" : "Common-Core_Issued", "value" : "2016-01-07" },
+                {
+                  "key" : "Common-Core_Contact-Name",
+                  "value" : "National Center for Health Statistics"
+                },
+                {
+                  "key" : "Data-Quality_Suggested-Citation",
+                  "value" : "National Center for Health Statistics. NCHS - Drug Poisoning Mortality by County: United States. Date accessed [Last accessed date]. Available from https://data.cdc.gov/d/pbkm-d27e."
+                },
+                {
+                  "key" : "Common-Core-3_Restriction-Status",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core-3_Contact-Email",
+                  "value" : "cdcinfo@cdc.gov"
+                },
+                {
+                  "key" : "Common-Core-3_Geographic-Name",
+                  "value" : "United States"
+                },
+                { "key" : "Common-Core-3_Program-Code", "value" : "009:020" },
+                {
+                  "key" : "Common-Core-3_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core-3_Publisher",
+                  "value" : "National Center for Health Statistics"
+                },
+                { "key" : "Common-Core-3_Bureau-Code", "value" : "009:20" },
+                {
+                  "key" : "Common-Core-3_Contact-Name",
+                  "value" : "National Center for Health Statistics"
+                }
+              ]
+          },
+        "metadata" :
+          {
+            "domain" : "data.cdc.gov",
+            "license" : "Public Domain U.S. Government"
+          },
+        "permalink" : "https://data.cdc.gov/d/pbkm-d27e",
+        "link" : "https://data.cdc.gov/National-Center-for-Health-Statistics/NCHS-Drug-Poisoning-Mortality-by-County-United-Sta/pbkm-d27e",
+        "owner" :
+          {
+            "id" : "ki96-txhe",
+            "user_type" : "interactive",
+            "display_name" : "NCHS"
+          },
+        "creator" :
+          {
+            "id" : "ki96-txhe",
+            "user_type" : "interactive",
+            "display_name" : "NCHS"
+          }
+      },
+      {
+        "resource" :
+          {
+            "name" : "NCHS - Drug Poisoning Mortality by County: United States",
+            "id" : "p56q-jrxg",
+            "resource_name" : null,
+            "parent_fxf" : [],
+            "description" : "This dataset contains model-based county estimates for drug-poisoning mortality. \r\n\r\nDeaths are classified using the International Classification of Diseases, Tenth Revision (ICD–10). Drug-poisoning deaths are defined as having ICD–10 underlying cause-of-death codes X40–X44 (unintentional), X60–X64 (suicide), X85 (homicide), or Y10–Y14 (undetermined intent).\r\n\r\nEstimates are based on the National Vital Statistics System multiple cause-of-death mortality files (1). Age-adjusted death rates (deaths per 100,000 U.S. standard population for 2000) are calculated using the direct method. Populations used for computing death rates for 2011–2016 are postcensal estimates based on the 2010 U.S. census. Rates for census years are based on populations enumerated in the corresponding censuses. Rates for noncensus years before 2010 are revised using updated intercensal population estimates and may differ from rates previously published.\r\n\r\nDeath rates for some states and years may be low due to a high number of unresolved pending cases or misclassification of ICD–10 codes for unintentional poisoning as R99, “Other ill-defined and unspecified causes of mortality” (2). For example, this issue is known to affect New Jersey in 2009 and West Virginia in 2005 and 2009 but also may affect other years and other states. Drug poisoning death rates may be underestimated in those instances.\r\n\r\nSmoothed county age-adjusted death rates (deaths per 100,000 population) were obtained according to methods described elsewhere (3–5). Briefly, two-stage hierarchical models were used to generate empirical Bayes estimates of county age-adjusted death rates due to drug poisoning for each year. These annual county-level estimates “borrow strength” across counties to generate stable estimates of death rates where data are sparse due to small population size (3,5). Estimates for 1999-2015 have been updated, and may differ slightly from previously published estimates. Differences are expected to be minimal, and may result from different county boundaries used in this release (see below) and from the inclusion of an additional year of data. Previously published estimates can be found here for comparison.(6) Estimates are unavailable for Broomfield County, Colorado, and Denali County, Alaska, before 2003 (7,8). Additionally, Clifton Forge County, Virginia only appears on the mortality files prior to 2003, while Bedford City, Virginia was added to Bedford County in 2015 and no longer appears in the mortality file in 2015. These counties were therefore merged with adjacent counties where necessary to create a consistent set of geographic units across the time period. County boundaries are largely consistent with the vintage 2005-2007 bridged-race population file geographies, with the modifications noted previously (7,8).\r\n\r\nREFERENCES\r\n1. National Center for Health Statistics. National Vital Statistics System: Mortality data. Available from: http://www.cdc.gov/nchs/deaths.htm.\r\n\r\n2. CDC. CDC Wonder: Underlying cause of death 1999–2016. Available from: http://wonder.cdc.gov/wonder/help/ucd.html.\r\n\r\n3. Rossen LM, Khan D, Warner M. Trends and geographic patterns in drug-poisoning death rates in the U.S., 1999–2009. Am J Prev Med 45(6):e19–25. 2013.\r\n\r\n4. Rossen LM, Khan D, Warner M. Hot spots in mortality from drug poisoning in the United States, 2007–2009. Health Place 26:14–20. 2014.\r\n\r\n5. Rossen LM, Khan D, Hamilton B, Warner M. Spatiotemporal variation in selected health outcomes from the National Vital Statistics System. Presented at: 2015 National Conference on Health Statistics, August 25, 2015, Bethesda, MD. Available from: http://www.cdc.gov/nchs/ppt/nchs2015/Rossen_Tuesday_WhiteOak_BB3.pdf.\r\n\r\n6. Rossen LM, Bastian B, Warner M, and Khan D. NCHS – Drug Poisoning Mortality by County: United States, 1999-2015. Available from: https://data.cdc.gov/NCHS/NCHS-Drug-Poisoning-Mortality-by-County-United-Sta/pbkm-d27e.\r\n\r\n7. National Center for Health Statistics. County geog",
+            "attribution" : "NCHS/DVS",
+            "attribution_link" : "https://www.cdc.gov/nchs/data-visualization/drug-poisoning-mortality/",
+            "contact_email" : "cdcinfo@cdc.gov",
+            "type" : "dataset",
+            "updatedAt" : "2026-09-22T22:28:13.000Z",
+            "createdAt" : "2017-12-06T17:39:00.000Z",
+            "metadata_updated_at" : "2026-09-22T22:28:13.000Z",
+            "data_updated_at" : "2018-01-22T15:56:51.000Z",
+            "page_views" :
+              {
+                "page_views_last_week" : 86,
+                "page_views_last_month" : 330,
+                "page_views_total" : 15898,
+                "page_views_last_week_log" : 6.442943495848729,
+                "page_views_last_month_log" : 8.370687406807217,
+                "page_views_total_log" : 13.95664840666848
+              },
+            "columns_name" :
+              [
+                "FIPS",
+                "FIPS State",
+                "Year",
+                "Estimated Age-adjusted Death Rate, 16 Categories (in ranges)",
+                "Population",
+                "County",
+                "State"
+              ],
+            "columns_field_name" :
+              [
+                "fips",
+                "fips_state",
+                "year",
+                "estimated_age_adjusted_death_rate_16_categories_in_ranges",
+                "population",
+                "county",
+                "state"
+              ],
+            "columns_datatype" :
+              [
+                "Number",
+                "Number",
+                "Number",
+                "Text",
+                "Number",
+                "Text",
+                "Text"
+              ],
+            "columns_description" : [ "", "", "", "", "", "", "" ],
+            "columns_format" :
+              [
+                {
+                  "precisionStyle" : "standard",
+                  "noCommas" : "true",
+                  "align" : "right"
+                },
+                { "decimalSeparator" : ".", "groupSeparator" : "," },
+                {
+                  "precisionStyle" : "standard",
+                  "noCommas" : "true",
+                  "align" : "right"
+                },
+                {},
+                { "decimalSeparator" : ".", "groupSeparator" : "," },
+                {},
+                {}
+              ],
+            "download_count" : 17712,
+            "provenance" : "official",
+            "lens_view_type" : "tabular",
+            "lens_display_type" : "table",
+            "locked" : false,
+            "backend" : "nbe",
+            "blob_mime_type" : null,
+            "hide_from_data_json" : false,
+            "publication_date" : "2018-01-22T15:57:14.000Z"
+          },
+        "classification" :
+          {
+            "categories" : [],
+            "tags" : [],
+            "domain_category" : "National Center for Health Statistics",
+            "domain_tags" :
+              [
+                "nchs",
+                "united states",
+                "deaths",
+                "mortality",
+                "drug poisoning",
+                "county"
+              ],
+            "domain_metadata" :
+              [
+                {
+                  "key" : "Common-Core_Contact-Email",
+                  "value" : "cdcinfo@cdc.gov"
+                },
+                { "key" : "Common-Core_Program-Code", "value" : "009:020" },
+                {
+                  "key" : "Common-Core_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core_Geographic-Coverage",
+                  "value" : "United States"
+                },
+                {
+                  "key" : "Common-Core_Publisher",
+                  "value" : "National Center for Health Statistics"
+                },
+                {
+                  "key" : "Common-Core_Homepage",
+                  "value" : "https://www.cdc.gov/nchs/data-visualization/drug-poisoning-mortality/"
+                },
+                { "key" : "Common-Core_Bureau-Code", "value" : "009:20" },
+                { "key" : "Common-Core_Issued", "value" : "2017-12-06" },
+                {
+                  "key" : "Common-Core_Contact-Name",
+                  "value" : "National Center for Health Statistics"
+                },
+                {
+                  "key" : "Data-Quality_Suggested-Citation",
+                  "value" : "National Center for Health Statistics. NCHS - Drug Poisoning Mortality by County: United States. Date accessed [Last accessed date]. Available from https://data.cdc.gov/d/p56q-jrxg."
+                },
+                {
+                  "key" : "Common-Core-3_Restriction-Status",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core-3_Contact-Email",
+                  "value" : "cdcinfo@cdc.gov"
+                },
+                {
+                  "key" : "Common-Core-3_Geographic-Name",
+                  "value" : "United States"
+                },
+                { "key" : "Common-Core-3_Program-Code", "value" : "009:020" },
+                {
+                  "key" : "Common-Core-3_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core-3_Publisher",
+                  "value" : "National Center for Health Statistics"
+                },
+                { "key" : "Common-Core-3_Bureau-Code", "value" : "009:20" },
+                {
+                  "key" : "Common-Core-3_Contact-Name",
+                  "value" : "National Center for Health Statistics"
+                }
+              ]
+          },
+        "metadata" :
+          {
+            "domain" : "data.cdc.gov",
+            "license" : "Public Domain U.S. Government"
+          },
+        "permalink" : "https://data.cdc.gov/d/p56q-jrxg",
+        "link" : "https://data.cdc.gov/National-Center-for-Health-Statistics/NCHS-Drug-Poisoning-Mortality-by-County-United-Sta/p56q-jrxg",
+        "owner" :
+          {
+            "id" : "ki96-txhe",
+            "user_type" : "interactive",
+            "display_name" : "NCHS"
+          },
+        "creator" :
+          {
+            "id" : "ki96-txhe",
+            "user_type" : "interactive",
+            "display_name" : "NCHS"
+          }
+      },
+      {
+        "resource" :
+          {
+            "name" : "NCHS - Drug Poisoning Mortality by County: United States",
+            "id" : "rpvx-m2md",
+            "resource_name" : null,
+            "parent_fxf" : [],
+            "description" : "This dataset describes drug poisoning deaths at the U.S. and state level by selected demographic characteristics, and includes age-adjusted death rates for drug poisoning. \n\nDeaths are classified using the International Classification of Diseases, Tenth Revision (ICD–10). Drug-poisoning deaths are defined as having ICD–10 underlying cause-of-death codes X40–X44 (unintentional), X60–X64 (suicide), X85 (homicide), or Y10–Y14 (undetermined intent).\n\nEstimates are based on the National Vital Statistics System multiple cause-of-death mortality files (1). Age-adjusted death rates (deaths per 100,000 U.S. standard population for 2000) are calculated using the direct method. Populations used for computing death rates for 2011–2017 are postcensal estimates based on the 2010 U.S. census. Rates for census years are based on populations enumerated in the corresponding censuses. Rates for noncensus years before 2010 are revised using updated intercensal population estimates and may differ from rates previously published.\n\nDeath rates for some states and years may be low due to a high number of unresolved pending cases or misclassification of ICD–10 codes for unintentional poisoning as R99, “Other ill-defined and unspecified causes of mortality” (2). For example, this issue is known to affect New Jersey in 2009 and West Virginia in 2005 and 2009 but also may affect other years and other states. Drug poisoning death rates may be underestimated in those instances.\n\nREFERENCES\n1. National Center for Health Statistics. National Vital Statistics System: Mortality data. Available from: http://www.cdc.gov/nchs/deaths.htm.\n\n2. CDC. CDC Wonder: Underlying cause of death 1999–2016. Available from: http://wonder.cdc.gov/wonder/help/ucd.html.",
+            "attribution" : "NCHS/DVS",
+            "attribution_link" : "https://www.cdc.gov/nchs/data-visualization/drug-poisoning-mortality/",
+            "contact_email" : "cdcinfo@cdc.gov",
+            "type" : "dataset",
+            "updatedAt" : "2026-09-23T00:09:31.000Z",
+            "createdAt" : "2019-04-29T15:39:22.000Z",
+            "metadata_updated_at" : "2026-09-23T00:09:31.000Z",
+            "data_updated_at" : "2023-04-20T17:42:22.000Z",
+            "page_views" :
+              {
+                "page_views_last_week" : 139,
+                "page_views_last_month" : 532,
+                "page_views_total" : 16305,
+                "page_views_last_week_log" : 7.129283016944966,
+                "page_views_last_month_log" : 9.057991722759176,
+                "page_views_total_log" : 13.993115299679179
+              },
+            "columns_name" :
+              [
+                "FIPS",
+                "FIPS State",
+                "Urban/Rural Category",
+                "State",
+                "Upper Confidence Limit",
+                "Census Division",
+                "County",
+                "Year",
+                "Population",
+                "Model-based Death Rate",
+                "Standard Deviation",
+                "Lower Confidence Limit"
+              ],
+            "columns_field_name" :
+              [
+                "fips",
+                "fipsstate",
+                "urbanrural",
+                "state",
+                "upper95ci",
+                "censusdivision",
+                "county",
+                "year",
+                "population",
+                "model_based_death_rate",
+                "standard_deviation",
+                "lower95ci"
+              ],
+            "columns_datatype" :
+              [
+                "Number",
+                "Number",
+                "Text",
+                "Text",
+                "Number",
+                "Number",
+                "Text",
+                "Number",
+                "Number",
+                "Number",
+                "Number",
+                "Number"
+              ],
+            "columns_description" :
+              [ "", "", "", "", "", "", "", "", "", "", "", "" ],
+            "columns_format" :
+              [
+                { "noCommas" : "true", "align" : "right" },
+                { "align" : "right" },
+                {},
+                {},
+                { "precision" : "5", "align" : "right" },
+                { "align" : "right" },
+                {},
+                { "noCommas" : "true", "align" : "right" },
+                { "align" : "right" },
+                { "precision" : "5", "align" : "right" },
+                { "precision" : "5", "align" : "right" },
+                { "precision" : "5", "align" : "right" }
+              ],
+            "download_count" : 25070,
+            "provenance" : "official",
+            "lens_view_type" : "tabular",
+            "lens_display_type" : "table",
+            "locked" : false,
+            "backend" : "nbe",
+            "blob_mime_type" : null,
+            "hide_from_data_json" : false,
+            "publication_date" : "2019-04-29T15:55:50.000Z"
+          },
+        "classification" :
+          {
+            "categories" : [],
+            "tags" : [],
+            "domain_category" : "National Center for Health Statistics",
+            "domain_tags" :
+              [
+                "united states",
+                "state",
+                "nchs",
+                "national",
+                "mortality",
+                "drug poisoning",
+                "deaths"
+              ],
+            "domain_metadata" :
+              [
+                {
+                  "key" : "Common-Core_Contact-Email",
+                  "value" : "cdcinfo@cdc.gov"
+                },
+                { "key" : "Common-Core_Program-Code", "value" : "009:020" },
+                {
+                  "key" : "Common-Core_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core_Geographic-Coverage",
+                  "value" : "United States"
+                },
+                {
+                  "key" : "Common-Core_Publisher",
+                  "value" : "National Center for Health Statistics"
+                },
+                {
+                  "key" : "Common-Core_Homepage",
+                  "value" : "https://www.cdc.gov/nchs/data-visualization/drug-poisoning-mortality/"
+                },
+                { "key" : "Common-Core_Bureau-Code", "value" : "009:20" },
+                { "key" : "Common-Core_Issued", "value" : "2019-04-29" },
+                {
+                  "key" : "Common-Core_Contact-Name",
+                  "value" : "National Center for Health Statistics"
+                },
+                {
+                  "key" : "Data-Quality_Suggested-Citation",
+                  "value" : "National Center for Health Statistics. NCHS - Drug Poisoning Mortality by County: United States. Date accessed [Last accessed date]. Available from https://data.cdc.gov/d/rpvx-m2md."
+                },
+                {
+                  "key" : "Common-Core-3_Restriction-Status",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core-3_Contact-Email",
+                  "value" : "cdcinfo@cdc.gov"
+                },
+                {
+                  "key" : "Common-Core-3_Geographic-Name",
+                  "value" : "United States"
+                },
+                { "key" : "Common-Core-3_Program-Code", "value" : "009:020" },
+                {
+                  "key" : "Common-Core-3_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core-3_Publisher",
+                  "value" : "National Center for Health Statistics"
+                },
+                { "key" : "Common-Core-3_Bureau-Code", "value" : "009:20" },
+                {
+                  "key" : "Common-Core-3_Contact-Name",
+                  "value" : "National Center for Health Statistics"
+                }
+              ]
+          },
+        "metadata" :
+          {
+            "domain" : "data.cdc.gov",
+            "license" : "Public Domain U.S. Government"
+          },
+        "permalink" : "https://data.cdc.gov/d/rpvx-m2md",
+        "link" : "https://data.cdc.gov/National-Center-for-Health-Statistics/NCHS-Drug-Poisoning-Mortality-by-County-United-Sta/rpvx-m2md",
+        "owner" :
+          {
+            "id" : "xfvr-ns68",
+            "user_type" : "interactive",
+            "display_name" : "NCHS"
+          },
+        "creator" :
+          {
+            "id" : "xfvr-ns68",
+            "user_type" : "interactive",
+            "display_name" : "NCHS"
+          }
+      },
+      {
+        "resource" :
+          {
+            "name" : "NCHS - Drug Poisoning Mortality by State: United States",
+            "id" : "jx6g-fdh6",
+            "resource_name" : null,
+            "parent_fxf" : [],
+            "description" : "This dataset describes drug poisoning deaths at the U.S. and state level by selected demographic characteristics, and includes age-adjusted death rates for drug poisoning from 1999 to 2015.\r\n\r\nDeaths are classified using the International Classification of Diseases, Tenth Revision (ICD–10). Drug-poisoning deaths are defined as having ICD–10 underlying cause-of-death codes X40–X44 (unintentional), X60–X64 (suicide), X85 (homicide), or Y10–Y14 (undetermined intent).\r\n\r\nEstimates are based on the National Vital Statistics System multiple cause-of-death mortality files (1). Age-adjusted death rates (deaths per 100,000 U.S. standard population for 2000) are calculated using the direct method. Populations used for computing death rates for 2011–2015 are postcensal estimates based on the 2010 U.S. census. Rates for census years are based on populations enumerated in the corresponding censuses. Rates for noncensus years before 2010 are revised using updated intercensal population estimates and may differ from rates previously published.\r\n\r\nEstimate does not meet standards of reliability or precision. Death rates are flagged as “Unreliable” in the chart when the rate is calculated with a numerator of 20 or less.\r\n\r\nDeath rates for some states and years may be low due to a high number of unresolved pending cases or misclassification of ICD–10 codes for unintentional poisoning as R99, “Other ill-defined and unspecified causes of mortality” (2). For example, this issue is known to affect New Jersey in 2009 and West Virginia in 2005 and 2009 but also may affect other years and other states. Estimates should be interpreted with caution.\r\n\r\nSmoothed county age-adjusted death rates (deaths per 100,000 population) were obtained according to methods described elsewhere (3–5). Briefly, two-stage hierarchical models were used to generate empirical Bayes estimates of county age-adjusted death rates due to drug poisoning for each year during 1999–2015. These annual county-level estimates “borrow strength” across counties to generate stable estimates of death rates where data are sparse due to small population size (3,5). Estimates are unavailable for Broomfield County, Colo., and Denali County, Alaska, before 2003 (6,7). Additionally, Bedford City, Virginia was added to Bedford County in 2015 and no longer appears in the mortality file in 2015. County boundaries are consistent with the vintage 2005-2007 bridged-race population file geographies (6).",
+            "attribution" : "NCHS/DVS",
+            "attribution_link" : "https://www.cdc.gov/nchs/data-visualization/drug-poisoning-mortality/",
+            "contact_email" : "cdcinfo@cdc.gov",
+            "type" : "dataset",
+            "updatedAt" : "2026-09-23T00:08:10.000Z",
+            "createdAt" : "2016-01-07T20:09:15.000Z",
+            "metadata_updated_at" : "2026-09-23T00:08:10.000Z",
+            "data_updated_at" : "2017-08-25T15:28:15.000Z",
+            "page_views" :
+              {
+                "page_views_last_week" : 120,
+                "page_views_last_month" : 404,
+                "page_views_total" : 16315,
+                "page_views_last_week_log" : 6.9188632372745955,
+                "page_views_last_month_log" : 8.661778097771986,
+                "page_views_total_log" : 13.993999791792522
+              },
+            "columns_name" :
+              [
+                "Deaths",
+                "Age",
+                "Sex",
+                "Age-adjusted Rate",
+                "Standard Error Age-adjusted Rate",
+                "Lower Confidence Limit for Age-adjusted rate",
+                "Upper Confidence Limit for Age-adjusted Rate",
+                "State Crude Rate in Range",
+                "US Age-adjusted Rate",
+                "Crude Death Rate",
+                "Population",
+                "Year",
+                "State",
+                "Low Confidence Limit for Crude Rate",
+                "US Crude Rate",
+                "Upper Confidence Limit for Crude Rate",
+                "Standard Error for Crude Rate",
+                "Race and Hispanic Origin"
+              ],
+            "columns_field_name" :
+              [
+                "deaths",
+                "age",
+                "sex",
+                "age_adjusted_rate",
+                "standard_error_age_adjusted_rate",
+                "lower_confidence_limit_for_age_adjusted_rate",
+                "upper_confidence_limit_for_age_adjusted_rate",
+                "state_crude_rate_in_range",
+                "us_age_adjusted_rate",
+                "crude_death_rate",
+                "population",
+                "year",
+                "state",
+                "low_confidence_limit_for_crude_rate",
+                "us_crude_rate",
+                "upper_confidence_limit_for_crude_rate",
+                "standard_error_for_crude_rate",
+                "race_hispanic_origin"
+              ],
+            "columns_datatype" :
+              [
+                "Number",
+                "Text",
+                "Text",
+                "Number",
+                "Number",
+                "Number",
+                "Number",
+                "Text",
+                "Number",
+                "Number",
+                "Number",
+                "Number",
+                "Text",
+                "Number",
+                "Number",
+                "Number",
+                "Number",
+                "Text"
+              ],
+            "columns_description" :
+              [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+            "columns_format" :
+              [
+                {},
+                {},
+                {},
+                {
+                  "precisionStyle" : "standard",
+                  "noCommas" : "false",
+                  "precision" : "1",
+                  "align" : "right"
+                },
+                {
+                  "precisionStyle" : "standard",
+                  "noCommas" : "false",
+                  "precision" : "1",
+                  "align" : "right"
+                },
+                {
+                  "precisionStyle" : "standard",
+                  "noCommas" : "false",
+                  "precision" : "1",
+                  "align" : "right"
+                },
+                {
+                  "precisionStyle" : "standard",
+                  "noCommas" : "false",
+                  "precision" : "1",
+                  "align" : "right"
+                },
+                {},
+                {
+                  "precisionStyle" : "standard",
+                  "noCommas" : "false",
+                  "precision" : "1",
+                  "align" : "right"
+                },
+                {
+                  "precisionStyle" : "standard",
+                  "noCommas" : "false",
+                  "precision" : "1",
+                  "align" : "right"
+                },
+                {},
+                {
+                  "precisionStyle" : "standard",
+                  "noCommas" : "true",
+                  "align" : "right"
+                },
+                {},
+                {
+                  "precisionStyle" : "standard",
+                  "noCommas" : "false",
+                  "precision" : "1",
+                  "align" : "right"
+                },
+                {
+                  "precisionStyle" : "standard",
+                  "noCommas" : "false",
+                  "precision" : "1",
+                  "align" : "right"
+                },
+                {
+                  "precisionStyle" : "standard",
+                  "noCommas" : "false",
+                  "precision" : "1",
+                  "align" : "right"
+                },
+                {
+                  "precisionStyle" : "standard",
+                  "noCommas" : "false",
+                  "precision" : "1",
+                  "align" : "right"
+                },
+                { "displayStyle" : "plain", "align" : "left" }
+              ],
+            "download_count" : 26524,
+            "provenance" : "official",
+            "lens_view_type" : "tabular",
+            "lens_display_type" : "table",
+            "locked" : false,
+            "backend" : "nbe",
+            "blob_mime_type" : null,
+            "hide_from_data_json" : false,
+            "publication_date" : "2017-08-25T15:29:02.000Z"
+          },
+        "classification" :
+          {
+            "categories" : [],
+            "tags" : [],
+            "domain_category" : "National Center for Health Statistics",
+            "domain_tags" :
+              [
+                "united states",
+                "drug poisoning",
+                "state",
+                "nchs",
+                "national",
+                "mortality",
+                "deaths"
+              ],
+            "domain_metadata" :
+              [
+                {
+                  "key" : "Common-Core_Contact-Email",
+                  "value" : "cdcinfo@cdc.gov"
+                },
+                { "key" : "Common-Core_Program-Code", "value" : "009:020" },
+                {
+                  "key" : "Common-Core_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core_References",
+                  "value" : "https://www.cdc.gov/nchs/nvss/vsrr/provisional-drug-overdose.htm"
+                },
+                {
+                  "key" : "Common-Core_Geographic-Coverage",
+                  "value" : "United States"
+                },
+                {
+                  "key" : "Common-Core_Publisher",
+                  "value" : "National Center for Health Statistics"
+                },
+                {
+                  "key" : "Common-Core_Homepage",
+                  "value" : "https://www.cdc.gov/nchs/data-visualization/drug-poisoning-mortality/"
+                },
+                { "key" : "Common-Core_Bureau-Code", "value" : "009:20" },
+                { "key" : "Common-Core_Issued", "value" : "2016-01-07" },
+                {
+                  "key" : "Common-Core_Contact-Name",
+                  "value" : "National Center for Health Statistics"
+                },
+                {
+                  "key" : "Data-Quality_Suggested-Citation",
+                  "value" : "National Center for Health Statistics. NCHS - Drug Poisoning Mortality by State: United States. Date accessed [Last accessed date]. Available from https://data.cdc.gov/d/jx6g-fdh6."
+                },
+                {
+                  "key" : "Common-Core-3_Restriction-Status",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core-3_Contact-Email",
+                  "value" : "cdcinfo@cdc.gov"
+                },
+                {
+                  "key" : "Common-Core-3_Geographic-Name",
+                  "value" : "United States"
+                },
+                { "key" : "Common-Core-3_Program-Code", "value" : "009:020" },
+                {
+                  "key" : "Common-Core-3_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core-3_Publisher",
+                  "value" : "National Center for Health Statistics"
+                },
+                { "key" : "Common-Core-3_Bureau-Code", "value" : "009:20" },
+                {
+                  "key" : "Common-Core-3_Contact-Name",
+                  "value" : "National Center for Health Statistics"
+                }
+              ]
+          },
+        "metadata" :
+          {
+            "domain" : "data.cdc.gov",
+            "license" : "Public Domain U.S. Government"
+          },
+        "permalink" : "https://data.cdc.gov/d/jx6g-fdh6",
+        "link" : "https://data.cdc.gov/National-Center-for-Health-Statistics/NCHS-Drug-Poisoning-Mortality-by-State-United-Stat/jx6g-fdh6",
+        "owner" :
+          {
+            "id" : "ki96-txhe",
+            "user_type" : "interactive",
+            "display_name" : "NCHS"
+          },
+        "creator" :
+          {
+            "id" : "ki96-txhe",
+            "user_type" : "interactive",
+            "display_name" : "NCHS"
+          }
+      },
+      {
+        "resource" :
+          {
+            "name" : "VSRR Provisional County-Level Drug Overdose Death Counts",
+            "id" : "gb4e-yj24",
+            "resource_name" : null,
+            "parent_fxf" : [],
+            "description" : "This data visualization presents county-level provisional counts for drug overdose deaths based on a current flow of mortality data in the National Vital Statistics System. County-level provisional counts include deaths occurring within the 50 states and the District of Columbia, as of the date specified and may not include all deaths that occurred during a given time period. Provisional counts are often incomplete and causes of death may be pending investigation resulting in an underestimate relative to final counts (see Technical Notes).\n\nThe provisional data presented on the dashboard below include reported 12 month-ending provisional counts of death due to drug overdose by the decedent’s county of residence and the month in which death occurred.\n\nPercentages of deaths with a cause of death pending further investigation and a note on historical completeness (e.g. if the percent completeness was under 90% after 6 months) are included to aid in interpretation of provisional data as these measures are related to the accuracy of provisional counts (see Technical Notes). Counts between 1-9 are suppressed in accordance with NCHS confidentiality standards. Provisional data presented on this page will be updated on a quarterly basis as additional records are received.\n\nTechnical Notes\n\nNature and Sources of Data\n\nProvisional drug overdose death counts are based on death records received and processed by the National Center for Health Statistics (NCHS) as of a specified cutoff date. The cutoff date is generally the first Sunday of each month. National provisional estimates include deaths occurring within the 50 states and the District of Columbia. NCHS receives the death records from the state vital registration offices through the Vital Statistics Cooperative Program (VSCP).\n\nThe timeliness of provisional mortality surveillance data in the National Vital Statistics System (NVSS) database varies by cause of death and jurisdiction in which the death occurred. The lag time (i.e., the time between when the death occurred and when the data are available for analysis) is longer for drug overdose deaths compared with other causes of death due to the time often needed to investigate these deaths (1). Thus, provisional estimates of drug overdose deaths are reported 6 months after the date of death.\n\nProvisional death counts presented in this data visualization are for “12 month-ending periods,” defined as the number of deaths occurring in the 12 month period ending in the month indicated. For example, the 12 month-ending period in June 2020 would include deaths occurring from July 1, 2019 through June 30, 2020. The 12 month-ending period counts include all seasons of the year and are insensitive to reporting variations by seasonality. These provisional counts of drug overdose deaths and related data quality metrics are provided for public health surveillance and monitoring of emerging trends. Provisional drug overdose death data are often incomplete, and the degree of completeness varies by jurisdiction and 12 month-ending period. Consequently, the numbers of drug overdose deaths are underestimated based on provisional data relative to final data and are subject to random variation.\n\nCause of Death Classification and Definition of Drug Deaths\n\nMortality statistics are compiled in accordance with the World Health Organizations (WHO) regulations specifying that WHO member nations classify and code causes of death with the current revision of the International Statistical Classification of Diseases and Related Health Problems (ICD). ICD provides the basic guidance used in virtually all countries to code and classify causes of death. It provides not only disease, injury, and poisoning categories but also the rules used to select the single underlying cause of death for tabulation from the several diagnoses that may be reported on a single death certificate, as well as definitions, tabulation lists, the format of the death certificate, and regul",
+            "attribution" : "NCHS/DVS",
+            "attribution_link" : "https://www.cdc.gov/nchs/nvss/vsrr/prov-county-drug-overdose.htm",
+            "contact_email" : "cdcinfo@cdc.gov",
+            "type" : "dataset",
+            "updatedAt" : "2026-10-14T14:04:20.000Z",
+            "createdAt" : "2021-10-05T20:46:35.000Z",
+            "metadata_updated_at" : "2026-10-14T14:00:04.000Z",
+            "data_updated_at" : "2026-10-14T14:04:20.000Z",
+            "page_views" :
+              {
+                "page_views_last_week" : 262,
+                "page_views_last_month" : 878,
+                "page_views_total" : 22731,
+                "page_views_last_week_log" : 8.038918989292302,
+                "page_views_last_month_log" : 9.779719355143405,
+                "page_views_total_log" : 14.47243700005133
+              },
+            "columns_name" :
+              [
+                "COUNTYNAME",
+                "MonthEndingDate",
+                "Month",
+                "Year",
+                "CODE2013",
+                "HistoricalDataCompletenessNote",
+                "Percentage Of Records Pending Investigation",
+                "Footnote",
+                "FIPS",
+                "ST_ABBREV",
+                "Provisional Drug Overdose Deaths",
+                "COUNTYFIPS",
+                "STATEFIPS",
+                "STATE_NAME",
+                "Start Date",
+                "Data as of",
+                "End Date"
+              ],
+            "columns_field_name" :
+              [
+                "countyname",
+                "monthendingdate",
+                "month",
+                "year",
+                "code2013",
+                "historicaldatacompletenessnote",
+                "percentage_of_records_pending",
+                "footnote",
+                "fips",
+                "st_abbrev",
+                "provisional_drug_overdose",
+                "countyfips",
+                "statefips",
+                "state_name",
+                "start_date",
+                "data_as_of",
+                "end_date"
+              ],
+            "columns_datatype" :
+              [
+                "Text",
+                "Calendar date",
+                "Number",
+                "Text",
+                "Number",
+                "Text",
+                "Number",
+                "Text",
+                "Text",
+                "Text",
+                "Number",
+                "Text",
+                "Text",
+                "Text",
+                "Calendar date",
+                "Calendar date",
+                "Calendar date"
+              ],
+            "columns_description" :
+              [
+                "County of residence",
+                "12 month-ending date",
+                "Month of death",
+                "Year of death",
+                "Urban-rural classification is based on the 2013 National Center for Health Statistics Urban-Rural Classification Scheme for Counties",
+                "Note on 2019 county completeness",
+                "Percentage Of Records Pending Investigation",
+                "Suppressed counts (1-9)",
+                "FIPS state and county code",
+                "State of residence abbreviation",
+                "Count of provisional drug overdose deaths ",
+                "FIPS county code",
+                "FIPS state code",
+                "State of residence",
+                "First month-ending date of reporting period",
+                "Analysis Date",
+                "Last month-ending date of reporting period"
+              ],
+            "columns_format" :
+              [
+                {},
+                { "view" : "date" },
+                {},
+                {},
+                {},
+                {},
+                { "precision" : "2" },
+                {},
+                {},
+                {},
+                {},
+                {},
+                {},
+                {},
+                { "view" : "date" },
+                { "view" : "date" },
+                { "view" : "date" }
+              ],
+            "download_count" : 24299,
+            "provenance" : "official",
+            "lens_view_type" : "tabular",
+            "lens_display_type" : "table",
+            "locked" : false,
+            "backend" : "nbe",
+            "blob_mime_type" : null,
+            "hide_from_data_json" : false,
+            "publication_date" : "2021-10-05T21:05:20.000Z"
+          },
+        "classification" :
+          {
+            "categories" : [],
+            "tags" : [],
+            "domain_category" : "National Center for Health Statistics",
+            "domain_tags" :
+              [
+                "drug overdose",
+                "mortality",
+                "nchs",
+                "nvss",
+                "county",
+                "drug",
+                "deaths",
+                "provisional",
+                "sdoh-environmental",
+                "united states",
+                "vsrr",
+                "monthly"
+              ],
+            "domain_metadata" :
+              [
+                {
+                  "key" : "Common-Core_Contact-Email",
+                  "value" : "cdcinfo@cdc.gov"
+                },
+                { "key" : "Common-Core_Program-Code", "value" : "009:020" },
+                {
+                  "key" : "Common-Core_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core_Temporal-Applicability",
+                  "value" : "2020-01-01/2026-10-04"
+                },
+                {
+                  "key" : "Common-Core_Geographic-Coverage",
+                  "value" : "United States"
+                },
+                {
+                  "key" : "Common-Core_Publisher",
+                  "value" : "National Center for Health Statistics"
+                },
+                {
+                  "key" : "Common-Core_Homepage",
+                  "value" : "https://www.cdc.gov/nchs/nvss/vsrr/prov-county-drug-overdose.htm"
+                },
+                { "key" : "Common-Core_Bureau-Code", "value" : "009:20" },
+                { "key" : "Common-Core_Issued", "value" : "2021-10-05" },
+                {
+                  "key" : "Common-Core_Contact-Name",
+                  "value" : "National Center for Health Statistics"
+                },
+                {
+                  "key" : "Common-Core-3_Contact-Email",
+                  "value" : "cdcinfo@cdc.gov"
+                },
+                {
+                  "key" : "Common-Core-3_Geographic-Name",
+                  "value" : "United States"
+                },
+                { "key" : "Common-Core-3_Program-Code", "value" : "009:020" },
+                {
+                  "key" : "Common-Core-3_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core-3_Temporal-Applicability",
+                  "value" : "2020-01-01/2026-10-04"
+                },
+                {
+                  "key" : "Common-Core-3_Publisher",
+                  "value" : "National Center for Health Statistics"
+                },
+                { "key" : "Common-Core-3_Bureau-Code", "value" : "009:20" },
+                {
+                  "key" : "Common-Core-3_Contact-Name",
+                  "value" : "National Center for Health Statistics"
+                },
+                {
+                  "key" : "Data-Quality_Suggested-Citation",
+                  "value" : "Ahmad FB, Anderson RN, Cisewski JA, Rossen LM, Sutton P. County-level provisional drug overdose death counts. National Center for Health Statistics. [year]. DOI: https://dx.doi.org/10.15620/cdc/20250305009"
+                }
+              ]
+          },
+        "metadata" :
+          {
+            "domain" : "data.cdc.gov",
+            "license" : "Public Domain U.S. Government"
+          },
+        "permalink" : "https://data.cdc.gov/d/gb4e-yj24",
+        "link" : "https://data.cdc.gov/National-Center-for-Health-Statistics/VSRR-Provisional-County-Level-Drug-Overdose-Death-/gb4e-yj24",
+        "owner" :
+          {
+            "id" : "w4rt-y7k5",
+            "user_type" : "interactive",
+            "display_name" : "NCHS"
+          },
+        "creator" :
+          {
+            "id" : "w4rt-y7k5",
+            "user_type" : "interactive",
+            "display_name" : "NCHS"
+          }
+      }
+    ],
+  "resultSetSize" : 5,
+  "timings" : { "serviceMillis" : 22, "searchMillis" : [ 6, 7 ] },
+  "warnings" : []
+}

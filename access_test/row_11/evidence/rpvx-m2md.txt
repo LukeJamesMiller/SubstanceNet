@@ -1,0 +1,1021 @@
+{
+  "id" : "rpvx-m2md",
+  "name" : "NCHS - Drug Poisoning Mortality by County: United States",
+  "assetType" : "dataset",
+  "attribution" : "NCHS/DVS",
+  "attributionLink" : "https://www.cdc.gov/nchs/data-visualization/drug-poisoning-mortality/",
+  "averageRating" : 0,
+  "category" : "National Center for Health Statistics",
+  "createdAt" : 1556552362,
+  "description" : "This dataset describes drug poisoning deaths at the U.S. and state level by selected demographic characteristics, and includes age-adjusted death rates for drug poisoning. \n\nDeaths are classified using the International Classification of Diseases, Tenth Revision (ICD–10). Drug-poisoning deaths are defined as having ICD–10 underlying cause-of-death codes X40–X44 (unintentional), X60–X64 (suicide), X85 (homicide), or Y10–Y14 (undetermined intent).\n\nEstimates are based on the National Vital Statistics System multiple cause-of-death mortality files (1). Age-adjusted death rates (deaths per 100,000 U.S. standard population for 2000) are calculated using the direct method. Populations used for computing death rates for 2011–2017 are postcensal estimates based on the 2010 U.S. census. Rates for census years are based on populations enumerated in the corresponding censuses. Rates for noncensus years before 2010 are revised using updated intercensal population estimates and may differ from rates previously published.\n\nDeath rates for some states and years may be low due to a high number of unresolved pending cases or misclassification of ICD–10 codes for unintentional poisoning as R99, “Other ill-defined and unspecified causes of mortality” (2). For example, this issue is known to affect New Jersey in 2009 and West Virginia in 2005 and 2009 but also may affect other years and other states. Drug poisoning death rates may be underestimated in those instances.\n\nREFERENCES\n1. National Center for Health Statistics. National Vital Statistics System: Mortality data. Available from: http://www.cdc.gov/nchs/deaths.htm.\n\n2. CDC. CDC Wonder: Underlying cause of death 1999–2016. Available from: http://wonder.cdc.gov/wonder/help/ucd.html.",
+  "diciBackend" : false,
+  "displayType" : "table",
+  "downloadCount" : 25073,
+  "hideFromCatalog" : false,
+  "hideFromDataJson" : false,
+  "indexUpdatedAt" : 1556553814,
+  "licenseId" : "USGOV_WORKS",
+  "locked" : false,
+  "newBackend" : true,
+  "numberOfComments" : 0,
+  "oid" : 31386084,
+  "provenance" : "official",
+  "publicationAppendEnabled" : false,
+  "publicationDate" : 1556553350,
+  "publicationGroup" : 16159535,
+  "publicationStage" : "published",
+  "rowsUpdatedAt" : 1682012542,
+  "tableId" : 16159535,
+  "totalTimesRated" : 0,
+  "viewCount" : 16310,
+  "viewLastModified" : 1790122171,
+  "viewType" : "tabular",
+  "approvals" : [ {
+    "reviewedAt" : 1556553351,
+    "reviewedAutomatically" : true,
+    "state" : "approved",
+    "submissionId" : 741547,
+    "submissionObject" : "public_audience_request",
+    "submissionOutcome" : "change_audience",
+    "submittedAt" : 1556553351,
+    "targetAudience" : "public",
+    "workflowId" : 2100,
+    "submissionDetails" : {
+      "permissionType" : "READ"
+    },
+    "submissionOutcomeApplication" : {
+      "failureCount" : 0,
+      "status" : "success"
+    },
+    "submitter" : {
+      "id" : "xfvr-ns68",
+      "displayName" : "NCHS"
+    }
+  } ],
+  "clientContext" : {
+    "clientContextVariables" : [ ],
+    "inheritedVariables" : { }
+  },
+  "columns" : [ {
+    "id" : 406262444,
+    "name" : "FIPS",
+    "dataTypeName" : "number",
+    "description" : "",
+    "fieldName" : "fips",
+    "position" : 1,
+    "renderTypeName" : "number",
+    "tableColumnId" : 80148986,
+    "width" : 111,
+    "cachedContents" : {
+      "largest" : "56045",
+      "non_null" : "59584",
+      "null" : "0",
+      "top" : [ {
+        "item" : "1003",
+        "count" : "19"
+      }, {
+        "item" : "1005",
+        "count" : "19"
+      }, {
+        "item" : "1007",
+        "count" : "19"
+      }, {
+        "item" : "1009",
+        "count" : "19"
+      }, {
+        "item" : "1011",
+        "count" : "19"
+      }, {
+        "item" : "1013",
+        "count" : "19"
+      }, {
+        "item" : "1015",
+        "count" : "19"
+      }, {
+        "item" : "1017",
+        "count" : "19"
+      }, {
+        "item" : "1019",
+        "count" : "19"
+      }, {
+        "item" : "1021",
+        "count" : "19"
+      }, {
+        "item" : "1023",
+        "count" : "19"
+      }, {
+        "item" : "1025",
+        "count" : "19"
+      }, {
+        "item" : "1027",
+        "count" : "19"
+      }, {
+        "item" : "1029",
+        "count" : "19"
+      }, {
+        "item" : "1031",
+        "count" : "19"
+      }, {
+        "item" : "1033",
+        "count" : "19"
+      }, {
+        "item" : "1035",
+        "count" : "19"
+      }, {
+        "item" : "1037",
+        "count" : "19"
+      }, {
+        "item" : "1039",
+        "count" : "19"
+      }, {
+        "item" : "1041",
+        "count" : "19"
+      } ],
+      "smallest" : "1001",
+      "count" : "59584",
+      "cardinality" : "3136"
+    },
+    "format" : {
+      "noCommas" : "true",
+      "align" : "right"
+    }
+  }, {
+    "id" : 406262489,
+    "name" : "Year",
+    "dataTypeName" : "number",
+    "description" : "",
+    "fieldName" : "year",
+    "position" : 2,
+    "renderTypeName" : "number",
+    "tableColumnId" : 80149031,
+    "width" : 109,
+    "cachedContents" : {
+      "largest" : "2021",
+      "non_null" : "59584",
+      "null" : "0",
+      "top" : [ {
+        "item" : "2021",
+        "count" : "3136"
+      }, {
+        "item" : "2018",
+        "count" : "3136"
+      }, {
+        "item" : "2011",
+        "count" : "3136"
+      }, {
+        "item" : "2012",
+        "count" : "3136"
+      }, {
+        "item" : "2003",
+        "count" : "3136"
+      }, {
+        "item" : "2016",
+        "count" : "3136"
+      }, {
+        "item" : "2010",
+        "count" : "3136"
+      }, {
+        "item" : "2015",
+        "count" : "3136"
+      }, {
+        "item" : "2007",
+        "count" : "3136"
+      }, {
+        "item" : "2009",
+        "count" : "3136"
+      }, {
+        "item" : "2019",
+        "count" : "3136"
+      }, {
+        "item" : "2005",
+        "count" : "3136"
+      }, {
+        "item" : "2014",
+        "count" : "3136"
+      }, {
+        "item" : "2013",
+        "count" : "3136"
+      }, {
+        "item" : "2008",
+        "count" : "3136"
+      }, {
+        "item" : "2017",
+        "count" : "3136"
+      }, {
+        "item" : "2006",
+        "count" : "3136"
+      }, {
+        "item" : "2020",
+        "count" : "3136"
+      }, {
+        "item" : "2004",
+        "count" : "3136"
+      } ],
+      "smallest" : "2003",
+      "count" : "59584",
+      "cardinality" : "19"
+    },
+    "format" : {
+      "noCommas" : "true",
+      "align" : "right"
+    }
+  }, {
+    "id" : 406262442,
+    "name" : "State",
+    "dataTypeName" : "text",
+    "description" : "",
+    "fieldName" : "state",
+    "position" : 3,
+    "renderTypeName" : "text",
+    "tableColumnId" : 80148984,
+    "width" : 141,
+    "cachedContents" : {
+      "largest" : "Wyoming",
+      "non_null" : "59584",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Texas",
+        "count" : "4826"
+      }, {
+        "item" : "Georgia",
+        "count" : "3021"
+      }, {
+        "item" : "Virginia",
+        "count" : "2527"
+      }, {
+        "item" : "Kentucky",
+        "count" : "2280"
+      }, {
+        "item" : "Missouri",
+        "count" : "2185"
+      }, {
+        "item" : "Kansas",
+        "count" : "1995"
+      }, {
+        "item" : "Illinois",
+        "count" : "1938"
+      }, {
+        "item" : "North Carolina",
+        "count" : "1900"
+      }, {
+        "item" : "Iowa",
+        "count" : "1881"
+      }, {
+        "item" : "Tennessee",
+        "count" : "1805"
+      }, {
+        "item" : "Nebraska",
+        "count" : "1767"
+      }, {
+        "item" : "Indiana",
+        "count" : "1748"
+      }, {
+        "item" : "Ohio",
+        "count" : "1672"
+      }, {
+        "item" : "Minnesota",
+        "count" : "1653"
+      }, {
+        "item" : "Michigan",
+        "count" : "1577"
+      }, {
+        "item" : "Mississippi",
+        "count" : "1558"
+      }, {
+        "item" : "Oklahoma",
+        "count" : "1463"
+      }, {
+        "item" : "Arkansas",
+        "count" : "1425"
+      }, {
+        "item" : "Wisconsin",
+        "count" : "1368"
+      }, {
+        "item" : "Alabama",
+        "count" : "1273"
+      } ],
+      "smallest" : "Alabama",
+      "count" : "59584",
+      "cardinality" : "51"
+    },
+    "format" : { }
+  }, {
+    "id" : 406262437,
+    "name" : "FIPS State",
+    "dataTypeName" : "number",
+    "description" : "",
+    "fieldName" : "fipsstate",
+    "position" : 4,
+    "renderTypeName" : "number",
+    "tableColumnId" : 80148979,
+    "width" : 138,
+    "cachedContents" : {
+      "largest" : "56",
+      "non_null" : "59584",
+      "null" : "0",
+      "top" : [ {
+        "item" : "48",
+        "count" : "4826"
+      }, {
+        "item" : "13",
+        "count" : "3021"
+      }, {
+        "item" : "51",
+        "count" : "2527"
+      }, {
+        "item" : "21",
+        "count" : "2280"
+      }, {
+        "item" : "29",
+        "count" : "2185"
+      }, {
+        "item" : "20",
+        "count" : "1995"
+      }, {
+        "item" : "17",
+        "count" : "1938"
+      }, {
+        "item" : "37",
+        "count" : "1900"
+      }, {
+        "item" : "19",
+        "count" : "1881"
+      }, {
+        "item" : "47",
+        "count" : "1805"
+      }, {
+        "item" : "31",
+        "count" : "1767"
+      }, {
+        "item" : "18",
+        "count" : "1748"
+      }, {
+        "item" : "39",
+        "count" : "1672"
+      }, {
+        "item" : "27",
+        "count" : "1653"
+      }, {
+        "item" : "26",
+        "count" : "1577"
+      }, {
+        "item" : "28",
+        "count" : "1558"
+      }, {
+        "item" : "40",
+        "count" : "1463"
+      }, {
+        "item" : "5",
+        "count" : "1425"
+      }, {
+        "item" : "55",
+        "count" : "1368"
+      }, {
+        "item" : "12",
+        "count" : "1273"
+      } ],
+      "smallest" : "1",
+      "count" : "59584",
+      "cardinality" : "51"
+    },
+    "format" : {
+      "align" : "right"
+    }
+  }, {
+    "id" : 406262490,
+    "name" : "County",
+    "dataTypeName" : "text",
+    "description" : "",
+    "fieldName" : "county",
+    "position" : 5,
+    "renderTypeName" : "text",
+    "tableColumnId" : 80149032,
+    "width" : 191,
+    "cachedContents" : {
+      "largest" : "Ziebach County, SD",
+      "non_null" : "59584",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Hamlin County, SD",
+        "count" : "19"
+      }, {
+        "item" : "Hoke County, NC",
+        "count" : "19"
+      }, {
+        "item" : "Litchfield County, CT",
+        "count" : "19"
+      }, {
+        "item" : "Kane County, IL",
+        "count" : "19"
+      }, {
+        "item" : "Woodward County, OK",
+        "count" : "19"
+      }, {
+        "item" : "Walton County, FL",
+        "count" : "19"
+      }, {
+        "item" : "Decatur County, TN",
+        "count" : "19"
+      }, {
+        "item" : "Koochiching County, MN",
+        "count" : "19"
+      }, {
+        "item" : "Macon County, NC",
+        "count" : "19"
+      }, {
+        "item" : "Mills County, TX",
+        "count" : "19"
+      }, {
+        "item" : "Pawnee County, NE",
+        "count" : "19"
+      }, {
+        "item" : "Fountain County, IN",
+        "count" : "19"
+      }, {
+        "item" : "Clinton County, PA",
+        "count" : "19"
+      }, {
+        "item" : "Broome County, NY",
+        "count" : "19"
+      }, {
+        "item" : "Sutter County, CA",
+        "count" : "19"
+      }, {
+        "item" : "Lafayette County, AR",
+        "count" : "19"
+      }, {
+        "item" : "Greeley County, NE",
+        "count" : "19"
+      }, {
+        "item" : "Shelby County, KY",
+        "count" : "19"
+      }, {
+        "item" : "Le Flore County, OK",
+        "count" : "19"
+      }, {
+        "item" : "Chatham County, GA",
+        "count" : "19"
+      } ],
+      "smallest" : "Abbeville County, SC",
+      "count" : "59584",
+      "cardinality" : "3136"
+    },
+    "format" : { }
+  }, {
+    "id" : 406262438,
+    "name" : "Population",
+    "dataTypeName" : "number",
+    "description" : "",
+    "fieldName" : "population",
+    "position" : 6,
+    "renderTypeName" : "number",
+    "tableColumnId" : 80148980,
+    "width" : 153,
+    "cachedContents" : {
+      "largest" : "10094865",
+      "non_null" : "59584",
+      "null" : "0",
+      "top" : [ {
+        "item" : "5798",
+        "count" : "8"
+      }, {
+        "item" : "8533",
+        "count" : "7"
+      }, {
+        "item" : "6683",
+        "count" : "7"
+      }, {
+        "item" : "9148",
+        "count" : "7"
+      }, {
+        "item" : "9286",
+        "count" : "7"
+      }, {
+        "item" : "9260",
+        "count" : "7"
+      }, {
+        "item" : "732",
+        "count" : "7"
+      }, {
+        "item" : "7201",
+        "count" : "7"
+      }, {
+        "item" : "7008",
+        "count" : "7"
+      }, {
+        "item" : "3017",
+        "count" : "7"
+      }, {
+        "item" : "6508",
+        "count" : "7"
+      }, {
+        "item" : "6499",
+        "count" : "7"
+      }, {
+        "item" : "13679",
+        "count" : "7"
+      }, {
+        "item" : "16869",
+        "count" : "6"
+      }, {
+        "item" : "15009",
+        "count" : "6"
+      }, {
+        "item" : "3913",
+        "count" : "6"
+      }, {
+        "item" : "2071",
+        "count" : "6"
+      }, {
+        "item" : "11834",
+        "count" : "6"
+      }, {
+        "item" : "12340",
+        "count" : "6"
+      }, {
+        "item" : "13640",
+        "count" : "6"
+      } ],
+      "smallest" : "55",
+      "count" : "59584",
+      "cardinality" : "43841"
+    },
+    "format" : {
+      "align" : "right"
+    }
+  }, {
+    "id" : 406262439,
+    "name" : "Model-based Death Rate",
+    "dataTypeName" : "number",
+    "description" : "",
+    "fieldName" : "model_based_death_rate",
+    "position" : 7,
+    "renderTypeName" : "number",
+    "tableColumnId" : 80148981,
+    "width" : 231,
+    "cachedContents" : {
+      "largest" : "164.5793",
+      "non_null" : "59584",
+      "null" : "0",
+      "top" : [ {
+        "item" : "13.08995",
+        "count" : "3"
+      }, {
+        "item" : "10.32789",
+        "count" : "3"
+      }, {
+        "item" : "19.57197",
+        "count" : "2"
+      }, {
+        "item" : "13.06079",
+        "count" : "2"
+      }, {
+        "item" : "10.23701",
+        "count" : "2"
+      }, {
+        "item" : "19.18918",
+        "count" : "2"
+      }, {
+        "item" : "15.26385",
+        "count" : "2"
+      }, {
+        "item" : "11.51798",
+        "count" : "2"
+      }, {
+        "item" : "20.63852",
+        "count" : "2"
+      }, {
+        "item" : "15.45335",
+        "count" : "2"
+      }, {
+        "item" : "10.30911",
+        "count" : "2"
+      }, {
+        "item" : "10.18452",
+        "count" : "2"
+      }, {
+        "item" : "12.70665",
+        "count" : "2"
+      }, {
+        "item" : "19.11395",
+        "count" : "2"
+      }, {
+        "item" : "10.26729",
+        "count" : "2"
+      }, {
+        "item" : "9.310453",
+        "count" : "2"
+      }, {
+        "item" : "12.97604",
+        "count" : "2"
+      }, {
+        "item" : "15.25639",
+        "count" : "2"
+      }, {
+        "item" : "20.5225",
+        "count" : "2"
+      }, {
+        "item" : "20.91153",
+        "count" : "2"
+      } ],
+      "smallest" : "1.364431",
+      "count" : "59584",
+      "cardinality" : "59231"
+    },
+    "format" : {
+      "precision" : "5",
+      "align" : "right"
+    }
+  }, {
+    "id" : 406262436,
+    "name" : "Standard Deviation",
+    "dataTypeName" : "number",
+    "description" : "",
+    "fieldName" : "standard_deviation",
+    "position" : 8,
+    "renderTypeName" : "number",
+    "tableColumnId" : 80148978,
+    "width" : 196,
+    "cachedContents" : {
+      "largest" : "12.18199",
+      "non_null" : "59584",
+      "null" : "0",
+      "top" : [ {
+        "item" : "1.336114",
+        "count" : "3"
+      }, {
+        "item" : "1.625841",
+        "count" : "3"
+      }, {
+        "item" : "1.232518",
+        "count" : "3"
+      }, {
+        "item" : "1.214513",
+        "count" : "3"
+      }, {
+        "item" : "0.8071499",
+        "count" : "2"
+      }, {
+        "item" : "1.618388",
+        "count" : "2"
+      }, {
+        "item" : "1.651554",
+        "count" : "2"
+      }, {
+        "item" : "2.877983",
+        "count" : "2"
+      }, {
+        "item" : "1.507587",
+        "count" : "2"
+      }, {
+        "item" : "1.534118",
+        "count" : "2"
+      }, {
+        "item" : "1.179842",
+        "count" : "2"
+      }, {
+        "item" : "0.6659672",
+        "count" : "2"
+      }, {
+        "item" : "1.213334",
+        "count" : "2"
+      }, {
+        "item" : "1.617481",
+        "count" : "2"
+      }, {
+        "item" : "1.330659",
+        "count" : "2"
+      }, {
+        "item" : "1.571483",
+        "count" : "2"
+      }, {
+        "item" : "1.15392",
+        "count" : "2"
+      }, {
+        "item" : "1.570567",
+        "count" : "2"
+      }, {
+        "item" : "1.97157",
+        "count" : "2"
+      }, {
+        "item" : "3.076095",
+        "count" : "2"
+      } ],
+      "smallest" : "0.05176649",
+      "count" : "59584",
+      "cardinality" : "59203"
+    },
+    "format" : {
+      "precision" : "5",
+      "align" : "right"
+    }
+  }, {
+    "id" : 406262491,
+    "name" : "Lower Confidence Limit",
+    "dataTypeName" : "number",
+    "description" : "",
+    "fieldName" : "lower95ci",
+    "position" : 9,
+    "renderTypeName" : "number",
+    "tableColumnId" : 80149033,
+    "cachedContents" : {
+      "largest" : "147.522",
+      "non_null" : "59584",
+      "null" : "0",
+      "top" : [ {
+        "item" : "12.04805",
+        "count" : "3"
+      }, {
+        "item" : "10.65034",
+        "count" : "3"
+      }, {
+        "item" : "10.98593",
+        "count" : "2"
+      }, {
+        "item" : "7.953526",
+        "count" : "2"
+      }, {
+        "item" : "13.99542",
+        "count" : "2"
+      }, {
+        "item" : "11.15687",
+        "count" : "2"
+      }, {
+        "item" : "18.5779",
+        "count" : "2"
+      }, {
+        "item" : "11.57063",
+        "count" : "2"
+      }, {
+        "item" : "12.96191",
+        "count" : "2"
+      }, {
+        "item" : "8.441658",
+        "count" : "2"
+      }, {
+        "item" : "10.21864",
+        "count" : "2"
+      }, {
+        "item" : "13.79585",
+        "count" : "2"
+      }, {
+        "item" : "16.69798",
+        "count" : "2"
+      }, {
+        "item" : "11.35464",
+        "count" : "2"
+      }, {
+        "item" : "8.80614",
+        "count" : "2"
+      }, {
+        "item" : "5.606134",
+        "count" : "2"
+      }, {
+        "item" : "13.50659",
+        "count" : "2"
+      }, {
+        "item" : "18.36608",
+        "count" : "2"
+      }, {
+        "item" : "16.73761",
+        "count" : "2"
+      }, {
+        "item" : "13.04154",
+        "count" : "2"
+      } ],
+      "smallest" : "0.9411998",
+      "count" : "59584",
+      "cardinality" : "59301"
+    },
+    "format" : {
+      "precision" : "5",
+      "align" : "right"
+    }
+  }, {
+    "id" : 406262443,
+    "name" : "Upper Confidence Limit",
+    "dataTypeName" : "number",
+    "description" : "",
+    "fieldName" : "upper95ci",
+    "position" : 10,
+    "renderTypeName" : "number",
+    "tableColumnId" : 80148985,
+    "cachedContents" : {
+      "largest" : "183.6116",
+      "non_null" : "59584",
+      "null" : "0",
+      "top" : [ {
+        "item" : "11.06144",
+        "count" : "3"
+      }, {
+        "item" : "11.56552",
+        "count" : "3"
+      }, {
+        "item" : "18.81385",
+        "count" : "2"
+      }, {
+        "item" : "10.07229",
+        "count" : "2"
+      }, {
+        "item" : "11.92412",
+        "count" : "2"
+      }, {
+        "item" : "13.55056",
+        "count" : "2"
+      }, {
+        "item" : "11.85927",
+        "count" : "2"
+      }, {
+        "item" : "23.05745",
+        "count" : "2"
+      }, {
+        "item" : "11.28708",
+        "count" : "2"
+      }, {
+        "item" : "14.50529",
+        "count" : "2"
+      }, {
+        "item" : "11.15531",
+        "count" : "2"
+      }, {
+        "item" : "14.35896",
+        "count" : "2"
+      }, {
+        "item" : "17.55177",
+        "count" : "2"
+      }, {
+        "item" : "8.431743",
+        "count" : "2"
+      }, {
+        "item" : "4.643459",
+        "count" : "2"
+      }, {
+        "item" : "13.86627",
+        "count" : "2"
+      }, {
+        "item" : "19.86157",
+        "count" : "2"
+      }, {
+        "item" : "17.15506",
+        "count" : "2"
+      }, {
+        "item" : "10.56924",
+        "count" : "2"
+      }, {
+        "item" : "15.52311",
+        "count" : "2"
+      } ],
+      "smallest" : "1.836408",
+      "count" : "59584",
+      "cardinality" : "59167"
+    },
+    "format" : {
+      "precision" : "5",
+      "align" : "right"
+    }
+  }, {
+    "id" : 406262441,
+    "name" : "Urban/Rural Category",
+    "dataTypeName" : "text",
+    "description" : "",
+    "fieldName" : "urbanrural",
+    "position" : 11,
+    "renderTypeName" : "text",
+    "tableColumnId" : 80148983,
+    "width" : 226,
+    "cachedContents" : {
+      "largest" : "Small Metro",
+      "non_null" : "59584",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Noncore",
+        "count" : "34561"
+      }, {
+        "item" : "Micropolitan",
+        "count" : "9177"
+      }, {
+        "item" : "Medium Metro",
+        "count" : "6099"
+      }, {
+        "item" : "Large Fringe Metro",
+        "count" : "4712"
+      }, {
+        "item" : "Small Metro",
+        "count" : "3838"
+      }, {
+        "item" : "Large Central Metro",
+        "count" : "1197"
+      } ],
+      "smallest" : "Large Central Metro",
+      "count" : "59584",
+      "cardinality" : "6"
+    },
+    "format" : { }
+  }, {
+    "id" : 406262440,
+    "name" : "Census Division",
+    "dataTypeName" : "number",
+    "description" : "",
+    "fieldName" : "censusdivision",
+    "position" : 12,
+    "renderTypeName" : "number",
+    "tableColumnId" : 80148982,
+    "width" : 192,
+    "cachedContents" : {
+      "largest" : "9",
+      "non_null" : "59584",
+      "null" : "0",
+      "top" : [ {
+        "item" : "4",
+        "count" : "11742"
+      }, {
+        "item" : "5",
+        "count" : "11172"
+      }, {
+        "item" : "7",
+        "count" : "8930"
+      }, {
+        "item" : "3",
+        "count" : "8303"
+      }, {
+        "item" : "6",
+        "count" : "6916"
+      }, {
+        "item" : "8",
+        "count" : "5263"
+      }, {
+        "item" : "9",
+        "count" : "3135"
+      }, {
+        "item" : "2",
+        "count" : "2850"
+      }, {
+        "item" : "1",
+        "count" : "1273"
+      } ],
+      "smallest" : "1",
+      "count" : "59584",
+      "cardinality" : "9"
+    },
+    "format" : {
+      "align" : "right"
+    }
+  } ],
+  "grants" : [ {
+    "inherited" : false,
+    "type" : "viewer",
+    "flags" : [ "public" ]
+  } ],
+  "license" : {
+    "name" : "Public Domain U.S. Government",
+    "termsLink" : "https://www.usa.gov/government-works"
+  },
+  "metadata" : {
+    "custom_fields" : {
+      "Data Quality" : {
+        "Suggested Citation" : "National Center for Health Statistics. NCHS - Drug Poisoning Mortality by County: United States. Date accessed [Last accessed date]. Available from https://data.cdc.gov/d/rpvx-m2md."
+      },
+      "Common Core" : {
+        "Contact Email" : "cdcinfo@cdc.gov",
+        "Homepage" : "https://www.cdc.gov/nchs/data-visualization/drug-poisoning-mortality/",
+        "Contact Name" : "National Center for Health Statistics",
+        "Issued" : "2019-04-29",
+        "Program Code" : "009:020",
+        "Geographic Coverage" : "United States",
+        "Publisher" : "National Center for Health Statistics",
+        "Bureau Code" : "009:20",
+        "Public Access Level" : "public"
+      },
+      "Common Core 3" : {
+        "Contact Email" : "cdcinfo@cdc.gov",
+        "Geographic Name" : "United States",
+        "Contact Name" : "National Center for Health Statistics",
+        "Program Code" : "009:020",
+        "Restriction Status" : "public",
+        "Publisher" : "National Center for Health Statistics",
+        "Bureau Code" : "009:20",
+        "Public Access Level" : "public"
+      }
+    },
+    "rowLabel" : "Model-based death rate by county, year, and census division",
+    "availableDisplayTypes" : [ "table", "fatrow", "page" ]
+  },
+  "owner" : {
+    "id" : "xfvr-ns68",
+    "displayName" : "NCHS",
+    "screenName" : "NCHS",
+    "type" : "interactive",
+    "flags" : [ "acceptedEula", "mayBeStoriesCoOwner" ]
+  },
+  "query" : { },
+  "rights" : [ "read" ],
+  "tableAuthor" : {
+    "id" : "xfvr-ns68",
+    "displayName" : "NCHS",
+    "screenName" : "NCHS",
+    "type" : "interactive",
+    "flags" : [ "acceptedEula", "mayBeStoriesCoOwner" ]
+  },
+  "tags" : [ "deaths", "drug poisoning", "mortality", "state", "national", "united states", "nchs" ],
+  "flags" : [ "default", "ownerMayBeContacted", "restorable", "restorePossibleForType" ]
+}

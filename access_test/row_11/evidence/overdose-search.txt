@@ -1,0 +1,619 @@
+{
+  "results" :
+    [
+      {
+        "resource" :
+          {
+            "name" : "Early Model-based Provisional Estimates of Drug Overdose, Suicide, and Transportation-related Deaths",
+            "id" : "v2g4-wqg2",
+            "resource_name" : null,
+            "parent_fxf" : [],
+            "description" : "This dataset provides model-based provisional estimates of the weekly numbers of drug overdose, suicide, and transportation-related deaths using “nowcasting” methods to account for the normal lag between the occurrence and reporting of these deaths. Estimates less than 10 are suppressed. These early model-based provisional estimates were generated using a multi-stage hierarchical Bayesian modeling process to generate smoothed estimates of the weekly numbers of death, accounting for reporting lags. These estimates are based on several assumptions about how the reporting lags have changed in recent months across different jurisdictions, and the resulting estimates differ from other sources of provisional mortality data.  For now, these estimates should be considered highly uncertain until further evaluations can be done to determine the validity of these assumptions about timeliness. The true patterns in reporting lags will not be known until data are finalized, typically 11–12 months after the end of the calendar year. Importantly, these estimates are not a replacement for monthly provisional drug overdose death counts, or quarterly provisional mortality estimates. For more detail about the nowcasting methods and models, see:\n\nRossen LM, Hedegaard H, Warner M, Ahmad FB, Sutton PD. Early provisional estimates of drug overdose, suicide, and transportation-related deaths: Nowcasting methods to account for reporting lags. Vital Statistics Rapid Release; no 11. Hyattsville, MD: National Center for Health Statistics. February 2021. DOI: https://doi.org/10.15620/ cdc:101132",
+            "attribution" : "National Center for Health Statistics",
+            "attribution_link" : null,
+            "contact_email" : "cdcinfo@cdc.gov",
+            "type" : "dataset",
+            "updatedAt" : "2026-09-23T00:13:08.000Z",
+            "createdAt" : "2021-02-27T00:07:54.000Z",
+            "metadata_updated_at" : "2026-09-23T00:13:08.000Z",
+            "data_updated_at" : "2022-02-04T17:45:09.000Z",
+            "page_views" :
+              {
+                "page_views_last_week" : 67,
+                "page_views_last_month" : 280,
+                "page_views_total" : 9120,
+                "page_views_last_week_log" : 6.08746284125034,
+                "page_views_last_month_log" : 8.134426320220927,
+                "page_views_total_log" : 13.15497629062574
+              },
+            "columns_name" :
+              [
+                "Rolling 4-Week Mean",
+                "Rolling 4-Week Lower",
+                "MMWR Week",
+                "MMWR Year",
+                "Upper Bound",
+                "Lower Bound",
+                "Median Number",
+                "State Abbreviation",
+                "State",
+                "Week Ending Date",
+                "Rolling 4-Week Upper",
+                "AnalysisDate",
+                "Outcome"
+              ],
+            "columns_field_name" :
+              [
+                "rolling4weekmean",
+                "rolling4weeklower",
+                "mmwrweek",
+                "mmwryear",
+                "upperbound",
+                "lowerbound",
+                "mediannumber",
+                "stateabb",
+                "state",
+                "weekending",
+                "rolling4weekupper",
+                "analysisdate",
+                "outcome"
+              ],
+            "columns_datatype" :
+              [
+                "Number",
+                "Number",
+                "Text",
+                "Text",
+                "Number",
+                "Number",
+                "Number",
+                "Text",
+                "Text",
+                "Calendar date",
+                "Number",
+                "Text",
+                "Text"
+              ],
+            "columns_description" :
+              [
+                "Posterior Predicted Median Number (Rolling 4-week average)",
+                "95% Credible Interval Lower Bound (Rolling 4-week average)",
+                "",
+                "",
+                "95% Credible Interval Upper Bound",
+                "95% Credible Interval Lower Bound",
+                "Posterior Predicted Median Number",
+                "",
+                "",
+                "Week of Death",
+                "95% Credible Interval Upper Bound (Rolling 4-week average)",
+                "Date of Analysis",
+                "Drug overdose, suicide, or transportation-related death"
+              ],
+            "columns_format" :
+              [
+                { "precision" : "2" },
+                { "precision" : "2" },
+                {},
+                {},
+                { "precision" : "2" },
+                { "precision" : "2" },
+                { "precision" : "2" },
+                {},
+                {},
+                { "view" : "date" },
+                { "precision" : "2" },
+                {},
+                {}
+              ],
+            "download_count" : 5894,
+            "provenance" : "official",
+            "lens_view_type" : "tabular",
+            "lens_display_type" : "table",
+            "locked" : false,
+            "backend" : "nbe",
+            "blob_mime_type" : null,
+            "hide_from_data_json" : false,
+            "publication_date" : "2021-09-02T15:47:39.000Z"
+          },
+        "classification" :
+          {
+            "categories" : [],
+            "tags" : [],
+            "domain_category" : "National Center for Health Statistics",
+            "domain_tags" :
+              [
+                "drug overdose",
+                "weekly",
+                "united states",
+                "transport accidents",
+                "deaths",
+                "mortality",
+                "state",
+                "suicide",
+                "nchs",
+                "nowcasting",
+                "nvss",
+                "provisional",
+                "vsrr"
+              ],
+            "domain_metadata" :
+              [
+                {
+                  "key" : "Common-Core_Contact-Email",
+                  "value" : "cdcinfo@cdc.gov"
+                },
+                { "key" : "Common-Core_Program-Code", "value" : "009:020" },
+                {
+                  "key" : "Common-Core_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core_Publisher",
+                  "value" : "National Center for Health Statistics"
+                },
+                {
+                  "key" : "Common-Core_Homepage",
+                  "value" : "https://www.cdc.gov/nchs/nvss/index.htm"
+                },
+                { "key" : "Common-Core_Bureau-Code", "value" : "009:20" },
+                { "key" : "Common-Core_Issued", "value" : "2021-02-26" },
+                {
+                  "key" : "Common-Core_Contact-Name",
+                  "value" : "National Center for Health Statistics"
+                },
+                {
+                  "key" : "Data-Quality_Update-Frequency",
+                  "value" : "irregular"
+                },
+                {
+                  "key" : "Data-Quality_Suggested-Citation",
+                  "value" : "National Center for Health Statistics. Early Model-based Provisional Estimates of Drug Overdose, Suicide, and Transportation-related Deaths. Date accessed [Last accessed date]. Available from https://data.cdc.gov/d/v2g4-wqg2."
+                },
+                {
+                  "key" : "Common-Core-3_Restriction-Status",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core-3_Contact-Email",
+                  "value" : "cdcinfo@cdc.gov"
+                },
+                { "key" : "Common-Core-3_Program-Code", "value" : "009:020" },
+                {
+                  "key" : "Common-Core-3_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core-3_Publisher",
+                  "value" : "National Center for Health Statistics"
+                },
+                { "key" : "Common-Core-3_Bureau-Code", "value" : "009:20" },
+                {
+                  "key" : "Common-Core-3_Contact-Name",
+                  "value" : "National Center for Health Statistics"
+                }
+              ]
+          },
+        "metadata" :
+          {
+            "domain" : "data.cdc.gov",
+            "license" : "Public Domain U.S. Government"
+          },
+        "permalink" : "https://data.cdc.gov/d/v2g4-wqg2",
+        "link" : "https://data.cdc.gov/National-Center-for-Health-Statistics/Early-Model-based-Provisional-Estimates-of-Drug-Ov/v2g4-wqg2",
+        "owner" :
+          {
+            "id" : "ki96-txhe",
+            "user_type" : "interactive",
+            "display_name" : "NCHS"
+          },
+        "creator" :
+          {
+            "id" : "ki96-txhe",
+            "user_type" : "interactive",
+            "display_name" : "NCHS"
+          }
+      },
+      {
+        "resource" :
+          {
+            "name" : "Mapping Injury, Overdose, and Violence - County",
+            "id" : "psx4-wq38",
+            "resource_name" : null,
+            "parent_fxf" : [],
+            "description" : "This file contains death counts and death rates for drug overdose, suicide, homicide and firearm injuries by county of residence (additional datasets exist for other levels of geography). The data is grouped by 2 different time periods including yearly and trailing twelve months. Please see data dictionary for intents and mechanisms included in each measure. \n\n \n\nWhen there are 1-9 deaths in an area, CDC uses a Bayesian model to calculate rates. A Bayesian model is a type of statistical model often used in geographic analysis. This model can improve stability of the rates in lower population areas and protects privacy by taking into account information from neighboring areas.",
+            "attribution" : "CDC National Center for Injury Prevention and Control (NCIPC) based on National Center for Health Statistics (NCHS), National Vital Statistics System (NVSS) data",
+            "attribution_link" : "https://www.cdc.gov/injury-violence-data/data-vis/index.html",
+            "contact_email" : "injurydashboard@cdc.gov",
+            "type" : "dataset",
+            "updatedAt" : "2026-11-05T22:35:13.000Z",
+            "createdAt" : "2024-12-09T22:36:05.000Z",
+            "metadata_updated_at" : "2026-09-22T22:42:04.000Z",
+            "data_updated_at" : "2026-11-05T22:35:13.000Z",
+            "page_views" :
+              {
+                "page_views_last_week" : 464,
+                "page_views_last_month" : 2701,
+                "page_views_total" : 21381,
+                "page_views_last_week_log" : 8.861086905995393,
+                "page_views_last_month_log" : 11.399811959325685,
+                "page_views_total_log" : 14.384109183736607
+              },
+            "columns_name" :
+              [
+                "Period",
+                "Intent",
+                "TTM_Date_Range",
+                "ST_GEOID",
+                "Rate_M",
+                "Data_As_Of",
+                "GEOID",
+                "NAME",
+                "ST_NAME",
+                "Count",
+                "Rate",
+                "Rate_M_CI"
+              ],
+            "columns_field_name" :
+              [
+                "period",
+                "intent",
+                "ttm_date_range",
+                "st_geoid",
+                "rate_m",
+                "data_as_of",
+                "geoid",
+                "name",
+                "st_name",
+                "count_sup",
+                "rate",
+                "rate_m_ci"
+              ],
+            "columns_datatype" :
+              [
+                "Text",
+                "Text",
+                "Text",
+                "Text",
+                "Number",
+                "Calendar date",
+                "Text",
+                "Text",
+                "Text",
+                "Text",
+                "Number",
+                "Text"
+              ],
+            "columns_description" :
+              [
+                "Time period of analysis, year or TTM (trailing twelve months)",
+                "Indicator of interest (All_Homicide, All_Suicide, Drug_OD, FA_Deaths, FA_Homicide, FA_Suicide)",
+                "Date range of trailing twelve month (TTM) period",
+                "State FIPS code",
+                "Flag if rate is modeled",
+                "Date of analysis",
+                "Full name of county",
+                "Full name of county",
+                "Full name of state",
+                "Count of deaths",
+                "Rate of deaths per 100,000 people",
+                "Credible interval for rate if rate is modeled "
+              ],
+            "columns_format" :
+              [
+                {},
+                {},
+                {},
+                { "decimalSeparator" : ".", "groupSeparator" : "," },
+                { "decimalSeparator" : ".", "groupSeparator" : "," },
+                { "view" : "date" },
+                { "decimalSeparator" : ".", "groupSeparator" : "," },
+                {},
+                {},
+                {},
+                { "decimalSeparator" : ".", "groupSeparator" : "," },
+                {}
+              ],
+            "download_count" : 4994,
+            "provenance" : "official",
+            "lens_view_type" : "tabular",
+            "lens_display_type" : "table",
+            "locked" : false,
+            "backend" : "nbe",
+            "blob_mime_type" : null,
+            "hide_from_data_json" : false,
+            "publication_date" : "2025-01-13T20:06:45.000Z"
+          },
+        "classification" :
+          {
+            "categories" : [],
+            "tags" : [],
+            "domain_category" : "Injury & Violence",
+            "domain_tags" :
+              [
+                "drug overdose",
+                "nchs",
+                "homicide",
+                "firearm injury",
+                "suicide",
+                "deaths",
+                "mortality"
+              ],
+            "domain_metadata" :
+              [
+                {
+                  "key" : "Common-Core_Contact-Email",
+                  "value" : "injurydashboard@cdc.gov"
+                },
+                { "key" : "Common-Core_Program-Code", "value" : "009:033" },
+                {
+                  "key" : "Common-Core_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core_Temporal-Applicability",
+                  "value" : "2019-01-01/Present "
+                },
+                {
+                  "key" : "Common-Core_Update-Frequency",
+                  "value" : "Monthly"
+                },
+                { "key" : "Common-Core_Bureau-Code", "value" : "009:20" },
+                { "key" : "Common-Core_Contact-Name", "value" : "NCIPC" },
+                {
+                  "key" : "Data-Quality_Suggested-Citation",
+                  "value" : "Centers for Disease Control and Prevention, National Center for Injury Prevention and Control, Mapping Injury, Overdose, and Violence Dashboard (version date: [Month][Date], [Year]) Available at: https://www.cdc.gov/injury-violence-data/data-vis/index.html"
+                },
+                {
+                  "key" : "Data-Quality_Geographic-Unit-of-Analysis",
+                  "value" : "County"
+                },
+                {
+                  "key" : "Common-Core-3_Restriction-Status",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core-3_Contact-Email",
+                  "value" : "injurydashboard@cdc.gov"
+                },
+                { "key" : "Common-Core-3_Program-Code", "value" : "009:033" },
+                {
+                  "key" : "Common-Core-3_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core-3_Temporal-Applicability",
+                  "value" : "2019-01-01/Present "
+                },
+                {
+                  "key" : "Common-Core-3_Update-Frequency",
+                  "value" : "Monthly"
+                },
+                { "key" : "Common-Core-3_Bureau-Code", "value" : "009:20" },
+                { "key" : "Common-Core-3_Contact-Name", "value" : "NCIPC" }
+              ]
+          },
+        "metadata" :
+          {
+            "domain" : "data.cdc.gov",
+            "license" : "Public Domain U.S. Government"
+          },
+        "permalink" : "https://data.cdc.gov/d/psx4-wq38",
+        "link" : "https://data.cdc.gov/Injury-Violence/Mapping-Injury-Overdose-and-Violence-County/psx4-wq38",
+        "owner" :
+          {
+            "id" : "jeb5-35de",
+            "user_type" : "interactive",
+            "display_name" : "NCIPC Injury Dashboard"
+          },
+        "creator" :
+          {
+            "id" : "jeb5-35de",
+            "user_type" : "interactive",
+            "display_name" : "NCIPC Injury Dashboard"
+          }
+      },
+      {
+        "resource" :
+          {
+            "name" : "Mapping Injury, Overdose, and Violence - Census Tract",
+            "id" : "4day-mt2f",
+            "resource_name" : null,
+            "parent_fxf" : [],
+            "description" : "This file contains death counts and death rates for drug overdose, suicide, homicide and firearm injuries by census tract of residence (additional datasets exist for other levels of geography). The data is grouped by 2 different time periods including yearly and trailing twelve months. Please see data dictionary for intents and mechanisms included in each measure. \n\n \n\nWhen there are 1-9 deaths in an area, CDC uses a Bayesian model to calculate rates. A Bayesian model is a type of statistical model often used in geographic analysis. This model can improve stability of the rates in lower population areas and protects privacy by taking into account information from neighboring areas.",
+            "attribution" : "CDC National Center for Injury Prevention and Control (NCIPC) based on National Center for Health Statistics (NCHS), National Vital Statistics System (NVSS) data",
+            "attribution_link" : "https://www.cdc.gov/injury-violence-data/data-vis/index.html",
+            "contact_email" : "injurydashboard@cdc.gov",
+            "type" : "dataset",
+            "updatedAt" : "2026-11-05T23:36:01.000Z",
+            "createdAt" : "2024-12-09T22:46:30.000Z",
+            "metadata_updated_at" : "2026-09-23T00:09:44.000Z",
+            "data_updated_at" : "2026-11-05T23:36:01.000Z",
+            "page_views" :
+              {
+                "page_views_last_week" : 83,
+                "page_views_last_month" : 460,
+                "page_views_total" : 15514,
+                "page_views_last_week_log" : 6.39231742277876,
+                "page_views_last_month_log" : 8.848622940429339,
+                "page_views_total_log" : 13.921376076416083
+              },
+            "columns_name" :
+              [
+                "Rate_M_CI",
+                "Rate_M",
+                "Rate",
+                "ST_GEOID",
+                "GEOID",
+                "TTM_Date_Range",
+                "NAME",
+                "Data_As_Of",
+                "Count",
+                "Period",
+                "Intent",
+                "ST_NAME"
+              ],
+            "columns_field_name" :
+              [
+                "rate_m_ci",
+                "rate_m",
+                "rate",
+                "st_geoid",
+                "geoid",
+                "ttm_date_range",
+                "name",
+                "data_as_of",
+                "count_sup",
+                "period",
+                "intent",
+                "st_name"
+              ],
+            "columns_datatype" :
+              [
+                "Text",
+                "Number",
+                "Number",
+                "Text",
+                "Text",
+                "Text",
+                "Text",
+                "Calendar date",
+                "Text",
+                "Text",
+                "Text",
+                "Text"
+              ],
+            "columns_description" :
+              [
+                "Credible interval for rate if rate is modeled",
+                "Flag if rate is modeled",
+                "Rate of deaths per 100,000 people ",
+                "State FIPS code ",
+                "Unique census tract aggregation ID ",
+                "Date range of trailing twelve month (TTM) period",
+                "List of census tract FIPS codes included in aggregation",
+                "Date of analysis ",
+                "Count of deaths ",
+                "Time period of analysis, year or TTM (trailing twelve months)",
+                "Indicator of interest (All_Homicide, All_Suicide, Drug_OD, FA_Deaths, FA_Homicide, FA_Suicide) ",
+                "Full name of state "
+              ],
+            "columns_format" :
+              [
+                {},
+                { "decimalSeparator" : ".", "groupSeparator" : "," },
+                { "decimalSeparator" : ".", "groupSeparator" : "," },
+                { "decimalSeparator" : ".", "groupSeparator" : "," },
+                {},
+                {},
+                { "decimalSeparator" : ".", "groupSeparator" : "," },
+                { "view" : "date" },
+                {},
+                {},
+                {},
+                {}
+              ],
+            "download_count" : 2103,
+            "provenance" : "official",
+            "lens_view_type" : "tabular",
+            "lens_display_type" : "table",
+            "locked" : false,
+            "backend" : "nbe",
+            "blob_mime_type" : null,
+            "hide_from_data_json" : false,
+            "publication_date" : "2025-01-13T20:16:02.000Z"
+          },
+        "classification" :
+          {
+            "categories" : [],
+            "tags" : [],
+            "domain_category" : "Injury & Violence",
+            "domain_tags" :
+              [
+                "firearm injury",
+                "deaths",
+                "drug overdose",
+                "suicide",
+                "homicide",
+                "mortality",
+                "nchs"
+              ],
+            "domain_metadata" :
+              [
+                {
+                  "key" : "Common-Core_Contact-Email",
+                  "value" : "injurydashboard@cdc.gov"
+                },
+                { "key" : "Common-Core_Program-Code", "value" : "009:033" },
+                {
+                  "key" : "Common-Core_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core_Temporal-Applicability",
+                  "value" : "2022-01-01/Present "
+                },
+                {
+                  "key" : "Common-Core_Update-Frequency",
+                  "value" : "Monthly"
+                },
+                { "key" : "Common-Core_Bureau-Code", "value" : "009:20" },
+                { "key" : "Common-Core_Contact-Name", "value" : "NCIPC" },
+                {
+                  "key" : "Data-Quality_Suggested-Citation",
+                  "value" : "Centers for Disease Control and Prevention, National Center for Injury Prevention and Control, Mapping Injury, Overdose, and Violence Dashboard (version date: [Month][Date], [Year]) Available at: https://www.cdc.gov/injury-violence-data/data-vis/index.html"
+                },
+                {
+                  "key" : "Data-Quality_Geographic-Unit-of-Analysis",
+                  "value" : "Census Tract and Census Tract Aggregation"
+                },
+                {
+                  "key" : "Common-Core-3_Restriction-Status",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core-3_Contact-Email",
+                  "value" : "injurydashboard@cdc.gov"
+                },
+                { "key" : "Common-Core-3_Program-Code", "value" : "009:033" },
+                {
+                  "key" : "Common-Core-3_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core-3_Temporal-Applicability",
+                  "value" : "2022-01-01/Present "
+                },
+                {
+                  "key" : "Common-Core-3_Update-Frequency",
+                  "value" : "Monthly"
+                },
+                { "key" : "Common-Core-3_Bureau-Code", "value" : "009:20" },
+                { "key" : "Common-Core-3_Contact-Name", "value" : "NCIPC" }
+              ]
+          },
+        "metadata" :
+          {
+            "domain" : "data.cdc.gov",
+            "license" : "Public Domain U.S. Government"
+          },
+        "permalink" : "https://data.cdc.gov/d/4day-mt2f",
+        "link" : "https://data.cdc.gov/Injury-Violence/Mapping-Injury-Overdose-and-Violence-Census-Tract/4day-mt2f",
+        "owner" :
+          {
+            "id" : "jeb5-35de",
+            "user_type" : "interactive",
+            "display_name" : "NCIPC Injury Dashboard"
+          },
+        "creator" :
+          {
+            "id" : "jeb5-35de",
+            "user_type" : "interactive",
+            "display_name" : "NCIPC Injury Dashboard"
+          }
+      }
+    ],
+  "resultSetSize" : 3,
+  "timings" : { "serviceMillis" : 27, "searchMillis" : [ 12, 7 ] },
+  "warnings" : []
+}

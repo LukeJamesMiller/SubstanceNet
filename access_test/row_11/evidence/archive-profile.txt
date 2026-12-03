@@ -1,0 +1,537 @@
+{
+  "id" : "hgsm-je2r",
+  "name" : "NCHS - Drug Poisoning Mortality by County: United States - hfis-5bw4 - Archive Repository",
+  "assetType" : "dataset",
+  "averageRating" : 0,
+  "createdAt" : 1614306732,
+  "description" : "This dataset tracks the updates made on the dataset \"NCHS - Drug Poisoning Mortality by County: United States\" as a repository for previous versions of the data and metadata.",
+  "diciBackend" : false,
+  "displayType" : "table",
+  "downloadCount" : 84,
+  "hideFromCatalog" : true,
+  "hideFromDataJson" : true,
+  "locked" : false,
+  "newBackend" : true,
+  "numberOfComments" : 0,
+  "oid" : 36561360,
+  "provenance" : "official",
+  "publicationAppendEnabled" : false,
+  "publicationDate" : 1614306733,
+  "publicationGroup" : 18088531,
+  "publicationStage" : "published",
+  "rowIdentifierColumnId" : 526829692,
+  "rowsUpdatedAt" : 1790160984,
+  "rowsUpdatedBy" : "a9gh-n599",
+  "tableId" : 18088531,
+  "totalTimesRated" : 0,
+  "viewCount" : 358,
+  "viewLastModified" : 1614306736,
+  "viewType" : "tabular",
+  "approvals" : [ {
+    "reviewedAt" : 1614306735,
+    "reviewedAutomatically" : false,
+    "state" : "approved",
+    "submissionId" : 3300074,
+    "submissionObject" : "public_audience_request",
+    "submissionOutcome" : "change_audience",
+    "submittedAt" : 1614306733,
+    "targetAudience" : "public",
+    "workflowId" : 2688,
+    "reviewer" : {
+      "id" : "a9gh-n599",
+      "displayName" : "Tyler Service Account - HHS"
+    },
+    "submissionDetails" : {
+      "permissionType" : "READ"
+    },
+    "submissionOutcomeApplication" : {
+      "endedAt" : 1614306735,
+      "failureCount" : 0,
+      "startedAt" : 1614306735,
+      "status" : "success"
+    },
+    "submitter" : {
+      "id" : "a9gh-n599",
+      "displayName" : "Tyler Service Account - HHS"
+    }
+  } ],
+  "clientContext" : {
+    "clientContextVariables" : [ ],
+    "inheritedVariables" : { }
+  },
+  "columns" : [ {
+    "id" : 526829692,
+    "name" : "Update Date",
+    "dataTypeName" : "calendar_date",
+    "description" : "Date dataset was updated (in US Eastern time)",
+    "fieldName" : "update_date",
+    "position" : 1,
+    "renderTypeName" : "calendar_date",
+    "tableColumnId" : 131617436,
+    "cachedContents" : {
+      "non_null" : "15",
+      "largest" : "2026-09-23T00:01:56.000",
+      "null" : "0",
+      "top" : [ {
+        "item" : "2022-03-27T00:00:21.000",
+        "count" : "1"
+      }, {
+        "item" : "2026-09-23T00:01:56.000",
+        "count" : "1"
+      }, {
+        "item" : "2025-07-16T13:34:37.000",
+        "count" : "1"
+      }, {
+        "item" : "2025-04-22T00:02:17.000",
+        "count" : "1"
+      }, {
+        "item" : "2022-03-31T00:01:00.000",
+        "count" : "1"
+      }, {
+        "item" : "2023-07-25T16:32:49.000",
+        "count" : "1"
+      }, {
+        "item" : "2025-06-27T11:50:35.000",
+        "count" : "1"
+      }, {
+        "item" : "2021-03-12T18:12:16.000",
+        "count" : "1"
+      }, {
+        "item" : "2021-11-23T12:19:24.000",
+        "count" : "1"
+      }, {
+        "item" : "2025-07-11T10:23:10.000",
+        "count" : "1"
+      }, {
+        "item" : "2026-07-07T00:04:30.000",
+        "count" : "1"
+      }, {
+        "item" : "2022-02-16T23:00:22.000",
+        "count" : "1"
+      }, {
+        "item" : "2026-08-05T00:05:33.000",
+        "count" : "1"
+      }, {
+        "item" : "2023-04-21T00:00:43.000",
+        "count" : "1"
+      }, {
+        "item" : "2021-02-25T21:32:16.000",
+        "count" : "1"
+      } ],
+      "smallest" : "2021-02-25T21:32:16.000",
+      "count" : "15",
+      "cardinality" : "15"
+    },
+    "format" : { }
+  }, {
+    "id" : 526829693,
+    "name" : "Days Since Update",
+    "dataTypeName" : "number",
+    "description" : "Days between updates (reported in whole days)",
+    "fieldName" : "days_since_update",
+    "position" : 2,
+    "renderTypeName" : "number",
+    "tableColumnId" : 131617437,
+    "cachedContents" : {
+      "non_null" : "15",
+      "largest" : "637",
+      "null" : "0",
+      "top" : [ {
+        "item" : "0",
+        "count" : "3"
+      }, {
+        "item" : "637",
+        "count" : "1"
+      }, {
+        "item" : "85",
+        "count" : "1"
+      }, {
+        "item" : "356",
+        "count" : "1"
+      }, {
+        "item" : "5",
+        "count" : "1"
+      }, {
+        "item" : "256",
+        "count" : "1"
+      }, {
+        "item" : "4",
+        "count" : "1"
+      }, {
+        "item" : "386",
+        "count" : "1"
+      }, {
+        "item" : "29",
+        "count" : "1"
+      }, {
+        "item" : "15",
+        "count" : "1"
+      }, {
+        "item" : "49",
+        "count" : "1"
+      }, {
+        "item" : "95",
+        "count" : "1"
+      }, {
+        "item" : "39",
+        "count" : "1"
+      } ],
+      "smallest" : "0",
+      "count" : "15",
+      "cardinality" : "15"
+    },
+    "format" : { }
+  }, {
+    "id" : 526829694,
+    "name" : "User",
+    "dataTypeName" : "text",
+    "description" : "User who made the update",
+    "fieldName" : "user",
+    "position" : 3,
+    "renderTypeName" : "text",
+    "tableColumnId" : 131617438,
+    "cachedContents" : {
+      "non_null" : "15",
+      "largest" : "Tyler Service Account - HHS",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Tyler Service Account - HHS",
+        "count" : "15"
+      } ],
+      "smallest" : "Tyler Service Account - HHS",
+      "count" : "15",
+      "cardinality" : "15"
+    },
+    "format" : { }
+  }, {
+    "id" : 526829695,
+    "name" : "Rows",
+    "dataTypeName" : "number",
+    "description" : "Count of rows in the update",
+    "fieldName" : "rows",
+    "position" : 4,
+    "renderTypeName" : "number",
+    "tableColumnId" : 131617439,
+    "cachedContents" : {
+      "non_null" : "0",
+      "null" : "15",
+      "count" : "15",
+      "cardinality" : "15"
+    },
+    "format" : { }
+  }, {
+    "id" : 526829696,
+    "name" : "Row Change",
+    "dataTypeName" : "number",
+    "description" : "Difference in row count",
+    "fieldName" : "row_change",
+    "position" : 5,
+    "renderTypeName" : "number",
+    "tableColumnId" : 131617440,
+    "cachedContents" : {
+      "non_null" : "0",
+      "null" : "15",
+      "count" : "15",
+      "cardinality" : "15"
+    },
+    "format" : { }
+  }, {
+    "id" : 526829697,
+    "name" : "Columns",
+    "dataTypeName" : "number",
+    "description" : "Count of columns in the update",
+    "fieldName" : "columns",
+    "position" : 6,
+    "renderTypeName" : "number",
+    "tableColumnId" : 131617441,
+    "cachedContents" : {
+      "non_null" : "0",
+      "null" : "15",
+      "count" : "15",
+      "cardinality" : "15"
+    },
+    "format" : { }
+  }, {
+    "id" : 526829698,
+    "name" : "Column Change",
+    "dataTypeName" : "number",
+    "description" : "Difference in column count",
+    "fieldName" : "column_change",
+    "position" : 7,
+    "renderTypeName" : "number",
+    "tableColumnId" : 131617442,
+    "cachedContents" : {
+      "non_null" : "0",
+      "null" : "15",
+      "count" : "15",
+      "cardinality" : "15"
+    },
+    "format" : { }
+  }, {
+    "id" : 526829699,
+    "name" : "Metadata Published",
+    "dataTypeName" : "text",
+    "description" : "Metadata in update",
+    "fieldName" : "metadata_published",
+    "position" : 8,
+    "renderTypeName" : "text",
+    "tableColumnId" : 131617443,
+    "cachedContents" : {
+      "non_null" : "15",
+      "largest" : "{\"name\": \"NCHS - Drug Poisoning Mortality by County: United States\", \"description\": \"This dataset describes drug poisoning deaths at the U.S. and state level by selected demographic characteristics, and includes age-adjusted death rates for drug poisoning. \\n\\nDeaths are classified using the International Classification of Diseases, Tenth Revision (ICD\\u201310). Drug-poisoning deaths are defined as having ICD\\u201310 underlying cause-of-death codes X40\\u2013X44 (unintentional), X60\\u2013X64 (suicide), X85 (homicide), or Y10\\u2013Y14 (undetermined intent).\\n\\nEstimates are based on the National Vital Statistics System multiple cause-of-death mortality files (1). Age-adjusted death rates (deaths per 100,000 U.S. standard population for 2000) are calculated using the direct method. Populations used for computing death rates for 2011\\u20132017 are postcensal estimates based on the 2010 U.S. census. Rates for census years are based on populations enumerated in the corresponding censuses. Rates for noncensus years before 2010 are revised using updated intercensal population estimates and may differ from rates previously published.\\n\\nDeath rates for some states and years may be low due to a high number of unresolved pending cases or misclassification of ICD\\u201310 codes for unintentional poisoning as R99, \\u201cOther ill-defined and unspecified causes of mortality\\u201d (2). For example, this issue is known to affect New Jersey in 2009 and West Virginia in 2005 and 2009 but also may affect other years and other states. Drug poisoning death rates may be underestimated in those instances.\\n\\nREFERENCES\\n1. National Center for Health Statistics. National Vital Statistics System: Mortality data. Available from: http://www.cdc.gov/nchs/deaths.htm.\\n\\n2. CDC. CDC Wonder: Underlying cause of death 1999\\u20132016. Available from: http://wonder.cdc.gov/wonder/help/ucd.html.\", \"additionalAccessPoints\": [{\"urls\": {\"text/csv\": \"https://data.cdc.gov/api/views/rpvx-m2md/rows.csv?accessType=DOWNLOAD\"}}, {\"urls\": {\"application/rdf+xml\": \"https://data.cdc.gov/api/views/rpvx-m2md/rows.rdf?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/rpvx-m2md/columns.rdf\", \"describedByType\": \"application/rdf+xml\"}, {\"urls\": {\"application/json\": \"https://data.cdc.gov/api/views/rpvx-m2md/rows.json?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/rpvx-m2md/columns.json\", \"describedByType\": \"application/json\"}, {\"urls\": {\"application/xml\": \"https://data.cdc.gov/api/views/rpvx-m2md/rows.xml?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/rpvx-m2md/columns.xml\", \"describedByType\": \"application/xml\"}], \"Archive Repository\": \"https://healthdata.gov/d/hgsm-je2r\", \"Homepage\": \"https://www.cdc.gov/nchs/data-visualization/drug-poisoning-mortality/\", \"Contact Name\": \"National Center for Health Statistics\", \"License\": \"https://www.usa.gov/government-works\", \"Program Code\": \"009:020\", \"Publisher\": \"Centers for Disease Control and Prevention\", \"Bureau Code\": \"009:20\", \"Contact Email\": \"cdcinfo@cdc.gov\", \"Issued\": \"2019-04-29\", \"Last Update\": \"2025-04-21\", \"Theme\": \"National Center for Health Statistics\", \"Unique Identifier\": \"https://data.cdc.gov/api/views/rpvx-m2md\", \"Geographic Coverage\": \"United States\", \"Public Access Level\": \"public\", \"Is Harvested Data\": \"Yes\", \"Harvest Source URI\": \"https://data.cdc.gov/data.json\", \"Last Harvest Performed\": \"2025-04-22T04:01:29.279018Z\", \"Harvest Source Title\": \"data.cdc.gov\"}",
+      "null" : "0",
+      "top" : [ {
+        "item" : "{\"name\": \"NCHS - Drug Poisoning Mortality by County: United States\", \"description\": \"This dataset describes drug poisoning deaths at the U.S. and state level by selected demographic characteristics, and includes age-adjusted death rates for drug poisoning. \\n\\nDeaths are classified using the International Classification of Diseases, Tenth Revision (ICD\\u201310). Drug-poisoning deaths are defined as having ICD\\u201310 underlying cause-of-death codes X40\\u2013X44 (unintentional), X60\\u2013X64 (suicide), X85 (homicide), or Y10\\u2013Y14 (undetermined intent).\\n\\nEstimates are based on the National Vital Statistics System multiple cause-of-death mortality files (1). Age-adjusted death rates (deaths per 100,000 U.S. standard population for 2000) are calculated using the direct method. Populations used for computing death rates for 2011\\u20132017 are postcensal estimates based on the 2010 U.S. census. Rates for census years are based on populations enumerated in the corresponding censuses. Rates for noncensus years before 2010 are revised using updated intercensal population estimates and may differ from rates previously published.\\n\\nDeath rates for some states and years may be low due to a high number of unresolved pending cases or misclassification of ICD\\u201310 codes for unintentional poisoning as R99, \\u201cOther ill-defined and unspecified causes of mortality\\u201d (2). For example, this issue is known to affect New Jersey in 2009 and West Virginia in 2005 and 2009 but also may affect other years and other states. Drug poisoning death rates may be underestimated in those instances.\\n\\nREFERENCES\\n1. National Center for Health Statistics. National Vital Statistics System: Mortality data. Available from: http://www.cdc.gov/nchs/deaths.htm.\\n\\n2. CDC. CDC Wonder: Underlying cause of death 1999\\u20132016. Available from: http://wonder.cdc.gov/wonder/help/ucd.html.\", \"additionalAccessPoints\": [{\"urls\": {\"text/csv\": \"https://data.cdc.gov/api/views/rpvx-m2md/rows.csv?accessType=DOWNLOAD\"}}, {\"urls\": {\"application/rdf+xml\": \"https://data.cdc.gov/api/views/rpvx-m2md/rows.rdf?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/rpvx-m2md/columns.rdf\", \"describedByType\": \"application/rdf+xml\"}, {\"urls\": {\"application/json\": \"https://data.cdc.gov/api/views/rpvx-m2md/rows.json?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/rpvx-m2md/columns.json\", \"describedByType\": \"application/json\"}, {\"urls\": {\"application/xml\": \"https://data.cdc.gov/api/views/rpvx-m2md/rows.xml?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/rpvx-m2md/columns.xml\", \"describedByType\": \"application/xml\"}], \"Archive Repository\": \"https://healthdata.gov/d/hgsm-je2r\", \"Homepage\": \"https://www.cdc.gov/nchs/data-visualization/drug-poisoning-mortality/\", \"Contact Name\": \"National Center for Health Statistics\", \"License\": \"https://www.usa.gov/government-works\", \"Program Code\": \"009:020\", \"Publisher\": \"Centers for Disease Control and Prevention\", \"Bureau Code\": \"009:20\", \"Contact Email\": \"cdcinfo@cdc.gov\", \"Issued\": \"2019-04-29\", \"Last Update\": \"2025-04-21\", \"Theme\": \"National Center for Health Statistics\", \"Unique Identifier\": \"https://data.cdc.gov/api/views/rpvx-m2md\", \"Geographic Coverage\": \"United States\", \"Public Access Level\": \"public\", \"Is Harvested Data\": \"Yes\", \"Harvest Source URI\": \"https://data.cdc.gov/data.json\", \"Last Harvest Performed\": \"2025-04-22T04:01:29.279018Z\", \"Harvest Source Title\": \"data.cdc.gov\"}",
+        "count" : "4"
+      }, {
+        "item" : "{\"name\": \"NCHS - Drug Poisoning Mortality by County: United States\", \"description\": \"This dataset describes drug poisoning deaths at the U.S. and state level by selected demographic characteristics, and includes age-adjusted death rates for drug poisoning. \\n\\nDeaths are classified using the International Classification of Diseases, Tenth Revision (ICD\\u201310). Drug-poisoning deaths are defined as having ICD\\u201310 underlying cause-of-death codes X40\\u2013X44 (unintentional), X60\\u2013X64 (suicide), X85 (homicide), or Y10\\u2013Y14 (undetermined intent).\\n\\nEstimates are based on the National Vital Statistics System multiple cause-of-death mortality files (1). Age-adjusted death rates (deaths per 100,000 U.S. standard population for 2000) are calculated using the direct method. Populations used for computing death rates for 2011\\u20132017 are postcensal estimates based on the 2010 U.S. census. Rates for census years are based on populations enumerated in the corresponding censuses. Rates for noncensus years before 2010 are revised using updated intercensal population estimates and may differ from rates previously published.\\n\\nDeath rates for some states and years may be low due to a high number of unresolved pending cases or misclassification of ICD\\u201310 codes for unintentional poisoning as R99, \\u201cOther ill-defined and unspecified causes of mortality\\u201d (2). For example, this issue is known to affect New Jersey in 2009 and West Virginia in 2005 and 2009 but also may affect other years and other states. Drug poisoning death rates may be underestimated in those instances.\\n\\nREFERENCES\\n1. National Center for Health Statistics. National Vital Statistics System: Mortality data. Available from: http://www.cdc.gov/nchs/deaths.htm.\\n\\n2. CDC. CDC Wonder: Underlying cause of death 1999\\u20132016. Available from: http://wonder.cdc.gov/wonder/help/ucd.html.\", \"additionalAccessPoints\": [{\"urls\": {\"text/csv\": \"https://data.cdc.gov/api/views/rpvx-m2md/rows.csv?accessType=DOWNLOAD\"}}, {\"urls\": {\"application/rdf+xml\": \"https://data.cdc.gov/api/views/rpvx-m2md/rows.rdf?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/rpvx-m2md/columns.rdf\", \"describedByType\": \"application/rdf+xml\"}, {\"urls\": {\"application/json\": \"https://data.cdc.gov/api/views/rpvx-m2md/rows.json?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/rpvx-m2md/columns.json\", \"describedByType\": \"application/json\"}, {\"urls\": {\"application/xml\": \"https://data.cdc.gov/api/views/rpvx-m2md/rows.xml?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/rpvx-m2md/columns.xml\", \"describedByType\": \"application/xml\"}], \"Archive Repository\": \"https://healthdata.gov/d/hgsm-je2r\", \"Homepage\": \"https://www.cdc.gov/nchs/data-visualization/drug-poisoning-mortality/\", \"Contact Name\": \"National Center for Health Statistics\", \"License\": \"https://www.usa.gov/government-works\", \"Program Code\": \"009:020\", \"Publisher\": \"Centers for Disease Control and Prevention\", \"Bureau Code\": \"009:20\", \"Contact Email\": \"cdcinfo@cdc.gov\", \"Issued\": \"2019-04-29\", \"Last Update\": \"2023-04-20\", \"Theme\": \"NCHS\", \"Unique Identifier\": \"https://data.cdc.gov/api/views/rpvx-m2md\", \"Geographic Coverage\": \"United States\", \"Public Access Level\": \"public\", \"Is Harvested Data\": \"Yes\", \"Harvest Source URI\": \"https://data.cdc.gov/data.json\", \"Last Harvest Performed\": \"2023-04-21T04:00:35.324770Z\", \"Harvest Source Title\": \"data.cdc.gov\"}",
+        "count" : "2"
+      }, {
+        "item" : "{\"name\": \"NCHS - Drug Poisoning Mortality by County: United States\", \"description\": \"This dataset describes drug poisoning deaths at the U.S. and state level by selected demographic characteristics, and includes age-adjusted death rates for drug poisoning. \\n\\nDeaths are classified using the International Classification of Diseases, Tenth Revision (ICD\\u201310). Drug-poisoning deaths are defined as having ICD\\u201310 underlying cause-of-death codes X40\\u2013X44 (unintentional), X60\\u2013X64 (suicide), X85 (homicide), or Y10\\u2013Y14 (undetermined intent).\\n\\nEstimates are based on the National Vital Statistics System multiple cause-of-death mortality files (1). Age-adjusted death rates (deaths per 100,000 U.S. standard population for 2000) are calculated using the direct method. Populations used for computing death rates for 2011\\u20132017 are postcensal estimates based on the 2010 U.S. census. Rates for census years are based on populations enumerated in the corresponding censuses. Rates for noncensus years before 2010 are revised using updated intercensal population estimates and may differ from rates previously published.\\n\\nDeath rates for some states and years may be low due to a high number of unresolved pending cases or misclassification of ICD\\u201310 codes for unintentional poisoning as R99, \\u201cOther ill-defined and unspecified causes of mortality\\u201d (2). For example, this issue is known to affect New Jersey in 2009 and West Virginia in 2005 and 2009 but also may affect other years and other states. Drug poisoning death rates may be underestimated in those instances.\\n\\nREFERENCES\\n1. National Center for Health Statistics. National Vital Statistics System: Mortality data. Available from: http://www.cdc.gov/nchs/deaths.htm.\\n\\n2. CDC. CDC Wonder: Underlying cause of death 1999\\u20132016. Available from: http://wonder.cdc.gov/wonder/help/ucd.html.\", \"additionalAccessPoints\": [{\"urls\": {\"text/csv\": \"https://data.cdc.gov/api/views/rpvx-m2md/rows.csv?accessType=DOWNLOAD\"}}, {\"urls\": {\"application/rdf+xml\": \"https://data.cdc.gov/api/views/rpvx-m2md/rows.rdf?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/rpvx-m2md/columns.rdf\", \"describedByType\": \"application/rdf+xml\"}, {\"urls\": {\"application/json\": \"https://data.cdc.gov/api/views/rpvx-m2md/rows.json?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/rpvx-m2md/columns.json\", \"describedByType\": \"application/json\"}, {\"urls\": {\"application/xml\": \"https://data.cdc.gov/api/views/rpvx-m2md/rows.xml?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/rpvx-m2md/columns.xml\", \"describedByType\": \"application/xml\"}], \"Archive Repository\": \"https://healthdata.gov/d/hgsm-je2r\", \"Homepage\": \"https://data.cdc.gov/d/rpvx-m2md\", \"Contact Name\": \"National Center for Health Statistics\", \"License\": \"https://www.usa.gov/government-works\", \"Program Code\": \"009:020\", \"Publisher\": \"Centers for Disease Control and Prevention\", \"Bureau Code\": \"009:20\", \"Contact Email\": \"cdcinfo@cdc.gov\", \"Issued\": \"2019-04-29\", \"Last Update\": \"2022-03-26\", \"Theme\": \"NCHS\", \"Unique Identifier\": \"https://data.cdc.gov/api/views/rpvx-m2md\", \"Geographic Coverage\": \"United States\", \"Public Access Level\": \"public\", \"Is Harvested Data\": \"Yes\", \"Harvest Source URI\": \"https://data.cdc.gov/data.json\", \"Last Harvest Performed\": \"2022-03-27T04:00:13.789796Z\", \"Harvest Source Title\": \"data.cdc.gov\"}",
+        "count" : "1"
+      }, {
+        "item" : "{\"name\": \"NCHS - Drug Poisoning Mortality by County: United States\", \"description\": \"This dataset describes drug poisoning deaths at the U.S. and state level by selected demographic characteristics, and includes age-adjusted death rates for drug poisoning. \\n\\nDeaths are classified using the International Classification of Diseases, Tenth Revision (ICD\\u201310). Drug-poisoning deaths are defined as having ICD\\u201310 underlying cause-of-death codes X40\\u2013X44 (unintentional), X60\\u2013X64 (suicide), X85 (homicide), or Y10\\u2013Y14 (undetermined intent).\\n\\nEstimates are based on the National Vital Statistics System multiple cause-of-death mortality files (1). Age-adjusted death rates (deaths per 100,000 U.S. standard population for 2000) are calculated using the direct method. Populations used for computing death rates for 2011\\u20132017 are postcensal estimates based on the 2010 U.S. census. Rates for census years are based on populations enumerated in the corresponding censuses. Rates for noncensus years before 2010 are revised using updated intercensal population estimates and may differ from rates previously published.\\n\\nDeath rates for some states and years may be low due to a high number of unresolved pending cases or misclassification of ICD\\u201310 codes for unintentional poisoning as R99, \\u201cOther ill-defined and unspecified causes of mortality\\u201d (2). For example, this issue is known to affect New Jersey in 2009 and West Virginia in 2005 and 2009 but also may affect other years and other states. Drug poisoning death rates may be underestimated in those instances.\\n\\nREFERENCES\\n1. National Center for Health Statistics. National Vital Statistics System: Mortality data. Available from: http://www.cdc.gov/nchs/deaths.htm.\\n\\n2. CDC. CDC Wonder: Underlying cause of death 1999\\u20132016. Available from: http://wonder.cdc.gov/wonder/help/ucd.html.\", \"additionalAccessPoints\": [{\"urls\": {\"text/csv\": \"https://data.cdc.gov/api/v3/views/rpvx-m2md/export.csv?accessType=DOWNLOAD\"}}, {\"urls\": {\"application/json\": \"https://data.cdc.gov/api/v3/views/rpvx-m2md/query.json?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/rpvx-m2md/columns.json\", \"describedByType\": \"application/json\"}, {\"urls\": {\"application/xml\": \"https://data.cdc.gov/api/v3/views/rpvx-m2md/export.xml?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/rpvx-m2md/columns.xml\", \"describedByType\": \"application/xml\"}], \"Archive Repository\": \"https://healthdata.gov/d/hgsm-je2r\", \"Homepage\": \"https://www.cdc.gov/nchs/data-visualization/drug-poisoning-mortality/\", \"Contact Name\": \"National Center for Health Statistics\", \"License\": \"https://www.usa.gov/government-works\", \"Program Code\": \"009:020\", \"Publisher\": \"Centers for Disease Control and Prevention\", \"Bureau Code\": \"009:20\", \"Contact Email\": \"cdcinfo@cdc.gov\", \"Issued\": \"2019-04-29\", \"Last Update\": \"2025-04-21\", \"Theme\": \"National Center for Health Statistics\", \"Unique Identifier\": \"https://data.cdc.gov/api/views/rpvx-m2md\", \"Geographic Coverage\": \"United States\", \"Public Access Level\": \"public\", \"Is Harvested Data\": \"Yes\", \"Harvest Source URI\": \"https://data.cdc.gov/data.json\", \"Last Harvest Performed\": \"2026-07-07T04:00:11.184077Z\", \"Harvest Source Title\": \"data.cdc.gov\"}",
+        "count" : "1"
+      }, {
+        "item" : "{\"name\": \"NCHS - Drug Poisoning Mortality by County: United States\", \"description\": \"This dataset describes drug poisoning deaths at the U.S. and state level by selected demographic characteristics, and includes age-adjusted death rates for drug poisoning. \\n\\nDeaths are classified using the International Classification of Diseases, Tenth Revision (ICD\\u201310). Drug-poisoning deaths are defined as having ICD\\u201310 underlying cause-of-death codes X40\\u2013X44 (unintentional), X60\\u2013X64 (suicide), X85 (homicide), or Y10\\u2013Y14 (undetermined intent).\\n\\nEstimates are based on the National Vital Statistics System multiple cause-of-death mortality files (1). Age-adjusted death rates (deaths per 100,000 U.S. standard population for 2000) are calculated using the direct method. Populations used for computing death rates for 2011\\u20132017 are postcensal estimates based on the 2010 U.S. census. Rates for census years are based on populations enumerated in the corresponding censuses. Rates for noncensus years before 2010 are revised using updated intercensal population estimates and may differ from rates previously published.\\n\\nDeath rates for some states and years may be low due to a high number of unresolved pending cases or misclassification of ICD\\u201310 codes for unintentional poisoning as R99, \\u201cOther ill-defined and unspecified causes of mortality\\u201d (2). For example, this issue is known to affect New Jersey in 2009 and West Virginia in 2005 and 2009 but also may affect other years and other states. Drug poisoning death rates may be underestimated in those instances.\\n\\nREFERENCES\\n1. National Center for Health Statistics. National Vital Statistics System: Mortality data. Available from: http://www.cdc.gov/nchs/deaths.htm.\\n\\n2. CDC. CDC Wonder: Underlying cause of death 1999\\u20132016. Available from: http://wonder.cdc.gov/wonder/help/ucd.html.\", \"additionalAccessPoints\": [{\"urls\": {\"text/csv\": \"https://data.cdc.gov/api/views/rpvx-m2md/rows.csv?accessType=DOWNLOAD\"}}, {\"urls\": {\"application/rdf+xml\": \"https://data.cdc.gov/api/views/rpvx-m2md/rows.rdf?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/rpvx-m2md/columns.rdf\", \"describedByType\": \"application/rdf+xml\"}, {\"urls\": {\"application/json\": \"https://data.cdc.gov/api/views/rpvx-m2md/rows.json?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/rpvx-m2md/columns.json\", \"describedByType\": \"application/json\"}, {\"urls\": {\"application/xml\": \"https://data.cdc.gov/api/views/rpvx-m2md/rows.xml?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/rpvx-m2md/columns.xml\", \"describedByType\": \"application/xml\"}], \"Archive Repository\": \"https://healthdata.gov/d/hgsm-je2r\", \"Contact Email\": \"cdcinfo@cdc.gov\", \"Homepage\": \"https://data.cdc.gov/d/rpvx-m2md\", \"Contact Name\": \"National Center for Health Statistics\", \"Issued\": \"2019-04-29\", \"License\": \"https://www.usa.gov/government-works\", \"Last Update\": \"2020-09-08\", \"Program Code\": \"009:020\", \"Theme\": \"NCHS\", \"Unique Identifier\": \"https://data.cdc.gov/api/views/rpvx-m2md\", \"Publisher\": \"Centers for Disease Control and Prevention\", \"Bureau Code\": \"009:00\", \"Public Access Level\": \"public\", \"Is Harvested Data\": \"Yes\", \"Harvest Source URI\": \"https://data.cdc.gov/data.json\", \"Last Harvest Performed\": \"2021-11-23T17:16:24.168661Z\", \"Harvest Source Title\": \"data.cdc.gov\"}",
+        "count" : "1"
+      }, {
+        "item" : "{\"name\": \"NCHS - Drug Poisoning Mortality by County: United States\", \"description\": \"This dataset describes drug poisoning deaths at the U.S. and state level by selected demographic characteristics, and includes age-adjusted death rates for drug poisoning. \\n\\nDeaths are classified using the International Classification of Diseases, Tenth Revision (ICD\\u201310). Drug-poisoning deaths are defined as having ICD\\u201310 underlying cause-of-death codes X40\\u2013X44 (unintentional), X60\\u2013X64 (suicide), X85 (homicide), or Y10\\u2013Y14 (undetermined intent).\\n\\nEstimates are based on the National Vital Statistics System multiple cause-of-death mortality files (1). Age-adjusted death rates (deaths per 100,000 U.S. standard population for 2000) are calculated using the direct method. Populations used for computing death rates for 2011\\u20132017 are postcensal estimates based on the 2010 U.S. census. Rates for census years are based on populations enumerated in the corresponding censuses. Rates for noncensus years before 2010 are revised using updated intercensal population estimates and may differ from rates previously published.\\n\\nDeath rates for some states and years may be low due to a high number of unresolved pending cases or misclassification of ICD\\u201310 codes for unintentional poisoning as R99, \\u201cOther ill-defined and unspecified causes of mortality\\u201d (2). For example, this issue is known to affect New Jersey in 2009 and West Virginia in 2005 and 2009 but also may affect other years and other states. Drug poisoning death rates may be underestimated in those instances.\\n\\nREFERENCES\\n1. National Center for Health Statistics. National Vital Statistics System: Mortality data. Available from: http://www.cdc.gov/nchs/deaths.htm.\\n\\n2. CDC. CDC Wonder: Underlying cause of death 1999\\u20132016. Available from: http://wonder.cdc.gov/wonder/help/ucd.html.\", \"additionalAccessPoints\": [{\"urls\": {\"text/csv\": \"https://data.cdc.gov/api/views/rpvx-m2md/rows.csv?accessType=DOWNLOAD\"}}, {\"urls\": {\"application/rdf+xml\": \"https://data.cdc.gov/api/views/rpvx-m2md/rows.rdf?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/rpvx-m2md/columns.rdf\", \"describedByType\": \"application/rdf+xml\"}, {\"urls\": {\"application/json\": \"https://data.cdc.gov/api/views/rpvx-m2md/rows.json?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/rpvx-m2md/columns.json\", \"describedByType\": \"application/json\"}, {\"urls\": {\"application/xml\": \"https://data.cdc.gov/api/views/rpvx-m2md/rows.xml?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/rpvx-m2md/columns.svc\", \"describedByType\": \"application/xml\"}], \"Archive Repository\": \"https://beta.healthdata.gov/d/hgsm-je2r\", \"Contact Email\": \"cdcinfo@cdc.gov\", \"Homepage\": \"https://data.cdc.gov/d/rpvx-m2md\", \"Contact Name\": \"National Center for Health Statistics\", \"Issued\": \"2019-04-29\", \"License\": \"https://www.usa.gov/government-works\", \"Last Update\": \"2020-09-08\", \"Program Code\": \"009:020\", \"Theme\": \"NCHS\", \"Unique Identifier\": \"https://data.cdc.gov/api/views/rpvx-m2md\", \"Publisher\": \"Centers for Disease Control and Prevention\", \"Bureau Code\": \"009:00\", \"Public Access Level\": \"public\", \"Is Harvested Data\": \"Yes\", \"Harvest Source URI\": \"https://data.cdc.gov/data.json\", \"Last Harvest Performed\": \"2021-02-25T05:14:58.338648Z\", \"Harvest Source Title\": \"data.cdc.gov\"}",
+        "count" : "1"
+      }, {
+        "item" : "{\"name\": \"NCHS - Drug Poisoning Mortality by County: United States\", \"description\": \"This dataset describes drug poisoning deaths at the U.S. and state level by selected demographic characteristics, and includes age-adjusted death rates for drug poisoning. \\n\\nDeaths are classified using the International Classification of Diseases, Tenth Revision (ICD\\u201310). Drug-poisoning deaths are defined as having ICD\\u201310 underlying cause-of-death codes X40\\u2013X44 (unintentional), X60\\u2013X64 (suicide), X85 (homicide), or Y10\\u2013Y14 (undetermined intent).\\n\\nEstimates are based on the National Vital Statistics System multiple cause-of-death mortality files (1). Age-adjusted death rates (deaths per 100,000 U.S. standard population for 2000) are calculated using the direct method. Populations used for computing death rates for 2011\\u20132017 are postcensal estimates based on the 2010 U.S. census. Rates for census years are based on populations enumerated in the corresponding censuses. Rates for noncensus years before 2010 are revised using updated intercensal population estimates and may differ from rates previously published.\\n\\nDeath rates for some states and years may be low due to a high number of unresolved pending cases or misclassification of ICD\\u201310 codes for unintentional poisoning as R99, \\u201cOther ill-defined and unspecified causes of mortality\\u201d (2). For example, this issue is known to affect New Jersey in 2009 and West Virginia in 2005 and 2009 but also may affect other years and other states. Drug poisoning death rates may be underestimated in those instances.\\n\\nREFERENCES\\n1. National Center for Health Statistics. National Vital Statistics System: Mortality data. Available from: http://www.cdc.gov/nchs/deaths.htm.\\n\\n2. CDC. CDC Wonder: Underlying cause of death 1999\\u20132016. Available from: http://wonder.cdc.gov/wonder/help/ucd.html.\", \"additionalAccessPoints\": [{\"urls\": {\"text/csv\": \"https://data.cdc.gov/api/v3/views/rpvx-m2md/export.csv?accessType=DOWNLOAD\"}}, {\"urls\": {\"application/json\": \"https://data.cdc.gov/api/v3/views/rpvx-m2md/query.json?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/rpvx-m2md/columns.json\", \"describedByType\": \"application/json\"}, {\"urls\": {\"application/xml\": \"https://data.cdc.gov/api/v3/views/rpvx-m2md/query.xml?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/rpvx-m2md/columns.xml\", \"describedByType\": \"application/xml\"}], \"Archive Repository\": \"https://healthdata.gov/d/hgsm-je2r\", \"Homepage\": \"https://www.cdc.gov/nchs/data-visualization/drug-poisoning-mortality/\", \"Contact Name\": \"National Center for Health Statistics\", \"License\": \"https://www.usa.gov/government-works\", \"Program Code\": \"009:020\", \"Publisher\": \"Centers for Disease Control and Prevention\", \"Bureau Code\": \"009:20\", \"Contact Email\": \"cdcinfo@cdc.gov\", \"Issued\": \"2019-04-29\", \"Last Update\": \"2026-09-23\", \"Theme\": \"National Center for Health Statistics\", \"Unique Identifier\": \"https://data.cdc.gov/api/views/rpvx-m2md\", \"Geographic Coverage\": \"United States\", \"Public Access Level\": \"public\", \"Is Harvested Data\": \"Yes\", \"Harvest Source URI\": \"https://data.cdc.gov/data.json\", \"Last Harvest Performed\": \"2026-09-23T04:00:11.858064Z\", \"Harvest Source Title\": \"data.cdc.gov\"}",
+        "count" : "1"
+      }, {
+        "item" : "{\"name\": \"NCHS - Drug Poisoning Mortality by County: United States\", \"description\": \"This dataset describes drug poisoning deaths at the U.S. and state level by selected demographic characteristics, and includes age-adjusted death rates for drug poisoning. \\n\\nDeaths are classified using the International Classification of Diseases, Tenth Revision (ICD\\u201310). Drug-poisoning deaths are defined as having ICD\\u201310 underlying cause-of-death codes X40\\u2013X44 (unintentional), X60\\u2013X64 (suicide), X85 (homicide), or Y10\\u2013Y14 (undetermined intent).\\n\\nEstimates are based on the National Vital Statistics System multiple cause-of-death mortality files (1). Age-adjusted death rates (deaths per 100,000 U.S. standard population for 2000) are calculated using the direct method. Populations used for computing death rates for 2011\\u20132017 are postcensal estimates based on the 2010 U.S. census. Rates for census years are based on populations enumerated in the corresponding censuses. Rates for noncensus years before 2010 are revised using updated intercensal population estimates and may differ from rates previously published.\\n\\nDeath rates for some states and years may be low due to a high number of unresolved pending cases or misclassification of ICD\\u201310 codes for unintentional poisoning as R99, \\u201cOther ill-defined and unspecified causes of mortality\\u201d (2). For example, this issue is known to affect New Jersey in 2009 and West Virginia in 2005 and 2009 but also may affect other years and other states. Drug poisoning death rates may be underestimated in those instances.\\n\\nREFERENCES\\n1. National Center for Health Statistics. National Vital Statistics System: Mortality data. Available from: http://www.cdc.gov/nchs/deaths.htm.\\n\\n2. CDC. CDC Wonder: Underlying cause of death 1999\\u20132016. Available from: http://wonder.cdc.gov/wonder/help/ucd.html.\", \"additionalAccessPoints\": [{\"urls\": {\"text/csv\": \"https://data.cdc.gov/api/views/rpvx-m2md/rows.csv?accessType=DOWNLOAD\"}}, {\"urls\": {\"application/rdf+xml\": \"https://data.cdc.gov/api/views/rpvx-m2md/rows.rdf?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/rpvx-m2md/columns.rdf\", \"describedByType\": \"application/rdf+xml\"}, {\"urls\": {\"application/json\": \"https://data.cdc.gov/api/views/rpvx-m2md/rows.json?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/rpvx-m2md/columns.json\", \"describedByType\": \"application/json\"}, {\"urls\": {\"application/xml\": \"https://data.cdc.gov/api/views/rpvx-m2md/rows.xml?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/rpvx-m2md/columns.xml\", \"describedByType\": \"application/xml\"}], \"Archive Repository\": \"https://healthdata.gov/d/hgsm-je2r\", \"Contact Email\": \"cdcinfo@cdc.gov\", \"Homepage\": \"https://data.cdc.gov/d/rpvx-m2md\", \"Contact Name\": \"National Center for Health Statistics\", \"Issued\": \"2019-04-29\", \"License\": \"https://www.usa.gov/government-works\", \"Last Update\": \"2022-02-16\", \"Program Code\": \"009:020\", \"Theme\": \"NCHS\", \"Unique Identifier\": \"https://data.cdc.gov/api/views/rpvx-m2md\", \"Publisher\": \"Centers for Disease Control and Prevention\", \"Bureau Code\": \"009:00\", \"Public Access Level\": \"public\", \"Is Harvested Data\": \"Yes\", \"Harvest Source URI\": \"https://data.cdc.gov/data.json\", \"Last Harvest Performed\": \"2022-02-17T04:00:13.586458Z\", \"Harvest Source Title\": \"data.cdc.gov\"}",
+        "count" : "1"
+      }, {
+        "item" : "{\"name\": \"NCHS - Drug Poisoning Mortality by County: United States\", \"description\": \"This dataset describes drug poisoning deaths at the U.S. and state level by selected demographic characteristics, and includes age-adjusted death rates for drug poisoning. \\n\\nDeaths are classified using the International Classification of Diseases, Tenth Revision (ICD\\u201310). Drug-poisoning deaths are defined as having ICD\\u201310 underlying cause-of-death codes X40\\u2013X44 (unintentional), X60\\u2013X64 (suicide), X85 (homicide), or Y10\\u2013Y14 (undetermined intent).\\n\\nEstimates are based on the National Vital Statistics System multiple cause-of-death mortality files (1). Age-adjusted death rates (deaths per 100,000 U.S. standard population for 2000) are calculated using the direct method. Populations used for computing death rates for 2011\\u20132017 are postcensal estimates based on the 2010 U.S. census. Rates for census years are based on populations enumerated in the corresponding censuses. Rates for noncensus years before 2010 are revised using updated intercensal population estimates and may differ from rates previously published.\\n\\nDeath rates for some states and years may be low due to a high number of unresolved pending cases or misclassification of ICD\\u201310 codes for unintentional poisoning as R99, \\u201cOther ill-defined and unspecified causes of mortality\\u201d (2). For example, this issue is known to affect New Jersey in 2009 and West Virginia in 2005 and 2009 but also may affect other years and other states. Drug poisoning death rates may be underestimated in those instances.\\n\\nREFERENCES\\n1. National Center for Health Statistics. National Vital Statistics System: Mortality data. Available from: http://www.cdc.gov/nchs/deaths.htm.\\n\\n2. CDC. CDC Wonder: Underlying cause of death 1999\\u20132016. Available from: http://wonder.cdc.gov/wonder/help/ucd.html.\", \"additionalAccessPoints\": [{\"urls\": {\"text/csv\": \"https://data.cdc.gov/api/v3/views/rpvx-m2md/export.csv?accessType=DOWNLOAD\"}}, {\"urls\": {\"application/json\": \"https://data.cdc.gov/api/v3/views/rpvx-m2md/query.json?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/rpvx-m2md/columns.json\", \"describedByType\": \"application/json\"}, {\"urls\": {\"application/xml\": \"https://data.cdc.gov/api/v3/views/rpvx-m2md/query.xml?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/rpvx-m2md/columns.xml\", \"describedByType\": \"application/xml\"}], \"Archive Repository\": \"https://healthdata.gov/d/hgsm-je2r\", \"Homepage\": \"https://www.cdc.gov/nchs/data-visualization/drug-poisoning-mortality/\", \"Contact Name\": \"National Center for Health Statistics\", \"License\": \"https://www.usa.gov/government-works\", \"Program Code\": \"009:020\", \"Publisher\": \"Centers for Disease Control and Prevention\", \"Bureau Code\": \"009:20\", \"Contact Email\": \"cdcinfo@cdc.gov\", \"Issued\": \"2019-04-29\", \"Last Update\": \"2025-04-21\", \"Theme\": \"National Center for Health Statistics\", \"Unique Identifier\": \"https://data.cdc.gov/api/views/rpvx-m2md\", \"Geographic Coverage\": \"United States\", \"Public Access Level\": \"public\", \"Is Harvested Data\": \"Yes\", \"Harvest Source URI\": \"https://data.cdc.gov/data.json\", \"Last Harvest Performed\": \"2026-08-05T04:02:21.138789Z\", \"Harvest Source Title\": \"data.cdc.gov\"}",
+        "count" : "1"
+      }, {
+        "item" : "{\"name\": \"NCHS - Drug Poisoning Mortality by County: United States\", \"description\": \"This dataset describes drug poisoning deaths at the U.S. and state level by selected demographic characteristics, and includes age-adjusted death rates for drug poisoning. \\n\\nDeaths are classified using the International Classification of Diseases, Tenth Revision (ICD\\u201310). Drug-poisoning deaths are defined as having ICD\\u201310 underlying cause-of-death codes X40\\u2013X44 (unintentional), X60\\u2013X64 (suicide), X85 (homicide), or Y10\\u2013Y14 (undetermined intent).\\n\\nEstimates are based on the National Vital Statistics System multiple cause-of-death mortality files (1). Age-adjusted death rates (deaths per 100,000 U.S. standard population for 2000) are calculated using the direct method. Populations used for computing death rates for 2011\\u20132017 are postcensal estimates based on the 2010 U.S. census. Rates for census years are based on populations enumerated in the corresponding censuses. Rates for noncensus years before 2010 are revised using updated intercensal population estimates and may differ from rates previously published.\\n\\nDeath rates for some states and years may be low due to a high number of unresolved pending cases or misclassification of ICD\\u201310 codes for unintentional poisoning as R99, \\u201cOther ill-defined and unspecified causes of mortality\\u201d (2). For example, this issue is known to affect New Jersey in 2009 and West Virginia in 2005 and 2009 but also may affect other years and other states. Drug poisoning death rates may be underestimated in those instances.\\n\\nREFERENCES\\n1. National Center for Health Statistics. National Vital Statistics System: Mortality data. Available from: http://www.cdc.gov/nchs/deaths.htm.\\n\\n2. CDC. CDC Wonder: Underlying cause of death 1999\\u20132016. Available from: http://wonder.cdc.gov/wonder/help/ucd.html.\", \"additionalAccessPoints\": [{\"urls\": {\"text/csv\": \"https://data.cdc.gov/api/views/rpvx-m2md/rows.csv?accessType=DOWNLOAD\"}}, {\"urls\": {\"application/rdf+xml\": \"https://data.cdc.gov/api/views/rpvx-m2md/rows.rdf?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/rpvx-m2md/columns.rdf\", \"describedByType\": \"application/rdf+xml\"}, {\"urls\": {\"application/json\": \"https://data.cdc.gov/api/views/rpvx-m2md/rows.json?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/rpvx-m2md/columns.json\", \"describedByType\": \"application/json\"}, {\"urls\": {\"application/xml\": \"https://data.cdc.gov/api/views/rpvx-m2md/rows.xml?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/rpvx-m2md/columns.svc\", \"describedByType\": \"application/xml\"}], \"Archive Repository\": \"https://healthdata.gov/d/hgsm-je2r\", \"Contact Email\": \"cdcinfo@cdc.gov\", \"Homepage\": \"https://data.cdc.gov/d/rpvx-m2md\", \"Contact Name\": \"National Center for Health Statistics\", \"Issued\": \"2019-04-29\", \"License\": \"https://www.usa.gov/government-works\", \"Last Update\": \"2020-09-08\", \"Program Code\": \"009:020\", \"Theme\": \"NCHS\", \"Unique Identifier\": \"https://data.cdc.gov/api/views/rpvx-m2md\", \"Publisher\": \"Centers for Disease Control and Prevention\", \"Bureau Code\": \"009:00\", \"Public Access Level\": \"public\", \"Is Harvested Data\": \"Yes\", \"Harvest Source URI\": \"https://data.cdc.gov/data.json\", \"Last Harvest Performed\": \"2021-02-25T05:14:58.338648Z\", \"Harvest Source Title\": \"data.cdc.gov\"}",
+        "count" : "1"
+      }, {
+        "item" : "{\"name\": \"NCHS - Drug Poisoning Mortality by County: United States\", \"description\": \"This dataset describes drug poisoning deaths at the U.S. and state level by selected demographic characteristics, and includes age-adjusted death rates for drug poisoning. \\n\\nDeaths are classified using the International Classification of Diseases, Tenth Revision (ICD\\u201310). Drug-poisoning deaths are defined as having ICD\\u201310 underlying cause-of-death codes X40\\u2013X44 (unintentional), X60\\u2013X64 (suicide), X85 (homicide), or Y10\\u2013Y14 (undetermined intent).\\n\\nEstimates are based on the National Vital Statistics System multiple cause-of-death mortality files (1). Age-adjusted death rates (deaths per 100,000 U.S. standard population for 2000) are calculated using the direct method. Populations used for computing death rates for 2011\\u20132017 are postcensal estimates based on the 2010 U.S. census. Rates for census years are based on populations enumerated in the corresponding censuses. Rates for noncensus years before 2010 are revised using updated intercensal population estimates and may differ from rates previously published.\\n\\nDeath rates for some states and years may be low due to a high number of unresolved pending cases or misclassification of ICD\\u201310 codes for unintentional poisoning as R99, \\u201cOther ill-defined and unspecified causes of mortality\\u201d (2). For example, this issue is known to affect New Jersey in 2009 and West Virginia in 2005 and 2009 but also may affect other years and other states. Drug poisoning death rates may be underestimated in those instances.\\n\\nREFERENCES\\n1. National Center for Health Statistics. National Vital Statistics System: Mortality data. Available from: http://www.cdc.gov/nchs/deaths.htm.\\n\\n2. CDC. CDC Wonder: Underlying cause of death 1999\\u20132016. Available from: http://wonder.cdc.gov/wonder/help/ucd.html.\", \"additionalAccessPoints\": [{\"urls\": {\"text/csv\": \"https://data.cdc.gov/api/views/rpvx-m2md/rows.csv?accessType=DOWNLOAD\"}}, {\"urls\": {\"application/rdf+xml\": \"https://data.cdc.gov/api/views/rpvx-m2md/rows.rdf?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/rpvx-m2md/columns.rdf\", \"describedByType\": \"application/rdf+xml\"}, {\"urls\": {\"application/json\": \"https://data.cdc.gov/api/views/rpvx-m2md/rows.json?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/rpvx-m2md/columns.json\", \"describedByType\": \"application/json\"}, {\"urls\": {\"application/xml\": \"https://data.cdc.gov/api/views/rpvx-m2md/rows.xml?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/rpvx-m2md/columns.xml\", \"describedByType\": \"application/xml\"}], \"Archive Repository\": \"https://healthdata.gov/d/hgsm-je2r\", \"Homepage\": \"https://www.cdc.gov/nchs/data-visualization/drug-poisoning-mortality/\", \"Contact Name\": \"National Center for Health Statistics\", \"License\": \"https://www.usa.gov/government-works\", \"Program Code\": \"009:020\", \"Publisher\": \"Centers for Disease Control and Prevention\", \"Bureau Code\": \"009:20\", \"Contact Email\": \"cdcinfo@cdc.gov\", \"Issued\": \"2019-04-29\", \"Last Update\": \"2022-03-30\", \"Theme\": \"NCHS\", \"Unique Identifier\": \"https://data.cdc.gov/api/views/rpvx-m2md\", \"Geographic Coverage\": \"United States\", \"Public Access Level\": \"public\", \"Is Harvested Data\": \"Yes\", \"Harvest Source URI\": \"https://data.cdc.gov/data.json\", \"Last Harvest Performed\": \"2022-03-31T04:00:44.150570Z\", \"Harvest Source Title\": \"data.cdc.gov\"}",
+        "count" : "1"
+      } ],
+      "smallest" : "{\"name\": \"NCHS - Drug Poisoning Mortality by County: United States\", \"description\": \"This dataset describes drug poisoning deaths at the U.S. and state level by selected demographic characteristics, and includes age-adjusted death rates for drug poisoning. \\n\\nDeaths are classified using the International Classification of Diseases, Tenth Revision (ICD\\u201310). Drug-poisoning deaths are defined as having ICD\\u201310 underlying cause-of-death codes X40\\u2013X44 (unintentional), X60\\u2013X64 (suicide), X85 (homicide), or Y10\\u2013Y14 (undetermined intent).\\n\\nEstimates are based on the National Vital Statistics System multiple cause-of-death mortality files (1). Age-adjusted death rates (deaths per 100,000 U.S. standard population for 2000) are calculated using the direct method. Populations used for computing death rates for 2011\\u20132017 are postcensal estimates based on the 2010 U.S. census. Rates for census years are based on populations enumerated in the corresponding censuses. Rates for noncensus years before 2010 are revised using updated intercensal population estimates and may differ from rates previously published.\\n\\nDeath rates for some states and years may be low due to a high number of unresolved pending cases or misclassification of ICD\\u201310 codes for unintentional poisoning as R99, \\u201cOther ill-defined and unspecified causes of mortality\\u201d (2). For example, this issue is known to affect New Jersey in 2009 and West Virginia in 2005 and 2009 but also may affect other years and other states. Drug poisoning death rates may be underestimated in those instances.\\n\\nREFERENCES\\n1. National Center for Health Statistics. National Vital Statistics System: Mortality data. Available from: http://www.cdc.gov/nchs/deaths.htm.\\n\\n2. CDC. CDC Wonder: Underlying cause of death 1999\\u20132016. Available from: http://wonder.cdc.gov/wonder/help/ucd.html.\", \"additionalAccessPoints\": [{\"urls\": {\"text/csv\": \"https://data.cdc.gov/api/v3/views/rpvx-m2md/export.csv?accessType=DOWNLOAD\"}}, {\"urls\": {\"application/json\": \"https://data.cdc.gov/api/v3/views/rpvx-m2md/query.json?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/rpvx-m2md/columns.json\", \"describedByType\": \"application/json\"}, {\"urls\": {\"application/xml\": \"https://data.cdc.gov/api/v3/views/rpvx-m2md/export.xml?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/rpvx-m2md/columns.xml\", \"describedByType\": \"application/xml\"}], \"Archive Repository\": \"https://healthdata.gov/d/hgsm-je2r\", \"Homepage\": \"https://www.cdc.gov/nchs/data-visualization/drug-poisoning-mortality/\", \"Contact Name\": \"National Center for Health Statistics\", \"License\": \"https://www.usa.gov/government-works\", \"Program Code\": \"009:020\", \"Publisher\": \"Centers for Disease Control and Prevention\", \"Bureau Code\": \"009:20\", \"Contact Email\": \"cdcinfo@cdc.gov\", \"Issued\": \"2019-04-29\", \"Last Update\": \"2025-04-21\", \"Theme\": \"National Center for Health Statistics\", \"Unique Identifier\": \"https://data.cdc.gov/api/views/rpvx-m2md\", \"Geographic Coverage\": \"United States\", \"Public Access Level\": \"public\", \"Is Harvested Data\": \"Yes\", \"Harvest Source URI\": \"https://data.cdc.gov/data.json\", \"Last Harvest Performed\": \"2026-07-07T04:00:11.184077Z\", \"Harvest Source Title\": \"data.cdc.gov\"}",
+      "count" : "15",
+      "cardinality" : "15"
+    },
+    "format" : { }
+  }, {
+    "id" : 526829700,
+    "name" : "Metadata Updates",
+    "dataTypeName" : "text",
+    "description" : "Metadata fields that changed since previous update",
+    "fieldName" : "metadata_updates",
+    "position" : 9,
+    "renderTypeName" : "text",
+    "tableColumnId" : 131617444,
+    "cachedContents" : {
+      "non_null" : "15",
+      "largest" : "{\"updates\": {\"Last Update\": \"2023-04-20\", \"Last Harvest Performed\": \"2023-04-21T04:00:35.324770Z\"}, \"additions\": {}, \"deletions\": {}}",
+      "null" : "0",
+      "top" : [ {
+        "item" : "{\"updates\": {}, \"additions\": {}, \"deletions\": {}}",
+        "count" : "5"
+      }, {
+        "item" : "{\"updates\": {\"Homepage\": \"https://www.cdc.gov/nchs/data-visualization/drug-poisoning-mortality/\", \"Last Update\": \"2022-03-30\", \"Last Harvest Performed\": \"2022-03-31T04:00:44.150570Z\"}, \"additions\": {}, \"deletions\": {}}",
+        "count" : "1"
+      }, {
+        "item" : "{\"updates\": {\"Last Harvest Performed\": \"2026-08-05T04:02:21.138789Z\", \"additionalAccessPoints\": [{\"urls\": {\"text/csv\": \"https://data.cdc.gov/api/v3/views/rpvx-m2md/export.csv?accessType=DOWNLOAD\"}}, {\"urls\": {\"application/json\": \"https://data.cdc.gov/api/v3/views/rpvx-m2md/query.json?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/rpvx-m2md/columns.json\", \"describedByType\": \"application/json\"}, {\"urls\": {\"application/xml\": \"https://data.cdc.gov/api/v3/views/rpvx-m2md/query.xml?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/rpvx-m2md/columns.xml\", \"describedByType\": \"application/xml\"}]}, \"additions\": {}, \"deletions\": {}}",
+        "count" : "1"
+      }, {
+        "item" : "{\"updates\": [], \"additions\": {\"name\": \"NCHS - Drug Poisoning Mortality by County: United States\", \"description\": \"This dataset describes drug poisoning deaths at the U.S. and state level by selected demographic characteristics, and includes age-adjusted death rates for drug poisoning. \\n\\nDeaths are classified using the International Classification of Diseases, Tenth Revision (ICD\\u201310). Drug-poisoning deaths are defined as having ICD\\u201310 underlying cause-of-death codes X40\\u2013X44 (unintentional), X60\\u2013X64 (suicide), X85 (homicide), or Y10\\u2013Y14 (undetermined intent).\\n\\nEstimates are based on the National Vital Statistics System multiple cause-of-death mortality files (1). Age-adjusted death rates (deaths per 100,000 U.S. standard population for 2000) are calculated using the direct method. Populations used for computing death rates for 2011\\u20132017 are postcensal estimates based on the 2010 U.S. census. Rates for census years are based on populations enumerated in the corresponding censuses. Rates for noncensus years before 2010 are revised using updated intercensal population estimates and may differ from rates previously published.\\n\\nDeath rates for some states and years may be low due to a high number of unresolved pending cases or misclassification of ICD\\u201310 codes for unintentional poisoning as R99, \\u201cOther ill-defined and unspecified causes of mortality\\u201d (2). For example, this issue is known to affect New Jersey in 2009 and West Virginia in 2005 and 2009 but also may affect other years and other states. Drug poisoning death rates may be underestimated in those instances.\\n\\nREFERENCES\\n1. National Center for Health Statistics. National Vital Statistics System: Mortality data. Available from: http://www.cdc.gov/nchs/deaths.htm.\\n\\n2. CDC. CDC Wonder: Underlying cause of death 1999\\u20132016. Available from: http://wonder.cdc.gov/wonder/help/ucd.html.\", \"additionalAccessPoints\": [{\"urls\": {\"text/csv\": \"https://data.cdc.gov/api/views/rpvx-m2md/rows.csv?accessType=DOWNLOAD\"}}, {\"urls\": {\"application/rdf+xml\": \"https://data.cdc.gov/api/views/rpvx-m2md/rows.rdf?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/rpvx-m2md/columns.rdf\", \"describedByType\": \"application/rdf+xml\"}, {\"urls\": {\"application/json\": \"https://data.cdc.gov/api/views/rpvx-m2md/rows.json?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/rpvx-m2md/columns.json\", \"describedByType\": \"application/json\"}, {\"urls\": {\"application/xml\": \"https://data.cdc.gov/api/views/rpvx-m2md/rows.xml?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/rpvx-m2md/columns.svc\", \"describedByType\": \"application/xml\"}], \"Archive Repository\": \"https://beta.healthdata.gov/d/hgsm-je2r\", \"Contact Email\": \"cdcinfo@cdc.gov\", \"Homepage\": \"https://data.cdc.gov/d/rpvx-m2md\", \"Contact Name\": \"National Center for Health Statistics\", \"Issued\": \"2019-04-29\", \"License\": \"https://www.usa.gov/government-works\", \"Last Update\": \"2020-09-08\", \"Program Code\": \"009:020\", \"Theme\": \"NCHS\", \"Unique Identifier\": \"https://data.cdc.gov/api/views/rpvx-m2md\", \"Publisher\": \"Centers for Disease Control and Prevention\", \"Bureau Code\": \"009:00\", \"Public Access Level\": \"public\", \"Is Harvested Data\": \"Yes\", \"Harvest Source URI\": \"https://data.cdc.gov/data.json\", \"Last Harvest Performed\": \"2021-02-25T05:14:58.338648Z\", \"Harvest Source Title\": \"data.cdc.gov\"}, \"deletions\": []}",
+        "count" : "1"
+      }, {
+        "item" : "{\"updates\": {\"Last Harvest Performed\": \"2026-09-23T04:00:11.858064Z\", \"Last Update\": \"2026-09-23\"}, \"additions\": {}, \"deletions\": {}}",
+        "count" : "1"
+      }, {
+        "item" : "{\"updates\": {\"Bureau Code\": \"009:20\", \"Last Harvest Performed\": \"2022-03-27T04:00:13.789796Z\", \"Last Update\": \"2022-03-26\"}, \"additions\": {\"Geographic Coverage\": \"United States\"}, \"deletions\": {}}",
+        "count" : "1"
+      }, {
+        "item" : "{\"updates\": {\"Last Update\": \"2023-04-20\", \"Last Harvest Performed\": \"2023-04-21T04:00:35.324770Z\"}, \"additions\": {}, \"deletions\": {}}",
+        "count" : "1"
+      }, {
+        "item" : "{\"updates\": {\"Last Harvest Performed\": \"2026-07-07T04:00:11.184077Z\", \"additionalAccessPoints\": [{\"urls\": {\"text/csv\": \"https://data.cdc.gov/api/v3/views/rpvx-m2md/export.csv?accessType=DOWNLOAD\"}}, {\"urls\": {\"application/json\": \"https://data.cdc.gov/api/v3/views/rpvx-m2md/query.json?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/rpvx-m2md/columns.json\", \"describedByType\": \"application/json\"}, {\"urls\": {\"application/xml\": \"https://data.cdc.gov/api/v3/views/rpvx-m2md/export.xml?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/rpvx-m2md/columns.xml\", \"describedByType\": \"application/xml\"}]}, \"additions\": {}, \"deletions\": {}}",
+        "count" : "1"
+      }, {
+        "item" : "{\"updates\": {\"Last Harvest Performed\": \"2025-04-22T04:01:29.279018Z\", \"Last Update\": \"2025-04-21\", \"Theme\": \"National Center for Health Statistics\"}, \"additions\": {}, \"deletions\": {}}",
+        "count" : "1"
+      }, {
+        "item" : "{\"updates\": {\"Last Update\": \"2022-02-16\", \"Last Harvest Performed\": \"2022-02-17T04:00:13.586458Z\"}, \"additions\": {}, \"deletions\": {}}",
+        "count" : "1"
+      }, {
+        "item" : "{\"updates\": {\"Archive Repository\": \"https://healthdata.gov/d/hgsm-je2r\"}, \"additions\": {}, \"deletions\": {}}",
+        "count" : "1"
+      } ],
+      "smallest" : "{\"updates\": {}, \"additions\": {}, \"deletions\": {}}",
+      "count" : "15",
+      "cardinality" : "15"
+    },
+    "format" : { }
+  }, {
+    "id" : 526829701,
+    "name" : "Column Level Metadata",
+    "dataTypeName" : "text",
+    "description" : "Column level metadata in update",
+    "fieldName" : "column_level_metadata",
+    "position" : 10,
+    "renderTypeName" : "text",
+    "tableColumnId" : 131617445,
+    "cachedContents" : {
+      "non_null" : "15",
+      "largest" : "[]",
+      "null" : "0",
+      "top" : [ {
+        "item" : "[]",
+        "count" : "15"
+      } ],
+      "smallest" : "[]",
+      "count" : "15",
+      "cardinality" : "15"
+    },
+    "format" : { }
+  }, {
+    "id" : 526829702,
+    "name" : "Column Level Metadata Updates",
+    "dataTypeName" : "text",
+    "description" : "Column level metadata fields that changed since previous update",
+    "fieldName" : "column_level_metadata_updates",
+    "position" : 11,
+    "renderTypeName" : "text",
+    "tableColumnId" : 131617446,
+    "cachedContents" : {
+      "non_null" : "15",
+      "largest" : "[]",
+      "null" : "0",
+      "top" : [ {
+        "item" : "[]",
+        "count" : "15"
+      } ],
+      "smallest" : "[]",
+      "count" : "15",
+      "cardinality" : "15"
+    },
+    "format" : { }
+  }, {
+    "id" : 526829703,
+    "name" : "Archive Link",
+    "dataTypeName" : "url",
+    "description" : "Link to data that was updated",
+    "fieldName" : "archive_link",
+    "position" : 12,
+    "renderTypeName" : "url",
+    "tableColumnId" : 131617447,
+    "format" : { },
+    "subColumnTypes" : [ "url", "description" ]
+  } ],
+  "grants" : [ {
+    "inherited" : false,
+    "type" : "viewer",
+    "flags" : [ "public" ]
+  } ],
+  "metadata" : {
+    "rowIdentifier" : 526829692
+  },
+  "owner" : {
+    "id" : "taan-vh9z",
+    "createdAt" : 1614043008,
+    "displayName" : "HHS Office of the Chief Data Officer",
+    "screenName" : "HHS Office of the Chief Data Officer",
+    "type" : "team",
+    "members" : [ {
+      "id" : "6md3-j47u",
+      "createdAt" : 1627317712,
+      "displayName" : "Alec Blase",
+      "screenName" : "Alec Blase",
+      "teamId" : 1355175,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "8nk4-igws",
+      "createdAt" : 1608234263,
+      "displayName" : "Anthony.Caponiti@hhs.gov",
+      "profileImageUrlLarge" : "/api/users/8nk4-igws/profile_images/LARGE",
+      "profileImageUrlMedium" : "/api/users/8nk4-igws/profile_images/THUMB",
+      "profileImageUrlSmall" : "/api/users/8nk4-igws/profile_images/TINY",
+      "screenName" : "Anthony.Caponiti@hhs.gov",
+      "teamId" : 1355175,
+      "teamRole" : "owner",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "3vn2-zwg4",
+      "createdAt" : 1766070346,
+      "displayName" : "JESSE ISAACMAN-BECK",
+      "screenName" : "JESSE ISAACMAN-BECK",
+      "teamId" : 1355175,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "4tk6-ykfq",
+      "createdAt" : 1704727173,
+      "disabledAt" : 1752009823,
+      "displayName" : "M. Miles",
+      "screenName" : "M. Miles",
+      "teamId" : 1355175,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    } ]
+  },
+  "query" : { },
+  "rights" : [ "read" ],
+  "tableAuthor" : {
+    "id" : "taan-vh9z",
+    "createdAt" : 1614043008,
+    "displayName" : "HHS Office of the Chief Data Officer",
+    "screenName" : "HHS Office of the Chief Data Officer",
+    "type" : "team",
+    "members" : [ {
+      "id" : "6md3-j47u",
+      "createdAt" : 1627317712,
+      "displayName" : "Alec Blase",
+      "screenName" : "Alec Blase",
+      "teamId" : 1355175,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "8nk4-igws",
+      "createdAt" : 1608234263,
+      "displayName" : "Anthony.Caponiti@hhs.gov",
+      "profileImageUrlLarge" : "/api/users/8nk4-igws/profile_images/LARGE",
+      "profileImageUrlMedium" : "/api/users/8nk4-igws/profile_images/THUMB",
+      "profileImageUrlSmall" : "/api/users/8nk4-igws/profile_images/TINY",
+      "screenName" : "Anthony.Caponiti@hhs.gov",
+      "teamId" : 1355175,
+      "teamRole" : "owner",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "3vn2-zwg4",
+      "createdAt" : 1766070346,
+      "displayName" : "JESSE ISAACMAN-BECK",
+      "screenName" : "JESSE ISAACMAN-BECK",
+      "teamId" : 1355175,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "4tk6-ykfq",
+      "createdAt" : 1704727173,
+      "disabledAt" : 1752009823,
+      "displayName" : "M. Miles",
+      "screenName" : "M. Miles",
+      "teamId" : 1355175,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    } ]
+  },
+  "flags" : [ "default", "ownerMayBeContacted", "restorable", "restorePossibleForType" ]
+}

@@ -1,0 +1,163 @@
+{
+  "id" : "hfis-5bw4",
+  "name" : "NCHS - Drug Poisoning Mortality by County: United States",
+  "assetType" : "href",
+  "attribution" : "data.cdc.gov",
+  "averageRating" : 0,
+  "category" : "CDC",
+  "createdAt" : 1614230870,
+  "description" : "This dataset describes drug poisoning deaths at the U.S. and state level by selected demographic characteristics, and includes age-adjusted death rates for drug poisoning. \n\nDeaths are classified using the International Classification of Diseases, Tenth Revision (ICD–10). Drug-poisoning deaths are defined as having ICD–10 underlying cause-of-death codes X40–X44 (unintentional), X60–X64 (suicide), X85 (homicide), or Y10–Y14 (undetermined intent).\n\nEstimates are based on the National Vital Statistics System multiple cause-of-death mortality files (1). Age-adjusted death rates (deaths per 100,000 U.S. standard population for 2000) are calculated using the direct method. Populations used for computing death rates for 2011–2017 are postcensal estimates based on the 2010 U.S. census. Rates for census years are based on populations enumerated in the corresponding censuses. Rates for noncensus years before 2010 are revised using updated intercensal population estimates and may differ from rates previously published.\n\nDeath rates for some states and years may be low due to a high number of unresolved pending cases or misclassification of ICD–10 codes for unintentional poisoning as R99, “Other ill-defined and unspecified causes of mortality” (2). For example, this issue is known to affect New Jersey in 2009 and West Virginia in 2005 and 2009 but also may affect other years and other states. Drug poisoning death rates may be underestimated in those instances.\n\nREFERENCES\n1. National Center for Health Statistics. National Vital Statistics System: Mortality data. Available from: http://www.cdc.gov/nchs/deaths.htm.\n\n2. CDC. CDC Wonder: Underlying cause of death 1999–2016. Available from: http://wonder.cdc.gov/wonder/help/ucd.html.",
+  "diciBackend" : false,
+  "displayType" : "href",
+  "domainCName" : "healthdata.gov",
+  "downloadCount" : 0,
+  "hideFromCatalog" : false,
+  "hideFromDataJson" : false,
+  "locked" : false,
+  "newBackend" : false,
+  "numberOfComments" : 0,
+  "oid" : 36542360,
+  "provenance" : "official",
+  "publicationAppendEnabled" : false,
+  "publicationDate" : 1614230870,
+  "publicationGroup" : 18074967,
+  "publicationStage" : "published",
+  "rowsUpdatedAt" : 1614230870,
+  "tableId" : 18074967,
+  "totalTimesRated" : 0,
+  "viewCount" : 289,
+  "viewLastModified" : 1790136116,
+  "viewType" : "href",
+  "approvals" : [ {
+    "reviewedAt" : 1614230871,
+    "reviewedAutomatically" : false,
+    "state" : "approved",
+    "submissionId" : 3285297,
+    "submissionObject" : "public_audience_request",
+    "submissionOutcome" : "change_audience",
+    "submittedAt" : 1614230871,
+    "targetAudience" : "public",
+    "workflowId" : 2689,
+    "reviewer" : {
+      "id" : "a9gh-n599",
+      "displayName" : "Tyler Service Account - HHS"
+    },
+    "submissionDetails" : {
+      "permissionType" : "READ"
+    },
+    "submissionOutcomeApplication" : {
+      "endedAt" : 1614230871,
+      "failureCount" : 0,
+      "startedAt" : 1614230871,
+      "status" : "success"
+    },
+    "submitter" : {
+      "id" : "a9gh-n599",
+      "displayName" : "Tyler Service Account - HHS"
+    }
+  }, {
+    "message" : "The `strict_permissions` flag must be on to enable internal approvals.",
+    "state" : "unsubmittable",
+    "targetAudience" : "internal",
+    "workflowId" : 5133
+  } ],
+  "clientContext" : {
+    "clientContextVariables" : [ ],
+    "inheritedVariables" : { }
+  },
+  "columns" : [ ],
+  "grants" : [ {
+    "inherited" : false,
+    "type" : "viewer",
+    "flags" : [ "public" ]
+  } ],
+  "metadata" : {
+    "additionalAccessPoints" : [ {
+      "urls" : {
+        "text/csv" : "https://data.cdc.gov/api/v3/views/rpvx-m2md/export.csv?accessType=DOWNLOAD"
+      }
+    }, {
+      "urls" : {
+        "application/json" : "https://data.cdc.gov/api/v3/views/rpvx-m2md/query.json?accessType=DOWNLOAD"
+      },
+      "describedBy" : "https://data.cdc.gov/api/views/rpvx-m2md/columns.json",
+      "describedByType" : "application/json"
+    }, {
+      "urls" : {
+        "application/xml" : "https://data.cdc.gov/api/v3/views/rpvx-m2md/query.xml?accessType=DOWNLOAD"
+      },
+      "describedBy" : "https://data.cdc.gov/api/views/rpvx-m2md/columns.xml",
+      "describedByType" : "application/xml"
+    } ],
+    "custom_fields" : {
+      "Archive" : {
+        "Archive Repository" : "https://healthdata.gov/d/hgsm-je2r"
+      },
+      "Common Core" : {
+        "Homepage" : "https://www.cdc.gov/nchs/data-visualization/drug-poisoning-mortality/",
+        "Contact Name" : "National Center for Health Statistics",
+        "License" : "https://www.usa.gov/government-works",
+        "Program Code" : "009:020",
+        "Publisher" : "Centers for Disease Control and Prevention",
+        "Bureau Code" : "009:20",
+        "Contact Email" : "cdcinfo@cdc.gov",
+        "Issued" : "2019-04-29",
+        "Last Update" : "2026-09-23",
+        "Theme" : "National Center for Health Statistics",
+        "Unique Identifier" : "https://data.cdc.gov/api/views/rpvx-m2md",
+        "Geographic Coverage" : "United States",
+        "Public Access Level" : "public"
+      },
+      "Harvest Source" : {
+        "Is Harvested Data" : "Yes",
+        "Harvest Source URI" : "https://data.cdc.gov/data.json",
+        "Last Harvest Performed" : "2026-09-23T04:00:11.858064Z",
+        "Harvest Source Title" : "data.cdc.gov"
+      }
+    }
+  },
+  "owner" : {
+    "id" : "wcbi-9i57",
+    "createdAt" : 1611696827,
+    "displayName" : "Centers for Disease Control and Prevention (CDC)",
+    "screenName" : "Centers for Disease Control and Prevention (CDC)",
+    "type" : "team",
+    "members" : [ {
+      "id" : "8nk4-igws",
+      "createdAt" : 1608234263,
+      "displayName" : "Anthony.Caponiti@hhs.gov",
+      "profileImageUrlLarge" : "/api/users/8nk4-igws/profile_images/LARGE",
+      "profileImageUrlMedium" : "/api/users/8nk4-igws/profile_images/THUMB",
+      "profileImageUrlSmall" : "/api/users/8nk4-igws/profile_images/TINY",
+      "screenName" : "Anthony.Caponiti@hhs.gov",
+      "teamId" : 1349457,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    } ]
+  },
+  "query" : { },
+  "rights" : [ "read" ],
+  "tableAuthor" : {
+    "id" : "wcbi-9i57",
+    "createdAt" : 1611696827,
+    "displayName" : "Centers for Disease Control and Prevention (CDC)",
+    "screenName" : "Centers for Disease Control and Prevention (CDC)",
+    "type" : "team",
+    "members" : [ {
+      "id" : "8nk4-igws",
+      "createdAt" : 1608234263,
+      "displayName" : "Anthony.Caponiti@hhs.gov",
+      "profileImageUrlLarge" : "/api/users/8nk4-igws/profile_images/LARGE",
+      "profileImageUrlMedium" : "/api/users/8nk4-igws/profile_images/THUMB",
+      "profileImageUrlSmall" : "/api/users/8nk4-igws/profile_images/TINY",
+      "screenName" : "Anthony.Caponiti@hhs.gov",
+      "teamId" : 1349457,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    } ]
+  },
+  "tags" : [ "deaths", "drug poisoning", "mortality", "national", "nchs", "state", "united states" ],
+  "flags" : [ "default", "federated", "internalToPublicFederatedView" ]
+}

@@ -6,7 +6,7 @@ Access test. No source list has been fixed. No collector, snapshot, or dataset c
 
 ## Finished
 
-Ten of 61 candidate rows have access records.
+Eleven of 61 candidate rows have access records.
 
 - [Row 1: Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk](access_test/row_01/record.md). Ready. Four file requests returned data.
 - [Row 2: Census county population estimates](access_test/row_02/record.md). Ready by bulk file. The main workbook and the suggested extension for age, sex, and race returned data in separate tests. Neither file route needs a key.
@@ -18,8 +18,9 @@ Ten of 61 candidate rows have access records.
 - [Row 8: HIDTA county designations](access_test/row_08/record.md). Ready. Federal publications name designated areas. Nine in-period Federal Register notices and a separate September 2025 release document changes. Notice publication dates are not necessarily county effective dates.
 - [Row 9: CDC WONDER multiple cause of death](access_test/row_09/record.md). Ready on the external browser route under Q-005 and Q-010. Verified three original TSV exports for Los Angeles County (`06037`), 2019: heroin-involved overdose, alcohol-induced deaths and suicides. The final 2018–2024 single-race database returned one unsuppressed observation per query. The files retain the two total rows per export, citations, query settings and caveats.
 - [Row 10: CDC provisional county overdose counts](access_test/row_10/record.md). Ready. Under Q-009, the public API returned Wrangell, Alaska, for the 12 months ending December 31, 2025. A separate inventory verified 75 consecutive ending months. Of these, 72 are in scope, from January 2020 through December 2025. January 2015 is historical catalog metadata, not verified county observations.
+- [Row 11: NCHS model-based county overdose rates](access_test/row_11/record.md). Ready. The public county API returned a numerical rate and both limits for Autauga County, Alabama, in 2021. The current table has 19 annual periods from 2003 through 2021. Five years overlap the collection period. The two historical tables publish ranges, not point estimates.
 
-[`access_test/progress.json`](access_test/progress.json) indexes investigated rows. [`access_test/SUMMARY.md`](access_test/SUMMARY.md) lists all 61 candidates. Rows 11 through 61 remain untested. Two suggested extensions remain uninvestigated: rows 36 and 46.
+[`access_test/progress.json`](access_test/progress.json) indexes investigated rows. [`access_test/SUMMARY.md`](access_test/SUMMARY.md) lists all 61 candidates. Rows 12 through 61 remain untested. Two suggested extensions remain uninvestigated: rows 36 and 46.
 
 ## Recovery
 
@@ -32,6 +33,7 @@ The previous run stopped on the HUD User API token exposure in `da57bab`. The CD
 - **NCHS Urban-Rural Classification Scheme for Counties:** the [CDC classification page and reuse policy](access_test/row_07/record.md#file-and-page-checks-under-q-004) returned HTTP 403. The [2013 methodology PDF request](access_test/row_07/requests/methodology-2013.json) also returned HTTP 403. The [route search](access_test/row_07/record.md#route-search) found outcome metadata, not a release inventory. These are documentation gaps. Q-008 authorizes download, use and public redistribution of both files. Both GETs passed validation. Exact release dates, file-specific citation wording and changes in classification criteria remain unverified. If selected, recheck the official documentation when accessible. Cite NCHS and the edition-specific file in the meantime. No manual action is needed.
 - **CDC WONDER multiple cause of death:** the [eight droplet GETs](access_test/row_09/record.md#county-form-tests-after-authorization) returned HTTP 403, including the three form entry pages before consent. Those are still technical failures, not denials of permission. Q-005 authorizes use under CDC’s conditions. Q-010 accepts the [external browser tests](access_test/row_09/record.md#external-browser-test); the browser agreement and data-use captures are available. The index lists final 1999–2020 and 2018–2024 databases and provisional data from 2018 through last week. Only one county in 2019 was tested. At the next technical route check, recheck the public form from the droplet under the applicable rules. If selected, verify actual county-period coverage and release status. Do not infer missing or suppressed values. Unattended access and complete 2017–2025 coverage remain unverified. No new owner action is needed.
 - **CDC provisional county overdose counts:** the [NCHS visualization, reuse page and policies page](access_test/row_10/record.md#request-log) returned HTTP 403. The CDC website robots reply was 403; the API documentation robots reply was 404. These are not prohibitions on the data portal API. Its public-domain license is readable, and Q-009 authorizes analysis and publication without implied endorsement. Both API tests returned HTTP 200. The CSV HEAD returned no usable size. No numerical archive for 2017–2019 ending months was verified. If selected, use the public data portal, measure the downloaded bytes and check county-period coverage and all source flags during collection. Do not treat earlier catalog dates as observations.
+- **NCHS model-based county overdose rates:** the [NCHS visualization, materials page, policies page and website robots requests](access_test/row_11/record.md#request-log) returned HTTP 403. The CDC file-directory leads did not identify a model release. The CDC data portal declares the three county tables public domain. The linked non-endorsement condition is approved. Three legacy CSV header requests returned HTTP 410. Use the public resource API or version 3 exports. The three version 3 HEAD requests returned HTTP 200 but advertised no usable file sizes. Both API tests succeeded. If selected, measure actual sizes and check the current boundary vintage, later population denominators and county-year uniqueness in collection. The archived metadata do not verify every earlier numerical version. No 2022–2025 estimates were found in the tested series. No owner action is needed.
 
 Luke’s operator controls at `0644590` approve ordinary attribution, source citation and non-endorsement conditions. Record and observe those conditions. They do not, on their own, require another permission request.
 
@@ -45,7 +47,7 @@ Q-001 through Q-010 have been acted on. No owner-supplied access test evidence i
 
 ## Next work
 
-Test row 11, NCHS model-based county overdose rates. It is the first untested candidate. The CDC WONDER droplet and coverage limitations remain separate technical work. Collection still waits for the fixed-source-list ruling.
+Test row 12, CDC provisional overdose counts by drug class. It is the first untested candidate. The CDC WONDER droplet and coverage limitations remain separate technical work. Collection still waits for the fixed-source-list ruling.
 
 <!-- substancenet-supervisor-status:start -->
 ## Supervisor Status

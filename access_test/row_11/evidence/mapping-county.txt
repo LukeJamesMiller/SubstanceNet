@@ -1,0 +1,843 @@
+{
+  "id" : "psx4-wq38",
+  "name" : "Mapping Injury, Overdose, and Violence - County",
+  "assetType" : "dataset",
+  "attribution" : "CDC National Center for Injury Prevention and Control (NCIPC) based on National Center for Health Statistics (NCHS), National Vital Statistics System (NVSS) data",
+  "attributionLink" : "https://www.cdc.gov/injury-violence-data/data-vis/index.html",
+  "averageRating" : 0,
+  "category" : "Injury & Violence",
+  "createdAt" : 1733783765,
+  "description" : "This file contains death counts and death rates for drug overdose, suicide, homicide and firearm injuries by county of residence (additional datasets exist for other levels of geography). The data is grouped by 2 different time periods including yearly and trailing twelve months. Please see data dictionary for intents and mechanisms included in each measure. \n\n \n\nWhen there are 1-9 deaths in an area, CDC uses a Bayesian model to calculate rates. A Bayesian model is a type of statistical model often used in geographic analysis. This model can improve stability of the rates in lower population areas and protects privacy by taking into account information from neighboring areas.",
+  "diciBackend" : false,
+  "displayType" : "table",
+  "downloadCount" : 4994,
+  "hideFromCatalog" : false,
+  "hideFromDataJson" : false,
+  "licenseId" : "USGOV_WORKS",
+  "locked" : false,
+  "newBackend" : true,
+  "numberOfComments" : 0,
+  "oid" : 41056644,
+  "provenance" : "official",
+  "publicationAppendEnabled" : false,
+  "publicationDate" : 1736798805,
+  "publicationGroup" : 19711468,
+  "publicationStage" : "published",
+  "rowsUpdatedAt" : 1793918113,
+  "rowsUpdatedBy" : "q83k-zxc6",
+  "tableId" : 19740345,
+  "totalTimesRated" : 0,
+  "viewCount" : 21398,
+  "viewLastModified" : 1790116924,
+  "viewType" : "tabular",
+  "approvals" : [ {
+    "reviewedAt" : 1768324080,
+    "reviewedAutomatically" : true,
+    "state" : "approved",
+    "submissionId" : 7303650,
+    "submissionObject" : "public_audience_request",
+    "submissionOutcome" : "change_audience",
+    "submittedAt" : 1768324080,
+    "targetAudience" : "public",
+    "workflowId" : 2100,
+    "submissionDetails" : {
+      "permissionType" : "READ"
+    },
+    "submissionOutcomeApplication" : {
+      "endedAt" : 1768324081,
+      "failureCount" : 0,
+      "startedAt" : 1768324080,
+      "status" : "success"
+    },
+    "submitter" : {
+      "id" : "cej9-d8ss",
+      "displayName" : "Steven Sumner"
+    }
+  } ],
+  "clientContext" : {
+    "clientContextVariables" : [ ],
+    "inheritedVariables" : { }
+  },
+  "columns" : [ {
+    "id" : 604084065,
+    "name" : "GEOID",
+    "dataTypeName" : "text",
+    "description" : "Full name of county",
+    "fieldName" : "geoid",
+    "position" : 2,
+    "renderTypeName" : "text",
+    "tableColumnId" : 155823444,
+    "cachedContents" : {
+      "non_null" : "131934",
+      "largest" : "56045",
+      "null" : "0",
+      "top" : [ {
+        "item" : "01003",
+        "count" : "42"
+      }, {
+        "item" : "01005",
+        "count" : "42"
+      }, {
+        "item" : "01007",
+        "count" : "42"
+      }, {
+        "item" : "01009",
+        "count" : "42"
+      }, {
+        "item" : "01011",
+        "count" : "42"
+      }, {
+        "item" : "01013",
+        "count" : "42"
+      }, {
+        "item" : "01015",
+        "count" : "42"
+      }, {
+        "item" : "01017",
+        "count" : "42"
+      }, {
+        "item" : "01019",
+        "count" : "42"
+      }, {
+        "item" : "01021",
+        "count" : "42"
+      }, {
+        "item" : "01023",
+        "count" : "42"
+      }, {
+        "item" : "01025",
+        "count" : "42"
+      }, {
+        "item" : "01027",
+        "count" : "42"
+      }, {
+        "item" : "01029",
+        "count" : "42"
+      }, {
+        "item" : "01031",
+        "count" : "42"
+      }, {
+        "item" : "01033",
+        "count" : "42"
+      }, {
+        "item" : "01035",
+        "count" : "42"
+      }, {
+        "item" : "01037",
+        "count" : "42"
+      }, {
+        "item" : "01039",
+        "count" : "42"
+      }, {
+        "item" : "01001",
+        "count" : "42"
+      } ],
+      "smallest" : "01001",
+      "count" : "131934",
+      "cardinality" : "131934"
+    },
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 604084066,
+    "name" : "NAME",
+    "dataTypeName" : "text",
+    "description" : "Full name of county",
+    "fieldName" : "name",
+    "position" : 3,
+    "renderTypeName" : "text",
+    "tableColumnId" : 155823459,
+    "cachedContents" : {
+      "non_null" : "131934",
+      "largest" : "Ziebach County",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Washington County",
+        "count" : "1260"
+      }, {
+        "item" : "Jefferson County",
+        "count" : "1050"
+      }, {
+        "item" : "Franklin County",
+        "count" : "1008"
+      }, {
+        "item" : "Lincoln County",
+        "count" : "966"
+      }, {
+        "item" : "Jackson County",
+        "count" : "966"
+      }, {
+        "item" : "Madison County",
+        "count" : "798"
+      }, {
+        "item" : "Montgomery County",
+        "count" : "756"
+      }, {
+        "item" : "Clay County",
+        "count" : "756"
+      }, {
+        "item" : "Monroe County",
+        "count" : "714"
+      }, {
+        "item" : "Union County",
+        "count" : "714"
+      }, {
+        "item" : "Marion County",
+        "count" : "714"
+      }, {
+        "item" : "Wayne County",
+        "count" : "672"
+      }, {
+        "item" : "Grant County",
+        "count" : "588"
+      }, {
+        "item" : "Greene County",
+        "count" : "588"
+      }, {
+        "item" : "Warren County",
+        "count" : "588"
+      }, {
+        "item" : "Carroll County",
+        "count" : "546"
+      }, {
+        "item" : "Clark County",
+        "count" : "504"
+      }, {
+        "item" : "Adams County",
+        "count" : "504"
+      }, {
+        "item" : "Johnson County",
+        "count" : "504"
+      }, {
+        "item" : "Lake County",
+        "count" : "504"
+      } ],
+      "smallest" : "Abbeville County",
+      "count" : "131934",
+      "cardinality" : "131934"
+    },
+    "format" : { }
+  }, {
+    "id" : 604084067,
+    "name" : "ST_GEOID",
+    "dataTypeName" : "text",
+    "description" : "State FIPS code",
+    "fieldName" : "st_geoid",
+    "position" : 4,
+    "renderTypeName" : "text",
+    "tableColumnId" : 155823450,
+    "cachedContents" : {
+      "non_null" : "131934",
+      "largest" : "56",
+      "null" : "0",
+      "top" : [ {
+        "item" : "48",
+        "count" : "10668"
+      }, {
+        "item" : "13",
+        "count" : "6678"
+      }, {
+        "item" : "51",
+        "count" : "5586"
+      }, {
+        "item" : "21",
+        "count" : "5040"
+      }, {
+        "item" : "29",
+        "count" : "4830"
+      }, {
+        "item" : "20",
+        "count" : "4410"
+      }, {
+        "item" : "17",
+        "count" : "4284"
+      }, {
+        "item" : "37",
+        "count" : "4200"
+      }, {
+        "item" : "19",
+        "count" : "4158"
+      }, {
+        "item" : "47",
+        "count" : "3990"
+      }, {
+        "item" : "31",
+        "count" : "3906"
+      }, {
+        "item" : "18",
+        "count" : "3864"
+      }, {
+        "item" : "39",
+        "count" : "3696"
+      }, {
+        "item" : "27",
+        "count" : "3654"
+      }, {
+        "item" : "26",
+        "count" : "3486"
+      }, {
+        "item" : "28",
+        "count" : "3444"
+      }, {
+        "item" : "40",
+        "count" : "3234"
+      }, {
+        "item" : "05",
+        "count" : "3150"
+      }, {
+        "item" : "55",
+        "count" : "3024"
+      }, {
+        "item" : "12",
+        "count" : "2814"
+      } ],
+      "smallest" : "01",
+      "count" : "131934",
+      "cardinality" : "131934"
+    },
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 604084068,
+    "name" : "ST_NAME",
+    "dataTypeName" : "text",
+    "description" : "Full name of state",
+    "fieldName" : "st_name",
+    "position" : 5,
+    "renderTypeName" : "text",
+    "tableColumnId" : 155823458,
+    "cachedContents" : {
+      "non_null" : "131934",
+      "largest" : "Wyoming",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Texas",
+        "count" : "10668"
+      }, {
+        "item" : "Georgia",
+        "count" : "6678"
+      }, {
+        "item" : "Virginia",
+        "count" : "5586"
+      }, {
+        "item" : "Kentucky",
+        "count" : "5040"
+      }, {
+        "item" : "Missouri",
+        "count" : "4830"
+      }, {
+        "item" : "Kansas",
+        "count" : "4410"
+      }, {
+        "item" : "Illinois",
+        "count" : "4284"
+      }, {
+        "item" : "North Carolina",
+        "count" : "4200"
+      }, {
+        "item" : "Iowa",
+        "count" : "4158"
+      }, {
+        "item" : "Tennessee",
+        "count" : "3990"
+      }, {
+        "item" : "Nebraska",
+        "count" : "3906"
+      }, {
+        "item" : "Indiana",
+        "count" : "3864"
+      }, {
+        "item" : "Ohio",
+        "count" : "3696"
+      }, {
+        "item" : "Minnesota",
+        "count" : "3654"
+      }, {
+        "item" : "Michigan",
+        "count" : "3486"
+      }, {
+        "item" : "Mississippi",
+        "count" : "3444"
+      }, {
+        "item" : "Oklahoma",
+        "count" : "3234"
+      }, {
+        "item" : "Arkansas",
+        "count" : "3150"
+      }, {
+        "item" : "Wisconsin",
+        "count" : "3024"
+      }, {
+        "item" : "Florida",
+        "count" : "2814"
+      } ],
+      "smallest" : "Alabama",
+      "count" : "131934",
+      "cardinality" : "131934"
+    },
+    "format" : { }
+  }, {
+    "id" : 604084069,
+    "name" : "Intent",
+    "dataTypeName" : "text",
+    "description" : "Indicator of interest (All_Homicide, All_Suicide, Drug_OD, FA_Deaths, FA_Homicide, FA_Suicide)",
+    "fieldName" : "intent",
+    "position" : 6,
+    "renderTypeName" : "text",
+    "tableColumnId" : 155823457,
+    "cachedContents" : {
+      "non_null" : "131934",
+      "largest" : "FA_Suicide",
+      "null" : "0",
+      "top" : [ {
+        "item" : "All_Homicide",
+        "count" : "21989"
+      }, {
+        "item" : "All_Suicide",
+        "count" : "21989"
+      }, {
+        "item" : "Drug_OD",
+        "count" : "21989"
+      }, {
+        "item" : "FA_Deaths",
+        "count" : "21989"
+      }, {
+        "item" : "FA_Homicide",
+        "count" : "21989"
+      }, {
+        "item" : "FA_Suicide",
+        "count" : "21989"
+      } ],
+      "smallest" : "All_Homicide",
+      "count" : "131934",
+      "cardinality" : "131934"
+    },
+    "format" : { }
+  }, {
+    "id" : 604084070,
+    "name" : "Period",
+    "dataTypeName" : "text",
+    "description" : "Time period of analysis, year or TTM (trailing twelve months)",
+    "fieldName" : "period",
+    "position" : 7,
+    "renderTypeName" : "text",
+    "tableColumnId" : 155823456,
+    "cachedContents" : {
+      "non_null" : "131934",
+      "largest" : "TTM",
+      "null" : "0",
+      "top" : [ {
+        "item" : "2019",
+        "count" : "18852"
+      }, {
+        "item" : "TTM",
+        "count" : "18852"
+      }, {
+        "item" : "2021",
+        "count" : "18846"
+      }, {
+        "item" : "2023",
+        "count" : "18846"
+      }, {
+        "item" : "2024",
+        "count" : "18846"
+      }, {
+        "item" : "2022",
+        "count" : "18846"
+      }, {
+        "item" : "2020",
+        "count" : "18846"
+      } ],
+      "smallest" : "2019",
+      "count" : "131934",
+      "cardinality" : "131934"
+    },
+    "format" : { }
+  }, {
+    "id" : 604084071,
+    "name" : "Count",
+    "dataTypeName" : "text",
+    "description" : "Count of deaths",
+    "fieldName" : "count_sup",
+    "position" : 8,
+    "renderTypeName" : "text",
+    "tableColumnId" : 155823455,
+    "cachedContents" : {
+      "non_null" : "131934",
+      "largest" : "99",
+      "null" : "0",
+      "top" : [ {
+        "item" : "1-9",
+        "count" : "71373"
+      }, {
+        "item" : "0",
+        "count" : "30032"
+      }, {
+        "item" : "10",
+        "count" : "2268"
+      }, {
+        "item" : "11",
+        "count" : "1959"
+      }, {
+        "item" : "12",
+        "count" : "1696"
+      }, {
+        "item" : "13",
+        "count" : "1470"
+      }, {
+        "item" : "14",
+        "count" : "1248"
+      }, {
+        "item" : "15",
+        "count" : "1147"
+      }, {
+        "item" : "16",
+        "count" : "1113"
+      }, {
+        "item" : "17",
+        "count" : "984"
+      }, {
+        "item" : "18",
+        "count" : "924"
+      }, {
+        "item" : "19",
+        "count" : "778"
+      }, {
+        "item" : "20",
+        "count" : "752"
+      }, {
+        "item" : "21",
+        "count" : "668"
+      }, {
+        "item" : "23",
+        "count" : "610"
+      }, {
+        "item" : "22",
+        "count" : "570"
+      }, {
+        "item" : "24",
+        "count" : "528"
+      }, {
+        "item" : "25",
+        "count" : "527"
+      }, {
+        "item" : "27",
+        "count" : "473"
+      }, {
+        "item" : "26",
+        "count" : "461"
+      } ],
+      "smallest" : "0",
+      "count" : "131934",
+      "cardinality" : "131934"
+    },
+    "format" : { }
+  }, {
+    "id" : 604084072,
+    "name" : "Rate",
+    "dataTypeName" : "number",
+    "description" : "Rate of deaths per 100,000 people",
+    "fieldName" : "rate",
+    "position" : 9,
+    "renderTypeName" : "number",
+    "tableColumnId" : 155823454,
+    "cachedContents" : {
+      "non_null" : "131934",
+      "largest" : "284.0000000000000",
+      "null" : "0",
+      "top" : [ {
+        "item" : "0E-15",
+        "count" : "30030"
+      }, {
+        "item" : "-999.0000000000000",
+        "count" : "6754"
+      }, {
+        "item" : "10.90000000000000",
+        "count" : "519"
+      }, {
+        "item" : "14.10000000000000",
+        "count" : "516"
+      }, {
+        "item" : "13.80000000000000",
+        "count" : "501"
+      }, {
+        "item" : "15.00000000000000",
+        "count" : "497"
+      }, {
+        "item" : "13.50000000000000",
+        "count" : "495"
+      }, {
+        "item" : "12.20000000000000",
+        "count" : "494"
+      }, {
+        "item" : "11.90000000000000",
+        "count" : "491"
+      }, {
+        "item" : "14.80000000000000",
+        "count" : "488"
+      }, {
+        "item" : "12.00000000000000",
+        "count" : "488"
+      }, {
+        "item" : "14.60000000000000",
+        "count" : "486"
+      }, {
+        "item" : "15.70000000000000",
+        "count" : "484"
+      }, {
+        "item" : "16.10000000000000",
+        "count" : "484"
+      }, {
+        "item" : "11.80000000000000",
+        "count" : "483"
+      }, {
+        "item" : "16.40000000000000",
+        "count" : "478"
+      }, {
+        "item" : "13.00000000000000",
+        "count" : "478"
+      }, {
+        "item" : "16.20000000000000",
+        "count" : "476"
+      }, {
+        "item" : "12.30000000000000",
+        "count" : "476"
+      }, {
+        "item" : "14.70000000000000",
+        "count" : "474"
+      } ],
+      "smallest" : "-999.0000000000000",
+      "count" : "131934",
+      "cardinality" : "131934"
+    },
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 604084073,
+    "name" : "Rate_M",
+    "dataTypeName" : "number",
+    "description" : "Flag if rate is modeled",
+    "fieldName" : "rate_m",
+    "position" : 10,
+    "renderTypeName" : "number",
+    "tableColumnId" : 155823453,
+    "cachedContents" : {
+      "non_null" : "131934",
+      "largest" : "1.000000000000000",
+      "null" : "0",
+      "top" : [ {
+        "item" : "1.000000000000000",
+        "count" : "71428"
+      }, {
+        "item" : "0E-15",
+        "count" : "60506"
+      } ],
+      "smallest" : "0E-15",
+      "count" : "131934",
+      "cardinality" : "131934"
+    },
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 604084076,
+    "name" : "Rate_M_CI",
+    "dataTypeName" : "text",
+    "description" : "Credible interval for rate if rate is modeled ",
+    "fieldName" : "rate_m_ci",
+    "position" : 13,
+    "renderTypeName" : "text",
+    "tableColumnId" : 155823449,
+    "cachedContents" : {
+      "non_null" : "71428",
+      "largest" : "-999",
+      "null" : "60506",
+      "top" : [ {
+        "item" : "-999",
+        "count" : "6754"
+      }, {
+        "item" : "0.8-5.2",
+        "count" : "26"
+      }, {
+        "item" : "0.8-6.6",
+        "count" : "24"
+      }, {
+        "item" : "1.4-8.6",
+        "count" : "21"
+      }, {
+        "item" : "1.0-7.2",
+        "count" : "21"
+      }, {
+        "item" : "0.6-3.5",
+        "count" : "20"
+      }, {
+        "item" : "1.0-7.8",
+        "count" : "20"
+      }, {
+        "item" : "1.1-8.3",
+        "count" : "20"
+      }, {
+        "item" : "0.7-5.8",
+        "count" : "20"
+      }, {
+        "item" : "1.2-9.4",
+        "count" : "20"
+      }, {
+        "item" : "0.7-5.2",
+        "count" : "20"
+      }, {
+        "item" : "0.6-3.9",
+        "count" : "20"
+      }, {
+        "item" : "1.1-6.1",
+        "count" : "20"
+      }, {
+        "item" : "0.7-4.5",
+        "count" : "19"
+      }, {
+        "item" : "0.9-6.0",
+        "count" : "19"
+      }, {
+        "item" : "0.9-6.3",
+        "count" : "19"
+      }, {
+        "item" : "0.7-3.7",
+        "count" : "19"
+      }, {
+        "item" : "0.9-6.7",
+        "count" : "18"
+      }, {
+        "item" : "1.0-6.6",
+        "count" : "18"
+      }, {
+        "item" : "0.8-4.7",
+        "count" : "18"
+      } ],
+      "smallest" : "0.1-1.2",
+      "count" : "131934",
+      "cardinality" : "131934"
+    },
+    "format" : { }
+  }, {
+    "id" : 604084079,
+    "name" : "Data_As_Of",
+    "dataTypeName" : "calendar_date",
+    "description" : "Date of analysis",
+    "fieldName" : "data_as_of",
+    "position" : 16,
+    "renderTypeName" : "calendar_date",
+    "tableColumnId" : 155823445,
+    "cachedContents" : {
+      "non_null" : "131934",
+      "largest" : "2026-11-05T00:00:00.000",
+      "null" : "0",
+      "top" : [ {
+        "item" : "2026-05-14T00:00:00.000",
+        "count" : "113082"
+      }, {
+        "item" : "2026-11-05T00:00:00.000",
+        "count" : "18852"
+      } ],
+      "smallest" : "2026-05-14T00:00:00.000",
+      "count" : "131934",
+      "cardinality" : "131934"
+    },
+    "format" : {
+      "view" : "date"
+    }
+  }, {
+    "id" : 604084080,
+    "name" : "TTM_Date_Range",
+    "dataTypeName" : "text",
+    "description" : "Date range of trailing twelve month (TTM) period",
+    "fieldName" : "ttm_date_range",
+    "position" : 17,
+    "renderTypeName" : "text",
+    "tableColumnId" : 155823446,
+    "cachedContents" : {
+      "non_null" : "18852",
+      "largest" : "May, 2025 to April, 2026",
+      "null" : "113082",
+      "top" : [ {
+        "item" : "July, 2025 to June, 2026",
+        "count" : "15710"
+      }, {
+        "item" : "May, 2025 to April, 2026",
+        "count" : "3142"
+      } ],
+      "smallest" : "July, 2025 to June, 2026",
+      "count" : "131934",
+      "cardinality" : "131934"
+    },
+    "format" : { }
+  } ],
+  "grants" : [ {
+    "inherited" : false,
+    "type" : "viewer",
+    "flags" : [ "public" ]
+  } ],
+  "license" : {
+    "name" : "Public Domain U.S. Government",
+    "termsLink" : "https://www.usa.gov/government-works"
+  },
+  "metadata" : {
+    "attachments" : [ {
+      "filename" : "Injury_DataDictionary.xlsx",
+      "assetId" : "4cd4fb74-439d-434e-8363-912cb84d1bcc",
+      "name" : "Injury_DataDictionary.xlsx"
+    } ],
+    "custom_fields" : {
+      "Data Quality" : {
+        "Suggested Citation" : "Centers for Disease Control and Prevention, National Center for Injury Prevention and Control, Mapping Injury, Overdose, and Violence Dashboard (version date: [Month][Date], [Year]) Available at: https://www.cdc.gov/injury-violence-data/data-vis/index.html",
+        "Geographic Unit of Analysis" : "County"
+      },
+      "Common Core" : {
+        "Contact Email" : "injurydashboard@cdc.gov",
+        "Contact Name" : "NCIPC",
+        "Update Frequency" : "Monthly",
+        "Temporal Applicability" : "2019-01-01/Present ",
+        "Program Code" : "009:033",
+        "Bureau Code" : "009:20",
+        "Public Access Level" : "public"
+      },
+      "Common Core 3" : {
+        "Contact Email" : "injurydashboard@cdc.gov",
+        "Contact Name" : "NCIPC",
+        "Update Frequency" : "Monthly",
+        "Temporal Applicability" : "2019-01-01/Present ",
+        "Program Code" : "009:033",
+        "Restriction Status" : "public",
+        "Bureau Code" : "009:20",
+        "Public Access Level" : "public"
+      }
+    },
+    "rowIdentifier" : 604084081,
+    "rowLabel" : "Each row is a count/rate for a given county, indicator, and time period ",
+    "availableDisplayTypes" : [ "table", "fatrow", "page" ]
+  },
+  "owner" : {
+    "id" : "jeb5-35de",
+    "displayName" : "NCIPC Injury Dashboard",
+    "screenName" : "NCIPC Injury Dashboard",
+    "type" : "interactive",
+    "flags" : [ "acceptedEula", "mayBeStoriesCoOwner" ]
+  },
+  "query" : { },
+  "rights" : [ "read" ],
+  "tableAuthor" : {
+    "id" : "jeb5-35de",
+    "displayName" : "NCIPC Injury Dashboard",
+    "screenName" : "NCIPC Injury Dashboard",
+    "type" : "interactive",
+    "flags" : [ "acceptedEula", "mayBeStoriesCoOwner" ]
+  },
+  "tags" : [ "nchs", "mortality", "deaths", "drug overdose", "homicide", "suicide", "firearm injury" ],
+  "flags" : [ "default", "ownerMayBeContacted", "restorable", "restorePossibleForType" ]
+}

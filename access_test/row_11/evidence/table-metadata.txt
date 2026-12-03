@@ -1,0 +1,69 @@
+{
+  "id" : "rpvx-m2md",
+  "name" : "NCHS - Drug Poisoning Mortality by County: United States",
+  "attribution" : "NCHS/DVS",
+  "attributionLink" : "https://www.cdc.gov/nchs/data-visualization/drug-poisoning-mortality/",
+  "category" : "National Center for Health Statistics",
+  "createdAt" : "2019-04-29T15:39:22+0000",
+  "dataUpdatedAt" : "2023-04-20T17:42:22+0000",
+  "dataUri" : "https://data.cdc.gov/resource/rpvx-m2md",
+  "description" : "This dataset describes drug poisoning deaths at the U.S. and state level by selected demographic characteristics, and includes age-adjusted death rates for drug poisoning. \n\nDeaths are classified using the International Classification of Diseases, Tenth Revision (ICD–10). Drug-poisoning deaths are defined as having ICD–10 underlying cause-of-death codes X40–X44 (unintentional), X60–X64 (suicide), X85 (homicide), or Y10–Y14 (undetermined intent).\n\nEstimates are based on the National Vital Statistics System multiple cause-of-death mortality files (1). Age-adjusted death rates (deaths per 100,000 U.S. standard population for 2000) are calculated using the direct method. Populations used for computing death rates for 2011–2017 are postcensal estimates based on the 2010 U.S. census. Rates for census years are based on populations enumerated in the corresponding censuses. Rates for noncensus years before 2010 are revised using updated intercensal population estimates and may differ from rates previously published.\n\nDeath rates for some states and years may be low due to a high number of unresolved pending cases or misclassification of ICD–10 codes for unintentional poisoning as R99, “Other ill-defined and unspecified causes of mortality” (2). For example, this issue is known to affect New Jersey in 2009 and West Virginia in 2005 and 2009 but also may affect other years and other states. Drug poisoning death rates may be underestimated in those instances.\n\nREFERENCES\n1. National Center for Health Statistics. National Vital Statistics System: Mortality data. Available from: http://www.cdc.gov/nchs/deaths.htm.\n\n2. CDC. CDC Wonder: Underlying cause of death 1999–2016. Available from: http://wonder.cdc.gov/wonder/help/ucd.html.",
+  "domain" : "data.cdc.gov",
+  "externalId" : null,
+  "hideFromCatalog" : false,
+  "hideFromDataJson" : false,
+  "license" : "Public Domain U.S. Government",
+  "metadataUpdatedAt" : "2026-09-23T00:09:31+0000",
+  "provenance" : "OFFICIAL",
+  "updatedAt" : "2026-09-23T00:09:31+0000",
+  "webUri" : "https://data.cdc.gov/d/rpvx-m2md",
+  "approvals" : [ {
+    "reviewedAt" : 1556553351,
+    "reviewedAutomatically" : true,
+    "state" : "approved",
+    "submissionId" : 741547,
+    "submissionObject" : "public_audience_request",
+    "submissionOutcome" : "change_audience",
+    "submittedAt" : 1556553351,
+    "targetAudience" : "public",
+    "workflowId" : 2100,
+    "submissionDetails" : {
+      "permissionType" : "READ"
+    },
+    "submissionOutcomeApplication" : {
+      "failureCount" : 0,
+      "status" : "success"
+    },
+    "submitter" : {
+      "id" : "xfvr-ns68",
+      "displayName" : "NCHS"
+    }
+  } ],
+  "customFields" : {
+    "Data Quality" : {
+      "Suggested Citation" : "National Center for Health Statistics. NCHS - Drug Poisoning Mortality by County: United States. Date accessed [Last accessed date]. Available from https://data.cdc.gov/d/rpvx-m2md."
+    },
+    "Common Core" : {
+      "Contact Email" : "cdcinfo@cdc.gov",
+      "Homepage" : "https://www.cdc.gov/nchs/data-visualization/drug-poisoning-mortality/",
+      "Contact Name" : "National Center for Health Statistics",
+      "Issued" : "2019-04-29",
+      "Program Code" : "009:020",
+      "Geographic Coverage" : "United States",
+      "Publisher" : "National Center for Health Statistics",
+      "Bureau Code" : "009:20",
+      "Public Access Level" : "public"
+    },
+    "Common Core 3" : {
+      "Contact Email" : "cdcinfo@cdc.gov",
+      "Geographic Name" : "United States",
+      "Contact Name" : "National Center for Health Statistics",
+      "Program Code" : "009:020",
+      "Restriction Status" : "public",
+      "Publisher" : "National Center for Health Statistics",
+      "Bureau Code" : "009:20",
+      "Public Access Level" : "public"
+    }
+  },
+  "tags" : [ "deaths", "drug poisoning", "mortality", "state", "national", "united states", "nchs" ]
+}

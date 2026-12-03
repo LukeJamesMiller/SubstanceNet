@@ -14,7 +14,7 @@ A dash means that the row has not been tested. A result applies to the access te
 | 8 | [HIDTA county designations](row_08/record.md) | Federal Register files, congressional reports, agency releases; current map and list | None for federal publications. Alternate GovInfo API needs a key | Federal publications pass: public domain. No redistribution grant found for assistance-center site | 2024 notice, 2021 report and 2025 announcement all HTTP 200 | Nine in-period addition notices; April 2016 preceding. Report editions found for 2021, 2023, 2024. September 2025 announcement. No complete dated baseline verified | About 7.20 MB on identified routes; largest measured in-period report 2,405,181 bytes | Ready | None |
 | 9 | [CDC WONDER multiple cause of death](row_09/record.md) | County web form | Consent in external browser. Droplet entries returned HTTP 403 | CDC data-use conditions accepted under Q-005 | Three validated external TSV exports for one county in 2019, one per cause selection | Index lists final databases spanning 2017–2024 and provisional data including 2025. Only 2019 tested | Tests total 16,408 bytes; largest 5,723. Whole-period size not stated | Ready | [Q-005](../QUESTIONS.md#q-005-ruled); [Q-010](../QUESTIONS.md#q-010-ruled) |
 | 10 | [CDC provisional county overdose counts](row_10/record.md) | API; CSV export; county dashboard | None on tested API | Public domain; non-endorsement accepted | HTTP 200: one county-period (385 bytes) and 75 ending dates (5,101 bytes) | 72 month ends, January 2020–December 2025. No 2017–2019 ending months in live table | Conservative uncompressed CSV subtotal: 25.3 MB in scope; 27.0 MB for whole current table | Ready | [Q-009](../QUESTIONS.md#q-009-ruled) |
-| 11 | [NCHS model-based county overdose rates](https://www.cdc.gov/nchs/data-visualization/drug-poisoning-mortality/index.htm) | — | — | — | Not tested | — | — | — | — |
+| 11 | [NCHS model-based county overdose rates](row_11/record.md) | County API; version 3 CSV export | None | Public domain; approved non-endorsement condition | HTTP 200: one county-year (287 bytes) and 51 state-level record counts (2,203 bytes) | Annual numerical estimates for 2017–2021; none for 2022–2025. Older editions publish rate ranges | Current CSV estimate: 2.05 MB in scope; 7.81 MB whole. About 15.3 MB across three whole tables | Ready | None |
 | 12 | [CDC provisional overdose counts by drug class](https://www.cdc.gov/nchs/nvss/vsrr/drug-overdose-data.htm) | — | — | — | Not tested | — | — | — | — |
 | 13 | NCHS provisional COVID-19 deaths by county | — | — | — | Not tested | — | — | — | — |
 | 14 | [CDC opioid dispensing rates](https://www.cdc.gov/overdose-prevention/data-research/facts-stats/opioid-dispensing-rate-maps.html) | — | — | — | Not tested | — | — | — | — |
@@ -68,7 +68,7 @@ A dash means that the row has not been tested. A result applies to the access te
 
 ## What Luke must supply
 
-Nothing is outstanding from Luke for the ten investigated rows. The external CDC WONDER exports supplied under Q-010 have been validated. The [technical limitations](../STATUS.md#access-problems-and-next-technical-steps) do not request a repeat export.
+Nothing is outstanding from Luke for the eleven investigated rows. The external CDC WONDER exports supplied under Q-010 have been validated. The [technical limitations](../STATUS.md#access-problems-and-next-technical-steps) do not request a repeat export.
 
 | Source | What is needed | Where to get it | Environment variable | Question |
 |---|---|---|---|---|

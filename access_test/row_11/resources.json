@@ -1,0 +1,138 @@
+{
+  "web-robots": [
+    "robots",
+    "https://www.cdc.gov/robots.txt"
+  ],
+  "portal-robots": [
+    "robots",
+    "https://data.cdc.gov/robots.txt"
+  ],
+  "cdc-materials": [
+    "policy",
+    "https://www.cdc.gov/other/agencymaterials.html"
+  ],
+  "cdc-policies": [
+    "policy",
+    "https://www.cdc.gov/other/policies.html"
+  ],
+  "works-robots": [
+    "robots",
+    "https://www.usa.gov/robots.txt"
+  ],
+  "works-policy": [
+    "policy",
+    "https://www.usa.gov/government-works"
+  ],
+  "works-current": [
+    "policy",
+    "https://www.usa.gov/government-copyright"
+  ],
+  "model-page": [
+    "document",
+    "https://www.cdc.gov/nchs/data-visualization/drug-poisoning-mortality/index.htm"
+  ],
+  "model-search": [
+    "document",
+    "https://data.cdc.gov/api/catalog/v1?search_context=data.cdc.gov&q=drug%20poisoning%20county&limit=20&only=datasets"
+  ],
+  "overdose-search": [
+    "document",
+    "https://data.cdc.gov/api/catalog/v1?search_context=data.cdc.gov&q=model-based%20overdose&limit=30&only=datasets"
+  ],
+  "recent-search": [
+    "document",
+    "https://data.cdc.gov/api/catalog/v1?search_context=data.cdc.gov&q=county%20overdose%202021&limit=30&only=datasets"
+  ],
+  "ftp-robots": [
+    "robots",
+    "https://ftp.cdc.gov/robots.txt"
+  ],
+  "ftp-datasets": [
+    "document",
+    "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/"
+  ],
+  "mapping-county": [
+    "license metadata",
+    "https://data.cdc.gov/api/views/psx4-wq38.json"
+  ],
+  "ftp-nvss": [
+    "document",
+    "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NVSS/"
+  ],
+  "ftp-dvs": [
+    "document",
+    "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/DVS/"
+  ],
+  "ftp-program": [
+    "document",
+    "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/Program_Code/"
+  ],
+  "ftp-oae": [
+    "document",
+    "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/OAE/"
+  ],
+  "rpvx-m2md": [
+    "license metadata",
+    "https://data.cdc.gov/api/views/rpvx-m2md.json"
+  ],
+  "p56q-jrxg": [
+    "license metadata",
+    "https://data.cdc.gov/api/views/p56q-jrxg.json"
+  ],
+  "pbkm-d27e": [
+    "license metadata",
+    "https://data.cdc.gov/api/views/pbkm-d27e.json"
+  ],
+  "hhs-robots": [
+    "robots",
+    "https://healthdata.gov/robots.txt"
+  ],
+  "hhs-search": [
+    "document",
+    "https://healthdata.gov/api/catalog/v1?search_context=healthdata.gov&q=%22NCHS%20-%20Drug%20Poisoning%20Mortality%20by%20County%22&limit=12"
+  ],
+  "table-metadata": [
+    "document",
+    "https://data.cdc.gov/api/views/metadata/v1/rpvx-m2md"
+  ],
+  "hhs-record": [
+    "document",
+    "https://healthdata.gov/api/views/hfis-5bw4.json"
+  ],
+  "test-county-year": [
+    "county API test",
+    "https://data.cdc.gov/resource/rpvx-m2md.csv?fips=1001&year=2021&%24limit=1"
+  ],
+  "state-inventory": [
+    "county API test",
+    "https://data.cdc.gov/resource/rpvx-m2md.json?%24select=state%2Ccount%28%2A%29%20as%20source_rows&%24group=state&%24order=state&%24limit=100"
+  ],
+  "head-current": [
+    "file headers",
+    "https://data.cdc.gov/api/views/rpvx-m2md/rows.csv?accessType=DOWNLOAD"
+  ],
+  "head-earlier": [
+    "file headers",
+    "https://data.cdc.gov/api/views/p56q-jrxg/rows.csv?accessType=DOWNLOAD"
+  ],
+  "head-preceding": [
+    "file headers",
+    "https://data.cdc.gov/api/views/pbkm-d27e/rows.csv?accessType=DOWNLOAD"
+  ],
+  "archive-profile": [
+    "document",
+    "https://healthdata.gov/api/views/hgsm-je2r.json"
+  ],
+  "export-current": [
+    "file headers",
+    "https://data.cdc.gov/api/v3/views/rpvx-m2md/export.csv?accessType=DOWNLOAD"
+  ],
+  "export-earlier": [
+    "file headers",
+    "https://data.cdc.gov/api/v3/views/p56q-jrxg/export.csv?accessType=DOWNLOAD"
+  ],
+  "export-preceding": [
+    "file headers",
+    "https://data.cdc.gov/api/v3/views/pbkm-d27e/export.csv?accessType=DOWNLOAD"
+  ]
+}

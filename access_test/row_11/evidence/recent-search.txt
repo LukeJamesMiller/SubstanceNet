@@ -1,0 +1,449 @@
+{
+  "results" :
+    [
+      {
+        "resource" :
+          {
+            "name" : "VSRR Provisional County-Level Drug Overdose Death Counts",
+            "id" : "gb4e-yj24",
+            "resource_name" : null,
+            "parent_fxf" : [],
+            "description" : "This data visualization presents county-level provisional counts for drug overdose deaths based on a current flow of mortality data in the National Vital Statistics System. County-level provisional counts include deaths occurring within the 50 states and the District of Columbia, as of the date specified and may not include all deaths that occurred during a given time period. Provisional counts are often incomplete and causes of death may be pending investigation resulting in an underestimate relative to final counts (see Technical Notes).\n\nThe provisional data presented on the dashboard below include reported 12 month-ending provisional counts of death due to drug overdose by the decedent’s county of residence and the month in which death occurred.\n\nPercentages of deaths with a cause of death pending further investigation and a note on historical completeness (e.g. if the percent completeness was under 90% after 6 months) are included to aid in interpretation of provisional data as these measures are related to the accuracy of provisional counts (see Technical Notes). Counts between 1-9 are suppressed in accordance with NCHS confidentiality standards. Provisional data presented on this page will be updated on a quarterly basis as additional records are received.\n\nTechnical Notes\n\nNature and Sources of Data\n\nProvisional drug overdose death counts are based on death records received and processed by the National Center for Health Statistics (NCHS) as of a specified cutoff date. The cutoff date is generally the first Sunday of each month. National provisional estimates include deaths occurring within the 50 states and the District of Columbia. NCHS receives the death records from the state vital registration offices through the Vital Statistics Cooperative Program (VSCP).\n\nThe timeliness of provisional mortality surveillance data in the National Vital Statistics System (NVSS) database varies by cause of death and jurisdiction in which the death occurred. The lag time (i.e., the time between when the death occurred and when the data are available for analysis) is longer for drug overdose deaths compared with other causes of death due to the time often needed to investigate these deaths (1). Thus, provisional estimates of drug overdose deaths are reported 6 months after the date of death.\n\nProvisional death counts presented in this data visualization are for “12 month-ending periods,” defined as the number of deaths occurring in the 12 month period ending in the month indicated. For example, the 12 month-ending period in June 2020 would include deaths occurring from July 1, 2019 through June 30, 2020. The 12 month-ending period counts include all seasons of the year and are insensitive to reporting variations by seasonality. These provisional counts of drug overdose deaths and related data quality metrics are provided for public health surveillance and monitoring of emerging trends. Provisional drug overdose death data are often incomplete, and the degree of completeness varies by jurisdiction and 12 month-ending period. Consequently, the numbers of drug overdose deaths are underestimated based on provisional data relative to final data and are subject to random variation.\n\nCause of Death Classification and Definition of Drug Deaths\n\nMortality statistics are compiled in accordance with the World Health Organizations (WHO) regulations specifying that WHO member nations classify and code causes of death with the current revision of the International Statistical Classification of Diseases and Related Health Problems (ICD). ICD provides the basic guidance used in virtually all countries to code and classify causes of death. It provides not only disease, injury, and poisoning categories but also the rules used to select the single underlying cause of death for tabulation from the several diagnoses that may be reported on a single death certificate, as well as definitions, tabulation lists, the format of the death certificate, and regul",
+            "attribution" : "NCHS/DVS",
+            "attribution_link" : "https://www.cdc.gov/nchs/nvss/vsrr/prov-county-drug-overdose.htm",
+            "contact_email" : "cdcinfo@cdc.gov",
+            "type" : "dataset",
+            "updatedAt" : "2026-10-14T14:04:20.000Z",
+            "createdAt" : "2021-10-05T20:46:35.000Z",
+            "metadata_updated_at" : "2026-10-14T14:00:04.000Z",
+            "data_updated_at" : "2026-10-14T14:04:20.000Z",
+            "page_views" :
+              {
+                "page_views_last_week" : 262,
+                "page_views_last_month" : 878,
+                "page_views_total" : 22731,
+                "page_views_last_week_log" : 8.038918989292302,
+                "page_views_last_month_log" : 9.779719355143405,
+                "page_views_total_log" : 14.47243700005133
+              },
+            "columns_name" :
+              [
+                "COUNTYNAME",
+                "MonthEndingDate",
+                "Month",
+                "Year",
+                "CODE2013",
+                "HistoricalDataCompletenessNote",
+                "Percentage Of Records Pending Investigation",
+                "Footnote",
+                "FIPS",
+                "ST_ABBREV",
+                "Provisional Drug Overdose Deaths",
+                "COUNTYFIPS",
+                "STATEFIPS",
+                "STATE_NAME",
+                "Start Date",
+                "Data as of",
+                "End Date"
+              ],
+            "columns_field_name" :
+              [
+                "countyname",
+                "monthendingdate",
+                "month",
+                "year",
+                "code2013",
+                "historicaldatacompletenessnote",
+                "percentage_of_records_pending",
+                "footnote",
+                "fips",
+                "st_abbrev",
+                "provisional_drug_overdose",
+                "countyfips",
+                "statefips",
+                "state_name",
+                "start_date",
+                "data_as_of",
+                "end_date"
+              ],
+            "columns_datatype" :
+              [
+                "Text",
+                "Calendar date",
+                "Number",
+                "Text",
+                "Number",
+                "Text",
+                "Number",
+                "Text",
+                "Text",
+                "Text",
+                "Number",
+                "Text",
+                "Text",
+                "Text",
+                "Calendar date",
+                "Calendar date",
+                "Calendar date"
+              ],
+            "columns_description" :
+              [
+                "County of residence",
+                "12 month-ending date",
+                "Month of death",
+                "Year of death",
+                "Urban-rural classification is based on the 2013 National Center for Health Statistics Urban-Rural Classification Scheme for Counties",
+                "Note on 2019 county completeness",
+                "Percentage Of Records Pending Investigation",
+                "Suppressed counts (1-9)",
+                "FIPS state and county code",
+                "State of residence abbreviation",
+                "Count of provisional drug overdose deaths ",
+                "FIPS county code",
+                "FIPS state code",
+                "State of residence",
+                "First month-ending date of reporting period",
+                "Analysis Date",
+                "Last month-ending date of reporting period"
+              ],
+            "columns_format" :
+              [
+                {},
+                { "view" : "date" },
+                {},
+                {},
+                {},
+                {},
+                { "precision" : "2" },
+                {},
+                {},
+                {},
+                {},
+                {},
+                {},
+                {},
+                { "view" : "date" },
+                { "view" : "date" },
+                { "view" : "date" }
+              ],
+            "download_count" : 24299,
+            "provenance" : "official",
+            "lens_view_type" : "tabular",
+            "lens_display_type" : "table",
+            "locked" : false,
+            "backend" : "nbe",
+            "blob_mime_type" : null,
+            "hide_from_data_json" : false,
+            "publication_date" : "2021-10-05T21:05:20.000Z"
+          },
+        "classification" :
+          {
+            "categories" : [],
+            "tags" : [],
+            "domain_category" : "National Center for Health Statistics",
+            "domain_tags" :
+              [
+                "drug overdose",
+                "mortality",
+                "nchs",
+                "nvss",
+                "county",
+                "drug",
+                "deaths",
+                "provisional",
+                "sdoh-environmental",
+                "united states",
+                "vsrr",
+                "monthly"
+              ],
+            "domain_metadata" :
+              [
+                {
+                  "key" : "Common-Core_Contact-Email",
+                  "value" : "cdcinfo@cdc.gov"
+                },
+                { "key" : "Common-Core_Program-Code", "value" : "009:020" },
+                {
+                  "key" : "Common-Core_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core_Temporal-Applicability",
+                  "value" : "2020-01-01/2026-10-04"
+                },
+                {
+                  "key" : "Common-Core_Geographic-Coverage",
+                  "value" : "United States"
+                },
+                {
+                  "key" : "Common-Core_Publisher",
+                  "value" : "National Center for Health Statistics"
+                },
+                {
+                  "key" : "Common-Core_Homepage",
+                  "value" : "https://www.cdc.gov/nchs/nvss/vsrr/prov-county-drug-overdose.htm"
+                },
+                { "key" : "Common-Core_Bureau-Code", "value" : "009:20" },
+                { "key" : "Common-Core_Issued", "value" : "2021-10-05" },
+                {
+                  "key" : "Common-Core_Contact-Name",
+                  "value" : "National Center for Health Statistics"
+                },
+                {
+                  "key" : "Common-Core-3_Contact-Email",
+                  "value" : "cdcinfo@cdc.gov"
+                },
+                {
+                  "key" : "Common-Core-3_Geographic-Name",
+                  "value" : "United States"
+                },
+                { "key" : "Common-Core-3_Program-Code", "value" : "009:020" },
+                {
+                  "key" : "Common-Core-3_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core-3_Temporal-Applicability",
+                  "value" : "2020-01-01/2026-10-04"
+                },
+                {
+                  "key" : "Common-Core-3_Publisher",
+                  "value" : "National Center for Health Statistics"
+                },
+                { "key" : "Common-Core-3_Bureau-Code", "value" : "009:20" },
+                {
+                  "key" : "Common-Core-3_Contact-Name",
+                  "value" : "National Center for Health Statistics"
+                },
+                {
+                  "key" : "Data-Quality_Suggested-Citation",
+                  "value" : "Ahmad FB, Anderson RN, Cisewski JA, Rossen LM, Sutton P. County-level provisional drug overdose death counts. National Center for Health Statistics. [year]. DOI: https://dx.doi.org/10.15620/cdc/20250305009"
+                }
+              ]
+          },
+        "metadata" :
+          {
+            "domain" : "data.cdc.gov",
+            "license" : "Public Domain U.S. Government"
+          },
+        "permalink" : "https://data.cdc.gov/d/gb4e-yj24",
+        "link" : "https://data.cdc.gov/National-Center-for-Health-Statistics/VSRR-Provisional-County-Level-Drug-Overdose-Death-/gb4e-yj24",
+        "owner" :
+          {
+            "id" : "w4rt-y7k5",
+            "user_type" : "interactive",
+            "display_name" : "NCHS"
+          },
+        "creator" :
+          {
+            "id" : "w4rt-y7k5",
+            "user_type" : "interactive",
+            "display_name" : "NCHS"
+          }
+      },
+      {
+        "resource" :
+          {
+            "name" : "Provisional Drug Overdose Deaths by Urban/Rural Classification Scheme for 12 month-ending December 2018-December 2020",
+            "id" : "dtm2-meqi",
+            "resource_name" : null,
+            "parent_fxf" : [],
+            "description" : "National provisional drug overdose deaths by month and 2013 NCHS Urban–Rural Classification Scheme for Counties. Drug overdose deaths are identified using underlying cause-of-death codes from the Tenth Revision of ICD (ICD–10): X40–X44 (unintentional), X60–X64 (suicide), X85 (homicide), and Y10–Y14 (undetermined). Deaths are based on the county of residence in the United States. Death counts provided are for “12-month ending periods,” defined as the number of deaths occurring in the 12-month period ending in the month indicated. Estimates for 2020 are based on provisional data. Estimates for 2018 and 2019 are based on final data.\n\nFor more information on NCHS urban-rural classification, see: https://www.cdc.gov/nchs/data/series/sr_02/sr02_166.pdf",
+            "attribution" : "NCHS/DVS",
+            "attribution_link" : null,
+            "contact_email" : "cdcinfo@cdc.gov",
+            "type" : "dataset",
+            "updatedAt" : "2026-09-22T23:52:09.000Z",
+            "createdAt" : "2021-08-10T13:28:26.000Z",
+            "metadata_updated_at" : "2026-09-22T23:52:09.000Z",
+            "data_updated_at" : "2021-08-10T14:01:40.000Z",
+            "page_views" :
+              {
+                "page_views_last_week" : 77,
+                "page_views_last_month" : 258,
+                "page_views_total" : 4625,
+                "page_views_last_week_log" : 6.285402218862249,
+                "page_views_last_month_log" : 8.016808287686553,
+                "page_views_total_log" : 12.175549550636191
+              },
+            "columns_name" :
+              [
+                "Urban-Rural Classification",
+                "Month",
+                "Total Deaths",
+                "Drug Overdose Deaths",
+                "Data As Of",
+                "Time Period",
+                "Jurisdiction of Occurrence",
+                "Year"
+              ],
+            "columns_field_name" :
+              [
+                "urban_rural_classification",
+                "month",
+                "total_deaths",
+                "drug_overdose_deaths",
+                "data_as_of",
+                "time_period",
+                "jurisdiction_of_occurrence",
+                "year"
+              ],
+            "columns_datatype" :
+              [
+                "Text",
+                "Number",
+                "Number",
+                "Number",
+                "Calendar date",
+                "Text",
+                "Text",
+                "Text"
+              ],
+            "columns_description" :
+              [
+                "2013 NCHS Urban–Rural Classification Scheme for Counties",
+                "Month of reporting",
+                "Deaths from all causes of death",
+                "Drug overdose deaths (ICD-10 codes X40–X44, X60–X64, X85, and Y10–Y14)",
+                "Date of analysis",
+                "Time period of reporting",
+                "",
+                "Year of reporting"
+              ],
+            "columns_format" :
+              [ {}, {}, {}, {}, { "view" : "date" }, {}, {}, {} ],
+            "download_count" : 3360,
+            "provenance" : "official",
+            "lens_view_type" : "tabular",
+            "lens_display_type" : "table",
+            "locked" : false,
+            "backend" : "nbe",
+            "blob_mime_type" : null,
+            "hide_from_data_json" : false,
+            "publication_date" : "2021-08-10T14:01:42.000Z"
+          },
+        "classification" :
+          {
+            "categories" : [],
+            "tags" : [],
+            "domain_category" : "National Center for Health Statistics",
+            "domain_tags" :
+              [
+                "monthly",
+                "mortality",
+                "united states",
+                "sdoh-environmental",
+                "all causes",
+                "provisional",
+                "deaths",
+                "drug overdose",
+                "nvss",
+                "nchs",
+                "urbanicity"
+              ],
+            "domain_metadata" :
+              [
+                {
+                  "key" : "Common-Core_Contact-Email",
+                  "value" : "cdcinfo@cdc.gov"
+                },
+                { "key" : "Common-Core_Program-Code", "value" : "009:020" },
+                {
+                  "key" : "Common-Core_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core_Temporal-Applicability",
+                  "value" : "2018-12-01/2020-12-31"
+                },
+                {
+                  "key" : "Common-Core_Geographic-Coverage",
+                  "value" : "United States"
+                },
+                {
+                  "key" : "Common-Core_Publisher",
+                  "value" : "National Center for Health Statistics"
+                },
+                {
+                  "key" : "Common-Core_Update-Frequency",
+                  "value" : "irregular"
+                },
+                {
+                  "key" : "Common-Core_Homepage",
+                  "value" : "https://www.cdc.gov/nchs/nvss/vsrr/provisional-drug-overdose.htm"
+                },
+                { "key" : "Common-Core_Bureau-Code", "value" : "009:20" },
+                { "key" : "Common-Core_Issued", "value" : "2021-08-10" },
+                {
+                  "key" : "Common-Core_Contact-Name",
+                  "value" : "National Center for Health Statistics"
+                },
+                {
+                  "key" : "Data-Quality_Footnotes",
+                  "value" : "Number of deaths reported in this table are the total number of deaths received and coded as of the date of analysis, and do not represent all deaths that occurred in that period. Data during this period are incomplete because of the lag in time between when the death occurred and when the death certificate is completed, submitted to NCHS and processed for reporting purposes. This delay can range from 1 week to 8 weeks or more."
+                },
+                {
+                  "key" : "Data-Quality_Suggested-Citation",
+                  "value" : "National Center for Health Statistics. Provisional Drug Overdose Deaths by Urban/Rural Classification Scheme for 12 month-ending December 2018-December 2020. Date accessed [Last accessed date]. Available from https://data.cdc.gov/d/dtm2-meqi."
+                },
+                {
+                  "key" : "Common-Core-3_Restriction-Status",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core-3_Contact-Email",
+                  "value" : "cdcinfo@cdc.gov"
+                },
+                {
+                  "key" : "Common-Core-3_Geographic-Name",
+                  "value" : "United States"
+                },
+                { "key" : "Common-Core-3_Program-Code", "value" : "009:020" },
+                {
+                  "key" : "Common-Core-3_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core-3_Temporal-Applicability",
+                  "value" : "2018-12-01/2020-12-31"
+                },
+                {
+                  "key" : "Common-Core-3_Publisher",
+                  "value" : "National Center for Health Statistics"
+                },
+                {
+                  "key" : "Common-Core-3_Update-Frequency",
+                  "value" : "irregular"
+                },
+                { "key" : "Common-Core-3_Bureau-Code", "value" : "009:20" },
+                {
+                  "key" : "Common-Core-3_Contact-Name",
+                  "value" : "National Center for Health Statistics"
+                }
+              ]
+          },
+        "metadata" :
+          {
+            "domain" : "data.cdc.gov",
+            "license" : "Public Domain U.S. Government"
+          },
+        "permalink" : "https://data.cdc.gov/d/dtm2-meqi",
+        "link" : "https://data.cdc.gov/National-Center-for-Health-Statistics/Provisional-Drug-Overdose-Deaths-by-Urban-Rural-Cl/dtm2-meqi",
+        "owner" :
+          {
+            "id" : "w4rt-y7k5",
+            "user_type" : "interactive",
+            "display_name" : "NCHS"
+          },
+        "creator" :
+          {
+            "id" : "w4rt-y7k5",
+            "user_type" : "interactive",
+            "display_name" : "NCHS"
+          }
+      }
+    ],
+  "resultSetSize" : 2,
+  "timings" : { "serviceMillis" : 23, "searchMillis" : [ 11, 6 ] },
+  "warnings" : []
+}
