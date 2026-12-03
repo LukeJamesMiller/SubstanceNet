@@ -159,7 +159,8 @@ def main():
         print(json.dumps(metadata, indent=2))
         if media_type == 'text/html' and SENSITIVE_FIELD.search(body):
             raise ValueError('Sensitive field. Kept request metadata only.')
-        if kind in {'policy', 'robots'} and (response.status == 200 or kind == 'robots'):
+        is_report = resource == 'methodology-2013' and media_type == 'application/pdf'
+        if (is_report or kind in {'policy', 'robots'}) and (response.status == 200 or kind == 'robots'):
             path = evidence / (resource + SUFFIXES[media_type])
             with path.open('xb') as output:
                 output.write(body)
