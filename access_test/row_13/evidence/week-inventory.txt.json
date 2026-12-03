@@ -1,0 +1,13 @@
+{
+  "address": "https://data.cdc.gov/resource/ite7-j2w7.json?%24select=week_ending_date%2Ccount%28%2A%29%20as%20records%2Ccount%28distinct%20fips_code%29%20as%20county_codes&%24group=week_ending_date&%24order=week_ending_date&%24limit=500",
+  "method": "GET",
+  "user_agent": "SubstanceNet-collector (research dataset; University of Missouri-Kansas City)",
+  "status": 200,
+  "utc": "2026-12-03T01:13:19+00:00",
+  "content_length": null,
+  "content_type": "application/json;charset=utf-8",
+  "bytes": 14791,
+  "sha256": "7b699d7bf6c321d154019ce8538f46b6f9891bb1cc76da2a14f09802065c1d7e",
+  "kind": "public API test",
+  "body_saved": true
+}

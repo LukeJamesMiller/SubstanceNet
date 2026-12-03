@@ -1,0 +1,75 @@
+{
+  "id" : "ite7-j2w7",
+  "name" : "AH COVID-19 Death Counts by County and Week, 2020-present",
+  "attribution" : "NCHS/DVS",
+  "attributionLink" : "https://www.cdc.gov/nchs/covid19/covid-19-mortality-data-files.htm",
+  "category" : "National Center for Health Statistics",
+  "createdAt" : "2022-10-18T15:25:07+0000",
+  "dataUpdatedAt" : "2023-04-05T14:13:21+0000",
+  "dataUri" : "https://data.cdc.gov/resource/ite7-j2w7",
+  "description" : "Provisional count of deaths involving COVID-19 by United States county of occurrence, by week of death.",
+  "domain" : "data.cdc.gov",
+  "externalId" : null,
+  "hideFromCatalog" : false,
+  "hideFromDataJson" : false,
+  "license" : "Public Domain U.S. Government",
+  "metadataUpdatedAt" : "2026-09-22T22:37:49+0000",
+  "provenance" : "OFFICIAL",
+  "updatedAt" : "2026-09-22T22:37:49+0000",
+  "webUri" : "https://data.cdc.gov/d/ite7-j2w7",
+  "approvals" : [ {
+    "reviewedAt" : 1666107615,
+    "reviewedAutomatically" : true,
+    "state" : "approved",
+    "submissionId" : 5036163,
+    "submissionObject" : "public_audience_request",
+    "submissionOutcome" : "change_audience",
+    "submittedAt" : 1666107615,
+    "targetAudience" : "public",
+    "workflowId" : 2100,
+    "submissionDetails" : {
+      "permissionType" : "READ"
+    },
+    "submissionOutcomeApplication" : {
+      "endedAt" : 1666107615,
+      "failureCount" : 0,
+      "startedAt" : 1666107615,
+      "status" : "success"
+    },
+    "submitter" : {
+      "id" : "8ker-cpx6",
+      "displayName" : "NCHS"
+    }
+  } ],
+  "customFields" : {
+    "Data Quality" : {
+      "Suggested Citation" : "National Center for Health Statistics. AH COVID-19 Death Counts by County and Week, 2020-present. Date accessed [Last accessed date]. Available from https://data.cdc.gov/d/ite7-j2w7."
+    },
+    "Common Core" : {
+      "Contact Email" : "cdcinfo@cdc.gov",
+      "Homepage" : "https://www.cdc.gov/nchs/covid19/covid-19-mortality-data-files.htm",
+      "Contact Name" : "National Center for Health Statistics",
+      "Issued" : "2022-10-18",
+      "Update Frequency" : "irregular",
+      "Temporal Applicability" : "2020-01-01/2022-10-15",
+      "Program Code" : "009:020",
+      "Geographic Coverage" : "United States",
+      "Publisher" : "National Center for Health Statistics",
+      "Bureau Code" : "009:20",
+      "Public Access Level" : "public"
+    },
+    "Common Core 3" : {
+      "Contact Email" : "cdcinfo@cdc.gov",
+      "Geographic Name" : "United States",
+      "Contact Name" : "National Center for Health Statistics",
+      "Update Frequency" : "irregular",
+      "Temporal Applicability" : "2020-01-01/2022-10-15",
+      "Program Code" : "009:020",
+      "Restriction Status" : "public",
+      "Publisher" : "National Center for Health Statistics",
+      "Bureau Code" : "009:20",
+      "Public Access Level" : "public"
+    }
+  },
+  "tags" : [ "deaths", "mortality", "covid-19", "county", "nchs", "coronavirus", "all causes", "nvss", "provisional", "weekly", "united states", "sdoh-environmental" ]
+}

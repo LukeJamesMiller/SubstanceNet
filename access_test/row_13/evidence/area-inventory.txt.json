@@ -1,0 +1,13 @@
+{
+  "address": "https://data.cdc.gov/resource/ite7-j2w7.json?%24select=state%2Ccount%28distinct%20fips_code%29%20as%20county_codes%2Ccount%28%2A%29%20as%20records%2Ccount%28covid_19_deaths%29%20as%20reported_cells&%24group=state&%24order=state&%24limit=100",
+  "method": "GET",
+  "user_agent": "SubstanceNet-collector (research dataset; University of Missouri-Kansas City)",
+  "status": 200,
+  "utc": "2026-12-03T01:13:21+00:00",
+  "content_length": null,
+  "content_type": "application/json;charset=utf-8",
+  "bytes": 3960,
+  "sha256": "da1e8c08a78604e3715ce685f3408eaea71ee1b9eef6064f5287322a72b2974b",
+  "kind": "public API test",
+  "body_saved": true
+}

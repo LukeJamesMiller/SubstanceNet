@@ -1,0 +1,603 @@
+{
+  "id" : "8ini-qsad",
+  "name" : "AH COVID-19 Death Counts by County and Week, 2020-present - g452-8xfq - Archive Repository",
+  "assetType" : "dataset",
+  "averageRating" : 0,
+  "createdAt" : 1666152611,
+  "description" : "This dataset tracks the updates made on the dataset \"AH COVID-19 Death Counts by County and Week, 2020-present\" as a repository for previous versions of the data and metadata.",
+  "diciBackend" : false,
+  "displayType" : "table",
+  "downloadCount" : 70,
+  "hideFromCatalog" : true,
+  "hideFromDataJson" : true,
+  "locked" : false,
+  "newBackend" : true,
+  "numberOfComments" : 0,
+  "oid" : 38954489,
+  "provenance" : "official",
+  "publicationAppendEnabled" : false,
+  "publicationDate" : 1666152613,
+  "publicationGroup" : 18916931,
+  "publicationStage" : "published",
+  "rowIdentifierColumnId" : 566829899,
+  "rowsUpdatedAt" : 1790160285,
+  "rowsUpdatedBy" : "a9gh-n599",
+  "tableId" : 18916931,
+  "totalTimesRated" : 0,
+  "viewCount" : 378,
+  "viewLastModified" : 1666152614,
+  "viewType" : "tabular",
+  "approvals" : [ {
+    "reviewedAt" : 1666152614,
+    "reviewedAutomatically" : false,
+    "state" : "approved",
+    "submissionId" : 5036854,
+    "submissionObject" : "public_audience_request",
+    "submissionOutcome" : "change_audience",
+    "submittedAt" : 1666152613,
+    "targetAudience" : "public",
+    "workflowId" : 2688,
+    "reviewer" : {
+      "id" : "a9gh-n599",
+      "displayName" : "Tyler Service Account - HHS"
+    },
+    "submissionDetails" : {
+      "permissionType" : "READ"
+    },
+    "submissionOutcomeApplication" : {
+      "endedAt" : 1666152614,
+      "failureCount" : 0,
+      "startedAt" : 1666152614,
+      "status" : "success"
+    },
+    "submitter" : {
+      "id" : "a9gh-n599",
+      "displayName" : "Tyler Service Account - HHS"
+    }
+  } ],
+  "clientContext" : {
+    "clientContextVariables" : [ ],
+    "inheritedVariables" : { }
+  },
+  "columns" : [ {
+    "id" : 566829899,
+    "name" : "Update Date",
+    "dataTypeName" : "calendar_date",
+    "description" : "Date dataset was updated (in US Eastern time)",
+    "fieldName" : "update_date",
+    "position" : 1,
+    "renderTypeName" : "calendar_date",
+    "tableColumnId" : 144282102,
+    "cachedContents" : {
+      "non_null" : "30",
+      "largest" : "2026-09-23T00:01:25.000",
+      "null" : "0",
+      "top" : [ {
+        "item" : "2025-07-11T10:21:42.000",
+        "count" : "1"
+      }, {
+        "item" : "2022-12-21T23:00:20.000",
+        "count" : "1"
+      }, {
+        "item" : "2023-03-23T00:00:18.000",
+        "count" : "1"
+      }, {
+        "item" : "2023-02-15T23:01:46.000",
+        "count" : "1"
+      }, {
+        "item" : "2023-01-18T23:00:18.000",
+        "count" : "1"
+      }, {
+        "item" : "2022-12-28T23:00:19.000",
+        "count" : "1"
+      }, {
+        "item" : "2023-04-04T00:00:43.000",
+        "count" : "1"
+      }, {
+        "item" : "2023-03-16T00:00:19.000",
+        "count" : "1"
+      }, {
+        "item" : "2026-07-07T00:02:42.000",
+        "count" : "1"
+      }, {
+        "item" : "2023-07-26T08:17:16.000",
+        "count" : "1"
+      }, {
+        "item" : "2023-04-06T00:00:19.000",
+        "count" : "1"
+      }, {
+        "item" : "2023-03-08T23:00:19.000",
+        "count" : "1"
+      }, {
+        "item" : "2023-03-01T23:00:20.000",
+        "count" : "1"
+      }, {
+        "item" : "2023-01-11T23:00:20.000",
+        "count" : "1"
+      }, {
+        "item" : "2026-09-23T00:01:25.000",
+        "count" : "1"
+      }, {
+        "item" : "2022-12-07T23:00:20.000",
+        "count" : "1"
+      }, {
+        "item" : "2023-02-01T23:00:19.000",
+        "count" : "1"
+      }, {
+        "item" : "2023-03-30T00:00:18.000",
+        "count" : "1"
+      }, {
+        "item" : "2022-10-19T00:10:14.000",
+        "count" : "1"
+      }, {
+        "item" : "2025-06-27T11:50:11.000",
+        "count" : "1"
+      } ],
+      "smallest" : "2022-10-19T00:10:14.000",
+      "count" : "30",
+      "cardinality" : "30"
+    },
+    "format" : { }
+  }, {
+    "id" : 566829900,
+    "name" : "Days Since Update",
+    "dataTypeName" : "number",
+    "description" : "Days between updates (reported in whole days)",
+    "fieldName" : "days_since_update",
+    "position" : 2,
+    "renderTypeName" : "number",
+    "tableColumnId" : 144282103,
+    "cachedContents" : {
+      "non_null" : "29",
+      "largest" : "636",
+      "null" : "1",
+      "top" : [ {
+        "item" : "7",
+        "count" : "15"
+      }, {
+        "item" : "0",
+        "count" : "3"
+      }, {
+        "item" : "5",
+        "count" : "2"
+      }, {
+        "item" : "8",
+        "count" : "1"
+      }, {
+        "item" : "28",
+        "count" : "1"
+      }, {
+        "item" : "29",
+        "count" : "1"
+      }, {
+        "item" : "49",
+        "count" : "1"
+      }, {
+        "item" : "111",
+        "count" : "1"
+      }, {
+        "item" : "356",
+        "count" : "1"
+      }, {
+        "item" : "636",
+        "count" : "1"
+      }, {
+        "item" : "1",
+        "count" : "1"
+      }, {
+        "item" : "2",
+        "count" : "1"
+      } ],
+      "smallest" : "0",
+      "count" : "30",
+      "cardinality" : "30"
+    },
+    "format" : { }
+  }, {
+    "id" : 566829901,
+    "name" : "User",
+    "dataTypeName" : "text",
+    "description" : "User who made the update",
+    "fieldName" : "user",
+    "position" : 3,
+    "renderTypeName" : "text",
+    "tableColumnId" : 144282104,
+    "cachedContents" : {
+      "non_null" : "30",
+      "largest" : "Tyler Service Account - HHS",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Tyler Service Account - HHS",
+        "count" : "30"
+      } ],
+      "smallest" : "Tyler Service Account - HHS",
+      "count" : "30",
+      "cardinality" : "30"
+    },
+    "format" : { }
+  }, {
+    "id" : 566829902,
+    "name" : "Rows",
+    "dataTypeName" : "number",
+    "description" : "Count of rows in the update",
+    "fieldName" : "rows",
+    "position" : 4,
+    "renderTypeName" : "number",
+    "tableColumnId" : 144282105,
+    "cachedContents" : {
+      "non_null" : "0",
+      "null" : "30",
+      "count" : "30",
+      "cardinality" : "30"
+    },
+    "format" : { }
+  }, {
+    "id" : 566829903,
+    "name" : "Row Change",
+    "dataTypeName" : "number",
+    "description" : "Difference in row count",
+    "fieldName" : "row_change",
+    "position" : 5,
+    "renderTypeName" : "number",
+    "tableColumnId" : 144282106,
+    "cachedContents" : {
+      "non_null" : "0",
+      "null" : "30",
+      "count" : "30",
+      "cardinality" : "30"
+    },
+    "format" : { }
+  }, {
+    "id" : 566829904,
+    "name" : "Columns",
+    "dataTypeName" : "number",
+    "description" : "Count of columns in the update",
+    "fieldName" : "columns",
+    "position" : 6,
+    "renderTypeName" : "number",
+    "tableColumnId" : 144282107,
+    "cachedContents" : {
+      "non_null" : "0",
+      "null" : "30",
+      "count" : "30",
+      "cardinality" : "30"
+    },
+    "format" : { }
+  }, {
+    "id" : 566829905,
+    "name" : "Column Change",
+    "dataTypeName" : "number",
+    "description" : "Difference in column count",
+    "fieldName" : "column_change",
+    "position" : 7,
+    "renderTypeName" : "number",
+    "tableColumnId" : 144282108,
+    "cachedContents" : {
+      "non_null" : "0",
+      "null" : "30",
+      "count" : "30",
+      "cardinality" : "30"
+    },
+    "format" : { }
+  }, {
+    "id" : 566829906,
+    "name" : "Metadata Published",
+    "dataTypeName" : "text",
+    "description" : "Metadata in update",
+    "fieldName" : "metadata_published",
+    "position" : 8,
+    "renderTypeName" : "text",
+    "tableColumnId" : 144282109,
+    "cachedContents" : {
+      "non_null" : "30",
+      "largest" : "{\"name\": \"AH COVID-19 Death Counts by County and Week, 2020-present\", \"description\": \"Provisional count of deaths involving COVID-19 by United States county of occurrence, by week of death.\", \"additionalAccessPoints\": [{\"urls\": {\"text/csv\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.csv?accessType=DOWNLOAD\"}}, {\"urls\": {\"application/rdf+xml\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.rdf?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.rdf\", \"describedByType\": \"application/rdf+xml\"}, {\"urls\": {\"application/json\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.json?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.json\", \"describedByType\": \"application/json\"}, {\"urls\": {\"application/xml\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.xml?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.xml\", \"describedByType\": \"application/xml\"}], \"Archive Repository\": \"https://healthdata.gov/d/8ini-qsad\", \"Homepage\": \"https://www.cdc.gov/nchs/covid19/covid-19-mortality-data-files.htm\", \"Contact Name\": \"National Center for Health Statistics\", \"Update Frequency\": \"irregular\", \"Temporal Applicability\": \"2020-01-01/2022-10-15\", \"License\": \"https://www.usa.gov/government-works\", \"Program Code\": \"009:020\", \"Publisher\": \"Centers for Disease Control and Prevention\", \"Bureau Code\": \"009:20\", \"Contact Email\": \"cdcinfo@cdc.gov\", \"Issued\": \"2022-10-18\", \"Last Update\": \"2025-04-21\", \"Theme\": \"National Center for Health Statistics\", \"Unique Identifier\": \"https://data.cdc.gov/api/views/ite7-j2w7\", \"Geographic Coverage\": \"United States\", \"Public Access Level\": \"public\", \"Is Harvested Data\": \"Yes\", \"Harvest Source URI\": \"https://data.cdc.gov/data.json\", \"Last Harvest Performed\": \"2025-04-22T04:01:29.025137Z\", \"Harvest Source Title\": \"data.cdc.gov\"}",
+      "null" : "0",
+      "top" : [ {
+        "item" : "{\"name\": \"AH COVID-19 Death Counts by County and Week, 2020-present\", \"description\": \"Provisional count of deaths involving COVID-19 by United States county of occurrence, by week of death.\", \"additionalAccessPoints\": [{\"urls\": {\"text/csv\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.csv?accessType=DOWNLOAD\"}}, {\"urls\": {\"application/rdf+xml\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.rdf?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.rdf\", \"describedByType\": \"application/rdf+xml\"}, {\"urls\": {\"application/json\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.json?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.json\", \"describedByType\": \"application/json\"}, {\"urls\": {\"application/xml\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.xml?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.xml\", \"describedByType\": \"application/xml\"}], \"Archive Repository\": \"https://healthdata.gov/d/8ini-qsad\", \"Homepage\": \"https://www.cdc.gov/nchs/covid19/covid-19-mortality-data-files.htm\", \"Contact Name\": \"National Center for Health Statistics\", \"Update Frequency\": \"irregular\", \"Temporal Applicability\": \"2020-01-01/2022-10-15\", \"License\": \"https://www.usa.gov/government-works\", \"Program Code\": \"009:020\", \"Publisher\": \"Centers for Disease Control and Prevention\", \"Bureau Code\": \"009:20\", \"Contact Email\": \"cdcinfo@cdc.gov\", \"Issued\": \"2022-10-18\", \"Last Update\": \"2025-04-21\", \"Theme\": \"National Center for Health Statistics\", \"Unique Identifier\": \"https://data.cdc.gov/api/views/ite7-j2w7\", \"Geographic Coverage\": \"United States\", \"Public Access Level\": \"public\", \"Is Harvested Data\": \"Yes\", \"Harvest Source URI\": \"https://data.cdc.gov/data.json\", \"Last Harvest Performed\": \"2025-04-22T04:01:29.025137Z\", \"Harvest Source Title\": \"data.cdc.gov\"}",
+        "count" : "4"
+      }, {
+        "item" : "{\"name\": \"AH COVID-19 Death Counts by County and Week, 2020-present\", \"description\": \"Provisional count of deaths involving COVID-19 by United States county of occurrence, by week of death.\", \"additionalAccessPoints\": [{\"urls\": {\"text/csv\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.csv?accessType=DOWNLOAD\"}}, {\"urls\": {\"application/rdf+xml\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.rdf?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.rdf\", \"describedByType\": \"application/rdf+xml\"}, {\"urls\": {\"application/json\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.json?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.json\", \"describedByType\": \"application/json\"}, {\"urls\": {\"application/xml\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.xml?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.xml\", \"describedByType\": \"application/xml\"}], \"Archive Repository\": \"https://healthdata.gov/d/8ini-qsad\", \"Homepage\": \"https://www.cdc.gov/nchs/covid19/covid-19-mortality-data-files.htm\", \"Contact Name\": \"National Center for Health Statistics\", \"Update Frequency\": \"irregular\", \"Temporal Applicability\": \"2020-01-01/2022-10-15\", \"License\": \"https://www.usa.gov/government-works\", \"Program Code\": \"009:020\", \"Publisher\": \"Centers for Disease Control and Prevention\", \"Bureau Code\": \"009:20\", \"Contact Email\": \"cdcinfo@cdc.gov\", \"Issued\": \"2022-10-18\", \"Last Update\": \"2023-04-05\", \"Theme\": \"NCHS\", \"Unique Identifier\": \"https://data.cdc.gov/api/views/ite7-j2w7\", \"Geographic Coverage\": \"United States\", \"Public Access Level\": \"public\", \"Is Harvested Data\": \"Yes\", \"Harvest Source URI\": \"https://data.cdc.gov/data.json\", \"Last Harvest Performed\": \"2023-04-06T04:00:14.972429Z\", \"Harvest Source Title\": \"data.cdc.gov\"}",
+        "count" : "2"
+      }, {
+        "item" : "{\"name\": \"AH COVID-19 Death Counts by County and Week, 2020-present\", \"description\": \"Provisional count of deaths involving COVID-19 by United States county of occurrence, by week of death.\", \"additionalAccessPoints\": [{\"urls\": {\"text/csv\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.csv?accessType=DOWNLOAD\"}}, {\"urls\": {\"application/rdf+xml\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.rdf?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.rdf\", \"describedByType\": \"application/rdf+xml\"}, {\"urls\": {\"application/json\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.json?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.json\", \"describedByType\": \"application/json\"}, {\"urls\": {\"application/xml\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.xml?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.xml\", \"describedByType\": \"application/xml\"}], \"Archive Repository\": \"https://healthdata.gov/d/8ini-qsad\", \"Homepage\": \"https://www.cdc.gov/nchs/covid19/covid-19-mortality-data-files.htm\", \"Contact Name\": \"National Center for Health Statistics\", \"Update Frequency\": \"irregular\", \"Temporal Applicability\": \"2020-01-01/2022-10-15\", \"License\": \"https://www.usa.gov/government-works\", \"Program Code\": \"009:020\", \"Publisher\": \"Centers for Disease Control and Prevention\", \"Bureau Code\": \"009:20\", \"Contact Email\": \"cdcinfo@cdc.gov\", \"Issued\": \"2022-10-18\", \"Last Update\": \"2022-12-21\", \"Theme\": \"NCHS\", \"Unique Identifier\": \"https://data.cdc.gov/api/views/ite7-j2w7\", \"Geographic Coverage\": \"United States\", \"Public Access Level\": \"public\", \"Is Harvested Data\": \"Yes\", \"Harvest Source URI\": \"https://data.cdc.gov/data.json\", \"Last Harvest Performed\": \"2022-12-22T04:00:14.936834Z\", \"Harvest Source Title\": \"data.cdc.gov\"}",
+        "count" : "1"
+      }, {
+        "item" : "{\"name\": \"AH COVID-19 Death Counts by County and Week, 2020-present\", \"description\": \"Provisional count of deaths involving COVID-19 by United States county of occurrence, by week of death.\", \"additionalAccessPoints\": [{\"urls\": {\"text/csv\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.csv?accessType=DOWNLOAD\"}}, {\"urls\": {\"application/rdf+xml\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.rdf?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.rdf\", \"describedByType\": \"application/rdf+xml\"}, {\"urls\": {\"application/json\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.json?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.json\", \"describedByType\": \"application/json\"}, {\"urls\": {\"application/xml\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.xml?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.xml\", \"describedByType\": \"application/xml\"}], \"Archive Repository\": \"https://healthdata.gov/d/8ini-qsad\", \"Homepage\": \"https://www.cdc.gov/nchs/covid19/covid-19-mortality-data-files.htm\", \"Contact Name\": \"National Center for Health Statistics\", \"Update Frequency\": \"irregular\", \"Temporal Applicability\": \"2020-01-01/2022-10-15\", \"License\": \"https://www.usa.gov/government-works\", \"Program Code\": \"009:020\", \"Publisher\": \"Centers for Disease Control and Prevention\", \"Bureau Code\": \"009:20\", \"Contact Email\": \"cdcinfo@cdc.gov\", \"Issued\": \"2022-10-18\", \"Last Update\": \"2023-02-22\", \"Theme\": \"NCHS\", \"Unique Identifier\": \"https://data.cdc.gov/api/views/ite7-j2w7\", \"Geographic Coverage\": \"United States\", \"Public Access Level\": \"public\", \"Is Harvested Data\": \"Yes\", \"Harvest Source URI\": \"https://data.cdc.gov/data.json\", \"Last Harvest Performed\": \"2023-02-23T04:00:12.999582Z\", \"Harvest Source Title\": \"data.cdc.gov\"}",
+        "count" : "1"
+      }, {
+        "item" : "{\"name\": \"AH COVID-19 Death Counts by County and Week, 2020-present\", \"description\": \"Provisional count of deaths involving COVID-19 by United States county of occurrence, by week of death.\", \"additionalAccessPoints\": [{\"urls\": {\"text/csv\": \"https://data.cdc.gov/api/v3/views/ite7-j2w7/export.csv?accessType=DOWNLOAD\"}}, {\"urls\": {\"application/json\": \"https://data.cdc.gov/api/v3/views/ite7-j2w7/query.json?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.json\", \"describedByType\": \"application/json\"}, {\"urls\": {\"application/xml\": \"https://data.cdc.gov/api/v3/views/ite7-j2w7/query.xml?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.xml\", \"describedByType\": \"application/xml\"}], \"Archive Repository\": \"https://healthdata.gov/d/8ini-qsad\", \"Homepage\": \"https://www.cdc.gov/nchs/covid19/covid-19-mortality-data-files.htm\", \"Contact Name\": \"National Center for Health Statistics\", \"Update Frequency\": \"irregular\", \"Temporal Applicability\": \"2020-01-01/2022-10-15\", \"License\": \"https://www.usa.gov/government-works\", \"Program Code\": \"009:020\", \"Publisher\": \"Centers for Disease Control and Prevention\", \"Bureau Code\": \"009:20\", \"Contact Email\": \"cdcinfo@cdc.gov\", \"Issued\": \"2022-10-18\", \"Last Update\": \"2025-04-21\", \"Theme\": \"National Center for Health Statistics\", \"Unique Identifier\": \"https://data.cdc.gov/api/views/ite7-j2w7\", \"Geographic Coverage\": \"United States\", \"Public Access Level\": \"public\", \"Is Harvested Data\": \"Yes\", \"Harvest Source URI\": \"https://data.cdc.gov/data.json\", \"Last Harvest Performed\": \"2026-08-05T04:02:20.494056Z\", \"Harvest Source Title\": \"data.cdc.gov\"}",
+        "count" : "1"
+      }, {
+        "item" : "{\"name\": \"AH COVID-19 Death Counts by County and Week, 2020-present\", \"description\": \"Provisional count of deaths involving COVID-19 by United States county of occurrence, by week of death.\", \"additionalAccessPoints\": [{\"urls\": {\"text/csv\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.csv?accessType=DOWNLOAD\"}}, {\"urls\": {\"application/rdf+xml\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.rdf?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.rdf\", \"describedByType\": \"application/rdf+xml\"}, {\"urls\": {\"application/json\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.json?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.json\", \"describedByType\": \"application/json\"}, {\"urls\": {\"application/xml\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.xml?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.xml\", \"describedByType\": \"application/xml\"}], \"Archive Repository\": \"https://healthdata.gov/d/8ini-qsad\", \"Homepage\": \"https://www.cdc.gov/nchs/covid19/covid-19-mortality-data-files.htm\", \"Contact Name\": \"National Center for Health Statistics\", \"Update Frequency\": \"irregular\", \"Temporal Applicability\": \"2020-01-01/2022-10-15\", \"License\": \"https://www.usa.gov/government-works\", \"Program Code\": \"009:020\", \"Publisher\": \"Centers for Disease Control and Prevention\", \"Bureau Code\": \"009:20\", \"Contact Email\": \"cdcinfo@cdc.gov\", \"Issued\": \"2022-10-18\", \"Last Update\": \"2023-03-01\", \"Theme\": \"NCHS\", \"Unique Identifier\": \"https://data.cdc.gov/api/views/ite7-j2w7\", \"Geographic Coverage\": \"United States\", \"Public Access Level\": \"public\", \"Is Harvested Data\": \"Yes\", \"Harvest Source URI\": \"https://data.cdc.gov/data.json\", \"Last Harvest Performed\": \"2023-03-02T04:00:15.483251Z\", \"Harvest Source Title\": \"data.cdc.gov\"}",
+        "count" : "1"
+      }, {
+        "item" : "{\"name\": \"AH COVID-19 Death Counts by County and Week, 2020-present\", \"description\": \"Provisional count of deaths involving COVID-19 by United States county of occurrence, by week of death.\", \"additionalAccessPoints\": [{\"urls\": {\"text/csv\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.csv?accessType=DOWNLOAD\"}}, {\"urls\": {\"application/rdf+xml\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.rdf?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.rdf\", \"describedByType\": \"application/rdf+xml\"}, {\"urls\": {\"application/json\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.json?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.json\", \"describedByType\": \"application/json\"}, {\"urls\": {\"application/xml\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.xml?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.xml\", \"describedByType\": \"application/xml\"}], \"Archive Repository\": \"https://healthdata.gov/d/8ini-qsad\", \"Homepage\": \"https://www.cdc.gov/nchs/covid19/covid-19-mortality-data-files.htm\", \"Contact Name\": \"National Center for Health Statistics\", \"Update Frequency\": \"irregular\", \"Temporal Applicability\": \"2020-01-01/2022-10-15\", \"License\": \"https://www.usa.gov/government-works\", \"Program Code\": \"009:020\", \"Publisher\": \"Centers for Disease Control and Prevention\", \"Bureau Code\": \"009:20\", \"Contact Email\": \"cdcinfo@cdc.gov\", \"Issued\": \"2022-10-18\", \"Last Update\": \"2023-01-25\", \"Theme\": \"NCHS\", \"Unique Identifier\": \"https://data.cdc.gov/api/views/ite7-j2w7\", \"Geographic Coverage\": \"United States\", \"Public Access Level\": \"public\", \"Is Harvested Data\": \"Yes\", \"Harvest Source URI\": \"https://data.cdc.gov/data.json\", \"Last Harvest Performed\": \"2023-01-26T04:00:14.419617Z\", \"Harvest Source Title\": \"data.cdc.gov\"}",
+        "count" : "1"
+      }, {
+        "item" : "{\"name\": \"AH COVID-19 Death Counts by County and Week, 2020-present\", \"description\": \"Provisional count of deaths involving COVID-19 by United States county of occurrence, by week of death.\", \"additionalAccessPoints\": [{\"urls\": {\"text/csv\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.csv?accessType=DOWNLOAD\"}}, {\"urls\": {\"application/rdf+xml\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.rdf?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.rdf\", \"describedByType\": \"application/rdf+xml\"}, {\"urls\": {\"application/json\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.json?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.json\", \"describedByType\": \"application/json\"}, {\"urls\": {\"application/xml\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.xml?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.xml\", \"describedByType\": \"application/xml\"}], \"Archive Repository\": \"https://healthdata.gov/d/8ini-qsad\", \"Homepage\": \"https://www.cdc.gov/nchs/covid19/covid-19-mortality-data-files.htm\", \"Contact Name\": \"National Center for Health Statistics\", \"Update Frequency\": \"irregular\", \"Temporal Applicability\": \"2020-01-01/2022-10-15\", \"License\": \"https://www.usa.gov/government-works\", \"Program Code\": \"009:020\", \"Publisher\": \"Centers for Disease Control and Prevention\", \"Bureau Code\": \"009:20\", \"Contact Email\": \"cdcinfo@cdc.gov\", \"Issued\": \"2022-10-18\", \"Last Update\": \"2023-03-08\", \"Theme\": \"NCHS\", \"Unique Identifier\": \"https://data.cdc.gov/api/views/ite7-j2w7\", \"Geographic Coverage\": \"United States\", \"Public Access Level\": \"public\", \"Is Harvested Data\": \"Yes\", \"Harvest Source URI\": \"https://data.cdc.gov/data.json\", \"Last Harvest Performed\": \"2023-03-09T04:00:14.257379Z\", \"Harvest Source Title\": \"data.cdc.gov\"}",
+        "count" : "1"
+      }, {
+        "item" : "{\"name\": \"AH COVID-19 Death Counts by County and Week, 2020-present\", \"description\": \"Provisional count of deaths involving COVID-19 by United States county of occurrence, by week of death.\", \"additionalAccessPoints\": [{\"urls\": {\"text/csv\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.csv?accessType=DOWNLOAD\"}}, {\"urls\": {\"application/rdf+xml\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.rdf?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.rdf\", \"describedByType\": \"application/rdf+xml\"}, {\"urls\": {\"application/json\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.json?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.json\", \"describedByType\": \"application/json\"}, {\"urls\": {\"application/xml\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.xml?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.xml\", \"describedByType\": \"application/xml\"}], \"Archive Repository\": \"https://healthdata.gov/d/8ini-qsad\", \"Homepage\": \"https://www.cdc.gov/nchs/covid19/covid-19-mortality-data-files.htm\", \"Contact Name\": \"National Center for Health Statistics\", \"Update Frequency\": \"irregular\", \"Temporal Applicability\": \"2020-01-01/2022-10-15\", \"License\": \"https://www.usa.gov/government-works\", \"Program Code\": \"009:020\", \"Publisher\": \"Centers for Disease Control and Prevention\", \"Bureau Code\": \"009:20\", \"Contact Email\": \"cdcinfo@cdc.gov\", \"Issued\": \"2022-10-18\", \"Last Update\": \"2023-03-29\", \"Theme\": \"NCHS\", \"Unique Identifier\": \"https://data.cdc.gov/api/views/ite7-j2w7\", \"Geographic Coverage\": \"United States\", \"Public Access Level\": \"public\", \"Is Harvested Data\": \"Yes\", \"Harvest Source URI\": \"https://data.cdc.gov/data.json\", \"Last Harvest Performed\": \"2023-03-30T04:00:14.715240Z\", \"Harvest Source Title\": \"data.cdc.gov\"}",
+        "count" : "1"
+      }, {
+        "item" : "{\"name\": \"AH COVID-19 Death Counts by County and Week, 2020-present\", \"description\": \"Provisional count of deaths involving COVID-19 by United States county of occurrence, by week of death.\", \"additionalAccessPoints\": [{\"urls\": {\"text/csv\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.csv?accessType=DOWNLOAD\"}}, {\"urls\": {\"application/rdf+xml\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.rdf?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.rdf\", \"describedByType\": \"application/rdf+xml\"}, {\"urls\": {\"application/json\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.json?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.json\", \"describedByType\": \"application/json\"}, {\"urls\": {\"application/xml\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.xml?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.xml\", \"describedByType\": \"application/xml\"}], \"Archive Repository\": \"https://healthdata.gov/d/8ini-qsad\", \"Homepage\": \"https://www.cdc.gov/nchs/covid19/covid-19-mortality-data-files.htm\", \"Contact Name\": \"National Center for Health Statistics\", \"Update Frequency\": \"irregular\", \"Temporal Applicability\": \"2020-01-01/2022-10-15\", \"License\": \"https://www.usa.gov/government-works\", \"Program Code\": \"009:020\", \"Publisher\": \"Centers for Disease Control and Prevention\", \"Bureau Code\": \"009:20\", \"Contact Email\": \"cdcinfo@cdc.gov\", \"Issued\": \"2022-10-18\", \"Last Update\": \"2023-03-15\", \"Theme\": \"NCHS\", \"Unique Identifier\": \"https://data.cdc.gov/api/views/ite7-j2w7\", \"Geographic Coverage\": \"United States\", \"Public Access Level\": \"public\", \"Is Harvested Data\": \"Yes\", \"Harvest Source URI\": \"https://data.cdc.gov/data.json\", \"Last Harvest Performed\": \"2023-03-16T04:00:13.764698Z\", \"Harvest Source Title\": \"data.cdc.gov\"}",
+        "count" : "1"
+      }, {
+        "item" : "{\"name\": \"AH COVID-19 Death Counts by County and Week, 2020-present\", \"description\": \"Provisional count of deaths involving COVID-19 by United States county of occurrence, by week of death.\", \"additionalAccessPoints\": [{\"urls\": {\"text/csv\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.csv?accessType=DOWNLOAD\"}}, {\"urls\": {\"application/rdf+xml\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.rdf?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.rdf\", \"describedByType\": \"application/rdf+xml\"}, {\"urls\": {\"application/json\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.json?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.json\", \"describedByType\": \"application/json\"}, {\"urls\": {\"application/xml\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.xml?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.xml\", \"describedByType\": \"application/xml\"}], \"Archive Repository\": \"https://healthdata.gov/d/8ini-qsad\", \"Homepage\": \"https://www.cdc.gov/nchs/covid19/covid-19-mortality-data-files.htm\", \"Contact Name\": \"National Center for Health Statistics\", \"Update Frequency\": \"irregular\", \"Temporal Applicability\": \"2020-01-01/2022-10-15\", \"License\": \"https://www.usa.gov/government-works\", \"Program Code\": \"009:020\", \"Publisher\": \"Centers for Disease Control and Prevention\", \"Bureau Code\": \"009:20\", \"Contact Email\": \"cdcinfo@cdc.gov\", \"Issued\": \"2022-10-18\", \"Last Update\": \"2022-11-09\", \"Theme\": \"NCHS\", \"Unique Identifier\": \"https://data.cdc.gov/api/views/ite7-j2w7\", \"Geographic Coverage\": \"United States\", \"Public Access Level\": \"public\", \"Is Harvested Data\": \"Yes\", \"Harvest Source URI\": \"https://data.cdc.gov/data.json\", \"Last Harvest Performed\": \"2022-11-10T04:00:16.436301Z\", \"Harvest Source Title\": \"data.cdc.gov\"}",
+        "count" : "1"
+      }, {
+        "item" : "{\"name\": \"AH COVID-19 Death Counts by County and Week, 2020-present\", \"description\": \"Provisional count of deaths involving COVID-19 by United States county of occurrence, by week of death.\", \"additionalAccessPoints\": [{\"urls\": {\"text/csv\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.csv?accessType=DOWNLOAD\"}}, {\"urls\": {\"application/rdf+xml\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.rdf?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.rdf\", \"describedByType\": \"application/rdf+xml\"}, {\"urls\": {\"application/json\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.json?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.json\", \"describedByType\": \"application/json\"}, {\"urls\": {\"application/xml\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.xml?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.xml\", \"describedByType\": \"application/xml\"}], \"Archive Repository\": \"https://healthdata.gov/d/8ini-qsad\", \"Homepage\": \"https://www.cdc.gov/nchs/covid19/covid-19-mortality-data-files.htm\", \"Contact Name\": \"National Center for Health Statistics\", \"Update Frequency\": \"irregular\", \"Temporal Applicability\": \"2020-01-01/2022-10-15\", \"License\": \"https://www.usa.gov/government-works\", \"Program Code\": \"009:020\", \"Publisher\": \"Centers for Disease Control and Prevention\", \"Bureau Code\": \"009:20\", \"Contact Email\": \"cdcinfo@cdc.gov\", \"Issued\": \"2022-10-18\", \"Last Update\": \"2023-02-08\", \"Theme\": \"NCHS\", \"Unique Identifier\": \"https://data.cdc.gov/api/views/ite7-j2w7\", \"Geographic Coverage\": \"United States\", \"Public Access Level\": \"public\", \"Is Harvested Data\": \"Yes\", \"Harvest Source URI\": \"https://data.cdc.gov/data.json\", \"Last Harvest Performed\": \"2023-02-09T04:00:35.029044Z\", \"Harvest Source Title\": \"data.cdc.gov\"}",
+        "count" : "1"
+      }, {
+        "item" : "{\"name\": \"AH COVID-19 Death Counts by County and Week, 2020-present\", \"description\": \"Provisional count of deaths involving COVID-19 by United States county of occurrence, by week of death.\", \"additionalAccessPoints\": [{\"urls\": {\"text/csv\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.csv?accessType=DOWNLOAD\"}}, {\"urls\": {\"application/rdf+xml\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.rdf?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.rdf\", \"describedByType\": \"application/rdf+xml\"}, {\"urls\": {\"application/json\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.json?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.json\", \"describedByType\": \"application/json\"}, {\"urls\": {\"application/xml\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.xml?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.xml\", \"describedByType\": \"application/xml\"}], \"Archive Repository\": \"https://healthdata.gov/d/8ini-qsad\", \"Homepage\": \"https://www.cdc.gov/nchs/covid19/covid-19-mortality-data-files.htm\", \"Contact Name\": \"National Center for Health Statistics\", \"Update Frequency\": \"irregular\", \"Temporal Applicability\": \"2020-01-01/2022-10-15\", \"License\": \"https://www.usa.gov/government-works\", \"Program Code\": \"009:020\", \"Publisher\": \"Centers for Disease Control and Prevention\", \"Bureau Code\": \"009:20\", \"Contact Email\": \"cdcinfo@cdc.gov\", \"Issued\": \"2022-10-18\", \"Last Update\": \"2022-12-14\", \"Theme\": \"NCHS\", \"Unique Identifier\": \"https://data.cdc.gov/api/views/ite7-j2w7\", \"Geographic Coverage\": \"United States\", \"Public Access Level\": \"public\", \"Is Harvested Data\": \"Yes\", \"Harvest Source URI\": \"https://data.cdc.gov/data.json\", \"Last Harvest Performed\": \"2022-12-15T04:00:15.115646Z\", \"Harvest Source Title\": \"data.cdc.gov\"}",
+        "count" : "1"
+      }, {
+        "item" : "{\"name\": \"AH COVID-19 Death Counts by County and Week, 2020-present\", \"description\": \"Provisional count of deaths involving COVID-19 by United States county of occurrence, by week of death.\", \"additionalAccessPoints\": [{\"urls\": {\"text/csv\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.csv?accessType=DOWNLOAD\"}}, {\"urls\": {\"application/rdf+xml\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.rdf?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.rdf\", \"describedByType\": \"application/rdf+xml\"}, {\"urls\": {\"application/json\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.json?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.json\", \"describedByType\": \"application/json\"}, {\"urls\": {\"application/xml\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.xml?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.xml\", \"describedByType\": \"application/xml\"}], \"Archive Repository\": \"https://healthdata.gov/d/8ini-qsad\", \"Homepage\": \"https://www.cdc.gov/nchs/covid19/covid-19-mortality-data-files.htm\", \"Contact Name\": \"National Center for Health Statistics\", \"Update Frequency\": \"irregular\", \"Temporal Applicability\": \"2020-01-01/2022-10-15\", \"License\": \"https://www.usa.gov/government-works\", \"Program Code\": \"009:020\", \"Publisher\": \"Centers for Disease Control and Prevention\", \"Bureau Code\": \"009:20\", \"Contact Email\": \"cdcinfo@cdc.gov\", \"Issued\": \"2022-10-18\", \"Last Update\": \"2022-12-28\", \"Theme\": \"NCHS\", \"Unique Identifier\": \"https://data.cdc.gov/api/views/ite7-j2w7\", \"Geographic Coverage\": \"United States\", \"Public Access Level\": \"public\", \"Is Harvested Data\": \"Yes\", \"Harvest Source URI\": \"https://data.cdc.gov/data.json\", \"Last Harvest Performed\": \"2022-12-29T04:00:13.976520Z\", \"Harvest Source Title\": \"data.cdc.gov\"}",
+        "count" : "1"
+      }, {
+        "item" : "{\"name\": \"AH COVID-19 Death Counts by County and Week, 2020-present\", \"description\": \"Provisional count of deaths involving COVID-19 by United States county of occurrence, by week of death.\", \"additionalAccessPoints\": [{\"urls\": {\"text/csv\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.csv?accessType=DOWNLOAD\"}}, {\"urls\": {\"application/rdf+xml\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.rdf?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.rdf\", \"describedByType\": \"application/rdf+xml\"}, {\"urls\": {\"application/json\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.json?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.json\", \"describedByType\": \"application/json\"}, {\"urls\": {\"application/xml\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.xml?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.xml\", \"describedByType\": \"application/xml\"}], \"Archive Repository\": \"https://healthdata.gov/d/8ini-qsad\", \"Homepage\": \"https://www.cdc.gov/nchs/covid19/covid-19-mortality-data-files.htm\", \"Contact Name\": \"National Center for Health Statistics\", \"Update Frequency\": \"irregular\", \"Temporal Applicability\": \"2020-01-01/2022-10-15\", \"License\": \"https://www.usa.gov/government-works\", \"Program Code\": \"009:020\", \"Publisher\": \"Centers for Disease Control and Prevention\", \"Bureau Code\": \"009:20\", \"Contact Email\": \"cdcinfo@cdc.gov\", \"Issued\": \"2022-10-18\", \"Last Update\": \"2023-04-03\", \"Theme\": \"NCHS\", \"Unique Identifier\": \"https://data.cdc.gov/api/views/ite7-j2w7\", \"Geographic Coverage\": \"United States\", \"Public Access Level\": \"public\", \"Is Harvested Data\": \"Yes\", \"Harvest Source URI\": \"https://data.cdc.gov/data.json\", \"Last Harvest Performed\": \"2023-04-04T04:00:37.027575Z\", \"Harvest Source Title\": \"data.cdc.gov\"}",
+        "count" : "1"
+      }, {
+        "item" : "{\"name\": \"AH COVID-19 Death Counts by County and Week, 2020-present\", \"description\": \"Provisional count of deaths involving COVID-19 by United States county of occurrence, by week of death.\", \"additionalAccessPoints\": [{\"urls\": {\"text/csv\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.csv?accessType=DOWNLOAD\"}}, {\"urls\": {\"application/rdf+xml\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.rdf?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.rdf\", \"describedByType\": \"application/rdf+xml\"}, {\"urls\": {\"application/json\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.json?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.json\", \"describedByType\": \"application/json\"}, {\"urls\": {\"application/xml\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.xml?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.xml\", \"describedByType\": \"application/xml\"}], \"Archive Repository\": \"https://healthdata.gov/d/8ini-qsad\", \"Homepage\": \"https://www.cdc.gov/nchs/covid19/covid-19-mortality-data-files.htm\", \"Contact Name\": \"National Center for Health Statistics\", \"Update Frequency\": \"irregular\", \"Temporal Applicability\": \"2020-01-01/2022-10-15\", \"License\": \"https://www.usa.gov/government-works\", \"Program Code\": \"009:020\", \"Publisher\": \"Centers for Disease Control and Prevention\", \"Bureau Code\": \"009:20\", \"Contact Email\": \"cdcinfo@cdc.gov\", \"Issued\": \"2022-10-18\", \"Last Update\": \"2023-02-15\", \"Theme\": \"NCHS\", \"Unique Identifier\": \"https://data.cdc.gov/api/views/ite7-j2w7\", \"Geographic Coverage\": \"United States\", \"Public Access Level\": \"public\", \"Is Harvested Data\": \"Yes\", \"Harvest Source URI\": \"https://data.cdc.gov/data.json\", \"Last Harvest Performed\": \"2023-02-16T04:01:42.148491Z\", \"Harvest Source Title\": \"data.cdc.gov\"}",
+        "count" : "1"
+      }, {
+        "item" : "{\"name\": \"AH COVID-19 Death Counts by County and Week, 2020-present\", \"description\": \"Provisional count of deaths involving COVID-19 by United States county of occurrence, by week of death.\", \"additionalAccessPoints\": [{\"urls\": {\"text/csv\": \"https://data.cdc.gov/api/v3/views/ite7-j2w7/export.csv?accessType=DOWNLOAD\"}}, {\"urls\": {\"application/json\": \"https://data.cdc.gov/api/v3/views/ite7-j2w7/query.json?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.json\", \"describedByType\": \"application/json\"}, {\"urls\": {\"application/xml\": \"https://data.cdc.gov/api/v3/views/ite7-j2w7/query.xml?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.xml\", \"describedByType\": \"application/xml\"}], \"Archive Repository\": \"https://healthdata.gov/d/8ini-qsad\", \"Homepage\": \"https://www.cdc.gov/nchs/covid19/covid-19-mortality-data-files.htm\", \"Contact Name\": \"National Center for Health Statistics\", \"Update Frequency\": \"irregular\", \"Temporal Applicability\": \"2020-01-01/2022-10-15\", \"License\": \"https://www.usa.gov/government-works\", \"Program Code\": \"009:020\", \"Publisher\": \"Centers for Disease Control and Prevention\", \"Bureau Code\": \"009:20\", \"Contact Email\": \"cdcinfo@cdc.gov\", \"Issued\": \"2022-10-18\", \"Last Update\": \"2026-09-22\", \"Theme\": \"National Center for Health Statistics\", \"Unique Identifier\": \"https://data.cdc.gov/api/views/ite7-j2w7\", \"Geographic Coverage\": \"United States\", \"Public Access Level\": \"public\", \"Is Harvested Data\": \"Yes\", \"Harvest Source URI\": \"https://data.cdc.gov/data.json\", \"Last Harvest Performed\": \"2026-09-23T04:00:11.599796Z\", \"Harvest Source Title\": \"data.cdc.gov\"}",
+        "count" : "1"
+      }, {
+        "item" : "{\"name\": \"AH COVID-19 Death Counts by County and Week, 2020-present\", \"description\": \"Provisional count of deaths involving COVID-19 by United States county of occurrence, by week of death.\", \"additionalAccessPoints\": [{\"urls\": {\"text/csv\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.csv?accessType=DOWNLOAD\"}}, {\"urls\": {\"application/rdf+xml\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.rdf?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.rdf\", \"describedByType\": \"application/rdf+xml\"}, {\"urls\": {\"application/json\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.json?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.json\", \"describedByType\": \"application/json\"}, {\"urls\": {\"application/xml\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.xml?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.xml\", \"describedByType\": \"application/xml\"}], \"Archive Repository\": \"https://healthdata.gov/d/8ini-qsad\", \"Homepage\": \"https://www.cdc.gov/nchs/covid19/covid-19-mortality-data-files.htm\", \"Contact Name\": \"National Center for Health Statistics\", \"Update Frequency\": \"irregular\", \"Temporal Applicability\": \"2020-01-01/2022-10-15\", \"License\": \"https://www.usa.gov/government-works\", \"Program Code\": \"009:020\", \"Publisher\": \"Centers for Disease Control and Prevention\", \"Bureau Code\": \"009:20\", \"Contact Email\": \"cdcinfo@cdc.gov\", \"Issued\": \"2022-10-18\", \"Last Update\": \"2022-10-18\", \"Unique Identifier\": \"https://data.cdc.gov/api/views/ite7-j2w7\", \"Geographic Coverage\": \"United States\", \"Public Access Level\": \"public\", \"Is Harvested Data\": \"Yes\", \"Harvest Source URI\": \"https://data.cdc.gov/data.json\", \"Last Harvest Performed\": \"2022-10-19T04:00:15.410320Z\", \"Harvest Source Title\": \"data.cdc.gov\"}",
+        "count" : "1"
+      }, {
+        "item" : "{\"name\": \"AH COVID-19 Death Counts by County and Week, 2020-present\", \"description\": \"Provisional count of deaths involving COVID-19 by United States county of occurrence, by week of death.\", \"additionalAccessPoints\": [{\"urls\": {\"text/csv\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.csv?accessType=DOWNLOAD\"}}, {\"urls\": {\"application/rdf+xml\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.rdf?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.rdf\", \"describedByType\": \"application/rdf+xml\"}, {\"urls\": {\"application/json\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.json?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.json\", \"describedByType\": \"application/json\"}, {\"urls\": {\"application/xml\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.xml?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.xml\", \"describedByType\": \"application/xml\"}], \"Archive Repository\": \"https://healthdata.gov/d/8ini-qsad\", \"Homepage\": \"https://www.cdc.gov/nchs/covid19/covid-19-mortality-data-files.htm\", \"Contact Name\": \"National Center for Health Statistics\", \"Update Frequency\": \"irregular\", \"Temporal Applicability\": \"2020-01-01/2022-10-15\", \"License\": \"https://www.usa.gov/government-works\", \"Program Code\": \"009:020\", \"Publisher\": \"Centers for Disease Control and Prevention\", \"Bureau Code\": \"009:20\", \"Contact Email\": \"cdcinfo@cdc.gov\", \"Issued\": \"2022-10-18\", \"Last Update\": \"2023-02-01\", \"Theme\": \"NCHS\", \"Unique Identifier\": \"https://data.cdc.gov/api/views/ite7-j2w7\", \"Geographic Coverage\": \"United States\", \"Public Access Level\": \"public\", \"Is Harvested Data\": \"Yes\", \"Harvest Source URI\": \"https://data.cdc.gov/data.json\", \"Last Harvest Performed\": \"2023-02-02T04:00:14.558661Z\", \"Harvest Source Title\": \"data.cdc.gov\"}",
+        "count" : "1"
+      }, {
+        "item" : "{\"name\": \"AH COVID-19 Death Counts by County and Week, 2020-present\", \"description\": \"Provisional count of deaths involving COVID-19 by United States county of occurrence, by week of death.\", \"additionalAccessPoints\": [{\"urls\": {\"text/csv\": \"https://data.cdc.gov/api/v3/views/ite7-j2w7/export.csv?accessType=DOWNLOAD\"}}, {\"urls\": {\"application/json\": \"https://data.cdc.gov/api/v3/views/ite7-j2w7/query.json?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.json\", \"describedByType\": \"application/json\"}, {\"urls\": {\"application/xml\": \"https://data.cdc.gov/api/v3/views/ite7-j2w7/export.xml?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.xml\", \"describedByType\": \"application/xml\"}], \"Archive Repository\": \"https://healthdata.gov/d/8ini-qsad\", \"Homepage\": \"https://www.cdc.gov/nchs/covid19/covid-19-mortality-data-files.htm\", \"Contact Name\": \"National Center for Health Statistics\", \"Update Frequency\": \"irregular\", \"Temporal Applicability\": \"2020-01-01/2022-10-15\", \"License\": \"https://www.usa.gov/government-works\", \"Program Code\": \"009:020\", \"Publisher\": \"Centers for Disease Control and Prevention\", \"Bureau Code\": \"009:20\", \"Contact Email\": \"cdcinfo@cdc.gov\", \"Issued\": \"2022-10-18\", \"Last Update\": \"2025-04-21\", \"Theme\": \"National Center for Health Statistics\", \"Unique Identifier\": \"https://data.cdc.gov/api/views/ite7-j2w7\", \"Geographic Coverage\": \"United States\", \"Public Access Level\": \"public\", \"Is Harvested Data\": \"Yes\", \"Harvest Source URI\": \"https://data.cdc.gov/data.json\", \"Last Harvest Performed\": \"2026-07-07T04:00:10.873800Z\", \"Harvest Source Title\": \"data.cdc.gov\"}",
+        "count" : "1"
+      } ],
+      "smallest" : "{\"name\": \"AH COVID-19 Death Counts by County and Week, 2020-present\", \"description\": \"Provisional count of deaths involving COVID-19 by United States county of occurrence, by week of death.\", \"additionalAccessPoints\": [{\"urls\": {\"text/csv\": \"https://data.cdc.gov/api/v3/views/ite7-j2w7/export.csv?accessType=DOWNLOAD\"}}, {\"urls\": {\"application/json\": \"https://data.cdc.gov/api/v3/views/ite7-j2w7/query.json?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.json\", \"describedByType\": \"application/json\"}, {\"urls\": {\"application/xml\": \"https://data.cdc.gov/api/v3/views/ite7-j2w7/export.xml?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.xml\", \"describedByType\": \"application/xml\"}], \"Archive Repository\": \"https://healthdata.gov/d/8ini-qsad\", \"Homepage\": \"https://www.cdc.gov/nchs/covid19/covid-19-mortality-data-files.htm\", \"Contact Name\": \"National Center for Health Statistics\", \"Update Frequency\": \"irregular\", \"Temporal Applicability\": \"2020-01-01/2022-10-15\", \"License\": \"https://www.usa.gov/government-works\", \"Program Code\": \"009:020\", \"Publisher\": \"Centers for Disease Control and Prevention\", \"Bureau Code\": \"009:20\", \"Contact Email\": \"cdcinfo@cdc.gov\", \"Issued\": \"2022-10-18\", \"Last Update\": \"2025-04-21\", \"Theme\": \"National Center for Health Statistics\", \"Unique Identifier\": \"https://data.cdc.gov/api/views/ite7-j2w7\", \"Geographic Coverage\": \"United States\", \"Public Access Level\": \"public\", \"Is Harvested Data\": \"Yes\", \"Harvest Source URI\": \"https://data.cdc.gov/data.json\", \"Last Harvest Performed\": \"2026-07-07T04:00:10.873800Z\", \"Harvest Source Title\": \"data.cdc.gov\"}",
+      "count" : "30",
+      "cardinality" : "30"
+    },
+    "format" : { }
+  }, {
+    "id" : 566829907,
+    "name" : "Metadata Updates",
+    "dataTypeName" : "text",
+    "description" : "Metadata fields that changed since previous update",
+    "fieldName" : "metadata_updates",
+    "position" : 9,
+    "renderTypeName" : "text",
+    "tableColumnId" : 144282110,
+    "cachedContents" : {
+      "non_null" : "30",
+      "largest" : "{\"updates\": {\"Last Update\": \"2023-04-05\", \"Last Harvest Performed\": \"2023-04-06T04:00:14.972429Z\"}, \"additions\": {}, \"deletions\": {}}",
+      "null" : "0",
+      "top" : [ {
+        "item" : "{\"updates\": {}, \"additions\": {}, \"deletions\": {}}",
+        "count" : "5"
+      }, {
+        "item" : "{\"updates\": [], \"additions\": {\"name\": \"AH COVID-19 Death Counts by County and Week, 2020-present\", \"description\": \"Provisional count of deaths involving COVID-19 by United States county of occurrence, by week of death.\", \"additionalAccessPoints\": [{\"urls\": {\"text/csv\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.csv?accessType=DOWNLOAD\"}}, {\"urls\": {\"application/rdf+xml\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.rdf?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.rdf\", \"describedByType\": \"application/rdf+xml\"}, {\"urls\": {\"application/json\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.json?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.json\", \"describedByType\": \"application/json\"}, {\"urls\": {\"application/xml\": \"https://data.cdc.gov/api/views/ite7-j2w7/rows.xml?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.xml\", \"describedByType\": \"application/xml\"}], \"Archive Repository\": \"https://healthdata.gov/d/8ini-qsad\", \"Homepage\": \"https://www.cdc.gov/nchs/covid19/covid-19-mortality-data-files.htm\", \"Contact Name\": \"National Center for Health Statistics\", \"Update Frequency\": \"irregular\", \"Temporal Applicability\": \"2020-01-01/2022-10-15\", \"License\": \"https://www.usa.gov/government-works\", \"Program Code\": \"009:020\", \"Publisher\": \"Centers for Disease Control and Prevention\", \"Bureau Code\": \"009:20\", \"Contact Email\": \"cdcinfo@cdc.gov\", \"Issued\": \"2022-10-18\", \"Last Update\": \"2022-10-18\", \"Unique Identifier\": \"https://data.cdc.gov/api/views/ite7-j2w7\", \"Geographic Coverage\": \"United States\", \"Public Access Level\": \"public\", \"Is Harvested Data\": \"Yes\", \"Harvest Source URI\": \"https://data.cdc.gov/data.json\", \"Last Harvest Performed\": \"2022-10-19T04:00:15.410320Z\", \"Harvest Source Title\": \"data.cdc.gov\"}, \"deletions\": []}",
+        "count" : "1"
+      }, {
+        "item" : "{\"updates\": {\"Last Harvest Performed\": \"2022-10-20T04:00:13.633515Z\", \"Last Update\": \"2022-10-19\"}, \"additions\": {\"Theme\": \"NCHS\"}, \"deletions\": {}}",
+        "count" : "1"
+      }, {
+        "item" : "{\"updates\": {\"Last Harvest Performed\": \"2025-04-22T04:01:29.025137Z\", \"Last Update\": \"2025-04-21\", \"Theme\": \"National Center for Health Statistics\"}, \"additions\": {}, \"deletions\": {}}",
+        "count" : "1"
+      }, {
+        "item" : "{\"updates\": {\"Last Harvest Performed\": \"2026-07-07T04:00:10.873800Z\", \"additionalAccessPoints\": [{\"urls\": {\"text/csv\": \"https://data.cdc.gov/api/v3/views/ite7-j2w7/export.csv?accessType=DOWNLOAD\"}}, {\"urls\": {\"application/json\": \"https://data.cdc.gov/api/v3/views/ite7-j2w7/query.json?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.json\", \"describedByType\": \"application/json\"}, {\"urls\": {\"application/xml\": \"https://data.cdc.gov/api/v3/views/ite7-j2w7/export.xml?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.xml\", \"describedByType\": \"application/xml\"}]}, \"additions\": {}, \"deletions\": {}}",
+        "count" : "1"
+      }, {
+        "item" : "{\"updates\": {\"Last Harvest Performed\": \"2026-08-05T04:02:20.494056Z\", \"additionalAccessPoints\": [{\"urls\": {\"text/csv\": \"https://data.cdc.gov/api/v3/views/ite7-j2w7/export.csv?accessType=DOWNLOAD\"}}, {\"urls\": {\"application/json\": \"https://data.cdc.gov/api/v3/views/ite7-j2w7/query.json?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.json\", \"describedByType\": \"application/json\"}, {\"urls\": {\"application/xml\": \"https://data.cdc.gov/api/v3/views/ite7-j2w7/query.xml?accessType=DOWNLOAD\"}, \"describedBy\": \"https://data.cdc.gov/api/views/ite7-j2w7/columns.xml\", \"describedByType\": \"application/xml\"}]}, \"additions\": {}, \"deletions\": {}}",
+        "count" : "1"
+      }, {
+        "item" : "{\"updates\": {\"Last Harvest Performed\": \"2026-09-23T04:00:11.599796Z\", \"Last Update\": \"2026-09-22\"}, \"additions\": {}, \"deletions\": {}}",
+        "count" : "1"
+      }, {
+        "item" : "{\"updates\": {\"Last Update\": \"2022-12-07\", \"Last Harvest Performed\": \"2022-12-08T04:00:14.627056Z\"}, \"additions\": {}, \"deletions\": {}}",
+        "count" : "1"
+      }, {
+        "item" : "{\"updates\": {\"Last Update\": \"2022-12-14\", \"Last Harvest Performed\": \"2022-12-15T04:00:15.115646Z\"}, \"additions\": {}, \"deletions\": {}}",
+        "count" : "1"
+      }, {
+        "item" : "{\"updates\": {\"Last Update\": \"2022-12-21\", \"Last Harvest Performed\": \"2022-12-22T04:00:14.936834Z\"}, \"additions\": {}, \"deletions\": {}}",
+        "count" : "1"
+      }, {
+        "item" : "{\"updates\": {\"Last Update\": \"2022-12-28\", \"Last Harvest Performed\": \"2022-12-29T04:00:13.976520Z\"}, \"additions\": {}, \"deletions\": {}}",
+        "count" : "1"
+      }, {
+        "item" : "{\"updates\": {\"Last Update\": \"2023-01-04\", \"Last Harvest Performed\": \"2023-01-05T04:00:14.236375Z\"}, \"additions\": {}, \"deletions\": {}}",
+        "count" : "1"
+      }, {
+        "item" : "{\"updates\": {\"Last Update\": \"2023-01-11\", \"Last Harvest Performed\": \"2023-01-12T04:00:14.380665Z\"}, \"additions\": {}, \"deletions\": {}}",
+        "count" : "1"
+      }, {
+        "item" : "{\"updates\": {\"Last Update\": \"2023-01-18\", \"Last Harvest Performed\": \"2023-01-19T04:00:14.270120Z\"}, \"additions\": {}, \"deletions\": {}}",
+        "count" : "1"
+      }, {
+        "item" : "{\"updates\": {\"Last Update\": \"2023-01-25\", \"Last Harvest Performed\": \"2023-01-26T04:00:14.419617Z\"}, \"additions\": {}, \"deletions\": {}}",
+        "count" : "1"
+      }, {
+        "item" : "{\"updates\": {\"Last Update\": \"2023-02-01\", \"Last Harvest Performed\": \"2023-02-02T04:00:14.558661Z\"}, \"additions\": {}, \"deletions\": {}}",
+        "count" : "1"
+      }, {
+        "item" : "{\"updates\": {\"Last Update\": \"2023-02-08\", \"Last Harvest Performed\": \"2023-02-09T04:00:35.029044Z\"}, \"additions\": {}, \"deletions\": {}}",
+        "count" : "1"
+      }, {
+        "item" : "{\"updates\": {\"Last Update\": \"2023-02-15\", \"Last Harvest Performed\": \"2023-02-16T04:01:42.148491Z\"}, \"additions\": {}, \"deletions\": {}}",
+        "count" : "1"
+      }, {
+        "item" : "{\"updates\": {\"Last Update\": \"2023-02-22\", \"Last Harvest Performed\": \"2023-02-23T04:00:12.999582Z\"}, \"additions\": {}, \"deletions\": {}}",
+        "count" : "1"
+      }, {
+        "item" : "{\"updates\": {\"Last Update\": \"2023-03-01\", \"Last Harvest Performed\": \"2023-03-02T04:00:15.483251Z\"}, \"additions\": {}, \"deletions\": {}}",
+        "count" : "1"
+      } ],
+      "smallest" : "{\"updates\": {}, \"additions\": {}, \"deletions\": {}}",
+      "count" : "30",
+      "cardinality" : "30"
+    },
+    "format" : { }
+  }, {
+    "id" : 566829908,
+    "name" : "Column Level Metadata",
+    "dataTypeName" : "text",
+    "description" : "Column level metadata in update",
+    "fieldName" : "column_level_metadata",
+    "position" : 10,
+    "renderTypeName" : "text",
+    "tableColumnId" : 144282111,
+    "cachedContents" : {
+      "non_null" : "30",
+      "largest" : "[]",
+      "null" : "0",
+      "top" : [ {
+        "item" : "[]",
+        "count" : "30"
+      } ],
+      "smallest" : "[]",
+      "count" : "30",
+      "cardinality" : "30"
+    },
+    "format" : { }
+  }, {
+    "id" : 566829909,
+    "name" : "Column Level Metadata Updates",
+    "dataTypeName" : "text",
+    "description" : "Column level metadata fields that changed since previous update",
+    "fieldName" : "column_level_metadata_updates",
+    "position" : 11,
+    "renderTypeName" : "text",
+    "tableColumnId" : 144282112,
+    "cachedContents" : {
+      "non_null" : "30",
+      "largest" : "[]",
+      "null" : "0",
+      "top" : [ {
+        "item" : "[]",
+        "count" : "30"
+      } ],
+      "smallest" : "[]",
+      "count" : "30",
+      "cardinality" : "30"
+    },
+    "format" : { }
+  }, {
+    "id" : 566829910,
+    "name" : "Archive Link",
+    "dataTypeName" : "url",
+    "description" : "Link to data that was updated",
+    "fieldName" : "archive_link",
+    "position" : 12,
+    "renderTypeName" : "url",
+    "tableColumnId" : 144282113,
+    "format" : { },
+    "subColumnTypes" : [ "url", "description" ]
+  } ],
+  "grants" : [ {
+    "inherited" : false,
+    "type" : "viewer",
+    "flags" : [ "public" ]
+  } ],
+  "metadata" : {
+    "rowIdentifier" : 566829899
+  },
+  "owner" : {
+    "id" : "taan-vh9z",
+    "createdAt" : 1614043008,
+    "displayName" : "HHS Office of the Chief Data Officer",
+    "screenName" : "HHS Office of the Chief Data Officer",
+    "type" : "team",
+    "members" : [ {
+      "id" : "6md3-j47u",
+      "createdAt" : 1627317712,
+      "displayName" : "Alec Blase",
+      "screenName" : "Alec Blase",
+      "teamId" : 1355175,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "8nk4-igws",
+      "createdAt" : 1608234263,
+      "displayName" : "Anthony.Caponiti@hhs.gov",
+      "profileImageUrlLarge" : "/api/users/8nk4-igws/profile_images/LARGE",
+      "profileImageUrlMedium" : "/api/users/8nk4-igws/profile_images/THUMB",
+      "profileImageUrlSmall" : "/api/users/8nk4-igws/profile_images/TINY",
+      "screenName" : "Anthony.Caponiti@hhs.gov",
+      "teamId" : 1355175,
+      "teamRole" : "owner",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "3vn2-zwg4",
+      "createdAt" : 1766070346,
+      "displayName" : "JESSE ISAACMAN-BECK",
+      "screenName" : "JESSE ISAACMAN-BECK",
+      "teamId" : 1355175,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "4tk6-ykfq",
+      "createdAt" : 1704727173,
+      "disabledAt" : 1752009823,
+      "displayName" : "M. Miles",
+      "screenName" : "M. Miles",
+      "teamId" : 1355175,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    } ]
+  },
+  "query" : { },
+  "rights" : [ "read" ],
+  "tableAuthor" : {
+    "id" : "taan-vh9z",
+    "createdAt" : 1614043008,
+    "displayName" : "HHS Office of the Chief Data Officer",
+    "screenName" : "HHS Office of the Chief Data Officer",
+    "type" : "team",
+    "members" : [ {
+      "id" : "6md3-j47u",
+      "createdAt" : 1627317712,
+      "displayName" : "Alec Blase",
+      "screenName" : "Alec Blase",
+      "teamId" : 1355175,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "8nk4-igws",
+      "createdAt" : 1608234263,
+      "displayName" : "Anthony.Caponiti@hhs.gov",
+      "profileImageUrlLarge" : "/api/users/8nk4-igws/profile_images/LARGE",
+      "profileImageUrlMedium" : "/api/users/8nk4-igws/profile_images/THUMB",
+      "profileImageUrlSmall" : "/api/users/8nk4-igws/profile_images/TINY",
+      "screenName" : "Anthony.Caponiti@hhs.gov",
+      "teamId" : 1355175,
+      "teamRole" : "owner",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "3vn2-zwg4",
+      "createdAt" : 1766070346,
+      "displayName" : "JESSE ISAACMAN-BECK",
+      "screenName" : "JESSE ISAACMAN-BECK",
+      "teamId" : 1355175,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "4tk6-ykfq",
+      "createdAt" : 1704727173,
+      "disabledAt" : 1752009823,
+      "displayName" : "M. Miles",
+      "screenName" : "M. Miles",
+      "teamId" : 1355175,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    } ]
+  },
+  "flags" : [ "default", "ownerMayBeContacted", "restorable", "restorePossibleForType" ]
+}

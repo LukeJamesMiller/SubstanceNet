@@ -1,0 +1,76 @@
+{
+  "id" : "kn79-hsxy",
+  "name" : "Provisional COVID-19 Death Counts in the United States by County",
+  "attribution" : "NCHS/DVS",
+  "attributionLink" : "https://www.cdc.gov/nchs/nvss/vsrr/covid_weekly/index.htm",
+  "category" : "National Center for Health Statistics",
+  "createdAt" : "2020-04-21T21:08:56+0000",
+  "dataUpdatedAt" : "2023-06-28T19:34:29+0000",
+  "dataUri" : "https://data.cdc.gov/resource/kn79-hsxy",
+  "description" : "Effective June 28, 2023, this dataset will no longer be updated. Similar data are accessible from  CDC WONDER (https://wonder.cdc.gov/mcd-icd10-provisional.html)\n\nProvisional count of deaths involving COVID-19 by county of occurrence, in the United States, 2020-2023.",
+  "domain" : "data.cdc.gov",
+  "externalId" : null,
+  "hideFromCatalog" : false,
+  "hideFromDataJson" : false,
+  "license" : "Public Domain U.S. Government",
+  "metadataUpdatedAt" : "2026-09-22T22:38:27+0000",
+  "provenance" : "OFFICIAL",
+  "updatedAt" : "2026-09-22T22:38:27+0000",
+  "webUri" : "https://data.cdc.gov/d/kn79-hsxy",
+  "approvals" : [ {
+    "reviewedAt" : 1587506036,
+    "reviewedAutomatically" : true,
+    "state" : "approved",
+    "submissionId" : 3282655,
+    "submissionObject" : "public_audience_request",
+    "submissionOutcome" : "change_audience",
+    "submittedAt" : 1587506035,
+    "targetAudience" : "public",
+    "workflowId" : 2100,
+    "submissionDetails" : {
+      "permissionType" : "READ"
+    },
+    "submissionOutcomeApplication" : {
+      "endedAt" : 1587506036,
+      "failureCount" : 0,
+      "startedAt" : 1587506036,
+      "status" : "success"
+    },
+    "submitter" : {
+      "id" : "xfvr-ns68",
+      "displayName" : "NCHS"
+    }
+  } ],
+  "customFields" : {
+    "Data Quality" : {
+      "Suggested Citation" : "National Center for Health Statistics. Provisional COVID-19 Death Counts in the United States by County. Date accessed [Last accessed date]. Available from https://data.cdc.gov/d/kn79-hsxy.",
+      "Geographic Coverage" : "United States"
+    },
+    "Common Core" : {
+      "Contact Email" : "cdcinfo@cdc.gov",
+      "Homepage" : "https://www.cdc.gov/nchs/covid19/covid-19-mortality-data-files.htm",
+      "Contact Name" : "National Center for Health Statistics",
+      "Issued" : "2020-04-21",
+      "Update Frequency" : "irregular",
+      "Temporal Applicability" : "2020/2023",
+      "Program Code" : "009:020",
+      "Geographic Coverage" : "United States",
+      "Publisher" : "National Center for Health Statistics",
+      "Bureau Code" : "009:20",
+      "Public Access Level" : "public"
+    },
+    "Common Core 3" : {
+      "Contact Email" : "cdcinfo@cdc.gov",
+      "Geographic Name" : "United States",
+      "Contact Name" : "National Center for Health Statistics",
+      "Update Frequency" : "irregular",
+      "Temporal Applicability" : "2020/2023",
+      "Program Code" : "009:020",
+      "Restriction Status" : "public",
+      "Publisher" : "National Center for Health Statistics",
+      "Bureau Code" : "009:20",
+      "Public Access Level" : "public"
+    }
+  },
+  "tags" : [ "deaths", "mortality", "united states", "county", "covid-19", "coronavirus", "nchs", "all causes", "provisional", "nvss", "sdoh-environmental" ]
+}

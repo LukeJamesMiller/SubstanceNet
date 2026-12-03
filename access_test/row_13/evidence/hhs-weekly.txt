@@ -1,0 +1,165 @@
+{
+  "id" : "g452-8xfq",
+  "name" : "AH COVID-19 Death Counts by County and Week, 2020-present",
+  "assetType" : "href",
+  "attribution" : "data.cdc.gov",
+  "averageRating" : 0,
+  "category" : "CDC",
+  "createdAt" : 1666152023,
+  "description" : "Provisional count of deaths involving COVID-19 by United States county of occurrence, by week of death.",
+  "diciBackend" : false,
+  "displayType" : "href",
+  "domainCName" : "healthdata.gov",
+  "downloadCount" : 0,
+  "hideFromCatalog" : false,
+  "hideFromDataJson" : false,
+  "locked" : false,
+  "newBackend" : false,
+  "numberOfComments" : 0,
+  "oid" : 38954481,
+  "provenance" : "official",
+  "publicationAppendEnabled" : false,
+  "publicationDate" : 1666152023,
+  "publicationGroup" : 18916923,
+  "publicationStage" : "published",
+  "rowsUpdatedAt" : 1666152023,
+  "tableId" : 18916923,
+  "totalTimesRated" : 0,
+  "viewCount" : 788,
+  "viewLastModified" : 1790136085,
+  "viewType" : "href",
+  "approvals" : [ {
+    "reviewedAt" : 1666152024,
+    "reviewedAutomatically" : false,
+    "state" : "approved",
+    "submissionId" : 5036850,
+    "submissionObject" : "public_audience_request",
+    "submissionOutcome" : "change_audience",
+    "submittedAt" : 1666152024,
+    "targetAudience" : "public",
+    "workflowId" : 2689,
+    "reviewer" : {
+      "id" : "a9gh-n599",
+      "displayName" : "Tyler Service Account - HHS"
+    },
+    "submissionDetails" : {
+      "permissionType" : "READ"
+    },
+    "submissionOutcomeApplication" : {
+      "endedAt" : 1666152024,
+      "failureCount" : 0,
+      "startedAt" : 1666152024,
+      "status" : "success"
+    },
+    "submitter" : {
+      "id" : "a9gh-n599",
+      "displayName" : "Tyler Service Account - HHS"
+    }
+  }, {
+    "message" : "The `strict_permissions` flag must be on to enable internal approvals.",
+    "state" : "unsubmittable",
+    "targetAudience" : "internal",
+    "workflowId" : 5133
+  } ],
+  "clientContext" : {
+    "clientContextVariables" : [ ],
+    "inheritedVariables" : { }
+  },
+  "columns" : [ ],
+  "grants" : [ {
+    "inherited" : false,
+    "type" : "viewer",
+    "flags" : [ "public" ]
+  } ],
+  "metadata" : {
+    "additionalAccessPoints" : [ {
+      "urls" : {
+        "text/csv" : "https://data.cdc.gov/api/v3/views/ite7-j2w7/export.csv?accessType=DOWNLOAD"
+      }
+    }, {
+      "urls" : {
+        "application/json" : "https://data.cdc.gov/api/v3/views/ite7-j2w7/query.json?accessType=DOWNLOAD"
+      },
+      "describedBy" : "https://data.cdc.gov/api/views/ite7-j2w7/columns.json",
+      "describedByType" : "application/json"
+    }, {
+      "urls" : {
+        "application/xml" : "https://data.cdc.gov/api/v3/views/ite7-j2w7/query.xml?accessType=DOWNLOAD"
+      },
+      "describedBy" : "https://data.cdc.gov/api/views/ite7-j2w7/columns.xml",
+      "describedByType" : "application/xml"
+    } ],
+    "custom_fields" : {
+      "Archive" : {
+        "Archive Repository" : "https://healthdata.gov/d/8ini-qsad"
+      },
+      "Common Core" : {
+        "Homepage" : "https://www.cdc.gov/nchs/covid19/covid-19-mortality-data-files.htm",
+        "Contact Name" : "National Center for Health Statistics",
+        "Update Frequency" : "irregular",
+        "Temporal Applicability" : "2020-01-01/2022-10-15",
+        "License" : "https://www.usa.gov/government-works",
+        "Program Code" : "009:020",
+        "Publisher" : "Centers for Disease Control and Prevention",
+        "Bureau Code" : "009:20",
+        "Contact Email" : "cdcinfo@cdc.gov",
+        "Issued" : "2022-10-18",
+        "Last Update" : "2026-09-22",
+        "Theme" : "National Center for Health Statistics",
+        "Unique Identifier" : "https://data.cdc.gov/api/views/ite7-j2w7",
+        "Geographic Coverage" : "United States",
+        "Public Access Level" : "public"
+      },
+      "Harvest Source" : {
+        "Is Harvested Data" : "Yes",
+        "Harvest Source URI" : "https://data.cdc.gov/data.json",
+        "Last Harvest Performed" : "2026-09-23T04:00:11.599796Z",
+        "Harvest Source Title" : "data.cdc.gov"
+      }
+    }
+  },
+  "owner" : {
+    "id" : "wcbi-9i57",
+    "createdAt" : 1611696827,
+    "displayName" : "Centers for Disease Control and Prevention (CDC)",
+    "screenName" : "Centers for Disease Control and Prevention (CDC)",
+    "type" : "team",
+    "members" : [ {
+      "id" : "8nk4-igws",
+      "createdAt" : 1608234263,
+      "displayName" : "Anthony.Caponiti@hhs.gov",
+      "profileImageUrlLarge" : "/api/users/8nk4-igws/profile_images/LARGE",
+      "profileImageUrlMedium" : "/api/users/8nk4-igws/profile_images/THUMB",
+      "profileImageUrlSmall" : "/api/users/8nk4-igws/profile_images/TINY",
+      "screenName" : "Anthony.Caponiti@hhs.gov",
+      "teamId" : 1349457,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    } ]
+  },
+  "query" : { },
+  "rights" : [ "read" ],
+  "tableAuthor" : {
+    "id" : "wcbi-9i57",
+    "createdAt" : 1611696827,
+    "displayName" : "Centers for Disease Control and Prevention (CDC)",
+    "screenName" : "Centers for Disease Control and Prevention (CDC)",
+    "type" : "team",
+    "members" : [ {
+      "id" : "8nk4-igws",
+      "createdAt" : 1608234263,
+      "displayName" : "Anthony.Caponiti@hhs.gov",
+      "profileImageUrlLarge" : "/api/users/8nk4-igws/profile_images/LARGE",
+      "profileImageUrlMedium" : "/api/users/8nk4-igws/profile_images/THUMB",
+      "profileImageUrlSmall" : "/api/users/8nk4-igws/profile_images/TINY",
+      "screenName" : "Anthony.Caponiti@hhs.gov",
+      "teamId" : 1349457,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    } ]
+  },
+  "tags" : [ "all causes", "coronavirus", "county", "covid-19", "deaths", "mortality", "nchs", "nvss", "provisional", "united states", "weekly" ],
+  "flags" : [ "default", "federated", "internalToPublicFederatedView" ]
+}

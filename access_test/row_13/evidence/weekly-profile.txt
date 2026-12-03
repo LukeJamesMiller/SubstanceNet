@@ -1,0 +1,942 @@
+{
+  "id" : "ite7-j2w7",
+  "name" : "AH COVID-19 Death Counts by County and Week, 2020-present",
+  "assetType" : "dataset",
+  "attribution" : "NCHS/DVS",
+  "attributionLink" : "https://www.cdc.gov/nchs/covid19/covid-19-mortality-data-files.htm",
+  "averageRating" : 0,
+  "category" : "National Center for Health Statistics",
+  "createdAt" : 1666106707,
+  "description" : "Provisional count of deaths involving COVID-19 by United States county of occurrence, by week of death.",
+  "diciBackend" : false,
+  "displayType" : "table",
+  "downloadCount" : 2940,
+  "hideFromCatalog" : false,
+  "hideFromDataJson" : false,
+  "licenseId" : "USGOV_WORKS",
+  "locked" : false,
+  "newBackend" : true,
+  "numberOfComments" : 0,
+  "oid" : 38952940,
+  "provenance" : "official",
+  "publicationAppendEnabled" : false,
+  "publicationDate" : 1666107615,
+  "publicationGroup" : 18916174,
+  "publicationStage" : "published",
+  "rowsUpdatedAt" : 1680704001,
+  "tableId" : 18916174,
+  "totalTimesRated" : 0,
+  "viewCount" : 4578,
+  "viewLastModified" : 1790116669,
+  "viewType" : "tabular",
+  "approvals" : [ {
+    "reviewedAt" : 1666107615,
+    "reviewedAutomatically" : true,
+    "state" : "approved",
+    "submissionId" : 5036163,
+    "submissionObject" : "public_audience_request",
+    "submissionOutcome" : "change_audience",
+    "submittedAt" : 1666107615,
+    "targetAudience" : "public",
+    "workflowId" : 2100,
+    "submissionDetails" : {
+      "permissionType" : "READ"
+    },
+    "submissionOutcomeApplication" : {
+      "endedAt" : 1666107615,
+      "failureCount" : 0,
+      "startedAt" : 1666107615,
+      "status" : "success"
+    },
+    "submitter" : {
+      "id" : "8ker-cpx6",
+      "displayName" : "NCHS"
+    }
+  } ],
+  "clientContext" : {
+    "clientContextVariables" : [ ],
+    "inheritedVariables" : { }
+  },
+  "columns" : [ {
+    "id" : 566792342,
+    "name" : "Data As Of",
+    "dataTypeName" : "calendar_date",
+    "description" : "Date of analysis",
+    "fieldName" : "data_as_of",
+    "position" : 1,
+    "renderTypeName" : "calendar_date",
+    "tableColumnId" : 144257081,
+    "cachedContents" : {
+      "non_null" : "534140",
+      "largest" : "2023-04-05T00:00:00.000",
+      "null" : "0",
+      "top" : [ {
+        "item" : "2023-04-05T00:00:00.000",
+        "count" : "534140"
+      } ],
+      "smallest" : "2023-04-05T00:00:00.000",
+      "count" : "534140",
+      "cardinality" : "1"
+    },
+    "format" : {
+      "view" : "date"
+    }
+  }, {
+    "id" : 566792341,
+    "name" : "MMWR Week",
+    "dataTypeName" : "number",
+    "description" : "MMWR week number",
+    "fieldName" : "mmwr_week",
+    "position" : 2,
+    "renderTypeName" : "number",
+    "tableColumnId" : 144257080,
+    "cachedContents" : {
+      "non_null" : "534140",
+      "largest" : "53",
+      "null" : "0",
+      "top" : [ {
+        "item" : "1",
+        "count" : "12568"
+      }, {
+        "item" : "2",
+        "count" : "12568"
+      }, {
+        "item" : "3",
+        "count" : "12568"
+      }, {
+        "item" : "4",
+        "count" : "12568"
+      }, {
+        "item" : "5",
+        "count" : "12568"
+      }, {
+        "item" : "6",
+        "count" : "12568"
+      }, {
+        "item" : "7",
+        "count" : "12568"
+      }, {
+        "item" : "8",
+        "count" : "12568"
+      }, {
+        "item" : "9",
+        "count" : "12568"
+      }, {
+        "item" : "10",
+        "count" : "12568"
+      }, {
+        "item" : "11",
+        "count" : "12568"
+      }, {
+        "item" : "12",
+        "count" : "12568"
+      }, {
+        "item" : "13",
+        "count" : "12568"
+      }, {
+        "item" : "14",
+        "count" : "9426"
+      }, {
+        "item" : "15",
+        "count" : "9426"
+      }, {
+        "item" : "16",
+        "count" : "9426"
+      }, {
+        "item" : "17",
+        "count" : "9426"
+      }, {
+        "item" : "18",
+        "count" : "9426"
+      }, {
+        "item" : "19",
+        "count" : "9426"
+      }, {
+        "item" : "20",
+        "count" : "9426"
+      } ],
+      "smallest" : "1",
+      "count" : "534140",
+      "cardinality" : "53"
+    },
+    "format" : { }
+  }, {
+    "id" : 566792340,
+    "name" : "Week-Ending Date",
+    "dataTypeName" : "calendar_date",
+    "description" : "Week-ending date",
+    "fieldName" : "week_ending_date",
+    "position" : 3,
+    "renderTypeName" : "calendar_date",
+    "tableColumnId" : 144257079,
+    "cachedContents" : {
+      "non_null" : "534140",
+      "largest" : "2023-04-01T00:00:00.000",
+      "null" : "0",
+      "top" : [ {
+        "item" : "2020-01-04T00:00:00.000",
+        "count" : "3142"
+      }, {
+        "item" : "2020-01-11T00:00:00.000",
+        "count" : "3142"
+      }, {
+        "item" : "2020-01-18T00:00:00.000",
+        "count" : "3142"
+      }, {
+        "item" : "2020-01-25T00:00:00.000",
+        "count" : "3142"
+      }, {
+        "item" : "2020-02-01T00:00:00.000",
+        "count" : "3142"
+      }, {
+        "item" : "2020-02-08T00:00:00.000",
+        "count" : "3142"
+      }, {
+        "item" : "2020-02-15T00:00:00.000",
+        "count" : "3142"
+      }, {
+        "item" : "2020-02-22T00:00:00.000",
+        "count" : "3142"
+      }, {
+        "item" : "2020-02-29T00:00:00.000",
+        "count" : "3142"
+      }, {
+        "item" : "2020-03-07T00:00:00.000",
+        "count" : "3142"
+      }, {
+        "item" : "2020-03-14T00:00:00.000",
+        "count" : "3142"
+      }, {
+        "item" : "2020-03-21T00:00:00.000",
+        "count" : "3142"
+      }, {
+        "item" : "2020-03-28T00:00:00.000",
+        "count" : "3142"
+      }, {
+        "item" : "2020-04-04T00:00:00.000",
+        "count" : "3142"
+      }, {
+        "item" : "2020-04-11T00:00:00.000",
+        "count" : "3142"
+      }, {
+        "item" : "2020-04-18T00:00:00.000",
+        "count" : "3142"
+      }, {
+        "item" : "2020-04-25T00:00:00.000",
+        "count" : "3142"
+      }, {
+        "item" : "2020-05-02T00:00:00.000",
+        "count" : "3142"
+      }, {
+        "item" : "2020-05-09T00:00:00.000",
+        "count" : "3142"
+      }, {
+        "item" : "2020-05-16T00:00:00.000",
+        "count" : "3142"
+      } ],
+      "smallest" : "2020-01-04T00:00:00.000",
+      "count" : "534140",
+      "cardinality" : "170"
+    },
+    "format" : {
+      "view" : "date"
+    }
+  }, {
+    "id" : 566792339,
+    "name" : "Jurisdiction of Occurrence",
+    "dataTypeName" : "text",
+    "description" : "Jurisdiction of occurrence",
+    "fieldName" : "jurisdiction_of_occurrence",
+    "position" : 4,
+    "renderTypeName" : "text",
+    "tableColumnId" : 144257078,
+    "cachedContents" : {
+      "non_null" : "534140",
+      "largest" : "United States",
+      "null" : "0",
+      "top" : [ {
+        "item" : "United States",
+        "count" : "534140"
+      } ],
+      "smallest" : "United States",
+      "count" : "534140",
+      "cardinality" : "1"
+    },
+    "format" : { }
+  }, {
+    "id" : 566792338,
+    "name" : "State",
+    "dataTypeName" : "text",
+    "description" : "State name",
+    "fieldName" : "state",
+    "position" : 5,
+    "renderTypeName" : "text",
+    "tableColumnId" : 144257077,
+    "cachedContents" : {
+      "non_null" : "534140",
+      "largest" : "WY",
+      "null" : "0",
+      "top" : [ {
+        "item" : "TX",
+        "count" : "43180"
+      }, {
+        "item" : "GA",
+        "count" : "27030"
+      }, {
+        "item" : "VA",
+        "count" : "22610"
+      }, {
+        "item" : "KY",
+        "count" : "20400"
+      }, {
+        "item" : "MO",
+        "count" : "19550"
+      }, {
+        "item" : "KS",
+        "count" : "17850"
+      }, {
+        "item" : "IL",
+        "count" : "17340"
+      }, {
+        "item" : "NC",
+        "count" : "17000"
+      }, {
+        "item" : "IA",
+        "count" : "16830"
+      }, {
+        "item" : "TN",
+        "count" : "16150"
+      }, {
+        "item" : "NE",
+        "count" : "15810"
+      }, {
+        "item" : "IN",
+        "count" : "15640"
+      }, {
+        "item" : "OH",
+        "count" : "14960"
+      }, {
+        "item" : "MN",
+        "count" : "14790"
+      }, {
+        "item" : "MI",
+        "count" : "14110"
+      }, {
+        "item" : "MS",
+        "count" : "13940"
+      }, {
+        "item" : "OK",
+        "count" : "13090"
+      }, {
+        "item" : "AR",
+        "count" : "12750"
+      }, {
+        "item" : "WI",
+        "count" : "12240"
+      }, {
+        "item" : "AL",
+        "count" : "11390"
+      } ],
+      "smallest" : "AK",
+      "count" : "534140",
+      "cardinality" : "51"
+    },
+    "format" : { }
+  }, {
+    "id" : 566792337,
+    "name" : "County",
+    "dataTypeName" : "text",
+    "description" : "County name",
+    "fieldName" : "county",
+    "position" : 6,
+    "renderTypeName" : "text",
+    "tableColumnId" : 144257076,
+    "cachedContents" : {
+      "non_null" : "534140",
+      "largest" : "Ziebach County",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Washington County",
+        "count" : "5100"
+      }, {
+        "item" : "Jefferson County",
+        "count" : "4250"
+      }, {
+        "item" : "Franklin County",
+        "count" : "4080"
+      }, {
+        "item" : "Lincoln County",
+        "count" : "3910"
+      }, {
+        "item" : "Jackson County",
+        "count" : "3910"
+      }, {
+        "item" : "Madison County",
+        "count" : "3230"
+      }, {
+        "item" : "Clay County",
+        "count" : "3060"
+      }, {
+        "item" : "Montgomery County",
+        "count" : "3060"
+      }, {
+        "item" : "Union County",
+        "count" : "2890"
+      }, {
+        "item" : "Monroe County",
+        "count" : "2890"
+      }, {
+        "item" : "Marion County",
+        "count" : "2890"
+      }, {
+        "item" : "Wayne County",
+        "count" : "2720"
+      }, {
+        "item" : "Greene County",
+        "count" : "2380"
+      }, {
+        "item" : "Grant County",
+        "count" : "2380"
+      }, {
+        "item" : "Warren County",
+        "count" : "2380"
+      }, {
+        "item" : "Carroll County",
+        "count" : "2210"
+      }, {
+        "item" : "Clark County",
+        "count" : "2040"
+      }, {
+        "item" : "Adams County",
+        "count" : "2040"
+      }, {
+        "item" : "Lee County",
+        "count" : "2040"
+      }, {
+        "item" : "Johnson County",
+        "count" : "2040"
+      } ],
+      "smallest" : "Abbeville County",
+      "count" : "534140",
+      "cardinality" : "1875"
+    },
+    "format" : { }
+  }, {
+    "id" : 566792336,
+    "name" : "STFIPS",
+    "dataTypeName" : "number",
+    "description" : "State FIPS code",
+    "fieldName" : "stfips",
+    "position" : 7,
+    "renderTypeName" : "number",
+    "tableColumnId" : 144257075,
+    "cachedContents" : {
+      "non_null" : "534140",
+      "largest" : "56",
+      "null" : "0",
+      "top" : [ {
+        "item" : "48",
+        "count" : "43180"
+      }, {
+        "item" : "13",
+        "count" : "27030"
+      }, {
+        "item" : "51",
+        "count" : "22610"
+      }, {
+        "item" : "21",
+        "count" : "20400"
+      }, {
+        "item" : "29",
+        "count" : "19550"
+      }, {
+        "item" : "20",
+        "count" : "17850"
+      }, {
+        "item" : "17",
+        "count" : "17340"
+      }, {
+        "item" : "37",
+        "count" : "17000"
+      }, {
+        "item" : "19",
+        "count" : "16830"
+      }, {
+        "item" : "47",
+        "count" : "16150"
+      }, {
+        "item" : "31",
+        "count" : "15810"
+      }, {
+        "item" : "18",
+        "count" : "15640"
+      }, {
+        "item" : "39",
+        "count" : "14960"
+      }, {
+        "item" : "27",
+        "count" : "14790"
+      }, {
+        "item" : "26",
+        "count" : "14110"
+      }, {
+        "item" : "28",
+        "count" : "13940"
+      }, {
+        "item" : "40",
+        "count" : "13090"
+      }, {
+        "item" : "5",
+        "count" : "12750"
+      }, {
+        "item" : "55",
+        "count" : "12240"
+      }, {
+        "item" : "42",
+        "count" : "11390"
+      } ],
+      "smallest" : "1",
+      "count" : "534140",
+      "cardinality" : "51"
+    },
+    "format" : { }
+  }, {
+    "id" : 566792335,
+    "name" : "COFIPS",
+    "dataTypeName" : "number",
+    "description" : "County FIPS code",
+    "fieldName" : "cofips",
+    "position" : 8,
+    "renderTypeName" : "number",
+    "tableColumnId" : 144257074,
+    "cachedContents" : {
+      "non_null" : "534140",
+      "largest" : "840",
+      "null" : "0",
+      "top" : [ {
+        "item" : "1",
+        "count" : "8330"
+      }, {
+        "item" : "3",
+        "count" : "8330"
+      }, {
+        "item" : "5",
+        "count" : "8330"
+      }, {
+        "item" : "9",
+        "count" : "8160"
+      }, {
+        "item" : "7",
+        "count" : "7990"
+      }, {
+        "item" : "13",
+        "count" : "7990"
+      }, {
+        "item" : "15",
+        "count" : "7820"
+      }, {
+        "item" : "11",
+        "count" : "7820"
+      }, {
+        "item" : "17",
+        "count" : "7650"
+      }, {
+        "item" : "19",
+        "count" : "7650"
+      }, {
+        "item" : "23",
+        "count" : "7480"
+      }, {
+        "item" : "27",
+        "count" : "7480"
+      }, {
+        "item" : "21",
+        "count" : "7480"
+      }, {
+        "item" : "25",
+        "count" : "7140"
+      }, {
+        "item" : "29",
+        "count" : "6970"
+      }, {
+        "item" : "31",
+        "count" : "6970"
+      }, {
+        "item" : "33",
+        "count" : "6800"
+      }, {
+        "item" : "35",
+        "count" : "6630"
+      }, {
+        "item" : "37",
+        "count" : "6630"
+      }, {
+        "item" : "43",
+        "count" : "6460"
+      } ],
+      "smallest" : "1",
+      "count" : "534140",
+      "cardinality" : "323"
+    },
+    "format" : { }
+  }, {
+    "id" : 566792334,
+    "name" : "FIPS Code",
+    "dataTypeName" : "number",
+    "description" : "FIPS code",
+    "fieldName" : "fips_code",
+    "position" : 9,
+    "renderTypeName" : "number",
+    "tableColumnId" : 144257073,
+    "cachedContents" : {
+      "non_null" : "534140",
+      "largest" : "56045",
+      "null" : "0",
+      "top" : [ {
+        "item" : "35006",
+        "count" : "170"
+      }, {
+        "item" : "31047",
+        "count" : "170"
+      }, {
+        "item" : "48131",
+        "count" : "170"
+      }, {
+        "item" : "31043",
+        "count" : "170"
+      }, {
+        "item" : "31173",
+        "count" : "170"
+      }, {
+        "item" : "26047",
+        "count" : "170"
+      }, {
+        "item" : "21025",
+        "count" : "170"
+      }, {
+        "item" : "29115",
+        "count" : "170"
+      }, {
+        "item" : "28093",
+        "count" : "170"
+      }, {
+        "item" : "48485",
+        "count" : "170"
+      }, {
+        "item" : "47003",
+        "count" : "170"
+      }, {
+        "item" : "54091",
+        "count" : "170"
+      }, {
+        "item" : "29037",
+        "count" : "170"
+      }, {
+        "item" : "53023",
+        "count" : "170"
+      }, {
+        "item" : "40049",
+        "count" : "170"
+      }, {
+        "item" : "51600",
+        "count" : "170"
+      }, {
+        "item" : "6061",
+        "count" : "170"
+      }, {
+        "item" : "54093",
+        "count" : "170"
+      }, {
+        "item" : "28025",
+        "count" : "170"
+      }, {
+        "item" : "6079",
+        "count" : "170"
+      } ],
+      "smallest" : "1001",
+      "count" : "534140",
+      "cardinality" : "3142"
+    },
+    "format" : {
+      "noCommas" : "true"
+    }
+  }, {
+    "id" : 566792333,
+    "name" : "Urban Rural Code",
+    "dataTypeName" : "text",
+    "description" : "Urban rural code",
+    "fieldName" : "urban_rural_code",
+    "position" : 10,
+    "renderTypeName" : "text",
+    "tableColumnId" : 144257072,
+    "cachedContents" : {
+      "non_null" : "534140",
+      "largest" : "Small metro",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Noncore",
+        "count" : "226950"
+      }, {
+        "item" : "Micropolitan",
+        "count" : "108970"
+      }, {
+        "item" : "Medium metro",
+        "count" : "63240"
+      }, {
+        "item" : "Large fringe metro",
+        "count" : "62560"
+      }, {
+        "item" : "Small metro",
+        "count" : "60860"
+      }, {
+        "item" : "Large central metro",
+        "count" : "11560"
+      } ],
+      "smallest" : "Large central metro",
+      "count" : "534140",
+      "cardinality" : "6"
+    },
+    "format" : { }
+  }, {
+    "id" : 566792332,
+    "name" : "COVID-19 Deaths",
+    "dataTypeName" : "number",
+    "description" : "Deaths involving COVID-19, coded to ICD-code U07.1",
+    "fieldName" : "covid_19_deaths",
+    "position" : 11,
+    "renderTypeName" : "number",
+    "tableColumnId" : 144257071,
+    "cachedContents" : {
+      "non_null" : "388499",
+      "largest" : "1998",
+      "null" : "145641",
+      "top" : [ {
+        "item" : "0",
+        "count" : "363564"
+      }, {
+        "item" : "10",
+        "count" : "2530"
+      }, {
+        "item" : "11",
+        "count" : "2113"
+      }, {
+        "item" : "12",
+        "count" : "1878"
+      }, {
+        "item" : "13",
+        "count" : "1519"
+      }, {
+        "item" : "14",
+        "count" : "1406"
+      }, {
+        "item" : "15",
+        "count" : "1164"
+      }, {
+        "item" : "16",
+        "count" : "1036"
+      }, {
+        "item" : "17",
+        "count" : "951"
+      }, {
+        "item" : "18",
+        "count" : "826"
+      }, {
+        "item" : "19",
+        "count" : "798"
+      }, {
+        "item" : "20",
+        "count" : "663"
+      }, {
+        "item" : "21",
+        "count" : "555"
+      }, {
+        "item" : "22",
+        "count" : "533"
+      }, {
+        "item" : "23",
+        "count" : "502"
+      }, {
+        "item" : "24",
+        "count" : "470"
+      }, {
+        "item" : "25",
+        "count" : "412"
+      }, {
+        "item" : "26",
+        "count" : "410"
+      }, {
+        "item" : "27",
+        "count" : "382"
+      }, {
+        "item" : "28",
+        "count" : "323"
+      } ],
+      "smallest" : "0",
+      "count" : "534140",
+      "cardinality" : "376"
+    },
+    "format" : { }
+  }, {
+    "id" : 566792331,
+    "name" : "Total Deaths",
+    "dataTypeName" : "number",
+    "description" : "Deaths from all causes",
+    "fieldName" : "total_deaths",
+    "position" : 12,
+    "renderTypeName" : "number",
+    "tableColumnId" : 144257070,
+    "cachedContents" : {
+      "non_null" : "241600",
+      "largest" : "3835",
+      "null" : "292540",
+      "top" : [ {
+        "item" : "0",
+        "count" : "64536"
+      }, {
+        "item" : "10",
+        "count" : "11239"
+      }, {
+        "item" : "11",
+        "count" : "9702"
+      }, {
+        "item" : "12",
+        "count" : "8315"
+      }, {
+        "item" : "13",
+        "count" : "7187"
+      }, {
+        "item" : "14",
+        "count" : "6422"
+      }, {
+        "item" : "15",
+        "count" : "5761"
+      }, {
+        "item" : "16",
+        "count" : "5122"
+      }, {
+        "item" : "17",
+        "count" : "4727"
+      }, {
+        "item" : "18",
+        "count" : "4330"
+      }, {
+        "item" : "19",
+        "count" : "3978"
+      }, {
+        "item" : "20",
+        "count" : "3781"
+      }, {
+        "item" : "21",
+        "count" : "3625"
+      }, {
+        "item" : "22",
+        "count" : "3322"
+      }, {
+        "item" : "23",
+        "count" : "3211"
+      }, {
+        "item" : "24",
+        "count" : "3027"
+      }, {
+        "item" : "25",
+        "count" : "2845"
+      }, {
+        "item" : "27",
+        "count" : "2696"
+      }, {
+        "item" : "26",
+        "count" : "2695"
+      }, {
+        "item" : "29",
+        "count" : "2446"
+      } ],
+      "smallest" : "0",
+      "count" : "534140",
+      "cardinality" : "1078"
+    },
+    "format" : { }
+  }, {
+    "id" : 566792330,
+    "name" : "Footnote",
+    "dataTypeName" : "text",
+    "description" : "Suppressed counts 1-9",
+    "fieldName" : "footnote",
+    "position" : 13,
+    "renderTypeName" : "text",
+    "tableColumnId" : 144257069,
+    "cachedContents" : {
+      "non_null" : "389657",
+      "largest" : "One or more data cells have counts between 1-9 and have been suppressed in accordance with NCHS confidentiality standards.",
+      "null" : "144483",
+      "top" : [ {
+        "item" : "One or more data cells have counts between 1-9 and have been suppressed in accordance with NCHS confidentiality standards.",
+        "count" : "389657"
+      } ],
+      "smallest" : "One or more data cells have counts between 1-9 and have been suppressed in accordance with NCHS confidentiality standards.",
+      "count" : "534140",
+      "cardinality" : "1"
+    },
+    "format" : { }
+  } ],
+  "grants" : [ {
+    "inherited" : false,
+    "type" : "viewer",
+    "flags" : [ "public" ]
+  } ],
+  "license" : {
+    "name" : "Public Domain U.S. Government",
+    "termsLink" : "https://www.usa.gov/government-works"
+  },
+  "metadata" : {
+    "custom_fields" : {
+      "Data Quality" : {
+        "Suggested Citation" : "National Center for Health Statistics. AH COVID-19 Death Counts by County and Week, 2020-present. Date accessed [Last accessed date]. Available from https://data.cdc.gov/d/ite7-j2w7."
+      },
+      "Common Core" : {
+        "Contact Email" : "cdcinfo@cdc.gov",
+        "Homepage" : "https://www.cdc.gov/nchs/covid19/covid-19-mortality-data-files.htm",
+        "Contact Name" : "National Center for Health Statistics",
+        "Issued" : "2022-10-18",
+        "Update Frequency" : "irregular",
+        "Temporal Applicability" : "2020-01-01/2022-10-15",
+        "Program Code" : "009:020",
+        "Geographic Coverage" : "United States",
+        "Publisher" : "National Center for Health Statistics",
+        "Bureau Code" : "009:20",
+        "Public Access Level" : "public"
+      },
+      "Common Core 3" : {
+        "Contact Email" : "cdcinfo@cdc.gov",
+        "Geographic Name" : "United States",
+        "Contact Name" : "National Center for Health Statistics",
+        "Update Frequency" : "irregular",
+        "Temporal Applicability" : "2020-01-01/2022-10-15",
+        "Program Code" : "009:020",
+        "Restriction Status" : "public",
+        "Publisher" : "National Center for Health Statistics",
+        "Bureau Code" : "009:20",
+        "Public Access Level" : "public"
+      }
+    },
+    "rowLabel" : "County COVID-19 deaths",
+    "availableDisplayTypes" : [ "table", "fatrow", "page" ]
+  },
+  "owner" : {
+    "id" : "8ker-cpx6",
+    "displayName" : "NCHS",
+    "screenName" : "NCHS",
+    "type" : "interactive",
+    "flags" : [ "acceptedEula", "mayBeStoriesCoOwner" ]
+  },
+  "query" : { },
+  "rights" : [ "read" ],
+  "tableAuthor" : {
+    "id" : "8ker-cpx6",
+    "displayName" : "NCHS",
+    "screenName" : "NCHS",
+    "type" : "interactive",
+    "flags" : [ "acceptedEula", "mayBeStoriesCoOwner" ]
+  },
+  "tags" : [ "deaths", "mortality", "covid-19", "county", "nchs", "coronavirus", "all causes", "nvss", "provisional", "weekly", "united states", "sdoh-environmental" ],
+  "flags" : [ "default", "ownerMayBeContacted", "restorable", "restorePossibleForType" ]
+}

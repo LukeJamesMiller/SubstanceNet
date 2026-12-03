@@ -1,0 +1,110 @@
+{
+  "web-robots": [
+    "robots",
+    "https://www.cdc.gov/robots.txt"
+  ],
+  "portal-robots": [
+    "robots",
+    "https://data.cdc.gov/robots.txt"
+  ],
+  "cdc-materials": [
+    "policy",
+    "https://www.cdc.gov/other/agencymaterials.html"
+  ],
+  "cdc-policies": [
+    "policy",
+    "https://www.cdc.gov/other/policies.html"
+  ],
+  "works-robots": [
+    "robots",
+    "https://www.usa.gov/robots.txt"
+  ],
+  "works-policy": [
+    "policy",
+    "https://www.usa.gov/government-works"
+  ],
+  "works-current": [
+    "policy",
+    "https://www.usa.gov/government-copyright"
+  ],
+  "search": [
+    "document",
+    "https://data.cdc.gov/api/catalog/v1?search_context=data.cdc.gov&q=provisional%20COVID-19%20deaths%20county&only=datasets&limit=40"
+  ],
+  "county-profile": [
+    "license metadata",
+    "https://data.cdc.gov/api/views/kn79-hsxy.json"
+  ],
+  "county-metadata": [
+    "document",
+    "https://data.cdc.gov/api/views/metadata/v1/kn79-hsxy"
+  ],
+  "monthly-search": [
+    "document",
+    "https://data.cdc.gov/api/catalog/v1?search_context=data.cdc.gov&q=monthly%20county%20COVID-19%20deaths&only=datasets&limit=70"
+  ],
+  "hhs-robots": [
+    "robots",
+    "https://healthdata.gov/robots.txt"
+  ],
+  "hhs-search": [
+    "document",
+    "https://healthdata.gov/api/catalog/v1?search_context=healthdata.gov&q=Provisional%20COVID-19%20Death%20Counts%20in%20the%20United%20States%20by%20County&limit=25"
+  ],
+  "quarter-profile": [
+    "document",
+    "https://data.cdc.gov/api/views/dnhi-s2bf.json"
+  ],
+  "weekly-profile": [
+    "license metadata",
+    "https://data.cdc.gov/api/views/ite7-j2w7.json"
+  ],
+  "weekly-metadata": [
+    "document",
+    "https://data.cdc.gov/api/views/metadata/v1/ite7-j2w7"
+  ],
+  "hhs-county": [
+    "document",
+    "https://healthdata.gov/api/views/3gxq-fbvu.json"
+  ],
+  "hhs-weekly": [
+    "document",
+    "https://healthdata.gov/api/views/g452-8xfq.json"
+  ],
+  "mortality-files": [
+    "document",
+    "https://www.cdc.gov/nchs/covid19/covid-19-mortality-data-files.htm"
+  ],
+  "weekly-page": [
+    "document",
+    "https://www.cdc.gov/nchs/nvss/vsrr/covid_weekly/index.htm"
+  ],
+  "county-title-search": [
+    "document",
+    "https://data.cdc.gov/api/catalog/v1?search_context=data.cdc.gov&q=COVID-19%20deaths%20by%20county%20and%20month&only=datasets&limit=100&search_column=title"
+  ],
+  "weekly-history": [
+    "document",
+    "https://healthdata.gov/api/views/8ini-qsad.json"
+  ],
+  "weekly-sample": [
+    "public API test",
+    "https://data.cdc.gov/resource/ite7-j2w7.csv?fips_code=6037&week_ending_date=2021-01-09T00:00:00.000&%24limit=1"
+  ],
+  "weekly-export": [
+    "file headers",
+    "https://data.cdc.gov/api/v3/views/ite7-j2w7/export.csv?accessType=DOWNLOAD"
+  ],
+  "week-inventory": [
+    "public API test",
+    "https://data.cdc.gov/resource/ite7-j2w7.json?%24select=week_ending_date%2Ccount%28%2A%29%20as%20records%2Ccount%28distinct%20fips_code%29%20as%20county_codes&%24group=week_ending_date&%24order=week_ending_date&%24limit=500"
+  ],
+  "area-inventory": [
+    "public API test",
+    "https://data.cdc.gov/resource/ite7-j2w7.json?%24select=state%2Ccount%28distinct%20fips_code%29%20as%20county_codes%2Ccount%28%2A%29%20as%20records%2Ccount%28covid_19_deaths%29%20as%20reported_cells&%24group=state&%24order=state&%24limit=100"
+  ],
+  "archived-updates": [
+    "document",
+    "https://healthdata.gov/resource/8ini-qsad.json?%24select=update_date%2Crows%2Carchive_link%2Cmetadata_updates&%24order=update_date&%24limit=35"
+  ]
+}
