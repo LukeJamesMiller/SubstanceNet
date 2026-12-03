@@ -489,3 +489,19 @@ Blocked: Inclusion of the discontinued county-pair product in the fixed-list pro
 Done meanwhile: Verified HTTP 200 headers for seven county-pair workbooks and one fixed-width file. Each exceeds 10 MB; no numerical file was downloaded.
 
 Ruling:
+
+## Q-026 (open)
+
+Asked: 2026-12-03
+
+Question: May SubstanceNet test and publish the original row 48 CDC Social Vulnerability Index county files under CDC’s substantive-content and free-source notice conditions?
+
+Options: (a) Authorize the direct county file route under the [CDC materials policy](https://www.cdc.gov/other/agencymaterials.html). The [saved CDC Search extract](access_test/row_14/evidence/notice-rights.txt) says “You may not change the substantive content of the materials” and “You must state that the material is otherwise available on the agency website for no charge.” Preserve the original observations, notices and geography. Identify derived outputs separately. (b) Decline use under those conditions. Leave the direct county files untested. Neither option authorizes systematic retrieval from Esri or extends the LandScan license to the whole file.
+
+Recommendation: (a). The original county file can remain unchanged, with the free-source notice and edition-specific attribution. The [selector](https://www.atsdr.cdc.gov/place-health/php/svi/svi-data-documentation-download.html) offers a small 2022 District of Columbia file to test.
+
+Blocked: The original county file test and publication under these two conditions. No account, credential or manual download is requested.
+
+Done meanwhile: Verified the 2016, 2018, 2020 and 2021 LandScan USA daytime metadata and the publisher’s attribution license. Daytime population is an adjunct field, not part of the vulnerability ranking. No numerical county file was requested.
+
+Ruling:
