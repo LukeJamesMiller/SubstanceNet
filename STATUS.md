@@ -178,6 +178,8 @@ The dated investigations above describe the barriers before the new rulings. The
 
 - Row 53: The storage robots request returned 403. Under Q-002 it sets no robots rule. The authorized license and README requests then returned 200. Their signed query strings were not retained. The license requires pass-through and prohibits use that could identify an individual. No county file was requested. Q-029 concerns use under the actual license. [Evidence](access_test/row_53/research_20261203T193537Z-9fe6a610_aeed8d4d4d9f/supplement.md).
 
+The owner uploaded `CAINC35.zip` in `ed6fd84`. It is 22,604,331 bytes. Do not copy it into the access test. Q-027 still awaits the ruling and browser provenance; the upload alone does not verify the source address or retrieval time.
+
 Q-023 and Q-024 still need implementation. Q-020 awaits the corrected original. Q-027 through Q-029 await rulings. New row 14 and row 15 browser notes are now in the checkout. Recheck these before retrying a failed route. Inventory LEHD and prepare release automation without collecting any files. Check large-source storage for rows 18 and 47. Seven sources remain technically Deferred. Collection waits for a fixed-list ruling.
 
 <!-- substancenet-supervisor-status:start -->
