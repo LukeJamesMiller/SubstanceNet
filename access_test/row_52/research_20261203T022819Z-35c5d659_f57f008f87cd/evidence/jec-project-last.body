@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+		<meta name="author" content="United States Joint Economic Committee" />
+		<meta name="Keywords" content="" />
+		<meta name="Description" content="" />
+
+		
+		
+		<title>Social Capital Project - U.S. Congress Joint Economic Committee</title>
+		
+		
+		<link href="https://fonts.googleapis.com/css?family=Montserrat:100,100i,200,300,300i,400,500,600,700,700i,800,800i" rel="stylesheet">
+		<link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.3.1/css/bootstrap.min.css" rel="stylesheet" integrity="sha256-YLGeXaapI0/5IgZopewRJcFXomhRMlYYjugPLSyNjTY=" crossorigin="anonymous" />
+		<link href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.2.1/assets/owl.carousel.min.css" rel="stylesheet" integrity="sha256-AWqwvQ3kg5aA5KcXpX25sYKowsX97sTCTbeo33Yfyk0=" crossorigin="anonymous" />
+		<link href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.2.1/assets/owl.theme.default.min.css" rel="stylesheet" integrity="sha256-KWs9jp+jZzOZmmnW5jC8Y2HqI9rajJig5I00un99DtI=" crossorigin="anonymous" />
+		<link href="https://use.fontawesome.com/releases/v5.8.1/css/solid.css" rel="stylesheet" integrity="sha384-QokYePQSOwpBDuhlHOsX0ymF6R/vLk/UQVz3WHa6wygxI5oGTmDTv8wahFOSspdm" crossorigin="anonymous">
+		<link href="https://use.fontawesome.com/releases/v5.8.1/css/brands.css" rel="stylesheet" integrity="sha384-n9+6/aSqa9lBidZMRCQHTHKJscPq6NW4pCQBiMmHdUCvPN8ZOg2zJJTkC7WIezWv" crossorigin="anonymous">
+		<link href="https://use.fontawesome.com/releases/v5.8.1/css/fontawesome.css" rel="stylesheet" integrity="sha384-vd1e11sR28tEK9YANUtpIOdjGW14pS87bUBuOIoBILVWLFnS+MCX9T6MMf0VdPGq" crossorigin="anonymous">
+		<link href="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.0.0/magnific-popup.min.css" rel="stylesheet" integrity="sha256-Yce1J/ZL7qvIvLkEhUv3ul1Cex5+4ovCT+T/oZZCvaY=" crossorigin="anonymous" />
+		
+		<link href="/public/vendor/_skins/jec-2025-rep/css/app.css?cb=33330103115F2F0967C24C1784C32818867D246CD0BE930C6B4C47A13B5EDF8B" rel="stylesheet" />
+		<link href="/public/vendor/_skins/jec-2025-rep/css/home.css?cb=33330103115F2F0967C24C1784C32818867D246CD0BE930C6B4C47A13B5EDF8B" rel="stylesheet" />
+		<link href="/public/vendor/_skins/jec-2025-rep/css/elements.css?cb=33330103115F2F0967C24C1784C32818867D246CD0BE930C6B4C47A13B5EDF8B" rel="stylesheet" />
+		<link href="/public/vendor/_skins/jec-2025-rep/css/print.css?cb=33330103115F2F0967C24C1784C32818867D246CD0BE930C6B4C47A13B5EDF8B" rel="stylesheet" />
+		<link href="/public/vendor/_skins/jec-2025-rep/css/fonts.css?cb=33330103115F2F0967C24C1784C32818867D246CD0BE930C6B4C47A13B5EDF8B" rel="stylesheet" />
+		<link href="/public/vendor/_skins/jec-2025-rep/css/2024.css?cb=33330103115F2F0967C24C1784C32818867D246CD0BE930C6B4C47A13B5EDF8B" rel="stylesheet" />
+		<link href="/public/vendor/_skins/jec-2025-rep/css/styles25.css?cb=33330103115F2F0967C24C1784C32818867D246CD0BE930C6B4C47A13B5EDF8B" rel="stylesheet" />
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+		<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Martian+Mono:wght@100..800&display=swap" rel="stylesheet">
+		
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js" integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo=" crossorigin="anonymous"></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/4.0.0/d3.min.js" integrity="sha256-2RRuty8Ts+vpxSVaOLHCsZ8pI69PLJf2D2imc1ruEhU=" crossorigin="anonymous"></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/2.2.0/topojson.min.js" integrity="sha256-xRvd7R2+P6wjNSmRPKxt2KaSvZQK5Ma3bMTBoFsKNdg=" crossorigin="anonymous"></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.0.0/jquery.magnific-popup.min.js" integrity="sha256-B4XiskM8tpRyptxx0sb2SljXOqBzXKSDi18CI7NomLY=" crossorigin="anonymous"></script>
+		<style>.element_posttypes article .content a { word-break: break-word; }</style>
+
+		
+		<meta name="twitter:card" content="summary_large_image">
+		<meta name="twitter:site" content="">
+
+		
+			<meta name="twitter:title" content="Social Capital Project">
+			
+		
+
+		
+
+		
+			<meta name="twitter:description" content="JEC Republicans">
+		
+
+		
+			<meta name="twitter:image" content="https://www.jec.senate.gov/public/vendor/_skins/jec-2025-rep/images/social-reps-social.png">
+			<meta property="og:image" content="https://www.jec.senate.gov/public/vendor/_skins/jec-2025-rep/images/social-reps-social.png" />
+		
+		
+
+		
+
+	</head>
+
+	<body class="page-socialcapitalproject fuseaction-pages-view locale-en_us seed-3  partisan partisan-republican partisan-republican-margins">
+		<script>
+			document.addEventListener('DOMContentLoaded', function () {
+			  const toggler = document.querySelector('.navbar-toggler');
+			  const target = document.querySelector('#mainNavbar');
+
+			  const togglerRep = document.querySelector('.rep-navbar-toggler');
+			  const targetRep = document.querySelector('#republicanNavbar');
+		  
+			  if (toggler && target) {
+				toggler.addEventListener('click', function () {
+				  target.classList.toggle('show');
+		  
+				  // update ARIA expanded state
+				//   const expanded = toggler.getAttribute('aria-expanded') === 'true';
+				//   toggler.setAttribute('aria-expanded', !expanded);
+				});
+			  }
+			  if (togglerRep && targetRep) {
+				togglerRep.addEventListener('click', function () {
+					targetRep.classList.toggle('show');
+		  
+				  // update ARIA expanded state
+				//   const expandedRep = togglerRep.getAttribute('aria-expanded') === 'true';
+				//   togglerRep.setAttribute('aria-expanded', !expanded);
+				});
+			  }
+			});
+			document.addEventListener('DOMContentLoaded', function () {
+				const toggleButton = document.getElementById('btn-data-republicans');
+				const dropdown = document.getElementById('dd-data-republicans');
+
+				if (toggleButton && dropdown) {
+				toggleButton.addEventListener('click', function () {
+					const isVisible = dropdown.style.display === 'block';
+					dropdown.style.display = isVisible ? 'none' : 'block';
+				});
+				} else {
+				console.error('Element(s) not found:', { toggleButton, dropdown });
+				console.log('loaded');
+				}
+			});
+			const button = document.getElementById('rep-nav-data-republicans');
+
+if (button) {
+  console.log('Button found:', button); // Confirm button is found
+  button.addEventListener('click', function () {
+	console.log('Button was clicked!');
+  });
+} else {
+  console.log('Button not found.');
+}
+		</script>
+
+		<svg class="svg-map main-svg-map" style="display: none;">
+	
+	<symbol id="arrow-download" viewBox="0 0 12 20">
+		<polygon points="10.25 12.18 7 15.85 7 0 5 0 5 15.85 1.75 12.18 0.25 13.51 6 20 11.75 13.51 10.25 12.18" fill="currentColor"></polygon>
+	</symbol>
+	<symbol id="arrow-dropdown" viewBox="0 0 10 5">
+		<polygon points="0 0 5 5 10 0 0 0" fill="currentColor"></polygon>
+	</symbol>
+	<symbol id="arrow-link-list" viewBox="0 0 20 12">
+		<polygon points="12.18 1.75 15.85 5 0 5 0 7 15.85 7 12.18 10.25 13.51 11.75 20 6 13.51 0.25 12.18 1.75" fill="currentColor"></polygon>
+	</symbol>
+	<symbol id="arrow-more" viewBox="0 0 36 15">
+		<polygon points="30.01 0 29.24 0.65 34.26 7 0 7 0 8 34.26 8 29.24 14.35 30.01 15 36 7.5 30.01 0" fill="currentColor"></polygon>
+	</symbol>
+	<symbol id="timeline-arrow-left" viewBox="0 0 10 40">
+		<path d="M9,40a1,1,0,0,0,.89-1.45L2.24,20,9.89,1.45A1,1,0,0,0,8.11.55L0,20,8.11,39.45A1,1,0,0,0,9,40Z" fill="currentColor"></path>
+	</symbol>
+	<symbol id="timeline-arrow-right" viewBox="0 0 10 40">
+		<path d="M1,40a1,1,0,0,1-.89-1.45L7.76,20,.11,1.45A1,1,0,1,1,1.89.55L10,20,1.89,39.45A1,1,0,0,1,1,40Z" fill="currentColor"></path>
+	</symbol>
+	<symbol id="icon-check-mark" viewBox="0 0 20 20">
+		<path d="M5.59,9.22l2.71,5.39S12.71,3.65,19.66,0c-.17,2.61-.85,4.87.34,7.65-3.05.7-9.32,8.52-11.36,12.35C5.76,16.35,2.37,13.57,0,12.7Z" fill="currentColor"></path>
+	</symbol>
+	<symbol id="icon-download-jpg" viewBox="0 0 36 36">
+		<g>
+			<rect width="36" height="36"/>
+			<g>
+				<path d="M12.13,18.32H11.7v2H12a1,1,0,0,0,1.16-1.07C13.17,18.48,12.6,18.32,12.13,18.32Z" fill="currentColor"></path>
+				<path d="M29.45,5.83l-1-1-1-1C25,1.38,23.62,0,22.15,0H11.08A5.54,5.54,0,0,0,5.54,5.54v9.69H1.38A1.38,1.38,0,0,0,0,16.62v8.31a1.38,1.38,0,0,0,1.38,1.38H5.54v4.15A5.54,5.54,0,0,0,11.08,36H27.69a5.54,5.54,0,0,0,5.54-5.54V11.08C33.23,9.61,31.85,8.2,29.45,5.83ZM2.95,24.92a.22.22,0,0,1-.19-.25v0l.18-1.38a.22.22,0,0,1,.11-.17.24.24,0,0,1,.19,0,2.2,2.2,0,0,0,.75.12c.43,0,.87-.1.87-1.38v-5a.22.22,0,0,1,.25-.18H6.73a.22.22,0,0,1,.22.22l0,5c0,2.2-.9,3.27-2.77,3.27A4,4,0,0,1,2.95,24.92Zm27.53,5.54a2.77,2.77,0,0,1-2.77,2.77H11.08a2.77,2.77,0,0,1-2.77-2.77V26.31H24.92a1.38,1.38,0,0,0,1.38-1.38V16.62a1.38,1.38,0,0,0-1.38-1.38H8.31V5.54a2.77,2.77,0,0,1,2.77-2.77H21.18c1,.25,1,1.48,1,2.77V9.69a1.38,1.38,0,0,0,1.38,1.38h4.15c1.38,0,2.77,0,2.77,1.38ZM9.69,24.74V16.89a.22.22,0,0,1,.15-.28h0a12.13,12.13,0,0,1,2.22-.17,3.35,3.35,0,0,1,2.31.69,2.62,2.62,0,0,1,.83,2,2.87,2.87,0,0,1-.72,2.1h0a3.32,3.32,0,0,1-2.44.91H11.7v2.59a.22.22,0,0,1-.22.22H9.89A.22.22,0,0,1,9.69,24.74Zm9.28-4c0,1.47.78,2.38,2,2.38a2.77,2.77,0,0,0,.55,0V21.86h-.87a.22.22,0,0,1-.22-.22V20.26a.22.22,0,0,1,.22-.22h2.64a.22.22,0,0,1,.22.22v4.11a.22.22,0,0,1-.14.21,7.48,7.48,0,0,1-2.45.46,3.93,3.93,0,0,1-3-1.14,4.46,4.46,0,0,1-1.07-3,4.06,4.06,0,0,1,4.28-4.38,4.89,4.89,0,0,1,2.06.4.22.22,0,0,1,.11.25L23,18.51a.23.23,0,0,1-.32.15,3.12,3.12,0,0,0-1.54-.32A2.06,2.06,0,0,0,19,20.77Z" fill="currentColor"></path>
+			</g>
+		</g>
+	</symbol>
+	<symbol id="icon-download-pdf" viewBox="0 0 36 36">
+		<g>
+			<rect width="36" height="36"/>
+			<path d="M28.07,5.83l-1-1-1-1C23.65,1.38,22.24,0,20.77,0H9.69A5.54,5.54,0,0,0,4.15,5.54V30.46A5.54,5.54,0,0,0,9.69,36H26.31a5.54,5.54,0,0,0,5.54-5.54V11.08C31.85,9.61,30.46,8.2,28.07,5.83Zm1,24.63a2.77,2.77,0,0,1-2.77,2.77H9.69a2.77,2.77,0,0,1-2.77-2.77V5.54A2.77,2.77,0,0,1,9.69,2.77H19.79c1,.25,1,1.48,1,2.77V9.69a1.38,1.38,0,0,0,1.38,1.38h4.15c1.38,0,2.77,0,2.77,1.38Z" fill="currentColor"></path>
+			<path d="M11.2,29.08a1.49,1.49,0,0,1-.71-.18,1.3,1.3,0,0,1-.73-1.62c.33-1,2.11-2.15,4.37-3.16a33.62,33.62,0,0,0,2.36-5.62,9.47,9.47,0,0,1-1.28-4,2.2,2.2,0,0,1,.39-1.36A1.62,1.62,0,0,1,17,12.46a1.5,1.5,0,0,1,1.44,1.05c.37,1,.14,2.76-.42,4.77a14.46,14.46,0,0,0,2.92,3.61,11.36,11.36,0,0,1,3.79-.31c1.47.24,1.63,1.17,1.63,1.55,0,1.58-1.53,1.58-2.27,1.58a6,6,0,0,1-3.48-1.33,34,34,0,0,0-5.48,1.84,12.62,12.62,0,0,1-2.31,3.13A2.41,2.41,0,0,1,11.2,29.08Zm1.48-2.67c-.94.54-1.54,1-1.61,1.31.22,0,.42-.09.78-.4A6.29,6.29,0,0,0,12.68,26.41ZM22.59,23a3.64,3.64,0,0,0,1.45.33,2,2,0,0,0,.91-.1l0-.09a.09.09,0,0,0,0,0S24.54,22.73,22.59,23Zm-5.16-3a34.87,34.87,0,0,1-1.36,3.29c1.06-.4,2.15-.75,3.21-1A15.46,15.46,0,0,1,17.43,20ZM17,13.85c-.19,0-.23.06-.25.08a.88.88,0,0,0-.11.52A5.68,5.68,0,0,0,17,16.37,5,5,0,0,0,17.1,14C17,13.85,17,13.85,17,13.85Z" fill="currentColor"></path>
+		</g>
+	</symbol>
+	<symbol id="icon-download" viewBox="0 0 36 36">
+		<path d="M28.07,5.83l-1-1-1-1C23.65,1.38,22.24,0,20.77,0H9.69A5.54,5.54,0,0,0,4.15,5.54V30.46A5.54,5.54,0,0,0,9.69,36H26.31a5.54,5.54,0,0,0,5.54-5.54V11.08C31.85,9.61,30.46,8.2,28.07,5.83Zm1,24.63a2.77,2.77,0,0,1-2.77,2.77H9.69a2.77,2.77,0,0,1-2.77-2.77V5.54A2.77,2.77,0,0,1,9.69,2.77H19.79c1,.25,1,1.48,1,2.77V9.69a1.38,1.38,0,0,0,1.38,1.38h4.15c1.38,0,2.77,0,2.77,1.38Z" fill="currentColor"></path>
+		<path d="M21.59,20.68,19,23.61V13.25a1,1,0,0,0-1-1h0a1,1,0,0,0-1,1V23.61l-2.59-2.92A1,1,0,0,0,13,20.6h0A1,1,0,0,0,12.91,22l4.34,4.9a1,1,0,0,0,1.5,0L23.09,22A1,1,0,0,0,23,20.6h0A1,1,0,0,0,21.59,20.68Z" fill="currentColor"></path>
+	</symbol>
+	
+	<symbol id="icon-facebook" viewBox="0 0 30 30">
+		<path d="M21.31,0H17.67S11.5-.46,11.5,6.18v4.57H8v3.58H11.5V30.07h4.89V14.34H21l1-3.58H16.41V6a1.75,1.75,0,0,1,2-1.74H21.3Z" fill="currentColor"></path>
+	</symbol>
+	<symbol id="icon-instagram" viewBox="0 0 30 30">
+		<path d="M15,7.24A7.76,7.76,0,1,0,22.76,15,7.76,7.76,0,0,0,15,7.24Zm0,12.68a5,5,0,1,1,5-5A5,5,0,0,1,15,19.92Zm8-14.8A1.81,1.81,0,1,0,24.8,6.93,1.81,1.81,0,0,0,23,5.12ZM21.34,0H8.66A8.66,8.66,0,0,0,0,8.66V21.34A8.66,8.66,0,0,0,8.66,30H21.34A8.66,8.66,0,0,0,30,21.34V8.66A8.66,8.66,0,0,0,21.34,0Zm5.83,21.57a5.51,5.51,0,0,1-5.51,5.51s-3.21.16-6.48.16-6.82-.16-6.82-.16a5.51,5.51,0,0,1-5.51-5.51s-.08-3.09-.08-6.3c0-3.44.08-7,.08-7A5.51,5.51,0,0,1,8.35,2.76s3.48-.16,7-.16c3.13,0,6.33.16,6.33.16a5.51,5.51,0,0,1,5.51,5.51s.16,3.57.16,7C27.32,18.48,27.17,21.57,27.17,21.57Z" fill="currentColor"></path>
+	</symbol>
+	<symbol id="icon-medium" viewBox="0 0 30 30">
+		<path d="M3.58,8A1.16,1.16,0,0,0,3.2,7L.4,3.6V3.1H9.09l6.72,14.73L21.72,3.1H30v.5L27.61,5.9a.7.7,0,0,0-.27.67V23.43a.7.7,0,0,0,.27.67l2.34,2.29v.5H18.19v-.5L20.61,24c.24-.24.24-.31.24-.67V9.75l-6.73,17.1h-.91L5.37,9.75V21.2a1.58,1.58,0,0,0,.43,1.32L9,26.34v.5H0v-.5l3.15-3.82a1.52,1.52,0,0,0,.41-1.32Z" fill="currentColor"></path>
+	</symbol>
+	<symbol id="icon-twitter" viewBox="0 0 30 30">
+		<path d="M30,5.82a12.47,12.47,0,0,1-3.54,1,6.11,6.11,0,0,0,2.71-3.36A12.49,12.49,0,0,1,25.27,4.9,6.19,6.19,0,0,0,20.77,3,6.11,6.11,0,0,0,14.62,9a6,6,0,0,0,.16,1.38A17.58,17.58,0,0,1,2.08,4.09a6,6,0,0,0-.83,3A6,6,0,0,0,4,12.19a6.18,6.18,0,0,1-2.79-.76s0,.05,0,.08a6.1,6.1,0,0,0,4.94,6,6.22,6.22,0,0,1-1.62.21,6.15,6.15,0,0,1-1.16-.11,6.15,6.15,0,0,0,5.75,4.21,12.46,12.46,0,0,1-7.65,2.6A12.41,12.41,0,0,1,0,24.29,17.61,17.61,0,0,0,9.43,27,17.27,17.27,0,0,0,27,9.75c0-.26,0-.53,0-.79A12.42,12.42,0,0,0,30,5.82Z" fill="currentColor"></path>
+	</symbol>
+	<symbol id="icon-youtube" viewBox="0 0 30 30">
+		<path d="M27.79,5.24C26.1,4,18,4,15,4S4.3,4,2.55,5.08.07,10.8,0,15.15H0c.07,4.35.92,8.74,2.55,9.76S11.92,26,15,26,26.1,26,27.79,24.77c1.49-1.12,2.2-5.34,2.21-9.61h0C30,10.88,29.28,6.36,27.79,5.24ZM12.14,20.83V9.17L20.71,15Z" fill="currentColor"></path>
+	</symbol>
+	
+	<symbol id="carousel-arrow-left" viewBox="0 0 54.8 204.54">
+		<path d="M1213.5,871.77a2.27,2.27,0,0,1-2-1.25L1161,769.5l.51-1,50-100a2.27,2.27,0,1,1,4.06,2l-49.49,99,49.49,99a2.27,2.27,0,0,1-2,3.28Z" transform="translate(-1160.96 -667.23)" fill="currentColor"></path>
+	</symbol>
+	
+	<symbol id="carousel-arrow-right" viewBox="0 0 54.8 204.54">
+		<path d="M1263.23,667.23a2.27,2.27,0,0,1,2,1.25l50.51,101-.51,1-50,100a2.27,2.27,0,1,1-4.06-2l49.49-99-49.49-99a2.27,2.27,0,0,1,2-3.28Z" transform="translate(-1260.96 -667.23)" fill="currentColor"></path>
+	</symbol>
+	
+	<!-- placeholders -->
+	<symbol id="icon-ellipsis" viewBox="0 0 25 5">
+		<circle cx="2.5" cy="2.5" r="2.5" fill="currentColor"></circle>
+		<circle cx="22.5" cy="2.5" r="2.5" fill="currentColor"></circle>
+		<circle cx="12.5" cy="2.5" r="2.5" fill="currentColor"></circle>
+	</symbol>
+	
+</svg>
+
+		
+		<a class="skipper sr-only sr-only-focusable" href="#content">
+			<span class="skipper-text">Skip to main content</span>
+		</a>
+		
+		<div class="lay-root">
+			<div class="bg-head"></div>
+			<header class="root-head">
+				
+				
+				<div class="main-nav-outer">
+					<nav class="main-navbar navbar navbar-light navbar-expand-lg" aria-label="Main Navigation">
+						<a class="site-navbar-brand navbar-brand" href="https://www.jec.senate.gov/public/index.cfm/republicans/home">
+							<span class="sr-only">United States Congress Joint Economic Committee</span>
+						</a>
+						
+						<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle main navigation">
+							<span class="navbar-toggler-icon"></span>
+							
+						</button>
+						
+						<div class="collapse navbar-collapse justify-content-end" id="mainNavbar">
+							<ul class="navbar-nav">
+						
+							
+								
+								<li class="nav-item nav-about">
+									<a class="nav-link" href="https://www.jec.senate.gov/public/index.cfm/republicans/about">About</a>
+								</li>
+							
+								
+								<li class="nav-item nav-hearings-calendar">
+									<a class="nav-link" href="https://www.jec.senate.gov/public/index.cfm/republicans/hearings-calendar">Hearings</a>
+								</li>
+							
+								
+								<li class="nav-item nav-annual-reports">
+									<a class="nav-link" href="https://www.jec.senate.gov/public/index.cfm/republicans/annual-reports">Annual Reports</a>
+								</li>
+							
+								
+								<li class="nav-item nav-republicans active">
+									<a class="nav-link" href="https://www.jec.senate.gov/public/index.cfm/republicans/republicans">Republicans</a>
+								</li>
+							
+								
+								<li class="nav-item nav-democrats">
+									<a class="nav-link" href="https://www.jec.senate.gov/public/index.cfm/republicans/democrats">Democrats</a>
+								</li>
+							
+						
+								<li class="nav-item nav-item-search dropdown">
+									<a class="nav-link dropdown-toggle nav-search-toggle" href="https://www.jec.senate.gov/public/index.cfm/republicans/search" id="searchDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+										<i class="fas fa-search"></i>
+									</a>
+									<div class="dropdown-menu dropdown-menu-right dropdown-menu-search" aria-labelledby="searchDropdown">
+										<div class="dropdown-item-text dropdown-item-search">
+											<form class="form-inline nav-search-form" action="https://www.jec.senate.gov/public/index.cfm/republicans/search">
+												<input name="q" type="search" class="form-control search-query" placeholder="Search" aria-label="Search">
+												<button type="submit" class="btn search-submit"><span class="sr-only">Search</span> <i class="fas fa-search"></i></button>
+											</form>
+										</div>
+									</div>
+								</li>
+							</ul>
+							
+						</div>
+						<!-- /.navbar-collapse -->
+					</nav>
+				</div>
+				<!-- /.main-navbar -->
+				<div class="bottom-line"></div>
+			
+
+				<div class="partisan-navbar-outer">
+					<nav class="partisan-navbar republican-navbar navbar navbar-expand-lg navbar-dark" aria-label="Republican Site Navigation">
+						<a href="/public/index.cfm/republicans/" ><span class="submenu-rep-logo"></span></a>
+						<button class="navbar-toggler rep-navbar-toggler" type="button" data-toggle="collapse" data-target="#republicanNavbar" aria-controls="republicanNavbar" aria-expanded="false" aria-label="Toggle Republican subsite navigation">
+							<span class="navbar-toggler-icon"></span>
+						</button>
+						
+						<div class="collapse navbar-collapse" id="republicanNavbar">
+							<ul class="navbar-nav">
+						
+							
+								
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+								<li class="nav-item nav-newsroom">
+									
+										<a class="nav-link" href="https://www.jec.senate.gov/public/index.cfm/republicans/newsroom">Newsroom</a>
+									
+								</li>			
+							
+								
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+								<li class="nav-item nav-republican-members">
+									
+										<a class="nav-link" href="https://www.jec.senate.gov/public/index.cfm/republicans/republican-members">Members</a>
+									
+								</li>			
+							
+								
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+								<li class="nav-item nav-2026-joint-economic-report">
+									
+										<a class="nav-link" href="https://www.jec.senate.gov/public/index.cfm/republicans/2026-joint-economic-report">2026 Joint Economic Report</a>
+									
+								</li>			
+							
+								
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+								<li class="nav-item nav-data-republicans dropdown">
+									
+											<a class="nav-link dropdown-toggle" 	
+												id="rep-nav-data-republicans" 
+												href="https://www.jec.senate.gov/public/index.cfm/republicans/data-republicans"
+												role="button" 
+												data-toggle="dropdown" 
+												aria-haspopup="true" 
+												>
+												Data and research
+											</a>
+										<button class="dropdown-toggle mobile-dd-icon" id="btn-data-republicans" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"></button>
+										<div class="dropdown-menu" aria-labelledby="rep-nav-data-republicans" id="dd-data-republicans">
+										
+										
+										
+											
+											<a href="https://www.jec.senate.gov/public/index.cfm/republicans/employment-update" class="dropdown-item sub-nav-employment-update">Employment Update</a>
+										
+										
+										
+											
+											<a href="https://www.jec.senate.gov/public/index.cfm/republicans/debt-dashboard" class="dropdown-item sub-nav-debt-dashboard">Debt Dashboard</a>
+										
+										
+										
+											
+											<a href="https://www.jec.senate.gov/public/index.cfm/republicans/fiscal-update" class="dropdown-item sub-nav-fiscal-update">Fiscal Update</a>
+										
+										
+										
+											
+											<a href="https://www.jec.senate.gov/public/index.cfm/republicans/inflation-update" class="dropdown-item sub-nav-inflation-update">Inflation Update</a>
+										
+										
+										
+											
+											<a href="https://www.jec.senate.gov/public/index.cfm/republicans/gdp-update" class="dropdown-item sub-nav-gdp-update">GDP Update</a>
+										
+										
+										
+											
+											<a href="https://www.jec.senate.gov/public/index.cfm/republicans/expenditures-update" class="dropdown-item sub-nav-expenditures-update">Expenditures Update</a>
+										
+										
+										
+											
+											<a href="https://www.jec.senate.gov/public/index.cfm/republicans/trade-update" class="dropdown-item sub-nav-trade-update">Trade Update</a>
+										
+										
+										
+											
+											<a href="https://www.jec.senate.gov/public/index.cfm/republicans/mat" class="dropdown-item sub-nav-mat">Medicare Affordability Tracker</a>
+										
+										
+										</div>
+									
+								</li>			
+							
+						
+							</ul>
+						</div>
+					</nav>
+				</div>
+				
+			
+			</header>
+			
+			<div class="root-body">
+				
+					
+
+
+
+
+
+<div class="copy-head copy-head-tall">
+
+	<div class="copy-head-inner">
+		
+		<h1>Social Capital Project</h1>
+		
+		
+		
+		
+	</div>
+</div><!-- /.copy-head -->
+
+
+<div class="lay-copy lay-copy-default">
+	
+	
+	
+	<div class="container copy-body">
+		
+		
+		
+		
+		
+		<main class="copy-content" id="content">
+			
+
+
+
+
+
+
+
+
+
+<div class="pagegroup pagegroup_textblocks odd first about-social-capital rowMod_1">
+<div class="element element_textblocks">
+
+<div class="section">
+
+
+
+	<div class="article">
+	
+	<div class="social-cap-header"><img src="https://www.jec.senate.gov/public/index.cfm?a=files.serve&amp;File_id=8982565D-38CB-4780-AC2A-BB67875C4F33" />
+<p class="social-cap-text">The Social Capital Project advises Congress on policies to increase social capital through reconnecting Americans to work, improving investment in youth, making it more affordable to raise a family, increasing family stability, and rebuilding civil society.</p>
+</div>
+<style>.social-cap-header {
+        display: flex;
+        min-height: 200px;
+        background-color: #0071bc;
+        color: #fff;
+        padding: 20px;
+        flex-direction: column;
+        align-items: center;
+    }
+    .social-cap-text {
+        margin-bottom: 0;
+        font-size: 24px;
+    }
+    .social-cap-header img {
+        border-radius: 50%;
+        height: 140px;
+        width: 140px;
+        margin-bottom: 30px;
+    }
+
+    @media (min-width: 992px) {
+        .social-cap-header {
+            flex-direction: row;
+            padding: 30px 40px;
+        }
+        .social-cap-header img {
+            margin-bottom: 0;
+            margin-right: 30px;
+        }
+    }
+    @media (min-width: 1500px) {
+        .social-cap-header {
+            flex-direction: row;
+            padding: 30px 60px;
+        }
+    }</style>
+	</div>
+
+	<div class="article">
+	
+	<div class="timeline">
+<div class="timeline-inner">
+<h2>Social Capital Project Timeline</h2>
+<div class="timeline-row">
+<div class="timeline-item">
+<h4>PHASE I</h4>
+<div class="timeLINE"></div>
+<span class="timeline-dot"></span>
+<h5>May 2017</h5>
+<p>The Social Capital Project began by investigating American associational life and the distribution of social capital across our country. The Project detailed its findings in <a href="https://www.jec.senate.gov/public/index.cfm?a=files.serve&amp;File_id=8CB559C4-3764-4706-9009-B4D8565EC820" target="_blank" style="font-size: 16px;"><em>Volume I: An Overview of Social Capital in America.</em> </a></p>
+<a href="https://www.jec.senate.gov/public/index.cfm?a=files.serve&amp;File_id=8CB559C4-3764-4706-9009-B4D8565EC820" target="_blank">Learn More </a></div>
+<div class="timeline-item">
+<h4>Phase II</h4>
+<div class="timeLINE"></div>
+<span class="timeline-dot"></span>
+<h5>April 2019</h5>
+<p>The Social Capital Project outlined five policy areas that are crucial to expanding opportunity and strengthening America's social fabric. These findings are detailed in <a href="https://www.jec.senate.gov/public/index.cfm?a=files.serve&amp;File_id=F8FBEA06-CFC6-48DA-9369-DB9906710E9B" target="_blank" style="font-size: 16px;"><em>Volume II: A Policy Agenda for Social Capital</em>. </a></p>
+<a href="https://www.jec.senate.gov/public/index.cfm?a=files.serve&amp;File_id=F8FBEA06-CFC6-48DA-9369-DB9906710E9B" target="_blank">Learn More </a></div>
+<div class="timeline-item">
+<h4>Phase III</h4>
+<span class="timeline-dot"></span>
+<h5>Jan 2022</h5>
+<p>The Social Capital Project continues to investigate trends in social capital and recommend specific policies that allow American communities to thrive without burdensome taxes and government regulations getting in the way. Click below to read our latest research.</p>
+<a href="./issues-736">Learn More</a></div>
+</div>
+<div class="published">
+<div class="published-head"><span class="dash-divider"></span>
+<h4>Published Books</h4>
+<span class="dash-divider"></span></div>
+<div class="published-files">
+<ul class="files file-items">
+<li class="file-item file-item-document file-item-pdf"><a href="https://www.jec.senate.gov/public/index.cfm?a=files.serve&amp;File_id=8CB559C4-3764-4706-9009-B4D8565EC820" target="_blank" title="Download File" class="file-link"> <span class="icon"><i class="fas fa-file-download"></i></span> <span class="title"> Volume I: An Overview of Social Capital in America </span> </a></li>
+<li class="file-item file-item-document file-item-pdf"><a href="https://www.jec.senate.gov/public/index.cfm?a=files.serve&amp;File_id=F8FBEA06-CFC6-48DA-9369-DB9906710E9B" target="_blank" title="Download File" class="file-link"> <span class="icon"><i class="fas fa-file-download"></i></span> <span class="title"> Volume II: A Policy Agenda for Social Capital </span> </a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<style>.timeline {
+        padding: 40px 20px;
+        background: #e9edef;
+        color: #1b252f;
+    }
+    .timeline-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .timeline-inner h2 {
+        font-family: "Montserrat";
+        font-weight: 800;
+        font-size: 36px;
+    }
+    .timeline-row {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .timeline-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        margin-top: 30px;
+        padding: 20px;
+        position: relative;
+    }
+    .timeline-item + .timeline-item {
+        border-top: 2px dashed #c4c4c4;
+    }
+    .timeline-item h4 {
+        font-size: 22px;
+        font-weight: 800;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+    }
+    span.timeline-dot {
+        background: #0071bc;
+        height: 20px;
+        width: 20px;
+        display: block;
+        border-radius: 50%;
+        margin-bottom: 15px;
+        display: none;
+        position: relative;
+    }
+    .timeline-item h5 {
+        font-size: 18px;
+        font-weight: 600;
+    }
+    .timeline-item p {
+        font-size: 18px;
+        line-height: 1.6;
+    }
+    .timeline-item a {
+        font-size: 14px;
+        font-weight: 600;
+        font-style: italic;
+        color: #0071bc;
+        text-transform: uppercase;
+    }
+    .icon {
+        color: #0071bc;
+        font-size: 18px;
+        transition: 0.2s ease;
+    }
+    a.file-link:hover > .icon {
+        color: white;
+    }
+    @media (min-width: 992px) {
+        .timeline-row {
+            flex-direction: row;
+            align-items: flex-start;
+        }
+        span.timeline-dot {
+            display: block;
+        }
+        .timeline-item {
+            border-top: 0 !important;
+            margin-top: 0;
+            flex-basis: 33.33%;
+        }
+        .timeLINE {
+            border: 1px dashed #c4c4c4;
+            position: absolute;
+            top: 75px;
+            width: 100%;
+            z-index: 0;
+            left: 50%;
+        }
+        .published {
+            width: 100%;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-bottom: 0;
+        }
+        .published-files {
+            width: 100%;
+        }
+        .published .published-files ul {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: nowrap;
+            width: 100%;
+            column-gap: 20px;
+        }
+        .published .file-item {
+            background-color: #fff;
+            border: 1px solid #ccc;
+        }
+        .published-head {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            margin-bottom: 40px;
+        }
+        .published-head h4 {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 2px;
+            width: 45%;
+            text-align: center;
+            text-transform: uppercase;
+        }
+        span.dash-divider {
+            display: block;
+            border-top: 2px dashed #c4c4c4;
+            width: 70%;
+        }
+    }
+
+    @media (min-width: 1500px) {
+        .published-head h4 {
+            width: 40%;
+        }
+        span.dash-divider {
+            width: 90%;
+        }
+    }</style>
+	</div>
+
+</div>
+
+</div>
+
+
+</div>
+<div class="pagegroup pagegroup_textblocks even social-cap-app rowMod_2">
+<div class="element element_textblocks">
+
+<div class="section">
+<div class="header"><h2>Social Capital in America</h2></div>
+
+
+	<div class="article">
+	
+	<meta charset="UTF-8" /><link href="https://fonts.googleapis.com/css?family=Montserrat" rel="stylesheet" /> <link href="https://fonts.googleapis.com/css?family=Karma:300" rel="stylesheet" /> <link href="https://use.typekit.net/dau8oyz.css" rel="stylesheet" />
+<style>@media (max-width: 991px) {
+        .panel .wrapper {
+            flex-direction: column-reverse !important;
+        }
+        .social-cap-app .tooltip .tooltiptext {
+            left: 40% !important;
+        }
+        .map-box {
+            margin: 0 auto !important;
+            margin-bottom: 40px;
+        }
+    }
+    .tk-chaparral-pro h3,
+    h4 {
+        font-family: "CooperHewitt";
+    }
+    .social-cap-app .container {
+        margin-bottom: 20px !important;
+    }
+    iframe {
+        filter: brightness(0.92);
+    }
+    .social-cap-app .btn {
+        background-color: #0071bc;
+        border: none;
+        border-radius: 5px;
+        color: white;
+        padding: 16px 32px;
+        text-align: center;
+        font-size: 14px;
+        font-family: "CooperHewitt";
+        margin: 4px 2px;
+        opacity: 1;
+        transition: 0.3s;
+        font-size: 18px;
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+
+    .social-cap-app .btn:hover {
+        background-color: #03578f;
+    }
+
+    .social-cap-app .button1.tooltip {
+        position: relative;
+        display: inline-block;
+        z-index: 2;
+    }
+    @media(max-width: 991px){
+        .social-cap-app .button1.tooltip { display: block; }
+    }
+    .legend label,
+    .legend span {
+        display: block;
+        width: 16%;
+        height: 18px;
+        float: left;
+        font-size: 12px;
+        font-style: normal;
+        color: #808080;
+        overflow: hidden;
+    }
+
+    .social-cap-app .button2.tooltip {
+        position: relative;
+        display: inline-block;
+        z-index: 2;
+    }
+    button.button1 {
+        border: none;
+        color: #1e4485;
+        padding: 8px 8px;
+        text-align: left;
+        font-size: 20px;
+        font-family: "CooperHewitt";
+        margin: 4px 0px;
+        opacity: 1;
+        transition: 0.3s;
+        z-index: 0;
+        font-weight: 600;
+    }
+    button.button1.selected {
+        border: none;
+        background-color: white;
+        width: 110%;
+    }
+    button.button2 {
+        border: none;
+        color: #1e4485;
+        padding: 8px 8px;
+        text-align: left;
+        font-size: 20px;
+        font-family: "CooperHewitt";
+        margin: 4px 0px;
+        opacity: 1;
+        transition: 0.3s;
+        z-index: 0;
+        font-weight: 600;
+    }
+    button.button2.focus {
+        border: none;
+        background-color: white;
+        width: 110%;
+    }
+    .button1.tooltip {
+        position: relative;
+        display: inline-block;
+    }
+
+    .button2.tooltip {
+        position: relative;
+        display: inline-block;
+    }
+    .social-cap-app .tooltip .tooltiptext {
+        visibility: hidden;
+        width: 125px;
+        background-color: black;
+        color: #fff;
+        text-align: left;
+        text-indent: -1em;
+        border-radius: 6px;
+        padding: 5% 5% 5% 10%;
+        font-size: 12px;
+        /* Position the tooltip */
+        position: absolute;
+        bottom: 0%;
+        right: 102%;
+        z-index: 1;
+    }
+    .maps-outer {
+        border: 1px solid #e9edef;
+        background: #e9edef;
+    }
+    .maps-area {
+        background: #e9edef;
+        padding: 20px;
+    }
+    .social-cap-app .tooltip:hover .tooltiptext {
+        visibility: visible;
+    }
+    .map-btns {
+        display: flex;
+    }
+    button#state-level-btn {
+        flex-basis: 50%;
+        height: 60px;
+        border: 0;
+        font-weight: 700;
+        font-size: 24px;
+        background: #f4f6f7;
+        color: #a4b2bc;
+    }
+    button#county-level-btn {
+        flex-basis: 50%;
+        height: 60px;
+        border: 0;
+        font-weight: 700;
+        font-size: 24px;
+        background: #f4f6f7;
+        color: #a4b2bc;
+    }
+    button#state-level-btn.social-active-btn {
+        background: #e9edef;
+        color: #1b252f;
+    }
+    button#county-level-btn.social-active-btn {
+        background: #e9edef;
+        color: #1b252f;
+    }
+    .panel .wrapper {
+        padding: 20px;
+        display: flex;
+        flex-direction: row-reverse;
+    }
+    iframe {
+        border: 0;
+        max-width: 100%;
+    }
+    html body {
+        background: #e9edef !important;
+    }
+    div#div2 {
+        display: none;
+    }
+    button.button1.tooltip.selected:before {
+        content: "";
+        width: 0;
+        height: 0;
+        border-top: 23px solid transparent;
+        border-bottom: 24px solid transparent;
+        border-right: 20px solid white;
+        position: absolute;
+        left: -20px;
+        top: -1px;
+    }
+    .legend label {
+        color: #1b252f;
+        font-size: 14px;
+        font-weight: 700;
+    }
+    @media(max-width: 991px){
+        button#county-level-btn {
+            height: 80px;
+            font-size: 20px;
+            padding: 10px 5px;
+            line-height: 1.2;
+	    }
+        button#state-level-btn {
+            height: 80px;
+            font-size: 20px;
+            padding: 10px 5px;
+            line-height: 1.2;
+        }
+    }</style>
+<div>
+<div style="background-color: white; width: 100%; position: relative;">
+<div class="container" style="display: block; margin-left: auto; margin-right: auto;">
+<div style="display: block; margin-left: auto; margin-right: auto;">
+<p style="text-align: center; font-style: italic; font-weight: 500; margin-bottom: 10px; line-height: 28px;">The Social Capital Index is the clearest picture ever taken of the health of American communities, state-by-state and county-by-county. Click below to see the scores for your state and county.</p>
+<center style="margin-bottom: 40px;"><a href="https://www.lee.senate.gov/2018/4/the-geography-of-social-capital-in-america" target="_blank"><button class="btn">Read the Report</button> </a><a href="https://youtu.be/OG1F3KrzpFc" target="_blank"><button class="btn">Watch the Video</button> </a><a href="https://www.lee.senate.gov/index.cfm?a=files.serve&amp;File_id=DA64FDB7-3B2E-40D4-B9E3-07001B81EC31" target="_blank"><button class="btn">Download Report (PDF)</button> </a><a href="https://www.lee.senate.gov/index.cfm?a=files.serve&amp;File_id=530B270E-B6EB-4FF4-8754-97108E81A064" target="_blank"><button class="btn">Download Data (xlsx)</button> </a></center></div>
+</div>
+<div class="maps-outer">
+<div class="map-btns"><button id="state-level-btn" class="social-active-btn scp-btn"> State-Level Map </button> <button id="county-level-btn" class="scp-btn">County-Level Map</button></div>
+<div class="map-area">
+<div class="panel" id="div1">
+<div class="wrapper">
+<div style="display: inline-block; vertical-align: top; margin: auto; text-align: left; flex-basis: 40%;">
+<p style="line-height: 1;">Click a state or county for detailed rankings, zoom in and out of the map, and click and drag to explore.</p>
+<a href="https://www.lee.senate.gov/_cache/files/137b3f81-c034-4a0a-88a1-96224f7c386e/sci-state-no-leaflet.html" target="state-frame"></a><a href="https://www.lee.senate.gov/_cache/files/137b3f81-c034-4a0a-88a1-96224f7c386e/sci-state-no-leaflet.html" target="state-frame"></a><a href="https://www.lee.senate.gov/_cache/files/137b3f81-c034-4a0a-88a1-96224f7c386e/sci-state-no-leaflet.html" target="state-frame"></a><a href="https://www.lee.senate.gov/_cache/files/137b3f81-c034-4a0a-88a1-96224f7c386e/sci-state-no-leaflet.html" target="state-frame"> <button class="button1 selected tooltip"> <b>Social Capital Index</b> <span class="tooltiptext">Includes the subindices below <br /></span></button></a>
+<p style="border-bottom: 2px dashed #6f818d; font-size: 16px; color: #6f818d;">SUBINDEXES</p>
+<a href="https://www.lee.senate.gov/_cache/files/137b3f81-c034-4a0a-88a1-96224f7c386e/sci-state-no-leaflet.html" target="state-frame"></a><a href="https://www.lee.senate.gov/_cache/files/137b3f81-c034-4a0a-88a1-96224f7c386e/sci-state-no-leaflet.html" target="state-frame"></a><a href="https://www.lee.senate.gov/_cache/files/137b3f81-c034-4a0a-88a1-96224f7c386e/sci-state-no-leaflet.html" target="state-frame"></a><a href="https://www.lee.senate.gov/_cache/files/137b3f81-c034-4a0a-88a1-96224f7c386e/sci-state-no-leaflet.html" target="state-frame"></a><a href="https://www.lee.senate.gov/_cache/files/e6a09891-6a46-4e4c-a486-f6e2c176a67b/sci-state-famstruct-no-leaflet.html" target="state-frame"> </a><button class="button1 tooltip" type="button"><a href="https://www.lee.senate.gov/_cache/files/e6a09891-6a46-4e4c-a486-f6e2c176a67b/sci-state-famstruct-no-leaflet.html" target="state-frame"> </a><a href="https://www.lee.senate.gov/_cache/files/e6a09891-6a46-4e4c-a486-f6e2c176a67b/sci-state-famstruct-no-leaflet.html" target="state-frame"> Family Unity Subindex <span class="tooltiptext">Includes:<br /> - % of births in past year to unmarried women<br /><br style="line-height: 0.5;" /> - % of women 35-44 currently married (&amp; not separated)<br /><br style="line-height: 0.5;" /> - % of children living in a single-parent family <br /> </span></a><a href="https://www.lee.senate.gov/_cache/files/14a4d392-4dd3-47e1-83e2-e10250c93f7c/sci-state-faminter-no-leaflet.html" target="state-frame"> </a><a href="https://www.lee.senate.gov/_cache/files/14a4d392-4dd3-47e1-83e2-e10250c93f7c/sci-state-faminter-no-leaflet.html" target="state-frame"></a></button><a href="https://www.lee.senate.gov/_cache/files/14a4d392-4dd3-47e1-83e2-e10250c93f7c/sci-state-faminter-no-leaflet.html" target="state-frame"></a><button class="button1 tooltip" type="button"><a href="https://www.lee.senate.gov/_cache/files/14a4d392-4dd3-47e1-83e2-e10250c93f7c/sci-state-faminter-no-leaflet.html" target="state-frame"> </a><a href="https://www.lee.senate.gov/_cache/files/14a4d392-4dd3-47e1-83e2-e10250c93f7c/sci-state-faminter-no-leaflet.html" target="state-frame"> Family Interaction Subindex <span class="tooltiptext">Includes:<br /> - % of parents reporting 4+ hours p weekday of child TV time<br /><br style="line-height: 0.5;" /> - % of parents reporting 4+ hours of child time on electronic devices<br /><br style="line-height: 0.5;" /> - % of parents reporting someone read to child every day past week <br /> </span></a><a href="https://www.lee.senate.gov/_cache/files/7efec3ab-3675-471b-850b-77e8453c1bc6/sci-state-socialiso-no-leaflet.html" target="state-frame"> </a><a href="https://www.lee.senate.gov/_cache/files/7efec3ab-3675-471b-850b-77e8453c1bc6/sci-state-socialiso-no-leaflet.html" target="state-frame"></a></button><a href="https://www.lee.senate.gov/_cache/files/7efec3ab-3675-471b-850b-77e8453c1bc6/sci-state-socialiso-no-leaflet.html" target="state-frame"></a><button class="button1 tooltip" type="button"><a href="https://www.lee.senate.gov/_cache/files/7efec3ab-3675-471b-850b-77e8453c1bc6/sci-state-socialiso-no-leaflet.html" target="state-frame"> </a><a href="https://www.lee.senate.gov/_cache/files/7efec3ab-3675-471b-850b-77e8453c1bc6/sci-state-socialiso-no-leaflet.html" target="state-frame"> Social Support Subindex <span class="tooltiptext">Includes:<br /> - % saying get needed emotional support only sometimes, rarely, or never<br /><br style="line-height: 0.5;" /> - Average number of close friends<br /><br style="line-height: 0.5;" /> - % neighbors doing favors for each other 1+ per month<br /><br style="line-height: 0.5;" /> - % who trust all/most of neighbors <br /> </span></a><a href="https://www.lee.senate.gov/_cache/files/8e414b8f-9ece-4e40-b46c-c378ae6fd2e2/sci-state-commhealth-no-leaflet.html" target="state-frame"> </a><a href="https://www.lee.senate.gov/_cache/files/8e414b8f-9ece-4e40-b46c-c378ae6fd2e2/sci-state-commhealth-no-leaflet.html" target="state-frame"></a></button><a href="https://www.lee.senate.gov/_cache/files/8e414b8f-9ece-4e40-b46c-c378ae6fd2e2/sci-state-commhealth-no-leaflet.html" target="state-frame"></a><button class="button1 tooltip" type="button"><a href="https://www.lee.senate.gov/_cache/files/8e414b8f-9ece-4e40-b46c-c378ae6fd2e2/sci-state-commhealth-no-leaflet.html" target="state-frame"> </a><a href="https://www.lee.senate.gov/_cache/files/8e414b8f-9ece-4e40-b46c-c378ae6fd2e2/sci-state-commhealth-no-leaflet.html" target="state-frame"> Community Health Subindex <span class="tooltiptext" style="bottom: -400%;">Includes:<br /> - % volunteered with a group past year<br /><br style="line-height: 0.5;" /> - % attended public meeting re. community affairs<br /><br style="line-height: 0.5;" /> - % attended meeting where political issues discussed<br /><br style="line-height: 0.5;" /> - % worked with neighbors to improve/fix something<br /><br style="line-height: 0.5;" /> - % served on a committee or as a group officer<br /><br style="line-height: 0.5;" /> - % participated in demonstration<br /><br style="line-height: 0.5;" /> - Membership organizations p 1,000<br /><br style="line-height: 0.5;" /> - Non-profit organizations (incl. religious congregations) per 1,000 <br /> </span></a><a href="https://www.lee.senate.gov/_cache/files/2674cad8-b769-45b4-b586-e2ff6f114460/sci-state-insthealth-no-leaflet.html" target="state-frame"> </a><a href="https://www.lee.senate.gov/_cache/files/2674cad8-b769-45b4-b586-e2ff6f114460/sci-state-insthealth-no-leaflet.html" target="state-frame"></a></button><a href="https://www.lee.senate.gov/_cache/files/2674cad8-b769-45b4-b586-e2ff6f114460/sci-state-insthealth-no-leaflet.html" target="state-frame"></a><button class="button1 tooltip" type="button"><a href="https://www.lee.senate.gov/_cache/files/2674cad8-b769-45b4-b586-e2ff6f114460/sci-state-insthealth-no-leaflet.html" target="state-frame"> </a><a href="https://www.lee.senate.gov/_cache/files/2674cad8-b769-45b4-b586-e2ff6f114460/sci-state-insthealth-no-leaflet.html" target="state-frame"> Institutional Health Subindex <span class="tooltiptext">Includes:<br /> - Voting rate, 2012 &amp; 2016 presidential election<br /><br style="line-height: 0.5;" /> - Mail-back response rate to 2010 census<br /><br style="line-height: 0.5;" /> - % with great confidence in corporations to do what&rsquo;s right<br /><br style="line-height: 0.5;" /> - % with great confidence in media<br /><br style="line-height: 0.5;" /> - % with great confidence in public schools <br /> </span></a><a href="https://www.lee.senate.gov/_cache/files/7c0357a9-fc35-4079-8172-b15264c7c2af/sci-state-violentcrime-no-leaflet.html" target="state-frame"> </a><a href="https://www.lee.senate.gov/_cache/files/7c0357a9-fc35-4079-8172-b15264c7c2af/sci-state-violentcrime-no-leaflet.html" target="state-frame"></a></button><a href="https://www.lee.senate.gov/_cache/files/7c0357a9-fc35-4079-8172-b15264c7c2af/sci-state-violentcrime-no-leaflet.html" target="state-frame"></a><button class="button1 tooltip" type="button"><a href="https://www.lee.senate.gov/_cache/files/7c0357a9-fc35-4079-8172-b15264c7c2af/sci-state-violentcrime-no-leaflet.html" target="state-frame"> </a><a href="https://www.lee.senate.gov/_cache/files/7c0357a9-fc35-4079-8172-b15264c7c2af/sci-state-violentcrime-no-leaflet.html" target="state-frame"> Collective Efficacy Subindex <span class="tooltiptext">Includes:<br /> - Violent crimes p 100,000 <br /> </span></a><a href="https://www.lee.senate.gov/_cache/files/d1272cd2-3118-40bf-aa77-7795da8eef5c/sci-state-charitcontrib-no-leaflet.html" target="state-frame"> </a><a href="https://www.lee.senate.gov/_cache/files/d1272cd2-3118-40bf-aa77-7795da8eef5c/sci-state-charitcontrib-no-leaflet.html" target="state-frame"></a></button><a href="https://www.lee.senate.gov/_cache/files/d1272cd2-3118-40bf-aa77-7795da8eef5c/sci-state-charitcontrib-no-leaflet.html" target="state-frame"><button class="button1 tooltip" type="button"> Philanthropic Health Subindex <span class="tooltiptext">Includes:<br /> - % made donation of $25+ to group past year </span> </button> </a></div>
+<div class="map-box" style="display: inline-block; width: 100%; margin: auto; margin-right: 40px;"><iframe src="https://www.lee.senate.gov/_cache/files/137b3f81-c034-4a0a-88a1-96224f7c386e/sci-state-no-leaflet.html" name="state-frame" style="background-color: #e9edef; width: 100%; height: 630px;" id="state-frame"></iframe></div>
+</div>
+<div class="legend-outer" style="margin: auto; max-width: 850px; margin-right: auto;">
+<div id="legend" style="position: relative; max-width: 850px; margin: 10px;"><nav class="legend clearfix" style="width: 100%;"><span style="background: #bbbec0;"></span> <span style="background: #253494;"></span> <span style="background: #2c7fb8;"></span> <span style="background: #41b6c4;"></span> <span style="background: #a1dab4;"></span> <span style="background: #f2f2bc;"></span> <label>Missing</label> <label>Bottom 20%</label> <label></label> <label></label> <label></label> <label>Top 20%</label></nav></div>
+</div>
+</div>
+<div class="panel" id="div2">
+<div class="wrapper">
+<div style="display: inline-block; vertical-align: top; margin: auto; text-align: left; flex-basis: 40%;"><br />
+<p style="line-height: 1;">Click a state or county for detailed rankings, zoom in and out of the map, and click and drag to explore.</p>
+<a href="https://www.lee.senate.gov/_cache/files/694211f7-fa3b-4572-8ce7-537b05bfd523/sci-county-no-leaflet.html" target="county-frame"></a><a href="https://www.lee.senate.gov/_cache/files/694211f7-fa3b-4572-8ce7-537b05bfd523/sci-county-no-leaflet.html" target="county-frame"></a><a href="https://www.lee.senate.gov/_cache/files/694211f7-fa3b-4572-8ce7-537b05bfd523/sci-county-no-leaflet.html" target="county-frame"></a><a href="https://www.lee.senate.gov/_cache/files/694211f7-fa3b-4572-8ce7-537b05bfd523/sci-county-no-leaflet.html" target="county-frame"> <button class="button2 focus tooltip"> <b>Social Capital Index</b> <span class="tooltiptext">Includes the subindices below </span> </button></a>
+<p style="border-bottom: 2px dashed #6f818d; font-size: 16px; color: #6f818d;">SUBINDEXES</p>
+<a href="https://www.lee.senate.gov/_cache/files/694211f7-fa3b-4572-8ce7-537b05bfd523/sci-county-no-leaflet.html" target="county-frame"></a><a href="https://www.lee.senate.gov/_cache/files/694211f7-fa3b-4572-8ce7-537b05bfd523/sci-county-no-leaflet.html" target="county-frame"></a><a href="https://www.lee.senate.gov/_cache/files/694211f7-fa3b-4572-8ce7-537b05bfd523/sci-county-no-leaflet.html" target="county-frame"></a><a href="https://www.lee.senate.gov/_cache/files/694211f7-fa3b-4572-8ce7-537b05bfd523/sci-county-no-leaflet.html" target="county-frame"></a><a href="https://www.lee.senate.gov/_cache/files/694211f7-fa3b-4572-8ce7-537b05bfd523/sci-county-no-leaflet.html" target="county-frame"></a><a href="https://www.lee.senate.gov/_cache/files/694211f7-fa3b-4572-8ce7-537b05bfd523/sci-county-no-leaflet.html" target="county-frame"></a><a href="https://www.lee.senate.gov/_cache/files/e1646e18-83e1-4e46-860d-f1a27f5509a0/sci-county-famstruct-no-leaflet.html" target="county-frame"> </a><button class="button2 tooltip" type="button"><a href="https://www.lee.senate.gov/_cache/files/e1646e18-83e1-4e46-860d-f1a27f5509a0/sci-county-famstruct-no-leaflet.html" target="county-frame"> </a><a href="https://www.lee.senate.gov/_cache/files/e1646e18-83e1-4e46-860d-f1a27f5509a0/sci-county-famstruct-no-leaflet.html" target="county-frame"> Family Unity Subindex <span class="tooltiptext">Includes:<br /> - % of births in past year to unmarried women<br /><br style="line-height: 0.5;" /> - % of women 35-44 currently married (&amp; not separated),<br /><br style="line-height: 0.5;" /> - % of children living in a single-parent family <br /> </span></a><a href="https://www.lee.senate.gov/_cache/files/e1336b9f-03e9-41dc-a19c-4b8a8b62c52a/sci-county-commhealth-no-leaflet.html" target="county-frame"> </a><a href="https://www.lee.senate.gov/_cache/files/e1336b9f-03e9-41dc-a19c-4b8a8b62c52a/sci-county-commhealth-no-leaflet.html" target="county-frame"></a></button><a href="https://www.lee.senate.gov/_cache/files/e1336b9f-03e9-41dc-a19c-4b8a8b62c52a/sci-county-commhealth-no-leaflet.html" target="county-frame"></a><button class="button2 tooltip" type="button"><a href="https://www.lee.senate.gov/_cache/files/e1336b9f-03e9-41dc-a19c-4b8a8b62c52a/sci-county-commhealth-no-leaflet.html" target="county-frame"> </a><a href="https://www.lee.senate.gov/_cache/files/e1336b9f-03e9-41dc-a19c-4b8a8b62c52a/sci-county-commhealth-no-leaflet.html" target="county-frame"> Community Health Subindex <span class="tooltiptext" style="bottom: -400%;">Includes: <br /> - Non-religious nonprofits p 1,000<br /><br style="line-height: 0.5;" /> - Religious congregations p 1,000<br /><br style="line-height: 0.5;" /> - Informal Civil Society Subindex:<br /><br style="line-height: 0.25;" /> <span style="padding-left: 10%;">- % volunteered with a group past year<br /><br style="line-height: 0.25;" /> <span style="padding-left: 10%;">- % attended public meeting re. community affairs<br /><br style="line-height: 0.25;" /> <span style="padding-left: 10%;">- % attended meeting where political issues discussed<br /><br style="line-height: 0.25;" /> <span style="padding-left: 10%;">- % worked with neighbors to improve/fix something<br /><br style="line-height: 0.25;" /> <span style="padding-left: 10%;">- % served on a committee or as a group officer<br /><br style="line-height: 0.25;" /> <span style="padding-left: 10%;">- % participated in demonstration <br /> </span></span></span></span></span></span></span></a><a href="https://www.lee.senate.gov/_cache/files/023a570a-8e54-40fc-bb29-5cfd2086595c/sci-county-insthealth-no-leaflet.html" target="county-frame"> </a><a href="https://www.lee.senate.gov/_cache/files/023a570a-8e54-40fc-bb29-5cfd2086595c/sci-county-insthealth-no-leaflet.html" target="county-frame"></a></button><a href="https://www.lee.senate.gov/_cache/files/023a570a-8e54-40fc-bb29-5cfd2086595c/sci-county-insthealth-no-leaflet.html" target="county-frame"></a><button class="button2 tooltip" type="button"><a href="https://www.lee.senate.gov/_cache/files/023a570a-8e54-40fc-bb29-5cfd2086595c/sci-county-insthealth-no-leaflet.html" target="county-frame"> </a><a href="https://www.lee.senate.gov/_cache/files/023a570a-8e54-40fc-bb29-5cfd2086595c/sci-county-insthealth-no-leaflet.html" target="county-frame"> Institutional Health Subindex <span class="tooltiptext">Includes: <br /> - Voting rate, 2012 &amp; 2016 presidential election<br /><br style="line-height: 0.5;" /> - Mail-back response rate to 2010 census<br /><br style="line-height: 0.5;" /> - Confidence in Institutions Subindex:<br /><br style="line-height: 0.25;" /> <span style="padding-left: 10%;">- % with great confidence in corporations to do what&rsquo;s right<br /><br style="line-height: 0.25;" /> <span style="padding-left: 10%;">- % with great confidence in media<br /><br style="line-height: 0.25;" /> <span style="padding-left: 10%;">- % with great confidence in public schools <br /> </span></span></span></span></a><a href="https://www.lee.senate.gov/_cache/files/bf72fcd7-f34c-4ed1-9b42-806615199333/sci-county-violentcrime-no-leaflet.html" target="county-frame"> </a><a href="https://www.lee.senate.gov/_cache/files/bf72fcd7-f34c-4ed1-9b42-806615199333/sci-county-violentcrime-no-leaflet.html" target="county-frame"></a></button><a href="https://www.lee.senate.gov/_cache/files/bf72fcd7-f34c-4ed1-9b42-806615199333/sci-county-violentcrime-no-leaflet.html" target="county-frame"><button class="button2 tooltip" type="button"> Collective Efficacy Subindex <span class="tooltiptext">Includes:<br /> - Violent crimes p 100,000 </span> </button> </a></div>
+<div style="width: 100%; display: inline-block; margin: auto; margin-right: 40px;"><iframe src="https://www.lee.senate.gov/_cache/files/694211f7-fa3b-4572-8ce7-537b05bfd523/sci-county-no-leaflet.html" name="county-frame" style="float: left; width: 100%; height: 630px;"></iframe></div>
+</div>
+<div style="width: 50%; margin-right: auto; max-width: 850px; margin-left: 40px;">
+<div id="legend" style="position: relative; margin: 10px;"><nav class="legend clearfix" style="width: 100%;"><span style="background: #dddddd;"></span> <span style="background: #253494;"></span> <span style="background: #2c7fb8;"></span> <span style="background: #41b6c4;"></span> <span style="background: #a1dab4;"></span> <span style="background: #f2f2bc;"></span> <label>Missing</label> <label>Bottom 20%</label> <label></label> <label></label> <label></label> <label>Top 20%</label></nav></div>
+</div>
+</div>
+</div>
+<p><font style="margin-left: 60px;" face="Arial" size="2" color="#595959">Maps powered by <a href="https://CRAN.R-project.org/package=leaflet" target="_blank">Leaflet. </a> </font></p>
+</div>
+</div>
+<script type="text/javascript">var stateBtn = document.getElementById("state-level-btn");
+        var countyBtn = document.getElementById("county-level-btn");
+        var statePanel = document.getElementById("div1");
+        var countyPanel = document.getElementById("div2");
+
+        stateBtn.addEventListener("click", function () {
+            if (this.classList.contains("social-active-btn")) {
+                return;
+            } else {
+                this.classList.add("social-active-btn");
+                countyBtn.classList.remove("social-active-btn");
+                statePanel.style.display = "block";
+                countyPanel.style.display = "none";
+            }
+        });
+
+        countyBtn.addEventListener("click", function () {
+            if (this.classList.contains("social-active-btn")) {
+                return;
+            } else {
+                this.classList.add("social-active-btn");
+                stateBtn.classList.remove("social-active-btn");
+                statePanel.style.display = "none";
+                countyPanel.style.display = "block";
+            }
+        });</script>
+<script type="text/javascript">// Add active class to the current button (highlight it)
+        var header = document.getElementById("div1");
+        var btns = header.getElementsByClassName("button1");
+        for (var i = 0; i < btns.length; i++) {
+            btns[i].addEventListener("click", function () {
+                var current = document.getElementsByClassName("selected");
+                current[0].className = current[0].className.replace(" selected", "");
+                this.className += " selected";
+            });
+        }</script>
+<script type="text/javascript">// Add active class to the current button (highlight it)
+        var header = document.getElementById("div2");
+        var btns = header.getElementsByClassName("button2");
+        for (var i = 0; i < btns.length; i++) {
+            btns[i].addEventListener("click", function () {
+                var current = document.getElementsByClassName("focus");
+                current[0].className = current[0].className.replace(" focus", "");
+                this.className += " focus";
+            });
+        }</script>
+</div>
+	</div>
+
+</div>
+
+</div>
+
+
+</div>
+<div class="pagegroup pagegroup_textblocks odd last social-cap-explore rowMod_3">
+<div class="element element_textblocks">
+
+<div class="section">
+
+
+
+	<div class="article">
+	
+	<style>.explore-outer {
+        background: #e9edef;
+    }
+    .explore-area {
+        background: #e9edef;
+        padding: 20px;
+    }
+    .social-cap-app .tooltip:hover .tooltiptext {
+        visibility: visible;
+    }
+    .explore-btns {
+        display: flex;
+    }
+    button#state-explore-btn {
+        flex-basis: 50%;
+        height: 70px;
+        border: 0;
+        font-weight: 700;
+        font-size: 24px;
+        color: #a4b2bc;
+        background: #f4f6f7;
+    }
+    button#county-explore-btn {
+        flex-basis: 50%;
+        height: 70px;
+        border: 0;
+        font-weight: 700;
+        font-size: 24px;
+        background: #f4f6f7;
+        color: #a4b2bc;
+    }
+    button#state-explore-btn.social-active-btn {
+        background: #e9edef;
+        color: #1b252f;
+    }
+    button#county-explore-btn.social-active-btn {
+        background: #e9edef;
+        color: #1b252f;
+    }
+    div#wrexploreer2 {
+        margin-top: 40px;
+    }
+    .wrexploreer3 {
+        display: none;
+    }
+    @media(max-width: 991px){
+        button#state-explore-btn {
+            height: 90px;
+            font-size: 20px;
+            padding: 10px 5px;
+            line-height: 1.2;
+        }
+        button#county-explore-btn {
+            height: 90px;
+            font-size: 20px;
+            padding: 10px 5px;
+            line-height: 1.2;
+        }
+    }</style>
+<div class="explore-outer">
+<div class="container" style="text-align: center; padding: 0; border: 0;"><center>
+<div>
+<h2 style="font-size: 36px; font-family: 'Montserrat'; color: #1b252f; font-weight: 800;">Explore the Rankings</h2>
+<p style="margin-left: auto; margin-right: auto; width: 100%; font-size: 20px; font-style: italic; color: #1b252f; font-weight: 500; line-height: 1.5; margin-bottom: 40px;">Click a column to reorder by index or subindex state ranking (1 is best, 51st is worst) or county percentile (100th percentile is best, 0 is worst). For county rankings within states, click a county in the map above. Use the search box to jump to a specific county or state.</p>
+</div>
+</center>
+<div style="display: block; margin-left: auto; margin-right: auto;">
+<div class="explore-btns"><button id="state-explore-btn" class="social-active-btn scp-btn"> State Index &amp; Subindex Rankings </button> <button id="county-explore-btn" class="scp-btn"> County Index &amp; Subindex National Percentiles </button></div>
+<div class="explore-area">
+<div class="panel">
+<div class="wrexploreer2" id="wrexploreer2"><center><iframe src="https://www.lee.senate.gov/_cache/files/d47b21c2-c298-421f-bec7-9dd44835899b/state-datatable-splash.html" style="padding: 10px; border: 0px solid #ccc; width: 100%; height: 305px; max-width: 1150px;"></iframe>
+<div id="legend" style="position: relative; max-width: 650px; margin: 10px; text-align: center;"><nav class="legend clearfix" style="width: 100%;"><span style="background: #dddddd;"></span> <span style="background: #253494;"></span> <span style="background: #2c7fb8;"></span> <span style="background: #41b6c4;"></span> <span style="background: #a1dab4;"></span> <span style="background: #f2f2bc;"></span> <label>Missing</label> <label>Bottom 20%</label> <label></label> <label></label> <label></label> <label>Top 20%</label></nav></div>
+</center></div>
+<br /><br /></div>
+<div class="panel">
+<div class="wrexploreer3" id="wrexploreer3"><center><iframe src="https://www.lee.senate.gov/_cache/files/b4304443-4676-4b30-92c2-20ed76ce801c/county-percentile-datatable.html" style="padding: 20px; border: 0px solid #ccc; width: 1020px; height: 325px;"></iframe>
+<div id="legend" style="max-width: 650px; margin: 10px; text-align: center; clear: both;"><nav class="legend clearfix" style="width: 100%;"><span style="background: #dddddd;"></span> <span style="background: #253494;"></span> <span style="background: #2c7fb8;"></span> <span style="background: #41b6c4;"></span> <span style="background: #a1dab4;"></span> <span style="background: #f2f2bc;"></span> <label>Missing</label> <label>Bottom 20%</label> <label></label> <label></label> <label></label> <label>Top 20%</label></nav></div>
+</center></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script type="text/javascript">var stateXpBtn = document.getElementById("state-explore-btn");
+    var countyXpBtn = document.getElementById("county-explore-btn");
+    var stateXpPanel = document.getElementById("wrexploreer2");
+    var countyXpPanel = document.getElementById("wrexploreer3");
+
+    stateXpBtn.addEventListener("click", function () {
+        if (this.classList.contains("social-active-btn")) {
+            return;
+        } else {
+            this.classList.add("social-active-btn");
+            countyXpBtn.classList.remove("social-active-btn");
+            stateXpPanel.style.display = "block";
+            countyXpPanel.style.display = "none";
+        }
+    });
+
+    countyXpBtn.addEventListener("click", function () {
+        if (this.classList.contains("social-active-btn")) {
+            return;
+        } else {
+            this.classList.add("social-active-btn");
+            stateXpBtn.classList.remove("social-active-btn");
+            stateXpPanel.style.display = "none";
+            countyXpPanel.style.display = "block";
+        }
+    });</script>
+	</div>
+
+</div>
+
+</div>
+
+
+</div>
+
+
+		</main><!-- /.copy-body -->
+		
+	</div>
+	
+	
+</div>
+
+
+
+				
+			</div>
+			
+		
+
+			<footer class="root-foot">
+				<div class="foot-jer">
+					<div class="footer-jer23-inner">
+    <div class="foot-jer-left">
+        <img src="https://jec-testing.senate.gov/public/vendor/_skins/jec-2024-rep/images/banner-2023-jer-blue.jpg" alt "" />
+    </div>
+    <div class="foot-right">
+        <div class="right-jer">
+            <span>Read the full</span>
+            <span class="jer-bold" >2023 Joint Economic Report</span>
+            <a href="/public/index.cfm/republicans/2023-joint-economic-report-redirect">Read the report ></a>         
+        </div>
+
+    </div>
+
+</div>
+					<div class="footer-jer24-inner">
+    <div class="foot-jer-left">
+        <img src="https://jec-testing.senate.gov/public/vendor/_skins/jec-2024-rep/images/jec-report-20242.png" alt "" />
+    </div>
+    <div class="foot-right">
+        <div class="right-jer">
+            <span>Read the full</span>
+            <span class="jer-bold" >2024 Joint Economic Report</span>
+            <a href="https://jec-testing.senate.gov/public/index.cfm/republicans/2024-joint-economic-report">Read the report<span class="crt">></span></a>
+        </div>
+
+    </div>
+
+</div>
+				</div>
+				<div class="footer-inner">
+					<div class="foot-left">
+						<ul class="social-links">
+							
+							<li>
+								<a class="twitter" href="https://twitter.com/jecrepublicans" target="_blank" rel="external nofollow">
+									<span class="social-logo x-logo"></span>
+								</a>
+							</li>
+							<li>
+								<a class="youtube" href="https://www.youtube.com/@JointEconomicCommittee" target="_blank" rel="external nofollow">
+									<svg height="22" width="22"><use xlink:href="#icon-youtube"></use></svg>
+								</a>
+							</li>
+							
+						</ul>
+
+						<div class="root-foot-brand-mobile" >
+							<span class="site-title sr-only">United States Congress Joint Economic Committee</span>
+						</div>
+
+						<div class="contact-info">
+							Joint Economic Committee<br>
+							G-01 Dirksen Senate Office Building<br>
+							Washington, DC 20510<br>
+							(202) 224-5171
+						</div>
+	
+					</div>
+				
+					<a class="root-foot-brand" href="https://www.jec.senate.gov/public/index.cfm">
+						<span class="site-title sr-only">United States Congress Joint Economic Committee</span>
+					</a>
+				</div>
+			</footer>
+			
+		</div>
+		
+	
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/galleria/1.5.7/galleria.min.js" integrity="sha256-vcRq33WsCAofqsEfm42WcAdAjyj8Q+XnuAnvg8ZuMLk=" crossorigin="anonymous"></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.2.1/owl.carousel.min.js" integrity="sha256-s5TTOyp+xlSmsDfr/aZhg0Gz+JejYr5iTJI8JxG1SkM=" crossorigin="anonymous"></script>
+		
+		<script src="/public/vendor/_skins/jec-2025-rep/js/default.js"></script>
+	
+	<script type="text/javascript"  src="/nwxU_P/1eW/8Z3/5MnjDiQN/DDYJwJiauc/JUJyGlxE/bjJo/WGk3cix5AQ?v=967ce73e-c42f-8394-2da1-58dd6f0617d2" defer></script></body>
+</html>
+
+

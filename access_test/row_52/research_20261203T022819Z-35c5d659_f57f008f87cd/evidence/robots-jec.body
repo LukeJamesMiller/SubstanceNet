@@ -1,0 +1,11 @@
+User-Agent: gsa-crawler
+Allow: /public/
+Disallow: /*IsLowBandwidth
+Disallow: /*FuseAction
+Disallow: /*RSS.Feed
+Disallow: /*Rss.Feed
+Disallow: /*start=
+Disallow: /*q=
+Disallow: /*print=
+Disallow: /*Print=
+Disallow: /*IsTextOnly=

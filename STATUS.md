@@ -153,18 +153,18 @@ Test untouched candidates starting with MIT Election Lab county presidential ret
 
 - **State:** running
 - **Run:** 20261203T022819Z-35c5d659
-- **Updated (UTC):** 2026-12-03T03:58:26.320506+00:00
-- **Completed work units:** 11
-- **Source progress:** 47/61 investigated; 33 Ready; 8 Deferred; 5 Needs Luke; 0 No route; 1 Out
+- **Updated (UTC):** 2026-12-03T04:05:19.733201+00:00
+- **Completed work units:** 12
+- **Source progress:** 50/61 investigated; 36 Ready; 8 Deferred; 5 Needs Luke; 0 No route; 1 Out
 - **Run report path:** results/20261203T022819Z-35c5d659.md
-- **Run API estimate:** $31.936221
-- **Project API estimate:** $94.621724
+- **Run API estimate:** $34.977523
+- **Project API estimate:** $97.663027
 
 **Latest source investigations (subject to coordinator review)**
 
-Row 47: complete. Recommend Ready by the Census Bureau’s public Summary File route. The 2020–2024 ACS table returned 3,199 distinct county and county-equivalent records across all 50 states, DC, and Puerto Rico, including all nine Connecticut planning regions. The 2021–2025 five-year release was still listed as TBD. Two documentation URLs returned 404; neither blocks the tested route. The 2024 complete archive is 12.37 GB by headers only. Earlier release dates, full-period storage, and complete suppression rules remain unverified. The 24-field record, response hashes, size limits, and county sample checks passed.
-Row 49: partial. Source API-call limit reached. Preserved artifacts require review.
-Row 50: partial. Source API-call limit reached. Preserved artifacts require review.
+Row 51: complete. Recommend Needs Luke. MIT Election Data and Science Lab identifies Harvard Dataverse DOI 10.7910/DVN/VOQCHQ as the official deposit. Dataverse verifies CC0 1.0 and county presidential returns spanning 2000–2024, including the 2020 and 2024 cycles. The version history lists 17 releases dated within 2017–2025 and none before January 2017. Both returns file HEAD requests returned HTTP 400. The methodology request confirmed a required guestbook, whose published configuration requires name, email, institution, and position. No vote or methodology file was obtained. Jurisdiction coverage, county definitions, and suppression remain unverified. The 24-field record, 24 request records, 22 response hashes, release inventory, size cap, and credential scan passed.
+Row 52: complete. Recommend Ready for row 52. The official Senate workbook returned HTTP 200 without credentials or consent. The publisher requests citation and states no other reuse restriction for the workbook. The April 11, 2018 release is a single cross-section, not an annual series. The verified workbook contains 3,142 distinct county and county-equivalent FIPS codes across all 50 states and DC, with no territories. It has 2,992 numerical index scores and 150 blanks. The workbook has 95 main scores without an all-four-subindices score; the report describes 103 scores obtained by omitting violent crime. The reason for the difference remains unverified. The linked record documents alternate-route failures, exact attribution, request logs, and validation. All saved response hashes and size checks passed. Credential-pattern scans found no matches.
+Row 53: partial. Source API-call limit reached. Preserved artifacts require review.
 
 **Reason**
 

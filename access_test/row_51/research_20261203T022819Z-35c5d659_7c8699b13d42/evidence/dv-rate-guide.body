@@ -1,0 +1,433 @@
+
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Rate Limiting &#8212; Dataverse.org</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/bootstrap-sphinx.css?v=4468db6d" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=fd3f3429" />
+    <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=a5c4661c" />
+    <link rel="stylesheet" type="text/css" href="../_static/../_font/fontawesome/css/all.min.css?v=76f13783" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <script src="../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../_static/documentation_options.js?v=30d94236"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/../_font/fontawesome/js/all.min.js?v=5878f840"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script src="../_static/js/jquery-3.5.1.min.js"></script>
+    <script src="../_static/js/jquery-ui.min.js"></script>
+    <script src="../_static/bootstrap-3.4.1/js/bootstrap.min.js"></script>
+    <script src="../_static/js/jquery-fix.js"></script>
+    <script src="../_static/bootstrap-sphinx.js"></script>
+    <script src="../_static/navbarscroll.js"></script>
+    <script src="../_static/dv_rebind_bootstrap_ui.js"></script>
+<link type="text/css" rel="stylesheet" href="../_static/fontcustom.css" />
+<link type="text/css" rel="stylesheet" href="../_static/socicon.css" />
+<link type="text/css" rel="stylesheet" href="../_static/theme.css" />
+<link type="text/css" rel="stylesheet" href="../_static/primefaces.css" />
+<link type="text/css" rel="stylesheet" href="../_static/docsdataverse_org.css" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link type="image/png" rel="icon" href="../_static/images/favicondataverse.png" />
+
+  </head><body>
+
+  <div id="navbar" class="navbar navbar-default navbar-fixed-top">
+    <div class="container">
+      <div class="navbar-header">
+        <!-- .btn-navbar is used as the toggle for collapsed navbar content -->
+        <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".nav-collapse">
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+        </button>
+        <a class="navbar-brand" href="../index.html">
+          Dataverse Guides</a>
+        <span class="navbar-text navbar-version pull-left"><b><a href="../versions.html">v6.12.1</a></b></span>
+      </div>
+
+        <div class="collapse navbar-collapse nav-collapse">
+          <ul class="nav navbar-nav">
+            
+                <li><a href="https://dataverse.org">About Dataverse</a></li>
+            
+            
+              <li class="dropdown globaltoc-container">
+<!-- Comment out "Site" from navbar (we list guides in the sidebar anyway) -->
+<!--
+  <a role="button"
+     id="dLabelGlobalToc"
+     data-toggle="dropdown"
+     data-target="#"
+     href="../index.html">Site <b class="caret"></b></a>
+-->
+  <ul class="dropdown-menu globaltoc"
+      role="menu"
+      aria-labelledby="dLabelGlobalToc"><ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../quickstart/index.html">Quickstart Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart/what-is-dataverse.html">What is Dataverse?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart/publish-a-dataset.html">Publish a Dataset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart/publish-a-collection.html">Publish a Collection</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../user/index.html">User Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../user/account.html">Account Creation + Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user/find-use-data.html">Finding and Using Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user/dataverse-management.html">Dataverse Collection Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user/dataset-management.html">Dataset + File Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user/tabulardataingest/index.html">Tabular Data File Ingest</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../user/tabulardataingest/supportedformats.html">Supported File Formats</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/tabulardataingest/ingestprocess.html">Tabular Data, Representation, Storage and Ingest</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/tabulardataingest/spss.html">SPSS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/tabulardataingest/stata.html">Stata</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/tabulardataingest/rdata.html">R Data Format</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/tabulardataingest/excel.html">Excel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user/tabulardataingest/csv-tsv.html">CSV/TSV</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../user/appendix.html">Appendix</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Admin Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="features.html">Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dashboard.html">Dashboard</a></li>
+<li class="toctree-l2"><a class="reference internal" href="external-tools.html">External Tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="discoverability.html">Discoverability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="harvestclients.html">Managing Harvesting Clients</a></li>
+<li class="toctree-l2"><a class="reference internal" href="harvestserver.html">Managing Harvesting Server and Sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="metadatacustomization.html">Metadata Customization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="metadataexport.html">Metadata Export</a></li>
+<li class="toctree-l2"><a class="reference internal" href="timers.html">Dataverse Installation Application Timers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="make-data-count.html">Make Data Count</a></li>
+<li class="toctree-l2"><a class="reference internal" href="integrations.html">Integrations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user-administration.html">User Administration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dataverses-datasets.html">Managing Datasets and Dataverse Collections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="solr-search-index.html">Solr Search Index</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ip-groups.html">IP Groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mail-groups.html">Mail Domain Groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="collectionquotas.html">Storage Quotas for Collections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="monitoring.html">Monitoring</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Rate Limiting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reporting-tools-and-queries.html">Reporting Tools and Common Queries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="maintenance.html">Maintenance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="backups.html">Backups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="big-data-administration.html">Scaling Dataverse with Data Size</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../ai/index.html">AI Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">API Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../api/intro.html">Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/getting-started.html">Getting Started with APIs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/auth.html">API Tokens and Authentication</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/search.html">Search API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/dataaccess.html">Data Access API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/native-api.html">Native API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/metrics.html">Metrics API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/sword.html">SWORD API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/client-libraries.html">Client Libraries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/external-tools.html">Building External Tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/curation-labels.html">Dataset Curation Status API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/linkeddatanotification.html">Linked Data Notification API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/apps.html">Apps</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/changelog.html">API Changelog (Breaking Changes)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../installation/index.html">Installation Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../installation/intro.html">Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/prep.html">Preparation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/prerequisites.html">Prerequisites</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/installation-main.html">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/config.html">Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/big-data-support.html">Big Data Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/upgrading.html">Upgrading</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/shibboleth.html">Shibboleth</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/oauth2.html">OAuth Login Options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/oidc.html">OpenID Connect Login Options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/orcid.html">ORCID Integration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/external-tools.html">External Tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/localcontexts.html">LocalContexts Integration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/advanced.html">Advanced Installation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../contributor/index.html">Contributor Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../contributor/documentation.html">Writing Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../contributor/code.html">Contributing Code</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../developers/index.html">Developer Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../developers/intro.html">Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/dev-environment.html">Development Environment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/windows.html">Windows Development</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/tips.html">Tips</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/version-control.html">Version Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/sql-upgrade-scripts.html">SQL Upgrade Scripts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/testing.html">Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/api-design.html">API Design</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/security.html">Security</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/performance.html">Performance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/dependencies.html">Dependency Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/debugging.html">Debugging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/coding-style.html">Coding Style</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/configuration.html">Consuming Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/deployment.html">Deployment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/containers.html">Docker, Kubernetes, and Containers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/making-releases.html">Making Releases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/making-library-releases.html">Making Library Releases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/metadataexport.html">Metadata Export Formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/tools.html">Tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/unf/index.html">Universal Numerical Fingerprint (UNF)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../developers/unf/unf-v3.html">UNF Version 3</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developers/unf/unf-v5.html">UNF Version 5</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developers/unf/unf-v6.html">UNF Version 6</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/make-data-count.html">Make Data Count</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/remote-users.html">Shibboleth, OAuth and OIDC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/geospatial.html">Geospatial Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/selinux.html">SELinux</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/aux-file-support.html">Auxiliary File Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/s3-direct-upload-api.html">Direct DataFile Upload/Replace API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/globus-api.html">Globus Transfer API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/dataset-semantic-metadata-api.html">Dataset Semantic Metadata API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/dataset-migration-api.html">Dataset Migration API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/workflows.html">Workflows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/fontcustom.html">Font Custom</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/classic-dev-env.html">Classic Dev Environment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/search-services.html">Search Services</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/testing/fixtures.html">Fixtures For Tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developers/testing/performance.html">Performance Testing</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../container/index.html">Container Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../container/intro.html">Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../container/running/index.html">Running Dataverse in Docker</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../container/running/production.html">Production</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../container/running/demo.html">Demo or Evaluation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../container/running/metadata-blocks.html">Editing Metadata Blocks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../container/running/github-action.html">GitHub Action</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../container/running/frontend-dev.html">Frontend Development</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../container/running/backend-dev.html">Backend Development</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../container/dev-usage.html">Development Usage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../container/base-image.html">Base Image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../container/app-image.html">Application Image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../container/configbaker-image.html">Config Baker Image</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../style/index.html">Style Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../style/foundations.html">Foundations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../style/patterns.html">Patterns</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../style/text.html">Text</a></li>
+</ul>
+</li>
+</ul>
+</ul>
+</li>
+              
+                <li class="dropdown">
+<!-- Comment out "Page" from navbar (we put contents on every page anyway) -->
+<!--
+  <a role="button"
+     id="dLabelLocalToc"
+     data-toggle="dropdown"
+     data-target="#"
+     href="#">Page <b class="caret"></b></a>
+-->
+  <ul class="dropdown-menu localtoc"
+      role="menu"
+      aria-labelledby="dLabelLocalToc"><ul>
+<li><a class="reference internal" href="#">Rate Limiting</a><ul>
+<li><a class="reference internal" href="#configuration">Configuration</a></li>
+<li><a class="reference internal" href="#statistics">Statistics</a></li>
+</ul>
+</li>
+</ul>
+</ul>
+</li>
+              
+            
+            
+              
+                <!-- comment out "prev" and "next" buttons -->
+                <!--
+                
+  <li>
+    <a href="monitoring.html" title="Previous Chapter: Monitoring"><span class="glyphicon glyphicon-chevron-left visible-sm"></span><span class="hidden-sm hidden-tablet">&laquo; Monitoring</span>
+    </a>
+  </li>
+  <li>
+    <a href="reporting-tools-and-queries.html" title="Next Chapter: Reporting Tools and Common Queries"><span class="glyphicon glyphicon-chevron-right visible-sm"></span><span class="hidden-sm hidden-tablet">Reporting Too... &raquo;</span>
+    </a>
+  </li>
+                -->
+              
+            
+            
+            
+            
+          </ul>
+
+          
+            
+<form class="navbar-form navbar-right" action="../search.html" method="get">
+ <div class="form-group">
+  <input type="text" name="q" class="form-control" placeholder="Search" />
+ </div>
+  <input type="hidden" name="check_keywords" value="yes" />
+  <input type="hidden" name="area" value="default" />
+</form>
+          
+        </div>
+    </div>
+  </div>
+
+<div class="container">
+  <div class="row">
+      <div class="col-md-3">
+        <div id="sidebar" class="bs-sidenav" role="complementary">
+<form action="../search.html" method="get">
+ <div class="form-group">
+  <input type="text" name="q" class="form-control" placeholder="Search" aria-label="Search"/>
+ </div>
+  <input type="hidden" name="check_keywords" value="yes" />
+  <input type="hidden" name="area" value="default" />
+</form><ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../quickstart/index.html">Quickstart Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user/index.html">User Guide</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Admin Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="features.html">Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dashboard.html">Dashboard</a></li>
+<li class="toctree-l2"><a class="reference internal" href="external-tools.html">External Tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="discoverability.html">Discoverability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="harvestclients.html">Managing Harvesting Clients</a></li>
+<li class="toctree-l2"><a class="reference internal" href="harvestserver.html">Managing Harvesting Server and Sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="metadatacustomization.html">Metadata Customization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="metadataexport.html">Metadata Export</a></li>
+<li class="toctree-l2"><a class="reference internal" href="timers.html">Dataverse Installation Application Timers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="make-data-count.html">Make Data Count</a></li>
+<li class="toctree-l2"><a class="reference internal" href="integrations.html">Integrations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user-administration.html">User Administration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dataverses-datasets.html">Managing Datasets and Dataverse Collections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="solr-search-index.html">Solr Search Index</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ip-groups.html">IP Groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mail-groups.html">Mail Domain Groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="collectionquotas.html">Storage Quotas for Collections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="monitoring.html">Monitoring</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Rate Limiting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reporting-tools-and-queries.html">Reporting Tools and Common Queries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="maintenance.html">Maintenance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="backups.html">Backups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="big-data-administration.html">Scaling Dataverse with Data Size</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../ai/index.html">AI Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">API Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation/index.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contributor/index.html">Contributor Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developers/index.html">Developer Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../container/index.html">Container Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../style/index.html">Style Guide</a></li>
+</ul>
+
+        </div>
+      </div>
+    <div class="col-md-9 content" role="main">
+      
+  <section id="rate-limiting">
+<h1>Rate Limiting<a class="headerlink" href="#rate-limiting" title="Link to this heading"><i class="fas fa-link"></i></a></h1>
+<nav class="contents local" id="contents">
+<p class="topic-title">Contents:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#configuration" id="id1">Configuration</a></p></li>
+<li><p><a class="reference internal" href="#statistics" id="id2">Statistics</a></p></li>
+</ul>
+</nav>
+<section id="configuration">
+<h2><a class="toc-backref" href="#id1" role="doc-backlink">Configuration</a><a class="headerlink" href="#configuration" title="Link to this heading"><i class="fas fa-link"></i></a></h2>
+<p>Rate limiting is used to prevent users from over taxing the system either deliberately or by runaway automated processes.
+Rate limiting can be configured on a tier level with tier 0 being reserved for guest users and tiers 1-any for authenticated users. New users are defaulted to tier 1.
+Superuser accounts are exempt from rate limiting.
+Rate limits can be imposed on command APIs by configuring the tier, the command, and the hourly limit in the database.
+Two database settings configure the rate limiting.
+Note: If either of these settings exist in the database rate limiting will be enabled (note that a Payara restart is required for the :RateLimitingDefaultCapacityTiers setting to take effect). If neither setting exists rate limiting is disabled.</p>
+<ul class="simple">
+<li><p>:RateLimitingDefaultCapacityTiers is the number of calls allowed per hour if the specific command is not configured. The values represent the number of calls per hour per user for tiers 0,1,…
+A value of -1 can be used to signify no rate limit. Tiers not specified in this setting will default to <cite>-1</cite> (No Limit). I.e., -d “10000” is equivalent to -d “10000,-1,-1,…”</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>http://localhost:8080/api/admin/settings/:RateLimitingDefaultCapacityTiers<span class="w"> </span>-X<span class="w"> </span>PUT<span class="w"> </span>-d<span class="w"> </span><span class="s1">&#39;10000,20000&#39;</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>:RateLimitingCapacityByTierAndAction is a JSON object specifying the rate by tier and a list of actions (commands). This allows for more control over the rate limit of individual API command calls.
+In the following example, calls made by a guest user (tier 0) for API GetLatestPublishedDatasetVersionCommand is further limited to only 10 calls per hour, while an authenticated user (tier 1) will be able to make 30 calls per hour to the same API.</p></li>
+</ul>
+<p><a class="reference download internal" download="" href="../_downloads/96e2857df1230123742eca063d94cf0a/rate-limit-actions-setting.json"><code class="xref download docutils literal notranslate"><span class="pre">rate-limit-actions.json</span></code></a>  Example JSON for RateLimitingCapacityByTierAndAction</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>http://localhost:8080/api/admin/settings/:RateLimitingCapacityByTierAndAction<span class="w"> </span>-X<span class="w"> </span>PUT<span class="w"> </span>-d<span class="w"> </span><span class="s1">&#39;[{&quot;tier&quot;: 0, &quot;limitPerHour&quot;: 10, &quot;actions&quot;: [&quot;GetLatestPublishedDatasetVersionCommand&quot;, &quot;GetPrivateUrlCommand&quot;, &quot;GetDatasetCommand&quot;, &quot;GetLatestAccessibleDatasetVersionCommand&quot;]}, {&quot;tier&quot;: 0, &quot;limitPerHour&quot;: 1, &quot;actions&quot;: [&quot;CreateGuestbookResponseCommand&quot;, &quot;UpdateDatasetVersionCommand&quot;, &quot;DestroyDatasetCommand&quot;, &quot;DeleteDataFileCommand&quot;, &quot;FinalizeDatasetPublicationCommand&quot;, &quot;PublishDatasetCommand&quot;]}, {&quot;tier&quot;: 1, &quot;limitPerHour&quot;: 30, &quot;actions&quot;: [&quot;CreateGuestbookResponseCommand&quot;, &quot;GetLatestPublishedDatasetVersionCommand&quot;, &quot;GetPrivateUrlCommand&quot;, &quot;GetDatasetCommand&quot;, &quot;GetLatestAccessibleDatasetVersionCommand&quot;, &quot;UpdateDatasetVersionCommand&quot;, &quot;DestroyDatasetCommand&quot;, &quot;DeleteDataFileCommand&quot;, &quot;FinalizeDatasetPublicationCommand&quot;, &quot;PublishDatasetCommand&quot;]}]&#39;</span>
+</pre></div>
+</div>
+</section>
+<section id="statistics">
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">Statistics</a><a class="headerlink" href="#statistics" title="Link to this heading"><i class="fas fa-link"></i></a></h2>
+<p>In order to monitor the rate limiting cache for investigative purposes there is a stats endpoint which returns CSV formatted text.</p>
+<p>The CSV contains multiple lists.</p>
+<ul class="simple">
+<li><p>The first list contains the username:command, and number of tokens remaining. This list is sorted by the values and has the header “#&lt;username&gt;:&lt;command&gt;, &lt;available tokens&gt;”.</p></li>
+<li><p>The second list contains username:command, last updated timestamp in minutes, and delta minutes before now. The header for this list is “#&lt;username&gt;:&lt;command&gt;, &lt;timestamp&gt;, &lt;delta minutes&gt; ## deltaMinutesFilter=1”. This list can be filtered to show only the entries with updates within the deltaMinutesFilter requested. (“## deltaMinutesFilter=n” will be added to the header when the filter is included in the call.</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>http://localhost:8080/api/admin/rateLimitStats
+curl<span class="w"> </span>http://localhost:8080/api/admin/rateLimitStats?deltaMinutesFilter<span class="o">=</span><span class="m">10</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+      <!-- Previous button -->
+        <a href="monitoring.html" title="Previous Chapter: Monitoring"><span class="glyphicon glyphicon-chevron-left visible-sm"></span><span class="hidden-sm hidden-tablet">&laquo;Previous</span>
+        </a>
+      <!-- Next button -->
+        <a href="reporting-tools-and-queries.html" title="Next Chapter: Reporting Tools and Common Queries" style="float: right;"><span class="glyphicon glyphicon-chevron-right visible-sm"></span><span class="hidden-sm hidden-tablet">Next&raquo</span>
+        </a>
+    </div>
+      
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <p class="pull-right">
+      <a href="#">Back to top</a>
+      
+        <br/>
+        
+<div id="sourcelink">
+  <a href="../_sources/admin/rate-limiting.rst.txt"
+     rel="nofollow">Source</a>
+</div>
+      
+    </p>
+      <p>Developed at the <a href="http://www.iq.harvard.edu/" title="Institute for Quantitative Social Science" target="_blank">Institute for Quantitative Social Science</a>  &nbsp;|&nbsp;  Code available at <a href="https://github.com/IQSS/dataverse" title="Dataverse on GitHub" target="_blank"><span class="socicon socicon-github"></span></a> &nbsp;|&nbsp; Created using <a href="https://www.sphinx-doc.org" title="Sphinx" target="_blank">Sphinx</a> 7.4.0<br/>Last updated on Oct 09, 2026 &nbsp;|&nbsp; Dataverse v. 6.12.1 &nbsp;|&nbsp; View the <a href="http://guides.dataverse.org/en/latest/" title="Dataverse Guides">latest version of Dataverse Guides</a></p>
+        <p>Copyright &#169; 2026, The President &amp; Fellows of Harvard College</p> 
+  </div>
+</footer>
+<script>
+    $jqTheme(document).ready(function () {
+        // Rebind bootstrap UI components
+        bind_bsui_components();
+    });
+</script>
+
+  </body>
+</html>

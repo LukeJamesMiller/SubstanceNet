@@ -1,0 +1,551 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!-- [if lt IE 7]> <html lang="en" class="ie6 oldie"> <![endif] --><!-- [if IE 7]>    <html lang="en" class="ie7 oldie"> <![endif] --><!-- [if IE 8]>    <html lang="en" class="ie8 oldie"> <![endif] --><!-- [if gt IE 8]> <! --><html lang="en" class="">
+<!-- <![endif] -->
+<head>
+<META http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="object" content="internetpolicy.xml">
+<meta name="version" content="18.1">
+<meta name="path" content="/Company Home/Sites/senategov/documentLibrary/Senate.gov/usage">
+<meta name="date" content="Wednesday, August 26, 2026">
+<meta name="time" content="1:05:44 PM EDT">
+<meta name="keywords" content="internet">
+<meta name="bucket" content="art">
+<meta name="description" content="Internet Services and Technology Resources Usage Rules">
+<title>U.S. Senate: Internet Services and Technology Resources Usage Rules</title>
+<link type="image/x-icon" rel="shortcut icon" href="/resources/images/us_sen.ico">
+<link rel="stylesheet" href="/resources/styles/bootstrap.min.css">
+<link type="text/css" rel="stylesheet" href="/resources/styles/boilerplate.css">
+<link type="text/css" rel="stylesheet" href="/resources/styles/main-desk.css">
+<link type="text/css" rel="stylesheet" href="/resources/styles/nav_menu.css">
+<link type="text/css" rel="stylesheet" href="/resources/styles/skdslider.css">
+<link rel="stylesheet" href="/resources/fonts/css/font-awesome.min.css">
+<link type="text/css" rel="stylesheet" href="/resources/styles/print.css">
+<link type="text/css" rel="stylesheet" href="/resources/styles/content.css">
+<link rel="stylesheet" href="/resources/assets/css/styles.css">
+<script src="/resources/scripts/jquery-1.11.3.min.js"></script><script src="/resources/scripts/main.js"></script><script type="text/javascript">
+function MM_jumpMenu(targ,selObj,restore){ //v3.0
+  eval(targ+".location='"+selObj.options[selObj.selectedIndex].value+"'");
+  if (restore) selObj.selectedIndex=0;
+}
+</script>
+</head>
+<body onload="myFunction()">
+<section class="width-full bg-white height-4">
+<div></div>
+</section>
+<section class="custom-sticky-0">
+<div class="padding-x-3 mobile:padding-x-3 desktop:padding-x-3 topbar-with-components">
+<div class="default-container padding-y-105">
+<div class="grid-row grid-gap-1 desktop:grid-gap-3 flex-row flex-align-center">
+<div><img class="us-flag width-6" src="/resources/assets/usFlag.png" alt="U.S. Flag"></div>
+<div>
+<form name="findSenators" method="post">
+ <label for="findsenator" class="usa-sr-only">Select your state</label>
+        <select class="usa-select cursor-pointer radius-pill" name="options" id="findsenator" onChange="MM_jumpMenu('parent',this,0)">
+                <option value="/states/">Find Your Senators</option>
+                <option value="/states/AL/intro.htm">Alabama</option>
+                <option value="/states/AK/intro.htm">Alaska</option>
+                <option value="/states/AZ/intro.htm">Arizona</option>
+                <option value="/states/AR/intro.htm">Arkansas</option>
+                <option value="/states/CA/intro.htm">California</option>
+                <option value="/states/CO/intro.htm">Colorado</option>
+                <option value="/states/CT/intro.htm">Connecticut</option>
+                <option value="/states/DE/intro.htm">Delaware</option>
+                <option value="/states/FL/intro.htm">Florida</option>
+                <option value="/states/GA/intro.htm">Georgia</option>
+                <option value="/states/HI/intro.htm">Hawaii</option>
+                <option value="/states/ID/intro.htm">Idaho</option>
+                <option value="/states/IL/intro.htm">Illinois</option>
+                <option value="/states/IN/intro.htm">Indiana</option>
+                 <option value="/states/IA/intro.htm">Iowa</option>
+                <option value="/states/KS/intro.htm">Kansas</option>
+                <option value="/states/KY/intro.htm">Kentucky</option>
+                <option value="/states/LA/intro.htm">Louisiana</option>
+                <option value="/states/ME/intro.htm">Maine</option>
+                <option value="/states/MD/intro.htm">Maryland</option>
+                <option value="/states/MA/intro.htm">Massachusetts</option>
+                <option value="/states/MI/intro.htm">Michigan</option>
+                <option value="/states/MN/intro.htm">Minnesota</option>
+                <option value="/states/MS/intro.htm">Mississippi</option>
+                <option value="/states/MO/intro.htm">Missouri</option>
+                <option value="/states/MT/intro.htm">Montana</option>
+                <option value="/states/NE/intro.htm">Nebraska</option>
+                <option value="/states/NV/intro.htm">Nevada</option>
+                <option value="/states/NH/intro.htm">New Hampshire</option>
+                <option value="/states/NJ/intro.htm">New Jersey</option>
+                <option value="/states/NM/intro.htm">New Mexico</option>
+                <option value="/states/NY/intro.htm">New York</option>
+                <option value="/states/NC/intro.htm">North Carolina</option>
+                <option value="/states/ND/intro.htm">North Dakota</option>
+                <option value="/states/OH/intro.htm">Ohio</option>
+                <option value="/states/OK/intro.htm">Oklahoma</option>
+                <option value="/states/OR/intro.htm">Oregon</option>
+                <option value="/states/PA/intro.htm">Pennsylvania</option>
+                <option value="/states/RI/intro.htm">Rhode Island</option>
+                <option value="/states/SC/intro.htm">South Carolina</option>
+                <option value="/states/SD/intro.htm">South Dakota</option>
+                <option value="/states/TN/intro.htm">Tennessee</option>
+                <option value="/states/TX/intro.htm">Texas</option>
+                <option value="/states/UT/intro.htm">Utah</option>
+                <option value="/states/VT/intro.htm">Vermont</option>
+                <option value="/states/VA/intro.htm">Virginia</option>
+                <option value="/states/WA/intro.htm">Washington</option>
+                <option value="/states/WV/intro.htm">West Virginia</option>
+                <option value="/states/WI/intro.htm">Wisconsin</option>
+                <option value="/states/WY/intro.htm">Wyoming</option>
+        </select>
+         </form>
+</div>
+
+<div class="display-none mobile:display-none desktop:display-block">
+<section class="activity-buttons">
+<button type="button" class="usa-button radius-pill"><a target="_blank" id="floorlink"><span class="recent-floor-activity-label"></span></a></button>
+</section>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section>
+<div class="padding-top-1 tablet:padding-top-6 section-senate-banner bg-no-repeat bg-cover width-full ">
+<div class="padding-x-3">
+<div class="default-container">
+<a href="/"><img src="/resources/assets/senate_logo.png" class="cursor-pointer"></a>
+</div>
+</div>
+</div>
+</section>
+<section class="display-block tablet:display-block desktop:display-none custom-sticky-1">
+<div style="background-color: #477fa7;">
+<mobile-menu-component></mobile-menu-component>
+</div>
+</section>
+<app-main-menu active-menu="art-artifacts-toggle"></app-main-menu>
+<div class="default-container">
+<section style="background-color: #c6cace;" class="display-block desktop:display-none">
+<div class="padding-2 display-flex flex-justify-center">
+<section class="activity-buttons">
+<button type="button" class="usa-button radius-pill-mobile"><a target="_blank" id="floorlink_mobile"><span class="contentdata_mobile"></span></a></button>
+</section>
+</div>
+</section>
+</div>
+<main class="gridContainer clearfix default-container">
+<div id="secondary_col2" class="fluid">
+<section class="fluid " id="senators_header">
+<div style="padding-bottom:20px; float:left;">
+<!DOCTYPE div PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<div>
+<a href="/">Home</a>
+<span style="font-size: 20px;"> » </span>
+<a href="/about/index.htm">About</a>
+</div>
+
+</div>
+<div id="h1_action_icons" class="fluid"><a href="javascript:if(window.print)window.print()"><i class="fa fa-print"></i></a>
+    <!--<a href="index.html"><i class="fa fa-share"></i></a>-->
+</div>
+<div style="clear:both"></div>
+<h1>Internet Services and Technology Resources Usage Rules</h1>
+</section>
+<!--
+      BEGIN MAIN
+    -->
+<span tabindex="-1" id="skip"></span><a name="#top"></a>
+<div class="contenttext">
+<p align="center">Adopted by the Committee on Rules and Administration on Nov. 9, 2015</p>
+<hr />
+<ol style="margin-left: 5px;">
+<li><strong>DEFINITIONS</strong> <br />For purposes of these Rules, the following terms shall have the meaning specified &ndash;
+<ol>
+<li><span style="text-decoration: underline;">Senate Office</span>. Means &ndash;
+<ol>
+<li>A Member or Member office;</li>
+<li>A Committee Chair, Committee Ranking Member or Committee office;</li>
+<li>Senate Officers; and</li>
+<li>Leadership Offices.</li>
+</ol>
+</li>
+<li><span style="text-decoration: underline;">Senate Rules Committee</span>. Means the U.S. Senate Committee on Rules and Administration.</li>
+<li><span style="text-decoration: underline;">Senate Internet Services</span>. Include, but are not limited to, the Senate Computer Network, World Wide Web, electronic mail, blogs, Podcasts, and streaming media used for official purposes.</li>
+<li><span style="text-decoration: underline;">Senate Technology Resources</span>. Include, but are not limited to, &ndash;
+<ol>
+<li>Hardware such as servers, computers, laptops, telephones, cell phones, wireless devices, and software that are owned, managed, maintained, leased, or otherwise provided by the U.S. Senate or a Senate office; and</li>
+<li>Handheld communications devices, including tablet computers, and associated information technology services, including dual use devices that meet the limited exception provided by the Senate Select Committee on Ethics.</li>
+</ol>
+</li>
+<li><span style="text-decoration: underline;">Official Senate Office Website</span>. Means a website supported by Senate resources and dedicated to official business of the Senate Office.</li>
+<li>Official Third-Party Website. A Third-Party Website means any website or online application, profile, or channel residing outside of the Senate.gov domain and available to the general public, including but not limited to social media (<em>e.g.</em>, Facebook, Twitter, etc.). An Official Third-Party Website is a Third-Party Website that a Senate Office uses for official business pursuant to these rules.</li>
+<li><span style="text-decoration: underline;">Official Website</span>. Means an Official Senate Office Website or Official Third-Party Website.</li>
+<li><span style="text-decoration: underline;">Official Business</span>. Means activities and duties which directly or indirectly pertain to the legislative process or to any congressional representative functions generally, or to the functioning, working, or operating of the Congress and the performance of official duties in connection therewith, and shall include, but not be limited to, the conveying of information to the public, and the requesting and collection of the views of the public (including through surveys, opinion polls, and web data analytics), or the views and information of other governmental entities, as a guide or a means of assistance in the performance of those functions.</li>
+<li><span style="text-decoration: underline;">Campaign Purposes</span>. Include, but are not limited to, &ndash;
+<ol>
+<li>Solicitation of political support for the sender or any other person or political party, or a vote or financial assistance for any candidate for any political office; or</li>
+<li>Matter which mentions a Member or a staff member of a Member as a candidate for political office, or which constitutes electioneering, or which advocates the election or defeat of any individuals, or a political party.</li>
+</ol>
+</li>
+<li><span style="text-decoration: underline;">Commercial Purposes</span>. Include, but are not limited to, direct or indirect pursuit of private commercial business activities or profit-making ventures or advertising therefor, direct or indirect solicitation of funds or the purchase of goods or services, and identification and solicitation of investors or other sources of capital for for-profit enterprises.</li>
+<li><span style="text-decoration: underline;">Fundraising Purposes</span>. Include, but are not limited to, direct or indirect solicitation of funds, pledges or other types of contributions, e.g., for political parties or campaigns, nonprofit or charitable organizations, or disaster or humanitarian relief efforts.</li>
+<li><span style="text-decoration: underline;">Promotional Purposes</span>. Include, but are not limited to, publicizing or advertising a product, organization, institution, or venture so as to increase sales or public awareness.</li>
+</ol>
+</li>
+<!-- 2 -->
+<li><strong>SCOPE, RESPONSIBILITIES, AND PROHIBITED USES</strong>
+<ol>
+<li><span style="text-decoration: underline;">Official Business Use Only</span>. Use of Senate Internet Services and Senate technology resources is for activities and duties directly connected with the official business of the Senate.</li>
+<li><span style="text-decoration: underline;">Prohibited Uses</span>. Use of Senate Internet Services and Senate technology resources for campaign, fundraising, commercial, or promotional purposes is prohibited, except for authorized "dual use devices" which, subject to certain restrictions,&nbsp;may be used for both campaign and official business purposes.&nbsp;</li>
+<li><span style="text-decoration: underline;">Use of Official Websites</span>. Information provided on or through an Official Website must relate to activities and duties directly connected with the official and&nbsp;representational business of the Senate.</li>
+<li><span style="text-decoration: underline;">Oversight of Internet and Information Security</span>. It is the responsibility of each Senate office to oversee the use of Senate Internet Services and Senate technology resources by that office and to ensure their use is consistent with the requirements of these Rules and applicable laws and regulations. The office has sole responsibility for effectively applying and complying with information security guidelines set out by the Senate Sergeant-At-Arms.</li>
+<li><span style="text-decoration: underline;">Decorum Rule</span>. Use of Senate Internet Services and Senate technology resources to impute to another Senator or to other Senators any conduct or motive unworthy or unbecoming a Senator, or to refer offensively to any State of the Union, is prohibited.</li>
+<li><span style="text-decoration: underline;">Personal Use</span>. Senate Internet Services and Senate technology resources are provided for the conduct of official business. Personal use is permitted on a <em>de minimis</em> basis only in a manner that does not supersede or contradict these Rules such as the general rule prohibiting the use of Senate Internet Resources and Senate technology resources for campaign, fundraising, commercial and promotional purposes.</li>
+</ol>
+</li>
+<!-- 3 -->
+<li><strong>OFFICIAL SENATE OFFICE WEBSITES</strong>
+<ol>
+<li><span style="text-decoration: underline;">Host Domain</span>. An Official Senate Office Website must be located in the "senate.gov" host domain.</li>
+<li><span style="text-decoration: underline;">URL Name</span>. The URL name of an Official Senate Office Website located in the "senate.gov" domain is limited to one of the following formulations &ndash;
+<ol>
+<li><span style="text-decoration: underline;">Member Website</span>. Must contain the Member's last name.</li>
+<li><span style="text-decoration: underline;">Committee or Senate Officer Website, including a Committee website maintained by the Committee Chair or the Committee Ranking Member</span>. Must contain the name of the Committee or title of the Senate Officer.</li>
+<li><span style="text-decoration: underline;">Leadership Offices</span>. Must contain the name of, or acronym for, the office. For example, the offices of the Senate Majority Leader, Senate Minority Leader, Senate Majority Whip and Senate Minority Whip websites may utilize: Majority Leader, Majority Whip, Minority Leader, Minority Whip, Republican Leader, Republican Whip, Democratic Leader, Democratic Whip, as appropriate, to access the website directly or via a URL redirection. Web domains are to be surrendered in the event of a change in leadership.</li>
+</ol>
+</li>
+<li><span style="text-decoration: underline;">Task Force, Caucus, and Issue-Oriented Websites</span>. Use of the "senate.gov" host domain for task force, caucus, or other issue-oriented websites is prohibited. However, this does not prohibit a Member from referencing such issues or a task force on an Official Website.</li>
+<li><span style="text-decoration: underline;">Senate Staff</span>. Senate staff are prohibited from establishing or maintaining an Official Senate Office Website in their own name in the "senate.gov" domain.</li>
+</ol>
+</li>
+<!-- 4 -->
+<li><strong>OFFICIAL THIRD-PARTY WEBSITES AND OFFICIAL ACCOUNTS</strong>
+<ol>
+<li><span style="text-decoration: underline;">In General</span>. A Senate office may maintain an official account or official public profile for each Official Third-Party Website.</li>
+<li>The Senate Rules Committee maintains a non-exhaustive list of approved sites that have a terms-of-service agreement with the Senate. Use of an Official Third- Party Website not on the approved list may be restricted for security reasons and/or for failure to comply with applicable Senate rules and regulations.</li>
+<li>An Official Third-Party Website shall identify itself as follows &ndash;
+<ol>
+<li><span style="text-decoration: underline;">Member</span>. The username, display name, or title of the Member's website must include the title "U.S. Senator" or an abbreviation thereof and the Member's last name.</li>
+<li><span style="text-decoration: underline;">Committee</span>. The username, display name, or title of the website, including one maintained by the Committee Chair or the Committee Ranking Member, must include the name of the Committee or an abbreviation thereof, but may not include a Member's name.</li>
+<li><span style="text-decoration: underline;">Senate Officer</span>. The username, display name, or title of a Senate Officer's website must include the name of the Office or an abbreviation thereof, but may not include the Officer's name.</li>
+<li><span style="text-decoration: underline;">Leadership Office</span>. The username, display name, or title of the Leadership Office website must include the name of the Office or an abbreviation thereof.</li>
+<li>Identifying Statement. The website shall display a statement identifying the account or profile as the "official account of" the Member, Committee, Leadership Office, or Senate Officer, as applicable.</li>
+</ol>
+</li>
+<li><span style="text-decoration: underline;">Use of the Senate Seal</span>. Use of any likeness of the Seal of the United States Senate on a non-Senate website or application is prohibited.</li>
+<li><span style="text-decoration: underline;">Security</span>. Use of an Official Third-Party Website determined to pose a possible threat to the security of the Senate computer network shall be discontinued, per the direction of the Senate Rules Committee, until the risk is fully assessed and the risk mitigated to a level acceptable to the Senate Rules Committee.</li>
+<li><span style="text-decoration: underline;">Last Day of a Member's Term</span>. A Member's official account on an Official Third-Party Website cannot be supported by Senate resources beyond the last day of the Member's term. Official Third-Party Websites must be deactivated or converted at the expiration of the term. Converted third-party websites cannot be supported with Senate resources and may no longer be identified as official.</li>
+</ol>
+</li>
+<li><strong>LINKS BETWEEN WEBSITES</strong>
+<ol>
+<li>The following is prohibited &ndash;
+<ol>
+<li>Linking or posting from an Official Website to campaign, fundraising, commercial, or promotional sites except as provided for in section 5.3.</li>
+<li>Linking or posting from an Official Website to a Member's campaign or personal website.</li>
+<li>Linking or posting from a campaign website controlled by or under the direction of a Member or group of Members to an Official Website.</li>
+</ol>
+</li>
+<li>The following is permitted &ndash;
+<ol>
+<li>Linking or posting from an Official Website to another Official Website of the same Member.</li>
+<li>Linking or posting from an Official Website to another Member, Committee, Leadership Office, or Senate Officer's Official Website.</li>
+<li>Linking or posting from a Member's personal website to a Member's Official Website.</li>
+<li>Linking or posting from a Member's Official Website to an official government website, including an official federal, state, or local government site.</li>
+</ol>
+</li>
+<li>Linking or posting from an Official Website to non-governmental sites (including commercial and promotional sites) only for official business purposes is permitted, provided the Senate office does not endorse, direct, control, support or discourage action by the non-governmental organization by means of the post or link. Links to fundraising or campaign sites do not fit within this exception and are prohibited.</li>
+</ol>
+</li>
+<!-- 6 -->
+<li><strong>SPECIAL RULES FOR 60 DAY MORATORIUM PERIOD</strong>
+<ol>
+<li>For purposes of this section, the following terms shall have the meaning specified &ndash;
+<ol>
+<li><span style="text-decoration: underline;">Moratorium period</span>. Means the 60 days immediately preceding the date of any primary or general election (whether regular, special, or runoff) in which the Member is a candidate.</li>
+<li><span style="text-decoration: underline;">Uncontested candidate</span>. When the Senate Rules Committee receives written certification from the appropriate state official that the Member's candidacy may not be contested under state law, that candidate is uncontested. A Member running for re-election in a state that permits write-in votes for the Member's election shall be considered a contested candidate and is subject to the restrictions in this section.</li>
+<li><span style="text-decoration: underline;">Mass communication</span>. Means an electronic communication including, but not limited to, posting to an Official Website, automated telephone calls for events such as Tele-Town Halls, and electronic mail transmission of substantially identical content to 500 or more recipients.</li>
+</ol>
+</li>
+<li>During the moratorium period, no Member office may seek constituent input or inquiries (such as online petitions or opinion polls) via a mass communication using Senate Internet Services unless the Member is an uncontested candidate. Nor shall a Member do so on behalf of another Member unless the other Member is an uncontested candidate.</li>
+<li>No Member office may transmit an unsolicited mass communication during the moratorium period unless the Member is an uncontested candidate. A mass communication to a subscriber list or a post on an Official Website available to voluntary followers is deemed to be solicited and is therefore permitted during the moratorium period (subject to the limitations of 6.2).</li>
+<li>Communications in the normal course of Senate official business such as in direct response to a constituent, another Member of Congress, or a federal, state or local government official and a news release to the communications media are permitted during the moratorium period.</li>
+<li>A Member subject to the restrictions in this section shall display the following statement on the Member's Official Senate Website homepage: "Pursuant to Senate Policy, petitions, opinion polls and unsolicited mass electronic communications cannot be initiated by this office for the 60-day period immediately before the date of a primary or general election. Subscribers currently receiving electronic communications from this office who wish to unsubscribe may do so here (link)." The words "Senate Policy" must be hypertext linked to these rules displayed on the Member's home page.</li>
+<li>A Member may not use another Senate office such as a Senate committee to circumvent these Rules.</li>
+</ol>
+</li>
+</ol>
+<!--
+<P>
+<BLOCKQUOTE><B>A. SCOPE AND RESPONSIBILITY</B> 
+  <P>
+  <OL>
+    <LI>Senate Internet Services ("World Wide Web and Electronic mail, BLOGs, Podcasting, streaming media, etc.") may only be used for official purposes. The use of Senate Internet Services for personal, promotional, commercial, or partisan political/campaign purposes is prohibited.</LI>
+    <P></P>
+    <LI>Members of the Senate, as well as Committee Chairmen and Officers of the Senate may post to the Internet Servers information files which contain matter relating to their official business, activities, and duties. All other offices must request approval from the Committee on Rules and Administration before posting material on the Internet Information Servers.</LI>
+    <P></P>
+    <LI>Websites covered by this policy must be located in the SENATE.GOV host-domain.
+    <P></P>
+        <OL type="a">
+                <LI>EXCEPTIONS: A Member, Committee or Officer of the Senate ("Office") may separately maintain websites or channels or otherwise post material on third-party websites that are available to the general public subject to Senate Rules, Regulations, Standing Orders and Statutes governing Senate operations, including the prohibition on using Senate internet resources for personal, promotional, commercial, or partisan political/campaign purposes.
+                        <P></P>
+                        To provide assistance and guidance to Offices, the Rules and Administration Committee may provide a non-exhaustive list of examples of third-party websites that, at the time they are reviewed by the Committee, agree: 
+                        <P></P>
+                        <OL type="a">
+                                <LI>to provide naming protocols or other methods that will enable the public to know when a site or channel is maintained by an office;</LI>
+                                <P></P>
+                                <LI>not to add personal, promotional, commercial or partisan political/campaign-related content or links to an Office-maintained website or channel; and </LI>
+                                <P></P>
+                                <LI>not to use data gathering tools on an Office-maintained website or channel that allow for collecting personal information on users and distributing it to outside parties.</LI>
+                                <P></P>
+                        </OL>
+                </LI>
+                <LI>If the use of a particular website is determined to pose a possible threat to the security of the Senate's computer network, the Committee on Rules and Administration reserves the right to direct offices to cease using these websites until the issue can be resolved.</LI>
+                <P></p>
+                <LI>The Rules Committee shall require the removal of a website or channel maintained by the Member on such third-party website or channel at the end of a Member's term.</LI>
+                <P></P>
+        </OL>
+    </LI>
+    <P></P>
+    <LI>It is the responsibility of each Senator, Committee Chairman (on behalf of the committee), Officer of the Senate, or office head to oversee the use of the Internet Services by his or her office and to ensure that the use of the services is consistent with the requirements established by this policy and applicable laws and regulations.</LI>
+    <P></P>
+    <LI>Official records may not be placed on the Internet Servers unless otherwise approved by the Secretary of the Senate and prepared in accordance with Section 501 of Title 44 of the United States Code. Such records include, but are not limited to: bills, public laws, committee reports, and other legislative materials. </LI>
+   </OL></BLOCKQUOTE>
+
+
+<BLOCKQUOTE><B>B. POSTING OR LINKING TO THE FOLLOWING 
+  MATTER IS PROHIBITED </B><BR>
+  <OL>
+    <LI>Political Matter
+      <P></P>
+      <OL type="a">
+        <LI>Matter which specifically solicits political support for the sender or any other person or political party, or a vote or financial assistance for any candidate for any political office is prohibited.</LI>
+        <P></P>
+        <LI>Matter which mentions a Senator or an employee of a Senator as a candidate for political office, or which constitutes electioneering, or which advocates the election or defeat of any individuals, or a political party is prohibited.</LI>
+        <P></P>
+      </OL>
+    </LI>
+    <LI>Personal Matter
+    <P></P>
+      <OL type="a">
+        <LI>Matter which by its nature is purely personal and is unrelated to the official business activities and duties of the Senator is prohibited.</LI>
+        <P></P>
+        <LI>Matter which constitutes or includes any article, account, sketch, narration, or other text laudatory and complimentary of any Senator on a purely personal or political basis rather than on the basis of performance of official duties as a Senator is prohibited.</LI>
+        <P></P>
+        <LI>Reports of how or when a Senator, the Senator's spouse, or any other member of the Senator's family spends time other than in the performance of, or in connection with, the legislative, representative, and other official functions of such Senator is prohibited.</LI>
+        <P></P>
+        <LI>Any transmission expressing holiday greetings from a Senator is prohibited. This prohibition does not preclude an expression of holiday greetings at the commencement or conclusion of an otherwise proper transmission.</LI>
+        <P></P>
+      </OL>
+    </LI>
+    <LI>Promotional Matter 
+    <P></P>
+      <OL type="a">
+        <LI>The solicitation of funds for any purpose is prohibited.</LI>
+        <P></P>
+        <LI>The placement of logos or links used for personal, promotional, commercial, or partisan political/campaign purposes is prohibited.</LI>
+        <P></P>
+      </OL>
+    </LI>
+  </OL>
+</BLOCKQUOTE>
+<P></P>
+<BLOCKQUOTE><B>C. RESTRICTIONS ON THE USE OF INTERNET 
+  SERVICES</B> 
+  <P></P>
+  <OL>
+    <LI>During the 60-day period immediately preceding the date of any primary or general election (whether regular, special, or runoff) for any national, state, or local office in which the Senator is a candidate, no Member may solicit constituent input or inquiries (such as online petitions or opinion polls or issue alerts) using a Senate Internet Server ("World Wide Web and Electronic mail, BLOGs, Podcasting, streaming media, etc."), unless the candidacy of the Senator in such election is uncontested.    
+    <P></P>
+    <LI>Electronic mail may not be transmitted by a Member during the 60-day period before the date of the Member's primary or general election unless it is in response to a direct inquiry. Exceptions to this moratorium include the following: press release distribution to press organizations and email to perform administrative communication.
+Direct inquiries do not include a request to be added to a mailing list, subscription list, or other request to receive future mailings. During the 60-day period, electronic news letters may not be sent out.
+    </LI>
+    <P></P>
+    <LI>During the 60-day period immediately before the date of a biennial general Federal election, no Member may solicit constituent input or inquiries (such as online petitions or opinion polls, issue alerts or request to be added to newsletter mailing lists electronic or otherwise, on behalf of another Senator who is a candidate for election, unless the candidacy of the Senator in such election is uncontested. 
+    </LI>
+    <P></P>
+    <LI>An uncontested candidacy is established when the Rules Committee receives written certification from the appropriate state official that the Senator's candidacy may not be contested under state law. Since the candidacy of a Senator who is running for re-election from a state which permits write-in votes on elections day without prior registration or other advance qualification by the candidate may be contested, such a Member is subject to the above restrictions.
+    </LI>
+    <P></P>
+    <LI>If a Member is under the restrictions as defined in subtitle C, paragraph (1), above, the following statement must appear on the homepage: ("Pursuant to Senate Policy, newsletters, petitions, opinion polls and issues alerts and other electronic communications cannot be initiated by this office for the 60-day period immediately before the date of a primary or general election.") The words "Senate Policy" must be hypertext linked to the Internet Services policy on the Senate Home Page.
+    </LI> 
+    <P></P>
+    <LI>A Senator's homepage may not refer or be hypertext linked to another 
+    Member's site or electronic mail address without authorization from that 
+    Member.
+    </LI> 
+    <P></P>
+    <LI>Any Links to Information not located on a Senate Internet Server must be identified as a link to a non-Senate entity, subject to the exceptions noted in A(3).
+    </LI>
+  </OL>
+</BLOCKQUOTE>
+
+
+<BLOCKQUOTE><B>D. MISCELLANEOUS</B> 
+  <P>Domains and Names (URL) -- Senate entities must reside exclusively on SENATE.GOV domains, subject to the exceptions noted in A)3). The URL name for an official Senate Web site located in the SENATE.GOV domain must:
+  <OL>
+    <LI>Member sites - contain the Senator's last name.
+    </LI>  
+    <P></P>
+    <LI>Committee sites - contain the name of the committee.
+    </LI> 
+    <P></P>
+    <LI>Officer sites - contain the name of the office.
+    </LI>
+    <P></P><BR />
+    <HR />
+
+    <BLOCKQUOTE><FONT size=-1>
+      <P align=center>Page last modified January 28, 2009</P></FONT>
+      <P></P></BLOCKQUOTE></LI></OL></BLOCKQUOTE>
+
+--></div>
+<table width="100%">
+<tr>
+<td>&nbsp;</td>
+</tr>
+</table>
+<!--
+      END MAIN
+    -->
+</div>
+<div id="secondary_col1" class="fluid">
+<!DOCTYPE noindex PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<noindex>
+<div class="fluid" id="ghost_bucket">
+<ul>
+<li class="accordion-leftnav-nochild">
+<a href="/general/contacting.htm">Contact</a>
+</li>
+<li class="accordion-leftnav-nochild">
+<a href="/general/content_responsibility.htm">Content Responsibility</a>
+</li>
+<li class="accordion-leftnav-nochild">
+<a class="active" href="/usage/internetpolicy.htm">Usage Policy</a>
+</li>
+<li class="accordion-leftnav-nochild">
+<a href="/general/privacy.htm">Privacy Policy</a>
+</li>
+<li class="accordion-leftnav">
+<a href="/visiting/employment.htm">Employment &amp; Internship</a>
+</li>
+<li class="panel-leftnav">
+<ul>
+<li>
+<a href="/visiting/po.htm">Senate Employment Office</a>
+</li>
+<li>
+<a href="/employment/saa/positions.htm">Sergeant at Arms</a>
+</li>
+<li>
+<a href="/employment/SOS_HR/about.htm">Secretary of the Senate</a>
+</li>
+</ul>
+</li>
+<li class="accordion-leftnav-nochild">
+<a href="/visiting/procurement.htm">Procurement</a>
+</li>
+</ul>
+</div>
+</noindex>
+
+<!--
+            BEGIN TEASERS
+          -->
+<!--****** r_orgchart.xml Version: 3.1 was generated at: Thursday, October 23, 2025: 4:56 PM EDT in folder: /Company Home/Sites/senategov/documentLibrary/Senate.gov/reference/common/teaser **--><aside class="fluid sidebar_link_container">
+<div class="fluid content_column_container">
+<h3>Organizational Chart </h3>
+<span style="padding-top:5px" class="teasertext">
+<P>This <A href="/senators/leadership.htm">chart</A> shows the relationships among Senate leaders and officers who manage the flow of legislative and administrative business in the Senate. &nbsp;</P>
+</span>
+</div>
+</aside>
+
+<br>
+<!--****** Institution_Bibliography.xml Version: 21.0 was generated at: Wednesday, November 4, 2026: 9:48 AM EST in folder: /Company Home/Sites/senategov/documentLibrary/Senate.gov/artandhistory/history/common/teaser **--><aside class="fluid sidebar_link_container">
+<div class="fluid content_column_container">
+<h3>Bibliography </h3>
+<span style="padding-top:5px" class="teasertext">
+<p>
+<a href="/artandhistory/history/resources/pdf/InstitutionalBibliography.pdf">The United States Senate: An Institutional Bibliography</a> includes more than six hundred citations to books, articles and government documents printed since 1789.</p>
+</span>
+</div>
+</aside>
+
+<br>
+<!--****** comm_related_links.xml Version: 23.1 was generated at: Monday, August 25, 2025: 11:47 AM EDT in folder: /Company Home/Sites/senategov/documentLibrary/Senate.gov/general/common/teaser **--><aside class="fluid sidebar_link_container">
+<div class="fluid content_column_container">
+<h3>Related Links </h3>
+<span style="padding-top:5px" class="teasertext">
+<p>
+<a href="https://www.rules.senate.gov/rules-of-the-senate" target="_blank">Senate Rules</a> (rules.senate.gov)</p>
+<p>
+<i><a href="https://crsreports.congress.gov/product/pdf/RL/96-548" target="_blank">Senate Legislative Process: An Introduction</a></i> (CRS)</p>
+<p>
+<a href="/committees/committees_faq.htm">Committees FAQ</a>
+</p>
+</span>
+</div>
+</aside>
+
+<br>
+<!--
+            END TEASERS
+          -->
+</div>
+</main>
+ <!-- return to top: start -->
+    <div class="default-container width-full bg-white" style="width:89.127%;>
+        <div class=" return-to-top-with-logo-wrapper ">
+            <div class="display-flex flex-justify-center flex-align-center">
+                <div class="display-flex flex-column">
+                    <img src="/resources/assets/senate_logo_footer.png" alt="Senate logo">
+                    <br>
+                    <div id="topRemove"><a href="#top">Return to top</a></div>
+                    <br>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- return to top: end -->
+
+<mega-footer-component></mega-footer-component>
+<mini-footer-component>
+<section>
+    <ul style="background-color: #dfe1e2;"
+        class="grid-row widescreen:display-flex widescreen:flex-row  flex-justify-center text-black usa-footer__primary-link margin-top-0" id="RemoveFooter">
+        <li class="grid-col-12 text-center tablet:grid-col-auto desktop:grid-col-auto">
+            <a class="text-no-underline text-ink hover:text-underline" href="/general/contacting.htm">Contact</a>
+            <span class="margin-x-1">|</span>
+            <a class="text-no-underline text-ink hover:text-underline" href="/general/content_responsibility.htm">Content
+                Responsibility</a>
+            <span class="margin-x-1">|</span>
+        </li>
+
+        <li class="grid-col-12 text-center tablet:grid-col-auto desktop:grid-col-auto">
+            <a class="text-no-underline text-ink hover:text-underline" href="/usage/internetpolicy.htm">Usage
+                Policy</a>
+            <span class="margin-x-1">|</span>
+            <a class="text-no-underline text-ink hover:text-underline" href="/general/privacy.htm">Privacy
+                Policy</a>
+            <span class="margin-x-1">|</span>
+        </li>
+
+        <li class="grid-col-12 text-center tablet:grid-col-auto desktop:grid-col-auto">
+             <a class="text-no-underline text-ink hover:text-underline" href="/visiting/employment.htm">Employment &amp; Internships</a>
+            <span class="margin-x-1">|</span>
+            <a class="text-no-underline text-ink hover:text-underline" href="/visiting/procurement.htm">Procurement</a>
+            <span class=" margin-x-1">|</span>
+        </li>
+
+        <li class="grid-col-12 text-center tablet:grid-col-auto desktop:grid-col-auto">
+           <a class="text-no-underline text-ink hover:text-underline" href="https://www.visitthecapitol.gov/">Visit the
+                Capitol</a>
+            <!--<span class="margin-x-1">|</span>
+            <a class="text-no-underline text-ink hover:text-underline" href="/index.htm">www.senate.gov</a>
+            <span class="margin-x-1"></span>-->
+        </li>
+    </ul>
+</section>
+</mini-footer-component>
+<script src="/resources/scripts/floor_status_new.js"></script><script type="module" src="/resources/assets/js/layout/app-main-menu/app-main-menu.js"></script><script type="module" src="/resources/assets/js/components/menu/primarymenu-component.js"></script><script src="/resources/assets/js/components/global-mega-menu.js"></script><script type="module" src="/nav/master_list.js"></script><script type="module" src="/resources/assets/js/components/breadcrumbs-header.js"></script><script type="module" src="/resources/assets/js/components/breadcrumbs-footer.js"></script><script type="module" src="/resources/assets/js/components/mega-footer/mega-footer.js"></script><script type="module" src="/resources/assets/js/components/mini-footer/mini-footer.js"></script><script type="module" src="/resources/assets/js/components/mobile-menu/mobile-menu.js"></script><script src="/resources/assets/js/uswds.min.js"></script>
+</body>
+</html>

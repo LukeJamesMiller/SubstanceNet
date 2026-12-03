@@ -1,0 +1,3314 @@
+<!DOCTYPE html>
+<html  lang="en" dir="ltr">
+  <head>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-PDKR2GC');</script>
+    <!-- End Google Tag Manager -->
+    <meta charset="utf-8" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-111326872-1"></script>
+<script>window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments)};gtag("js", new Date());gtag("set", "developer_id.dMDhkMT", true);gtag("config", "UA-111326872-1", {"groups":"default","anonymize_ip":true,"page_placeholder":"PLACEHOLDER_page_path","allow_ad_personalization_signals":false});</script>
+<link rel="canonical" href="https://electionlab.mit.edu/data" />
+<meta name="Generator" content="Drupal 11 (https://www.drupal.org)" />
+<meta name="MobileOptimized" content="width" />
+<meta name="HandheldFriendly" content="true" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta http-equiv="ImageToolbar" content="false" />
+<link rel="icon" href="/sites/default/files/medsl_favicon_1.png" type="image/png" />
+
+    <title>Data | MIT Election Lab</title>
+    <link rel="stylesheet" media="all" href="/sites/default/files/css/css_C1KjMIXfRdYTLkgHVGAd5xbd5HXdt9zpmWb0dWxz6zI.css?delta=0&amp;language=en&amp;theme=medsl&amp;include=eJwlx1sKgDAMBMALheZMKVmkuLFiWh-3F_RnYHAPtm1VP-ZuLPgrAU_qwl6Nkk8OhFZLyNlwpX6W6D6JF2NuGcs" />
+<link rel="stylesheet" media="all" href="/sites/default/files/css/css_umwF3Ct88sIq4pn0WGHIzqJwIKAk7-wjPrgvJhoYCKc.css?delta=1&amp;language=en&amp;theme=medsl&amp;include=eJwlx1sKgDAMBMALheZMKVmkuLFiWh-3F_RnYHAPtm1VP-ZuLPgrAU_qwl6Nkk8OhFZLyNlwpX6W6D6JF2NuGcs" />
+<link rel="stylesheet" media="print" href="/sites/default/files/css/css_snEf9o0vK9e0JMm5P1L49NkkY8T84op4V5y7bSY1N6Q.css?delta=2&amp;language=en&amp;theme=medsl&amp;include=eJwlx1sKgDAMBMALheZMKVmkuLFiWh-3F_RnYHAPtm1VP-ZuLPgrAU_qwl6Nkk8OhFZLyNlwpX6W6D6JF2NuGcs" />
+
+    
+  </head>
+  <body class="lang-en section-data path-node page-node-type-landing-page context-data">
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PDKR2GC"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <a href="#main-content" class="visually-hidden focusable skip-link">
+      Skip to main content
+    </a>
+    
+      <div class="dialog-off-canvas-main-canvas" data-off-canvas-main-canvas>
+    
+<div class="off-canvas-wrapper">
+    <div class="inner-wrap off-canvas-wrapper-inner" id="inner-wrap" data-off-canvas-wrapper data-content-scroll="false">
+
+        <div class="off-canvas position-top" id="offCanvas" data-off-canvas>
+              <div>
+    <div class="row">
+  <div class="columns small-12 large-11 large-push-1">
+    <button class="close-button" aria-label="Dismiss alert" type="button" data-close="">
+      <span aria-hidden="true">×</span>
+    </button>
+    <h2>Search</h2>
+    <form action="/search" method="get" id="views-exposed-form-search-page-1" accept-charset="UTF-8">
+  <div class="js-form-item form-item js-form-type-textfield form-item-search js-form-item-search">
+      <label for="edit-search">Fulltext search</label>
+        <input placeholder="Search" data-drupal-selector="edit-search" type="text" id="edit-search" name="search" value="" size="30" maxlength="128" class="form-text" />
+
+        </div>
+<div data-drupal-selector="edit-actions" class="form-actions js-form-wrapper form-wrapper" id="edit-actions"><input class="success button radius js-form-submit form-submit" data-drupal-selector="edit-submit-search" type="submit" id="edit-submit-search" value="Apply" />
+</div>
+
+
+</form>
+
+  </div>
+</div>
+
+
+
+  </div>
+
+        </div>
+
+        <div class="off-canvas-content" data-off-canvas-content>
+                            <div id="header" class="wow fadeInDown">
+                      <div>
+    <nav role="navigation" aria-labelledby="block-medsl-main-menu-menu" id="block-medsl-main-menu" data-block-plugin-id="system_menu_block:main" class="block-medsl-main-menu">
+            
+  <h2 class="block-title visually-hidden" id="block-medsl-main-menu-menu">Main navigation</h2>
+  
+
+        
+    
+  <a href="/" class="medsl-logo hide-for-large"></a>
+
+  <a href="#" id="toggle-main-menu"></a>
+
+
+  <div class="main-menu">
+
+    <div class="row">
+
+      <div class="columns small-12 large-6 text-right main-menu__left">
+    
+        <ul class="menu vertical large-horizontal">
+
+        
+                    
+          <li class="has-submenu">
+            <a href="/research" data-drupal-link-system-path="node/2">Research</a>
+                                                  <ul class="submenu menu-level--2">
+                <li>
+        <a href="/research#projects" data-drupal-link-system-path="node/2">Projects</a>
+      </li>
+                <li>
+        <a href="/research#reports" data-drupal-link-system-path="node/2">Papers + Reports</a>
+      </li>
+                <li>
+        <a href="/research#explainers" data-drupal-link-system-path="node/2">Explainers</a>
+      </li>
+      </ul>
+
+                      </li>
+
+        
+                    
+          <li class="active has-submenu">
+            <a href="/data" data-drupal-link-system-path="node/27" class="is-active" aria-current="page">Data</a>
+                                                  <ul class="submenu menu-level--2">
+                <li>
+        <a href="/data#data" data-drupal-link-system-path="node/27" class="is-active" aria-current="page">Our Data</a>
+      </li>
+                <li>
+        <a href="/data#tools" data-drupal-link-system-path="node/27" class="is-active" aria-current="page">Tools + Resources</a>
+      </li>
+      </ul>
+
+                      </li>
+
+        
+                    
+          <li>
+            <a href="/experts" data-drupal-link-system-path="node/32">Find an Expert</a>
+                      </li>
+
+        
+        </ul>
+
+      </div>
+
+    <a href="/" class="medsl-logo show-for-large"></a>
+
+      <div class="columns small-12 large-6 main-menu__right">
+
+        <ul class="menu vertical large-horizontal">
+
+        
+                    
+          <li>
+            <a href="/about" data-drupal-link-system-path="node/36">About</a>
+                      </li>
+
+        
+                    
+          <li>
+            <a href="/engage" data-drupal-link-system-path="node/50">Engage</a>
+                      </li>
+
+        
+                    
+          <li>
+            <a href="/news" data-drupal-link-system-path="node/322">News</a>
+                      </li>
+
+                  <li class="main-menu__search">
+            
+            <a data-toggle="offCanvas" class="icon-search--med-gray" href="#"><span class="show-for-sr">Open Search</span></a>
+            
+            <a class="icon-facebook--white--large hide-for-large" href="https://www.facebook.com/mitelectionlab/"><span class="show-for-sr">Find us on Facebook</span></a>
+             
+            <a class="icon-twitter--white--large hide-for-large" href="https://twitter.com/mitelectionlab?lang=en"><span class="show-for-sr">Find us on Twitter</span></a>
+
+            <a id="mit-logo-m" class="hide-for-large" href="https://mit.edu"></a>
+
+           </li>
+        </ul>
+
+      </div>
+
+      <a id="mit-logo" class="show-for-large" href="https://mit.edu"></a>
+
+    </div>
+
+  </div>
+
+  
+
+
+
+
+  </nav>
+
+  </div>
+
+                </div>
+            
+            
+            <div class="row">
+                                            </div>
+            
+            
+                            <main id="main">
+                      <div>
+    <section id="block-medsl-content" data-block-plugin-id="system_main_block" class="block-medsl-content">
+  
+  
+    
+
+  
+          <article id="node-27" >
+
+    <div class="page-header">
+        <div class="page-header__inner">
+
+            <div class="page-header__layout">
+
+                <div class="page-header__content">
+                    <div class="page-header__content-inner">
+                        <h1 class="page-header__title"><span>Data</span>
+</h1>
+                        <div class="page-header__summary">
+                            <div class="text-teaser field field-node--field-summary field-name-field-summary field-type-string-long field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">Our lab is a clearinghouse for data sets that can fuel studies on elections and how they&#039;re conducted. Find election data and research tools produced by us and others.</div>
+      </div>
+</div>
+
+                        </div>
+                    </div>
+                </div>
+
+                                    <div class="page-header__img">
+                        <div>
+  
+  <div class="field field-media--image field-name-image field-type-image field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">    <picture>
+                  <source srcset="/sites/default/files/styles/banner_alt_1x_xlarge_plus/public/Data_2.png?itok=gQy-7iHw 1x, /sites/default/files/styles/banner_alt_2x_xlarge_plus/public/Data_2.png?itok=IU2XGURw 2x" media="all and (min-width: 1440px)" type="image/png" width="1070" height="938"/>
+              <source srcset="/sites/default/files/styles/banner_alt/public/Data_2.png?itok=Q1fql5CV 1x, /sites/default/files/styles/banner_alt_2x/public/Data_2.png?itok=nklScFSr 2x" media="all and (min-width: 1024px)" type="image/png" width="719" height="631"/>
+              <source srcset="/sites/default/files/styles/banner_alt_1x_medium/public/Data_2.png?itok=RGSwsZr6 1x, /sites/default/files/styles/banner_alt_2x_medium/public/Data_2.png?itok=H19OZvAf 2x" media="all and (min-width: 768px)" type="image/png" width="512" height="534"/>
+              <source srcset="/sites/default/files/styles/banner_alt_1x_small/public/Data_2.png?itok=kmBBCdgz 1x, /sites/default/files/styles/banner_alt_2x_small/public/Data_2.png?itok=DFP0qrsJ 2x" type="image/png" width="512" height="373"/>
+                  <img loading="eager" width="719" height="631" src="/sites/default/files/styles/banner_alt/public/Data_2.png?itok=Q1fql5CV" alt="" />
+
+  </picture>
+
+</div>
+      </div>
+</div>
+
+</div>
+
+                    </div>
+                
+            </div>
+
+            
+<div class="page-header__tabs">
+  <ul class="tabs" data-tabs data-deep-link="true" id="data-tabs">
+      <li class="tabs-title is-active"><a href="#data" aria-selected="true"><span>Our Data</span></a></li>
+      <li class="tabs-title"><a data-tabs-target="tools" href="#tools"><span>Tools + Resources</span></a></li>
+  </ul>
+</div>
+
+
+        </div>
+    </div>
+
+      <div class="data-content">
+    <div class="row">
+      <div class="columns small-12">
+
+        <div class="tabs-content" data-tabs-content="data-tabs">
+
+          <div class="tabs-panel is-active" id="data">
+            <div class="filter-menu--wrapper">
+              <div class="row">
+                <div class="columns small-12 large-11 large-push-2">
+                  <h2 class="page-node__title">Data</h2>
+                  <div class="filter-menu">
+                    <div class="filter-menu__search-wrapper">
+                      <input name="filter-menu__search" class="filter-menu__search" placeholder="Search datasets">
+                    </div>
+                    <div class="views-element-container"><div class="view view-filter-menu view-id-filter_menu view-display-id-constituencies js-view-dom-id-ea083fd073b71e609e5fa91e5461829217c2db8ccafb8fe92b1a5001bf5618d6">
+  
+    
+      <div class="view-header">
+      <a href="#" class='filter__viewall'>all datasets</a>
+    </div>
+      
+      <div class="view-content">
+      <div>
+  
+  <ul class="menu vertical">
+
+          <li><div class="views-field views-field-name"><span class="field-content"><a href='#' data-filter='federal-elections' data-field="constituency">Federal Elections</a></span></div></li>
+          <li><div class="views-field views-field-name"><span class="field-content"><a href='#' data-filter='state-elections' data-field="constituency">State Elections</a></span></div></li>
+          <li><div class="views-field views-field-name"><span class="field-content"><a href='#' data-filter='local-elections' data-field="constituency">Local Elections</a></span></div></li>
+    
+  </ul>
+
+</div>
+
+    </div>
+  
+          </div>
+</div>
+
+                    <div class="views-element-container"><div class="view view-filter-menu view-id-filter_menu view-display-id-units js-view-dom-id-4a3970acc06bf153f04809d5a548c83080a28126f9c79917d5d0e2a8b6e32739">
+  
+    
+      <div class="view-header">
+      <a href="#" class='filter__viewall'>all units</a>
+    </div>
+      
+      <div class="view-content">
+      <div>
+  
+  <ul class="menu vertical">
+
+          <li><div class="views-field views-field-name"><span class="field-content"><a href='#' data-filter='by-state' data-field="unit">by state</a></span></div></li>
+          <li><div class="views-field views-field-name"><span class="field-content"><a href='#' data-filter='by-district' data-field="unit">by district</a></span></div></li>
+          <li><div class="views-field views-field-name"><span class="field-content"><a href='#' data-filter='by-county' data-field="unit">by county</a></span></div></li>
+          <li><div class="views-field views-field-name"><span class="field-content"><a href='#' data-filter='by-precinct' data-field="unit">by precinct</a></span></div></li>
+    
+  </ul>
+
+</div>
+
+    </div>
+  
+          </div>
+</div>
+
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div id="filter-target">
+              <div class="views-element-container"><div class="view view-datasets view-id-datasets view-display-id-block_1 js-view-dom-id-5cae59009ea1b8dda153af96f36cb212fb6b84b2904f94877157c0a4033cb96f">
+	
+		
+			<div class="view-header">
+			<span class="filter__count">35 results</span>
+		</div>
+			
+			<div class="view-content row masonry">
+			    <div class="grid-item">
+<div class="data-link wow fadeInDown dataset-card unit constituency search card card--dataset"
+    data-constituency=""
+    data-unit=""
+    data-equalizer-watch
+    data-link="https://doi.org/10.7910/DVN/IVIXLK"
+    data-wow-duration="0.8s"
+    > 
+
+    <div class="card__top">
+        <div class="card__top-left">
+            <div class="text-content field field-node--field-date field-name-field-date field-type-datetime field-label-hidden">
+    <div class="field-items">
+          <div class="field-item"><time datetime="2022-11-03T12:00:00Z">Nov 3, 2022</time>
+</div>
+      </div>
+</div>
+
+        </div>
+
+        <div class="card__top-right">
+            <div class="field field-node--field-source field-name-field-source field-type-string field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">MIT Election Data and Science Lab</div>
+      </div>
+</div>
+
+        </div>
+    </div>
+
+    <div class="card__title">
+        <span>U.S. House of Representatives Precinct-Level Returns 2018</span>
+
+    </div>
+
+    <div class="card__summary">
+        <div class="text-teaser field field-node--field-summary field-name-field-summary field-type-string-long field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">This dataset contains precinct-level returns for US House elections on November 6, 2018.</div>
+      </div>
+</div>
+
+    </div>
+
+    <div class="card__tags">
+
+        
+        
+    </div>
+
+    
+
+</div>
+</div>
+    <div class="grid-item">
+<div class="data-link wow fadeInDown dataset-card unit constituency search card card--dataset"
+    data-constituency=""
+    data-unit=""
+    data-equalizer-watch
+    data-link="https://doi.org/10.7910/DVN/CHYXUP"
+    data-wow-duration="0.8s"
+    > 
+
+    <div class="card__top">
+        <div class="card__top-left">
+            <div class="text-content field field-node--field-date field-name-field-date field-type-datetime field-label-hidden">
+    <div class="field-items">
+          <div class="field-item"><time datetime="2022-11-03T12:00:00Z">Nov 3, 2022</time>
+</div>
+      </div>
+</div>
+
+        </div>
+
+        <div class="card__top-right">
+            <div class="field field-node--field-source field-name-field-source field-type-string field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">MIT Election Data and Science Lab</div>
+      </div>
+</div>
+
+        </div>
+    </div>
+
+    <div class="card__title">
+        <span>Local Precinct-Level Returns 2018</span>
+
+    </div>
+
+    <div class="card__summary">
+        <div class="text-teaser field field-node--field-summary field-name-field-summary field-type-string-long field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">This dataset contains precinct-level returns for local elections on November 6, 2018.</div>
+      </div>
+</div>
+
+    </div>
+
+    <div class="card__tags">
+
+        
+        
+    </div>
+
+    
+
+</div>
+</div>
+    <div class="grid-item">
+<div class="data-link wow fadeInDown dataset-card unit constituency search card card--dataset"
+    data-constituency=""
+    data-unit=""
+    data-equalizer-watch
+    data-link="https://doi.org/10.7910/DVN/ZFXEJU"
+    data-wow-duration="0.8s"
+    > 
+
+    <div class="card__top">
+        <div class="card__top-left">
+            <div class="text-content field field-node--field-date field-name-field-date field-type-datetime field-label-hidden">
+    <div class="field-items">
+          <div class="field-item"><time datetime="2022-11-03T12:00:00Z">Nov 3, 2022</time>
+</div>
+      </div>
+</div>
+
+        </div>
+
+        <div class="card__top-right">
+            <div class="field field-node--field-source field-name-field-source field-type-string field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">MIT Election Data and Science Lab</div>
+      </div>
+</div>
+
+        </div>
+    </div>
+
+    <div class="card__title">
+        <span>State Precinct-Level Returns 2018</span>
+
+    </div>
+
+    <div class="card__summary">
+        <div class="text-teaser field field-node--field-summary field-name-field-summary field-type-string-long field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">This dataset contains precinct-level returns for state elections on November 6, 2018.</div>
+      </div>
+</div>
+
+    </div>
+
+    <div class="card__tags">
+
+        
+        
+    </div>
+
+    
+
+</div>
+</div>
+    <div class="grid-item">
+<div class="data-link wow fadeInDown dataset-card unit constituency search card card--dataset"
+    data-constituency=""
+    data-unit=""
+    data-equalizer-watch
+    data-link="https://doi.org/10.7910/DVN/NVQYMG"
+    data-wow-duration="0.8s"
+    > 
+
+    <div class="card__top">
+        <div class="card__top-left">
+            <div class="text-content field field-node--field-date field-name-field-date field-type-datetime field-label-hidden">
+    <div class="field-items">
+          <div class="field-item"><time datetime="2022-11-03T12:00:00Z">Nov 3, 2022</time>
+</div>
+      </div>
+</div>
+
+        </div>
+
+        <div class="card__top-right">
+            <div class="field field-node--field-source field-name-field-source field-type-string field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">MIT Election Data and Science Lab</div>
+      </div>
+</div>
+
+        </div>
+    </div>
+
+    <div class="card__title">
+        <span>Precinct-Level Returns 2018 by Individual State</span>
+
+    </div>
+
+    <div class="card__summary">
+        <div class="text-teaser field field-node--field-summary field-name-field-summary field-type-string-long field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">This dataset contains precinct-level returns, state by state, for local, state and federal elections on November 6, 2018.</div>
+      </div>
+</div>
+
+    </div>
+
+    <div class="card__tags">
+
+        
+        
+    </div>
+
+    
+
+</div>
+</div>
+    <div class="grid-item">
+<div class="data-link wow fadeInDown dataset-card unit constituency search card card--dataset"
+    data-constituency=""
+    data-unit=""
+    data-equalizer-watch
+    data-link="https://doi.org/10.7910/DVN/DGNAFS"
+    data-wow-duration="0.8s"
+    > 
+
+    <div class="card__top">
+        <div class="card__top-left">
+            <div class="text-content field field-node--field-date field-name-field-date field-type-datetime field-label-hidden">
+    <div class="field-items">
+          <div class="field-item"><time datetime="2022-11-03T12:00:00Z">Nov 3, 2022</time>
+</div>
+      </div>
+</div>
+
+        </div>
+
+        <div class="card__top-right">
+            <div class="field field-node--field-source field-name-field-source field-type-string field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">MIT Election Data and Science Lab</div>
+      </div>
+</div>
+
+        </div>
+    </div>
+
+    <div class="card__title">
+        <span>U.S. Senate Precinct-Level Returns 2018</span>
+
+    </div>
+
+    <div class="card__summary">
+        <div class="text-teaser field field-node--field-summary field-name-field-summary field-type-string-long field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">This dataset contains precinct-level returns for US Senate elections on November 6, 2018.</div>
+      </div>
+</div>
+
+    </div>
+
+    <div class="card__tags">
+
+        
+        
+    </div>
+
+    
+
+</div>
+</div>
+    <div class="grid-item">
+<div class="data-link wow fadeInDown dataset-card unit constituency search card card--dataset"
+    data-constituency=""
+    data-unit=""
+    data-equalizer-watch
+    data-link="https://doi.org/10.7910/DVN/YB60EJ"
+    data-wow-duration="0.8s"
+    > 
+
+    <div class="card__top">
+        <div class="card__top-left">
+            <div class="text-content field field-node--field-date field-name-field-date field-type-datetime field-label-hidden">
+    <div class="field-items">
+          <div class="field-item"><time datetime="2023-07-25T12:00:00Z">Jul 25, 2023</time>
+</div>
+      </div>
+</div>
+
+        </div>
+
+        <div class="card__top-right">
+            <div class="field field-node--field-source field-name-field-source field-type-string field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">MIT Election Data and Science Lab</div>
+      </div>
+</div>
+
+        </div>
+    </div>
+
+    <div class="card__title">
+        <span>U.S. Senate county-level results 2022</span>
+
+    </div>
+
+    <div class="card__summary">
+        <div class="text-teaser field field-node--field-summary field-name-field-summary field-type-string-long field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">U.S. Senate election results at the county level, 2022. Dataset created by Fernanda Gonzalez, Samuel Baltz, and Charles Stewart III for the MIT Election Data and Science Lab.</div>
+      </div>
+</div>
+
+    </div>
+
+    <div class="card__tags">
+
+        
+        
+    </div>
+
+    
+
+</div>
+</div>
+    <div class="grid-item">
+<div class="data-link wow fadeInDown dataset-card unit constituency search card card--dataset"
+    data-constituency=""
+    data-unit=""
+    data-equalizer-watch
+    data-link="https://doi.org/10.7910/DVN/ER9XTV"
+    data-wow-duration="0.8s"
+    > 
+
+    <div class="card__top">
+        <div class="card__top-left">
+            <div class="text-content field field-node--field-date field-name-field-date field-type-datetime field-label-hidden">
+    <div class="field-items">
+          <div class="field-item"><time datetime="2022-03-17T12:00:00Z">Mar 17, 2022</time>
+</div>
+      </div>
+</div>
+
+        </div>
+
+        <div class="card__top-right">
+            <div class="field field-node--field-source field-name-field-source field-type-string field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">MIT Election Data and Science Lab</div>
+      </div>
+</div>
+
+        </div>
+    </div>
+
+    <div class="card__title">
+        <span>U.S. Senate Precinct-Level Returns 2020</span>
+
+    </div>
+
+    <div class="card__summary">
+        <div class="text-teaser field field-node--field-summary field-name-field-summary field-type-string-long field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">This dataset contains precinct-level returns for US Senate elections on November 3, 2020.</div>
+      </div>
+</div>
+
+    </div>
+
+    <div class="card__tags">
+
+        
+        
+    </div>
+
+    
+
+</div>
+</div>
+    <div class="grid-item">
+<div class="data-link wow fadeInDown dataset-card unit constituency search card card--dataset"
+    data-constituency="federal-elections"
+    data-unit="by-state"
+    data-equalizer-watch
+    data-link="https://doi.org/10.7910/DVN/PEJ5QU"
+    data-wow-duration="0.8s"
+    > 
+
+    <div class="card__top">
+        <div class="card__top-left">
+            <div class="text-content field field-node--field-date field-name-field-date field-type-datetime field-label-hidden">
+    <div class="field-items">
+          <div class="field-item"><time datetime="2022-11-14T12:00:00Z">Nov 14, 2022</time>
+</div>
+      </div>
+</div>
+
+        </div>
+
+        <div class="card__top-right">
+            <div class="field field-node--field-source field-name-field-source field-type-string field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">MIT Election Data and Science Lab</div>
+      </div>
+</div>
+
+        </div>
+    </div>
+
+    <div class="card__title">
+        <span>U.S. Senate statewide 1976–2020</span>
+
+    </div>
+
+    <div class="card__summary">
+        <div class="text-teaser field field-node--field-summary field-name-field-summary field-type-string-long field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">This data file contains constituency (state-level) returns for elections to the U.S. Senate from 1976 to 2020.</div>
+      </div>
+</div>
+
+    </div>
+
+    <div class="card__tags">
+
+                    <div class="card__tag">
+                <div class="field field-node--field-election-constituency field-name-field-election-constituency field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">Federal Elections</div>
+      </div>
+</div>
+
+            </div>
+        
+                    <div class="card__tag">
+                <div class="field field-node--field-election-unit field-name-field-election-unit field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">by state</div>
+      </div>
+</div>
+
+            </div>
+        
+    </div>
+
+            <div class="card__flag card__flag--general-election">
+            <div class="field field-node--field-election-type field-name-field-election-type field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">General Election</div>
+      </div>
+</div>
+
+        </div>
+    
+
+</div>
+</div>
+    <div class="grid-item">
+<div class="data-link wow fadeInDown dataset-card unit constituency search card card--dataset"
+    data-constituency="federal-elections"
+    data-unit="by-state"
+    data-equalizer-watch
+    data-link="https://github.com/MEDSL/2018-elections-official"
+    data-wow-duration="0.8s"
+    > 
+
+    <div class="card__top">
+        <div class="card__top-left">
+            <div class="text-content field field-node--field-date field-name-field-date field-type-datetime field-label-hidden">
+    <div class="field-items">
+          <div class="field-item"><time datetime="2019-01-01T12:00:00Z">Jan 1, 2019</time>
+</div>
+      </div>
+</div>
+
+        </div>
+
+        <div class="card__top-right">
+            <div class="field field-node--field-source field-name-field-source field-type-string field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">MIT Election Data and Science Lab</div>
+      </div>
+</div>
+
+        </div>
+    </div>
+
+    <div class="card__title">
+        <span>State Constituency-Level Returns 2018</span>
+
+    </div>
+
+    <div class="card__summary">
+        <div class="text-teaser field field-node--field-summary field-name-field-summary field-type-string-long field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">This repository contains official constituency (state-level) for the 2018 midterm elections, including data for the U.S. House, U.S. Senate, state offices and county-level returns.</div>
+      </div>
+</div>
+
+    </div>
+
+    <div class="card__tags">
+
+                    <div class="card__tag">
+                <div class="field field-node--field-election-constituency field-name-field-election-constituency field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">Federal Elections</div>
+      </div>
+</div>
+
+            </div>
+        
+                    <div class="card__tag">
+                <div class="field field-node--field-election-unit field-name-field-election-unit field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">by state</div>
+      </div>
+</div>
+
+            </div>
+        
+    </div>
+
+            <div class="card__flag card__flag--general-election">
+            <div class="field field-node--field-election-type field-name-field-election-type field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">General Election</div>
+      </div>
+</div>
+
+        </div>
+    
+
+</div>
+</div>
+    <div class="grid-item">
+<div class="data-link wow fadeInDown dataset-card unit constituency search card card--dataset"
+    data-constituency="federal-elections"
+    data-unit="by-state"
+    data-equalizer-watch
+    data-link="https://doi.org/10.7910/DVN/42MVDX"
+    data-wow-duration="0.8s"
+    > 
+
+    <div class="card__top">
+        <div class="card__top-left">
+            <div class="text-content field field-node--field-date field-name-field-date field-type-datetime field-label-hidden">
+    <div class="field-items">
+          <div class="field-item"><time datetime="2023-07-17T12:00:00Z">Jul 17, 2023</time>
+</div>
+      </div>
+</div>
+
+        </div>
+
+        <div class="card__top-right">
+            <div class="field field-node--field-source field-name-field-source field-type-string field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">MIT Election Data and Science Lab</div>
+      </div>
+</div>
+
+        </div>
+    </div>
+
+    <div class="card__title">
+        <span>U.S. President 1976–2020</span>
+
+    </div>
+
+    <div class="card__summary">
+        <div class="text-teaser field field-node--field-summary field-name-field-summary field-type-string-long field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">This data file contains constituency (state-level) returns for elections to the U.S. presidency from 1976 to 2020.</div>
+      </div>
+</div>
+
+    </div>
+
+    <div class="card__tags">
+
+                    <div class="card__tag">
+                <div class="field field-node--field-election-constituency field-name-field-election-constituency field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">Federal Elections</div>
+      </div>
+</div>
+
+            </div>
+        
+                    <div class="card__tag">
+                <div class="field field-node--field-election-unit field-name-field-election-unit field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">by state</div>
+      </div>
+</div>
+
+            </div>
+        
+    </div>
+
+            <div class="card__flag card__flag--general-election">
+            <div class="field field-node--field-election-type field-name-field-election-type field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">General Election</div>
+      </div>
+</div>
+
+        </div>
+    
+
+</div>
+</div>
+    <div class="grid-item">
+<div class="data-link wow fadeInDown dataset-card unit constituency search card card--dataset"
+    data-constituency="federal-elections"
+    data-unit="by-state"
+    data-equalizer-watch
+    data-link="https://doi.org/10.7910/DVN/PQQ3KV"
+    data-wow-duration="0.8s"
+    > 
+
+    <div class="card__top">
+        <div class="card__top-left">
+            <div class="text-content field field-node--field-date field-name-field-date field-type-datetime field-label-hidden">
+    <div class="field-items">
+          <div class="field-item"><time datetime="2024-09-03T12:00:00Z">Sep 3, 2024</time>
+</div>
+      </div>
+</div>
+
+        </div>
+
+        <div class="card__top-right">
+            <div class="field field-node--field-source field-name-field-source field-type-string field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">Harvard Dataverse</div>
+      </div>
+</div>
+
+        </div>
+    </div>
+
+    <div class="card__title">
+        <span>Cast Vote Records: A Database of Ballots from the 2020 U.S. Election</span>
+
+    </div>
+
+    <div class="card__summary">
+        <div class="text-teaser field field-node--field-summary field-name-field-summary field-type-string-long field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">A database of cast vote records from the 2020 U.S. general election, created by downloading publicly available unstandardized cast vote records, standardizing them into a multi-state database, and extensively comparing their totals to certified election results.</div>
+      </div>
+</div>
+
+    </div>
+
+    <div class="card__tags">
+
+                    <div class="card__tag">
+                <div class="field field-node--field-election-constituency field-name-field-election-constituency field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">Federal Elections</div>
+      </div>
+</div>
+
+            </div>
+        
+                    <div class="card__tag">
+                <div class="field field-node--field-election-unit field-name-field-election-unit field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">by state</div>
+      </div>
+</div>
+
+            </div>
+        
+    </div>
+
+            <div class="card__flag card__flag--general-election">
+            <div class="field field-node--field-election-type field-name-field-election-type field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">General Election</div>
+      </div>
+</div>
+
+        </div>
+    
+
+</div>
+</div>
+    <div class="grid-item">
+<div class="data-link wow fadeInDown dataset-card unit constituency search card card--dataset"
+    data-constituency="federal-elections"
+    data-unit="by-district"
+    data-equalizer-watch
+    data-link="https://doi.org/10.7910/DVN/IG0UN2"
+    data-wow-duration="0.8s"
+    > 
+
+    <div class="card__top">
+        <div class="card__top-left">
+            <div class="text-content field field-node--field-date field-name-field-date field-type-datetime field-label-hidden">
+    <div class="field-items">
+          <div class="field-item"><time datetime="2025-09-10T12:00:00Z">Sep 10, 2025</time>
+</div>
+      </div>
+</div>
+
+        </div>
+
+        <div class="card__top-right">
+            <div class="field field-node--field-source field-name-field-source field-type-string field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">MIT Election Data and Science Lab</div>
+      </div>
+</div>
+
+        </div>
+    </div>
+
+    <div class="card__title">
+        <span>U.S. House 1976–2024</span>
+
+    </div>
+
+    <div class="card__summary">
+        <div class="text-teaser field field-node--field-summary field-name-field-summary field-type-string-long field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">This data file contains constituency (district) returns for elections to the U.S. House of Representatives from 1976 to 2024.</div>
+      </div>
+</div>
+
+    </div>
+
+    <div class="card__tags">
+
+                    <div class="card__tag">
+                <div class="field field-node--field-election-constituency field-name-field-election-constituency field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">Federal Elections</div>
+      </div>
+</div>
+
+            </div>
+        
+                    <div class="card__tag">
+                <div class="field field-node--field-election-unit field-name-field-election-unit field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">by district</div>
+      </div>
+</div>
+
+            </div>
+        
+    </div>
+
+            <div class="card__flag card__flag--general-election">
+            <div class="field field-node--field-election-type field-name-field-election-type field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">General Election</div>
+      </div>
+</div>
+
+        </div>
+    
+
+</div>
+</div>
+    <div class="grid-item">
+<div class="data-link wow fadeInDown dataset-card unit constituency search card card--dataset"
+    data-constituency="federal-elections"
+    data-unit="by-county"
+    data-equalizer-watch
+    data-link="https://github.com/MEDSL/2018-elections-unoffical/tree/master/raw-returns"
+    data-wow-duration="0.8s"
+    > 
+
+    <div class="card__top">
+        <div class="card__top-left">
+            <div class="text-content field field-node--field-date field-name-field-date field-type-datetime field-label-hidden">
+    <div class="field-items">
+          <div class="field-item"><time datetime="2018-11-06T12:00:00Z">Nov 6, 2018</time>
+</div>
+      </div>
+</div>
+
+        </div>
+
+        <div class="card__top-right">
+            <div class="field field-node--field-source field-name-field-source field-type-string field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">MIT Election Data and Science Lab</div>
+      </div>
+</div>
+
+        </div>
+    </div>
+
+    <div class="card__title">
+        <span>U.S. General Elections 2018 - Unofficial Returns</span>
+
+    </div>
+
+    <div class="card__summary">
+        <div class="text-teaser field field-node--field-summary field-name-field-summary field-type-string-long field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">Unofficial returns for the 2018 midterm general elections. </div>
+      </div>
+</div>
+
+    </div>
+
+    <div class="card__tags">
+
+                    <div class="card__tag">
+                <div class="field field-node--field-election-constituency field-name-field-election-constituency field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">Federal Elections</div>
+      </div>
+</div>
+
+            </div>
+        
+                    <div class="card__tag">
+                <div class="field field-node--field-election-unit field-name-field-election-unit field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">by county</div>
+      </div>
+</div>
+
+            </div>
+        
+    </div>
+
+            <div class="card__flag card__flag--general-election">
+            <div class="field field-node--field-election-type field-name-field-election-type field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">General Election</div>
+      </div>
+</div>
+
+        </div>
+    
+
+</div>
+</div>
+    <div class="grid-item">
+<div class="data-link wow fadeInDown dataset-card unit constituency search card card--dataset"
+    data-constituency="federal-elections"
+    data-unit="by-county"
+    data-equalizer-watch
+    data-link="https://github.com/MEDSL/primaries"
+    data-wow-duration="0.8s"
+    > 
+
+    <div class="card__top">
+        <div class="card__top-left">
+            <div class="text-content field field-node--field-date field-name-field-date field-type-datetime field-label-hidden">
+    <div class="field-items">
+          <div class="field-item"><time datetime="2018-08-15T12:00:00Z">Aug 15, 2018</time>
+</div>
+      </div>
+</div>
+
+        </div>
+
+        <div class="card__top-right">
+            <div class="field field-node--field-source field-name-field-source field-type-string field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">MIT Election Data and Science Lab</div>
+      </div>
+</div>
+
+        </div>
+    </div>
+
+    <div class="card__title">
+        <span>U.S. Primary Elections 2018</span>
+
+    </div>
+
+    <div class="card__summary">
+        <div class="text-teaser field field-node--field-summary field-name-field-summary field-type-string-long field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">This is a repository for unofficial 2018 primary election returns. </div>
+      </div>
+</div>
+
+    </div>
+
+    <div class="card__tags">
+
+                    <div class="card__tag">
+                <div class="field field-node--field-election-constituency field-name-field-election-constituency field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">Federal Elections</div>
+      </div>
+</div>
+
+            </div>
+        
+                    <div class="card__tag">
+                <div class="field field-node--field-election-unit field-name-field-election-unit field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">by county</div>
+      </div>
+</div>
+
+            </div>
+        
+    </div>
+
+            <div class="card__flag card__flag--primary-election">
+            <div class="field field-node--field-election-type field-name-field-election-type field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">Primary Election</div>
+      </div>
+</div>
+
+        </div>
+    
+
+</div>
+</div>
+    <div class="grid-item">
+<div class="data-link wow fadeInDown dataset-card unit constituency search card card--dataset"
+    data-constituency="federal-elections"
+    data-unit="by-county"
+    data-equalizer-watch
+    data-link="https://github.com/MEDSL/2018-elections-unoffical/blob/master/election-context-2018.md"
+    data-wow-duration="0.8s"
+    > 
+
+    <div class="card__top">
+        <div class="card__top-left">
+            <div class="text-content field field-node--field-date field-name-field-date field-type-datetime field-label-hidden">
+    <div class="field-items">
+          <div class="field-item"><time datetime="2018-11-07T12:00:00Z">Nov 7, 2018</time>
+</div>
+      </div>
+</div>
+
+        </div>
+
+        <div class="card__top-right">
+            <div class="field field-node--field-source field-name-field-source field-type-string field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">MIT Election Data and Science Lab</div>
+      </div>
+</div>
+
+        </div>
+    </div>
+
+    <div class="card__title">
+        <span>U.S. General Elections 2018 - Analysis Dataset</span>
+
+    </div>
+
+    <div class="card__summary">
+        <div class="text-teaser field field-node--field-summary field-name-field-summary field-type-string-long field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">This repository includes demographic and past election data that can easily be merged with 2018 election returns to analyze the 2018 election. </div>
+      </div>
+</div>
+
+    </div>
+
+    <div class="card__tags">
+
+                    <div class="card__tag">
+                <div class="field field-node--field-election-constituency field-name-field-election-constituency field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">Federal Elections</div>
+      </div>
+</div>
+
+            </div>
+        
+                    <div class="card__tag">
+                <div class="field field-node--field-election-unit field-name-field-election-unit field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">by county</div>
+      </div>
+</div>
+
+            </div>
+        
+    </div>
+
+            <div class="card__flag card__flag--general-election">
+            <div class="field field-node--field-election-type field-name-field-election-type field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">General Election</div>
+      </div>
+</div>
+
+        </div>
+    
+
+</div>
+</div>
+    <div class="grid-item">
+<div class="data-link wow fadeInDown dataset-card unit constituency search card card--dataset"
+    data-constituency="federal-elections"
+    data-unit="by-county"
+    data-equalizer-watch
+    data-link="https://doi.org/10.7910/DVN/VOQCHQ"
+    data-wow-duration="0.8s"
+    > 
+
+    <div class="card__top">
+        <div class="card__top-left">
+            <div class="text-content field field-node--field-date field-name-field-date field-type-datetime field-label-hidden">
+    <div class="field-items">
+          <div class="field-item"><time datetime="2025-08-21T12:00:00Z">Aug 21, 2025</time>
+</div>
+      </div>
+</div>
+
+        </div>
+
+        <div class="card__top-right">
+            <div class="field field-node--field-source field-name-field-source field-type-string field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">MIT Election Data and Science Lab</div>
+      </div>
+</div>
+
+        </div>
+    </div>
+
+    <div class="card__title">
+        <span>County Presidential Election Returns 2000-2024</span>
+
+    </div>
+
+    <div class="card__summary">
+        <div class="text-teaser field field-node--field-summary field-name-field-summary field-type-string-long field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">This dataset contains county-level returns for presidential elections from 2000 to 2024.</div>
+      </div>
+</div>
+
+    </div>
+
+    <div class="card__tags">
+
+                    <div class="card__tag">
+                <div class="field field-node--field-election-constituency field-name-field-election-constituency field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">Federal Elections</div>
+      </div>
+</div>
+
+            </div>
+        
+                    <div class="card__tag">
+                <div class="field field-node--field-election-unit field-name-field-election-unit field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">by county</div>
+      </div>
+</div>
+
+            </div>
+        
+    </div>
+
+            <div class="card__flag card__flag--general-election">
+            <div class="field field-node--field-election-type field-name-field-election-type field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">General Election</div>
+      </div>
+</div>
+
+        </div>
+    
+
+</div>
+</div>
+    <div class="grid-item">
+<div class="data-link wow fadeInDown dataset-card unit constituency search card card--dataset"
+    data-constituency="federal-elections"
+    data-unit="by-precinct"
+    data-equalizer-watch
+    data-link="https://doi.org/10.7910/DVN/USBYR4"
+    data-wow-duration="0.8s"
+    > 
+
+    <div class="card__top">
+        <div class="card__top-left">
+            <div class="text-content field field-node--field-date field-name-field-date field-type-datetime field-label-hidden">
+    <div class="field-items">
+          <div class="field-item"><time datetime="2026-05-01T12:00:00Z">May 1, 2026</time>
+</div>
+      </div>
+</div>
+
+        </div>
+
+        <div class="card__top-right">
+            <div class="field field-node--field-source field-name-field-source field-type-string field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">MIT Election Data and Science Lab </div>
+      </div>
+</div>
+
+        </div>
+    </div>
+
+    <div class="card__title">
+        <span>U.S. House of Representatives Precinct-Level Returns 2024</span>
+
+    </div>
+
+    <div class="card__summary">
+        <div class="text-teaser field field-node--field-summary field-name-field-summary field-type-string-long field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">This dataset contains precinct-level returns for US House elections on November 5, 2024. </div>
+      </div>
+</div>
+
+    </div>
+
+    <div class="card__tags">
+
+                    <div class="card__tag">
+                <div class="field field-node--field-election-constituency field-name-field-election-constituency field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">Federal Elections</div>
+      </div>
+</div>
+
+            </div>
+        
+                    <div class="card__tag">
+                <div class="field field-node--field-election-unit field-name-field-election-unit field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">by precinct</div>
+      </div>
+</div>
+
+            </div>
+        
+    </div>
+
+            <div class="card__flag card__flag--general-election">
+            <div class="field field-node--field-election-type field-name-field-election-type field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">General Election</div>
+      </div>
+</div>
+
+        </div>
+    
+
+</div>
+</div>
+    <div class="grid-item">
+<div class="data-link wow fadeInDown dataset-card unit constituency search card card--dataset"
+    data-constituency="federal-elections"
+    data-unit="by-precinct"
+    data-equalizer-watch
+    data-link="https://doi.org/10.7910/DVN/NYTPDU"
+    data-wow-duration="0.8s"
+    > 
+
+    <div class="card__top">
+        <div class="card__top-left">
+            <div class="text-content field field-node--field-date field-name-field-date field-type-datetime field-label-hidden">
+    <div class="field-items">
+          <div class="field-item"><time datetime="2026-05-01T12:00:00Z">May 1, 2026</time>
+</div>
+      </div>
+</div>
+
+        </div>
+
+        <div class="card__top-right">
+            <div class="field field-node--field-source field-name-field-source field-type-string field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">MIT Election Data and Science Lab </div>
+      </div>
+</div>
+
+        </div>
+    </div>
+
+    <div class="card__title">
+        <span>Precinct-Level Returns 2024 by Individual State</span>
+
+    </div>
+
+    <div class="card__summary">
+        <div class="text-teaser field field-node--field-summary field-name-field-summary field-type-string-long field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">This dataset contains precinct-level returns, state by state, for state and federal elections on November 5, 2024. </div>
+      </div>
+</div>
+
+    </div>
+
+    <div class="card__tags">
+
+                    <div class="card__tag">
+                <div class="field field-node--field-election-constituency field-name-field-election-constituency field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">Federal Elections</div>
+      </div>
+</div>
+
+            </div>
+        
+                    <div class="card__tag">
+                <div class="field field-node--field-election-unit field-name-field-election-unit field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">by precinct</div>
+      </div>
+</div>
+
+            </div>
+        
+    </div>
+
+            <div class="card__flag card__flag--general-election">
+            <div class="field field-node--field-election-type field-name-field-election-type field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">General Election</div>
+      </div>
+</div>
+
+        </div>
+    
+
+</div>
+</div>
+    <div class="grid-item">
+<div class="data-link wow fadeInDown dataset-card unit constituency search card card--dataset"
+    data-constituency="federal-elections"
+    data-unit="by-precinct"
+    data-equalizer-watch
+    data-link="https://doi.org/10.7910/DVN/ZCM3BN"
+    data-wow-duration="0.8s"
+    > 
+
+    <div class="card__top">
+        <div class="card__top-left">
+            <div class="text-content field field-node--field-date field-name-field-date field-type-datetime field-label-hidden">
+    <div class="field-items">
+          <div class="field-item"><time datetime="2026-05-01T12:00:00Z">May 1, 2026</time>
+</div>
+      </div>
+</div>
+
+        </div>
+
+        <div class="card__top-right">
+            <div class="field field-node--field-source field-name-field-source field-type-string field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">MIT Election Data and Science Lab </div>
+      </div>
+</div>
+
+        </div>
+    </div>
+
+    <div class="card__title">
+        <span>U.S. Senate Precinct-Level Returns 2024</span>
+
+    </div>
+
+    <div class="card__summary">
+        <div class="text-teaser field field-node--field-summary field-name-field-summary field-type-string-long field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">This dataset contains precinct-level returns for US Senate elections on November 5, 2024.</div>
+      </div>
+</div>
+
+    </div>
+
+    <div class="card__tags">
+
+                    <div class="card__tag">
+                <div class="field field-node--field-election-constituency field-name-field-election-constituency field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">Federal Elections</div>
+      </div>
+</div>
+
+            </div>
+        
+                    <div class="card__tag">
+                <div class="field field-node--field-election-unit field-name-field-election-unit field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">by precinct</div>
+      </div>
+</div>
+
+            </div>
+        
+    </div>
+
+            <div class="card__flag card__flag--general-election">
+            <div class="field field-node--field-election-type field-name-field-election-type field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">General Election</div>
+      </div>
+</div>
+
+        </div>
+    
+
+</div>
+</div>
+    <div class="grid-item">
+<div class="data-link wow fadeInDown dataset-card unit constituency search card card--dataset"
+    data-constituency="federal-elections"
+    data-unit="by-precinct"
+    data-equalizer-watch
+    data-link="https://github.com/MEDSL/2018-elections-official"
+    data-wow-duration="0.8s"
+    > 
+
+    <div class="card__top">
+        <div class="card__top-left">
+            <div class="text-content field field-node--field-date field-name-field-date field-type-datetime field-label-hidden">
+    <div class="field-items">
+          <div class="field-item"><time datetime="2019-04-01T12:00:00Z">Apr 1, 2019</time>
+</div>
+      </div>
+</div>
+
+        </div>
+
+        <div class="card__top-right">
+            <div class="field field-node--field-source field-name-field-source field-type-string field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">MIT Election Data and Science Lab</div>
+      </div>
+</div>
+
+        </div>
+    </div>
+
+    <div class="card__title">
+        <span>State Precinct-Level Returns 2018</span>
+
+    </div>
+
+    <div class="card__summary">
+        <div class="text-teaser field field-node--field-summary field-name-field-summary field-type-string-long field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">This repository contains official precinct-level returns for all offices for the 2018 midterm elections. It is incomplete, but will be updated biweekly until completion. </div>
+      </div>
+</div>
+
+    </div>
+
+    <div class="card__tags">
+
+                    <div class="card__tag">
+                <div class="field field-node--field-election-constituency field-name-field-election-constituency field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">Federal Elections</div>
+      </div>
+</div>
+
+            </div>
+        
+                    <div class="card__tag">
+                <div class="field field-node--field-election-unit field-name-field-election-unit field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">by precinct</div>
+      </div>
+</div>
+
+            </div>
+        
+    </div>
+
+            <div class="card__flag card__flag--general-election">
+            <div class="field field-node--field-election-type field-name-field-election-type field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">General Election</div>
+      </div>
+</div>
+
+        </div>
+    
+
+</div>
+</div>
+    <div class="grid-item">
+<div class="data-link wow fadeInDown dataset-card unit constituency search card card--dataset"
+    data-constituency="federal-elections"
+    data-unit="by-precinct"
+    data-equalizer-watch
+    data-link="https://doi.org/10.7910/DVN/PSKDUJ"
+    data-wow-duration="0.8s"
+    > 
+
+    <div class="card__top">
+        <div class="card__top-left">
+            <div class="text-content field field-node--field-date field-name-field-date field-type-datetime field-label-hidden">
+    <div class="field-items">
+          <div class="field-item"><time datetime="2022-08-05T12:00:00Z">Aug 5, 2022</time>
+</div>
+      </div>
+</div>
+
+        </div>
+
+        <div class="card__top-right">
+            <div class="field field-node--field-source field-name-field-source field-type-string field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">MIT Election Data and Science Lab</div>
+      </div>
+</div>
+
+        </div>
+    </div>
+
+    <div class="card__title">
+        <span>U.S. House of Representatives Precinct-Level Returns 2016</span>
+
+    </div>
+
+    <div class="card__summary">
+        <div class="text-teaser field field-node--field-summary field-name-field-summary field-type-string-long field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">This dataset contains precinct-level returns for elections to the U.S. House of Representatives on November 8, 2016.</div>
+      </div>
+</div>
+
+    </div>
+
+    <div class="card__tags">
+
+                    <div class="card__tag">
+                <div class="field field-node--field-election-constituency field-name-field-election-constituency field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">Federal Elections</div>
+      </div>
+</div>
+
+            </div>
+        
+                    <div class="card__tag">
+                <div class="field field-node--field-election-unit field-name-field-election-unit field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">by precinct</div>
+      </div>
+</div>
+
+            </div>
+        
+    </div>
+
+            <div class="card__flag card__flag--general-election">
+            <div class="field field-node--field-election-type field-name-field-election-type field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">General Election</div>
+      </div>
+</div>
+
+        </div>
+    
+
+</div>
+</div>
+    <div class="grid-item">
+<div class="data-link wow fadeInDown dataset-card unit constituency search card card--dataset"
+    data-constituency="federal-elections"
+    data-unit="by-precinct"
+    data-equalizer-watch
+    data-link="https://doi.org/10.7910/DVN/LYWX3D"
+    data-wow-duration="0.8s"
+    > 
+
+    <div class="card__top">
+        <div class="card__top-left">
+            <div class="text-content field field-node--field-date field-name-field-date field-type-datetime field-label-hidden">
+    <div class="field-items">
+          <div class="field-item"><time datetime="2019-01-17T12:00:00Z">Jan 17, 2019</time>
+</div>
+      </div>
+</div>
+
+        </div>
+
+        <div class="card__top-right">
+            <div class="field field-node--field-source field-name-field-source field-type-string field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">MIT Election Data and Science Lab</div>
+      </div>
+</div>
+
+        </div>
+    </div>
+
+    <div class="card__title">
+        <span>U.S. President Precinct-Level Returns 2016</span>
+
+    </div>
+
+    <div class="card__summary">
+        <div class="text-teaser field field-node--field-summary field-name-field-summary field-type-string-long field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">This dataset contains precinct-level returns for elections to the U.S. presidency on November 8, 2016.</div>
+      </div>
+</div>
+
+    </div>
+
+    <div class="card__tags">
+
+                    <div class="card__tag">
+                <div class="field field-node--field-election-constituency field-name-field-election-constituency field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">Federal Elections</div>
+      </div>
+</div>
+
+            </div>
+        
+                    <div class="card__tag">
+                <div class="field field-node--field-election-unit field-name-field-election-unit field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">by precinct</div>
+      </div>
+</div>
+
+            </div>
+        
+    </div>
+
+            <div class="card__flag card__flag--general-election">
+            <div class="field field-node--field-election-type field-name-field-election-type field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">General Election</div>
+      </div>
+</div>
+
+        </div>
+    
+
+</div>
+</div>
+    <div class="grid-item">
+<div class="data-link wow fadeInDown dataset-card unit constituency search card card--dataset"
+    data-constituency="federal-elections"
+    data-unit="by-precinct"
+    data-equalizer-watch
+    data-link="https://doi.org/10.7910/DVN/NT66Z3"
+    data-wow-duration="0.8s"
+    > 
+
+    <div class="card__top">
+        <div class="card__top-left">
+            <div class="text-content field field-node--field-date field-name-field-date field-type-datetime field-label-hidden">
+    <div class="field-items">
+          <div class="field-item"><time datetime="2023-03-07T12:00:00Z">Mar 7, 2023</time>
+</div>
+      </div>
+</div>
+
+        </div>
+
+        <div class="card__top-right">
+            <div class="field field-node--field-source field-name-field-source field-type-string field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">MIT Election Data and Science Lab</div>
+      </div>
+</div>
+
+        </div>
+    </div>
+
+    <div class="card__title">
+        <span>Precinct-Level Returns 2020 by Individual State</span>
+
+    </div>
+
+    <div class="card__summary">
+        <div class="text-teaser field field-node--field-summary field-name-field-summary field-type-string-long field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">This dataset contains precinct-level returns, state by state, for state and federal elections on November 3, 2020.</div>
+      </div>
+</div>
+
+    </div>
+
+    <div class="card__tags">
+
+                    <div class="card__tag">
+                <div class="field field-node--field-election-constituency field-name-field-election-constituency field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">Federal Elections</div>
+      </div>
+</div>
+
+            </div>
+        
+                    <div class="card__tag">
+                <div class="field field-node--field-election-unit field-name-field-election-unit field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">by precinct</div>
+      </div>
+</div>
+
+            </div>
+        
+    </div>
+
+            <div class="card__flag card__flag--general-election">
+            <div class="field field-node--field-election-type field-name-field-election-type field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">General Election</div>
+      </div>
+</div>
+
+        </div>
+    
+
+</div>
+</div>
+    <div class="grid-item">
+<div class="data-link wow fadeInDown dataset-card unit constituency search card card--dataset"
+    data-constituency="federal-elections"
+    data-unit="by-precinct"
+    data-equalizer-watch
+    data-link="https://doi.org/10.7910/DVN/VLGF2M"
+    data-wow-duration="0.8s"
+    > 
+
+    <div class="card__top">
+        <div class="card__top-left">
+            <div class="text-content field field-node--field-date field-name-field-date field-type-datetime field-label-hidden">
+    <div class="field-items">
+          <div class="field-item"><time datetime="2023-03-07T12:00:00Z">Mar 7, 2023</time>
+</div>
+      </div>
+</div>
+
+        </div>
+
+        <div class="card__top-right">
+            <div class="field field-node--field-source field-name-field-source field-type-string field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">MIT Election Data and Science Lab</div>
+      </div>
+</div>
+
+        </div>
+    </div>
+
+    <div class="card__title">
+        <span>U.S. House of Representatives Precinct-Level Returns 2020</span>
+
+    </div>
+
+    <div class="card__summary">
+        <div class="text-teaser field field-node--field-summary field-name-field-summary field-type-string-long field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">This dataset contains precinct-level returns for US House elections on November 3, 2020.</div>
+      </div>
+</div>
+
+    </div>
+
+    <div class="card__tags">
+
+                    <div class="card__tag">
+                <div class="field field-node--field-election-constituency field-name-field-election-constituency field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">Federal Elections</div>
+      </div>
+</div>
+
+            </div>
+        
+                    <div class="card__tag">
+                <div class="field field-node--field-election-unit field-name-field-election-unit field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">by precinct</div>
+      </div>
+</div>
+
+            </div>
+        
+    </div>
+
+            <div class="card__flag card__flag--general-election">
+            <div class="field field-node--field-election-type field-name-field-election-type field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">General Election</div>
+      </div>
+</div>
+
+        </div>
+    
+
+</div>
+</div>
+    <div class="grid-item">
+<div class="data-link wow fadeInDown dataset-card unit constituency search card card--dataset"
+    data-constituency="federal-elections"
+    data-unit="by-precinct"
+    data-equalizer-watch
+    data-link="https://github.com/MEDSL/2024-elections-official"
+    data-wow-duration="0.8s"
+    > 
+
+    <div class="card__top">
+        <div class="card__top-left">
+            <div class="text-content field field-node--field-date field-name-field-date field-type-datetime field-label-hidden">
+    <div class="field-items">
+          <div class="field-item"><time datetime="2024-11-14T12:00:00Z">Nov 14, 2024</time>
+</div>
+      </div>
+</div>
+
+        </div>
+
+        <div class="card__top-right">
+            <div class="field field-node--field-source field-name-field-source field-type-string field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">MIT Election Data and Science Lab</div>
+      </div>
+</div>
+
+        </div>
+    </div>
+
+    <div class="card__title">
+        <span>2024 Precinct-Level Returns</span>
+
+    </div>
+
+    <div class="card__summary">
+        <div class="text-teaser field field-node--field-summary field-name-field-summary field-type-string-long field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">Repository for the results of the 2024 U.S. general election, mostly at the precinct level.</div>
+      </div>
+</div>
+
+    </div>
+
+    <div class="card__tags">
+
+                    <div class="card__tag">
+                <div class="field field-node--field-election-constituency field-name-field-election-constituency field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">Federal Elections</div>
+      </div>
+</div>
+
+            </div>
+        
+                    <div class="card__tag">
+                <div class="field field-node--field-election-unit field-name-field-election-unit field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">by precinct</div>
+      </div>
+</div>
+
+            </div>
+        
+    </div>
+
+            <div class="card__flag card__flag--general-election">
+            <div class="field field-node--field-election-type field-name-field-election-type field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">General Election</div>
+      </div>
+</div>
+
+        </div>
+    
+
+</div>
+</div>
+    <div class="grid-item">
+<div class="data-link wow fadeInDown dataset-card unit constituency search card card--dataset"
+    data-constituency="federal-elections"
+    data-unit="by-precinct"
+    data-equalizer-watch
+    data-link="https://doi.org/10.7910/DVN/JXPREB"
+    data-wow-duration="0.8s"
+    > 
+
+    <div class="card__top">
+        <div class="card__top-left">
+            <div class="text-content field field-node--field-date field-name-field-date field-type-datetime field-label-hidden">
+    <div class="field-items">
+          <div class="field-item"><time datetime="2023-03-07T12:00:00Z">Mar 7, 2023</time>
+</div>
+      </div>
+</div>
+
+        </div>
+
+        <div class="card__top-right">
+            <div class="field field-node--field-source field-name-field-source field-type-string field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">MIT Election Data and Science Lab</div>
+      </div>
+</div>
+
+        </div>
+    </div>
+
+    <div class="card__title">
+        <span>U.S. President Precinct-Level Returns 2020</span>
+
+    </div>
+
+    <div class="card__summary">
+        <div class="text-teaser field field-node--field-summary field-name-field-summary field-type-string-long field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">This dataset contains precinct-level returns for the US President election on November 3, 2020.</div>
+      </div>
+</div>
+
+    </div>
+
+    <div class="card__tags">
+
+                    <div class="card__tag">
+                <div class="field field-node--field-election-constituency field-name-field-election-constituency field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">Federal Elections</div>
+      </div>
+</div>
+
+            </div>
+        
+                    <div class="card__tag">
+                <div class="field field-node--field-election-unit field-name-field-election-unit field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">by precinct</div>
+      </div>
+</div>
+
+            </div>
+        
+    </div>
+
+            <div class="card__flag card__flag--general-election">
+            <div class="field field-node--field-election-type field-name-field-election-type field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">General Election</div>
+      </div>
+</div>
+
+        </div>
+    
+
+</div>
+</div>
+    <div class="grid-item">
+<div class="data-link wow fadeInDown dataset-card unit constituency search card card--dataset"
+    data-constituency="federal-elections"
+    data-unit="by-precinct"
+    data-equalizer-watch
+    data-link="https://doi.org/10.7910/DVN/NLTQAD"
+    data-wow-duration="0.8s"
+    > 
+
+    <div class="card__top">
+        <div class="card__top-left">
+            <div class="text-content field field-node--field-date field-name-field-date field-type-datetime field-label-hidden">
+    <div class="field-items">
+          <div class="field-item"><time datetime="2019-01-17T12:00:00Z">Jan 17, 2019</time>
+</div>
+      </div>
+</div>
+
+        </div>
+
+        <div class="card__top-right">
+            <div class="field field-node--field-source field-name-field-source field-type-string field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">MIT Election Data and Science Lab</div>
+      </div>
+</div>
+
+        </div>
+    </div>
+
+    <div class="card__title">
+        <span>U.S. Senate Precinct-Level Returns 2016</span>
+
+    </div>
+
+    <div class="card__summary">
+        <div class="text-teaser field field-node--field-summary field-name-field-summary field-type-string-long field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">This dataset contains precinct-level returns for elections to the U.S. Senate on November 8, 2016.</div>
+      </div>
+</div>
+
+    </div>
+
+    <div class="card__tags">
+
+                    <div class="card__tag">
+                <div class="field field-node--field-election-constituency field-name-field-election-constituency field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">Federal Elections</div>
+      </div>
+</div>
+
+            </div>
+        
+                    <div class="card__tag">
+                <div class="field field-node--field-election-unit field-name-field-election-unit field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">by precinct</div>
+      </div>
+</div>
+
+            </div>
+        
+    </div>
+
+            <div class="card__flag card__flag--general-election">
+            <div class="field field-node--field-election-type field-name-field-election-type field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">General Election</div>
+      </div>
+</div>
+
+        </div>
+    
+
+</div>
+</div>
+    <div class="grid-item">
+<div class="data-link wow fadeInDown dataset-card unit constituency search card card--dataset"
+    data-constituency="federal-elections"
+    data-unit="by-precinct"
+    data-equalizer-watch
+    data-link="https://github.com/MEDSL/2022-elections-official"
+    data-wow-duration="0.8s"
+    > 
+
+    <div class="card__top">
+        <div class="card__top-left">
+            <div class="text-content field field-node--field-date field-name-field-date field-type-datetime field-label-hidden">
+    <div class="field-items">
+          <div class="field-item"><time datetime="2024-01-31T12:00:00Z">Jan 31, 2024</time>
+</div>
+      </div>
+</div>
+
+        </div>
+
+        <div class="card__top-right">
+            <div class="field field-node--field-source field-name-field-source field-type-string field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">MIT Election Data and Science Lab</div>
+      </div>
+</div>
+
+        </div>
+    </div>
+
+    <div class="card__title">
+        <span>2022 Precinct-Level Returns</span>
+
+    </div>
+
+    <div class="card__summary">
+        <div class="text-teaser field field-node--field-summary field-name-field-summary field-type-string-long field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">Repository for the results of the 2022 U.S. general election, mostly at the precinct level. </div>
+      </div>
+</div>
+
+    </div>
+
+    <div class="card__tags">
+
+                    <div class="card__tag">
+                <div class="field field-node--field-election-constituency field-name-field-election-constituency field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">Federal Elections</div>
+      </div>
+</div>
+
+            </div>
+        
+                    <div class="card__tag">
+                <div class="field field-node--field-election-unit field-name-field-election-unit field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">by precinct</div>
+      </div>
+</div>
+
+            </div>
+        
+    </div>
+
+            <div class="card__flag card__flag--general-election">
+            <div class="field field-node--field-election-type field-name-field-election-type field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">General Election</div>
+      </div>
+</div>
+
+        </div>
+    
+
+</div>
+</div>
+    <div class="grid-item">
+<div class="data-link wow fadeInDown dataset-card unit constituency search card card--dataset"
+    data-constituency="federal-elections"
+    data-unit="by-precinct"
+    data-equalizer-watch
+    data-link="https://doi.org/10.7910/DVN/OKL2K1"
+    data-wow-duration="0.8s"
+    > 
+
+    <div class="card__top">
+        <div class="card__top-left">
+            <div class="text-content field field-node--field-date field-name-field-date field-type-datetime field-label-hidden">
+    <div class="field-items">
+          <div class="field-item"><time datetime="2023-03-07T12:00:00Z">Mar 7, 2023</time>
+</div>
+      </div>
+</div>
+
+        </div>
+
+        <div class="card__top-right">
+            <div class="field field-node--field-source field-name-field-source field-type-string field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">MIT Election Data and Science Lab</div>
+      </div>
+</div>
+
+        </div>
+    </div>
+
+    <div class="card__title">
+        <span>State Precinct-Level Returns 2020</span>
+
+    </div>
+
+    <div class="card__summary">
+        <div class="text-teaser field field-node--field-summary field-name-field-summary field-type-string-long field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">This dataset contains precinct-level returns for state elections on November 3, 2020.</div>
+      </div>
+</div>
+
+    </div>
+
+    <div class="card__tags">
+
+                    <div class="card__tag">
+                <div class="field field-node--field-election-constituency field-name-field-election-constituency field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">Federal Elections</div>
+      </div>
+</div>
+
+            </div>
+        
+                    <div class="card__tag">
+                <div class="field field-node--field-election-unit field-name-field-election-unit field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">by precinct</div>
+      </div>
+</div>
+
+            </div>
+        
+    </div>
+
+            <div class="card__flag card__flag--general-election">
+            <div class="field field-node--field-election-type field-name-field-election-type field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">General Election</div>
+      </div>
+</div>
+
+        </div>
+    
+
+</div>
+</div>
+    <div class="grid-item">
+<div class="data-link wow fadeInDown dataset-card unit constituency search card card--dataset"
+    data-constituency="federal-elections"
+    data-unit="by-precinct"
+    data-equalizer-watch
+    data-link="https://doi.org/10.7910/DVN/XDJYKC"
+    data-wow-duration="0.8s"
+    > 
+
+    <div class="card__top">
+        <div class="card__top-left">
+            <div class="text-content field field-node--field-date field-name-field-date field-type-datetime field-label-hidden">
+    <div class="field-items">
+          <div class="field-item"><time datetime="2026-05-01T12:00:00Z">May 1, 2026</time>
+</div>
+      </div>
+</div>
+
+        </div>
+
+        <div class="card__top-right">
+            <div class="field field-node--field-source field-name-field-source field-type-string field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">MIT Election Data and Science Lab </div>
+      </div>
+</div>
+
+        </div>
+    </div>
+
+    <div class="card__title">
+        <span>U.S. President Precinct-Level Returns 2024</span>
+
+    </div>
+
+    <div class="card__summary">
+        <div class="text-teaser field field-node--field-summary field-name-field-summary field-type-string-long field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">This dataset contains precinct-level returns for the US President election on November 5, 2024. </div>
+      </div>
+</div>
+
+    </div>
+
+    <div class="card__tags">
+
+                    <div class="card__tag">
+                <div class="field field-node--field-election-constituency field-name-field-election-constituency field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">Federal Elections</div>
+      </div>
+</div>
+
+            </div>
+        
+                    <div class="card__tag">
+                <div class="field field-node--field-election-unit field-name-field-election-unit field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">by precinct</div>
+      </div>
+</div>
+
+            </div>
+        
+    </div>
+
+            <div class="card__flag card__flag--general-election">
+            <div class="field field-node--field-election-type field-name-field-election-type field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">General Election</div>
+      </div>
+</div>
+
+        </div>
+    
+
+</div>
+</div>
+    <div class="grid-item">
+<div class="data-link wow fadeInDown dataset-card unit constituency search card card--dataset"
+    data-constituency="federal-elections"
+    data-unit="by-precinct"
+    data-equalizer-watch
+    data-link="https://github.com/MEDSL/2020-elections-official"
+    data-wow-duration="0.8s"
+    > 
+
+    <div class="card__top">
+        <div class="card__top-left">
+            <div class="text-content field field-node--field-date field-name-field-date field-type-datetime field-label-hidden">
+    <div class="field-items">
+          <div class="field-item"><time datetime="2022-03-17T12:00:00Z">Mar 17, 2022</time>
+</div>
+      </div>
+</div>
+
+        </div>
+
+        <div class="card__top-right">
+            <div class="field field-node--field-source field-name-field-source field-type-string field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">MIT Election Data + Science Lab</div>
+      </div>
+</div>
+
+        </div>
+    </div>
+
+    <div class="card__title">
+        <span>Local Precinct-Level Returns 2020</span>
+
+    </div>
+
+    <div class="card__summary">
+        <div class="text-teaser field field-node--field-summary field-name-field-summary field-type-string-long field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">This repository contains precinct-level returns for the local office elections on November 3, 2020.</div>
+      </div>
+</div>
+
+    </div>
+
+    <div class="card__tags">
+
+                    <div class="card__tag">
+                <div class="field field-node--field-election-constituency field-name-field-election-constituency field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">Federal Elections</div>
+      </div>
+</div>
+
+            </div>
+        
+                    <div class="card__tag">
+                <div class="field field-node--field-election-unit field-name-field-election-unit field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">by precinct</div>
+      </div>
+</div>
+
+            </div>
+        
+    </div>
+
+            <div class="card__flag card__flag--general-election">
+            <div class="field field-node--field-election-type field-name-field-election-type field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">General Election</div>
+      </div>
+</div>
+
+        </div>
+    
+
+</div>
+</div>
+    <div class="grid-item">
+<div class="data-link wow fadeInDown dataset-card unit constituency search card card--dataset"
+    data-constituency="state-elections"
+    data-unit="by-state"
+    data-equalizer-watch
+    data-link="https://doi.org/10.7910/DVN/XSOFHD"
+    data-wow-duration="0.8s"
+    > 
+
+    <div class="card__top">
+        <div class="card__top-left">
+            <div class="text-content field field-node--field-date field-name-field-date field-type-datetime field-label-hidden">
+    <div class="field-items">
+          <div class="field-item"><time datetime="2020-05-05T12:00:00Z">May 5, 2020</time>
+</div>
+      </div>
+</div>
+
+        </div>
+
+        <div class="card__top-right">
+            <div class="field field-node--field-source field-name-field-source field-type-string field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">MIT Election Data and Science Lab</div>
+      </div>
+</div>
+
+        </div>
+    </div>
+
+    <div class="card__title">
+        <span>State Office-Level Returns 2016</span>
+
+    </div>
+
+    <div class="card__summary">
+        <div class="text-teaser field field-node--field-summary field-name-field-summary field-type-string-long field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">This dataset contains office-level returns for state elections on November 8, 2016.</div>
+      </div>
+</div>
+
+    </div>
+
+    <div class="card__tags">
+
+                    <div class="card__tag">
+                <div class="field field-node--field-election-constituency field-name-field-election-constituency field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">State Elections</div>
+      </div>
+</div>
+
+            </div>
+        
+                    <div class="card__tag">
+                <div class="field field-node--field-election-unit field-name-field-election-unit field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">by state</div>
+      </div>
+</div>
+
+            </div>
+        
+    </div>
+
+            <div class="card__flag card__flag--general-election">
+            <div class="field field-node--field-election-type field-name-field-election-type field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">General Election</div>
+      </div>
+</div>
+
+        </div>
+    
+
+</div>
+</div>
+    <div class="grid-item">
+<div class="data-link wow fadeInDown dataset-card unit constituency search card card--dataset"
+    data-constituency="state-elections"
+    data-unit="by-precinct"
+    data-equalizer-watch
+    data-link="https://doi.org/10.7910/DVN/DODOBJ"
+    data-wow-duration="0.8s"
+    > 
+
+    <div class="card__top">
+        <div class="card__top-left">
+            <div class="text-content field field-node--field-date field-name-field-date field-type-datetime field-label-hidden">
+    <div class="field-items">
+          <div class="field-item"><time datetime="2026-05-01T12:00:00Z">May 1, 2026</time>
+</div>
+      </div>
+</div>
+
+        </div>
+
+        <div class="card__top-right">
+            <div class="field field-node--field-source field-name-field-source field-type-string field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">MIT Election Data and Science Lab </div>
+      </div>
+</div>
+
+        </div>
+    </div>
+
+    <div class="card__title">
+        <span>State Precinct-Level Returns 2024</span>
+
+    </div>
+
+    <div class="card__summary">
+        <div class="text-teaser field field-node--field-summary field-name-field-summary field-type-string-long field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">This dataset contains precinct-level returns for state elections on November 5, 2024.</div>
+      </div>
+</div>
+
+    </div>
+
+    <div class="card__tags">
+
+                    <div class="card__tag">
+                <div class="field field-node--field-election-constituency field-name-field-election-constituency field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">State Elections</div>
+      </div>
+</div>
+
+            </div>
+        
+                    <div class="card__tag">
+                <div class="field field-node--field-election-unit field-name-field-election-unit field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">by precinct</div>
+      </div>
+</div>
+
+            </div>
+        
+    </div>
+
+            <div class="card__flag card__flag--general-election">
+            <div class="field field-node--field-election-type field-name-field-election-type field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">General Election</div>
+      </div>
+</div>
+
+        </div>
+    
+
+</div>
+</div>
+    <div class="grid-item">
+<div class="data-link wow fadeInDown dataset-card unit constituency search card card--dataset"
+    data-constituency="state-elections"
+    data-unit="by-precinct"
+    data-equalizer-watch
+    data-link="https://doi.org/10.7910/DVN/GSZG1O"
+    data-wow-duration="0.8s"
+    > 
+
+    <div class="card__top">
+        <div class="card__top-left">
+            <div class="text-content field field-node--field-date field-name-field-date field-type-datetime field-label-hidden">
+    <div class="field-items">
+          <div class="field-item"><time datetime="2019-01-17T12:00:00Z">Jan 17, 2019</time>
+</div>
+      </div>
+</div>
+
+        </div>
+
+        <div class="card__top-right">
+            <div class="field field-node--field-source field-name-field-source field-type-string field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">MIT Election Data and Science Lab</div>
+      </div>
+</div>
+
+        </div>
+    </div>
+
+    <div class="card__title">
+        <span>State Precinct-Level Returns 2016</span>
+
+    </div>
+
+    <div class="card__summary">
+        <div class="text-teaser field field-node--field-summary field-name-field-summary field-type-string-long field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">This dataset contains precinct-level returns for state elections on November 8, 2016.</div>
+      </div>
+</div>
+
+    </div>
+
+    <div class="card__tags">
+
+                    <div class="card__tag">
+                <div class="field field-node--field-election-constituency field-name-field-election-constituency field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">State Elections</div>
+      </div>
+</div>
+
+            </div>
+        
+                    <div class="card__tag">
+                <div class="field field-node--field-election-unit field-name-field-election-unit field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">by precinct</div>
+      </div>
+</div>
+
+            </div>
+        
+    </div>
+
+            <div class="card__flag card__flag--general-election">
+            <div class="field field-node--field-election-type field-name-field-election-type field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">General Election</div>
+      </div>
+</div>
+
+        </div>
+    
+
+</div>
+</div>
+    <div class="grid-item">
+<div class="data-link wow fadeInDown dataset-card unit constituency search card card--dataset"
+    data-constituency="local-elections"
+    data-unit="by-precinct"
+    data-equalizer-watch
+    data-link="https://doi.org/10.7910/DVN/Q8OHRS"
+    data-wow-duration="0.8s"
+    > 
+
+    <div class="card__top">
+        <div class="card__top-left">
+            <div class="text-content field field-node--field-date field-name-field-date field-type-datetime field-label-hidden">
+    <div class="field-items">
+          <div class="field-item"><time datetime="2019-01-17T12:00:00Z">Jan 17, 2019</time>
+</div>
+      </div>
+</div>
+
+        </div>
+
+        <div class="card__top-right">
+            <div class="field field-node--field-source field-name-field-source field-type-string field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">MIT Election Data and Science Lab</div>
+      </div>
+</div>
+
+        </div>
+    </div>
+
+    <div class="card__title">
+        <span>Local Precinct-Level Returns 2016</span>
+
+    </div>
+
+    <div class="card__summary">
+        <div class="text-teaser field field-node--field-summary field-name-field-summary field-type-string-long field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">This dataset contains precinct-level returns for local elections on November 8, 2016.</div>
+      </div>
+</div>
+
+    </div>
+
+    <div class="card__tags">
+
+                    <div class="card__tag">
+                <div class="field field-node--field-election-constituency field-name-field-election-constituency field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">Local Elections</div>
+      </div>
+</div>
+
+            </div>
+        
+                    <div class="card__tag">
+                <div class="field field-node--field-election-unit field-name-field-election-unit field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">by precinct</div>
+      </div>
+</div>
+
+            </div>
+        
+    </div>
+
+            <div class="card__flag card__flag--general-election">
+            <div class="field field-node--field-election-type field-name-field-election-type field-type-entity-reference field-label-hidden">
+    <div class="field-items">
+          <div class="field-item">General Election</div>
+      </div>
+</div>
+
+        </div>
+    
+
+</div>
+</div>
+
+		</div>
+	
+					</div>
+</div>
+
+            </div>
+          </div>
+
+          <div class="tabs-panel" id="tools">
+            <div class="row">
+              <div class="columns small-12 large-11 large-push-2">
+                <h2 class="page-node__title">Tools + Resources</h2>
+                <div class="views-element-container"><div class="js-view-dom-id-8243466cd82e59aa700c18cf87605c6fd0fe4f2d3b0d6164ee73bce146bc720e view-research">
+  
+  
+  
+
+  
+  
+  
+
+  <div class="view-content">
+          <div class="data-tools-group data-tools-group--odd">
+        <h2>Software tools</h2>
+
+  <div class="data-tools__tagline">Software tools developed by MEDSL</div>
+    <div class="views-row">
+    <div class="views-field views-field-title"><span class="field-content"><div class="text-block-link">
+<a href="https://github.com/MEDSL">
+  <div class="text-block-link__title"><span>MEDSL GitHub</span></div>
+  <div class="text-block-link__description">This is our GitHub repository where you can find software tools for working with elections data. </div>
+</a>
+</div></span></div>
+  </div>
+
+
+      </div>
+          <div class="data-tools-group data-tools-group--even">
+        <h2>Other data sources</h2>
+
+  <div class="data-tools__tagline">This is a list of open data sources recommended by MEDSL.</div>
+    <div class="views-row">
+    <div class="views-field views-field-title"><span class="field-content"><div class="text-block-link">
+<a href="https://www.census.gov/geo/reference/codes/vtd.html">
+  <div class="text-block-link__title"><span>2010 Voting Districts Codes</span></div>
+  <div class="text-block-link__description">National and state files containing codes for Voting Districts are available for download from the U.S. Census Bureau. Voting Districts were not provided by every state and are therefore not available for every state.</div>
+</a>
+</div></span></div>
+  </div>
+    <div class="views-row">
+    <div class="views-field views-field-title"><span class="field-content"><div class="text-block-link">
+<a href="https://elections.lib.tufts.edu">
+  <div class="text-block-link__title"><span>A New Nation Votes</span></div>
+  <div class="text-block-link__description">This is a searchable collection of election returns from the earliest years of American democracy.</div>
+</a>
+</div></span></div>
+  </div>
+    <div class="views-row">
+    <div class="views-field views-field-title"><span class="field-content"><div class="text-block-link">
+<a href="http://www.electiondataarchive.org/index.html">
+  <div class="text-block-link__title"><span>Constituency-Level Elections Archive (CLEA)</span></div>
+  <div class="text-block-link__description">The Constituency-Level Elections Archive (CLEA) is a repository of detailed election results at the constituency level for lower house legislative elections from around the world—including the U.S.</div>
+</a>
+</div></span></div>
+  </div>
+    <div class="views-row">
+    <div class="views-field views-field-title"><span class="field-content"><div class="text-block-link">
+<a href="https://www.dailykos.com/stories/2018/2/21/1742660/-The-ultimate-Daily-Kos-Elections-guide-to-all-of-our-data-sets">
+  <div class="text-block-link__title"><span>Daily Kos Elections&#039; datasets</span></div>
+  <div class="text-block-link__description">The ultimate guide to Daily Kos Elections datasets</div>
+</a>
+</div></span></div>
+  </div>
+    <div class="views-row">
+    <div class="views-field views-field-title"><span class="field-content"><div class="text-block-link">
+<a href="https://uselectionatlas.org/">
+  <div class="text-block-link__title"><span>Dave Leip’s Atlas of U.S. Presidential Elections</span></div>
+  <div class="text-block-link__description">This is a resource for U.S. Presidential Election results and other types of election data.</div>
+</a>
+</div></span></div>
+  </div>
+    <div class="views-row">
+    <div class="views-field views-field-title"><span class="field-content"><div class="text-block-link">
+<a href="https://www.eac.gov/research-and-data/election-administration-voting-survey/">
+  <div class="text-block-link__title"><span>Election Administration and Voting Survey (EAVS)</span></div>
+  <div class="text-block-link__description">This is the biennial Election Administration and Voting Survey (EAVS) which collects state-by-state data on the administration of federal elections. It is conducted by the Election Assistance Commission.</div>
+</a>
+</div></span></div>
+  </div>
+    <div class="views-row">
+    <div class="views-field views-field-title"><span class="field-content"><div class="text-block-link">
+<a href="https://github.com/nvkelso/election-geodata">
+  <div class="text-block-link__title"><span>Election Geodata</span></div>
+  <div class="text-block-link__description">This github provices precinct shapes (and vote results) for U.S. elections past, present, and future.</div>
+</a>
+</div></span></div>
+  </div>
+    <div class="views-row">
+    <div class="views-field views-field-title"><span class="field-content"><div class="text-block-link">
+<a href="https://www.fvap.gov/info/reports-surveys">
+  <div class="text-block-link__title"><span>Federal Voting Assistance Program</span></div>
+  <div class="text-block-link__description">FVAP&#039;s reports and surveys provide unique insight into UOCAVA voting.</div>
+</a>
+</div></span></div>
+  </div>
+    <div class="views-row">
+    <div class="views-field views-field-title"><span class="field-content"><div class="text-block-link">
+<a href="https://projects.iq.harvard.edu/eda">
+  <div class="text-block-link__title"><span>Harvard Election Data Archive</span></div>
+  <div class="text-block-link__description">This archive contains data on election results, voting behavior, and electoral politics, with particular focus on the United States. </div>
+</a>
+</div></span></div>
+  </div>
+    <div class="views-row">
+    <div class="views-field views-field-title"><span class="field-content"><div class="text-block-link">
+<a href="https://dataverse.harvard.edu/dataverse/cklarner">
+  <div class="text-block-link__title"><span>Klarnerpolitics Dataverse</span></div>
+  <div class="text-block-link__description">Harvard Dataverse collection by Carl Klarner with useful data and tools, including state legislative election returns from 1967 to 2012.</div>
+</a>
+</div></span></div>
+  </div>
+    <div class="views-row">
+    <div class="views-field views-field-title"><span class="field-content"><div class="text-block-link">
+<a href="http://earlyamericanelections.org">
+  <div class="text-block-link__title"><span>Mapping Early American Elections</span></div>
+  <div class="text-block-link__description">This project offers a window into the formative era of American politics by producing interactive maps and visualizations of Congressional and state legislative elections from 1787 to 1825.</div>
+</a>
+</div></span></div>
+  </div>
+    <div class="views-row">
+    <div class="views-field views-field-title"><span class="field-content"><div class="text-block-link">
+<a href="https://dataverse.harvard.edu/dataverse/medsl_hosted">
+  <div class="text-block-link__title"><span>MEDSL Hosted Election Science Data</span></div>
+  <div class="text-block-link__description">This Dataverse contains data that is collected by affiliates and external scholars that MEDSL is hosting and archiving.</div>
+</a>
+</div></span></div>
+  </div>
+    <div class="views-row">
+    <div class="views-field views-field-title"><span class="field-content"><div class="text-block-link">
+<a href="https://dataverse.harvard.edu/dataverse/medsl_grants">
+  <div class="text-block-link__title"><span>MEDSL New Initiatives Grants Dataverse</span></div>
+  <div class="text-block-link__description">This dataverse contains the datasets produced by the New Intitiatives Grants Program sponsored by MEDSL and the Hewlett Foundation. </div>
+</a>
+</div></span></div>
+  </div>
+    <div class="views-row">
+    <div class="views-field views-field-title"><span class="field-content"><div class="text-block-link">
+<a href="https://github.com/mggg">
+  <div class="text-block-link__title"><span>Metric Geometry and Gerrymandering Group</span></div>
+  <div class="text-block-link__description">The MGGG Redistricting Lab studies applications of geometry and computing to U.S. redistricting, and builds open-source tools and resources that create public access and analytical power for better understanding districts and their consequences.</div>
+</a>
+</div></span></div>
+  </div>
+    <div class="views-row">
+    <div class="views-field views-field-title"><span class="field-content"><div class="text-block-link">
+<a href="http://openelections.net">
+  <div class="text-block-link__title"><span>OpenElections</span></div>
+  <div class="text-block-link__description">OpenElections is working to create the first free, comprehensive, standardized, linked set of election data for the United States, including federal and statewide offices.</div>
+</a>
+</div></span></div>
+  </div>
+    <div class="views-row">
+    <div class="views-field views-field-title"><span class="field-content"><div class="text-block-link">
+<a href="https://planscore.org/#!2016-ushouse">
+  <div class="text-block-link__title"><span>PlanScore</span></div>
+  <div class="text-block-link__description">PlanScore presents a comprehensive historical database of partisan gerrymandering.</div>
+</a>
+</div></span></div>
+  </div>
+    <div class="views-row">
+    <div class="views-field views-field-title"><span class="field-content"><div class="text-block-link">
+<a href="http://gerrymander.princeton.edu">
+  <div class="text-block-link__title"><span>Princeton Gerrymandering Project</span></div>
+  <div class="text-block-link__description">This project researches gerrymandering across the states.</div>
+</a>
+</div></span></div>
+  </div>
+    <div class="views-row">
+    <div class="views-field views-field-title"><span class="field-content"><div class="text-block-link">
+<a href="https://sites.duke.edu/quantifyinggerrymandering/">
+  <div class="text-block-link__title"><span>Quantifying Gerrymandering</span></div>
+  <div class="text-block-link__description">A nonpartisan research group centered @ Duke Math and producing data and analysis on redistricting in the U.S.</div>
+</a>
+</div></span></div>
+  </div>
+    <div class="views-row">
+    <div class="views-field views-field-title"><span class="field-content"><div class="text-block-link">
+<a href="https://redistrictingdatahub.org/about/about-us/#whoweare">
+  <div class="text-block-link__title"><span>Redistricting Data Hub</span></div>
+  <div class="text-block-link__description">A portal to access redistricting data, tools, training, and educational resources.</div>
+</a>
+</div></span></div>
+  </div>
+    <div class="views-row">
+    <div class="views-field views-field-title"><span class="field-content"><div class="text-block-link">
+<a href="https://doi.org/10.7910/DVN/UYSHST">
+  <div class="text-block-link__title"><span>Stephen Pettigrew&#039;s 2018 County Returns </span></div>
+  <div class="text-block-link__description">November 2018 county-level election returns for US Senate, US House, and governor elections in each state. Also state legislative and local results in many states.</div>
+</a>
+</div></span></div>
+  </div>
+    <div class="views-row">
+    <div class="views-field views-field-title"><span class="field-content"><div class="text-block-link">
+<a href="https://dataverse.harvard.edu/dataverse/SPAE">
+  <div class="text-block-link__title"><span>Survey of the Performance of American Elections (SPAE)</span></div>
+  <div class="text-block-link__description">This is a survey conducted in conjunction with the Elections Performance Index which gauges the quality of the election experience in the U.S.</div>
+</a>
+</div></span></div>
+  </div>
+    <div class="views-row">
+    <div class="views-field views-field-title"><span class="field-content"><div class="text-block-link">
+<a href="https://electiondataarchive.org/">
+  <div class="text-block-link__title"><span>The Elections Archive (THEA)</span></div>
+  <div class="text-block-link__description">This is a repository of subnational election results and associated materials. These data are preserved and consolidated in one comprehensive and reliable resource that is ready for analysis and publicly available at no cost. </div>
+</a>
+</div></span></div>
+  </div>
+    <div class="views-row">
+    <div class="views-field views-field-title"><span class="field-content"><div class="text-block-link">
+<a href="http://www.electproject.org">
+  <div class="text-block-link__title"><span>The United States Election Project</span></div>
+  <div class="text-block-link__description">This is a source for time-series voter turnout data at the national and state levels. The site also includes information on redistircting and voter lists.</div>
+</a>
+</div></span></div>
+  </div>
+    <div class="views-row">
+    <div class="views-field views-field-title"><span class="field-content"><div class="text-block-link">
+<a href="https://votinginfoproject.org/about/">
+  <div class="text-block-link__title"><span>Voting Information Project</span></div>
+  <div class="text-block-link__description">The Voting Information Project (VIP) works with states to provide official information to voters about where to vote and what’s on their ballots.</div>
+</a>
+</div></span></div>
+  </div>
+
+
+      </div>
+      </div>
+
+  
+  
+
+  
+  
+
+  
+  
+</div>
+</div>
+
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+    
+</article>
+
+    
+    
+  </section>
+
+  </div>
+
+                </main>
+            
+            <footer>
+                <div class="footer">
+
+                    <div class="back-to-top text-right">
+                        <div class="row">
+                            <div class="columns small-12">
+                                <a class="back-to-top__link" href="#"><span class="show-for-sr">Back to top</span></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="footer__logo">
+                        <a href="/"><div class="icon-logo--white"></div></a>
+                    </div>
+
+                    <div class="footer__middle">
+                        <div class="footer__middle__left">
+                            <div class="footer__middle__left-info">
+                            
+                                <div class="footer__address">
+                                    77 Massachusetts Avenue<br>
+                                    Cambridge, MA 02139
+                                </div>
+
+                                <div class="footer__contact">
+                                    <a href="tel:617-258-5885">617 258 5885</a>
+                                    <br>
+                                    <a href="mailto:mitelectionlab@mit.edu">mitelectionlab@mit.edu</a>
+                                </div>
+                            </div>
+                            <div class="footer__social">
+                                <ul class="footer__social-menu">
+                                    <li>
+                                        <a data-toggle="offCanvas" class="icon-search--white2" href="#"><span class="show-for-sr">Open Search</span></a>
+                                    </li>
+                                    <li>
+                                        <a class="icon-facebook--white" href="https://www.facebook.com/mitelectionlab/"><span class="show-for-sr">Find us on Facebook</span></a>
+                                    </li>
+                                    <li>
+                                        <a class="icon-twitter--white" href="https://twitter.com/mitelectionlab?lang=en"><span class="show-for-sr">Find us on Twitter</span></a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="footer__middle__right">
+                            <div class="footer__main-menu">
+                                  <div>
+    <nav role="navigation" aria-labelledby="block-menu-footer-main-menu" id="block-menu-footer-main" data-block-plugin-id="menu_block:main" class="block-menu-footer-main">
+            
+  <h2 class="block-title visually-hidden" id="block-menu-footer-main-menu">Main menu for Footer</h2>
+  
+
+        
+
+    <div class="footer-main-menu">
+                                    
+            <div class="menu-item menu-item--expanded col1">
+                            
+                <a href="/research" data-drupal-link-system-path="node/2">Research</a>
+                                        <ul class="submenu t22">    
+                                <li class="menu-item">
+                <a href="/research#projects" data-drupal-link-system-path="node/2">Projects</a>
+                            </li>
+                                <li class="menu-item">
+                <a href="/research#reports" data-drupal-link-system-path="node/2">Papers + Reports</a>
+                            </li>
+                                <li class="menu-item">
+                <a href="/research#explainers" data-drupal-link-system-path="node/2">Explainers</a>
+                            </li>
+            </ul>
+
+                
+                        </div>                                                        <div class="menu-item menu-item--expanded menu-item--active-trail col2">
+                            
+                <a href="/data" data-drupal-link-system-path="node/27" class="is-active" aria-current="page">Data</a>
+                                        <ul class="submenu t22">    
+                                <li class="menu-item">
+                <a href="/data#data" data-drupal-link-system-path="node/27" class="is-active" aria-current="page">Our Data</a>
+                            </li>
+                                <li class="menu-item">
+                <a href="/data#tools" data-drupal-link-system-path="node/27" class="is-active" aria-current="page">Tools + Resources</a>
+                            </li>
+            </ul>
+
+                
+                        </div>                                                        <div class="others">
+                <div class="menu-item other">
+                            
+                <a href="/experts" data-drupal-link-system-path="node/32">Find an Expert</a>
+                
+                        </div>
+                                                            <div class="menu-item other">
+                            
+                <a href="/about" data-drupal-link-system-path="node/36">About</a>
+                
+                        </div>
+                                                            <div class="menu-item other">
+                            
+                <a href="/engage" data-drupal-link-system-path="node/50">Engage</a>
+                
+                        </div>
+                                                            <div class="menu-item other">
+                            
+                <a href="/news" data-drupal-link-system-path="node/322">News</a>
+                
+                            </div>
+            </div>    
+                        </div>
+
+
+
+
+  </nav>
+
+  </div>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="footer__copyright">
+                        <span class ="copy">&copy;</span>2026 Massachusetts Institute of Technology Election Data + Science Lab | <a class="accessibility-link" target="_blank" href="http://accessibility.mit.edu/">Accessibility</a>
+                    </div>
+                </div>            </footer>
+
+        </div>    </div>
+</div>
+
+
+  </div>
+
+    
+    <script type="application/json" data-drupal-selector="drupal-settings-json">{"path":{"baseUrl":"\/","pathPrefix":"","currentPath":"node\/27","currentPathIsAdmin":false,"isFront":false,"currentLanguage":"en"},"pluralDelimiter":"\u0003","suppressDeprecationErrors":true,"google_analytics":{"account":"UA-111326872-1","trackOutbound":true,"trackMailto":true,"trackTel":true,"trackDownload":true,"trackDownloadExtensions":"7z|aac|arc|arj|asf|asx|avi|bin|csv|doc(x|m)?|dot(x|m)?|exe|flv|gif|gz|gzip|hqx|jar|jpe?g|js|mp(2|3|4|e?g)|mov(ie)?|msi|msp|pdf|phps|png|ppt(x|m)?|pot(x|m)?|pps(x|m)?|ppam|sld(x|m)?|thmx|qtm?|ra(m|r)?|sea|sit|tar|tgz|torrent|txt|wav|wma|wmv|wpd|xls(x|m|b)?|xlt(x|m)|xlam|xml|z|zip"},"data":{"extlink":{"extTarget":true,"extTargetAppendNewWindowDisplay":true,"extTargetAppendNewWindowLabel":"(opens in a new window)","extTargetNoOverride":false,"extNofollow":false,"extTitleNoOverride":false,"extNoreferrer":false,"extFollowNoOverride":false,"extClass":"0","extLabel":"(link is external)","extImgClass":false,"extSubdomains":false,"extExclude":"","extInclude":"","extCssExclude":"","extCssInclude":"","extCssExplicit":"","extAlert":false,"extAlertText":"This link will take you to an external web site. We are not responsible for their content.","extHideIcons":false,"mailtoClass":"0","telClass":"","mailtoLabel":"(link sends email)","telLabel":"(link is a phone number)","extUseFontAwesome":false,"extIconPlacement":"append","extPreventOrphan":false,"extFaLinkClasses":"fa fa-external-link","extFaMailtoClasses":"fa fa-envelope-o","extAdditionalLinkClasses":"","extAdditionalMailtoClasses":"","extAdditionalTelClasses":"","extFaTelClasses":"fa fa-phone","allowedDomains":null,"extExcludeNoreferrer":""}},"ajaxTrustedUrl":{"\/search":true},"user":{"uid":0,"permissionsHash":"a80a6607ef728ee4b14c83063e14fc7f97f020683f3443c426056b2c05ed1465"}}</script>
+<script src="/core/assets/vendor/jquery/jquery.min.js?v=4.0.0"></script>
+<script src="/sites/default/files/js/js_BpWeCwG6fr8OvKH2IbZ7O-OeKfZmBwt8mxsIqfZnKos.js?scope=footer&amp;delta=1&amp;language=en&amp;theme=medsl&amp;include=eJxLrSjJyczL1k8pKi1IzNFLhXB10vPz03NS4xPzEnMqSzKTi_XRBXRyU1OKc_TTc_KTEnMAxIIbaA"></script>
+
+  </body>
+</html>

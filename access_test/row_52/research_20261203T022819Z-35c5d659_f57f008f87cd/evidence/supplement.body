@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+		<meta name="author" content="United States Joint Economic Committee" />
+		<meta name="Keywords" content="" />
+		<meta name="Description" content="" />
+
+		
+			<meta name="date" content="2018-04-23 00:00:00.0" />
+		
+		
+		<title>Supplemental Data for Social Capital Index - Supplemental Data for Social Capital Index - U.S. Congress Joint Economic Committee</title>
+		
+		
+		<link href="https://fonts.googleapis.com/css?family=Montserrat:100,100i,200,300,300i,400,500,600,700,700i,800,800i" rel="stylesheet">
+		<link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.3.1/css/bootstrap.min.css" rel="stylesheet" integrity="sha256-YLGeXaapI0/5IgZopewRJcFXomhRMlYYjugPLSyNjTY=" crossorigin="anonymous" />
+		<link href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.2.1/assets/owl.carousel.min.css" rel="stylesheet" integrity="sha256-AWqwvQ3kg5aA5KcXpX25sYKowsX97sTCTbeo33Yfyk0=" crossorigin="anonymous" />
+		<link href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.2.1/assets/owl.theme.default.min.css" rel="stylesheet" integrity="sha256-KWs9jp+jZzOZmmnW5jC8Y2HqI9rajJig5I00un99DtI=" crossorigin="anonymous" />
+		<link href="https://use.fontawesome.com/releases/v5.8.1/css/solid.css" rel="stylesheet" integrity="sha384-QokYePQSOwpBDuhlHOsX0ymF6R/vLk/UQVz3WHa6wygxI5oGTmDTv8wahFOSspdm" crossorigin="anonymous">
+		<link href="https://use.fontawesome.com/releases/v5.8.1/css/brands.css" rel="stylesheet" integrity="sha384-n9+6/aSqa9lBidZMRCQHTHKJscPq6NW4pCQBiMmHdUCvPN8ZOg2zJJTkC7WIezWv" crossorigin="anonymous">
+		<link href="https://use.fontawesome.com/releases/v5.8.1/css/fontawesome.css" rel="stylesheet" integrity="sha384-vd1e11sR28tEK9YANUtpIOdjGW14pS87bUBuOIoBILVWLFnS+MCX9T6MMf0VdPGq" crossorigin="anonymous">
+		<link href="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.0.0/magnific-popup.min.css" rel="stylesheet" integrity="sha256-Yce1J/ZL7qvIvLkEhUv3ul1Cex5+4ovCT+T/oZZCvaY=" crossorigin="anonymous" />
+		
+		<link href="/public/vendor/_skins/jec-2025-rep/css/app.css?cb=33330103115F2F0967C24C1784C32818867D246CD0BE930C6B4C47A13B5EDF8B" rel="stylesheet" />
+		<link href="/public/vendor/_skins/jec-2025-rep/css/home.css?cb=33330103115F2F0967C24C1784C32818867D246CD0BE930C6B4C47A13B5EDF8B" rel="stylesheet" />
+		<link href="/public/vendor/_skins/jec-2025-rep/css/elements.css?cb=33330103115F2F0967C24C1784C32818867D246CD0BE930C6B4C47A13B5EDF8B" rel="stylesheet" />
+		<link href="/public/vendor/_skins/jec-2025-rep/css/print.css?cb=33330103115F2F0967C24C1784C32818867D246CD0BE930C6B4C47A13B5EDF8B" rel="stylesheet" />
+		<link href="/public/vendor/_skins/jec-2025-rep/css/fonts.css?cb=33330103115F2F0967C24C1784C32818867D246CD0BE930C6B4C47A13B5EDF8B" rel="stylesheet" />
+		<link href="/public/vendor/_skins/jec-2025-rep/css/2024.css?cb=33330103115F2F0967C24C1784C32818867D246CD0BE930C6B4C47A13B5EDF8B" rel="stylesheet" />
+		<link href="/public/vendor/_skins/jec-2025-rep/css/styles25.css?cb=33330103115F2F0967C24C1784C32818867D246CD0BE930C6B4C47A13B5EDF8B" rel="stylesheet" />
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+		<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Martian+Mono:wght@100..800&display=swap" rel="stylesheet">
+		
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js" integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo=" crossorigin="anonymous"></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/4.0.0/d3.min.js" integrity="sha256-2RRuty8Ts+vpxSVaOLHCsZ8pI69PLJf2D2imc1ruEhU=" crossorigin="anonymous"></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/2.2.0/topojson.min.js" integrity="sha256-xRvd7R2+P6wjNSmRPKxt2KaSvZQK5Ma3bMTBoFsKNdg=" crossorigin="anonymous"></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.0.0/jquery.magnific-popup.min.js" integrity="sha256-B4XiskM8tpRyptxx0sb2SljXOqBzXKSDi18CI7NomLY=" crossorigin="anonymous"></script>
+		<style>.element_posttypes article .content a { word-break: break-word; }</style>
+
+		
+		<meta name="twitter:card" content="summary_large_image">
+		<meta name="twitter:site" content="">
+
+		
+
+		
+			<meta name="twitter:title" content="Supplemental Data for Social Capital Index">
+		
+
+		
+			<meta name="twitter:description" content="The Social Capital Project is pleased to provide new social capital index and subindex estimates for metropolitan and micropolitan areas (Core Based Statistical Areas, or CBSAs) and for commuting zones (CZs).">
+		
+
+		
+			<meta name="twitter:image" content="https://www.jec.senate.gov/public/vendor/_skins/jec-2025-rep/images/social-reps-social.png">
+			<meta property="og:image" content="https://www.jec.senate.gov/public/vendor/_skins/jec-2025-rep/images/social-reps-social.png" />
+		
+		
+
+		
+
+	</head>
+
+	<body class="page-analysis fuseaction-posttypes-route locale-en_us seed-2  partisan partisan-republican partisan-republican-margins">
+		<script>
+			document.addEventListener('DOMContentLoaded', function () {
+			  const toggler = document.querySelector('.navbar-toggler');
+			  const target = document.querySelector('#mainNavbar');
+
+			  const togglerRep = document.querySelector('.rep-navbar-toggler');
+			  const targetRep = document.querySelector('#republicanNavbar');
+		  
+			  if (toggler && target) {
+				toggler.addEventListener('click', function () {
+				  target.classList.toggle('show');
+		  
+				  // update ARIA expanded state
+				//   const expanded = toggler.getAttribute('aria-expanded') === 'true';
+				//   toggler.setAttribute('aria-expanded', !expanded);
+				});
+			  }
+			  if (togglerRep && targetRep) {
+				togglerRep.addEventListener('click', function () {
+					targetRep.classList.toggle('show');
+		  
+				  // update ARIA expanded state
+				//   const expandedRep = togglerRep.getAttribute('aria-expanded') === 'true';
+				//   togglerRep.setAttribute('aria-expanded', !expanded);
+				});
+			  }
+			});
+			document.addEventListener('DOMContentLoaded', function () {
+				const toggleButton = document.getElementById('btn-data-republicans');
+				const dropdown = document.getElementById('dd-data-republicans');
+
+				if (toggleButton && dropdown) {
+				toggleButton.addEventListener('click', function () {
+					const isVisible = dropdown.style.display === 'block';
+					dropdown.style.display = isVisible ? 'none' : 'block';
+				});
+				} else {
+				console.error('Element(s) not found:', { toggleButton, dropdown });
+				console.log('loaded');
+				}
+			});
+			const button = document.getElementById('rep-nav-data-republicans');
+
+if (button) {
+  console.log('Button found:', button); // Confirm button is found
+  button.addEventListener('click', function () {
+	console.log('Button was clicked!');
+  });
+} else {
+  console.log('Button not found.');
+}
+		</script>
+
+		<svg class="svg-map main-svg-map" style="display: none;">
+	
+	<symbol id="arrow-download" viewBox="0 0 12 20">
+		<polygon points="10.25 12.18 7 15.85 7 0 5 0 5 15.85 1.75 12.18 0.25 13.51 6 20 11.75 13.51 10.25 12.18" fill="currentColor"></polygon>
+	</symbol>
+	<symbol id="arrow-dropdown" viewBox="0 0 10 5">
+		<polygon points="0 0 5 5 10 0 0 0" fill="currentColor"></polygon>
+	</symbol>
+	<symbol id="arrow-link-list" viewBox="0 0 20 12">
+		<polygon points="12.18 1.75 15.85 5 0 5 0 7 15.85 7 12.18 10.25 13.51 11.75 20 6 13.51 0.25 12.18 1.75" fill="currentColor"></polygon>
+	</symbol>
+	<symbol id="arrow-more" viewBox="0 0 36 15">
+		<polygon points="30.01 0 29.24 0.65 34.26 7 0 7 0 8 34.26 8 29.24 14.35 30.01 15 36 7.5 30.01 0" fill="currentColor"></polygon>
+	</symbol>
+	<symbol id="timeline-arrow-left" viewBox="0 0 10 40">
+		<path d="M9,40a1,1,0,0,0,.89-1.45L2.24,20,9.89,1.45A1,1,0,0,0,8.11.55L0,20,8.11,39.45A1,1,0,0,0,9,40Z" fill="currentColor"></path>
+	</symbol>
+	<symbol id="timeline-arrow-right" viewBox="0 0 10 40">
+		<path d="M1,40a1,1,0,0,1-.89-1.45L7.76,20,.11,1.45A1,1,0,1,1,1.89.55L10,20,1.89,39.45A1,1,0,0,1,1,40Z" fill="currentColor"></path>
+	</symbol>
+	<symbol id="icon-check-mark" viewBox="0 0 20 20">
+		<path d="M5.59,9.22l2.71,5.39S12.71,3.65,19.66,0c-.17,2.61-.85,4.87.34,7.65-3.05.7-9.32,8.52-11.36,12.35C5.76,16.35,2.37,13.57,0,12.7Z" fill="currentColor"></path>
+	</symbol>
+	<symbol id="icon-download-jpg" viewBox="0 0 36 36">
+		<g>
+			<rect width="36" height="36"/>
+			<g>
+				<path d="M12.13,18.32H11.7v2H12a1,1,0,0,0,1.16-1.07C13.17,18.48,12.6,18.32,12.13,18.32Z" fill="currentColor"></path>
+				<path d="M29.45,5.83l-1-1-1-1C25,1.38,23.62,0,22.15,0H11.08A5.54,5.54,0,0,0,5.54,5.54v9.69H1.38A1.38,1.38,0,0,0,0,16.62v8.31a1.38,1.38,0,0,0,1.38,1.38H5.54v4.15A5.54,5.54,0,0,0,11.08,36H27.69a5.54,5.54,0,0,0,5.54-5.54V11.08C33.23,9.61,31.85,8.2,29.45,5.83ZM2.95,24.92a.22.22,0,0,1-.19-.25v0l.18-1.38a.22.22,0,0,1,.11-.17.24.24,0,0,1,.19,0,2.2,2.2,0,0,0,.75.12c.43,0,.87-.1.87-1.38v-5a.22.22,0,0,1,.25-.18H6.73a.22.22,0,0,1,.22.22l0,5c0,2.2-.9,3.27-2.77,3.27A4,4,0,0,1,2.95,24.92Zm27.53,5.54a2.77,2.77,0,0,1-2.77,2.77H11.08a2.77,2.77,0,0,1-2.77-2.77V26.31H24.92a1.38,1.38,0,0,0,1.38-1.38V16.62a1.38,1.38,0,0,0-1.38-1.38H8.31V5.54a2.77,2.77,0,0,1,2.77-2.77H21.18c1,.25,1,1.48,1,2.77V9.69a1.38,1.38,0,0,0,1.38,1.38h4.15c1.38,0,2.77,0,2.77,1.38ZM9.69,24.74V16.89a.22.22,0,0,1,.15-.28h0a12.13,12.13,0,0,1,2.22-.17,3.35,3.35,0,0,1,2.31.69,2.62,2.62,0,0,1,.83,2,2.87,2.87,0,0,1-.72,2.1h0a3.32,3.32,0,0,1-2.44.91H11.7v2.59a.22.22,0,0,1-.22.22H9.89A.22.22,0,0,1,9.69,24.74Zm9.28-4c0,1.47.78,2.38,2,2.38a2.77,2.77,0,0,0,.55,0V21.86h-.87a.22.22,0,0,1-.22-.22V20.26a.22.22,0,0,1,.22-.22h2.64a.22.22,0,0,1,.22.22v4.11a.22.22,0,0,1-.14.21,7.48,7.48,0,0,1-2.45.46,3.93,3.93,0,0,1-3-1.14,4.46,4.46,0,0,1-1.07-3,4.06,4.06,0,0,1,4.28-4.38,4.89,4.89,0,0,1,2.06.4.22.22,0,0,1,.11.25L23,18.51a.23.23,0,0,1-.32.15,3.12,3.12,0,0,0-1.54-.32A2.06,2.06,0,0,0,19,20.77Z" fill="currentColor"></path>
+			</g>
+		</g>
+	</symbol>
+	<symbol id="icon-download-pdf" viewBox="0 0 36 36">
+		<g>
+			<rect width="36" height="36"/>
+			<path d="M28.07,5.83l-1-1-1-1C23.65,1.38,22.24,0,20.77,0H9.69A5.54,5.54,0,0,0,4.15,5.54V30.46A5.54,5.54,0,0,0,9.69,36H26.31a5.54,5.54,0,0,0,5.54-5.54V11.08C31.85,9.61,30.46,8.2,28.07,5.83Zm1,24.63a2.77,2.77,0,0,1-2.77,2.77H9.69a2.77,2.77,0,0,1-2.77-2.77V5.54A2.77,2.77,0,0,1,9.69,2.77H19.79c1,.25,1,1.48,1,2.77V9.69a1.38,1.38,0,0,0,1.38,1.38h4.15c1.38,0,2.77,0,2.77,1.38Z" fill="currentColor"></path>
+			<path d="M11.2,29.08a1.49,1.49,0,0,1-.71-.18,1.3,1.3,0,0,1-.73-1.62c.33-1,2.11-2.15,4.37-3.16a33.62,33.62,0,0,0,2.36-5.62,9.47,9.47,0,0,1-1.28-4,2.2,2.2,0,0,1,.39-1.36A1.62,1.62,0,0,1,17,12.46a1.5,1.5,0,0,1,1.44,1.05c.37,1,.14,2.76-.42,4.77a14.46,14.46,0,0,0,2.92,3.61,11.36,11.36,0,0,1,3.79-.31c1.47.24,1.63,1.17,1.63,1.55,0,1.58-1.53,1.58-2.27,1.58a6,6,0,0,1-3.48-1.33,34,34,0,0,0-5.48,1.84,12.62,12.62,0,0,1-2.31,3.13A2.41,2.41,0,0,1,11.2,29.08Zm1.48-2.67c-.94.54-1.54,1-1.61,1.31.22,0,.42-.09.78-.4A6.29,6.29,0,0,0,12.68,26.41ZM22.59,23a3.64,3.64,0,0,0,1.45.33,2,2,0,0,0,.91-.1l0-.09a.09.09,0,0,0,0,0S24.54,22.73,22.59,23Zm-5.16-3a34.87,34.87,0,0,1-1.36,3.29c1.06-.4,2.15-.75,3.21-1A15.46,15.46,0,0,1,17.43,20ZM17,13.85c-.19,0-.23.06-.25.08a.88.88,0,0,0-.11.52A5.68,5.68,0,0,0,17,16.37,5,5,0,0,0,17.1,14C17,13.85,17,13.85,17,13.85Z" fill="currentColor"></path>
+		</g>
+	</symbol>
+	<symbol id="icon-download" viewBox="0 0 36 36">
+		<path d="M28.07,5.83l-1-1-1-1C23.65,1.38,22.24,0,20.77,0H9.69A5.54,5.54,0,0,0,4.15,5.54V30.46A5.54,5.54,0,0,0,9.69,36H26.31a5.54,5.54,0,0,0,5.54-5.54V11.08C31.85,9.61,30.46,8.2,28.07,5.83Zm1,24.63a2.77,2.77,0,0,1-2.77,2.77H9.69a2.77,2.77,0,0,1-2.77-2.77V5.54A2.77,2.77,0,0,1,9.69,2.77H19.79c1,.25,1,1.48,1,2.77V9.69a1.38,1.38,0,0,0,1.38,1.38h4.15c1.38,0,2.77,0,2.77,1.38Z" fill="currentColor"></path>
+		<path d="M21.59,20.68,19,23.61V13.25a1,1,0,0,0-1-1h0a1,1,0,0,0-1,1V23.61l-2.59-2.92A1,1,0,0,0,13,20.6h0A1,1,0,0,0,12.91,22l4.34,4.9a1,1,0,0,0,1.5,0L23.09,22A1,1,0,0,0,23,20.6h0A1,1,0,0,0,21.59,20.68Z" fill="currentColor"></path>
+	</symbol>
+	
+	<symbol id="icon-facebook" viewBox="0 0 30 30">
+		<path d="M21.31,0H17.67S11.5-.46,11.5,6.18v4.57H8v3.58H11.5V30.07h4.89V14.34H21l1-3.58H16.41V6a1.75,1.75,0,0,1,2-1.74H21.3Z" fill="currentColor"></path>
+	</symbol>
+	<symbol id="icon-instagram" viewBox="0 0 30 30">
+		<path d="M15,7.24A7.76,7.76,0,1,0,22.76,15,7.76,7.76,0,0,0,15,7.24Zm0,12.68a5,5,0,1,1,5-5A5,5,0,0,1,15,19.92Zm8-14.8A1.81,1.81,0,1,0,24.8,6.93,1.81,1.81,0,0,0,23,5.12ZM21.34,0H8.66A8.66,8.66,0,0,0,0,8.66V21.34A8.66,8.66,0,0,0,8.66,30H21.34A8.66,8.66,0,0,0,30,21.34V8.66A8.66,8.66,0,0,0,21.34,0Zm5.83,21.57a5.51,5.51,0,0,1-5.51,5.51s-3.21.16-6.48.16-6.82-.16-6.82-.16a5.51,5.51,0,0,1-5.51-5.51s-.08-3.09-.08-6.3c0-3.44.08-7,.08-7A5.51,5.51,0,0,1,8.35,2.76s3.48-.16,7-.16c3.13,0,6.33.16,6.33.16a5.51,5.51,0,0,1,5.51,5.51s.16,3.57.16,7C27.32,18.48,27.17,21.57,27.17,21.57Z" fill="currentColor"></path>
+	</symbol>
+	<symbol id="icon-medium" viewBox="0 0 30 30">
+		<path d="M3.58,8A1.16,1.16,0,0,0,3.2,7L.4,3.6V3.1H9.09l6.72,14.73L21.72,3.1H30v.5L27.61,5.9a.7.7,0,0,0-.27.67V23.43a.7.7,0,0,0,.27.67l2.34,2.29v.5H18.19v-.5L20.61,24c.24-.24.24-.31.24-.67V9.75l-6.73,17.1h-.91L5.37,9.75V21.2a1.58,1.58,0,0,0,.43,1.32L9,26.34v.5H0v-.5l3.15-3.82a1.52,1.52,0,0,0,.41-1.32Z" fill="currentColor"></path>
+	</symbol>
+	<symbol id="icon-twitter" viewBox="0 0 30 30">
+		<path d="M30,5.82a12.47,12.47,0,0,1-3.54,1,6.11,6.11,0,0,0,2.71-3.36A12.49,12.49,0,0,1,25.27,4.9,6.19,6.19,0,0,0,20.77,3,6.11,6.11,0,0,0,14.62,9a6,6,0,0,0,.16,1.38A17.58,17.58,0,0,1,2.08,4.09a6,6,0,0,0-.83,3A6,6,0,0,0,4,12.19a6.18,6.18,0,0,1-2.79-.76s0,.05,0,.08a6.1,6.1,0,0,0,4.94,6,6.22,6.22,0,0,1-1.62.21,6.15,6.15,0,0,1-1.16-.11,6.15,6.15,0,0,0,5.75,4.21,12.46,12.46,0,0,1-7.65,2.6A12.41,12.41,0,0,1,0,24.29,17.61,17.61,0,0,0,9.43,27,17.27,17.27,0,0,0,27,9.75c0-.26,0-.53,0-.79A12.42,12.42,0,0,0,30,5.82Z" fill="currentColor"></path>
+	</symbol>
+	<symbol id="icon-youtube" viewBox="0 0 30 30">
+		<path d="M27.79,5.24C26.1,4,18,4,15,4S4.3,4,2.55,5.08.07,10.8,0,15.15H0c.07,4.35.92,8.74,2.55,9.76S11.92,26,15,26,26.1,26,27.79,24.77c1.49-1.12,2.2-5.34,2.21-9.61h0C30,10.88,29.28,6.36,27.79,5.24ZM12.14,20.83V9.17L20.71,15Z" fill="currentColor"></path>
+	</symbol>
+	
+	<symbol id="carousel-arrow-left" viewBox="0 0 54.8 204.54">
+		<path d="M1213.5,871.77a2.27,2.27,0,0,1-2-1.25L1161,769.5l.51-1,50-100a2.27,2.27,0,1,1,4.06,2l-49.49,99,49.49,99a2.27,2.27,0,0,1-2,3.28Z" transform="translate(-1160.96 -667.23)" fill="currentColor"></path>
+	</symbol>
+	
+	<symbol id="carousel-arrow-right" viewBox="0 0 54.8 204.54">
+		<path d="M1263.23,667.23a2.27,2.27,0,0,1,2,1.25l50.51,101-.51,1-50,100a2.27,2.27,0,1,1-4.06-2l49.49-99-49.49-99a2.27,2.27,0,0,1,2-3.28Z" transform="translate(-1260.96 -667.23)" fill="currentColor"></path>
+	</symbol>
+	
+	<!-- placeholders -->
+	<symbol id="icon-ellipsis" viewBox="0 0 25 5">
+		<circle cx="2.5" cy="2.5" r="2.5" fill="currentColor"></circle>
+		<circle cx="22.5" cy="2.5" r="2.5" fill="currentColor"></circle>
+		<circle cx="12.5" cy="2.5" r="2.5" fill="currentColor"></circle>
+	</symbol>
+	
+</svg>
+
+		
+		<a class="skipper sr-only sr-only-focusable" href="#content">
+			<span class="skipper-text">Skip to main content</span>
+		</a>
+		
+		<div class="lay-root">
+			<div class="bg-head"></div>
+			<header class="root-head">
+				
+				
+				<div class="main-nav-outer">
+					<nav class="main-navbar navbar navbar-light navbar-expand-lg" aria-label="Main Navigation">
+						<a class="site-navbar-brand navbar-brand" href="https://www.jec.senate.gov/public/index.cfm/republicans/home">
+							<span class="sr-only">United States Congress Joint Economic Committee</span>
+						</a>
+						
+						<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle main navigation">
+							<span class="navbar-toggler-icon"></span>
+							
+						</button>
+						
+						<div class="collapse navbar-collapse justify-content-end" id="mainNavbar">
+							<ul class="navbar-nav">
+						
+							
+								
+								<li class="nav-item nav-about">
+									<a class="nav-link" href="https://www.jec.senate.gov/public/index.cfm/republicans/about">About</a>
+								</li>
+							
+								
+								<li class="nav-item nav-hearings-calendar">
+									<a class="nav-link" href="https://www.jec.senate.gov/public/index.cfm/republicans/hearings-calendar">Hearings</a>
+								</li>
+							
+								
+								<li class="nav-item nav-annual-reports">
+									<a class="nav-link" href="https://www.jec.senate.gov/public/index.cfm/republicans/annual-reports">Annual Reports</a>
+								</li>
+							
+								
+								<li class="nav-item nav-republicans active">
+									<a class="nav-link" href="https://www.jec.senate.gov/public/index.cfm/republicans/republicans">Republicans</a>
+								</li>
+							
+								
+								<li class="nav-item nav-democrats">
+									<a class="nav-link" href="https://www.jec.senate.gov/public/index.cfm/republicans/democrats">Democrats</a>
+								</li>
+							
+						
+								<li class="nav-item nav-item-search dropdown">
+									<a class="nav-link dropdown-toggle nav-search-toggle" href="https://www.jec.senate.gov/public/index.cfm/republicans/search" id="searchDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+										<i class="fas fa-search"></i>
+									</a>
+									<div class="dropdown-menu dropdown-menu-right dropdown-menu-search" aria-labelledby="searchDropdown">
+										<div class="dropdown-item-text dropdown-item-search">
+											<form class="form-inline nav-search-form" action="https://www.jec.senate.gov/public/index.cfm/republicans/search">
+												<input name="q" type="search" class="form-control search-query" placeholder="Search" aria-label="Search">
+												<button type="submit" class="btn search-submit"><span class="sr-only">Search</span> <i class="fas fa-search"></i></button>
+											</form>
+										</div>
+									</div>
+								</li>
+							</ul>
+							
+						</div>
+						<!-- /.navbar-collapse -->
+					</nav>
+				</div>
+				<!-- /.main-navbar -->
+				<div class="bottom-line"></div>
+			
+
+				<div class="partisan-navbar-outer">
+					<nav class="partisan-navbar republican-navbar navbar navbar-expand-lg navbar-dark" aria-label="Republican Site Navigation">
+						<a href="/public/index.cfm/republicans/" ><span class="submenu-rep-logo"></span></a>
+						<button class="navbar-toggler rep-navbar-toggler" type="button" data-toggle="collapse" data-target="#republicanNavbar" aria-controls="republicanNavbar" aria-expanded="false" aria-label="Toggle Republican subsite navigation">
+							<span class="navbar-toggler-icon"></span>
+						</button>
+						
+						<div class="collapse navbar-collapse" id="republicanNavbar">
+							<ul class="navbar-nav">
+						
+							
+								
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+								<li class="nav-item nav-newsroom">
+									
+										<a class="nav-link" href="https://www.jec.senate.gov/public/index.cfm/republicans/newsroom">Newsroom</a>
+									
+								</li>			
+							
+								
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+								<li class="nav-item nav-republican-members">
+									
+										<a class="nav-link" href="https://www.jec.senate.gov/public/index.cfm/republicans/republican-members">Members</a>
+									
+								</li>			
+							
+								
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+								<li class="nav-item nav-2026-joint-economic-report">
+									
+										<a class="nav-link" href="https://www.jec.senate.gov/public/index.cfm/republicans/2026-joint-economic-report">2026 Joint Economic Report</a>
+									
+								</li>			
+							
+								
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+								<li class="nav-item nav-data-republicans dropdown">
+									
+											<a class="nav-link dropdown-toggle" 	
+												id="rep-nav-data-republicans" 
+												href="https://www.jec.senate.gov/public/index.cfm/republicans/data-republicans"
+												role="button" 
+												data-toggle="dropdown" 
+												aria-haspopup="true" 
+												>
+												Data and research
+											</a>
+										<button class="dropdown-toggle mobile-dd-icon" id="btn-data-republicans" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"></button>
+										<div class="dropdown-menu" aria-labelledby="rep-nav-data-republicans" id="dd-data-republicans">
+										
+										
+										
+											
+											<a href="https://www.jec.senate.gov/public/index.cfm/republicans/employment-update" class="dropdown-item sub-nav-employment-update">Employment Update</a>
+										
+										
+										
+											
+											<a href="https://www.jec.senate.gov/public/index.cfm/republicans/debt-dashboard" class="dropdown-item sub-nav-debt-dashboard">Debt Dashboard</a>
+										
+										
+										
+											
+											<a href="https://www.jec.senate.gov/public/index.cfm/republicans/fiscal-update" class="dropdown-item sub-nav-fiscal-update">Fiscal Update</a>
+										
+										
+										
+											
+											<a href="https://www.jec.senate.gov/public/index.cfm/republicans/inflation-update" class="dropdown-item sub-nav-inflation-update">Inflation Update</a>
+										
+										
+										
+											
+											<a href="https://www.jec.senate.gov/public/index.cfm/republicans/gdp-update" class="dropdown-item sub-nav-gdp-update">GDP Update</a>
+										
+										
+										
+											
+											<a href="https://www.jec.senate.gov/public/index.cfm/republicans/expenditures-update" class="dropdown-item sub-nav-expenditures-update">Expenditures Update</a>
+										
+										
+										
+											
+											<a href="https://www.jec.senate.gov/public/index.cfm/republicans/trade-update" class="dropdown-item sub-nav-trade-update">Trade Update</a>
+										
+										
+										
+											
+											<a href="https://www.jec.senate.gov/public/index.cfm/republicans/mat" class="dropdown-item sub-nav-mat">Medicare Affordability Tracker</a>
+										
+										
+										</div>
+									
+								</li>			
+							
+						
+							</ul>
+						</div>
+					</nav>
+				</div>
+				
+			
+			</header>
+			
+			<div class="root-body">
+				
+					
+
+
+
+
+
+<div class="copy-head copy-head-tall">
+
+	<div class="copy-head-inner">
+		
+		<h1>Supplemental Data for Social Capital Index</h1>
+		
+		
+		
+		
+	</div>
+</div><!-- /.copy-head -->
+
+
+<div class="lay-copy lay-copy-default">
+	
+	
+	
+	<div class="container copy-body">
+		
+		
+		
+		
+		
+		<main class="copy-content" id="content">
+			
+
+
+
+
+
+
+
+<div class="pagegroup pagegroup_posttypes odd first last rowMod_1">
+
+
+
+
+<div class="section posttypelayout_digest">
+
+
+
+
+<div class="element element_posttypes">
+	
+		
+	<style>.posttypelayout_media .header h2 { display: none; } </style>
+	
+	
+	
+	
+	
+	<article class="post clearfix">
+	
+	<a name="09BA6E04-9026-4F0C-8824-0B00F680BBE4"></a>
+	
+	
+		<div class="header post-no-image">
+			<div class="header-title">
+				<div class="post-title">
+					<h1>Supplemental Data for Social Capital Index</h1>
+					
+				</div>
+			</div>
+		</div>
+	
+	
+	<div class="content-head">
+		<div class="header__date_byline">
+			
+				<h4 class="header__date">
+					
+						<span class="date">April 23, 2018 </span>
+						
+					
+				</h4>
+			
+			
+			
+		</div>
+	</div>
+	
+	<div class="content post-page">
+	
+		<div class="sharing">
+			<ul class="sharing__items">
+				<li class="item item-print"><a onClick="window.print(); return false;"><i class="icon fas fa-print"></i> <span class="text">Print</span></a></li>
+			
+				<li class="item"><a href="https://www.facebook.com/sharer/sharer.php?u=https://www.jec.senate.gov/public/index.cfm/republicans/2018/4/supplemental-data-for-social-capital-index" target="blank" rel="nofollow"><i class="icon fab fa-facebook-f"></i> <span class="text">Facebook</span></a></li>
+				<li class="item"><a href="https://twitter.com/share?url=https://www.jec.senate.gov/public/index.cfm/republicans/2018/4/supplemental-data-for-social-capital-index" target="blank" rel="nofollow"><i class="icon fab fa-twitter"></i> <span class="text">Twitter</span></a></li>
+				
+				<li class="item"><a href="mailto:?subject=Joint Economic Committee Article&body=https://www.jec.senate.gov/public/index.cfm/republicans/2018/4/supplemental-data-for-social-capital-index" target="blank" rel="nofollow"><i class="icon fas fa-envelope"></i> <span class="text">Email</span></a></li>
+			
+			</ul>
+		</div>
+		
+		
+	
+		
+			
+			
+				
+
+			
+			
+			
+			
+
+
+			
+				
+				
+				
+				<div><font color="#595959" face="Arial" size="3">
+<p><a href="https://www.jec.senate.gov/public/_cache/files/8d1d4a94-5e1d-467a-b15c-9f049f75a7bd/supplemental-data-for-social-capital-index-.pdf" target="_blank"><b>PDF Version</b></a></p>
+<p><b><a href="https://www.lee.senate.gov/public/index.cfm?a=files.serve&amp;File_id=E13517FE-EC98-4D8A-ABB6-E5306A872EF9" target="_blank" class="postLink">Download CZ and CBSA Data (xlsx)</a></b>,&nbsp;<a href="https://www.lee.senate.gov/public/index.cfm/scp-index" target="_blank" class="postLink"><b>Interactive Maps and Rankings</b></a></p>
+<p>The Social Capital Project is pleased to provide new social capital index and subindex estimates for metropolitan and micropolitan areas (Core Based Statistical Areas, or CBSAs) and for commuting zones (CZs).</p>
+<p>CBSAs are agglomerations of counties. They include a dense core of at least 10,000 people plus neighboring counties that are linked to the core as evidenced by commuting patterns. Metropolitan areas have a core with at least 50,000 people; the rest are micropolitan areas. CZs were defined by Tolbert and Sizer (1996) [<span id="endnote-001-backlink"><a href="#endnote-001" class="postLink">1</a></span>] using 1990 census data to group counties together that are bound by commuting patterns. Unlike CBSAs, they include rural areas, covering the entire United States. CZs were recently popularized by Raj Chetty and his colleagues in a series of papers using &ldquo;big data&rdquo; to study intergenerational mobility.&nbsp;<span id="endnote-002-backlink"><a href="#endnote-002" class="postLink">2</a></span></p>
+<p>We obtained a county-to-CBSA crosswalk file from the Missouri Census Data Center, using their online MABLE/Geocorr14 tool.&nbsp;<span id="endnote-003-backlink"><a href="#endnote-003" class="postLink">3</a></span>&nbsp;The crosswalk maps counties as defined in 2014 to CBSAs as defined in 2010. The county-to-CZ crosswalk file is from Chetty&rsquo;s Equality of Opportunity Project.&nbsp;<span id="endnote-004-backlink"><a href="#endnote-004" class="postLink">4</a></span>&nbsp;It maps counties as defined in 2010 to CZs as defined in 1990. We made small adjustments in five instances to address subsequent changes to county definitions.&nbsp;<span id="endnote-005-backlink"><a href="#endnote-005" class="postLink">5</a></span></p>
+<p>Since counties aggregate directly into CBSAs and CZs, we estimate social capital scores and subindex scores as the population-weighted average of the county-level scores across a CBSA&rsquo;s or CZ&rsquo;s counties. We use the 2012-16 population estimate for each county from the American Community Survey 2016 5-year estimates.&nbsp;<span id="endnote-006-backlink"><a href="#endnote-006" class="postLink">6</a></span>&nbsp;If any county within a CBSA or CZ has a missing score, the entire index or subindex is set to missing.</p>
+<p>Methodological details regarding the county social capital index and subindex scores are available on the Social Capital Project Social Capital Index website.&nbsp;<span id="endnote-007-backlink"><a href="#endnote-007" class="postLink">7</a></span></p>
+</font></div>
+<div><font color="#595959" face="Arial" size="2.5">
+<p><font color="#595959" face="Arial" size="3"><b>End Notes</b></font></p>
+<p><span id="endnote-001"><a href="#endnote-001-backlink" class="postLink">1&nbsp;</a>Charles M. Tolbert and Molly Sizer, &ldquo;U.S. Commuting Zones and Labor Market Areas: A 1990 update.&rdquo; Economic Research Service Staff Paper 9614 (1996).</span></p>
+<p><span id="endnote-002"><a href="#endnote-002-backlink" class="postLink">2&nbsp;</a>See, e.g., Raj Chetty, Nathaniel Hendren, Patrick Kline, and Emmanuel Saez, &ldquo;Where is the Land of Opportunity? The Geography of Intergenerational Mobility in the United States,&rdquo;&nbsp;<i>Quarterly Journal of Economics</i>&nbsp;129(4): 1553-1623 (2014).</span></p>
+<p><span id="endnote-003"><a href="#endnote-003-backlink" class="postLink">3&nbsp;</a>See&nbsp;<a href="http://mcdc2.missouri.edu/websas/geocorr14.html" target="_blank" class="postLink">http://mcdc2.missouri.edu/websas/geocorr14.html</a>.</span></p>
+<p><span id="endnote-004"><a href="#endnote-004-backlink" class="postLink">4&nbsp;</a>See&nbsp;<a href="http://www.equality-of-opportunity.org/data/descriptive/replicate_2014.zip" target="_blank" class="postLink">http://www.equality-of-opportunity.org/data/descriptive/replicate_2014.zip</a>. The crosswalk file is &ldquo;county_2010&rdquo; and is found within the zipped archive in the directory, \clean_public_data\crosswalks.</span></p>
+<p><span id="endnote-005"><a href="#endnote-005-backlink" class="postLink">5&nbsp;</a>Wade Hampton Census Area, Alaska was changed to Kusilvak Census Area, Alaska in 2015, and the FIPS code changed. Shannon County, South Dakota was changed to Oglala Lakota County, South Dakota in 2015, and the FIPS code changed. Bedford (independent) city, Virginia was incorporated into Bedford County, Virginia in 2013. We combined the data for these two areas.</span></p>
+<p>In 2013, parts of Petersburg Census Area, Alaska and Hoonah-Angoon Census Area, Alaska were combined to form Petersburg Borough, Alaska. However the portion of Hoonah-Angoon Census Area that was added to Petersburg Census Area was negligible. About 15 percent of the population of Petersburg Census Area was moved to Prince of Wales-Hyder Census Area, Alaska. This division of the Petersburg Census Area affects the social capital index estimates for the Juneau and Ketchikan CZs, so we give these CZs missing values.</p>
+<p><span id="endnote-006"><a href="#endnote-006-backlink" class="postLink">6&nbsp;</a>American FactFinder Table DP05; universe is the civilian noninstitutionalized population.</span></p>
+<p><span id="endnote-007"><a href="#endnote-007-backlink" class="postLink">7&nbsp;</a>See&nbsp;<a href="http://lee.senate.gov/scp/socialcapitalindex" target="_blank" class="postLink">http://lee.senate.gov/scp/socialcapitalindex</a></span></p>
+</font></div>
+			
+			
+				
+			
+	
+		
+			
+			
+		
+	</div>
+	
+	<div class="clear"></div>
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	<div class="well clear clearfix">
+		<p class="permalink">Permalink: <a href="https://www.jec.senate.gov/public/index.cfm/republicans/2018/4/supplemental-data-for-social-capital-index">https://www.jec.senate.gov/public/index.cfm/republicans/2018/4/supplemental-data-for-social-capital-index</a></p>
+		
+	
+		
+	</div>
+	
+	</article>
+	
+	
+	
+	
+	
+	
+	
+	</div>
+
+</div>
+</div>
+
+
+		</main><!-- /.copy-body -->
+		
+	</div>
+	
+	
+</div>
+
+
+
+				
+			</div>
+			
+		
+			<div class="root-latest-news">
+				
+	<h3 class="news-head">Latest News</h3>
+	<ul class="news-items">
+	
+		
+		<li class="item">
+			<span class="date"><span class="date-month">Nov</span> <span class="date-day">25</span></span>
+			<span class="type">Newsroom</span>
+			<a class="title" href="https://www.jec.senate.gov/public/index.cfm/republicans/newsroom?ID=432A52C3-29B1-43FC-80B8-E90B40648F69">Q3 GDP Strongest Growth Since Q3 2023, October Inflation Up, Disposable Inc...</a>
+		</li>
+	
+		
+		<li class="item">
+			<span class="date"><span class="date-month">Nov</span> <span class="date-day">20</span></span>
+			<span class="type">Newsroom</span>
+			<a class="title" href="https://www.jec.senate.gov/public/index.cfm/republicans/newsroom?ID=140005C2-6AA2-4CAB-A411-ED8FADD9E1ED">October Unemployment Fell in 17 States plus DC, Remained Unchanged in 23, I...</a>
+		</li>
+	
+		
+		<li class="item">
+			<span class="date"><span class="date-month">Nov</span> <span class="date-day">19</span></span>
+			<span class="type">Newsroom</span>
+			<a class="title" href="https://www.jec.senate.gov/public/index.cfm/republicans/newsroom?ID=BD341F37-5E6D-4B32-8CF8-CE32A1770EA7">JEC’s Schweikert Calls for a Tech-Neutral Approach to Rural Broadband Fundi...</a>
+		</li>
+	
+	</ul>	
+	
+			</div>
+		
+
+			<footer class="root-foot">
+				<div class="foot-jer">
+					<div class="footer-jer23-inner">
+    <div class="foot-jer-left">
+        <img src="https://jec-testing.senate.gov/public/vendor/_skins/jec-2024-rep/images/banner-2023-jer-blue.jpg" alt "" />
+    </div>
+    <div class="foot-right">
+        <div class="right-jer">
+            <span>Read the full</span>
+            <span class="jer-bold" >2023 Joint Economic Report</span>
+            <a href="/public/index.cfm/republicans/2023-joint-economic-report-redirect">Read the report ></a>         
+        </div>
+
+    </div>
+
+</div>
+					<div class="footer-jer24-inner">
+    <div class="foot-jer-left">
+        <img src="https://jec-testing.senate.gov/public/vendor/_skins/jec-2024-rep/images/jec-report-20242.png" alt "" />
+    </div>
+    <div class="foot-right">
+        <div class="right-jer">
+            <span>Read the full</span>
+            <span class="jer-bold" >2024 Joint Economic Report</span>
+            <a href="https://jec-testing.senate.gov/public/index.cfm/republicans/2024-joint-economic-report">Read the report<span class="crt">></span></a>
+        </div>
+
+    </div>
+
+</div>
+				</div>
+				<div class="footer-inner">
+					<div class="foot-left">
+						<ul class="social-links">
+							
+							<li>
+								<a class="twitter" href="https://twitter.com/jecrepublicans" target="_blank" rel="external nofollow">
+									<span class="social-logo x-logo"></span>
+								</a>
+							</li>
+							<li>
+								<a class="youtube" href="https://www.youtube.com/@JointEconomicCommittee" target="_blank" rel="external nofollow">
+									<svg height="22" width="22"><use xlink:href="#icon-youtube"></use></svg>
+								</a>
+							</li>
+							
+						</ul>
+
+						<div class="root-foot-brand-mobile" >
+							<span class="site-title sr-only">United States Congress Joint Economic Committee</span>
+						</div>
+
+						<div class="contact-info">
+							Joint Economic Committee<br>
+							G-01 Dirksen Senate Office Building<br>
+							Washington, DC 20510<br>
+							(202) 224-5171
+						</div>
+	
+					</div>
+				
+					<a class="root-foot-brand" href="https://www.jec.senate.gov/public/index.cfm">
+						<span class="site-title sr-only">United States Congress Joint Economic Committee</span>
+					</a>
+				</div>
+			</footer>
+			
+		</div>
+		
+	
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/galleria/1.5.7/galleria.min.js" integrity="sha256-vcRq33WsCAofqsEfm42WcAdAjyj8Q+XnuAnvg8ZuMLk=" crossorigin="anonymous"></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.2.1/owl.carousel.min.js" integrity="sha256-s5TTOyp+xlSmsDfr/aZhg0Gz+JejYr5iTJI8JxG1SkM=" crossorigin="anonymous"></script>
+		
+		<script src="/public/vendor/_skins/jec-2025-rep/js/default.js"></script>
+	
+	<script type="text/javascript"  src="/nwxU_P/1eW/8Z3/5MnjDiQN/DDYJwJiauc/JUJyGlxE/bjJo/WGk3cix5AQ?v=0e3ac72f-a8b2-21a8-44de-cb7f513017d2" defer></script></body>
+</html>
+
+
