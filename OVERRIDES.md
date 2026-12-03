@@ -50,3 +50,52 @@ For these sources, unavailable terms or documentation pages are documentation ga
 Proceed with the approved access tests using existing credentials and available official routes. Carry forward the approvals into collection and publication when those phases begin. Retain the existing test-size limits and phase gates. Do not reopen these approvals on the same evidence or on hypothetical file-specific restrictions. A new question requires materially new evidence of an uncovered restriction or a genuinely necessary new action by the owner.
 
 Update STATUS.md and the access records with actual outcomes. Distinguish documentation gaps from technical inability to retrieve data. Continue other unblocked work when a technical access problem remains.
+
+<!-- substancenet-throughput-override:start -->
+### Throughput and bounded source work
+
+This owner-authorized operational override governs work order and execution.
+It takes precedence over earlier instructions that require serial source
+investigation, repeat permission requests for the routine terms authorized
+below, or stopping all work because one source has a technical failure.
+Existing credential-incident acknowledgments, source decisions, and scientific
+and construction choices remain in effect.
+
+Use Astra with medium reasoning as the coordinator. It selects work, reviews
+the evidence, integrates the results, and publishes. It may run up to three
+tool-enabled Sol workers concurrently, with medium reasoning, each assigned a
+different source and an isolated Git worktree. Workers must not publish, change
+OVERRIDES.md, alter the protocol files, or make owner decisions.
+
+Investigate untouched sources on the existing candidate list before repeatedly
+revisiting technically deferred sources. Use a bounded first pass of at most
+15 minutes and 24 worker API requests per source. Reuse already-read project
+context and agency-wide terms where their applicability to that source is
+established. Record the supporting URL and scope; do not assume one agency's
+terms cover another agency or an excluded product. Avoid repeating broad
+searches or rereading unchanged common context for every source.
+
+Routine attribution, citation, and nonendorsement requirements for the listed
+public agency sources are authorized. Comply with them and record the terms;
+do not ask for permission again solely because those requirements apply.
+This authorization does not decide other substantive license restrictions,
+costs, restricted access, or questions reserved for the owner.
+
+For a purely technical obstacle, try available alternatives within the source
+limit, preserve the observed error and partial evidence, and mark the source
+Deferred with a next technical step. Examples include an unavailable endpoint,
+HTTP errors, throttling, an authentication configuration problem, a parser
+failure, or exhausting the source time or call limit. A Deferred source does
+not require a new question for the owner. Continue with the other sources.
+Use Needs Luke and an open question when an actual owner decision is required.
+Do not describe an unsuccessful test as successful or mark an incomplete
+access investigation complete.
+
+These are concurrent access-investigation batches, not approval of a fixed
+source list or permission to bypass a phase gate. Preserve the required owner
+approval of the fixed source list before collection, along with all later
+parameter decisions, actual-evidence requirements, and scientific criteria.
+Use credentials only through the environment. Preserve existing work and
+history. All coordinator and worker usage shares the existing spending ledger,
+with the configured limits of $50 per run and $300 for the project.
+<!-- substancenet-throughput-override:end -->
