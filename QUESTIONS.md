@@ -346,3 +346,19 @@ Blocked: Tests of primary care and mental health designation data under the ware
 Done meanwhile: Verified both file links in the publishing page, the component dictionary and ten in-period notice dates. The two workbooks are advertised at about 284 KB and 280 KB. Neither was requested.
 
 Ruling:
+
+## Q-017 (open)
+
+Asked: 2026-12-03
+
+Question: Should row 36 retain BEA's discontinued county table CAINC35 as a candidate for personal current transfer receipts by type?
+
+Options: (a) Retain the historical table as a candidate. Seek a permitted official archive route and verify the periods it actually holds. Leave later periods absent where BEA no longer publishes the detail. (b) Drop that table from consideration. Row 36 would still offer county personal income and the county GDP extension, but not the historical transfer breakdown from CAINC35.
+
+Recommendation: (a). BEA's [discontinuation notice](https://www.bea.gov/itable/discontinued-data-tables) identifies the table by name, and its [archive listing](https://www.bea.gov/data/discontinued-or-delayed-statistics) identifies a historical edition. A total transfer amount does not distinguish the types of transfers counties received.
+
+Blocked: Scope and further access testing of CAINC35 only. The published ZIP path is not permitted by the [host robots rules](https://apps.bea.gov/robots.txt). Neither option authorizes automated access to that path or substitution of another table. No credential or manual file is requested now.
+
+Done meanwhile: Verified separate 2025 county personal income and real GDP values through BEA's signed-out form. Both selectors offered all nine years from 2017 through 2025. No CAINC35 archive body was requested.
+
+Ruling:

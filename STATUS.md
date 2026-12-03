@@ -100,6 +100,8 @@ Q-001 through Q-012 have been acted on. No owner-supplied access test evidence i
 
 ## Blocked work
 
+[Q-017](QUESTIONS.md#q-017-open) concerns only the discontinued BEA county transfer detail table.
+
 [Q-016](QUESTIONS.md#q-016-open) blocks the HRSA shortage designation tests.
 
 [Q-015](QUESTIONS.md#q-015-open) blocks the two CDC AtlasPlus export tests.

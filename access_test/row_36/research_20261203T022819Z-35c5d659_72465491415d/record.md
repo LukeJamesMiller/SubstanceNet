@@ -24,7 +24,7 @@
 | Definition breaks | [BEA][discontinued-tables.html] discontinued CAINC35 (detailed personal current transfer receipts); its [announcement list][discontinued.html] gives November 1, 2024. The 2024 release implemented Connecticut planning regions; do not splice old counties onto them. A total transfer measure does not replace a missing type. |
 | Size | Both sample sizes above come from the [form][itable.html]. Total collection-period and largest original bulk file sizes not established; do not infer from sample lengths. |
 | Rate limits | No numeric form limit stated on [iTable][itable.html]. The separate [API guide][api-guide.pdf] lists 100 requests, 100 MB and 30 errors per minute. |
-| Needs from Luke | Decide whether the [discontinued transfer table][discontinued.html] remains in scope. No credential needed for the two working measures. If the API ever proves necessary its key would be `BEA_API_KEY`; no key requested. |
+| Needs from Luke | [Q-017](../../../QUESTIONS.md#q-017-open): decide whether the [discontinued transfer table][discontinued.html] remains in scope. No credential needed for the two working measures. If the API ever proves necessary its key would be `BEA_API_KEY`; no key requested. |
 | Result | Ready for [income][income-one.json] and [county GDP][gdp-one.json] under Q-001. This does not establish access to detailed transfer receipts. |
 
 ## Request inventory

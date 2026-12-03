@@ -39,7 +39,7 @@ A dash means that the row has not been tested. A result applies to the access te
 | 33 | [Census Small Area Health Insurance Estimates](row_33/research_20261203T022819Z-35c5d659_87ca2ee69467/record.md) | Bulk ZIP; alternate API and web form | None for files | Attribution; API terms not accepted | 2013 ZIP HTTP 200; 2024 header HTTP 200 | Annual estimates 2017–2024; 2025 not verified | About 99 MiB for one format including supplement; 2024 ZIP 13,653,790 bytes | Ready | None |
 | 34 | [BLS Local Area Unemployment Statistics](row_34/research_20261203T022819Z-35c5d659_f0b6a9e2fcce/record.md) | County files; web form; API | File requests denied; API and interactive paths disallowed by robots | Catalog declares CC0 | Two county HEAD requests returned 403 | Not verified | Not verified | Deferred | — |
 | 35 | BLS Quarterly Census of Employment and Wages | — | — | — | Not tested | — | — | — | — |
-| 36 | [BEA county personal income](row_36/research_20261203T022819Z-35c5d659_72465491415d/record.md) | Public iTable; alternate bulk files and keyed API | None on iTable | Public domain on BEA website | Separate 2025 county income and real GDP cells returned | Selectors offer 2017–2025; detailed transfer archive untested | Whole-file sizes not verified | Ready | — |
+| 36 | [BEA county personal income](row_36/research_20261203T022819Z-35c5d659_72465491415d/record.md) | Public iTable; alternate bulk files and keyed API | None on iTable | Public domain on BEA website | Separate 2025 county income and real GDP cells returned | Selectors offer 2017–2025; detailed transfer archive untested | Whole-file sizes not verified | Ready | Q-017 |
 | 37 | Census Small Area Income and Poverty Estimates | — | — | — | Not tested | — | — | — | — |
 | 38 | Census County Business Patterns | — | — | — | Not tested | — | — | — | — |
 | 39 | Census SNAP recipient estimates | — | — | — | Not tested | — | — | — | — |
@@ -68,7 +68,7 @@ A dash means that the row has not been tested. A result applies to the access te
 
 ## What Luke must supply
 
-Three publication decisions and one manual historical access route need owner decisions. No credential is requested.
+Three publication decisions, one historical series scope decision and one manual historical access route need owner decisions. No credential is requested.
 
 | Source | What is needed | Where to get it | Environment variable | Question |
 |---|---|---|---|---|
@@ -76,3 +76,4 @@ Three publication decisions and one manual historical access route need owner de
 | CBP nationwide drug seizures | Decide whether to supply two historical releases and the dictionary by hand if selected | [CBP attachment list](https://www.cbp.gov/document/stats/nationwide-drug-seizures) | None | [Q-014](../QUESTIONS.md#q-014-open) |
 | CDC AtlasPlus | Decide whether to use the two released indicators under the substantive-content and free-source notice conditions | [CDC materials policy](https://www.cdc.gov/other/agencymaterials.html) | None | [Q-015](../QUESTIONS.md#q-015-open) |
 | HRSA shortage area designations | Decide whether to proceed under the warehouse share-alike condition | [HHS warehouse record](https://healthdata.gov/d/b9j7-b9an) | None | [Q-016](../QUESTIONS.md#q-016-open) |
+| BEA county personal income | Decide whether to retain the discontinued transfer detail table as a candidate | [BEA discontinued tables](https://www.bea.gov/itable/discontinued-data-tables) | None | [Q-017](../QUESTIONS.md#q-017-open) |
