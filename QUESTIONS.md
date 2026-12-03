@@ -717,3 +717,18 @@ Blocked: Collection of the remaining historical files through the personal guest
 Done meanwhile: Verified all three version 17 originals and reconstructed all 94,409 election records. No guestbook details were submitted for you.
 
 Ruling:
+## Q-036 (open)
+
+Asked: 2026-12-04
+
+Question: Will you supply the second county CSV listed by Eviction Lab for row 45 through the signed-out browser route?
+
+Options: (a) Follow the [manual handoff steps](manual/row_45/README.md). Check the README and county codebook requested under Q-028. If the file-specific notices permit publication without a new agreement, save `county_proprietary_2000_2018.csv` unchanged and record the public address and UTC retrieval time. The directory lists it at 4 MB. (b) Leave the second county file pending. The separate estimates CSV remains available with 6,286 county-year records in 2017 and 2018.
+
+Recommendation: (a). The directory lists two county products, and the estimate series does not establish what the other file reports. Both publisher hosts exclude automated retrieval.
+
+Blocked: Collection of the second county file. No account or additional permission for ordinary attribution is requested.
+
+Done meanwhile: Reconstructed the complete modeled-estimates CSV and verified its hash in both snapshots. No browser request or form submission was made for you.
+
+Ruling:
