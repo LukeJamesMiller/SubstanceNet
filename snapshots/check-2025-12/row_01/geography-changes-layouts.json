@@ -1,0 +1,233 @@
+{
+  "national_gcn_2011_2013.txt": {
+    "header": [
+      "State",
+      "Entity Name",
+      "Entity Code",
+      "Type of Change",
+      "Effective Date",
+      "Effective_Year",
+      "Effective_Month",
+      "Effective_Day",
+      "Description of Change",
+      "Source of Change",
+      "Date Submitted"
+    ],
+    "footer": [],
+    "rows": 1697,
+    "input_sha256": "b8f2d88bff775a58bbf294b82ac6deda112fa605b55911dfa14c1579f30ee6fd"
+  },
+  "national_gcn_2014_2020.txt": {
+    "header": [
+      "State",
+      "Entity Name",
+      "Entity Code",
+      "Type of Change",
+      "Effective Date",
+      "Effective Year",
+      "Effective Month",
+      "Effective Day",
+      "Description of Change",
+      "Source of Change",
+      "Date Submitted",
+      "ANSI Code"
+    ],
+    "footer": [],
+    "rows": 4841,
+    "input_sha256": "34d62f49a80b00a417a7e0ef169befd4445696d84e0ad67c05de2921e3e3efe7"
+  },
+  "national_gcn_2021.txt": {
+    "header": [
+      "State",
+      "Entity Name",
+      "Entity Code",
+      "Type of Change",
+      "Effective Date",
+      "Effective Year",
+      "Effective Month",
+      "Effective Day",
+      "Description of Change",
+      "Source of Change",
+      "Date Submitted",
+      "ANSI Code"
+    ],
+    "footer": [],
+    "rows": 376,
+    "input_sha256": "39c922ae9e90de0b8fa279c980ddf896f9c3e781be71e34748050c62e74c6cc7"
+  },
+  "national_gcn_2022.txt": {
+    "header": [
+      "State",
+      "Entity Name",
+      "Entity Code",
+      "Type of Change",
+      "Effective Date",
+      "Effective Year",
+      "Effective Month",
+      "Effective Day",
+      "Description of Change",
+      "Source of Change",
+      "Date Submitted",
+      "ANSI Code"
+    ],
+    "footer": [],
+    "rows": 1752,
+    "input_sha256": "7c6fa2a0bba01ceaccbc70bf2d9d6d90ad6e662c35e7888bf90f70bd961b8aca"
+  },
+  "national_gcn_2023.txt": {
+    "header": [
+      "State",
+      "Entity Name",
+      "Entity Code",
+      "Type of Change",
+      "Effective Date",
+      "Effective Year",
+      "Effective Month",
+      "Effective Day",
+      "Description of Change",
+      "Source of Change",
+      "Date Submitted",
+      "ANSI Code"
+    ],
+    "footer": [],
+    "rows": 196,
+    "input_sha256": "8484f5e7aaddf3dcb8c3f7c3772be64a00c6b879d78a4bda7685c6c398d14e90"
+  },
+  "national_gcn_2024.txt": {
+    "header": [
+      "State",
+      "Entity Name",
+      "Entity Code",
+      "Type of Change",
+      "Effective Date",
+      "Effective Year",
+      "Effective Month",
+      "Effective Day",
+      "Description of Change",
+      "Source of Change",
+      "Date Submitted",
+      "ANSI Code"
+    ],
+    "footer": [],
+    "rows": 104,
+    "input_sha256": "4a72e252bae706f1abaf927dcad334a4c127a4e85d6e01f327f7be3c200c6fb3"
+  },
+  "national_gcn_2025.txt": {
+    "header": [
+      "State",
+      "Entity Name",
+      "Entity Code",
+      "Type of Change",
+      "Effective Date",
+      "Effective Year",
+      "Effective Month",
+      "Effective Day",
+      "Description of Change",
+      "Source of Change",
+      "Date Submitted",
+      "ANSI Code"
+    ],
+    "footer": [],
+    "rows": 224,
+    "input_sha256": "886c1061707f53b9e4f8a9cecae72dec0d3da4ccc16f53ff5bc71b156eb0189f"
+  },
+  "ct_cou_to_cousub_crosswalk.txt": {
+    "header": [
+      "STATEFP\n(INCITS38)",
+      "OLD_COUNTYFP\n(INCITS31)",
+      "OLD_COUNTY_NAMELSAD",
+      "NEW_COUNTYFP\n(INCITS31)",
+      "NEW_COUNTY_NAMELSAD",
+      "COUSUBFP",
+      "OLD_COUSUB_GEOID",
+      "NEW_COUSUB_GEOID",
+      "COUSUB_NAMELSAD",
+      "COUSUBNS\n(INCITS446)",
+      "COUSUB_LSAD",
+      "COUSUB_FUNCSTAT",
+      "COUSUB_CLASSFP"
+    ],
+    "footer": [
+      [],
+      [],
+      [
+        "GLOSSARY"
+      ],
+      [
+        "STATEFP = State FIPS Code / ANSI INCITS 38 Code"
+      ],
+      [
+        "COUNTYFP = County FIPS Code / ANSI INCITS 31 Code"
+      ],
+      [
+        "COUSUBFP = County Subdivision FIPS Code"
+      ],
+      [
+        "LSAD = Legal Statistical Area Descriptor Code"
+      ],
+      [
+        "COUSUB_GEOID = Nationally Unique Geographic Identifier, State FIPS Code + County FIPS Code + County Subdivision FIPS Code"
+      ],
+      [
+        "COUSUBNS = County Subdivision National Standard (NS) Code / ANSI INCITS 446 Code"
+      ],
+      [
+        "FUNCSTAT = Functional Status"
+      ],
+      [
+        "CLASSFP = FIPS Class Code"
+      ]
+    ],
+    "rows": 174,
+    "input_sha256": "13ad002564e30e6dcd1df112fdaa985f2cd0cdb908f7f3017cd2723db294cff8"
+  },
+  "ct_cou_to_cousub_crosswalk.xlsx": {
+    "header": [
+      "STATEFP\n(INCITS38)",
+      "OLD_COUNTYFP\n(INCITS31)",
+      "OLD_COUNTY_NAMELSAD",
+      "NEW_COUNTYFP\n(INCITS31)",
+      "NEW_COUNTY_NAMELSAD",
+      "COUSUBFP",
+      "OLD_COUSUB_GEOID",
+      "NEW_COUSUB_GEOID",
+      "COUSUB_NAMELSAD",
+      "COUSUBNS\n(INCITS446)",
+      "COUSUB_LSAD",
+      "COUSUB_FUNCSTAT",
+      "COUSUB_CLASSFP"
+    ],
+    "footer": [
+      [],
+      [
+        "GLOSSARY"
+      ],
+      [
+        "STATEFP = State FIPS Code / ANSI INCITS 38 Code"
+      ],
+      [
+        "COUNTYFP = County FIPS Code / ANSI INCITS 31 Code"
+      ],
+      [
+        "COUSUBFP = County Subdivision FIPS Code"
+      ],
+      [
+        "LSAD = Legal Statistical Area Descriptor Code"
+      ],
+      [
+        "COUSUB_GEOID = Nationally Unique Geographic Identifier, State FIPS Code + County FIPS Code + County Subdivision FIPS Code"
+      ],
+      [
+        "COUSUBNS = County Subdivision National Standard (NS) Code / ANSI INCITS 446 Code"
+      ],
+      [
+        "FUNCSTAT = Functional Status"
+      ],
+      [
+        "CLASSFP = FIPS Class Code"
+      ]
+    ],
+    "rows": 174,
+    "input_sha256": "f70c3ce6bac6e1e667ee29c150735224a9fb19d66edbdef17822ddc8006c238a"
+  }
+}

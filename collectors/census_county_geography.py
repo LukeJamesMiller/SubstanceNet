@@ -37,6 +37,14 @@ def inventory(last_year):
             yield HOST + REFERENCE + CROSSWALK + extension, 'Connecticut county transition', 'county subdivision', 'one transition', 2022, 2022
 
 
+def change_years(body):
+    """Read the effective years, which can precede the years in the filename."""
+    lines = body.splitlines()
+    assert lines[0].split(b'|')[5] in (b'Effective_Year', b'Effective Year')
+    years = [int(line.split(b'|')[5]) for line in lines[1:]]
+    return min(years), max(years)
+
+
 def collect(label, end_month):
     """Checkpoint original files individually. A retry verifies and resumes a partial source."""
     assert re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]*', label)
@@ -73,6 +81,8 @@ def collect(label, end_month):
                 assert archive.testzip() is None and 'xl/workbook.xml' in archive.namelist()
         else:
             assert len(body.splitlines()) > 10 and b'<html' not in body[:4096].lower()
+        if name.startswith('national_gcn_'):
+            first, last_period = change_years(body)
         metadata = dict(source_row=1, source_name=SOURCE, source_address=address, request='GET; no query or form',
                         retrieved_utc=retrieved, sha256=digest(body), file_name=name, file_bytes=len(body), release=release,
                         status_in_source='not stated', terms_file=terms, native_geography=geography, native_time_step=step,

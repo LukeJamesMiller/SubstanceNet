@@ -1,0 +1,198 @@
+{
+  "State": {
+    "variable": "State",
+    "source_name": "State",
+    "definition": "State",
+    "unit": "text",
+    "notes": "Source column label where no separate glossary definition is provided."
+  },
+  "Entity Name": {
+    "variable": "Entity Name",
+    "source_name": "Entity Name",
+    "definition": "Entity Name",
+    "unit": "text",
+    "notes": "Source column label where no separate glossary definition is provided."
+  },
+  "Entity Code": {
+    "variable": "Entity Code",
+    "source_name": "Entity Code",
+    "definition": "Entity Code",
+    "unit": "text",
+    "notes": "Source column label where no separate glossary definition is provided."
+  },
+  "Type of Change": {
+    "variable": "Type of Change",
+    "source_name": "Type of Change",
+    "definition": "Type of Change",
+    "unit": "text",
+    "notes": "Source column label where no separate glossary definition is provided."
+  },
+  "Effective Date": {
+    "variable": "Effective Date",
+    "source_name": "Effective Date",
+    "definition": "Effective Date",
+    "unit": "text",
+    "notes": "Source column label where no separate glossary definition is provided."
+  },
+  "Effective_Year": {
+    "variable": "Effective_Year",
+    "source_name": "Effective_Year",
+    "definition": "Effective_Year",
+    "unit": "text",
+    "notes": "Source column label where no separate glossary definition is provided."
+  },
+  "Effective_Month": {
+    "variable": "Effective_Month",
+    "source_name": "Effective_Month",
+    "definition": "Effective_Month",
+    "unit": "text",
+    "notes": "Source column label where no separate glossary definition is provided."
+  },
+  "Effective_Day": {
+    "variable": "Effective_Day",
+    "source_name": "Effective_Day",
+    "definition": "Effective_Day",
+    "unit": "text",
+    "notes": "Source column label where no separate glossary definition is provided."
+  },
+  "Description of Change": {
+    "variable": "Description of Change",
+    "source_name": "Description of Change",
+    "definition": "Description of Change",
+    "unit": "text",
+    "notes": "Source column label where no separate glossary definition is provided."
+  },
+  "Source of Change": {
+    "variable": "Source of Change",
+    "source_name": "Source of Change",
+    "definition": "Source of Change",
+    "unit": "text",
+    "notes": "Source column label where no separate glossary definition is provided."
+  },
+  "Date Submitted": {
+    "variable": "Date Submitted",
+    "source_name": "Date Submitted",
+    "definition": "Date Submitted",
+    "unit": "text",
+    "notes": "Source column label where no separate glossary definition is provided."
+  },
+  "Effective Year": {
+    "variable": "Effective Year",
+    "source_name": "Effective Year",
+    "definition": "Effective Year",
+    "unit": "text",
+    "notes": "Source column label where no separate glossary definition is provided."
+  },
+  "Effective Month": {
+    "variable": "Effective Month",
+    "source_name": "Effective Month",
+    "definition": "Effective Month",
+    "unit": "text",
+    "notes": "Source column label where no separate glossary definition is provided."
+  },
+  "Effective Day": {
+    "variable": "Effective Day",
+    "source_name": "Effective Day",
+    "definition": "Effective Day",
+    "unit": "text",
+    "notes": "Source column label where no separate glossary definition is provided."
+  },
+  "ANSI Code": {
+    "variable": "ANSI Code",
+    "source_name": "ANSI Code",
+    "definition": "ANSI Code",
+    "unit": "text",
+    "notes": "Source column label where no separate glossary definition is provided."
+  },
+  "STATEFP": {
+    "variable": "STATEFP",
+    "source_name": "STATEFP\n(INCITS38)",
+    "definition": "State FIPS Code / ANSI INCITS 38 Code",
+    "unit": "text",
+    "notes": "Source column label where no separate glossary definition is provided."
+  },
+  "OLD_COUNTYFP": {
+    "variable": "OLD_COUNTYFP",
+    "source_name": "OLD_COUNTYFP\n(INCITS31)",
+    "definition": "County FIPS Code / ANSI INCITS 31 Code",
+    "unit": "text",
+    "notes": "Source column label where no separate glossary definition is provided."
+  },
+  "OLD_COUNTY_NAMELSAD": {
+    "variable": "OLD_COUNTY_NAMELSAD",
+    "source_name": "OLD_COUNTY_NAMELSAD",
+    "definition": "OLD_COUNTY_NAMELSAD",
+    "unit": "text",
+    "notes": "Source column label where no separate glossary definition is provided."
+  },
+  "NEW_COUNTYFP": {
+    "variable": "NEW_COUNTYFP",
+    "source_name": "NEW_COUNTYFP\n(INCITS31)",
+    "definition": "County FIPS Code / ANSI INCITS 31 Code",
+    "unit": "text",
+    "notes": "Source column label where no separate glossary definition is provided."
+  },
+  "NEW_COUNTY_NAMELSAD": {
+    "variable": "NEW_COUNTY_NAMELSAD",
+    "source_name": "NEW_COUNTY_NAMELSAD",
+    "definition": "NEW_COUNTY_NAMELSAD",
+    "unit": "text",
+    "notes": "Source column label where no separate glossary definition is provided."
+  },
+  "COUSUBFP": {
+    "variable": "COUSUBFP",
+    "source_name": "COUSUBFP",
+    "definition": "County Subdivision FIPS Code",
+    "unit": "text",
+    "notes": "Source column label where no separate glossary definition is provided."
+  },
+  "OLD_COUSUB_GEOID": {
+    "variable": "OLD_COUSUB_GEOID",
+    "source_name": "OLD_COUSUB_GEOID",
+    "definition": "Nationally Unique Geographic Identifier, State FIPS Code + County FIPS Code + County Subdivision FIPS Code",
+    "unit": "text",
+    "notes": "Source column label where no separate glossary definition is provided."
+  },
+  "NEW_COUSUB_GEOID": {
+    "variable": "NEW_COUSUB_GEOID",
+    "source_name": "NEW_COUSUB_GEOID",
+    "definition": "Nationally Unique Geographic Identifier, State FIPS Code + County FIPS Code + County Subdivision FIPS Code",
+    "unit": "text",
+    "notes": "Source column label where no separate glossary definition is provided."
+  },
+  "COUSUB_NAMELSAD": {
+    "variable": "COUSUB_NAMELSAD",
+    "source_name": "COUSUB_NAMELSAD",
+    "definition": "COUSUB_NAMELSAD",
+    "unit": "text",
+    "notes": "Source column label where no separate glossary definition is provided."
+  },
+  "COUSUBNS": {
+    "variable": "COUSUBNS",
+    "source_name": "COUSUBNS\n(INCITS446)",
+    "definition": "County Subdivision National Standard (NS) Code / ANSI INCITS 446 Code",
+    "unit": "text",
+    "notes": "Source column label where no separate glossary definition is provided."
+  },
+  "COUSUB_LSAD": {
+    "variable": "COUSUB_LSAD",
+    "source_name": "COUSUB_LSAD",
+    "definition": "Legal Statistical Area Descriptor Code",
+    "unit": "text",
+    "notes": "Source column label where no separate glossary definition is provided."
+  },
+  "COUSUB_FUNCSTAT": {
+    "variable": "COUSUB_FUNCSTAT",
+    "source_name": "COUSUB_FUNCSTAT",
+    "definition": "Functional Status",
+    "unit": "text",
+    "notes": "Source column label where no separate glossary definition is provided."
+  },
+  "COUSUB_CLASSFP": {
+    "variable": "COUSUB_CLASSFP",
+    "source_name": "COUSUB_CLASSFP",
+    "definition": "FIPS Class Code",
+    "unit": "text",
+    "notes": "Source column label where no separate glossary definition is provided."
+  }
+}

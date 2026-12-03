@@ -1,0 +1,47 @@
+{
+  "flags": {
+    "observed": 112938,
+    "missing_in_source": 169
+  },
+  "issues": {
+    "unknown_day": 1,
+    "missing_code": 1
+  },
+  "effective_year_ranges": {
+    "national_gcn_2011_2013.txt": [
+      1970,
+      2013
+    ],
+    "national_gcn_2014_2020.txt": [
+      2014,
+      2020
+    ],
+    "national_gcn_2021.txt": [
+      2021,
+      2021
+    ],
+    "national_gcn_2022.txt": [
+      2022,
+      2022
+    ],
+    "national_gcn_2023.txt": [
+      2023,
+      2023
+    ],
+    "national_gcn_2024.txt": [
+      2024,
+      2024
+    ],
+    "national_gcn_2025.txt": [
+      2025,
+      2025
+    ]
+  },
+  "notes": [
+    "No documented suppression marker. Geography vintage is not stated separately from event or transition year.",
+    "Entity Code is text within State. It is not a national county identifier. Retain repeated entities and distinct events.",
+    "Leave ISO dates absent for an unknown day. Preserve the original date and all date fragments.",
+    "The crosswalk carries old and new subdivision identifiers. geo_code retains the old identifier; no county allocation is performed.",
+    "2022 dates label the Connecticut transition year, not a day of boundary change. Both formats and their glossary rows are retained."
+  ]
+}
