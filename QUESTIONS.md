@@ -441,6 +441,11 @@ Position
 NSF NRT Fellow
 
 
+Version 17 is here: https://raw.githubusercontent.com/LukeJamesMiller/SubstanceNet/refs/heads/main/countypres_2000-2024.tab
+
+accessed 202612031415
+
+
 ## Q-021 (ruled)
 
 Asked: 2026-12-03
