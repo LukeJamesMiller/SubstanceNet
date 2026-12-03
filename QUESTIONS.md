@@ -649,7 +649,7 @@ Ruling: option a
 
 Acted on: 2026-12-03, 01517e8.
 
-## Q-032 (open)
+## Q-032 (ruled)
 
 Asked: 2026-12-03
 
@@ -665,7 +665,9 @@ Done meanwhile: The [inventory](access_test/row_29/research_20261203T193537Z-9fe
 
 Ruling:a
 
-## Q-033 (open)
+Acted on: 2026-12-03, 8fdd5c6.
+
+## Q-033 (ruled)
 
 Asked: 2026-12-03
 
@@ -680,3 +682,5 @@ Blocked: Storage or scope for collection of historical releases, not the Ready h
 Done meanwhile: Checked 14 [publisher profiles](access_test/row_50/research_20261203T193537Z-9fe6a610_93497959a100/supplement.md), including ten versions for nine dates in 2017–2021. Neither compressed archive sizes nor a working later county file were verified. No bulk data were downloaded.
 
 Ruling:a
+
+Acted on: 2026-12-03, 8fdd5c6.
