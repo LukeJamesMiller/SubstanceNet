@@ -258,7 +258,7 @@ Run these checks before the run report. Report each one with its result.
 | 48 | [CDC Social Vulnerability Index](../access_test/row_48/research_20261203T022819Z-35c5d659_52da2aba29f6/record.md) | Direct county files; no systematic Esri retrieval. |
 | 49 | [USDA rural-urban continuum codes](../access_test/row_49/research_20261203T022819Z-35c5d659_eb8f5910591a/record.md) | Bulk workbooks |
 | 50 | [FCC broadband data](../access_test/row_50/research_20261203T022819Z-35c5d659_04bab0d9fa1c/record.md) | Historical Form 477 only; no rights inferred for later files. |
-| 51 | [MIT Election Lab county presidential returns](../access_test/row_51/research_20261203T022819Z-35c5d659_7c8699b13d42/record.md) | Manual original Dataverse returns under Q-020. |
+| 51 | [MIT Election Lab county presidential returns](../access_test/row_51/research_20261203T022819Z-35c5d659_7c8699b13d42/record.md) | Only the three validated version 17 originals under Q-020 and Q-035. Versions 1–16 and version 20 are outside scope. |
 | 52 | [Joint Economic Committee social capital index](../access_test/row_52/research_20261203T022819Z-35c5d659_f57f008f87cd/record.md) | Senate workbook and interactive maps |
 | 53 | [Opportunity Insights Social Capital Atlas](../access_test/row_53/research_20261203T022819Z-35c5d659_dd1b5a43bce0/record.md) | Official county file with unchanged license. |
 | 54 | [Census county adjacency file](../access_test/row_54/research_20261203T022819Z-35c5d659_844314f43248/record.md) | National text files |
@@ -368,7 +368,7 @@ Write a data issue list for each source. An issue is any fact about the data tha
 - An update takes a new snapshot with the same collectors. One command reruns one collector. One command reruns all of them.
 - An update refetches the whole collection period.
 - Before an update downloads from a source, the collector compares the source's terms with the saved copy. If they differ, the collector skips the source, and you write a question.
-- An update writes a report. For each source, the report lists new periods, revised values, periods that vanished, and changed terms.
+- Under the owner ruling at `7e44ce8`, do not collect revisions solely for comparison, build revision histories or compute cross-version differences. Collect distinct files needed for observation periods, selected products, required predecessors and geographic definitions. Future authorized updates record provenance without a cross-version difference report.
 - An update never changes or deletes an earlier snapshot.
 
 ### 4.8 Checks
@@ -386,7 +386,7 @@ Run these checks before the run report. Report each one with its result.
 9. A file that was split rejoins to the recorded hash of the whole file.
 10. No file in the repository contains the value of any credential.
 11. The repository documents every credential and every manual step that a source needs.
-12. Rerun, as an update with the same end month, every collector whose snapshot is smaller than 100 MB. The update report shows no change for a source whose files have the same hashes, and it lists every real change.
+12. Verify parsing and coverage locally against the saved originals. Do not redownload or create comparison snapshots solely for verification (owner ruling `7e44ce8`).
 
 ### 4.9 End of the phase
 

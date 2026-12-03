@@ -1,8 +1,6 @@
-# MIT Election Lab county presidential returns: outstanding guest downloads
+# MIT Election Lab county presidential returns: no outstanding download
 
-The deposit lists 17 releases through December 2025. Three of the 22 distinct files are already verified. Q-035 concerns the other 19. No account or API credential is requested.
-
-If approved, open [Harvard Dataverse](https://doi.org/10.7910/DVN/VOQCHQ) signed out. Select a listed version. Check the public terms. Complete the guestbook personally only if you accept the terms. Choose the depositor original rather than the ingested tabular file. Save each original unchanged at `manual/row_51/<file ID>/<original filename>`. Supply the version, public file link, UTC retrieval time and public terms alongside each file. Report any different terms or access failure. Do not supply guestbook answers, cookies or temporary links. Shared file IDs need only one download.
+Q-035 is resolved under `7e44ce8`. Use only the three validated version 17 originals. Do not perform the canceled guestbook steps. The inventory below is historical and requests no action.
 
 | Versions | Public file ID | Original filename | Advertised bytes |
 |---|---|---|---:|

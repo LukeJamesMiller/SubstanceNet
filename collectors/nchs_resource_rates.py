@@ -1,9 +1,7 @@
-"""Collect the unformatted county-rate resource and audit precision against the bulk CSV."""
+"""Collect the unformatted county-rate resource as published."""
 import argparse
-from collections import Counter
 import csv
 from datetime import datetime, timezone
-from decimal import Decimal
 import io
 import json
 from pathlib import Path
@@ -18,7 +16,6 @@ from nchs_modeled_rates import EVIDENCE, HOST, PROFILE, PUBLIC_POLICY, ROW
 CODE = 'rpvx-m2md'
 RESOURCE = HOST+'/resource/'+CODE+'.csv'
 FILE_NAME = CODE+'-resource.csv'
-NUMERIC = ('population', 'model_based_death_rate', 'standard_deviation', 'lower95ci', 'upper95ci')
 
 
 def collect_resource(label, end_month):
@@ -52,27 +49,12 @@ def collect_resource(label, end_month):
     source = csv.DictReader(io.StringIO(body.decode('utf-8-sig'),newline=''))
     names = {column['fieldName']:column['name'] for column in profile['columns']}
     assert source.fieldnames == list(names)
-    with (directory/(CODE+'.csv')).open(newline='') as stream:
-        bulk = {(record['FIPS'],record['Year']):record for record in csv.DictReader(stream)}
-    assert len(bulk)==size
     seen = set()
-    text_changes, numeric_changes = Counter(), Counter()
-    largest = {field:Decimal(0) for field in NUMERIC}
     for record in source:
-        key = record['fips'],record['year']
-        assert key not in seen and key in bulk
+        key = record['fips'], record['year']
+        assert key not in seen and None not in record and None not in record.values()
         seen.add(key)
-        for field,name in names.items():
-            printed = bulk[key][name]
-            raw = record[field]
-            if printed != raw:
-                text_changes[field] += 1
-            if field in NUMERIC:
-                difference = abs(Decimal(printed.replace(',',''))-Decimal(raw))
-                if difference:
-                    numeric_changes[field] += 1
-                    largest[field] = max(largest[field],difference)
-    assert seen == bulk.keys()
+    assert len(seen) == size
     bulk_file = CODE+'.csv'
     metadata = json.loads((directory/(bulk_file+'.sidecar.json')).read_text())
     revision = datetime.fromtimestamp(profile['rowsUpdatedAt'],timezone.utc).date()
@@ -80,14 +62,12 @@ def collect_resource(label, end_month):
     commit = subprocess.check_output(['git','rev-parse','HEAD'],text=True,cwd=ROOT).strip()
     metadata.update(source_address=address,request=query,retrieved_utc=retrieved,sha256=digest(body),file_name=FILE_NAME,file_bytes=len(body),collector={'path':str(Path(__file__).relative_to(ROOT)),'commit':commit},notes=profile['metadata']['custom_fields']['Data Quality']['Suggested Citation'].replace('[Last accessed date]',retrieved[:10])+' No federal endorsement is implied.')
     sidecar = directory/(FILE_NAME+'.sidecar.json')
-    comparison = directory/'resource-comparison.json'
     original.write_bytes(body)
     save_json(sidecar,metadata)
-    save_json(comparison,dict(county_year_keys=len(seen),resource_sha256=digest(body),bulk_sha256=manifest['files'][bulk_file],different_text=text_changes,different_numeric_values=numeric_changes,maximum_absolute_difference={field:str(value) for field,value in largest.items()}))
-    for artifact in (original,sidecar,comparison):
+    for artifact in (original,sidecar):
         manifest['files'][artifact.name] = digest(artifact.read_bytes())
     save_json(manifest_path,manifest)
-    print(FILE_NAME,len(body),len(seen),numeric_changes,flush=True)
+    print(FILE_NAME,len(body),len(seen),flush=True)
 
 
 if __name__ == '__main__':
