@@ -94,5 +94,13 @@
   "csv-headers": [
     "file headers",
     "https://data.cdc.gov/api/v3/views/gb4e-yj24/export.csv?accessType=DOWNLOAD"
+  ],
+  "q009-county-period": [
+    "Q-009 API test",
+    "https://data.cdc.gov/resource/gb4e-yj24.json?fips=2275&monthendingdate=2025-12-31T00%3A00%3A00.000&%24limit=1"
+  ],
+  "q009-period-inventory": [
+    "Q-009 API test",
+    "https://data.cdc.gov/resource/gb4e-yj24.json?%24select=monthendingdate%2Ccount%28%2A%29+AS+source_rows&%24group=monthendingdate&%24order=monthendingdate&%24limit=1000"
   ]
 }

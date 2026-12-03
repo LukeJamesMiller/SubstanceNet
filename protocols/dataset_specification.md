@@ -58,6 +58,8 @@ For row 7, request the CDC classification page, the reuse policy, and the 2023 C
 
 For row 9, accept CDC's data-use terms and test the county web form for overdose deaths by drug type, alcohol-induced deaths and suicides ([Q-005](../QUESTIONS.md#q-005-ruled)). Luke authorizes use of released mortality data for health statistical analysis, forecasting and machine-learning research. He interprets the robots.txt AI-training language as applying to website content, not those uses of released data. Public redistribution is authorized subject to CDC's data-use conditions. Preserve suppression and reliability flags, citations, footnotes and caveats. Never reconstruct or disclose suppressed counts. Record each release's coverage and provisional or final status. Do not infer an Open Database License requirement solely from catalog metadata. Report any technical failure in the access record and `STATUS.md` and continue other unblocked work.
 
+For row 10, Luke authorizes access, analysis, redistribution and publication of CDC table `gb4e-yj24`, VSRR Provisional County-Level Drug Overdose Death Counts ([Q-009](../QUESTIONS.md#q-009-ruled)). Include the source citation. Do not imply endorsement by CDC, NCHS or another government agency. Preserve provisional labels, suppression markers, completeness information and caveats. Test one county for one 12-month-ending period and check coverage. Record the results in `STATUS.md` and the row 10 access record. No further approval for attribution or non-endorsement is needed.
+
 ### 2.4 Test fetch
 
 - A test fetch is the smallest real request that proves a route returns the data. One file is enough. One API call for one county and one period is enough.

@@ -21,7 +21,13 @@ RESOURCES = json.loads((ROOT / 'resources.json').read_text())
 HOST_RULES = {urlsplit(address).hostname: name for name, (kind, address) in RESOURCES.items() if kind == 'robots'}
 EVIDENCE = 'evidence'
 REPLIES = 'requests'
-SAFE_KINDS = {'robots', 'policy', 'license metadata', 'document', 'file headers'}
+APPROVED_QUERY = 'Q-009 API test'
+COUNTY_PROFILE = 'county-metadata'
+USE_POLICY = 'works-current'
+PUBLIC_LICENSE = 'Public Domain U.S. Government'
+NON_ENDORSEMENT = b'You cannot use government materials in a way that implies endorsement by a government agency, official, or employee.'
+DATASET_ID = 'gb4e-yj24'
+SAFE_KINDS = {'robots', 'policy', 'license metadata', 'document', 'file headers', APPROVED_QUERY}
 FILE_KIND = 'file headers'
 MINIMUM_DELAY = 1
 VENDOR_DOCUMENT_HOST = 'dev.socrata.com'
@@ -85,6 +91,23 @@ def check_robots(directory, address):
     time.sleep(max(MINIMUM_DELAY, policy.crawl_delay(AGENT) or 0))
 
 
+def reviewed_body(directory, identifier):
+    """Read the saved public notice only if it matches its successful request record."""
+    metadata = json.loads((directory / REPLIES / (identifier + METADATA_SUFFIX)).read_bytes())
+    assert metadata['address'] == RESOURCES[identifier][1] and metadata['status'] == 200
+    content = (directory / EVIDENCE / (identifier + BODY_SUFFIX)).read_bytes()
+    assert hashlib.sha256(content).hexdigest() == metadata['sha256']
+    return content
+
+
+def check_q009(directory):
+    """Require the table-specific license and the linked condition accepted in Q-009."""
+    profile = json.loads(reviewed_body(directory, COUNTY_PROFILE))
+    assert profile['id'] == DATASET_ID and profile['license']['name'] == PUBLIC_LICENSE
+    assert profile['license']['termsLink'] == RESOURCES['works-policy'][1]
+    assert NON_ENDORSEMENT in reviewed_body(directory, USE_POLICY)
+
+
 def inspect(directory, identifier):
     """Issue one allowlisted request without sign-in or redirection."""
     kind, address = RESOURCES[identifier]
@@ -95,6 +118,8 @@ def inspect(directory, identifier):
     sidecar = Path(str(body) + METADATA_SUFFIX)
     if log.exists() or body.exists() or sidecar.exists():
         raise FileExistsError('Use a fresh directory to repeat an inspection.')
+    if kind == APPROVED_QUERY:
+        check_q009(directory)
     if kind != 'robots':
         check_robots(directory, address)
     method = 'HEAD' if kind == FILE_KIND else 'GET'
