@@ -298,7 +298,7 @@ Blocked: Publication of the 2022 test ZIP and approval of the public file route.
 
 Done meanwhile: Recorded the archive inventory, guide, terms and header reply. A worker also retrieved the 2,298,037-byte 2022 ZIP before the fee condition was settled. It was withheld from publication. Its size, hash and archive integrity have been checked. No query account was used.
 
-Ruling:
+Ruling:Approved, option (a). SubstanceNet may reproduce and redistribute the signed-out NFLIS-Drug public archives without charge. Retain the DEA citation and restriction on distribution for a fee with the files; do not grant broader downstream rights. The held 2022 ZIP may be published after the ordinary evidence checks. This authorizes the public archive route, not the registered query system.
 ## Q-014 (open)
 
 Asked: 2026-12-03
@@ -313,7 +313,7 @@ Blocked: Access to these two CSV editions and the dictionary at their listed pat
 
 Done meanwhile: Verified one permitted CSV with 7,337 rows. Registered six official CSV release links. Neither catalog search found an alternate route to the two older editions. The source is Ready by the tested route.
 
-Ruling:
+Ruling:Approved, option (a). If row 23 is selected for collection, I will provide the original FY19–FY22 and FY20–FY23 CSVs and the December 2022 data dictionary, with public addresses and retrieval times. Record this as a conditional manual task. No download is required now. Preserve the existing Ready finding and continue other work.
 
 ## Q-015 (open)
 
@@ -329,7 +329,7 @@ Blocked: One county-year HIV diagnosis export and one state-year acute hepatitis
 
 Done meanwhile: Verified the public table interface, indicator notes and separate treatment of suppressed HIV cells and unavailable hepatitis reports. No numerical export was requested. No suppressed value will be inferred.
 
-Ruling:
+Ruling:Approved, option (a). Authorize the county-year HIV diagnosis and state-year acute hepatitis C export tests and publication of their released values. Preserve the original observations, geography, periods, labels, suppression and unavailability markers, and caveats. Retain attribution, nonendorsement, and the notice that the originals are available free from CDC. Identify derived outputs separately as SubstanceNet calculations. Proceed without another permission request for these same conditions.
 
 ## Q-016 (open)
 
@@ -345,7 +345,7 @@ Blocked: Tests of primary care and mental health designation data under the ware
 
 Done meanwhile: Verified both file links in the publishing page, the component dictionary and ten in-period notice dates. The two workbooks are advertised at about 284 KB and 280 KB. Neither was requested.
 
-Ruling:
+Ruling:(a) Apply the [warehouse license](https://healthdata.gov/d/b9j7-b9an) to these files, retain its notices and comply with its share-alike condition where applicable.
 
 ## Q-017 (open)
 
@@ -361,7 +361,7 @@ Blocked: Scope and further access testing of CAINC35 only. The published ZIP pat
 
 Done meanwhile: Verified separate 2025 county personal income and real GDP values through BEA's signed-out form. Both selectors offered all nine years from 2017 through 2025. No CAINC35 archive body was requested.
 
-Ruling:
+Ruling:Approved, option (a). Retain CAINC35 as a historical candidate in the fixed-source-list proposal. Investigate a permitted official archive route and verify its actual coverage. Leave unpublished later periods absent. Do not substitute total transfers for transfer-type detail. This retains the candidate; it does not approve the complete source list or begin collection.
 
 ## Q-018 (open)
 
@@ -377,7 +377,8 @@ Blocked: Verification of the county-file terms and route, not approval of a lice
 
 Done meanwhile: Verified the publisher’s documentation of the 2000–2018 national series, including two years in scope. No county file or header was requested. The separate weekly and monthly tracking files do not establish national county coverage for 2019–2025.
 
-Ruling:
+Ruling:Approved, option (a). I will provide a signed-out browser capture of the county-file inventory and public reuse notices. Treat this as a documentation task, not acceptance of an unknown license or authorization to download data. Keep the documentation handoff pending until the capture is received and registered. Review it when supplied and continue other sources meanwhile.
+
 ## Q-019 (open)
 
 Asked: 2026-12-03
