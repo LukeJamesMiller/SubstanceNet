@@ -1,0 +1,67 @@
+{
+  "worksheets": {
+    "2010_table1.xlsx": {
+      "county_pair": 131987,
+      "county_to_workplace_area": 4807,
+      "published_rows": 136794,
+      "suppression_markers": 0
+    },
+    "2010_table2.xlsx": {
+      "county_pair": 131987,
+      "county_to_workplace_area": 4807,
+      "published_rows": 136794,
+      "suppression_markers": 0
+    },
+    "2013_table1.xlsx": {
+      "county_pair": 135705,
+      "county_to_workplace_area": 1787,
+      "published_rows": 137492,
+      "suppression_markers": 0
+    },
+    "2013_table2.xlsx": {
+      "county_pair": 104586,
+      "county_to_workplace_area": 1588,
+      "published_rows": 106174,
+      "suppression_markers": 0
+    },
+    "2015_table1.xlsx": {
+      "county_pair": 137806,
+      "county_to_workplace_area": 1627,
+      "published_rows": 139433,
+      "suppression_markers": 0
+    },
+    "2015_table2.xlsx": {
+      "county_pair": 137806,
+      "county_to_workplace_area": 1627,
+      "published_rows": 139433,
+      "suppression_markers": 0
+    },
+    "2020_table1.xlsx": {
+      "county_pair": 121034,
+      "county_to_workplace_area": 1301,
+      "published_rows": 122335,
+      "suppression_markers": 0
+    },
+    "2020_table2.xlsx": {
+      "county_pair": 121034,
+      "county_to_workplace_area": 1301,
+      "published_rows": 122335,
+      "suppression_markers": 0
+    }
+  },
+  "sort_comparisons": {
+    "2010": {
+      "only_in_residence_sort": 0,
+      "only_in_workplace_sort": 0
+    },
+    "2015": {
+      "only_in_residence_sort": 0,
+      "only_in_workplace_sort": 0
+    },
+    "2020": {
+      "only_in_residence_sort": 0,
+      "only_in_workplace_sort": 0
+    }
+  },
+  "notes": "Workplace state codes are not uniformly two characters. No raw code has been padded or stripped. The 2006–2010 workbook uses 000 for non-county workplaces. Later workbooks leave county codes blank. All source names and codes are retained. Boundary vintages are not uniformly stated. The latest workbook uses Connecticut planning regions despite the 2020 survey endpoint. Windows are pooled. The travel-mode table omits flows with fewer than three unweighted cases and omits empty travel modes; absent rows are not measured zeros or suppression-marker cells."
+}

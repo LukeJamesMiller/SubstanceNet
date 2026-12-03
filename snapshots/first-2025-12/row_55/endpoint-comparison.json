@@ -1,0 +1,98 @@
+{
+  "2010_table1.csv.gz": {
+    "reference": "national_county.txt",
+    "reference_sha256": "e176f37ffa5f88cc4773a9c0025579f9233dbfb193d5d76cb0d2b04de353e009",
+    "long_table_sha256": "808e81f1756b165e54de4afb178cbbe0de8fbd544038a3d91a3a606496a7f80c",
+    "exception_record_counts": {
+      "residence": {},
+      "workplace": {}
+    }
+  },
+  "2013_table1.csv.gz": "No matching reference for survey end year.",
+  "2015_table1.csv.gz": {
+    "reference": "annual-geographies-2015.csv.gz",
+    "reference_sha256": "a67a98c4ff5cac4d8be0ad0b517a832dff18541c0502911332e2232c4baf885e",
+    "long_table_sha256": "14af5792364d893d165c0a07c10de832419f1ca0e597a94fad379571e9e6cf21",
+    "exception_record_counts": {
+      "residence": {},
+      "workplace": {}
+    }
+  },
+  "2020_table1.csv.gz": {
+    "reference": "annual-geographies-2020.csv.gz",
+    "reference_sha256": "45a006f9caa80c00d50cfa97c2a8208ea80a3b02079e9876f8cc26b8e14a42ae",
+    "long_table_sha256": "e6f4705ef9715d1f4b1c6ae6e116b65a5b284a8f110432f825136f97677d6140",
+    "exception_record_counts": {
+      "residence": {
+        "09110": 136,
+        "09120": 71,
+        "09130": 45,
+        "09140": 78,
+        "09150": 41,
+        "09160": 65,
+        "09170": 93,
+        "09180": 68,
+        "09190": 131
+      },
+      "workplace": {
+        "09170": 119,
+        "09190": 176,
+        "09120": 86,
+        "09160": 32,
+        "09110": 166,
+        "09180": 63,
+        "09140": 100,
+        "09150": 31,
+        "09130": 47
+      }
+    }
+  },
+  "2010_table2.csv.gz": {
+    "reference": "national_county.txt",
+    "reference_sha256": "e176f37ffa5f88cc4773a9c0025579f9233dbfb193d5d76cb0d2b04de353e009",
+    "long_table_sha256": "fcdfea8089e94dc4f65282c88f8fe07e18964d8cf8df11452e781badfe42c2f0",
+    "exception_record_counts": {
+      "residence": {},
+      "workplace": {}
+    }
+  },
+  "2013_table2.csv.gz": "No matching reference for survey end year.",
+  "2015_table2.csv.gz": {
+    "reference": "annual-geographies-2015.csv.gz",
+    "reference_sha256": "a67a98c4ff5cac4d8be0ad0b517a832dff18541c0502911332e2232c4baf885e",
+    "long_table_sha256": "f9c6a5798c390f5bfea1dd1c6c5255955294f1d2e4d8beb24958dc30df6f9b97",
+    "exception_record_counts": {
+      "residence": {},
+      "workplace": {}
+    }
+  },
+  "2020_table2.csv.gz": {
+    "reference": "annual-geographies-2020.csv.gz",
+    "reference_sha256": "45a006f9caa80c00d50cfa97c2a8208ea80a3b02079e9876f8cc26b8e14a42ae",
+    "long_table_sha256": "44b0bf9fbc910e3d45759fa99a5a0406b75324047a2d94ea221e85c8d8c8b138",
+    "exception_record_counts": {
+      "residence": {
+        "09170": 93,
+        "09110": 136,
+        "09140": 78,
+        "09180": 68,
+        "09130": 45,
+        "09150": 41,
+        "09160": 65,
+        "09120": 71,
+        "09190": 131
+      },
+      "workplace": {
+        "09110": 166,
+        "09120": 86,
+        "09130": 47,
+        "09140": 100,
+        "09150": 31,
+        "09160": 32,
+        "09170": 119,
+        "09180": 63,
+        "09190": 176
+      }
+    }
+  }
+}
