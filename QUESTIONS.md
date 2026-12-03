@@ -152,3 +152,19 @@ Blocked: The terms finding and the first county assignment file download. If the
 Done meanwhile: The two file header requests returned HTTP 200. The 2023 CSV was advertised at 160,645 bytes and the 2013 workbook at 180,735 bytes. The classification page and reuse policy both returned HTTP 403. No data file was downloaded.
 
 Ruling:
+
+## Q-009 (open)
+
+Asked: 2026-12-03
+
+Question: May SubstanceNet publish row 10, CDC provisional county overdose counts, under the non-endorsement condition linked from the dataset's public-domain declaration?
+
+Options: (a) Authorize use of the county table without implying federal endorsement. The [CDC dataset license](https://data.cdc.gov/api/views/gb4e-yj24.json) says “Public Domain U.S. Government.” Its [linked guidance](https://www.usa.gov/government-copyright) says, “You cannot use government materials in a way that implies endorsement by a government agency, official, or employee.” The next test would request one county and one 12-month-ending period without a token. (b) Decline use under this condition. Do not request county records from the API or export the table by file.
+
+Recommendation: (a). The table has an explicit public-domain declaration. Publishing the source citation and making no claim of federal endorsement is consistent with the project's purpose.
+
+Blocked: The row 10 data test. This decision concerns the named county table, not the separate CDC WONDER data-use agreement. No credential, signed agreement or manual data download is requested.
+
+Done meanwhile: Verified the publisher's 17-column profile, technical notes and suggested citations. The current profile contains 235,800 records with ending dates from January 2020 through March 2026. The 2025 metadata cited January 2015, but it does not supply the missing county records. The CSV export answered a header request. No mortality values were requested from the data API.
+
+Ruling:
