@@ -42,9 +42,13 @@ The previous run stopped on the HUD User API token exposure in `da57bab`. The CD
 
 - **CDC opioid dispensing rates:** the current map, legacy index, both CDC website policies, CDC website robots, and CDC Stacks search and robots returned HTTP 403. The archive index and CDC Search robots returned 404. CDC Search documents a 2019–2024 county web table, not a bulk file or API. Its indexed reuse policy distinguishes licensed material and limits changes to CDC content. The product names IQVIA. Ordinary attribution and non-endorsement are approved; reuse of the county tables under these other conditions is not yet established. The CDC and HHS catalog searches and the syndication lookup did not establish another route. Three federal catalog HTML bodies were withheld by the publication guard. The CDC Archives sitemap lists 15 older county pages. No rate table was fetched. [Q-011](QUESTIONS.md#q-011-open) asks Luke to check table-specific notices and links in a signed-out browser before deciding whether a numerical test is permitted.
 
+- **CDC buprenorphine and naloxone dispensing rates:** the national overview, both CDC website policy pages and CDC website robots returned HTTP 403. Header requests for both state map pages also returned 403. CDC Search robots returned 404. CDC Search describes 50 states and the District of Columbia in both maps, 2019–2024. It does not identify a county table for either medicine. The portal and syndication searches found no matching numerical route. The agency materials policy excerpt includes substantive-content and free-availability requirements beyond the approved ordinary attribution and non-endorsement. Neither table’s own reuse notice was accessible. No state data export or data API request was made. Next, obtain the public table notices and links before testing either series.
+
 Luke’s operator controls at `0644590` approve ordinary attribution, source citation and non-endorsement conditions. Record and observe those conditions. They do not, on their own, require another permission request.
 
 ## In progress
+
+Work unit 16 is testing row 15, CDC buprenorphine and naloxone dispensing rates.
 
 Q-001 through Q-010 have been acted on. No owner-supplied access test evidence is awaiting review.
 

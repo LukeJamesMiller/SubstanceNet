@@ -1,0 +1,95 @@
+{
+  "responseHeader":{
+    "zkConnected":true,
+    "status":0,
+    "QTime":44,
+    "params":{
+      "q":"\"copyright\" AND \"CDC\" AND (\"public domain\" OR \"permission\")",
+      "fl":"title,url,description",
+      "fq":"title:(\"CDC Materials\" OR \"Use of Agency Materials\" OR \"Use of CDC Materials\" OR \"Use of Materials\" OR \"Use of Content\" OR \"Copyright\" OR \"Website\" OR \"Policies\")",
+      "rows":"10",
+      "wt":"json"
+    }
+  },
+  "response":{
+    "numFound":45,
+    "start":0,
+    "numFoundExact":true,
+    "docs":[
+      {
+        "description":["Most of the information on the CDC and ATSDR websites is not subject to copyright, is in the public domain, and may be freely used or reproduced without obtaining copyright permission."],
+        "title":"Use of Agency Materials | Other | CDC",
+        "url":"https://www.cdc.gov/other/agencymaterials.html"
+      },{
+        "description":["Preventing Chronic Disease (PCD) is a peer-reviewed electronic journal established by the National Center for Chronic Disease Prevention and Health Promotion. The mission of PCD is to promote the open exchange of information and knowledge among researchers, practitioners, policy makers, and others who strive to improve the health of the public through chronic disease prevention."],
+        "title":"CDC - Preventing Chronic Disease: Editorial Policy",
+        "url":"https://www.cdc.gov/pcd/about_the_journal/editorial_policy.htm"
+      },{
+        "title":"[Cautionary Statement: This document may contain copyrighted, confidential, and / or closely guarded information",
+        "url":"https://www.cdc.gov/als/files/2008-als-ms-annual-meeting-summary-report.pdf"
+      },{
+        "title":"[Cautionary Statement: This document may contain copyrighted, confidential, and / or closely guarded information",
+        "url":"https://www.cdc.gov/als/files/2009-als-ms-annual-meeting-summary-report.pdf"
+      },{
+        "title":"Policy and Letter of Agreement for Use of CDC-Developed Software by Users External to the National Program of Cancer Registries",
+        "url":"https://www.cdc.gov/national-program-cancer-registries/media/pdf/regplus_internationalpolicy.pdf"
+      },{
+        "title":"www.cdc.gov/pcd/issues/2021/20_0460.htm Preventing Chronic Disease. First Food Policy and Law Scan: How Tribes in the Bemidji Area Are Applying Policy and Systems Approaches to Support Breastfeeding",
+        "url":"https://www.cdc.gov/pcd/issues/2021/pdf/20_0460.pdf"
+      },{
+        "description":[
+          "Preventing Chronic Disease (PCD) is a peer-reviewed electronic journal established by the National Center for Chronic Disease Prevention and Health Promotion. PCD provides an open exchange of information and knowledge among researchers, practitioners, policy makers, and others who strive to improve the health of the public through chronic disease prevention.",
+          "Preventing Chronic Disease (PCD) is a peer-reviewed electronic journal established by the National Center for Chronic Disease Prevention and Health Promotion. PCD provides an open exchange of information and knowledge among researchers, practitioners, policy makers, and others who strive to improve the health of the public through chronic disease prevention."
+        ],
+        "title":"Implementing Policy, Systems, and Environmental Change Through Community Coalitions and Extension Partnerships to Address Obesity in Rural Louisiana",
+        "url":"https://www.cdc.gov/pcd/issues/2020/19_0284.htm"
+      },
+      {
+        "description":[
+          "Preventing Chronic Disease (PCD) is a peer-reviewed electronic journal established by the National Center for Chronic Disease Prevention and Health Promotion. PCD provides an open exchange of information and knowledge among researchers, practitioners, policy makers, and others who strive to improve the health of the public through chronic disease prevention.",
+          "Preventing Chronic Disease (PCD) is a peer-reviewed electronic journal established by the National Center for Chronic Disease Prevention and Health Promotion. PCD provides an open exchange of information and knowledge among researchers, practitioners, policy makers, and others who strive to improve the health of the public through chronic disease prevention."
+        ],
+        "title":"Community Coalitions for Change and the Policy, Systems, and Environment Model: A Community-Based Participatory Approach to Addressing Obesity in Rural Tennessee",
+        "url":"https://www.cdc.gov/pcd/issues/2019/18_0678.htm"
+      },
+      {
+        "title":"www.cdc.gov/pcd/issues/2026/26_0152.htm Preventing Chronic Disease. When Policy Exists but Practice Fails: Rethinking Cognitive Screening as a Public Health Delivery Problem",
+        "url":"https://www.cdc.gov/pcd/issues/2026/pdf/26_0152.pdf"
+      },
+      {
+        "title":"Preventing Chronic Disease Public Health Research, Practice, and Policy: Public Health and Pharmacy: Collaborative Approaches to Improve Population Health",
+        "url":"https://www.cdc.gov/pcd/collections/pdf/public-health-and-pharmacy-508.pdf"
+      }
+    ]
+  },
+  "facet_counts":{
+    "facet_queries":{ },
+    "facet_fields":{ },
+    "facet_ranges":{ },
+    "facet_intervals":{ },
+    "facet_heatmaps":{ }
+  },
+  "highlighting":{
+    "https://www.cdc.gov/other/agencymaterials.html":{
+      "strippedContent":["Use of Agency Materials. Print. Most of the information on the <b>CDC</b> and ATSDR websites is not subject to <b>copyright</b>, is in the <b>public domain</b>, and may be freely used or reproduced without obtaining <b>copyright</b> <b>permission</b>. There are, however, a few exceptions. A federal government website may have a mix of <b>public domain</b> and <b>copyright</b>-protected materials. First, some resources, as well as images, on the <b>CDC</b> and ATSDR websites are restricted in their use because they were developed by government contractors or grantees, or have been licensed by a third party.  Second, the U.S. government work designation does not apply to works of state and local governments; works of state and local governments may be protected by <b>copyright</b>.  Third, <b>copyright</b> laws also differ internationally. While U.S. federal <b>copyright</b> laws may not protect U.S. government works outside the United States, the work may still be protected under the <b>copyright</b> laws of other countries when used in these jurisdictions. <b>Copyright</b>-protected materials featured on the <b>CDC</b> and ATSDR websites should include a <b>copyright</b> statement. However, if in doubt, please write to the contact point for that site. The following requirements must be followed to utilize <b>CDC’s</b> <b>public domain</b> content: 1) Attribution to the agency that developed the material must be provided in your use of the materials.  Such attribution should clearly state the materials were developed by <b>CDC</b> ATSDR and/or HHS (e.g., “Source: <b>CDC</b>”; “Materials developed by <b>CDC</b>”); 2) You must utilize a disclaimer which clearly indicates that your use of the material, including any links to the materials on the <b>CDC</b>, ATSDR or HHS websites, does not imply endorsement by <b>CDC</b>, ATSDR, HHS or the United States Government of you, your company, product, facility, service or enterprise. All such disclaimers must be prominently and unambiguously displayed (e.g., “Reference to specific commercial products, manufacturers, companies, or trademarks does not constitute its endorsement or recommendation by the U.S. Government, Department of Health and Human Services, or Centers for Disease Control and Prevention; 3) You may not change the substantive content of the materials; and. 4) You must state that the material is otherwise available on the agency website for no charge. Note: Many of <b>CDC’s</b> on-line publications are continually updated as the agency learns more about a specific disease or condition. Occasionally, sites that copy and re-post <b>CDC</b> materials fail to check for updates, which may result in out-of-date information being offered to users. For that reason, we urge you to link directly to our resource documents rather than re-posting. If you do re-post, please check back periodically to see if there are revisions. Linking to <b>CDC</b>, ATSDR or HHS content should open up a new browser window to our site/page.  <b>CDC</b> content should not appear within the original window, framed by the existing site. <b>CDC</b> LOGO. The <b>CDC</b> and/or ATSDR logo and other related <b>CDC</b>, ATSDR or Department of Health and Human Services (HHS) logos and marks are U.S. government property and may not be used without express written <b>permission</b> from <b>CDC</b>, ATSDR and/or HHS. These logos and marks are designed to signify official agency products, activities, representatives, and facilities. They should never be used to promote or suggest endorsement of non-<b>CDC</b>, ATSDR or HHS companies, activities, products, events, facilities or services. "]
+    },
+    "https://www.cdc.gov/pcd/about_the_journal/editorial_policy.htm":{ },
+    "https://www.cdc.gov/als/files/2008-als-ms-annual-meeting-summary-report.pdf":{ },
+    "https://www.cdc.gov/als/files/2009-als-ms-annual-meeting-summary-report.pdf":{ },
+    "https://www.cdc.gov/national-program-cancer-registries/media/pdf/regplus_internationalpolicy.pdf":{
+      "strippedContent":["<b>CDC</b> retains the rights to place all enhancements and changes to the software online and distribute to the public at its discretion. These rights include distribution of any software or documentation developed through a working relationship with representatives from organizations outside of <b>CDC</b>, including representatives of another country or outside organization. <b>CDC</b> reserves all rights to maintain all software, documentation, and intellectual property associated with this software in the <b>public domain</b>. Any changes to software supported by <b>CDC</b> should be made directly by <b>CDC</b> or its contractors.\n4. <b>CDC</b> cannot infringe on the <b>copyrights</b> or laws of another country or the rights of any other organization or company. It is incumbent on representatives of countries or organizations providing input or comments on software or documentation to inform <b>CDC</b> of any possible infringement and to ensure that all applicable <b>copyright</b> laws in the respective countries are strictly observed.\n5. <b>CDC</b> may provide technical assistance to users from other countries or outside organizations when staff time and resources are available. Any support provided should not be interpreted as an obligation to provide support in the future. <b>CDC</b> is not under any obligation to provide application support except to <b>CDC</b>-funded central cancer registries.\n6. As with other users, representatives from other countries or outside organizations are able to download the software from the <b>CDC</b> Web site and use it for their own purposes.\n7. All users of the NPCR software acknowledge that <b>CDC</b>, as a federal agency of the United States of America, must comply with applicable U.S. federal laws, including t"]
+    },
+    "https://www.cdc.gov/pcd/issues/2021/pdf/20_0460.pdf":{
+      "strippedContent":["We gathered policies from entities in 6 settings: government (administrative policies, Tribal law), health care (Tribally operated and Indian Health Service [IHS] facilities), casinos, early childcare and edu- cation (ECE), Tribally operated Bureau of Indian Education schools, and Tribal colleges. We included the IHS facilities be- cause of their importance to the Tribes they serve. We classified policies as formal or informal. “Formal” policies were adopted by decision makers (eg, Tribal Council, ECE director) and in writing (eg, statute, staff handbook). “Informal” policies were those that contacts described as policies but were not documented in writing.\nWe extended invitations to participate in the project via both let- ters and emails sent to Tribal leaders, legal counsel, and health dir- ectors, asking them for access to information on policies as well as\nThe opinions expressed by authors contributing to this journal do not necessarily reflect the opinions of the U.S. Department of Health and Human Services, the Public Health Service, the Centers for Disease Control and Prevention, or the authors’ affiliated institutions.\nThis publication is in the <b>public domain</b> and is therefore without <b>copyright</b>. All text from this work may be reprinted freely. Use of these materials should be properly cited.\nwww.<b>cdc</b>.gov/pcd/issues/2021/20_0460.htm • Centers for Disease Control and Prevention 1\nreferrals to contacts in relevant settings. Participation was option- al and was demonstrated by sharing of policies. Some Tribes pub- lish laws online; for these Tribes, we notified legal co"]
+    },
+    "https://www.cdc.gov/pcd/issues/2020/19_0284.htm":{ },
+    "https://www.cdc.gov/pcd/issues/2019/18_0678.htm":{ },
+    "https://www.cdc.gov/pcd/issues/2026/pdf/26_0152.pdf":{ },
+    "https://www.cdc.gov/pcd/collections/pdf/public-health-and-pharmacy-508.pdf":{ }
+  },
+  "spellcheck":{
+    "suggestions":[ ],
+    "correctlySpelled":true,
+    "collations":[ ]
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "results" :
+    [
+      {
+        "resource" :
+          {
+            "name" : "Medication-Assisted Treatment in Medi-Cal for Opioid Use Disorders, by County",
+            "id" : "cbbz-8tw3",
+            "resource_name" : null,
+            "parent_fxf" : [],
+            "description" : "Medi-Cal claims for persons receiving medication-assisted treatment for opioid use disorders are unduplicated by medication. Methadone program participation is identified from claims submitted by the counties. Buprenorphine  and naltrexone pharmacy claims are those used for treating opioid use disorders. Naloxone pharmacy claims are those dispensed as a first aid item (injectables and nasal sprays). The county source is taken from submitted claims.",
+            "attribution" : "chhs.data.ca.gov",
+            "attribution_link" : null,
+            "contact_email" : "opendata@dhcs.ca.gov",
+            "type" : "href",
+            "updatedAt" : "2026-06-11T04:00:11.000Z",
+            "createdAt" : "2025-04-08T14:18:32.000Z",
+            "metadata_updated_at" : "2026-06-11T04:00:11.000Z",
+            "data_updated_at" : "2025-04-08T14:18:32.000Z",
+            "page_views" :
+              {
+                "page_views_last_week" : 1,
+                "page_views_last_month" : 11,
+                "page_views_total" : 209,
+                "page_views_last_week_log" : 1.0,
+                "page_views_last_month_log" : 3.5849625007211565,
+                "page_views_total_log" : 7.714245517666122
+              },
+            "columns_name" : [],
+            "columns_field_name" : [],
+            "columns_datatype" : [],
+            "columns_description" : [],
+            "columns_format" : [],
+            "download_count" : 0,
+            "provenance" : "official",
+            "lens_view_type" : "href",
+            "lens_display_type" : "href",
+            "locked" : false,
+            "backend" : "not_a_dataset",
+            "blob_mime_type" : null,
+            "hide_from_data_json" : true,
+            "publication_date" : "2025-04-08T14:18:32.000Z"
+          },
+        "classification" :
+          {
+            "categories" : [],
+            "tags" : [],
+            "domain_category" : "State",
+            "domain_tags" :
+              [
+                "opioids",
+                "mat",
+                "substance use disorders",
+                "naloxone",
+                "methadone",
+                "buprenorphine",
+                "dhcs"
+              ],
+            "domain_metadata" :
+              [
+                {
+                  "key" : "Archive_Archive-Repository",
+                  "value" : "https://healthdata.gov/d/ber6-mtjx"
+                },
+                {
+                  "key" : "Common-Core_Contact-Email",
+                  "value" : "opendata@dhcs.ca.gov"
+                },
+                {
+                  "key" : "Common-Core_Last-Update",
+                  "value" : "2026-06-10T18:26:18.927612"
+                },
+                {
+                  "key" : "Common-Core_License",
+                  "value" : "http://opendefinition.org/licenses/odc-odbl/"
+                },
+                {
+                  "key" : "Common-Core_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core_Temporal-Applicability",
+                  "value" : "* 2010 through 2026 Q2 for Quarterly Reports\r\n* 2010 through 2026 for Annual Reports"
+                },
+                {
+                  "key" : "Common-Core_Unique-Identifier",
+                  "value" : "8329a339-ab77-4d05-ab7a-405d0ae5765c"
+                },
+                {
+                  "key" : "Common-Core_Publisher",
+                  "value" : "State of California"
+                },
+                {
+                  "key" : "Common-Core_Update-Frequency",
+                  "value" : "irregular"
+                },
+                { "key" : "Common-Core_Homepage", "value" : "dhcs.ca.gov" },
+                { "key" : "Common-Core_Theme", "value" : "Healthcare" },
+                {
+                  "key" : "Common-Core_Issued",
+                  "value" : "2019-04-12T16:29:18.103367"
+                },
+                {
+                  "key" : "Common-Core_Contact-Name",
+                  "value" : "Data Analytics Division / Data Science Branch"
+                },
+                {
+                  "key" : "Harvest-Source_Is-Harvested-Data",
+                  "value" : "Yes"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-URI",
+                  "value" : "https://data.chhs.ca.gov/data.json"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-Title",
+                  "value" : "chhs.data.ca.gov"
+                },
+                {
+                  "key" : "Harvest-Source_Last-Harvest-Performed",
+                  "value" : "2026-06-11T04:00:08.146156Z"
+                }
+              ]
+          },
+        "metadata" :
+          {
+            "domain" : "healthdata.gov",
+            "additional_access_points" :
+              [
+                {
+                  "urls" :
+                    {
+                      "text/csv" : "https://data.chhs.ca.gov/dataset/8329a339-ab77-4d05-ab7a-405d0ae5765c/resource/273da014-fb02-40f1-baa3-93d1b920b3d8/download/odp_mat_q_repull_2010-2026_06-02-2026_supp.csv"
+                    },
+                  "description" : "Quarterly Medi-Cal claims for persons receiving medication-assisted treatment for opioid use disorders are unduplicated by medication for CA Counties. Methadone program participation is identified from claims submitted by the counties. Buprenorphine and naltrexone pharmacy claims are those used for treating opioid use disorders. Naloxone pharmacy claims are those dispensed as a first aid item (injectables and nasal sprays). The county source is taken from submitted claims.",
+                  "title" : "Medication-Assisted Treatment in Medi-Cal for Opioid Use Disorders, Quarterly by County",
+                  "described_by" : "https://data.chhs.ca.gov/api/action/datastore_search?resource_id=273da014-fb02-40f1-baa3-93d1b920b3d8&limit=0",
+                  "described_by_type" : "application/json"
+                },
+                {
+                  "urls" :
+                    {
+                      "text/csv" : "https://data.chhs.ca.gov/datastore/dictionary_download/273da014-fb02-40f1-baa3-93d1b920b3d8"
+                    },
+                  "description" : "Data Dictionary for https://data.chhs.ca.gov/dataset/8329a339-ab77-4d05-ab7a-405d0ae5765c/resource/273da014-fb02-40f1-baa3-93d1b920b3d8/download/odp_mat_q_repull_2010-2026_06-02-2026_supp.csv",
+                  "title" : "Data Dictionary - Medication-Assisted Treatment in Medi-Cal for Opioid Use Disorders, Quarterly by County"
+                },
+                {
+                  "urls" :
+                    {
+                      "text/csv" : "https://data.chhs.ca.gov/dataset/8329a339-ab77-4d05-ab7a-405d0ae5765c/resource/bf66ffea-8f37-4553-8829-4bf9286e7802/download/odp_mat_y_repull_2010-2026_06-02-2026_supp.csv"
+                    },
+                  "description" : "Annual Medi-Cal claims for persons receiving medication-assisted treatment for opioid use disorders are unduplicated by medication for CA counties. Methadone program participation is identified from claims submitted by the counties. Buprenorphine and naltrexone pharmacy claims are those used for treating opioid use disorders. Naloxone pharmacy claims are those dispensed as a first aid item (injectables and nasal sprays).",
+                  "title" : "Medication-Assisted Treatment in Medi-Cal for Opioid Use Disorders, Annually",
+                  "described_by" : "https://data.chhs.ca.gov/api/action/datastore_search?resource_id=bf66ffea-8f37-4553-8829-4bf9286e7802&limit=0",
+                  "described_by_type" : "application/json"
+                },
+                {
+                  "urls" :
+                    {
+                      "application/zip" : "https://data.chhs.ca.gov/dataset/8329a339-ab77-4d05-ab7a-405d0ae5765c/resource/0c702b82-1c5f-413e-bc2d-02260e2d207c/download/medication-assisted-treatment-in-medi-cal-for-opioid-use-disorders-quarterly-by-county-gwufa9s3.zip"
+                    },
+                  "title" : "All resource data"
+                }
+              ]
+          },
+        "permalink" : "https://healthdata.gov/d/cbbz-8tw3",
+        "link" : "https://healthdata.gov/State/Medication-Assisted-Treatment-in-Medi-Cal-for-Opio/cbbz-8tw3",
+        "owner" :
+          {
+            "id" : "taan-vh9z",
+            "user_type" : "team",
+            "display_name" : "HHS Office of the Chief Data Officer"
+          },
+        "creator" :
+          {
+            "id" : "taan-vh9z",
+            "user_type" : "team",
+            "display_name" : "HHS Office of the Chief Data Officer"
+          }
+      }
+    ],
+  "resultSetSize" : 1,
+  "timings" : { "serviceMillis" : 26, "searchMillis" : [ 13, 5 ] },
+  "warnings" : []
+}

@@ -1,0 +1,98 @@
+{
+  "web-robots": [
+    "robots",
+    "https://www.cdc.gov/robots.txt"
+  ],
+  "search-robots": [
+    "robots",
+    "https://search.cdc.gov/robots.txt"
+  ],
+  "portal-robots": [
+    "robots",
+    "https://data.cdc.gov/robots.txt"
+  ],
+  "hhs-robots": [
+    "robots",
+    "https://healthdata.gov/robots.txt"
+  ],
+  "syndication-robots": [
+    "robots",
+    "https://tools.cdc.gov/robots.txt"
+  ],
+  "cdc-materials": [
+    "policy",
+    "https://www.cdc.gov/other/agencymaterials.html"
+  ],
+  "cdc-policies": [
+    "policy",
+    "https://www.cdc.gov/other/policies.html"
+  ],
+  "notice-rights": [
+    "document",
+    "https://search.cdc.gov/srch/internet/browse2?wt=json&q=%22copyright%22+AND+%22CDC%22+AND+%28%22public+domain%22+OR+%22permission%22%29&fq=title%3A%28%22CDC+Materials%22+OR+%22Use+of+Agency+Materials%22+OR+%22Use+of+CDC+Materials%22+OR+%22Use+of+Materials%22+OR+%22Use+of+Content%22+OR+%22Copyright%22+OR+%22Website%22+OR+%22Policies%22%29&rows=10&fl=title%2Curl%2Cdescription"
+  ],
+  "methodology": [
+    "document",
+    "https://www.cdc.gov/overdose-prevention/data-research/facts-stats/us-dispensing-rate-maps.html"
+  ],
+  "buprenorphine-search": [
+    "document",
+    "https://search.cdc.gov/srch/internet/browse2?wt=json&q=%22buprenorphine+dispensing+rate%22&fl=title%2Curl%2Cdescription&rows=12"
+  ],
+  "portal-buprenorphine": [
+    "document",
+    "https://data.cdc.gov/api/catalog/v1?search_context=data.cdc.gov&q=buprenorphine+dispensing&limit=50"
+  ],
+  "hhs-buprenorphine": [
+    "document",
+    "https://healthdata.gov/api/catalog/v1?search_context=healthdata.gov&q=buprenorphine+dispensing&limit=50"
+  ],
+  "syndication-buprenorphine": [
+    "document",
+    "https://tools.cdc.gov/api/v2/resources/media?title=buprenorphine+Dispensing&max=30"
+  ],
+  "naloxone-search": [
+    "document",
+    "https://search.cdc.gov/srch/internet/browse2?wt=json&q=%22naloxone+dispensing+rate%22&fl=title%2Curl%2Cdescription&rows=12"
+  ],
+  "portal-naloxone": [
+    "document",
+    "https://data.cdc.gov/api/catalog/v1?search_context=data.cdc.gov&q=naloxone+dispensing&limit=50"
+  ],
+  "hhs-naloxone": [
+    "document",
+    "https://healthdata.gov/api/catalog/v1?search_context=healthdata.gov&q=naloxone+dispensing&limit=50"
+  ],
+  "syndication-naloxone": [
+    "document",
+    "https://tools.cdc.gov/api/v2/resources/media?title=naloxone+Dispensing&max=30"
+  ],
+  "buprenorphine-map": [
+    "file headers",
+    "https://www.cdc.gov/overdose-prevention/data-research/facts-stats/buprenorphine-dispensing-maps.html"
+  ],
+  "portal-buprenorphine-broad": [
+    "document",
+    "https://data.cdc.gov/api/catalog/v1?search_context=data.cdc.gov&q=buprenorphine&limit=100&only=datasets"
+  ],
+  "naloxone-map": [
+    "file headers",
+    "https://www.cdc.gov/overdose-prevention/data-research/facts-stats/naloxone-dispensing-rate-maps.html"
+  ],
+  "portal-naloxone-broad": [
+    "document",
+    "https://data.cdc.gov/api/catalog/v1?search_context=data.cdc.gov&q=naloxone&limit=100&only=datasets"
+  ],
+  "data-notes": [
+    "document",
+    "https://search.cdc.gov/srch/internet/browse2?wt=json&q=%22dispensing%22+AND+%22IQVIA%22+AND+%22buprenorphine%22+AND+%22naloxone%22&rows=15&fl=title%2Curl%2Cdescription"
+  ],
+  "method-notes": [
+    "document",
+    "https://search.cdc.gov/srch/internet/browse2?wt=json&q=%22dispensing%22+AND+%28%22over-the-counter%22+OR+%22over+the+counter%22+OR+%22excluded%22%29+AND+%22retail%22+AND+%22naloxone%22&rows=15&fl=title%2Curl%2Cdescription"
+  ],
+  "table-notices": [
+    "document",
+    "https://search.cdc.gov/srch/internet/browse2?wt=json&q=%28title%3A%22Dispensing+Rate+Maps%22%29+AND+%28%22copyright%22+OR+%22license%22+OR+%22permission%22+OR+%22Source%22+OR+%22IQVIA%22%29&rows=15&fl=title%2Curl%2Cdescription"
+  ]
+}
