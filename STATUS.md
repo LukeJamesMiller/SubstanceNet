@@ -272,14 +272,16 @@ All eight Deferred rows await new official routes or changed access. No individu
 <!-- substancenet-supervisor-status:start -->
 ## Supervisor Status
 
-- **State:** running
+- **State:** stopped
 - **Run:** 20261203T210841Z-8a6345a0
-- **Updated (UTC):** 2026-12-03T21:18:33.118519+00:00
-- **Completed work units:** 2
+- **Updated (UTC):** 2026-12-03T22:38:31.612079+00:00
+- **Completed work units:** 34
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
+- **Research recovery checkpoints:** /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T210841Z-8a6345a0/batch_0001.json, /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T210841Z-8a6345a0/batch_0002.json, /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T210841Z-8a6345a0/batch_0003.json
+- **Ordinary work published:** 35 project publication operation(s) completed. Unfinished changes, if any, remain local.
 - **Run report path:** results/20261203T210841Z-8a6345a0.md
-- **Run API estimate:** $4.709255
-- **Project API estimate:** $141.278395
+- **Run API estimate:** $50.570703
+- **Project API estimate:** $187.139842
 
 **Latest source investigations (subject to coordinator review)**
 
@@ -288,10 +290,10 @@ Row 60: complete. Row 60 remains Deferred under Q-034. The publisher-linked exam
 
 **Reason**
 
-Source workers returned evidence for coordinator review.
+paused: Published commit 3efca93. Indexed all 60 report sections in the ten 2016–2025 DEA ARCOS PDFs, verified all ten original hashes, and checked all 445 files in the first-snapshot manifest. Collection remains partial. The run paused near its $50 spending limit. Next: extract and reconstruct the quarterly state quantities in Report 2 using the verified page ranges. No owner decision is needed for that work.
 
 **Next action**
 
-Review and register the imported evidence; continue with untouched sources.
+Review recorded technical follow-up and source evidence, then initiate the next run. Existing approvals remain in force.
 
 <!-- substancenet-supervisor-status:end -->
