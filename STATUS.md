@@ -26,7 +26,7 @@ The previous run stopped on the HUD User API token exposure in `da57bab`. The CD
 
 ## In progress
 
-No unfinished source edits. The three HUD Exchange national archive header checks are complete.
+Applying Q-004 to the two NCHS Urban-Rural Classification Scheme for Counties files. Check both public pages and both file addresses under Q-002.
 
 ## Rulings ready for follow-up
 

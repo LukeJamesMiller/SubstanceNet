@@ -21,7 +21,7 @@ ROBOTS = {urlsplit(address).netloc: name for name, (kind, address) in RESOURCES.
 PUBLIC_SEARCH_ADDRESSES = {address for kind, address in RESOURCES.values() if kind in {'catalog', 'media-index'}}
 PUBLIC_SEARCH_ADDRESSES.add(RESOURCES['nchs-news'][1])
 NO_CRAWLING = 'ftp.cdc.gov'
-AGENT = 'SubstanceNet/1.0 (public data access test)'
+AGENT = 'SubstanceNet-collector (research dataset; University of Missouri-Kansas City)'
 HEADERS = {'User-Agent': AGENT, 'Accept-Encoding': 'identity'}
 LIMIT = 10_000_000
 TIMEOUT = 45
@@ -91,11 +91,13 @@ def permit_request(address, kind, output_directory):
         raise ValueError('The file server asks clients not to crawl or index it.')
     reply = json.loads((output_directory / REQUESTS_NAME / (robots_name + '.json')).read_text())
     assert reply['address'] == robots_address
-    if reply['status'] == 404:
+    if 400 <= reply['status'] < 500:
         return
-    if reply['status'] != 200 or not reply['content_type'].startswith('text/plain'):
+    if not 200 <= reply['status'] < 300:
         raise ValueError('No usable robots file for this host.')
-    body = (output_directory / EVIDENCE_NAME / (robots_name + '.txt')).read_bytes()
+    # Inspect the served body even if its media type is not text/plain.
+    media_type = reply['content_type'].split(';', 1)[0]
+    body = (output_directory / EVIDENCE_NAME / (robots_name + SUFFIXES[media_type])).read_bytes()
     assert hashlib.sha256(body).hexdigest() == reply['sha256']
     policy = RobotFileParser()
     policy.parse(body.decode('utf-8-sig').splitlines())

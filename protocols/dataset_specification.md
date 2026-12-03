@@ -54,6 +54,8 @@ For row 4, Luke registered at HUD User and accepts the HUD User API Terms of Ser
 
 For row 5, test the three national HUD Continuum of Care boundary file links for 2023, 2024 and 2025 that Luke found on the HUD Exchange GIS Tools page ([Q-003](../QUESTIONS.md#q-003-ruled)).
 
+For row 7, request the CDC classification page, the reuse policy, and the 2023 CSV and 2013 workbook named in [Q-004](../QUESTIONS.md#q-004-ruled). If CDC refuses access, ask a question listing the manual steps. Do not substitute classes from a health outcome table.
+
 ### 2.4 Test fetch
 
 - A test fetch is the smallest real request that proves a route returns the data. One file is enough. One API call for one county and one period is enough.
