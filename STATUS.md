@@ -26,7 +26,7 @@ The previous run stopped on the HUD User API token exposure in `da57bab`. The CD
 
 ## In progress
 
-No unfinished source edits. All four answered questions have been acted on.
+Row 10 documentation and file-header checks finished. The license declaration, linked use condition and conflicting historical start dates have been identified. The question checkpoint and access record remain. All four answered questions have been acted on.
 
 ## Blocked work
 

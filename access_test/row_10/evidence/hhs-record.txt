@@ -1,0 +1,164 @@
+{
+  "id" : "gt93-zniv",
+  "name" : "VSRR Provisional County-Level Drug Overdose Death Counts",
+  "assetType" : "href",
+  "attribution" : "data.cdc.gov",
+  "averageRating" : 0,
+  "category" : "CDC",
+  "createdAt" : 1633489306,
+  "description" : "This data visualization presents county-level provisional counts for drug overdose deaths based on a current flow of mortality data in the National Vital Statistics System. County-level provisional counts include deaths occurring within the 50 states and the District of Columbia, as of the date specified and may not include all deaths that occurred during a given time period. Provisional counts are often incomplete and causes of death may be pending investigation resulting in an underestimate relative to final counts (see Technical Notes).\n\nThe provisional data presented on the dashboard below include reported 12 month-ending provisional counts of death due to drug overdose by the decedent’s county of residence and the month in which death occurred.\n\nPercentages of deaths with a cause of death pending further investigation and a note on historical completeness (e.g. if the percent completeness was under 90% after 6 months) are included to aid in interpretation of provisional data as these measures are related to the accuracy of provisional counts (see Technical Notes). Counts between 1-9 are suppressed in accordance with NCHS confidentiality standards. Provisional data presented on this page will be updated on a quarterly basis as additional records are received.\n\nTechnical Notes\n\nNature and Sources of Data\n\nProvisional drug overdose death counts are based on death records received and processed by the National Center for Health Statistics (NCHS) as of a specified cutoff date. The cutoff date is generally the first Sunday of each month. National provisional estimates include deaths occurring within the 50 states and the District of Columbia. NCHS receives the death records from the state vital registration offices through the Vital Statistics Cooperative Program (VSCP).\n\nThe timeliness of provisional mortality surveillance data in the National Vital Statistics System (NVSS) database varies by cause of death and jurisdiction in which the death occurred. The lag time (i.e., the time between when the death occurred and when the data are available for analysis) is longer for drug overdose deaths compared with other causes of death due to the time often needed to investigate these deaths (1). Thus, provisional estimates of drug overdose deaths are reported 6 months after the date of death.\n\nProvisional death counts presented in this data visualization are for “12 month-ending periods,” defined as the number of deaths occurring in the 12 month period ending in the month indicated. For example, the 12 month-ending period in June 2020 would include deaths occurring from July 1, 2019 through June 30, 2020. The 12 month-ending period counts include all seasons of the year and are insensitive to reporting variations by seasonality. These provisional counts of drug overdose deaths and related data quality metrics are provided for public health surveillance and monitoring of emerging trends. Provisional drug overdose death data are often incomplete, and the degree of completeness varies by jurisdiction and 12 month-ending period. Consequently, the numbers of drug overdose deaths are underestimated based on provisional data relative to final data and are subject to random variation.\n\nCause of Death Classification and Definition of Drug Deaths\n\nMortality statistics are compiled in accordance with the World Health Organizations (WHO) regulations specifying that WHO member nations classify and code causes of death with the current revision of the International Statistical Classification of Diseases and Related Health Problems (ICD). ICD provides the basic guidance used in virtually all countries to code and classify causes of death. It provides not only disease, injury, and poisoning categories but also the rules used to select the single underlying cause of death for tabulation from the several diagnoses that may be reported on a single death certificate, as well as definitions, tabulation lists, the format of the death certificate, and regul",
+  "diciBackend" : false,
+  "displayType" : "href",
+  "domainCName" : "healthdata.gov",
+  "downloadCount" : 0,
+  "hideFromCatalog" : false,
+  "hideFromDataJson" : false,
+  "locked" : false,
+  "newBackend" : false,
+  "numberOfComments" : 0,
+  "oid" : 37775966,
+  "provenance" : "official",
+  "publicationAppendEnabled" : false,
+  "publicationDate" : 1633489306,
+  "publicationGroup" : 18471365,
+  "publicationStage" : "published",
+  "rowsUpdatedAt" : 1633489306,
+  "tableId" : 18471365,
+  "totalTimesRated" : 0,
+  "viewCount" : 6534,
+  "viewLastModified" : 1792036890,
+  "viewType" : "href",
+  "approvals" : [ {
+    "reviewedAt" : 1633489307,
+    "reviewedAutomatically" : false,
+    "state" : "approved",
+    "submissionId" : 4091162,
+    "submissionObject" : "public_audience_request",
+    "submissionOutcome" : "change_audience",
+    "submittedAt" : 1633489307,
+    "targetAudience" : "public",
+    "workflowId" : 2689,
+    "reviewer" : {
+      "id" : "a9gh-n599",
+      "displayName" : "Tyler Service Account - HHS"
+    },
+    "submissionDetails" : {
+      "permissionType" : "READ"
+    },
+    "submissionOutcomeApplication" : {
+      "endedAt" : 1633489308,
+      "failureCount" : 0,
+      "startedAt" : 1633489307,
+      "status" : "success"
+    },
+    "submitter" : {
+      "id" : "a9gh-n599",
+      "displayName" : "Tyler Service Account - HHS"
+    }
+  }, {
+    "message" : "The `strict_permissions` flag must be on to enable internal approvals.",
+    "state" : "unsubmittable",
+    "targetAudience" : "internal",
+    "workflowId" : 5133
+  } ],
+  "clientContext" : {
+    "clientContextVariables" : [ ],
+    "inheritedVariables" : { }
+  },
+  "columns" : [ ],
+  "grants" : [ {
+    "inherited" : false,
+    "type" : "viewer",
+    "flags" : [ "public" ]
+  } ],
+  "metadata" : {
+    "additionalAccessPoints" : [ {
+      "urls" : {
+        "text/csv" : "https://data.cdc.gov/api/v3/views/gb4e-yj24/export.csv?accessType=DOWNLOAD"
+      }
+    }, {
+      "urls" : {
+        "application/json" : "https://data.cdc.gov/api/v3/views/gb4e-yj24/query.json?accessType=DOWNLOAD"
+      },
+      "describedBy" : "https://data.cdc.gov/api/views/gb4e-yj24/columns.json",
+      "describedByType" : "application/json"
+    }, {
+      "urls" : {
+        "application/xml" : "https://data.cdc.gov/api/v3/views/gb4e-yj24/query.xml?accessType=DOWNLOAD"
+      },
+      "describedBy" : "https://data.cdc.gov/api/views/gb4e-yj24/columns.xml",
+      "describedByType" : "application/xml"
+    } ],
+    "custom_fields" : {
+      "Archive" : {
+        "Archive Repository" : "https://healthdata.gov/d/7dzr-5ghu"
+      },
+      "Common Core" : {
+        "Homepage" : "https://www.cdc.gov/nchs/nvss/vsrr/prov-county-drug-overdose.htm",
+        "Contact Name" : "National Center for Health Statistics",
+        "Temporal Applicability" : "2020-01-01/2026-10-04",
+        "License" : "https://www.usa.gov/government-works",
+        "Program Code" : "009:020",
+        "Publisher" : "Centers for Disease Control and Prevention",
+        "Bureau Code" : "009:20",
+        "Contact Email" : "cdcinfo@cdc.gov",
+        "Issued" : "2021-10-05",
+        "Last Update" : "2026-10-14",
+        "Theme" : "National Center for Health Statistics",
+        "Unique Identifier" : "https://data.cdc.gov/api/views/gb4e-yj24",
+        "Geographic Coverage" : "United States",
+        "Public Access Level" : "public"
+      },
+      "Harvest Source" : {
+        "Is Harvested Data" : "Yes",
+        "Harvest Source URI" : "https://data.cdc.gov/data.json",
+        "Last Harvest Performed" : "2026-10-15T04:01:27.389578Z",
+        "Harvest Source Title" : "data.cdc.gov"
+      }
+    }
+  },
+  "owner" : {
+    "id" : "wcbi-9i57",
+    "createdAt" : 1611696827,
+    "displayName" : "Centers for Disease Control and Prevention (CDC)",
+    "screenName" : "Centers for Disease Control and Prevention (CDC)",
+    "type" : "team",
+    "members" : [ {
+      "id" : "8nk4-igws",
+      "createdAt" : 1608234263,
+      "displayName" : "Anthony.Caponiti@hhs.gov",
+      "profileImageUrlLarge" : "/api/users/8nk4-igws/profile_images/LARGE",
+      "profileImageUrlMedium" : "/api/users/8nk4-igws/profile_images/THUMB",
+      "profileImageUrlSmall" : "/api/users/8nk4-igws/profile_images/TINY",
+      "screenName" : "Anthony.Caponiti@hhs.gov",
+      "teamId" : 1349457,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    } ]
+  },
+  "query" : { },
+  "rights" : [ "read" ],
+  "tableAuthor" : {
+    "id" : "wcbi-9i57",
+    "createdAt" : 1611696827,
+    "displayName" : "Centers for Disease Control and Prevention (CDC)",
+    "screenName" : "Centers for Disease Control and Prevention (CDC)",
+    "type" : "team",
+    "members" : [ {
+      "id" : "8nk4-igws",
+      "createdAt" : 1608234263,
+      "displayName" : "Anthony.Caponiti@hhs.gov",
+      "profileImageUrlLarge" : "/api/users/8nk4-igws/profile_images/LARGE",
+      "profileImageUrlMedium" : "/api/users/8nk4-igws/profile_images/THUMB",
+      "profileImageUrlSmall" : "/api/users/8nk4-igws/profile_images/TINY",
+      "screenName" : "Anthony.Caponiti@hhs.gov",
+      "teamId" : 1349457,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    } ]
+  },
+  "tags" : [ "county", "deaths", "drug", "drug overdose", "monthly", "mortality", "nchs", "nvss", "provisional", "united states", "vsrr" ],
+  "flags" : [ "default", "federated", "internalToPublicFederatedView" ]
+}
