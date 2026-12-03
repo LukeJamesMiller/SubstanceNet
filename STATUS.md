@@ -6,7 +6,7 @@ Access test. No source list has been fixed. No collector, snapshot, or dataset c
 
 ## Finished
 
-Thirteen of 61 candidate rows have access records.
+Fourteen of 61 candidate rows have access records.
 
 - [Row 1: Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk](access_test/row_01/record.md). Ready. Four file requests returned data.
 - [Row 2: Census county population estimates](access_test/row_02/record.md). Ready by bulk file. The main workbook and the suggested extension for age, sex, and race returned data in separate tests. Neither file route needs a key.
@@ -21,8 +21,9 @@ Thirteen of 61 candidate rows have access records.
 - [Row 11: NCHS model-based county overdose rates](access_test/row_11/record.md). Ready. The public county API returned a numerical rate and both limits for Autauga County, Alabama, in 2021. The current table has 19 annual periods from 2003 through 2021. Five years overlap the collection period. The two historical tables publish ranges, not point estimates.
 - [Row 12: CDC provisional overdose counts by drug class](access_test/row_12/record.md). Ready for the state and regional APIs. Both returned reported counts. California also returned a predicted opioid count and `Percent with drugs specified` for December 2025. The state table has all 108 ending months in scope. The regional table has 84, starting in January 2019. Both use 12-month windows. Only the state table is released monthly. The regional metadata list a six-month release interval.
 - [Row 13: NCHS provisional COVID-19 deaths by county](access_test/row_13/record.md). Ready. The NCHS county-week API returned 1,998 deaths involving COVID-19 in Los Angeles County for the week ending January 9, 2021. The inventory has 3,142 county codes at each of 170 week ends, January 4, 2020 through April 1, 2023. Of 534,140 records, 145,641 lack a numerical COVID-19 count. Zero is a separate published value.
+- [Row 14: CDC opioid dispensing rates](access_test/row_14/record.md). Needs Luke. The publisher documents six county map years, 2019–2024. Its archive sitemap lists annual county pages through 2020. A table-specific reuse finding and the first numerical test wait on Q-011.
 
-[`access_test/progress.json`](access_test/progress.json) indexes investigated rows. [`access_test/SUMMARY.md`](access_test/SUMMARY.md) lists all 61 candidates. Rows 14 through 61 remain untested. Two suggested extensions remain uninvestigated: rows 36 and 46.
+[`access_test/progress.json`](access_test/progress.json) indexes investigated rows. [`access_test/SUMMARY.md`](access_test/SUMMARY.md) lists all 61 candidates. Rows 15 through 61 remain untested. Two suggested extensions remain uninvestigated: rows 36 and 46.
 
 ## Recovery
 
@@ -39,23 +40,23 @@ The previous run stopped on the HUD User API token exposure in `da57bab`. The CD
 - **CDC provisional overdose counts by drug class:** the [three NCHS program addresses, CDC website robots address and two CDC policy pages](access_test/row_12/record.md#request-log) returned HTTP 403. The state methodology attachment returned HTTP 303 with no body; no redirect was followed. The state and regional portal profiles license the tables as public domain. The ordinary non-endorsement condition is approved. All six API queries returned HTTP 200. Both full CSV HEAD replies gave zero length despite nonempty API responses. The regional catalog coverage ends in March 2026, but the [84 returned month ends](access_test/row_12/evidence/region-periods.txt) stop in December 2025. The HHS catalog archives did not verify prior numerical vintages. If selected, recheck the technical notes, release history, regional territory coverage and observed periods. Measure the whole files in collection. No manual download or permission is needed.
 - **NCHS provisional COVID-19 deaths by county:** the [NCHS program pages, CDC policies and CDC website robots address](access_test/row_13/record.md#request-log) returned five HTTP 403 replies. These are documentation gaps. The weekly table license is public domain and its ordinary non-endorsement condition is approved. All three public API queries worked. The CSV HEAD request advertised zero bytes despite the nonempty sample. The catalog's October 2022 coverage endpoint and the title’s “2020-present” both differ from the verified weeks. The HHS catalog archive lists historical updates, not verified earlier numerical files. If selected, use the CDC county-week API or export. Measure the whole file, check geographic vintage and earlier numerical releases, and retain nulls, notes and provisional labels. No further permission or manual copy is needed.
 
-- **CDC opioid dispensing rates:** the current map, legacy index, both CDC website policies, CDC website robots, and CDC Stacks search and robots returned HTTP 403. The archive index and CDC Search robots returned 404. CDC Search documents a 2019–2024 county web table, not a bulk file or API. Its indexed reuse policy distinguishes licensed material and limits changes to CDC content. The product names IQVIA. Ordinary attribution and non-endorsement are approved; reuse of the county tables under these other conditions is not yet established. The CDC and HHS catalog searches and the syndication lookup did not establish another route. Three federal catalog HTML bodies were withheld by the publication guard. The CDC Archives sitemap lists 15 older county pages. No rate table was fetched. Next, check table-specific notices and links in a signed-out browser before deciding whether a numerical test is permitted.
+- **CDC opioid dispensing rates:** the current map, legacy index, both CDC website policies, CDC website robots, and CDC Stacks search and robots returned HTTP 403. The archive index and CDC Search robots returned 404. CDC Search documents a 2019–2024 county web table, not a bulk file or API. Its indexed reuse policy distinguishes licensed material and limits changes to CDC content. The product names IQVIA. Ordinary attribution and non-endorsement are approved; reuse of the county tables under these other conditions is not yet established. The CDC and HHS catalog searches and the syndication lookup did not establish another route. Three federal catalog HTML bodies were withheld by the publication guard. The CDC Archives sitemap lists 15 older county pages. No rate table was fetched. [Q-011](QUESTIONS.md#q-011-open) asks Luke to check table-specific notices and links in a signed-out browser before deciding whether a numerical test is permitted.
 
 Luke’s operator controls at `0644590` approve ordinary attribution, source citation and non-endorsement conditions. Record and observe those conditions. They do not, on their own, require another permission request.
 
 ## In progress
 
-Work unit 15 is testing row 14, CDC opioid dispensing rates.
-
 Q-001 through Q-010 have been acted on. No owner-supplied access test evidence is awaiting review.
 
 ## Blocked work
+
+[Q-011](QUESTIONS.md#q-011-open) blocks the CDC opioid dispensing rates terms finding and data test. It does not block another candidate.
 
 [Q-001](QUESTIONS.md#q-001-ruled) declines the separate Census Data API agreement for row 2. No Census API key is needed. Ask again only if a collection-period vintage exists only through the API. Collection waits for Luke to fix the source list.
 
 ## Next work
 
-Test row 14, CDC opioid dispensing rates. It is the first untested candidate. The CDC WONDER droplet and coverage limitations remain separate technical work. Collection still waits for the fixed-source-list ruling.
+Test row 15, CDC buprenorphine and naloxone dispensing rates. It is the first untested candidate. The CDC WONDER droplet and coverage limitations remain separate technical work. Collection still waits for the fixed-source-list ruling.
 
 <!-- substancenet-supervisor-status:start -->
 ## Supervisor Status

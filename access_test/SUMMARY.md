@@ -17,7 +17,7 @@ A dash means that the row has not been tested. A result applies to the access te
 | 11 | [NCHS model-based county overdose rates](row_11/record.md) | County API; version 3 CSV export | None | Public domain; approved non-endorsement condition | HTTP 200: one county-year (287 bytes) and 51 state-level record counts (2,203 bytes) | Annual numerical estimates for 2017–2021; none for 2022–2025. Older editions publish rate ranges | Current CSV estimate: 2.05 MB in scope; 7.81 MB whole. About 15.3 MB across three whole tables | Ready | None |
 | 12 | [CDC provisional overdose counts by drug class](row_12/record.md) | Two public APIs and CSV exports | None | Public domain; approved non-endorsement condition | HTTP 200: one state-period (two indicators), one region-period-drug and four record inventories | State: all 108 ending months in 2017–2025. Region: all 84 in 2019–2025 | Estimated CSVs: 15.37 MB in scope; 19.27 MB whole; largest 17.94 MB | Ready | None |
 | 13 | [NCHS provisional COVID-19 deaths by county](row_13/record.md) | Public API and CSV export | None | Public domain; approved non-endorsement condition | HTTP 200: one county-week and two record inventories | 170 week ends, January 4, 2020 to April 1, 2023 | Estimated 129 MB whole, all in scope | Ready | None |
-| 14 | [CDC opioid dispensing rates](https://www.cdc.gov/overdose-prevention/data-research/facts-stats/opioid-dispensing-rate-maps.html) | — | — | — | Not tested | — | — | — | — |
+| 14 | [CDC opioid dispensing rates](row_14/record.md) | Interactive county maps and web tables; historical archive pages identified | Manual documentation check | Other conditions; IQVIA-derived table notices unverified | No data request; live map HTTP 403 | Current maps 2019–2024; archive lists 2017–2020 and preceding data year 2016 | Not stated | Needs Luke | [Q-011](../QUESTIONS.md#q-011-open) |
 | 15 | [CDC buprenorphine and naloxone dispensing rates](https://www.cdc.gov/overdose-prevention/data-research/facts-stats/us-dispensing-rate-maps.html) | — | — | — | Not tested | — | — | — | — |
 | 16 | [CMS Medicare Part D opioid prescribing rates by geography](https://data.cms.gov/summary-statistics-on-use-and-payments/medicare-medicaid-opioid-prescribing-rates/medicare-part-d-opioid-prescribing-rates-by-geography) | — | — | — | Not tested | — | — | — | — |
 | 17 | CMS Medicaid opioid prescribing rates by geography | — | — | — | Not tested | — | — | — | — |
@@ -68,7 +68,8 @@ A dash means that the row has not been tested. A result applies to the access te
 
 ## What Luke must supply
 
-Nothing is outstanding from Luke for the thirteen investigated rows. The external CDC WONDER exports supplied under Q-010 have been validated. The [technical limitations](../STATUS.md#access-problems-and-next-technical-steps) do not request a repeat export.
+One documentation check is outstanding. The external CDC WONDER exports supplied under Q-010 have been validated. The [technical limitations](../STATUS.md#access-problems-and-next-technical-steps) do not request a repeat export.
 
 | Source | What is needed | Where to get it | Environment variable | Question |
 |---|---|---|---|---|
+| CDC opioid dispensing rates | Signed-out check of the table-specific notices and public links; no data export | [CDC opioid dispensing maps](https://www.cdc.gov/overdose-prevention/data-research/facts-stats/opioid-dispensing-rate-maps.html) and the historical edition named in the question | None | [Q-011](../QUESTIONS.md#q-011-open) |
