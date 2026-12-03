@@ -377,7 +377,7 @@ Blocked: Verification of the county-file terms and route, not approval of a lice
 
 Done meanwhile: Verified the publisher’s documentation of the 2000–2018 national series, including two years in scope. No county file or header was requested. The separate weekly and monthly tracking files do not establish national county coverage for 2019–2025.
 
-Ruling:Approved, option (a). I will provide a signed-out browser capture of the county-file inventory and public reuse notices. Treat this as a documentation task, not acceptance of an unknown license or authorization to download data. Keep the documentation handoff pending until the capture is received and registered. Review it when supplied and continue other sources meanwhile.
+Ruling:Approved, option (a). I will provide a signed-out browser capture of the county-file inventory and public reuse notices. Treat this as a documentation task, not acceptance of an unknown license or authorization to download data. Keep the documentation handoff pending until the capture is received and registered. Review it when supplied and continue other sources meanwhile. Saved page: https://raw.githubusercontent.com/LukeJamesMiller/SubstanceNet/refs/heads/main/Eviction%20Lab%20Data%20Downloads.html
 
 ## Q-019 (open)
 
@@ -393,7 +393,7 @@ Blocked: Header or numerical tests of the Arrest Master File and the Vermont inc
 
 Done meanwhile: Verified separate release selectors, FBI reuse notices and the definitions of suspected drug type and estimated quantity. Preserved sanitized link evidence. No agency arrest count or incident quantity was obtained.
 
-Ruling:
+Ruling:Approved, option (a). Follow temporary download links issued by the official FBI download service for the specified Arrest Master File and Vermont incident-archive tests. Handle signed query values only in memory. Record the unsigned broker request, destination host and path, retrieval time, and a redaction label. Keep the 10 MB test limit. Do not publish live signed links or use the website’s embedded API key.
 
 ## Q-020 (open)
 
@@ -410,6 +410,23 @@ Blocked: Verification of the county vote file, its geography and its markers. No
 Done meanwhile: Verified 17 in-period versions from public metadata. Both current return-file headers and the methodology request returned HTTP 400. The [guestbook configuration](https://dataverse.harvard.edu/api/guestbooks/458) confirms four required identity fields. No guestbook was submitted.
 
 Ruling:
+
+
+
+License/Data Use Agreement
+Our Community Norms as well as good scientific practices expect that proper credit is given via citation. Please use the data citation shown on the dataset page.
+
+Creative Commons CC0 1.0 Universal Public Domain Dedication.  CC0 1.0
+
+Name
+Luke James Miller
+Email
+ljmbm5@umsystem.edu
+Institution
+University of Missouri--Kansas City
+Position
+NSF NRT Fellow
+
 
 ## Q-021 (open)
 
