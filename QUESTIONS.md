@@ -606,3 +606,35 @@ Done meanwhile: Retrieved and verified the two documentation PDFs under Q-021. T
 Ruling:option a
 
 Acted on: 2026-12-03, f1a3db8.
+
+## Q-030 (open)
+
+Asked: 2026-12-03
+
+Question: If row 18 is selected, how should SubstanceNet preserve the CMS Medicare Part D prescriber files given their size?
+
+Options: (a) Publish the unchanged originals as public GitHub Release assets, with addresses, byte counts, hashes and provenance in Git. The [eight current CSVs for 2017–2024](access_test/row_18/research_20261203T193537Z-9fe6a610_ea921ee0e76c/inventory.csv) total 5,611,680,182 advertised bytes. Each fits the individual asset limit. (b) Filter out 2017 and 2018. This removes 1,284,830,258 advertised bytes but loses both lag years and still requires large-file storage. (c) Replace originals with prescriber-ZIP aggregates. This loses provider records, within-ZIP variation and row-level suppression markers. It would require an exception to preserving originals. (d) Leave out row 18. The separate county prescribing-rate table does not preserve prescriber-level observations.
+
+Recommendation: (a). It preserves the ability to study individual prescribers without placing multiple gigabytes of CSVs in the Git history.
+
+Blocked: The storage or scope decision for collection, not the Ready access finding. The storage authorization for row 56 does not cover this source.
+
+Done meanwhile: Verified ten CMS resource receipts. The largest sized CSV is 786,130,236 bytes. No bulk file was downloaded. The full historical release inventory remains unverified.
+
+Ruling:
+
+## Q-031 (open)
+
+Asked: 2026-12-03
+
+Question: If row 47 is selected, how should SubstanceNet preserve the ACS 5-year county tables given the size of the national originals?
+
+Options: (a) Publish original release files as public GitHub Release assets. Split oversized files losslessly, and keep the ordered parts manifest, reassembly program, hashes, source addresses and provenance in Git. The [measured national ZIP](access_test/row_47/research_20261203T193537Z-9fe6a610_0b1947e551e9/supplement.md) would need seven parts in the proposed layout. (b) Filter to whole source files for an owner-designated set of tables. The six illustrative tables in the storage assessment would omit 1,192 other files from the 2024 table directory. Older sequences may bundle multiple tables. (c) Replace the originals with selected county aggregates. For example, summing commuting components into a single count loses the separate modes, other lines and original margins of error. This would require an exception to preserving originals and separate definitions. (d) Leave out row 47. This removes its county demographic, education, housing, commuting, veteran and disability measures.
+
+Recommendation: (a). Keeping complete originals preserves both estimates and uncertainty measures across changes in file format. It does not assume that the loose tables and the national ZIP are identical revisions.
+
+Blocked: The storage or scope decision for collection, not the Ready access finding. No decision about which variables the class will return is needed now.
+
+Done meanwhile: Verified the 12,370,801,169-byte header for the 2020–2024 ZIP and counted 1,198 separately listed tables. This edition was published in January 2026; its size is not the measured total for earlier releases. No archive was downloaded or split.
+
+Ruling:
