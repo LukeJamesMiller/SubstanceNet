@@ -125,3 +125,5 @@ Each manifest gives the UTC request time, exact URL, HTTP status and response he
 ## Storage assessment
 
 The national 2020–2024 ZIP advertises 12,370,801,169 bytes. The 1,198 loose table files are a separate route, not additional bytes to add to the ZIP. This edition was released in January 2026. Earlier editions differ in format and their total size is unmeasured. Seven lossless parts would fit the planned release-asset size limit for the measured ZIP. No live upload was tested. Storage awaits a separate owner decision; file access remains Ready. See the [evidence](../research_20261203T193537Z-9fe6a610_0b1947e551e9/supplement.md).
+
+If selected, publish the original release files as public GitHub Release assets. Split oversized files losslessly. Keep the ordered parts manifest, reassembly program, hashes, source addresses and provenance in Git. See [Q-031](../../../QUESTIONS.md#q-031-ruled).

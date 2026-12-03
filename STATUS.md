@@ -10,7 +10,7 @@ Access test. No source list has been fixed. No collector, snapshot, or dataset c
 
 ## Finished
 
-61 of 61 candidates have been investigated. Of 53 assessed rows, 51 are Ready, one is Out and one awaits Luke. Eight additional rows are technically Deferred.
+61 of 61 candidates have been investigated. Of 53 assessed rows, 52 are Ready and one is Out. No access-test handoff awaits Luke. Eight additional rows are technically Deferred.
 
 - [Row 1: Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk](access_test/row_01/record.md). Ready. Four file requests returned data.
 - [Row 2: Census county population estimates](access_test/row_02/record.md). Ready by bulk file. The main workbook and the suggested extension for age, sex, and race returned data in separate tests. Neither file route needs a key.
@@ -204,7 +204,7 @@ The owner uploaded `CAINC35.zip` in `ed6fd84`. It is 22,604,331 bytes. Do not co
 
 - **Row 50:** Ten historical versions have 727,842,533 cached rows. Full-width uncompressed CSV separators alone would require 10,896,938,854 bytes. Compressed sizes remain unverified. The nationwide tab returned 403 and the unsigned specification request returned 401. Three Box preview copies have sanitized receipts but their originals were not preserved in private quarantine. The worker exhausted its call limit. The historical route passes; seek an official dated county release and check its terms before testing the newer product. [Evidence](access_test/row_50/research_20261203T193537Z-9fe6a610_93497959a100/supplement.md).
 
-Q-020 awaits the correct version 17 original. The Provider of Services and Form 477 storage decisions concern collection only. No fixed source list is approved.
+Q-020: Luke supplied the correct version 17 original. Its size and MD5 match Harvard Dataverse. The manual test passed. The retrieval time has no stated zone. Automated retrieval and other versions remain untested. Q-030 and Q-031 authorize public Release assets for rows 18 and 47 respectively, if selected. No live upload is authorized now. The Provider of Services and Form 477 storage decisions concern collection only. No fixed source list is approved.
 
 <!-- substancenet-supervisor-status:start -->
 ## Supervisor Status

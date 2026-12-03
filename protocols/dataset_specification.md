@@ -102,7 +102,7 @@ For row 59 ([Q-022](../QUESTIONS.md#q-022-ruled)): Test and distribute the May 2
 
 For row 45 ([Q-018](../QUESTIONS.md#q-018-ruled)): Accept the signed-out browser capture for the county inventory and public notices as documentation only. This does not accept an unknown license or authorize a data download.
 
-For row 51 ([Q-020](../QUESTIONS.md#q-020-open)): Luke may perform the signed-out guestbook download personally if he accepts the displayed terms. Verify the original version 17 returns file ID 13256842 (at most 10 MB), terms and retrieval provenance. Keep the test pending until the correct original is received and validated. Do not submit personal information on his behalf, register an account or accept a separate API agreement.
+For row 51 ([Q-020](../QUESTIONS.md#q-020-ruled)): Luke may perform the signed-out guestbook download personally if he accepts the displayed terms. Verify the original version 17 returns file ID 13256842 (at most 10 MB), terms and retrieval provenance. Keep the test pending until the correct original is received and validated. Do not submit personal information on his behalf, register an account or accept a separate API agreement.
 
 For row 53 ([Q-021](../QUESTIONS.md#q-021-ruled)): Follow the official package redirects for its license and README only after checking destination rules. Keep signed queries in memory. Record the public request, destination host and path, time, hash and withheld-query label. Read and report the terms. This does not accept the license or authorize a county-data download.
 
@@ -115,6 +115,10 @@ For row 36 ([Q-027](../QUESTIONS.md#q-027-ruled)): Use the signed-out manual CAI
 For row 45 ([Q-028](../QUESTIONS.md#q-028-ruled)): Use the signed-out manual county modeled-estimates test in option (a). Inspect the README and codebook for notices. Record unsigned addresses, times, notices, status and exact size. Supply the unchanged original only if at most 10 MB and no additional restriction or agreement appears; otherwise report headers, notice or error. Do not use the legacy email form.
 
 For row 53 ([Q-029](../QUESTIONS.md#q-029-ruled)): Test and redistribute the county file under Meta’s license. Include the license with redistributed Atlas data and retain both citations. Comply with applicable law, avoid implying endorsement and do not use the data in any way that could identify an individual. For this county file check destination rules and handle any signed redirect in memory as in Q-021.
+
+For row 18 ([Q-030](../QUESTIONS.md#q-030-ruled)): If selected, publish the unchanged originals as public GitHub Release assets. Keep addresses, sizes, hashes and provenance in Git.
+
+For row 47 ([Q-031](../QUESTIONS.md#q-031-ruled)): If selected, publish the original release files as public GitHub Release assets. Split oversized files losslessly. Keep the ordered parts manifest, reassembly program, hashes, source addresses and provenance in Git.
 
 ### 2.4 Test fetch
 

@@ -115,3 +115,5 @@ The request files below contain the original sizes and hashes. The two newsroom 
 ## Storage assessment
 
 The eight current CSVs for data years 2017–2024 total 5,611,680,182 advertised bytes. No 2025 file was listed. The current 2014 reissue does not verify the original pre-2017 release. The largest sized file is 786,130,236 bytes. No live asset transfer was tested. Storage awaits a separate owner decision; the public API access result remains Ready. See the [evidence](../research_20261203T193537Z-9fe6a610_ea921ee0e76c/supplement.md).
+
+If selected, publish the unchanged originals as public GitHub Release assets. Keep addresses, sizes, hashes and provenance in Git. See [Q-030](../../../QUESTIONS.md#q-030-ruled).
