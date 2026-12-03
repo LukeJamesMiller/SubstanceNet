@@ -64,7 +64,7 @@ Ruling:(a), changed. I did not contact the helpdesk. I opened https://www.hudexc
 
 Acted on: 2026-12-03, 5671724.
 
-## Q-004 (open)
+## Q-004 (ruled)
 
 Asked: 2026-12-02
 
@@ -79,6 +79,8 @@ Blocked: Verification of the file license, the scheme editions held, and a permi
 Done meanwhile: Recorded the robots replies and checked the CDC and HHS metadata catalogs. Confirmed that CDC reports provisional overdose deaths using the 2013 scheme. No classification or mortality data were downloaded.
 
 Ruling:Neither option. Request these leads yourself. Page: https://www.cdc.gov/nchs/data-analysis-tools/urban-rural.html. 2023 file: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/OAE/urbanrural/NCHSUR2023_3156.csv. 2013 file: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/OAE/urbanrural/NCHSURCodes2013-Past-Version.xlsx. Reuse policy: https://www.cdc.gov/other/agencymaterials.html. If CDC refuses, write a question that lists the manual steps. Do not substitute classes from a health outcome table.
+
+Acted on: 2026-12-03, 02a4ef0.
 
 ## Q-005 (open)
 
@@ -125,5 +127,21 @@ Recommendation: (a). The file addresses work. What the droplet cannot read is th
 Blocked: The terms finding for the 2023, 2024 and 2025 national ZIP files, not the Ready result on HUD's GIS server. No credential or manual data download is needed.
 
 Done meanwhile: Tested all three addresses from Q-003. Each returned HTTP 200 with ZIP headers. They total 94,033,106 bytes. Each exceeds 10 MB, so none was downloaded. The [HUD Exchange policy address](https://www.hudexchange.info/website-privacy-policies/) and GIS Tools page both returned HTTP 404 on the droplet.
+
+Ruling:
+
+## Q-008 (open)
+
+Asked: 2026-12-03
+
+Question: Will you save the public CDC reuse and classification documentation for row 7, NCHS Urban-Rural Classification Scheme for Counties, in a browser?
+
+Options: (a) In a signed-out browser, open the [CDC materials policy](https://www.cdc.gov/other/agencymaterials.html) and the [classification page](https://www.cdc.gov/nchs/data-analysis-tools/urban-rural.html). Save the public policy text and the text beside the 2013 workbook and 2023 CSV links. Include any linked file-specific terms, citation, and release dates. Give each page's address and retrieval time. Report any page you cannot read. Do not sign in, accept terms, or download either data file. (b) Leave the two county assignment files on hold. Keep the verified file addresses and sizes, but do not use classifications from a health outcome table.
+
+Recommendation: (a). The file server answered at both addresses. Only the public documentation is needed to check whether the files may be fetched and republished.
+
+Blocked: The terms finding and the first county assignment file download. If the terms require a publication decision, that decision returns to you before any data request. No credential is requested.
+
+Done meanwhile: The two file header requests returned HTTP 200. The 2023 CSV was advertised at 160,645 bytes and the 2013 workbook at 180,735 bytes. The classification page and reuse policy both returned HTTP 403. No data file was downloaded.
 
 Ruling:
