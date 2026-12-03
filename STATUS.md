@@ -155,6 +155,11 @@ Q-001 through Q-012 have been acted on. No owner-supplied access test evidence i
 
 ## Blocked work
 
+Q-024: Choose storage or scope for the large block-pair files. The file route remains Ready.
+
+Q-025: Decide whether to retain the discontinued county-pair series. The file route remains Ready.
+
+
 Q-023 blocks the January 2026 Meta county file header test.
 
 Q-022 blocks the FHWA National Highway System geometry test.
