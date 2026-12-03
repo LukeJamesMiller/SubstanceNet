@@ -1,0 +1,1239 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=8" />
+    <meta name="viewport" content="initial-scale=1, maximum-scale=1,user-scalable=no" />
+    <title>CPD Maps</title>
+    <link rel="stylesheet" href="https://js.arcgis.com/3.7/js/dojo/dijit/themes/claro/claro.css" integrity="sha384-V/C/iByZO8ifBFREPUL+3dXGXnVNON9RclGcnFtw7Ap8ByhXmVKnMcbqouPD+pBp" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://js.arcgis.com/3.7/js/esri/css/esri.css" integrity="sha384-Gdr+hKOqgRpVPSPTNwog0jNHvyZAo2La+ohtf2iQDD1QuCBe7TLjkEikd6+WZoFe" crossorigin="anonymous">
+    <link rel="stylesheet" href="Content/themes/base/jquery-ui.css"  type="text/css" />
+    <link rel="stylesheet" href="styles/main.css" type="text/css" />
+    <link rel="stylesheet" href="styles/image-picker.css" type="text/css" >
+    <!--<link rel="stylesheet" href="styles/jquery.contextmenu.css">-->
+    <script type="text/javascript">
+        var dojoConfig = {
+            parseOnLoad: true,
+            packages: [
+                { name: "app", location: location.pathname + 'app' }
+            ]
+        };
+    </script>
+	
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-PDQJTVQNHG"></script>
+	<script>
+	  window.dataLayer = window.dataLayer || [];
+	  function gtag(){dataLayer.push(arguments);}
+	  gtag('js', new Date());
+	  gtag('config', 'G-9B5JRGCC7N');
+	</script>
+
+    <script src="https://js.arcgis.com/3.7/" integrity="sha384-TCnazhe+5F/XfR8oBv/f65HOp3lE+fQAPEzG9psnPflK07MKx04X3lo43lxk9vTK" crossorigin="anonymous"></script>
+    <script src="scripts/jquery-1.9.1.js" type="text/javascript"></script>
+    <script src="scripts/jquery-ui-1.9.1.js" type="text/javascript"></script>
+    <script src="scripts/jquery.jstree.js" type="text/javascript"></script>
+    <script src="scripts/image-picker.min.js" type="text/javascript"></script>       
+    <script src="scripts/main.js" type="text/javascript"></script>
+    <!--<script src="scripts/jquery.contextmenu.js" type="text/javascript"></script>-->
+</head>
+<body class="claro">
+    <div id="toolbarContainer">
+        <div id="title">CPD Maps</div>
+        <div id="searchContainer">
+            <button id="searchButton" type="button" title="Find a Grantee">
+                <img src="./images/search.png" />
+            </button>
+            <input id="searchField" type="text" 
+                title="Enter a state or abbreviation (e.g.'maryland' or 'MD'), or a search term and a state or abbreviation (e.g. 'Baltimore Maryland' or 'Baltimore MD'), or an address (e.g. street, city, state, zip)"/>
+            <a id="clearSearchBtn" onclick="$('#searchField').val('');"  
+                class="closeBtn" title="Clear Search Field">
+                <img src="./images/closepanel.png"/>
+            </a>
+        </div>
+        <div id="toolbar"></div>
+    </div>
+
+    <div id="map">
+    </div>
+
+    <!-- Basemap Panel -->
+    <div id="basemapContainer" class="ui-widget-content" onmousedown="bringToFront(this.id)">
+        <div class="ui-widget-header">
+            <h5>Select a Basemap</h5>
+            <a onclick="$('#basemapContainer').hide();"  class="closeBtn">
+                <img src="./images/closepanel.png" />
+            </a>
+        </div>
+        <div id="basemapGallery"></div>
+    </div>
+    
+    <!-- Print Panel -->
+    <div id="printContainer" class="ui-widget-content" onmousedown="bringToFront(this.id)">
+        <div class="ui-widget-header">
+            <h5>Print</h5>
+            <a onclick="$('#printContainer').hide();"  class="closeBtn">
+                <img src="./images/closepanel.png" />
+            </a>
+        </div>
+        <div>
+            <div class="printTitleContainer">
+                <span class="spanPrintTitle">Title:</span>
+                <input id="idPrintTitle" class="printTitleInput" value="CPD Maps"/>
+            </div>
+            <div class="printTitleContainer">
+                <span class="spanPrintTitle">Subtitle:</span>
+                <input id="idPrintSubTitle" class="printTitleInput"  
+                       value="Consolidated Plan and Continuum of Care Planning Tool"/>
+            </div><br />
+            <div id="printBtnContainer">
+                <button id="printPrintBtn" onclick="onClickPrint();">Create PDF</button>
+                <button id="printIdisBtn" onclick="onClickPrintIdis();" class="hidden">Export To IDIS</button>
+                <a id="printDownloadLink"  target="_blank" rel="noopener noreferrer" class="hidden" 
+                    onclick="$('#printDownloadLink').hide();">Download</a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Layer Tree -->
+    <div id="layersContainer" class="ui-widget-content" onmousedown="bringToFront(this.id)">  
+        <div class="ui-widget-header">
+            <h5>Map Layers</h5>
+            <a onclick="$('#layersContainer').hide();"  class="closeBtn">
+                <img src="./images/closepanel.png"/>
+            </a>
+            <input type="button" title="Turn Off All Layers" onclick="uncheckAllLayers();" 
+                value="Clear" class="clearAllBtn" />
+        </div>
+        <div class="singleLineContainer">
+            <!-- Note: the extra &nbsp; is for correct horizontal alignment -->
+            <div>&nbsp;&nbsp;
+                <select id="idCannedMapsSelect"></select>
+            </div>
+        </div>
+        <div id="layerTreeDiv"></div>
+    </div>
+    
+    <!-- Legend Panel -->
+    <div id="legendContainer" class="ui-widget-content" onmousedown="bringToFront(this.id)">
+         <div class="ui-widget-header">
+            <h5>Map Legend</h5>
+            <a onclick="$('#legendContainer').hide();"  class="closeBtn">
+                <img src="./images/closepanel.png"/>
+            </a>
+        </div>
+        <div id="legendDiv"></div>
+    </div>
+
+    <!-- Reports Panel -->       
+    <div id="reportsContainer" class="ui-widget-content" onmousedown="bringToFront(this.id)">
+        <div class="ui-widget-header">
+            <h5 id="reportsContainerTitle">Reports - Create Target Area</h5>
+            <a onclick="closeReports();"  class="closeBtn">
+                <img src="./images/closepanel.png"/>
+            </a>
+        </div>
+        <div id="reportsWizardPanel" class="wizardPanelTall">
+            <div id="reportSubPanel0" class="wizardSubPanelTall">
+                <div class="singleLineContainer">
+                    <div class="singleLineContainerTall">
+                    <span id="idReportsActionRBtnPanel" class="actionRBtnPanel">&nbsp;Action:
+                        <input type="radio" id="idReportsActionNewArea" name="radio" class="noGapRadioBtn"/>
+                        <label for="idReportsActionNewArea">New Area</label>
+                        <input type="radio" id="idReportsActionAddToArea" name="radio" class="noGapRadioBtn"/>
+                        <label for="idReportsActionAddToArea">Add to Area</label>
+                        <input type="radio" id="idReportsActionRemoveFromArea" name="radio" class="noGapRadioBtn"/>
+                        <label for="idReportsActionRemoveFromArea">Remove from Area</label>
+                    </span>
+                    </div>
+                </div>
+                <div class="singleLineContainer">
+                    <!-- Note: the extra &nbsp; is for correct horizontal alignment -->
+                    <div>&nbsp;Geographic level: 
+                        <select id="idRepTargetLevelSelect"></select>
+                    </div>
+                </div>
+                <div class="singleLineContainer">
+                    <!-- Note: we are using a table here for correct vertical alignment -->
+                    <table><tr>
+                        <td>
+                            <span class="spanReportTitle2">Drawing tool:</span> 
+                        </td>
+                        <td>
+                            <div id="idRepTargetTools" ></div>                        
+                        </td>
+                    </tr></table>
+                </div>
+                <div class="singleLineContainer">
+                    <div>&nbsp;Number of geographies selected: 
+                        <span id="idRepNumTargetsSel"></span>
+                    </div>
+                </div>
+                <div class="singleLineContainer">
+                    &nbsp;<select id="idRepTargetGeoNames" multiple size="8" class="targetGeoNames"></select>
+                </div>
+                <div class="singleLineContainer">
+                    <div>&nbsp;Target area name:
+                        <input id="idRepTargetAreaName" type="text" class="areaName"/>
+                    </div>
+                </div>
+                <div class="singleLineContainer">
+                    <div id="panelRepExportIdis">
+                        <input id="repCBoxExportIdis" type="checkbox" />Export to IDIS
+                    </div>
+                </div>
+            </div>
+            <div id="reportSubPanel1" class="wizardSubPanelTall hidePanel">
+                <div id="idRefRBtnPanel"></div>
+                <div id="idRepCustomRefPanel" class="reportIndentPanel hidePanel">
+                    <div>
+                        <div class="singleLineContainerTall">
+                        <span id="idRefActionRBtnPanel" class="actionRBtnPanel">&nbsp;Action:
+                            <input type="radio" id="idRefActionNewArea" name="refRadio" class="noGapRadioBtn"/>
+                            <label for="idRefActionNewArea">New Area</label>
+                            <input type="radio" id="idRefActionAddToArea" name="refRadio" class="noGapRadioBtn"/>
+                            <label for="idRefActionAddToArea">Add to Area</label>
+                            <input type="radio" id="idRefActionRemoveFromArea" name="refRadio" class="noGapRadioBtn"/>
+                            <label for="idRefActionRemoveFromArea">Remove from Area</label>
+                        </span>
+                        </div>
+                    </div>
+                    <div class="singleLineContainer">
+                        <!-- Note: the extra &nbsp; is for correct horizontal alignment -->
+                        &nbsp;Geographic level: 
+                            <select id="idRepRefLevelSelect"></select>
+                    </div>
+                    <!-- Note: we are using a table here for correct vertical alignment -->
+                    <table><tr>
+                        <td>
+                            <span class="spanReportTitle2">Drawing tool:</span> 
+                        </td>
+                        <td>
+                            <div id="idRepRefTools" ></div>                        
+                        </td>
+                    </tr></table>
+                    <div >
+                        &nbsp;Number of geographies selected: 
+                            <span id="idRepNumRefSel"></span>
+                    </div>
+                    <div>
+                        &nbsp;<select id="idRepRefGeoNames" multiple size="3" class="targetGeoNames"></select>
+                    </div>
+                </div>
+                <div>
+                    &nbsp;Reference area name:
+                        <input id="idRepRefAreaName" type="text" class="refAreaName"/>
+                </div>
+            </div>
+            <div id="reportSubPanel2" class="wizardSubPanelTall hidePanel">
+                <div>
+                    <ul id=reportsCboxList ></ul>
+                </div>
+                <div style="height:4px;">
+                </div>
+                <div class="wizardBtnsPanel">
+                    <button id="idReportsCheckAll" type="button" class="wizardRightBtn">Check All</button>
+                    <button id="idReportsUncheckAll" type="button" class="wizardRightBtn">Uncheck All</button>
+                </div>
+            </div>
+            <div id="reportSubPanel3" class="wizardSubPanelTall hidePanel">
+                <div id="panelRepExport" style="margin:4px;">
+                    <div class="singleLineContainer">
+                        <span class="spanReportTitle">Title:</span>
+                        <input id="idTextRepTitle" class="repTitleText" value="CPD Maps" 
+                            type="text" />
+                    </div>
+                    <div class="singleLineContainer">
+                        <span class="spanReportTitle">Subtitle:</span> 
+                        <input id="idTextRepSubTitle" class="repTitleText"
+                            value="Consolidated Plan and Continuum of Care Planning Tool" type="text" />
+                    </div>
+                    <br />
+                    <div>Note: the report will be opened in new browser window, so please make sure you have your pop-up 
+                        blocker turned off.
+                        <br /><br /> 
+                        Additionally, the report will require Microsoft Excel Viewer if you don't have 
+                        Microsoft Office installed. If needed, you can download the Microsoft Excel Viewer from: 
+                        <a href="http://www.microsoft.com/en-us/download/details.aspx?id=10" rel="noopener noreferrer" target="_blank">
+                            http://www.microsoft.com/en-us/download/details.aspx?id=10</a>
+                    </div>
+                </div>
+                <div id="panelIdisExport" style="margin:4px;display:none;">
+                    <ul id="conPlanVarsList"></ul>
+                </div>
+            </div>
+        </div>
+        <div class="wizardBtnsPanel">
+            <button id="idReportHelpBtn" type="button" class="wizardLeftBtn">Help</button>
+            <button id="idReportFinishBtn" type="button" class="wizardRightBtn">Finish</button>
+            <button id="idReportNextBtn" type="button" class="wizardRightBtn">Next</button>
+            <button id="idReportBackBtn" type="button" class="wizardRightBtn">Back</button>
+        </div>
+    </div>
+
+    <!-- Reports Help Panel -->
+    <div id="reportsHelpContainer" class="ui-widget-content" onmousedown="bringToFront(this.id)">
+        <div class="ui-widget-header">
+            <h5>Help</h5>
+            <a onclick="$('#reportsHelpContainer').hide();"  class="closeBtn">
+                <img src="./images/closepanel.png"/>
+            </a>
+        </div>
+        <div id="reportsHelpPanel" class="helpPanel">
+            Reports will be generated for the target area you select on the map, and can include 
+                a set of data for a comparison area.
+                <br /><br />
+                To create a Target Area:  
+                <br />
+                    <ol>
+                        <li>Pan/zoom the map as needed.</li>
+                        <li>Choose an Action (default is "New Area").</li>
+                        <li>Choose the geographic level (e.g. "Tract") that you want to use to make up your Target Area from the drop-down menu.</li>
+                        <li>Select a drawing tool (e.g. "Point").</li>
+                        <li>Click (or draw) on the map to add/remove geographies to your Target Area.</li>
+                        <li>Enter a Target Area Name.</li>
+                        <li>Click "Next" and repeat to create a reference area if needed.</li>
+                        <li>Click "Next" to select data tables to include in report, if needed (Note: all tables will be included by default).</li>
+                        <li>Click "Next" to create a custom title for the report and download Excel reader if needed.</li>
+                        <li>On any screen click "Finish" to generate the report.</li>
+                    </ol>
+        </div>
+    </div>
+
+    <!-- Toolkit Panel -->
+    <div id="toolkitContainer" class="ui-widget-content" onmousedown="bringToFront(this.id)">
+         <div class="ui-widget-header">
+            <h5 id="toolkitContainerTitle">Data Toolkit - Generate Toolkit</h5>
+            <a onclick="closeToolkit();"  class="closeBtn">
+                <img src="./images/closepanel.png"/>
+            </a>
+        </div>
+        <div id="toolkitWizardPanel" class="wizardPanel">
+            <div id="toolkitSubPanelList" class="wizardSubPanel">
+                <div style="margin:4px;">
+                <div>Target areas: 
+                    <span id="idTargetAreaSetsNumSel"></span>
+                </div>
+                <select id="idToolkitSelNames" multiple size="9"></select>
+                <div style="width:95%;text-align:center;">
+                    <button id="idToolkitRemoveBtn" type="button" 
+                        title="Remove Selected Area">Remove</button>
+                </div>
+                <div class="singleLineContainer">
+                    <div>Select toolkit type:
+                        <select id="idToolkitType">
+                            <option value="Economic Development">Economic Development</option>
+                            <option value="Housing">Housing</option>
+                        </select>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </div>
+        <div class="wizardBtnsPanel">
+            <button id="idToolkitHelpBtn" type="button" class="wizardLeftBtn">Help</button>
+            <button id="idToolkitFinishBtn" type="button" class="wizardRightBtn">Finish</button>
+            <button id="idToolkitAddAnotherBtn" type="button" class="wizardRightBtn">Add Another</button>
+        </div>
+    </div>
+
+    <!-- Add Target Area Panel -->
+    <div id="targetareaContainer" class="ui-widget-content" onmousedown="bringToFront(this.id)">
+         <div class="ui-widget-header">
+            <h5 id="targetareaContainerTitle">Data Toolkit - Choose Target Area on the Map</h5>
+            <a onclick="closeTargetArea();"  class="closeBtn">
+                <img src="./images/closepanel.png"/>
+            </a>
+        </div>
+        <div id="targetareaWizardPanel" class="wizardPanel">
+            <div id="targetareaSubPanelSelect" class="wizardSubPanel">
+                <div class="singleLineContainer">
+                    <div class="singleLineContainerTall">
+                    <span id="idToolkitActionRBtnPanel" class="actionRBtnPanel">&nbsp;Action:
+                        <input type="radio" id="idToolkitActionNewArea" name="radio2" class="noGapRadioBtn"/>
+                        <label for="idToolkitActionNewArea">New Area</label>
+                        <input type="radio" id="idToolkitActionAddToArea" name="radio2" class="noGapRadioBtn"/>
+                        <label for="idToolkitActionAddToArea">Add to Area</label>
+                        <input type="radio" id="idToolkitActionRemoveFromArea" name="radio2" class="noGapRadioBtn"/>
+                        <label for="idToolkitActionRemoveFromArea">Remove from Area</label>
+                    </span>
+                    </div>
+                </div>
+                <div class="singleLineContainer">
+                    <!-- Note: the extra &nbsp; is for correct horizontal alignment -->
+                    <div>&nbsp;Geographic level: 
+                        <select id="idTargetAreaLevelSelect"></select>
+                    </div>
+                </div>
+                <div class="singleLineContainer">
+                    <!-- Note: we are using a table here for correct vertical alignment -->
+                    <table><tr>
+                        <td>
+                            <span class="spanReportTitle2">Drawing tool:</span> 
+                        </td>
+                        <td>
+                            <div id="idTargetAreaTools" ></div>                        
+                        </td>
+                    </tr></table>
+                </div>
+                <div class="singleLineContainer">
+                    <div>&nbsp;Number of geographies selected: 
+                        <span id="idTargetAreaNumSel"></span>
+                    </div>
+                </div>
+                <div class="singleLineContainer">
+                    &nbsp;<select id="idTargetAreaGeoNames" multiple size="8" class="targetGeoNames"></select>
+                </div>
+                <div class="singleLineContainer">
+                    <div>&nbsp;Target area name:
+                        <input id="idTargetAreaName" type="text" class="areaName"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="wizardBtnsPanel">
+            <button id="idTargetAreaHelpBtn" type="button" class="wizardLeftBtn">Help</button>
+            <button id="idTargetAreaShowListBtn" type="button" class="wizardRightBtn">Show List</button>
+            <button id="idTargetAreaAddBtn" type="button" class="wizardRightBtn">Add</button>
+        </div>
+    </div>
+
+    <!-- Toolkit Help Panel -->
+    <div id="toolkitHelpContainer" class="ui-widget-content" onmousedown="bringToFront(this.id)">
+        <div class="ui-widget-header">
+            <h5>Help</h5>
+            <a onclick="$('#toolkitHelpContainer').hide();"  class="closeBtn">
+                <img src="./images/closepanel.png"/>
+            </a>
+        </div>
+        <div id="toolkitHelpPanel" class="helpPanel">
+            The Data Toolkit compares Economic Development or Housing data for one or more 
+                target areas that you select on the map.
+                <br /><br />
+                To select target areas to include:
+                <ol>
+                    <li>Pan/zoom the map as needed.</li>
+                    <li>Choose an Action (default is "New Area").</li>
+                    <li>Choose the geographic level (e.g. "Tract") that you want to use to make up your Target Area from the drop-down menu.</li>
+                    <li>Select a drawing tool (e.g. "Point").</li>
+                    <li>Click (or draw) on the map to add/remove geographies to your Target Area.</li>
+                    <li>Enter a name for the target area.</li>
+                    <li>Click "Add".</li>
+                    <li>On the next screen, the name of the new Target Area will appear on the Target Areas list. 
+                    (NOTE: Hover your mouse over any Target Area name to see the list of geographies that make 
+                    up any area on the list).</li>
+                    <li>Select a Data Toolkit to download from the dropdown menu.</li>
+                    <li>Click "Finish" to download the Toolkit.</li>
+                </ol>
+        </div>
+    </div>
+
+    <!-- MVQ Panel -->
+    <div id="mvqContainer" class="ui-widget-content" onmousedown="bringToFront(this.id)">
+        <div class="ui-widget-header">
+            <h5 id="mvqContainerTitle">Map Query - Choose Level and Geography Type</h5>
+            <a onclick="closeMvq();"  class="closeBtn">
+                <img src="./images/closepanel.png"/>
+            </a>
+        </div>
+        <div id="mvqWizardPanel" class="wizardPanel">
+            <div id="mvqSubPanel0" class="wizardSubPanel">
+                <div id="mvqSubPanel0a" style="margin:4px;overflow:auto;">
+                    <div>Current grantee: 
+                        <span id="idMVQCurrentGranteeName0">(not set)</span>
+                    </div>
+                    <br />
+                    <div >Area to query:</div>
+                    <div style="margin:4px;">
+                        <div id="idQueryLevelsPanel"></div>
+               	    </div>
+                    <br />
+                    <div >Geography type:</div>
+                    <div style="margin:4px;">
+                        <div id="idGeoTypesPanel">
+                        </div>
+                    </div>
+                    <br />
+                    <br />
+                     *only available if grantee selected using search tool
+                </div>
+            </div>
+            <div id="mvqSubPanel1" class="wizardSubPanel hidePanel">
+                <div style="margin:4px;">
+                    <div>Current grantee:
+                        <span id="idMVQCurrentGranteeName1">(not set)</span>
+                    </div>
+                    <hr />
+                    <ul id="mvqVarsList"></ul>
+                </div>
+            </div>
+            <div id="mvqSubPanel2" class="wizardSubPanel hidePanel">
+				<div id="mvqSubPanel2a" style="margin:4px;overflow:auto;">
+                    <div>Current grantee:
+                        <span id="idMVQCurrentGranteeName2">(not set)</span>
+                    </div>
+                    <br />
+                    <div id="mvqVar1Container">
+                        <div style="margin-bottom:4px;">
+                            <span id="mvqVar1Lbl"></span>: <div id="spinner1min"></div>&nbsp;- <div id="spinner1max"></div>
+                        </div>
+                        <div id="rangeSliderVar1"></div>
+                        <div class="ranges">
+                            <span id="mvqVar1RangeMin" class="rangeMin"></span>
+                            <span id="mvqVar1RangeMax" class="rangeMax"></span>
+                        </div>
+                    </div>
+                    <br />
+                    <br />
+                    <div id="mvqVar2Container">
+                        <div style="margin-bottom:4px;">
+                            <span id="mvqVar2Lbl"></span>: <div id="spinner2min"></div>&nbsp;- <div id="spinner2max"></div>
+                        </div>
+                        <div id="rangeSliderVar2"></div>
+                        <div class="ranges">
+                            <span id="mvqVar2RangeMin" class="rangeMin"></span>
+                            <span id="mvqVar2RangeMax" class="rangeMax"></span>
+                        </div>
+                    </div>
+                    <br />
+                    <br />
+                    <div id="mvqVar3Container">
+                        <div style="margin-bottom:4px;">
+                            <span id="mvqVar3Lbl"></span>: <div id="spinner3min"></div>&nbsp;- <div id="spinner3max"></div>
+                        </div>
+                        <div id="rangeSliderVar3"></div>
+                        <div class="ranges">
+                            <span id="mvqVar3RangeMin" class="rangeMin"></span>
+                            <span id="mvqVar3RangeMax" class="rangeMax"></span>
+                        </div>
+                    </div>
+                    <br /><br />
+                    <div>
+                        Result count: <span id="mvqResAvail"></span> out of <span id="mvqResTotal"></span>
+                    </div>
+                </div>
+            </div>
+            <div id="mvqSubPanel3" class="wizardSubPanel hidePanel">
+				<div style="margin:4px;">
+                    <div id="gridMvqResults"></div>
+                    <div id="mvqSearchCriteria">
+                        <span id="searchCriteriaHeader" class="fontBold">Hide Search Criteria</span><br />
+                        <span id="searchCriteria"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="mvqBtnsPanel" class="wizardBtnsPanel">
+            <button id="idMvqHelpBtn" type="button" class="wizardLeftBtn">Help</button>
+            <button id="idMvqFinishBtn" type="button" class="wizardRightBtn">Finish</button>
+            <button id="idMvqNextBtn" type="button" class="wizardRightBtn">Next</button>
+            <button id="idMvqBackBtn" type="button" class="wizardRightBtn">Back</button>
+            <button id="idMvqExportBtn" type="button" class="wizardRightBtn">Export</button>
+        </div>
+    </div>
+
+    <!-- MVQ Help Panel -->
+    <div id="mvqHelpContainer" class="ui-widget-content" onmousedown="bringToFront(this.id)">
+        <div class="ui-widget-header">
+            <h5>Help</h5>
+            <a onclick="$('#mvqHelpContainer').hide();"  class="closeBtn">
+                <img src="./images/closepanel.png"/>
+            </a>
+        </div>
+        <div id="mvqHelpPanel" class="mvqHelpPanel">
+            <!-- Note: we are not using subdued text here because it hinders readability -->
+            The Map Query tool allows the user to search for geographies (census tracts, 
+            counties, etc.) that meet user-selected criteria.
+            <br />                
+            <ol>
+                <li>Select the Area to Query: This is the area the system will search based on 
+                    the criteria you set in a later step. NOTE: “Grantee Jurisdiction” can only 
+                    be selected if a grantee has been chosen using the Search tool.</li>
+                <li>Select a Geography Type: This is the type of geographic shape the tool will 
+                    search for within the area selected in Step 1. For example, “Nation” is 
+                    selected in Step 1, and “Counties” is selected in Step 2, the tool will search 
+                    for Counties in the Nation that meet the user-selected criteria. After 
+                    selecting a geography type click “Next”.</li>
+                <li>On the next window, select variables for the search by clicking up to three 
+                    check-boxes, then click “Next”.</li>
+                <li>Drag the arrows on the slider bars for each variable to set the minimum and 
+                    maximum values for the search. Note that the result count at the bottom of 
+                    the window will update as these criteria are changed.</li>
+                <li>When the result count is a manageable number, click “Finish”. The results 
+                    will be displayed in a table in the widget and the geographies that meet the 
+                    search criteria will be outlined on the map. Clicking on one of the result 
+                    geographies will highlight the corresponding result in the table. Likewise, 
+                    clicking a result in the table will cause the corresponding geography to be 
+                    highlighted and centered on the map.</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- Analytics Panel -->
+    <div id="analyticsContainer" hidden="hidden" class="ui-widget-content" onmousedown="bringToFront(this.id)">
+        <div class="ui-widget-header">
+            <h5 id="analyticsContainerTitle">Analytics</h5>
+            <a onclick="closeAnalytics();"  class="closeBtn">
+                <img src="./images/closepanel.png" />
+            </a>
+            <input id="idAnalyticsClearBtn" type="button" title="Clear All Analytics" onclick="resetAnalytics();"
+                   value="Clear" class="clearAllBtn" />
+        </div>
+        <div id="analyticsPanel" class="analyticsPanel">
+            <div id="analyticsSubPanelList" class="analyticsSubPanel">
+                <div style="margin:4px;">
+                    <div style="margin:4px;">
+                        Current grantee:
+                        <span id="idAnalyticsCurrentGranteeName">(not set)</span>
+                    </div>
+                    <hr />
+                    <div id="idAnalyticsSelectableContainer">
+                        <ol id="idAnalyticsSelectableList"></ol>
+                    </div>
+                    <div id="idAnalyticsSelectContainer" class="singleLineContainer">
+                        <!-- Note: the extra &nbsp; is for correct horizontal alignment -->
+                        <div>
+                            &nbsp;Type:&nbsp;
+                            <select id="idAnalyticsSelect"></select>
+                            <button id="idAnalyticsMoreInfoBtn" type="button" title="More Information...">
+                                <img src="./images/moreinfo.png" />
+                            </button>
+                        </div>
+                    </div>
+                    <fieldset id="idAnalyticsLayersDiv">
+                        <legend>Map Layers</legend>
+                        <div style="margin:4px;">
+                            <div id="idAnalyticsLayersNoneDiv">(none)</div>
+                            <ul id="idAnalyticsLayersList"></ul>
+                        </div>
+                    </fieldset>
+                    <fieldset id="idAnalyticsVarsDiv">
+                        <legend>Query Variables</legend>
+                        <div style="margin:4px;">
+                            <div id="idAnalyticsVarsNoneDiv">(none)</div>
+                            <ul id="idAnalyticsVarsList"></ul>
+                        </div>
+                        <fieldset id="idAVarsAreaDiv" style="display:none;">
+                            <legend>Area to Search In</legend>
+                            <div style="margin:4px;">
+                                <span id="idASearchAreaPanel" class="actionRBtnPanel">
+                                    <input type="radio" id="idASearchNation" name="aSearchAreaRadioGrp" class="noGapRadioBtn" value="Nation" onclick="onChangeSearchArea(this);" />
+                                    <label for="idASearchNation" id="idASearchNationLabel">Nation</label>
+                                    <input type="radio" id="idASearchState" name="aSearchAreaRadioGrp" class="noGapRadioBtn" value="State" onclick="onChangeSearchArea(this);" />
+                                    <label for="idASearchState">State</label>
+                                    <input type="radio" id="idASearchCounty" name="aSearchAreaRadioGrp" class="noGapRadioBtn" value="County" onclick="onChangeSearchArea(this);" />
+                                    <label for="idASearchCounty">County (or Counties)</label>
+                                    <input type="radio" id="idASearchGrantee" name="aSearchAreaRadioGrp" class="noGapRadioBtn" value="Grantee" onclick="onChangeSearchArea(this);" />
+                                    <label for="idASearchGrantee">Grantee Jurisdiction</label>
+                                </span>
+                            </div>
+                        </fieldset>
+                        <fieldset id="idAVarsGeoTypeDiv" style="display:none;">
+                            <legend>Geography Type to Search For</legend>
+                            <div style="margin:4px;">
+                                <span id="idASearchForPanel" class="actionRBtnPanel">
+                                    <input type="radio" id="idASearchForTract" name="aSearchForRadioGrp" class="noGapRadioBtn" value="Tract" onclick="onChangeSearchFor(this);" />
+                                    <label for="idASearchForTract">Tract*</label>
+                                    <input type="radio" id="idASearchForPlace" name="aSearchForRadioGrp" class="noGapRadioBtn" value="Place" onclick="onChangeSearchFor(this);" />
+                                    <label for="idASearchForPlace">Place</label>
+                                    <input type="radio" id="idASearchForCousub" name="aSearchForRadioGrp" class="noGapRadioBtn" value="Cousub" onclick="onChangeSearchFor(this);" />
+                                    <label for="idASearchForCousub">Cousub</label>
+                                    <input type="radio" id="idASearchForCounty" name="aSearchForRadioGrp" class="noGapRadioBtn" value="County" onclick="onChangeSearchFor(this);" />
+                                    <label for="idASearchForCounty">County</label>
+                                    <input type="radio" id="idASearchForState" name="aSearchForRadioGrp" class="noGapRadioBtn" value="State" onclick="onChangeSearchFor(this);" />
+                                    <label for="idASearchForState">State</label>
+                                </span>
+                            </div>
+                        </fieldset>
+                        <!--div id="idAVarsDisclaimerDiv" style="margin: 4px; display: none;">
+                            *only available if grantee selected using search tool
+                        </div-->
+                    </fieldset>
+                </div>
+            </div>
+            <div id="analyticsConfigPanel" class="analyticsPanelHidden">
+                <div style="margin:4px;">
+                    <fieldset>
+                        <legend>Find Geographies for <span id="analyticsVarLbl"></span> Where</legend>
+                        <div style="margin:4px;">
+                            <table cellspacing="1" cellpadding="0">
+                                <tr id="idTR1">
+                                    <td>
+                                        Value
+                                    </td>
+                                    <td>
+                                        <select id="idNegation1">
+                                            <option value="IS">Is</option>
+                                            <option value="ISNOT">Is not</option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <select id="idRelation1">
+                                            <option value="EQ">Equal to</option>
+                                            <option value="GT">Greater than</option>
+                                            <option value="GTE">Greater than or equal to</option>
+                                            <option value="LT">Less than</option>
+                                            <option value="LTE">Less than or equal to</option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <span id="aVarPreUnits1"></span>
+                                    </td>
+                                    <td>
+                                        <div id="analyticsSpinner1"></div>
+                                    </td>
+                                    <td>
+                                        <span id="aVarPostUnits1"></span>
+                                    </td>
+                                    <td>
+                                        <button id="idAnalyticsUpperBtn1" type="button" title="Use Upper Bound">
+                                            <img src="./images/upperbound.png" />
+                                        </button>
+                                    </td>
+                                    <td>
+                                        <button id="idAnalyticsLowerBtn1" type="button" title="Use Lower Bound">
+                                            <img src="./images/lowerbound.png" />
+                                        </button>
+                                    </td>
+                                    <td>
+                                        <button id="idAnalyticsAddBtn1" type="button" title="Add Clause">
+                                            <img src="./images/add.png" />
+                                        </button>
+                                    </td>
+                                    <td>
+                                        <button id="idAnalyticsRemoveBtn1" type="button" title="Remove Clause">
+                                            <img src="./images/remove.png" />
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr id="idTR2">
+                                    <td>
+                                        Value
+                                    </td>
+                                    <td>
+                                        <select id="idNegation2">
+                                            <option value="IS">Is</option>
+                                            <option value="ISNOT">Is not</option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <select id="idRelation2">
+                                            <option value="EQ">Equal to</option>
+                                            <option value="GT">Greater than</option>
+                                            <option value="GTE">Greater than or equal to</option>
+                                            <option value="LT">Less than</option>
+                                            <option value="LTE">Less than or equal to</option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <span id="aVarPreUnits2"></span>
+                                    </td>
+                                    <td>
+                                        <div id="analyticsSpinner2"></div>
+                                    </td>
+                                    <td>
+                                        <span id="aVarPostUnits2"></span>
+                                    </td>
+                                    <td>
+                                        <button id="idAnalyticsUpperBtn2" type="button" title="Use Upper Bound">
+                                            <img src="./images/upperbound.png" />
+                                        </button>
+                                    </td>
+                                    <td>
+                                        <button id="idAnalyticsLowerBtn2" type="button" title="Use Lower Bound">
+                                            <img src="./images/lowerbound.png" />
+                                        </button>
+                                    </td>
+                                    <td>
+                                        <button id="idAnalyticsAddBtn2" type="button" title="Add Clause">
+                                            <img src="./images/add.png" />
+                                        </button>
+                                    </td>
+                                    <td>
+                                        <button id="idAnalyticsRemoveBtn2" type="button" title="Remove Clause">
+                                            <img src="./images/remove.png" />
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr id="idTR3">
+                                    <td>
+                                        Value
+                                    </td>
+                                    <td>
+                                        <select id="idNegation3">
+                                            <option value="IS">Is</option>
+                                            <option value="ISNOT">Is not</option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <select id="idRelation3">
+                                            <option value="EQ">Equal to</option>
+                                            <option value="GT">Greater than</option>
+                                            <option value="GTE">Greater than or equal to</option>
+                                            <option value="LT">Less than</option>
+                                            <option value="LTE">Less than or equal to</option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <span id="aVarPreUnits3"></span>
+                                    </td>
+                                    <td>
+                                        <div id="analyticsSpinner3"></div>
+                                    </td>
+                                    <td>
+                                        <span id="aVarPostUnits3"></span>
+                                    </td>
+                                    <td>
+                                        <button id="idAnalyticsUpperBtn3" type="button" title="Use Upper Bound">
+                                            <img src="./images/upperbound.png" />
+                                        </button>
+                                    </td>
+                                    <td>
+                                        <button id="idAnalyticsLowerBtn3" type="button" title="Use Lower Bound">
+                                            <img src="./images/lowerbound.png" />
+                                        </button>
+                                    </td>
+                                    <td>
+                                        <button id="idAnalyticsAddBtn3" type="button" title="Add Clause">
+                                            <img src="./images/add.png" />
+                                        </button>
+                                    </td>
+                                    <td>
+                                        <button id="idAnalyticsRemoveBtn3" type="button" title="Remove Clause">
+                                            <img src="./images/remove.png" />
+                                        </button>
+                                    </td>
+                                </tr>
+                            </table>
+                            <span id="idAnalyticsRBtnPanel" class="actionRBtnPanel">
+                                &nbsp;Match:
+                                <input type="radio" id="idAMatchAll" name="aMatchTypeRadioGrp" value="All" class="noGapRadioBtn" onclick="onChangeMatchType(this);" />
+                                <label for="idAMatchAll">All</label>
+                                <input type="radio" id="idAMatchAny" name="aMatchTypeRadioGrp" value="Any" class="noGapRadioBtn" onclick="onChangeMatchType(this);" />
+                                <label for="idAMatchAny">Any</label>
+                                <!--input type="radio" id="idAMatchOne" name="aMatchTypeRadioGrp" value="One" class="noGapRadioBtn" onclick="onChangeMatchType(this);" />
+                                <label for="idAMatchOne">One</label-->
+                            </span>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+            <div id="analyticsResultsPanel" class="analyticsPanelHidden">
+                <div style="margin:4px;">
+                    <div id="gridVqResults"></div>
+                    <div id="countyMap"></div>
+                    <div id="regionMap"></div>
+                </div>
+                <div id="AnalyticsResultInfo" style="margin:4px;">
+                    <div id="analyticSearchCriteria">
+                        <span id="analyticSearchCriteriaHeader" class="fontBold">Hide Search Criteria</span><br />
+                        <span id="analyticSearchCriteriaList"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="wizardBtnsPanel">
+            <button id="idAnalyticsHelpBtn" type="button" class="wizardLeftBtn">Help</button>
+            <div id="analyticsResultCountPanel"><span id="idAnalyticsResultCountProcessing"  style="display:none;">Result count: Processing... </span><span id="idAnalyticsResultCount" style="display:none;">Result count: </span><span id="idAnalyticsResultCountX" style="display:none;">?</span><span id="idAnalyticsResultCountOutOf" style="display:none;"> out of </span><span id="idAnalyticsResultCountY" style="display:none;">?</span></div>
+            <button id="idAnalyticsRunBtn" type="button" class="wizardRightBtn">Run</button>
+            <button id="idAnalyticsBackBtn" type="button" class="wizardRightBtn">Back</button>
+            <button id="idAnalyticsExportBtn" type="button" class="wizardRightBtn">Export Results</button>
+            <button id="idAnalyticsHMIBtn" type="button" class="wizardRightBtn">HMI Data</button>
+        </div>
+    </div>
+
+    <!-- Analytics More Info Panel -->
+    <div id="analyticsMoreInfoContainer" class="ui-widget-content" onmousedown="bringToFront(this.id)">
+        <div class="ui-widget-header">
+            <h5>More Information</h5>
+            <a onclick="$('#analyticsMoreInfoContainer').hide();"  class="closeBtn">
+                <img src="./images/closepanel.png" />
+            </a>
+        </div>
+        <div id="analyticsMoreInfoPanel" class="analyticsMoreInfoPanel">
+            Please select the type of analytics you wish to run.
+        </div>
+    </div>
+
+    <!-- Analytics Help Panel -->
+    <div id="analyticsHelpContainer" class="ui-widget-content" onmousedown="bringToFront(this.id)">
+        <div class="ui-widget-header">
+            <h5>Help</h5>
+            <a onclick="$('#analyticsHelpContainer').hide();"  class="closeBtn">
+                <img src="./images/closepanel.png" />
+            </a>
+        </div>
+        <div id="analyticsHelpPanel" class="analyticsHelpPanel">
+            <!-- Note: we are not using subdued text here because it hinders readability -->
+            View the <a id="HMIHandbookURL" href="https://www.hudexchange.info/consolidated-plan/" target='_blank' rel="noopener noreferrer">HMI Handbook</a><br />
+            <p>Analytics Descriptions:</p>
+            <ol>
+                <li>
+                    Large Scale Development Opportunities
+                    <ol>
+                        <li>HMI category is 6 or 7</li>
+                        <li>Adjacent to strongest markets where HMI category is 1, 2, or 3</li>
+                        <li>Vacancy Rate is greater than 15%</li>
+                    </ol>
+                </li>
+                <li>
+                    Infill Markets
+                    <ol>
+                        <li>HMI category is 5,6, or 7</li>
+                        <li>Vacancy Rate is less than 10%</li>
+                    </ol>
+                </li>
+                <li>
+                    Challenging Areas for Modest-Income Home Owner Affordability 
+                    <ol>
+                        <li>HMI category is 3,4, or 5</li>
+                        <li>Difference between % Change in Median Home Value (2000-2010) and % Change in Median Household Income (2000-2010) is greater than 50%</li>
+                    </ol>
+                </li>
+                <li>
+                    Challenging Areas for Modest-Income Renter Affordability 
+                    <ol>
+                        <li>HMI category is 3,4, 5 or 6</li>
+                        <li>Difference between % Change in Rent Value (2000-2010) and % Change in Median Household Income (2000-2010) is greater than 30%</li>
+                    </ol>
+                </li>
+                <li>
+                    Appreciating Middle Markets 
+                    <ol>
+                        <li>HMI category is 4, 5, or 6</li>
+                        <li>% Change in Median Home Value is greater than 75%</li>
+                    </ol>
+                </li>
+                <li>
+                    Depreciating Middle Markets
+                    <ol>
+                        <li>HMI category is 4, 5, or 6</li>
+                        <li>% Change in Median Home Value is less than 35%</li>
+                    </ol>
+                </li>
+                <li>
+                    Areas of Concentrated Subsidized Housing
+                    <ol>
+                        <li>HMI category is 5, 6 or 7</li>
+                        <li>% of Subsidized Rental Housing Units is greater than 35%</li>
+                    </ol>
+                </li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- Choose Grantee / Search Results Panel -->
+    <div id="chooseGranteeContainer" class="ui-widget-content" onmousedown="bringToFront(this.id)">
+         <div class="ui-widget-header">
+            <h5>Select a Grantee then click Finish</h5>
+            <a onclick="$('#chooseGranteeContainer').hide();"  class="closeBtn">
+                <img src="./images/closepanel.png"/>
+            </a>
+        </div>
+        <div id="chooseGranteePanel" class="chooseGranteePanel">
+            <div class="chooseGranteeSubPanel" >
+                <select id="listOfGranteesFound" size="10" ondblclick="showCurrentGrantee();">
+                </select>
+                <div class="chooseGranteeBtnPanel">
+                    <button id="idChooseGranteeFinishBtn" type="button" onclick="showCurrentGrantee();">Finish</button>
+                </div>
+            </div>
+        </div>
+    </div>
+ 
+    <!-- Grantee Summary Panel -->
+    <div id="summaryContainer" class="ui-widget-content" onmousedown="bringToFront(this.id)">
+         <div class="ui-widget-header">
+            <h5>Grantee Summary</h5>
+            <a onclick="closeGranteeSummary();"  class="closeBtn">
+                <img src="./images/closepanel.png"/>
+            </a>
+        </div>
+        <div id="granteeSummaryPanel" class="granteeSummaryPanel">
+            <div id="gsNoGranteePanel" class="gsNoGranteeSubPanel">
+                <div class="gsText">
+                    <div class="gsLabel">Please use the search tools to find and select a Grantee...</div>
+                </div>
+            </div>
+            <div id="gsSubPanelMain" class="gsSubPanel">
+                <div class="gsText">
+                    <div class="gsLabel">Name:</div>
+                    <div id="gsMainName" class="gsValue"></div>
+                </div>
+                <div class="gsText">
+                    <div class="gsLabel">Program Year:</div>
+                    <div id="gsMainProgramYear" class="gsValue"></div>
+                </div>
+                <div class="gsText">
+                    <div class="gsLabel">CDBG Amount:</div>
+                    <div id="gsMainCdbgAmount" class="gsValue"></div>
+                </div>
+                <div class="gsText">
+                    <div class="gsLabel">HOME Amount:</div>
+                    <div id="gsMainHomeAmount" class="gsValue"></div>
+                </div>
+                <div class="gsText">
+                    <div class="gsLabel">ESG Amount:</div>
+                    <div id="gsMainEsgAmount" class="gsValue"></div>
+                </div>
+                <div class="gsText">
+                    <div class="gsLabel">HOPWA Amount:</div>
+                    <div id="gsMainHopwaAmount" class="gsValue"></div>
+                </div>
+            </div>
+            <div id="gsSubPanelCoC" class="gsSubPanel">
+                <div class="gsText">
+                    <div class="gsLabel">Name:</div>
+                    <div id="gsCoCName" class="gsValue"></div>
+                </div>
+                <div class="gsText">
+                    <div class="gsLabel">Program Year:</div>
+                    <div id="gsCoCProgramYear" class="gsValue"></div>
+                </div>
+                <div class="gsText">
+                    <div class="gsLabel">Code:</div>
+                    <div id="gsCoCCode" class="gsValue"></div>
+                </div>
+                <div class="gsText">
+                    <div class="gsLabel">Pro Rata Need:</div>
+                    <div id="gsCoCProRataNeed" class="gsValue"></div>
+                </div>
+            </div>
+            <div id="gsSubPanelUGLG" class="gsSubPanel">                
+                <div class="gsText">
+                    <div class="gsLabel">UGLG Name:</div>
+                    <div id="gsUGLGName" class="gsValue"></div>
+                </div>
+            </div>
+           <div id="gsSubPanelDRGR" class="gsSubPanel">                
+                <div class="gsText">
+                    <div class="gsLabel">Grantee Name:</div>
+                    <div id="gsDRGRName" class="gsValue"></div>
+                </div>
+                <div class="gsText">
+                    <div class="gsLabel">Population:</div>
+                    <div id="gsDRGRPopulation" class="gsValue"></div>
+                </div>
+                <div class="gsText">
+                    <div class="gsLabel">Low-mod population:</div>
+                    <div id="gsDRGRLowmod" class="gsValue"></div>
+                </div>
+                <div class="gsText">
+                    <div class="gsLabel">Total of CDBG-DR Awards:</div>
+                    <div id="gsDRGRTotal" class="gsValue"></div>
+                </div>
+                <div class="gsText">
+                    <div class="gsLabel">Total CDBG-DR Draws Across Awards:</div>
+                    <div id="gsDRGRDrawdown" class="gsValue"></div>
+                </div>
+                <div class="gsText">
+                    <div class="gsLabel">Total CDBG-DR Funds Available Across Awards:</div>
+                    <div id="gsDRGRAvailable" class="gsValue"></div>
+                </div>
+                <div class="gsText">
+                    <div class="gsLabel">CDBG-DR Awards:</div>
+                    <div id="gsDRGRCount" class="gsValue"></div>
+                </div>
+            </div>
+            <div id="granteeSummaryBtnPanel" class="granteeSummaryBtnPanel">
+                <button id="exportBtn" type="button">Export...</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Layer Configuration Panel -->
+    <div id="layerconfigContainer" class="ui-widget-content" onmousedown="bringToFront(this.id)">
+        <div class="ui-widget-header">
+            <h5 id="layerConfigContainerTitle">Layer Configuration</h5>
+            <a onclick="$('#layerconfigContainer').hide();"  class="closeBtn">
+                <img src="./images/closepanel.png"/>
+            </a>
+        </div>
+        <div id="layerConfigPanel" >            
+            <!-- Slider for adjusting transparency-->
+            <div class="singleLineContainer">
+                <div style="float:left">Transparent</div>
+                <div style="float:right">Opaque</div>
+            </div>
+            <div id="transSlider"></div>
+            <br />
+
+            <div style="padding-bottom:0.3em;">
+                <fieldset id="idApplyAllDiv" >
+                    <legend>Data</legend>
+                    <!-- Show thematic data layer-->
+                    <div id="idThematicSourceDiv" >Show thematic data by: 
+                        <select id="thematicSourceSelect"></select>                
+                    </div>
+
+                    <div id="idSymbologyDiv" >Base map symbology/legend on characteristics of: 
+                        <div class="singleLineContainer">
+                            <input type="radio" id="idNationalRadioBtn" name="NaturalBreaksRadioGroup" 
+                                class="noGapRadioBtn" value="national" onclick="onClickSymbologyRadioBtn(this);"/>
+                            <label for="idNationalRadioBtn">National data</label>
+                            <input type="radio" id="idRegionalRadioBtn" name="NaturalBreaksRadioGroup" 
+                                class="noGapRadioBtn" value="regional" onclick="onClickSymbologyRadioBtn(this);"/>
+                            <label for="idRegionalRadioBtn">Regional data</label>
+                            <input type="radio" id="idGranteeRadioBtn" name="NaturalBreaksRadioGroup" 
+                                class="noGapRadioBtn" value="grantee" onclick="onClickSymbologyRadioBtn(this);"/>
+                            <label for="idGranteeRadioBtn">Grantee jurisdiction data</label>
+                        </div>
+                        <button id="idApplyAllLayersBtn" type="button">Apply to all layers</button>
+                    </div>
+                </fieldset>
+            </div>
+
+            <!-- Year range slider and apply all-->
+            <div id="showDataFromYearRange" >
+                <div >Show data from: 
+                    <select id="dataLayerSelect" ></select>
+                    <input type="hidden" id="dataLayerOption0" value="" />
+                    <input type="hidden" id="dataLayerOption1" value="" />
+                    <input type="hidden" id="dataLayerOption2" value="" />
+                </div>
+                <div id="yearRangeLabel" >Select year range: 
+                    <span id="yearStart"></span> - 
+                    <span id="yearEnd"></span>
+                </div>
+                <div id="yearRangeSlider"></div>
+                <div id="applyAllContainer" style="margin:8px;">
+                    <!--input id="applyAllCheckBox" /> 
+                    <label for="applyAllCheckBox">Apply to all</label-->
+                    <button id="idApplyAllLayersBtn2" type="button">Apply to all</button>
+                </div>
+            </div>
+
+            <!-- Classification -->
+            <div id="classificationTool" >
+                <div>Classification type: 
+                    <select id="idNumberOfClassBreaks"></select>
+                    <select id="idTypeOfClassBreaks"></select>
+                </div>
+                <div id="classBreak1">Class break 1: less than or equal to 
+                    <input id="classBreak11" type="text"/>
+                </div>
+                <div id="classBreak2">Class break 2: from 
+                    <input id="classBreak21" type="text" disabled="disabled"/> to 
+                    <input id="classBreak22" type="text" />
+                </div>
+                <div id="classBreak3">Class break 3: from 
+                    <input id="classBreak31" type="text" disabled="disabled" /> to 
+                    <input id="classBreak32" type="text" />
+                </div>
+                <div id="classBreak4">Class break 4: from 
+                    <input id="classBreak41" type="text" disabled="disabled" /> to 
+                    <input id="classBreak42" type="text" />
+                </div>
+                <!-- note this one doubles as the last break if less than 5 breaks -->
+                <div id="classBreakLast">Class break 
+                    <span id="lastClassNum"></span>: greater than &nbsp;
+                    <input id="classBreak51" type="text" disabled="disabled" />
+                </div>
+                <div>
+                    <span style="visibility:collapse">Class break 5:</span>
+                    <span id="idClassBreaksUnits"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload Panel -->
+    <div id="uploadContainer" class="ui-widget-content hidden" onmousedown="bringToFront(this.id)">
+        <div class="ui-widget-header">
+            <h5 id="H1">Upload CSV/Excel XLSX File and Mapping</h5>
+            <a onclick="$('#uploadContainer').hide();"  class="closeBtn">
+                <img src="./images/closepanel.png"/>
+            </a>
+        </div>
+        <div id="uploadPanel">
+            <div id="uploadPanelBox">
+                <div class="singleLineContainer" style="padding-top: 4px;">
+                    &nbsp;Select a map point symbol:
+                </div>
+                <div id="pointSymbolPicker">
+                    <select id="image-picker" ></select>
+                </div>                
+                <div class="singleLineContainer">
+                    <div>
+                        &nbsp;Layer name:
+                        <input type="text" id="uploadInputLayerName" size="35" />
+                        <input type="hidden" id="uploadInputLayerNameStored" value="" />
+                    </div>
+                </div>
+                <div class="singleLineContainer" style="padding-top: 4px;">
+                    &nbsp;Select data type and upload file:
+                </div>                
+                <form id="uploadXlsxForm" action="uploadXlsxForm" style='padding: 0px 2px 2px 2px;' method="post" enctype="multipart/form-data">
+                     <div class="singleLineContainer">
+                        <div>
+                            &nbsp;Addresses in Excel XLSX format:
+                        <input type="file" name="data" id="xlsxFile" size="35" />
+                        </div>
+                    </div>
+                </form>
+                <form id="uploadForm" style='padding: 4px 4px 2px 4px;' method="post" enctype="multipart/form-data">
+                    
+                    <div class="singleLineContainer">
+                        <div>
+                            &nbsp;Lat, lons in CSV format:
+                        <input type="file" name="data" id="inFile" size="35" />
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="wizardBtnsPanel">
+            <button id="uploadHelpBtn" type="button" class="wizardLeftBtn">Help</button>            
+        </div>
+        </div>
+    </div>
+
+    <!-- Upload Help Panel -->
+    <div id="uploadHelpContainer" class="ui-widget-content" onmousedown="bringToFront(this.id)">
+        <div class="ui-widget-header">
+            <h5>Help</h5>
+            <a onclick="$('#uploadHelpContainer').hide();"  class="closeBtn">
+                <img src="./images/closepanel.png"/>
+            </a>
+        </div>
+        <div id="uploadHelpPanel" class="helpPanel">
+             <p><b>Required File Formats</b></p><p><b>For Address Data (no Latitude/Longitude):<br/>&#xA0;
+    XLSX Files Only:</b></p><p>Data must be in the first sheet of the workbook in an Excel XLSX file.</p><p>First Row, First four fields must be:<br/>
+Cell A1: "Address", Cell B1: "City", Cell C1: "State" Cell D1: "Zip"<br/>
+Enter data beginning on second row
+</p><p><b>For Geocoded Data with Latitude/Longitude:<br/>&#xA0;
+CSV Files Only:</b></p><p>First element of first row: "Latitude"<br/>
+Second element of first row: "Longitude"<br/>
+Enter data beginning on second row
+</p>
+<p>Some icons courtesy of Icons-Land (www.icons-land.com)</p>
+        </div>
+    </div>
+
+    <!--Upload Info Panel -->
+    <div id="UploadInfoContainer" class="ui-widget-content" onmousedown="bringToFront(this.id)">
+        <div class="ui-widget-header">
+            <h5 id="H2">Upload Excel XLSX Info</h5>
+            <a onclick="$('#UploadInfoContainer').hide();"  class="closeBtn">
+                <img src="./images/closepanel.png"/>
+            </a>
+        </div>
+        <div id="uploadInfoPanel" >
+            <div id="progressbarImg">
+                <!--<img src="images/progress_bar_small.gif" style="width:98%; height:12px; padding-right:5px;"/><br />-->
+                <div id="progressbar" style="height:14px;"></div>
+                <p class="uploadHelpPanel" style="padding-left:5px;width:100%;">Uploading and processing <span id="progressNumber"></span></p>
+            </div>
+            <div id="uploadResult" class="uploadHelpPanel">
+               Total upload records: <span id="uploadTotal"></span>
+               <br />
+               Mapped records: <span id="uploadMapped"></span> 
+               <br />
+               Missing records: <span id="uploadMissing"></span> 
+               <br />
+               <p id="uploadDownloadLink">Download the updated Excel file from <span id="excelDownloadUrl">here</span>.</p> 
+            </div>            
+        </div>
+    </div>  
+    
+</body>
+</html>

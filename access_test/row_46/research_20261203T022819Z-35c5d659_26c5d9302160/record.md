@@ -63,3 +63,7 @@ The [local validation](validate.py) passed all 24 required field labels and none
 ## Current access finding
 
 Both destination HEAD requests returned HTTP 403. Range requests returned HTTP 206. The 2024 Arrest Master File advertises 39,597,251 bytes; no arrest counts were downloaded. The 1,830,410-byte Vermont incident archive contains 1,504 suspected-drug rows. Preserve the 340 literal quantities of 1.000 with unit Not Reported. Verify national coverage and the 2021 transition if selected. See the [verified follow-up](../research_20261203T193537Z-9fe6a610_dedc04fa9170/supplement.md) for the requests, terms and checks. Earlier tests above are retained as history.
+
+## Release evidence reviewed December 3, 2026
+
+The national arrest selector lists nine in-period years. Only the 2024 arrest and Vermont incident files have verified sizes. The 58 jurisdiction codes do not establish 522 available state-year archives. Q-019 covers the two specified signed-link tests. Check the unsigned participation inventory for actual selectable years; do not extrapolate sizes or expand the signed-link authorization. [Sources and checks](../research_20261203T193537Z-9fe6a610_b68a704a5bb7/supplement.md).

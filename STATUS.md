@@ -206,23 +206,31 @@ The owner uploaded `CAINC35.zip` in `ed6fd84`. It is 22,604,331 bytes. Do not co
 
 Q-020: Luke supplied the correct version 17 original. Its size and MD5 match Harvard Dataverse. The manual test passed. The retrieval time has no stated zone. Automated retrieval and other versions remain untested. Q-030 and Q-031 authorize public Release assets for rows 18 and 47 respectively, if selected. No live upload is authorized now. Q-032 (CMS Provider of Services file) and Q-033 (historical FCC Form 477) concern storage for collection only. Next, review the scale of the national FBI arrest and state incident archives against the retained selectors and 2024 receipts. Do not assume that the single Vermont file represents the national size. No fixed source list is approved.
 
+## Latest access-test findings
+
+- **Row 43:** The May 2018 guide identifies CHAS cost-burden measures but does not date the tested county layer. County metadata returned 404; the configuration returned an empty 200 and the HUD User sitemap an empty 202. The public-domain HUD GIS route stands. Seek a dated county release manifest rather than assigning the guide date. [Evidence](access_test/row_43/research_20261203T193537Z-9fe6a610_2f3b8a8a8914/supplement.md).
+
+- **Row 44:** HUD announced the 2016 edition on November 17, 2016. It reported 138 full and 72 partial unsheltered counts in the 2021 edition. The District of Columbia report retains em dashes in omitted breakdowns. HUD publication terms cover the report. The 2016 landing page and annual roster selector returned 404. Seek a new official roster or file index. Do not treat missing unsheltered breakdowns as zeros. [Evidence](access_test/row_44/research_20261203T193537Z-9fe6a610_719f8fe08b74/supplement.md).
+
+- **Row 46:** The national arrest selector lists nine in-period years. Only the 2024 arrest and Vermont incident files have verified sizes. The 58 jurisdiction codes do not establish 522 available state-year archives. Q-019 covers the two specified signed-link tests. Check the unsigned participation inventory for actual selectable years; do not extrapolate sizes or expand the signed-link authorization. [Evidence](access_test/row_46/research_20261203T193537Z-9fe6a610_b68a704a5bb7/supplement.md).
+
 <!-- substancenet-supervisor-status:start -->
 ## Supervisor Status
 
 - **State:** running
 - **Run:** 20261203T193537Z-9fe6a610
-- **Updated (UTC):** 2026-12-03T20:17:57.592994+00:00
-- **Completed work units:** 6
-- **Source progress:** 61/61 investigated; 51 Ready; 8 Deferred; 1 Needs Luke; 0 No route; 1 Out
+- **Updated (UTC):** 2026-12-03T20:24:31.915390+00:00
+- **Completed work units:** 7
+- **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
 - **Run report path:** results/20261203T193537Z-9fe6a610.md
-- **Run API estimate:** $16.308722
-- **Project API estimate:** $125.112430
+- **Run API estimate:** $19.819686
+- **Project API estimate:** $128.623394
 
 **Latest source investigations (subject to coordinator review)**
 
-Row 26: complete. Verified no CMS NPPES monthly provider snapshot dated January 2017–December 2025 and no preceding full release. Two official CMS documentation pages returned HTTP 200 but provided no historical snapshot inventory. The June 2016 link is for aggregate enumeration statistics, not provider records. The November 2026 ZIP advertises 1,130,479,129 bytes and fits in one GitHub Release asset. The 123.22 GB figure for 108 monthly files plus a baseline is a current-size scenario, not measured historical storage. Offline validation reproduced the calculations and found no residual detected credentials in the public artifacts. No ZIP body was requested. Defer a storage ruling until dated originals and their sizes are verified.
-Row 29: complete. Validated 10 retained receipts and obtained 24 new CMS metadata responses without downloading bulk data. CMS advertises 3,203,754,769 bytes for 29 of the 69 listed in-period CSVs; 40 remain unsized. The full payload is estimated at 8.92 GB, not measured. The 21-file Q4-only option is fully sized at 2,695,733,452 advertised bytes and omits 48 quarterly files. The supplement compares all four storage options and recommends unchanged public GitHub Release assets if Luke selects the full source. Original publication dates, qualifying predecessors, and the conflicting Q1 2025 QIES filename remain unverified. The offline validator reproduced both generated files byte for byte.
-Row 50: partial. Source API-call limit reached. Preserved artifacts require review.
+Row 43: partial. Source API-call limit reached. Preserved artifacts require review.
+Row 44: complete. HUD’s November 17, 2016 announcement verifies the latest annual Point-in-Time edition found before January 2017. Its reference period was one night in late January 2016. HUD released the January 2021 edition on February 4, 2022, and documented the unsheltered-count waiver, 138 full counts, and 72 partial counts. The District of Columbia report confirmed published totals, em dashes in omitted breakdowns, and a different Safe Haven category from the 2025 report. The 2016 redirect destination and annual roster selector returned HTTP 404, so the original 2016 workbook and national rosters remain unverified. Validated 24 receipts and 22 saved responses. Two incidental credential-bearing originals were quarantined before redaction. No bulk data were fetched.
+Row 46: complete. The retained FBI selector lists nine in-scope Arrest Master File years. Only 2024 has a verified size: 39,597,251 bytes from range headers, with no archive body downloaded. Vermont 2024 is the only verified incident archive, at 1,830,410 bytes. The incident lookup contains 58 codes, but the participation inventory was not retained, so 522 is only a nine-year ceiling on possible path combinations, not a file count. Total collection size and the largest file remain unknown. The supplement documents storage options and what to measure before asking for a ruling. Offline checks reproduced the results and verified the Vermont ZIP. No network requests ran.
 
 **Reason**
 

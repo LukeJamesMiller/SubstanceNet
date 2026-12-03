@@ -83,3 +83,7 @@ The sidecars link each original to its exact address, retrieval time and SHA-256
 [hudpub]: https://www.hud.gov/sites/documents/webpubstandards.pdf
 [hudgov]: https://www.hud.gov/sites/documents/webpoliciesmgmtstructure.pdf
 [esriterms]: https://www.esri.com/en-us/legal/terms/web-site-service
+
+## Release evidence reviewed December 3, 2026
+
+The May 2018 guide identifies CHAS cost-burden measures but does not date the tested county layer. County metadata returned 404; the configuration returned an empty 200 and the HUD User sitemap an empty 202. The public-domain HUD GIS route stands. Seek a dated county release manifest rather than assigning the guide date. [Sources and checks](../research_20261203T193537Z-9fe6a610_2f3b8a8a8914/supplement.md).

@@ -106,3 +106,7 @@ g++ -std=c++17 $(pkg-config --cflags poppler) inspect_pdf.cc -o inspect_pdf $(pk
 PYTHONDONTWRITEBYTECODE=1 python3 validate.py dc-inspection.txt guide-inspection.txt
 rm inspect_pdf dc-inspection.txt guide-inspection.txt
 ```
+
+## Release evidence reviewed December 3, 2026
+
+HUD announced the 2016 edition on November 17, 2016. It reported 138 full and 72 partial unsheltered counts in the 2021 edition. The District of Columbia report retains em dashes in omitted breakdowns. HUD publication terms cover the report. The 2016 landing page and annual roster selector returned 404. Seek a new official roster or file index. Do not treat missing unsheltered breakdowns as zeros. [Sources and checks](../research_20261203T193537Z-9fe6a610_719f8fe08b74/supplement.md).
