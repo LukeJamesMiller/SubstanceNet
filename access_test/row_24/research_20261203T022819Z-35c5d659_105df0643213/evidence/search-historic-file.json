@@ -1,0 +1,7 @@
+{
+  "address": "https://search.cdc.gov/srch/internet/browse2?wt=json&q=%22Atlas+Plus+Historic+Data+Extract%22+OR+%22historic+data+extract%22+OR+%22AtlasPlusHistorical%22&rows=12&fl=title%2Curl%2Cdescription%2Cdate&fq=url%3A%2Acdc.gov%2A+AND+%28url%3A%2Anchhstp%2A+OR+url%3A%2Aatlas%2A%29",
+  "method": "GET",
+  "user_agent": "SubstanceNet-collector (research dataset; University of Missouri-Kansas City)",
+  "utc": "2026-12-03T02:56:55+00:00",
+  "error": "TimeoutError: The read operation timed out"
+}

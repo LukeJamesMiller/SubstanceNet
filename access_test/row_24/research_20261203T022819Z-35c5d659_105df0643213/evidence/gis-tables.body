@@ -1,0 +1,1651 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <meta
+      name="description"
+      content="NCHHSTP AtlasPlus Tables page gives you the power to query data reported to CDC’s National Center for HIV/AIDS, Viral Hepatitis, STD, and TB Prevention (NCHHSTP)."
+    />
+    <meta
+      name="keywords"
+      content="CDC, AtlasPlus, NCHHSTP AtlasPlus, surveillance, database, data, trends, map, Social Media, tuberculosis, TB, viral hepatitis, hepatitis, STD, sexually transmitted diseases, gonorrhea, syphilis, chlamydia, HIV, AIDS, HIV/AIDS, query, diagnoses, deaths, rate, cases, social determinants, health, data, visualization, GIS, minority, equity, disparities, determinants, statistics, incidence, prevalence, interactive, query, tables, charts, graphs"
+    />
+
+    <title>AtlasPlus - Tables</title>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="Scripts/vendor.bundle.js"></script>
+    <!--4/11/18 moved main.bundle.js to bottom of page. See comment at the bottom-->
+
+    
+      <!-- DMAT -->
+    <meta property="cdc:pagetype" content="Web Page" />
+    <script src="https://oadc-dmb-dev.cdc.gov/JScript/dmat/cdc-dmat.js?tools=n"></script>
+
+
+
+    <meta property="cdc:level1" content="NCHHSTP">
+    <meta property="cdc:level2" content="NCHHSTP OD" />
+    <meta property="cdc:level3" content="NCHHSTP" />
+    <meta property="cdc:level4" content="NCHHSTP Atlas" />
+    <meta property="cdc:level5" content="NCHHSTP Atlas App" />
+    <meta property="cdc:level6" content="NCHHSTP AtlasPlus v2.0" />
+
+    <!-- /DMAT -->
+
+
+    
+  
+                                <script>!function(a){var e="https://s.go-mpulse.net/boomerang/",t="addEventListener";if("False"=="True")a.BOOMR_config=a.BOOMR_config||{},a.BOOMR_config.PageParams=a.BOOMR_config.PageParams||{},a.BOOMR_config.PageParams.pci=!0,e="https://s2.go-mpulse.net/boomerang/";if(window.BOOMR_API_key="4CSCH-QHGAX-MWU9R-BBZF8-D972U",function(){function n(e){a.BOOMR_onload=e&&e.timeStamp||(new Date).getTime()}if(!a.BOOMR||!a.BOOMR.version&&!a.BOOMR.snippetExecuted){a.BOOMR=a.BOOMR||{},a.BOOMR.snippetExecuted=!0;var i,_,o,r=document.createElement("iframe");if(a[t])a[t]("load",n,!1);else if(a.attachEvent)a.attachEvent("onload",n);r.src="javascript:void(0)",r.title="",r.role="presentation",(r.frameElement||r).style.cssText="width:0;height:0;border:0;display:none;",o=document.getElementsByTagName("script")[0],o.parentNode.insertBefore(r,o);try{_=r.contentWindow.document}catch(O){i=document.domain,r.src="javascript:var d=document.open();d.domain='"+i+"';void(0);",_=r.contentWindow.document}_.open()._l=function(){var a=this.createElement("script");if(i)this.domain=i;a.id="boomr-if-as",a.src=e+"4CSCH-QHGAX-MWU9R-BBZF8-D972U",BOOMR_lstart=(new Date).getTime(),this.body.appendChild(a)},_.write("<bo"+'dy onload="document._l();">'),_.close()}}(),"".length>0)if(a&&"performance"in a&&a.performance&&"function"==typeof a.performance.setResourceTimingBufferSize)a.performance.setResourceTimingBufferSize();!function(){if(BOOMR=a.BOOMR||{},BOOMR.plugins=BOOMR.plugins||{},!BOOMR.plugins.AK){var e=""=="true"?1:0,t="",n="novijgsfyajfy2yq3isq-f-c76aede0c-clientnsv4-s.akamaihd.net",i="false"=="true"?2:1,_={"ak.v":"41","ak.cp":"951760","ak.ai":parseInt("610161",10),"ak.ol":"0","ak.cr":2,"ak.ipv":4,"ak.proto":"http/1.1","ak.rid":"79c08022","ak.r":49626,"ak.a2":e,"ak.m":"dscb","ak.n":"essl","ak.cport":50650,"ak.gh":"23.52.98.206","ak.quicv":"","ak.tlsv":"tls1.3","ak.0rtt":"","ak.0rtt.ed":"","ak.csrc":"-","ak.acc":"bbr","ak.t":"1796266533","ak.ak":"hOBiQwZUYzCg5VSAfCLimQ==DYaiZihZOo+2s6fUOTc3QQkaql8T6wt5z/yWd32J52e9pVMze7KAU3rYbx6UW/vz0nDvFl30oDxhUw43/WIjParhwEPryJML/Q8gy0MKVoNnQDW3eSfTL/+HYpWK3RYXQPaDu5lr3D9LPm4sxuplLWwgFKPmCbWakAsldZTxJ1iU6btTkzf0J3uncAfLaL4SN/shsv3tuXLzilLCZwizUceASZiQdpVbmncDj0wq2lbNHvee8CWgGy0csIx+dPTyCcbb7f1by0P3K5u7YA5N1BGJDsNHBDoNQCk+hFujN+HMRNVe2QZ/bbBs40Bc8FFWhf3eh6CAkDwb1r+B5qixDdkaaE5wD+UV2CJVaKG40xWkCYMAS/dAy+On7+8gajSYM5Ov2FI1+TjCZ+f6RqpnvRmX6YwGDi5g+xybUi0Bd0Y=","ak.pv":"29","ak.dpoabenc":"","ak.tf":i};if(""!==t)_["ak.ruds"]=t;var o={i:!1,av:function(e){var t="http.initiator";if(e&&(!e[t]||"spa_hard"===e[t]))_["ak.feo"]=void 0!==a.aFeoApplied?1:0,BOOMR.addVar(_)},rv:function(){var a=["ak.cport","ak.cr","ak.csrc","ak.gh","ak.ipv","ak.m","ak.n","ak.ol","ak.proto","ak.quicv","ak.tlsv","ak.0rtt","ak.0rtt.ed","ak.r","ak.acc","ak.t","ak.tf"];BOOMR.removeVar(a)}};BOOMR.plugins.AK={akVars:_,akDNSPreFetchDomain:n,init:function(){if(!o.i){var a=BOOMR.subscribe;a("before_beacon",o.av,null,null),a("onbeacon",o.rv,null,null),o.i=!0}return this},is_complete:function(){return!0}}}}()}(window);</script></head>
+  <body>
+    <div id="device-indicator"></div>
+    <h1 style="display: none" aria-hidden="true">
+      NCHHSTP AtlasPlus Tables Page
+    </h1>
+    <noscript>
+      <style type="text/css">
+        .content {
+          display: none;
+        }
+
+        #leftAside {
+          display: none;
+        }
+
+        div {
+          padding: 10px;
+        }
+      </style>
+      <div>
+        <span style="color: red"
+          >JavaScript is not enabled. Please enable JavaScript in your browser
+          to use NCHHSTP AtlasPlus.</span
+        >
+      </div>
+    </noscript>
+ 
+    </div>
+    <span id="omnitureInteractionsUrl">
+      <script>
+        var omnitureInteractionsUrl =
+          "//cdc.112.2o7.net/b/ss/cdcgov/1/H.21--NS/0?cl=session&j=1.0&c41=NCHHSTP AtlasPlus&c40=[c40]&i=[i]";
+      </script>
+    </span>
+
+    <aside id="leftAside" class="left-panel collapsed"></aside>
+    <!--Main Content Start -->
+    <section class="content">
+      <!-- Header -->
+      <header class="top-head container-fluid">
+        <div class="row logoArea">
+          <div class="col-xs-6 col-sm-6 col-md-6">
+            <a
+              href="https://www.cdc.gov"
+              target="_blank"
+              class="imgLogo"
+              data-original-title=""
+              title=""
+            >
+              <img
+                class="cdc-logo hidden-xs hidden-sm"
+                alt="CDC Logo"
+                src="img/cdc-logo-text.svg"
+              />
+              <img
+                class="cdc-logo2 hidden-md hidden-lg hidden-xl"
+                alt="CDC Logo Small"
+                src="img/cdc-logo-notext.svg"
+              />
+            </a>
+          </div>
+          <div class="col-xs-6 col-sm-6 col-md-6">
+            <a
+              class="pull-right"
+              href="https://www.cdc.gov/nchhstp/about/atlasplus.html"
+              target="_blank"
+            >
+              <img
+                class="atlas-plus-logo"
+                alt="NCHHSTP AtlasPlus Logo"
+                src="img/atlas-plus-logo.png"
+              />
+            </a>
+          </div>
+        </div>
+      </header>
+      <!-- Header Ends -->
+      <!-- Page Content Start -->
+      <!-- ================== -->
+
+      <div class="wraper content-wrapper container-fluid">
+        <div class="flexcontainer">
+          <div class="flexitem flexone"></div>
+
+          <div class="flexitem">
+            <button id="btnWhatsNew" class="btn btn-link dummyFocus">
+              What's New
+            </button>
+          </div>
+          <div class="flexitem">
+            <button id="btnFAQ" class="btn btn-link dummyFocus">FAQ</button>
+          </div>
+          <div class="flexitem">
+            <button id="btnFootnotes" class="btn btn-link dummyFocus">
+              Technical notes
+            </button>
+          </div>
+          <div class="flexitem">
+            <button id="btnGlossary" class="btn btn-link dummyFocus">
+              Glossary
+            </button>
+          </div>
+          <div class="flexitem">
+            <button id="btnFeedback" class="btn btn-link dummyFocus">
+              Contact us
+            </button>
+          </div>
+        </div>
+        <div class="col-xs-12 nav-bttns">
+          <button
+            type="button"
+            class="btn bttn-color m-b-5"
+            data-page="https://www.cdc.gov/nchhstp/about/atlasplus.html"
+          >
+            Home
+          </button>
+          <button
+            type="button"
+            class="btn bttn-color m-b-5"
+            data-page="charts.html"
+          >
+            Charts
+          </button>
+          <button
+            type="button"
+            class="btn bttn-color m-b-5"
+            data-page="maps.html"
+          >
+            Maps
+          </button>
+          <button
+            type="button"
+            class="btn bttn-color m-b-5 hidden-xs hidden-sm hidden-md active"
+          >
+            Tables
+          </button>
+        </div>
+      </div>
+      <!-- Pane1 Content Starts -->
+
+      <div id="pane1" class="map1Container">
+        <!--<div class="wraper content-wrapper container-fluid">
+                        <div class="col-xs-12 page-title">
+                            <h3 id="mapLeftTitle" class="title"></h3>
+                        </div>
+                    </div>-->
+        <div id="mapContent" class="col-lg-12">
+          <div class="portlet">
+            <!-- /primary heading -->
+            <nav class="navbar navbar-title">
+              <span class="overflow" id="tableTitle"></span><br />
+              <a id="ancMore" class="pull-right" href="javascript:;"
+                >Show more</a
+              >
+            </nav>
+            <div class="portlet-body">
+              <div id="queryPanel" class="row-fluid">
+                <div class="col-md-9 col1">
+                  <div id="wizardQT">
+                    <h3>Indicator</h3>
+                    <section>
+                      <p class="help-block">Please make a selection</p>
+                      <fieldset>
+                        <legend style="display: none">
+                          Select disease or SDOH
+                        </legend>
+                        <label class="radio-inline" for="rbDisease"
+                          ><input
+                            type="radio"
+                            aria-label="Disease"
+                            name="rbDiseaseType"
+                            id="rbDisease"
+                            value="0"
+                            checked
+                          />Disease</label
+                        >
+                        <label class="radio-inline" for="rbSDH"
+                          ><input
+                            type="radio"
+                            aria-label="Social Determinants of Health among the U.S. population "
+                            name="rbDiseaseType"
+                            id="rbSDH"
+                            value="1"
+                          />Social Determinants of Health among the U.S.
+                          population
+                        </label>
+                      </fieldset>
+
+                      <div id="secDisease">
+                        <p class="help-block">
+                          Select one or more indicators. Some indicators are not
+                          comparable. If a valid comparison is not available,
+                          the option will be greyed out.
+                        </p>
+                        <p class="help-block">
+                          * <i>County data are available</i>
+                        </p>
+                        <p class="help-block">
+                          <sup>&Dagger;</sup> <i>Region data are available</i>
+                        </p>
+                        <p class="help-block">
+                          &yen;
+                          <i
+                            >Region data are available but cannot be displayed
+                            with other indicators at this time. To view region
+                            data, select only one indicator with this symbol.</i
+                          >
+                        </p>
+                        <p class="help-block">
+                          ^
+                          <i
+                            >Metropolitan Statistical Area (MSA) data are
+                            available</i
+                          >
+                        </p>
+
+                        <div id="divDiseases">
+                          <div class="col-md-5" id="hivSelections">
+                            <div class="panel panel-info">
+                              <div class="panel-heading">
+                                <div class="checkbox" style="display: inline">
+                                  <label class="checkbox-inline" for="cbHIVAll"
+                                    ><input
+                                      aria-label="HIV Select All"
+                                      class="checkbox-inline noSelect"
+                                      type="checkbox"
+                                      name="cbHIVAll"
+                                    />&nbsp;HIV epidemiology</label
+                                  >
+                                </div>
+                                <button
+                                  id="hivNotes1"
+                                  href="javascript:;"
+                                  class="btn btn-link"
+                                >
+                                  Footnote(s)
+                                </button>
+                              </div>
+                              <div class="panel-body">
+                                <fieldset>
+                                  <legend style="display: none">
+                                    Select HIV indicators
+                                  </legend>
+                                  <div id="divHIV" class="columns"></div>
+                                </fieldset>
+                              </div>
+                            </div>
+
+                            <div class="panel panel-info">
+                              <div class="panel-heading" id="hover_cbEstHIVAll">
+                                <div class="checkbox" style="display: inline">
+                                  <label
+                                    class="checkbox-inline"
+                                    for="cbEstHIVAll"
+                                  >
+                                    <input
+                                      aria-label="Estimated HIV Incidence and Prevalence Select All"
+                                      class="checkbox-inline noSelect"
+                                      type="checkbox"
+                                      name="cbEstHIVAll"
+                                    />Estimated HIV Incidence and Prevalence
+                                  </label>
+                                </div>
+                              </div>
+                              <div class="panel-body">
+                                <fieldset>
+                                  <legend style="display: none">
+                                    Select HIV indicators
+                                  </legend>
+                                  <div id="divEstHIV" class="columns"></div>
+                                </fieldset>
+                              </div>
+                            </div>
+
+                            <div class="panel panel-info">
+                              <div class="panel-heading">
+                                <div class="checkbox" style="display: inline">
+                                  <label
+                                    class="checkbox-inline"
+                                    for="cbPrevHIVAll"
+                                  >
+                                    <input
+                                      aria-label="Estimated HIV Incidence and Prevalence Select All"
+                                      class="checkbox-inline noSelect"
+                                      type="checkbox"
+                                      name="cbPrevHIVAll"
+                                    />HIV prevention and care
+                                  </label>
+                                </div>
+                              </div>
+                              <div class="panel-body">
+                                <fieldset>
+                                  <legend style="display: none">
+                                    Select HIV indicators
+                                  </legend>
+                                  <div id="divPrevHIV" class="columns"></div>
+                                </fieldset>
+                              </div>
+                            </div>
+
+                            <div class="panel panel-info">
+                              <div class="panel-heading">
+                                <div class="checkbox" style="display: inline">
+                                  <label class="checkbox-inline" for="cbMMPAll">
+                                    <input
+                                      aria-label="MMP Select All"
+                                      class="checkbox-inline noSelect"
+                                      type="checkbox"
+                                      name="cbMMPAll"
+                                    />Quality of life and SDOH among people with
+                                    HIV
+                                  </label>
+                                </div>
+                              </div>
+                              <div class="panel-body">
+                                <fieldset>
+                                  <legend style="display: none">
+                                    Select HIV indicators
+                                  </legend>
+                                  <div id="divMMP" class="columns"></div>
+                                </fieldset>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div class="col-md-4">
+                            <div class="panel panel-info">
+                              <div class="panel-heading">
+                                <div class="checkbox" style="display: inline">
+                                  <label class="checkbox-inline" for="cbSTDAll">
+                                    <input
+                                      aria-label="STD Select All"
+                                      class="checkbox-inline noSelect"
+                                      type="checkbox"
+                                      name="cbSTDAll"
+                                    />STI
+                                  </label>
+                                </div>
+                              </div>
+                              <div class="panel-body">
+                                <fieldset>
+                                  <legend style="display: none">
+                                    Select STI indicators
+                                  </legend>
+                                  <div id="divSTD" class="columns"></div>
+                                </fieldset>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-md-3">
+                            <div class="panel panel-info">
+                              <div class="panel-heading">
+                                <div class="checkbox" style="display: inline">
+                                  <label class="checkbox-inline" for="cbTBAll">
+                                    <input
+                                      aria-label="TB Select All"
+                                      class="checkbox-inline noSelect"
+                                      type="checkbox"
+                                      name="cbTBAll"
+                                    />TB
+                                  </label>
+                                </div>
+                              </div>
+                              <div class="panel-body">
+                                <fieldset>
+                                  <legend style="display: none">
+                                    Select TB indicators
+                                  </legend>
+                                  <div id="divTB" class="columns"></div>
+                                </fieldset>
+                              </div>
+                            </div>
+                            <!--</div>
+            <div class="col-md-3">-->
+                            <div class="panel panel-info">
+                              <div class="panel-heading">
+                                <div class="checkbox" style="display: inline">
+                                  <label class="checkbox-inline" for="cbHEPAll">
+                                    <input
+                                      aria-label="Hepatitis Select All"
+                                      class="checkbox-inline noSelect"
+                                      type="checkbox"
+                                      name="cbHEPAll"
+                                    />Viral Hepatitis
+                                  </label>
+                                </div>
+                              </div>
+                              <div class="panel-body">
+                                <fieldset>
+                                  <legend style="display: none">
+                                    Select Hepatitis indicators
+                                  </legend>
+                                  <div id="divHEP" class="columns"></div>
+                                </fieldset>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div id="secSDH" style="display: none">
+                        <p class="help-block">
+                          Select one or more indicators. Some indicators are not
+                          comparable. If a valid comparison is not available,
+                          the option will be greyed out.
+                        </p>
+                        <p class="help-block">
+                          * <i>County data are available</i>
+                        </p>
+
+                        <div class="col-md-6">
+                          <div class="panel panel-info">
+                            <div class="panel-heading">
+                              <div>
+                                <span
+                                  >Social Determinants of Health among the U.S.
+                                  population</span
+                                >
+                              </div>
+                            </div>
+                            <div class="panel-body">
+                              <fieldset>
+                                <legend style="display: none">
+                                  Social Determinants of Health among the U.S.
+                                  population
+                                </legend>
+
+                                <div id="divSDH" class="columns"></div>
+                              </fieldset>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </section>
+                    <!-- This is just a stub step, which will be replaced by the JQuery added steps that would load the AJAX content -->
+                    <h3>Geography</h3>
+                    <section>
+                      <p class="help-block">
+                        Some data are not available at all geographic levels. If
+                        the geography is not available, the option will be
+                        greyed out.
+                      </p>
+                      <span class="help-block"
+                        >National totals do not include U.S. territories and
+                        freely associated states.</span
+                      >
+                      <div class="panel panel-info geoPanel">
+                        <div class="panel-heading">
+                          <span
+                            >Select national, regional, state, county, or
+                            MSA-level data</span
+                          >
+                        </div>
+                        <div class="panel-body">
+                          <fieldset>
+                            <legend style="display: none">
+                              Select geography
+                            </legend>
+                            <label class="radio-inline" for="rbNational"
+                              ><input
+                                type="radio"
+                                aria-label="National"
+                                name="geoType"
+                                id="rbNational"
+                                value="0"
+                                checked
+                              />National</label
+                            >
+                            <label class="radio-inline" for="rbRegion"
+                              ><input
+                                type="radio"
+                                aria-label="Region"
+                                name="geoType"
+                                id="rbRegion"
+                                value="3"
+                              />Region</label
+                            >
+                            <label class="radio-inline" for="rbState"
+                              ><input
+                                type="radio"
+                                aria-label="State"
+                                name="geoType"
+                                id="rbState"
+                                value="1"
+                              />State</label
+                            >
+                            <label class="radio-inline" for="rbCounty"
+                              ><input
+                                type="radio"
+                                aria-label="County"
+                                name="geoType"
+                                id="rbCounty"
+                                value="2"
+                                disabled
+                              />County</label
+                            >
+                            <label class="radio-inline" for="rbMSA"
+                              ><input
+                                type="radio"
+                                aria-label="County"
+                                name="geoType"
+                                id="rbMSA"
+                                value="4"
+                                disabled
+                              />Metropolitan Statistical Area (MSA)</label
+                            >
+                          </fieldset>
+                        </div>
+                      </div>
+                      <div id="divGeo" class="panel panel-info geoPanel">
+                        <div class="panel-heading">
+                          <div
+                            id="divGeoRBL"
+                            class="checkbox"
+                            style="display: inline"
+                          >
+                            <fieldset>
+                              <legend style="display: none">
+                                Select geography type
+                              </legend>
+                              <span id="radioRegions">
+                                <label for="rbGeoRegions" class="radio"
+                                  ><input
+                                    type="radio"
+                                    id="rbGeoRegions"
+                                    name="rbGeo"
+                                    value="4"
+                                  />
+                                  Select all Regions</label
+                                >
+                              </span>
+                              <span id="radioStates">
+                                <label for="rbGeoStates" class="radio"
+                                  ><input
+                                    type="radio"
+                                    id="rbGeoStates"
+                                    name="rbGeo"
+                                    value="1"
+                                  />
+                                  Select all states</label
+                                >
+                              </span>
+                              <span id="radioStatesTerr">
+                                <label for="rbGeoStatesTerr" class="radio"
+                                  ><input
+                                    type="radio"
+                                    id="rbGeoStatesTerr"
+                                    name="rbGeo"
+                                    value="2"
+                                  />
+                                  Select all states, US territories and freely
+                                  associated states</label
+                                >
+                              </span>
+                              <span id="radioEHE">
+                                <label for="rbGeoStatesEHE" class="radio"
+                                  ><input
+                                    type="radio"
+                                    id="rbGeoStatesEHE"
+                                    name="rbGeo"
+                                    value="3"
+                                  />
+                                  Select all EHE Counties</label
+                                >
+                              </span>
+
+                              <span id="radioMSAs">
+                                <label for="rbGeoMSAs" class="radio"
+                                  ><input
+                                    type="radio"
+                                    id="rbGeoMSAs"
+                                    name="rbGeo"
+                                    value="5"
+                                    checked
+                                  />
+                                  Select major MSAs (≥ 500,000
+                                  population)</label
+                                >
+                              </span>
+                              <span id="radioMSATotals">
+                                <label for="rbGeoMSATotals" class="radio"
+                                  ><input
+                                    type="radio"
+                                    id="rbGeoMSATotals"
+                                    name="rbGeo"
+                                    value="6"
+                                  />
+                                  Select all MSAs (totals only)</label
+                                >
+                              </span>
+                            </fieldset>
+                          </div>
+                          <a
+                            href="javascript:;"
+                            id="ancSelectAllGeo"
+                            style="display: none"
+                            >Select all</a
+                          >
+                          <a href="javascript:;" id="ancClearGeo">Clear all</a>
+                        </div>
+                        <div class="panel-body fixed-panel">
+                          <div id="jstree_geo"></div>
+                        </div>
+                      </div>
+                    </section>
+                    <h3>Year</h3>
+                    <section>
+                      <p class="help-block">
+                        <p class="help-block">
+                        Select one or more years. Some years are not available for some data.</p>
+                        <p class="help-block">
+                          HIV data for 2025 and 2026 are preliminary and subject to a 12-month reporting delay. Due to ongoing reporting of HIV diagnoses and laboratory results to CDC, these data should be considered incomplete until at least 12 months have passed since the year ended and should not be used to assess trends, evaluate changes over time, or compare counts with previous years.  
+                          </p>
+                          <p class="help-block">
+                          Nationally Notifiable Diseases Surveillance System (NNDSS) STI case notification data for 2024 are provisional as of August 14, 2025; therefore, case counts and rates may change when 2024 data are finalized. 
+                      </p>
+                      </p>
+                      <div class="col-md-4">
+                        <div class="panel panel-info">
+                          <div class="panel-heading">
+                            <div class="checkbox" style="display: inline">
+                              <label for="cbAllYears" class="control-label">
+                                <input type="checkbox" id="cbAllYears" /> Select
+                                all
+                              </label>
+                            </div>
+                            <!--<div class="row">-->
+                            <button
+                              id="hivNotes3"
+                              href="javascript:;"
+                              class="btn btn-link"
+                            >
+                              Footnote(s)
+                            </button>
+                            <!--</div>-->
+                          </div>
+                          <div class="panel-body fixed-panel">
+                            <div id="yearsList"></div>
+                          </div>
+                        </div>
+                      </div>
+                    </section>
+                    <h3>Demographics</h3>
+                    <section>
+                      <p class="help-block">
+                        Select one or more demographic variables to stratify in
+                        the table or to combine into one group. You can select
+                        some variables for stratification and others for
+                        combining. For example, if you want to combine ages
+                        25-34 and ages 35-44 then select both of those groups.
+                        If you want to stratify the combined age group, 25-44,
+                        by select race/ethnicity groups such as Black/African
+                        American and Hispanic/Latino, then you must also select
+                        those two race/ethnicity groups. Not all data are
+                        available at all stratification levels. If a
+                        stratification is not available, the option will be
+                        greyed out.
+                      </p>
+
+                        <p class="help-block">
+                          HIV data for 2025 and 2026 are preliminary and subject to a 12-month reporting delay. Due to ongoing reporting of HIV diagnoses and laboratory results to CDC, these data should be considered incomplete until at least 12 months have passed since the year ended and should not be used to assess trends, evaluate changes over time, or compare counts with previous years. Nationally Notifiable Diseases Surveillance System (NNDSS) STI case notification data for 2024 are provisional as of August 14, 2025; therefore, case counts and rates may change when 2024 data are finalized.
+                        </p>
+                      <div class="row">
+                        <div class="col-md-3">
+                          <div
+                            id="standard_age_groups"
+                            class="panel panel-info"
+                          >
+                            <div class="panel-heading">
+                              <span>Age Group</span>
+                            </div>
+                            <div class="panel-body">
+                              <fieldset>
+                                <legend style="display: none">
+                                  Select age groups
+                                </legend>
+
+                                <div class="radio" id="allAge">
+                                  <label for="allAgeGroup"
+                                    ><input
+                                      type="radio"
+                                      aria-label="All age groups"
+                                      id="allAgeGroup"
+                                      name="ageradio"
+                                      value="0"
+                                      checked
+                                    />All age groups</label
+                                  >
+                                </div>
+
+                                <div
+                                  class="radio expanded_age_groups"
+                                  id="specificAge"
+                                >
+                                  <label for="specificAgeGroup"
+                                    ><input
+                                      type="radio"
+                                      id="specificAgeGroup"
+                                      name="groupageradio"
+                                      value="1"
+                                    /><span
+                                      >Select specific age groups for ages 13
+                                      years and older</span
+                                    ></label
+                                  >
+                                  <div
+                                    class="col-lg-offset-1"
+                                    id="specificAgeGroupsList"
+                                    style="display: none"
+                                  ></div>
+                                </div>
+
+                                <div
+                                  class="radio expanded_age_groups"
+                                  id="youngAgeGroup"
+                                >
+                                  <label for="youngAgeGroupRadio"
+                                    ><input
+                                      type="radio"
+                                      aria-label="Younger Age Groups"
+                                      id="youngAgeGroupRadio"
+                                      data-id="age group"
+                                      name="groupageradio"
+                                    />Select additional age groups for ages
+                                    13‒24 years</label
+                                  >
+                                  <div class="form-group col-lg-offset-1">
+                                    <div
+                                      id="youngAgeGroupsList"
+                                      style="display: none"
+                                    ></div>
+                                  </div>
+                                </div>
+
+                                <div
+                                  class="radio expanded_age_groups"
+                                  id="olderAgeGroup"
+                                >
+                                  <label for="olderAgeGroupRadio"
+                                    ><input
+                                      type="radio"
+                                      aria-label="Older Age Groups"
+                                      id="olderAgeGroupRadio"
+                                      data-id="age group"
+                                      name="groupageradio"
+                                    />Select additional age groups for ages 50
+                                    years and older
+                                  </label>
+                                  <div class="form-group col-lg-offset-1">
+                                    <div
+                                      id="olderAgeGroupsList"
+                                      style="display: none"
+                                    ></div>
+                                  </div>
+                                </div>
+                              </fieldset>
+                              <div class="col-xs-offset-1">
+                                <div
+                                  id="ageGroupsList"
+                                  class="scrollList"
+                                ></div>
+                              </div>
+                            </div>
+                          </div>
+                          <div
+                            id="expanded_ages_panel"
+                            class="panel panel-info"
+                            style="display: none"
+                          >
+                            <div class="panel-heading">
+                              <span>Age Group</span>
+                            </div>
+                            <div class="panel-body">
+                              <fieldset>
+                                <legend style="display: none">
+                                  Select age groups
+                                </legend>
+                                <!-- <div class="radio">
+                                  <label for="allAgeGroup"
+                                    ><input
+                                      type="radio"
+                                      aria-label="All age groups"
+                                      id="allAgeGroup"
+                                      name="ageradio"
+                                      value="0"
+                                      checked
+                                    />All age groups</label
+                                  >
+                                </div> -->
+                                <div class="radio" id="primaryAgeGroup">
+                                  <label
+                                    ><input
+                                      type="radio"
+                                      aria-label="Primary Age Group"
+                                      id="primaryAgeGroupRadio"
+                                      data-id="age group"
+                                      name="ageradio"
+                                    />Primary Age Groups</label
+                                  >
+                                  <div class="form-group col-lg-offset-1">
+                                    <div
+                                      id="primaryAgeGroupsList"
+                                      style="display: none"
+                                    ></div>
+                                  </div>
+                                </div>
+
+                                <div class="radio" id="youngAgeGroup">
+                                  <label
+                                    ><input
+                                      type="radio"
+                                      aria-label="Younger Age Groups"
+                                      id="youngAgeGroupRadio"
+                                      data-id="age group"
+                                      name="ageradio"
+                                    />Younger Age Groups</label
+                                  >
+                                  <div class="form-group col-lg-offset-1">
+                                    <div
+                                      id="youngAgeGroupsList"
+                                      style="display: none"
+                                    ></div>
+                                  </div>
+                                </div>
+
+                                <div class="radio" id="oldAgeGroup">
+                                  <label
+                                    ><input
+                                      type="radio"
+                                      aria-label="Older Age Groups"
+                                      id="oldAgeGroupRadio"
+                                      data-id="age group"
+                                      name="ageradio"
+                                    />Older Age Groups</label
+                                  >
+                                  <div class="form-group col-lg-offset-1">
+                                    <div
+                                      id="oldAgeGroupsList"
+                                      style="display: none"
+                                    ></div>
+                                  </div>
+                                </div>
+                              </fieldset>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="col-md-3">
+                          <div class="panel panel-info">
+                            <div class="panel-heading">
+                              <span>Race/Ethnicity</span>&nbsp;
+                            </div>
+                            <div class="panel-body">
+                              <fieldset>
+                                <legend style="display: none">
+                                  Select races/ethnicity
+                                </legend>
+                                <div class="radio">
+                                  <label for="allRaces"
+                                    ><input
+                                      aria-label="All races/ethnicities"
+                                      type="radio"
+                                      id="allRaces"
+                                      name="raceradio"
+                                      checked
+                                    />All races/ethnicities</label
+                                  >
+                                </div>
+                                <div class="radio" id="specificRace">
+                                  <label
+                                    ><input
+                                      type="radio"
+                                      name="raceradio"
+                                    /><span
+                                      >Select specific races/ethnicities</span
+                                    ></label
+                                  >
+                                </div>
+                              </fieldset>
+                              <div class="col-lg-offset-1">
+                                <div id="raceList"></div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="col-md-3">
+                          <div id="sex_panel" class="panel panel-info">
+                            <div class="panel-heading">
+                              <span>Sex</span>
+                            </div>
+                            <div class="panel-body">
+                              <fieldset>
+                                <legend style="display: none">
+                                  Select sex
+                                </legend>
+                                <div class="radio">
+                                  <label for="allSexes"
+                                    ><input
+                                      type="radio"
+                                      aria-label="Both sexes"
+                                      id="allSexes"
+                                      name="sexradio"
+                                      checked
+                                    />Both sexes</label
+                                  >
+                                </div>
+                                <div class="radio" id="specificSex">
+                                  <label
+                                    ><input
+                                      type="radio"
+                                      name="sexradio"
+                                    />Select specific sexes</label
+                                  >
+                                </div>
+                              </fieldset>
+                              <div class="form-group col-lg-offset-1">
+                                <div id="sexList"></div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div
+                            id="gender_panel"
+                            class="panel panel-info"
+                            style="display: none"
+                          >
+                            <div class="panel-heading">
+                              <span>Sex or Gender</span>
+                            </div>
+                            <div class="panel-body">
+                              <fieldset>
+                                <legend style="display: none">
+                                  Select sex/gender
+                                </legend>
+                                <div class="radio" id="specificSex">
+                                  <label for="sexatbirth"
+                                    ><input
+                                      type="radio"
+                                      aria-label="Sex"
+                                      id="sexatbirth"
+                                      data-id="sexatbirth"
+                                      name="genderradio"
+                                      checked
+                                    />Sex</label
+                                  >
+                                  <div class="form-group col-lg-offset-1">
+                                    <div id="genderListSex"></div>
+                                  </div>
+                                </div>
+                                <div class="radio hidden" id="specificGender">
+                                  <label
+                                    ><input
+                                      type="radio"
+                                      aria-label="Sex"
+                                      id="gender"
+                                      data-id="gender"
+                                      name="genderradio"
+                                    />Gender</label
+                                  >
+                                  <div class="form-group col-lg-offset-1">
+                                    <div
+                                      id="genderListGender"
+                                      style="display: none"
+                                    ></div>
+                                  </div>
+                                </div>
+                              </fieldset>
+                              <div class="form-group col-lg-offset-1">
+                                <div id="sexList"></div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="col-md-3" id="divTransCat">
+                          <div class="panel panel-info">
+                            <div class="panel-heading">
+                              <span>Transmission Category</span>
+                              <!--<div class="row">-->
+                              <button
+                                id="hivNotes4"
+                                href="javascript:;"
+                                class="btn btn-link"
+                              >
+                                Footnote(s)
+                              </button>
+                              <!--</div>-->
+                            </div>
+                            <div class="panel-body">
+                              <fieldset>
+                                <legend style="display: none">
+                                  Select transmission category
+                                </legend>
+                                <div class="radio">
+                                  <label for="allTC"
+                                    ><input
+                                      type="radio"
+                                      aria-label="All transmission categories"
+                                      id="allTC"
+                                      name="transcatradio"
+                                      value="0"
+                                      checked
+                                    />All transmission categories</label
+                                  >
+                                </div>
+                                <div class="radio" id="specificTransCat">
+                                  <label for="selTC"
+                                    ><input
+                                      type="radio"
+                                      id="selTC"
+                                      name="transcatradio"
+                                      value="1"
+                                    />Select transmission categories</label
+                                  >
+                                </div>
+                              </fieldset>
+                              <div class="form-group col-lg-offset-1">
+                                <div id="transcatList"></div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </section>
+                    <!--<h3>Group by</h3>
+                                                <section>
+                                                    <div class="container-fluid">
+                                                        <span>If not grouping data, click Create my table button.</span><br /><br />
+                                                        <div class="row">
+
+                                                            <div class="col-md-4">
+                                                                <div class="panel panel-info">
+                                                                    <div class="panel-heading">
+                                                                        <span class="control-label">Group by</span>
+                                                                    </div>
+                                                                    <div class="panel-body">
+                                                                        <div id="divAggregate">
+
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+                                                </section>-->
+                  </div>
+                </div>
+                <!--do not delete. this adds vertical space above accodion-->
+                <!--<div class="form-group">
+                                        &nbsp;
+                                    </div>-->
+                <div class="col-md-3 col2">
+                  <div id="divCurSelections" class="panel panel-default">
+                    <div class="panel-heading">Current selections</div>
+                    <div class="panel-body">
+                      <div id="accordion" class="panel-group">
+                        <div class="panel panel-default">
+                          <div
+                            class="panel-heading"
+                            data-toggle="collapse"
+                            data-parent="#accordion"
+                            data-target="#accordCollapseOne"
+                          >
+                            <span id="diseaseTitle">Indicator (0 selected)</span
+                            ><i class="fa fa-chevron fa-fw"></i>
+                          </div>
+                          <div
+                            id="accordCollapseOne"
+                            class="panel-collapse collapse in"
+                          >
+                            <div class="panel-body">
+                              <ul id="selDiseaseList"></ul>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="panel panel-default">
+                          <div
+                            class="panel-heading collapsed"
+                            data-toggle="collapse"
+                            data-parent="#accordion"
+                            href="#accordCollapseTwo"
+                          >
+                            <span id="selGeoTitle">Geography (0 selected)</span
+                            ><i class="fa fa-chevron fa-fw"></i>
+                          </div>
+                          <div
+                            id="accordCollapseTwo"
+                            class="panel-collapse collapse"
+                          >
+                            <div class="panel-body">
+                              <ul id="selGeoList"></ul>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="panel panel-default">
+                          <div
+                            class="panel-heading collapsed"
+                            data-toggle="collapse"
+                            data-parent="#accordion"
+                            href="#accordCollapseThree"
+                          >
+                            <span id="selYearTitle">Year (0 selected)</span
+                            ><i class="fa fa-chevron fa-fw"></i>
+                          </div>
+                          <div
+                            id="accordCollapseThree"
+                            class="panel-collapse collapse"
+                          >
+                            <div class="panel-body">
+                              <ul id="selYearsList"></ul>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="panel panel-default sdhHide">
+                          <div
+                            class="panel-heading collapsed"
+                            data-toggle="collapse"
+                            data-parent="#accordion"
+                            href="#accordCollapseAge"
+                          >
+                            <span id="selAgeTitle">Age Group (0 selected)</span
+                            ><i class="fa fa-chevron fa-fw"></i>
+                          </div>
+                          <div
+                            id="accordCollapseAge"
+                            class="panel-collapse collapse"
+                          >
+                            <div class="panel-body">
+                              <ul id="selAgeList"></ul>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="panel panel-default sdhHide">
+                          <div
+                            class="panel-heading collapsed"
+                            data-toggle="collapse"
+                            data-parent="#accordion"
+                            href="#accordCollapseRace"
+                          >
+                            <span id="selRaceTitle"
+                              >Race/Ethnicity (0 selected)</span
+                            ><i class="fa fa-chevron fa-fw"></i>
+                          </div>
+                          <div
+                            id="accordCollapseRace"
+                            class="panel-collapse collapse"
+                          >
+                            <div class="panel-body">
+                              <ul id="selRaceList"></ul>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="panel panel-default sdhHide">
+                          <div
+                            class="panel-heading collapsed"
+                            data-toggle="collapse"
+                            data-parent="#accordion"
+                            href="#accordCollapseSex"
+                          >
+                            <span id="selSexTitle">Sex (0 selected)</span
+                            ><i class="fa fa-chevron fa-fw"></i>
+                          </div>
+                          <div
+                            id="accordCollapseSex"
+                            class="panel-collapse collapse"
+                          >
+                            <div class="panel-body">
+                              <ul id="selSexList"></ul>
+                            </div>
+                          </div>
+                        </div>
+                        <div
+                          class="panel panel-default sdhHide"
+                          id="transcatAccordPane"
+                        >
+                          <div
+                            class="panel-heading collapsed"
+                            data-toggle="collapse"
+                            data-parent="#accordion"
+                            href="#accordCollapseTransCat"
+                          >
+                            <span id="selTransCatTitle"
+                              >Transmission Category (0 selected)</span
+                            ><i class="fa fa-chevron fa-fw"></i>
+                          </div>
+                          <div
+                            id="accordCollapseTransCat"
+                            class="panel-collapse collapse"
+                          >
+                            <div class="panel-body">
+                              <ul id="selTransCatList"></ul>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div id="resultPanel" class="row-fluid">
+                <nav class="navbar navbar-default">
+                  <div class="container-fluid">
+                    <div id="divGroup" class="btn-group">
+                      <select
+                        id="ddlGroupBy"
+                        multiple="multiple"
+                        aria-label="Group By"
+                      ></select>
+                    </div>
+                    <div id="divPivotBy" class="btn-group">
+                      <select
+                        id="ddlPivotBy"
+                        multiple="multiple"
+                        aria-label="Pivot By"
+                      ></select>
+                    </div>
+
+                    <div id="btnRateCases" class="btn-group">
+                      <button
+                        type="button"
+                        class="btn btn-default"
+                        data-value="1"
+                      >
+                        Cases
+                      </button>
+                      <button
+                        type="button"
+                        class="btn btn-default"
+                        data-value="2"
+                      >
+                        Rate
+                      </button>
+                      <button
+                        type="button"
+                        class="btn btn-primary"
+                        data-value="0"
+                      >
+                        Both
+                      </button>
+                    </div>
+
+                    <button
+                      id="btnExport"
+                      type="button"
+                      class="btn btn-primary navbar-btn"
+                    >
+                      Export
+                    </button>
+
+                    <div class="pull-right">
+                      <button id="btnResult" type="button" class="btn btn-link">
+                        Underlying data
+                      </button>
+                      <button
+                        id="btnBackToLayout"
+                        type="button"
+                        class="btn btn-link"
+                      >
+                        Go back
+                      </button>
+                      <button
+                        id="btnStartOver"
+                        type="button"
+                        class="btn btn-primary navbar-btn"
+                      >
+                        Start over
+                      </button>
+                    </div>
+                  </div>
+                </nav>
+
+                <div id="divTable" class="scroller row-fluid">
+                  <!--Do not use class display which is short-hand for the stripe, hover, row-border and order-column classes. Order-column highlights sorted column but this is causing table bottom border to disapper
+                                                nowrap Disable wrapping of content in the table, so all text in the cells is on a single line  -->
+                  <table
+                    id="pivotTable"
+                    class="stripe hover row-border nowrap"
+                    cellspacing="0"
+                    width="100%"
+                  ></table>
+                  <table
+                    id="resultTable"
+                    class="stripe hover row-border nowrap"
+                    cellspacing="0"
+                    width="100%"
+                  ></table>
+                  <span id="naFootnotes">NA - Not applicable</span>
+                  <!--<div>
+                                                <p>It is very important to note that if a selection is made that includes any <a href="javascript:;" id="ancSuppressed">suppressed</a>  data, then the rate and case count will contain the value ‘suppressed’, even if data are available for part(s) of the selection.</p>
+                                                <p>Rates calculated using 'Group By' may not align 100% with rates provided by the atlas due to the rates in the atlas being based on unrounded estimated case counts.</p>
+                                                <p>Because the estimates for states were calculated independently of the national estimate, the sum of the state totals may not equal the national total.</p>
+                                            </div>-->
+                </div>
+              </div>
+              <!--result-->
+              <input
+                type="hidden"
+                name="hiddenPivotByVals"
+                id="hiddenPivotByVals"
+              />
+              <input
+                type="hidden"
+                name="hiddenGroupByVals"
+                id="hiddenGroupByVals"
+              />
+            </div>
+          </div>
+        </div>
+        <!-- /Portlet -->
+        <!-- end col -->
+
+        <!-- Footnotes Ends-->
+      </div>
+      <!-- Pane1 Content Ends -->
+      <!-- ================== -->
+      <!-- ================== -->
+      <!-- Footer Start -->
+      <footer>
+        <nav class="social-media">
+          <div class="container">
+            <ul class="nav nav-pills">
+              <li>
+                <a
+                  href="https://www.cdc.gov/Other/emailupdates/"
+                  data-original-title=""
+                  title=""
+                  ><span class="sprite-24-govd"></span
+                  ><span class="tp-sr-only">Email</span></a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://www.facebook.com/CDC"
+                  target="_blank"
+                  data-original-title=""
+                  title=""
+                  ><span class="sprite-24-facebook"></span
+                  ><span class="tp-sr-only">Recommend</span></a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://twitter.com/CDCgov"
+                  target="_blank"
+                  data-original-title=""
+                  title=""
+                  ><span class="sprite-24-twitter"></span
+                  ><span class="tp-sr-only">Tweet</span></a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://www.youtube.com/user/CDCstreamingHealth"
+                  target="_blank"
+                  data-original-title=""
+                  title=""
+                  ><span class="sprite-24-youtube"></span
+                  ><span class="tp-sr-only">YouTube</span></a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://instagram.com/CDCgov/"
+                  target="_blank"
+                  data-original-title=""
+                  title=""
+                  ><span class="sprite-24-instagram"></span
+                  ><span class="tp-sr-only">Instagram</span></a
+                >
+              </li>
+            </ul>
+            <ul class="nav nav-pills">
+              <li>
+                <a
+                  href="https://www2c.cdc.gov/podcasts/"
+                  data-original-title=""
+                  title=""
+                  ><span class="sprite-24-listen"></span
+                  ><span class="tp-sr-only">Listen</span></a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://www.cdc.gov/cdctv"
+                  data-original-title=""
+                  title=""
+                  ><span class="sprite-24-watch"></span
+                  ><span class="tp-sr-only">Watch</span></a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://www2c.cdc.gov/podcasts/rss.asp"
+                  data-original-title=""
+                  title=""
+                  ><span class="sprite-24-rss"></span
+                  ><span class="tp-sr-only">RSS</span></a
+                >
+              </li>
+            </ul>
+          </div>
+        </nav>
+        <div class="container-fluid">
+          <div class="row">
+            <div class="col-xs-5 col-sm-5 col-md-12">
+              <nav class="cdc-links">
+                <div class="container">
+                  <ul class="nav nav-pills">
+                    <li><h6 class="hidden-md hidden-lg">ABOUT</h6></li>
+                    <li>
+                      <a
+                        href="https://www.cdc.gov/about/default.htm"
+                        data-original-title=""
+                        title=""
+                        >About CDC</a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        href="https://jobs.cdc.gov/"
+                        data-original-title=""
+                        title=""
+                        >Jobs</a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        href="https://www.cdc.gov/funding/"
+                        data-original-title=""
+                        title=""
+                        >Funding</a
+                      >
+                    </li>
+                  </ul>
+                  <ul class="nav nav-pills">
+                    <li><h6 class="hidden-md hidden-lg">LEGAL</h6></li>
+                    <li>
+                      <a
+                        href="https://www.cdc.gov/Other/policies.html"
+                        data-original-title=""
+                        title=""
+                        >Policies</a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        href="https://www.cdc.gov/Other/privacy.html"
+                        data-original-title=""
+                        title=""
+                        >Privacy</a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        href="https://www.cdc.gov/od/foia/"
+                        data-original-title=""
+                        title=""
+                        >FOIA</a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        href="https://www.cdc.gov/eeo/nofearact/index.htm"
+                        data-original-title=""
+                        title=""
+                        >No Fear Act</a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        href="https://oig.hhs.gov/"
+                        class="no-link"
+                        data-original-title=""
+                        title=""
+                        >OIG</a
+                      >
+                    </li>
+                  </ul>
+                </div>
+              </nav>
+            </div>
+            <div class="col-xs-7 col-sm-7 col-md-12">
+              <div class="cdc-contact">
+                <div class="container">
+                  <div class="row">
+                    <div class="col-xs-12 col-sm-12 col-md-6">
+                      <div class="cdc-local">
+                        <section>
+                          <address
+                            class="address"
+                            itemscope="itemscope"
+                            itemtype="www.schema.org/Organization"
+                          >
+                            <span
+                              class="value"
+                              itemprop="address"
+                              itemscope="itemscope"
+                              itemtype="www.schema.org/PostalAddress"
+                            >
+                              <span itemprop="streetAddress"
+                                >1600 Clifton Road</span
+                              >
+                              <span itemprop="addressLocality">Atlanta</span>,
+                              <span itemprop="addressRegion">GA</span>
+                              <span itemprop="postalCode">30329-4027</span>
+                              <span itemprop="addressCountry">USA</span> </span
+                            ><br />
+                            <span class="value" itemprop="telephone"
+                              >800-CDC-INFO (800-232-4636)</span
+                            >,
+                            <span class="value" itemprop="telephone"
+                              >TTY: 888-232-6348</span
+                            ><br />
+                            <span
+                              class="value"
+                              itemprop="contactPoint"
+                              itemscope="itemscope"
+                              itemtype="www.schema.org/ContactPoint"
+                            >
+                              <span itemprop="url"
+                                ><a
+                                  href="https://wwwn.cdc.gov/dcs/RequestForm.aspx"
+                                  class="default no-link"
+                                  data-original-title=""
+                                  title=""
+                                  >Email CDC-INFO</a
+                                ></span
+                              >
+                            </span>
+                          </address>
+                        </section>
+                      </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-12 col-md-6">
+                      <div class="cdc-url text-right">
+                        <section>
+                          <address
+                            class="address"
+                            itemscope="itemscope"
+                            itemtype="www.schema.org/Organization"
+                          >
+                            <span
+                              class="value"
+                              itemprop="contactPoint"
+                              itemscope="itemscope"
+                              itemtype="www.schema.org/ContactPoint"
+                            >
+                              <span itemprop="url"
+                                ><a
+                                  href="https://www.hhs.gov/"
+                                  class="no-link"
+                                  data-original-title=""
+                                  title=""
+                                  >U.S. Department of Health &amp; Human
+                                  Services</a
+                                ></span
+                              > </span
+                            ><br />
+                            <span
+                              class="value"
+                              itemprop="contactPoint"
+                              itemscope="itemscope"
+                              itemtype="www.schema.org/ContactPoint"
+                            >
+                              <span itemprop="url"
+                                ><a
+                                  href="https://www.hhs.gov/open/"
+                                  class="no-link"
+                                  data-original-title=""
+                                  title=""
+                                  >HHS/Open</a
+                                ></span
+                              > </span
+                            ><br />
+                            <span
+                              class="value"
+                              itemprop="contactPoint"
+                              itemscope="itemscope"
+                              itemtype="www.schema.org/ContactPoint"
+                            >
+                              <span itemprop="url"
+                                ><a
+                                  href="https://www.usa.gov/"
+                                  class="no-link"
+                                  data-original-title=""
+                                  title=""
+                                  >USA.gov</a
+                                ></span
+                              >
+                            </span>
+                          </address>
+                        </section>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </footer>
+      <!-- Footer Ends -->
+    </section>
+    <!-- Main Content Ends -->
+
+    <div class="graspmodal"></div>
+    <!--4/11/18 moved it here because the script is loaded before the <device-indicator> is rendered, so document.querySelector ("#device-indicator") returns null in IE when using window.open. -->
+    <script src="Scripts/main.bundle.js"></script>
+  </body>
+</html>

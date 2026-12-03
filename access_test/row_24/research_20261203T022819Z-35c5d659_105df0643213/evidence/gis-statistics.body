@@ -1,0 +1,147 @@
+var dataJSON;
+function addCommas(x) {
+  var parts = x.toString().split(".");
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  return parts.join(".");
+}
+function getStatsData(stAbbr) {
+  var stID, geoName;
+  $.when(
+    // $.getJSON('Content/json/statistics.json', function (statJSON) {
+    $.ajax({
+      cache: true,
+      url: "/api/AtlasPlus/statsJSON/",
+      type: "GET",
+      dataType: "json",
+    }).then(function (statJSON, textStatus, jqXHR) {
+      dataJSON = statJSON; //JSON.parse(statJSON);
+      for (var i = 0; i < dataJSON.GeographicList.length; i++) {
+        if (dataJSON.GeographicList[i].abbr == stAbbr) {
+          stID = dataJSON.GeographicList[i].id;
+          geoName = dataJSON.GeographicList[i].Geography;
+          // console.log("found");
+          break;
+        }
+      }
+      // appState.appStateVars.GeographicStats = statWizData.GeographicStats[0];
+      PopulateStatsLoc(dataJSON.GeographicList, stID);
+      PopulateDiseaseStats(stID);
+      $("body").removeClass("loading");
+      //set dropdown value
+      $("#statesSel")
+        .parents(".dropdown")
+        .find(".dropdown-toggle")
+        .html(geoName + ' <span class="caret"></span>');
+    }),
+  );
+}
+//statsWidget.prototype.onPopulateStatsLoc = function (geoList, stateID) {
+function PopulateStatsLoc(geoList, stateID) {
+  var geo = $("#ulStatesSel"); //$("#geoUL");
+
+  $("#ulStatesSel").children().not(":first").remove();
+
+  $("#statesSel").typeahead("destroy");
+  $("#statesSel")
+    .typeahead({
+      local: geoList,
+      valueKey: "Geography",
+      displayKey: "Geography",
+      hint: false,
+      //  autocomplete:true
+    })
+    .on("keyup", this, function (event) {
+      if (event.keyCode == 13) {
+        //console.log("enter key pressed");
+        $("#btnStates").dropdown("toggle");
+      }
+    });
+
+  for (i = 0; i < geoList.length; i++) {
+    var li = $("<li></li>");
+    var recSpan = $("<a></a>");
+    recSpan.attr("href", "javascript:;");
+    recSpan.attr("data-value", geoList[i].id);
+    recSpan.html(geoList[i].Geography);
+    if (geoList[i].id == stateID) li.addClass("active");
+    li.append(recSpan);
+    geo.append(li);
+  }
+  $("#ulStatesSel .tt-hint").attr("aria-hidden", true);
+  $("#ulStatesSel .tt-hint").attr("aria-label", "Hint");
+}
+
+function matchStart(term, text) {
+  if (text.toUpperCase().indexOf(term.toUpperCase()) == 0) {
+    return true;
+  }
+
+  return false;
+}
+
+function PopulateDiseaseStats(stID) {
+  var html = "",
+    tabidx = 0;
+  //'<li class="list-group-item"><span class="a-title">Reported cases</span><span class="a-title pull-right">Change from previous year</span></li>'
+  var statsList = dataJSON.GeographicStats[0][stID];
+  for (i = 0; i < statsList.length; i++) {
+    //HIV Diagnoses (id:203) max date is prelim data, skipping that JSON.
+    // if (statsList[i]["1"] == 203 && statsList[i]["2_Y2"] == "545")
+
+    // TWMP 4/20/2020 - Removing Tuberculosis from the list of diseases in the statistics widget
+    if (statsList[i].Disease != "Tuberculosis____") {
+      if (1 != 1) continue;
+      html +=
+        '<tr role="row"><td class="underLine disease" tabindex="' +
+        tabidx +
+        '" headers="Disease">' +
+        statsList[i].Disease +
+        " (" +
+        statsList[i].Year2.replace("2020", "2020 [Covid-19 Pandemic]") +
+        ")</td>";
+      var cases;
+      if (
+        statsList[i].Year1Cases == "null" ||
+        statsList[i].Year2Cases == "null"
+      )
+        cases = "&nbsp;N/A";
+      else cases = addCommas(statsList[i].Year2Cases);
+      html +=
+        '<td class="underLine rcNumbers" tabindex="' +
+        tabidx +
+        '"  headers="Reported cases">' +
+        cases +
+        "</td>";
+
+      switch (statsList[i].Change) {
+        case "D":
+          html +=
+            '<td class="underLine txtAlign" tabindex="' +
+            tabidx +
+            '" headers="Change from previous year"><span class="down arrow-bttn-down" data-toggle="tooltip" data-trigger="manual" data-original-title="Decrease in diagnoses" aria-label="Decrease in diagnoses"><i class="fa fa-arrow-down"></i></span></td>';
+          break;
+        case "I":
+          html +=
+            '<td class="underLine txtAlign" tabindex="' +
+            tabidx +
+            '"  headers="Change from previous year"><span class="up arrow-bttn-up"><i class="fa fa-arrow-up" data-toggle="tooltip" data-trigger="manual" data-original-title="Increase in diagnoses" aria-label="Increase in diagnoses"></i></span></td>';
+          break;
+        case "U":
+          html +=
+            '<td class="underLine txtAlign" tabindex="' +
+            tabidx +
+            '"  headers="Change from previous year"><span class="no-change arrow-bttn-no" data-toggle="tooltip" data-trigger="manual" data-original-title="No change" aria-label="No change"><i class="fa fa-minus"></i></span></td>';
+          break;
+        default:
+          html +=
+            '<td class="underLine txtAlign" tabindex="' +
+            tabidx +
+            '" headers="Change from previous year"><span class="no-change arrow-bttn-no" data-toggle="tooltip" data-trigger="manual" data-original-title="Data not available or suppressed" aria-label="Data not available or suppressed"><i class="fa fa-fw smallNA">N/A</i></span></td>';
+      }
+      html += "</tr>";
+      //tabidx += 3;
+    }
+  }
+
+  $("#annualDxTable").find("tbody").empty().append(html);
+}

@@ -1,0 +1,4057 @@
+<!DOCTYPE html>
+<html lang="en">
+   <title>
+   Prescription Drug Abuse Policy System - PDAPS
+</title>
+   <head>
+      <meta name="google-site-verification" content="GKj85_wfbT5inh492sp-_oMAqhQn2E6EVgmKYnS37v0"/>
+      <meta charset="utf-8"/>
+      <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+      <meta name="description" content="National Institute on Drug Abuse (NIDA) founded Policy Survelillance on Prescription Drug Abuse - A source of rigorous legal data for researchers and detailed policy information for the public."/>
+      <meta name="csrf-token" content="aH5gffG57k2ECcRMiXrACuBjpE3SiMN6stXKQ="/>
+      <meta name="author" content="monQcle"/>
+      <link rel="icon" type="image/x-icon" href="/images/pdaps_ico.png">  
+	  <link rel="stylesheet" href="//code.ionicframework.com/ionicons/1.5.2/css/ionicons.min.css" />
+      <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css"/>
+      <link rel="stylesheet" href="//cdn.monqcle.com/css/selectivity-full.css"/>
+	  <link rel="stylesheet" href="https://cdn.datatables.net/1.10.10/css/jquery.dataTables.min.css"/>
+	  <link rel="stylesheet" href="https://cdn.datatables.net/buttons/1.1.0/css/buttons.dataTables.min.css"/>
+	  <link rel="stylesheet" href="https://cdn.datatables.net/fixedcolumns/3.1.0/css/fixedColumns.dataTables.min.css"/>
+      <link type="text/css" rel="stylesheet" href="/assets/colorbrewer.css" />
+	  <link type="text/css" rel="stylesheet" href="/assets/d3.slider.css" />
+	  <link rel="stylesheet" href="/assets/share-button.min.css" />
+	  <link rel="stylesheet" href="https://monqcle.com/js/jQuery-File-Upload/css/jquery.fileupload.css"/>
+	  <!-- Main Template CSS files & any inline style -->
+	  <link type="text/css" rel="stylesheet" href="/assets/monocle_mapper.css" />
+	  <link rel="stylesheet" href="/assets/monqcle_styles.css?version=061" />	
+	  <style>
+		@font-face {
+		    font-family: Museo300;
+		    src: url(/fonts/Museo300-Regular.otf);
+		}
+		
+		@font-face {
+		    font-family: Museo500;
+		    src: url(/fonts/Museo500-Regular.otf);
+		}
+		
+		@font-face {
+		    font-family: MuseoSans500;
+		    src: url(/fonts/museosans-500.otf);
+		}
+		
+		@font-face {
+		    font-family: Museo700;
+		    src: url(/fonts/Museo700-Regular.otf);
+		}
+
+      	.dropdown-menu > li > a.dropdown-daps:hover, .dropdown-menu > li > a.dropdown-daps:focus {
+		    text-decoration: none;
+		    color: white;
+		    background-color: inherit;
+		}
+      	/* override */
+    	table.dataTable td.sorting_1{ background-color: #E0F7FA; border:1px lightgrey; }
+    	table.dataTable td{ background-color: white;  border:1px lightgrey;}
+    	tr.odd { background-color: white;  border:1px lightgrey;}
+    	tr.even{ background: #F5F5F5; border:1px lightgrey; }   
+    	ul.nav-pills li a:hover { background-color:lightgrey;} 	
+    	.list-group {
+	    	margin-bottom: 0px;
+	    }
+    	a.list-group-item {
+		    color: black;
+		}
+    	.list-group-item {
+		    /*background-color: #ffffff;*/
+		    border: 0px solid #dddddd;
+		    padding: 0px 15px;
+		}
+		.list-group-item.active,
+		.list-group-item.active:hover, 
+		.list-group-item.active:focus
+		{
+		    background-color: white;
+		    color: black;
+		    border: 0px solid #dddddd;
+		}
+    	.nwell .list-group-item:before {
+		   font-family: FontAwesome;
+		   content: "\f096";
+		   display: inline-block;
+		   padding-right: 3px;
+		   vertical-align: middle;
+		}
+    	.nwell .list-group-item.active:before {
+		   font-family: FontAwesome;
+		   content: "\f046";
+		   display: inline-block;
+		   padding-right: 3px;
+		   vertical-align: middle;
+		}
+		
+		#topics_of_capricorn a.list-group-item {
+		    color: #990033;
+		}
+    	
+    	#topics_of_capricorn a.is_pending_publish {
+		    color: #aaa;
+		}
+		
+    	.panel.panel-default.panel-crimson {
+		    margin-bottom: 18px;
+		    background-color: #fff;
+		    border: 0px solid transparent;
+		    border-radius: 4px;
+		    -webkit-box-shadow: 0 0px 0px rgba(0, 0, 0, 0.05);
+		    box-shadow: 0 0px 0px rgba(0, 0, 0, 0.05);
+		}
+    	.panel-default.panel-crimson {
+		    border-color: white;
+		}
+    	.panel-default.panel-crimson > .panel-heading {
+		    color: #404040;
+		    background-color: white;
+		    border-color: white; 
+		    text-transform: uppercase;
+		    color: #971e3a;
+		}
+		.panel-crimson .panel-heading {
+		    padding: 0px 10px;
+		    border-bottom: 1px solid transparent;
+		    border-top-right-radius: 3px;
+		    border-top-left-radius: 3px;
+		}
+		.panel-crimson .panel-body {
+		    padding: 5px 0px;
+		}
+    	
+    	.highlight {
+		    background-color: #FFFF88;
+		}
+		
+		
+		.badge {
+			background-color: #aaa;
+		}
+		
+		.panel-heading {
+		    cursor: pointer;
+		}
+		
+		.text-edit {
+			color: #d96f6d;
+		}
+		.text-noedit {
+			color: #31708f;
+		}
+		.text-new-page {
+			color: #31708f;
+		}
+		
+		.page-header h3 {
+			font-family: 'PT Sans', sans-serif;
+			color: #66adf4;
+		}
+	  	body { padding-right: 0 !important }  	
+
+	  	#monq_pie { z-index: -9999; }
+
+	  	.footer-institoot {
+
+		  	width:15%;
+		  }
+          
+      	.full-width {
+          width: 100vw;
+          position: relative;
+          left: 50%;
+          right: 50%;
+          margin-left: -50vw;
+          margin-right: -50vw;
+        }
+
+		.nav-link-new {    
+			color: #dd7127;
+		    display: inline;
+		    font-size: 9px;
+		    font-weight: bold;
+		    position: relative;
+		    text-transform: uppercase;
+		    top: -3px;
+		    vertical-align: top;
+		}
+
+      </style>
+      
+      <script src="/assets/lib/jquery-2.1.1.min.js"></script>
+	  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.form/3.51/jquery.form.js"></script>
+	  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/js/bootstrap.min.js"></script>
+	  <script src="/assets/lib/bootstrap-slider.min.js"></script>
+	  <script src="/assets/application.js"></script> 
+	  <script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.8.3/underscore-min.js"></script>
+	  <script src="/assets/colorbrewer.js"></script>
+	  <script src="/assets/lib/share-button.min.js"></script>
+	  <script src="/assets/main.js"></script>
+	  <script src="/assets/config.js"></script>
+    
+
+	  <!-- DataTables -->
+	  <script type="text/javascript" src="https://cdn.datatables.net/1.10.10/js/jquery.dataTables.min.js">
+	  </script>
+	  <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.1.0/js/dataTables.buttons.min.js">
+	  </script>
+	  <script type="text/javascript" src="//cdn.datatables.net/buttons/1.1.0/js/buttons.flash.min.js">
+	  </script>
+	  <script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/jszip/2.5.0/jszip.min.js">
+	  </script>
+	  <script type="text/javascript" src="//cdn.rawgit.com/bpampuch/pdfmake/0.1.18/build/pdfmake.min.js">
+	  </script>
+	  <script type="text/javascript" src="//cdn.rawgit.com/bpampuch/pdfmake/0.1.18/build/vfs_fonts.js">
+	  </script>
+	  <script type="text/javascript" src="//cdn.datatables.net/buttons/1.1.0/js/buttons.html5.min.js">
+	  </script>
+	  <script type="text/javascript" src="//cdn.datatables.net/buttons/1.1.0/js/buttons.print.min.js">
+	  </script>
+
+	  <script src="https://cdn.datatables.net/fixedcolumns/3.1.0/js/dataTables.fixedColumns.min.js"></script>
+		
+      <!--    D3 INCLUDES-->
+      <script src="//cdnjs.cloudflare.com/ajax/libs/crossfilter/1.3.1/crossfilter.min.js"></script>
+	  <script src="/assets/lib/datamaps.none.min.js"></script>
+	  <script src="/assets/lib/datamaps.all.min.js"></script> 
+	  
+	  <!-- highlight -->
+	  <script src="//cdn.monqcle.com/js/lib/jquery.highlight-4.closure.js"></script>
+	  <script src="//cdn.monqcle.com/js/lib/selectivity-full.js"></script>
+	  
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.isotope/2.2.2/isotope.pkgd.min.js"></script>
+      <script src="https://npmcdn.com/imagesloaded@4.1/imagesloaded.pkgd.min.js"></script>
+      <script src="//cdn.ckeditor.com/4.5.6/full/ckeditor.js"></script>
+      <script src="/assets/pub_site.js?version=013"></script>
+
+         
+      <script>
+	      var loadGA = true;
+	      if (location.hostname === "localhost" || location.hostname === "127.0.0.1") {
+	    	  loadGA = false;      
+	          console.log("It's a local server!");
+	      }
+      if (loadGA) {
+          (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+          (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+          m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+          })(window,document,'script','https://www.google-analytics.com/analytics.js','dmga');
+        
+          dmga('create', 'UA-62519950-6', 'auto');
+          
+          
+var dimensionValue = 'anonymous';
+          
+dmga('set', 'dimension1', dimensionValue);
+          
+          dmga('send', 'pageview');
+      }
+
+      </script>
+   </head>
+   <body>
+      <div class="navbar navbar-default">
+      	<div class="container-fluid">
+      	
+      	<!-- 
+	         <div id="search_box" class="col-md-5 hide">
+            	<div class="input-group "> <input type="text" class="form-control site-search-keyword" placeholder="Search for..."> <span class="input-group-btn"> <button class="btn btn-default btn-site-search" style="padding: 13px 16px;" type="button"><span class="fa fa-search"></span></button> </span> </div>
+            	
+
+    	      </div>
+             -->
+            
+            <div class="navbar-header"><button type="button" data-toggle="collapse" data-target=".navbar-collapse" class="navbar-toggle"><span class="sr-only">Toggle navigation</span><span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span></button>
+            <a style="" class="zmonocle" href="/">
+            <!-- <a class="navbar-brand" href="/"> -->
+            	<img src="/images/pdaps_ico.png" alt="pdaps logo"/>
+            </a>
+            </div>
+            <div class="collapse navbar-collapse">
+            
+
+               <ul class="nav navbar-nav navbar-left">
+               	  <li class="dataset-explorer"><a href="/">Home</a></li>
+               	  <li class="dataset-explorer"><a href="/about">About</a></li>
+               	  <li class="dataset-explorer"><a href="/terms">Terms &amp; Privacy</a></li>
+               	  <li class="dataset-explorer"><a href="/news">News</a></li>
+                    <li class="dataset-explorer"><a href="/resources">Resources</a></li>
+               	  <li class="dataset-explorer"><a href="/contact">Contact</a></li>   
+               	  
+               	  
+
+               </ul>
+               
+               <ul class="nav navbar-nav navbar-right">
+               	  
+               	  
+<li><a href="/login">Login</a></li>
+                  
+<!--                  <li class=""><a href="/signup">Create an account</a></li>-->
+                  
+</ul>
+               
+            </div>
+            
+         </div>
+         
+         
+         
+         
+         
+         
+         
+         
+      </div>
+
+
+<h1 class="hide" style= "visibility: hidden">PDAPS | Prescription Drug Abuse Policy System</h1>
+
+      <!-- 
+     
+ -->
+      
+      <div id="full" class="container-fluid">
+	       
+	       
+				      
+	      <div class="alert alert-danger fade in alert_danger_wrapper hide"><span class="alert_danger_msg"></span><button type="button" data-dismiss="alert" class="close sr-only"><span class="ion-close-circled"></span>close</button></div>
+	      <div class="alert alert-info fade in alert_info_wrapper hide"><span class="alert_info_msg"></span><button type="button" data-dismiss="alert" class="close sr-only"><span class="ion-close-circled"></span>close</button></div>
+	      <div class="alert alert-success fade in alert_success_wrapper hide"><span class="alert_success_msg"></span><button type="button" data-dismiss="alert" class="close sr-only"><span class="ion-close-circled"></span>close</button></div>
+	         
+	      <div class="col-md-3 col-md-offset-9 hide">
+	      	
+	      	 <div
+			  class="fb-like"
+			  data-share="true"
+			  data-width="150"
+			  data-show-faces="true">
+			  </div>
+			
+	      </div>
+	     
+		  
+	       <style>
+		.height-space { min-height: 67px;}
+		.navbar-default {
+		width: 100%;
+		height: 100px;
+		}
+
+
+
+		div.resources {
+		width: 100%;
+		margin: 10px
+		}
+
+		ol {
+		color: #ccc;
+		list-style-type: none;
+		}
+
+		ol li {
+		position: relative;
+		font: bold italic 45px/1.5 Helvetica, Verdana, sans-serif;
+		margin-bottom: 20px;
+		border-bottom: 1px #ababab solid;
+		}
+
+		li p {
+		font: 12px/1.5 Helvetica, sans-serif;
+		padding-left: 65px;
+		color: #555;
+		}
+
+		span {
+		position: absolute;
+		}
+		summary { cursor: pointer; }
+		</style>
+
+
+
+		<script src="/assets/pub_page_functions.js"></script>
+		<!-- <script src="/assets/pub_page.js"></script> -->
+
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/handlebars.js/4.0.11/handlebars.js"></script>
+
+
+		<script id="resource-template" type="text/x-handlebars-template">
+			<li class="sort-item" data-event-date="{{date}}">
+         		<span>{{iter}}.</span>
+         		<p>
+         			<strong>{{authors}}</strong>
+         		</p>
+         		<p>
+	         		{{title}}
+				</p>
+				<p>
+					<cite>
+						<a target="_blank" href="{{url}}">
+	    		     		{{journal}} <i class="fa fa-external-link" aria-hidden="true"></i>
+	         			</a>
+	         		</cite>
+         			({{date}})
+				</p>
+			</li>
+		</script>
+
+		
+
+
+		<input type="hidden" value="" class="dataset_id">
+		<input id="preview_id" type="hidden" value="">
+		<input id="display_id" type="hidden" value="">
+
+
+		<div class="col-md-12">
+			<div class="daps-header">
+				<h2 class="lastest-publications">Resources</h2>
+			</div>
+			<div class="row">
+				<div class="col-md-7">
+					<div class="terms_privacy" style="margin-left: 30px;">
+						Papers in Peer-Reviewed Publications Citing PDAPS
+					</div>
+
+
+					<div class="resources">
+
+						<ol id="resources">
+							<details open>
+
+								<summary class="terms_privacy" style="margin-left: 0px;">
+									2022
+								</summary>
+								
+<li class="sort-item" data-event-date="2022">
+									<span>1</span>
+									<p>
+										<strong>Ibragimov, U., Mansfield, R., Yarbrough, C., Cummings, J., Livingston, M., Haardoerfer, R., Beane, S., Fadanelli, M., Haley, D., &amp; Cooper H. (2022).
+</strong>
+									</p>
+									<p>
+										Medicaid Expansion and opioid overdose mortality among socioeconomically disadvantaged populations in the US: a difference in differences analysis
+</p>
+									<p>
+										<cite>
+
+											<i>Drug and Alcohol Dependence,</i>  <a target="_blank" href="https://www.sciencedirect.com/science/article/pii/S0376871622001181">https://www.sciencedirect.com/science/article/pii/S0376871622001181</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2022">
+									<span>2</span>
+									<p>
+										<strong>Jackson, J., Harle, C., Silverman, R., Simon, K., &amp; Menachemi, N. (2022).
+</strong>
+									</p>
+									<p>
+										State-level regulations and opioid-related health outcomes
+</p>
+									<p>
+										<cite>
+
+											<i>Drug and Alcohol Dependence,</i>  <a target="_blank" href="https://www.sciencedirect.com/science/article/abs/pii/S037687162200031X">https://www.sciencedirect.com/science/article/abs/pii/S037687162200031X</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2022">
+									<span>3</span>
+									<p>
+										<strong>Mathur, N., &amp; Ruhm, C. (2022).
+</strong>
+									</p>
+									<p>
+										Marijuana Legalization and Opioid Deaths
+</p>
+									<p>
+										<cite>
+
+											<i>National Bureau of Economic Research,</i>  <a target="_blank" href="https://www.nber.org/system/files/working_papers/w29802/w29802.pdf">https://www.nber.org/system/files/working_papers/w29802/w29802.pdf</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2022">
+									<span>4</span>
+									<p>
+										<strong>McGinty, E., Bicket, M., Seewald, N., Stuart, E., Alexander, C., Barry, C., McCourt, A., Rutkow, L. (2022).
+</strong>
+									</p>
+									<p>
+										Effects of State Opioid Prescribing Laws on Use of Opioid and Other Pain Treatments Among Commercially Insured U.S. Adults
+</p>
+									<p>
+										<cite>
+
+											<i>Annals of Internal Medicine,</i>  <a target="_blank" href="https://www.acpjournals.org/doi/abs/10.7326/M21-4363">https://www.acpjournals.org/doi/abs/10.7326/M21-4363</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2022">
+									<span>5</span>
+									<p>
+										<strong>Shakya, S., &amp; Harris S. (2022).
+</strong>
+									</p>
+									<p>
+										Medicaid Expansion and Opioid Supply Policies to Address the Opioid Crisis
+</p>
+									<p>
+										<cite>
+
+											<i>Drug and Alcohol Dependence,</i>  <a target="_blank" href="https://www.sciencedirect.com/science/article/pii/S2772724622000208">https://www.sciencedirect.com/science/article/pii/S2772724622000208</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2022">
+									<span>6</span>
+									<p>
+										<strong>Smiley-McDonald, H., Attaway, P., Richardson, N., Davidson, P., &amp; Kral, A. (2022).
+</strong>
+									</p>
+									<p>
+										Perspectives from law enforcement officers who respond to overdose calls for service and administer naloxone
+</p>
+									<p>
+										<cite>
+
+											<i>Health &amp; Justice,</i>  <a target="_blank" href="https://link.springer.com/article/10.1186/s40352-022-00172-y">https://link.springer.com/article/10.1186/s40352-022-00172-y</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2022">
+									<span>7</span>
+									<p>
+										<strong>Stith, S. (2022).
+</strong>
+									</p>
+									<p>
+										Effects of work requirements for food assistance eligibility on disability claiming
+</p>
+									<p>
+										<cite>
+
+											<i>IZA Journal of Labor Economics,</i>  <a target="_blank" href="https://doi.org/10.2478/izajole-2022-0002">https://doi.org/10.2478/izajole-2022-0002</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2022">
+									<span>8</span>
+									<p>
+										<strong>Vuolo, M., Frizell, L., &amp; Kelly, Brain C. (2022).
+</strong>
+									</p>
+									<p>
+										Surveillance, Self-Governance, and Mortality: The Impact of Prescription Drug Monitoring Programs on U.S. Overdose Mortality, 2000–2016
+</p>
+									<p>
+										<cite>
+
+											<i>Journal of Health and Social Behavior,</i>  <a target="_blank" href="https://journals.sagepub.com/doi/abs/10.1177/00221465211067209">https://journals.sagepub.com/doi/abs/10.1177/00221465211067209</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+</details>
+
+							<details>
+
+								<summary class="terms_privacy" style="margin-left: 0px;">
+									2021
+								</summary>
+								
+<li class="sort-item" data-event-date="2021">
+									<span>1</span>
+									<p>
+										<strong>Abouk, R. et al. (2021).
+</strong>
+									</p>
+									<p>
+										Does Marijuana Legalization Affect Work Capacity? Evidence from Workers’ Compensation Benefits
+</p>
+									<p>
+										<cite>
+
+											<i>NBER Working Paper,</i>  <a target="_blank" href="https://www.nber.org/papers/w28471">https://www.nber.org/papers/w28471</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2021">
+									<span>2</span>
+									<p>
+										<strong>Abouk, R., &amp; Powell, D. (2021).
+</strong>
+									</p>
+									<p>
+										Can electronic prescribing mandates reduce opioid-related overdoses?
+</p>
+									<p>
+										<cite>
+
+											<i>Economics &amp; Human Biology,</i>  <a target="_blank" href="https://www.sciencedirect.com/science/article/pii/S1570677X21000241">https://www.sciencedirect.com/science/article/pii/S1570677X21000241</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2021">
+									<span>3</span>
+									<p>
+										<strong>Anwar, T., &amp; Jayawardhana, J. (2021).
+</strong>
+									</p>
+									<p>
+										The association between pill mill legislation and neonatal abstinence syndrome
+</p>
+									<p>
+										<cite>
+
+											<i>Journal of Pharmaceutical Health Services Research,</i>  <a target="_blank" href="https://academic.oup.com/jphsr/advance-article-abstract/doi/10.1093/jphsr/rmab069/6490151">https://academic.oup.com/jphsr/advance-article-abstract/doi/10.1093/jphsr/rmab069/6490151</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2021">
+									<span>4</span>
+									<p>
+										<strong>Brandt, L., Yanagida, T., Campbell, A., Jermaine, D., Jones, M., Martinez, &amp; Comer, S. (2021).
+</strong>
+									</p>
+									<p>
+										Multi-informant Implementation and Intervention Outcomes of Opioid Overdose Education and Naloxone Distribution in New York City
+</p>
+									<p>
+										<cite>
+
+											<i>Global Implementation Research and Applications,</i>  <a target="_blank" href="https://link.springer.com/article/10.1007/s43477-021-00021-4">https://link.springer.com/article/10.1007/s43477-021-00021-4</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2021">
+									<span>5</span>
+									<p>
+										<strong>Bohler, R., Hodgkin, D., Kreiner, P., &amp; Green, T. (2021).
+</strong>
+									</p>
+									<p>
+										Predictors of US States&#39; Adoption of Naloxone Access Laws, 2001-2017
+</p>
+									<p>
+										<cite>
+
+											<i>Drug and Alcohol Dependence,</i>  <a target="_blank" href="https://www.sciencedirect.com/science/article/abs/pii/S0376871621002672">https://www.sciencedirect.com/science/article/abs/pii/S0376871621002672</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2021">
+									<span>6</span>
+									<p>
+										<strong>Camercon, G., Chandra, R. Ivey, M., Khatri, S., Nemire, R., Quinn, J., &amp; Subramaniam, V. (2021).
+</strong>
+									</p>
+									<p>
+										ASHP Statement on the Pharmacist&#39;s Role in Public Health
+</p>
+									<p>
+										<cite>
+
+											<i>American Journal of Health-System Pharmacy,</i>  <a target="_blank" href="https://academic.oup.com/ajhp/advance-article-abstract/doi/10.1093/ajhp/zxab338/6388086">https://academic.oup.com/ajhp/advance-article-abstract/doi/10.1093/ajhp/zxab338/6388086</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2021">
+									<span>7</span>
+									<p>
+										<strong>Decker, S., Dworsky, M., Gibson, T., Henke, R., &amp; McDermott, K. (2021).
+</strong>
+									</p>
+									<p>
+										The Impact of the Affordable Care Act Insurance Expansions on Opioid-Related Emergency Department Visits
+</p>
+									<p>
+										<cite>
+
+											<i>Health Services Research,</i>  <a target="_blank" href="https://onlinelibrary.wiley.com/doi/abs/10.1111/1475-6773.13787">https://onlinelibrary.wiley.com/doi/abs/10.1111/1475-6773.13787</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2021">
+									<span>8</span>
+									<p>
+										<strong>Elliot, J. et al. (2021).
+</strong>
+									</p>
+									<p>
+										Naloxone Availability in Community Pharmacies
+</p>
+									<p>
+										<cite>
+
+											<i>Substance Abuse, Treatment, Prevention, and Policy (preprint),</i>  <a target="_blank" href="https://www.researchsquare.com/article/rs-340874/v1">https://www.researchsquare.com/article/rs-340874/v1</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2021">
+									<span>9</span>
+									<p>
+										<strong>Ellyson, A., Grooms, J., &amp; Ortega, A. (2021).
+</strong>
+									</p>
+									<p>
+										Flipping the Script: the effects of opioid prescription monitoring on specialty-specific provider beahvior
+</p>
+									<p>
+										<cite>
+
+											<i></i>  <a target="_blank" href="https://static1.squarespace.com/static/57c9d7602994ca1ac7d06b71/t/615ee3c7198b5c2ace6156de/1633608648756/Physcian_PDMP_Ellyson_et_al_Aug_2021_Draft.pdf">https://static1.squarespace.com/static/57c9d7602994ca1ac7d06b71/t/615ee3c7198b5c2ace6156de/1633608648756/Physcian_PDMP_Ellyson_et_al_Aug_2021_Draft.pdf</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2021">
+									<span>10</span>
+									<p>
+										<strong>Farley, N. (2021).
+</strong>
+									</p>
+									<p>
+										Medical Street Wisdom: A Community-based Study on the Precarity and Utility of Unapproved Opioid Overdose Reversal Techniques among Syringe Exchange Clientele
+</p>
+									<p>
+										<cite>
+
+											<i>University of California, Santa Barbara,</i>  <a target="_blank" href="https://escholarship.org/content/qt5j08q4jf/qt5j08q4jf.pdf">https://escholarship.org/content/qt5j08q4jf/qt5j08q4jf.pdf</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2021">
+									<span>11</span>
+									<p>
+										<strong>Gottschalk, M. (2021).
+</strong>
+									</p>
+									<p>
+										No Star State: What&#39;s Right and Wrong About Criminal Justice Reform in Texas
+</p>
+									<p>
+										<cite>
+
+											<i>Seattle Journal for Social Justice,</i>  <a target="_blank" href="https://digitalcommons.law.seattleu.edu/cgi/viewcontent.cgi?article=2067&amp;context=sjsj">https://digitalcommons.law.seattleu.edu/cgi/viewcontent.cgi?article=2067&amp;context=sjsj</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2021">
+									<span>12</span>
+									<p>
+										<strong>Guggino, K. (2021).
+</strong>
+									</p>
+									<p>
+										Are Prescription Drug Monitoring Programs Effective? An Analysis of the Impact of Prescription Drug Monitoring Programs (PDMPs) Operational Variation on Prescription Opioid Misuse and Abuse
+</p>
+									<p>
+										<cite>
+
+											<i>University of Maryland, Baltimore County, ProQuest Dissertations Publishing,</i>  <a target="_blank" href="https://www.proquest.com/openview/f7b53fe374ee3bc604adddc2de1c9371/1?pq-origsite=gscholar&amp;cbl=18750&amp;diss=y">https://www.proquest.com/openview/f7b53fe374ee3bc604adddc2de1c9371/1?pq-origsite=gscholar&amp;cbl=18750&amp;diss=y</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2021">
+									<span>13</span>
+									<p>
+										<strong>Guth D., &amp; Zhang, S. (2021).
+</strong>
+									</p>
+									<p>
+										Geographic Spillover Effects of Prescription Drug Monitoring Programs (PDMPs)
+</p>
+									<p>
+										<cite>
+
+											<i>N/A,</i>  <a target="_blank" href="https://arxiv.org/pdf/2107.04925.pdf">https://arxiv.org/pdf/2107.04925.pdf</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2021">
+									<span>14</span>
+									<p>
+										<strong>Haas, E. (2021).
+</strong>
+									</p>
+									<p>
+										Health and Social Services F-4 The Opioid Crisis
+</p>
+									<p>
+										<cite>
+
+											<i>Kansas Legislator Briefing Book 2019,</i>  <a target="_blank" href="http://www.kslegresearch.org/KLRD-web/Publications/BriefingBook/2019Briefs/F-4-TheOpioidCrisis.pdf">http://www.kslegresearch.org/KLRD-web/Publications/BriefingBook/2019Briefs/F-4-TheOpioidCrisis.pdf</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2021">
+									<span>15</span>
+									<p>
+										<strong>Hamilton, L., Davis, C., Kravitz-Wirtz, N., Ponicki, W., &amp; Cerdá, C. (2021).
+</strong>
+									</p>
+									<p>
+										Good Samaritan laws and overdose mortality in the United States in the fentanyl era
+</p>
+									<p>
+										<cite>
+
+											<i>International Journal of Drug Policy,</i>  <a target="_blank" href="https://www.sciencedirect.com/science/article/abs/pii/S0955395921002000">https://www.sciencedirect.com/science/article/abs/pii/S0955395921002000</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2021">
+									<span>16</span>
+									<p>
+										<strong>Hasin, D., Borodovsky, J., Shmulewitz, D., Walsh, C., Livne, O., Struble, C., Aharonovich, E., Fink, D., &amp; Budney, A. (2021).
+</strong>
+									</p>
+									<p>
+										Use of highly-potent cannabis concentrate products: more common in U.S. states with recreational or medical cannabis laws
+</p>
+									<p>
+										<cite>
+
+											<i>Drug and Alcohol Dependence,</i>  <a target="_blank" href="https://www.sciencedirect.com/science/article/abs/pii/S0376871621006542">https://www.sciencedirect.com/science/article/abs/pii/S0376871621006542</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2021">
+									<span>17</span>
+									<p>
+										<strong>Hsu, G., &amp; Kovács, B. (2021).
+</strong>
+									</p>
+									<p>
+										Association between county level cannabis dispensary counts and opioid related mortality rates in the United States: panel data study
+</p>
+									<p>
+										<cite>
+
+											<i>The BMJ,</i>  <a target="_blank" href="https://www.bmj.com/content/372/bmj.m4957">https://www.bmj.com/content/372/bmj.m4957</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2021">
+									<span>18</span>
+									<p>
+										<strong>Jayawardhana, J. (2021).
+</strong>
+									</p>
+									<p>
+										Impact of Medicaid expansion on mental health and substance use related emergency department visits
+</p>
+									<p>
+										<cite>
+
+											<i>Substance Abuse,</i>  <a target="_blank" href="https://www.tandfonline.com/doi/abs/10.1080/08897077.2021.1941521">https://www.tandfonline.com/doi/abs/10.1080/08897077.2021.1941521</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2021">
+									<span>19</span>
+									<p>
+										<strong>Jayawardhana, J., &amp; Fernandez, J. (2021).
+</strong>
+									</p>
+									<p>
+										The associations of medical marijuana policies with opioid‐related health care utilization
+</p>
+									<p>
+										<cite>
+
+											<i>Health Services Research,</i>  <a target="_blank" href="https://onlinelibrary.wiley.com/doi/abs/10.1111/1475-6773.13632">https://onlinelibrary.wiley.com/doi/abs/10.1111/1475-6773.13632</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2021">
+									<span>20</span>
+									<p>
+										<strong>Kelly, B., Vuolo, M. (2021).
+</strong>
+									</p>
+									<p>
+										Do naloxone access laws affect perceived risk of heroin use? Evidence from national US data
+</p>
+									<p>
+										<cite>
+
+											<i>Addiction,</i>  <a target="_blank" href="https://onlinelibrary.wiley.com/doi/abs/10.1111/add.15682">https://onlinelibrary.wiley.com/doi/abs/10.1111/add.15682</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2021">
+									<span>21</span>
+									<p>
+										<strong>Kelly, B., Vuolo, M., &amp; Frizzell., L (2021).
+</strong>
+									</p>
+									<p>
+										Pediatric drug overdose mortality: contextual and policy effects for children under 12 years
+</p>
+									<p>
+										<cite>
+
+											<i>Pediatric Research,</i>  <a target="_blank" href="https://www.nature.com/articles/s41390-021-01567-7">https://www.nature.com/articles/s41390-021-01567-7</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2021">
+									<span>22</span>
+									<p>
+										<strong>Kohan, L. (2021).
+</strong>
+									</p>
+									<p>
+										Naloxone for the Pain Physician: What Do I Need to Know?
+</p>
+									<p>
+										<cite>
+
+											<i>ASRA,</i>  <a target="_blank" href="https://www.asra.com/the-asra-family/special-interest-groups/cannabis-in-acute-and-chronic-pain/cannabis-sig-article/asra-news/2021/02/01/naloxone-for-the-pain-physician-what-do-i-need-to-know">https://www.asra.com/the-asra-family/special-interest-groups/cannabis-in-acute-and-chronic-pain/cannabis-sig-article/asra-news/2021/02/01/naloxone-for-the-pain-physician-what-do-i-need-to-know</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2021">
+									<span>23</span>
+									<p>
+										<strong>Le, A. (2021).
+</strong>
+									</p>
+									<p>
+										Essays on the role of policies public health issues
+</p>
+									<p>
+										<cite>
+
+											<i>University of Kentucky, UKnowledge,</i>  <a target="_blank" href="https://uknowledge.uky.edu/cgi/viewcontent.cgi?article=1055&amp;context=economics_etds">https://uknowledge.uky.edu/cgi/viewcontent.cgi?article=1055&amp;context=economics_etds</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2021">
+									<span>24</span>
+									<p>
+										<strong>Ma, S. (2021).
+</strong>
+									</p>
+									<p>
+										The Effect of Monitoring Frequency on Prescription Opioids Overdose Death Rate
+</p>
+									<p>
+										<cite>
+
+											<i>Towards Data Science,</i>  <a target="_blank" href="https://towardsdatascience.com/the-effect-of-monitoring-frequency-on-prescription-opioids-overdose-death-rate-ccb4c9c741dd">https://towardsdatascience.com/the-effect-of-monitoring-frequency-on-prescription-opioids-overdose-death-rate-ccb4c9c741dd</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2021">
+									<span>25</span>
+									<p>
+										<strong>McGinty, E. et al. (2021).
+</strong>
+									</p>
+									<p>
+										Protocol: mixed-methods study of how implementation of US state medical cannabis laws affects treatment of chronic non-cancer pain and adverse opioid outcomes
+</p>
+									<p>
+										<cite>
+
+											<i>Implementation Science,</i>  <a target="_blank" href="https://link.springer.com/article/10.1186/s13012-020-01071-2">https://link.springer.com/article/10.1186/s13012-020-01071-2</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2021">
+									<span>26</span>
+									<p>
+										<strong>Meinhofer, A., Witman, Alison., Hinde, J., &amp; Simon, K. (2021).
+</strong>
+									</p>
+									<p>
+										Marijuana liberalization policies and perinatal health
+</p>
+									<p>
+										<cite>
+
+											<i>Journal of Health Economics,</i>  <a target="_blank" href="https://www.sciencedirect.com/science/article/abs/pii/S0167629621001223">https://www.sciencedirect.com/science/article/abs/pii/S0167629621001223</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2021">
+									<span>27</span>
+									<p>
+										<strong>Metha, H., Kuo, Y., Raji, M., Westra, J., Boyd, C., Alexander, C., &amp; Goodwin, J. (2021).
+</strong>
+									</p>
+									<p>
+										State Variation in Chronic Opioid Use in Long-Term Care Nursing Home Residents
+</p>
+									<p>
+										<cite>
+
+											<i>Journal of the American Medical Directors Association,</i>  <a target="_blank" href="https://www.sciencedirect.com/science/article/abs/pii/S1525861021003947">https://www.sciencedirect.com/science/article/abs/pii/S1525861021003947</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2021">
+									<span>28</span>
+									<p>
+										<strong>Meyerson, B., Moehling, T., Agley, J., Coles, H., &amp; Phillips, J. (2021).
+</strong>
+									</p>
+									<p>
+										Insufficient Access: Naloxone Availability to Laypeople in Arizona and Indiana, 2018
+</p>
+									<p>
+										<cite>
+
+											<i>Journal of Health Care for the Poor and Underserved,</i>  <a target="_blank" href="https://muse.jhu.edu/article/794650/summary">https://muse.jhu.edu/article/794650/summary</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2021">
+									<span>29</span>
+									<p>
+										<strong>Miller, S., Johnson, N., &amp; Wherry, L. (2021).
+</strong>
+									</p>
+									<p>
+										Medicaid and Mortality: New Evidence from Linked Survey and Administrative Data
+</p>
+									<p>
+										<cite>
+
+											<i>NBER Working Paper,</i>  <a target="_blank" href="https://www.nber.org/papers/w26081">https://www.nber.org/papers/w26081</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2021">
+									<span>30</span>
+									<p>
+										<strong>Mohammad, I., Berri, D., Lehr, V. (2021).
+</strong>
+									</p>
+									<p>
+										Pharmacists and Opioid Use Disorder Care During COVID-19: Call for Action
+</p>
+									<p>
+										<cite>
+
+											<i>Journal of the American College of Clinical Pharmacy,</i>  <a target="_blank" href="https://accpjournals.onlinelibrary.wiley.com/doi/abs/10.1002/jac5.1556">https://accpjournals.onlinelibrary.wiley.com/doi/abs/10.1002/jac5.1556</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2021">
+									<span>31</span>
+									<p>
+										<strong>Mumma, B., Macias-Konstantopoulos, W., &amp; Stoklosa, H. (2021).
+</strong>
+									</p>
+									<p>
+										Human Trafficking 21
+</p>
+									<p>
+										<cite>
+
+											<i>Social Emergency Medicine: Principles and Practice,</i>  <a target="_blank" href="https://books.google.com/books?id=t5RBEAAAQBAJ&amp;lpg=PA350&amp;dq=%22Prescription%20Drug%20Abuse%20Policy%20System%22&amp;lr=lang_en&amp;pg=PA354#v=onepage&amp;q=%22Prescription%20Drug%20Abuse%20Policy%20System%22&amp;f=false">https://books.google.com/books?id=t5RBEAAAQBAJ&amp;lpg=PA350&amp;dq=%22Prescription%20Drug%20Abuse%20Policy%20System%22&amp;lr=lang_en&amp;pg=PA354#v=onepage&amp;q=%22Prescription%20Drug%20Abuse%20Policy%20System%22&amp;f=false</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2021">
+									<span>32</span>
+									<p>
+										<strong>Parth S. et al. (2021).
+</strong>
+									</p>
+									<p>
+										Availability of Naloxone in 2 Underserved Urban Communities in Georgia
+</p>
+									<p>
+										<cite>
+
+											<i>Journal of Public Health Management and Practice,</i>  <a target="_blank" href="https://journals.lww.com/jphmp/Fulltext/2021/05001/Availability_of_Naloxone_in_2_Underserved_Urban.14.aspx">https://journals.lww.com/jphmp/Fulltext/2021/05001/Availability_of_Naloxone_in_2_Underserved_Urban.14.aspx</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2021">
+									<span>33</span>
+									<p>
+										<strong>Pessar, S., Boustead, A., &amp; Ge, Y. (2021).
+</strong>
+									</p>
+									<p>
+										Assessment of State and Federal Health Policies for Opioid Use Disorder Treatment During the COVID-19 Pandemic and Beyond
+</p>
+									<p>
+										<cite>
+
+											<i>JAMA Health Forum,</i>  <a target="_blank" href="https://jamanetwork.com/journals/jama-health-forum/fullarticle/2786441">https://jamanetwork.com/journals/jama-health-forum/fullarticle/2786441</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2021">
+									<span>34</span>
+									<p>
+										<strong>Pham, H. (2021).
+</strong>
+									</p>
+									<p>
+										The role of insurance coverage in outpatient substance use disorder treatment referral, utilization, and outcomes
+</p>
+									<p>
+										<cite>
+
+											<i>Virginia Commonwealth University,</i>  <a target="_blank" href="https://scholarscompass.vcu.edu/cgi/viewcontent.cgi?article=7860&amp;context=etd">https://scholarscompass.vcu.edu/cgi/viewcontent.cgi?article=7860&amp;context=etd</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2021">
+									<span>35</span>
+									<p>
+										<strong>Pham, T. (2021).
+</strong>
+									</p>
+									<p>
+										Employment and Drug-Related Mortality
+</p>
+									<p>
+										<cite>
+
+											<i>Boise State University,</i>  <a target="_blank" href="https://scholarworks.boisestate.edu/cgi/viewcontent.cgi?article=2929&amp;context=td">https://scholarworks.boisestate.edu/cgi/viewcontent.cgi?article=2929&amp;context=td</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2021">
+									<span>36</span>
+									<p>
+										<strong>Rolando, S., Beccaria, F., Ronconi, S. (2021).
+</strong>
+									</p>
+									<p>
+										Benefits and barriers associated with take-home-naloxone in the view of Italian service providers
+</p>
+									<p>
+										<cite>
+
+											<i>Drugs and Alcohol Today,</i>  <a target="_blank" href="https://www.emerald.com/insight/content/doi/10.1108/DAT-12-2020-0077/full/html">https://www.emerald.com/insight/content/doi/10.1108/DAT-12-2020-0077/full/html</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2021">
+									<span>37</span>
+									<p>
+										<strong>Rouhani, S., Schneider, K.,  Rao, A., Urquhart, G., Morris, M., LaSalle, L., &amp; Sherman, S. (2021).
+</strong>
+									</p>
+									<p>
+										Perceived vulnerability to overdose-related arrests among people who use drugs in Maryland
+</p>
+									<p>
+										<cite>
+
+											<i>International Journal of Drug Policy,</i>  <a target="_blank" href="https://www.sciencedirect.com/science/article/abs/pii/S0955395921003315">https://www.sciencedirect.com/science/article/abs/pii/S0955395921003315</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2021">
+									<span>38</span>
+									<p>
+										<strong>Sabia, J., Dave, D., Alotaibi, F., &amp; Rees, D. (2021).
+</strong>
+									</p>
+									<p>
+										Is Recreational Marijuana a Gateway to Harder Drug Use and Crime?
+</p>
+									<p>
+										<cite>
+
+											<i>National Bureau of Economic Research,</i>  <a target="_blank" href="https://www.nber.org/system/files/working_papers/w29038/w29038.pdf">https://www.nber.org/system/files/working_papers/w29038/w29038.pdf</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2021">
+									<span>39</span>
+									<p>
+										<strong>Samuels, E., Xuan, Z., &amp; Bernstein, E. (2021).
+</strong>
+									</p>
+									<p>
+										Substance Use: A Social Emergency Medicine Perspective
+</p>
+									<p>
+										<cite>
+
+											<i>Social Emergency Medicine: Principles and Practice,</i>  <a target="_blank" href="https://link.springer.com/chapter/10.1007/978-3-030-65672-0_10">https://link.springer.com/chapter/10.1007/978-3-030-65672-0_10</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2021">
+									<span>40</span>
+									<p>
+										<strong>Samuels, E., Xuan, Z., &amp; Bernstein, E. (2021).
+</strong>
+									</p>
+									<p>
+										Sim, Yongbo
+</p>
+									<p>
+										<cite>
+
+											<i></i>  <a target="_blank" href="https://ybshim87.github.io/Materials/JMP_Ysim_OxyCrime.pdf">https://ybshim87.github.io/Materials/JMP_Ysim_OxyCrime.pdf</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2021">
+									<span>41</span>
+									<p>
+										<strong>Schauer, G. (2021).
+</strong>
+									</p>
+									<p>
+										Cannabis Policy in the United States: Implications for Public Health
+</p>
+									<p>
+										<cite>
+
+											<i>JNCI Monographs</i>  <a target="_blank" href="https://academic.oup.com/jncimono/article/2021/58/39/6446219?login=true">https://academic.oup.com/jncimono/article/2021/58/39/6446219?login=true</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2021">
+									<span>42</span>
+									<p>
+										<strong>Shakya, S. (2021).
+</strong>
+									</p>
+									<p>
+										Three Essays on Health Economics and Policy Evaluation
+</p>
+									<p>
+										<cite>
+
+											<i>Graduate Theses, Dissertationsm and Problem Reports, West Virgina University,</i>  <a target="_blank" href="https://researchrepository.wvu.edu/cgi/viewcontent.cgi?article=8745&amp;context=etd">https://researchrepository.wvu.edu/cgi/viewcontent.cgi?article=8745&amp;context=etd</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2021">
+									<span>43</span>
+									<p>
+										<strong>Shealy, K., &amp; Strand, M. (2021).
+</strong>
+									</p>
+									<p>
+										Safe opioid use in the community setting: reverse the curse?
+</p>
+									<p>
+										<cite>
+
+											<i>Milne Library,</i>  <a target="_blank" href="https://milnepublishing.geneseo.edu/publichealthforpharmacy/chapter/safe-opioid-use-in-the-community-setting-reverse-the-curse/">https://milnepublishing.geneseo.edu/publichealthforpharmacy/chapter/safe-opioid-use-in-the-community-setting-reverse-the-curse/</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2021">
+									<span>44</span>
+									<p>
+										<strong>Shealy, K., &amp; Strand, M. (2021).
+</strong>
+									</p>
+									<p>
+										Safe opioid use in the community setting: reverse the curse?
+</p>
+									<p>
+										<cite>
+
+											<i>Public Health in Pharmacy Practice,</i>  <a target="_blank" href="https://scholar.google.com/scholar_url?url=https://knightscholar.geneseo.edu/cgi/viewcontent.cgi%3Ffilename%3D0%26article%3D1026%26context%3Doer-ost%26type%3Dadditional%23page%3D54&amp;hl=en&amp;sa=X&amp;d=14695203422191946462&amp;ei=cjpoYYrOEaPZsQLAgJLgBA&amp;scisig=AAGBfm1H6_HUj9p2pMQLaa0-FQFQDdv-gA&amp;oi=scholaralrt&amp;html=&amp;folt=kw">https://scholar.google.com/scholar_url?url=https://knightscholar.geneseo.edu/cgi/viewcontent.cgi%3Ffilename%3D0%26article%3D1026%26context%3Doer-ost%26type%3Dadditional%23page%3D54&amp;hl=en&amp;sa=X&amp;d=14695203422191946462&amp;ei=cjpoYYrOEaPZsQLAgJLgBA&amp;scisig=AAGBfm1H6_HUj9p2pMQLaa0-FQFQDdv-gA&amp;oi=scholaralrt&amp;html=&amp;folt=kw</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2021">
+									<span>45</span>
+									<p>
+										<strong>Stein, B., Sheng, F., Taylor, E., Dick, A., Sorbero, M., &amp; Pacula, R. (2021).
+</strong>
+									</p>
+									<p>
+										The effect of state policies on rates of high-risk prescribing of an initial opioid analgesic
+</p>
+									<p>
+										<cite>
+
+											<i>Drug and Alcohol Dependence,</i>  <a target="_blank" href="https://www.sciencedirect.com/science/article/pii/S0376871621007274">https://www.sciencedirect.com/science/article/pii/S0376871621007274</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2021">
+									<span>46</span>
+									<p>
+										<strong>Taylor, J., Johnson, S., Cruz, R., Gray, J., Schiff, D., &amp; Bagley, S. (2021).
+</strong>
+									</p>
+									<p>
+										Integrating Harm Reduction into Outpatient Opioid Use Disorder Treatment Settings
+</p>
+									<p>
+										<cite>
+
+											<i>Journal of General Internal Medicine,</i>  <a target="_blank" href="https://link.springer.com/article/10.1007/s11606-021-06904-4">https://link.springer.com/article/10.1007/s11606-021-06904-4</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2021">
+									<span>47</span>
+									<p>
+										<strong>Tormohlen, K., Bicket, M., White, S., Barry, C., Stuart, E., Rutkow, L., McGinty, E. (2021).
+</strong>
+									</p>
+									<p>
+										The State of the Evidence on the Association Between State Cannabis Laws and Opioid-Related Outcomes: a Review
+</p>
+									<p>
+										<cite>
+
+											<i>Current Addiction Reports,</i>  <a target="_blank" href="https://link.springer.com/article/10.1007/s40429-021-00397-1">https://link.springer.com/article/10.1007/s40429-021-00397-1</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2021">
+									<span>48</span>
+									<p>
+										<strong>Vuolo, M. Kelly, B. (2021).
+</strong>
+									</p>
+									<p>
+										Effects of County-Level Opioid Dispensing Rates on Individual-Level Patterns of Prescription Opioid and Heroin Consumption: Evidence From National U.S. Data
+</p>
+									<p>
+										<cite>
+
+											<i>The American Journal of Psychiatry,</i>  <a target="_blank" href="https://ajp.psychiatryonline.org/doi/abs/10.1176/appi.ajp.2021.21060602">https://ajp.psychiatryonline.org/doi/abs/10.1176/appi.ajp.2021.21060602</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2021">
+									<span>49</span>
+									<p>
+										<strong>Wang, L. (2021).
+</strong>
+									</p>
+									<p>
+										The complementarity of drug monitoring programs and health IT for reducing opioid-related mortality and morbidity
+</p>
+									<p>
+										<cite>
+
+											<i>Wiley,</i>  <a target="_blank" href="https://onlinelibrary.wiley.com/doi/pdf/10.1002/hec.4360">https://onlinelibrary.wiley.com/doi/pdf/10.1002/hec.4360</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2021">
+									<span>50</span>
+									<p>
+										<strong>Xavier, J., Greer, A., Crabtree, A., Ferencz, S., &amp; Baxton, J. (2021).
+</strong>
+									</p>
+									<p>
+										Police officers&#39; knowledge, understanding and implementation of the Good Samaritan Drug Overdose Act in BC, Canada
+</p>
+									<p>
+										<cite>
+
+											<i>International Journal of Drug Policy,</i>  <a target="_blank" href="https://www.sciencedirect.com/science/article/pii/S0955395921003157">https://www.sciencedirect.com/science/article/pii/S0955395921003157</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2021">
+									<span>51</span>
+									<p>
+										<strong>Xu, J., &amp; Mukherjee, S (2021).
+</strong>
+									</p>
+									<p>
+										State laws that authorize pharmacists to prescribe naloxone are associated with increased naloxone dispensing in retail pharmacies
+</p>
+									<p>
+										<cite>
+
+											<i>Drug and Alcohol Dependence,</i>  <a target="_blank" href="https://www.sciencedirect.com/science/article/abs/pii/S037687162100507X">https://www.sciencedirect.com/science/article/abs/pii/S037687162100507X</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+</details>
+
+							<details>
+
+								<summary class="terms_privacy" style="margin-left: 0px;">
+									2020
+								</summary>
+								
+<li class="sort-item" data-event-date="2020">
+									<span>1</span>
+									<p>
+										<strong>Adams, N. Gundlach, E. &amp; Cheng C. (2020).
+</strong>
+									</p>
+									<p>
+										An Analysis of State-Level Policies and Opioid Overdose Deaths.
+</p>
+									<p>
+										<cite>
+
+											<i>Western Journal of Nursing Research,</i>  <a target="_blank" href="https://journals.sagepub.com/doi/full/10.1177/0193945919897538">https://journals.sagepub.com/doi/full/10.1177/0193945919897538</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2020">
+									<span>2</span>
+									<p>
+										<strong>Amaram-Davila, J., Mallipeddi, T., &amp; Reddy, A. (2020).
+</strong>
+									</p>
+									<p>
+										Opioid Prescribing with Take-Home Naloxone: Rationale and Recommendations.
+</p>
+									<p>
+										<cite>
+
+											<i>Current Anesthesiology Reports,</i>  <a target="_blank" href="https://link.springer.com/article/10.1007/s40140-020-00419-0">https://link.springer.com/article/10.1007/s40140-020-00419-0</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2020">
+									<span>3</span>
+									<p>
+										<strong>Burris, S. (2020).
+</strong>
+									</p>
+									<p>
+										Research on the Effects of Legal Health Interventions to Prevent Overdose: Too Often Too Little and Too Late
+</p>
+									<p>
+										<cite>
+
+											<i>American Journal of Public Health,</i>  <a target="_blank" href="https://doi.org/10.2105/AJPH.2020.305678">https://doi.org/10.2105/AJPH.2020.305678</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2020">
+									<span>4</span>
+									<p>
+										<strong>Cerdá, M, et al. (2020).
+</strong>
+									</p>
+									<p>
+										A Critical Review of the Social and Behavioral Contributions to the Overdose Epidemic
+</p>
+									<p>
+										<cite>
+
+											<i>Annual Review of Public Health,</i>  <a target="_blank" href="https://www.annualreviews.org/doi/abs/10.1146/annurev-publhealth-090419-102727">https://www.annualreviews.org/doi/abs/10.1146/annurev-publhealth-090419-102727</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2020">
+									<span>5</span>
+									<p>
+										<strong>Clemans-Cope, L., Epstein, M., &amp; Winiski, E. (2020).
+</strong>
+									</p>
+									<p>
+										Naloxone Products and Their Pricing in Medicaid, 2010-18: Trends for Opioid Overdose Reversal Drugs
+</p>
+									<p>
+										<cite>
+
+											<i>Urban Institute,</i>  <a target="_blank" href="https://www.urban.org/sites/default/files/publication/102769/naloxone-products-and-their-pricing-in-medicaid-2010-18.pdf">https://www.urban.org/sites/default/files/publication/102769/naloxone-products-and-their-pricing-in-medicaid-2010-18.pdf</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2020">
+									<span>6</span>
+									<p>
+										<strong>Comartin, E., Nelson, V., Hambrick, N., Kubiak, S., Sightes, E., &amp; Ray, B. (2020).
+</strong>
+									</p>
+									<p>
+										Comparing For-Profit and Nonprofit Mental Health Services in County Jails
+</p>
+									<p>
+										<cite>
+
+											<i>The Jounral of Behavioral Health Services and Research,</i>  <a target="_blank" href="https://link.springer.com/article/10.1007/s11414-020-09733-1">https://link.springer.com/article/10.1007/s11414-020-09733-1</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2020">
+									<span>7</span>
+									<p>
+										<strong>Darnell, A. (2020).
+</strong>
+									</p>
+									<p>
+										Review of Scientific Evidence on Effects of Medical and Non-medical Marijuana Legalization on Public Health in the United States
+</p>
+									<p>
+										<cite>
+
+											<i>Report coordinated by the French Monitoring Centre for Drugs and Drug Addiction,</i>  <a target="_blank" href="https://en.ofdt.fr/BDD/publications/docs/ASTRACAN-Darnell-EN.pdf">https://en.ofdt.fr/BDD/publications/docs/ASTRACAN-Darnell-EN.pdf</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2020">
+									<span>8</span>
+									<p>
+										<strong>Davidson, P., Chakrabarti, P., &amp; Marquesen, M. (2020).
+</strong>
+									</p>
+									<p>
+										Impacts of mandated data collection on syringe distribution programs in the United States
+</p>
+									<p>
+										<cite>
+
+											<i>International Journal of Drug Policy,</i>  <a target="_blank" href="https://www.sciencedirect.com/science/article/abs/pii/S0955395920300669">https://www.sciencedirect.com/science/article/abs/pii/S0955395920300669</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2020">
+									<span>9</span>
+									<p>
+										<strong>Dunsby, C. (2020).
+</strong>
+									</p>
+									<p>
+										Naloxone Access and Opioid Use: A Theoretical Analysis
+</p>
+									<p>
+										<cite>
+
+											<i>Honors Theses, Colby College,</i>  <a target="_blank" href="https://digitalcommons.colby.edu/cgi/viewcontent.cgi?article=2014&amp;context=honorstheses">https://digitalcommons.colby.edu/cgi/viewcontent.cgi?article=2014&amp;context=honorstheses</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2020">
+									<span>10</span>
+									<p>
+										<strong>Earnshaw, V. (2020).
+</strong>
+									</p>
+									<p>
+										Stigma and substance use disorders: A clinical, research, and advocacy agenda
+</p>
+									<p>
+										<cite>
+
+											<i>American Psychologist,</i>  <a target="_blank" href="https://psycnet.apa.org/record/2020-99903-024">https://psycnet.apa.org/record/2020-99903-024</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2020">
+									<span>11</span>
+									<p>
+										<strong>Ellyson, A., Grooms, J., &amp; Ortega, A. (2020).
+</strong>
+									</p>
+									<p>
+										Flipping the Script: Evaluating the Policy Effects and Restrictiveness of PDMPs on Opioid Prescribing Behavior.
+</p>
+									<p>
+										<cite>
+
+											<i>University of Washington, Working Paper,</i>  <a target="_blank" href="https://static1.squarespace.com/static/57c9d7602994ca1ac7d06b71/t/5efb7677b000c34cccb64ffb/1593538172758/Flipping_the_Script_Ellyson_et_al.pdf">https://static1.squarespace.com/static/57c9d7602994ca1ac7d06b71/t/5efb7677b000c34cccb64ffb/1593538172758/Flipping_the_Script_Ellyson_et_al.pdf</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2020">
+									<span>12</span>
+									<p>
+										<strong>Everson, J. et al. (2020).
+</strong>
+									</p>
+									<p>
+										Association of Electronic Prescribing of Controlled Substances With Opioid Prescribing Rates
+</p>
+									<p>
+										<cite>
+
+											<i>JAMA Network Open,</i>  <a target="_blank" href="https://jamanetwork.com/journals/jamanetworkopen/article-abstract/2774352">https://jamanetwork.com/journals/jamanetworkopen/article-abstract/2774352</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2020">
+									<span>13</span>
+									<p>
+										<strong>Fine, D., Herzberg, D., &amp; Wakerrman, S. (2020).
+</strong>
+									</p>
+									<p>
+										Societal Biases, Institutional Discrimination, and Trends in Opioid Use in the USA.
+</p>
+									<p>
+										<cite>
+
+											<i>Journal of General Internal Medicine,</i>  <a target="_blank" href="https://link.springer.com/article/10.1007/s11606-020-05974-0">https://link.springer.com/article/10.1007/s11606-020-05974-0</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2020">
+									<span>14</span>
+									<p>
+										<strong>Frizzell, L., Vuolo, M., &amp; Kelly, B. (2020).
+</strong>
+									</p>
+									<p>
+										State pain management clinic policies and county opioid prescribing: A fixed effects analysis.
+</p>
+									<p>
+										<cite>
+
+											<i>Drug &amp; Alcohol Dependence,</i>  <a target="_blank" href="https://www-sciencedirect-com.libproxy.temple.edu/science/article/pii/S037687162030404X">https://www-sciencedirect-com.libproxy.temple.edu/science/article/pii/S037687162030404X</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2020">
+									<span>15</span>
+									<p>
+										<strong>Ghimire, K. &amp; Maclean, J. (2020).
+</strong>
+									</p>
+									<p>
+										Medical marijuana and workers&#39; compensation claiming
+</p>
+									<p>
+										<cite>
+
+											<i>Health Economics,</i>  <a target="_blank" href="https://onlinelibrary.wiley.com/doi/abs/10.1002/hec.3992">https://onlinelibrary.wiley.com/doi/abs/10.1002/hec.3992</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2020">
+									<span>16</span>
+									<p>
+										<strong>Gupta, S., Nguyen, T., Freeman, P., &amp; Simon, K. (2020).
+</strong>
+									</p>
+									<p>
+										Competitive Effects of Federal and State Opioid Restrictions: Evidence from the Controlled Substance Laws
+</p>
+									<p>
+										<cite>
+
+											<i>National Bureau of Economic Research (NBER) Working Paper No. 27520,</i>  <a target="_blank" href="https://www.nber.org/papers/w27520">https://www.nber.org/papers/w27520</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2020">
+									<span>17</span>
+									<p>
+										<strong>Horowitz JR. et al. (2020).
+</strong>
+									</p>
+									<p>
+										The importance of data source in prescription drug monitoring program research
+</p>
+									<p>
+										<cite>
+
+											<i>Health Services Research,</i>  <a target="_blank" href="https://onlinelibrary.wiley.com/doi/abs/10.1111/1475-6773.13548">https://onlinelibrary.wiley.com/doi/abs/10.1111/1475-6773.13548</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2020">
+									<span>18</span>
+									<p>
+										<strong>Jacksona, J. R., Harle, C., Silverman, R., Simon, K., &amp; Menachemib, N. (2020).
+</strong>
+									</p>
+									<p>
+										Characterizing variability in state-level regulations governing opioid treatment programs
+</p>
+									<p>
+										<cite>
+
+											<i>Journal of Substance Abuse Treatment,</i>  <a target="_blank" href="https://www.sciencedirect.com/science/article/abs/pii/S0740547219307081">https://www.sciencedirect.com/science/article/abs/pii/S0740547219307081</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2020">
+									<span>19</span>
+									<p>
+										<strong>Jones, J., Campbell, A., Brandt, L., Castillo, F., Abbott, R., Comer, S. (2020).
+</strong>
+									</p>
+									<p>
+										Intervention in an opioid overdose event increases interest in treatment among individuals with opioid use disorder
+</p>
+									<p>
+										<cite>
+
+											<i>Substance Abuse,</i>  <a target="_blank" href="https://www-tandfonline-com.libproxy.temple.edu/doi/full/10.1080/08897077.2020.1809607">https://www-tandfonline-com.libproxy.temple.edu/doi/full/10.1080/08897077.2020.1809607</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2020">
+									<span>20</span>
+									<p>
+										<strong>Kim, C., Lefkowitsb, C., Holschneiderc, C., Bixeld, K., &amp; Pothurie, B. (2020).
+</strong>
+									</p>
+									<p>
+										Managing opioid use in the acute surgical setting: A society of gynecologic oncology clinical practice statement
+</p>
+									<p>
+										<cite>
+
+											<i>Gynecologic Oncology,</i>  <a target="_blank" href="https://www.gynecologiconcology-online.net/article/S0090-8258(20)30068-8/fulltext">https://www.gynecologiconcology-online.net/article/S0090-8258(20)30068-8/fulltext</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2020">
+									<span>21</span>
+									<p>
+										<strong>Mackert, M., Pounders, K., Brown, L., Kirtz, S., Wagner, J., Ring, D., Hill, L., Wilcox, G., Murthy, D., Tierney, W., Innerarity, S., McGlone, M., Steiker, L., DeSalvo, K., Bernhardt J., &amp; Pretorius, K. (2020).
+</strong>
+									</p>
+									<p>
+										Development of a health communication campaign to promote the Texas prescription monitoring program
+</p>
+									<p>
+										<cite>
+
+											<i>Health Marketing Quarterly,</i>  <a target="_blank" href="https://www.tandfonline.com/doi/abs/10.1080/07359683.2020.1802967">https://www.tandfonline.com/doi/abs/10.1080/07359683.2020.1802967</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2020">
+									<span>22</span>
+									<p>
+										<strong>Magne, T. (2020).
+</strong>
+									</p>
+									<p>
+										Essays on the Affordable Care Act Mandates and Their Effects on Labor Supply and Health Outcomes
+</p>
+									<p>
+										<cite>
+
+											<i>University of Delaware, ProQuest Dissertations Publishing,</i>  <a target="_blank" href="https://search-proquest-com.libproxy.temple.edu/docview/2456362783?pq-origsite=gscholar&amp;fromopenview=true">https://search-proquest-com.libproxy.temple.edu/docview/2456362783?pq-origsite=gscholar&amp;fromopenview=true</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2020">
+									<span>23</span>
+									<p>
+										<strong>Mallinson, D., &amp; Hannah, A. (2020).
+</strong>
+									</p>
+									<p>
+										Policy and Political Learning: The Development of Medical Marijuana Policies in the States
+</p>
+									<p>
+										<cite>
+
+											<i>The Journal of Federalism,</i>  <a target="_blank" href="https://academic.oup.com/publius/article-abstract/doi/10.1093/publius/pjaa006/5819235">https://academic.oup.com/publius/article-abstract/doi/10.1093/publius/pjaa006/5819235</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2020">
+									<span>24</span>
+									<p>
+										<strong>McMichael, B. (2020).
+</strong>
+									</p>
+									<p>
+										Occupational Licensing and the Opioid Crisis
+</p>
+									<p>
+										<cite>
+
+											<i>UC Davis Law Review,</i>  <a target="_blank" href="https://lawreview.law.ucdavis.edu/issues/54/2/articles/files/54-2_McMichael_color.pdf">https://lawreview.law.ucdavis.edu/issues/54/2/articles/files/54-2_McMichael_color.pdf</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2020">
+									<span>25</span>
+									<p>
+										<strong>Moallef, S., &amp; Hayashi, K. (2020).
+</strong>
+									</p>
+									<p>
+										The effectiveness of drug-related Good Samaritan laws: A review of the literature
+</p>
+									<p>
+										<cite>
+
+											<i>International Journal of Drug Policy,</i>  <a target="_blank" href="https://www.sciencedirect.com/science/article/abs/pii/S0955395920301146">https://www.sciencedirect.com/science/article/abs/pii/S0955395920301146</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2020">
+									<span>26</span>
+									<p>
+										<strong>Nguyen, J. et al. (2020).
+</strong>
+									</p>
+									<p>
+										Availability of Naloxone at Rural Georgia Pharmacies, 2019
+</p>
+									<p>
+										<cite>
+
+											<i>JAMA Network Open,</i>  <a target="_blank" href="https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2760889">https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2760889</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2020">
+									<span>27</span>
+									<p>
+										<strong>Pauly, N., Goodin, A. (2020).
+</strong>
+									</p>
+									<p>
+										Chapter 51: Health Policy and Pharmacy
+</p>
+									<p>
+										<cite>
+
+											<i>Remington: The Science and Practice of Pharmacy (23rd ed.),</i>  <a target="_blank" href="https://www.sciencedirect.com/science/article/pii/B9780128200070000490">https://www.sciencedirect.com/science/article/pii/B9780128200070000490</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2020">
+									<span>28</span>
+									<p>
+										<strong>Schneider K. et al. (2020).
+</strong>
+									</p>
+									<p>
+										Polysubstance use in rural West Virginia: Associations between latent classes of drug use, overdose, and take-home naloxone
+</p>
+									<p>
+										<cite>
+
+											<i>International Journal of Drug Policy,</i>  <a target="_blank" href="https://www.sciencedirect.com/science/article/pii/S095539591930355X">https://www.sciencedirect.com/science/article/pii/S095539591930355X</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2020">
+									<span>29</span>
+									<p>
+										<strong>Schuler, M., Griffin, B., Cerdá, M., McGinty, E., &amp; Stuart, E. (2020).
+</strong>
+									</p>
+									<p>
+										Methodological challenges and proposed solutions for evaluating opioid policy effectiveness
+</p>
+									<p>
+										<cite>
+
+											<i>Health Services and Outcomes Research Methodology,</i>  <a target="_blank" href="https://link.springer.com/article/10.1007/s10742-020-00228-2">https://link.springer.com/article/10.1007/s10742-020-00228-2</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2020">
+									<span>30</span>
+									<p>
+										<strong>Shakya, S. (2020).
+</strong>
+									</p>
+									<p>
+										County Level Assessment of Prescription Drug Monitoring Program and Opioid Prescription Rate
+</p>
+									<p>
+										<cite>
+
+											<i>John Chambers College of Business and Economics &amp; Regional Research Institute (RRI), West Virginia University</i>  <a target="_blank" href="https://shishirshakya.github.io/files/Papers/County_Level_Assessment_of_Prescription_Drug_Monitoring_Program_and_Opioid_Prescription_Rate.pdf">https://shishirshakya.github.io/files/Papers/County_Level_Assessment_of_Prescription_Drug_Monitoring_Program_and_Opioid_Prescription_Rate.pdf</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2020">
+									<span>31</span>
+									<p>
+										<strong>Sohn, M. et al. (2020).
+</strong>
+									</p>
+									<p>
+										Association between state Medicaid expansion status and naloxone prescription dispensing
+</p>
+									<p>
+										<cite>
+
+											<i>Health Services Research,</i>  <a target="_blank" href="https://onlinelibrary.wiley.com/doi/full/10.1111/1475-6773.13266">https://onlinelibrary.wiley.com/doi/full/10.1111/1475-6773.13266</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2020">
+									<span>32</span>
+									<p>
+										<strong>Tan de Bibiana, J., Miller, C., Pope, L., Stellin, S., Parsons, J., &amp; Cloud, D. (2020).
+</strong>
+									</p>
+									<p>
+										Changing Course in the Overdose Crisis: Moving from Punishment to Harm Reduction and Health
+</p>
+									<p>
+										<cite>
+
+											<i>Vera, Institute of Justice,</i>  <a target="_blank" href="https://www.vera.org/downloads/publications/changing-course-in-the-overdose-crisis.pdf">https://www.vera.org/downloads/publications/changing-course-in-the-overdose-crisis.pdf</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2020">
+									<span>33</span>
+									<p>
+										<strong>Tibbitts, J., &amp; Cowan, B. (2020).
+</strong>
+									</p>
+									<p>
+										The Opioid Safety Initiative and Veteran Suicides
+</p>
+									<p>
+										<cite>
+
+											<i>Washington State University, School of Economic Sciences,</i>  <a target="_blank" href="http://ses.wsu.edu/wp-content/uploads/2020/10/OSI-JMP.pdf">http://ses.wsu.edu/wp-content/uploads/2020/10/OSI-JMP.pdf</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2020">
+									<span>34</span>
+									<p>
+										<strong>Toce, M., Michelson, K., &amp; Hudgins, J. et al. (2020).
+</strong>
+									</p>
+									<p>
+										Association of State-Level Opioid-Reduction Policies With Pediatric Opioid Poisoning
+</p>
+									<p>
+										<cite>
+
+											<i>JAMA Pediatrics,</i>  <a target="_blank" href="https://jamanetwork.com/journals/jamapediatrics/article-abstract/2768207">https://jamanetwork.com/journals/jamapediatrics/article-abstract/2768207</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2020">
+									<span>35</span>
+									<p>
+										<strong>Wang, Z. (2020).
+</strong>
+									</p>
+									<p>
+										Applications of Data Science Methods in Discovering Opioid Prescribing Patterns and the Mechanisms Underlying Substance Use Initiation and Addiction
+</p>
+									<p>
+										<cite>
+
+											<i>Indiana University, ProQuest Dissertations Publishing,</i>  <a target="_blank" href="https://search.proquest.com/openview/24f780ba69eacefa6fe690798af6f36e/1?pq-origsite=gscholar&amp;cbl=51922&amp;diss=y">https://search.proquest.com/openview/24f780ba69eacefa6fe690798af6f36e/1?pq-origsite=gscholar&amp;cbl=51922&amp;diss=y</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2020">
+									<span>36</span>
+									<p>
+										<strong>Waskell EN, et al. (2020).
+</strong>
+									</p>
+									<p>
+										The impact of medical school education on the opioid overdose crisis with concurrent training in naloxone administration and MAT
+</p>
+									<p>
+										<cite>
+
+											<i>Journal of Addictive Diseases,</i>  <a target="_blank" href="https://www.tandfonline.com/doi/abs/10.1080/10550887.2020.1762030">https://www.tandfonline.com/doi/abs/10.1080/10550887.2020.1762030</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2020">
+									<span>37</span>
+									<p>
+										<strong>Williams, N. (2020).
+</strong>
+									</p>
+									<p>
+										Media Portrayals of Drug Use and Users
+</p>
+									<p>
+										<cite>
+
+											<i>Indiana University of Pennsylvania (Dissertation),</i>  <a target="_blank" href="https://search.proquest.com/openview/d80088c9c1735484c6d0dbb773b080e1/1?pq-origsite=gscholar&amp;cbl=18750&amp;diss=y">https://search.proquest.com/openview/d80088c9c1735484c6d0dbb773b080e1/1?pq-origsite=gscholar&amp;cbl=18750&amp;diss=y</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2020">
+									<span>38</span>
+									<p>
+										<strong>Winkler, A., Tobin, K., Gicquelais, R., Owczarzak, J., &amp; Latkin, C. (2020).
+</strong>
+									</p>
+									<p>
+										“When You&#39;re Getting High… You Just Don&#39;t Want to Be Around Anybody.” A Qualitative Exploration of Reasons for Injecting Alone: Perspectives from Young People Who Inject Drugs
+</p>
+									<p>
+										<cite>
+
+											<i>Substance Use and Misuse,</i>  <a target="_blank" href="https://www.tandfonline.com/doi/abs/10.1080/10826084.2020.1790008">https://www.tandfonline.com/doi/abs/10.1080/10826084.2020.1790008</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+</details>
+
+							<details>
+
+								<summary class="terms_privacy" style="margin-left: 0px;">
+									2019
+								</summary>
+								
+<li class="sort-item" data-event-date="2019">
+									<span>1</span>
+									<p>
+										<strong>Allen, S.T., Hamilton White, R., O’Rourke, A., Grieb, S.M., Kilkenny, M.E., Sherman, S.G. (2019).
+</strong>
+									</p>
+									<p>
+										Take-home naloxone possession among people who inject drugs in rural West Virginia.
+</p>
+									<p>
+										<cite>
+
+											<i>Drug and Alcohol Dependence,</i> Vol. 204, November 1, 2019. <a target="_blank" href="https://doi.org/10.1016/j.drugalcdep.2019.107581">https://doi.org/10.1016/j.drugalcdep.2019.107581</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2019">
+									<span>2</span>
+									<p>
+										<strong>Bach, P., Hartung, D. (2019).
+</strong>
+									</p>
+									<p>
+										Leveraging the role of community pharmacists in the prevention, surveillance, and treatment of opioid use disorders. 14:30.
+</p>
+									<p>
+										<cite>
+
+											<i>Addiction Science &amp; Clinical Practice.</i> 14:30. <a target="_blank" href="https://doi.org/10.1186/s13722-019-0158-0">https://doi.org/10.1186/s13722-019-0158-0</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2019">
+									<span>3</span>
+									<p>
+										<strong>Cariveau, D., Fay, A.E., Baker, D., Fagan, E.B., Gilmore Wilson, C. (2019).
+</strong>
+									</p>
+									<p>
+										Evaluation of a pharmacist-led naloxone coprescribing program in primary care.
+</p>
+									<p>
+										<cite>
+
+											<i>Journal of the American Pharmacists Association,</i> Volume 0, Issue 0. <a target="_blank" href="https://doi.org/10.1016/j.japh.2019.07.012">https://doi.org/10.1016/j.japh.2019.07.012</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2019">
+									<span>4</span>
+									<p>
+										<strong>Chan, N.W., Burkhardt, J., Flyr, M. (2019).
+</strong>
+									</p>
+									<p>
+										The Effects of Recreational Marijuana Legislation and Dispensing on Opioid Mortality.
+</p>
+									<p>
+										<cite>
+
+											<i>Econ Inq.</i> doi:10.1111/ecin.12819. <a target="_blank" href=""></a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2019">
+									<span>5</span>
+									<p>
+										<strong>Chisholm-Burns, M.A., Spivey, C.A., Sherwin, E., Wheeler, J., Hohmeier, K. (2019).
+</strong>
+									</p>
+									<p>
+										The opioid crisis: Origins, trends, policies, and the roles of pharmacists.
+</p>
+									<p>
+										<cite>
+
+											<i>American Journal of Health-System Pharmacy, 76(7), </i> 424-435, doi: <a target="_blank" href="https://doi.org/10.1093/ajhp/zxy089">https://doi.org/10.1093/ajhp/zxy089</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2019">
+									<span>6</span>
+									<p>
+										<strong>Desai, R.J., Jin, Y., Franklin, P.D., Lee, Y.C., Bateman, B.T., Lii, J., Solomon, D.H., Katz, J.N., Kim, S.C. (2019).
+</strong>
+									</p>
+									<p>
+										Association of Geography and Access to Health Care Providers with Long-Term Prescription Opioid Use in Medicare Patients with Severe Osteoarthritis: A Cohort Study.
+</p>
+									<p>
+										<cite>
+
+											<i>Arthritis &amp; Rheumatology,</i> 71:5, 712-721, May 2019. <a target="_blank" href="https://doi.org/10.1002/art.40834">https://doi.org/10.1002/art.40834</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2019">
+									<span>7</span>
+									<p>
+										<strong>Diang L, Shi Y. (2019).
+</strong>
+									</p>
+									<p>
+										The association between pain clinic laws and prescription opioid exposures: New evidence from multi-state comparisons.
+</p>
+									<p>
+										<cite>
+
+											<i>Drug and Alcohol Dependence,</i>  <a target="_blank" href="https://www.sciencedirect.com/science/article/pii/S0376871619305319">https://www.sciencedirect.com/science/article/pii/S0376871619305319</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2019">
+									<span>8</span>
+									<p>
+										<strong>Donohue, J.M., Kennedy, J.N., Seymour, C.W., Girard, T.D., Lo-Ciganic, W.H., Kim, C.H., Marroquin, O.C., Moyo, P., Chang, C.C.H., Angus, D.C. (2019).
+</strong>
+									</p>
+									<p>
+										Patterns of opioid administration among opioid-naive inpatients and associations with postdischarge opioid use.
+</p>
+									<p>
+										<cite>
+
+											<i>Ann. Intern. Med.</i> Published online June 18, 2019. doi:10.7326/M18-2864 <a target="_blank" href=""></a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2019">
+									<span>9</span>
+									<p>
+										<strong>Fletcher, J., Molloy, M., Hart, A., Voskanyan, A., Sarin, R., &amp; Ciottone, G. (2019).
+</strong>
+									</p>
+									<p>
+										Evolution of United States Legislation to Facilitate Bystander Response to Opioid Overdose.
+</p>
+									<p>
+										<cite>
+
+											<i>Prehospital and Disaster Medicine,</i> 34(S1), S130-S130. doi:10.1017/S1049023X19002826 <a target="_blank" href=""></a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2019">
+									<span>10</span>
+									<p>
+										<strong>Frank, R.G., Fry, C.E. (2019).
+</strong>
+									</p>
+									<p>
+										The Impact of Expanded Medicaid Eligibility on Access to Naloxone.
+</p>
+									<p>
+										<cite>
+
+											<i>Addiction.</i>  <a target="_blank" href="https://doi.org/10.1111/add.14634">https://doi.org/10.1111/add.14634</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2019">
+									<span>11</span>
+									<p>
+										<strong>Fudin, J., Persico, A. L., Bettinger, J. J., &amp; Wegrzyn, E. L. (2019).
+</strong>
+									</p>
+									<p>
+										The state of naloxone: Access amid a public health crisis.
+</p>
+									<p>
+										<cite>
+
+											<i> Medicine Access @ Point of Care.</i>  <a target="_blank" href="https://doi.org/10.1177/2399202619847639">https://doi.org/10.1177/2399202619847639</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2019">
+									<span>12</span>
+									<p>
+										<strong>Haas, E. (2019).
+</strong>
+									</p>
+									<p>
+										Health and Social Services F-4 The Opioid Crisis
+</p>
+									<p>
+										<cite>
+
+											<i>Kansas Legislator Briefing Book 2019,</i>  <a target="_blank" href="http://www.kslegresearch.org/KLRD-web/Publications/BriefingBook/2019Briefs/F-4-TheOpioidCrisis.pdf">http://www.kslegresearch.org/KLRD-web/Publications/BriefingBook/2019Briefs/F-4-TheOpioidCrisis.pdf</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2019">
+									<span>13</span>
+									<p>
+										<strong>Haffajee, R., French, C.A. (2019).
+</strong>
+									</p>
+									<p>
+										Provider Perceptions of System-Level Opioid Prescribing in Addiction Treatment Policies.
+</p>
+									<p>
+										<cite>
+
+											<i>Current Opinion in Psychology</i> 2019. doi: <a target="_blank" href="https://doi.org/10.016/j.copsyc.2019.01.018">https://doi.org/10.016/j.copsyc.2019.01.018</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2019">
+									<span>14</span>
+									<p>
+										<strong>Hohmann, L. (2019).
+</strong>
+									</p>
+									<p>
+										An untapped potential in addressing the opioid epidemic.
+</p>
+									<p>
+										<cite>
+
+											<i>Journal of the American Pharmacists Association 59,</i> 625-627. <a target="_blank" href="https://www.japha.org/article/S1544-3191(19)30358-9/pdf">https://www.japha.org/article/S1544-3191(19)30358-9/pdf</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2019">
+									<span>15</span>
+									<p>
+										<strong>Kravitz-Wirtz N. et al. (2019).
+</strong>
+									</p>
+									<p>
+										Association of Medicaid Expansion With Opioid Overdose Mortality in the United States.
+</p>
+									<p>
+										<cite>
+
+											<i>JAMA Network Open,</i>  <a target="_blank" href="https://jamanetwork.com/journals/jamanetworkopen/article-abstract/2758476">https://jamanetwork.com/journals/jamanetworkopen/article-abstract/2758476</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2019">
+									<span>16</span>
+									<p>
+										<strong>Lowenstein, M., Hossain, E., Yang, W., Grande, D., Perrone, J., Neuman, M.D., Ashburn, M., Delgado, M.K. (2019).
+</strong>
+									</p>
+									<p>
+										Impact of a State Opioid Prescribing Limit and Electronic Medical Record Alert on Opioid Prescriptions: a Difference-in-Differences Analysis.
+</p>
+									<p>
+										<cite>
+
+											<i>J. Gen. Intern. Med.</i>  <a target="_blank" href="https://doi.org/10.1007/s11606-019-05302-1">https://doi.org/10.1007/s11606-019-05302-1</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2019">
+									<span>17</span>
+									<p>
+										<strong>Martins, S.S., Ponicki, W., Smith, N., Rivera-Aguirre, A., Davis, C.D., Fink, D.S., Castillo-Carniglia, A., Henry, S.G., Marshall, B.D.L., Gruenewald, P., Cerda, M. (2019).
+</strong>
+									</p>
+									<p>
+										Prescription drug monitoring programs operational characteristics and fatal heroin poisoning.
+</p>
+									<p>
+										<cite>
+
+											<i>Int’l J. of Drug Policy,</i> 74: 174-180. <a target="_blank" href="https://doi.org/10.1016/j.drugpo.2019.10.001">https://doi.org/10.1016/j.drugpo.2019.10.001</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2019">
+									<span>18</span>
+									<p>
+										<strong>Moyo, P., Simoni-Wastila, L., Griffin, B.A., Harrington, D., Alexander, G.C., Palumbo, F., &amp; Onukwugha, E. (2019).
+</strong>
+									</p>
+									<p>
+										Prescription drug monitoring programs: Assessing the association between “best practices” and opioid use in Medicare.
+</p>
+									<p>
+										<cite>
+
+											<i>Health Serv. Res.</i> 2019; 00. 1-10. <a target="_blank" href="https://doi.org/10.1111/1475-6773.13197">https://doi.org/10.1111/1475-6773.13197</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2019">
+									<span>19</span>
+									<p>
+										<strong>Ruhm, C. (2019).
+</strong>
+									</p>
+									<p>
+										Drivers of the fatal drug epidemic.
+</p>
+									<p>
+										<cite>
+
+											<i>Journal of Health Economics,</i> 64 (2019) 25-42. doi: <a target="_blank" href="https://doi.org/10.1016/j.healeco.2019.01.001">https://doi.org/10.1016/j.healeco.2019.01.001</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2019">
+									<span>20</span>
+									<p>
+										<strong>Smart R., Kase C., Taylor E., Stein B. (2019).
+</strong>
+									</p>
+									<p>
+										Strengths and Weaknesses of Existing Data Sources to Support Research to Address the Opioids Crisis.
+</p>
+									<p>
+										<cite>
+
+											<i>Preventive Medicine Reports,</i>  <a target="_blank" href="https://doi.org/10.1016/j.pmedr.2019.101015">https://doi.org/10.1016/j.pmedr.2019.101015</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2019">
+									<span>21</span>
+									<p>
+										<strong>Smith, J.O., Malinowski, S.S., Ballou, J.M. (2019).
+</strong>
+									</p>
+									<p>
+										Public perceptions of naloxone use in the outpatient setting.
+</p>
+									<p>
+										<cite>
+
+											<i>Mental Health Clinician: July 2019, Vol. 9, No. 4, pp. 275-279.</i>  <a target="_blank" href="https://doi.org/10.9740/mhc.2019.07.275">https://doi.org/10.9740/mhc.2019.07.275</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2019">
+									<span>22</span>
+									<p>
+										<strong>Strang, J., McDonald, R., Campbell, G., Degenhardt, L., Nielsen, S., Ritter, A., &amp; Dale, A. (2019).
+</strong>
+									</p>
+									<p>
+										Take-Home Naloxone for the Emergency Interim Management of Opioid Overdose: The Public Health Application of an Emergency Medicine.
+</p>
+									<p>
+										<cite>
+
+											<i>Drugs, 1-24.</i>  <a target="_blank" href="https://doi.org/10.1007/s40265-019-01154">https://doi.org/10.1007/s40265-019-01154</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2019">
+									<span>23</span>
+									<p>
+										<strong>Strickler, G.K., Zhang, K., Halpin, J.F., Bohnert, A.S.B., Baldwin, G.T., Kreiner, P.W. (2019).
+</strong>
+									</p>
+									<p>
+										Effects of mandatory prescription drug monitoring program (PDMP) use laws on prescriber registration and use and on risky prescribing.
+</p>
+									<p>
+										<cite>
+
+											<i>Drug and Alcohol Dependence,</i> 199, 1-9. <a target="_blank" href="https://doi.org/10.1016/j.drugalcdep.2019.02.010">https://doi.org/10.1016/j.drugalcdep.2019.02.010</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2019">
+									<span>24</span>
+									<p>
+										<strong>Whitmore, C.C., White, M.N., Buntin, M.B., Fry, C.E., Calamari, K., Patrick, S.W. (2019).
+</strong>
+									</p>
+									<p>
+										State laws and policies to reduce opioid-related harm: A qualitative assessment of PDMPs and naloxone programs in ten U.S. States.
+</p>
+									<p>
+										<cite>
+
+											<i>Preventative Medicine Reports,</i> 13, 249-255, March 2019. <a target="_blank" href="https://doi.org/10.1016/j.pmedr.2018.12.014">https://doi.org/10.1016/j.pmedr.2018.12.014</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2019">
+									<span>25</span>
+									<p>
+										<strong>Yarbrough, C.R., Abraham, A.J., Bagwell Adams, G. (2019).
+</strong>
+									</p>
+									<p>
+										Relationship of county opioid epidemic severity to changes in access to substance use disorder treatment, 2009-2017.
+</p>
+									<p>
+										<cite>
+
+											<i>Psychiatric Services, Psychiatry Online.</i>  <a target="_blank" href="https://doi.org/10.1176/appi.ps.201900150">https://doi.org/10.1176/appi.ps.201900150</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+</details>
+							<details>
+
+								<summary class="terms_privacy" style="margin-left: 0px;">
+									2018
+								</summary>
+								
+<li class="sort-item" data-event-date="2018">
+									<span>1</span>
+									<p>
+										<strong>Alexandra, S., Fahad, K., Alina, B., Germaine, C., Christopher, G., &amp; V., D. L. (2018).
+</strong>
+									</p>
+									<p>
+										New York Physicians&#39; Perspectives and Knowledge of the State Medical Marijuana Program.
+</p>
+									<p>
+										<cite>
+
+											<i>Cannabis and Cannabinoid Research,</i> 3(1), 74-84. doi: 10.1089/can.2017.0046 <a target="_blank" href=""></a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2018">
+									<span>2</span>
+									<p>
+										<strong>Bennett, A. S., Bell, A., Doe-Simkins, M., Elliott, L., Pouget, E., &amp; Davis, C. (2018).
+</strong>
+									</p>
+									<p>
+										From Peers to Lay Bystanders: Findings from a Decade of Naloxone Distribution in Pittsburgh, PA.
+</p>
+									<p>
+										<cite>
+
+											<i>Journal of Psychoactive Drugs,</i> 1-7. doi: 10.1080/02791072.2018.1430409 <a target="_blank" href=""></a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2018">
+									<span>3</span>
+									<p>
+										<strong>Buchmueller, T. C., &amp; Carey, C. (2018).
+</strong>
+									</p>
+									<p>
+										The Effect of Prescription Drug Monitoring Programs on Opioid Utilization in Medicare.
+</p>
+									<p>
+										<cite>
+
+											<i>American Economic Journal: Economic Policy,</i> 10(1), 77-112. doi: doi: 10.1257/pol.20160094 <a target="_blank" href=""></a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2018">
+									<span>4</span>
+									<p>
+										<strong>Freeman, P. R., Hankosky, E. R., Lofwall, M. R., &amp; Talbert, J. C. (2018).
+</strong>
+									</p>
+									<p>
+										The changing landscape of naloxone availability in the United States, 2011 – 2017.
+</p>
+									<p>
+										<cite>
+
+											<i>Drug and Alcohol Dependence, 191,</i> 361-364. doi: <a target="_blank" href="https://doi.org/10.1016/j.drugalcdep.2018.07.017">https://doi.org/10.1016/j.drugalcdep.2018.07.017</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2018">
+									<span>5</span>
+									<p>
+										<strong>Gertner, A. K., Domino, M. E., &amp; Davis, C. S. (2018).
+</strong>
+									</p>
+									<p>
+										Do naloxone access laws increase outpatient naloxone prescriptions? Evidence from Medicaid.
+</p>
+									<p>
+										<cite>
+
+											<i>Drug Alcohol Depend, 190,</i> 37-41. doi: 10.1016/j.drugalcdep.2018.05.014 <a target="_blank" href=""></a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2018">
+									<span>6</span>
+									<p>
+										<strong>Goldberg, S. A., Dworkis, D. A., Liao, V. T., Eyre, A. J., Albert, J., Fawcett, M. M., . . . Weiner, S. G. (2018).
+</strong>
+									</p>
+									<p>
+										Feasibility of Bystander Administration of Public-Access Naloxone for Opioid Overdose.
+</p>
+									<p>
+										<cite>
+
+											<i>Prehospital Emergency Care,</i> 1-7. doi: 10.1080/10903127.2018.1461284 <a target="_blank" href=""></a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2018">
+									<span>7</span>
+									<p>
+										<strong> Huang, L. C. (2018).
+</strong>
+									</p>
+									<p>
+										Opioid Overdoses: A Webliography.
+</p>
+									<p>
+										<cite>
+
+											<i>Journal of Consumer Health on the Internet,</i> 22(1), 42-52. doi: 10.1080/15398285.2018.1415597 <a target="_blank" href=""></a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2018">
+									<span>8</span>
+									<p>
+										<strong>McClellan, C., Lambdin, B. H., Ali, M. M., Mutter, R., Davis, C. S., Wheeler, E., . . . Kral, A. H. (2018).
+</strong>
+									</p>
+									<p>
+										Opioid-overdose laws association with opioid use and overdose mortality.
+</p>
+									<p>
+										<cite>
+
+											<i>Addictive Behaviors, 86,</i> 90-95. doi: <a target="_blank" href="https://doi.org/10.1016/j.addbeh.2018.03.014">https://doi.org/10.1016/j.addbeh.2018.03.014</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2018">
+									<span>9</span>
+									<p>
+										<strong>Pauly, N. J., Slavova, S., Delcher, C., Freeman, P. R., &amp; Talbert, J. (2018).
+</strong>
+									</p>
+									<p>
+										Features of prescription drug monitoring programs associated with reduced rates of prescription opioid-related poisonings.
+</p>
+									<p>
+										<cite>
+
+											<i>Drug and Alcohol Dependence, 184,</i> 26-32. doi: <a target="_blank" href="https://doi.org/10.1016/j.drugalcdep.2017.12.002">https://doi.org/10.1016/j.drugalcdep.2017.12.002</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2018">
+									<span>10</span>
+									<p>
+										<strong>Xu, J., Davis, C. S., Cruz, M., &amp; Lurie, P. (2018).
+</strong>
+									</p>
+									<p>
+										State naloxone access laws are associated with an increase in the number of naloxone prescriptions dispensed in retail pharmacies.
+</p>
+									<p>
+										<cite>
+
+											<i>Drug &amp; Alcohol Dependence, 189,</i> 37-41. doi: 10.1016/j.drugalcdep.2018.04.020 <a target="_blank" href=""></a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2018">
+									<span>11</span>
+									<p>
+										<strong>Lambdin, B. H., Zibbell, J., Wheeler, E., &amp; Kral, A. H. (2018).
+</strong>
+									</p>
+									<p>
+										Identifying gaps in the implementation of naloxone programs for laypersons in the United States.
+</p>
+									<p>
+										<cite>
+
+											<i>International Journal of Drug Policy,</i> 52, 52-55. doi: <a target="_blank" href="https://doi.org/10.1016/j.drugpo.2017.11.017">https://doi.org/10.1016/j.drugpo.2017.11.017</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2018">
+									<span>12</span>
+									<p>
+										<strong>W. Ling, V. Nadipelli, N. Ronquest, V. Albright, A. Aldridge, S. Learned, V. Mehra, C. Heidbreder,
+</strong>
+									</p>
+									<p>
+										Remission from chronic opioid use—Studying environmental and socio-economic factors on recovery (RECOVER): Study design and participant characteristics. Concli (2018),
+</p>
+									<p>
+										<cite>
+
+											<i></i>  <a target="_blank" href="https://doi.org/10.1016/j.cct.2018.11.015">https://doi.org/10.1016/j.cct.2018.11.015</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+</details>
+							<details>
+								<summary class="terms_privacy" style="margin-left: 0px;">
+									2017
+								</summary>
+
+								
+<li class="sort-item" data-event-date="2017">
+									<span>1</span>
+									<p>
+										<strong>Burris, S. (2017).
+</strong>
+									</p>
+									<p>
+										Theory and methods in comparative drug and alcohol policy research: Response to a review of the literature.
+</p>
+									<p>
+										<cite>
+
+											<i>International Journal of Drug Policy, 41,</i> 126-131. doi: <a target="_blank" href="http://dx.doi.org/10.1016/j.drugpo.2016.11.011">http://dx.doi.org/10.1016/j.drugpo.2016.11.011</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2017">
+									<span>2</span>
+									<p>
+										<strong>Compton, W. M., Volkow, N. D., &amp; Lopez, M. F. (2017).
+</strong>
+									</p>
+									<p>
+										Medical marijuana laws and cannabis use: Intersections of health and policy.
+</p>
+									<p>
+										<cite>
+
+											<i>JAMA Psychiatry, 74(6),</i> 559-560. doi: 10.1001/jamapsychiatry.2017.0723 <a target="_blank" href=""></a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2017">
+									<span>3</span>
+									<p>
+										<strong>Cushman, P. A., Liebschutz, J. M., Hodgkin, J. G., Shanahan, C. W., White, J. L., Hardesty, I., &amp; Alford, D. P. (2017).
+</strong>
+									</p>
+									<p>
+										What do providers want to know about opioid prescribing? A qualitative analysis of their questions.
+</p>
+									<p>
+										<cite>
+
+											<i> Substance Abuse, 38(2),</i> 222-229. doi: 10.1080/08897077.2017.1296525 <a target="_blank" href=""></a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2017">
+									<span>4</span>
+									<p>
+										<strong>Davis, C., &amp; Carr, D. (2017).
+</strong>
+									</p>
+									<p>
+										State legal innovations to encourage naloxone dispensing.
+</p>
+									<p>
+										<cite>
+
+											<i>Journal of the American Pharmacists Association, 57(2, Supplement),</i> S180-S184. doi: <a target="_blank" href="https://doi.org/10.1016/j.japh.2016.11.007">https://doi.org/10.1016/j.japh.2016.11.007</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2017">
+									<span>5</span>
+									<p>
+										<strong>Klieger, S. B., Gutman, A., Allen, L., Pacula, R. L., Ibrahim, J. K., &amp; Burris, S. (2017).
+</strong>
+									</p>
+									<p>
+										Mapping medical marijuana: State laws regulating patients, product safety, supply chains and dispensaries, 2017.
+</p>
+									<p>
+										<cite>
+
+											<i>Addiction,</i> n/a-n/a. doi: 10.1111/add.13910 <a target="_blank" href=""></a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2017">
+									<span>6</span>
+									<p>
+										<strong>Lapham, G. T., Lee, A. K., Caldeiro, R. M., McCarty, D., Browne, K. C., Walker, D. D., . . . Bradley, K. A. (2017).
+</strong>
+									</p>
+									<p>
+										Frequency of Cannabis Use Among Primary Care Patients in Washington State.
+</p>
+									<p>
+										<cite>
+
+											<i>The Journal of the American Board of Family Medicine, 30(6),</i> 795-805. doi: 10.3122/jabfm.2017.06.170062 <a target="_blank" href=""></a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2017">
+									<span>7</span>
+									<p>
+										<strong>Pardo, B. (2017).
+</strong>
+									</p>
+									<p>
+										Do more robust prescription drug monitoring programs reduce prescription opioid overdose?
+</p>
+									<p>
+										<cite>
+
+											<i>Addiction, 112(10),</i> 1773-1783. doi: 10.1111/add.13741 <a target="_blank" href=""></a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2017">
+									<span>8</span>
+									<p>
+										<strong>Volkow, N. D., Compton, W. M., &amp; Wargo, E. M. (2017).
+</strong>
+									</p>
+									<p>
+										The risks of marijuana use during pregnancy.
+</p>
+									<p>
+										<cite>
+
+											<i>JAMA,</i> 317(2), 129-130. doi: 10.1001/jama.2016.18612 <a target="_blank" href=""></a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+</details>
+
+							<details>
+								<summary class="terms_privacy" style="margin-left: 0px;">
+									2016
+								</summary>
+								
+<li class="sort-item" data-event-date="2016">
+									<span>1</span>
+									<p>
+										<strong>Burris, S., Hitchcock, L., Ibrahim, J. K., Penn, M., &amp; Ramanathan, T. (2016).
+</strong>
+									</p>
+									<p>
+										Policy Surveillance: a Vital Public Health Practice Comes of Age.
+</p>
+									<p>
+										<cite>
+
+											<i>Journal of Health Politics, Policy &amp; Law, 41(6),</i> 1151-1167. doi: 10.1215/03616878-3665931 <a target="_blank" href=""></a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2016">
+									<span>2</span>
+									<p>
+										<strong>Davis, C. S., Burris, S., Beletsky, L., &amp; Binswanger, I. (2016).
+</strong>
+									</p>
+									<p>
+										Co-prescribing naloxone does not increase liability risk.
+</p>
+									<p>
+										<cite>
+
+											<i>Substance Abuse,</i> 37(4), 498-500. doi: 10.1080/08897077.2016.1238431 <a target="_blank" href=""></a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2016">
+									<span>3</span>
+									<p>
+										<strong>Kitch, B. B., &amp; Portela, R. C. (2016).
+</strong>
+									</p>
+									<p>
+										Effective Use of Naloxone by Law Enforcement in Response to Multiple Opioid Overdoses.
+</p>
+									<p>
+										<cite>
+
+											<i>Prehospital Emergency Care, 20(2),</i> 226-229. doi: 10.3109/10903127.2015.1076097 <a target="_blank" href=""></a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2016">
+									<span>4</span>
+									<p>
+										<strong>Patrick, S. W., Fry, C. E., Jones, T. F., &amp; Buntin, M. B. (2016).
+</strong>
+									</p>
+									<p>
+										Implementation Of Prescription Drug Monitoring Programs Associated With Reductions In Opioid-Related Death Rates.
+</p>
+									<p>
+										<cite>
+
+											<i>Health Affairs, 35,</i> 1045-1051. doi: 10.1377/hlthaff.2015.1496 <a target="_blank" href=""></a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+</details>
+							<details>
+								<summary class="terms_privacy" style="margin-left: 0px;">
+									2015
+								</summary>
+								
+<li class="sort-item" data-event-date="2015">
+									<span>1</span>
+									<p>
+										<strong>Green, T. C., Bowman, S., Davis, C., Los, C., McHugh, K., &amp; Friedmann, P. D. (2015).
+</strong>
+									</p>
+									<p>
+										Discrepancies in Addressing Overdose Prevention through Prescription Monitoring Programs.
+</p>
+									<p>
+										<cite>
+
+											<i>Drug &amp; Alcohol Dependence.</i>  <a target="_blank" href="doi: 10.1016/j.drugalcdep.2015.05.009">doi: 10.1016/j.drugalcdep.2015.05.009</a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2015">
+									<span>2</span>
+									<p>
+										<strong>Rutkow, L., Chang, H., Daubresse, M., Webster, D. W., Stuart, E. A., &amp; Alexander, G. (2015).
+</strong>
+									</p>
+									<p>
+										Effect of Florida’s prescription drug monitoring program and pill mill laws on opioid prescribing and use.
+</p>
+									<p>
+										<cite>
+
+											<i>JAMA Internal Medicine, 175(10),</i> 1642-1649. doi: 10.1001/jamainternmed.2015.3931 <a target="_blank" href=""></a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+<li class="sort-item" data-event-date="2015">
+									<span>3</span>
+									<p>
+										<strong>Rutkow, L., Turner, L., Lucas, E., Hwang, C., &amp; Alexander, G. C. (2015).
+</strong>
+									</p>
+									<p>
+										Most Primary Care Physicians Are Aware Of Prescription Drug Monitoring Programs, But Many Find The Data Difficult To Access.
+</p>
+									<p>
+										<cite>
+
+											<i>Health Affairs, 34(3),</i> 484-492. doi: 10.1377/hlthaff.2014.1085 <a target="_blank" href=""></a>
+
+
+										</cite>
+
+									</p>
+								</li>
+								
+</details>
+
+						</ol>
+
+					</div>
+				</div>
+				<div class="col-md-5">
+					<div class="rows">
+
+						<div class="col-md-12">
+							<div class="terms_privacy" style="margin-left: 30px;">
+								Law Review Articles Citing PDAPS
+							</div>
+
+
+							<div class="resources">
+
+								<ol>
+									
+<li class="sort-item" data-event-date="2015">
+										<span>1</span>
+										<p class="height-space">
+											<strong>
+												Lawrence, M.J.B. (2019). Deputizing Family: Loved Ones as a Regulatory Tool in the &quot;Drug War&quot; and Beyond. <i>11 Ne. U. L. Rev. 195.</i> 
+</strong>
+										</p>
+
+
+									</li>
+									
+<li class="sort-item" data-event-date="2015">
+										<span>2</span>
+										<p class="height-space">
+											<strong>
+												Mahoney, M. (2018). The Global Opioid Crisis: Effective Laws to Fight Rising Overdose Fatalities Through Access to Naloxone. <i>35 Ariz. J. Int’l &amp; Comp. L. 531.</i> 
+</strong>
+										</p>
+
+
+									</li>
+									
+<li class="sort-item" data-event-date="2015">
+										<span>3</span>
+										<p class="height-space">
+											<strong>
+												Seligman, J. (2018). Confronting a Crisis: An Appraisal of Legislation in Louisiana Combating the Opioid Epidemic. <i>93 Tul. L. Rev. 147.</i> 
+</strong>
+										</p>
+
+
+									</li>
+									
+<li class="sort-item" data-event-date="2015">
+										<span>4</span>
+										<p class="height-space">
+											<strong>
+												Millikan, J. (2019). Last Line of Defense: How Indiana Can Encourage Naloxone Availability During Its Opioid Crisis. <i>52 Indiana L. Rev. 329.</i> 
+</strong>
+										</p>
+
+
+									</li>
+									
+</ol>
+							</div>
+						</div>
+						<div class="col-md-12">
+							<div class="terms_privacy" style="margin-left: 30px;">
+								Other Literature Citing PDAPS
+							</div>
+
+
+							<div class="resources">
+
+								<ol>
+
+									
+<li class="sort-item" data-event-date="2015">
+										<span>1</span>
+
+
+										<p>
+											<strong>
+												 2019 Indiana Professional Licensure Program: Targeted Series of CME for Controlled Substances Registration Renewal (2019). </strong>
+										</p>
+										<p>
+											<cite>
+
+												<i>InforMed Continuing Medical Education.</i>  <a target="_blank" href="https://in.cme.edu/CourseMaterials/2019%20Indiana%20Professional%20Licensure%20Program~dmltbrvhulmg4llqvrwzjkor3-1-2019%204-42-59%20PM.pdf">https://in.cme.edu/CourseMaterials/2019%20Indiana%20Professional%20Licensure%20Program~dmltbrvhulmg4llqvrwzjkor3-1-2019%204-42-59%20PM.pdf</a>
+
+
+											</cite>
+
+
+									</li>
+									
+<li class="sort-item" data-event-date="2015">
+										<span>2</span>
+
+
+										<p>
+											<strong>
+												Ackerman, E., Frazier, A., Jackson, S., Raczkowski, E. (2019). An Overview of Michigan’s Effort in Combating the Opioid Epidemic. Issue Paper: Papers Examining Critical Issues Facing the Michigan Legislature. </strong>
+										</p>
+										<p>
+											<cite>
+
+												<i>Senate Fiscal Agency. April 2019.</i>  <a target="_blank" href=""></a>
+
+
+											</cite>
+
+
+									</li>
+									
+<li class="sort-item" data-event-date="2015">
+										<span>3</span>
+
+
+										<p>
+											<strong>
+												Alpert AE et al. (2019). Origins of the Opioid Crisis and Its Enduring Impacts. </strong>
+										</p>
+										<p>
+											<cite>
+
+												<i>NBER Working Paper,</i>  <a target="_blank" href="https://www.nber.org/papers/w26500">https://www.nber.org/papers/w26500</a>
+
+
+											</cite>
+
+
+									</li>
+									
+<li class="sort-item" data-event-date="2015">
+										<span>4</span>
+
+
+										<p>
+											<strong>
+												Bivens, K.M. (2019). Reducing harm by designing discourse and digital tools for opioid users’ contexts: the Chicago Recovery Alliance’s community-based context of use and PwrdBy’s technology-based context of use. </strong>
+										</p>
+										<p>
+											<cite>
+
+												<i>Newsletter: Communication Design Quarterly Review. 7:2. pp. 17-27. July 2019.</i> doi: 10.1145/3358931.3358935. <a target="_blank" href=""></a>
+
+
+											</cite>
+
+
+									</li>
+									
+<li class="sort-item" data-event-date="2015">
+										<span>5</span>
+
+
+										<p>
+											<strong>
+												Brooks, K., Davis, T., Nguyen, K., Nguyen, N-D., Rahman, T., Villa, L. (2019). Evaluating Naloxone Access and Prescribing Requirements in the Opioid Epidemic across the United States. </strong>
+										</p>
+										<p>
+											<cite>
+
+												<i>Poster: Southwestern Oklahoma State University, College of Pharmacy. March 2019.</i>  <a target="_blank" href="https://dc.swosu.edu/cgi/viewcontent.cgi?article=1031&amp;context=cop_pp_articles">https://dc.swosu.edu/cgi/viewcontent.cgi?article=1031&amp;context=cop_pp_articles</a>
+
+
+											</cite>
+
+
+									</li>
+									
+<li class="sort-item" data-event-date="2015">
+										<span>6</span>
+
+
+										<p>
+											<strong>
+												Clemans-Cope, L., Allen, E.H., Basurto, L., Lawrence, D., Kenney, G.M. (2019). Research Report: Leveraging Medicaid to Address Opioid and Substance Use Disorders in Maine: Ten State Policy Options from an Expedited Review. Urban Institute.  </strong>
+										</p>
+										<p>
+											<cite>
+
+												<i></i>  <a target="_blank" href="https://www.urban.org/sites/default/files/publication/100443/2019.06.20_mainecare_report_final_6.pdf">https://www.urban.org/sites/default/files/publication/100443/2019.06.20_mainecare_report_final_6.pdf</a>
+
+
+											</cite>
+
+
+									</li>
+									
+<li class="sort-item" data-event-date="2015">
+										<span>7</span>
+
+
+										<p>
+											<strong>
+												Crum J. (2019). The mediating impact of punitive heroin laws on Naloxone access laws and opioid overdose fatalities. </strong>
+										</p>
+										<p>
+											<cite>
+
+												<i>The American Society of Criminology Conference,</i>  <a target="_blank" href="https://convention2.allacademic.com/one/asc/asc19/index.php?cmd=Online+Program+View+Paper&amp;selected_paper_id=1546300&amp;PHPSESSID=ckbgh3kojq9pga3494ke7sp757">https://convention2.allacademic.com/one/asc/asc19/index.php?cmd=Online+Program+View+Paper&amp;selected_paper_id=1546300&amp;PHPSESSID=ckbgh3kojq9pga3494ke7sp757</a>
+
+
+											</cite>
+
+
+									</li>
+									
+<li class="sort-item" data-event-date="2015">
+										<span>8</span>
+
+
+										<p>
+											<strong>
+												Erfanian, Elham Three Essays on Utilizing Spatial Econometrics in Natural Resource Economics related to Water, Health, and Energy. (2019) </strong>
+										</p>
+										<p>
+											<cite>
+
+												<i>Graduate Theses, Dissertations, and Problem Reports. 4053.</i>  <a target="_blank" href="https://researchrepository.wvu.edu/etd/4053">https://researchrepository.wvu.edu/etd/4053</a>
+
+
+											</cite>
+
+
+									</li>
+									
+<li class="sort-item" data-event-date="2015">
+										<span>9</span>
+
+
+										<p>
+											<strong>
+												Guy, G.P. Jr., Haegerich, T.M., Evans, M.E., Losby, J.L., Young, R., Jones, C.M. (2019). Vital Signs: Pharmacy-Based Naloxone Dispensing - United States, 2012-2018. </strong>
+										</p>
+										<p>
+											<cite>
+
+												<i>Morb. Mortal Wkly Rep.</i> 2019; 68:679-686, doi: <a target="_blank" href="http://dx.doi.org/10.15585/mmwr.mm6831e1">http://dx.doi.org/10.15585/mmwr.mm6831e1</a>
+
+
+											</cite>
+
+
+									</li>
+									
+<li class="sort-item" data-event-date="2015">
+										<span>10</span>
+
+
+										<p>
+											<strong>
+												 Issue Brief: Health Disparities Related to Opioid Misuse in Appalachia. (2019). </strong>
+										</p>
+										<p>
+											<cite>
+
+												<i>In Creating a Culture of Health in Appalachia: Disparities and Bright Spots. East Tennessee State University and NORC at the University of Chicago.</i>  <a target="_blank" href="https://healthinappalachia.org/issue-briefs/opioid-misuse/">https://healthinappalachia.org/issue-briefs/opioid-misuse/</a>
+
+
+											</cite>
+
+
+									</li>
+									
+<li class="sort-item" data-event-date="2015">
+										<span>11</span>
+
+
+										<p>
+											<strong>
+												Jackson, J.R. (2019). Examining the Variability In and Impact of State-Level Regulations of Opioid Treatment Programs. </strong>
+										</p>
+										<p>
+											<cite>
+
+												<i>Dissertation, Richard M. Fairbanks, School of Public Health, Indiana University.</i>  <a target="_blank" href=""></a>
+
+
+											</cite>
+
+
+									</li>
+									
+<li class="sort-item" data-event-date="2015">
+										<span>12</span>
+
+
+										<p>
+											<strong>
+												Johnson S., Cohen Z. &amp; Waqar T. (2019). Centralized pharmacy for validating prescription drugs. </strong>
+										</p>
+										<p>
+											<cite>
+
+												<i>U.S. Patent Application No. 16/001,737,</i>  <a target="_blank" href="http://www.freepatentsonline.com/y2019/0378598.html">http://www.freepatentsonline.com/y2019/0378598.html</a>
+
+
+											</cite>
+
+
+									</li>
+									
+<li class="sort-item" data-event-date="2015">
+										<span>13</span>
+
+
+										<p>
+											<strong>
+												Masterman, C.J. (2018). An Empirical Analysis of Policy Responses to the Opioid Epidemic. </strong>
+										</p>
+										<p>
+											<cite>
+
+												<i>Dissertation, Vanderbilt University.</i>  <a target="_blank" href=""></a>
+
+
+											</cite>
+
+
+									</li>
+									
+<li class="sort-item" data-event-date="2015">
+										<span>14</span>
+
+
+										<p>
+											<strong>
+												Miller, A. (2019). Escaping Death: Naloxone’s Chemical Nature and Potential to Combat the Opioid Epidemic. </strong>
+										</p>
+										<p>
+											<cite>
+
+												<i>Honors Theses, University of Nebraska-Lincoln,</i> 102. <a target="_blank" href=""></a>
+
+
+											</cite>
+
+
+									</li>
+									
+<li class="sort-item" data-event-date="2015">
+										<span>15</span>
+
+
+										<p>
+											<strong>
+												Musse I. (2019). Employment Shocks and Demand for Pain Medication. </strong>
+										</p>
+										<p>
+											<cite>
+
+												<i>Department of Economics, University of Illinois at Urbana-Champaign,</i>  <a target="_blank" href="https://economics.illinois.edu/sites/default/files/assoc-files/285/painkillers_imusse.pdf">https://economics.illinois.edu/sites/default/files/assoc-files/285/painkillers_imusse.pdf</a>
+
+
+											</cite>
+
+
+									</li>
+									
+<li class="sort-item" data-event-date="2015">
+										<span>16</span>
+
+
+										<p>
+											<strong>
+												Newman, K. (2019). Study: Overdose Antidote Has Been in Short Supply at Philadelphia Pharmacies. </strong>
+										</p>
+										<p>
+											<cite>
+
+												<i>U.S. News &amp; World Report.</i> June 7, 2019. <a target="_blank" href="https://www.usnews.com/news/healthiest-communities/articles/2019-06-07/overdose-antidote-has-been-in-short-supply-at-philadelphia-pharmacies">https://www.usnews.com/news/healthiest-communities/articles/2019-06-07/overdose-antidote-has-been-in-short-supply-at-philadelphia-pharmacies</a>
+
+
+											</cite>
+
+
+									</li>
+									
+<li class="sort-item" data-event-date="2015">
+										<span>17</span>
+
+
+										<p>
+											<strong>
+												Stancliff, S., Medley, B., Mathews, W. (2018). Harm Reduction: Caring for People Who Misuse Opioids. In M.T. Compton, &amp; M. Manseau, (Eds.), </strong>
+										</p>
+										<p>
+											<cite>
+
+												<i>The American Opioid Epidemic: From Patient Care to Public Health (pp. 337-360).</i> Washington, DC: American Psychiatric Association Publishing. <a target="_blank" href=""></a>
+
+
+											</cite>
+
+
+									</li>
+									
+</ol>
+							</div>
+						</div>
+						<div class="col-md-12">
+							<div class="terms_privacy" style="margin-left: 30px;">
+								Other Prescription Drug Abuse Policy Datasets
+							</div>
+
+
+							<div class="resources">
+
+								<ol>
+									
+<li class="sort-item" data-event-date="2015">
+										<span>1</span>
+
+
+										<p>
+											<strong>
+												 Sonderegger Research Center, University of Wisconsin-Madison School of Pharmacy. State Laws and Other Regulatory Policies Related to Pain Care Map. </strong>
+										</p>
+										<p>
+											<cite>
+
+												<i>Policy Surveillance Program: A LawAtlas Project. Valid through December 31, 2017.</i> Available at: <a target="_blank" href="http://lawatlas.org/datasets/state-laws-and-other-regulatory-policies-related-to-pain-care-final">http://lawatlas.org/datasets/state-laws-and-other-regulatory-policies-related-to-pain-care-final</a>
+
+
+											</cite>
+
+
+									</li>
+									
+<li class="sort-item" data-event-date="2015">
+										<span>2</span>
+
+
+										<p>
+											<strong>
+												Heins, S.E. Morphine Equivalent Daily Dose (MEDD) Policies Map. </strong>
+										</p>
+										<p>
+											<cite>
+
+												<i>Policy Surveillance Program: A LawAtlas Project. Valid through June 1, 2017.</i> Available at: <a target="_blank" href="http://lawatlas.org/datasets/morphine-equivalent-daily-dose-medd-policies">http://lawatlas.org/datasets/morphine-equivalent-daily-dose-medd-policies</a>
+
+
+											</cite>
+
+
+									</li>
+									
+</ol>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+
+		</div>
+
+
+
+
+		
+</div>
+      
+      <!-- editor_admin was here -->
+      
+      <!-- footer wuz here -->    
+      
+      
+     <div id="daps-footer" class="container-fluid">
+      
+	      
+	      <div class="daps-footer-col-wrapper">
+	      
+	      		<div class="daps-footer-col col-md-2">
+		      		<div class="CONTACT-US">
+		      		<a href="/"><img class="footer-institoot" src="/images/PDAPSIconx.png" alt="home"/></a>
+							<div class="institutional1">
+							<a style="color:#d8d3d3" href="/">HOME</a>
+							</div>
+		      		</div>
+		      	</div>
+
+		      	<div class="daps-footer-col col-md-2">
+		      		<div class="CONTACT-US">
+		      		<a href="/about"><img class="footer-institoot" src="/images/institutional/about-daps.png" alt="about us"/></a>
+							<div class="institutional1">
+							<a style="color:#d8d3d3" href="/about">ABOUT US</a>
+							</div>
+		      		</div>
+		      	</div>
+
+		      	<div class="daps-footer-col col-md-2">
+		      		<div class="CONTACT-US">
+		      		<a href="/terms"><img class="footer-institoot" src="/images/institutional/terms-privacy.png" alt="terms and privacy"/></a>
+							<div class="institutional1">
+							<a style="color:#d8d3d3" href="/terms">TERMS & PRIVACY</a>
+							</div>
+		      		</div>
+		      	</div>
+
+		      	<div class="daps-footer-col col-md-2">
+		      		<div class="CONTACT-US">
+		      				<a href="/news"><img class="footer-institoot" src="/images/institutional/latest-news.png" alt="latest news"/></a>
+							<div class="institutional1">
+							<a style="color:#d8d3d3" href="/news">LATEST NEWS</a>
+							</div>
+		      		</div>
+		      	</div>
+
+		      	<div class="daps-footer-col col-md-2">
+		      		<div class="CONTACT-US">
+		      		
+				      		<a href="/contact"><img class="footer-institoot" src="/images/institutional/contact-us.png" alt="contact us"/></a>
+							<div class="institutional1">
+							<a style="color:#d8d3d3" href="/contact">CONTACT US</a>
+							</div>
+
+		      		</div>
+
+
+		      	</div>
+
+
+		      	<div class="daps-footer-col-last col-md-2 "  style="padding-left:10px;">
+		      		<div class="powered-by">
+	      			
+		      		<a href="http://legalscience.com" target="_blank" title="Created By Legal Science"><img class="monqcle rounded" src="/images/Temple_White_Horiz.png" alt="Created By Center for Public Health Law Research" /></a>
+		      	
+		      		<a href="https://monqcle.com" target="_blank" title="Legal Data and Research powered by MonQcle"><img style="width: 212px; " class="monqcle rounded" src="/images/MonQcle_logo_1.png" alt="Legal Data and Research powered by MonQcle" /></a>
+		      		</div>
+		      	</div>
+		      	
+	      	</div>
+      
+      </div> 
+     
+      <!-- modals wuz here -->     
+  
+		<input type="hidden" id="bitly_url" value="" />
+		<input type="hidden" id="api_url" value="" />
+<script>
+		$(document).ready(function(){
+			$(".navbar-toggle").on("click", function(e){
+				//.navbar-default = height: 397px;
+				//console.log("collapse clicked");
+				
+				if( $(".navbar-collapse").hasClass("navbar-bigger")) {
+					//console.log("Make it small again.");
+					$(".navbar-collapse").removeClass("navbar-bigger");
+                    $("#full").removeClass("container-padding");
+				} else {
+					//console.log("Make it bigger.");
+					$(".navbar-collapse").addClass("navbar-bigger");
+                    $("#full").addClass("container-padding");
+
+				}
+				
+				
+			});
+		});
+		
+        function inIframe () {
+            try {
+                return window.self !== window.top;
+            } catch (e) {
+                return true;
+            }
+        }
+	  </script>
+	  <style>
+	  .navbar-bigger {
+			height: 250px;
+	  }
+      .container-padding {
+			padding-top:250px;
+	  }
+	  </style>
+
+      
+       <!-- Start of HubSpot Embed Code --> 
+
+       <!-- End of HubSpot Embed Code -->
+       
+
+   </body>
+</html>
+
+

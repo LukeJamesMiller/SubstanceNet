@@ -1,0 +1,12 @@
+{
+  "address": "https://search.cdc.gov/srch/internet/browse2?wt=json&q=%22AtlasPlus%22+AND+%28%22HIV+diagnoses%22+OR+%22hepatitis%22%29+AND+%28%22updated%22+OR+%22new+data%22+OR+%22release%22%29&rows=20&fl=title%2Curl%2Cdescription%2Cdate&fq=title%3A%28%22Connections+Newsletter%22+OR+%22AtlasPlus%22+OR+%22Surveillance+Report%22%29",
+  "method": "GET",
+  "user_agent": "SubstanceNet-collector (research dataset; University of Missouri-Kansas City)",
+  "utc": "2026-12-03T02:56:19+00:00",
+  "status": 200,
+  "content_type": "application/json;charset=utf-8",
+  "content_length": "23639",
+  "bytes": 23639,
+  "sha256": "f81c887e2f33094151c3b322610ab2e4522c03207e7e66b164b8a1fca5178008",
+  "body": "search-atlas-updates.body"
+}

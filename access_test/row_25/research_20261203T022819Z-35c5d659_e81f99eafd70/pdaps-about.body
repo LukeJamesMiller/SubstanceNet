@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+   <title>
+   Prescription Drug Abuse Policy System - PDAPS
+</title>
+   <head>
+      <meta name="google-site-verification" content="GKj85_wfbT5inh492sp-_oMAqhQn2E6EVgmKYnS37v0"/>
+      <meta charset="utf-8"/>
+      <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+      <meta name="description" content="National Institute on Drug Abuse (NIDA) founded Policy Survelillance on Prescription Drug Abuse - A source of rigorous legal data for researchers and detailed policy information for the public."/>
+      <meta name="csrf-token" content="aH5gffG57k2ECcRMiXrACuBjpE3SiMN6stXKQ="/>
+      <meta name="author" content="monQcle"/>
+      <link rel="icon" type="image/x-icon" href="/images/pdaps_ico.png">  
+	  <link rel="stylesheet" href="//code.ionicframework.com/ionicons/1.5.2/css/ionicons.min.css" />
+      <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css"/>
+      <link rel="stylesheet" href="//cdn.monqcle.com/css/selectivity-full.css"/>
+	  <link rel="stylesheet" href="https://cdn.datatables.net/1.10.10/css/jquery.dataTables.min.css"/>
+	  <link rel="stylesheet" href="https://cdn.datatables.net/buttons/1.1.0/css/buttons.dataTables.min.css"/>
+	  <link rel="stylesheet" href="https://cdn.datatables.net/fixedcolumns/3.1.0/css/fixedColumns.dataTables.min.css"/>
+      <link type="text/css" rel="stylesheet" href="/assets/colorbrewer.css" />
+	  <link type="text/css" rel="stylesheet" href="/assets/d3.slider.css" />
+	  <link rel="stylesheet" href="/assets/share-button.min.css" />
+	  <link rel="stylesheet" href="https://monqcle.com/js/jQuery-File-Upload/css/jquery.fileupload.css"/>
+	  <!-- Main Template CSS files & any inline style -->
+	  <link type="text/css" rel="stylesheet" href="/assets/monocle_mapper.css" />
+	  <link rel="stylesheet" href="/assets/monqcle_styles.css?version=061" />	
+	  <style>
+		@font-face {
+		    font-family: Museo300;
+		    src: url(/fonts/Museo300-Regular.otf);
+		}
+		
+		@font-face {
+		    font-family: Museo500;
+		    src: url(/fonts/Museo500-Regular.otf);
+		}
+		
+		@font-face {
+		    font-family: MuseoSans500;
+		    src: url(/fonts/museosans-500.otf);
+		}
+		
+		@font-face {
+		    font-family: Museo700;
+		    src: url(/fonts/Museo700-Regular.otf);
+		}
+
+      	.dropdown-menu > li > a.dropdown-daps:hover, .dropdown-menu > li > a.dropdown-daps:focus {
+		    text-decoration: none;
+		    color: white;
+		    background-color: inherit;
+		}
+      	/* override */
+    	table.dataTable td.sorting_1{ background-color: #E0F7FA; border:1px lightgrey; }
+    	table.dataTable td{ background-color: white;  border:1px lightgrey;}
+    	tr.odd { background-color: white;  border:1px lightgrey;}
+    	tr.even{ background: #F5F5F5; border:1px lightgrey; }   
+    	ul.nav-pills li a:hover { background-color:lightgrey;} 	
+    	.list-group {
+	    	margin-bottom: 0px;
+	    }
+    	a.list-group-item {
+		    color: black;
+		}
+    	.list-group-item {
+		    /*background-color: #ffffff;*/
+		    border: 0px solid #dddddd;
+		    padding: 0px 15px;
+		}
+		.list-group-item.active,
+		.list-group-item.active:hover, 
+		.list-group-item.active:focus
+		{
+		    background-color: white;
+		    color: black;
+		    border: 0px solid #dddddd;
+		}
+    	.nwell .list-group-item:before {
+		   font-family: FontAwesome;
+		   content: "\f096";
+		   display: inline-block;
+		   padding-right: 3px;
+		   vertical-align: middle;
+		}
+    	.nwell .list-group-item.active:before {
+		   font-family: FontAwesome;
+		   content: "\f046";
+		   display: inline-block;
+		   padding-right: 3px;
+		   vertical-align: middle;
+		}
+		
+		#topics_of_capricorn a.list-group-item {
+		    color: #990033;
+		}
+    	
+    	#topics_of_capricorn a.is_pending_publish {
+		    color: #aaa;
+		}
+		
+    	.panel.panel-default.panel-crimson {
+		    margin-bottom: 18px;
+		    background-color: #fff;
+		    border: 0px solid transparent;
+		    border-radius: 4px;
+		    -webkit-box-shadow: 0 0px 0px rgba(0, 0, 0, 0.05);
+		    box-shadow: 0 0px 0px rgba(0, 0, 0, 0.05);
+		}
+    	.panel-default.panel-crimson {
+		    border-color: white;
+		}
+    	.panel-default.panel-crimson > .panel-heading {
+		    color: #404040;
+		    background-color: white;
+		    border-color: white; 
+		    text-transform: uppercase;
+		    color: #971e3a;
+		}
+		.panel-crimson .panel-heading {
+		    padding: 0px 10px;
+		    border-bottom: 1px solid transparent;
+		    border-top-right-radius: 3px;
+		    border-top-left-radius: 3px;
+		}
+		.panel-crimson .panel-body {
+		    padding: 5px 0px;
+		}
+    	
+    	.highlight {
+		    background-color: #FFFF88;
+		}
+		
+		
+		.badge {
+			background-color: #aaa;
+		}
+		
+		.panel-heading {
+		    cursor: pointer;
+		}
+		
+		.text-edit {
+			color: #d96f6d;
+		}
+		.text-noedit {
+			color: #31708f;
+		}
+		.text-new-page {
+			color: #31708f;
+		}
+		
+		.page-header h3 {
+			font-family: 'PT Sans', sans-serif;
+			color: #66adf4;
+		}
+	  	body { padding-right: 0 !important }  	
+
+	  	#monq_pie { z-index: -9999; }
+
+	  	.footer-institoot {
+
+		  	width:15%;
+		  }
+          
+      	.full-width {
+          width: 100vw;
+          position: relative;
+          left: 50%;
+          right: 50%;
+          margin-left: -50vw;
+          margin-right: -50vw;
+        }
+
+		.nav-link-new {    
+			color: #dd7127;
+		    display: inline;
+		    font-size: 9px;
+		    font-weight: bold;
+		    position: relative;
+		    text-transform: uppercase;
+		    top: -3px;
+		    vertical-align: top;
+		}
+
+      </style>
+      
+      <script src="/assets/lib/jquery-2.1.1.min.js"></script>
+	  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.form/3.51/jquery.form.js"></script>
+	  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/js/bootstrap.min.js"></script>
+	  <script src="/assets/lib/bootstrap-slider.min.js"></script>
+	  <script src="/assets/application.js"></script> 
+	  <script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.8.3/underscore-min.js"></script>
+	  <script src="/assets/colorbrewer.js"></script>
+	  <script src="/assets/lib/share-button.min.js"></script>
+	  <script src="/assets/main.js"></script>
+	  <script src="/assets/config.js"></script>
+    
+
+	  <!-- DataTables -->
+	  <script type="text/javascript" src="https://cdn.datatables.net/1.10.10/js/jquery.dataTables.min.js">
+	  </script>
+	  <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.1.0/js/dataTables.buttons.min.js">
+	  </script>
+	  <script type="text/javascript" src="//cdn.datatables.net/buttons/1.1.0/js/buttons.flash.min.js">
+	  </script>
+	  <script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/jszip/2.5.0/jszip.min.js">
+	  </script>
+	  <script type="text/javascript" src="//cdn.rawgit.com/bpampuch/pdfmake/0.1.18/build/pdfmake.min.js">
+	  </script>
+	  <script type="text/javascript" src="//cdn.rawgit.com/bpampuch/pdfmake/0.1.18/build/vfs_fonts.js">
+	  </script>
+	  <script type="text/javascript" src="//cdn.datatables.net/buttons/1.1.0/js/buttons.html5.min.js">
+	  </script>
+	  <script type="text/javascript" src="//cdn.datatables.net/buttons/1.1.0/js/buttons.print.min.js">
+	  </script>
+
+	  <script src="https://cdn.datatables.net/fixedcolumns/3.1.0/js/dataTables.fixedColumns.min.js"></script>
+		
+      <!--    D3 INCLUDES-->
+      <script src="//cdnjs.cloudflare.com/ajax/libs/crossfilter/1.3.1/crossfilter.min.js"></script>
+	  <script src="/assets/lib/datamaps.none.min.js"></script>
+	  <script src="/assets/lib/datamaps.all.min.js"></script> 
+	  
+	  <!-- highlight -->
+	  <script src="//cdn.monqcle.com/js/lib/jquery.highlight-4.closure.js"></script>
+	  <script src="//cdn.monqcle.com/js/lib/selectivity-full.js"></script>
+	  
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.isotope/2.2.2/isotope.pkgd.min.js"></script>
+      <script src="https://npmcdn.com/imagesloaded@4.1/imagesloaded.pkgd.min.js"></script>
+      <script src="//cdn.ckeditor.com/4.5.6/full/ckeditor.js"></script>
+      <script src="/assets/pub_site.js?version=013"></script>
+
+         
+      <script>
+	      var loadGA = true;
+	      if (location.hostname === "localhost" || location.hostname === "127.0.0.1") {
+	    	  loadGA = false;      
+	          console.log("It's a local server!");
+	      }
+      if (loadGA) {
+          (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+          (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+          m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+          })(window,document,'script','https://www.google-analytics.com/analytics.js','dmga');
+        
+          dmga('create', 'UA-62519950-6', 'auto');
+          
+          
+var dimensionValue = 'anonymous';
+          
+dmga('set', 'dimension1', dimensionValue);
+          
+          dmga('send', 'pageview');
+      }
+
+      </script>
+   </head>
+   <body>
+     
+<div class="navbar navbar-default">
+      	<div class="container-fluid">
+      	
+      	<!-- 
+	         <div id="search_box" class="col-md-5 hide">
+            	<div class="input-group "> <input type="text" class="form-control site-search-keyword" placeholder="Search for..."> <span class="input-group-btn"> <button class="btn btn-default btn-site-search" style="padding: 13px 16px;" type="button"><span class="fa fa-search"></span></button> </span> </div>
+            	
+
+    	      </div>
+             -->
+            
+            <div class="navbar-header"><button type="button" data-toggle="collapse" data-target=".navbar-collapse" class="navbar-toggle"><span class="sr-only">Toggle navigation</span><span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span></button>
+            <a style="" class="zmonocle" href="/">
+            <!-- <a class="navbar-brand" href="/"> -->
+            	<img src="/images/pdaps_ico.png" alt="pdaps logo"/>
+            </a>
+            </div>
+            <div class="collapse navbar-collapse">
+            
+
+               <ul class="nav navbar-nav navbar-left">
+               	  <li class="dataset-explorer"><a href="/">Home</a></li>
+               	  <li class="dataset-explorer"><a href="/about">About</a></li>
+               	  <li class="dataset-explorer"><a href="/terms">Terms &amp; Privacy</a></li>
+               	  <li class="dataset-explorer"><a href="/news">News</a></li>
+                    <li class="dataset-explorer"><a href="/resources">Resources</a></li>
+               	  <li class="dataset-explorer"><a href="/contact">Contact</a></li>   
+               	  
+               	  
+
+               </ul>
+               
+               <ul class="nav navbar-nav navbar-right">
+               	  
+               	  
+<li><a href="/login">Login</a></li>
+                  
+<!--                  <li class=""><a href="/signup">Create an account</a></li>-->
+                  
+</ul>
+               
+            </div>
+            
+         </div>
+         
+         
+         
+         
+         
+         
+         
+         
+      </div>
+
+
+<h1 class="hide" style= "visibility: hidden">PDAPS | Prescription Drug Abuse Policy System</h1>
+
+      <!-- 
+     
+ -->
+      
+      <div id="full" class="container-fluid">
+	       
+	       
+				      
+	      <div class="alert alert-danger fade in alert_danger_wrapper hide"><span class="alert_danger_msg"></span><button type="button" data-dismiss="alert" class="close sr-only"><span class="ion-close-circled"></span>close</button></div>
+	      <div class="alert alert-info fade in alert_info_wrapper hide"><span class="alert_info_msg"></span><button type="button" data-dismiss="alert" class="close sr-only"><span class="ion-close-circled"></span>close</button></div>
+	      <div class="alert alert-success fade in alert_success_wrapper hide"><span class="alert_success_msg"></span><button type="button" data-dismiss="alert" class="close sr-only"><span class="ion-close-circled"></span>close</button></div>
+	         
+	      <div class="col-md-3 col-md-offset-9 hide">
+	      	
+	      	 <div
+			  class="fb-like"
+			  data-share="true"
+			  data-width="150"
+			  data-show-faces="true">
+			  </div>
+			
+	      </div>
+	     
+		  
+	      
+<style>
+		.grid-container {
+		 	display: grid;
+			overflow: hidden;
+			grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+			grid-auto-rows: auto;
+			grid-gap: 1rem;
+		}
+		.grid-item {
+		  /*background-color: rgba(255, 255, 255, 0.8);*/
+		  /*border: 1px solid rgba(0, 0, 0, 0.8);*/
+		/*display: flex;*/
+			border: 2px solid #e7e7e7;
+			border-radius: 4px;
+			padding: .5rem;
+		}
+
+		.experts-wrapper{
+			margin-left: 24px; 
+			margin-bottom: 30px;
+		}
+		.navbar-default {
+		    width: 100%;
+		    height: 100px;
+		}
+		
+		
+
+		</style>
+		
+		
+				 
+		 <script src="/assets/pub_page_functions.js"></script>
+		 <!-- <script src="/assets/pub_page.js"></script> -->
+		 <input type="hidden" value="" class="dataset_id">
+         <input id="preview_id" type="hidden" value="">
+         <input id="display_id" type="hidden" value="">
+         
+         
+         <div class="col-md-12">
+         	<div class="daps-header">
+         		<h2 class="lastest-publications"><img src="/images/daps/daps-about-icon.png"> About PDAPS</h2>
+         	</div>
+         	<div class="terms_privacy">
+         	PDAPS is currently maintained by the Center for Public Health Law Research at the Temple University Beasley School of Law as part of its Policy Surveillance Program. PDAPS was initially developed by Legal Science, LLC, with funding from the US National Institute on Drug Abuse (#HHSN271201500081C). PDAPS builds upon the work of staff and grantees of the RWJF Public Health Law Research Program, based at Temple Law School, including PHLR Associate Director Alexander Wagenaar, PhD.
+         	</div>
+         	
+         	
+         </div>
+         
+		
+
+         <div class="col-md-12">
+         	<div class="daps-header">
+         		<h2 class="lastest-publications"><img src="/images/daps/latest_publications.png"> User Guide</h2>
+         		
+         	</div>
+         	<div class="terms_privacy">
+         	New user guide available to download <a href="https://s3.amazonaws.com/legalscience/pdaps/2019+PDAPS+User+Guide.pdf" download="2019 PDAPS User Guide.pdf" target="_blank"><span class="fa fa-download"></span></a>
+         	</div>
+         	<div class="terms_privacy">
+         	New training videos to get you started:
+         	
+
+		<div class="video-container" >
+			<iframe width="639" height="360" style="display:block;margin: 0 auto;" src="http://www.youtube.com/embed/videoseries?list=PLhUO2mjSzrA4FLd74jiRrpL1TwW4NAsWq" frameborder="0" allowfullscreen></iframe>
+				
+		</div>
+		</div>
+
+         	
+         	
+         	
+         </div>
+          
+         <div class="col-md-12">
+         	<div class="daps-header">
+         		<h2 class="lastest-publications"><img src="/images/daps/experts-icon.png"> The PDAPS Expert Advisory Committee </h2>
+         	</div>
+         	<div class="experts-wrapper grid-container">
+
+
+
+				<div class="grid-item about-expert">
+					<div class="col-md-4"> 
+						<img src="/images/policyboard/bloomberg-logo-blue.png" 
+							class="img-responsive img-circle img-experts" 
+							alt="Joshua Sharfstein" 
+							width="65" 
+							height="65" />	
+						 
+					</div> 
+					<div class="col-md-6"> 
+						<h4 class="about-expert-header">Joshua Sharfstein</h4> 
+						<span class="about-expert-desc">Johns Hopkins Bloomberg School of Public Health</span> 
+					</div> 
+				</div>
+
+				<div class="grid-item about-expert">
+					<div class="col-md-4"> 
+						<img src="/images/policyboard/logo-1200.png" 
+							class="img-responsive img-circle img-experts" 
+							alt="Rosalie Liccardo Pacula" 
+							width="65" 
+							height="65" />	
+						 
+					</div> 
+					<div class="col-md-6"> 
+						<h4 class="about-expert-header">Rosalie Liccardo Pacula</h4> 
+						<span class="about-expert-desc">RAND Corporation</span> 
+					</div> 
+				</div>
+				
+				<div class="grid-item about-expert">
+					<div class="col-md-4"> 
+						<img src="/images/policyboard/TRI_LOGO_TWITTER.png" 
+							class="img-responsive img-circle img-experts" 
+							alt="Tom McLellan" 
+							width="65" 
+							height="65" />	
+						 
+					</div> 
+					<div class="col-md-6"> 
+						<h4 class="about-expert-header">Tom McLellan</h4> 
+						<span class="about-expert-desc">Treatment Research Institute</span> 
+					</div> 
+				</div>
+
+				<div class="grid-item about-expert">
+					<div class="col-md-4"> 
+						<img src="/images/policyboard/unc.jpeg" 
+							class="img-responsive img-circle img-experts" 
+							alt="Nab Dasgupta" 
+							width="65" 
+							height="65"
+							 />	
+						 
+					</div> 
+					<div class="col-md-6"> 
+						<h4 class="about-expert-header">Nab Dasgupta</h4> 
+						<span class="about-expert-desc">University of North Carolina</span> 
+					</div> 
+				</div>
+
+				<div class="grid-item about-expert">
+					<div class="col-md-4"> 
+						<img src="/images/policyboard/bloomberg-logo-blue.png" 
+							class="img-responsive img-circle img-experts" 
+							alt="G. Caleb Alexander" 
+							width="65" 
+							height="65"
+							 />	
+						 
+					</div> 
+					<div class="col-md-6"> 
+						<h4 class="about-expert-header">G. Caleb Alexander</h4> 
+						<span class="about-expert-desc">Johns Hopkins Bloomberg School of Public Health</span> 
+					</div> 
+				</div>
+				
+				<div class="grid-item about-expert">
+					<div class="col-md-4"> 
+						<img src="/images/policyboard/Brandeis_University_seal.svg.png" 
+							class="img-responsive img-circle img-experts" 
+							alt="Peter Kreiner" 
+							width="65" 
+							height="65"
+							 />	
+						 
+					</div> 
+					<div class="col-md-6"> 
+						<h4 class="about-expert-header">Peter Kreiner</h4> 
+						<span class="about-expert-desc">Brandeis University</span> 
+					</div> 
+				</div>
+				<div class="grid-item about-expert">
+					<div class="col-md-4"> 
+						<img src="/images/policyboard/brown.png" 
+							class="img-responsive img-circle img-experts" 
+							alt="Traci Green" 
+							width="65" 
+							height="65"
+							 />	
+						 
+					</div> 
+					<div class="col-md-6"> 
+						<h4 class="about-expert-header">Traci Green</h4> 
+						<span class="about-expert-desc">Brown University</span> 
+					</div> 
+				</div>
+
+
+
+
+         	</div>
+         	
+         	
+         </div>
+         
+         
+
+</div>
+      
+      <!-- editor_admin was here -->
+      
+      <!-- footer wuz here -->    
+      
+      
+     <div id="daps-footer" class="container-fluid">
+      
+	      
+	      <div class="daps-footer-col-wrapper">
+	      
+	      		<div class="daps-footer-col col-md-2">
+		      		<div class="CONTACT-US">
+		      		<a href="/"><img class="footer-institoot" src="/images/PDAPSIconx.png" alt="home"/></a>
+							<div class="institutional1">
+							<a style="color:#d8d3d3" href="/">HOME</a>
+							</div>
+		      		</div>
+		      	</div>
+
+		      	<div class="daps-footer-col col-md-2">
+		      		<div class="CONTACT-US">
+		      		<a href="/about"><img class="footer-institoot" src="/images/institutional/about-daps.png" alt="about us"/></a>
+							<div class="institutional1">
+							<a style="color:#d8d3d3" href="/about">ABOUT US</a>
+							</div>
+		      		</div>
+		      	</div>
+
+		      	<div class="daps-footer-col col-md-2">
+		      		<div class="CONTACT-US">
+		      		<a href="/terms"><img class="footer-institoot" src="/images/institutional/terms-privacy.png" alt="terms and privacy"/></a>
+							<div class="institutional1">
+							<a style="color:#d8d3d3" href="/terms">TERMS & PRIVACY</a>
+							</div>
+		      		</div>
+		      	</div>
+
+		      	<div class="daps-footer-col col-md-2">
+		      		<div class="CONTACT-US">
+		      				<a href="/news"><img class="footer-institoot" src="/images/institutional/latest-news.png" alt="latest news"/></a>
+							<div class="institutional1">
+							<a style="color:#d8d3d3" href="/news">LATEST NEWS</a>
+							</div>
+		      		</div>
+		      	</div>
+
+		      	<div class="daps-footer-col col-md-2">
+		      		<div class="CONTACT-US">
+		      		
+				      		<a href="/contact"><img class="footer-institoot" src="/images/institutional/contact-us.png" alt="contact us"/></a>
+							<div class="institutional1">
+							<a style="color:#d8d3d3" href="/contact">CONTACT US</a>
+							</div>
+
+		      		</div>
+
+
+		      	</div>
+
+
+		      	<div class="daps-footer-col-last col-md-2 "  style="padding-left:10px;">
+		      		<div class="powered-by">
+	      			
+		      		<a href="http://legalscience.com" target="_blank" title="Created By Legal Science"><img class="monqcle rounded" src="/images/Temple_White_Horiz.png" alt="Created By Center for Public Health Law Research" /></a>
+		      	
+		      		<a href="https://monqcle.com" target="_blank" title="Legal Data and Research powered by MonQcle"><img style="width: 212px; " class="monqcle rounded" src="/images/MonQcle_logo_1.png" alt="Legal Data and Research powered by MonQcle" /></a>
+		      		</div>
+		      	</div>
+		      	
+	      	</div>
+      
+      </div> 
+     
+      <!-- modals wuz here -->     
+  
+		<input type="hidden" id="bitly_url" value="" />
+		<input type="hidden" id="api_url" value="" />
+<script>
+		$(document).ready(function(){
+			$(".navbar-toggle").on("click", function(e){
+				//.navbar-default = height: 397px;
+				//console.log("collapse clicked");
+				
+				if( $(".navbar-collapse").hasClass("navbar-bigger")) {
+					//console.log("Make it small again.");
+					$(".navbar-collapse").removeClass("navbar-bigger");
+                    $("#full").removeClass("container-padding");
+				} else {
+					//console.log("Make it bigger.");
+					$(".navbar-collapse").addClass("navbar-bigger");
+                    $("#full").addClass("container-padding");
+
+				}
+				
+				
+			});
+		});
+		
+        function inIframe () {
+            try {
+                return window.self !== window.top;
+            } catch (e) {
+                return true;
+            }
+        }
+	  </script>
+	  <style>
+	  .navbar-bigger {
+			height: 250px;
+	  }
+      .container-padding {
+			padding-top:250px;
+	  }
+	  </style>
+
+      
+       <!-- Start of HubSpot Embed Code --> 
+
+       <!-- End of HubSpot Embed Code -->
+       
+
+   </body>
+</html>
+
+

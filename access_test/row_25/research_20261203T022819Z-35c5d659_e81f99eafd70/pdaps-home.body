@@ -1,0 +1,1257 @@
+<body onload="paint()">
+
+
+
+	<script type="text/javascript">
+		var widgetCSS = "" +
+			"body{font-size: 16px;}" +
+			".timeline-Header{ border-top-left-radius: 10px; border-top-right-radius: 10px;}" +
+			".timeline-Header-title{color: white;} .NaturalImage-image{height:200px;width:auto;}.MediaCard-mediaAsset{max-height:210px!important; text-align:center;}.MediaCard-media{max-height:210px;}" +
+			".timeline-Tweet-text{font-size: 16px !important;}";
+		function paint() {
+			var w = document.getElementById("twitter-widget-0").contentDocument;
+
+			var s = document.createElement("style");
+			s.innerHTML = widgetCSS;
+			s.type = "text/css";
+			w.head.appendChild(s);
+		}
+	</script>
+
+
+
+</body>
+<!DOCTYPE html>
+<html lang="en">
+   <title>
+   Prescription Drug Abuse Policy System - PDAPS
+</title>
+   <head>
+      <meta name="google-site-verification" content="GKj85_wfbT5inh492sp-_oMAqhQn2E6EVgmKYnS37v0"/>
+      <meta charset="utf-8"/>
+      <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+      <meta name="description" content="National Institute on Drug Abuse (NIDA) founded Policy Survelillance on Prescription Drug Abuse - A source of rigorous legal data for researchers and detailed policy information for the public."/>
+      <meta name="csrf-token" content="aH5gffG57k2ECcRMiXrACuBjpE3SiMN6stXKQ="/>
+      <meta name="author" content="monQcle"/>
+      <link rel="icon" type="image/x-icon" href="/images/pdaps_ico.png">  
+	  <link rel="stylesheet" href="//code.ionicframework.com/ionicons/1.5.2/css/ionicons.min.css" />
+      <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css"/>
+      <link rel="stylesheet" href="//cdn.monqcle.com/css/selectivity-full.css"/>
+	  <link rel="stylesheet" href="https://cdn.datatables.net/1.10.10/css/jquery.dataTables.min.css"/>
+	  <link rel="stylesheet" href="https://cdn.datatables.net/buttons/1.1.0/css/buttons.dataTables.min.css"/>
+	  <link rel="stylesheet" href="https://cdn.datatables.net/fixedcolumns/3.1.0/css/fixedColumns.dataTables.min.css"/>
+      <link type="text/css" rel="stylesheet" href="/assets/colorbrewer.css" />
+	  <link type="text/css" rel="stylesheet" href="/assets/d3.slider.css" />
+	  <link rel="stylesheet" href="/assets/share-button.min.css" />
+	  <link rel="stylesheet" href="https://monqcle.com/js/jQuery-File-Upload/css/jquery.fileupload.css"/>
+	  <!-- Main Template CSS files & any inline style -->
+	  <link type="text/css" rel="stylesheet" href="/assets/monocle_mapper.css" />
+	  <link rel="stylesheet" href="/assets/monqcle_styles.css?version=061" />	
+	  <style>
+		@font-face {
+		    font-family: Museo300;
+		    src: url(/fonts/Museo300-Regular.otf);
+		}
+		
+		@font-face {
+		    font-family: Museo500;
+		    src: url(/fonts/Museo500-Regular.otf);
+		}
+		
+		@font-face {
+		    font-family: MuseoSans500;
+		    src: url(/fonts/museosans-500.otf);
+		}
+		
+		@font-face {
+		    font-family: Museo700;
+		    src: url(/fonts/Museo700-Regular.otf);
+		}
+
+      	.dropdown-menu > li > a.dropdown-daps:hover, .dropdown-menu > li > a.dropdown-daps:focus {
+		    text-decoration: none;
+		    color: white;
+		    background-color: inherit;
+		}
+      	/* override */
+    	table.dataTable td.sorting_1{ background-color: #E0F7FA; border:1px lightgrey; }
+    	table.dataTable td{ background-color: white;  border:1px lightgrey;}
+    	tr.odd { background-color: white;  border:1px lightgrey;}
+    	tr.even{ background: #F5F5F5; border:1px lightgrey; }   
+    	ul.nav-pills li a:hover { background-color:lightgrey;} 	
+    	.list-group {
+	    	margin-bottom: 0px;
+	    }
+    	a.list-group-item {
+		    color: black;
+		}
+    	.list-group-item {
+		    /*background-color: #ffffff;*/
+		    border: 0px solid #dddddd;
+		    padding: 0px 15px;
+		}
+		.list-group-item.active,
+		.list-group-item.active:hover, 
+		.list-group-item.active:focus
+		{
+		    background-color: white;
+		    color: black;
+		    border: 0px solid #dddddd;
+		}
+    	.nwell .list-group-item:before {
+		   font-family: FontAwesome;
+		   content: "\f096";
+		   display: inline-block;
+		   padding-right: 3px;
+		   vertical-align: middle;
+		}
+    	.nwell .list-group-item.active:before {
+		   font-family: FontAwesome;
+		   content: "\f046";
+		   display: inline-block;
+		   padding-right: 3px;
+		   vertical-align: middle;
+		}
+		
+		#topics_of_capricorn a.list-group-item {
+		    color: #990033;
+		}
+    	
+    	#topics_of_capricorn a.is_pending_publish {
+		    color: #aaa;
+		}
+		
+    	.panel.panel-default.panel-crimson {
+		    margin-bottom: 18px;
+		    background-color: #fff;
+		    border: 0px solid transparent;
+		    border-radius: 4px;
+		    -webkit-box-shadow: 0 0px 0px rgba(0, 0, 0, 0.05);
+		    box-shadow: 0 0px 0px rgba(0, 0, 0, 0.05);
+		}
+    	.panel-default.panel-crimson {
+		    border-color: white;
+		}
+    	.panel-default.panel-crimson > .panel-heading {
+		    color: #404040;
+		    background-color: white;
+		    border-color: white; 
+		    text-transform: uppercase;
+		    color: #971e3a;
+		}
+		.panel-crimson .panel-heading {
+		    padding: 0px 10px;
+		    border-bottom: 1px solid transparent;
+		    border-top-right-radius: 3px;
+		    border-top-left-radius: 3px;
+		}
+		.panel-crimson .panel-body {
+		    padding: 5px 0px;
+		}
+    	
+    	.highlight {
+		    background-color: #FFFF88;
+		}
+		
+		
+		.badge {
+			background-color: #aaa;
+		}
+		
+		.panel-heading {
+		    cursor: pointer;
+		}
+		
+		.text-edit {
+			color: #d96f6d;
+		}
+		.text-noedit {
+			color: #31708f;
+		}
+		.text-new-page {
+			color: #31708f;
+		}
+		
+		.page-header h3 {
+			font-family: 'PT Sans', sans-serif;
+			color: #66adf4;
+		}
+	  	body { padding-right: 0 !important }  	
+
+	  	#monq_pie { z-index: -9999; }
+
+	  	.footer-institoot {
+
+		  	width:15%;
+		  }
+          
+      	.full-width {
+          width: 100vw;
+          position: relative;
+          left: 50%;
+          right: 50%;
+          margin-left: -50vw;
+          margin-right: -50vw;
+        }
+
+		.nav-link-new {    
+			color: #dd7127;
+		    display: inline;
+		    font-size: 9px;
+		    font-weight: bold;
+		    position: relative;
+		    text-transform: uppercase;
+		    top: -3px;
+		    vertical-align: top;
+		}
+
+      </style>
+      
+      <script src="/assets/lib/jquery-2.1.1.min.js"></script>
+	  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.form/3.51/jquery.form.js"></script>
+	  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/js/bootstrap.min.js"></script>
+	  <script src="/assets/lib/bootstrap-slider.min.js"></script>
+	  <script src="/assets/application.js"></script> 
+	  <script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.8.3/underscore-min.js"></script>
+	  <script src="/assets/colorbrewer.js"></script>
+	  <script src="/assets/lib/share-button.min.js"></script>
+	  <script src="/assets/main.js"></script>
+	  <script src="/assets/config.js"></script>
+    
+
+	  <!-- DataTables -->
+	  <script type="text/javascript" src="https://cdn.datatables.net/1.10.10/js/jquery.dataTables.min.js">
+	  </script>
+	  <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.1.0/js/dataTables.buttons.min.js">
+	  </script>
+	  <script type="text/javascript" src="//cdn.datatables.net/buttons/1.1.0/js/buttons.flash.min.js">
+	  </script>
+	  <script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/jszip/2.5.0/jszip.min.js">
+	  </script>
+	  <script type="text/javascript" src="//cdn.rawgit.com/bpampuch/pdfmake/0.1.18/build/pdfmake.min.js">
+	  </script>
+	  <script type="text/javascript" src="//cdn.rawgit.com/bpampuch/pdfmake/0.1.18/build/vfs_fonts.js">
+	  </script>
+	  <script type="text/javascript" src="//cdn.datatables.net/buttons/1.1.0/js/buttons.html5.min.js">
+	  </script>
+	  <script type="text/javascript" src="//cdn.datatables.net/buttons/1.1.0/js/buttons.print.min.js">
+	  </script>
+
+	  <script src="https://cdn.datatables.net/fixedcolumns/3.1.0/js/dataTables.fixedColumns.min.js"></script>
+		
+      <!--    D3 INCLUDES-->
+      <script src="//cdnjs.cloudflare.com/ajax/libs/crossfilter/1.3.1/crossfilter.min.js"></script>
+	  <script src="/assets/lib/datamaps.none.min.js"></script>
+	  <script src="/assets/lib/datamaps.all.min.js"></script> 
+	  
+	  <!-- highlight -->
+	  <script src="//cdn.monqcle.com/js/lib/jquery.highlight-4.closure.js"></script>
+	  <script src="//cdn.monqcle.com/js/lib/selectivity-full.js"></script>
+	  
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.isotope/2.2.2/isotope.pkgd.min.js"></script>
+      <script src="https://npmcdn.com/imagesloaded@4.1/imagesloaded.pkgd.min.js"></script>
+      <script src="//cdn.ckeditor.com/4.5.6/full/ckeditor.js"></script>
+      <script src="/assets/pub_site.js?version=013"></script>
+
+         
+      <script>
+	      var loadGA = true;
+	      if (location.hostname === "localhost" || location.hostname === "127.0.0.1") {
+	    	  loadGA = false;      
+	          console.log("It's a local server!");
+	      }
+      if (loadGA) {
+          (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+          (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+          m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+          })(window,document,'script','https://www.google-analytics.com/analytics.js','dmga');
+        
+          dmga('create', 'UA-62519950-6', 'auto');
+          
+          
+var dimensionValue = 'anonymous';
+          
+dmga('set', 'dimension1', dimensionValue);
+          
+          dmga('send', 'pageview');
+      }
+
+      </script>
+   </head>
+   <body>
+      <div class="navbar navbar-default">
+      	<div class="container-fluid">
+      	
+      	<!-- 
+	         <div id="search_box" class="col-md-5 hide">
+            	<div class="input-group "> <input type="text" class="form-control site-search-keyword" placeholder="Search for..."> <span class="input-group-btn"> <button class="btn btn-default btn-site-search" style="padding: 13px 16px;" type="button"><span class="fa fa-search"></span></button> </span> </div>
+            	
+               
+    	      </div>
+             -->
+            
+            <div class="navbar-header"><button type="button" data-toggle="collapse" data-target=".navbar-collapse" class="navbar-toggle"><span class="sr-only">Toggle navigation</span><span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span></button>
+            <a style="" class="zmonocle" href="/">
+            <!-- <a class="navbar-brand" href="/"> -->
+            	<img src="/images/pdaps_ico.png" alt="pdaps logo"/>
+            </a>
+            </div>
+            <div class="collapse navbar-collapse">
+            
+
+               <ul class="nav navbar-nav navbar-left">
+               	  <li class="dataset-explorer"><a href="/">Home</a></li>
+               	  <li class="dataset-explorer"><a href="/about">About</a></li>
+               	  <li class="dataset-explorer"><a href="/terms">Terms &amp; Privacy</a></li>
+               	  <li class="dataset-explorer"><a href="/news">News</a></li>
+                    <li class="dataset-explorer"><a href="/resources">Resources</a></li>
+               	  <li class="dataset-explorer"><a href="/contact">Contact</a></li>   
+               	  
+               	  
+
+               </ul>
+               
+               <ul class="nav navbar-nav navbar-right">
+               	  
+               	  
+<li><a href="/login">Login</a></li>
+                  
+                  <li class=""><a href="/signup">Create an account</a></li>
+                  
+</ul>
+               
+            </div>
+            <div class="col-md-12 header-text bg">
+            	<img src="/images/PDAPSBannerCropped.jpg" alt="Prescription Drug Abuse Policy System - PDAPS - Powered by MonQcle"  class="img-responsive monqcle_logo_img" style="display:inline-block" />
+            </div>
+         </div>
+      </div>
+
+<h1 class="hide" style= "visibility: hidden">PDAPS | Prescription Drug Abuse Policy System</h1>
+
+      <!-- 
+     
+ -->
+      
+      <div id="full" class="container-fluid">
+	       
+	       
+				      
+	      <div class="alert alert-danger fade in alert_danger_wrapper hide"><span class="alert_danger_msg"></span><button type="button" data-dismiss="alert" class="close sr-only"><span class="ion-close-circled"></span>close</button></div>
+	      <div class="alert alert-info fade in alert_info_wrapper hide"><span class="alert_info_msg"></span><button type="button" data-dismiss="alert" class="close sr-only"><span class="ion-close-circled"></span>close</button></div>
+	      <div class="alert alert-success fade in alert_success_wrapper hide"><span class="alert_success_msg"></span><button type="button" data-dismiss="alert" class="close sr-only"><span class="ion-close-circled"></span>close</button></div>
+	         
+	      <div class="col-md-3 col-md-offset-9 hide">
+	      	
+	      	 <div
+			  class="fb-like"
+			  data-share="true"
+			  data-width="150"
+			  data-show-faces="true">
+			  </div>
+			
+	      </div>
+	     
+		  
+	       <style>
+		.twitterborder {
+		width:100%;
+		height:100%;
+		margin:auto;
+		/* margin-right:5%;
+		float:right;*/
+		/*background:#707070;*/
+		/*display: flex;*/
+		flex-direction: column;
+		justify-content: center;
+		align-items: center;
+
+		}
+		.lastest-publications{
+		margin-top: 10px
+		}
+		.equal {
+		display: flex;
+		display: -webkit-flex;
+		flex-wrap: wrap;
+		}
+		</style>
+		<div class="content-width-general-x">
+			<div id="site_info" class="col-md-12"></div>
+			<img class="site-loading" src="/images/daps/loading.gif" alt="loading" />
+
+			<div class="col-md-12 hide">
+				<div class="col-md-3"></div>
+				<div id="landing" class="col-md-6"></div>
+				<div class="col-md-3"></div>
+			</div>
+			<script>
+				var items = { items| js | s};
+				console.log(items)
+
+
+			</script>
+
+
+			<div class="col-md-12" style="margin-bottom: 20px;">
+
+				<blockquote style="background-color: #E0E0E0;">
+					<p><span style="font-size:21px"><strong>A source of rigorous legal data for researchers and detailed
+								policy information for the public.</strong></span></p>
+				</blockquote>
+
+				<p style="margin-left:25px">
+					<span style="font-size:14px;color:#615e5e;"><strong>PDAPS was created with funding from the National
+							Institute on Drug Abuse to track key state laws related to prescription drug abuse. Click on
+							any topic area to reach an interactive page where you can investigate the history and
+							features of the law, or download data and other documentation for research. </strong></span>
+				</p>
+			</div>
+			<div class="row">
+				
+				<div class="col-md-12 home-publications ">
+
+					<div class="daps-header">
+						<h2 class="lastest-publications"><img src="/images/daps/latest_publications.png"
+								alt="latest topics" /> Topics </h2>
+					</div>
+					<div id="datasets" class="grid">
+
+
+						
+<div class="col-md-6 grid-item publication-item">
+							<div class="row">
+								<div class="col-md-12">
+
+									<div class="thumbnail"><img src="/images/cj.jpg" class="img-responsive " alt="Criminal Justice">
+									</div>
+
+								</div>
+								<div class="col-md-12">
+									<h3 class="item_title" style="color:#505050" data-title="Criminal Justice"
+										data-weight="0">
+										Criminal Justice
+</h3>
+									<p>State opioid-related policies relevant to the criminal justice system.</p>
+
+									
+
+
+
+
+
+
+
+
+
+
+
+<p><a data-dataset="fore-drug-decriminalization-laws" data-id="659c45c59cd36004208b456f" href="datasets/fore-drug-decriminalization-laws" role="button"
+											class="btn btn-sm btn-default btn-block" rel="fore-drug-decriminalization-laws">Drug Decriminalization Laws</a></p>
+									<h4 class="hide">Drug Decriminalization Laws</h4>
+									
+
+
+
+
+
+
+
+
+
+
+<p><a data-dataset="drug-induced-homicide-1529945480-1549313265-1559075032" data-id="5d00f4b2914abe9f048b4567" href="datasets/drug-induced-homicide-1529945480-1549313265-1559075032" role="button"
+											class="btn btn-sm btn-default btn-block" rel="drug-induced-homicide-1529945480-1549313265-1559075032">Drug Induced Homicide Laws</a></p>
+									<h4 class="hide">Drug Induced Homicide Laws</h4>
+									
+
+
+
+
+
+
+
+
+
+
+<p><a data-dataset="medicaid-funded-mat-for-justice-involved-persons-1565019237" data-id="5d694d4cf5f53cf0538b4568" href="datasets/medicaid-funded-mat-for-justice-involved-persons-1565019237" role="button"
+											class="btn btn-sm btn-default btn-block" rel="medicaid-funded-mat-for-justice-involved-persons-1565019237">Incarceration Effects on Medicaid Status</a></p>
+									<h4 class="hide">Incarceration Effects on Medicaid Status</h4>
+									
+
+
+
+
+
+
+
+
+
+
+<p><a data-dataset="civil-commitment-for-substance-users-1562936854" data-id="5d5abf0a914abe72718b4567" href="datasets/civil-commitment-for-substance-users-1562936854" role="button"
+											class="btn btn-sm btn-default btn-block" rel="civil-commitment-for-substance-users-1562936854">Involuntary Commitment for Substance Use</a></p>
+									<h4 class="hide">Involuntary Commitment for Substance Use</h4>
+									
+
+
+
+
+
+
+
+
+
+
+<p><a data-dataset="medicaid-funded-mat-for-justice-involved-persons-1565019015" data-id="5d694a99f5f53c76538b456b" href="datasets/medicaid-funded-mat-for-justice-involved-persons-1565019015" role="button"
+											class="btn btn-sm btn-default btn-block" rel="medicaid-funded-mat-for-justice-involved-persons-1565019015">Medicaid Coverage of Medication Assisted Treatment</a></p>
+									<h4 class="hide">Medicaid Coverage of Medication Assisted Treatment</h4>
+									
+
+
+
+
+
+
+
+
+
+
+<p><a data-dataset="medication-assisted-treatment-in-correctional-facilities" data-id="5d69a093914abeb8238b456c" href="datasets/medication-assisted-treatment-in-correctional-facilities" role="button"
+											class="btn btn-sm btn-default btn-block" rel="medication-assisted-treatment-in-correctional-facilities">Medication Assisted Treatment in State Correctional Facilities</a></p>
+									<h4 class="hide">Medication Assisted Treatment in State Correctional Facilities</h4>
+									
+
+
+
+</div>
+
+							</div>
+						</div>
+
+						
+<div class="col-md-6 grid-item publication-item">
+							<div class="row">
+								<div class="col-md-12">
+
+									<div class="thumbnail"><img src="/images/naloxone.jpg" class="img-responsive " alt="Harm Reduction">
+									</div>
+
+								</div>
+								<div class="col-md-12">
+									<h3 class="item_title" style="color:#505050" data-title="Harm Reduction"
+										data-weight="1">
+										Harm Reduction
+</h3>
+									<p>State laws aimed at promoting the safety of people who use drugs and mitigating drug-related harm.</p>
+
+									
+
+
+
+
+
+
+
+
+
+
+
+<p><a data-dataset="drug-paraphernalia-laws-1697465683" data-id="65fda3349cd3606f3c8b457a" href="datasets/drug-paraphernalia-laws-1697465683" role="button"
+											class="btn btn-sm btn-default btn-block" rel="drug-paraphernalia-laws-1697465683">Drug Paraphernalia Laws and Access to Drug Checking Equipment</a></p>
+									<h4 class="hide">Drug Paraphernalia Laws and Access to Drug Checking Equipment</h4>
+									
+
+
+
+
+
+
+
+
+
+
+<p><a data-dataset="good-samaritan-overdose-laws-1501695153" data-id="599321e1d6c9e7937a85fbdd" href="datasets/good-samaritan-overdose-laws-1501695153" role="button"
+											class="btn btn-sm btn-default btn-block" rel="good-samaritan-overdose-laws-1501695153">Good Samaritan Overdose Prevention Laws</a></p>
+									<h4 class="hide">Good Samaritan Overdose Prevention Laws</h4>
+									
+
+
+
+
+
+
+
+
+
+<p><a data-dataset="laws-regulating-administration-of-naloxone-1501695139" data-id="599324dad6c9e7a47a85fbdd" href="datasets/laws-regulating-administration-of-naloxone-1501695139" role="button"
+											class="btn btn-sm btn-default btn-block" rel="laws-regulating-administration-of-naloxone-1501695139">Naloxone Overdose Prevention Laws
+<span class="nav-link-new">New</span>
+										</a></p>
+									<h4 class="hide">Naloxone Overdose Prevention Laws</h4>
+									
+
+
+
+
+
+
+
+
+
+
+<p><a data-dataset="syringe-services-programs-laws" data-id="621e2d249cd36015268b456a" href="datasets/syringe-services-programs-laws" role="button"
+											class="btn btn-sm btn-default btn-block" rel="syringe-services-programs-laws">Syringe Services Programs Laws
+<span class="nav-link-new">New</span>
+										</a></p>
+									<h4 class="hide">Syringe Services Programs Laws</h4>
+									
+
+
+
+
+</div>
+
+							</div>
+						</div>
+
+						
+<div class="col-md-6 grid-item publication-item">
+							<div class="row">
+								<div class="col-md-12">
+
+									<div class="thumbnail"><img src="/images/medical.jpg" class="img-responsive " alt="Medical Marijuana">
+									</div>
+
+								</div>
+								<div class="col-md-12">
+									<h3 class="item_title" style="color:#505050" data-title="Medical Marijuana"
+										data-weight="2">
+										Medical Marijuana
+</h3>
+									<p>State laws and regulations governing the production, transport, sale, quality and consumption of marijuana for therapeutic purposes.</p>
+
+									
+
+
+
+
+
+
+
+
+
+
+
+<p><a data-dataset="rules-of-caregivers-medical-marijuana-1501610940" data-id="5993282bd6c9e7a47a85fbe0" href="datasets/rules-of-caregivers-medical-marijuana-1501610940" role="button"
+											class="btn btn-sm btn-default btn-block" rel="rules-of-caregivers-medical-marijuana-1501610940">Medical Marijuana Caregiver Rules</a></p>
+									<h4 class="hide">Medical Marijuana Caregiver Rules</h4>
+									
+
+
+
+
+
+
+
+
+
+
+<p><a data-dataset="dispensaries-medical-marijuana-1501611712" data-id="5993284ed6c9e7c07a85fbe1" href="datasets/dispensaries-medical-marijuana-1501611712" role="button"
+											class="btn btn-sm btn-default btn-block" rel="dispensaries-medical-marijuana-1501611712">Medical Marijuana Dispensaries</a></p>
+									<h4 class="hide">Medical Marijuana Dispensaries</h4>
+									
+
+
+
+
+
+
+
+
+
+
+<p><a data-dataset="medical-marijuana-patient-related-laws-1501600783" data-id="59932890d6c9e7a87a85fbdd" href="datasets/medical-marijuana-patient-related-laws-1501600783" role="button"
+											class="btn btn-sm btn-default btn-block" rel="medical-marijuana-patient-related-laws-1501600783">Medical Marijuana Laws for Patients</a></p>
+									<h4 class="hide">Medical Marijuana Laws for Patients</h4>
+									
+
+
+
+
+
+
+
+
+
+
+<p><a data-dataset="product-safety-medical-marijuana-1501612211" data-id="59932870d6c9e7eb7a85fbdd" href="datasets/product-safety-medical-marijuana-1501612211" role="button"
+											class="btn btn-sm btn-default btn-block" rel="product-safety-medical-marijuana-1501612211">Medical Marijuana Product Safety</a></p>
+									<h4 class="hide">Medical Marijuana Product Safety</h4>
+									
+
+
+
+</div>
+
+							</div>
+						</div>
+
+						
+<div class="col-md-6 grid-item publication-item">
+							<div class="row">
+								<div class="col-md-12">
+
+									<div class="thumbnail"><img src="/images/chairs.jpg" class="img-responsive " alt="Medications for Opioid Use Disorder">
+									</div>
+
+								</div>
+								<div class="col-md-12">
+									<h3 class="item_title" style="color:#505050" data-title="Medications for Opioid Use Disorder"
+										data-weight="1">
+										Medications for Opioid Use Disorder
+</h3>
+									<p>State laws related to Medications for Opioid Use Disorder (MOUD) treatment</p>
+
+									
+
+
+
+
+
+
+
+
+
+
+
+<p><a data-dataset="buprenorphine-prescribing-requirements-and-limitations" data-id="646636fc9cd3605e178b4567" href="datasets/buprenorphine-prescribing-requirements-and-limitations" role="button"
+											class="btn btn-sm btn-default btn-block" rel="buprenorphine-prescribing-requirements-and-limitations">Buprenorphine Prescribing Requirements and Limitations</a></p>
+									<h4 class="hide">Buprenorphine Prescribing Requirements and Limitations</h4>
+									
+
+
+
+
+
+
+
+
+
+<p><a data-dataset="covid-19-mitigation-laws-at-state-correctional-facilities-relating-to-opioi" data-id="6169fa0ef5f53c24528b4579" href="datasets/covid-19-mitigation-laws-at-state-correctional-facilities-relating-to-opioi" role="button"
+											class="btn btn-sm btn-default btn-block" rel="covid-19-mitigation-laws-at-state-correctional-facilities-relating-to-opioi">COVID-19 Mitigation Laws at State Correctional Facilities Relating to Opioid Use Disorder Treatment
+<span class="nav-link-new">New</span>
+										</a></p>
+									<h4 class="hide">COVID-19 Mitigation Laws at State Correctional Facilities Relating to Opioid Use Disorder Treatment</h4>
+									
+
+
+
+
+
+
+
+
+
+
+<p><a data-dataset="covid-19-state-medicaid-waivers" data-id="6169fbf6f5f53c46528b4567" href="datasets/covid-19-state-medicaid-waivers" role="button"
+											class="btn btn-sm btn-default btn-block" rel="covid-19-state-medicaid-waivers">COVID-19 State Medicaid Waivers for Substance Use Disorder Treatment
+<span class="nav-link-new">New</span>
+										</a></p>
+									<h4 class="hide">COVID-19 State Medicaid Waivers for Substance Use Disorder Treatment</h4>
+									
+
+
+
+
+
+
+
+
+
+
+
+<p><a data-dataset="medication-assisted-treatment-coverage-1580241551" data-id="5fc8f5a5f5f53cdc468b456b" href="datasets/medication-assisted-treatment-coverage-1580241551" role="button"
+											class="btn btn-sm btn-default btn-block" rel="medication-assisted-treatment-coverage-1580241551">Commercial Insurance and Medicaid Coverage of Medications for Opioid Use Disorder Treatment</a></p>
+									<h4 class="hide">Commercial Insurance and Medicaid Coverage of Medications for Opioid Use Disorder Treatment</h4>
+									
+
+
+
+
+
+
+
+
+
+<p><a data-dataset="increasing-access-to-buprenorphine-and-methadone-during-covid-19" data-id="6169fccdf5f53c83528b456b" href="datasets/increasing-access-to-buprenorphine-and-methadone-during-covid-19" role="button"
+											class="btn btn-sm btn-default btn-block" rel="increasing-access-to-buprenorphine-and-methadone-during-covid-19">Increasing Access to Buprenorphine and Methadone During COVID-19
+<span class="nav-link-new">New</span>
+										</a></p>
+									<h4 class="hide">Increasing Access to Buprenorphine and Methadone During COVID-19</h4>
+									
+
+
+
+
+
+
+
+
+
+
+
+<p><a data-dataset="policies-regulating-prior-authorization-requirements-for-medications-for-op" data-id="655e9e2e9cd360a0548b459b" href="datasets/policies-regulating-prior-authorization-requirements-for-medications-for-op" role="button"
+											class="btn btn-sm btn-default btn-block" rel="policies-regulating-prior-authorization-requirements-for-medications-for-op">Laws Regulating Prior Authorization Requirements for Medications for Opioid Use Disorder</a></p>
+									<h4 class="hide">Laws Regulating Prior Authorization Requirements for Medications for Opioid Use Disorder</h4>
+									
+
+
+
+
+
+
+
+
+
+
+<p><a data-dataset="medicaid-expansion-1115-waivers" data-id="645e70959cd3602d3e8b457a" href="datasets/medicaid-expansion-1115-waivers" role="button"
+											class="btn btn-sm btn-default btn-block" rel="medicaid-expansion-1115-waivers">Medicaid Expansion and Section 1115 Waivers</a></p>
+									<h4 class="hide">Medicaid Expansion and Section 1115 Waivers</h4>
+									
+
+
+
+
+
+
+
+
+
+
+<p><a data-dataset="medication-assisted-treatment-licensure-and-operations-1580241579" data-id="5fc50fd1f5f53c766d8b456e" href="datasets/medication-assisted-treatment-licensure-and-operations-1580241579" role="button"
+											class="btn btn-sm btn-default btn-block" rel="medication-assisted-treatment-licensure-and-operations-1580241579">Requirements for Licensure and Operations of Medications for Opioid Use Disorder Treatment</a></p>
+									<h4 class="hide">Requirements for Licensure and Operations of Medications for Opioid Use Disorder Treatment</h4>
+									
+
+
+
+</div>
+
+							</div>
+						</div>
+
+						
+<div class="col-md-6 grid-item publication-item">
+							<div class="row">
+								<div class="col-md-12">
+
+									<div class="thumbnail"><img src="/images/pain management.png" class="img-responsive " alt="Opioid Related Controls">
+									</div>
+
+								</div>
+								<div class="col-md-12">
+									<h3 class="item_title" style="color:#505050" data-title="Opioid Related Controls"
+										data-weight="3">
+										Opioid Related Controls
+</h3>
+									<p>State laws and regulations on various legal mechanisms used to control access to opioids.</p>
+
+									
+
+
+
+
+
+
+
+
+
+
+
+<p><a data-dataset="direct-dispensing-of-controlled-substances-laws" data-id="5a297e22f5f53c4b258b4567" href="datasets/direct-dispensing-of-controlled-substances-laws" role="button"
+											class="btn btn-sm btn-default btn-block" rel="direct-dispensing-of-controlled-substances-laws">Direct Dispensing of Controlled Substances Laws</a></p>
+									<h4 class="hide">Direct Dispensing of Controlled Substances Laws</h4>
+									
+
+
+
+
+
+
+
+
+
+
+<p><a data-dataset="informed-consent-for-opioid-prescribing-laws" data-id="619d847d9cd360c72d8b4567" href="datasets/informed-consent-for-opioid-prescribing-laws" role="button"
+											class="btn btn-sm btn-default btn-block" rel="informed-consent-for-opioid-prescribing-laws">Informed Consent for Opioid Prescribing Laws</a></p>
+									<h4 class="hide">Informed Consent for Opioid Prescribing Laws</h4>
+									
+
+
+
+
+
+
+
+
+
+
+<p><a data-dataset="opioid-prescribing-guidelines-for-acute-and-emergency-care" data-id="59cab35df5f53cbd118b4567" href="datasets/opioid-prescribing-guidelines-for-acute-and-emergency-care" role="button"
+											class="btn btn-sm btn-default btn-block" rel="opioid-prescribing-guidelines-for-acute-and-emergency-care">Opioid Prescribing Guidelines for Acute and Emergency Care</a></p>
+									<h4 class="hide">Opioid Prescribing Guidelines for Acute and Emergency Care</h4>
+									
+
+
+
+
+
+
+
+
+
+
+<p><a data-dataset="pain-management-clinic-laws" data-id="59b834ee95679f52708b4567" href="datasets/pain-management-clinic-laws" role="button"
+											class="btn btn-sm btn-default btn-block" rel="pain-management-clinic-laws">Pain Management Clinic Laws</a></p>
+									<h4 class="hide">Pain Management Clinic Laws</h4>
+									
+
+
+
+
+
+
+
+
+
+
+<p><a data-dataset="opioid-analgesics-prescribing-limits" data-id="605e3b6af5f53ceb448b4569" href="datasets/opioid-analgesics-prescribing-limits" role="button"
+											class="btn btn-sm btn-default btn-block" rel="opioid-analgesics-prescribing-limits">State Laws Limiting Prescriptions for Opioid Analgesics</a></p>
+									<h4 class="hide">State Laws Limiting Prescriptions for Opioid Analgesics</h4>
+									
+
+
+
+</div>
+
+							</div>
+						</div>
+
+						
+<div class="col-md-6 grid-item publication-item">
+							<div class="row">
+								<div class="col-md-12">
+
+									<div class="thumbnail"><img src="/images/pdmp.jpg" class="img-responsive " alt="Prescription Drug Monitoring Program">
+									</div>
+
+								</div>
+								<div class="col-md-12">
+									<h3 class="item_title" style="color:#505050" data-title="Prescription Drug Monitoring Program"
+										data-weight="3">
+										Prescription Drug Monitoring Program
+</h3>
+									<p>State laws and regulations governing the operation and use of programs tracking prescription and dispensing of controlled substances.</p>
+
+									
+
+
+
+
+
+
+
+
+
+
+
+<p><a data-dataset="prescription-monitoring-program-laws-1408223332-1502818372" data-id="59933365d6c9e7a37b85fbdd" href="datasets/prescription-monitoring-program-laws-1408223332-1502818372" role="button"
+											class="btn btn-sm btn-default btn-block" rel="prescription-monitoring-program-laws-1408223332-1502818372">PDMP Access and Registration</a></p>
+									<h4 class="hide">PDMP Access and Registration</h4>
+									
+
+
+
+
+
+
+
+
+
+
+<p><a data-dataset="prescription-monitoring-program-laws-1408223428-1502818371" data-id="599333b4d6c9e75d7b85fbdd" href="datasets/prescription-monitoring-program-laws-1408223428-1502818371" role="button"
+											class="btn btn-sm btn-default btn-block" rel="prescription-monitoring-program-laws-1408223428-1502818371">PDMP Administration</a></p>
+									<h4 class="hide">PDMP Administration</h4>
+									
+
+
+
+
+
+
+
+
+
+
+<p><a data-dataset="pdmp-implementation-dates" data-id="599d8954f5f53cd52f8b4569" href="datasets/pdmp-implementation-dates" role="button"
+											class="btn btn-sm btn-default btn-block" rel="pdmp-implementation-dates">PDMP Implementation Dates</a></p>
+									<h4 class="hide">PDMP Implementation Dates</h4>
+									
+
+
+
+
+
+
+
+
+
+
+<p><a data-dataset="prescription-monitoring-program-laws-1408223416-1502818373" data-id="59933392d6c9e79e7b85fbdd" href="datasets/prescription-monitoring-program-laws-1408223416-1502818373" role="button"
+											class="btn btn-sm btn-default btn-block" rel="prescription-monitoring-program-laws-1408223416-1502818373">PDMP Reporting and Authorized Use</a></p>
+									<h4 class="hide">PDMP Reporting and Authorized Use</h4>
+									
+
+
+
+
+
+
+
+
+
+
+<p><a data-dataset="pdmp-mandates" data-id="60dbc6c15594f4ed4c8b456a" href="datasets/pdmp-mandates" role="button"
+											class="btn btn-sm btn-default btn-block" rel="pdmp-mandates">Prescription Drug Monitoring Program Laws: Reporting, Mandates &amp; Access, 2014-2019</a></p>
+									<h4 class="hide">Prescription Drug Monitoring Program Laws: Reporting, Mandates &amp; Access, 2014-2019</h4>
+									
+
+
+
+</div>
+
+							</div>
+						</div>
+
+						
+<div class="col-md-6 grid-item publication-item">
+							<div class="row">
+								<div class="col-md-12">
+
+									<div class="thumbnail"><img src="/images/pdaps_related_topics.png" class="img-responsive " alt="Related Topics">
+									</div>
+
+								</div>
+								<div class="col-md-12">
+									<h3 class="item_title" style="color:#505050" data-title="Related Topics"
+										data-weight="4">
+										Related Topics
+</h3>
+									<p>Datasets on related drug law topics that provide an overview of the state laws and regulations governing these domains</p>
+
+									
+
+
+
+
+
+
+
+
+
+
+
+<p><a data-dataset="drugged-driving-laws" data-id="59c1522995679f1a228b4568" href="datasets/drugged-driving-laws" role="button"
+											class="btn btn-sm btn-default btn-block" rel="drugged-driving-laws">Drugged Driving Laws</a></p>
+									<h4 class="hide">Drugged Driving Laws</h4>
+									
+
+
+
+
+
+
+
+
+
+
+<p><a data-dataset="medication-assisted-treatment-with-methadone-mat-laws" data-id="59c1525995679f19228b456c" href="datasets/medication-assisted-treatment-with-methadone-mat-laws" role="button"
+											class="btn btn-sm btn-default btn-block" rel="medication-assisted-treatment-with-methadone-mat-laws">Medication-Assisted Treatment with Methadone (MAT) Laws</a></p>
+									<h4 class="hide">Medication-Assisted Treatment with Methadone (MAT) Laws</h4>
+									
+
+
+
+
+
+
+
+
+
+
+<p><a data-dataset="recreational-marijuana-laws" data-id="59c1510c95679f1b228b4567" href="datasets/recreational-marijuana-laws" role="button"
+											class="btn btn-sm btn-default btn-block" rel="recreational-marijuana-laws">Recreational Marijuana Laws</a></p>
+									<h4 class="hide">Recreational Marijuana Laws</h4>
+									
+
+
+
+
+
+
+
+
+
+
+<p><a data-dataset="model-opioid-litigation-proceeds-act" data-id="638912479cd36092598b457b" href="datasets/model-opioid-litigation-proceeds-act" role="button"
+											class="btn btn-sm btn-default btn-block" rel="model-opioid-litigation-proceeds-act">State Laws Directing Opioid Litigation Proceeds</a></p>
+									<h4 class="hide">State Laws Directing Opioid Litigation Proceeds</h4>
+									
+
+
+
+</div>
+
+							</div>
+						</div>
+
+						
+</div>
+				</div>
+			</div>
+
+			<script>
+
+			</script>
+
+
+
+		</div>
+		
+</div>
+      
+      <!-- editor_admin was here -->
+      
+      <!-- footer wuz here -->    
+      
+      
+     <div id="daps-footer" class="container-fluid">
+      
+	      
+	      <div class="daps-footer-col-wrapper">
+	      
+	      		<div class="daps-footer-col col-md-2">
+		      		<div class="CONTACT-US">
+		      		<a href="/"><img class="footer-institoot" src="/images/PDAPSIconx.png" alt="home"/></a>
+							<div class="institutional1">
+							<a style="color:#d8d3d3" href="/">HOME</a>
+							</div>
+		      		</div>
+		      	</div>
+
+		      	<div class="daps-footer-col col-md-2">
+		      		<div class="CONTACT-US">
+		      		<a href="/about"><img class="footer-institoot" src="/images/institutional/about-daps.png" alt="about us"/></a>
+							<div class="institutional1">
+							<a style="color:#d8d3d3" href="/about">ABOUT US</a>
+							</div>
+		      		</div>
+		      	</div>
+
+		      	<div class="daps-footer-col col-md-2">
+		      		<div class="CONTACT-US">
+		      		<a href="/terms"><img class="footer-institoot" src="/images/institutional/terms-privacy.png" alt="terms and privacy"/></a>
+							<div class="institutional1">
+							<a style="color:#d8d3d3" href="/terms">TERMS & PRIVACY</a>
+							</div>
+		      		</div>
+		      	</div>
+
+		      	<div class="daps-footer-col col-md-2">
+		      		<div class="CONTACT-US">
+		      				<a href="/news"><img class="footer-institoot" src="/images/institutional/latest-news.png" alt="latest news"/></a>
+							<div class="institutional1">
+							<a style="color:#d8d3d3" href="/news">LATEST NEWS</a>
+							</div>
+		      		</div>
+		      	</div>
+
+		      	<div class="daps-footer-col col-md-2">
+		      		<div class="CONTACT-US">
+		      		
+				      		<a href="/contact"><img class="footer-institoot" src="/images/institutional/contact-us.png" alt="contact us"/></a>
+							<div class="institutional1">
+							<a style="color:#d8d3d3" href="/contact">CONTACT US</a>
+							</div>
+
+		      		</div>
+
+
+		      	</div>
+
+
+		      	<div class="daps-footer-col-last col-md-2 "  style="padding-left:10px;">
+		      		<div class="powered-by">
+	      			
+		      		<a href="http://legalscience.com" target="_blank" title="Created By Legal Science"><img class="monqcle rounded" src="/images/Temple_White_Horiz.png" alt="Created By Center for Public Health Law Research" /></a>
+		      	
+		      		<a href="https://monqcle.com" target="_blank" title="Legal Data and Research powered by MonQcle"><img style="width: 212px; " class="monqcle rounded" src="/images/MonQcle_logo_1.png" alt="Legal Data and Research powered by MonQcle" /></a>
+		      		</div>
+		      	</div>
+		      	
+	      	</div>
+      
+      </div> 
+     
+      <!-- modals wuz here -->     
+  
+		<input type="hidden" id="bitly_url" value="" />
+		<input type="hidden" id="api_url" value="" />
+<script>
+		$(document).ready(function(){
+			$(".navbar-toggle").on("click", function(e){
+				//.navbar-default = height: 397px;
+				//console.log("collapse clicked");
+				
+				if( $(".navbar-collapse").hasClass("navbar-bigger")) {
+					//console.log("Make it small again.");
+					$(".navbar-collapse").removeClass("navbar-bigger");
+                    $("#full").removeClass("container-padding");
+				} else {
+					//console.log("Make it bigger.");
+					$(".navbar-collapse").addClass("navbar-bigger");
+                    $("#full").addClass("container-padding");
+
+				}
+				
+				
+			});
+		});
+		
+        function inIframe () {
+            try {
+                return window.self !== window.top;
+            } catch (e) {
+                return true;
+            }
+        }
+	  </script>
+	  <style>
+	  .navbar-bigger {
+			height: 250px;
+	  }
+      .container-padding {
+			padding-top:250px;
+	  }
+	  </style>
+
+      
+       <!-- Start of HubSpot Embed Code --> 
+
+       <!-- End of HubSpot Embed Code -->
+       
+
+   </body>
+</html>
+
+

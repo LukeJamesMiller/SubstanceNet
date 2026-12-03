@@ -1,0 +1,1689 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <meta
+      name="description"
+      content="NCHHSTP AtlasPlus Charts page gives you the power to chart data reported to CDC’s National Center for HIV/AIDS, Viral Hepatitis, STD, and TB Prevention (NCHHSTP)."
+    />
+    <meta
+      name="keywords"
+      content="CDC, AtlasPlus, NCHHSTP AtlasPlus, surveillance, database, data, trends, map, Social Media, tuberculosis, TB, viral hepatitis, hepatitis, STD, sexually transmitted diseases, gonorrhea, syphilis, chlamydia, HIV, AIDS, HIV/AIDS, query, diagnoses, deaths, rate, cases, social determinants, health, data, visualization, GIS, minority, equity, disparities, determinants, statistics, incidence, prevalence, interactive, query, tables, charts, graphs"
+    />
+
+    <title>AtlasPlus - Charts</title>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="Scripts/vendor.bundle.js"></script>
+    <!--4/11/18 moved main.bundle.js to bottom of page. See comment at the bottom-->
+
+    
+    <!-- DMAT -->
+    <meta property="cdc:pagetype" content="Web Page" />
+    <script src="https://oadc-dmb-dev.cdc.gov/JScript/dmat/cdc-dmat.js?tools=n"></script>
+
+
+
+    <meta property="cdc:level1" content="NCHHSTP">
+    <meta property="cdc:level2" content="NCHHSTP OD" />
+    <meta property="cdc:level3" content="NCHHSTP" />
+    <meta property="cdc:level4" content="NCHHSTP Atlas" />
+    <meta property="cdc:level5" content="NCHHSTP Atlas App" />
+    <meta property="cdc:level6" content="NCHHSTP AtlasPlus v2.0" />
+
+    <!-- /DMAT -->
+
+
+  
+                                <script>!function(a){var e="https://s.go-mpulse.net/boomerang/",t="addEventListener";if("False"=="True")a.BOOMR_config=a.BOOMR_config||{},a.BOOMR_config.PageParams=a.BOOMR_config.PageParams||{},a.BOOMR_config.PageParams.pci=!0,e="https://s2.go-mpulse.net/boomerang/";if(window.BOOMR_API_key="4CSCH-QHGAX-MWU9R-BBZF8-D972U",function(){function n(e){a.BOOMR_onload=e&&e.timeStamp||(new Date).getTime()}if(!a.BOOMR||!a.BOOMR.version&&!a.BOOMR.snippetExecuted){a.BOOMR=a.BOOMR||{},a.BOOMR.snippetExecuted=!0;var i,_,o,r=document.createElement("iframe");if(a[t])a[t]("load",n,!1);else if(a.attachEvent)a.attachEvent("onload",n);r.src="javascript:void(0)",r.title="",r.role="presentation",(r.frameElement||r).style.cssText="width:0;height:0;border:0;display:none;",o=document.getElementsByTagName("script")[0],o.parentNode.insertBefore(r,o);try{_=r.contentWindow.document}catch(O){i=document.domain,r.src="javascript:var d=document.open();d.domain='"+i+"';void(0);",_=r.contentWindow.document}_.open()._l=function(){var a=this.createElement("script");if(i)this.domain=i;a.id="boomr-if-as",a.src=e+"4CSCH-QHGAX-MWU9R-BBZF8-D972U",BOOMR_lstart=(new Date).getTime(),this.body.appendChild(a)},_.write("<bo"+'dy onload="document._l();">'),_.close()}}(),"".length>0)if(a&&"performance"in a&&a.performance&&"function"==typeof a.performance.setResourceTimingBufferSize)a.performance.setResourceTimingBufferSize();!function(){if(BOOMR=a.BOOMR||{},BOOMR.plugins=BOOMR.plugins||{},!BOOMR.plugins.AK){var e=""=="true"?1:0,t="",n="novijgsfyajfy2yq3izq-f-e4e892f1a-clientnsv4-s.akamaihd.net",i="false"=="true"?2:1,_={"ak.v":"41","ak.cp":"951760","ak.ai":parseInt("610161",10),"ak.ol":"0","ak.cr":1,"ak.ipv":4,"ak.proto":"http/1.1","ak.rid":"79c19ba1","ak.r":49626,"ak.a2":e,"ak.m":"dscb","ak.n":"essl","ak.cport":42814,"ak.gh":"23.52.98.206","ak.quicv":"","ak.tlsv":"tls1.3","ak.0rtt":"","ak.0rtt.ed":"","ak.csrc":"-","ak.acc":"bbr","ak.t":"1796266547","ak.ak":"hOBiQwZUYzCg5VSAfCLimQ==+K2VZcQ9xuYYE4+4ab+CYcg3TqDrXnUsYMFkvJq/Y392ZUhP93bVUAmy9J/VmHXG2gTKve5KfvDuLemRw9FN+UCjlbI4hESZqLrG69JLi1uLgPX18sO4zpWzbCr4f7UWQ8oxnCMtG0O3XSMyja+zRIFToTsyToIQgEOZcvo6A2WrpbtmFDOlwPoabeU8wCjSYS0aFPQFtNPpqLjLFpETbqqLJ/m2M1mJRm583/7rfmFREe7WMVo1AXznmnEQ7OW2XcJt8kzCOIja98276NNyXiDydzhlsu4S1gdnSSBL1qKx0UUPW3m4npU6SqQN9tzQoemI5BDCBsWZTfqfM3QWncR1n2BreZU1pR98XTsjWCOW54XGHvgIHqePUZNegJ0/O+LYCy+E1MnsOr6MnYeSy2ok9bIcWnj2AWlGp2Nnr1k=","ak.pv":"29","ak.dpoabenc":"","ak.tf":i};if(""!==t)_["ak.ruds"]=t;var o={i:!1,av:function(e){var t="http.initiator";if(e&&(!e[t]||"spa_hard"===e[t]))_["ak.feo"]=void 0!==a.aFeoApplied?1:0,BOOMR.addVar(_)},rv:function(){var a=["ak.cport","ak.cr","ak.csrc","ak.gh","ak.ipv","ak.m","ak.n","ak.ol","ak.proto","ak.quicv","ak.tlsv","ak.0rtt","ak.0rtt.ed","ak.r","ak.acc","ak.t","ak.tf"];BOOMR.removeVar(a)}};BOOMR.plugins.AK={akVars:_,akDNSPreFetchDomain:n,init:function(){if(!o.i){var a=BOOMR.subscribe;a("before_beacon",o.av,null,null),a("onbeacon",o.rv,null,null),o.i=!0}return this},is_complete:function(){return!0}}}}()}(window);</script></head>
+  <body>
+    <div id="device-indicator"></div>
+    <h1 style="display: none" aria-hidden="true">
+      NCHHSTP AtlasPlus Charts Page
+    </h1>
+    <noscript>
+      <style type="text/css">
+        .content {
+          display: none;
+        }
+
+        #leftAside {
+          display: none;
+        }
+        div {
+          padding: 10px;
+        }
+      </style>
+      <div>
+        <span style="color: red"
+          >JavaScript is not enabled. Please enable JavaScript in your browser
+          to use NCHHSTP AtlasPlus.</span
+        >
+      </div>
+    </noscript>
+   
+    </div>
+    <span id="omnitureInteractionsUrl">
+      <script>
+        var omnitureInteractionsUrl =
+          "//cdc.112.2o7.net/b/ss/cdcgov/1/H.21--NS/0?cl=session&j=1.0&c41=NCHHSTP AtlasPlus&c40=[c40]&i=[i]";
+      </script>
+    </span>
+    <!-- Aside Start-->
+    <aside
+      id="leftAside"
+      class="left-panel"
+      aria-label="Panel for selecting criteria for charts"
+    >
+      <!-- brand -->
+      <div class="logo">
+        <button
+          aria-label="Toggle navigation"
+          type="button"
+          id="closeBttn"
+          class="navbar-toggle burger-menu pull-right showHideNav"
+        >
+          <span class="sr-only" title="Toggle navigation"
+            >Toggle navigation</span
+          >
+          <i class="zmdi zmdi-close"></i>
+        </button>
+        <!--<a href="javascript:;" class="logo-expanded pull-left" tabindex="-1">-->
+        <span class="logo-expanded pull-left">Select Data</span>
+        <!--</a>-->
+      </div>
+      <!-- / brand -->
+      <!-- Navbar Start -->
+      <nav id="navLeft" class="navigation">
+        <div class="hidden-xs">
+          <h4 class="nav-titles">Compare charts</h4>
+          <div
+            class="btn-group bytwoControls"
+            role="group"
+            aria-label="Compare chart"
+          >
+            <button
+              aria-label="Single view charts"
+              type="button"
+              id="btnSingle"
+              class="btn x2-bttn active"
+            >
+              Single
+            </button>
+            <button
+              aria-label="View charts side-by-side for comparison"
+              type="button"
+              id="btnDual"
+              class="btn x2-bttn"
+            >
+              Dual
+            </button>
+          </div>
+          <div class="mapRadioBttns" style="display: none">
+            <fieldset>
+              <legend style="display: none">Select chart to compare</legend>
+              <label class="radio-inline"
+                ><input
+                  aria-label="Chart 1"
+                  type="radio"
+                  name="rbChart"
+                  value="1"
+                  autocomplete="off"
+                  checked="checked"
+                />Chart 1</label
+              >
+              <label class="radio-inline"
+                ><input
+                  aria-label="Chart 2"
+                  type="radio"
+                  name="rbChart"
+                  value="2"
+                  autocomplete="off"
+                />Chart 2</label
+              >
+            </fieldset>
+          </div>
+        </div>
+        <hr class="lineBreak" />
+        <h4 class="nav-titles">Disease & SDOH</h4>
+        <div class="dropdown">
+          <button
+            type="button"
+            aria-label="Disease"
+            class="btn ageBttn dropdown-toggle"
+            data-toggle="dropdown"
+            aria-expanded="false"
+          >
+            HIV <span class="caret"></span>
+          </button>
+          <ul id="ulSub0" class="dropdown-menu" role="menu"></ul>
+        </div>
+        <h4 class="nav-titles">Indicator</h4>
+        <div class="dropdown">
+          <button
+            type="button"
+            aria-label="Indicator"
+            class="btn raceBttn dropdown-toggle"
+            data-toggle="dropdown"
+            aria-expanded="false"
+          >
+            AIDS Diagnoses <span class="caret"></span>
+          </button>
+          <ul id="ulSub1" class="dropdown-menu" role="menu"></ul>
+        </div>
+        <h4 class="nav-titles">Geography</h4>
+        <div class="dropdown">
+          <button
+            type="button"
+            aria-label="Geography"
+            class="btn raceBttn dropdown-toggle"
+            data-toggle="dropdown"
+            aria-expanded="false"
+          >
+            United States <span class="caret"></span>
+          </button>
+          <ul id="ulSub2" class="dropdown-menu scrollable-menu" role="menu">
+            <li>
+              <input
+                class="typeahead"
+                id="stateSelection"
+                type="search"
+                aria-label="state selection"
+                placeholder="Select Area"
+              />
+            </li>
+          </ul>
+        </div>
+        <div class="yearRadioBttns">
+          <h4 class="nav-titles">Year</h4>
+          <div class="dropdown">
+            <button
+              type="button"
+              aria-label=""
+              id="btnYear"
+              class="btn yearBttn dropdown-toggle"
+              data-toggle="dropdown"
+              aria-expanded="false"
+              aria-haspopup="true"
+            >
+              2015 <span class="caret"></span>
+            </button>
+            <ul
+              id="ulSub3"
+              class="dropdown-menu scrollable-menu"
+              role="menu"
+            ></ul>
+          </div>
+        </div>
+        <hr class="lineBreak" />
+        <div class="grp-container">
+          <h4 class="nav-titles">Age Group</h4>
+          <div class="grp-item">
+            <button
+              aria-label="Reset"
+              type="button"
+              id="btnReset"
+              class="btn d-bttn4"
+              data-container="body"
+              title=""
+              data-toggle="popover"
+              data-placement="left"
+            >
+              <span class="fa fa-repeat"></span>
+            </button>
+          </div>
+        </div>
+        <div class="dropdown">
+          <button
+            type="button"
+            aria-label="Age group"
+            class="btn raceBttn dropdown-toggle"
+            data-toggle="dropdown"
+            aria-expanded="false"
+            aria-haspopup="true"
+          >
+            Ages 13 years and older <span class="caret"></span>
+          </button>
+          <ul
+            id="ulSub4"
+            class="dropdown-menu scrollable-menu"
+            role="menu"
+          ></ul>
+        </div>
+
+        <h4 class="nav-titles">Race/Ethnicity</h4>
+        <div class="dropdown">
+          <button
+            type="button"
+            aria-label="Race/ethnicity"
+            class="btn raceBttn dropdown-toggle"
+            data-toggle="dropdown"
+            aria-expanded="false"
+            aria-haspopup="true"
+          >
+            All races/ethnicities <span class="caret"></span>
+          </button>
+          <ul id="ulSub5" class="dropdown-menu" role="menu"></ul>
+        </div>
+        <h4 class="nav-titles">Sex</h4>
+        <div id="ulSub6" class="sexRadioBttns"></div>
+        <div id="transCatDiv">
+          <h4 id="tcLabel" class="nav-titles">Transmission Category</h4>
+          <div class="dropdown">
+            <button
+              type="button"
+              aria-label="Transmission category"
+              class="btn raceBttn dropdown-toggle"
+              data-toggle="dropdown"
+              aria-expanded="false"
+              aria-haspopup="true"
+            >
+              All transmission categories
+              <span class="caret"></span>
+            </button>
+            <ul id="ulSub7" class="dropdown-menu" role="menu"></ul>
+          </div>
+        </div>
+        <hr class="lineBreak2" />
+        <button
+          type="button"
+          aria-label="Close"
+          id="closeBttn2"
+          class="navbar-toggle burger-menu hidden-md hidden-lg hidden-xl pull-right"
+        >
+          <span class="sr-only">Toggle navigation</span>
+          <i class="zmdi zmdi-close"></i>
+        </button>
+        <div
+          id="ddlRateCasesBtns"
+          class="btn-group raceControls"
+          role="group"
+          aria-label="..."
+        >
+          <button
+            type="button"
+            aria-label="Rate"
+            data-value="1100"
+            data-vid="100"
+            id="rateDisplay"
+            class="btn x2-bttn"
+          >
+            Rate
+          </button>
+          <button
+            type="button"
+            aria-label="Cases"
+            data-value="1101"
+            data-vid="100"
+            id="casesDisplay"
+            class="btn x2-bttn"
+          >
+            Cases
+          </button>
+        </div>
+      </nav>
+    </aside>
+    <!-- Aside Ends-->
+    <!--Main Content Start -->
+    <section class="content">
+      <!-- Header -->
+      <header class="top-head container-fluid">
+        <div class="row logoArea">
+          <div class="col-xs-6 col-sm-6 col-md-6">
+            <a
+              href="https://www.cdc.gov"
+              target="_blank"
+              class="imgLogo"
+              data-original-title=""
+              title=""
+            >
+              <img
+                class="cdc-logo hidden-xs hidden-sm"
+                alt="CDC Logo"
+                src="img/cdc-logo-text.svg"
+              />
+              <img
+                class="cdc-logo2 hidden-md hidden-lg hidden-xl"
+                alt="CDC Logo Small"
+                src="img/cdc-logo-notext.svg"
+              />
+            </a>
+          </div>
+          <div class="col-xs-6 col-sm-6 col-md-6">
+            <a
+              class="pull-right"
+              href="https://www.cdc.gov/nchhstp/about/atlasplus.html"
+              target="_blank"
+              aria-label="NCHHSTP AtlasPlus gives you the power to access data reported to CDC’s National Center for HIV/AIDS, Viral Hepatitis, STD, and TB Prevention (NCHHSTP). Use HIV, viral hepatitis, STD, and TB data to create maps, charts, and detailed reports, and analyze trends and patterns."
+            >
+              <img
+                class="atlas-plus-logo"
+                alt="NCHHSTP AtlasPlus Home Page"
+                src="img/atlas-plus-logo.png"
+              />
+            </a>
+          </div>
+        </div>
+      </header>
+      <!-- Header Ends -->
+      <!-- Page Content Start -->
+      <!-- ================== -->
+
+      <div class="wraper content-wrapper container-fluid">
+        <div class="flexcontainer">
+          <div class="flexitem flexone">
+            <button
+              type="button"
+              aria-label="Toggle navigation"
+              id="mobileBttn"
+              class="burger-menu2 pull-left showHideNav"
+            >
+              <i class="fa fa-bars fa-1x"></i>
+            </button>
+          </div>
+          <div class="flexitem">
+            <button id="btnWhatsNew" class="btn btn-link dummyFocus">
+              What's New
+            </button>
+          </div>
+          <div class="flexitem">
+            <button
+              id="btnFAQ"
+              aria-label="FAQ"
+              class="btn btn-link dummyFocus"
+            >
+              FAQ
+            </button>
+          </div>
+          <div class="flexitem">
+            <button
+              id="btnFootnotes"
+              aria-label="Technical Notes"
+              class="btn btn-link dummyFocus"
+            >
+              Technical notes
+            </button>
+          </div>
+          <div class="flexitem">
+            <button
+              id="btnGlossary"
+              aria-label="Glossary"
+              class="btn btn-link dummyFocus"
+            >
+              Glossary
+            </button>
+          </div>
+          <div class="flexitem">
+            <button
+              id="btnFeedback"
+              aria-label="Contact us"
+              class="btn btn-link dummyFocus"
+            >
+              Contact us
+            </button>
+          </div>
+        </div>
+        <div class="col-xs-12 nav-bttns">
+          <button
+            type="button"
+            aria-label="Home"
+            class="btn bttn-color m-b-5"
+            data-page="https://www.cdc.gov/nchhstp/about/atlasplus.html"
+          >
+            Home
+          </button>
+          <button
+            type="button"
+            aria-label="Charts"
+            class="btn bttn-color m-b-5 active"
+          >
+            Charts
+          </button>
+          <button
+            type="button"
+            aria-label="Maps"
+            class="btn bttn-color m-b-5"
+            data-page="maps.html"
+          >
+            Maps
+          </button>
+          <button
+            type="button"
+            aria-label="Tables"
+            class="btn bttn-color m-b-5 hidden-xs hidden-sm hidden-md"
+            data-page="tables.html"
+          >
+            Tables
+          </button>
+          <!--<span id="w"></span>
+                <span id="h"></span>
+                <span id="chartSize"></span> -->
+        </div>
+      </div>
+      <!-- Pane1 Content Starts -->
+      <div id="pane1" class="main-container">
+        <div id="chartsLeft" class="chartContainer">
+          <div class="flexchcontainer">
+            <div class="chartItem quad leftchart" id="chart0">
+              <!-- /primary heading -->
+              <div class="chartIcons">
+                <div class="iconContainer end">
+                  <div class="iconItem">
+                    <!--<div class="checkbox">-->
+                    <!--<input type="checkbox" value="1" class="largerCheckbox" id="chkCI"><label for="chkCI">95% CI</label>-->
+                    <!--</div>-->
+                    <!--<button aria-label="Add CI" type="button" id="btnAddCI" class="btn d-bttn2">
+                                        <i class="fa fa-ci"></i>
+                                    </button>-->
+                  </div>
+                  <div class="iconItem">
+                    <div class="dropdown">
+                      <button
+                        type="button"
+                        aria-label="Download"
+                        class="btn d-bttn2 hidden-xs hidden-sm hidden-md"
+                        data-toggle="dropdown"
+                        aria-expanded="true"
+                      >
+                        <i class="zmdi zmdi-download"></i>
+                      </button>
+                      <ul
+                        id="ulYearDownloads"
+                        class="dropdown-menu sm-ddl downloadDDL"
+                        role="menu"
+                        data-chartby="year"
+                      >
+                        <li role="presentation">
+                          <a href="javascript:;">Graphic (PPT)</a>
+                        </li>
+                        <li role="presentation">
+                          <a href="javascript:;">Data (CSV)</a>
+                        </li>
+                        <li role="presentation">
+                          <a href="javascript:;" class="shareChart"
+                            >Share chart (URL)</a
+                          >
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="iconItem">
+                    <button
+                      aria-label="View table or chart"
+                      type="button"
+                      id="toggleYearTable"
+                      class="btn d-bttn2"
+                    >
+                      <i class="fa fa-table"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="chartTitle">
+                <span id="YearTitle"></span>
+              </div>
+              <div id="yearChart1" class="chartSvgContainer">
+                <div id="quad0"></div>
+                <div id="table0" class="tableMargin" style="display: none">
+                  <table
+                    id="yearTable"
+                    class="display table table-bordered cell-border"
+                    cellspacing="0"
+                    width="100%"
+                  ></table>
+                </div>
+              </div>
+
+              <div id="hivNotes0" class="chartFooter footnotesTxt2"></div>
+            </div>
+            <div
+              class="chartItem quad rightchart"
+              id="chart0Rt"
+              style="display: none"
+            >
+              <div class="chartIcons">
+                <div class="iconContainer end">
+                  <div class="iconItem">
+                    <div class="dropdown">
+                      <button
+                        aria-label="Download"
+                        type="button"
+                        class="btn d-bttn2 hidden-xs hidden-sm hidden-md"
+                        data-toggle="dropdown"
+                        aria-expanded="true"
+                      >
+                        <i class="zmdi zmdi-download"></i>
+                      </button>
+                      <ul
+                        id="ulYearDownloadsRt"
+                        class="dropdown-menu sm-ddl downloadDDL"
+                        role="menu"
+                        data-chartby="yearRt"
+                      >
+                        <li role="presentation">
+                          <a href="javascript:;">Graphic (PPT)</a>
+                        </li>
+                        <li role="presentation">
+                          <a href="javascript:;">Data (CSV)</a>
+                        </li>
+                        <li role="presentation">
+                          <a href="javascript:;" class="shareChartRt"
+                            >Share chart (URL)</a
+                          >
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="iconItem">
+                    <button
+                      aria-label="Toggle table or chart"
+                      type="button"
+                      id="toggleYearTableRt"
+                      class="btn d-bttn2"
+                    >
+                      <i class="fa fa-table"></i>
+                    </button>
+                  </div>
+                  <!--<div class="iconItem">
+                                    <button aria-label="Empty Button" type="button" class="btn d-bttn3">
+                                        <i class="fa fa-fw"></i>
+                                    </button>
+                                </div>-->
+                </div>
+              </div>
+              <div class="chartTitle"><span id="YearTitleRt"></span></div>
+              <div id="yearChart1Rt" class="chartSvgContainer">
+                <div id="quad0Rt"></div>
+                <div id="table0Rt" class="tableMargin" style="display: none">
+                  <table
+                    id="yearTableRt"
+                    class="display table table-bordered cell-border"
+                    cellspacing="0"
+                  ></table>
+                </div>
+              </div>
+              <div id="hivNotes0Rt" class="footnotesTxt2"></div>
+            </div>
+            <div class="chartItem quad leftchart" id="chart2">
+              <div class="chartIcons">
+                <div class="iconContainer end">
+                  <div class="iconItem">
+                    <div id="divAge">
+                      <select
+                        id="ageFilter"
+                        aria-label="Age filter"
+                        multiple="multiple"
+                        style="display: none"
+                      ></select>
+                    </div>
+                  </div>
+                  <div class="iconItem">
+                    <div class="dropdown" id="ddlAgeSort" title="Sort">
+                      <button
+                        aria-label="Sort age group"
+                        type="button"
+                        class="btn d-bttn2"
+                        data-toggle="dropdown"
+                        aria-expanded="true"
+                      >
+                        <i class="zmdi zmdi-sort-amount-desc"></i>
+                      </button>
+                      <ul class="dropdown-menu sm-ddl" role="menu">
+                        <li role="presentation" value="2" class="active">
+                          <a href="javascript:;" id="sortByAge">By category</a>
+                        </li>
+                        <li role="presentation" value="3">
+                          <a href="javascript:;" id="sortByAgeValue"
+                            >By value</a
+                          >
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="iconItem">
+                    <div class="dropdown">
+                      <button
+                        aria-label="Download"
+                        type="button"
+                        class="btn d-bttn2 hidden-xs hidden-sm hidden-md"
+                        data-toggle="dropdown"
+                        aria-expanded="true"
+                      >
+                        <i class="zmdi zmdi-download"></i>
+                      </button>
+                      <ul
+                        class="dropdown-menu sm-ddl downloadDDL"
+                        role="menu"
+                        data-chartby="agegroup"
+                      >
+                        <li><a href="javascript:;">Graphic (PPT)</a></li>
+                        <li><a href="javascript:;">Data (CSV)</a></li>
+                        <li>
+                          <a href="javascript:;" class="shareChart"
+                            >Share chart (URL)</a
+                          >
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="iconItem">
+                    <button
+                      aria-label="Toggle age group table or chart"
+                      type="button"
+                      id="toggleAgegroupTable"
+                      class="btn d-bttn2"
+                    >
+                      <i class="fa fa-table"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="chartTitle"><span id="AgegroupTitle"></span></div>
+              <div id="ageChart1" class="chartSvgContainer">
+                <div id="quad1"></div>
+                <div id="table1" style="display: none">
+                  <table
+                    id="ageTable"
+                    class="display table table-bordered cell-border"
+                    cellspacing="0"
+                  ></table>
+                </div>
+              </div>
+              <div class="foonotes-container">
+                <div id="hivNotes1" class="footnotesTxt2"></div>
+              </div>
+            </div>
+            <div
+              class="chartItem quad rightchart"
+              id="chart2Rt"
+              style="display: none"
+            >
+              <div class="chartIcons">
+                <div class="iconContainer end">
+                  <div class="iconItem">
+                    <div id="divAgeRt">
+                      <select
+                        id="ageFilterRt"
+                        aria-label="Age filter"
+                        multiple="multiple"
+                        style="display: none"
+                      ></select>
+                    </div>
+                  </div>
+                  <div class="iconItem">
+                    <div class="dropdown" id="ddlAgeSortRt" title="Sort">
+                      <button
+                        aria-label="Sort"
+                        type="button"
+                        class="btn d-bttn2"
+                        data-toggle="dropdown"
+                        aria-expanded="true"
+                      >
+                        <i class="zmdi zmdi-sort-amount-desc"></i>
+                      </button>
+                      <ul class="dropdown-menu sm-ddl" role="menu">
+                        <li role="presentation" value="2" class="active">
+                          <a href="javascript:;" id="sortByAgeRt"
+                            >By category</a
+                          >
+                        </li>
+                        <li role="presentation" value="3">
+                          <a href="javascript:;" id="sortByAgeValueRt"
+                            >By value</a
+                          >
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="iconItem">
+                    <div class="dropdown">
+                      <button
+                        aria-label="Download"
+                        type="button"
+                        class="btn d-bttn2 hidden-xs hidden-sm hidden-md"
+                        data-toggle="dropdown"
+                        aria-expanded="true"
+                      >
+                        <i class="zmdi zmdi-download"></i>
+                      </button>
+                      <ul
+                        class="dropdown-menu sm-ddl downloadDDL"
+                        role="menu"
+                        data-chartby="agegroupRt"
+                      >
+                        <li><a href="javascript:;">Graphic (PPT)</a></li>
+                        <li><a href="javascript:;">Data (CSV)</a></li>
+                        <li>
+                          <a href="javascript:;" class="shareChartRt"
+                            >Share chart (URL)</a
+                          >
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="iconItem">
+                    <button
+                      aria-label="Toggle table or chart"
+                      type="button"
+                      id="toggleAgegroupTableRt"
+                      class="btn d-bttn2"
+                    >
+                      <i class="fa fa-table"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="chartTitle"><span id="AgegroupTitleRt"></span></div>
+              <div id="ageChart1Rt" class="chartSvgContainer">
+                <div id="quad1Rt"></div>
+                <div id="table1Rt" style="display: none">
+                  <table
+                    id="ageTableRt"
+                    class="display table table-bordered cell-border"
+                    cellspacing="0"
+                  ></table>
+                </div>
+              </div>
+              <div id="hivNotes1Rt" class="footnotesTxt2"></div>
+            </div>
+            <div class="chartItem quad leftchart" id="chart3">
+              <div class="chartIcons">
+                <div class="iconContainer end">
+                  <div class="iconItem">
+                    <div class="dropdown" id="ddlRaceSort" title="Sort">
+                      <button
+                        aria-label="Sort race"
+                        type="button"
+                        class="btn d-bttn2"
+                        data-toggle="dropdown"
+                        aria-expanded="true"
+                      >
+                        <i class="zmdi zmdi-sort-amount-desc"></i>
+                      </button>
+                      <ul class="dropdown-menu sm-ddl" role="menu">
+                        <li role="presentation" value="2">
+                          <a href="javascript:;" id="sortByRace">By category</a>
+                        </li>
+                        <li role="presentation" class="active" value="3">
+                          <a href="javascript:;" id="sortByRaceValue"
+                            >By value</a
+                          >
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="iconItem">
+                    <div class="dropdown">
+                      <button
+                        aria-label="Download"
+                        type="button"
+                        class="btn d-bttn2 hidden-xs hidden-sm hidden-md"
+                        data-toggle="dropdown"
+                        aria-expanded="true"
+                      >
+                        <i class="zmdi zmdi-download"></i>
+                      </button>
+                      <ul
+                        class="dropdown-menu sm-ddl downloadDDL"
+                        role="menu"
+                        data-chartby="race"
+                      >
+                        <li><a href="javascript:;">Graphic (PPT)</a></li>
+                        <li><a href="javascript:;">Data (CSV)</a></li>
+                        <li>
+                          <a href="javascript:;" class="shareChart"
+                            >Share chart (URL)</a
+                          >
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="iconItem">
+                    <span class="divider"></span>
+                    <button
+                      aria-label="Toggle race table or chart"
+                      type="button"
+                      id="toggleRaceTable"
+                      class="btn d-bttn2"
+                      data-view="chart"
+                    >
+                      <i class="fa fa-table"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="chartTitle"><span id="RaceTitle"></span></div>
+              <div id="racePane" class="chartSvgContainer">
+                <div id="quad2"></div>
+                <div id="table2" style="display: none; overflow-x: auto">
+                  <table
+                    id="raceTable"
+                    class="display table table-bordered cell-border"
+                    cellspacing="0"
+                  ></table>
+                </div>
+              </div>
+              <div id="hivNotes2" class="footnotesTxt2"></div>
+            </div>
+            <div
+              class="chartItem quad rightchart"
+              id="chart3Rt"
+              style="display: none"
+            >
+              <div class="chartIcons">
+                <div class="iconContainer end">
+                  <div class="iconItem">
+                    <div class="dropdown" id="ddlRaceSortRt" title="Sort">
+                      <button
+                        aria-label="Sort"
+                        type="button"
+                        class="btn d-bttn2"
+                        data-toggle="dropdown"
+                        aria-expanded="true"
+                      >
+                        <i class="zmdi zmdi-sort-amount-desc"></i>
+                      </button>
+                      <ul class="dropdown-menu sm-ddl" role="menu">
+                        <li role="presentation" value="2">
+                          <a href="javascript:;" id="sortByRaceRt"
+                            >By category</a
+                          >
+                        </li>
+                        <li role="presentation" class="active" value="3">
+                          <a href="javascript:;" id="sortByRaceValueRt"
+                            >By value</a
+                          >
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="iconItem">
+                    <div class="dropdown">
+                      <button
+                        aria-label="Download"
+                        type="button"
+                        class="btn d-bttn2 hidden-xs hidden-sm hidden-md"
+                        data-toggle="dropdown"
+                        aria-expanded="true"
+                      >
+                        <i class="zmdi zmdi-download"></i>
+                      </button>
+                      <ul
+                        class="dropdown-menu sm-ddl downloadDDL"
+                        role="menu"
+                        data-chartby="raceRt"
+                      >
+                        <li><a href="javascript:;">Graphic (PPT)</a></li>
+                        <li><a href="javascript:;">Data (CSV)</a></li>
+                        <li>
+                          <a href="javascript:;" class="shareChartRt"
+                            >Share chart (URL)</a
+                          >
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="iconItem">
+                    <button
+                      aria-label="Toggle table or chart"
+                      type="button"
+                      id="toggleRaceTableRt"
+                      class="btn d-bttn2"
+                    >
+                      <i class="fa fa-table"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="chartTitle"><span id="RaceTitleRt"></span></div>
+              <div id="racePaneRt" class="chartSvgContainer">
+                <div id="quad2Rt"></div>
+                <div id="table2Rt" style="display: none">
+                  <table
+                    id="raceTableRt"
+                    class="display table table-bordered cell-border"
+                    cellspacing="0"
+                  ></table>
+                </div>
+              </div>
+              <div id="hivNotes2Rt" class="footnotesTxt2"></div>
+            </div>
+            <div class="chartItem quad leftchart" id="chart4">
+              <div class="chartIcons">
+                <div class="iconContainer end">
+                  <div class="iconItem">
+                    <div class="dropdown">
+                      <button
+                        aria-label="Download"
+                        type="button"
+                        class="btn d-bttn2 hidden-xs hidden-sm hidden-md"
+                        data-toggle="dropdown"
+                        aria-expanded="true"
+                      >
+                        <i class="zmdi zmdi-download"></i>
+                      </button>
+                      <ul
+                        class="dropdown-menu sm-ddl downloadDDL"
+                        role="menu"
+                        data-chartby="sex"
+                      >
+                        <li><a href="javascript:;">Graphic (PPT)</a></li>
+                        <li><a href="javascript:;">Data (CSV)</a></li>
+                        <li>
+                          <a href="javascript:;" class="shareChart"
+                            >Share chart (URL)</a
+                          >
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="iconItem">
+                    <button
+                      aria-label="Toggle sex table or chart"
+                      type="button"
+                      id="toggleSexTable"
+                      class="btn d-bttn2"
+                    >
+                      <i class="fa fa-table"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="chartTitle"><span id="SexTitle"></span></div>
+              <div id="sexChart1" class="chartSvgContainer">
+                <div id="quad3"></div>
+                <div id="table3" style="display: none">
+                  <table
+                    id="sexTable"
+                    class="display table table-bordered cell-border"
+                    cellspacing="0"
+                  ></table>
+                </div>
+              </div>
+              <div id="hivNotes3" class="footnotesTxt2"></div>
+            </div>
+            <div
+              id="chart4Rt"
+              class="chartItem quad rightchart"
+              style="display: none"
+            >
+              <div class="chartIcons">
+                <div class="iconContainer end">
+                  <div class="iconItem">
+                    <div class="dropdown">
+                      <button
+                        aria-label="Download"
+                        type="button"
+                        class="btn d-bttn2 hidden-xs hidden-sm hidden-md"
+                        data-toggle="dropdown"
+                        aria-expanded="true"
+                      >
+                        <i class="zmdi zmdi-download"></i>
+                      </button>
+                      <ul
+                        class="dropdown-menu sm-ddl downloadDDL"
+                        role="menu"
+                        data-chartby="sexRt"
+                      >
+                        <li><a href="javascript:;">Graphic (PPT)</a></li>
+                        <li><a href="javascript:;">Data (CSV)</a></li>
+                        <li>
+                          <a href="javascript:;" class="shareChartRt"
+                            >Share chart (URL)</a
+                          >
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="iconItem">
+                    <button
+                      aria-label="Toggle table or chart"
+                      type="button"
+                      id="toggleSexTableRt"
+                      class="btn d-bttn2"
+                    >
+                      <i class="fa fa-table"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="chartTitle"><span id="SexTitleRt"></span></div>
+              <div id="sexChart1Rt" class="chartSvgContainer">
+                <div id="quad3Rt"></div>
+                <div id="table3Rt" style="display: none">
+                  <table
+                    id="sexTableRt"
+                    class="display table table-bordered cell-border"
+                    cellspacing="0"
+                  ></table>
+                </div>
+              </div>
+              <div id="hivNotes3Rt" class="footnotesTxt2"></div>
+            </div>
+            <div class="chartItem quad leftchart" id="cobPane">
+              <div class="chartIcons">
+                <div class="iconContainer end">
+                  <div class="iconItem">
+                    <div class="dropdown" id="ddlTCSort" title="Sort">
+                      <button
+                        aria-label="Sort"
+                        type="button"
+                        class="btn d-bttn2"
+                        data-toggle="dropdown"
+                        aria-expanded="true"
+                      >
+                        <i class="zmdi zmdi-sort-amount-desc"></i>
+                      </button>
+                      <ul class="dropdown-menu sm-ddl" role="menu">
+                        <li role="presentation" value="2">
+                          <a href="javascript:;" id="sortByTC">By category</a>
+                        </li>
+                        <li role="presentation" value="3" class="active">
+                          <a href="javascript:;" id="sortByTCValue">By value</a>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="iconItem">
+                    <div class="dropdown">
+                      <button
+                        aria-label="Download"
+                        type="button"
+                        class="btn d-bttn2 hidden-xs hidden-sm hidden-md"
+                        data-toggle="dropdown"
+                        aria-expanded="true"
+                      >
+                        <i class="zmdi zmdi-download"></i>
+                      </button>
+                      <ul
+                        class="dropdown-menu sm-ddl downloadDDL"
+                        role="menu"
+                        data-chartby="misc"
+                      >
+                        <li><a href="javascript:;">Graphic (PPT)</a></li>
+                        <li><a href="javascript:;">Data (CSV)</a></li>
+                        <li>
+                          <a href="javascript:;" class="shareChart"
+                            >Share chart (URL)</a
+                          >
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="iconItem">
+                    <button
+                      aria-label="Toggle table or chart"
+                      type="button"
+                      id="toggleCOBTable"
+                      class="btn d-bttn2"
+                    >
+                      <i class="fa fa-table"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="chartTitle"><span id="COBTitle"></span></div>
+              <div id="cobChart1" class="chartSvgContainer">
+                <div id="quad4"></div>
+                <div id="table4" style="display: none">
+                  <table
+                    id="cobTable"
+                    class="display table table-bordered cell-border"
+                    cellspacing="0"
+                  ></table>
+                </div>
+              </div>
+              <div id="hivNotes4" class="footnotesTxt2"></div>
+            </div>
+            <div
+              id="cobPaneRt"
+              class="chartItem quad rightchart"
+              style="display: none"
+            >
+              <div class="chartIcons">
+                <div class="iconContainer end">
+                  <div class="iconItem">
+                    <div class="dropdown" id="ddlTCSortRt" title="Sort">
+                      <button
+                        aria-label="Sort"
+                        type="button"
+                        class="btn d-bttn2"
+                        data-toggle="dropdown"
+                        aria-expanded="true"
+                      >
+                        <i class="zmdi zmdi-sort-amount-desc"></i>
+                      </button>
+                      <ul class="dropdown-menu sm-ddl" role="menu">
+                        <li role="presentation" value="2">
+                          <a href="javascript:;" id="sortByTCRt">By category</a>
+                        </li>
+                        <li role="presentation" value="3" class="active">
+                          <a href="javascript:;" id="sortByTCValueRt"
+                            >By value</a
+                          >
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="iconItem">
+                    <div class="dropdown">
+                      <button
+                        aria-label="Download"
+                        type="button"
+                        class="btn d-bttn2 hidden-xs hidden-sm hidden-md"
+                        data-toggle="dropdown"
+                        aria-expanded="true"
+                      >
+                        <i class="zmdi zmdi-download"></i>
+                      </button>
+                      <ul
+                        class="dropdown-menu sm-ddl downloadDDL"
+                        role="menu"
+                        data-chartby="miscRt"
+                      >
+                        <li><a href="javascript:;">Graphic (PPT)</a></li>
+                        <li><a href="javascript:;">Data (CSV)</a></li>
+                        <li>
+                          <a href="javascript:;" class="shareChartRt"
+                            >Share chart (URL)</a
+                          >
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="iconItem">
+                    <button
+                      aria-label="Toggle table or chart"
+                      type="button"
+                      id="toggleCOBTableRt"
+                      class="btn d-bttn2"
+                    >
+                      <i class="fa fa-table"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="chartTitle"><span id="COBTitleRt"></span></div>
+              <div id="cobChart1Rt" class="chartSvgContainer">
+                <div id="quad4Rt"></div>
+                <div id="table4Rt" style="display: none">
+                  <table
+                    id="cobTableRt"
+                    class="display table table-bordered cell-border"
+                    cellspacing="0"
+                  ></table>
+                </div>
+              </div>
+              <div id="hivNotes4Rt" class="footnotesTxt2"></div>
+            </div>
+            <div class="chartItem quad leftchart" id="chart6">
+              <!-- /primary heading -->
+              <div class="chartIcons">
+                <div class="iconContainer end">
+                  <div class="iconItem">
+                    <div class="dropdown" id="ddlGeoSort" title="Sort">
+                      <button
+                        aria-label="Sort"
+                        type="button"
+                        class="btn d-bttn2"
+                        data-toggle="dropdown"
+                        aria-expanded="true"
+                      >
+                        <i class="zmdi zmdi-sort-amount-desc"></i>
+                      </button>
+                      <ul class="dropdown-menu sm-ddl" role="menu">
+                        <li role="presentation" value="1">
+                          <a href="javascript:;" id="sortByGeo">By category</a>
+                        </li>
+                        <li role="presentation" value="2" class="active">
+                          <a href="javascript:;" id="sortByGeoValue"
+                            >By value</a
+                          >
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="iconItem">
+                    <div class="dropdown">
+                      <button
+                        aria-label="Download"
+                        type="button"
+                        class="btn d-bttn2 hidden-xs hidden-sm hidden-md"
+                        data-toggle="dropdown"
+                        aria-expanded="true"
+                      >
+                        <i class="zmdi zmdi-download"></i>
+                      </button>
+                      <ul
+                        class="dropdown-menu sm-ddl downloadDDL"
+                        role="menu"
+                        data-chartby="states"
+                      >
+                        <!-- <li><a href="javascript:;">Graphic (PPT)</a></li> -->
+                        <li><a href="javascript:;">Data (CSV)</a></li>
+                        <li>
+                          <a href="javascript:;" class="shareChart"
+                            >Share chart (URL)</a
+                          >
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="iconItem">
+                    <button
+                      aria-label="Toggle table or chart"
+                      type="button"
+                      id="toggleGeoTable"
+                      class="btn d-bttn2"
+                    >
+                      <i class="fa fa-table"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="chartTitle"><span id="GeographyTitle"></span></div>
+              <div class="chartSvgContainer stbarchart">
+                <div id="xaxis" style="width: 100%"></div>
+                <div id="quad6"></div>
+
+                <div id="table6" style="display: none">
+                  <!--<table id="geoTable" class="display table table-bordered cell-border" cellspacing="0"></table>-->
+                  <table
+                    id="geoTable"
+                    class="stripe hover table table-bordered"
+                    cellspacing="0"
+                  ></table>
+                </div>
+              </div>
+              <div id="hivNotes6" class="footnotesTxt2"></div>
+            </div>
+            <div
+              class="chartItem quad rightchart"
+              id="chart6Rt"
+              style="display: none"
+            >
+              <!-- /primary heading -->
+              <div class="chartIcons">
+                <div class="iconContainer end">
+                  <div class="iconItem">
+                    <div class="dropdown" id="ddlGeoSortRt" title="Sort">
+                      <button
+                        aria-label="Sort"
+                        type="button"
+                        class="btn d-bttn2"
+                        data-toggle="dropdown"
+                        aria-expanded="true"
+                      >
+                        <i class="zmdi zmdi-sort-amount-desc"></i>
+                      </button>
+                      <ul class="dropdown-menu sm-ddl" role="menu">
+                        <li role="presentation" value="1">
+                          <a href="javascript:;" id="sortByGeoRt"
+                            >By category</a
+                          >
+                        </li>
+                        <li role="presentation" value="2" class="active">
+                          <a href="javascript:;" id="sortByGeoValueRt"
+                            >By value</a
+                          >
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="iconItem">
+                    <div class="dropdown">
+                      <button
+                        aria-label="Download"
+                        type="button"
+                        class="btn d-bttn2 hidden-xs hidden-sm hidden-md"
+                        data-toggle="dropdown"
+                        aria-expanded="true"
+                      >
+                        <i class="zmdi zmdi-download"></i>
+                      </button>
+                      <ul
+                        class="dropdown-menu sm-ddl downloadDDL"
+                        role="menu"
+                        data-chartby="statesRt"
+                      >
+                        <!--<li><a href="javascript:;">Graphic (PPT)</a></li>-->
+                        <li><a href="javascript:;">Data (CSV)</a></li>
+                        <li>
+                          <a href="javascript:;" class="shareChartRt"
+                            >Share chart (URL)</a
+                          >
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="iconItem">
+                    <button
+                      aria-label="Toggle table or chart"
+                      type="button"
+                      id="toggleGeoTableRt"
+                      class="btn d-bttn2"
+                    >
+                      <i class="fa fa-table"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="chartTitle"><span id="GeographyTitleRt"></span></div>
+              <div class="chartSvgContainer stbarchart">
+                <div id="quad6Rt"></div>
+                <!--<div id="xaxisRt"></div>-->
+                <div id="table6Rt" style="display: none">
+                  <table
+                    id="geoTableRt"
+                    class="display table table-bordered cell-border"
+                    cellspacing="0"
+                  ></table>
+                </div>
+              </div>
+              <div id="hivNotes6Rt" class="footnotesTxt2"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Pane2 Content Ends -->
+      <div id="cloneDiv" class="quad" style="display: none">
+        <div id="chartClone8"></div>
+      </div>
+      <!-- ================== -->
+      <!-- Footer Start -->
+      <footer>
+        <nav class="social-media">
+          <div class="container">
+            <ul class="nav nav-pills">
+              <li>
+                <a
+                  href="https://www.cdc.gov/Other/emailupdates/"
+                  data-original-title=""
+                  title=""
+                  ><span class="sprite-24-govd"></span
+                  ><span class="tp-sr-only">Email</span></a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://www.facebook.com/CDC"
+                  target="_blank"
+                  data-original-title=""
+                  title=""
+                  ><span class="sprite-24-facebook"></span
+                  ><span class="tp-sr-only">Recommend</span></a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://twitter.com/CDCgov"
+                  target="_blank"
+                  data-original-title=""
+                  title=""
+                  ><span class="sprite-24-twitter"></span
+                  ><span class="tp-sr-only">Tweet</span></a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://www.youtube.com/user/CDCstreamingHealth"
+                  target="_blank"
+                  data-original-title=""
+                  title=""
+                  ><span class="sprite-24-youtube"></span
+                  ><span class="tp-sr-only">YouTube</span></a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://instagram.com/CDCgov/"
+                  target="_blank"
+                  data-original-title=""
+                  title=""
+                  ><span class="sprite-24-instagram"></span
+                  ><span class="tp-sr-only">Instagram</span></a
+                >
+              </li>
+            </ul>
+            <ul class="nav nav-pills">
+              <li>
+                <a
+                  href="https://www2c.cdc.gov/podcasts/"
+                  data-original-title=""
+                  title=""
+                  ><span class="sprite-24-listen"></span
+                  ><span class="tp-sr-only">Listen</span></a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://www.cdc.gov/cdctv"
+                  data-original-title=""
+                  title=""
+                  ><span class="sprite-24-watch"></span
+                  ><span class="tp-sr-only">Watch</span></a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://www2c.cdc.gov/podcasts/rss.asp"
+                  data-original-title=""
+                  title=""
+                  ><span class="sprite-24-rss"></span
+                  ><span class="tp-sr-only">RSS</span></a
+                >
+              </li>
+            </ul>
+          </div>
+        </nav>
+        <div class="container-fluid">
+          <div class="row">
+            <div class="col-xs-5 col-sm-5 col-md-12">
+              <nav class="cdc-links">
+                <div class="container">
+                  <ul class="nav nav-pills">
+                    <li><h6 class="hidden-md hidden-lg">ABOUT</h6></li>
+                    <li>
+                      <a
+                        href="https://www.cdc.gov/about/default.htm"
+                        data-original-title=""
+                        title=""
+                        >About CDC</a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        href="https://jobs.cdc.gov/"
+                        data-original-title=""
+                        title=""
+                        >Jobs</a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        href="https://www.cdc.gov/funding/"
+                        data-original-title=""
+                        title=""
+                        >Funding</a
+                      >
+                    </li>
+                  </ul>
+                  <ul class="nav nav-pills">
+                    <li><h6 class="hidden-md hidden-lg">LEGAL</h6></li>
+                    <li>
+                      <a
+                        href="https://www.cdc.gov/Other/policies.html"
+                        data-original-title=""
+                        title=""
+                        >Policies</a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        href="https://www.cdc.gov/Other/privacy.html"
+                        data-original-title=""
+                        title=""
+                        >Privacy</a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        href="https://www.cdc.gov/od/foia/"
+                        data-original-title=""
+                        title=""
+                        >FOIA</a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        href="https://www.cdc.gov/eeo/nofearact/index.htm"
+                        data-original-title=""
+                        title=""
+                        >No Fear Act</a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        href="https://oig.hhs.gov/"
+                        class="no-link"
+                        data-original-title=""
+                        title=""
+                        >OIG</a
+                      >
+                    </li>
+                  </ul>
+                </div>
+              </nav>
+            </div>
+            <div class="col-xs-7 col-sm-7 col-md-12">
+              <div class="cdc-contact">
+                <div class="container">
+                  <div class="row">
+                    <div class="col-xs-12 col-sm-12 col-md-6">
+                      <div class="cdc-local">
+                        <section>
+                          <address
+                            class="address"
+                            itemscope="itemscope"
+                            itemtype="www.schema.org/Organization"
+                          >
+                            <span
+                              class="value"
+                              itemprop="address"
+                              itemscope="itemscope"
+                              itemtype="www.schema.org/PostalAddress"
+                            >
+                              <span itemprop="streetAddress"
+                                >1600 Clifton Road</span
+                              >
+                              <span itemprop="addressLocality">Atlanta</span>,
+                              <span itemprop="addressRegion">GA</span>
+                              <span itemprop="postalCode">30329-4027</span>
+                              <span itemprop="addressCountry">USA</span> </span
+                            ><br />
+                            <span class="value" itemprop="telephone"
+                              >800-CDC-INFO (800-232-4636)</span
+                            >,
+                            <span class="value" itemprop="telephone"
+                              >TTY: 888-232-6348</span
+                            ><br />
+                            <span
+                              class="value"
+                              itemprop="contactPoint"
+                              itemscope="itemscope"
+                              itemtype="www.schema.org/ContactPoint"
+                            >
+                              <span itemprop="url"
+                                ><a
+                                  href="https://wwwn.cdc.gov/dcs/RequestForm.aspx"
+                                  class="default no-link"
+                                  data-original-title=""
+                                  title=""
+                                  >Email CDC-INFO</a
+                                ></span
+                              >
+                            </span>
+                          </address>
+                        </section>
+                      </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-12 col-md-6">
+                      <div class="cdc-url text-right">
+                        <section>
+                          <address
+                            class="address"
+                            itemscope="itemscope"
+                            itemtype="www.schema.org/Organization"
+                          >
+                            <span
+                              class="value"
+                              itemprop="contactPoint"
+                              itemscope="itemscope"
+                              itemtype="www.schema.org/ContactPoint"
+                            >
+                              <span itemprop="url"
+                                ><a
+                                  href="https://www.hhs.gov/"
+                                  class="no-link"
+                                  data-original-title=""
+                                  title=""
+                                  >U.S. Department of Health &amp; Human
+                                  Services</a
+                                ></span
+                              > </span
+                            ><br />
+                            <span
+                              class="value"
+                              itemprop="contactPoint"
+                              itemscope="itemscope"
+                              itemtype="www.schema.org/ContactPoint"
+                            >
+                              <span itemprop="url"
+                                ><a
+                                  href="https://www.hhs.gov/open/"
+                                  class="no-link"
+                                  data-original-title=""
+                                  title=""
+                                  >HHS/Open</a
+                                ></span
+                              > </span
+                            ><br />
+                            <span
+                              class="value"
+                              itemprop="contactPoint"
+                              itemscope="itemscope"
+                              itemtype="www.schema.org/ContactPoint"
+                            >
+                              <span itemprop="url"
+                                ><a
+                                  href="https://www.usa.gov/"
+                                  class="no-link"
+                                  data-original-title=""
+                                  title=""
+                                  >USA.gov</a
+                                ></span
+                              >
+                            </span>
+                          </address>
+                        </section>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </footer>
+      <!-- Footer Ends -->
+    </section>
+    <!-- Main Content Ends -->
+    <div class="graspmodal"></div>
+    <!--4/11/18 moved it here because the script is loaded before the <device-indicator> is rendered, so document.querySelector ("#device-indicator") returns null in IE when using window.open. -->
+    <script src="Scripts/main.bundle.js"></script>
+  </body>
+</html>

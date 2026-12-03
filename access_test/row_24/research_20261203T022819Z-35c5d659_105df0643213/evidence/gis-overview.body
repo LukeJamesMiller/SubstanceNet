@@ -1,0 +1,554 @@
+﻿var selDisease = 303;
+var pendingTechNotesHash = null;
+var faqText =
+  '<p align=center tabindex=0 id=pTitle><b>Frequently Asked Questions</b><br><br><p class=quest>Who is the intended audience?</p>The intended audience includes CDC staff, federal, state, tribal, local and territorial public health professionals, policymakers, community- and faith-based organization leaders, researchers, students, and those affected by HIV, viral hepatitis, STIs, and/or TB.<br><br><p class=quest>How often are data updated?</p>The surveillance data for each disease are updated annually. In addition, a subset of HIV indicators used to track progress towards Ending the HIV Epidemic in the U.S. (EHE) are updated quarterly and are considered preliminary.<br><br><p class=quest>Where can I learn more about HIV?</p>Go to <a href=https://www.cdc.gov/hiv target=_blank>https://www.cdc.gov/hiv</a><br><br><p class=quest>Where can I learn more about STIs?</p>Go to <a href=https://www.cdc.gov/sti target=_blank>https://www.cdc.gov/sti</a><br><br><p class=quest>Where can I learn more about Viral Hepatitis?</p>Go to <a href=https://www.cdc.gov/hepatitis target=_blank>https://www.cdc.gov/hepatitis</a><br><br><p class=quest>Where can I learn more about TB?</p>Go to <a href=https://www.cdc.gov/TB target=_blank>https://www.cdc.gov/TB</a><br><br><p class=quest>Where can I find more information on the data (i.e., what are the data sources)?</p>For National HIV Surveillance System (NHSS) data: <a href=https://www.cdc.gov/hiv-data/nhss/index.html target=_blank>NHSS Data</a><br><br>For Medical Monitoring Project (MMP) data: <a href=https://www.cdc.gov/hiv-data/mmp/index.html target=_blank>Medical Monitoring Project (MMP) | HIV Data | CDC</a><br><br>For STI surveillance data: <a href=https://www.cdc.gov/sti-statistics/about/ target=_blank>Data & Statistics</a><br><br>For Viral Hepatitis surveillance data: <a href=https://www.cdc.gov/hepatitis/php/statistics-surveillance/?CDC_AAref_Val=https://www.cdc.gov/hepatitis/Statistics/index.htm target=_blank>Viral Hepatitis Surveillance Reports | Viral Hepatitis | CDC</a><br><br>For TB surveillance data: <a href=https://www.cdc.gov/tb-data/?CDC_AAref_Val=https://www.cdc.gov/tb/statistics/ target=_blank>Data and Statistics</a><br><br><p class=quest>What is the difference between HIV diagnoses/prevalence and estimated HIV incidence/prevalence?</p>HIV diagnoses/prevalence data are reported numbers based on HIV surveillance data from all 50 states, the District of Columbia, and 7 US territories and freely associated states. Estimated HIV incidence/prevalence were derived using the result of the first CD4+ T-lymphocyte (CD4) test after HIV diagnosis and an estimation method based on a CD4 depletion model. For more details on the data and methods used, please see <a href=https://www.cdc.gov/hiv-data/nhss/estimated-hiv-incidence-and-prevalence.html target=_blank>HIV Surveillance Supplemental Report</a> Volume 29, Number 1.<br><br><p class=quest>What is the difference between Hepatitis A, Hepatitis B, and Hepatitis C?</p>Hepatitis A, Hepatitis B, and Hepatitis C are diseases caused by three different viruses. Although each can cause similar symptoms, they have different modes of transmission and can affect the liver differently. Hepatitis A appears only as an acute or newly occurring infection and does not become chronic. People with Hepatitis A usually improve without treatment. Hepatitis B and Hepatitis C can also begin as acute infections, but in some people, the virus remains in the body, resulting in chronic disease and long-term liver problems. There are vaccines to prevent Hepatitis A and B; however, there is not one for Hepatitis C. If a person has had one type of viral hepatitis in the past, it is still possible to get the other types. The best way to prevent hepatitis C is by avoiding behaviors that can spread the disease, especially injecting drugs. Getting tested for hepatitis C is important, because treatments can cure most people with hepatitis C in 8 to 12 weeks.<br><br><p class=quest>What is incidence?</p>Incidence is the number of new cases of disease in a defined population over a specific time period.<br><br><p class=quest>What is prevalence?</p>Prevalence is the number of existing disease cases in a defined population during a specific time period. For NHSS data, the term "living with" is used instead of prevalence.<br><br><p class=quest>What is the difference between preliminary and provisional HIV surveillance data?</p><p>Preliminary data are published using an NHSS dataset created before a 12-month reporting delay has been reached. Preliminary data should not be used to assess trends.</p><p>Provisional data are published using an NHSS dataset created after a 12-month reporting delay has been reached. Provisional data may be used to assess trends.</p><br><p class=quest>Why is ‘country of birth’ important when examining TB data?</p>While significant progress has been made toward the elimination of TB in the United States, this disease remains an urgent public health problem in many other parts of the world. In 2023, 75.8% of all TB cases in the United States occurred among people born in other countries. For more information, see <a href=https://www.cdc.gov/tb-surveillance-report-2023/commentary/index.html target=_blank>Executive Commentary | Reported Tuberculosis in the United States, 2023 | CDC</a>.<br><br><p class=quest>Why are some results suppressed?</p>In order to protect personal privacy, and to prevent revealing information that may identify specific individuals, small data values are not available in some circumstances. If you run a query that includes any suppressed data, then the rate and case count will contain the value “data suppressed”, even if data are available for part of the selection. For example, in the maps function, if you select HIV diagnoses | Alabama-County Level | 2021, you will see counties with “Data suppressed”. If you repeat that query in the tables function and group by “Geography”, you will see “Data suppressed” for the combined case count and rate because some of the data for those counties are suppressed for that year. In addition, for MMP data, estimates that have a limited sample size and/or may not be reliable were suppressed.<br><br>See <a href=javascript:; target=_blank id="ancTechNotes">Technical Notes</a> and<a href=Content/docs/AtlasPlusGlossary.pdf target=_blank> Glossary</a> for more information on suppression.<br><br><p class=quest>Why am I seeing ‘data not available’ results?</p>Data may not be available for several reasons, including lack of denominator data to calculate rate, missing case data for some areas and diseases, and unavailability of some race categories for HIV data collected before 2003 as well as some non-OMB compliant race categories for STI data. For the NHSS indicators of knowledge of status, estimated HIV incidence, and estimated HIV prevalence, estimates with an RSE>50% are statistically unreliable and not available. MMP data are only collected for 16 states and Puerto Rico, and cells corresponding to estimates for jurisdictions that do not collect MMP data are labelled "Data not available".  Because 2024 STI data are provisional as of August 14, 2025, only national-level case counts and rates are presented. See the full <a href=javascript:; target=_blank id="aTNotes">Technical Notes</a> for more information.<br><br><p class=quest>What is the difference between cases and rates and why is that important?</p>Cases refer to the number of new cases of disease in a defined population over a specific time period. Rates refer to the number of cases divided by a specified population. In the NCHHSTP AtlasPlus, rate means per 100,000 selected population, unless otherwise noted. Rates take into account the size of the population, in order for comparisons to be made across different population groups. In other words, by using rates instead of cases (i.e., raw numbers), the occurrence of disease in one group or area can be fairly compared with another (e.g., HIV cases in New York and HIV cases in Maine – since New York has a much larger population, one would expect New York to have a much larger number of HIV cases than Maine). Rates may be more appropriate (than cases) to use with choropleth mapping because rates allow equal comparisons of disease burden between areas (i.e., population is considered). Cases are not reported using MMP data. MMP estimates and their associated 95% confidence intervals are presented as weighted percentages and not rates, except for HIV stigma, for which median scores are reported. Associated confidence intervals are also presented for all measures. <br><br><p class=quest>What are denominator data?</p>The population used to calculate a rate (in a fraction, it’s the bottom number). For most indicators, the population denominators used to compute these rates were based on population data from the U.S. Census Bureau. Each rate was calculated by dividing the total number of cases (or diagnoses, deaths, new infections, or persons living with a diagnosis of HIV or AIDS) for the calendar year by the population for that calendar year and then multiplying the number by 100,000. Some indicators, such as linkage to HIV care and PrEP coverage use different denominator data. For MMP data, denominators used to calculate weighted percentages are not reported. Please see the <a href=javascript:; target="_blank" id="aTechNotes">Technical Notes</a> for more information.<br><br><p class=quest>Can I examine data at a finer level than a national view of states (e.g., county-, metropolitan-, or census tract- level data)?</p>We have county-level data for chlamydia, gonorrhea, syphilis, TB, and several HIV indicators; and metropolitan statistical area (MSA)-level data for several HIV indicators. There are no current plans for county level viral hepatitis data.<br><br><p class=quest>Has COVID-19 impacted the data?</p><p>Due to the impact of the COVID-19 pandemic, data for 2020 and 2021 may need to be interpreted with caution. As the COVID-19 pandemic lasted beyond 2020, AtlasPlus users should consider the potential influence of these pandemic effects on U.S. public health systems when interpreting data for years beyond 2020. Briefly, for NHSS indicators and PrEP coverage, data for the year 2020 should be interpreted with caution due to the impact of the COVID-19 pandemic on access to testing, PrEP prescriptions, and care-related services. The COVID-19 pandemic could have also affected MMP response rates during the 2020-2022 cycles, and therefore could have affected magnitude and precision of jurisdiction-level estimates during this time. In addition, patterns in HIV care engagement and barriers to HIV care and treatment may have changed during and following the pandemic. For STI indicators, the COVID-19 pandemic significantly affected trends in diagnosed and reported STIs – resulting in likely underreporting of infections and possibly increased STI transmission. It’s likely that such effects will persist for several more years and we may never know the full impact of the pandemic on STIs. For TB, the pandemic caused substantial changes in immigration and travel, health care and public health services, social exposures, and mortality, which likely led to a combination of TB underdiagnosis and a true reduction in TB incidence in the United States throughout 2020–2021. In 2022, the pandemic waned, but the effects of the pandemic on the public health workforce and public health resources persisted. In 2023, TB case counts and rates surpassed pre-pandemic case counts and rates. This setback illustrates the power of pandemics and other large-scale crises to have long-lasting effects on public health. Refer to technical notes for each indicator. </p></p><br><br><p size=18><b>Technical Questions</b><br><br><p class=quest>How many data filters can I select?</p>The number of data filters that can be selected varies by disease and indicator. When viewing NHSS HIV data, the number of filters varies by indicator and geographic level; you can select up to four filters for national and state-level data, up to two filters for regional level data, no filters for US territories and freely associated states data, up to two filters for MSA-level data, and up to three filters for county-level data. When viewing MMP data, you can select up to 1 filter at the national-level and no filters can be selected for state-level data. When viewing STI data, the number of filters varies by indicator; you can select up to three filters for national and state-level data, and up to two filters for county-level data. When viewing TB data, you can select up to four filters for national data, one filter for state-level data, and one filter for county-level data. When viewing Viral Hepatitis data, you can select one filter for national data and no filters can be selected for state-level data.<br><br><p class=quest>How can I print my map?</p>There are several ways to print a map or other graphics by selecting the ‘download’ button. You can select ‘Graphic (PPT)’ to create a printer-friendly PowerPoint of the maps or charts you generated. In addition, if you want to print the data in table format, the ‘Data (CSV)’ option allows you to export the data you queried into a spreadsheet.<br><br><p class=quest>What are choropleth maps?</p>Choropleth maps are a type of map that uses sequential color ramps (e.g., light blue to dark blue), to display data that progress from low to high values. Typically, one uses light colors for low data values and dark colors for high data values. This application uses <a href=http://colorbrewer2.org/ target=_blank>Colorbrewer</a> for the color ramps.<br><br>As seen in the ‘map settings’ button, the NCHHSTP AtlasPlus uses sequential color schemes (using Cyan, Magenta, Yellow, and Key [Black]), as they are suited to data that progress from low to high. One typically uses light colors for low data values and dark colors for high data values. All color ramps used in AtlasPlus are color-blind safe (from <a href=http://colorbrewer2.org/ target=_blank>Colorbrewer</a>); in addition, the yellow to red color ramp is the most photocopyable and the yellow-green-blue ramp is the most print friendly as well as best for displaying >5 classes.<br><br><p class=quest>How many data classes should I select?</p>Many cartographers advise that you use three to seven classes for a choropleth map (the default for this application is five). Increasing the number of data classes will result in a more ‘information rich’ map by decreasing the amount of data included in each class. However, too many data classes may distract the map reader from seeing general trends in the distribution.<br><br><p class=quest>What is the optimal screen resolution for viewing the Atlas?</p>This online resource works best on a Windows platform with Microsoft Internet Explorer 11.0 (or later), JavaScript enabled, screen resolutions of 1366x768 (or greater), and 256 colors (or better). Pop-up blockers should be turned off for this site to function properly.<br><br><p><b>Contact person/mailbox: </b><a href=mailto:NCHHSTPatlas@cdc.gov>NCHHSTP Atlas</a></p>';
+
+var missingDataFaqText =
+  '<p class=quest>What if I can’t find the data I need in AtlasPlus?</p>For National HIV Surveillance System data, the data available on AtlasPlus represent all data that can be released publicly.<br><br>To submit requests for Medical Monitoring Project data not available within AtlasPlus, please contact <a href=tel:404-639-6475>(404) 639-6475</a> or email <a href=mailto:mmpcallcenter@cdc.gov>mmpcallcenter@cdc.gov</a>.<br><br>For STI surveillance data not available within AtlasPlus, please submit a request using the <a href=https://airc.cdc.gov/surveys/?s=PDPEDLNDCTYJFCWE target=_blank>SDSB Data Request Form</a>.<br><br>For viral hepatitis surveillance data not available within AtlasPlus, please email <a href=mailto:hepatitisdata@cdc.gov>hepatitisdata@cdc.gov</a> describing the data needed.<br><br>National Tuberculosis (TB) Surveillance System data not available within AtlasPlus are available in the <a href=https://wonder.cdc.gov/tb.html target=_blank>Online Tuberculosis Information System (OTIS)</a>.<br><br>';
+faqText = faqText.replace(
+  '<p class=quest>What is the difference between HIV',
+  missingDataFaqText + '<p class=quest>What is the difference between HIV',
+);
+
+var feedBack =
+  '<div class="modal in" tabindex= "-1" id="feedbackModal" role="dialog" aria-hidden="true" style="display:block"> <div class="modal-dialog"> <div class="modal-content"> <div class="modal-header modal-header-info"> <button type="button" id="btnContactUsClose" class="close" data-dismiss="modal" aria-hidden="true">&times;</button> <h4 class="modal-title">How can we make Atlas better?</h4> </div> <div class="modal-body"> <form role="form" id="send_message_form"> <div class="callout callout-danger error_message" style="display:none"></div> <div class="form-group"> <label for="txtMessage">Message</label> <textarea class="form-control" id="txtMessage" name="message" rows="4" tabindex="0"></textarea> </div> <div class="form-group"> <label for="sender">Optional</label><input type="text" class="form-control" style="width:100%;font-style:italic;" name="recipient" id="sender" placeholder="Provide an email address for a response" tabindex="0"/></div><div class="form-group"><span id="spanResult"></span></div> </form> </div> <div class="modal-footer" style="margin-top:0;"> <div style="float:right"> <button type="button" class="btn btn-default cancelBtn" data-dismiss="modal">Cancel</button> <button type="button" id="btnFeedbackSubmit" class="btn btn-default" data-loading-text="Submitting...">Send Message</button> </div> </div> </div> </div> </div>';
+
+$(document).ready(function () { 
+  //detects if user is using Internet Explorer
+  //returns version of IE or false, if browser is not IE
+  //Function to detect IE or not
+  function IEdetection() {
+    var ua = window.navigator.userAgent;
+    var msie = ua.indexOf("MSIE ");
+    if (msie > 0) {
+      // IE 10 or older, return version number
+      return (
+        "IE " + parseInt(ua.substring(msie + 5, ua.indexOf(".", msie)), 10)
+      );
+    }
+    var trident = ua.indexOf("Trident/");
+    if (trident > 0) {
+      // IE 11, return version number
+      var rv = ua.indexOf("rv:");
+      return "IE " + parseInt(ua.substring(rv + 3, ua.indexOf(".", rv)), 10);
+    }
+    var edge = ua.indexOf("Edge/");
+    if (edge > 0) {
+      //Edge (IE 12+), return version number
+      return (
+        "Edge " + parseInt(ua.substring(edge + 5, ua.indexOf(".", edge)), 10)
+      );
+    }
+    // User uses other browser
+    return "Supported";
+  }
+  var result = IEdetection();
+  if (result.indexOf("IE") > -1) {
+    var htmlUnsupportedBrowser =
+      "<div class='unsupported-browser' id='unsupported-browser-header'>";
+    htmlUnsupportedBrowser +=
+      "<span>NCHHSTP AtlasPlus no longer supports this web browser. Please use a supported web browser such as Microsoft Edge or Google Chrome.</span>";
+    htmlUnsupportedBrowser += " </div>";
+    $("body").prepend(htmlUnsupportedBrowser);
+    $(".unsupported-browser")
+      .css("color", "#211e14")
+      .css("z-index", "2")
+      .css("width", "100%")
+      .css("background-image", "linear-gradient(#feefae,#fae692)")
+      .css("text-align", "center")
+      .css("line-height", "3");
+  }
+  $("body").tooltip({
+    selector: '[data-toggle="tooltip"]',
+    placement: "left",
+  });
+  $("[data-toggle=tooltip]").tooltip();
+  getStatsData("US");
+  //9/28/17 modified verison of code from https://stackoverflow.com/questions/14572084/keep-tabbing-within-modal-pane-only
+  var tabbing = function (jqSelector, startIndex) {
+    var tabbableElems = $(jqSelector)
+      .find("p, button, a[href],textarea,input")
+      .filter(":visible")
+      .not(":disabled");
+
+    //Focus to first element in the container.
+    tabbableElems[startIndex].focus();
+
+    $(jqSelector).on("keydown", function (e) {
+      if (e.which === 9) {
+        //tab key
+
+        /*redirect last tab to first input*/
+        if (!e.shiftKey) {
+          if (tabbableElems[tabbableElems.length - 1] === e.target) {
+            e.preventDefault();
+            tabbableElems[startIndex].focus(); //pTitle
+          }
+        } else {
+          /*redirect first shift+tab to last input*/
+          if (tabbableElems[0] === e.target) {
+            e.preventDefault();
+            tabbableElems.last().focus();
+          }
+        }
+      }
+    });
+  };
+  $("#lblHIV").popover({
+    trigger: "hover focus",
+    html: true,
+    content:
+      "<b>What’s New</b>:<br/> Preliminary National HIV Surveillance System (NHSS) data for years 2025 and 2026 were updated based on cases reported to CDC through June 2026. <strong>Caution:</strong> NHSS data for 2025 and 2026 are preliminary and subject to a 12-month reporting delay. These data are incomplete and should not be used to assess trends, evaluate changes over time, or compare counts with previous years. For 2026, data are quarterly and cumulative through June 2026 for HIV diagnoses and March 2026 for linkage to HIV care (for national, state, and county levels). Medical Monitoring Project estimates for unstable housing or homelessness, HIV stigma, good or better self-rated health, unmet needs for mental health services, unemployment, and hunger or food insecurity for the 2024 cycle were added.",
+  });
+
+  $("#option3").popover({
+    trigger: "hover focus",
+    html: true,
+    content:
+      "<b>What’s New</b>:<br/> Nationally Notifiable Diseases Surveillance System (NNDSS) STI case notification data for 2024 are provisional as of August 14, 2025; therefore, case counts and rates may change when 2024 data are finalized. Because 2024 data are provisional, only national level case counts and rates are presented. ",
+  });
+
+  //New 2008‒2021 data for persons aged 13‒19 and 20‒24 years on HIV diagnoses and HIV prevalence at the national, regional, and state levels. Additionally, new data for 2008‒2021 for persons aged 50‒84 (using 5-year age groups) and for persons aged ≥85 on HIV diagnoses, HIV prevalence, HIV deaths, and for 2000‒2021 on AIDS classifications at the national, regional, and state levels. Preliminary National HIV Surveillance System (NHSS) data for years 2022 and 2023 are provided based on cases reported to CDC through September 2023. For 2022, data are provided on HIV diagnoses and linkage to HIV care (for national, state, regional, and county level). For 2023, data for national, state, regional, and county level are quarterly and cumulative through September 2023 for HIV diagnoses and June 2023 for linkage to HIV medical care. NHSS data are considered preliminary until a 12-month reporting delay has been reached and should be interpreted with caution. PrEP coverage data were updated based on prescriptions reported through June 2023.' });
+  // 9/17/22 - SDH popup disabled
+  // $("#lblSDOH").popover({ 'trigger': 'hover focus', 'html': true, 'content': '**** Please note that the education indicator – percent of the population 25 years and older without a high school diploma – was incorrectly displaying estimates for the population aged 18-24 years without a high school diploma. This indicator has been corrected and current data are for the population 25 years and older without a high school diploma. ****' });
+  //1/12/17 added code to popover HIV text per Patty's request
+  //4/2020: Removed per NCHHSTP request
+  /*    $(document).on("mouseover focus", ".disease", function () {
+        if ($(this).text().indexOf("HIV") > -1) {
+            $(this).popover({
+                container: 'body',
+                placement: 'bottom',
+                trigger: 'manual',
+                html: true,
+                content: 'HIV data for the year 2018 are preliminary and based on 6 months reporting delay. Therefore, trend data should only be viewed through the year 2017 to allow sufficient time (at least 12 months) for reporting of case information to accurately assess trends.'
+            }).popover('show');
+        }
+      
+    });*/
+  $(document).on("mouseout blur", ".disease", function (e) {
+    if ($(this).text().indexOf("HIV") > -1) {
+      $(this).popover("hide");
+      //$("#annualDxTable").find('td:nth-child(2)')[0].focus();
+    }
+  });
+  $("body").on("focus", ".txtAlign", function (e) {
+    //   if (e.which == 13) {
+    $(this).find("[data-toggle=tooltip]").tooltip("toggle");
+    //  }
+  });
+  $("body").on("blur", ".txtAlign", function (e) {
+    // if (e.which == 13) {
+    $(this).find("[data-toggle=tooltip]").tooltip("hide");
+    //  }
+  });
+  //12/12/17 no longer needed
+  //$(document).on("mouseover", "#statsUL li", function () {
+  //    $(this).popover({
+  //        html: true,
+  //    }).popover("show");
+  //});
+  //$(document).on("mouseout", "#statsUL li", function () {
+  //    $(this).popover().popover('destroy');
+  //});
+
+  //  $("#ulStatesSel").on('click', 'li a', function () {
+  $(document).on("click", ".dropdown-menu li a", function () {
+    var text = $(this).html();
+    var htmlText = text + ' <span class="caret"></span>';
+    $(this).closest(".btn-group").find(".dropdown-toggle").html(htmlText);
+    $(this).parent("li").siblings().removeClass("active");
+    $(this).parent().addClass("active");
+    // triggerOmnitureInteractions("Main:" + text);
+    PopulateDiseaseStats($(this).data("value"));
+  });
+  $(".landingBttns").on("click", function () {
+    $(".landingBttns.active").removeClass("active");
+    if ($(this).hasClass("active")) return false;
+
+    //  $(this).siblings().attr("aria-pressed", false);
+    $(".landingBttns").each(function () {
+      $(this).attr("aria-pressed", false);
+    });
+    $(this).addClass("active");
+    $(this).attr("aria-pressed", true);
+    // triggerOmnitureInteractions("Main:" + $(this).text());
+    $("#pageType .btn").each(function () {
+      $(this).removeClass("disabled");
+      if ($(this).hasClass("active")) {
+        selDisease = $(".landingBttns.active").data("value");
+        if (isNaN(selDisease) || selDisease == undefined || selDisease == null)
+          selDisease = 300;
+        localStorage.setItem("selectedDisease", selDisease);
+        var pgName = $(this).data("value"); //.children().val();
+        window.open(pgName + ".html", "_blank");
+      }
+    });
+  });
+  $("#pageType .btn").on("click", function () {
+    if ($(this).hasClass("active")) return false;
+    $(this).siblings().removeClass("active");
+    $(this).addClass("active");
+    $(this).attr("aria-pressed", true);
+    $(this).siblings().attr("aria-pressed", false);
+    selDisease = $(".landingBttns.active").data("value");
+    if (selDisease !== undefined) {
+      localStorage.setItem("selectedDisease", selDisease);
+      var pgName = $(this).data("value"); //.children().val();
+      window.open(pgName + ".html", "_blank");
+      // window.top.location = pgName + ".html"; //
+    }
+  });
+
+  // 9/2019:WEB - Added What's New Link to Nav and open page in new tab
+  $("#btnWhatsNew").on("click", function (e) {
+    // 9/27/17 SiteCatalyst code
+    // triggerOmnitureInteractions("Main:" + $("#btnWhatsNew").text());
+    window.open(
+      "https://www.cdc.gov/nchhstp/about/atlasplus.html?CDC_AAref_Val=https://www.cdc.gov/nchhstp/atlas/whats-new.html#cdc_generic_section_5-whats-new",
+      "_blank",
+    );
+    //7/21/17 added to prevent event from firing twice
+    e.stopPropagation();
+    e.preventDefault();
+  });
+
+  $("#btnFootnotes").on("click", function () {
+    openTechNotes();
+  });
+
+  $("#btnFAQ").on("click", function () {
+    var faqModal = $(
+      ' <div id="faqModal" class="modal fade"><div class="modal-dialog modal-lg modalBgColor"><div id="faqContent" class="modal-content"><div class="modal-header modal-header-info"><button class="close" type="button" data-dismiss="modal" aria-hidden="true">×</button><h4 class="modal-title">FAQs</h4></div><div class=modal-body>' +
+        faqText +
+        '</div><div class=modal-footer><button class="btn btn-primary modalBttn"type="button" data-dismiss="modal" id="btnFAQClose">Close</button></div></div></div>',
+    );
+    $("body").append(faqModal);
+    $("#faqModal").on("shown.bs.modal", function (e) {
+      $(this).each(function () {
+        tabbing(this, 1);
+      });
+      $(this).on("keydown", function (e) {
+        if (e.keyCode == 27) {
+          //esc key should close modal
+          $("#faqModal").modal("hide");
+        }
+      });
+      //Per Kathleen Cooke, don't need to set tabindex for each paragraph
+      //var childElem = $("#faqContent .modal-body").children();
+      //childElem.each(function () {
+      //    $(this).attr("tabindex", '0');
+      //})
+      //  $("#pTitle").delay(1000).focus();
+      $("#ancTechNotes, #aTNotes, #aTechNotes").on("click", function (e) {
+        e.preventDefault();
+        openTechNotes();
+      });
+      $(document).on("click", "a[href^='#tn-']", function (e) {
+        e.preventDefault();
+        pendingTechNotesHash = $(this).attr("href");
+        openTechNotes(pendingTechNotesHash);
+      });
+      $("#btnFAQClose").on("blur", function (e) {
+        //   console.log($('#faqModal .close'));
+        $("#faqModal .close").attr("tabindex", 0);
+        $("#faqModal .close").focus();
+        e.preventDefault();
+        return false;
+      });
+    });
+    $("#faqModal").on("hidden.bs.modal", function () {
+      $(this).remove();
+      $("#btnFAQ").focus();
+    });
+    $("#faqModal").modal("show");
+    // 9/21/17 SiteCatalyst code
+    // triggerOmnitureInteractions("Main:" + $(this).text());
+  });
+
+  $("#btnFeedback").on("click", function () {
+    var feedbackModal = $(feedBack);
+    $("body").append(feedbackModal);
+    $("#feedbackModal").on("hidden.bs.modal", function () {
+      $(this).remove();
+      $("#btnFeedback").focus();
+    });
+
+    $("#feedbackModal").on("shown.bs.modal", function () {
+      $(this).each(function () {
+        tabbing(this, 0);
+        $("#txtMessage").focus();
+      });
+      //$("#btnFeedbackSubmit").on("blur", function (e) {
+      //    e.preventDefault();
+      //    $("#btnContactUsClose")[0].focus();
+      //})
+    });
+    $("#feedbackModal").modal("show");
+    // 9/27/17 SiteCatalyst code
+    //   triggerOmnitureInteractions("Main:" + $(this).text());
+
+    $("#btnFeedbackSubmit").on("click", function () {
+      var msg = $("#txtMessage").val(); // + "\n\nSend response to " + $("#sender").val();
+      if ($("#sender").val() != "")
+        msg += "\n\nSend response to " + $("#sender").val();
+      $.ajax({
+        type: "POST",
+        url: "/api/AtlasPlus/sendMail",
+        data: { message: msg },
+        dataType: "json",
+        success: function (data) {
+          if (data == "Mail sent") {
+            $("#spanResult").text("Message sent!");
+            setTimeout(function () {
+              $("#feedbackModal").modal("hide");
+            }, 3000);
+          } else
+            $("#spanResult").text("Send message failed. Please try again!");
+        },
+        error: function (e) {
+          console.log(e);
+        },
+      });
+    });
+  });
+  $("#btnGlossary").on("click", function (e) {
+    // 9/27/17 SiteCatalyst code
+    // triggerOmnitureInteractions("Main:" + $("#btnGlossary").text());
+    window.open("Content/docs/AtlasPlusGlossary.pdf", "_blank");
+    //7/21/17 added to prevent event from firing twice
+    e.stopPropagation();
+    e.preventDefault();
+  });
+
+  function openTechNotes(hash) {
+    // 9/21/17 SiteCatalyst code
+    // triggerOmnitureInteractions("Main:" + $("#btnFootnotes").text());
+
+    $.when(getFootnotes()).done(function (jsonData) {
+      $("body").removeClass("loading");
+      //  var footnotes = JSON.parse(data2);
+      var fnText = "";
+      var div = $("<div></div>");
+      // div.append("<a id='top'></a>");
+      var ul = $("<ul></ul>");
+      ul.attr("id", "navUList");
+      ul.attr("class", "list-inline");
+      var li, anc;
+      $.each(jsonData.footnotes, function (idx, obj) {
+        var lbl = obj.Name.replace(/ /g, "");
+        li = $("<li></li>");
+        anc = $("<a></a>");
+        anc.attr("href", "#" + (lbl.indexOf("SDOH") > 0 ? "SDOH" : lbl));
+        anc.attr("class", "navLinks");
+        anc.attr(
+          "id",
+          "anc" + (obj.Name.indexOf("SDOH") > 0 ? "SDOH" : obj.Name),
+        );
+        obj.Name == "STD" ? (obj.Name = "STI") : "";
+
+        anc.append(obj.Name);
+        li.append(anc);
+        ul.append(li);
+        fnText +=
+          obj.Footnotes +
+          "<br/><br/>" +
+          '<a id="btnScroll" class="pull-right" href="#top" title="Top"><i class="glyphicon glyphicon-arrow-up"></i> Back to top</a>';
+      });
+      li = $("<li></li>");
+      li.attr("class", "pull-right");
+      anc = $("<a></a>");
+      anc.attr("href", "javascript:;");
+      anc.attr("id", "footnotesPrint");
+      anc.attr("class", "hidden-xs");
+      anc.append("Print");
+      li.append(anc);
+      ul.append(li);
+      div.append(ul);
+      var customModal = $(
+        ' <div id="footnotesModal" class="modal fade"><div class="modal-dialog modal-lg"><div id="footnotesContent" class="modal-content"><div class="modal-header modal-header-info"><button class="close" type="button" data-dismiss="modal" aria-hidden="true">×</button><h4 class="modal-title">Technical Notes</h4></div><div class=modal-body><div class="hidden-print">' +
+          div.html() +
+          "</div><div id='printContent'>" +
+          fnText +
+          '</div></div><div class=modal-footer><button class="btn btn-primary"type="button" data-dismiss="modal">Close</button></div></div></div>',
+      );
+      $("body").append(customModal);
+      $("#ancHIV")
+        .closest("li")
+        .after(
+          '<li><a href="#PrEP" class="navLinks" id="ancPrEP">PrEP</a></li>',
+        );
+      $('a[href="#top"]').on("click", function () {
+        $("#footnotesModal .modal-body").animate(
+          {
+            scrollTop: 0,
+          },
+          2000,
+        );
+        $("#ancHIV").focus();
+        event.preventDefault();
+        // return false;
+      });
+      $("#navUList a.navLinks").on("click", function (event) {
+        // Store hash
+        var hash = this.hash;
+        var sectionOffset = $(hash).offset();
+        $("#footnotesModal .modal-body").animate(
+          {
+            scrollTop: sectionOffset.top - 115,
+          },
+          2000,
+        );
+        event.preventDefault();
+      });
+      $("#footnotesModal").on("shown.bs.modal", function () {
+        $(this).each(function () {
+          tabbing(this, 1);
+        });
+        var childElem = $("#printContent").children();
+        childElem.each(function () {
+          if ($(this).is("section")) {
+            $(this)
+              .children()
+              .each(function () {
+                if ($(this).is("ol") || $(this).is("ul")) return true;
+                //  $(this).attr("tabindex", '0');
+              });
+          }
+        });
+        if (hash && hash.indexOf("#tn-") === 0) {
+          var $modalBody = $("#footnotesModal .modal-body");
+          var $target = $modalBody.find(hash);
+          if ($target.length) {
+            $modalBody.animate(
+              {
+                scrollTop:
+                  $target.position().top + $modalBody.scrollTop() - 115,
+              },
+              500,
+            );
+          }
+          pendingTechNotesHash = null;
+        }
+        $("#ancHIV").delay(1000).focus();
+      });
+      $("#footnotesModal").on("hidden.bs.modal", function () {
+        $(this).remove();
+        $("#btnFootnotes").focus();
+      });
+      $("#footnotesModal").modal("show");
+
+      $("#footnotesPrint").on("click", function () {
+        $("#printContent").printThis({
+          debug: false,
+          importCSS: false,
+          importStyle: false,
+          printContainer: false,
+          pageTitle: "",
+          removeInline: false,
+          printDelay: 333,
+          header: null,
+          formValues: false,
+        });
+      });
+    });
+  }
+  function getFootnotes() {
+    var request = $.ajax({
+      cache: true,
+      // data: param,
+      url: "/api/AtlasPlus/getFootnotes",
+      type: "GET",
+      dataType: "json",
+    });
+    request.fail(function (jqXHR, textStatus, errorThrown) {
+      alert(errorThrown);
+    });
+    return request;
+  }
+
+  $("#statesSel")
+    .on("typeahead:selected typeahead:autocompleted", function (e, datum) {
+      $(this)
+        .parents(".btn-group")
+        .find(".dropdown-toggle")
+        .html(datum.Geography + ' <span class="caret"></span>');
+
+      var ele = $("#ulStatesSel li")
+        .not(":first")
+        .filter(function () {
+          return (
+            $(this)
+              .text()
+              .toLowerCase()
+              .indexOf(datum.Geography.toLowerCase()) >= 0
+          );
+        })
+        .first();
+      $(ele).siblings().removeClass("active");
+      $(ele).addClass("active");
+      // triggerOmnitureInteractions("Main:" + $(ele).text());
+      PopulateDiseaseStats(datum.id);
+    })
+    .on("typeahead:closed", function () {
+      $(this).val("");
+      $("#statesSel").typeahead("setQuery", "");
+      $("#btnStates").focus();
+      $("#ddlStates .dropdown-toggle").dropdown("toggle");
+    })
+    .on("keydown", function (e) {
+      if (e.which == 13) {
+        e.preventDefault();
+        return true;
+      } else if (e.which == 27)
+        $("#ddlStates .dropdown-toggle").dropdown("toggle");
+      //$('#statesSel').typeahead('close');
+    });
+  //$("#ulStatesSel").on("click", "li a", function () {
+  //    var selText = $(this).text();
+  //    $(this).parents('.dropdown').find('.dropdown-toggle').html(selText + ' <span class="caret"></span>');
+  //    $(this).parent('li').siblings().removeClass('active');
+  //    $(this).parent().addClass("active");
+  //});
+  //9/25/17 added for 508 compliance
+  $("input.typeahead").keypress(function (e) {
+    if (e.which == 13) {
+      var selectedValue = $("input.typeahead")
+        .data()
+        .ttView.dropdownView.getFirstSuggestion().datum.id;
+      $("#value_id").val(selectedValue);
+      $("form").submit();
+      return true;
+    }
+    //else if (e.which == 27) {
+    //    //$('#statesSel').typeahead('close');
+    //    $(this).close();
+    //}
+  });
+  $(document).on("keydown", ".dropdown-menu>li>a", function (e) {
+    if (e.which == 13) {
+      $(this).click();
+    }
+  });
+  //$("#ddlStates").on({
+  //    "shown.bs.dropdown": function (e) {
+  //        var searchBox = $('.typeahead.tt-query');
+  //        $(searchBox).attr("tabindex", "0");
+  //        //  $('.typeahead.tt-query').focus();
+  //        // $(searchBox).focus();
+  //        setTimeout(function () {
+  //            $(searchBox).focus();
+  //        }, 200);
+  //    }
+  //});
+
+  //$("#ddlStates").on({
+  //    "hidden.bs.dropdown": function () {
+  //        $('.typeahead.tt-query').attr("tabindex", "-1");
+
+  //    }
+  //});
+  //$("#btnStates").on("blur", function () {
+  //    if (!$("#ddlStates").hasClass('open')) //only if ddl is not open
+  //         $("#annualDxTable").find('td:first').focus();
+  //})
+});

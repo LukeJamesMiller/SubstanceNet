@@ -1,0 +1,324 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>AtlasPlus - Overview</title>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <meta name="description" content="" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="Content/images/apple-touch-icon.png" rel="apple-touch-icon" />
+    <link href="css/base.css" rel="stylesheet" />
+    <link href="css/bootstrap.min.css" rel="stylesheet" />
+    <link href="css/main.css" rel="stylesheet" type="text/css" media="all" />
+    <link
+      href="css/font-awesome/css/font-awesome.min.css"
+      rel="stylesheet"
+      type="text/css"
+      media="all"
+    />
+    <script
+      type="text/javascript"
+      src="Scripts/lib/jquery-3.2.1.min.js"
+    ></script>
+    <script type="text/javascript" src="Scripts/lib/bootstrap.min.js"></script>
+    <script type="text/javascript" src="Scripts/lib/typeahead.min.js"></script>
+    <script type="text/javascript" src="Scripts/widgets/statistics.js"></script>
+    <script
+      type="text/javascript"
+      src="Scripts/eventHandlers/overviewEventHandler.js"
+    ></script>
+
+    <!-- DMAT -->
+    <meta property="cdc:pagetype" content="Web Page" />
+    <script src="https://oadc-dmb-dev.cdc.gov/JScript/dmat/cdc-dmat.js?tools=n"></script>
+
+
+
+    <meta property="cdc:level1" content="NCHHSTP">
+    <meta property="cdc:level2" content="NCHHSTP OD" />
+    <meta property="cdc:level3" content="NCHHSTP" />
+    <meta property="cdc:level4" content="NCHHSTP Atlas" />
+    <meta property="cdc:level5" content="NCHHSTP Atlas App" />
+    <meta property="cdc:level6" content="NCHHSTP AtlasPlus v2.0" />
+
+    <!-- /DMAT -->
+
+  
+                                <script>!function(a){var e="https://s.go-mpulse.net/boomerang/",t="addEventListener";if("False"=="True")a.BOOMR_config=a.BOOMR_config||{},a.BOOMR_config.PageParams=a.BOOMR_config.PageParams||{},a.BOOMR_config.PageParams.pci=!0,e="https://s2.go-mpulse.net/boomerang/";if(window.BOOMR_API_key="4CSCH-QHGAX-MWU9R-BBZF8-D972U",function(){function n(e){a.BOOMR_onload=e&&e.timeStamp||(new Date).getTime()}if(!a.BOOMR||!a.BOOMR.version&&!a.BOOMR.snippetExecuted){a.BOOMR=a.BOOMR||{},a.BOOMR.snippetExecuted=!0;var i,_,o,r=document.createElement("iframe");if(a[t])a[t]("load",n,!1);else if(a.attachEvent)a.attachEvent("onload",n);r.src="javascript:void(0)",r.title="",r.role="presentation",(r.frameElement||r).style.cssText="width:0;height:0;border:0;display:none;",o=document.getElementsByTagName("script")[0],o.parentNode.insertBefore(r,o);try{_=r.contentWindow.document}catch(O){i=document.domain,r.src="javascript:var d=document.open();d.domain='"+i+"';void(0);",_=r.contentWindow.document}_.open()._l=function(){var a=this.createElement("script");if(i)this.domain=i;a.id="boomr-if-as",a.src=e+"4CSCH-QHGAX-MWU9R-BBZF8-D972U",BOOMR_lstart=(new Date).getTime(),this.body.appendChild(a)},_.write("<bo"+'dy onload="document._l();">'),_.close()}}(),"".length>0)if(a&&"performance"in a&&a.performance&&"function"==typeof a.performance.setResourceTimingBufferSize)a.performance.setResourceTimingBufferSize();!function(){if(BOOMR=a.BOOMR||{},BOOMR.plugins=BOOMR.plugins||{},!BOOMR.plugins.AK){var e=""=="true"?1:0,t="",n="novijgsfyajfy2yq3ieq-f-f407d227f-clientnsv4-s.akamaihd.net",i="false"=="true"?2:1,_={"ak.v":"41","ak.cp":"951760","ak.ai":parseInt("610161",10),"ak.ol":"0","ak.cr":1,"ak.ipv":4,"ak.proto":"http/1.1","ak.rid":"79be1029","ak.r":49626,"ak.a2":e,"ak.m":"dscb","ak.n":"essl","ak.cport":60684,"ak.gh":"23.52.98.206","ak.quicv":"","ak.tlsv":"tls1.3","ak.0rtt":"","ak.0rtt.ed":"","ak.csrc":"-","ak.acc":"bbr","ak.t":"1796266505","ak.ak":"hOBiQwZUYzCg5VSAfCLimQ==OmW4wYEfc60EVzvxpmrys1mMPPq+SqKsoCHQj/7LiVcFex17hFWf1k5vk9rIws/HW3gzxGnWJ/Ii5IU/aLmIWcGDm2WQ/a1AanAZiNvAxg2JaB3zGRwXwoST8ysEi85uI0zg3CZdBYovD7TUtEFTRZN49Rnx9ZYE9WpyXngZ28aHfSrLIr7vDJNEnDtqBxKXwpIJNuAPrt279p6tZBXWntBr1j9qYodidJU0LDByxbZ5rGGjfu9EOuBNSSSkeNIxaTRWW3aXitqI49v5g/1bEcwNRmjbWj7E/5p7WNOfyA8ajK/MfmV6OOrpvFV+Bil8+rgslx17vdc+yhXxafGBlagT1Vc6iNMW9vTvkajI3tTzASnaXfSqVtELS5zZOc4rrX0zB3y1Td+x9J2cw9lgIfEMNj5Xe1TELsiGdFQsChg=","ak.pv":"29","ak.dpoabenc":"","ak.tf":i};if(""!==t)_["ak.ruds"]=t;var o={i:!1,av:function(e){var t="http.initiator";if(e&&(!e[t]||"spa_hard"===e[t]))_["ak.feo"]=void 0!==a.aFeoApplied?1:0,BOOMR.addVar(_)},rv:function(){var a=["ak.cport","ak.cr","ak.csrc","ak.gh","ak.ipv","ak.m","ak.n","ak.ol","ak.proto","ak.quicv","ak.tlsv","ak.0rtt","ak.0rtt.ed","ak.r","ak.acc","ak.t","ak.tf"];BOOMR.removeVar(a)}};BOOMR.plugins.AK={akVars:_,akDNSPreFetchDomain:n,init:function(){if(!o.i){var a=BOOMR.subscribe;a("before_beacon",o.av,null,null),a("onbeacon",o.rv,null,null),o.i=!0}return this},is_complete:function(){return!0}}}}()}(window);</script></head>
+  <body>
+
+  
+    </div>
+    
+    <h1 style="display: none" aria-hidden="true">
+      NCHHSTP AtlasPlus Overview Page
+    </h1>
+    <header class="col-xs-12">
+      <div class="info-title-area">
+        <div class="col-xs-6 pull-left logoArea">
+          <a
+            tabindex="0"
+            id="imgLogo"
+            href="https://www.cdc.gov/nchhstp/about/atlasplus.html"
+            target="_blank"
+            aria-label="NCHHSTP AtlasPlus logo"
+          >
+            <img
+              class="atlas-logo img-responsive hidden-xs hidden-sm"
+              alt="NCHHSTP AtlasPlus logo"
+              src="img/atlas-plus-logo.jpg"
+            />
+          </a>
+          <a
+            tabindex="-1"
+            href="https://www.cdc.gov/nchhstp/about/atlasplus.html"
+            target="_blank"
+          >
+            <img
+              id=""
+              class="atlas-plus-logo hidden-md hidden-lg hidden-xl"
+              alt="NCHHSTP AtlasPlus Logo for mobile device"
+              src="img/atlas-plus-logo.png"
+            />
+          </a>
+        </div>
+        <!-- Title Area -->
+        <nav class="navbar col-xs-6 pull-right">
+          <div class="container-fluid">
+            <div class="navbar-header">
+              <button
+                type="button"
+                class="navbar-toggle collapsed mobileNavBttn"
+                data-toggle="collapse"
+                data-target="#navbar"
+                aria-expanded="false"
+                aria-controls="navbar"
+              >
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar burgerLine"></span>
+                <span class="icon-bar burgerLine"></span>
+                <span class="icon-bar burgerLine"></span>
+              </button>
+            </div>
+            <div
+              id="navbar"
+              class="collapse navbar-collapse aditional-bttn-area pull-right"
+            >
+              <ul class="nav navbar-nav bttnWrapper">
+                <li>
+                  <button class="btn btn-link" id="btnWhatsNew" type="button">
+                    What's New
+                  </button>
+                </li>
+                <li>
+                  <button class="btn btn-link" id="btnFAQ" type="button">
+                    FAQ
+                  </button>
+                </li>
+                <li>
+                  <button class="btn btn-link" id="btnFootnotes" type="button">
+                    Technical notes
+                  </button>
+                </li>
+                <li>
+                  <button class="btn btn-link" id="btnGlossary" type="button">
+                    Glossary
+                  </button>
+                </li>
+                <li>
+                  <button class="btn btn-link" id="btnFeedback" type="button">
+                    Contact us
+                  </button>
+                </li>
+              </ul>
+            </div>
+            <!--/.nav-collapse -->
+          </div>
+        </nav>
+        <!-- Title Area End -->
+      </div>
+    </header>
+
+    <section
+      class="container-fluid landing-content col-xs-12 col-md-6"
+      role="main"
+    >
+      <div
+        class="row alert alert-warning"
+        style="margin-left: 15px; margin-right: 0"
+      >
+
+      
+        <p>
+           CDC has postponed release of estimates for HIV incidence, HIV prevalence, and PrEP coverage. CDC is updating these data and will release them when the process is complete. Please see the <a href="https://www.cdc.gov/hiv-data/nhss/" target="_blank">Technical Notes</a> for additional information.
+        </p>
+
+        <p>
+          Due to the impact of the COVID-19 pandemic, data for 2020 and 2021 may
+          need to be interpreted with caution. Refer to technical notes for each
+          indicator.
+        </p>
+      </div>
+      <div class="">
+        <div class="pull-left">
+          <div class="panel directionTxt">
+            <p class="landing-txt">
+              <strong><span class="big-txt">GET STARTED!</span> </strong>Please
+              select from both 1 and 2 to use HIV, Viral Hepatitis, STD, TB, and
+              Social Determinants of Health data to create maps, charts, and
+              tables, or to download data.
+            </p>
+          </div>
+          <div class="panel landing-panel">
+            <h2>
+              <strong
+                >Step <span class="txt-design">1</span> What data do you want to
+                see?</strong
+              >
+            </h2>
+            <div id="disease" data-toggle="buttons">
+              <button
+                type="button"
+                id="lblHIV"
+                class="btn btn-default landingBttns"
+                data-value="300"
+                aria-label="Numbers adjusted for reporting delays are no longer presented, and rates are based on the unadjusted numbers. However, the numbers by transmission category are still adjusted through multiple imputation techniques to account for missing information. All national-level HIV data can now be queried by 3- and 4-way stratifications."
+              >
+                HIV
+              </button>
+              <button
+                type="button"
+                id="option2"
+                class="btn btn-default landingBttns"
+                data-value="301"
+              >
+                Viral Hepatitis
+              </button>
+              <button
+                type="button"
+                id="option3"
+                class="btn btn-default landingBttns"
+                data-value="303"
+              >
+                STI
+              </button>
+              <button
+                type="button"
+                id="option4"
+                class="btn btn-default landingBttns"
+                data-value="302"
+              >
+                TB
+              </button>
+
+              <!--<label class="btn btn-default">
+                        <input type="radio" name="options" id="option5" autocomplete="off" value="304"><span class="b-txt">SDH</span> <span class="b-txt2">(Social Determinants of Health)</span>
+                    </label>-->
+            </div>
+            <br />
+            <button
+              type="button"
+              id="lblSDOH"
+              class="btn btn-default landingBttns"
+              data-value="304"
+            >
+              Social Determinants of Health among the U.S. population
+            </button>
+          </div>
+          <div class="panel landing-panel2">
+            <strong><span class="andTxt">and</span></strong>
+          </div>
+          <div class="panel landing-panel">
+            <h2 class="center-block">
+              <strong
+                >Step <span class="txt-design">2</span> How do you want to see
+                them?</strong
+              >
+            </h2>
+            <div
+              class="btn-group btn-group-lg btn-group-landing"
+              id="pageType"
+              data-toggle="buttons"
+            >
+              <button type="button" class="btn btn-default" data-value="charts">
+                <span class="fa fa-line-chart fa-lg"></span>Charts
+              </button>
+              <button type="button" class="btn btn-default" data-value="maps">
+                <span class="fa fa-globe fa-lg fa-lg"></span>Maps
+              </button>
+              <button
+                type="button"
+                class="btn btn-default hidden-xs"
+                data-value="tables"
+              >
+                <span class="fa fa-table fa-lg"></span>Tables
+              </button>
+            </div>
+          </div>
+          <!-- /panel -->
+        </div>
+      </div>
+    </section>
+
+    <!-- /Title Area -->
+    <div class="col-md-5 col-xs-12 pull-right">
+      <div class="boxWapper">
+        <div class="btn-group" id="ddlStates">
+          <p id="p2-desc" class="sr-only">
+            Select a state to view a table for annual diagnosis compared with
+            previous year
+          </p>
+          <button
+            class="btn satesBttn dropdown-toggle"
+            type="button"
+            id="btnStates"
+            data-toggle="dropdown"
+            aria-haspopup="true"
+            aria-expanded="true"
+            aria-describedby="p2-desc"
+          >
+            United States
+            <span class="caret"></span>
+          </button>
+          <ul
+            id="ulStatesSel"
+            class="dropdown-menu scrollable-dropdown-menu"
+            aria-labelledby="ddlStates"
+            role="menu"
+          >
+            <li>
+              <label for="statesSel" class="labelTypeahead"
+                >State Search:
+              </label>
+              <input
+                class="typeahead"
+                id="statesSel"
+                type="text"
+                aria-label="Search for a state"
+                placeholder="Search for a state"
+                tabindex="-1"
+              />
+            </li>
+          </ul>
+        </div>
+        <table
+          class="table"
+          id="annualDxTable"
+          summary="Table for annual diagnosis compared with previous year"
+          role="grid"
+        >
+          <thead>
+            <tr role="row">
+              <th style="width: 40%">Disease</th>
+              <th style="width: 30%; text-align: center">Reported cases</th>
+              <th style="width: 30%; text-align: right">
+                Change from previous year
+              </th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </body>
+</html>

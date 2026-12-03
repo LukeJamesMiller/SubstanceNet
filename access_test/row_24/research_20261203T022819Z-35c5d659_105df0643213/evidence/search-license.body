@@ -1,0 +1,329 @@
+{
+  "responseHeader":{
+    "zkConnected":true,
+    "status":0,
+    "QTime":68,
+    "params":{
+      "q":"\"AtlasPlus\" AND (\"terms of use\" OR \"data use agreement\" OR \"data use policy\" OR \"redistribution\" OR \"copyright\" OR \"public domain\")",
+      "fl":"title,url,description,date",
+      "rows":"15",
+      "wt":"json"
+    }
+  },
+  "response":{
+    "numFound":19,
+    "start":0,
+    "numFoundExact":true,
+    "docs":[
+      {
+        "date":"2026-08-25T18:01:06Z",
+        "title":"CDC Presentation",
+        "url":"https://www.cdc.gov/hiv-data/media/files/2026/04/hiv_surveillance_data_release_figures_2024.pptx"
+      },
+      {
+        "date":"2026-08-25T18:01:00Z",
+        "title":"CDC Presentation",
+        "url":"https://www.cdc.gov/hiv-data/media/files/2026/04/national_hiv_prevention_care_objectives_data_release_figures_2024.pptx"
+      },
+      {
+        "date":"2026-11-28T05:46:16.117Z",
+        "description":["The most recent national data for reportable STIs: chlamydia, syphilis, gonorrhea."],
+        "title":"Sexually Transmitted Infections Surveillance, 2024 (Provisional) | STI Statistics | CDC",
+        "url":"https://www.cdc.gov/sti-statistics/annual/index.html"
+      },{
+        "date":"2026-11-28T06:17:05.786Z",
+        "description":["Data on HIV diagnoses, deaths, and prevalence in the US."],
+        "title":"HIV Diagnoses, Deaths, and Prevalence | HIV Data | CDC",
+        "url":"https://www.cdc.gov/hiv-data/nhss/hiv-diagnoses-deaths-prevalence.html"
+      },{
+        "date":"2026-11-28T09:56:28.166Z",
+        "description":["Data on HIV diagnoses, deaths, and prevalence in the US."],
+        "title":"HIV Diagnoses, Deaths, and Prevalence: 2026 Update | HIV Data | CDC",
+        "url":"https://www.cdc.gov/hiv-data/nhss/hiv-diagnoses-deaths-and-prevalence-2026.html"
+      },{
+        "date":"2026-11-28T09:55:33.101Z",
+        "description":["An overview of selected national HIV prevention and care outcome indicators."],
+        "title":"National HIV Prevention and Care Objectives: 2026 Update | HIV Data | CDC",
+        "url":"https://www.cdc.gov/hiv-data/nhss/national-hiv-prevention-and-care-objectives-2026.html"
+      },{
+        "date":"2026-11-28T06:16:32.859Z",
+        "description":["An overview of selected national HIV prevention and care outcome indicators."],
+        "title":"National HIV Prevention and Care Objectives | HIV Data | CDC",
+        "url":"https://www.cdc.gov/hiv-data/nhss/national-hiv-prevention-and-care-objectives.html"
+      },{
+        "date":"2026-09-24T17:40:28Z",
+        "title":"PowerPoint Presentation",
+        "url":"https://www.cdc.gov/hiv-data/media/files/2026/04/hiv_disease_stage3_aids_2024.pptx"
+      },{
+        "date":"2026-11-28T06:15:03.206Z",
+        "description":["This report highlights differences in HIV burden care outcomes by select variables."],
+        "title":"Social Determinants of Health, HIV Diagnoses, and Selected Care Outcomes | HIV Data | CDC",
+        "url":"https://www.cdc.gov/hiv-data/nhss/sdoh-hiv-diagnoses-and-selected-care-outcomes.html"
+      },{
+        "date":"2026-11-28T07:30:40.379Z",
+        "description":[
+          "Preventing Chronic Disease (PCD) is a peer-reviewed electronic journal established by the National Center for Chronic Disease Prevention and Health Promotion. PCD provides an open exchange of information and knowledge among researchers, practitioners, policy makers, and others who strive to improve the health of the public through chronic disease prevention.",
+          "Preventing Chronic Disease (PCD) is a peer-reviewed electronic journal established by the National Center for Chronic Disease Prevention and Health Promotion. PCD provides an open exchange of information and knowledge among researchers, practitioners, policy makers, and others who strive to improve the health of the public through chronic disease prevention."
+        ],
+        "title":"Implementation and Evaluation of a Collaborative, Pharmacy-Based Hepatitis C and HIV Screening Program",
+        "url":"https://www.cdc.gov/pcd/issues/2022/22_0129.htm"
+      },
+      {
+        "date":"2025-02-11T19:34:37Z",
+        "title":"www.cdc.gov/pcd/issues/2022/22_0129.htm Preventing Chronic Disease. Implementation and Evaluation of a Collaborative, Pharmacy-Based Hepatitis C and HIV Screening Program",
+        "url":"https://www.cdc.gov/pcd/issues/2022/pdf/22_0129.pdf"
+      },
+      {
+        "date":"2025-02-07T21:11:01Z",
+        "title":"Integrated Guidance for Developing Epidemiologic Profiles",
+        "url":"https://www.cdc.gov/hiv-data/media/pdfs/nhss/cdc-hiv-guidelines-developing-epidemiologic-profiles-2022.pdf"
+      },
+      {
+        "date":"2026-08-20T16:56:04Z",
+        "title":"MMWR, Volume 75, Issue 32 — August 20, 2026",
+        "url":"https://www.cdc.gov/mmwr/volumes/75/wr/pdfs/mm7532-h.pdf"
+      },
+      {
+        "date":"2024-04-23T21:14:17Z",
+        "title":"MMWR, Volume 72, Issue 13 — March 31, 2023",
+        "url":"https://www.cdc.gov/mmwr/volumes/72/wr/pdfs/mm7213-h.pdf"
+      },
+      {
+        "date":"2026-09-17T12:04:37Z",
+        "title":"Virtual Meeting of the Advisory Council for the Elimination of Tuberculosis",
+        "url":"https://www.cdc.gov/faca/committees/pdfs/acet/acet-minutes-20231212-13-508.pdf"
+      }
+    ]
+  },
+  "facet_counts":{
+    "facet_queries":{ },
+    "facet_fields":{ },
+    "facet_ranges":{ },
+    "facet_intervals":{ },
+    "facet_heatmaps":{ }
+  },
+  "highlighting":{
+    "https://www.cdc.gov/hiv-data/media/files/2026/04/hiv_surveillance_data_release_figures_2024.pptx":{
+      "strippedContent":["CDC Presentation\nThese slides were prepared by the Division of HIV Prevention, National Center for HIV, Viral Hepatitis, STD, and TB Prevention (NCHHSTP), Centers for Disease Control and Prevention (CDC). These slides present data on persons with HIV in the United States based on cases of HIV infection reported to CDC’s National HIV Surveillance System (NHSS) through December 2025. \nData are based on case reports from 50 states, the District of Columbia, and the U.S. territories and freely associated states. Confidential, name-based reporting is required by law or regulation.\nNote. This slide set is in the <b>public domain</b>. You may reproduce these slides without permission; however, citation as to source is appreciated.\nCenters for Disease Control and Prevention. Diagnoses, Deaths and Prevalence of HIV in the United States and 7 Territories and Freely Associated States 2024. Atlanta: U.S. Department of Health and Human Services; 2026. \nYou are also free to adapt and revise these slides; however, you must remove the CDC name and logo if changes are made.\n1\nFor more information on data sources, data collection and reporting practices, and case definitions, see the National HIV Surveillance System (NHSS) Technical Notes, available at https://www.cdc.gov/hiv-data/nhss/index.html .\nData for all figures are available in the 2024 HIV Surveillance Data Release tables or NCHHSTP <b>AtlasPlus</b>, available at https://www.cdc.gov/nchhstp/about/<b>atlasplus</b>.html .\nAdditional data, stratifications, and years are available via NCHHSTP <b>AtlasPlus</b>, available at https://www.cdc.gov/nchhstp/about/<b>atlasplus</b>.html .\n2\nHIV Diagnoses\nIn this data release , the term HIV diagnosis is defined as an HIV diagnosis regardless of the stage of disease (stage 0, 1, 2, 3 [acquired immunodeficiency syndrome (AIDS)], or unknown) and refers to all persons with an HIV diagnosis.\nThe data on HIV diagnoses reflect the date of diagnosis, not the date of report to NHSS.\nBecause of reporting delays, the number of diagnoses reported for a given year may be lower than numbers presented in later reports; however, fluctuations in the number of diagnoses for a given year typically subside after 2–3 years of reporting.\nAn evaluation of surveillance data for diagnoses during 2020–2024, found that, on average, approximately 81% of HIV diagnoses were reported to CDC during the year of diagnosis and approximately 98% were reported by the end of the following year.\n3\nHIV diagnoses rates, 2024—United States and 7 territories and freely associated states\nNote. Data are presented for persons aged ≥ 13 years at diagnosis.\nNote. Data are presented for persons aged ≥ 13 years at diagnosis.\nKey findings\nIn 2024, in the United States and 7 territories and freely associated states, the highest HIV diagnoses rates among persons aged ≥ 13 years by residence at diagnosis were as follows:\nDistrict of Columbia (30.8), U.S. Virgin Islands (27.6), Georgia (26.0), Nevada (22.5), Louisiana (22.0), and Florida (21.4).\nData notes and sources\nThe 2024 HIV Surveillance Data Release marks the first inclusion of data from the Republic of the Marshall Islands in numbers and rates of HIV diagnoses, deaths, and persons living with diagnosed HIV.\nFor additional data, see Table 16 in the 2024 HIV Surveillance Data Release.\nUse caution when comparing the rates of diagnoses for the District of Columbia and U.S. Virgin Islands to the rates for states due to the size of the populations.\nRates per 100,000 population were calculated for HIV diagnoses by dividing the number of diagnoses by the population for the calendar year and multiplying by 100,000. Population denominators were derived from vintage 2024 Census estimates for the 50 states, DC, and Puerto Rico, and from the U.S. Census Bureau’s International Database for American Samoa, the Commonwealth of the Northern Mariana Islands, Guam, the Republic of the Marshall Islands, the Republic of Palau, and the U.S. Virgin Islands.\nData for all figures are available in the 2024 HIV Surveillance Data Release tables or  NCHHSTP <b>AtlasPlus</b> .\n4\nHIV diagnoses rates, by selected characteristics, 2024—United States\nNote. "]
+    },
+    "https://www.cdc.gov/hiv-data/media/files/2026/04/national_hiv_prevention_care_objectives_data_release_figures_2024.pptx":{
+      "strippedContent":["CDC Presentation\nMonitoring Selected National HIV Prevention and Care Objectives by Using HIV Surveillance Data—United States and 7 Territories and Freely Associated States, 2024\nThese slides were prepared by the Division of HIV Prevention, National Center for HIV, Viral Hepatitis, STD, and TB Prevention (NCHHSTP), Centers for Disease Control and Prevention (CDC). These slides present data on persons with HIV in the United States based on cases of HIV infection reported to CDC’s National HIV Surveillance System through December 2025.\nData are based on case reports from 50 states, the District of Columbia, and the U.S. territories and freely associated states. Confidential, name-based reporting is required by law or regulation.\nNote. This slide set is in the <b>public domain</b>. You may reproduce these slides without permission; however, citation as to source is appreciated.\nCenters for Disease Control and Prevention. Monitoring Selected National HIV Prevention and Care Objectives by Using HIV Surveillance Data—United States and 7 Territories and Freely Associated States, 2024. Atlanta: U.S. Department of Health and Human Services; 2026. \nYou are also free to adapt and revise these slides; however, you must remove the CDC name and logo if changes are made.\n1\nProject Logo\nData Sources and Technical Notes\nFor more information on data sources, data collection and reporting practices, and case definitions, see the National HIV Surveillance System (NHSS) Technical Notes .\nData for all figures are available in the 2024 Monitoring HIV Prevention and Care Objectives Data Release tables or NCHHSTP <b>AtlasPlus</b> .\nAdditional data, stratifications, and years are available in NCHHSTP <b>AtlasPlus</b> .\nFor more information on data sources, data collection and reporting practices, and case definitions, see the National HIV Surveillance System (NHSS) Technical Notes, available at https://www.cdc.gov/hiv-data/nhss/index.html .\nData for all figures are available in the 2024 Monitoring HIV Prevention and Care Objectives Data Release tables or NCHHSTP <b>AtlasPlus</b>, available at https://www.cdc.gov/nchhstp/about/<b>atlasplus</b>.html .\nAdditional data, stratifications, and years are available via NCHHSTP <b>AtlasPlus</b>, available at https://www.cdc.gov/nchhstp/about/<b>atlasplus</b>.html .\n2\nStatus of CD4 and viral load reporting by HIV surveillance reporting area, December 2025—United States and Puerto Rico\nAK\nKey findings All states (except Idaho), the District of Columbia, and Puerto Rico meet CDC’s criteria for the collection and reporting of CD4 and viral load test results. Idaho does not require mandatory reporting of all CD4 and viral load test results; therefore, its data are included in national and regional analyses but are not presented in jurisdiction-level tables. Data for District of Columbia and South Carolina are included in all analyses; however, they should be interpreted with caution because of a lapse in laboratory reporting during 2024.\nData notes and sources Use caution when interpreting data for the West, as it includes Idaho, which does not have laws and regulations requiring the reporting of all CD4 and viral load results.\nFor more information on data sources, data collection and reporting practices, and case definitions, see the National HIV Surveillance System (NHSS) Technical Notes, available at https://www.cdc.gov/hiv-data/nhss/index.html .\nA list of jurisdictions with complete lab reporting by year is available on the NCHHSTP <b>AtlasPlus</b> (Table 1.8) technical notes located at https://www.cdc.gov/nchhstp/about/<b>atlasplus</b>.html .\n3\nStage of disease at HIV diagnosis\nStages of HIV infection are defined according to the 2014 HIV surveillance case definition and are based on age-specific CD4 lymphocyte counts or percentages of total lymphocytes. The 2014 HIV surveillance case definition describing stages of disease is available at https://www.cdc.gov/mmwr/preview/mmwrhtml/rr6303a1.htm .\nBecause complete assessment of stage of disease at time of HIV diagnosis relies on complete laboratory data (all CD4 values) to assess earlier stages of disease (stage 0 or 1), stage of disease at time of diagnosis was calculated only for jurisdictions that reported complete laboratory data.\n"]
+    },
+    "https://www.cdc.gov/sti-statistics/annual/index.html":{ },
+    "https://www.cdc.gov/hiv-data/nhss/hiv-diagnoses-deaths-prevalence.html":{ },
+    "https://www.cdc.gov/hiv-data/nhss/hiv-diagnoses-deaths-and-prevalence-2026.html":{ },
+    "https://www.cdc.gov/hiv-data/nhss/national-hiv-prevention-and-care-objectives-2026.html":{ },
+    "https://www.cdc.gov/hiv-data/nhss/national-hiv-prevention-and-care-objectives.html":{ },
+    "https://www.cdc.gov/hiv-data/media/files/2026/04/hiv_disease_stage3_aids_2024.pptx":{
+      "strippedContent":["PowerPoint Presentation\nHIV Disease, Stage 3 (AIDS), 2024\nHIV Disease, Stage 3 (AIDS).  \nThese slides were prepared by the Division of HIV Prevention, National Center for HIV, Viral Hepatitis, STD, and TB Prevention (NCHHSTP), Centers for Disease Control and Prevention (CDC). These slides present data on persons with HIV in the United States based on cases of HIV reported to CDC’s National HIV Surveillance System (NHSS) through December 2025. \nNote. This slide set is in the <b>public domain</b>. You may reproduce these slides without permission; however, citation as to source is appreciated.\nCenters for Disease Control and Prevention. HIV Disease, Stage 3 (AIDS) 2024. Atlanta: U.S. Department of Health and Human Services; 2026. \nYou are also free to adapt and revise these slides; however, you must remove the CDC name and logo if changes are made.\n1\nData Sources and Technical Notes​\nFor more information on data sources, data collection and reporting practices, and case definitions, see the National HIV Surveillance System (NHSS) Technical Notes, available at  https://www.cdc.gov/hiv-data/nhss/index.html  ​\nFor more information on classifications, deaths, and prevalence, see HIV Surveillance Report Technical Notes at  https://www.cdc.gov/hiv-data/nhss/hiv-diagnoses-deaths-prevalence.html  ​\nAdditional data, stratifications, and years are available via NCHHSTP <b>AtlasPlus</b>, accessible at  https://www.cdc.gov/nchhstp/about/<b>atlasplus</b>.html\nAll data presented in this slide set were reported to CDC through December 31, 2025, and are considered provisional and subject to change as additional reports are submitted for HIV cases and as HIV surveillance data quality improves with further evaluation of the surveillance system and data repository. Because reporting delays can impact the reliability of data presented in this report, caution should be applied when interpreting the results.\nNumbers, percentages, and rates of diagnosed HIV classified as stage 3 (AIDS) are based on data from 50 states, the District of Columbia, and 7 U.S. territories and freely associated states. This slide set marks the first inclusion of data from the Republic of the Marshall Islands in numbers and rates of stage 3 (AIDS) classifications, deaths, and persons living with diagnosed HIV ever classified as stage 3 (AIDS).\nRates for transmission category are not provided because of the absence of denominator data from the U.S. Census Bureau. \nRates are not calculated by race/ethnicity for the 7 U.S. territories and freely associated states because the U.S. Census Bureau does not collect information from all U.S. territories and freely associated states.\nFor more information on data sources, data collection and reporting practices, and case definitions, see the National HIV Surveillance System (NHSS) Technical Notes, available at https://www.cdc.gov/hiv-data/nhss/index.html .\nFor more information on classification, deaths, and prevalence; see HIV Surveillance Report Technical Notes at https://www.cdc.gov/hiv-data/nhss/hiv-diagnoses-deaths-prevalence.html .\nAdditional data, stratifications, and years are available via NCHHSTP <b>AtlasPlus</b>, accessible at https://www.cdc.gov/nchhstp/about/<b>atlasplus</b>.html .\nData for 2020, which coincided with the onset of the COVID-19 pandemic, should be interpreted with caution. The pandemic had a significant impact on access to HIV testing, care, and related services, and case surveillance activities in state and local jurisdictions. As the COVID-19 pandemic lasted beyond 2020, readers should also consider the potential influence of these pandemic effects on U.S. public health systems when interpreting HIV data for 2021–2022. Death data for years 2020 and 2021 should be interpreted with caution due to excess deaths in the United States population attributed to the COVID-19 pandemic. For additional information, see https://www.cdc.gov/nchs/nvss/vsrr/covid19/excess_deaths.htm .\n.\n2\nStage 3 (AIDS) classifications, deaths (any cause), and persons living with diagnosed HIV ever classified as stage 3 (AIDS), 1985–2024— United States and 7 territories and freely associated states\nKey findings\nIn the United States and 7 territories and freely associated states, stage 3 (AIDS) classifications and deaths of persons with stage 3 (AIDS) increased sharply from 1985 through the mid-1990s. "]
+    },
+    "https://www.cdc.gov/hiv-data/nhss/sdoh-hiv-diagnoses-and-selected-care-outcomes.html":{ },
+    "https://www.cdc.gov/pcd/issues/2022/22_0129.htm":{ },
+    "https://www.cdc.gov/pcd/issues/2022/pdf/22_0129.pdf":{ },
+    "https://www.cdc.gov/hiv-data/media/pdfs/nhss/cdc-hiv-guidelines-developing-epidemiologic-profiles-2022.pdf":{ },
+    "https://www.cdc.gov/mmwr/volumes/75/wr/pdfs/mm7532-h.pdf":{ },
+    "https://www.cdc.gov/mmwr/volumes/72/wr/pdfs/mm7213-h.pdf":{ },
+    "https://www.cdc.gov/faca/committees/pdfs/acet/acet-minutes-20231212-13-508.pdf":{ }
+  },
+  "spellcheck":{
+    "suggestions":[
+      "redistribution",
+      {
+        "numFound":5,
+        "startOffset":81,
+        "endOffset":95,
+        "origFreq":341,
+        "suggestion":[
+          {
+            "word":"redistributions",
+            "freq":8
+          },
+          {
+            "word":"rcdistribution",
+            "freq":1
+          },
+          {
+            "word":"redistrfbution",
+            "freq":1
+          },
+          {
+            "word":"redistributlon",
+            "freq":1
+          },
+          {
+            "word":"redistributing",
+            "freq":75
+          }
+        ]
+      }
+    ],
+    "correctlySpelled":true,
+    "collations":[
+      "collation",
+      {
+        "collationQuery":"\"atlasplus\" AND (\"terms of use\" OR \"data use agreement\" OR \"data use policy\" OR \"redistributions\" OR \"copyright\" OR \"public domain\")",
+        "hits":19,
+        "misspellingsAndCorrections":[
+          "atlasplus",
+          "atlasplus",
+          "terms",
+          "terms",
+          "use",
+          "use",
+          "data",
+          "data",
+          "use",
+          "use",
+          "agreement",
+          "agreement",
+          "data",
+          "data",
+          "use",
+          "use",
+          "policy",
+          "policy",
+          "redistribution",
+          "redistributions",
+          "copyright",
+          "copyright",
+          "public",
+          "public",
+          "domain",
+          "domain"
+        ]
+      },
+      "collation",
+      {
+        "collationQuery":"\"atlasplus\" AND (\"terms of use\" OR \"data use agreement\" OR \"data use policy\" OR \"rcdistribution\" OR \"copyright\" OR \"public domain\")",
+        "hits":19,
+        "misspellingsAndCorrections":[
+          "atlasplus",
+          "atlasplus",
+          "terms",
+          "terms",
+          "use",
+          "use",
+          "data",
+          "data",
+          "use",
+          "use",
+          "agreement",
+          "agreement",
+          "data",
+          "data",
+          "use",
+          "use",
+          "policy",
+          "policy",
+          "redistribution",
+          "rcdistribution",
+          "copyright",
+          "copyright",
+          "public",
+          "public",
+          "domain",
+          "domain"
+        ]
+      },
+      "collation",
+      {
+        "collationQuery":"\"atlasplus\" AND (\"terms of use\" OR \"data use agreement\" OR \"data use policy\" OR \"redistrfbution\" OR \"copyright\" OR \"public domain\")",
+        "hits":19,
+        "misspellingsAndCorrections":[
+          "atlasplus",
+          "atlasplus",
+          "terms",
+          "terms",
+          "use",
+          "use",
+          "data",
+          "data",
+          "use",
+          "use",
+          "agreement",
+          "agreement",
+          "data",
+          "data",
+          "use",
+          "use",
+          "policy",
+          "policy",
+          "redistribution",
+          "redistrfbution",
+          "copyright",
+          "copyright",
+          "public",
+          "public",
+          "domain",
+          "domain"
+        ]
+      },
+      "collation",
+      {
+        "collationQuery":"\"atlasplus\" AND (\"terms of use\" OR \"data use agreement\" OR \"data use policy\" OR \"redistributlon\" OR \"copyright\" OR \"public domain\")",
+        "hits":19,
+        "misspellingsAndCorrections":[
+          "atlasplus",
+          "atlasplus",
+          "terms",
+          "terms",
+          "use",
+          "use",
+          "data",
+          "data",
+          "use",
+          "use",
+          "agreement",
+          "agreement",
+          "data",
+          "data",
+          "use",
+          "use",
+          "policy",
+          "policy",
+          "redistribution",
+          "redistributlon",
+          "copyright",
+          "copyright",
+          "public",
+          "public",
+          "domain",
+          "domain"
+        ]
+      },
+      "collation",
+      {
+        "collationQuery":"\"atlasplus\" AND (\"terms of use\" OR \"data use agreement\" OR \"data use policy\" OR \"redistributing\" OR \"copyright\" OR \"public domain\")",
+        "hits":19,
+        "misspellingsAndCorrections":[
+          "atlasplus",
+          "atlasplus",
+          "terms",
+          "terms",
+          "use",
+          "use",
+          "data",
+          "data",
+          "use",
+          "use",
+          "agreement",
+          "agreement",
+          "data",
+          "data",
+          "use",
+          "use",
+          "policy",
+          "policy",
+          "redistribution",
+          "redistributing",
+          "copyright",
+          "copyright",
+          "public",
+          "public",
+          "domain",
+          "domain"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "responseHeader":{
+    "zkConnected":true,
+    "status":0,
+    "QTime":24,
+    "params":{
+      "q":"\"AtlasPlus\" AND (\"viral hepatitis data\" OR \"acute hepatitis C\" OR \"hepatitis surveillance data\") AND (\"2023\" OR \"2024\" OR \"2025\" OR \"2000\")",
+      "fl":"title,url,description,date",
+      "rows":"15",
+      "wt":"json"
+    }
+  },
+  "response":{
+    "numFound":2,
+    "start":0,
+    "numFoundExact":true,
+    "docs":[
+      {
+        "date":"2026-11-28T07:16:46.998Z",
+        "description":["Doxy PEP in the federal register, MMWR article: multidrug-resistant tuberculosis, influenza and COVID-19 resources, the 2021 Viral Hepatitis Surveillance Report"],
+        "title":"Connections Newsletter (Issue 23-2) | CDC NCHHSTP",
+        "url":"https://www.cdc.gov/nchhstp/connections/issue-23-2.html"
+      },{
+        "date":"2025-02-07T21:11:01Z",
+        "title":"Integrated Guidance for Developing Epidemiologic Profiles",
+        "url":"https://www.cdc.gov/hiv-data/media/pdfs/nhss/cdc-hiv-guidelines-developing-epidemiologic-profiles-2022.pdf"
+      }]
+    },
+    "facet_counts":{
+      "facet_queries":{ },
+      "facet_fields":{ },
+      "facet_ranges":{ },
+      "facet_intervals":{ },
+      "facet_heatmaps":{ }
+    },
+    "highlighting":{
+      "https://www.cdc.gov/nchhstp/connections/issue-23-2.html":{ },
+      "https://www.cdc.gov/hiv-data/media/pdfs/nhss/cdc-hiv-guidelines-developing-epidemiologic-profiles-2022.pdf":{ }
+    },
+    "spellcheck":{
+      "suggestions":[ ],
+      "correctlySpelled":true,
+      "collations":[ ]
+    }
+  }

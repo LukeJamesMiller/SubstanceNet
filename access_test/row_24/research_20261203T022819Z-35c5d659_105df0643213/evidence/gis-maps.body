@@ -1,0 +1,1274 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <meta
+      name="description"
+      content="NCHHSTP AtlasPlus Maps page gives you the power to map data reported to CDC’s National Center for HIV/AIDS, Viral Hepatitis, STD, and TB Prevention (NCHHSTP)."
+    />
+    <meta
+      name="keywords"
+      content="CDC, AtlasPlus, NCHHSTP AtlasPlus, surveillance, database, data, trends, map, Social Media, tuberculosis, TB, viral hepatitis, hepatitis, STD, sexually transmitted diseases, gonorrhea, syphilis, chlamydia, HIV, AIDS, HIV/AIDS, query, diagnoses, deaths, rate, cases, social determinants, health, data, visualization, GIS, minority, equity, disparities, determinants, statistics, incidence, prevalence, interactive, query, tables, charts, graphs"
+    />
+
+    <title>AtlasPlus - Maps</title>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="Scripts/vendor.bundle.js"></script>
+    <script src="Scripts/ClassifyDataNT.bundle.js"></script>
+    <!-- <script src="Scripts/ClassifyDataNT.bundle.js"></script> -->
+
+
+    
+      <!-- DMAT -->
+    <meta property="cdc:pagetype" content="Web Page" />
+    <script src="https://www.cdc.gov/JScript/dmat/cdc-dmat.js"></script>
+
+
+
+    <meta property="cdc:level1" content="NCHHSTP">
+    <meta property="cdc:level2" content="NCHHSTP OD" />
+    <meta property="cdc:level3" content="NCHHSTP" />
+    <meta property="cdc:level4" content="NCHHSTP Atlas" />
+    <meta property="cdc:level5" content="NCHHSTP Atlas App" />
+    <meta property="cdc:level6" content="NCHHSTP AtlasPlus v2.0" />
+
+    <!-- /DMAT -->
+
+
+    <!--4/11/18 moved main.bundle.js to bottom of page. See comment at the bottom-->
+  
+                                <script>!function(a){var e="https://s.go-mpulse.net/boomerang/",t="addEventListener";if("False"=="True")a.BOOMR_config=a.BOOMR_config||{},a.BOOMR_config.PageParams=a.BOOMR_config.PageParams||{},a.BOOMR_config.PageParams.pci=!0,e="https://s2.go-mpulse.net/boomerang/";if(window.BOOMR_API_key="4CSCH-QHGAX-MWU9R-BBZF8-D972U",function(){function n(e){a.BOOMR_onload=e&&e.timeStamp||(new Date).getTime()}if(!a.BOOMR||!a.BOOMR.version&&!a.BOOMR.snippetExecuted){a.BOOMR=a.BOOMR||{},a.BOOMR.snippetExecuted=!0;var i,_,o,r=document.createElement("iframe");if(a[t])a[t]("load",n,!1);else if(a.attachEvent)a.attachEvent("onload",n);r.src="javascript:void(0)",r.title="",r.role="presentation",(r.frameElement||r).style.cssText="width:0;height:0;border:0;display:none;",o=document.getElementsByTagName("script")[0],o.parentNode.insertBefore(r,o);try{_=r.contentWindow.document}catch(O){i=document.domain,r.src="javascript:var d=document.open();d.domain='"+i+"';void(0);",_=r.contentWindow.document}_.open()._l=function(){var a=this.createElement("script");if(i)this.domain=i;a.id="boomr-if-as",a.src=e+"4CSCH-QHGAX-MWU9R-BBZF8-D972U",BOOMR_lstart=(new Date).getTime(),this.body.appendChild(a)},_.write("<bo"+'dy onload="document._l();">'),_.close()}}(),"".length>0)if(a&&"performance"in a&&a.performance&&"function"==typeof a.performance.setResourceTimingBufferSize)a.performance.setResourceTimingBufferSize();!function(){if(BOOMR=a.BOOMR||{},BOOMR.plugins=BOOMR.plugins||{},!BOOMR.plugins.AK){var e=""=="true"?1:0,t="",n="novijgsfyajfy2yq3iza-f-fdee78c21-clientnsv4-s.akamaihd.net",i="false"=="true"?2:1,_={"ak.v":"41","ak.cp":"951760","ak.ai":parseInt("610161",10),"ak.ol":"0","ak.cr":1,"ak.ipv":4,"ak.proto":"http/1.1","ak.rid":"79c17fd8","ak.r":49626,"ak.a2":e,"ak.m":"dscb","ak.n":"essl","ak.cport":42812,"ak.gh":"23.52.98.206","ak.quicv":"","ak.tlsv":"tls1.3","ak.0rtt":"","ak.0rtt.ed":"","ak.csrc":"-","ak.acc":"bbr","ak.t":"1796266546","ak.ak":"hOBiQwZUYzCg5VSAfCLimQ==YU4TNsER6UFz9ZuSTf2gNOSK34xgSZcqYDqxnjJvu4pWQctt29zccqVa9j8Rtlr+QifG3Uyv32DYlmmCpbmo4YTdC92cmPDg9qwnSW2vxzmsTx/hUd1kVqjRacooDx913TJbMO2gGT5aS8ZZ2/A5WsPV4XeGth5a14NVSD49SgOghv4h9NZDQCwY56YNz5KjBp9N/TWidq3w6PtJ4KNu2zAmaVRkQxdhVjCL4ztT7Ats7BtVf7w+oJY7JkLaCQ7M1kzdKxDLQuloThCFzEs5fT4Wxw1DZmsi8kK/pQw4NI4sb5cd8GAw8JBLQ28uco1NXw0snXnS1kld3bQwq7L3fM3Lp15sbTQlUJpTf3ZQXMrtOgiwM4eKPIkExK8RhhoRecMERkH1I2lQZOoItLTpiSlNdww+zahq2BFYCwG8ARY=","ak.pv":"29","ak.dpoabenc":"","ak.tf":i};if(""!==t)_["ak.ruds"]=t;var o={i:!1,av:function(e){var t="http.initiator";if(e&&(!e[t]||"spa_hard"===e[t]))_["ak.feo"]=void 0!==a.aFeoApplied?1:0,BOOMR.addVar(_)},rv:function(){var a=["ak.cport","ak.cr","ak.csrc","ak.gh","ak.ipv","ak.m","ak.n","ak.ol","ak.proto","ak.quicv","ak.tlsv","ak.0rtt","ak.0rtt.ed","ak.r","ak.acc","ak.t","ak.tf"];BOOMR.removeVar(a)}};BOOMR.plugins.AK={akVars:_,akDNSPreFetchDomain:n,init:function(){if(!o.i){var a=BOOMR.subscribe;a("before_beacon",o.av,null,null),a("onbeacon",o.rv,null,null),o.i=!0}return this},is_complete:function(){return!0}}}}()}(window);</script></head>
+  <body>
+    <div id="device-indicator"></div>
+    <h1 style="display: none" aria-hidden="true">
+      NCHHSTP AtlasPlus Maps Page
+    </h1>
+    <noscript>
+      <style type="text/css">
+        .content {
+          display: none;
+        }
+
+        #leftAside {
+          display: none;
+        }
+
+        div {
+          padding: 10px;
+        }
+      </style>
+      <div>
+        <span style="color: red"
+          >JavaScript is not enabled. Please enable JavaScript in your browser
+          to use NCHHSTP AtlasPlus.</span
+        >
+      </div>
+    </noscript>
+  
+    </div>
+
+    <span id="omnitureInteractionsUrl">
+      <script>
+        var omnitureInteractionsUrl =
+          "//cdc.112.2o7.net/b/ss/cdcgov/1/H.21--NS/0?cl=session&j=1.0&c41=NCHHSTP AtlasPlus&c40=[c40]&i=[i]";
+      </script>
+    </span>
+    <!-- Aside Start-->
+    <aside
+      id="leftAside"
+      class="left-panel"
+      aria-label="Panel for selecting criteria for map"
+    >
+      <!-- brand -->
+      <div class="logo">
+        <button
+          value="Toggle Navigation"
+          aria-label="Toggle Navigation"
+          type="button"
+          id="closeBttn"
+          class="navbar-toggle burger-menu pull-right showHideNav"
+        >
+          <span class="sr-only" aria-hidden="true" title="Toggle navigation"
+            >Toggle navigation</span
+          >
+          <i class="zmdi zmdi-close"></i>
+        </button>
+        <!--<a href="javascript:;" class="logo-expanded pull-left" tabindex="-1">-->
+        <span class="logo-expanded pull-left">Select Data</span>
+        <!--</a>-->
+      </div>
+      <!-- / brand -->
+
+      <!-- Navbar Start -->
+      <nav id="navLeft" class="navigation">
+        <!--<div style="overflow-y: scroll; height: 100%;">-->
+        <div class="hidden-xs">
+          <h4 class="nav-titles">Compare maps</h4>
+          <div
+            class="btn-group bytwoControls"
+            role="group"
+            aria-label="Compare maps"
+          >
+            <button
+              aria-label="View single map"
+              type="button"
+              id="btnSingle"
+              class="btn x2-bttn active"
+            >
+              Single
+            </button>
+            <button
+              aria-label="View side-by-side maps for comparison"
+              type="button"
+              id="btnDual"
+              class="btn x2-bttn"
+            >
+              Dual
+            </button>
+          </div>
+          <div class="mapRadioBttns" style="display: none">
+            <fieldset>
+              <legend style="display: none">Select map to compare</legend>
+              <label for="rbmap1" class="radio-inline"
+                ><input
+                  id="rbmap1"
+                  type="radio"
+                  name="rbMap"
+                  value="1"
+                  checked="checked"
+                  aria-label="Map 1"
+                />Map 1</label
+              >
+              <label for="rbmap2" class="radio-inline"
+                ><input
+                  id="rbmap2"
+                  type="radio"
+                  name="rbMap"
+                  value="2"
+                  aria-label="Map 2"
+                />Map 2</label
+              >
+            </fieldset>
+          </div>
+        </div>
+        <hr class="lineBreak" />
+        <h4 class="nav-titles">Disease & SDOH</h4>
+        <div class="dropdown">
+          <button
+            type="button"
+            aria-label="Disease"
+            class="btn ageBttn dropdown-toggle"
+            data-toggle="dropdown"
+            aria-expanded="false"
+          >
+            HIV <span class="caret"></span>
+          </button>
+          <ul id="ulSub0" class="dropdown-menu" role="menu"></ul>
+        </div>
+        <h4 class="nav-titles">Indicator</h4>
+        <div class="dropdown">
+          <button
+            type="button"
+            aria-label="Indicator"
+            class="btn raceBttn dropdown-toggle"
+            data-toggle="dropdown"
+            aria-expanded="false"
+          >
+            AIDS Diagnoses <span class="caret"></span>
+          </button>
+          <ul id="ulSub1" class="dropdown-menu" role="menu"></ul>
+        </div>
+        <h4 class="nav-titles">Geography</h4>
+        <div class="dropdown">
+          <button
+            type="button"
+            aria-label="Geography"
+            class="btn raceBttn dropdown-toggle"
+            data-toggle="dropdown"
+            aria-expanded="false"
+          >
+            AIDS Diagnoses <span class="caret"></span>
+          </button>
+          <ul id="ulSub2" class="dropdown-menu scrollable-menu" role="menu">
+            <li>
+              <input
+                class="typeahead"
+                id="stateSelection"
+                type="search"
+                aria-label="state selection"
+                placeholder="Select Area"
+              />
+            </li>
+          </ul>
+        </div>
+        <div class="yearRadioBttns">
+          <h4 class="nav-titles">Year</h4>
+          <div id="divYearRadios" class="radio">
+            <fieldset>
+              <legend style="display: none">Select timeseries or year</legend>
+              <label id="lblSingle" class="radio-inline"
+                ><input type="radio" value="1" name="rbTimeSeries" />Single
+                Year</label
+              >
+              <label id="lblTimeSeries" class="radio-inline"
+                ><input
+                  type="radio"
+                  value="0"
+                  id="mapsovertime"
+                  name="rbTimeSeries"
+                />Maps over time</label
+              >
+            </fieldset>
+          </div>
+          <div id="timeseriesBtns">
+            <button
+              type="button"
+              aria-label="Backward"
+              id="backwardBtn"
+              class="btn backBttn m-b-5 m-t-5"
+            >
+              <i class="zmdi zmdi-fast-rewind"></i>
+            </button>
+            <span id="currentYear" class="curYear">2000</span>
+            <button
+              type="button"
+              aria-label="Forward"
+              id="forwardBtn"
+              class="btn fwdBttn m-b-5 m-t-5"
+            >
+              <i class="zmdi zmdi-fast-forward"></i>
+            </button>
+          </div>
+          <div id="yearDDL">
+            <div class="dropdown">
+              <button
+                aria-label="Year"
+                type="button"
+                id="btnYear"
+                class="btn yearBttn dropdown-toggle"
+                data-toggle="dropdown"
+                aria-expanded="false"
+                aria-haspopup="true"
+              >
+                2015 <span class="caret"></span>
+              </button>
+              <ul
+                id="ulSub3"
+                class="dropdown-menu scrollable-menu"
+                role="menu"
+              ></ul>
+            </div>
+          </div>
+        </div>
+        <hr class="lineBreak" />
+        <div class="grp-container">
+          <h4 class="nav-titles">Age Group</h4>
+          <div class="grp-item">
+            <button
+              aria-label="Reset"
+              type="button"
+              id="btnReset"
+              class="btn d-bttn4"
+              data-container="body"
+              title=""
+              data-toggle="popover"
+              data-placement="left"
+            >
+              <span class="fa fa-repeat"></span>
+            </button>
+          </div>
+        </div>
+        <div class="dropdown">
+          <button
+            aria-label="Age group"
+            type="button"
+            class="btn raceBttn dropdown-toggle"
+            data-toggle="dropdown"
+            aria-expanded="false"
+            aria-haspopup="true"
+          >
+            Ages 13 years and older <span class="caret"></span>
+          </button>
+          <ul
+            id="ulSub4"
+            class="dropdown-menu scrollable-menu"
+            role="menu"
+          ></ul>
+        </div>
+
+        <h4 class="nav-titles">Race/Ethnicity</h4>
+        <div class="dropdown">
+          <button
+            aria-label="Race/ethnicity"
+            type="button"
+            class="btn raceBttn dropdown-toggle"
+            data-toggle="dropdown"
+            aria-expanded="false"
+            aria-haspopup="true"
+          >
+            All races/ethnicities <span class="caret"></span>
+          </button>
+          <ul id="ulSub5" class="dropdown-menu" role="menu"></ul>
+        </div>
+        <h4 class="nav-titles">Sex</h4>
+        <div id="ulSub6" class="sexRadioBttns"></div>
+        <div id="transCatDiv">
+          <h4 id="tcLabel" class="nav-titles">Transmission Category</h4>
+          <div class="dropdown">
+            <button
+              aria-label="Transmission Category"
+              type="button"
+              class="btn raceBttn dropdown-toggle"
+              data-toggle="dropdown"
+              aria-expanded="false"
+              aria-haspopup="true"
+            >
+              All transmission categories
+              <span class="caret"></span>
+            </button>
+            <ul id="ulSub7" class="dropdown-menu" role="menu"></ul>
+          </div>
+        </div>
+        <hr class="lineBreak2" />
+        <button
+          aria-label="Close"
+          type="button"
+          id="closeBttn2"
+          class="navbar-toggle burger-menu hidden-md hidden-lg hidden-xl pull-right"
+        >
+          <span class="sr-only">Toggle navigation</span>
+          <i class="zmdi zmdi-close"></i>
+        </button>
+        <div
+          id="ddlRateCasesBtns"
+          class="btn-group raceControls"
+          role="group"
+          aria-label="Select rate or cases"
+        >
+          <button
+            aria-label="Rate"
+            type="button"
+            data-value="1100"
+            data-vid="100"
+            id="rateDisplay"
+            class="btn x2-bttn"
+          >
+            Rate
+          </button>
+          <button
+            aria-label="Cases"
+            type="button"
+            data-value="1101"
+            data-vid="100"
+            id="casesDisplay"
+            class="btn x2-bttn"
+          >
+            Cases
+          </button>
+        </div>
+        <!--</div>-->
+      </nav>
+    </aside>
+    <!-- Aside Ends-->
+
+    <!--Main Content Start -->
+    <section class="content">
+      <!-- Header -->
+      <header class="top-head container-fluid">
+        <div class="row logoArea">
+          <div class="col-xs-6 col-sm-6 col-md-6">
+            <a
+              href="https://www.cdc.gov"
+              target="_blank"
+              class="imgLogo"
+              data-original-title=""
+              title=""
+            >
+              <img
+                class="cdc-logo hidden-xs hidden-sm"
+                alt="CDC Logo"
+                src="img/cdc-logo-text.svg"
+              />
+              <img
+                class="cdc-logo2 hidden-md hidden-lg hidden-xl"
+                alt="CDC Logo Small"
+                src="img/cdc-logo-notext.svg"
+              />
+            </a>
+          </div>
+          <div class="col-xs-6 col-sm-6 col-md-6">
+            <!--<div style="position:relative; width: 100%;"><a href="javascript:;" class="skip" id="skipAnc">Skip to Select data</a></div>-->
+            <a
+              class="pull-right imgLogo"
+              href="https://www.cdc.gov/nchhstp/about/atlasplus.html"
+              target="_blank"
+              id="imgAtlasPlus"
+            >
+              <img
+                class="atlas-plus-logo"
+                alt="NCHHSTP AtlasPlus Logo"
+                src="img/atlas-plus-logo.png"
+              />
+            </a>
+          </div>
+        </div>
+      </header>
+      <!-- Header Ends -->
+
+      <!-- Page Content Start -->
+      <!-- ================== -->
+
+      <div class="wraper content-wrapper container-fluid">
+        <div class="flexcontainer">
+          <div class="flexitem flexone">
+            <button
+              aria-label="Toggle Navigation"
+              type="button"
+              id="mobileBttn"
+              class="burger-menu2 pull-left showHideNav"
+            >
+              <i class="fa fa-bars fa-1x"></i>
+            </button>
+          </div>
+          <div class="flexitem">
+            <button id="btnWhatsNew" class="btn btn-link dummyFocus">
+              What's New
+            </button>
+          </div>
+          <div class="flexitem">
+            <button
+              id="btnFAQ"
+              aria-label="FAQ"
+              class="btn btn-link dummyFocus"
+            >
+              FAQ
+            </button>
+          </div>
+          <div class="flexitem">
+            <button
+              id="btnFootnotes"
+              aria-label="Technical Notes"
+              class="btn btn-link dummyFocus"
+            >
+              Technical notes
+            </button>
+          </div>
+          <div class="flexitem">
+            <button
+              id="btnGlossary"
+              aria-label="Glossary"
+              class="btn btn-link dummyFocus"
+            >
+              Glossary
+            </button>
+          </div>
+          <div class="flexitem">
+            <button
+              id="btnFeedback"
+              aria-label="Contact us"
+              class="btn btn-link dummyFocus"
+            >
+              Contact us
+            </button>
+          </div>
+        </div>
+        <div class="col-xs-12 nav-bttns">
+          <button
+            type="button"
+            aria-label="Home"
+            class="btn bttn-color m-b-5"
+            data-page="https://www.cdc.gov/nchhstp/about/atlasplus.html"
+          >
+            Home
+          </button>
+          <button
+            type="button"
+            aria-label="Charts"
+            class="btn bttn-color m-b-5"
+            data-page="charts.html"
+          >
+            Charts
+          </button>
+          <button
+            type="button"
+            aria-label="Maps"
+            class="btn bttn-color m-b-5 active"
+          >
+            Maps
+          </button>
+          <button
+            type="button"
+            aria-label="Tables"
+            class="btn bttn-color m-b-5 hidden-xs hidden-sm hidden-md"
+            data-page="tables.html"
+          >
+            Tables
+          </button>
+        </div>
+      </div>
+      <!-- Pane1 Content Starts -->
+
+      <div id="pane1" class="map1Container">
+        <div class="wraper content-wrapper container-fluid">
+          <div class="col-xs-12 page-title">
+            <h3 id="mapLeftTitle" class="title">Title</h3>
+          </div>
+        </div>
+        <div id="mapContent" class="col-lg-12">
+          <div class="portlet">
+            <!-- /primary heading -->
+            <div class="portlet-heading">
+              <div id="mapTableBtns" class="btn-group" role="group">
+                <button
+                  type="button"
+                  id="btnMap"
+                  data-side="left"
+                  class="btn btn-default mapBttn active"
+                  aria-label="Map view"
+                  btn-data="mapImage"
+                >
+                  <i class="zmdi zmdi-map"></i> Map
+                </button>
+                <button
+                  type="button"
+                  id="btnTable"
+                  data-side="left"
+                  class="btn btn-default tableBttn"
+                  aria-label="Table view"
+                  btn-data="table"
+                >
+                  <i class="fa fa-table"></i> Table
+                </button>
+              </div>
+              <div class="portlet-widgets">
+                <div id="timeseriesBtns2">
+                  <button
+                    aria-label="Backward"
+                    type="button"
+                    id="backwardBtn2"
+                    class="btn backBttn m-b-5 m-t-5 hidden-md hidden-lg hidden-xl"
+                  >
+                    <i class="zmdi zmdi-fast-rewind"></i>
+                  </button>
+                  <button
+                    aria-label="Forward"
+                    type="button"
+                    id="forwardBtn2"
+                    class="btn fwdBttn m-b-5 m-t-5 hidden-md hidden-lg hidden-xl"
+                  >
+                    <i class="zmdi zmdi-fast-forward"></i>
+                  </button>
+                </div>
+                <button
+                  aria-label="Download"
+                  type="button"
+                  class="btn d-bttn dropdown-toggle hidden-xs hidden-sm hidden-md"
+                  data-toggle="dropdown"
+                  aria-expanded="true"
+                >
+                  <i class="zmdi zmdi-download"></i>
+                  <span class="divider"></span> Download
+                  <span class="divider"></span> <span class="caret"></span>
+                </button>
+                <ul class="dropdown-menu" role="menu">
+                  <li role="presentation">
+                    <a href="javascript:;" id="mapImageDownload"
+                      >Graphic (PPT)</a
+                    >
+                  </li>
+                  <li role="presentation">
+                    <a href="javascript:;" id="mapDataToCSV">Data (CSV)</a>
+                  </li>
+                  <li role="presentation">
+                    <a href="javascript:;" id="shareMap">Share my map (URL)</a>
+                  </li>
+                </ul>
+
+                <span class="divider"></span>
+                <span
+                  data-toggle="tooltip"
+                  title=""
+                  data-container="body"
+                  data-trigger="hover"
+                  data-placement="bottom"
+                  data-original-title="Settings"
+                >
+                  <button
+                    aria-label="Map Settings"
+                    type="button"
+                    id="settingsMap"
+                    class="btn d-bttn hidden-xs hidden-sm hidden-md"
+                    data-container="body"
+                    title=""
+                    data-toggle="popover"
+                    data-placement="left"
+                  >
+                    <span class="fa fa-cog"></span>
+                  </button>
+                </span>
+                <div id="popoverContentLt" class="popover">
+                  <div id="poContainer" class="container-fluid">
+                    <div class="row">
+                      <div id="divColors" class="col-md-4">
+                        <span class="control-label">Color</span>
+                        <ul
+                          class="list-unstyled role="
+                          menu=""
+                          id="ulColors"
+                          data-select="true"
+                        ></ul>
+                      </div>
+                      <div class="col-md-8" id="divMethodClassbreaks">
+                        <span class="control-label">Classbreak</span>
+
+                        <div class="input-group">
+                          <span class="input-group-btn"
+                            ><button
+                              aria-label="Decrease"
+                              id="btnDec"
+                              type="button"
+                              class="btn btn-default"
+                            >
+                              -
+                            </button></span
+                          >
+                          <input
+                            id="classbreaks"
+                            aria-label="Classbreaks"
+                            name="classbreaks"
+                            class="form-control"
+                            readonly="readonly"
+                            type="text"
+                            data-numid="1130"
+                            value="3"
+                            min="3"
+                            max="7"
+                            style="text-align: center"
+                          />
+                          <span class="input-group-btn"
+                            ><button
+                              aria-label="Increase"
+                              id="btnInc"
+                              type="button"
+                              class="btn btn-default"
+                            >
+                              +
+                            </button></span
+                          >
+                        </div>
+                        <br />
+                        <span class="control-label">Classification</span><br />
+                        <div id="divMethod">
+                          <fieldset>
+                            <legend style="display: none">
+                              Select classification
+                            </legend>
+                            <div class="radio">
+                              <label
+                                ><input
+                                  type="radio"
+                                  name="rblMethod"
+                                  value="1110"
+                                  checked
+                                />Quantiles</label
+                              >
+                            </div>
+                            <div class="radio">
+                              <label
+                                ><input
+                                  type="radio"
+                                  name="rblMethod"
+                                  value="1111"
+                                />Natural breaks</label
+                              >
+                            </div>
+                          </fieldset>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="clearfix"></div>
+            </div>
+            <div class="panel-collapse collapse in">
+              <div class="portlet-body mapContainer">
+                <div class="btn-group-vertical hidden-xs hidden-sm hidden-md">
+                  <button
+                    aria-label="Zoom in"
+                    id="zoomIn"
+                    data-zoom="in"
+                    type="button"
+                    class="btn btn-default mapZoomBttn"
+                  >
+                    +
+                  </button>
+                  <button
+                    aria-label="Zoom out"
+                    id="zoomOut"
+                    data-zoom="out"
+                    type="button"
+                    class="btn btn-default mapZoomBttn"
+                  >
+                    -
+                  </button>
+                </div>
+                <div id="mapLeft">
+                  <img
+                    src="img/map.jpg"
+                    alt="United States Map"
+                    class="usaMap"
+                  />
+                </div>
+
+                <div class="tableMargin" id="tableLeft" style="display: none">
+                  <table
+                    id="dataTable"
+                    class="table table-striped table-bordered nowrap"
+                    cellspacing="0"
+                    style="width: 100%"
+                  ></table>
+                </div>
+              </div>
+            </div>
+
+            <div id="mapClone" style="display: none"></div>
+          </div>
+          <!-- /Portlet -->
+          <!-- end col -->
+        </div>
+
+        <!-- Horizontal Legend -->
+        <div id="mapLegend">
+          <h4 class="footerTitle" id="legendTitle">
+            Rate per 100,000 among selected population
+          </h4>
+          <p class="footerSubtitle" id="legendSubtitle"></p>
+          <!-- Horizontal Legend Ends -->
+          <!-- Horizontal Legend -->
+          <div id="legend" class="legendWrapper"></div>
+          <!-- Horizontal Legend Ends -->
+          <!-- Footnotes -->
+        </div>
+        <div id="hivNotes" style="display: none" class="footnotesTxt"></div>
+        <!-- Footnotes Ends-->
+      </div>
+      <!-- Pane1 Content Ends -->
+      <!-- ================== -->
+      <!-- Pane2 Content Start -->
+      <!-- ================== -->
+      <div id="pane2" class="map2Container" style="display: none">
+        <div class="wraper content-wrapper container-fluid">
+          <div class="col-xs-12 page-title">
+            <h3 id="mapRtTitle" class="title">Title</h3>
+          </div>
+        </div>
+
+        <div id="mapContentRt" class="col-lg-12">
+          <div class="portlet">
+            <div id="" class="portlet-heading">
+              <div id="mapTableBtnsRt" class="btn-group" role="group">
+                <button
+                  type="button"
+                  id="btnMapRt"
+                  data-side="right"
+                  class="btn btn-default mapBttn active"
+                  aria-label="Map"
+                  btn-data="mapImage"
+                >
+                  <i class="zmdi zmdi-map"></i> Map
+                </button>
+                <button
+                  type="button"
+                  id="btnTableRt"
+                  data-side="right"
+                  class="btn btn-default tableBttn"
+                  aria-label="Table"
+                  btn-data="table"
+                >
+                  <i class="fa fa-table"></i> Table
+                </button>
+              </div>
+              <div class="portlet-widgets">
+                <button
+                  type="button"
+                  aria-label="Download"
+                  class="btn d-bttn dropdown-toggle hidden-xs hidden-sm hidden-md"
+                  data-toggle="dropdown"
+                  aria-expanded="true"
+                >
+                  <i class="zmdi zmdi-download"></i>
+                  <span class="divider"></span> Download
+                  <span class="divider"></span> <span class="caret"></span>
+                </button>
+                <ul id="" class="dropdown-menu" role="menu">
+                  <li role="presentation">
+                    <a href="javascript:;" id="mapImageDownloadRt"
+                      >Graphic (PPT)</a
+                    >
+                  </li>
+                  <li role="presentation">
+                    <a href="javascript:;" id="mapDataToCSVRt">Data (CSV)</a>
+                  </li>
+                  <li role="presentation">
+                    <a href="javascript:;" id="shareMapRt"
+                      >Share my map (URL)</a
+                    >
+                  </li>
+                </ul>
+                <span class="divider"></span>
+                <span
+                  data-toggle="tooltip"
+                  title=""
+                  data-container="body"
+                  data-trigger="hover"
+                  data-placement="bottom"
+                  data-original-title="Settings"
+                >
+                  <button
+                    type="button"
+                    aria-label="Map Settings"
+                    id="settingsMapRt"
+                    class="btn d-bttn"
+                    data-container="body"
+                    title=""
+                    data-toggle="popover"
+                    data-placement="left"
+                  >
+                    <span class="fa fa-cog"></span>
+                  </button>
+                </span>
+                <div id="popoverContentRt" class="popover">
+                  <div id="poContainerRt" class="container-fluid">
+                    <div class="row">
+                      <div id="divColorsRt" class="col-md-4">
+                        <span class="control-label">Color</span>
+                        <ul
+                          class="list-unstyled role="
+                          menu=""
+                          id="ulColorsRt"
+                          data-select="true"
+                        ></ul>
+                      </div>
+                      <div class="col-md-8" id="divMethodClassbreaksRt">
+                        <span class="control-label">Classbreak</span>
+
+                        <div class="input-group">
+                          <span class="input-group-btn"
+                            ><button
+                              id="btnDecRt"
+                              type="button"
+                              class="btn btn-default"
+                            >
+                              -
+                            </button></span
+                          >
+                          <input
+                            id="classbreaksRt"
+                            aria-label="Classbreak for map right"
+                            name="classbreaksRt"
+                            class="form-control"
+                            readonly="readonly"
+                            type="text"
+                            data-numid="1130"
+                            value="3"
+                            min="3"
+                            max="7"
+                            style="text-align: center"
+                          />
+                          <span class="input-group-btn"
+                            ><button
+                              id="btnIncRt"
+                              type="button"
+                              class="btn btn-default"
+                            >
+                              +
+                            </button></span
+                          >
+                        </div>
+                        <br />
+                        <span class="control-label">Classification</span><br />
+                        <div id="divMethodRt">
+                          <fieldset>
+                            <legend style="display: none">
+                              Select classification
+                            </legend>
+                            <div class="radio">
+                              <label
+                                ><input
+                                  type="radio"
+                                  name="rblMethodRt"
+                                  value="1110"
+                                  checked
+                                />Quantiles</label
+                              >
+                            </div>
+                            <div class="radio">
+                              <label
+                                ><input
+                                  type="radio"
+                                  name="rblMethodRt"
+                                  value="1111"
+                                />Natural breaks</label
+                              >
+                            </div>
+                          </fieldset>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="clearfix"></div>
+            </div>
+            <div class="panel-collapse collapse in">
+              <div class="portlet-body mapContainer">
+                <div class="btn-group-vertical">
+                  <button
+                    id="zoomInRt"
+                    data-zoom="in"
+                    type="button"
+                    class="btn btn-default mapZoomBttn"
+                  >
+                    +
+                  </button>
+                  <button
+                    id="zoomOutRt"
+                    data-zoom="out"
+                    type="button"
+                    class="btn btn-default mapZoomBttn"
+                  >
+                    -
+                  </button>
+                </div>
+                <div id="mapRt"></div>
+
+                <div class="tableMargin" id="tableRt" style="display: none">
+                  <table
+                    id="dataTableRt"
+                    class="table table-striped table-bordered nowrap"
+                    cellspacing="0"
+                    style="width: 100%"
+                  ></table>
+                </div>
+
+                <!--<img src="img/map.jpg" alt="United States Map" class="usaMap">-->
+              </div>
+            </div>
+          </div>
+          <!-- /Portlet -->
+        </div>
+        <!-- end col -->
+        <!-- Horizontal Legend -->
+        <div id="mapLegendRt">
+          <h4 class="footerTitle" id="legendTitleRt">Footer Title</h4>
+          <p class="footerSubtitle" id="legendSubtitleRt"></p>
+          <!-- Horizontal Legend Ends -->
+          <!-- Horizontal Legend -->
+          <div id="legendRt" class="legendWrapper"></div>
+          <!-- Horizontal Legend Ends -->
+          <!-- Footnotes -->
+          <div id="hivNotesRt" style="display: none" class="footnotesTxt"></div>
+          <!-- Footnotes Ends-->
+        </div>
+      </div>
+      <!-- Pane2 Content Ends -->
+      <!-- ================== -->
+      <!-- Footer Start -->
+      <footer>
+        <nav class="social-media">
+          <div class="container">
+            <ul class="nav nav-pills">
+              <li>
+                <a
+                  href="https://www.cdc.gov/Other/emailupdates/"
+                  data-original-title=""
+                  title=""
+                  ><span class="sprite-24-govd"></span
+                  ><span class="tp-sr-only">Email</span></a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://www.facebook.com/CDC"
+                  target="_blank"
+                  data-original-title=""
+                  title=""
+                  ><span class="sprite-24-facebook"></span
+                  ><span class="tp-sr-only">Recommend</span></a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://twitter.com/CDCgov"
+                  target="_blank"
+                  data-original-title=""
+                  title=""
+                  ><span class="sprite-24-twitter"></span
+                  ><span class="tp-sr-only">Tweet</span></a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://www.youtube.com/user/CDCstreamingHealth"
+                  target="_blank"
+                  data-original-title=""
+                  title=""
+                  ><span class="sprite-24-youtube"></span
+                  ><span class="tp-sr-only">YouTube</span></a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://instagram.com/CDCgov/"
+                  target="_blank"
+                  data-original-title=""
+                  title=""
+                  ><span class="sprite-24-instagram"></span
+                  ><span class="tp-sr-only">Instagram</span></a
+                >
+              </li>
+            </ul>
+            <ul class="nav nav-pills">
+              <li>
+                <a
+                  href="https://www2c.cdc.gov/podcasts/"
+                  data-original-title=""
+                  title=""
+                  ><span class="sprite-24-listen"></span
+                  ><span class="tp-sr-only">Listen</span></a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://www.cdc.gov/cdctv"
+                  data-original-title=""
+                  title=""
+                  ><span class="sprite-24-watch"></span
+                  ><span class="tp-sr-only">Watch</span></a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://www2c.cdc.gov/podcasts/rss.asp"
+                  data-original-title=""
+                  title=""
+                  ><span class="sprite-24-rss"></span
+                  ><span class="tp-sr-only">RSS</span></a
+                >
+              </li>
+            </ul>
+          </div>
+        </nav>
+        <div class="container-fluid">
+          <div class="row">
+            <div class="col-xs-5 col-sm-5 col-md-12">
+              <nav class="cdc-links">
+                <div class="container">
+                  <ul class="nav nav-pills">
+                    <li><h6 class="hidden-md hidden-lg">ABOUT</h6></li>
+                    <li>
+                      <a
+                        href="https://www.cdc.gov/about/default.htm"
+                        data-original-title=""
+                        title=""
+                        >About CDC</a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        href="https://jobs.cdc.gov/"
+                        data-original-title=""
+                        title=""
+                        >Jobs</a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        href="https://www.cdc.gov/funding/"
+                        data-original-title=""
+                        title=""
+                        >Funding</a
+                      >
+                    </li>
+                  </ul>
+                  <ul class="nav nav-pills">
+                    <li><h6 class="hidden-md hidden-lg">LEGAL</h6></li>
+                    <li>
+                      <a
+                        href="https://www.cdc.gov/Other/policies.html"
+                        data-original-title=""
+                        title=""
+                        >Policies</a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        href="https://www.cdc.gov/Other/privacy.html"
+                        data-original-title=""
+                        title=""
+                        >Privacy</a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        href="https://www.cdc.gov/od/foia/"
+                        data-original-title=""
+                        title=""
+                        >FOIA</a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        href="https://www.cdc.gov/eeo/nofearact/index.htm"
+                        data-original-title=""
+                        title=""
+                        >No Fear Act</a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        href="https://oig.hhs.gov/"
+                        class="no-link"
+                        data-original-title=""
+                        title=""
+                        >OIG</a
+                      >
+                    </li>
+                  </ul>
+                </div>
+              </nav>
+            </div>
+            <div class="col-xs-7 col-sm-7 col-md-12">
+              <div class="cdc-contact">
+                <div class="container">
+                  <div class="row">
+                    <div class="col-xs-12 col-sm-12 col-md-6">
+                      <div class="cdc-local">
+                        <section>
+                          <address
+                            class="address"
+                            itemscope="itemscope"
+                            itemtype="www.schema.org/Organization"
+                          >
+                            <span
+                              class="value"
+                              itemprop="address"
+                              itemscope="itemscope"
+                              itemtype="www.schema.org/PostalAddress"
+                            >
+                              <span itemprop="streetAddress"
+                                >1600 Clifton Road</span
+                              >
+                              <span itemprop="addressLocality">Atlanta</span>,
+                              <span itemprop="addressRegion">GA</span>
+                              <span itemprop="postalCode">30329-4027</span>
+                              <span itemprop="addressCountry">USA</span> </span
+                            ><br />
+                            <span class="value" itemprop="telephone"
+                              >800-CDC-INFO (800-232-4636)</span
+                            >,
+                            <span class="value" itemprop="telephone"
+                              >TTY: 888-232-6348</span
+                            ><br />
+                            <span
+                              class="value"
+                              itemprop="contactPoint"
+                              itemscope="itemscope"
+                              itemtype="www.schema.org/ContactPoint"
+                            >
+                              <span itemprop="url"
+                                ><a
+                                  href="https://wwwn.cdc.gov/dcs/RequestForm.aspx"
+                                  class="default no-link"
+                                  data-original-title=""
+                                  title=""
+                                  >Email CDC-INFO</a
+                                ></span
+                              >
+                            </span>
+                          </address>
+                        </section>
+                      </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-12 col-md-6">
+                      <div class="cdc-url text-right">
+                        <section>
+                          <address
+                            class="address"
+                            itemscope="itemscope"
+                            itemtype="www.schema.org/Organization"
+                          >
+                            <span
+                              class="value"
+                              itemprop="contactPoint"
+                              itemscope="itemscope"
+                              itemtype="www.schema.org/ContactPoint"
+                            >
+                              <span itemprop="url"
+                                ><a
+                                  href="https://www.hhs.gov/"
+                                  class="no-link"
+                                  data-original-title=""
+                                  title=""
+                                  >U.S. Department of Health &amp; Human
+                                  Services</a
+                                ></span
+                              > </span
+                            ><br />
+                            <span
+                              class="value"
+                              itemprop="contactPoint"
+                              itemscope="itemscope"
+                              itemtype="www.schema.org/ContactPoint"
+                            >
+                              <span itemprop="url"
+                                ><a
+                                  href="https://www.hhs.gov/open/"
+                                  class="no-link"
+                                  data-original-title=""
+                                  title=""
+                                  >HHS/Open</a
+                                ></span
+                              > </span
+                            ><br />
+                            <span
+                              class="value"
+                              itemprop="contactPoint"
+                              itemscope="itemscope"
+                              itemtype="www.schema.org/ContactPoint"
+                            >
+                              <span itemprop="url"
+                                ><a
+                                  href="https://www.usa.gov/"
+                                  class="no-link"
+                                  data-original-title=""
+                                  title=""
+                                  >USA.gov</a
+                                ></span
+                              >
+                            </span>
+                          </address>
+                        </section>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </footer>
+      <!-- Footer Ends -->
+    </section>
+    <!-- Main Content Ends -->
+
+    <div class="graspmodal"></div>
+    <!--4/11/18 moved it here because the script is loaded before the <device-indicator> is rendered, so document.querySelector ("#device-indicator") returns null in IE when using window.open. -->
+    <script src="Scripts/main.bundle.js"></script>
+  </body>
+</html>

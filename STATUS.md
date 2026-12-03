@@ -10,7 +10,7 @@ Access test. No source list has been fixed. No collector, snapshot, or dataset c
 
 ## Finished
 
-23 of 61 candidate rows have been investigated: 19 Ready, three Deferred and one awaiting Luke.
+26 of 61 candidate rows have been investigated: 20 Ready, four Deferred and two awaiting Luke for the primary route.
 
 - [Row 1: Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk](access_test/row_01/record.md). Ready. Four file requests returned data.
 - [Row 2: Census county population estimates](access_test/row_02/record.md). Ready by bulk file. The main workbook and the suggested extension for age, sex, and race returned data in separate tests. Neither file route needs a key.
@@ -39,7 +39,7 @@ Access test. No source list has been fixed. No collector, snapshot, or dataset c
 
 - [Row 21: DEA NFLIS-Drug public data](access_test/row_21/research_20261203T022819Z-35c5d659_32f1cda76e12/record.md). Needs Luke. The public archive index lists 16 years (2007–2022). The publication guide requires written authorization for distribution for a fee. Q-013 concerns free redistribution only. No account is needed for the ZIP.
 
-[`access_test/progress.json`](access_test/progress.json) indexes investigated rows. [`access_test/SUMMARY.md`](access_test/SUMMARY.md) lists all 61 candidates. Rows 24 through 61 remain untested. Two suggested extensions remain uninvestigated: rows 36 and 46.
+[`access_test/progress.json`](access_test/progress.json) indexes investigated rows. [`access_test/SUMMARY.md`](access_test/SUMMARY.md) lists all 61 candidates. Rows 27 through 61 remain untested. Two suggested extensions remain uninvestigated: rows 36 and 46.
 
 ## Recovery
 
@@ -74,6 +74,10 @@ The previous run stopped on the HUD User API token exposure in `da57bab`. The CD
 - **[DEA ARCOS retail drug summary reports](access_test/row_22/research_20261203T022819Z-35c5d659_13c714513598/record.md) — Ready.** The 2024 PDF covers four quarters and 55 jurisdictions in its ZIP-prefix section; buprenorphine is absent as documented. The obsolete directory returned a 404 message with HTTP 200. The guessed HTML file returned 404; the Diversion and DEA robots leads returned 404 and 403. DOJ public-domain terms apply. Use the official PDF index. Verify the 2025 quarters and latest publication dated before January 2017.
 - **[CBP nationwide drug seizures](access_test/row_23/research_20261203T022819Z-35c5d659_e09f04be5661/record.md) — Ready.** The CSV labeled FY22–FY25 contains only FY2023–FY2025. It reports event counts and pounds for 21 field offices and 20 sectors, not counties. CBP permits reuse with source credit requested. Robots excludes two earlier CSV paths and the dictionary. Neither catalog provided an alternative. The dashboard-host robots and two U.S. Code leads returned 404; GovInfo supplied the fiscal-calendar documentation. Verify the months in allowed editions; do not automate requests for the prohibited paths.
 
+- **[CDC AtlasPlus](access_test/row_24/research_20261203T022819Z-35c5d659_105df0643213/record.md) — Needs Luke.** The two CDC program page leads returned HTTP 403, an exact-title historical file search timed out and the data portal had no catalog match. The GIS application and technical notes worked. The worker reached its call limit before making either numerical test. Routine citation and non-endorsement are approved, not the substantive-content and free-source notice clauses for these products. After a favorable ruling, test one county HIV diagnosis export and one state acute hepatitis C export separately. Preserve all suppression and unavailable markers.
+- **[State drug policy dates, from PDAPS and from RAND-USC OPTIC](access_test/row_25/research_20261203T022819Z-35c5d659_e81f99eafd70/record.md) — Deferred.** PDAPS terms limit use to non-commercial purposes; this route is Out. No policy data were requested. RAND’s project, robots and terms pages returned HTTP 403. An OPTIC host failed DNS and a USC search timed out. The USC partner confirmed the collaboration but not the four data products or their licenses. Two USC request intervals were 5.40 and 3.22 seconds against a 10-second crawl delay. The probe now enforces the documented interval for sequential requests. Use the linked USC OPTIC research index to identify a dated release and check its terms before any data test.
+- **[CMS NPPES provider registry](access_test/row_26/research_20261203T022819Z-35c5d659_2880855c15ca/record.md) — Ready.** The public API returned one organization, a practice ZIP and a specialty taxonomy. Three current bulk headers succeeded. Two December 2025 filenames and an October 2026 lead returned 404. The bulk FAQ and NPI leads returned 404, the enrollment FAQ and registry pages were application shells, and the HHS catalog found no matching release. A local redaction-path error interrupted the first CMS dissemination page capture; a corrected request succeeded. The product notice discusses sharing and recommends limiting displayed fields after deactivation. It does not establish historical coverage. Look for an official historical edition index; do not reconstruct past locations or specialties from current records.
+
 Luke’s operator controls at `0644590` approve ordinary attribution, source citation and non-endorsement conditions. Record and observe those conditions. They do not, on their own, require another permission request.
 
 ## In progress
@@ -82,31 +86,31 @@ Q-001 through Q-012 have been acted on. No owner-supplied access test evidence i
 
 ## Blocked work
 
-[Q-014](QUESTIONS.md#q-014-open) concerns only the historical CBP attachments, not the working CSV route. [Q-013](QUESTIONS.md#q-013-open) blocks public use of the DEA NFLIS-Drug ZIP route. Rows 15, 19 and 20 remain technically Deferred.
+[Q-014](QUESTIONS.md#q-014-open) concerns only the historical CBP attachments, not the working CSV route. [Q-013](QUESTIONS.md#q-013-open) blocks public use of the DEA NFLIS-Drug ZIP route. Rows 15, 19, 20 and 25 remain technically Deferred.
 
 [Q-001](QUESTIONS.md#q-001-ruled) declines the separate Census Data API agreement for row 2. No Census API key is needed. Ask again only if a collection-period vintage exists only through the API. Collection waits for Luke to fix the source list.
 
 ## Next work
 
-Test CDC AtlasPlus, the two state policy products in row 25 and the CMS NPPES provider registry next. The CDC WONDER droplet and coverage limitations remain separate technical work. Collection still waits for the fixed-source-list ruling.
+Test untouched candidates starting with HRSA shortage area designations. Choose independent hosts where possible. The CDC WONDER droplet and coverage limitations remain separate technical work. Collection still waits for the fixed-source-list ruling.
 
 <!-- substancenet-supervisor-status:start -->
 ## Supervisor Status
 
 - **State:** running
 - **Run:** 20261203T022819Z-35c5d659
-- **Updated (UTC):** 2026-12-03T02:52:44.417368+00:00
-- **Completed work units:** 2
-- **Source progress:** 20/61 investigated; 17 Ready; 2 Deferred; 1 Needs Luke; 0 No route; 0 Out
+- **Updated (UTC):** 2026-12-03T02:58:41.521732+00:00
+- **Completed work units:** 3
+- **Source progress:** 23/61 investigated; 19 Ready; 3 Deferred; 1 Needs Luke; 0 No route; 0 Out
 - **Run report path:** results/20261203T022819Z-35c5d659.md
-- **Run API estimate:** $7.225526
-- **Project API estimate:** $69.911030
+- **Run API estimate:** $9.416455
+- **Project API estimate:** $72.101959
 
 **Latest source investigations (subject to coordinator review)**
 
-Row 20: complete. Recommend Deferred. Official HHS metadata document annual TEDS admissions reports for 2017–2022 and confirm state-level reporting, but do not verify metropolitan-area coverage or releases for 2023–2025. SAMHSA’s report, detailed tables, migrated SAMHDA study, and product terms lead returned HTTP 403. No numerical sample was requested because product terms and a direct file URL were not established. All 18 saved responses passed provenance and size checks, and all 22 artifacts passed the credential-pattern scan. Retry when an official attachment or codebook is found or access changes.
-Row 22: complete. Recommend Ready for the official DEA bulk PDF route. The Department of Justice public-domain policy applies; the ARCOS-specific notices state no separate reuse restriction. The smallest relevant PDF, the 2024 report, returned HTTP 200 and passed validation: 4,905,620 bytes, 178 pages, six report sections, and 55 state and territory codes in the ZIP3 section. It contains four quarterly columns and omits buprenorphine as DEA notes. HEAD requests confirmed nine linked reporting years from 2017 through 2025, totaling 128,675,252 advertised bytes, plus a 2016 reporting-year file. The exact quarters in the 2025 PDF and the latest publication dated before January 2017 remain unverified. Seven HTML originals were quarantined outside the worktrees; only labeled sanitized copies are available for import. Hash, size, and credential scans passed.
-Row 23: complete. Recommend Ready for the public CBP bulk CSV route. After reviewing CBP’s public-domain notice and robots rules, the test returned an original 778,350-byte CSV with 7,337 rows, 21 Office of Field Operations field offices, and 20 U.S. Border Patrol sectors. The measures are event counts and aggregate pounds. The file is labeled FY22–FY25 but contains all 12 months of FY2023–FY2025 and no FY2022 rows. No county attribution or source-value changes were made. The newest listed release is FY24–FY27 through October. CBP robots rules disallow the two oldest listed CSV paths and the data dictionary; neither federal catalog identified an alternative. Earlier observations and October–December 2025 remain unverified. All 19 saved responses passed provenance, size, and hash checks, and the artifact scan found zero credential-pattern matches.
+Row 24: partial. Source API-call limit reached. Preserved artifacts require review.
+Row 25: complete. Recommend Deferred for row 25. PDAPS lists all four topics, but its default CC BY-NC 3.0 license puts that route Out. No product-specific exception was found in the documentation reviewed. Temple documents naloxone coverage through January 2022 and Good Samaritan coverage through January 2023. Its PDMP and recreational cannabis pages give publication dates but do not establish observation coverage. RAND returned HTTP 403 for the project page and both terms leads. USC confirmed the OPTIC collaboration but did not establish a dated release, download route, or product license for any of the four topics. No policy data were requested and no terms were accepted. All 22 saved bodies matched their recorded hashes and sizes. Two USC request intervals fell short of the stated 10-second crawl delay; the saved probe now enforces that delay for future sequential requests.
+Row 26: complete. Recommend Ready for current access only. The public CMS NPPES API returned one active organization with a practice ZIP and primary specialty taxonomy. Current monthly, weekly, and deactivation ZIP headers returned HTTP 200; the monthly ZIP is 1,130,479,129 bytes. No bulk data were downloaded. Both December 2025 filename variants and the October 2026 filename lead returned HTTP 404. No 2017–2025 snapshot or pre-2017 baseline was verified. Current records cannot reconstruct historical provider locations or specialties. CMS’s dissemination notice and bulk readme were readable; no separate readable bulk FAQ was found. Offline provenance, size, API response, and credential checks passed. Two website originals were quarantined, and only labeled sanitized copies are available for import.
 
 **Reason**
 

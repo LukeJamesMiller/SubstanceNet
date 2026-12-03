@@ -1,0 +1,12 @@
+{
+  "address": "https://search.cdc.gov/srch/internet/browse2?wt=json&q=%22AtlasPlus%22+AND+%22diagnoses%22+AND+%28%22county%22+OR+%22suppressed%22%29&rows=15&fl=title%2Curl%2Cdescription%2Cdate",
+  "method": "GET",
+  "user_agent": "SubstanceNet-collector (research dataset; University of Missouri-Kansas City)",
+  "utc": "2026-12-03T02:55:22+00:00",
+  "status": 200,
+  "content_type": "application/json;charset=utf-8",
+  "content_length": null,
+  "bytes": 53040,
+  "sha256": "6ca93fb49bed7e1b969429f15d62709bd7754cc9b22b159306f76a107de7158a",
+  "body": "search-hiv.body"
+}
