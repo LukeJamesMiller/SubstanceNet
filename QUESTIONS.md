@@ -558,4 +558,5 @@ Blocked: Verification of CAINC35 access, size and coverage. No credential is req
 
 Done meanwhile: Checked the permitted archive index, 77-entry iTable menu and same-release county workbook. The archive index redirected to an excluded path. The workbook contains per capita income, not CAINC35. The county income and real GDP tests remain valid.
 
-Ruling:
+Ruling: (a).  It's here. https://github.com/LukeJamesMiller/SubstanceNet/blob/main/CAINC35.zip 
+Accessed 202612031350.
