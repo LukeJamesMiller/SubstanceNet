@@ -96,8 +96,20 @@ source list or permission to bypass a phase gate. Preserve the required owner
 approval of the fixed source list before collection, along with all later
 parameter decisions, actual-evidence requirements, and scientific criteria.
 Use credentials only through the environment. Preserve existing work and
-history. All coordinator and worker usage shares the existing spending ledger,
-with the configured limits of $50 per run and $300 for the project.
+history. All coordinator and worker usage shares the existing cumulative spending
+ledger. The current supervisor invocation sets the authoritative run
+budget, cumulative project budget, and duration. Those settings supersede
+numeric limits stated in older instructions.
+
+Continue authorized, unblocked collection while the supervisor permits
+further work. Do not voluntarily pause because spending approaches an
+earlier run limit or because a batch or individual source is finished.
+Return continue while another authorized, executable batch remains.
+
+Let the supervisor enforce its configured spending and time limits.
+If all remaining work actually requires owner action or unavailable
+access, document those specific blockers and stop. Preserve completed
+work and the cumulative spending ledger.
 <!-- substancenet-throughput-override:end -->
 
 
