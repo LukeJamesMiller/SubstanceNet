@@ -178,7 +178,19 @@ Blocked: The row 10 data test. This decision concerns the named county table, no
 
 Done meanwhile: Verified the publisher's 17-column profile, technical notes and suggested citations. The current profile contains 235,800 records with ending dates from January 2020 through March 2026. The 2025 metadata cited January 2015, but it does not supply the missing county records. The CSV export answered a header request. No mortality values were requested from the data API.
 
-Ruling:
+Ruling: Approved. I authorize SubstanceNet to access, analyze, redistribute
+and publish row 10, CDC VSRR Provisional County-Level Drug Overdose
+Death Counts, dataset gb4e-yj24.
+
+Comply with the non-endorsement condition: do not imply that CDC,
+NCHS or another government agency endorses SubstanceNet or its
+findings. Include the source citation and preserve the provisional
+labels, suppression markers, completeness information and caveats.
+
+Proceed with the one-county, one-12-month-ending-period access test
+and the coverage check. Attribution and non-endorsement are accepted
+conditions and do not require another permission request. Record
+the actual results in STATUS.md and the row-10 access record.
 
 ## Q-010 (open)
 
@@ -199,4 +211,18 @@ Blocked: Verification of the county exports for overdose deaths by drug type, al
 
 Done meanwhile: The [eight requests](access_test/row_09/requests-q005.json) all returned HTTP 403. The three form entry pages returned HTML denials before an agreement or a query could be submitted. No mortality data were obtained.
 
-Ruling:
+Ruling: Approved. Use the supplied three original CDC WONDER exports and
+their provenance in access_test/row_09/q010_browser_20261203/ as
+external browser access-test evidence under Q-005.
+
+Validate the files and SHA-256 hashes, register them in the row-9
+access record, update STATUS.md, and close Q-010. No owner-performed
+browser export is needed for these three tests. The county, year
+and drug-type selections are test inputs only.
+
+Retain the droplet's earlier HTTP 403 results as technical failures
+of that route. The browser success does not establish unattended
+collection from the droplet or complete 2017–2025 coverage. Record
+those remaining technical tasks separately and continue other
+unblocked work. Do not reopen Q-005 or request the same authorization
+again.
