@@ -20,7 +20,7 @@ All 61 sources were assessed. Under Q-034, 52 Ready sources are selected. None o
 - [Row 30](access_test/row_30/research_20261203T210841Z-8a6345a0_37343e1fddc4/supplement.md): The migrated 2024 directory returned HTTP 403 before revealing an Excel link or applicable notices. No historical addresses or facility services were retrieved. Wait for a publisher-confirmed attachment with notices or materially changed access.
 - [Row 60](access_test/row_60/research_20261203T210841Z-8a6345a0_698938926034/supplement.md): The example scripts refer back to HDX. Three historical resource lookups and the historical notes returned HTTP 404. The CC0 listing does not supply historical county-pair scores. Wait for a new publisher-confirmed historical file address or changed access. Do not substitute January 2026.
 
-Collection begins with the Census Gazetteer county file. For row 23, Luke should use the [CBP attachment list](https://www.cbp.gov/document/stats/nationwide-drug-seizures) to save the FY19–FY22 and FY20–FY23 CSVs and December 2022 dictionary unchanged under `manual/row_23/`, with public addresses and retrieval times (Q-014).
+Collection is in progress. Of 52 selected sources, one is partially collected and 51 have no snapshot files. No source has passed all collection checks. The Census Gazetteer county file collector fetched ten national archives for 2016–2025 (1,406,148 bytes) with sidecars and a [source manifest](snapshots/first-2025-12/row_06/manifest.json). All ten CRC and SHA-256 checks passed. Next: produce the lossless derived table, dictionary, issue list and update comparison; build row 1 for the vintage-specific county identifier checks. For row 23, Luke should use the [CBP attachment list](https://www.cbp.gov/document/stats/nationwide-drug-seizures) to save the FY19–FY22 and FY20–FY23 CSVs and December 2022 dictionary unchanged under `manual/row_23/`, with public addresses and retrieval times (Q-014).
 
 ## Historical access-test log
 
@@ -220,7 +220,7 @@ The owner uploaded `CAINC35.zip` in `ed6fd84`. It is 22,604,331 bytes. Do not co
 
 Q-020: Luke supplied the correct version 17 original. Its size and MD5 match Harvard Dataverse. The manual test passed. The retrieval time has no stated zone. Automated retrieval and other versions remain untested. Q-030 and Q-031 authorize public Release assets for rows 18 and 47 respectively, if selected. No live upload is authorized now. Q-032 (CMS Provider of Services file) and Q-033 (historical FCC Form 477) concern storage for collection only. Next, review the scale of the national FBI arrest and state incident archives against the retained selectors and 2024 receipts. Do not assume that the single Vermont file represents the national size. No fixed source list is approved.
 
-## Latest access-test findings
+## Later access-test findings (historical)
 
 - **Row 43:** The May 2018 guide identifies CHAS cost-burden measures but does not date the tested county layer. County metadata returned 404; the configuration returned an empty 200 and the HUD User sitemap an empty 202. The public-domain HUD GIS route stands. Seek a dated county release manifest rather than assigning the guide date. [Evidence](access_test/row_43/research_20261203T193537Z-9fe6a610_2f3b8a8a8914/supplement.md).
 

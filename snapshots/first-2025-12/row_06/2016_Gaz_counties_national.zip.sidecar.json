@@ -1,0 +1,35 @@
+{
+  "source_row": 6,
+  "source_name": "Census Gazetteer county file",
+  "source_address": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2016_Gazetteer/2016_Gaz_counties_national.zip",
+  "request": "GET; no query or form",
+  "retrieved_utc": "2026-12-03T21:19:44.253664+00:00",
+  "sha256": "da93c74abd07333dc79d5c0930eef3146af2417e1ecdd3aaff9bbfe09f8b8899",
+  "file_name": "2016_Gaz_counties_national.zip",
+  "file_bytes": 134171,
+  "release": "2016",
+  "status_in_source": "not stated",
+  "terms_file": [
+    {
+      "path": "access_test/row_04/evidence/open-gov.html",
+      "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_04/evidence/citation.html",
+      "sha256": "799b93deac114ef8cf7388545b0b17cd9f210004ff3674cde173df33c710361c",
+      "accepted": false
+    }
+  ],
+  "native_geography": "county",
+  "native_time_step": "per vintage",
+  "coverage_start": "2016",
+  "coverage_end": "2016",
+  "collector": {
+    "path": "collectors/census_gazetteer.py",
+    "commit": "1318f9218e1761b1204b18c80d148710f38d0ef8"
+  },
+  "snapshot": "first-2025-12",
+  "manual_steps": "none",
+  "notes": "Source: U.S. Census Bureau, Gazetteer Files. Coordinates are internal points."
+}
