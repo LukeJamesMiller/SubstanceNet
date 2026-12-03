@@ -6,7 +6,7 @@ Access test. No source list has been fixed. No collector, snapshot, or dataset c
 
 ## Finished
 
-Fourteen of 61 candidate rows have access records.
+Fifteen of 61 candidate rows have access records.
 
 - [Row 1: Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk](access_test/row_01/record.md). Ready. Four file requests returned data.
 - [Row 2: Census county population estimates](access_test/row_02/record.md). Ready by bulk file. The main workbook and the suggested extension for age, sex, and race returned data in separate tests. Neither file route needs a key.
@@ -23,7 +23,9 @@ Fourteen of 61 candidate rows have access records.
 - [Row 13: NCHS provisional COVID-19 deaths by county](access_test/row_13/record.md). Ready. The NCHS county-week API returned 1,998 deaths involving COVID-19 in Los Angeles County for the week ending January 9, 2021. The inventory has 3,142 county codes at each of 170 week ends, January 4, 2020 through April 1, 2023. Of 534,140 records, 145,641 lack a numerical COVID-19 count. Zero is a separate published value.
 - [Row 14: CDC opioid dispensing rates](access_test/row_14/record.md). Needs Luke. The publisher documents six county map years, 2019–2024. Its archive sitemap lists annual county pages through 2020. A table-specific reuse finding and the first numerical test wait on Q-011.
 
-[`access_test/progress.json`](access_test/progress.json) indexes investigated rows. [`access_test/SUMMARY.md`](access_test/SUMMARY.md) lists all 61 candidates. Rows 15 through 61 remain untested. Two suggested extensions remain uninvestigated: rows 36 and 46.
+- [Row 15: CDC buprenorphine and naloxone dispensing rates](access_test/row_15/record.md). Needs Luke. Both state maps cover six annual periods, 2019–2024. Neither map description identifies a county table. The reuse notices and numerical tests wait on Q-012.
+
+[`access_test/progress.json`](access_test/progress.json) indexes investigated rows. [`access_test/SUMMARY.md`](access_test/SUMMARY.md) lists all 61 candidates. Rows 16 through 61 remain untested. Two suggested extensions remain uninvestigated: rows 36 and 46.
 
 ## Recovery
 
@@ -42,25 +44,23 @@ The previous run stopped on the HUD User API token exposure in `da57bab`. The CD
 
 - **CDC opioid dispensing rates:** the current map, legacy index, both CDC website policies, CDC website robots, and CDC Stacks search and robots returned HTTP 403. The archive index and CDC Search robots returned 404. CDC Search documents a 2019–2024 county web table, not a bulk file or API. Its indexed reuse policy distinguishes licensed material and limits changes to CDC content. The product names IQVIA. Ordinary attribution and non-endorsement are approved; reuse of the county tables under these other conditions is not yet established. The CDC and HHS catalog searches and the syndication lookup did not establish another route. Three federal catalog HTML bodies were withheld by the publication guard. The CDC Archives sitemap lists 15 older county pages. No rate table was fetched. [Q-011](QUESTIONS.md#q-011-open) asks Luke to check table-specific notices and links in a signed-out browser before deciding whether a numerical test is permitted.
 
-- **CDC buprenorphine and naloxone dispensing rates:** the national overview, both CDC website policy pages and CDC website robots returned HTTP 403. Header requests for both state map pages also returned 403. CDC Search robots returned 404. CDC Search describes 50 states and the District of Columbia in both maps, 2019–2024. It does not identify a county table for either medicine. The portal and syndication searches found no matching numerical route. The agency materials policy excerpt includes substantive-content and free-availability requirements beyond the approved ordinary attribution and non-endorsement. Neither table’s own reuse notice was accessible. No state data export or data API request was made. Next, obtain the public table notices and links before testing either series.
+- **CDC buprenorphine and naloxone dispensing rates:** the national overview, both CDC website policy pages and CDC website robots returned HTTP 403. Header requests for both state map pages also returned 403. CDC Search robots returned 404. CDC Search describes 50 states and the District of Columbia in both maps, 2019–2024. It does not identify a county table for either medicine. The portal and syndication searches found no matching numerical route. The agency materials policy excerpt includes substantive-content and free-availability requirements beyond the approved ordinary attribution and non-endorsement. Neither table’s own reuse notice was accessible. No state data export or data API request was made. [Q-012](QUESTIONS.md#q-012-open) asks for a signed-out check of the table notices and links. Reassess the terms before testing either state series. See the [request log](access_test/row_15/record.md#request-log) for each response.
 
 Luke’s operator controls at `0644590` approve ordinary attribution, source citation and non-endorsement conditions. Record and observe those conditions. They do not, on their own, require another permission request.
 
 ## In progress
 
-Work unit 16 is testing row 15, CDC buprenorphine and naloxone dispensing rates.
-
 Q-001 through Q-010 have been acted on. No owner-supplied access test evidence is awaiting review.
 
 ## Blocked work
 
-[Q-011](QUESTIONS.md#q-011-open) blocks the CDC opioid dispensing rates terms finding and data test. It does not block another candidate.
+[Q-011](QUESTIONS.md#q-011-open) blocks the CDC opioid dispensing rates terms finding and data test. [Q-012](QUESTIONS.md#q-012-open) blocks the corresponding terms findings and numerical tests for the separate buprenorphine and naloxone state tables. Neither question blocks another candidate.
 
 [Q-001](QUESTIONS.md#q-001-ruled) declines the separate Census Data API agreement for row 2. No Census API key is needed. Ask again only if a collection-period vintage exists only through the API. Collection waits for Luke to fix the source list.
 
 ## Next work
 
-Test row 15, CDC buprenorphine and naloxone dispensing rates. It is the first untested candidate. The CDC WONDER droplet and coverage limitations remain separate technical work. Collection still waits for the fixed-source-list ruling.
+Test row 16, CMS Medicare Part D opioid prescribing rates by geography. It is the first untested candidate. The CDC WONDER droplet and coverage limitations remain separate technical work. Collection still waits for the fixed-source-list ruling.
 
 <!-- substancenet-supervisor-status:start -->
 ## Supervisor Status
