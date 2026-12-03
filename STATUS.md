@@ -228,28 +228,22 @@ All eight Deferred rows await new official routes or changed access. No owner ha
 <!-- substancenet-supervisor-status:start -->
 ## Supervisor Status
 
-- **State:** stopped
-- **Run:** 20261203T193537Z-9fe6a610
-- **Updated (UTC):** 2026-12-03T20:34:41.774591+00:00
-- **Completed work units:** 10
+- **State:** running
+- **Run:** 20261203T204137Z-1427b9ae
+- **Updated (UTC):** 2026-12-03T20:41:38.920189+00:00
+- **Completed work units:** 0
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Research recovery checkpoints:** /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T193537Z-9fe6a610/batch_0001.json, /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T193537Z-9fe6a610/batch_0002.json, /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T193537Z-9fe6a610/batch_0003.json, /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T193537Z-9fe6a610/batch_0004.json, /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T193537Z-9fe6a610/batch_0005.json, /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T193537Z-9fe6a610/batch_0006.json, /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T193537Z-9fe6a610/batch_0007.json, /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T193537Z-9fe6a610/batch_0008.json, /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T193537Z-9fe6a610/batch_0009.json, /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261203T193537Z-9fe6a610/batch_0010.json
-- **Ordinary work published:** 16 project publication operation(s) completed. Unfinished changes, if any, remain local.
-- **Run report path:** results/20261203T193537Z-9fe6a610.md
-- **Run API estimate:** $25.037460
+- **Ordinary work published:** No publication has been attempted in this run yet.
+- **Run report path:** results/20261203T204137Z-1427b9ae.md
+- **Run API estimate:** $0.000000
 - **Project API estimate:** $133.841168
-
-**Latest source investigations (subject to coordinator review)**
-
-Row 20: complete. The HHS history for rjf5-hf6f returned HTTP 200 with two metadata records. Both point to the same SAMHSA 2022 TEDS report page that previously returned HTTP 403. Neither supplies a direct distribution link or product reuse terms. Offline checks verified the response hash, size, record count, links, and request spacing. No failed URL was retried and no numerical data were requested. Row 20 remains Deferred pending a new official attachment or a material change in access.
-Row 30: complete. HHS returned two catalog change records for the 2024 SAMHSA substance use treatment directory, not historical facility listings. Both point to the same SAMHSA report page that previously returned HTTP 403. Neither provides a direct attachment or redistribution terms. The saved response passed offline verification, and the request started 21.08 seconds after the concurrent row 20 request. No failed endpoint was retried and no facility data were requested. Row 30 remains Deferred pending a new official annual attachment or changed access.
 
 **Reason**
 
-paused: Published work unit 10. Four HHS catalog change records for the SAMHSA admissions report and treatment facility directory pointed only to the previously inaccessible pages. None supplied a data file or reuse terms. Both sources remain Deferred pending a new official link or changed access. Of 61 candidates investigated, 53 are assessed: 52 Ready and one Out. Eight remain Deferred; none awaits Luke. No fixed source list was proposed, and collection did not begin.
+The manually initiated supervisor run is active.
 
 **Next action**
 
-Review recorded technical follow-up and source evidence, then initiate the next run. Existing approvals remain in force.
+See the project progress below and the current run report.
 
 <!-- substancenet-supervisor-status:end -->
