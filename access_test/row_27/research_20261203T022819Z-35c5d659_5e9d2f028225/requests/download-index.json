@@ -1,0 +1,16 @@
+{
+  "address": "https://data.hrsa.gov/data/download",
+  "method": "GET",
+  "utc": "2026-12-03T03:03:02+00:00",
+  "user_agent": "SubstanceNet-collector (research dataset; University of Missouri-Kansas City)",
+  "status": 200,
+  "Content-Type": "text/html; charset=utf-8",
+  "bytes": 486251,
+  "sha256": "e5e7448921531cef81c9ebc844e16b642fbbf624033e333307753ef3febe94db",
+  "quarantine": "substancenet-row27-quarantine-yl48s4bi",
+  "redaction_count": 2,
+  "sanitized_sha256": "3d0ff1e91d58a0da0cebe626413dda113f62593e153334fb357623f423cc454e",
+  "sanitized_bytes": 486273,
+  "redaction_method": "Replace both exact occurrences of the detected website credential with the redaction marker. The second occurrence was removed during offline review.",
+  "body_path": "evidence/download-index.sanitized.body"
+}

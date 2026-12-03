@@ -30,10 +30,10 @@ A dash means that the row has not been tested. A result applies to the access te
 | 24 | [CDC AtlasPlus](row_24/research_20261203T022819Z-35c5d659_105df0643213/record.md) | Interactive tables and Excel export; historical CSV lead | Nonroutine publication conditions | Owner decision needed on agency materials clauses | Neither numerical export requested | County HIV documented for 2008–2026, including 2017–2025; hepatitis notes describe 2023 | Not stated | Needs Luke | [Q-015](../QUESTIONS.md#q-015-open) |
 | 25 | [State drug policy dates, from PDAPS and from RAND-USC OPTIC](row_25/research_20261203T022819Z-35c5d659_e81f99eafd70/record.md) | PDAPS interactive site and file download; RAND-USC OPTIC unverified | PDAPS disclosure prompt or sign-in; OPTIC unknown | PDAPS Out: non-commercial; OPTIC undetermined | No policy data requested | PDAPS naloxone edition through Jan 1, 2022; Good Samaritan through Jan 1, 2023; no OPTIC coverage verified | Not stated | Deferred | None |
 | 26 | [CMS NPPES provider registry](row_26/research_20261203T022819Z-35c5d659_2880855c15ca/record.md) | Public API; monthly and weekly ZIPs; registry search | None on tested routes | No binding reuse restriction found in product materials | One current organization; three ZIP HEADs HTTP 200 | No verified monthly snapshot in 2017–2025 or preceding baseline | Current monthly ZIP 1,130,479,129 bytes; historical total unknown | Ready | None |
-| 27 | HRSA shortage area designations | — | — | — | Not tested | — | — | — | — |
+| 27 | [HRSA shortage area designations](row_27/research_20261203T022819Z-35c5d659_5e9d2f028225/record.md) | Bulk tables and boundaries; web form | No credential advertised | Warehouse catalog declares share-alike; file scope unclear | No designation data requested | Ten in-period notices; October 2024 workbooks identified, not tested | Two workbooks about 564 KB combined; total not stated | Needs Luke | [Q-016](../QUESTIONS.md#q-016-open) |
 | 28 | HRSA health center sites | — | — | — | Not tested | — | — | — | — |
-| 29 | CMS Provider of Services file | — | — | — | Not tested | — | — | — | — |
-| 30 | SAMHSA treatment facility listings | — | — | — | Not tested | — | — | — | — |
+| 29 | [CMS Provider of Services file](row_29/research_20261203T022819Z-35c5d659_c5757f3d645f/record.md) | Dated API and CSV | None | Public domain for all three catalog titles | One provider or laboratory for each file family in Q4 2025 | 30 QIES, 9 iQIES and 30 Clinical Laboratories quarterly labels in scope | Estimated 8.82 GB combined; largest confirmed in-period file 217,293,360 bytes | Ready | None |
+| 30 | [SAMHSA treatment facility listings](row_30/research_20261203T022819Z-35c5d659_9645a24ca7ae/record.md) | Directory files; current locator export; application-only API | Annual attachment unverified; application for current API | Annual file reuse terms unverified | Documentation only | Directory metadata for 2017–2024; no historical files tested | Not stated | Deferred | None |
 | 31 | HRSA Area Health Resources Files | — | — | — | Not tested | — | — | — | — |
 | 32 | CDC PLACES | — | — | — | Not tested | — | — | — | — |
 | 33 | Census Small Area Health Insurance Estimates | — | — | — | Not tested | — | — | — | — |
@@ -68,10 +68,11 @@ A dash means that the row has not been tested. A result applies to the access te
 
 ## What Luke must supply
 
-Two publication decisions and one manual historical access route need owner decisions. No credential is requested.
+Three publication decisions and one manual historical access route need owner decisions. No credential is requested.
 
 | Source | What is needed | Where to get it | Environment variable | Question |
 |---|---|---|---|---|
 | DEA NFLIS-Drug public data | Decide whether to publish the signed-out archives at no charge, retaining the fee condition | [DEA citation guide](https://www.nflis.deadiversion.usdoj.gov/nflisdata/docs/2k17NFLISCitationsGuide.pdf) | None | [Q-013](../QUESTIONS.md#q-013-open) |
 | CBP nationwide drug seizures | Decide whether to supply two historical releases and the dictionary by hand if selected | [CBP attachment list](https://www.cbp.gov/document/stats/nationwide-drug-seizures) | None | [Q-014](../QUESTIONS.md#q-014-open) |
 | CDC AtlasPlus | Decide whether to use the two released indicators under the substantive-content and free-source notice conditions | [CDC materials policy](https://www.cdc.gov/other/agencymaterials.html) | None | [Q-015](../QUESTIONS.md#q-015-open) |
+| HRSA shortage area designations | Decide whether to proceed under the warehouse share-alike condition | [HHS warehouse record](https://healthdata.gov/d/b9j7-b9an) | None | [Q-016](../QUESTIONS.md#q-016-open) |

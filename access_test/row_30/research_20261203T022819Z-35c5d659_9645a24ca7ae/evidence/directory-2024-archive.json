@@ -1,0 +1,411 @@
+{
+  "id" : "a5cf-hdbr",
+  "name" : "2024 National Directory of Drug and Alcohol Use Treatment Facilities - 4p2u-z9ym - Archive Repository",
+  "assetType" : "dataset",
+  "averageRating" : 0,
+  "createdAt" : 1753900738,
+  "description" : "This dataset tracks the updates made on the dataset \"2024 National Directory of Drug and Alcohol Use Treatment Facilities\" as a repository for previous versions of the data and metadata.",
+  "diciBackend" : false,
+  "displayType" : "table",
+  "downloadCount" : 25,
+  "hideFromCatalog" : true,
+  "hideFromDataJson" : true,
+  "locked" : false,
+  "newBackend" : true,
+  "numberOfComments" : 0,
+  "oid" : 41498267,
+  "provenance" : "official",
+  "publicationAppendEnabled" : false,
+  "publicationDate" : 1753900739,
+  "publicationGroup" : 19996578,
+  "publicationStage" : "published",
+  "rowIdentifierColumnId" : 615147839,
+  "rowsUpdatedAt" : 1757942232,
+  "rowsUpdatedBy" : "a9gh-n599",
+  "tableId" : 19996578,
+  "totalTimesRated" : 0,
+  "viewCount" : 162,
+  "viewLastModified" : 1753900740,
+  "viewType" : "tabular",
+  "approvals" : [ {
+    "reviewedAt" : 1753900740,
+    "reviewedAutomatically" : false,
+    "state" : "approved",
+    "submissionId" : 7014720,
+    "submissionObject" : "public_audience_request",
+    "submissionOutcome" : "change_audience",
+    "submittedAt" : 1753900739,
+    "targetAudience" : "public",
+    "workflowId" : 2688,
+    "reviewer" : {
+      "id" : "a9gh-n599",
+      "displayName" : "Tyler Service Account - HHS"
+    },
+    "submissionDetails" : {
+      "permissionType" : "READ"
+    },
+    "submissionOutcomeApplication" : {
+      "endedAt" : 1753900740,
+      "failureCount" : 0,
+      "startedAt" : 1753900740,
+      "status" : "success"
+    },
+    "submitter" : {
+      "id" : "a9gh-n599",
+      "displayName" : "Tyler Service Account - HHS"
+    }
+  } ],
+  "clientContext" : {
+    "clientContextVariables" : [ ],
+    "inheritedVariables" : { }
+  },
+  "columns" : [ {
+    "id" : 615147839,
+    "name" : "Update Date",
+    "dataTypeName" : "calendar_date",
+    "description" : "Date dataset was updated (in US Eastern time)",
+    "fieldName" : "update_date",
+    "position" : 1,
+    "renderTypeName" : "calendar_date",
+    "tableColumnId" : 160537105,
+    "cachedContents" : {
+      "non_null" : "2",
+      "largest" : "2025-09-05T20:15:55.000",
+      "null" : "0",
+      "top" : [ {
+        "item" : "2025-07-30T14:39:01.000",
+        "count" : "1"
+      }, {
+        "item" : "2025-09-05T20:15:55.000",
+        "count" : "1"
+      } ],
+      "smallest" : "2025-07-30T14:39:01.000",
+      "count" : "2",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 615147840,
+    "name" : "Days Since Update",
+    "dataTypeName" : "number",
+    "description" : "Days between updates (reported in whole days)",
+    "fieldName" : "days_since_update",
+    "position" : 2,
+    "renderTypeName" : "number",
+    "tableColumnId" : 160537106,
+    "cachedContents" : {
+      "non_null" : "2",
+      "largest" : "37",
+      "null" : "0",
+      "top" : [ {
+        "item" : "0",
+        "count" : "1"
+      }, {
+        "item" : "37",
+        "count" : "1"
+      } ],
+      "smallest" : "0",
+      "count" : "2",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 615147841,
+    "name" : "User",
+    "dataTypeName" : "text",
+    "description" : "User who made the update",
+    "fieldName" : "user",
+    "position" : 3,
+    "renderTypeName" : "text",
+    "tableColumnId" : 160537107,
+    "cachedContents" : {
+      "non_null" : "2",
+      "largest" : "",
+      "null" : "0",
+      "top" : [ {
+        "item" : "",
+        "count" : "2"
+      } ],
+      "smallest" : "",
+      "count" : "2",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 615147842,
+    "name" : "Rows",
+    "dataTypeName" : "number",
+    "description" : "Count of rows in the update",
+    "fieldName" : "rows",
+    "position" : 4,
+    "renderTypeName" : "number",
+    "tableColumnId" : 160537108,
+    "cachedContents" : {
+      "non_null" : "0",
+      "null" : "2",
+      "count" : "2",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 615147843,
+    "name" : "Row Change",
+    "dataTypeName" : "number",
+    "description" : "Difference in row count",
+    "fieldName" : "row_change",
+    "position" : 5,
+    "renderTypeName" : "number",
+    "tableColumnId" : 160537109,
+    "cachedContents" : {
+      "non_null" : "0",
+      "null" : "2",
+      "count" : "2",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 615147844,
+    "name" : "Columns",
+    "dataTypeName" : "number",
+    "description" : "Count of columns in the update",
+    "fieldName" : "columns",
+    "position" : 6,
+    "renderTypeName" : "number",
+    "tableColumnId" : 160537110,
+    "cachedContents" : {
+      "non_null" : "0",
+      "null" : "2",
+      "count" : "2",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 615147845,
+    "name" : "Column Change",
+    "dataTypeName" : "number",
+    "description" : "Difference in column count",
+    "fieldName" : "column_change",
+    "position" : 7,
+    "renderTypeName" : "number",
+    "tableColumnId" : 160537111,
+    "cachedContents" : {
+      "non_null" : "0",
+      "null" : "2",
+      "count" : "2",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 615147846,
+    "name" : "Metadata Published",
+    "dataTypeName" : "text",
+    "description" : "Metadata in update",
+    "fieldName" : "metadata_published",
+    "position" : 8,
+    "renderTypeName" : "text",
+    "tableColumnId" : 160537112,
+    "cachedContents" : {
+      "non_null" : "2",
+      "largest" : "{\"name\": \"2024 National Directory of Drug and Alcohol Use Treatment Facilities\", \"description\": \"TheNational Directory of Drug and AlcoholUseTreatment Facilities - 2024is a listing of federal, state, and local government facilities and private facilities that provide substance use treatment services. It includes treatment facilities that (1) are licensed, certified, or otherwise approved for inclusion in the Directory by their State Substance Use Agencies, and (2) responded to the 2023 National Substance Use and Mental Health Services Survey (N-SUMHSS). The information about each facility that appears in this Directory was provided by that facility in response to the 2023 N-SUMHSS. The N-SUMHSS is conducted annually by the Substance Abuse and Mental Health Services Administration (SAMHSA). The 2024 Directory is available in PDF and Excel formats.The Directory is ordered alphabetically by state, by city within each state, and by facility name within each city. Each facility listing includes codes that represent the services offered and other features of the facility, including codes that indicate services for hearing impaired and non-English-speaking clients. Codes are defined in a key shown on pages v-x of the PDF file and as a separate tab on the Excel version. Please note services offered by a particular facility may change over time. It is suggested to verify the information in this Directory when contacting a facility.\", \"additionalAccessPoints\": [{\"urls\": {\"View Data Source\": \"https://www.samhsa.gov/data/report/2024-national-directory-drug-and-alcohol-use-treatment\"}, \"description\": \"Visit the original government dataset for complete information, documentation, and data access.\", \"title\": \"Official Government Data Source\"}], \"Archive Repository\": \"https://healthdata.gov/d/a5cf-hdbr\", \"Contact Email\": \"SAMHSAInfo@samhsa.hhs.gov\", \"Contact Name\": \"SAMHSA\", \"Program Code\": \"009:061\", \"Publisher\": \"Substance Abuse and Mental Health Services Administration\", \"Bureau Code\": \"009:30\", \"Public Access Level\": \"public\", \"Type\": \"ArchivedData\", \"Owner\": \"SAMHSA\", \"Language\": \"en-US\", \"Access Rights\": \"Public - No restrictions on access\", \"View Data Source\": \"https://www.samhsa.gov/data/report/2024-national-directory-drug-and-alcohol-use-treatment\"}",
+      "null" : "0",
+      "top" : [ {
+        "item" : "{\"name\": \"2024 National Directory of Drug and Alcohol Use Treatment Facilities\", \"description\": \"TheNational Directory of Drug and AlcoholUseTreatment Facilities - 2024is a listing of federal, state, and local government facilities and private facilities that provide substance use treatment services. It includes treatment facilities that (1) are licensed, certified, or otherwise approved for inclusion in the Directory by their State Substance Use Agencies, and (2) responded to the 2023 National Substance Use and Mental Health Services Survey (N-SUMHSS). The information about each facility that appears in this Directory was provided by that facility in response to the 2023 N-SUMHSS. The N-SUMHSS is conducted annually by the Substance Abuse and Mental Health Services Administration (SAMHSA). The 2024 Directory is available in PDF and Excel formats.The Directory is ordered alphabetically by state, by city within each state, and by facility name within each city. Each facility listing includes codes that represent the services offered and other features of the facility, including codes that indicate services for hearing impaired and non-English-speaking clients. Codes are defined in a key shown on pages v-x of the PDF file and as a separate tab on the Excel version. Please note services offered by a particular facility may change over time. It is suggested to verify the information in this Directory when contacting a facility.\", \"additionalAccessPoints\": [{\"urls\": {\"View Data Source\": \"https://www.samhsa.gov/data/report/2024-national-directory-drug-and-alcohol-use-treatment\"}, \"description\": \"Visit the original government dataset for complete information, documentation, and data access.\", \"title\": \"Official Government Data Source\"}], \"Archive Repository\": \"https://healthdata.gov/d/a5cf-hdbr\", \"Contact Email\": \"SAMHSAInfo@samhsa.hhs.gov\", \"Contact Name\": \"SAMHSA\", \"Program Code\": \"009:061\", \"Publisher\": \"Substance Abuse and Mental Health Services Administration\", \"Bureau Code\": \"009:30\", \"Public Access Level\": \"public\", \"Type\": \"ArchivedData\", \"Owner\": \"SAMHSA\", \"Language\": \"en-US\", \"Access Rights\": \"Public - No restrictions on access\", \"View Data Source\": \"https://www.samhsa.gov/data/report/2024-national-directory-drug-and-alcohol-use-treatment\"}",
+        "count" : "1"
+      }, {
+        "item" : "{\"name\": \"2024 National Directory of Drug and Alcohol Use Treatment Facilities\", \"description\": \"TheNational Directory of Drug and AlcoholUseTreatment Facilities - 2024is a listing of federal, state, and local government facilities and private facilities that provide substance use treatment services. It includes treatment facilities that (1) are licensed, certified, or otherwise approved for inclusion in the Directory by their State Substance Use Agencies, and (2) responded to the 2023 National Substance Use and Mental Health Services Survey (N-SUMHSS). The information about each facility that appears in this Directory was provided by that facility in response to the 2023 N-SUMHSS. The N-SUMHSS is conducted annually by the Substance Abuse and Mental Health Services Administration (SAMHSA). The 2024 Directory is available in PDF and Excel formats.The Directory is ordered alphabetically by state, by city within each state, and by facility name within each city. Each facility listing includes codes that represent the services offered and other features of the facility, including codes that indicate services for hearing impaired and non-English-speaking clients. Codes are defined in a key shown on pages v-x of the PDF file and as a separate tab on the Excel version. Please note services offered by a particular facility may change over time. It is suggested to verify the information in this Directory when contacting a facility.\", \"additionalAccessPoints\": [{\"urls\": {\"View Data Source\": \"https://www.samhsa.gov/data/report/2024-national-directory-drug-and-alcohol-use-treatment\"}, \"description\": \"Visit the original government dataset for complete information, documentation, and data access.\", \"title\": \"Official Government Data Source\"}], \"Archive Repository\": \"https://healthdata.gov/d/a5cf-hdbr\", \"Contact Email\": \"SAMHSAInfo@samhsa.hhs.gov\", \"Contact Name\": \"SAMHSA\", \"Program Code\": \"009:061\", \"Publisher\": \"Substance Abuse and Mental Health Services Administration\", \"Bureau Code\": \"009:30\", \"Public Access Level\": \"public\", \"Harvest Source URI\": \"https://www.samhsa.gov/data/report/2024-national-directory-drug-and-alcohol-use-treatment\", \"Last Harvest Performed\": \"2025-07-14 08:37:24\", \"Harvest Source Title\": \"samhsa.gov\", \"Type\": \"ArchivedData\", \"Owner\": \"SAMHSA\", \"Language\": \"en-US\", \"Access Rights\": \"Public - No restrictions on access\", \"View Data Source\": \"https://www.samhsa.gov/data/report/2024-national-directory-drug-and-alcohol-use-treatment\"}",
+        "count" : "1"
+      } ],
+      "smallest" : "{\"name\": \"2024 National Directory of Drug and Alcohol Use Treatment Facilities\", \"description\": \"TheNational Directory of Drug and AlcoholUseTreatment Facilities - 2024is a listing of federal, state, and local government facilities and private facilities that provide substance use treatment services. It includes treatment facilities that (1) are licensed, certified, or otherwise approved for inclusion in the Directory by their State Substance Use Agencies, and (2) responded to the 2023 National Substance Use and Mental Health Services Survey (N-SUMHSS). The information about each facility that appears in this Directory was provided by that facility in response to the 2023 N-SUMHSS. The N-SUMHSS is conducted annually by the Substance Abuse and Mental Health Services Administration (SAMHSA). The 2024 Directory is available in PDF and Excel formats.The Directory is ordered alphabetically by state, by city within each state, and by facility name within each city. Each facility listing includes codes that represent the services offered and other features of the facility, including codes that indicate services for hearing impaired and non-English-speaking clients. Codes are defined in a key shown on pages v-x of the PDF file and as a separate tab on the Excel version. Please note services offered by a particular facility may change over time. It is suggested to verify the information in this Directory when contacting a facility.\", \"additionalAccessPoints\": [{\"urls\": {\"View Data Source\": \"https://www.samhsa.gov/data/report/2024-national-directory-drug-and-alcohol-use-treatment\"}, \"description\": \"Visit the original government dataset for complete information, documentation, and data access.\", \"title\": \"Official Government Data Source\"}], \"Archive Repository\": \"https://healthdata.gov/d/a5cf-hdbr\", \"Contact Email\": \"SAMHSAInfo@samhsa.hhs.gov\", \"Contact Name\": \"SAMHSA\", \"Program Code\": \"009:061\", \"Publisher\": \"Substance Abuse and Mental Health Services Administration\", \"Bureau Code\": \"009:30\", \"Public Access Level\": \"public\", \"Harvest Source URI\": \"https://www.samhsa.gov/data/report/2024-national-directory-drug-and-alcohol-use-treatment\", \"Last Harvest Performed\": \"2025-07-14 08:37:24\", \"Harvest Source Title\": \"samhsa.gov\", \"Type\": \"ArchivedData\", \"Owner\": \"SAMHSA\", \"Language\": \"en-US\", \"Access Rights\": \"Public - No restrictions on access\", \"View Data Source\": \"https://www.samhsa.gov/data/report/2024-national-directory-drug-and-alcohol-use-treatment\"}",
+      "count" : "2",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 615147847,
+    "name" : "Metadata Updates",
+    "dataTypeName" : "text",
+    "description" : "Metadata fields that changed since previous update",
+    "fieldName" : "metadata_updates",
+    "position" : 9,
+    "renderTypeName" : "text",
+    "tableColumnId" : 160537113,
+    "cachedContents" : {
+      "non_null" : "2",
+      "largest" : "{\"updates\": {}, \"additions\": {\"Harvest Source Title\": \"samhsa.gov\", \"Harvest Source URI\": \"https://www.samhsa.gov/data/report/2024-national-directory-drug-and-alcohol-use-treatment\", \"Last Harvest Performed\": \"2025-07-14 08:37:24\"}, \"deletions\": {}}",
+      "null" : "0",
+      "top" : [ {
+        "item" : "{\"updates\": {}, \"additions\": {}, \"deletions\": {}}",
+        "count" : "1"
+      }, {
+        "item" : "{\"updates\": {}, \"additions\": {\"Harvest Source Title\": \"samhsa.gov\", \"Harvest Source URI\": \"https://www.samhsa.gov/data/report/2024-national-directory-drug-and-alcohol-use-treatment\", \"Last Harvest Performed\": \"2025-07-14 08:37:24\"}, \"deletions\": {}}",
+        "count" : "1"
+      } ],
+      "smallest" : "{\"updates\": {}, \"additions\": {}, \"deletions\": {}}",
+      "count" : "2",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 615147848,
+    "name" : "Column Level Metadata",
+    "dataTypeName" : "text",
+    "description" : "Column level metadata in update",
+    "fieldName" : "column_level_metadata",
+    "position" : 10,
+    "renderTypeName" : "text",
+    "tableColumnId" : 160537114,
+    "cachedContents" : {
+      "non_null" : "2",
+      "largest" : "[]",
+      "null" : "0",
+      "top" : [ {
+        "item" : "[]",
+        "count" : "2"
+      } ],
+      "smallest" : "[]",
+      "count" : "2",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 615147849,
+    "name" : "Column Level Metadata Updates",
+    "dataTypeName" : "text",
+    "description" : "Column level metadata fields that changed since previous update",
+    "fieldName" : "column_level_metadata_updates",
+    "position" : 11,
+    "renderTypeName" : "text",
+    "tableColumnId" : 160537115,
+    "cachedContents" : {
+      "non_null" : "2",
+      "largest" : "[]",
+      "null" : "0",
+      "top" : [ {
+        "item" : "[]",
+        "count" : "2"
+      } ],
+      "smallest" : "[]",
+      "count" : "2",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 615147850,
+    "name" : "Archive Link",
+    "dataTypeName" : "url",
+    "description" : "Link to data that was updated",
+    "fieldName" : "archive_link",
+    "position" : 12,
+    "renderTypeName" : "url",
+    "tableColumnId" : 160537116,
+    "format" : { },
+    "subColumnTypes" : [ "url", "description" ]
+  } ],
+  "grants" : [ {
+    "inherited" : false,
+    "type" : "viewer",
+    "flags" : [ "public" ]
+  } ],
+  "metadata" : {
+    "rowIdentifier" : 615147839
+  },
+  "owner" : {
+    "id" : "taan-vh9z",
+    "createdAt" : 1614043008,
+    "displayName" : "HHS Office of the Chief Data Officer",
+    "screenName" : "HHS Office of the Chief Data Officer",
+    "type" : "team",
+    "members" : [ {
+      "id" : "6md3-j47u",
+      "createdAt" : 1627317712,
+      "displayName" : "Alec Blase",
+      "screenName" : "Alec Blase",
+      "teamId" : 1355175,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "8nk4-igws",
+      "createdAt" : 1608234263,
+      "displayName" : "Anthony.Caponiti@hhs.gov",
+      "profileImageUrlLarge" : "/api/users/8nk4-igws/profile_images/LARGE",
+      "profileImageUrlMedium" : "/api/users/8nk4-igws/profile_images/THUMB",
+      "profileImageUrlSmall" : "/api/users/8nk4-igws/profile_images/TINY",
+      "screenName" : "Anthony.Caponiti@hhs.gov",
+      "teamId" : 1355175,
+      "teamRole" : "owner",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "3vn2-zwg4",
+      "createdAt" : 1766070346,
+      "displayName" : "JESSE ISAACMAN-BECK",
+      "screenName" : "JESSE ISAACMAN-BECK",
+      "teamId" : 1355175,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "4tk6-ykfq",
+      "createdAt" : 1704727173,
+      "disabledAt" : 1752009823,
+      "displayName" : "M. Miles",
+      "screenName" : "M. Miles",
+      "teamId" : 1355175,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    } ]
+  },
+  "query" : { },
+  "rights" : [ "read" ],
+  "tableAuthor" : {
+    "id" : "taan-vh9z",
+    "createdAt" : 1614043008,
+    "displayName" : "HHS Office of the Chief Data Officer",
+    "screenName" : "HHS Office of the Chief Data Officer",
+    "type" : "team",
+    "members" : [ {
+      "id" : "6md3-j47u",
+      "createdAt" : 1627317712,
+      "displayName" : "Alec Blase",
+      "screenName" : "Alec Blase",
+      "teamId" : 1355175,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "8nk4-igws",
+      "createdAt" : 1608234263,
+      "displayName" : "Anthony.Caponiti@hhs.gov",
+      "profileImageUrlLarge" : "/api/users/8nk4-igws/profile_images/LARGE",
+      "profileImageUrlMedium" : "/api/users/8nk4-igws/profile_images/THUMB",
+      "profileImageUrlSmall" : "/api/users/8nk4-igws/profile_images/TINY",
+      "screenName" : "Anthony.Caponiti@hhs.gov",
+      "teamId" : 1355175,
+      "teamRole" : "owner",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "3vn2-zwg4",
+      "createdAt" : 1766070346,
+      "displayName" : "JESSE ISAACMAN-BECK",
+      "screenName" : "JESSE ISAACMAN-BECK",
+      "teamId" : 1355175,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "4tk6-ykfq",
+      "createdAt" : 1704727173,
+      "disabledAt" : 1752009823,
+      "displayName" : "M. Miles",
+      "screenName" : "M. Miles",
+      "teamId" : 1355175,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    } ]
+  },
+  "flags" : [ "default", "ownerMayBeContacted", "restorable", "restorePossibleForType" ]
+}

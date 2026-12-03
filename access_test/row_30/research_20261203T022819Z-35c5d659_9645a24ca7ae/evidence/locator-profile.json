@@ -1,0 +1,199 @@
+{
+  "id" : "rc4r-htat",
+  "name" : "Substance Abuse Treatment Facilities Locator",
+  "assetType" : "href",
+  "averageRating" : 0,
+  "createdAt" : 1613197612,
+  "description" : "<p>The Substance Abuse and Mental Health Services Administration (SAMHSA) provides on-line resource for locating drug and alcohol abuse treatment programs. The Substance Abuse Treatment Facility Locator lists:</p>\n<p>Private and public facilities that are licensed, certified, or otherwise approved for inclusion by their State substance abuse agency</p>\n<p>Treatment facilities administered by the Department of Veterans Affairs, the Indian Health Service and the Department of Defense.</p>\n<p>SAMHSA endeavors to keep the Locator current. All information in the Locator is completely updated each year, based on facility responses to SAMHSA's National Survey of Substance Abuse Treatment Services. The most recent complete update occurred on April 16, 2012 based on data collected as of March 31, 2011 in the National Survey of Substance Abuse Treatment Services. New facilities are added monthly. Updates to facility names, addresses, telephone numbers and services are made weekly, if facilities inform SAMHSA of changes.</p>",
+  "diciBackend" : false,
+  "displayType" : "href",
+  "downloadCount" : 0,
+  "hideFromCatalog" : false,
+  "hideFromDataJson" : false,
+  "locked" : false,
+  "newBackend" : false,
+  "numberOfComments" : 0,
+  "oid" : 36441806,
+  "provenance" : "official",
+  "publicationAppendEnabled" : false,
+  "publicationDate" : 1613197612,
+  "publicationGroup" : 18030300,
+  "publicationStage" : "published",
+  "rowsUpdatedAt" : 1613197612,
+  "tableId" : 18030300,
+  "totalTimesRated" : 0,
+  "viewCount" : 1740,
+  "viewLastModified" : 1690318033,
+  "viewType" : "href",
+  "approvals" : [ {
+    "reviewedAt" : 1613197613,
+    "reviewedAutomatically" : true,
+    "state" : "approved",
+    "submissionId" : 3232707,
+    "submissionObject" : "public_audience_request",
+    "submissionOutcome" : "change_audience",
+    "submittedAt" : 1613197613,
+    "targetAudience" : "public",
+    "workflowId" : 2688,
+    "submissionDetails" : {
+      "permissionType" : "READ"
+    },
+    "submissionOutcomeApplication" : {
+      "endedAt" : 1613197613,
+      "failureCount" : 0,
+      "startedAt" : 1613197613,
+      "status" : "success"
+    },
+    "submitter" : {
+      "id" : "x5jh-tg6w",
+      "displayName" : "Hiko Naito - TylerTech employee"
+    }
+  } ],
+  "clientContext" : {
+    "clientContextVariables" : [ ],
+    "inheritedVariables" : { }
+  },
+  "columns" : [ ],
+  "grants" : [ {
+    "inherited" : false,
+    "type" : "viewer",
+    "flags" : [ "public" ]
+  } ],
+  "metadata" : {
+    "additionalAccessPoints" : [ {
+      "urls" : {
+        "html" : "https://findtreatment.samhsa.gov/locator.html"
+      },
+      "title" : "HTML"
+    } ],
+    "custom_fields" : {
+      "Archive" : {
+        "Archive Repository" : "https://healthdata.gov/d/ubg2-ngj7"
+      },
+      "Common Core" : {
+        "Contact Email" : "mailto:HealthData@hhs.gov",
+        "Homepage" : "https://healthdata.gov/dataset/substance-abuse-treatment-facilities-locator",
+        "Contact Name" : "admin",
+        "Issued" : "2012-12-14",
+        "License" : "https://opendatacommons.org/licenses/odbl/1.0/",
+        "Program Code" : "009:068",
+        "Unique Identifier" : "c6c074c3-e676-48f1-be33-a412b846e7bb",
+        "Publisher" : "Substance Abuse & Mental Health Services Administration, Department of Health & Human Services",
+        "Is Quality Data" : true,
+        "Bureau Code" : "009:00",
+        "Public Access Level" : "public"
+      },
+      "Additional Info" : {
+        "Technical Documentation" : "http://findtreatment.samhsa.gov/TreatmentLocator/Locator_Tutorial.pdf",
+        "Agency Program URL" : "http://www.samhsa.gov/data/",
+        "Date Updated" : "2012-04-16 00:00:00",
+        "Date Released" : "2012-12-03 00:00:00",
+        "hd2-workflow-id" : "23940"
+      },
+      "Dataset Information" : {
+        "Author" : "Substance Abuse & Mental Health Services Administration",
+        "Granularity" : "Country"
+      }
+    }
+  },
+  "owner" : {
+    "id" : "taan-vh9z",
+    "createdAt" : 1614043008,
+    "displayName" : "HHS Office of the Chief Data Officer",
+    "screenName" : "HHS Office of the Chief Data Officer",
+    "type" : "team",
+    "members" : [ {
+      "id" : "6md3-j47u",
+      "createdAt" : 1627317712,
+      "displayName" : "Alec Blase",
+      "screenName" : "Alec Blase",
+      "teamId" : 1355175,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "8nk4-igws",
+      "createdAt" : 1608234263,
+      "displayName" : "Anthony.Caponiti@hhs.gov",
+      "profileImageUrlLarge" : "/api/users/8nk4-igws/profile_images/LARGE",
+      "profileImageUrlMedium" : "/api/users/8nk4-igws/profile_images/THUMB",
+      "profileImageUrlSmall" : "/api/users/8nk4-igws/profile_images/TINY",
+      "screenName" : "Anthony.Caponiti@hhs.gov",
+      "teamId" : 1355175,
+      "teamRole" : "owner",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "3vn2-zwg4",
+      "createdAt" : 1766070346,
+      "displayName" : "JESSE ISAACMAN-BECK",
+      "screenName" : "JESSE ISAACMAN-BECK",
+      "teamId" : 1355175,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "4tk6-ykfq",
+      "createdAt" : 1704727173,
+      "disabledAt" : 1752009823,
+      "displayName" : "M. Miles",
+      "screenName" : "M. Miles",
+      "teamId" : 1355175,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    } ]
+  },
+  "query" : { },
+  "rights" : [ "read" ],
+  "tableAuthor" : {
+    "id" : "taan-vh9z",
+    "createdAt" : 1614043008,
+    "displayName" : "HHS Office of the Chief Data Officer",
+    "screenName" : "HHS Office of the Chief Data Officer",
+    "type" : "team",
+    "members" : [ {
+      "id" : "6md3-j47u",
+      "createdAt" : 1627317712,
+      "displayName" : "Alec Blase",
+      "screenName" : "Alec Blase",
+      "teamId" : 1355175,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "8nk4-igws",
+      "createdAt" : 1608234263,
+      "displayName" : "Anthony.Caponiti@hhs.gov",
+      "profileImageUrlLarge" : "/api/users/8nk4-igws/profile_images/LARGE",
+      "profileImageUrlMedium" : "/api/users/8nk4-igws/profile_images/THUMB",
+      "profileImageUrlSmall" : "/api/users/8nk4-igws/profile_images/TINY",
+      "screenName" : "Anthony.Caponiti@hhs.gov",
+      "teamId" : 1355175,
+      "teamRole" : "owner",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "3vn2-zwg4",
+      "createdAt" : 1766070346,
+      "displayName" : "JESSE ISAACMAN-BECK",
+      "screenName" : "JESSE ISAACMAN-BECK",
+      "teamId" : 1355175,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "4tk6-ykfq",
+      "createdAt" : 1704727173,
+      "disabledAt" : 1752009823,
+      "displayName" : "M. Miles",
+      "screenName" : "M. Miles",
+      "teamId" : 1355175,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    } ]
+  },
+  "tags" : [ "drug and alcohol abuse treatment facilities", "health care providers" ],
+  "flags" : [ "default", "ownerMayBeContacted" ]
+}

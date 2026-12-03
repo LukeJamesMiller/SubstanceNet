@@ -1,0 +1,152 @@
+{
+  "results" :
+    [
+      {
+        "resource" :
+          {
+            "name" : "San Francisco Department of Public Health Substance Use Services",
+            "id" : "8535-zcjt",
+            "resource_name" : null,
+            "parent_fxf" : [],
+            "description" : "<strong>A. SUMMARY</strong> \nThis dataset includes data on a variety of substance use services funded by the San Francisco Department of Public Health (SFDPH). This dataset only includes Drug MediCal-certified residential treatment, withdrawal management, and methadone treatment. Other private non-Drug Medi-Cal treatment providers may operate in the city. Withdrawal management discharges are inclusive of anyone who left withdrawal management after admission and may include someone who left before completing withdrawal management. \n\nThis dataset also includes naloxone distribution from the SFDPH Behavioral Health Services Naloxone Clearinghouse and the SFDPH-funded Drug Overdose Prevention and Education program. Both programs distribute naloxone to various community-based organizations who then distribute naloxone to their program participants. Programs may also receive naloxone from other sources. Data from these other sources is not included in this dataset. \n\nFinally, this dataset includes the number of clients on medications for opioid use disorder (MOUD). \n\nThe number of people who were treated with methadone at a Drug Medi-Cal certified Opioid Treatment Program (OTP) by year is populated by the San Francisco Department of Public Health (SFDPH) Behavioral Health Services Quality Management (BHSQM) program. OTPs in San Francisco are required to submit patient billing data in an electronic medical record system called Avatar. BHSQM calculates the number of people who received methadone annually based on Avatar data. Data only from Drug MediCal certified OTPs were included in this dataset. \n\nThe number of people who receive buprenorphine by year is populated from the Controlled Substance Utilization Review and Evaluation System (CURES), administered by the California Department of Justice. All licensed prescribers in California are required to document controlled substance prescriptions in CURES. The Center on Substance Use and Health calculates the total number of people who received a buprenorphine prescription annually based on CURES data. Formulations of buprenorphine that are prescribed only for pain management are excluded.  \n\nPeople may receive buprenorphine and methadone in the same year, so you cannot add the Buprenorphine Clients by Year, and Methadone Clients by Year data together to get the total number of unique people receiving medications for opioid use disorder. \n\nFor more information on where to find treatment in San Francisco, visit <u><a href= \"https://findtreatment-sf.org/\">findtreatment-sf.org</a></u>.  \n\n<strong>B. HOW THE DATASET IS CREATED</strong> \nThis dataset is created by copying the data into this dataset from the SFDPH Behavioral Health Services Quality Management Program, the California Controlled Substance Utilization Review and Evaluation System (CURES), and the Office of Overdose Prevention. \n\n<strong>C. UPDATE PROCESS</strong> \nResidential Substance Use Treatment, Withdrawal Management, Methadone, and Naloxone data are updated quarterly with a 45-day delay. Buprenorphine data are updated quarterly and when the state makes this data available, usually at a 5-month delay. \n\n<strong>D. HOW TO USE THIS DATASET</strong> \nThroughout the year this dataset may include partial year data for methadone and buprenorphine treatment. As both methadone and buprenorphine are used as long-term treatments for opioid use disorder, many people on treatment at the end of one calendar year will continue into the next. For this reason, doubling (methadone), or quadrupling (buprenorphine) partial year data will not accurately project year-end totals.  \n\n<strong>E. RELATED DATASETS</strong> \n<u><a href=\"https://data.sfgov.org/d/ed3a-sn39\">Overdose-Related 911 Responses by Emergency Medical Services</a></u> \n<u><a href=\"https://data.sfgov.org/d/k4g8-b3sf\">Unintentional Overdose Death Rates by Race/Ethnicity</a></u> \n<u><a href=\"https://data.sfgov.org/d/jxrr-bmra\">Preliminary Unintentional Drug Overdose Deaths</a></u>",
+            "attribution" : "data.sfgov.org",
+            "attribution_link" : null,
+            "contact_email" : "no-reply@data.sf.gov",
+            "type" : "href",
+            "updatedAt" : "2026-11-21T04:01:27.000Z",
+            "createdAt" : "2026-09-02T04:01:53.000Z",
+            "metadata_updated_at" : "2026-11-21T04:01:27.000Z",
+            "data_updated_at" : "2026-09-02T04:01:53.000Z",
+            "page_views" :
+              {
+                "page_views_last_week" : 4,
+                "page_views_last_month" : 17,
+                "page_views_total" : 130,
+                "page_views_last_week_log" : 2.321928094887362,
+                "page_views_last_month_log" : 4.169925001442312,
+                "page_views_total_log" : 7.03342300153745
+              },
+            "columns_name" : [],
+            "columns_field_name" : [],
+            "columns_datatype" : [],
+            "columns_description" : [],
+            "columns_format" : [],
+            "download_count" : 0,
+            "provenance" : "official",
+            "lens_view_type" : "href",
+            "lens_display_type" : "href",
+            "locked" : false,
+            "backend" : "not_a_dataset",
+            "blob_mime_type" : null,
+            "hide_from_data_json" : true,
+            "publication_date" : "2026-09-02T04:01:53.000Z"
+          },
+        "classification" :
+          {
+            "categories" : [],
+            "tags" : [],
+            "domain_tags" : [ "untagged" ],
+            "domain_metadata" :
+              [
+                {
+                  "key" : "Archive_Archive-Repository",
+                  "value" : "https://healthdata.gov/d/k7xz-sxjk"
+                },
+                {
+                  "key" : "Common-Core_Contact-Email",
+                  "value" : "no-reply@data.sf.gov"
+                },
+                { "key" : "Common-Core_Last-Update", "value" : "2026-11-20" },
+                {
+                  "key" : "Common-Core_License",
+                  "value" : "http://opendatacommons.org/licenses/pddl/1.0/"
+                },
+                {
+                  "key" : "Common-Core_Public-Access-Level",
+                  "value" : "public"
+                },
+                {
+                  "key" : "Common-Core_Unique-Identifier",
+                  "value" : "https://data.sf.gov/api/views/ubf6-e57x"
+                },
+                {
+                  "key" : "Common-Core_Publisher",
+                  "value" : "City of San Francisco"
+                },
+                {
+                  "key" : "Common-Core_Homepage",
+                  "value" : "https://data.sf.gov/d/ubf6-e57x"
+                },
+                {
+                  "key" : "Common-Core_Theme",
+                  "value" : "Health and Social Services"
+                },
+                { "key" : "Common-Core_Issued", "value" : "2023-09-13" },
+                { "key" : "Common-Core_Contact-Name", "value" : "OpenData" },
+                {
+                  "key" : "Harvest-Source_Is-Harvested-Data",
+                  "value" : "Yes"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-URI",
+                  "value" : "https://data.sfgov.org/data.json"
+                },
+                {
+                  "key" : "Harvest-Source_Harvest-Source-Title",
+                  "value" : "data.sfgov.org"
+                },
+                {
+                  "key" : "Harvest-Source_Last-Harvest-Performed",
+                  "value" : "2026-11-21T04:01:26.468119Z"
+                }
+              ]
+          },
+        "metadata" :
+          {
+            "domain" : "healthdata.gov",
+            "additional_access_points" :
+              [
+                {
+                  "urls" :
+                    {
+                      "text/csv" : "https://data.sf.gov/api/v3/views/ubf6-e57x/export.csv?accessType=DOWNLOAD"
+                    }
+                },
+                {
+                  "urls" :
+                    {
+                      "application/json" : "https://data.sf.gov/api/v3/views/ubf6-e57x/query.json?accessType=DOWNLOAD"
+                    },
+                  "described_by" : "https://data.sf.gov/api/views/ubf6-e57x/columns.json",
+                  "described_by_type" : "application/json"
+                },
+                {
+                  "urls" :
+                    {
+                      "application/xml" : "https://data.sf.gov/api/v3/views/ubf6-e57x/query.xml?accessType=DOWNLOAD"
+                    },
+                  "described_by" : "https://data.sf.gov/api/views/ubf6-e57x/columns.xml",
+                  "described_by_type" : "application/xml"
+                }
+              ]
+          },
+        "permalink" : "https://healthdata.gov/d/8535-zcjt",
+        "link" : "https://healthdata.gov/dataset/San-Francisco-Department-of-Public-Health-Substanc/8535-zcjt",
+        "owner" :
+          {
+            "id" : "taan-vh9z",
+            "user_type" : "team",
+            "display_name" : "HHS Office of the Chief Data Officer"
+          },
+        "creator" :
+          {
+            "id" : "taan-vh9z",
+            "user_type" : "team",
+            "display_name" : "HHS Office of the Chief Data Officer"
+          }
+      }
+    ],
+  "resultSetSize" : 1,
+  "timings" : { "serviceMillis" : 27, "searchMillis" : [ 16, 5 ] },
+  "warnings" : []
+}

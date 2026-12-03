@@ -1,0 +1,16 @@
+{
+  "address": "https://data.hrsa.gov/about/faq",
+  "method": "GET",
+  "utc": "2026-12-03T03:04:20+00:00",
+  "user_agent": "SubstanceNet-collector (research dataset; University of Missouri-Kansas City)",
+  "status": 200,
+  "Content-Type": "text/html; charset=utf-8",
+  "bytes": 81555,
+  "sha256": "b0be22b073636f100f180f4e5c7376c363160c04bed19bc13c52ada600691445",
+  "quarantine": "substancenet-row27-quarantine-vt9pelno",
+  "redaction_count": 2,
+  "sanitized_sha256": "683de4807e120cc3a91a1465d8fc755f0e7e39493940e959fff538699f89aaa7",
+  "sanitized_bytes": 81577,
+  "redaction_method": "Replace both exact occurrences of the detected website credential with the redaction marker. The second occurrence was removed during offline review.",
+  "body_path": "evidence/hrsa-faq.sanitized.body"
+}

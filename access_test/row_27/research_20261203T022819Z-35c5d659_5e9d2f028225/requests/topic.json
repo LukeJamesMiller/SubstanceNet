@@ -1,0 +1,16 @@
+{
+  "address": "https://data.hrsa.gov/topics/health-workforce/shortage-areas",
+  "method": "GET",
+  "utc": "2026-12-03T03:03:01+00:00",
+  "user_agent": "SubstanceNet-collector (research dataset; University of Missouri-Kansas City)",
+  "status": 200,
+  "Content-Type": "text/html; charset=utf-8",
+  "bytes": 90813,
+  "sha256": "fa825e94186f46ce0414dd4ca9a300aec3f6eed3bbff44ccf23691e5350e2584",
+  "quarantine": "substancenet-row27-quarantine-v_7w0m6x",
+  "redaction_count": 2,
+  "sanitized_sha256": "02a738cac91b668cdb9e6e8b46a4956828ec2afaea6a011752d20814beb7218a",
+  "sanitized_bytes": 90835,
+  "redaction_method": "Replace both exact occurrences of the detected website credential with the redaction marker. The second occurrence was removed during offline review.",
+  "body_path": "evidence/topic.sanitized.body"
+}

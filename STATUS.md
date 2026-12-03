@@ -10,7 +10,7 @@ Access test. No source list has been fixed. No collector, snapshot, or dataset c
 
 ## Finished
 
-26 of 61 candidate rows have been investigated: 20 Ready, four Deferred and two awaiting Luke for the primary route.
+29 of 61 candidate rows have been investigated: 21 Ready, five Deferred and three awaiting Luke for the primary route.
 
 - [Row 1: Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk](access_test/row_01/record.md). Ready. Four file requests returned data.
 - [Row 2: Census county population estimates](access_test/row_02/record.md). Ready by bulk file. The main workbook and the suggested extension for age, sex, and race returned data in separate tests. Neither file route needs a key.
@@ -39,7 +39,7 @@ Access test. No source list has been fixed. No collector, snapshot, or dataset c
 
 - [Row 21: DEA NFLIS-Drug public data](access_test/row_21/research_20261203T022819Z-35c5d659_32f1cda76e12/record.md). Needs Luke. The public archive index lists 16 years (2007–2022). The publication guide requires written authorization for distribution for a fee. Q-013 concerns free redistribution only. No account is needed for the ZIP.
 
-[`access_test/progress.json`](access_test/progress.json) indexes investigated rows. [`access_test/SUMMARY.md`](access_test/SUMMARY.md) lists all 61 candidates. Rows 27 through 61 remain untested. Two suggested extensions remain uninvestigated: rows 36 and 46.
+[`access_test/progress.json`](access_test/progress.json) indexes investigated rows. [`access_test/SUMMARY.md`](access_test/SUMMARY.md) lists all 61 candidates. Row 28 and rows 31 through 61 remain untested. Two suggested extensions remain uninvestigated: rows 36 and 46.
 
 ## Recovery
 
@@ -78,6 +78,10 @@ The previous run stopped on the HUD User API token exposure in `da57bab`. The CD
 - **[State drug policy dates, from PDAPS and from RAND-USC OPTIC](access_test/row_25/research_20261203T022819Z-35c5d659_e81f99eafd70/record.md) — Deferred.** PDAPS terms limit use to non-commercial purposes; this route is Out. No policy data were requested. RAND’s project, robots and terms pages returned HTTP 403. An OPTIC host failed DNS and a USC search timed out. The USC partner confirmed the collaboration but not the four data products or their licenses. Two USC request intervals were 5.40 and 3.22 seconds against a 10-second crawl delay. The probe now enforces the documented interval for sequential requests. Use the linked USC OPTIC research index to identify a dated release and check its terms before any data test.
 - **[CMS NPPES provider registry](access_test/row_26/research_20261203T022819Z-35c5d659_2880855c15ca/record.md) — Ready.** The public API returned one organization, a practice ZIP and a specialty taxonomy. Three current bulk headers succeeded. Two December 2025 filenames and an October 2026 lead returned 404. The bulk FAQ and NPI leads returned 404, the enrollment FAQ and registry pages were application shells, and the HHS catalog found no matching release. A local redaction-path error interrupted the first CMS dissemination page capture; a corrected request succeeded. The product notice discusses sharing and recommends limiting displayed fields after deactivation. It does not establish historical coverage. Look for an official historical edition index; do not reconstruct past locations or specialties from current records.
 
+- **[HRSA shortage area designations](access_test/row_27/research_20261203T022819Z-35c5d659_5e9d2f028225/record.md) — Needs Luke.** HHS catalog metadata link the HRSA Data Warehouse to the Open Database License; the two designation listings do not carry separate license declarations. No designation file was requested. The HRSA policy, workforce and HHS disclaimer leads returned 403; the portal policy, GIS directory and Data.gov search and landing leads returned 404. The older search form redirected to the current page. After the share-alike decision, check file-specific notices and test the primary care and mental health listings separately. The ten in-period notices do not establish ten available file vintages. Five original documentation responses are in private quarantine. The first scan found a second occurrence of the same website credential in each proposed public copy. Both occurrences were redacted before commit.
+- **[CMS Provider of Services file](access_test/row_29/research_20261203T022819Z-35c5d659_c5757f3d645f/record.md) — Ready.** All three dated Q4 2025 samples returned a record. The methodology pages returned application shells and the CSV header gave no length. The three catalog titles declare public-domain use. Use the methodology PDFs and resources metadata. Verify the conflicting Q1 2025 QIES CSV label before using that file. Original pre-2017 release dates, missing quarters in 2017 and 2018, jurisdiction coverage and complete storage requirements remain unverified.
+- **[SAMHSA treatment facility listings](access_test/row_30/research_20261203T022819Z-35c5d659_9645a24ca7ae/record.md) — Deferred.** The 2023 and 2024 directory pages, library search, SAMHSA policy, privacy and disclaimer requests returned HTTP 403. FindTreatment.gov returned a shell for its terms page. HHS documents annual substance use and mental health site directory editions for 2017–2024. The public access label does not establish publication terms. On discovery of an official attachment or changed access, check the annual file terms and size before a test. Do not apply for the current API or use current locations in place of historical sites.
+
 Luke’s operator controls at `0644590` approve ordinary attribution, source citation and non-endorsement conditions. Record and observe those conditions. They do not, on their own, require another permission request.
 
 ## In progress
@@ -86,33 +90,35 @@ Q-001 through Q-012 have been acted on. No owner-supplied access test evidence i
 
 ## Blocked work
 
+[Q-016](QUESTIONS.md#q-016-open) blocks the HRSA shortage designation tests.
+
 [Q-015](QUESTIONS.md#q-015-open) blocks the two CDC AtlasPlus export tests.
 
-[Q-014](QUESTIONS.md#q-014-open) concerns only the historical CBP attachments, not the working CSV route. [Q-013](QUESTIONS.md#q-013-open) blocks public use of the DEA NFLIS-Drug ZIP route. Rows 15, 19, 20 and 25 remain technically Deferred.
+[Q-014](QUESTIONS.md#q-014-open) concerns only the historical CBP attachments, not the working CSV route. [Q-013](QUESTIONS.md#q-013-open) blocks public use of the DEA NFLIS-Drug ZIP route. Rows 15, 19, 20, 25 and 30 remain technically Deferred.
 
 [Q-001](QUESTIONS.md#q-001-ruled) declines the separate Census Data API agreement for row 2. No Census API key is needed. Ask again only if a collection-period vintage exists only through the API. Collection waits for Luke to fix the source list.
 
 ## Next work
 
-Test untouched candidates starting with HRSA shortage area designations. Choose independent hosts where possible. The CDC WONDER droplet and coverage limitations remain separate technical work. Collection still waits for the fixed-source-list ruling.
+Test untouched candidates starting with HRSA health center sites. Choose independent hosts where possible. The CDC WONDER droplet and coverage limitations remain separate technical work. Collection still waits for the fixed-source-list ruling.
 
 <!-- substancenet-supervisor-status:start -->
 ## Supervisor Status
 
 - **State:** running
 - **Run:** 20261203T022819Z-35c5d659
-- **Updated (UTC):** 2026-12-03T02:58:41.521732+00:00
-- **Completed work units:** 3
-- **Source progress:** 23/61 investigated; 19 Ready; 3 Deferred; 1 Needs Luke; 0 No route; 0 Out
+- **Updated (UTC):** 2026-12-03T03:09:23.994372+00:00
+- **Completed work units:** 4
+- **Source progress:** 26/61 investigated; 20 Ready; 4 Deferred; 2 Needs Luke; 0 No route; 0 Out
 - **Run report path:** results/20261203T022819Z-35c5d659.md
-- **Run API estimate:** $9.416455
-- **Project API estimate:** $72.101959
+- **Run API estimate:** $12.789839
+- **Project API estimate:** $75.475342
 
 **Latest source investigations (subject to coordinator review)**
 
-Row 24: partial. Source API-call limit reached. Preserved artifacts require review.
-Row 25: complete. Recommend Deferred for row 25. PDAPS lists all four topics, but its default CC BY-NC 3.0 license puts that route Out. No product-specific exception was found in the documentation reviewed. Temple documents naloxone coverage through January 2022 and Good Samaritan coverage through January 2023. Its PDMP and recreational cannabis pages give publication dates but do not establish observation coverage. RAND returned HTTP 403 for the project page and both terms leads. USC confirmed the OPTIC collaboration but did not establish a dated release, download route, or product license for any of the four topics. No policy data were requested and no terms were accepted. All 22 saved bodies matched their recorded hashes and sizes. Two USC request intervals fell short of the stated 10-second crawl delay; the saved probe now enforces that delay for future sequential requests.
-Row 26: complete. Recommend Ready for current access only. The public CMS NPPES API returned one active organization with a practice ZIP and primary specialty taxonomy. Current monthly, weekly, and deactivation ZIP headers returned HTTP 200; the monthly ZIP is 1,130,479,129 bytes. No bulk data were downloaded. Both December 2025 filename variants and the October 2026 filename lead returned HTTP 404. No 2017–2025 snapshot or pre-2017 baseline was verified. Current records cannot reconstruct historical provider locations or specialties. CMS’s dissemination notice and bulk readme were readable; no separate readable bulk FAQ was found. Offline provenance, size, API response, and credential checks passed. Two website originals were quarantined, and only labeled sanitized copies are available for import.
+Row 27: partial. Source API-call limit reached. Preserved artifacts require review.
+Row 29: complete. Recommend Ready. CMS publishes separate public-domain QIES, iQIES, and Clinical Laboratories files. A dated Q4 2025 API request returned one provider or laboratory record for each family. The catalog lists 30 QIES, 9 iQIES, and 30 Clinical Laboratories quarters within 2017–2025. QIES and Clinical Laboratories lack Q1–Q3 of 2017 and 2018 in the catalog. Original pre-2017 publication dates and full bulk sizes remain unverified. The Q1 2025 QIES CSV has conflicting file and documentation labels; its dated API returned a hospital record, but the CSV was not downloaded. All 24 request records and 23 saved bodies passed offline provenance and size checks. No bulk file was downloaded.
+Row 30: partial. Recommend Deferred. Official HHS metadata identify 2017–2024 SAMHSA site directories for substance use and mental health treatment, plus 2016 candidates. These directories list facilities and services; annual survey summaries are not substitutes. The 2023 and 2024 SAMHSA report pages and the library search returned HTTP 403. No direct attachment, applicable reuse terms, 2025 edition, or latest release dated before January 2017 was verified. FindTreatment.gov documents current CSV and Excel search exports and a separate API that requires an application, but no historical route was verified. No live facility data were requested. All 24 documentation responses passed size and hash checks, and credential-pattern scans found no matches. Next step: verify reuse terms and test an official annual attachment when a new link or changed access becomes available.
 
 **Reason**
 

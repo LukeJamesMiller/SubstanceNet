@@ -1,0 +1,148 @@
+{
+  "id" : "4p2u-z9ym",
+  "name" : "2024 National Directory of Drug and Alcohol Use Treatment Facilities",
+  "assetType" : "href",
+  "averageRating" : 0,
+  "category" : "SAMHSA",
+  "createdAt" : 1752482244,
+  "description" : "TheNational Directory of Drug and AlcoholUseTreatment Facilities - 2024is a listing of federal, state, and local government facilities and private facilities that provide substance use treatment services. It includes treatment facilities that (1) are licensed, certified, or otherwise approved for inclusion in the Directory by their State Substance Use Agencies, and (2) responded to the 2023 National Substance Use and Mental Health Services Survey (N-SUMHSS). The information about each facility that appears in this Directory was provided by that facility in response to the 2023 N-SUMHSS. The N-SUMHSS is conducted annually by the Substance Abuse and Mental Health Services Administration (SAMHSA). The 2024 Directory is available in PDF and Excel formats.The Directory is ordered alphabetically by state, by city within each state, and by facility name within each city. Each facility listing includes codes that represent the services offered and other features of the facility, including codes that indicate services for hearing impaired and non-English-speaking clients. Codes are defined in a key shown on pages v-x of the PDF file and as a separate tab on the Excel version. Please note services offered by a particular facility may change over time. It is suggested to verify the information in this Directory when contacting a facility.",
+  "diciBackend" : false,
+  "displayType" : "href",
+  "domainCName" : "healthdata.gov",
+  "downloadCount" : 0,
+  "hideFromCatalog" : false,
+  "hideFromDataJson" : false,
+  "locked" : false,
+  "newBackend" : false,
+  "numberOfComments" : 0,
+  "oid" : 41445707,
+  "provenance" : "official",
+  "publicationAppendEnabled" : false,
+  "publicationDate" : 1752482244,
+  "publicationGroup" : 19962602,
+  "publicationStage" : "published",
+  "rowsUpdatedAt" : 1752482244,
+  "tableId" : 19962602,
+  "totalTimesRated" : 0,
+  "viewCount" : 1933,
+  "viewLastModified" : 1757117755,
+  "viewType" : "href",
+  "approvals" : [ {
+    "reviewedAt" : 1753235477,
+    "reviewedAutomatically" : false,
+    "state" : "approved",
+    "submissionId" : 6991868,
+    "submissionObject" : "public_audience_request",
+    "submissionOutcome" : "change_audience",
+    "submittedAt" : 1753235476,
+    "targetAudience" : "public",
+    "workflowId" : 2689,
+    "reviewer" : {
+      "id" : "c5nq-nikh",
+      "displayName" : "HDAdminAccount"
+    },
+    "submissionDetails" : {
+      "permissionType" : "READ"
+    },
+    "submissionOutcomeApplication" : {
+      "endedAt" : 1753235477,
+      "failureCount" : 0,
+      "startedAt" : 1753235477,
+      "status" : "success"
+    },
+    "submitter" : {
+      "id" : "c5nq-nikh",
+      "displayName" : "HDAdminAccount"
+    }
+  }, {
+    "message" : "The `strict_permissions` flag must be on to enable internal approvals.",
+    "state" : "unsubmittable",
+    "targetAudience" : "internal",
+    "workflowId" : 5133
+  } ],
+  "clientContext" : {
+    "clientContextVariables" : [ ],
+    "inheritedVariables" : { }
+  },
+  "columns" : [ ],
+  "grants" : [ {
+    "inherited" : false,
+    "type" : "viewer",
+    "flags" : [ "public" ]
+  } ],
+  "metadata" : {
+    "additionalAccessPoints" : [ {
+      "urls" : {
+        "View Data Source" : "https://www.samhsa.gov/data/report/2024-national-directory-drug-and-alcohol-use-treatment"
+      },
+      "description" : "Visit the original government dataset for complete information, documentation, and data access.",
+      "title" : "Official Government Data Source"
+    } ],
+    "custom_fields" : {
+      "Archive" : {
+        "Archive Repository" : "https://healthdata.gov/d/a5cf-hdbr"
+      },
+      "Common Core" : {
+        "Contact Email" : "SAMHSAInfo@samhsa.hhs.gov",
+        "Contact Name" : "SAMHSA",
+        "Program Code" : "009:061",
+        "Publisher" : "Substance Abuse and Mental Health Services Administration",
+        "Bureau Code" : "009:30",
+        "Public Access Level" : "public"
+      },
+      "Harvest Source" : {
+        "Harvest Source URI" : "https://www.samhsa.gov/data/report/2024-national-directory-drug-and-alcohol-use-treatment",
+        "Last Harvest Performed" : "2025-07-14 08:37:24",
+        "Harvest Source Title" : "samhsa.gov"
+      },
+      "DCAT 2.0" : {
+        "Type" : "ArchivedData",
+        "Owner" : "SAMHSA",
+        "Language" : "en-US",
+        "Access Rights" : "Public - No restrictions on access"
+      }
+    },
+    "accessPoints" : {
+      "View Data Source" : "https://www.samhsa.gov/data/report/2024-national-directory-drug-and-alcohol-use-treatment"
+    },
+    "availableDisplayTypes" : [ "table", "fatrow", "page" ]
+  },
+  "owner" : {
+    "id" : "qe8w-2vr9",
+    "createdAt" : 1618181209,
+    "displayName" : "Substance Abuse and Mental Health Services Administration (SAMHSA)",
+    "screenName" : "Substance Abuse and Mental Health Services Administration (SAMHSA)",
+    "type" : "team",
+    "members" : [ {
+      "id" : "kcam-qbxz",
+      "createdAt" : 1611767956,
+      "displayName" : "Jason Knight",
+      "screenName" : "Jason Knight",
+      "teamId" : 1364833,
+      "teamRole" : "owner",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    } ]
+  },
+  "query" : { },
+  "rights" : [ "read" ],
+  "tableAuthor" : {
+    "id" : "qe8w-2vr9",
+    "createdAt" : 1618181209,
+    "displayName" : "Substance Abuse and Mental Health Services Administration (SAMHSA)",
+    "screenName" : "Substance Abuse and Mental Health Services Administration (SAMHSA)",
+    "type" : "team",
+    "members" : [ {
+      "id" : "kcam-qbxz",
+      "createdAt" : 1611767956,
+      "displayName" : "Jason Knight",
+      "screenName" : "Jason Knight",
+      "teamId" : 1364833,
+      "teamRole" : "owner",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    } ]
+  },
+  "tags" : [ "samhsa", "substance-use-treatment", "treatment-facilities", "alcohol-drug-services", "behavioral-health" ],
+  "flags" : [ "default", "federated", "internalToPublicFederatedView" ]
+}
