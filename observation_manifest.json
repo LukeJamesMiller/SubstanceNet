@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "prepared_at_utc": "2026-12-03T02:07:05.840553+00:00",
+  "user_facing_review_date": "2026-12-02",
+  "user_timezone": "America/Chicago",
+  "observation_method": "Public cloud browser; source panels and data tables inspected without signing in. Web service used for parallel corroboration.",
+  "documentation_review": "complete_with_recorded_gap",
+  "numerical_export_test": "not_performed",
+  "owner_rulings": "proposed_for_adoption",
+  "pages": [
+    {
+      "key": "current_county_opioid",
+      "question": "Q-011",
+      "row": 14,
+      "url": "https://www.cdc.gov/overdose-prevention/data-research/facts-stats/opioid-dispensing-rate-maps.html",
+      "observed_at_utc": "2026-12-03T02:01:17.776Z",
+      "archive_copy": false,
+      "page_updated": "2026-08-11",
+      "year_choices": [
+        2024,
+        2023,
+        2022,
+        2021,
+        2020,
+        2019
+      ],
+      "export_button_present": true,
+      "export_button_clicked": false,
+      "export_file_url": null,
+      "export_file_url_note": "Inspected CSV control is a button without an href; download not activated."
+    },
+    {
+      "key": "current_state_buprenorphine",
+      "question": "Q-012",
+      "row": 15,
+      "url": "https://www.cdc.gov/overdose-prevention/data-research/facts-stats/buprenorphine-dispensing-maps.html",
+      "observed_at_utc": "2026-12-03T02:01:17.776Z",
+      "archive_copy": false,
+      "page_updated": "2026-08-11",
+      "year_choices": [
+        2024,
+        2023,
+        2022,
+        2021,
+        2020,
+        2019
+      ],
+      "export_button_present": true,
+      "export_button_clicked": false,
+      "export_file_url": null,
+      "export_file_url_note": "Inspected CSV control is a button without an href; download not activated."
+    },
+    {
+      "key": "current_state_naloxone",
+      "question": "Q-012",
+      "row": 15,
+      "url": "https://www.cdc.gov/overdose-prevention/data-research/facts-stats/naloxone-dispensing-rate-maps.html",
+      "observed_at_utc": "2026-12-03T02:01:17.776Z",
+      "archive_copy": false,
+      "page_updated": "2026-08-11",
+      "year_choices": [
+        2024,
+        2023,
+        2022,
+        2021,
+        2020,
+        2019
+      ],
+      "export_button_present": true,
+      "export_button_clicked": false,
+      "export_file_url": null,
+      "export_file_url_note": "Inspected CSV control is a button without an href; download not activated."
+    },
+    {
+      "key": "archived_county_2018",
+      "question": "Q-011",
+      "row": 14,
+      "url": "https://archive.cdc.gov/www_cdc_gov/drugoverdose/rxrate-maps/county2018.html",
+      "observed_at_utc": "2026-12-03T02:01:51.537Z",
+      "archive_copy": true,
+      "historical_last_reviewed": "2020-12-07",
+      "archive_capture_time": null,
+      "export_file_url": null,
+      "export_file_url_note": "HTML table inspected; no separate data-file download link verified."
+    },
+    {
+      "key": "archived_county_2019",
+      "question": "Q-011",
+      "row": 14,
+      "url": "https://archive.cdc.gov/www_cdc_gov/drugoverdose/rxrate-maps/county2019.html",
+      "observed_at_utc": "2026-12-03T02:02:51.111Z",
+      "archive_copy": true,
+      "historical_last_reviewed": "2021-09-17",
+      "archive_capture_time": null,
+      "title_year": 2019,
+      "table_caption_year": 2018,
+      "geography_change_year": 2019,
+      "geography_before": "pharmacy location",
+      "geography_after": "prescriber location",
+      "year_conflict_resolved": false
+    },
+    {
+      "key": "cdc_agency_materials",
+      "questions": [
+        "Q-011",
+        "Q-012"
+      ],
+      "url": "https://www.cdc.gov/other/agencymaterials.html",
+      "observed_at_utc": "2026-12-03T02:02:27.654Z",
+      "archive_copy": false,
+      "page_last_reviewed": "2026-10-28"
+    }
+  ],
+  "retrieval_failures": [
+    {
+      "url": "https://archive.cdc.gov/drugoverdose/rxrate-maps/index.html",
+      "method": "web retrieval service",
+      "outcome": "not accessible via this tool",
+      "http_status": null,
+      "exact_attempt_timestamp": null,
+      "attempt_date_utc": "2026-12-03",
+      "browser_overview_reviewed": false
+    }
+  ],
+  "scope_limits": [
+    "CSV controls were not activated.",
+    "No numerical exports are included.",
+    "Rendered tables were viewed as documentation.",
+    "No agreement was accepted and no publisher contact was made.",
+    "No droplet or GitHub state was changed.",
+    "No unrestricted license to the underlying IQVIA database is claimed."
+  ]
+}
