@@ -23,7 +23,7 @@ DOCUMENTS = {'county-readme.txt':'county-readme', 'county-to-climdivs.txt':'coun
 POLICIES = ('metadata','ncei-policy','ncei-robots')
 
 
-def collect(label, end_month):
+def collect(label, end_month, products=ELEMENTS):
     """Use saved access evidence for the first snapshot and check policies before future downloads."""
     assert re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]*', label)
     assert re.fullmatch(r'20\d\d-(0[1-9]|1[0-2])', end_month) and end_month >= '2017-01'
@@ -40,7 +40,7 @@ def collect(label, end_month):
         terms.append(dict(path=str(path.relative_to(ROOT)), sha256=receipt['sha256'], accepted=False))
     listing = download(DIRECTORY).decode() if update else (EVIDENCE/'catalog-current.response').read_text()
     names = []
-    for product in ELEMENTS:
+    for product in products:
         matches = re.findall(r'href="(climdiv-'+product+r'-v[\d.]+-\d{8})"', listing)
         assert len(matches) == 1, product
         names.extend(matches)
