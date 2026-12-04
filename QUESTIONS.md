@@ -735,3 +735,19 @@ Blocked: Collection of the second county file. No account or additional permissi
 Done meanwhile: Reconstructed the complete modeled-estimates CSV and verified its hash in both snapshots. No browser request or form submission was made for you.
 
 Ruling:
+
+## Q-037 (open)
+
+Asked: 2026-12-04
+
+Question: Will you supply the CDC county opioid dispensing CSV export for 2019–2024 in row 14 through the public browser control?
+
+Options: (a) Follow the [county export instructions](manual/row_14/README.md) and supply the unchanged export or year-specific exports with their public addresses and UTC retrieval times. (b) Leave these six years pending until an official automated route works.
+
+Recommendation: (a). Your Q-011 review found the county download control but did not activate it. The archive does not establish these six years of county observations.
+
+Blocked: The 2019–2024 county dispensing observations. No new permission for use or publication is requested.
+
+Done meanwhile: Collected and reconstructed the archived 2017 and 2018 tables. Both archive attachment paths for the 2020 table returned HTTP 404. The archived 2019 table with conflicting year labels was not used.
+
+Ruling:
