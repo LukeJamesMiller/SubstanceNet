@@ -320,22 +320,22 @@ All eight Deferred rows await new official routes or changed access. No individu
 
 - **State:** running
 - **Run:** 20261204T023610Z-c35c31ab
-- **Updated (UTC):** 2026-12-04T03:11:08.704170+00:00
-- **Completed work units:** 14
+- **Updated (UTC):** 2026-12-04T03:13:57.084768+00:00
+- **Completed work units:** 15
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 14 includes this checkpoint. Earlier publication operations: 14.
+- **Ordinary work published:** The normal checked publication for unit 15 includes this checkpoint. Earlier publication operations: 15.
 - **Run report path:** results/20261204T023610Z-c35c31ab.md
-- **Run API estimate:** $19.117577
-- **Project API estimate:** $277.571795
+- **Run API estimate:** $20.227631
+- **Project API estimate:** $278.681849
 
 **Reason**
 
-Reconstructed all 81,706 records and 7,353,540 measure cells in the 102 state grouped-age files for Census Vintages 2019 and 2020. Preserved 180 Alaska `X` markers as inapplicable, not suppressed or zero. Every county code matched its release-year roster; the 2019 boundary vintage remains unstated. Scoped manifest verification passed for all 858 row 2 files. No owner action is needed.
+Reconstructed all 4,866,912 county-date-age records from 153 Census files for Vintages 2023–2025. All 14,600,736 population cells were numeric; none was missing or suppressed. Source hashes matched the sidecars and manifest, and scoped verification passed for all 1,013 row 2 files. No new download or owner action was needed.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $80.882423.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $79.772369.
 
 **Next action**
 
-Parse the saved domestic single-year age files using their edition-specific Census layouts and verify reconstruction against the originals.
+Reconstruct the national joint age, sex and race estimates from the saved originals, starting with Vintages 2021–2025 and their Census layouts.
 
 <!-- substancenet-supervisor-status:end -->
