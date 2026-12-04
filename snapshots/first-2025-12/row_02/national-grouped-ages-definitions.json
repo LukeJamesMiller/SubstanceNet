@@ -1,0 +1,2897 @@
+{
+  "cc-est2021-agesex-all.csv": {
+    "layout": "cc-est2021-agesex.pdf",
+    "layout_sha256": "d892eb59f31f12dc7d3d5690f1c3f2600647af511eafd7203cff89bf4c1f7a29",
+    "variables": {
+      "POPESTIMATE": {
+        "source_name": "POPESTIMATE",
+        "definition": "Total population",
+        "unit": "persons"
+      },
+      "POPEST_MALE": {
+        "source_name": "POPEST_MALE",
+        "definition": "Male population",
+        "unit": "persons"
+      },
+      "POPEST_FEM": {
+        "source_name": "POPEST_FEM",
+        "definition": "Female population",
+        "unit": "persons"
+      },
+      "UNDER5_TOT": {
+        "source_name": "UNDER5_TOT",
+        "definition": "Total population under 5 years",
+        "unit": "persons"
+      },
+      "UNDER5_MALE": {
+        "source_name": "UNDER5_MALE",
+        "definition": "Male population under 5 years",
+        "unit": "persons"
+      },
+      "UNDER5_FEM": {
+        "source_name": "UNDER5_FEM",
+        "definition": "Female population under 5 years",
+        "unit": "persons"
+      },
+      "AGE513_TOT": {
+        "source_name": "AGE513_TOT",
+        "definition": "Total population age 5 to 13",
+        "unit": "persons"
+      },
+      "AGE513_MALE": {
+        "source_name": "AGE513_MALE",
+        "definition": "Male population age 5 to 13",
+        "unit": "persons"
+      },
+      "AGE513_FEM": {
+        "source_name": "AGE513_FEM",
+        "definition": "Female population age 5 to 13",
+        "unit": "persons"
+      },
+      "AGE1417_TOT": {
+        "source_name": "AGE1417_TOT",
+        "definition": "Total population age 14 to 17",
+        "unit": "persons"
+      },
+      "AGE1417_MALE": {
+        "source_name": "AGE1417_MALE",
+        "definition": "Male population age 14 to 17",
+        "unit": "persons"
+      },
+      "AGE1417_FEM": {
+        "source_name": "AGE1417_FEM",
+        "definition": "Female population age 14 to 17",
+        "unit": "persons"
+      },
+      "AGE1824_TOT": {
+        "source_name": "AGE1824_TOT",
+        "definition": "Total population age 18 to 24",
+        "unit": "persons"
+      },
+      "AGE1824_MALE": {
+        "source_name": "AGE1824_MALE",
+        "definition": "Male population age 18 to 24",
+        "unit": "persons"
+      },
+      "AGE1824_FEM": {
+        "source_name": "AGE1824_FEM",
+        "definition": "Female population age 18 to 24",
+        "unit": "persons"
+      },
+      "AGE16PLUS_TOT": {
+        "source_name": "AGE16PLUS_TOT",
+        "definition": "Total population age 16 years and over",
+        "unit": "persons"
+      },
+      "AGE16PLUS_MALE": {
+        "source_name": "AGE16PLUS_MALE",
+        "definition": "Male population age 16 years and over",
+        "unit": "persons"
+      },
+      "AGE16PLUS_FEM": {
+        "source_name": "AGE16PLUS_FEM",
+        "definition": "Female population age 16 years and over",
+        "unit": "persons"
+      },
+      "AGE18PLUS_TOT": {
+        "source_name": "AGE18PLUS_TOT",
+        "definition": "Total population age 18 years and over",
+        "unit": "persons"
+      },
+      "AGE18PLUS_MALE": {
+        "source_name": "AGE18PLUS_MALE",
+        "definition": "Male population age 18 years and over",
+        "unit": "persons"
+      },
+      "AGE18PLUS_FEM": {
+        "source_name": "AGE18PLUS_FEM",
+        "definition": "Female population age 18 years and over",
+        "unit": "persons"
+      },
+      "AGE1544_TOT": {
+        "source_name": "AGE1544_TOT",
+        "definition": "Total population age 15 to 44",
+        "unit": "persons"
+      },
+      "AGE1544_MALE": {
+        "source_name": "AGE1544_MALE",
+        "definition": "Male population age 15 to 44",
+        "unit": "persons"
+      },
+      "AGE1544_FEM": {
+        "source_name": "AGE1544_FEM",
+        "definition": "Female population age 15 to 44",
+        "unit": "persons"
+      },
+      "AGE2544_TOT": {
+        "source_name": "AGE2544_TOT",
+        "definition": "Total population age 25 to 44",
+        "unit": "persons"
+      },
+      "AGE2544_MALE": {
+        "source_name": "AGE2544_MALE",
+        "definition": "Male population age 25 to 44",
+        "unit": "persons"
+      },
+      "AGE2544_FEM": {
+        "source_name": "AGE2544_FEM",
+        "definition": "Female population age 25 to 44",
+        "unit": "persons"
+      },
+      "AGE4564_TOT": {
+        "source_name": "AGE4564_TOT",
+        "definition": "Total population age 45 to 64",
+        "unit": "persons"
+      },
+      "AGE4564_MALE": {
+        "source_name": "AGE4564_MALE",
+        "definition": "Male population age 45 to 64",
+        "unit": "persons"
+      },
+      "AGE4564_FEM": {
+        "source_name": "AGE4564_FEM",
+        "definition": "Female population age 45 to 64",
+        "unit": "persons"
+      },
+      "AGE65PLUS_TOT": {
+        "source_name": "AGE65PLUS_TOT",
+        "definition": "Total population age 65 years and over",
+        "unit": "persons"
+      },
+      "AGE65PLUS_MALE": {
+        "source_name": "AGE65PLUS_MALE",
+        "definition": "Male population age 65 years and over",
+        "unit": "persons"
+      },
+      "AGE65PLUS_FEM": {
+        "source_name": "AGE65PLUS_FEM",
+        "definition": "Female population age 65 years and over",
+        "unit": "persons"
+      },
+      "AGE04_TOT": {
+        "source_name": "AGE04_TOT",
+        "definition": "Total population age 0 to 4",
+        "unit": "persons"
+      },
+      "AGE04_MALE": {
+        "source_name": "AGE04_MALE",
+        "definition": "Male population age 0 to 4",
+        "unit": "persons"
+      },
+      "AGE04_FEM": {
+        "source_name": "AGE04_FEM",
+        "definition": "Female population age 0 to 4",
+        "unit": "persons"
+      },
+      "AGE59_TOT": {
+        "source_name": "AGE59_TOT",
+        "definition": "Total population age 5 to 9",
+        "unit": "persons"
+      },
+      "AGE59_MALE": {
+        "source_name": "AGE59_MALE",
+        "definition": "Male population age 5 to 9",
+        "unit": "persons"
+      },
+      "AGE59_FEM": {
+        "source_name": "AGE59_FEM",
+        "definition": "Female population age 5 to 9",
+        "unit": "persons"
+      },
+      "AGE1014_TOT": {
+        "source_name": "AGE1014_TOT",
+        "definition": "Total population age 10 to 14",
+        "unit": "persons"
+      },
+      "AGE1014_MALE": {
+        "source_name": "AGE1014_MALE",
+        "definition": "Male population age 10 to 14",
+        "unit": "persons"
+      },
+      "AGE1014_FEM": {
+        "source_name": "AGE1014_FEM",
+        "definition": "Female population age 10 to 14",
+        "unit": "persons"
+      },
+      "AGE1519_TOT": {
+        "source_name": "AGE1519_TOT",
+        "definition": "Total population age 15 to 19",
+        "unit": "persons"
+      },
+      "AGE1519_MALE": {
+        "source_name": "AGE1519_MALE",
+        "definition": "Male population age 15 to 19",
+        "unit": "persons"
+      },
+      "AGE1519_FEM": {
+        "source_name": "AGE1519_FEM",
+        "definition": "Female population age 15 to 19",
+        "unit": "persons"
+      },
+      "AGE2024_TOT": {
+        "source_name": "AGE2024_TOT",
+        "definition": "Total population age 20 to 24",
+        "unit": "persons"
+      },
+      "AGE2024_MALE": {
+        "source_name": "AGE2024_MALE",
+        "definition": "Male population age 20 to 24",
+        "unit": "persons"
+      },
+      "AGE2024_FEM": {
+        "source_name": "AGE2024_FEM",
+        "definition": "Female population age 20 to 24",
+        "unit": "persons"
+      },
+      "AGE2529_TOT": {
+        "source_name": "AGE2529_TOT",
+        "definition": "Total population age 25 to 29",
+        "unit": "persons"
+      },
+      "AGE2529_MALE": {
+        "source_name": "AGE2529_MALE",
+        "definition": "Male population age 25 to 29",
+        "unit": "persons"
+      },
+      "AGE2529_FEM": {
+        "source_name": "AGE2529_FEM",
+        "definition": "Female population age 25 to 29",
+        "unit": "persons"
+      },
+      "AGE3034_TOT": {
+        "source_name": "AGE3034_TOT",
+        "definition": "Total population age 30 to 34",
+        "unit": "persons"
+      },
+      "AGE3034_MALE": {
+        "source_name": "AGE3034_MALE",
+        "definition": "Male population age 30 to 34",
+        "unit": "persons"
+      },
+      "AGE3034_FEM": {
+        "source_name": "AGE3034_FEM",
+        "definition": "Female population age 30 to 34",
+        "unit": "persons"
+      },
+      "AGE3539_TOT": {
+        "source_name": "AGE3539_TOT",
+        "definition": "Total population age 35 to 39",
+        "unit": "persons"
+      },
+      "AGE3539_MALE": {
+        "source_name": "AGE3539_MALE",
+        "definition": "Male population age 35 to 39",
+        "unit": "persons"
+      },
+      "AGE3539_FEM": {
+        "source_name": "AGE3539_FEM",
+        "definition": "Female population age 35 to 39",
+        "unit": "persons"
+      },
+      "AGE4044_TOT": {
+        "source_name": "AGE4044_TOT",
+        "definition": "Total population age 40 to 44",
+        "unit": "persons"
+      },
+      "AGE4044_MALE": {
+        "source_name": "AGE4044_MALE",
+        "definition": "Male population age 40 to 44",
+        "unit": "persons"
+      },
+      "AGE4044_FEM": {
+        "source_name": "AGE4044_FEM",
+        "definition": "Female population age 40 to 44",
+        "unit": "persons"
+      },
+      "AGE4549_TOT": {
+        "source_name": "AGE4549_TOT",
+        "definition": "Total population age 45 to 49",
+        "unit": "persons"
+      },
+      "AGE4549_MALE": {
+        "source_name": "AGE4549_MALE",
+        "definition": "Male population age 45 to 49",
+        "unit": "persons"
+      },
+      "AGE4549_FEM": {
+        "source_name": "AGE4549_FEM",
+        "definition": "Female population age 45 to 49",
+        "unit": "persons"
+      },
+      "AGE5054_TOT": {
+        "source_name": "AGE5054_TOT",
+        "definition": "Total population age 50 to 54",
+        "unit": "persons"
+      },
+      "AGE5054_MALE": {
+        "source_name": "AGE5054_MALE",
+        "definition": "Male population age 50 to 54",
+        "unit": "persons"
+      },
+      "AGE5054_FEM": {
+        "source_name": "AGE5054_FEM",
+        "definition": "Female population age 50 to 54",
+        "unit": "persons"
+      },
+      "AGE5559_TOT": {
+        "source_name": "AGE5559_TOT",
+        "definition": "Total population age 55 to 59",
+        "unit": "persons"
+      },
+      "AGE5559_MALE": {
+        "source_name": "AGE5559_MALE",
+        "definition": "Male population age 55 to 59",
+        "unit": "persons"
+      },
+      "AGE5559_FEM": {
+        "source_name": "AGE5559_FEM",
+        "definition": "Female population age 55 to 59",
+        "unit": "persons"
+      },
+      "AGE6064_TOT": {
+        "source_name": "AGE6064_TOT",
+        "definition": "Total population age 60 to 64",
+        "unit": "persons"
+      },
+      "AGE6064_MALE": {
+        "source_name": "AGE6064_MALE",
+        "definition": "Male population age 60 to 64",
+        "unit": "persons"
+      },
+      "AGE6064_FEM": {
+        "source_name": "AGE6064_FEM",
+        "definition": "Female population age 60 to 64",
+        "unit": "persons"
+      },
+      "AGE6569_TOT": {
+        "source_name": "AGE6569_TOT",
+        "definition": "Total population age 65 to 69",
+        "unit": "persons"
+      },
+      "AGE6569_MALE": {
+        "source_name": "AGE6569_MALE",
+        "definition": "Male population age 65 to 69",
+        "unit": "persons"
+      },
+      "AGE6569_FEM": {
+        "source_name": "AGE6569_FEM",
+        "definition": "Female population age 65 to 69",
+        "unit": "persons"
+      },
+      "AGE7074_TOT": {
+        "source_name": "AGE7074_TOT",
+        "definition": "Total population age 70 to 74",
+        "unit": "persons"
+      },
+      "AGE7074_MALE": {
+        "source_name": "AGE7074_MALE",
+        "definition": "Male population age 70 to 74",
+        "unit": "persons"
+      },
+      "AGE7074_FEM": {
+        "source_name": "AGE7074_FEM",
+        "definition": "Female population age 70 to 74",
+        "unit": "persons"
+      },
+      "AGE7579_TOT": {
+        "source_name": "AGE7579_TOT",
+        "definition": "Total population age 75 to 79",
+        "unit": "persons"
+      },
+      "AGE7579_MALE": {
+        "source_name": "AGE7579_MALE",
+        "definition": "Male population age 75 to 79",
+        "unit": "persons"
+      },
+      "AGE7579_FEM": {
+        "source_name": "AGE7579_FEM",
+        "definition": "Female population age 75 to 79",
+        "unit": "persons"
+      },
+      "AGE8084_TOT": {
+        "source_name": "AGE8084_TOT",
+        "definition": "Total population age 80 to 84",
+        "unit": "persons"
+      },
+      "AGE8084_MALE": {
+        "source_name": "AGE8084_MALE",
+        "definition": "Male population age 80 to 84",
+        "unit": "persons"
+      },
+      "AGE8084_FEM": {
+        "source_name": "AGE8084_FEM",
+        "definition": "Female population age 80 to 84",
+        "unit": "persons"
+      },
+      "AGE85PLUS_TOT": {
+        "source_name": "AGE85PLUS_TOT",
+        "definition": "Total population age 85 years and over",
+        "unit": "persons"
+      },
+      "AGE85PLUS_MALE": {
+        "source_name": "AGE85PLUS_MALE",
+        "definition": "Male population age 85 years and over",
+        "unit": "persons"
+      },
+      "AGE85PLUS_FEM": {
+        "source_name": "AGE85PLUS_FEM",
+        "definition": "Female population age 85 years and over",
+        "unit": "persons"
+      },
+      "MEDIAN_AGE_TOT": {
+        "source_name": "MEDIAN_AGE_TOT",
+        "definition": "Median age for total population",
+        "unit": "years"
+      },
+      "MEDIAN_AGE_MALE": {
+        "source_name": "MEDIAN_AGE_MALE",
+        "definition": "Median age for male population",
+        "unit": "years"
+      },
+      "MEDIAN_AGE_FEM": {
+        "source_name": "MEDIAN_AGE_FEM",
+        "definition": "Median age for female population",
+        "unit": "years"
+      }
+    },
+    "dates": {
+      "1": {
+        "date": "2020-04-01",
+        "description": "population estimates base"
+      },
+      "2": {
+        "date": "2020-07-01",
+        "description": "population estimate"
+      },
+      "3": {
+        "date": "2021-07-01",
+        "description": "population estimate"
+      }
+    },
+    "boundary_year": "2020",
+    "source_sha256": "4069f94ab3d4ad264f9b3bf676df3880f82c3662cf72a166a35f74dc2621a59a",
+    "fields": [
+      "SUMLEV",
+      "STATE",
+      "COUNTY",
+      "STNAME",
+      "CTYNAME",
+      "YEAR",
+      "POPESTIMATE",
+      "POPEST_MALE",
+      "POPEST_FEM",
+      "UNDER5_TOT",
+      "UNDER5_MALE",
+      "UNDER5_FEM",
+      "AGE513_TOT",
+      "AGE513_MALE",
+      "AGE513_FEM",
+      "AGE1417_TOT",
+      "AGE1417_MALE",
+      "AGE1417_FEM",
+      "AGE1824_TOT",
+      "AGE1824_MALE",
+      "AGE1824_FEM",
+      "AGE16PLUS_TOT",
+      "AGE16PLUS_MALE",
+      "AGE16PLUS_FEM",
+      "AGE18PLUS_TOT",
+      "AGE18PLUS_MALE",
+      "AGE18PLUS_FEM",
+      "AGE1544_TOT",
+      "AGE1544_MALE",
+      "AGE1544_FEM",
+      "AGE2544_TOT",
+      "AGE2544_MALE",
+      "AGE2544_FEM",
+      "AGE4564_TOT",
+      "AGE4564_MALE",
+      "AGE4564_FEM",
+      "AGE65PLUS_TOT",
+      "AGE65PLUS_MALE",
+      "AGE65PLUS_FEM",
+      "AGE04_TOT",
+      "AGE04_MALE",
+      "AGE04_FEM",
+      "AGE59_TOT",
+      "AGE59_MALE",
+      "AGE59_FEM",
+      "AGE1014_TOT",
+      "AGE1014_MALE",
+      "AGE1014_FEM",
+      "AGE1519_TOT",
+      "AGE1519_MALE",
+      "AGE1519_FEM",
+      "AGE2024_TOT",
+      "AGE2024_MALE",
+      "AGE2024_FEM",
+      "AGE2529_TOT",
+      "AGE2529_MALE",
+      "AGE2529_FEM",
+      "AGE3034_TOT",
+      "AGE3034_MALE",
+      "AGE3034_FEM",
+      "AGE3539_TOT",
+      "AGE3539_MALE",
+      "AGE3539_FEM",
+      "AGE4044_TOT",
+      "AGE4044_MALE",
+      "AGE4044_FEM",
+      "AGE4549_TOT",
+      "AGE4549_MALE",
+      "AGE4549_FEM",
+      "AGE5054_TOT",
+      "AGE5054_MALE",
+      "AGE5054_FEM",
+      "AGE5559_TOT",
+      "AGE5559_MALE",
+      "AGE5559_FEM",
+      "AGE6064_TOT",
+      "AGE6064_MALE",
+      "AGE6064_FEM",
+      "AGE6569_TOT",
+      "AGE6569_MALE",
+      "AGE6569_FEM",
+      "AGE7074_TOT",
+      "AGE7074_MALE",
+      "AGE7074_FEM",
+      "AGE7579_TOT",
+      "AGE7579_MALE",
+      "AGE7579_FEM",
+      "AGE8084_TOT",
+      "AGE8084_MALE",
+      "AGE8084_FEM",
+      "AGE85PLUS_TOT",
+      "AGE85PLUS_MALE",
+      "AGE85PLUS_FEM",
+      "MEDIAN_AGE_TOT",
+      "MEDIAN_AGE_MALE",
+      "MEDIAN_AGE_FEM"
+    ],
+    "encoding": "latin1"
+  },
+  "cc-est2022-agesex-all.csv": {
+    "layout": "cc-est2022-agesex.pdf",
+    "layout_sha256": "975acebe6d3af996f78ef8c1f0dc7f4b01f3a9e48b53526608b9abd18d39184d",
+    "variables": {
+      "POPESTIMATE": {
+        "source_name": "POPESTIMATE",
+        "definition": "Total population",
+        "unit": "persons"
+      },
+      "POPEST_MALE": {
+        "source_name": "POPEST_MALE",
+        "definition": "Male population",
+        "unit": "persons"
+      },
+      "POPEST_FEM": {
+        "source_name": "POPEST_FEM",
+        "definition": "Female population",
+        "unit": "persons"
+      },
+      "UNDER5_TOT": {
+        "source_name": "UNDER5_TOT",
+        "definition": "Total population under 5 years",
+        "unit": "persons"
+      },
+      "UNDER5_MALE": {
+        "source_name": "UNDER5_MALE",
+        "definition": "Male population under 5 years",
+        "unit": "persons"
+      },
+      "UNDER5_FEM": {
+        "source_name": "UNDER5_FEM",
+        "definition": "Female population under 5 years",
+        "unit": "persons"
+      },
+      "AGE513_TOT": {
+        "source_name": "AGE513_TOT",
+        "definition": "Total population age 5 to 13",
+        "unit": "persons"
+      },
+      "AGE513_MALE": {
+        "source_name": "AGE513_MALE",
+        "definition": "Male population age 5 to 13",
+        "unit": "persons"
+      },
+      "AGE513_FEM": {
+        "source_name": "AGE513_FEM",
+        "definition": "Female population age 5 to 13",
+        "unit": "persons"
+      },
+      "AGE1417_TOT": {
+        "source_name": "AGE1417_TOT",
+        "definition": "Total population age 14 to 17",
+        "unit": "persons"
+      },
+      "AGE1417_MALE": {
+        "source_name": "AGE1417_MALE",
+        "definition": "Male population age 14 to 17",
+        "unit": "persons"
+      },
+      "AGE1417_FEM": {
+        "source_name": "AGE1417_FEM",
+        "definition": "Female population age 14 to 17",
+        "unit": "persons"
+      },
+      "AGE1824_TOT": {
+        "source_name": "AGE1824_TOT",
+        "definition": "Total population age 18 to 24",
+        "unit": "persons"
+      },
+      "AGE1824_MALE": {
+        "source_name": "AGE1824_MALE",
+        "definition": "Male population age 18 to 24",
+        "unit": "persons"
+      },
+      "AGE1824_FEM": {
+        "source_name": "AGE1824_FEM",
+        "definition": "Female population age 18 to 24",
+        "unit": "persons"
+      },
+      "AGE16PLUS_TOT": {
+        "source_name": "AGE16PLUS_TOT",
+        "definition": "Total population age 16 years and over",
+        "unit": "persons"
+      },
+      "AGE16PLUS_MALE": {
+        "source_name": "AGE16PLUS_MALE",
+        "definition": "Male population age 16 years and over",
+        "unit": "persons"
+      },
+      "AGE16PLUS_FEM": {
+        "source_name": "AGE16PLUS_FEM",
+        "definition": "Female population age 16 years and over",
+        "unit": "persons"
+      },
+      "AGE18PLUS_TOT": {
+        "source_name": "AGE18PLUS_TOT",
+        "definition": "Total population age 18 years and over",
+        "unit": "persons"
+      },
+      "AGE18PLUS_MALE": {
+        "source_name": "AGE18PLUS_MALE",
+        "definition": "Male population age 18 years and over",
+        "unit": "persons"
+      },
+      "AGE18PLUS_FEM": {
+        "source_name": "AGE18PLUS_FEM",
+        "definition": "Female population age 18 years and over",
+        "unit": "persons"
+      },
+      "AGE1544_TOT": {
+        "source_name": "AGE1544_TOT",
+        "definition": "Total population age 15 to 44",
+        "unit": "persons"
+      },
+      "AGE1544_MALE": {
+        "source_name": "AGE1544_MALE",
+        "definition": "Male population age 15 to 44",
+        "unit": "persons"
+      },
+      "AGE1544_FEM": {
+        "source_name": "AGE1544_FEM",
+        "definition": "Female population age 15 to 44",
+        "unit": "persons"
+      },
+      "AGE2544_TOT": {
+        "source_name": "AGE2544_TOT",
+        "definition": "Total population age 25 to 44",
+        "unit": "persons"
+      },
+      "AGE2544_MALE": {
+        "source_name": "AGE2544_MALE",
+        "definition": "Male population age 25 to 44",
+        "unit": "persons"
+      },
+      "AGE2544_FEM": {
+        "source_name": "AGE2544_FEM",
+        "definition": "Female population age 25 to 44",
+        "unit": "persons"
+      },
+      "AGE4564_TOT": {
+        "source_name": "AGE4564_TOT",
+        "definition": "Total population age 45 to 64",
+        "unit": "persons"
+      },
+      "AGE4564_MALE": {
+        "source_name": "AGE4564_MALE",
+        "definition": "Male population age 45 to 64",
+        "unit": "persons"
+      },
+      "AGE4564_FEM": {
+        "source_name": "AGE4564_FEM",
+        "definition": "Female population age 45 to 64",
+        "unit": "persons"
+      },
+      "AGE65PLUS_TOT": {
+        "source_name": "AGE65PLUS_TOT",
+        "definition": "Total population age 65 years and over",
+        "unit": "persons"
+      },
+      "AGE65PLUS_MALE": {
+        "source_name": "AGE65PLUS_MALE",
+        "definition": "Male population age 65 years and over",
+        "unit": "persons"
+      },
+      "AGE65PLUS_FEM": {
+        "source_name": "AGE65PLUS_FEM",
+        "definition": "Female population age 65 years and over",
+        "unit": "persons"
+      },
+      "AGE04_TOT": {
+        "source_name": "AGE04_TOT",
+        "definition": "Total population age 0 to 4",
+        "unit": "persons"
+      },
+      "AGE04_MALE": {
+        "source_name": "AGE04_MALE",
+        "definition": "Male population age 0 to 4",
+        "unit": "persons"
+      },
+      "AGE04_FEM": {
+        "source_name": "AGE04_FEM",
+        "definition": "Female population age 0 to 4",
+        "unit": "persons"
+      },
+      "AGE59_TOT": {
+        "source_name": "AGE59_TOT",
+        "definition": "Total population age 5 to 9",
+        "unit": "persons"
+      },
+      "AGE59_MALE": {
+        "source_name": "AGE59_MALE",
+        "definition": "Male population age 5 to 9",
+        "unit": "persons"
+      },
+      "AGE59_FEM": {
+        "source_name": "AGE59_FEM",
+        "definition": "Female population age 5 to 9",
+        "unit": "persons"
+      },
+      "AGE1014_TOT": {
+        "source_name": "AGE1014_TOT",
+        "definition": "Total population age 10 to 14",
+        "unit": "persons"
+      },
+      "AGE1014_MALE": {
+        "source_name": "AGE1014_MALE",
+        "definition": "Male population age 10 to 14",
+        "unit": "persons"
+      },
+      "AGE1014_FEM": {
+        "source_name": "AGE1014_FEM",
+        "definition": "Female population age 10 to 14",
+        "unit": "persons"
+      },
+      "AGE1519_TOT": {
+        "source_name": "AGE1519_TOT",
+        "definition": "Total population age 15 to 19",
+        "unit": "persons"
+      },
+      "AGE1519_MALE": {
+        "source_name": "AGE1519_MALE",
+        "definition": "Male population age 15 to 19",
+        "unit": "persons"
+      },
+      "AGE1519_FEM": {
+        "source_name": "AGE1519_FEM",
+        "definition": "Female population age 15 to 19",
+        "unit": "persons"
+      },
+      "AGE2024_TOT": {
+        "source_name": "AGE2024_TOT",
+        "definition": "Total population age 20 to 24",
+        "unit": "persons"
+      },
+      "AGE2024_MALE": {
+        "source_name": "AGE2024_MALE",
+        "definition": "Male population age 20 to 24",
+        "unit": "persons"
+      },
+      "AGE2024_FEM": {
+        "source_name": "AGE2024_FEM",
+        "definition": "Female population age 20 to 24",
+        "unit": "persons"
+      },
+      "AGE2529_TOT": {
+        "source_name": "AGE2529_TOT",
+        "definition": "Total population age 25 to 29",
+        "unit": "persons"
+      },
+      "AGE2529_MALE": {
+        "source_name": "AGE2529_MALE",
+        "definition": "Male population age 25 to 29",
+        "unit": "persons"
+      },
+      "AGE2529_FEM": {
+        "source_name": "AGE2529_FEM",
+        "definition": "Female population age 25 to 29",
+        "unit": "persons"
+      },
+      "AGE3034_TOT": {
+        "source_name": "AGE3034_TOT",
+        "definition": "Total population age 30 to 34",
+        "unit": "persons"
+      },
+      "AGE3034_MALE": {
+        "source_name": "AGE3034_MALE",
+        "definition": "Male population age 30 to 34",
+        "unit": "persons"
+      },
+      "AGE3034_FEM": {
+        "source_name": "AGE3034_FEM",
+        "definition": "Female population age 30 to 34",
+        "unit": "persons"
+      },
+      "AGE3539_TOT": {
+        "source_name": "AGE3539_TOT",
+        "definition": "Total population age 35 to 39",
+        "unit": "persons"
+      },
+      "AGE3539_MALE": {
+        "source_name": "AGE3539_MALE",
+        "definition": "Male population age 35 to 39",
+        "unit": "persons"
+      },
+      "AGE3539_FEM": {
+        "source_name": "AGE3539_FEM",
+        "definition": "Female population age 35 to 39",
+        "unit": "persons"
+      },
+      "AGE4044_TOT": {
+        "source_name": "AGE4044_TOT",
+        "definition": "Total population age 40 to 44",
+        "unit": "persons"
+      },
+      "AGE4044_MALE": {
+        "source_name": "AGE4044_MALE",
+        "definition": "Male population age 40 to 44",
+        "unit": "persons"
+      },
+      "AGE4044_FEM": {
+        "source_name": "AGE4044_FEM",
+        "definition": "Female population age 40 to 44",
+        "unit": "persons"
+      },
+      "AGE4549_TOT": {
+        "source_name": "AGE4549_TOT",
+        "definition": "Total population age 45 to 49",
+        "unit": "persons"
+      },
+      "AGE4549_MALE": {
+        "source_name": "AGE4549_MALE",
+        "definition": "Male population age 45 to 49",
+        "unit": "persons"
+      },
+      "AGE4549_FEM": {
+        "source_name": "AGE4549_FEM",
+        "definition": "Female population age 45 to 49",
+        "unit": "persons"
+      },
+      "AGE5054_TOT": {
+        "source_name": "AGE5054_TOT",
+        "definition": "Total population age 50 to 54",
+        "unit": "persons"
+      },
+      "AGE5054_MALE": {
+        "source_name": "AGE5054_MALE",
+        "definition": "Male population age 50 to 54",
+        "unit": "persons"
+      },
+      "AGE5054_FEM": {
+        "source_name": "AGE5054_FEM",
+        "definition": "Female population age 50 to 54",
+        "unit": "persons"
+      },
+      "AGE5559_TOT": {
+        "source_name": "AGE5559_TOT",
+        "definition": "Total population age 55 to 59",
+        "unit": "persons"
+      },
+      "AGE5559_MALE": {
+        "source_name": "AGE5559_MALE",
+        "definition": "Male population age 55 to 59",
+        "unit": "persons"
+      },
+      "AGE5559_FEM": {
+        "source_name": "AGE5559_FEM",
+        "definition": "Female population age 55 to 59",
+        "unit": "persons"
+      },
+      "AGE6064_TOT": {
+        "source_name": "AGE6064_TOT",
+        "definition": "Total population age 60 to 64",
+        "unit": "persons"
+      },
+      "AGE6064_MALE": {
+        "source_name": "AGE6064_MALE",
+        "definition": "Male population age 60 to 64",
+        "unit": "persons"
+      },
+      "AGE6064_FEM": {
+        "source_name": "AGE6064_FEM",
+        "definition": "Female population age 60 to 64",
+        "unit": "persons"
+      },
+      "AGE6569_TOT": {
+        "source_name": "AGE6569_TOT",
+        "definition": "Total population age 65 to 69",
+        "unit": "persons"
+      },
+      "AGE6569_MALE": {
+        "source_name": "AGE6569_MALE",
+        "definition": "Male population age 65 to 69",
+        "unit": "persons"
+      },
+      "AGE6569_FEM": {
+        "source_name": "AGE6569_FEM",
+        "definition": "Female population age 65 to 69",
+        "unit": "persons"
+      },
+      "AGE7074_TOT": {
+        "source_name": "AGE7074_TOT",
+        "definition": "Total population age 70 to 74",
+        "unit": "persons"
+      },
+      "AGE7074_MALE": {
+        "source_name": "AGE7074_MALE",
+        "definition": "Male population age 70 to 74",
+        "unit": "persons"
+      },
+      "AGE7074_FEM": {
+        "source_name": "AGE7074_FEM",
+        "definition": "Female population age 70 to 74",
+        "unit": "persons"
+      },
+      "AGE7579_TOT": {
+        "source_name": "AGE7579_TOT",
+        "definition": "Total population age 75 to 79",
+        "unit": "persons"
+      },
+      "AGE7579_MALE": {
+        "source_name": "AGE7579_MALE",
+        "definition": "Male population age 75 to 79",
+        "unit": "persons"
+      },
+      "AGE7579_FEM": {
+        "source_name": "AGE7579_FEM",
+        "definition": "Female population age 75 to 79",
+        "unit": "persons"
+      },
+      "AGE8084_TOT": {
+        "source_name": "AGE8084_TOT",
+        "definition": "Total population age 80 to 84",
+        "unit": "persons"
+      },
+      "AGE8084_MALE": {
+        "source_name": "AGE8084_MALE",
+        "definition": "Male population age 80 to 84",
+        "unit": "persons"
+      },
+      "AGE8084_FEM": {
+        "source_name": "AGE8084_FEM",
+        "definition": "Female population age 80 to 84",
+        "unit": "persons"
+      },
+      "AGE85PLUS_TOT": {
+        "source_name": "AGE85PLUS_TOT",
+        "definition": "Total population age 85 years and over",
+        "unit": "persons"
+      },
+      "AGE85PLUS_MALE": {
+        "source_name": "AGE85PLUS_MALE",
+        "definition": "Male population age 85 years and over",
+        "unit": "persons"
+      },
+      "AGE85PLUS_FEM": {
+        "source_name": "AGE85PLUS_FEM",
+        "definition": "Female population age 85 years and over",
+        "unit": "persons"
+      },
+      "MEDIAN_AGE_TOT": {
+        "source_name": "MEDIAN_AGE_TOT",
+        "definition": "Median age for total population",
+        "unit": "years"
+      },
+      "MEDIAN_AGE_MALE": {
+        "source_name": "MEDIAN_AGE_MALE",
+        "definition": "Median age for male population",
+        "unit": "years"
+      },
+      "MEDIAN_AGE_FEM": {
+        "source_name": "MEDIAN_AGE_FEM",
+        "definition": "Median age for female population",
+        "unit": "years"
+      }
+    },
+    "dates": {
+      "1": {
+        "date": "2020-04-01",
+        "description": "population estimates base"
+      },
+      "2": {
+        "date": "2020-07-01",
+        "description": "population estimate"
+      },
+      "3": {
+        "date": "2021-07-01",
+        "description": "population estimate"
+      },
+      "4": {
+        "date": "2022-07-01",
+        "description": "population estimate"
+      }
+    },
+    "boundary_year": "2022",
+    "source_sha256": "b36b5b7b3390de6c34a1ba573533390eaa5726b0b2ab60d10b15b3e304da7770",
+    "fields": [
+      "SUMLEV",
+      "STATE",
+      "COUNTY",
+      "STNAME",
+      "CTYNAME",
+      "YEAR",
+      "POPESTIMATE",
+      "POPEST_MALE",
+      "POPEST_FEM",
+      "UNDER5_TOT",
+      "UNDER5_MALE",
+      "UNDER5_FEM",
+      "AGE513_TOT",
+      "AGE513_MALE",
+      "AGE513_FEM",
+      "AGE1417_TOT",
+      "AGE1417_MALE",
+      "AGE1417_FEM",
+      "AGE1824_TOT",
+      "AGE1824_MALE",
+      "AGE1824_FEM",
+      "AGE16PLUS_TOT",
+      "AGE16PLUS_MALE",
+      "AGE16PLUS_FEM",
+      "AGE18PLUS_TOT",
+      "AGE18PLUS_MALE",
+      "AGE18PLUS_FEM",
+      "AGE1544_TOT",
+      "AGE1544_MALE",
+      "AGE1544_FEM",
+      "AGE2544_TOT",
+      "AGE2544_MALE",
+      "AGE2544_FEM",
+      "AGE4564_TOT",
+      "AGE4564_MALE",
+      "AGE4564_FEM",
+      "AGE65PLUS_TOT",
+      "AGE65PLUS_MALE",
+      "AGE65PLUS_FEM",
+      "AGE04_TOT",
+      "AGE04_MALE",
+      "AGE04_FEM",
+      "AGE59_TOT",
+      "AGE59_MALE",
+      "AGE59_FEM",
+      "AGE1014_TOT",
+      "AGE1014_MALE",
+      "AGE1014_FEM",
+      "AGE1519_TOT",
+      "AGE1519_MALE",
+      "AGE1519_FEM",
+      "AGE2024_TOT",
+      "AGE2024_MALE",
+      "AGE2024_FEM",
+      "AGE2529_TOT",
+      "AGE2529_MALE",
+      "AGE2529_FEM",
+      "AGE3034_TOT",
+      "AGE3034_MALE",
+      "AGE3034_FEM",
+      "AGE3539_TOT",
+      "AGE3539_MALE",
+      "AGE3539_FEM",
+      "AGE4044_TOT",
+      "AGE4044_MALE",
+      "AGE4044_FEM",
+      "AGE4549_TOT",
+      "AGE4549_MALE",
+      "AGE4549_FEM",
+      "AGE5054_TOT",
+      "AGE5054_MALE",
+      "AGE5054_FEM",
+      "AGE5559_TOT",
+      "AGE5559_MALE",
+      "AGE5559_FEM",
+      "AGE6064_TOT",
+      "AGE6064_MALE",
+      "AGE6064_FEM",
+      "AGE6569_TOT",
+      "AGE6569_MALE",
+      "AGE6569_FEM",
+      "AGE7074_TOT",
+      "AGE7074_MALE",
+      "AGE7074_FEM",
+      "AGE7579_TOT",
+      "AGE7579_MALE",
+      "AGE7579_FEM",
+      "AGE8084_TOT",
+      "AGE8084_MALE",
+      "AGE8084_FEM",
+      "AGE85PLUS_TOT",
+      "AGE85PLUS_MALE",
+      "AGE85PLUS_FEM",
+      "MEDIAN_AGE_TOT",
+      "MEDIAN_AGE_MALE",
+      "MEDIAN_AGE_FEM"
+    ],
+    "encoding": "utf-8"
+  },
+  "cc-est2023-agesex-all.csv": {
+    "layout": "cc-est2023-agesex.pdf",
+    "layout_sha256": "ff1ba979e0d36106dfd56bcc4c372bf964420fc0e3f48d6a019073095c526132",
+    "variables": {
+      "POPESTIMATE": {
+        "source_name": "POPESTIMATE",
+        "definition": "Total population",
+        "unit": "persons"
+      },
+      "POPEST_MALE": {
+        "source_name": "POPEST_MALE",
+        "definition": "Male population",
+        "unit": "persons"
+      },
+      "POPEST_FEM": {
+        "source_name": "POPEST_FEM",
+        "definition": "Female population",
+        "unit": "persons"
+      },
+      "UNDER5_TOT": {
+        "source_name": "UNDER5_TOT",
+        "definition": "Total population under 5 years",
+        "unit": "persons"
+      },
+      "UNDER5_MALE": {
+        "source_name": "UNDER5_MALE",
+        "definition": "Male population under 5 years",
+        "unit": "persons"
+      },
+      "UNDER5_FEM": {
+        "source_name": "UNDER5_FEM",
+        "definition": "Female population under 5 years",
+        "unit": "persons"
+      },
+      "AGE513_TOT": {
+        "source_name": "AGE513_TOT",
+        "definition": "Total population age 5 to 13",
+        "unit": "persons"
+      },
+      "AGE513_MALE": {
+        "source_name": "AGE513_MALE",
+        "definition": "Male population age 5 to 13",
+        "unit": "persons"
+      },
+      "AGE513_FEM": {
+        "source_name": "AGE513_FEM",
+        "definition": "Female population age 5 to 13",
+        "unit": "persons"
+      },
+      "AGE1417_TOT": {
+        "source_name": "AGE1417_TOT",
+        "definition": "Total population age 14 to 17",
+        "unit": "persons"
+      },
+      "AGE1417_MALE": {
+        "source_name": "AGE1417_MALE",
+        "definition": "Male population age 14 to 17",
+        "unit": "persons"
+      },
+      "AGE1417_FEM": {
+        "source_name": "AGE1417_FEM",
+        "definition": "Female population age 14 to 17",
+        "unit": "persons"
+      },
+      "AGE1824_TOT": {
+        "source_name": "AGE1824_TOT",
+        "definition": "Total population age 18 to 24",
+        "unit": "persons"
+      },
+      "AGE1824_MALE": {
+        "source_name": "AGE1824_MALE",
+        "definition": "Male population age 18 to 24",
+        "unit": "persons"
+      },
+      "AGE1824_FEM": {
+        "source_name": "AGE1824_FEM",
+        "definition": "Female population age 18 to 24",
+        "unit": "persons"
+      },
+      "AGE16PLUS_TOT": {
+        "source_name": "AGE16PLUS_TOT",
+        "definition": "Total population age 16 years and over",
+        "unit": "persons"
+      },
+      "AGE16PLUS_MALE": {
+        "source_name": "AGE16PLUS_MALE",
+        "definition": "Male population age 16 years and over",
+        "unit": "persons"
+      },
+      "AGE16PLUS_FEM": {
+        "source_name": "AGE16PLUS_FEM",
+        "definition": "Female population age 16 years and over",
+        "unit": "persons"
+      },
+      "AGE18PLUS_TOT": {
+        "source_name": "AGE18PLUS_TOT",
+        "definition": "Total population age 18 years and over",
+        "unit": "persons"
+      },
+      "AGE18PLUS_MALE": {
+        "source_name": "AGE18PLUS_MALE",
+        "definition": "Male population age 18 years and over",
+        "unit": "persons"
+      },
+      "AGE18PLUS_FEM": {
+        "source_name": "AGE18PLUS_FEM",
+        "definition": "Female population age 18 years and over",
+        "unit": "persons"
+      },
+      "AGE1544_TOT": {
+        "source_name": "AGE1544_TOT",
+        "definition": "Total population age 15 to 44",
+        "unit": "persons"
+      },
+      "AGE1544_MALE": {
+        "source_name": "AGE1544_MALE",
+        "definition": "Male population age 15 to 44",
+        "unit": "persons"
+      },
+      "AGE1544_FEM": {
+        "source_name": "AGE1544_FEM",
+        "definition": "Female population age 15 to 44",
+        "unit": "persons"
+      },
+      "AGE2544_TOT": {
+        "source_name": "AGE2544_TOT",
+        "definition": "Total population age 25 to 44",
+        "unit": "persons"
+      },
+      "AGE2544_MALE": {
+        "source_name": "AGE2544_MALE",
+        "definition": "Male population age 25 to 44",
+        "unit": "persons"
+      },
+      "AGE2544_FEM": {
+        "source_name": "AGE2544_FEM",
+        "definition": "Female population age 25 to 44",
+        "unit": "persons"
+      },
+      "AGE4564_TOT": {
+        "source_name": "AGE4564_TOT",
+        "definition": "Total population age 45 to 64",
+        "unit": "persons"
+      },
+      "AGE4564_MALE": {
+        "source_name": "AGE4564_MALE",
+        "definition": "Male population age 45 to 64",
+        "unit": "persons"
+      },
+      "AGE4564_FEM": {
+        "source_name": "AGE4564_FEM",
+        "definition": "Female population age 45 to 64",
+        "unit": "persons"
+      },
+      "AGE65PLUS_TOT": {
+        "source_name": "AGE65PLUS_TOT",
+        "definition": "Total population age 65 years and over",
+        "unit": "persons"
+      },
+      "AGE65PLUS_MALE": {
+        "source_name": "AGE65PLUS_MALE",
+        "definition": "Male population age 65 years and over",
+        "unit": "persons"
+      },
+      "AGE65PLUS_FEM": {
+        "source_name": "AGE65PLUS_FEM",
+        "definition": "Female population age 65 years and over",
+        "unit": "persons"
+      },
+      "AGE04_TOT": {
+        "source_name": "AGE04_TOT",
+        "definition": "Total population age 0 to 4",
+        "unit": "persons"
+      },
+      "AGE04_MALE": {
+        "source_name": "AGE04_MALE",
+        "definition": "Male population age 0 to 4",
+        "unit": "persons"
+      },
+      "AGE04_FEM": {
+        "source_name": "AGE04_FEM",
+        "definition": "Female population age 0 to 4",
+        "unit": "persons"
+      },
+      "AGE59_TOT": {
+        "source_name": "AGE59_TOT",
+        "definition": "Total population age 5 to 9",
+        "unit": "persons"
+      },
+      "AGE59_MALE": {
+        "source_name": "AGE59_MALE",
+        "definition": "Male population age 5 to 9",
+        "unit": "persons"
+      },
+      "AGE59_FEM": {
+        "source_name": "AGE59_FEM",
+        "definition": "Female population age 5 to 9",
+        "unit": "persons"
+      },
+      "AGE1014_TOT": {
+        "source_name": "AGE1014_TOT",
+        "definition": "Total population age 10 to 14",
+        "unit": "persons"
+      },
+      "AGE1014_MALE": {
+        "source_name": "AGE1014_MALE",
+        "definition": "Male population age 10 to 14",
+        "unit": "persons"
+      },
+      "AGE1014_FEM": {
+        "source_name": "AGE1014_FEM",
+        "definition": "Female population age 10 to 14",
+        "unit": "persons"
+      },
+      "AGE1519_TOT": {
+        "source_name": "AGE1519_TOT",
+        "definition": "Total population age 15 to 19",
+        "unit": "persons"
+      },
+      "AGE1519_MALE": {
+        "source_name": "AGE1519_MALE",
+        "definition": "Male population age 15 to 19",
+        "unit": "persons"
+      },
+      "AGE1519_FEM": {
+        "source_name": "AGE1519_FEM",
+        "definition": "Female population age 15 to 19",
+        "unit": "persons"
+      },
+      "AGE2024_TOT": {
+        "source_name": "AGE2024_TOT",
+        "definition": "Total population age 20 to 24",
+        "unit": "persons"
+      },
+      "AGE2024_MALE": {
+        "source_name": "AGE2024_MALE",
+        "definition": "Male population age 20 to 24",
+        "unit": "persons"
+      },
+      "AGE2024_FEM": {
+        "source_name": "AGE2024_FEM",
+        "definition": "Female population age 20 to 24",
+        "unit": "persons"
+      },
+      "AGE2529_TOT": {
+        "source_name": "AGE2529_TOT",
+        "definition": "Total population age 25 to 29",
+        "unit": "persons"
+      },
+      "AGE2529_MALE": {
+        "source_name": "AGE2529_MALE",
+        "definition": "Male population age 25 to 29",
+        "unit": "persons"
+      },
+      "AGE2529_FEM": {
+        "source_name": "AGE2529_FEM",
+        "definition": "Female population age 25 to 29",
+        "unit": "persons"
+      },
+      "AGE3034_TOT": {
+        "source_name": "AGE3034_TOT",
+        "definition": "Total population age 30 to 34",
+        "unit": "persons"
+      },
+      "AGE3034_MALE": {
+        "source_name": "AGE3034_MALE",
+        "definition": "Male population age 30 to 34",
+        "unit": "persons"
+      },
+      "AGE3034_FEM": {
+        "source_name": "AGE3034_FEM",
+        "definition": "Female population age 30 to 34",
+        "unit": "persons"
+      },
+      "AGE3539_TOT": {
+        "source_name": "AGE3539_TOT",
+        "definition": "Total population age 35 to 39",
+        "unit": "persons"
+      },
+      "AGE3539_MALE": {
+        "source_name": "AGE3539_MALE",
+        "definition": "Male population age 35 to 39",
+        "unit": "persons"
+      },
+      "AGE3539_FEM": {
+        "source_name": "AGE3539_FEM",
+        "definition": "Female population age 35 to 39",
+        "unit": "persons"
+      },
+      "AGE4044_TOT": {
+        "source_name": "AGE4044_TOT",
+        "definition": "Total population age 40 to 44",
+        "unit": "persons"
+      },
+      "AGE4044_MALE": {
+        "source_name": "AGE4044_MALE",
+        "definition": "Male population age 40 to 44",
+        "unit": "persons"
+      },
+      "AGE4044_FEM": {
+        "source_name": "AGE4044_FEM",
+        "definition": "Female population age 40 to 44",
+        "unit": "persons"
+      },
+      "AGE4549_TOT": {
+        "source_name": "AGE4549_TOT",
+        "definition": "Total population age 45 to 49",
+        "unit": "persons"
+      },
+      "AGE4549_MALE": {
+        "source_name": "AGE4549_MALE",
+        "definition": "Male population age 45 to 49",
+        "unit": "persons"
+      },
+      "AGE4549_FEM": {
+        "source_name": "AGE4549_FEM",
+        "definition": "Female population age 45 to 49",
+        "unit": "persons"
+      },
+      "AGE5054_TOT": {
+        "source_name": "AGE5054_TOT",
+        "definition": "Total population age 50 to 54",
+        "unit": "persons"
+      },
+      "AGE5054_MALE": {
+        "source_name": "AGE5054_MALE",
+        "definition": "Male population age 50 to 54",
+        "unit": "persons"
+      },
+      "AGE5054_FEM": {
+        "source_name": "AGE5054_FEM",
+        "definition": "Female population age 50 to 54",
+        "unit": "persons"
+      },
+      "AGE5559_TOT": {
+        "source_name": "AGE5559_TOT",
+        "definition": "Total population age 55 to 59",
+        "unit": "persons"
+      },
+      "AGE5559_MALE": {
+        "source_name": "AGE5559_MALE",
+        "definition": "Male population age 55 to 59",
+        "unit": "persons"
+      },
+      "AGE5559_FEM": {
+        "source_name": "AGE5559_FEM",
+        "definition": "Female population age 55 to 59",
+        "unit": "persons"
+      },
+      "AGE6064_TOT": {
+        "source_name": "AGE6064_TOT",
+        "definition": "Total population age 60 to 64",
+        "unit": "persons"
+      },
+      "AGE6064_MALE": {
+        "source_name": "AGE6064_MALE",
+        "definition": "Male population age 60 to 64",
+        "unit": "persons"
+      },
+      "AGE6064_FEM": {
+        "source_name": "AGE6064_FEM",
+        "definition": "Female population age 60 to 64",
+        "unit": "persons"
+      },
+      "AGE6569_TOT": {
+        "source_name": "AGE6569_TOT",
+        "definition": "Total population age 65 to 69",
+        "unit": "persons"
+      },
+      "AGE6569_MALE": {
+        "source_name": "AGE6569_MALE",
+        "definition": "Male population age 65 to 69",
+        "unit": "persons"
+      },
+      "AGE6569_FEM": {
+        "source_name": "AGE6569_FEM",
+        "definition": "Female population age 65 to 69",
+        "unit": "persons"
+      },
+      "AGE7074_TOT": {
+        "source_name": "AGE7074_TOT",
+        "definition": "Total population age 70 to 74",
+        "unit": "persons"
+      },
+      "AGE7074_MALE": {
+        "source_name": "AGE7074_MALE",
+        "definition": "Male population age 70 to 74",
+        "unit": "persons"
+      },
+      "AGE7074_FEM": {
+        "source_name": "AGE7074_FEM",
+        "definition": "Female population age 70 to 74",
+        "unit": "persons"
+      },
+      "AGE7579_TOT": {
+        "source_name": "AGE7579_TOT",
+        "definition": "Total population age 75 to 79",
+        "unit": "persons"
+      },
+      "AGE7579_MALE": {
+        "source_name": "AGE7579_MALE",
+        "definition": "Male population age 75 to 79",
+        "unit": "persons"
+      },
+      "AGE7579_FEM": {
+        "source_name": "AGE7579_FEM",
+        "definition": "Female population age 75 to 79",
+        "unit": "persons"
+      },
+      "AGE8084_TOT": {
+        "source_name": "AGE8084_TOT",
+        "definition": "Total population age 80 to 84",
+        "unit": "persons"
+      },
+      "AGE8084_MALE": {
+        "source_name": "AGE8084_MALE",
+        "definition": "Male population age 80 to 84",
+        "unit": "persons"
+      },
+      "AGE8084_FEM": {
+        "source_name": "AGE8084_FEM",
+        "definition": "Female population age 80 to 84",
+        "unit": "persons"
+      },
+      "AGE85PLUS_TOT": {
+        "source_name": "AGE85PLUS_TOT",
+        "definition": "Total population age 85 years and over",
+        "unit": "persons"
+      },
+      "AGE85PLUS_MALE": {
+        "source_name": "AGE85PLUS_MALE",
+        "definition": "Male population age 85 years and over",
+        "unit": "persons"
+      },
+      "AGE85PLUS_FEM": {
+        "source_name": "AGE85PLUS_FEM",
+        "definition": "Female population age 85 years and over",
+        "unit": "persons"
+      },
+      "MEDIAN_AGE_TOT": {
+        "source_name": "MEDIAN_AGE_TOT",
+        "definition": "Median age for total population",
+        "unit": "years"
+      },
+      "MEDIAN_AGE_MALE": {
+        "source_name": "MEDIAN_AGE_MALE",
+        "definition": "Median age for male population",
+        "unit": "years"
+      },
+      "MEDIAN_AGE_FEM": {
+        "source_name": "MEDIAN_AGE_FEM",
+        "definition": "Median age for female population",
+        "unit": "years"
+      }
+    },
+    "dates": {
+      "1": {
+        "date": "2020-04-01",
+        "description": "population estimates base"
+      },
+      "2": {
+        "date": "2020-07-01",
+        "description": "population estimate"
+      },
+      "3": {
+        "date": "2021-07-01",
+        "description": "population estimate"
+      },
+      "4": {
+        "date": "2022-07-01",
+        "description": "population estimate"
+      },
+      "5": {
+        "date": "2023-07-01",
+        "description": "population estimate"
+      }
+    },
+    "boundary_year": "2023",
+    "source_sha256": "b1d1e44d57372e17e98362b4fa51a3a3550bc6def53051d33e6d3e7041c6c48c",
+    "fields": [
+      "SUMLEV",
+      "STATE",
+      "COUNTY",
+      "STNAME",
+      "CTYNAME",
+      "YEAR",
+      "POPESTIMATE",
+      "POPEST_MALE",
+      "POPEST_FEM",
+      "UNDER5_TOT",
+      "UNDER5_MALE",
+      "UNDER5_FEM",
+      "AGE513_TOT",
+      "AGE513_MALE",
+      "AGE513_FEM",
+      "AGE1417_TOT",
+      "AGE1417_MALE",
+      "AGE1417_FEM",
+      "AGE1824_TOT",
+      "AGE1824_MALE",
+      "AGE1824_FEM",
+      "AGE16PLUS_TOT",
+      "AGE16PLUS_MALE",
+      "AGE16PLUS_FEM",
+      "AGE18PLUS_TOT",
+      "AGE18PLUS_MALE",
+      "AGE18PLUS_FEM",
+      "AGE1544_TOT",
+      "AGE1544_MALE",
+      "AGE1544_FEM",
+      "AGE2544_TOT",
+      "AGE2544_MALE",
+      "AGE2544_FEM",
+      "AGE4564_TOT",
+      "AGE4564_MALE",
+      "AGE4564_FEM",
+      "AGE65PLUS_TOT",
+      "AGE65PLUS_MALE",
+      "AGE65PLUS_FEM",
+      "AGE04_TOT",
+      "AGE04_MALE",
+      "AGE04_FEM",
+      "AGE59_TOT",
+      "AGE59_MALE",
+      "AGE59_FEM",
+      "AGE1014_TOT",
+      "AGE1014_MALE",
+      "AGE1014_FEM",
+      "AGE1519_TOT",
+      "AGE1519_MALE",
+      "AGE1519_FEM",
+      "AGE2024_TOT",
+      "AGE2024_MALE",
+      "AGE2024_FEM",
+      "AGE2529_TOT",
+      "AGE2529_MALE",
+      "AGE2529_FEM",
+      "AGE3034_TOT",
+      "AGE3034_MALE",
+      "AGE3034_FEM",
+      "AGE3539_TOT",
+      "AGE3539_MALE",
+      "AGE3539_FEM",
+      "AGE4044_TOT",
+      "AGE4044_MALE",
+      "AGE4044_FEM",
+      "AGE4549_TOT",
+      "AGE4549_MALE",
+      "AGE4549_FEM",
+      "AGE5054_TOT",
+      "AGE5054_MALE",
+      "AGE5054_FEM",
+      "AGE5559_TOT",
+      "AGE5559_MALE",
+      "AGE5559_FEM",
+      "AGE6064_TOT",
+      "AGE6064_MALE",
+      "AGE6064_FEM",
+      "AGE6569_TOT",
+      "AGE6569_MALE",
+      "AGE6569_FEM",
+      "AGE7074_TOT",
+      "AGE7074_MALE",
+      "AGE7074_FEM",
+      "AGE7579_TOT",
+      "AGE7579_MALE",
+      "AGE7579_FEM",
+      "AGE8084_TOT",
+      "AGE8084_MALE",
+      "AGE8084_FEM",
+      "AGE85PLUS_TOT",
+      "AGE85PLUS_MALE",
+      "AGE85PLUS_FEM",
+      "MEDIAN_AGE_TOT",
+      "MEDIAN_AGE_MALE",
+      "MEDIAN_AGE_FEM"
+    ],
+    "encoding": "latin1"
+  },
+  "cc-est2024-agesex-all.csv": {
+    "layout": "cc-est2024-agesex.pdf",
+    "layout_sha256": "8da62f5abf31a0e651dc6967f8ce0106483b61b3e9f77494a5275123dc72b77c",
+    "variables": {
+      "POPESTIMATE": {
+        "source_name": "POPESTIMATE",
+        "definition": "Total population",
+        "unit": "persons"
+      },
+      "POPEST_MALE": {
+        "source_name": "POPEST_MALE",
+        "definition": "Male population",
+        "unit": "persons"
+      },
+      "POPEST_FEM": {
+        "source_name": "POPEST_FEM",
+        "definition": "Female population",
+        "unit": "persons"
+      },
+      "UNDER5_TOT": {
+        "source_name": "UNDER5_TOT",
+        "definition": "Total population under 5 years",
+        "unit": "persons"
+      },
+      "UNDER5_MALE": {
+        "source_name": "UNDER5_MALE",
+        "definition": "Male population under 5 years",
+        "unit": "persons"
+      },
+      "UNDER5_FEM": {
+        "source_name": "UNDER5_FEM",
+        "definition": "Female population under 5 years",
+        "unit": "persons"
+      },
+      "AGE513_TOT": {
+        "source_name": "AGE513_TOT",
+        "definition": "Total population age 5 to 13",
+        "unit": "persons"
+      },
+      "AGE513_MALE": {
+        "source_name": "AGE513_MALE",
+        "definition": "Male population age 5 to 13",
+        "unit": "persons"
+      },
+      "AGE513_FEM": {
+        "source_name": "AGE513_FEM",
+        "definition": "Female population age 5 to 13",
+        "unit": "persons"
+      },
+      "AGE1417_TOT": {
+        "source_name": "AGE1417_TOT",
+        "definition": "Total population age 14 to 17",
+        "unit": "persons"
+      },
+      "AGE1417_MALE": {
+        "source_name": "AGE1417_MALE",
+        "definition": "Male population age 14 to 17",
+        "unit": "persons"
+      },
+      "AGE1417_FEM": {
+        "source_name": "AGE1417_FEM",
+        "definition": "Female population age 14 to 17",
+        "unit": "persons"
+      },
+      "AGE1824_TOT": {
+        "source_name": "AGE1824_TOT",
+        "definition": "Total population age 18 to 24",
+        "unit": "persons"
+      },
+      "AGE1824_MALE": {
+        "source_name": "AGE1824_MALE",
+        "definition": "Male population age 18 to 24",
+        "unit": "persons"
+      },
+      "AGE1824_FEM": {
+        "source_name": "AGE1824_FEM",
+        "definition": "Female population age 18 to 24",
+        "unit": "persons"
+      },
+      "AGE16PLUS_TOT": {
+        "source_name": "AGE16PLUS_TOT",
+        "definition": "Total population age 16 years and over",
+        "unit": "persons"
+      },
+      "AGE16PLUS_MALE": {
+        "source_name": "AGE16PLUS_MALE",
+        "definition": "Male population age 16 years and over",
+        "unit": "persons"
+      },
+      "AGE16PLUS_FEM": {
+        "source_name": "AGE16PLUS_FEM",
+        "definition": "Female population age 16 years and over",
+        "unit": "persons"
+      },
+      "AGE18PLUS_TOT": {
+        "source_name": "AGE18PLUS_TOT",
+        "definition": "Total population age 18 years and over",
+        "unit": "persons"
+      },
+      "AGE18PLUS_MALE": {
+        "source_name": "AGE18PLUS_MALE",
+        "definition": "Male population age 18 years and over",
+        "unit": "persons"
+      },
+      "AGE18PLUS_FEM": {
+        "source_name": "AGE18PLUS_FEM",
+        "definition": "Female population age 18 years and over",
+        "unit": "persons"
+      },
+      "AGE1544_TOT": {
+        "source_name": "AGE1544_TOT",
+        "definition": "Total population age 15 to 44",
+        "unit": "persons"
+      },
+      "AGE1544_MALE": {
+        "source_name": "AGE1544_MALE",
+        "definition": "Male population age 15 to 44",
+        "unit": "persons"
+      },
+      "AGE1544_FEM": {
+        "source_name": "AGE1544_FEM",
+        "definition": "Female population age 15 to 44",
+        "unit": "persons"
+      },
+      "AGE2544_TOT": {
+        "source_name": "AGE2544_TOT",
+        "definition": "Total population age 25 to 44",
+        "unit": "persons"
+      },
+      "AGE2544_MALE": {
+        "source_name": "AGE2544_MALE",
+        "definition": "Male population age 25 to 44",
+        "unit": "persons"
+      },
+      "AGE2544_FEM": {
+        "source_name": "AGE2544_FEM",
+        "definition": "Female population age 25 to 44",
+        "unit": "persons"
+      },
+      "AGE4564_TOT": {
+        "source_name": "AGE4564_TOT",
+        "definition": "Total population age 45 to 64",
+        "unit": "persons"
+      },
+      "AGE4564_MALE": {
+        "source_name": "AGE4564_MALE",
+        "definition": "Male population age 45 to 64",
+        "unit": "persons"
+      },
+      "AGE4564_FEM": {
+        "source_name": "AGE4564_FEM",
+        "definition": "Female population age 45 to 64",
+        "unit": "persons"
+      },
+      "AGE65PLUS_TOT": {
+        "source_name": "AGE65PLUS_TOT",
+        "definition": "Total population age 65 years and over",
+        "unit": "persons"
+      },
+      "AGE65PLUS_MALE": {
+        "source_name": "AGE65PLUS_MALE",
+        "definition": "Male population age 65 years and over",
+        "unit": "persons"
+      },
+      "AGE65PLUS_FEM": {
+        "source_name": "AGE65PLUS_FEM",
+        "definition": "Female population age 65 years and over",
+        "unit": "persons"
+      },
+      "AGE04_TOT": {
+        "source_name": "AGE04_TOT",
+        "definition": "Total population age 0 to 4",
+        "unit": "persons"
+      },
+      "AGE04_MALE": {
+        "source_name": "AGE04_MALE",
+        "definition": "Male population age 0 to 4",
+        "unit": "persons"
+      },
+      "AGE04_FEM": {
+        "source_name": "AGE04_FEM",
+        "definition": "Female population age 0 to 4",
+        "unit": "persons"
+      },
+      "AGE59_TOT": {
+        "source_name": "AGE59_TOT",
+        "definition": "Total population age 5 to 9",
+        "unit": "persons"
+      },
+      "AGE59_MALE": {
+        "source_name": "AGE59_MALE",
+        "definition": "Male population age 5 to 9",
+        "unit": "persons"
+      },
+      "AGE59_FEM": {
+        "source_name": "AGE59_FEM",
+        "definition": "Female population age 5 to 9",
+        "unit": "persons"
+      },
+      "AGE1014_TOT": {
+        "source_name": "AGE1014_TOT",
+        "definition": "Total population age 10 to 14",
+        "unit": "persons"
+      },
+      "AGE1014_MALE": {
+        "source_name": "AGE1014_MALE",
+        "definition": "Male population age 10 to 14",
+        "unit": "persons"
+      },
+      "AGE1014_FEM": {
+        "source_name": "AGE1014_FEM",
+        "definition": "Female population age 10 to 14",
+        "unit": "persons"
+      },
+      "AGE1519_TOT": {
+        "source_name": "AGE1519_TOT",
+        "definition": "Total population age 15 to 19",
+        "unit": "persons"
+      },
+      "AGE1519_MALE": {
+        "source_name": "AGE1519_MALE",
+        "definition": "Male population age 15 to 19",
+        "unit": "persons"
+      },
+      "AGE1519_FEM": {
+        "source_name": "AGE1519_FEM",
+        "definition": "Female population age 15 to 19",
+        "unit": "persons"
+      },
+      "AGE2024_TOT": {
+        "source_name": "AGE2024_TOT",
+        "definition": "Total population age 20 to 24",
+        "unit": "persons"
+      },
+      "AGE2024_MALE": {
+        "source_name": "AGE2024_MALE",
+        "definition": "Male population age 20 to 24",
+        "unit": "persons"
+      },
+      "AGE2024_FEM": {
+        "source_name": "AGE2024_FEM",
+        "definition": "Female population age 20 to 24",
+        "unit": "persons"
+      },
+      "AGE2529_TOT": {
+        "source_name": "AGE2529_TOT",
+        "definition": "Total population age 25 to 29",
+        "unit": "persons"
+      },
+      "AGE2529_MALE": {
+        "source_name": "AGE2529_MALE",
+        "definition": "Male population age 25 to 29",
+        "unit": "persons"
+      },
+      "AGE2529_FEM": {
+        "source_name": "AGE2529_FEM",
+        "definition": "Female population age 25 to 29",
+        "unit": "persons"
+      },
+      "AGE3034_TOT": {
+        "source_name": "AGE3034_TOT",
+        "definition": "Total population age 30 to 34",
+        "unit": "persons"
+      },
+      "AGE3034_MALE": {
+        "source_name": "AGE3034_MALE",
+        "definition": "Male population age 30 to 34",
+        "unit": "persons"
+      },
+      "AGE3034_FEM": {
+        "source_name": "AGE3034_FEM",
+        "definition": "Female population age 30 to 34",
+        "unit": "persons"
+      },
+      "AGE3539_TOT": {
+        "source_name": "AGE3539_TOT",
+        "definition": "Total population age 35 to 39",
+        "unit": "persons"
+      },
+      "AGE3539_MALE": {
+        "source_name": "AGE3539_MALE",
+        "definition": "Male population age 35 to 39",
+        "unit": "persons"
+      },
+      "AGE3539_FEM": {
+        "source_name": "AGE3539_FEM",
+        "definition": "Female population age 35 to 39",
+        "unit": "persons"
+      },
+      "AGE4044_TOT": {
+        "source_name": "AGE4044_TOT",
+        "definition": "Total population age 40 to 44",
+        "unit": "persons"
+      },
+      "AGE4044_MALE": {
+        "source_name": "AGE4044_MALE",
+        "definition": "Male population age 40 to 44",
+        "unit": "persons"
+      },
+      "AGE4044_FEM": {
+        "source_name": "AGE4044_FEM",
+        "definition": "Female population age 40 to 44",
+        "unit": "persons"
+      },
+      "AGE4549_TOT": {
+        "source_name": "AGE4549_TOT",
+        "definition": "Total population age 45 to 49",
+        "unit": "persons"
+      },
+      "AGE4549_MALE": {
+        "source_name": "AGE4549_MALE",
+        "definition": "Male population age 45 to 49",
+        "unit": "persons"
+      },
+      "AGE4549_FEM": {
+        "source_name": "AGE4549_FEM",
+        "definition": "Female population age 45 to 49",
+        "unit": "persons"
+      },
+      "AGE5054_TOT": {
+        "source_name": "AGE5054_TOT",
+        "definition": "Total population age 50 to 54",
+        "unit": "persons"
+      },
+      "AGE5054_MALE": {
+        "source_name": "AGE5054_MALE",
+        "definition": "Male population age 50 to 54",
+        "unit": "persons"
+      },
+      "AGE5054_FEM": {
+        "source_name": "AGE5054_FEM",
+        "definition": "Female population age 50 to 54",
+        "unit": "persons"
+      },
+      "AGE5559_TOT": {
+        "source_name": "AGE5559_TOT",
+        "definition": "Total population age 55 to 59",
+        "unit": "persons"
+      },
+      "AGE5559_MALE": {
+        "source_name": "AGE5559_MALE",
+        "definition": "Male population age 55 to 59",
+        "unit": "persons"
+      },
+      "AGE5559_FEM": {
+        "source_name": "AGE5559_FEM",
+        "definition": "Female population age 55 to 59",
+        "unit": "persons"
+      },
+      "AGE6064_TOT": {
+        "source_name": "AGE6064_TOT",
+        "definition": "Total population age 60 to 64",
+        "unit": "persons"
+      },
+      "AGE6064_MALE": {
+        "source_name": "AGE6064_MALE",
+        "definition": "Male population age 60 to 64",
+        "unit": "persons"
+      },
+      "AGE6064_FEM": {
+        "source_name": "AGE6064_FEM",
+        "definition": "Female population age 60 to 64",
+        "unit": "persons"
+      },
+      "AGE6569_TOT": {
+        "source_name": "AGE6569_TOT",
+        "definition": "Total population age 65 to 69",
+        "unit": "persons"
+      },
+      "AGE6569_MALE": {
+        "source_name": "AGE6569_MALE",
+        "definition": "Male population age 65 to 69",
+        "unit": "persons"
+      },
+      "AGE6569_FEM": {
+        "source_name": "AGE6569_FEM",
+        "definition": "Female population age 65 to 69",
+        "unit": "persons"
+      },
+      "AGE7074_TOT": {
+        "source_name": "AGE7074_TOT",
+        "definition": "Total population age 70 to 74",
+        "unit": "persons"
+      },
+      "AGE7074_MALE": {
+        "source_name": "AGE7074_MALE",
+        "definition": "Male population age 70 to 74",
+        "unit": "persons"
+      },
+      "AGE7074_FEM": {
+        "source_name": "AGE7074_FEM",
+        "definition": "Female population age 70 to 74",
+        "unit": "persons"
+      },
+      "AGE7579_TOT": {
+        "source_name": "AGE7579_TOT",
+        "definition": "Total population age 75 to 79",
+        "unit": "persons"
+      },
+      "AGE7579_MALE": {
+        "source_name": "AGE7579_MALE",
+        "definition": "Male population age 75 to 79",
+        "unit": "persons"
+      },
+      "AGE7579_FEM": {
+        "source_name": "AGE7579_FEM",
+        "definition": "Female population age 75 to 79",
+        "unit": "persons"
+      },
+      "AGE8084_TOT": {
+        "source_name": "AGE8084_TOT",
+        "definition": "Total population age 80 to 84",
+        "unit": "persons"
+      },
+      "AGE8084_MALE": {
+        "source_name": "AGE8084_MALE",
+        "definition": "Male population age 80 to 84",
+        "unit": "persons"
+      },
+      "AGE8084_FEM": {
+        "source_name": "AGE8084_FEM",
+        "definition": "Female population age 80 to 84",
+        "unit": "persons"
+      },
+      "AGE85PLUS_TOT": {
+        "source_name": "AGE85PLUS_TOT",
+        "definition": "Total population age 85 years and over",
+        "unit": "persons"
+      },
+      "AGE85PLUS_MALE": {
+        "source_name": "AGE85PLUS_MALE",
+        "definition": "Male population age 85 years and over",
+        "unit": "persons"
+      },
+      "AGE85PLUS_FEM": {
+        "source_name": "AGE85PLUS_FEM",
+        "definition": "Female population age 85 years and over",
+        "unit": "persons"
+      },
+      "MEDIAN_AGE_TOT": {
+        "source_name": "MEDIAN_AGE_TOT",
+        "definition": "Median age for total population",
+        "unit": "years"
+      },
+      "MEDIAN_AGE_MALE": {
+        "source_name": "MEDIAN_AGE_MALE",
+        "definition": "Median age for male population",
+        "unit": "years"
+      },
+      "MEDIAN_AGE_FEM": {
+        "source_name": "MEDIAN_AGE_FEM",
+        "definition": "Median age for female population",
+        "unit": "years"
+      }
+    },
+    "dates": {
+      "1": {
+        "date": "2020-04-01",
+        "description": "population estimates base"
+      },
+      "2": {
+        "date": "2020-07-01",
+        "description": "population estimate"
+      },
+      "3": {
+        "date": "2021-07-01",
+        "description": "population estimate"
+      },
+      "4": {
+        "date": "2022-07-01",
+        "description": "population estimate"
+      },
+      "5": {
+        "date": "2023-07-01",
+        "description": "population estimate"
+      },
+      "6": {
+        "date": "2024-07-01",
+        "description": "population estimate"
+      }
+    },
+    "boundary_year": "2024",
+    "source_sha256": "fecfb886971c4a3725ed518bfc7e31a0dacbb01c6d815fa5226f1c7c8849120e",
+    "fields": [
+      "SUMLEV",
+      "STATE",
+      "COUNTY",
+      "STNAME",
+      "CTYNAME",
+      "YEAR",
+      "POPESTIMATE",
+      "POPEST_MALE",
+      "POPEST_FEM",
+      "UNDER5_TOT",
+      "UNDER5_MALE",
+      "UNDER5_FEM",
+      "AGE513_TOT",
+      "AGE513_MALE",
+      "AGE513_FEM",
+      "AGE1417_TOT",
+      "AGE1417_MALE",
+      "AGE1417_FEM",
+      "AGE1824_TOT",
+      "AGE1824_MALE",
+      "AGE1824_FEM",
+      "AGE16PLUS_TOT",
+      "AGE16PLUS_MALE",
+      "AGE16PLUS_FEM",
+      "AGE18PLUS_TOT",
+      "AGE18PLUS_MALE",
+      "AGE18PLUS_FEM",
+      "AGE1544_TOT",
+      "AGE1544_MALE",
+      "AGE1544_FEM",
+      "AGE2544_TOT",
+      "AGE2544_MALE",
+      "AGE2544_FEM",
+      "AGE4564_TOT",
+      "AGE4564_MALE",
+      "AGE4564_FEM",
+      "AGE65PLUS_TOT",
+      "AGE65PLUS_MALE",
+      "AGE65PLUS_FEM",
+      "AGE04_TOT",
+      "AGE04_MALE",
+      "AGE04_FEM",
+      "AGE59_TOT",
+      "AGE59_MALE",
+      "AGE59_FEM",
+      "AGE1014_TOT",
+      "AGE1014_MALE",
+      "AGE1014_FEM",
+      "AGE1519_TOT",
+      "AGE1519_MALE",
+      "AGE1519_FEM",
+      "AGE2024_TOT",
+      "AGE2024_MALE",
+      "AGE2024_FEM",
+      "AGE2529_TOT",
+      "AGE2529_MALE",
+      "AGE2529_FEM",
+      "AGE3034_TOT",
+      "AGE3034_MALE",
+      "AGE3034_FEM",
+      "AGE3539_TOT",
+      "AGE3539_MALE",
+      "AGE3539_FEM",
+      "AGE4044_TOT",
+      "AGE4044_MALE",
+      "AGE4044_FEM",
+      "AGE4549_TOT",
+      "AGE4549_MALE",
+      "AGE4549_FEM",
+      "AGE5054_TOT",
+      "AGE5054_MALE",
+      "AGE5054_FEM",
+      "AGE5559_TOT",
+      "AGE5559_MALE",
+      "AGE5559_FEM",
+      "AGE6064_TOT",
+      "AGE6064_MALE",
+      "AGE6064_FEM",
+      "AGE6569_TOT",
+      "AGE6569_MALE",
+      "AGE6569_FEM",
+      "AGE7074_TOT",
+      "AGE7074_MALE",
+      "AGE7074_FEM",
+      "AGE7579_TOT",
+      "AGE7579_MALE",
+      "AGE7579_FEM",
+      "AGE8084_TOT",
+      "AGE8084_MALE",
+      "AGE8084_FEM",
+      "AGE85PLUS_TOT",
+      "AGE85PLUS_MALE",
+      "AGE85PLUS_FEM",
+      "MEDIAN_AGE_TOT",
+      "MEDIAN_AGE_MALE",
+      "MEDIAN_AGE_FEM"
+    ],
+    "encoding": "latin1"
+  },
+  "cc-est2025-agesex-all.csv": {
+    "layout": "cc-est2025-agesex.pdf",
+    "layout_sha256": "85dec27d4447b3a484aae9a165e6f524e01559701d60175cef902fce1d7dece7",
+    "variables": {
+      "POPESTIMATE": {
+        "source_name": "POPESTIMATE",
+        "definition": "Total population",
+        "unit": "persons"
+      },
+      "POPEST_MALE": {
+        "source_name": "POPEST_MALE",
+        "definition": "Male population",
+        "unit": "persons"
+      },
+      "POPEST_FEM": {
+        "source_name": "POPEST_FEM",
+        "definition": "Female population",
+        "unit": "persons"
+      },
+      "UNDER5_TOT": {
+        "source_name": "UNDER5_TOT",
+        "definition": "Total population under 5 years",
+        "unit": "persons"
+      },
+      "UNDER5_MALE": {
+        "source_name": "UNDER5_MALE",
+        "definition": "Male population under 5 years",
+        "unit": "persons"
+      },
+      "UNDER5_FEM": {
+        "source_name": "UNDER5_FEM",
+        "definition": "Female population under 5 years",
+        "unit": "persons"
+      },
+      "AGE513_TOT": {
+        "source_name": "AGE513_TOT",
+        "definition": "Total population age 5 to 13",
+        "unit": "persons"
+      },
+      "AGE513_MALE": {
+        "source_name": "AGE513_MALE",
+        "definition": "Male population age 5 to 13",
+        "unit": "persons"
+      },
+      "AGE513_FEM": {
+        "source_name": "AGE513_FEM",
+        "definition": "Female population age 5 to 13",
+        "unit": "persons"
+      },
+      "AGE1417_TOT": {
+        "source_name": "AGE1417_TOT",
+        "definition": "Total population age 14 to 17",
+        "unit": "persons"
+      },
+      "AGE1417_MALE": {
+        "source_name": "AGE1417_MALE",
+        "definition": "Male population age 14 to 17",
+        "unit": "persons"
+      },
+      "AGE1417_FEM": {
+        "source_name": "AGE1417_FEM",
+        "definition": "Female population age 14 to 17",
+        "unit": "persons"
+      },
+      "AGE1824_TOT": {
+        "source_name": "AGE1824_TOT",
+        "definition": "Total population age 18 to 24",
+        "unit": "persons"
+      },
+      "AGE1824_MALE": {
+        "source_name": "AGE1824_MALE",
+        "definition": "Male population age 18 to 24",
+        "unit": "persons"
+      },
+      "AGE1824_FEM": {
+        "source_name": "AGE1824_FEM",
+        "definition": "Female population age 18 to 24",
+        "unit": "persons"
+      },
+      "AGE16PLUS_TOT": {
+        "source_name": "AGE16PLUS_TOT",
+        "definition": "Total population age 16 years and over",
+        "unit": "persons"
+      },
+      "AGE16PLUS_MALE": {
+        "source_name": "AGE16PLUS_MALE",
+        "definition": "Male population age 16 years and over",
+        "unit": "persons"
+      },
+      "AGE16PLUS_FEM": {
+        "source_name": "AGE16PLUS_FEM",
+        "definition": "Female population age 16 years and over",
+        "unit": "persons"
+      },
+      "AGE18PLUS_TOT": {
+        "source_name": "AGE18PLUS_TOT",
+        "definition": "Total population age 18 years and over",
+        "unit": "persons"
+      },
+      "AGE18PLUS_MALE": {
+        "source_name": "AGE18PLUS_MALE",
+        "definition": "Male population age 18 years and over",
+        "unit": "persons"
+      },
+      "AGE18PLUS_FEM": {
+        "source_name": "AGE18PLUS_FEM",
+        "definition": "Female population age 18 years and over",
+        "unit": "persons"
+      },
+      "AGE1544_TOT": {
+        "source_name": "AGE1544_TOT",
+        "definition": "Total population age 15 to 44",
+        "unit": "persons"
+      },
+      "AGE1544_MALE": {
+        "source_name": "AGE1544_MALE",
+        "definition": "Male population age 15 to 44",
+        "unit": "persons"
+      },
+      "AGE1544_FEM": {
+        "source_name": "AGE1544_FEM",
+        "definition": "Female population age 15 to 44",
+        "unit": "persons"
+      },
+      "AGE2544_TOT": {
+        "source_name": "AGE2544_TOT",
+        "definition": "Total population age 25 to 44",
+        "unit": "persons"
+      },
+      "AGE2544_MALE": {
+        "source_name": "AGE2544_MALE",
+        "definition": "Male population age 25 to 44",
+        "unit": "persons"
+      },
+      "AGE2544_FEM": {
+        "source_name": "AGE2544_FEM",
+        "definition": "Female population age 25 to 44",
+        "unit": "persons"
+      },
+      "AGE4564_TOT": {
+        "source_name": "AGE4564_TOT",
+        "definition": "Total population age 45 to 64",
+        "unit": "persons"
+      },
+      "AGE4564_MALE": {
+        "source_name": "AGE4564_MALE",
+        "definition": "Male population age 45 to 64",
+        "unit": "persons"
+      },
+      "AGE4564_FEM": {
+        "source_name": "AGE4564_FEM",
+        "definition": "Female population age 45 to 64",
+        "unit": "persons"
+      },
+      "AGE65PLUS_TOT": {
+        "source_name": "AGE65PLUS_TOT",
+        "definition": "Total population age 65 years and over",
+        "unit": "persons"
+      },
+      "AGE65PLUS_MALE": {
+        "source_name": "AGE65PLUS_MALE",
+        "definition": "Male population age 65 years and over",
+        "unit": "persons"
+      },
+      "AGE65PLUS_FEM": {
+        "source_name": "AGE65PLUS_FEM",
+        "definition": "Female population age 65 years and over",
+        "unit": "persons"
+      },
+      "AGE04_TOT": {
+        "source_name": "AGE04_TOT",
+        "definition": "Total population age 0 to 4",
+        "unit": "persons"
+      },
+      "AGE04_MALE": {
+        "source_name": "AGE04_MALE",
+        "definition": "Male population age 0 to 4",
+        "unit": "persons"
+      },
+      "AGE04_FEM": {
+        "source_name": "AGE04_FEM",
+        "definition": "Female population age 0 to 4",
+        "unit": "persons"
+      },
+      "AGE59_TOT": {
+        "source_name": "AGE59_TOT",
+        "definition": "Total population age 5 to 9",
+        "unit": "persons"
+      },
+      "AGE59_MALE": {
+        "source_name": "AGE59_MALE",
+        "definition": "Male population age 5 to 9",
+        "unit": "persons"
+      },
+      "AGE59_FEM": {
+        "source_name": "AGE59_FEM",
+        "definition": "Female population age 5 to 9",
+        "unit": "persons"
+      },
+      "AGE1014_TOT": {
+        "source_name": "AGE1014_TOT",
+        "definition": "Total population age 10 to 14",
+        "unit": "persons"
+      },
+      "AGE1014_MALE": {
+        "source_name": "AGE1014_MALE",
+        "definition": "Male population age 10 to 14",
+        "unit": "persons"
+      },
+      "AGE1014_FEM": {
+        "source_name": "AGE1014_FEM",
+        "definition": "Female population age 10 to 14",
+        "unit": "persons"
+      },
+      "AGE1519_TOT": {
+        "source_name": "AGE1519_TOT",
+        "definition": "Total population age 15 to 19",
+        "unit": "persons"
+      },
+      "AGE1519_MALE": {
+        "source_name": "AGE1519_MALE",
+        "definition": "Male population age 15 to 19",
+        "unit": "persons"
+      },
+      "AGE1519_FEM": {
+        "source_name": "AGE1519_FEM",
+        "definition": "Female population age 15 to 19",
+        "unit": "persons"
+      },
+      "AGE2024_TOT": {
+        "source_name": "AGE2024_TOT",
+        "definition": "Total population age 20 to 24",
+        "unit": "persons"
+      },
+      "AGE2024_MALE": {
+        "source_name": "AGE2024_MALE",
+        "definition": "Male population age 20 to 24",
+        "unit": "persons"
+      },
+      "AGE2024_FEM": {
+        "source_name": "AGE2024_FEM",
+        "definition": "Female population age 20 to 24",
+        "unit": "persons"
+      },
+      "AGE2529_TOT": {
+        "source_name": "AGE2529_TOT",
+        "definition": "Total population age 25 to 29",
+        "unit": "persons"
+      },
+      "AGE2529_MALE": {
+        "source_name": "AGE2529_MALE",
+        "definition": "Male population age 25 to 29",
+        "unit": "persons"
+      },
+      "AGE2529_FEM": {
+        "source_name": "AGE2529_FEM",
+        "definition": "Female population age 25 to 29",
+        "unit": "persons"
+      },
+      "AGE3034_TOT": {
+        "source_name": "AGE3034_TOT",
+        "definition": "Total population age 30 to 34",
+        "unit": "persons"
+      },
+      "AGE3034_MALE": {
+        "source_name": "AGE3034_MALE",
+        "definition": "Male population age 30 to 34",
+        "unit": "persons"
+      },
+      "AGE3034_FEM": {
+        "source_name": "AGE3034_FEM",
+        "definition": "Female population age 30 to 34",
+        "unit": "persons"
+      },
+      "AGE3539_TOT": {
+        "source_name": "AGE3539_TOT",
+        "definition": "Total population age 35 to 39",
+        "unit": "persons"
+      },
+      "AGE3539_MALE": {
+        "source_name": "AGE3539_MALE",
+        "definition": "Male population age 35 to 39",
+        "unit": "persons"
+      },
+      "AGE3539_FEM": {
+        "source_name": "AGE3539_FEM",
+        "definition": "Female population age 35 to 39",
+        "unit": "persons"
+      },
+      "AGE4044_TOT": {
+        "source_name": "AGE4044_TOT",
+        "definition": "Total population age 40 to 44",
+        "unit": "persons"
+      },
+      "AGE4044_MALE": {
+        "source_name": "AGE4044_MALE",
+        "definition": "Male population age 40 to 44",
+        "unit": "persons"
+      },
+      "AGE4044_FEM": {
+        "source_name": "AGE4044_FEM",
+        "definition": "Female population age 40 to 44",
+        "unit": "persons"
+      },
+      "AGE4549_TOT": {
+        "source_name": "AGE4549_TOT",
+        "definition": "Total population age 45 to 49",
+        "unit": "persons"
+      },
+      "AGE4549_MALE": {
+        "source_name": "AGE4549_MALE",
+        "definition": "Male population age 45 to 49",
+        "unit": "persons"
+      },
+      "AGE4549_FEM": {
+        "source_name": "AGE4549_FEM",
+        "definition": "Female population age 45 to 49",
+        "unit": "persons"
+      },
+      "AGE5054_TOT": {
+        "source_name": "AGE5054_TOT",
+        "definition": "Total population age 50 to 54",
+        "unit": "persons"
+      },
+      "AGE5054_MALE": {
+        "source_name": "AGE5054_MALE",
+        "definition": "Male population age 50 to 54",
+        "unit": "persons"
+      },
+      "AGE5054_FEM": {
+        "source_name": "AGE5054_FEM",
+        "definition": "Female population age 50 to 54",
+        "unit": "persons"
+      },
+      "AGE5559_TOT": {
+        "source_name": "AGE5559_TOT",
+        "definition": "Total population age 55 to 59",
+        "unit": "persons"
+      },
+      "AGE5559_MALE": {
+        "source_name": "AGE5559_MALE",
+        "definition": "Male population age 55 to 59",
+        "unit": "persons"
+      },
+      "AGE5559_FEM": {
+        "source_name": "AGE5559_FEM",
+        "definition": "Female population age 55 to 59",
+        "unit": "persons"
+      },
+      "AGE6064_TOT": {
+        "source_name": "AGE6064_TOT",
+        "definition": "Total population age 60 to 64",
+        "unit": "persons"
+      },
+      "AGE6064_MALE": {
+        "source_name": "AGE6064_MALE",
+        "definition": "Male population age 60 to 64",
+        "unit": "persons"
+      },
+      "AGE6064_FEM": {
+        "source_name": "AGE6064_FEM",
+        "definition": "Female population age 60 to 64",
+        "unit": "persons"
+      },
+      "AGE6569_TOT": {
+        "source_name": "AGE6569_TOT",
+        "definition": "Total population age 65 to 69",
+        "unit": "persons"
+      },
+      "AGE6569_MALE": {
+        "source_name": "AGE6569_MALE",
+        "definition": "Male population age 65 to 69",
+        "unit": "persons"
+      },
+      "AGE6569_FEM": {
+        "source_name": "AGE6569_FEM",
+        "definition": "Female population age 65 to 69",
+        "unit": "persons"
+      },
+      "AGE7074_TOT": {
+        "source_name": "AGE7074_TOT",
+        "definition": "Total population age 70 to 74",
+        "unit": "persons"
+      },
+      "AGE7074_MALE": {
+        "source_name": "AGE7074_MALE",
+        "definition": "Male population age 70 to 74",
+        "unit": "persons"
+      },
+      "AGE7074_FEM": {
+        "source_name": "AGE7074_FEM",
+        "definition": "Female population age 70 to 74",
+        "unit": "persons"
+      },
+      "AGE7579_TOT": {
+        "source_name": "AGE7579_TOT",
+        "definition": "Total population age 75 to 79",
+        "unit": "persons"
+      },
+      "AGE7579_MALE": {
+        "source_name": "AGE7579_MALE",
+        "definition": "Male population age 75 to 79",
+        "unit": "persons"
+      },
+      "AGE7579_FEM": {
+        "source_name": "AGE7579_FEM",
+        "definition": "Female population age 75 to 79",
+        "unit": "persons"
+      },
+      "AGE8084_TOT": {
+        "source_name": "AGE8084_TOT",
+        "definition": "Total population age 80 to 84",
+        "unit": "persons"
+      },
+      "AGE8084_MALE": {
+        "source_name": "AGE8084_MALE",
+        "definition": "Male population age 80 to 84",
+        "unit": "persons"
+      },
+      "AGE8084_FEM": {
+        "source_name": "AGE8084_FEM",
+        "definition": "Female population age 80 to 84",
+        "unit": "persons"
+      },
+      "AGE85PLUS_TOT": {
+        "source_name": "AGE85PLUS_TOT",
+        "definition": "Total population age 85 years and over",
+        "unit": "persons"
+      },
+      "AGE85PLUS_MALE": {
+        "source_name": "AGE85PLUS_MALE",
+        "definition": "Male population age 85 years and over",
+        "unit": "persons"
+      },
+      "AGE85PLUS_FEM": {
+        "source_name": "AGE85PLUS_FEM",
+        "definition": "Female population age 85 years and over",
+        "unit": "persons"
+      },
+      "MEDIAN_AGE_TOT": {
+        "source_name": "MEDIAN_AGE_TOT",
+        "definition": "Median age for total population",
+        "unit": "years"
+      },
+      "MEDIAN_AGE_MALE": {
+        "source_name": "MEDIAN_AGE_MALE",
+        "definition": "Median age for male population",
+        "unit": "years"
+      },
+      "MEDIAN_AGE_FEM": {
+        "source_name": "MEDIAN_AGE_FEM",
+        "definition": "Median age for female population",
+        "unit": "years"
+      }
+    },
+    "dates": {
+      "1": {
+        "date": "2020-04-01",
+        "description": "population estimates base"
+      },
+      "2": {
+        "date": "2020-07-01",
+        "description": "population estimate"
+      },
+      "3": {
+        "date": "2021-07-01",
+        "description": "population estimate"
+      },
+      "4": {
+        "date": "2022-07-01",
+        "description": "population estimate"
+      },
+      "5": {
+        "date": "2023-07-01",
+        "description": "population estimate"
+      },
+      "6": {
+        "date": "2024-07-01",
+        "description": "population estimate"
+      },
+      "7": {
+        "date": "2025-07-01",
+        "description": "population estimate"
+      }
+    },
+    "boundary_year": "2025",
+    "source_sha256": "9220eb2b4eabfd267a633665028164fced81d1b11c74425006e8a0bd6aeb8f7a",
+    "fields": [
+      "SUMLEV",
+      "STATE",
+      "COUNTY",
+      "STNAME",
+      "CTYNAME",
+      "YEAR",
+      "POPESTIMATE",
+      "POPEST_MALE",
+      "POPEST_FEM",
+      "UNDER5_TOT",
+      "UNDER5_MALE",
+      "UNDER5_FEM",
+      "AGE513_TOT",
+      "AGE513_MALE",
+      "AGE513_FEM",
+      "AGE1417_TOT",
+      "AGE1417_MALE",
+      "AGE1417_FEM",
+      "AGE1824_TOT",
+      "AGE1824_MALE",
+      "AGE1824_FEM",
+      "AGE16PLUS_TOT",
+      "AGE16PLUS_MALE",
+      "AGE16PLUS_FEM",
+      "AGE18PLUS_TOT",
+      "AGE18PLUS_MALE",
+      "AGE18PLUS_FEM",
+      "AGE1544_TOT",
+      "AGE1544_MALE",
+      "AGE1544_FEM",
+      "AGE2544_TOT",
+      "AGE2544_MALE",
+      "AGE2544_FEM",
+      "AGE4564_TOT",
+      "AGE4564_MALE",
+      "AGE4564_FEM",
+      "AGE65PLUS_TOT",
+      "AGE65PLUS_MALE",
+      "AGE65PLUS_FEM",
+      "AGE04_TOT",
+      "AGE04_MALE",
+      "AGE04_FEM",
+      "AGE59_TOT",
+      "AGE59_MALE",
+      "AGE59_FEM",
+      "AGE1014_TOT",
+      "AGE1014_MALE",
+      "AGE1014_FEM",
+      "AGE1519_TOT",
+      "AGE1519_MALE",
+      "AGE1519_FEM",
+      "AGE2024_TOT",
+      "AGE2024_MALE",
+      "AGE2024_FEM",
+      "AGE2529_TOT",
+      "AGE2529_MALE",
+      "AGE2529_FEM",
+      "AGE3034_TOT",
+      "AGE3034_MALE",
+      "AGE3034_FEM",
+      "AGE3539_TOT",
+      "AGE3539_MALE",
+      "AGE3539_FEM",
+      "AGE4044_TOT",
+      "AGE4044_MALE",
+      "AGE4044_FEM",
+      "AGE4549_TOT",
+      "AGE4549_MALE",
+      "AGE4549_FEM",
+      "AGE5054_TOT",
+      "AGE5054_MALE",
+      "AGE5054_FEM",
+      "AGE5559_TOT",
+      "AGE5559_MALE",
+      "AGE5559_FEM",
+      "AGE6064_TOT",
+      "AGE6064_MALE",
+      "AGE6064_FEM",
+      "AGE6569_TOT",
+      "AGE6569_MALE",
+      "AGE6569_FEM",
+      "AGE7074_TOT",
+      "AGE7074_MALE",
+      "AGE7074_FEM",
+      "AGE7579_TOT",
+      "AGE7579_MALE",
+      "AGE7579_FEM",
+      "AGE8084_TOT",
+      "AGE8084_MALE",
+      "AGE8084_FEM",
+      "AGE85PLUS_TOT",
+      "AGE85PLUS_MALE",
+      "AGE85PLUS_FEM",
+      "MEDIAN_AGE_TOT",
+      "MEDIAN_AGE_MALE",
+      "MEDIAN_AGE_FEM"
+    ],
+    "encoding": "latin1"
+  }
+}
