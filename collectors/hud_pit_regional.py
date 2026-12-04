@@ -22,7 +22,8 @@ BOUNDARY = 'row_05'
 REPORTS = 'row_44'
 GAPS = 'local-report-failures.json'
 HISTORY = 'cart-boundary-rosters.json'
-HISTORICAL_COUNTS = {'2017/2017-01-01': 396, '2018/2018-01-01': 393, '2019/2019-01-01': 394}
+HISTORICAL_COUNTS = {'2017/2017-01-01': 396, '2018/2018-01-01': 393, '2019/2019-01-01': 394,
+                     '2020/2020-01-01': 384, '2021/2021-01-01': 385}
 MAX_FIELD = 100_000_000
 
 
