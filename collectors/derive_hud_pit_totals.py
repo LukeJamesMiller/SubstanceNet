@@ -24,7 +24,7 @@ def derive(label):
     records = []
     expected = []
     variables = {}
-    for original in sorted(directory.glob('*.pdf')):
+    for original in sorted(directory.glob('*DC-500*.pdf')):
         receipt = json.loads(Path(str(original)+'.sidecar.json').read_text())
         assert digest(original.read_bytes()) == receipt['sha256']
         lines = PdfReader(original).pages[0].extract_text(extraction_mode='layout').splitlines()

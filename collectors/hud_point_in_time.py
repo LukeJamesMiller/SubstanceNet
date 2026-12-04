@@ -86,3 +86,5 @@ if __name__ == '__main__':
     parser.add_argument('end_month')
     arguments = parser.parse_args()
     collect(arguments.snapshot,arguments.end_month)
+    from hud_pit_regional import collect_regional
+    collect_regional(arguments.snapshot,arguments.end_month)

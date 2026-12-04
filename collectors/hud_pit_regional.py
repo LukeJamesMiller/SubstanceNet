@@ -1,0 +1,95 @@
+"""Collect local HUD Point-in-Time reports using matching annual boundary rosters."""
+import csv
+import gzip
+import io
+import json
+from datetime import UTC, datetime
+from pathlib import Path
+import re
+import subprocess
+import time
+
+from pypdf import PdfReader
+from census_population import ROOT, SNAPSHOTS, digest, download, save_json, screen
+
+YEARS = {2023:387, 2024:387, 2025:388}
+DIRECTORY = 'https://files.hudexchange.info/reports/published/'
+PATTERN = 'CoC_PopSub_CoC_{code}-{year}_{state}_{year}.pdf'
+MANIFEST = 'manifest.json'
+INVENTORY = 'annual-report-candidates.json'
+BOUNDARY = 'row_05'
+REPORTS = 'row_44'
+MAX_FIELD = 100_000_000
+
+
+def annual_inventory(base, end_month):
+    """A boundary feature suggests a report address; it does not prove the report exists."""
+    csv.field_size_limit(MAX_FIELD)
+    result = {}
+    source = base/BOUNDARY
+    manifest = json.loads((source/MANIFEST).read_text())
+    for year, expected in YEARS.items():
+        if f'{year}-01' > end_month:
+            continue
+        codes = []
+        inputs = {}
+        for part in sorted(source.glob(f'*{year}-features-*.csv.gz')):
+            checksum = digest(part.read_bytes())
+            assert checksum == manifest['files'][part.name]
+            inputs[part.name] = checksum
+            with gzip.open(part, 'rt', newline='') as stream:
+                for record in csv.DictReader(stream):
+                    if record['variable'] == 'COCNUM':
+                        code = record['value_as_published']
+                        assert code == record['geo_code'] and re.fullmatch(r'[A-Z]{2}-\d{3}',code)
+                        codes.append(code)
+        assert len(set(codes)) == len(codes) == expected
+        result[str(year)] = dict(roster_files=inputs, codes=sorted(codes))
+    return result
+
+
+def collect_regional(label, end_month, batch_limit=None):
+    """Checkpoint each whole report and stop on the first unexpected publisher response."""
+    from hud_point_in_time import DATE, NAME, policy_inventory
+    base = SNAPSHOTS/label
+    directory = base/REPORTS
+    manifest = directory/MANIFEST
+    metadata = json.loads(manifest.read_text())
+    assert metadata['end_month'] == end_month
+    policies = policy_inventory(any(path != manifest for path in SNAPSHOTS.glob(f'*/{REPORTS}/{MANIFEST}')))
+    revision = subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
+    started = time.monotonic()
+    inventory = annual_inventory(base,end_month)
+    save_json(directory/INVENTORY,inventory)
+    metadata['files'][INVENTORY] = digest((directory/INVENTORY).read_bytes())
+    save_json(manifest,metadata)
+    count = 0
+    for year, edition in inventory.items():
+        for code in edition['codes']:
+            name = PATTERN.format(code=code,state=code[:2],year=year)
+            original = directory/name
+            if name in metadata['files']:
+                assert digest(original.read_bytes()) == metadata['files'][name]
+                continue
+            assert not original.exists()
+            address = DIRECTORY+name
+            print(f'{time.monotonic()-started:.1f}s: {address}',flush=True)
+            body = download(address)
+            retrieved = datetime.now(UTC).isoformat()
+            screen(body)
+            assert body.startswith(b'%PDF-') and b'%%EOF' in body[-256:]
+            page = PdfReader(io.BytesIO(body)).pages[0].extract_text(extraction_mode='layout')
+            dates = DATE.findall(page)
+            assert len(dates) == 1 and code in page and 'Homeless' in page
+            date = datetime.strptime(dates[0],'%m/%d/%Y').date()
+            assert str(date.year) == year
+            receipt = dict(source_row=44,source_name=NAME,source_address=address,request='GET; no query',retrieved_utc=retrieved,sha256=digest(body),file_name=name,file_bytes=len(body),release=f'HUD {year} Continuum of Care Homeless Assistance Programs',status_in_source='not stated',terms_file=policies,native_geography='Continuum of Care: '+code,native_time_step='annual single-night count',coverage_start=str(date),coverage_end=str(date),collector=dict(path=str(Path(__file__).relative_to(ROOT)),commit=revision),snapshot=label,manual_steps='none',notes='Source: U.S. Department of Housing and Urban Development. The count date and Continuum of Care identifier are printed in the report.')
+            original.write_bytes(body)
+            sidecar = Path(str(original)+'.sidecar.json')
+            save_json(sidecar,receipt)
+            metadata['files'][name] = receipt['sha256']
+            metadata['files'][sidecar.name] = digest(sidecar.read_bytes())
+            save_json(manifest,metadata)
+            count += 1
+            if count == batch_limit:
+                return
