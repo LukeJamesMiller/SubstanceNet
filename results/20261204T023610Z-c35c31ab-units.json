@@ -1013,5 +1013,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 36,
+    "completed_utc": "2026-12-04T04:36:08.058540+00:00",
+    "status": "continue",
+    "work_category": "parsing",
+    "source_rows": [
+      44
+    ],
+    "detail": "Reconstructed all 414 subgroup rows in the nine District of Columbia HUD Point-in-Time reports for 2017\u20132025. Of 1,656 cells, 1,570 contain reported counts and 86 retain HUD\u2019s 2021 exclusion dash without a numeric value. All rows reconstructed exactly, and the scoped manifest check verified 25 files. No new owner action is needed.",
+    "elapsed_seconds": 81.548,
+    "api_calls": 11,
+    "model_cost_usd": 1.2027379999999999,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 44.9992936,
+      "project_usd": 303.4535116,
+      "remaining_usd": 55.0007064,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
