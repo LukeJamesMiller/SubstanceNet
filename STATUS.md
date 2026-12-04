@@ -41,22 +41,22 @@
 
 - **State:** running
 - **Run:** 20261204T135333Z-0ab42e79
-- **Updated (UTC):** 2026-12-04T15:35:57.867726+00:00
-- **Completed work units:** 19
+- **Updated (UTC):** 2026-12-04T15:40:28.882746+00:00
+- **Completed work units:** 20
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 19 includes this checkpoint. Earlier publication operations: 20.
+- **Ordinary work published:** The normal checked publication for unit 20 includes this checkpoint. Earlier publication operations: 21.
 - **Run report path:** results/20261204T135333Z-0ab42e79.md
-- **Run API estimate:** $15.672833
-- **Project API estimate:** $323.751573
+- **Run API estimate:** $16.054055
+- **Project API estimate:** $324.132795
 
 **Reason**
 
-Collected and verified 80,000 additional May 2024 highway segments and 32,000 August 2025 segments. The snapshot now holds 91,000 of 491,605 May segments and 36,600 of 492,005 August segments. All 320 new pages retain their original vintage metadata. The separate CMS Q3 2025 Provider of Services request again returned HTTP 429; no file was registered.
+Collected and verified 120,000 additional May 2024 highway segments and 48,000 August 2025 segments. Each response retains its edition metadata and acknowledgment. Staged all 36 inventoried 2017 LEHD files for Illinois, Indiana, and Kansas; all publisher checksums and local size and hash checks passed. No request failed. Q-038 still blocks Release publication, not collection.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $84.327167.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $83.945945.
 
 **Next action**
 
-Resume both highway layers from their saved object-ID cursors. Leave the throttled CMS address idle pending changed access.
+Resume highway collection from 211,000 of 491,605 May segments and 84,600 of 492,005 August segments. Continue staging the remaining LEHD workplace groups.
 
 <!-- substancenet-supervisor-status:end -->

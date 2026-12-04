@@ -559,5 +559,35 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 20,
+    "completed_utc": "2026-12-04T15:40:28.882746+00:00",
+    "status": "continue",
+    "work_category": "collection",
+    "source_rows": [
+      56,
+      59
+    ],
+    "detail": "Collected and verified 120,000 additional May 2024 highway segments and 48,000 August 2025 segments. Each response retains its edition metadata and acknowledgment. Staged all 36 inventoried 2017 LEHD files for Illinois, Indiana, and Kansas; all publisher checksums and local size and hash checks passed. No request failed. Q-038 still blocks Release publication, not collection.",
+    "elapsed_seconds": 259.502,
+    "api_calls": 6,
+    "model_cost_usd": 0.381222,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 16.0540552,
+      "project_usd": 324.1327952,
+      "remaining_usd": 83.9459448,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
