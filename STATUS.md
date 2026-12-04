@@ -33,22 +33,22 @@ No question is open. The [eight December 4 handoff originals](manual/packages/co
 
 - **State:** running
 - **Run:** 20261204T135333Z-0ab42e79
-- **Updated (UTC):** 2026-12-04T14:04:21.690874+00:00
-- **Completed work units:** 4
+- **Updated (UTC):** 2026-12-04T14:10:31.580042+00:00
+- **Completed work units:** 5
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 4 includes this checkpoint. Earlier publication operations: 4.
+- **Ordinary work published:** The normal checked publication for unit 5 includes this checkpoint. Earlier publication operations: 5.
 - **Run report path:** results/20261204T135333Z-0ab42e79.md
-- **Run API estimate:** $5.532319
-- **Project API estimate:** $313.611059
+- **Run API estimate:** $6.659546
+- **Project API estimate:** $314.738286
 
 **Reason**
 
-Integrated six originals totaling 6,255,948 bytes. The two historical CBP releases reconstructed all 20,016 records; coverage begins in October 2018. The separate Eviction Lab proprietary counts reconstructed all 59,717 county-years through 2018, preserving 84,477 blank cells without treating them as zeros. Both sources passed scoped manifest, sidecar, and integrity checks. All eight December 4 handoff files are now integrated. No owner action is needed for these files.
+Collected 385 new HUD Point-in-Time reports totaling 70,994,684 bytes. Including the previously collected District of Columbia report, the snapshot now covers 386 of 388 areas on the 2025 roster. Local reconstruction verified all 75,460 new count cells. The AS-500 and MP-500 report addresses returned HTTP 404; neither missing report was treated as zero. No owner action is needed.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $94.467681.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $93.340454.
 
 **Next action**
 
-Continue collection and validation of the 2025 HUD Point-in-Time reports by Continuum of Care.
+Collect earlier HUD Continuum of Care boundary layers for row 5 and use their year-specific identifiers to locate historical row 44 reports.
 
 <!-- substancenet-supervisor-status:end -->

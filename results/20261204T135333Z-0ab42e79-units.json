@@ -122,5 +122,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 5,
+    "completed_utc": "2026-12-04T14:10:31.580042+00:00",
+    "status": "continue",
+    "work_category": "mixed",
+    "source_rows": [
+      44
+    ],
+    "detail": "Collected 385 new HUD Point-in-Time reports totaling 70,994,684 bytes. Including the previously collected District of Columbia report, the snapshot now covers 386 of 388 areas on the 2025 roster. Local reconstruction verified all 75,460 new count cells. The AS-500 and MP-500 report addresses returned HTTP 404; neither missing report was treated as zero. No owner action is needed.",
+    "elapsed_seconds": 366.513,
+    "api_calls": 22,
+    "model_cost_usd": 1.1272268,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 6.6595456,
+      "project_usd": 314.7382856,
+      "remaining_usd": 93.3404544,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
