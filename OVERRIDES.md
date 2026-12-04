@@ -235,3 +235,23 @@ version-comparison tasks from the active work queue and completion
 requirements. Update STATUS.md and the relevant records, then continue
 authorized collection without another approval. Existing spending limits
 and instructions to continue other unblocked sources remain in force.
+
+### Execution efficiency: prioritize collection
+
+This owner instruction supersedes conflicting routine workflow requirements. Existing substantive rulings, the approved fixed source list, and scientific requirements remain authoritative.
+
+1. Prioritize collecting and parsing missing observations from the 52 selected sources. Continue the next executable batch without seeking another collection authorization. The eight excluded Deferred sources and row 31 do not block the selected collection.
+
+2. The prohibition on version comparisons remains in force. Also discontinue routine exhaustive comparisons between equivalent formats, alternate sort orders, and overlapping presentation tables. Perform a targeted comparison only to resolve an observed parser defect or a consequential ambiguity in required data. Record the concrete reason before doing it.
+
+3. Validate each changed batch for file integrity, required coverage, identifiers, geography, units, parsing, and suppression. Reuse results when both inputs and relevant code are unchanged. Run collection-wide checks at phase completion, or when a change affects their scope; do not rerun the entire growing collection after every small addition. Preserve source-to-derived checks needed to establish correctness.
+
+4. Distinguish missing observations from missing documentation. Record unavailable nonessential metadata as unverified and continue. Pursue documentation when it can resolve a required coverage, interpretation, or use decision. Apply existing use rulings without reopening them. A source-specific obstacle does not stop other authorized work.
+
+5. Maintain a short RUNTIME_NOTES.md containing working interpreter paths, required dependencies, successful reader commands, and known tool limitations. Reuse those findings. Run collectors in the foreground, or wait for their child processes before returning from the shell command.
+
+6. Batch related work and report the affected rows, acquired files or parsed records, remaining gaps, and next executable action. Avoid repeated narrative recaps and redundant publication checkpoints.
+
+7. Continue while authorized executable work remains. The current invocation's time and budget limits govern; do not stop at an older dollar figure from historical prose. Do not increase those limits or reset accounting.
+
+This instruction does not reduce required periods, geographies, fields, or distinct products. Preserve original values, suppression, provenance, and credential protection.
