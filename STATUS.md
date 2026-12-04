@@ -50,22 +50,22 @@ The [Drive listing](collection_records/drive/visible-files.json) contains 50 vis
 
 - **State:** running
 - **Run:** 20261204T135333Z-0ab42e79
-- **Updated (UTC):** 2026-12-04T17:04:27.456286+00:00
+- **Updated (UTC):** 2026-12-04T17:05:32.125812+00:00
 - **Completed work units:** 28
 - **Source progress:** 61/61 investigated; 53 Ready; 7 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 28 includes this checkpoint. Earlier publication operations: 31.
+- **Ordinary work published:** The normal checked publication for unit 28 includes this checkpoint. Earlier publication operations: 32.
 - **Run report path:** results/20261204T135333Z-0ab42e79.md
-- **Run API estimate:** $24.485558
-- **Project API estimate:** $332.564298
+- **Run API estimate:** $24.885204
+- **Project API estimate:** $332.963944
 
 **Reason**
 
-Staged and verified 60 original 2018 LEHD files for five workplace jurisdictions: 518,378,120 compressed bytes and 85,294,406 native block-pair records. Release publication remains pending because the environment credential is absent. Rows 19, 34 and 35 remain Deferred: their Drive attachment host disallows automated retrieval, and the accessible viewer pages did not establish data access. The fixed list remains at 53 sources. STATUS.md records the exact handoff links and destinations.
+Git publication succeeded at ea863028. The merge preserved both the owner update and all unit 28 work without rewriting history. The checkout is clean, and main matches origin/main. All 60 staged LEHD files passed size, compressed-hash and publisher-checksum checks. The recovery evidence checks passed for rows 19, 34 and 35; those rows remain Deferred. No Release assets were uploaded.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $75.514442.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $75.114796.
 
 **Next action**
 
-Stage the next 2018 LEHD workplace jurisdictions. Continue remaining recovery investigations where the handoff supplies new evidence, without retrying the disallowed Drive attachment route.
+Continue staging the remaining 2018 LEHD files. Release publication remains separate from the successful Git push; no new owner credential is requested.
 
 <!-- substancenet-supervisor-status:end -->

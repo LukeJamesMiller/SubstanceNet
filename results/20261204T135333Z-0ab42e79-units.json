@@ -799,19 +799,19 @@
   },
   {
     "unit": 28,
-    "completed_utc": "2026-12-04T17:04:27.456286+00:00",
+    "completed_utc": "2026-12-04T17:05:32.125812+00:00",
     "status": "continue",
-    "work_category": "mixed",
+    "work_category": "integration",
     "source_rows": [
       19,
       34,
       35,
       56
     ],
-    "detail": "Staged and verified 60 original 2018 LEHD files for five workplace jurisdictions: 518,378,120 compressed bytes and 85,294,406 native block-pair records. Release publication remains pending because the environment credential is absent. Rows 19, 34 and 35 remain Deferred: their Drive attachment host disallows automated retrieval, and the accessible viewer pages did not establish data access. The fixed list remains at 53 sources. STATUS.md records the exact handoff links and destinations.",
-    "elapsed_seconds": 890.139,
-    "api_calls": 41,
-    "model_cost_usd": 1.6077270000000001,
+    "detail": "Git publication succeeded at ea863028. The merge preserved both the owner update and all unit 28 work without rewriting history. The checkout is clean, and main matches origin/main. All 60 staged LEHD files passed size, compressed-hash and publisher-checksum checks. The recovery evidence checks passed for rows 19, 34 and 35; those rows remain Deferred. No Release assets were uploaded.",
+    "elapsed_seconds": 954.808,
+    "api_calls": 49,
+    "model_cost_usd": 2.007373,
     "configured_limits": {
       "run_budget_usd": 100.0,
       "project_budget_usd": 450.0,
@@ -822,9 +822,9 @@
       "source_max_calls": 24
     },
     "spending": {
-      "run_usd": 24.4855578,
-      "project_usd": 332.5642978,
-      "remaining_usd": 75.5144422,
+      "run_usd": 24.8852038,
+      "project_usd": 332.9639438,
+      "remaining_usd": 75.1147962,
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
