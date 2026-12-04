@@ -549,5 +549,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 20,
+    "completed_utc": "2026-12-04T03:21:33.378304+00:00",
+    "status": "continue",
+    "work_category": "parsing",
+    "source_rows": [
+      8
+    ],
+    "detail": "Parsed 30 additional HIDTA regional descriptions from the saved reports. The index now covers 72 of 99 descriptions and contains 1,410 county mentions and 24 Louisiana parish mentions. All 1,434 names matched their recorded source-text positions, and all 41 row 8 files passed scoped manifest verification. No county code or designation date was inferred.",
+    "elapsed_seconds": 66.831,
+    "api_calls": 13,
+    "model_cost_usd": 1.2248292,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 26.7134192,
+      "project_usd": 285.1676372,
+      "remaining_usd": 73.2865808,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

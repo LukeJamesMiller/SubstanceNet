@@ -322,22 +322,22 @@ All eight Deferred rows await new official routes or changed access. No individu
 
 - **State:** running
 - **Run:** 20261204T023610Z-c35c31ab
-- **Updated (UTC):** 2026-12-04T03:20:24.400645+00:00
-- **Completed work units:** 19
+- **Updated (UTC):** 2026-12-04T03:21:33.378304+00:00
+- **Completed work units:** 20
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 19 includes this checkpoint. Earlier publication operations: 19.
+- **Ordinary work published:** The normal checked publication for unit 20 includes this checkpoint. Earlier publication operations: 20.
 - **Run report path:** results/20261204T023610Z-c35c31ab.md
-- **Run API estimate:** $25.488590
-- **Project API estimate:** $283.942808
+- **Run API estimate:** $26.713419
+- **Project API estimate:** $285.167637
 
 **Reason**
 
-Indexed 690 county mentions in 42 of the 99 HIDTA regional descriptions. Every extracted name matched its exact span in the saved report text, and the scoped manifest check verified all 41 row 8 files. No county codes or designation dates were inferred. Committed as 6241962.
+Parsed 30 additional HIDTA regional descriptions from the saved reports. The index now covers 72 of 99 descriptions and contains 1,410 county mentions and 24 Louisiana parish mentions. All 1,434 names matched their recorded source-text positions, and all 41 row 8 files passed scoped manifest verification. No county code or designation date was inferred.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $74.511410.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $73.286581.
 
 **Next action**
 
-Parse the remaining 57 regional descriptions, distinguishing explicit designations from office locations, partial-county designations, and noncounty jurisdictions.
+Review the remaining 27 descriptions for explicit designations, distinguishing counties, cities, reservations and judicial districts from office and task-force locations.
 
 <!-- substancenet-supervisor-status:end -->
