@@ -346,5 +346,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 13,
+    "completed_utc": "2026-12-04T02:12:16.558260+00:00",
+    "status": "continue",
+    "work_category": "collection",
+    "source_rows": [
+      2
+    ],
+    "detail": "Collected 28 Census population files totaling 633,253 bytes, including Puerto Rico municipio totals and changes and the separate 2010\u20132020 intercensal totals. Verified 5,273 geographic records and the hashes, sidecars and manifest entries for all 82 row 2 files. Row 2 remains partial; no owner action is needed.",
+    "elapsed_seconds": 129.053,
+    "api_calls": 18,
+    "model_cost_usd": 1.7668636,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 300.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 16.8697308,
+      "project_usd": 255.5607652,
+      "remaining_usd": 44.43923480000001,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

@@ -316,22 +316,22 @@ All eight Deferred rows await new official routes or changed access. No individu
 
 - **State:** running
 - **Run:** 20261204T004405Z-4a021f56
-- **Updated (UTC):** 2026-12-04T02:10:00.877042+00:00
-- **Completed work units:** 12
+- **Updated (UTC):** 2026-12-04T02:12:16.558260+00:00
+- **Completed work units:** 13
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 12 includes this checkpoint. Earlier publication operations: 11.
+- **Ordinary work published:** The normal checked publication for unit 13 includes this checkpoint. Earlier publication operations: 12.
 - **Run report path:** results/20261204T004405Z-4a021f56.md
-- **Run API estimate:** $15.102867
-- **Project API estimate:** $253.793902
+- **Run API estimate:** $16.869731
+- **Project API estimate:** $255.560765
 
 **Reason**
 
-Collected 11 Census county population and components CSVs for Vintages 2015–2025, totaling 25,427,680 bytes. All 34,572 county records matched their vintage-specific county rosters. The 561 state records remain separate. All 24 files passed scoped integrity checks. Row 2 remains partial; no owner action is needed.
+Collected 28 Census population files totaling 633,253 bytes, including Puerto Rico municipio totals and changes and the separate 2010–2020 intercensal totals. Verified 5,273 geographic records and the hashes, sidecars and manifest entries for all 82 row 2 files. Row 2 remains partial; no owner action is needed.
 
-Configured run cap $100.0; cumulative project cap $300.0; remaining estimated allowance $46.206098.
+Configured run cap $100.0; cumulative project cap $300.0; remaining estimated allowance $44.439235.
 
 **Next action**
 
-Collect the separate Puerto Rico municipio totals and intercensal population estimates through the approved Census bulk-file route, then collect the demographic files and parse their published measures.
+Collect the distinct Census age, sex and race files through the approved bulk route. Split oversized originals losslessly and verify reassembly against their whole-file hashes.
 
 <!-- substancenet-supervisor-status:end -->
