@@ -1325,5 +1325,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 46,
+    "completed_utc": "2026-12-04T19:52:43.204758+00:00",
+    "status": "continue",
+    "work_category": "collection",
+    "source_rows": [
+      56
+    ],
+    "detail": "Staged 48 Census LEHD originals for Mississippi, Montana, North Carolina and North Dakota for 2020. The files contain 20,118,800 block-pair records in 123,159,019 compressed bytes. All 48 matched the inventory and passed checksum, format, identifier and count checks. Overall, 2,136 of 4,764 inventoried files are staged; none has been published as a Release asset. No action is required from Luke.",
+    "elapsed_seconds": 254.434,
+    "api_calls": 3,
+    "model_cost_usd": 0.2133128,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 35.8095122,
+      "project_usd": 343.8882522,
+      "remaining_usd": 64.1904878,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

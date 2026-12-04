@@ -68,22 +68,22 @@ The [Drive listing](collection_records/drive/visible-files.json) contains 50 vis
 
 - **State:** running
 - **Run:** 20261204T135333Z-0ab42e79
-- **Updated (UTC):** 2026-12-04T19:48:24.564973+00:00
-- **Completed work units:** 45
+- **Updated (UTC):** 2026-12-04T19:52:43.204758+00:00
+- **Completed work units:** 46
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 45 includes this checkpoint. Earlier publication operations: 50.
+- **Ordinary work published:** The normal checked publication for unit 46 includes this checkpoint. Earlier publication operations: 51.
 - **Run report path:** results/20261204T135333Z-0ab42e79.md
-- **Run API estimate:** $35.596199
-- **Project API estimate:** $343.674939
+- **Run API estimate:** $35.809512
+- **Project API estimate:** $343.888252
 
 **Reason**
 
-Staged and verified 96 Census LEHD originals for eight more workplace jurisdictions in 2020. The files contain 63,706,370 block-pair records in 381,896,643 compressed bytes. Publisher checksums, file integrity, identifiers, counts and calendar-year coverage passed. Overall, 2,088 of 4,764 inventoried files are staged; none has been published as a Release asset. No action is required from Luke.
+Staged 48 Census LEHD originals for Mississippi, Montana, North Carolina and North Dakota for 2020. The files contain 20,118,800 block-pair records in 123,159,019 compressed bytes. All 48 matched the inventory and passed checksum, format, identifier and count checks. Overall, 2,136 of 4,764 inventoried files are staged; none has been published as a Release asset. No action is required from Luke.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $64.403801.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $64.190488.
 
 **Next action**
 
-Continue with Mississippi’s 2020 files. Check capacity before each workplace transfer; 5.9 GiB remained after this batch.
+Stage Nebraska’s 2020 files next. Check disk capacity before each workplace transfer; 5.8 GiB remained after this batch.
 
 <!-- substancenet-supervisor-status:end -->
