@@ -383,5 +383,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 14,
+    "completed_utc": "2026-12-04T15:16:48.465580+00:00",
+    "status": "continue",
+    "work_category": "collection",
+    "source_rows": [
+      56
+    ],
+    "detail": "Staged all 36 inventoried 2017 LEHD archives for Arkansas, Arizona, and California. All 417,739,689 compressed bytes passed local integrity checks, and every decompressed file matched its Census checksum. Across four states, 48 of 4,764 inventoried archives are now staged. None has been published as a Release asset; Q-038 remains open.",
+    "elapsed_seconds": 337.17,
+    "api_calls": 5,
+    "model_cost_usd": 0.3738404,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 12.7035484,
+      "project_usd": 320.7822884,
+      "remaining_usd": 87.2964516,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

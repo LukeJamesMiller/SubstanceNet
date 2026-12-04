@@ -40,22 +40,22 @@
 
 - **State:** running
 - **Run:** 20261204T135333Z-0ab42e79
-- **Updated (UTC):** 2026-12-04T15:11:09.389526+00:00
-- **Completed work units:** 13
+- **Updated (UTC):** 2026-12-04T15:16:48.465580+00:00
+- **Completed work units:** 14
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 13 includes this checkpoint. Earlier publication operations: 14.
+- **Ordinary work published:** The normal checked publication for unit 14 includes this checkpoint. Earlier publication operations: 15.
 - **Run report path:** results/20261204T135333Z-0ab42e79.md
-- **Run API estimate:** $12.329708
-- **Project API estimate:** $320.408448
+- **Run API estimate:** $12.703548
+- **Project API estimate:** $320.782288
 
 **Reason**
 
-Staged all 12 Alabama 2017 LEHD origin-destination files: 38,734,133 compressed bytes and 6,254,680 records across overlapping job types. All files matched Census checksums, and both block identifiers passed validation on every record. No Release assets were published. Q-038 requests the missing Release credential; it does not block further collection.
+Staged all 36 inventoried 2017 LEHD archives for Arkansas, Arizona, and California. All 417,739,689 compressed bytes passed local integrity checks, and every decompressed file matched its Census checksum. Across four states, 48 of 4,764 inventoried archives are now staged. None has been published as a Release asset; Q-038 remains open.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $87.670292.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $87.296452.
 
 **Next action**
 
-Stage the next 2017 workplace group from the verified Census inventory and continue other selected sources without waiting for Q-038.
+Verify the May 2024 and August 2025 FHWA National Highway System layer inventories and their required metadata before collecting geometry. Further LEHD staging can proceed without the Release credential.
 
 <!-- substancenet-supervisor-status:end -->
