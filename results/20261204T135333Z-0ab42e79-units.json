@@ -977,5 +977,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 34,
+    "completed_utc": "2026-12-04T18:13:07.860157+00:00",
+    "status": "continue",
+    "work_category": "collection",
+    "source_rows": [
+      35
+    ],
+    "detail": "Registered eight BLS quarterly employment and wage archives for 2017\u20132022 and 2024\u20132025. The snapshot indexes 3,253,209,137 bytes of Drive-hosted originals. All eight local copies matched their recorded sizes and hashes. The Autauga County files contained all four quarters in each edition; this does not establish nationwide coverage. The 2023 archive, predecessor release, and national derived tables remain outstanding. No action is required from Luke.",
+    "elapsed_seconds": 179.017,
+    "api_calls": 10,
+    "model_cost_usd": 0.9845316,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 30.5018298,
+      "project_usd": 338.5805698,
+      "remaining_usd": 69.4981702,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

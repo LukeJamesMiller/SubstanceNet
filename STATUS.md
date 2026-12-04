@@ -66,22 +66,22 @@ The [Drive listing](collection_records/drive/visible-files.json) contains 50 vis
 
 - **State:** running
 - **Run:** 20261204T135333Z-0ab42e79
-- **Updated (UTC):** 2026-12-04T18:10:05.916752+00:00
-- **Completed work units:** 33
+- **Updated (UTC):** 2026-12-04T18:13:07.860157+00:00
+- **Completed work units:** 34
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 33 includes this checkpoint. Earlier publication operations: 38.
+- **Ordinary work published:** The normal checked publication for unit 34 includes this checkpoint. Earlier publication operations: 39.
 - **Run report path:** results/20261204T135333Z-0ab42e79.md
-- **Run API estimate:** $29.517298
-- **Project API estimate:** $337.596038
+- **Run API estimate:** $30.501830
+- **Project API estimate:** $338.580570
 
 **Reason**
 
-Recovered BLS rows 34 and 35, bringing the fixed list to 55 sources. Staged and hash-verified three owner-supplied originals totaling 738,652,158 bytes. All 12,900 LAUS county series matched the series dictionary. The 2017 QCEW archive passed integrity checks, and its Autauga County file contained all four quarters. Both collections remain in progress; no action is required from Luke.
+Registered eight BLS quarterly employment and wage archives for 2017–2022 and 2024–2025. The snapshot indexes 3,253,209,137 bytes of Drive-hosted originals. All eight local copies matched their recorded sizes and hashes. The Autauga County files contained all four quarters in each edition; this does not establish nationwide coverage. The 2023 archive, predecessor release, and national derived tables remain outstanding. No action is required from Luke.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $70.482702.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $69.498170.
 
 **Next action**
 
-Build and verify the LAUS derived table from the staged county file, preserving footnotes and annual averages. Stage the remaining listed QCEW archives and check for the missing 2023 and predecessor releases.
+Parse the staged BLS Local Area Unemployment Statistics county file for row 34, preserving footnotes and distinguishing monthly observations from annual averages.
 
 <!-- substancenet-supervisor-status:end -->
