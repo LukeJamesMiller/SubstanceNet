@@ -50,25 +50,22 @@ The [Drive listing](collection_records/drive/visible-files.json) contains 50 vis
 
 - **State:** running
 - **Run:** 20261204T135333Z-0ab42e79
-- **Updated (UTC):** 2026-12-04T16:56:08.323157+00:00
-- **Completed work units:** 27
+- **Updated (UTC):** 2026-12-04T17:04:27.456286+00:00
+- **Completed work units:** 28
 - **Source progress:** 61/61 investigated; 53 Ready; 7 Deferred; 0 Needs Luke; 0 No route; 1 Out
+- **Ordinary work published:** The normal checked publication for unit 28 includes this checkpoint. Earlier publication operations: 31.
 - **Run report path:** results/20261204T135333Z-0ab42e79.md
-- **Run API estimate:** $23.916498
-- **Project API estimate:** $331.995238
-
-**Latest source investigations (subject to coordinator review)**
-
-Row 19: partial. Row 19 remains Deferred. Matched 12 visible Drive file IDs to SAMHSA attachment leads for the 2016–2018 and 2021–2023 releases. The methodology file view returned HTTP 200, but the Drive download host disallows automated requests in robots.txt. The SAMHSA methodology HTML, PDF, and policy lead each returned HTTP 403. Publisher-specific reuse terms remain unverified. No original was downloaded and no numerical test ran. Next, obtain the methodology and applicable notices through a permitted route or private local handoff before testing a workbook.
-Row 34: partial. Row 34 remains Deferred. The verified recovery guide and Drive inventory identify the county file and nine companion dictionaries. The guide reports a publisher header size of 338,548,716 bytes for the county file, above the access-test limit. The two Drive viewer requests returned HTML, not originals. The attachment host disallows automated access, so no attachment was requested. No county observations, series-to-area mappings, or monthly coverage were validated. Continue with a permitted publisher route or unchanged originals staged outside Git.
-Row 35: partial. Row 35 remains Deferred. The Drive download host returned HTTP 200 for robots.txt with `Disallow: /`, so no archive HEAD or download was attempted. The owner guide reports successful publisher HEADs for 2017 (396,016,900 bytes) and 2025 (395,331,401 bytes); those sizes do not verify the Drive payloads. The Drive listing contains eight matching archives but no 2023 archive. The next step is to establish a permitted payload route or validate an unchanged archive supplied through local staging.
+- **Run API estimate:** $24.485558
+- **Project API estimate:** $332.564298
 
 **Reason**
 
-Source workers returned evidence for coordinator review.
+Staged and verified 60 original 2018 LEHD files for five workplace jurisdictions: 518,378,120 compressed bytes and 85,294,406 native block-pair records. Release publication remains pending because the environment credential is absent. Rows 19, 34 and 35 remain Deferred: their Drive attachment host disallows automated retrieval, and the accessible viewer pages did not establish data access. The fixed list remains at 53 sources. STATUS.md records the exact handoff links and destinations.
+
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $75.514442.
 
 **Next action**
 
-Review and register the imported evidence; continue with untouched sources.
+Stage the next 2018 LEHD workplace jurisdictions. Continue remaining recovery investigations where the handoff supplies new evidence, without retrying the disallowed Drive attachment route.
 
 <!-- substancenet-supervisor-status:end -->
