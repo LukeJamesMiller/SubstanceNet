@@ -1,4 +1,4 @@
-"""Collect seven published ACS county-pair migration workbooks in previous-residence order."""
+"""Collect published ACS county-pair total and characteristic migration workbooks in previous-residence order."""
 import argparse
 from datetime import UTC, datetime
 import io
@@ -22,6 +22,28 @@ ROBOTS = 'files-robots.txt'
 PAUSE = 1.0
 CHUNK = 4 * 1024 * 1024
 OVERLAP = 1024
+
+CHARACTERISTICS = {
+    2014: ('household-type', 'housing-tenure', 'relationship-to-householder'),
+    2015: ('sex', 'age', 'race', 'hispanic-origin'),
+}
+
+
+def workbook_inventory():
+    """Locate distinct county-pair tabulations in the saved Census edition listings."""
+    for year in YEARS:
+        receipt = json.loads((LISTINGS/f'county-{year}.json').read_text())
+        yield year, receipt['address']
+        if year not in CHARACTERISTICS:
+            continue
+        listing = LISTINGS/f'edition-{year}.response'
+        metadata = json.loads(listing.with_suffix('.json').read_text())
+        assert digest(listing.read_bytes()) == metadata['sha256']
+        links = re.findall(r'href="(//www2\.census\.gov/[^" ]+)"', listing.read_text())
+        for characteristic in CHARACTERISTICS[year]:
+            suffix = f'/county-to-county-by-{characteristic}-{year-4}-{year}-previous-residence-sort.xlsx'
+            link, = [link for link in links if link.endswith(suffix)]
+            yield year, 'https:'+link
 
 
 def collect(label, end_month):
@@ -50,9 +72,7 @@ def collect(label, end_month):
     manifest = destination/MANIFEST
     files = json.loads(manifest.read_text())['files'] if manifest.exists() else {}
     started = time.monotonic()
-    for year in YEARS:
-        receipt = json.loads((LISTINGS/f'county-{year}.json').read_text())
-        address = receipt['address']
+    for year, address in workbook_inventory():
         assert rules.can_fetch(USER_AGENT,address)
         name = address.rsplit('/',1)[-1]
         assert name.endswith(f'{year-4}-{year}-previous-residence-sort.xlsx')

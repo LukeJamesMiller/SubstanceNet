@@ -46,7 +46,7 @@ def check(label):
     manifest = json.loads((directory/MANIFEST).read_text())
     profiles = {}
     for year in YEARS:
-        path, = directory.glob(f'*{year}-previous-residence-sort.xlsx')
+        path, = directory.glob(f'county-to-county-{year-4}-{year}-previous-residence-sort.xlsx')
         assert digest(path.read_bytes()) == manifest['files'][path.name]
         with ZipFile(path) as archive:
             strings = [''.join(item.itertext()) for item in ElementTree.fromstring(archive.read('xl/sharedStrings.xml'))]
