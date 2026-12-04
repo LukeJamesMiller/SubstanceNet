@@ -209,5 +209,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 8,
+    "completed_utc": "2026-12-04T14:43:26.799576+00:00",
+    "status": "continue",
+    "work_category": "mixed",
+    "source_rows": [
+      44
+    ],
+    "detail": "Collected 782 new HUD Point-in-Time reports. Including the previously collected District of Columbia reports, the snapshot covers 392 of 393 roster areas in 2018 and 392 of 394 in 2019. MA-51X returned HTTP 404 in both years; AR-504 returned HTTP 404 in 2019. Local reconstruction verified all 140,760 count cells in the new reports, preserving ten blank 2018 cells. The scoped manifest and sidecar checks passed for 4,699 files.",
+    "elapsed_seconds": 538.556,
+    "api_calls": 11,
+    "model_cost_usd": 0.5028784,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 8.6999736,
+      "project_usd": 316.7787136,
+      "remaining_usd": 91.30002640000001,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

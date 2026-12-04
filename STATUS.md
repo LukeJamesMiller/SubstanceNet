@@ -35,22 +35,22 @@ No question is open. The [eight December 4 handoff originals](manual/packages/co
 
 - **State:** running
 - **Run:** 20261204T135333Z-0ab42e79
-- **Updated (UTC):** 2026-12-04T14:34:09.669476+00:00
-- **Completed work units:** 7
+- **Updated (UTC):** 2026-12-04T14:43:26.799576+00:00
+- **Completed work units:** 8
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 7 includes this checkpoint. Earlier publication operations: 7.
+- **Ordinary work published:** The normal checked publication for unit 8 includes this checkpoint. Earlier publication operations: 8.
 - **Run report path:** results/20261204T135333Z-0ab42e79.md
-- **Run API estimate:** $8.197095
-- **Project API estimate:** $316.275835
+- **Run API estimate:** $8.699974
+- **Project API estimate:** $316.778714
 
 **Reason**
 
-Collected 393 new HUD Point-in-Time reports for 2017. Including the previously collected District of Columbia report, 394 of 396 roster areas have a report. AR-504 and MA-599 returned HTTP 404; their counts remain absent, not zero. Local reconstruction verified all 70,740 count cells in the new reports. The row 44 manifest and sidecar checks passed for 3,129 files, and the credential screen passed for all 795 staged files.
+Collected 782 new HUD Point-in-Time reports. Including the previously collected District of Columbia reports, the snapshot covers 392 of 393 roster areas in 2018 and 392 of 394 in 2019. MA-51X returned HTTP 404 in both years; AR-504 returned HTTP 404 in 2019. Local reconstruction verified all 140,760 count cells in the new reports, preserving ten blank 2018 cells. The scoped manifest and sidecar checks passed for 4,699 files.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $91.802905.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $91.300026.
 
 **Next action**
 
-Collect and validate the 2018 HUD Point-in-Time reports using the 393-area historical roster. Revisit the two missing 2017 reports only with new publisher links or changed access.
+Collect and validate the 2020 and 2021 HUD Point-in-Time reports from their historical rosters. Revisit the missing reports only with alternate publisher links or changed access.
 
 <!-- substancenet-supervisor-status:end -->
