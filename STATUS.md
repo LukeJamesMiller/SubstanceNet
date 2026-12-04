@@ -322,22 +322,22 @@ All eight Deferred rows await new official routes or changed access. No individu
 
 - **State:** running
 - **Run:** 20261204T023610Z-c35c31ab
-- **Updated (UTC):** 2026-12-04T03:57:22.504443+00:00
-- **Completed work units:** 27
+- **Updated (UTC):** 2026-12-04T04:03:22.391924+00:00
+- **Completed work units:** 28
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 27 includes this checkpoint. Earlier publication operations: 27.
+- **Ordinary work published:** The normal checked publication for unit 28 includes this checkpoint. Earlier publication operations: 28.
 - **Run report path:** results/20261204T023610Z-c35c31ab.md
-- **Run API estimate:** $33.385966
-- **Project API estimate:** $291.840184
+- **Run API estimate:** $34.719498
+- **Project API estimate:** $293.173716
 
 **Reason**
 
-Reconstructed all 1,075,191 records in the Vintage 2021–2024 Census county population files by age, sex, race and Hispanic origin. All 78,488,943 population cells were numeric, with none missing or suppressed. Every county identifier matched its documented boundary-year roster. Local manifest verification passed for all 1,085 row 2 files.
+Reconstructed all 1,014,866 county demographic records from Census Vintages 2015 and 2016. All 74,085,218 population counts were numeric, with no missing or suppressed cells. Original hashes, source-to-derived reconstruction, release-year county roster checks, and scoped manifest verification passed. Neither layout states a county boundary vintage; none was inferred.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $66.614034.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $65.280502.
 
 **Next action**
 
-Parse the eight earlier joint demographic files using their edition-specific layouts. Preserve the published X markers in the Vintage 2020 files.
+Parse the Vintage 2017–2019 joint demographic files using their saved edition-specific layouts. Six earlier-series files remain unparsed in total.
 
 <!-- substancenet-supervisor-status:end -->
