@@ -1,5 +1,7 @@
 """Index every file in a snapshot, checking source inventories before writing."""
 
+from split_original import verify_parts
+
 import argparse
 import hashlib
 import json
@@ -31,8 +33,11 @@ def index_snapshot(label):
             if name.endswith('.sidecar.json'):
                 sidecar = json.loads(path.read_text())
                 assert all(value not in (None, '', [], {}) for value in sidecar.values())
-                assert sidecar['sha256'] == expected[sidecar['file_name']]
-                assert sidecar['file_bytes'] == (entry / sidecar['file_name']).stat().st_size
+                if 'ordered_parts' in sidecar:
+                    verify_parts(entry, sidecar, metadata)
+                else:
+                    assert sidecar['sha256'] == expected[sidecar['file_name']]
+                    assert sidecar['file_bytes'] == (entry / sidecar['file_name']).stat().st_size
             files[str(path.relative_to(directory))] = checksum
     assert files
     content = {'snapshot': label, 'end_month': metadata['end_month'], 'snapshot_date': metadata['snapshot_date'], 'files': files}
