@@ -1,0 +1,518 @@
+[
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/hi/od/hi_od_aux_JT00_2019.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T18:33:53.036579+00:00",
+    "sha256": "8278e983c58d1a1b8ae7fc8ed645202369f8833fd614568d6611300810163419",
+    "file_name": "hi_od_aux_JT00_2019.csv.gz",
+    "file_bytes": 137138,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nHI (Hawaii)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2019-01-01",
+    "coverage_end": "2019-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "596a4f198c9720abfafcec4dfcd9daa9eaa1da09"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 00:27:59 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/hi/od/hi_od_aux_JT00_2019.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T18:33:51.036660+00:00",
+    "publisher_checksum_file_sha256": "72cedad488cb4ada61fa623b402291638f3406c118428a1438831eb3bfefb76d",
+    "publisher_checksum_decompressed_sha256": "89173b548cdd92ac042125cffc7e8678e7d013b497c4b0bfcd90e3b964897be5",
+    "block_pair_records": 14889,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/hi_od_aux_JT00_2019.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/hi/od/hi_od_aux_JT01_2019.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T18:33:57.035642+00:00",
+    "sha256": "19d596ce9a3091af91ec82346cf5e62710bc7f9c72d31b06648aca294556c3f9",
+    "file_name": "hi_od_aux_JT01_2019.csv.gz",
+    "file_bytes": 123503,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nHI (Hawaii)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2019-01-01",
+    "coverage_end": "2019-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "596a4f198c9720abfafcec4dfcd9daa9eaa1da09"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 00:27:59 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/hi/od/hi_od_aux_JT01_2019.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T18:33:55.865550+00:00",
+    "publisher_checksum_file_sha256": "734cde07ecbc96b5e59a391ea294e44069fc89dcf23d9b877298f48437b0b33b",
+    "publisher_checksum_decompressed_sha256": "67d3ea83dddc25246fbc74b45d6948768504351237c0dae17951adc6c8bc2d40",
+    "block_pair_records": 13325,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/hi_od_aux_JT01_2019.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/hi/od/hi_od_aux_JT02_2019.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T18:34:01.040141+00:00",
+    "sha256": "550a2c655833422d54f6d563e051f934f117f8ca6db6f8a9d1d1c7771f9c9b1c",
+    "file_name": "hi_od_aux_JT02_2019.csv.gz",
+    "file_bytes": 132648,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nHI (Hawaii)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2019-01-01",
+    "coverage_end": "2019-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "596a4f198c9720abfafcec4dfcd9daa9eaa1da09"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 00:28:00 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/hi/od/hi_od_aux_JT02_2019.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T18:33:59.095951+00:00",
+    "publisher_checksum_file_sha256": "db7061e4d769781d85b8e07656f7ad09940b2983c368cc4e3fe972888894ed65",
+    "publisher_checksum_decompressed_sha256": "07f14df9a1393dde66d115957da4c1b656584c7f420b8b6ab850d8a3fd03580f",
+    "block_pair_records": 14354,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/hi_od_aux_JT02_2019.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/hi/od/hi_od_aux_JT03_2019.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T18:34:05.037560+00:00",
+    "sha256": "dad891cd96ceac6d7444755ba304846c2503148ca9ff746761e9b7c550d19100",
+    "file_name": "hi_od_aux_JT03_2019.csv.gz",
+    "file_bytes": 119020,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nHI (Hawaii)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2019-01-01",
+    "coverage_end": "2019-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "596a4f198c9720abfafcec4dfcd9daa9eaa1da09"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 00:28:01 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/hi/od/hi_od_aux_JT03_2019.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T18:34:03.112359+00:00",
+    "publisher_checksum_file_sha256": "9ece46b116b4fa1c990d74218f477258059df3b1d155ae3c8f36b995ad4f8f22",
+    "publisher_checksum_decompressed_sha256": "2e5eb022bb6646cd9a136b739ddcf56dfcd97aa53f8127317c9dceca17347f4b",
+    "block_pair_records": 12798,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/hi_od_aux_JT03_2019.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/hi/od/hi_od_aux_JT04_2019.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T18:34:09.035968+00:00",
+    "sha256": "c851b47205189fa00c4ec860ebfd889831fbf1da98e726161facee6060ddd609",
+    "file_name": "hi_od_aux_JT04_2019.csv.gz",
+    "file_bytes": 1595,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nHI (Hawaii)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2019-01-01",
+    "coverage_end": "2019-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "596a4f198c9720abfafcec4dfcd9daa9eaa1da09"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 00:28:01 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/hi/od/hi_od_aux_JT04_2019.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T18:34:07.088988+00:00",
+    "publisher_checksum_file_sha256": "74e173343b10b66f13cb31245bfe9600c9ca0a1b06197aae3f72c39f2a6842fa",
+    "publisher_checksum_decompressed_sha256": "c81768b0e247b544bd8e266e4be624fbeec5c46963eb8432d68eb93da19fe5ed",
+    "block_pair_records": 137,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/hi_od_aux_JT04_2019.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/hi/od/hi_od_aux_JT05_2019.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T18:34:13.035797+00:00",
+    "sha256": "f12009aeb4ebac4cc820e15cb184660240ee69efaaac5cf178ab4b0c5042295e",
+    "file_name": "hi_od_aux_JT05_2019.csv.gz",
+    "file_bytes": 1560,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nHI (Hawaii)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2019-01-01",
+    "coverage_end": "2019-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "596a4f198c9720abfafcec4dfcd9daa9eaa1da09"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 00:28:01 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/hi/od/hi_od_aux_JT05_2019.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T18:34:11.043986+00:00",
+    "publisher_checksum_file_sha256": "002fe745f1d3eb3ef0c1ff2a8219a92a5a00cec757f7bf45c6c7fdbda38cbe5d",
+    "publisher_checksum_decompressed_sha256": "d026aaa598a2d140270cb74e901cf50a1c35cdc55ca3fc4f869d2683316f340b",
+    "block_pair_records": 134,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/hi_od_aux_JT05_2019.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/hi/od/hi_od_main_JT00_2019.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T18:34:17.038007+00:00",
+    "sha256": "a835e97a48f5f398f3b642a7af241463a7c3c96fc7fec3f3ef45d3c3618cb1d3",
+    "file_name": "hi_od_main_JT00_2019.csv.gz",
+    "file_bytes": 2277269,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nHI (Hawaii)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2019-01-01",
+    "coverage_end": "2019-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "596a4f198c9720abfafcec4dfcd9daa9eaa1da09"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 00:28:13 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/hi/od/hi_od_main_JT00_2019.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T18:34:15.040979+00:00",
+    "publisher_checksum_file_sha256": "90d608979206b333e392cb148bf187d5ae4c686b23eb90f631c208a98c8f4d90",
+    "publisher_checksum_decompressed_sha256": "c81fa9921c669faf8e8951d361cb334c6ef6b314446586d51e42873d2a4937ad",
+    "block_pair_records": 393270,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/hi_od_main_JT00_2019.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/hi/od/hi_od_main_JT01_2019.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T18:34:21.845827+00:00",
+    "sha256": "f5487d1a83b4372ff80adc4717e3ee6ad4645bcc2c4e105f00a060fda696ac21",
+    "file_name": "hi_od_main_JT01_2019.csv.gz",
+    "file_bytes": 2096882,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nHI (Hawaii)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2019-01-01",
+    "coverage_end": "2019-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "596a4f198c9720abfafcec4dfcd9daa9eaa1da09"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 00:28:25 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/hi/od/hi_od_main_JT01_2019.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T18:34:21.790129+00:00",
+    "publisher_checksum_file_sha256": "93ade070131966f7da02f8d605a8e513f837f527671a06763ae49d096f9a5507",
+    "publisher_checksum_decompressed_sha256": "941a5220bd2ec6a16a3c71c8e8de91ffd89ebca93a657a36fd5770bf92726d25",
+    "block_pair_records": 363866,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/hi_od_main_JT01_2019.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/hi/od/hi_od_main_JT02_2019.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T18:34:25.844613+00:00",
+    "sha256": "f152639f8bc98fb06d0776cd7dc7a0e57bd8c998bafb80fc9c166ae845cfc59c",
+    "file_name": "hi_od_main_JT02_2019.csv.gz",
+    "file_bytes": 2208116,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nHI (Hawaii)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2019-01-01",
+    "coverage_end": "2019-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "596a4f198c9720abfafcec4dfcd9daa9eaa1da09"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 00:28:37 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/hi/od/hi_od_main_JT02_2019.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T18:34:24.671016+00:00",
+    "publisher_checksum_file_sha256": "9b3b513b7273b3d76ee98b452525dbbeda7d6dc511fbda27d64ce38846980ab3",
+    "publisher_checksum_decompressed_sha256": "9d9886117174ea3e5ad51b1b3a27423f4c58b171c934921f7d01b9093d434fd5",
+    "block_pair_records": 380712,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/hi_od_main_JT02_2019.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/hi/od/hi_od_main_JT03_2019.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T18:34:29.846319+00:00",
+    "sha256": "74c804c932324b8761efedf8a54515a1011835230d900f36aa3d64f0b1b196ae",
+    "file_name": "hi_od_main_JT03_2019.csv.gz",
+    "file_bytes": 2028585,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nHI (Hawaii)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2019-01-01",
+    "coverage_end": "2019-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "596a4f198c9720abfafcec4dfcd9daa9eaa1da09"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 00:28:48 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/hi/od/hi_od_main_JT03_2019.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T18:34:29.002094+00:00",
+    "publisher_checksum_file_sha256": "c87ae5859170ed0fd903f7074108d60bbf3480565b60e7da24795470f8bcbadc",
+    "publisher_checksum_decompressed_sha256": "f737477f86e2732844721d9281a0a94be2add816ffd0b2f70b2866e9f11717c8",
+    "block_pair_records": 351403,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/hi_od_main_JT03_2019.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/hi/od/hi_od_main_JT04_2019.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T18:34:33.847768+00:00",
+    "sha256": "7f4c6a6236d2eee1953e72652ffa3108ea141b64e540e087c188aec10719930d",
+    "file_name": "hi_od_main_JT04_2019.csv.gz",
+    "file_bytes": 17816,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nHI (Hawaii)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2019-01-01",
+    "coverage_end": "2019-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "596a4f198c9720abfafcec4dfcd9daa9eaa1da09"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 00:28:49 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/hi/od/hi_od_main_JT04_2019.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T18:34:32.875528+00:00",
+    "publisher_checksum_file_sha256": "bc24b8397879ce8b93e34f2cfee0c7ac2c2354927cc301f2a61b7bb9ce7642eb",
+    "publisher_checksum_decompressed_sha256": "66a83558383f3411d2bb524ece170125e76dfcd90b41281d4ed1862b23244399",
+    "block_pair_records": 3430,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/hi_od_main_JT04_2019.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/hi/od/hi_od_main_JT05_2019.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T18:34:37.843509+00:00",
+    "sha256": "5c708b1d2d60a2ada37cda0cfa7e25568c2ed968fa498a55309df9aef05cb552",
+    "file_name": "hi_od_main_JT05_2019.csv.gz",
+    "file_bytes": 17443,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nHI (Hawaii)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2019-01-01",
+    "coverage_end": "2019-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "596a4f198c9720abfafcec4dfcd9daa9eaa1da09"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 00:28:49 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/hi/od/hi_od_main_JT05_2019.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T18:34:35.863452+00:00",
+    "publisher_checksum_file_sha256": "6914d7743e552b89debbad1580a2b34c495f809ef07b68bf5ccafb9b91529dbe",
+    "publisher_checksum_decompressed_sha256": "78c31b77454595f7a48afa321d26746b8a76af54b6c05af5dfc93c8c71edb516",
+    "block_pair_records": 3356,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/hi_od_main_JT05_2019.csv.gz"
+  }
+]

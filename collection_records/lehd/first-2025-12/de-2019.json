@@ -1,0 +1,518 @@
+[
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/de/od/de_od_aux_JT00_2019.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T18:29:44.800122+00:00",
+    "sha256": "82f8da4a1e17a66dface5ec1f06f06ad4e17583ef963807e26f30e5aa17f4510",
+    "file_name": "de_od_aux_JT00_2019.csv.gz",
+    "file_bytes": 598840,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nDE (Delware)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2019-01-01",
+    "coverage_end": "2019-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "596a4f198c9720abfafcec4dfcd9daa9eaa1da09"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Thu, 30 Mar 2023 23:22:25 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/de/od/de_od_aux_JT00_2019.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T18:29:42.800507+00:00",
+    "publisher_checksum_file_sha256": "a8428161de593825d471849471de3a4fa4d60ba5cf965e89650f289901f90a96",
+    "publisher_checksum_decompressed_sha256": "877eb6067edc877325dd1e8d2c03d265315c0d897802be93b85b7085a543704f",
+    "block_pair_records": 89094,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/de_od_aux_JT00_2019.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/de/od/de_od_aux_JT01_2019.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T18:29:48.800618+00:00",
+    "sha256": "b369d05f779e52a15e61a8bd2662d4ad65d17c1cc3033d3729e7531f8c6f86e7",
+    "file_name": "de_od_aux_JT01_2019.csv.gz",
+    "file_bytes": 554131,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nDE (Delware)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2019-01-01",
+    "coverage_end": "2019-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "596a4f198c9720abfafcec4dfcd9daa9eaa1da09"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Thu, 30 Mar 2023 23:22:28 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/de/od/de_od_aux_JT01_2019.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T18:29:47.174575+00:00",
+    "publisher_checksum_file_sha256": "ce9f453c5954d85690c18b178e8abc0f82e4ffea9e341451af46a3dd760c227f",
+    "publisher_checksum_decompressed_sha256": "87cfeca7f30e2ac197276ea59ecb839e9cb46281f3fda184a49fd18e0fa2c162",
+    "block_pair_records": 82724,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/de_od_aux_JT01_2019.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/de/od/de_od_aux_JT02_2019.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T18:29:52.800264+00:00",
+    "sha256": "4f0a3590fc773b9fe230fffd1c8039047208ea675b0cac0840a95da423b88c12",
+    "file_name": "de_od_aux_JT02_2019.csv.gz",
+    "file_bytes": 535292,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nDE (Delware)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2019-01-01",
+    "coverage_end": "2019-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "596a4f198c9720abfafcec4dfcd9daa9eaa1da09"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Thu, 30 Mar 2023 23:22:31 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/de/od/de_od_aux_JT02_2019.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T18:29:51.026575+00:00",
+    "publisher_checksum_file_sha256": "3e4ba33bc29e383951ecfb34d436c5f55cab3c2575a9d52d43eef60c6285d9a1",
+    "publisher_checksum_decompressed_sha256": "de0f6156e6acbf6099e1fc627455238790b8134bc14fcaf5cf63c0ac69404a2c",
+    "block_pair_records": 79197,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/de_od_aux_JT02_2019.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/de/od/de_od_aux_JT03_2019.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T18:29:56.801782+00:00",
+    "sha256": "42fdf9b5526aa9b3d656f75aec49c32b9ced8ba8639f7b57e8a74566a527ccc5",
+    "file_name": "de_od_aux_JT03_2019.csv.gz",
+    "file_bytes": 495172,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nDE (Delware)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2019-01-01",
+    "coverage_end": "2019-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "596a4f198c9720abfafcec4dfcd9daa9eaa1da09"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Thu, 30 Mar 2023 23:22:33 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/de/od/de_od_aux_JT03_2019.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T18:29:55.045079+00:00",
+    "publisher_checksum_file_sha256": "7f8198190837da840e1f958f6c16ef3489acbb234c7a741c4ac4207b2b1fbd3a",
+    "publisher_checksum_decompressed_sha256": "2a175219e6bd6e5a647ca5e6ffd33fe74896b884a88034776778380715a384e0",
+    "block_pair_records": 73506,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/de_od_aux_JT03_2019.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/de/od/de_od_aux_JT04_2019.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T18:30:00.855688+00:00",
+    "sha256": "99007785d4983f12242529a6f9fe950506e8013787ff76462de994256f601e1d",
+    "file_name": "de_od_aux_JT04_2019.csv.gz",
+    "file_bytes": 3200,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nDE (Delware)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2019-01-01",
+    "coverage_end": "2019-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "596a4f198c9720abfafcec4dfcd9daa9eaa1da09"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Thu, 30 Mar 2023 23:22:34 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/de/od/de_od_aux_JT04_2019.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T18:29:59.146982+00:00",
+    "publisher_checksum_file_sha256": "09de3efb8bce840eedc72e21f0676c6aecd966dd65387ae7fe8f91770302b06f",
+    "publisher_checksum_decompressed_sha256": "9c4cae91c6197af55a70dd2482cfa82e33f22ce4e60538e0959d5aceb3f1c4a2",
+    "block_pair_records": 426,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/de_od_aux_JT04_2019.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/de/od/de_od_aux_JT05_2019.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T18:30:04.799114+00:00",
+    "sha256": "3b8819715ea5892d0d9abcf1524f2bd37bd1d88f1b26b68e5a5055006c9ac719",
+    "file_name": "de_od_aux_JT05_2019.csv.gz",
+    "file_bytes": 3167,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nDE (Delware)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2019-01-01",
+    "coverage_end": "2019-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "596a4f198c9720abfafcec4dfcd9daa9eaa1da09"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Thu, 30 Mar 2023 23:22:34 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/de/od/de_od_aux_JT05_2019.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T18:30:02.806453+00:00",
+    "publisher_checksum_file_sha256": "0df18a571e39874e5f8c44f7cf915e933bd26011d0e8d7b4dc53965b0e66c1a7",
+    "publisher_checksum_decompressed_sha256": "f8ab0091d1f6ae609a82514614045d21ebb5633f7a08f45d2c398e5dc5fd98d3",
+    "block_pair_records": 421,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/de_od_aux_JT05_2019.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/de/od/de_od_main_JT00_2019.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T18:30:08.802561+00:00",
+    "sha256": "989d71193f6bd1729895116be4056c268971c6834dbe0f07b0ad1e8eb994729c",
+    "file_name": "de_od_main_JT00_2019.csv.gz",
+    "file_bytes": 1702277,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nDE (Delware)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2019-01-01",
+    "coverage_end": "2019-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "596a4f198c9720abfafcec4dfcd9daa9eaa1da09"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Thu, 30 Mar 2023 23:22:42 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/de/od/de_od_main_JT00_2019.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T18:30:06.804827+00:00",
+    "publisher_checksum_file_sha256": "af0fac055597913a64fd6b8a97784bb16f3d5767bdd3e81d450b4aeed8f5a02c",
+    "publisher_checksum_decompressed_sha256": "c2423321141fa8cb809ed602c4e9e30e8daabfa6a520d6d49c6386ebd4355f94",
+    "block_pair_records": 304737,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/de_od_main_JT00_2019.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/de/od/de_od_main_JT01_2019.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T18:30:12.800254+00:00",
+    "sha256": "c4729235ccb9768454b9b13a9c505e55ab4cb396dea25f240e85a4718c36b3e5",
+    "file_name": "de_od_main_JT01_2019.csv.gz",
+    "file_bytes": 1567428,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nDE (Delware)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2019-01-01",
+    "coverage_end": "2019-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "596a4f198c9720abfafcec4dfcd9daa9eaa1da09"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Thu, 30 Mar 2023 23:22:50 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/de/od/de_od_main_JT01_2019.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T18:30:11.593139+00:00",
+    "publisher_checksum_file_sha256": "0cf8a02c1a1983f5a6271096652a8861da14654e034fd1d6b6a296bff35f20f8",
+    "publisher_checksum_decompressed_sha256": "23a6b770675fbe7754d9a8663228cbe9b152d1450f161f91c8c59d1410a162f2",
+    "block_pair_records": 280763,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/de_od_main_JT01_2019.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/de/od/de_od_main_JT02_2019.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T18:30:16.819538+00:00",
+    "sha256": "416eb445d05bf0bd52e97efe9ab9fb7cfca412816aa10a66b9799bd5e01c617d",
+    "file_name": "de_od_main_JT02_2019.csv.gz",
+    "file_bytes": 1482141,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nDE (Delware)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2019-01-01",
+    "coverage_end": "2019-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "596a4f198c9720abfafcec4dfcd9daa9eaa1da09"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Thu, 30 Mar 2023 23:22:58 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/de/od/de_od_main_JT02_2019.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T18:30:15.947720+00:00",
+    "publisher_checksum_file_sha256": "600828c70ca7d3e88c04aca8725234268d4bafa5054104cff77807e2deaff6df",
+    "publisher_checksum_decompressed_sha256": "26c38699254bff0832ded3163374c7933aaf045ae0914a36532ede56ea19aa57",
+    "block_pair_records": 262591,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/de_od_main_JT02_2019.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/de/od/de_od_main_JT03_2019.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T18:30:20.802721+00:00",
+    "sha256": "8b6a0cfc720b2560d01a961adbdc8d864c3436d21192be81c5fd9a436593b750",
+    "file_name": "de_od_main_JT03_2019.csv.gz",
+    "file_bytes": 1359133,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nDE (Delware)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2019-01-01",
+    "coverage_end": "2019-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "596a4f198c9720abfafcec4dfcd9daa9eaa1da09"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Thu, 30 Mar 2023 23:23:06 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/de/od/de_od_main_JT03_2019.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T18:30:19.533631+00:00",
+    "publisher_checksum_file_sha256": "5d591e182b17f07f04eda514794cc99572c81ca3ba6c9b57a2f19b1f7b02e082",
+    "publisher_checksum_decompressed_sha256": "ee7a924a9136e7a04d621e39a5a2122b1405cd0f768aab34d1919261cdfa05b7",
+    "block_pair_records": 240722,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/de_od_main_JT03_2019.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/de/od/de_od_main_JT04_2019.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T18:30:24.803450+00:00",
+    "sha256": "57f45bd0caf121003bc6dd0aa55a1fdef34e07c813c45e67d57d7297d01bb7bf",
+    "file_name": "de_od_main_JT04_2019.csv.gz",
+    "file_bytes": 6573,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nDE (Delware)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2019-01-01",
+    "coverage_end": "2019-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "596a4f198c9720abfafcec4dfcd9daa9eaa1da09"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Thu, 30 Mar 2023 23:23:06 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/de/od/de_od_main_JT04_2019.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T18:30:23.367039+00:00",
+    "publisher_checksum_file_sha256": "be80f37c390978d0800ddd5e043f01c9cce5a9063529187e7c21748ab2f4f65e",
+    "publisher_checksum_decompressed_sha256": "0afb32a8ef7307af17934c9f84878bdd6d0f4629a7ca7753e9f064e56969adc1",
+    "block_pair_records": 1157,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/de_od_main_JT04_2019.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/de/od/de_od_main_JT05_2019.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T18:30:28.802991+00:00",
+    "sha256": "0e44e3333fbdab87fbe6631fc150c097e5a4d7c31b0172bd828d88f62474ef64",
+    "file_name": "de_od_main_JT05_2019.csv.gz",
+    "file_bytes": 6487,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nDE (Delware)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2019-01-01",
+    "coverage_end": "2019-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "596a4f198c9720abfafcec4dfcd9daa9eaa1da09"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Thu, 30 Mar 2023 23:23:06 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/de/od/de_od_main_JT05_2019.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T18:30:26.806421+00:00",
+    "publisher_checksum_file_sha256": "0aec3a0fcc7129b698a276a4819fc7edbf6a8f0165d88093a82df15aa465ed65",
+    "publisher_checksum_decompressed_sha256": "830d095bd85e25e02074fee4959bfbedb22ae666f6055ce7ecf8ee56a39661ea",
+    "block_pair_records": 1140,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/de_od_main_JT05_2019.csv.gz"
+  }
+]
