@@ -312,22 +312,22 @@ All eight Deferred rows await new official routes or changed access. No individu
 
 - **State:** running
 - **Run:** 20261204T004405Z-4a021f56
-- **Updated (UTC):** 2026-12-04T00:47:32.141749+00:00
-- **Completed work units:** 1
+- **Updated (UTC):** 2026-12-04T00:53:09.350594+00:00
+- **Completed work units:** 2
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 1 includes this checkpoint. Earlier publication operations: 0.
+- **Ordinary work published:** The normal checked publication for unit 2 includes this checkpoint. Earlier publication operations: 1.
 - **Run report path:** results/20261204T004405Z-4a021f56.md
-- **Run API estimate:** $1.208803
-- **Project API estimate:** $239.899838
+- **Run API estimate:** $2.352120
+- **Project API estimate:** $241.043154
 
 **Reason**
 
-Merged the divergent histories without rewriting either branch or changing any owner ruling. Six CDC PLACES derived tables reconstructed all 1,251,074 source records and preserved all 198 suppressed estimate and confidence-limit cells. All 31 files passed the scoped manifest and integrity checks. The 175,952 county records without an identifier and nine survey-year roster exceptions are documented; no county codes were inferred.
+Collected 20 Census County Business Patterns archives for 2014–2023, including the verified predecessor. The archives contain 14,244,955 records across the 50 states, District of Columbia and five territories. All 42 files passed scoped integrity and manifest checks. The parser verified that 11,778,736 employment or payroll cells contain printed zeros flagged as withheld. No 2024 or 2025 archive was listed. No owner action is needed.
 
-Configured run cap $100.0; cumulative project cap $300.0; remaining estimated allowance $60.100162.
+Configured run cap $100.0; cumulative project cap $300.0; remaining estimated allowance $58.956846.
 
 **Next action**
 
-Collect the Census County Business Patterns annual county and island-area archives for row 38, including the required predecessor, and verify their coverage and published flags.
+Derive and reconstruct the ten Puerto Rico and Island Areas county tables using the saved edition-specific layouts, preserving withheld zeros and unavailable size-class markers.
 
 <!-- substancenet-supervisor-status:end -->
