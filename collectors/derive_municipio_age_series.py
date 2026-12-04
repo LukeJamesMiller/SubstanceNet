@@ -36,11 +36,15 @@ def interpret(layout, measures):
     return dict(layout=layout.name,layout_sha256=checksum,variables=definitions,dates=dates,boundary_year=boundary)
 
 
-def derive_file(directory, files, year, product):
+def derive_file(directory, files, year, product, municipio_directory=False):
     """Write numeric cells with all source coordinates, then rebuild each source record."""
     prefix = 'prm' if year == 2020 else 'cc'
     stem = f'{prefix}-est{year}-{product}'
     name = stem.upper()+'.csv' if year == 2020 else stem+'-72.csv'
+    short_layout = year == 2020 and not municipio_directory
+    if municipio_directory:
+        assert year == 2020 and product == 'agesex'
+        name = 'municipios-'+name
     original = directory/name
     receipt = json.loads((directory/(name+'.sidecar.json')).read_text())
     assert digest(original.read_bytes()) == files[name] == receipt['sha256']
@@ -79,12 +83,12 @@ def derive_file(directory, files, year, product):
             seen_dates.add(date_code)
             # The counties-directory 2020 file lacks code 14 from the July-updated layout.
             # Code 13 has no independently established month in this shorter file.
-            date = '' if year == 2020 and date_code == '13' else dates[date_code]['date']
+            date = '' if short_layout and date_code == '13' else dates[date_code]['date']
             descriptors = json.dumps(record[:offset],ensure_ascii=False)
             for field,value in zip(measures,record[offset:],strict=True):
                 assert NUMBER.fullmatch(value),(field,value)
                 writer.writerow(('county',identifier,vintage,date,date,field,value,value,'observed',receipt['release'],position,descriptors))
-    expected_dates = set(dates) - ({'14'} if year == 2020 else set())
+    expected_dates = set(dates) - ({'14'} if short_layout else set())
     assert seen_dates == expected_dates and identifiers == territories
     assert len(records) == 78*len(seen_dates)*(1 if grouped else 86)
     with gzip.open(table,'rt',encoding='utf-8',newline='') as stream:
@@ -105,8 +109,8 @@ def derive_file(directory, files, year, product):
     files[table.name] = digest(table.read_bytes())
     issues = dict(records=len(records),trailing_empty_lines=trailing_empty_lines,measure_cells=len(records)*len(measures),explicit_suppressions=0,
         missing_cells=0,municipios=78,boundary_year=vintage,unmatched_county_codes=[],date_codes=len(seen_dates),
-        unresolved_period_records=78 if year == 2020 else 0)
-    if year == 2020:
+        unresolved_period_records=78 if short_layout else 0)
+    if short_layout:
         issues['date_limitation'] = 'July-updated layout has 14 codes. The counties-directory CSV has only 13. Leave code 13 undated pending a matching file layout.'
         receipt['coverage_end'] = '2020; final month not verified for code 13'
         receipt_path = directory/(name+'.sidecar.json')
