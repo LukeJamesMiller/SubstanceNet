@@ -1,0 +1,518 @@
+[
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/ca/od/ca_od_aux_JT00_2017.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T15:13:25.093745+00:00",
+    "sha256": "3e1792ac7e0249a2f9f9c483c02656722fb84145d070cfa4bc74af6a0a260fb2",
+    "file_name": "ca_od_aux_JT00_2017.csv.gz",
+    "file_bytes": 1508830,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nCA (California)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2017-01-01",
+    "coverage_end": "2017-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "572a0fb3249579b8d34fdd33d17027dcc4a0c374"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Thu, 30 Mar 2023 21:47:25 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/ca/od/ca_od_aux_JT00_2017.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T15:13:23.097573+00:00",
+    "publisher_checksum_file_sha256": "832c3d35a95edffa7c08222de2388044b4f5e0c3cf884dfcb5c4b3c357cd6466",
+    "publisher_checksum_decompressed_sha256": "f1d88027f9262d28487953b7a89b75de1aab7da5259971624ebf2877ac1626cf",
+    "block_pair_records": 166876,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2017/ca_od_aux_JT00_2017.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/ca/od/ca_od_aux_JT01_2017.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T15:13:29.097675+00:00",
+    "sha256": "4fe9e1de863c87e8999980bf912f2ea3d0ce63aca0bb1e4073dd626d70ce8446",
+    "file_name": "ca_od_aux_JT01_2017.csv.gz",
+    "file_bytes": 1324303,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nCA (California)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2017-01-01",
+    "coverage_end": "2017-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "572a0fb3249579b8d34fdd33d17027dcc4a0c374"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Thu, 30 Mar 2023 21:47:30 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/ca/od/ca_od_aux_JT01_2017.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T15:13:27.593029+00:00",
+    "publisher_checksum_file_sha256": "b7ec55e347501a89cd80a254759953952c83ea541bc2efe08b1f6e5add0c6b93",
+    "publisher_checksum_decompressed_sha256": "63cb86e4a4a88798ea082933ce775144c65934e776fb5394089d64d3b275b974",
+    "block_pair_records": 144691,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2017/ca_od_aux_JT01_2017.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/ca/od/ca_od_aux_JT02_2017.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T15:13:33.095284+00:00",
+    "sha256": "001949da801ab298a5002ae161c0c58ceebfe132dc41b334a7360deb4212899c",
+    "file_name": "ca_od_aux_JT02_2017.csv.gz",
+    "file_bytes": 1385823,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nCA (California)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2017-01-01",
+    "coverage_end": "2017-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "572a0fb3249579b8d34fdd33d17027dcc4a0c374"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Thu, 30 Mar 2023 21:47:35 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/ca/od/ca_od_aux_JT02_2017.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T15:13:31.596996+00:00",
+    "publisher_checksum_file_sha256": "1eef86707e21774ef311464b0634c1edda1f2ced9a1054f98181b376b96e4628",
+    "publisher_checksum_decompressed_sha256": "3b945f2bb4fe61c1c1c45b7785904cd7f8cf19801b6d208c13ecda8323066779",
+    "block_pair_records": 152312,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2017/ca_od_aux_JT02_2017.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/ca/od/ca_od_aux_JT03_2017.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T15:13:37.097589+00:00",
+    "sha256": "958714564f8a1ef9332d7a5dfe53892d37024aa94cc6d1b56b7732e5c0aaddf0",
+    "file_name": "ca_od_aux_JT03_2017.csv.gz",
+    "file_bytes": 1209376,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nCA (California)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2017-01-01",
+    "coverage_end": "2017-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "572a0fb3249579b8d34fdd33d17027dcc4a0c374"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Thu, 30 Mar 2023 21:47:39 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/ca/od/ca_od_aux_JT03_2017.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T15:13:35.634104+00:00",
+    "publisher_checksum_file_sha256": "0f1e57bc96ae1112ddf9aa44068244e9a12d954dc2ca40161beaf3ee864b81e5",
+    "publisher_checksum_decompressed_sha256": "bca7d49ed110ecd7a7abcfe871504d9a85d404022503ae4528f0f8ed0200e102",
+    "block_pair_records": 131098,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2017/ca_od_aux_JT03_2017.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/ca/od/ca_od_aux_JT04_2017.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T15:13:41.096876+00:00",
+    "sha256": "2b4e118843e84a73fa5c0e2a28919074a098f8770101c6b82845e9a37083aa0a",
+    "file_name": "ca_od_aux_JT04_2017.csv.gz",
+    "file_bytes": 10242,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nCA (California)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2017-01-01",
+    "coverage_end": "2017-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "572a0fb3249579b8d34fdd33d17027dcc4a0c374"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Thu, 30 Mar 2023 21:47:40 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/ca/od/ca_od_aux_JT04_2017.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T15:13:39.685672+00:00",
+    "publisher_checksum_file_sha256": "99275cf34d6c02a8a66310648612f9f63e56d5130bdca3d5aec4cb5b02b825b0",
+    "publisher_checksum_decompressed_sha256": "650e21d73e25ba3fd62c4eebb0f0fa4bf0d47a3956431a26024212e162b19e85",
+    "block_pair_records": 1132,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2017/ca_od_aux_JT04_2017.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/ca/od/ca_od_aux_JT05_2017.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T15:13:45.098010+00:00",
+    "sha256": "dd0a13c516310d0729a7cb163760d6f4f5e7d0d3ed4f228ad1ceb88fce72913d",
+    "file_name": "ca_od_aux_JT05_2017.csv.gz",
+    "file_bytes": 10137,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nCA (California)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2017-01-01",
+    "coverage_end": "2017-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "572a0fb3249579b8d34fdd33d17027dcc4a0c374"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Thu, 30 Mar 2023 21:47:40 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/ca/od/ca_od_aux_JT05_2017.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T15:13:43.101162+00:00",
+    "publisher_checksum_file_sha256": "c061f374ccad53f7987778545515a852ab9e604ee756a5dd34351691f013cb15",
+    "publisher_checksum_decompressed_sha256": "42ac863efbc0646af814e6166bb43cf339d6302b0f9aaabbe031365c8f94c45e",
+    "block_pair_records": 1117,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2017/ca_od_aux_JT05_2017.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/ca/od/ca_od_main_JT00_2017.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T15:13:49.101323+00:00",
+    "sha256": "1112866037532e983bd68559a66de5abd9f3479dcce4fb7c21b7dae7c664173e",
+    "file_name": "ca_od_main_JT00_2017.csv.gz",
+    "file_bytes": 92824481,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nCA (California)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2017-01-01",
+    "coverage_end": "2017-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "572a0fb3249579b8d34fdd33d17027dcc4a0c374"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Thu, 30 Mar 2023 21:53:49 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/ca/od/ca_od_main_JT00_2017.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T15:13:47.102450+00:00",
+    "publisher_checksum_file_sha256": "a2b724b12674f254a0af9edb59fe2106ce2ec1a69c61bd3aa6a2348047b81cd2",
+    "publisher_checksum_decompressed_sha256": "4fa5f1e9b51d372153b155e16cb5062b95d97998388574073459983d68978ecb",
+    "block_pair_records": 15385691,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2017/ca_od_main_JT00_2017.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/ca/od/ca_od_main_JT01_2017.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T15:14:31.851149+00:00",
+    "sha256": "3b8e9149031290dec6560b2c8e5d7a7093653507a66348c6e7dcfcdca1344b46",
+    "file_name": "ca_od_main_JT01_2017.csv.gz",
+    "file_bytes": 84462211,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nCA (California)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2017-01-01",
+    "coverage_end": "2017-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "572a0fb3249579b8d34fdd33d17027dcc4a0c374"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Thu, 30 Mar 2023 22:00:53 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/ca/od/ca_od_main_JT01_2017.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T15:14:31.794041+00:00",
+    "publisher_checksum_file_sha256": "a01b1c591b4757e939623a0517b1595bd95d0c052023fbe65789bc4b44fd45fd",
+    "publisher_checksum_decompressed_sha256": "96c10841699a627b633c80ececdaf47a582fc8b396361d3c284be89ab5b785ee",
+    "block_pair_records": 13996109,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2017/ca_od_main_JT01_2017.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/ca/od/ca_od_main_JT02_2017.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T15:15:08.144445+00:00",
+    "sha256": "905fb8b36246f6c64192ea4a5b73d775f9a3e722dbefcfa69f693e6e3c3d43d8",
+    "file_name": "ca_od_main_JT02_2017.csv.gz",
+    "file_bytes": 82588539,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nCA (California)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2017-01-01",
+    "coverage_end": "2017-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "572a0fb3249579b8d34fdd33d17027dcc4a0c374"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Thu, 30 Mar 2023 22:07:40 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/ca/od/ca_od_main_JT02_2017.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T15:15:08.094509+00:00",
+    "publisher_checksum_file_sha256": "cadf800bc454310d121b49209fb138b8a677bcd57a15a29d0edcb10d4074c8b2",
+    "publisher_checksum_decompressed_sha256": "78a419720172cc343c2879643daed01fde6104abc06e69a081d9c1de917dbee1",
+    "block_pair_records": 13483627,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2017/ca_od_main_JT02_2017.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/ca/od/ca_od_main_JT03_2017.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T15:15:44.067974+00:00",
+    "sha256": "555dcac0c8eaf4169d0323c75a9e9cc1cb984fbceb53cabd6e97da17695c2b0a",
+    "file_name": "ca_od_main_JT03_2017.csv.gz",
+    "file_bytes": 74767719,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nCA (California)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2017-01-01",
+    "coverage_end": "2017-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "572a0fb3249579b8d34fdd33d17027dcc4a0c374"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Thu, 30 Mar 2023 22:13:58 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/ca/od/ca_od_main_JT03_2017.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T15:15:44.018791+00:00",
+    "publisher_checksum_file_sha256": "6deb1a1ba2fa15522a9e1ee2c4edf6583acb0652f0e23769fa7c21964ae508f3",
+    "publisher_checksum_decompressed_sha256": "9ac2f24f20fc0ddaa07219f91e7de3e91f1b551c6baf3e7c16e11b3993f297db",
+    "block_pair_records": 12190627,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2017/ca_od_main_JT03_2017.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/ca/od/ca_od_main_JT04_2017.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T15:16:17.583870+00:00",
+    "sha256": "705443488e04c332c435d505d4a0643ac2f683f15192d5232c0c31147ddd5a27",
+    "file_name": "ca_od_main_JT04_2017.csv.gz",
+    "file_bytes": 395946,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nCA (California)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2017-01-01",
+    "coverage_end": "2017-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "572a0fb3249579b8d34fdd33d17027dcc4a0c374"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Thu, 30 Mar 2023 22:15:03 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/ca/od/ca_od_main_JT04_2017.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T15:16:17.532979+00:00",
+    "publisher_checksum_file_sha256": "96277f43d18d59c3ab0f0f470f99c71e9d329d5dd5d71fe37a4a5bef526501aa",
+    "publisher_checksum_decompressed_sha256": "e515798fdd4c0abe2695f060e6fee0803298465dd4880ef603f2985fd9ac1692",
+    "block_pair_records": 72852,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2017/ca_od_main_JT04_2017.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/ca/od/ca_od_main_JT05_2017.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T15:16:21.581864+00:00",
+    "sha256": "fb4d0d2fcad32695566f353381a8fd531b3d22ce64fa334b7f4c3a1b3f253539",
+    "file_name": "ca_od_main_JT05_2017.csv.gz",
+    "file_bytes": 389741,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nCA (California)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2017-01-01",
+    "coverage_end": "2017-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "572a0fb3249579b8d34fdd33d17027dcc4a0c374"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Thu, 30 Mar 2023 22:15:04 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/ca/od/ca_od_main_JT05_2017.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T15:16:19.758135+00:00",
+    "publisher_checksum_file_sha256": "102cfce5b5b3c8dfcbfd4954b6224a3685ec86b680366aa642213c86d30f2b16",
+    "publisher_checksum_decompressed_sha256": "4320a3e01cc24e6c649ec46140ec4be8b143a4d44d1a367b17a0a48433102565",
+    "block_pair_records": 71716,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2017/ca_od_main_JT05_2017.csv.gz"
+  }
+]

@@ -20,8 +20,9 @@
 
 [Q-038](QUESTIONS.md#q-038-open) requests `SUBSTANCENET_RELEASE_TOKEN` in the collector environment for GitHub Release publication. No change of storage is requested. The [eight December 4 handoff originals](manual/packages/collection-20261204/registration.json) for rows 14, 23 and 45 are registered and integrated. Six CBP and Eviction Lab download times were not supplied; do not infer them or request duplicate files. Q-035 canceled earlier MIT Election Lab versions. No version comparisons or repeat downloads for verification are due.
 
-1. Continue staging LEHD origin-destination files under Q-024. The [Alabama 2017 staging manifest](collection_records/lehd/first-2025-12/al-2017.json) covers 12 of 4,764 inventoried files. All 12 originals passed the publisher checksum (38,734,133 compressed bytes). They are staged outside Git, not published. Run `python3 collectors/lehd_origin_destination.py first-2025-12 2025-12` for the next group. No Release API request was made without the credential.
-2. Continue unblocked selected sources. Use GitHub Release assets for rows 18, 29, 47, 50 and 56 under their source-specific rulings. Do not infer historical observations from current registry entries. Verify new batches locally before moving on.
+1. Collect the FHWA National Highway System vintages under Q-022. Verify each live layer’s vintage and inventory before requesting geometry. Include the unchanged original metadata in every feature distribution.
+2. Continue staging LEHD origin-destination files under Q-024. The [staging manifests](collection_records/lehd/first-2025-12/) cover all 48 inventoried 2017 files for Alabama, Arkansas, Arizona and California (456,473,822 compressed bytes). All passed the publisher checksums. These are staged outside Git, not published. Of 4,764 inventoried files, 4,716 remain. The next staging command is `python3 collectors/lehd_origin_destination.py first-2025-12 2025-12`.
+3. Continue unblocked selected sources. Use GitHub Release assets for rows 18, 29, 47, 50 and 56 under their source-specific rulings. Do not infer historical observations from current registry entries. Verify new batches locally before moving on.
 
 ## Technical blockers and history
 
