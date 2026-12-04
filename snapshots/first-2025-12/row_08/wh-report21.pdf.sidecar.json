@@ -1,0 +1,40 @@
+{
+  "source_row": 8,
+  "source_name": "HIDTA county designations",
+  "source_address": "https://www.whitehouse.gov/wp-content/uploads/2025/03/2021-HIDTA-Annual-Congressional-Report-FINAL-FOR-TRANSMISSION.pdf",
+  "request": "GET; no query",
+  "retrieved_utc": "2026-12-02T22:51:11+00:00",
+  "sha256": "07b83717666fd00a665b38307321a1ec852d8248fa93a8cee2fa5244f613bae9",
+  "file_name": "wh-report21.pdf",
+  "file_bytes": 2104503,
+  "release": "2021 report to Congress",
+  "status_in_source": "published",
+  "terms_file": [
+    {
+      "path": "access_test/row_03/evidence/whitehouse-robots.txt",
+      "sha256": "44c691a48cb56ed97912daf32352c7de679f4fb2ade725a5cdc91efb7b43e496",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_03/evidence/wh-copyright.html",
+      "sha256": "e7b6765fcb1ce6361ef983bd0ce3b96d573f49e2d4fc6a7ad4ad85258eec6cf8",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_03/evidence/wh-privacy.html",
+      "sha256": "34b9732f4ecdcccb951da67e59f77d6feb1a8754356a0aee135b1e88fdd32e7d",
+      "accepted": false
+    }
+  ],
+  "native_geography": "named areas and regional HIDTAs",
+  "native_time_step": "annual report; retrospective regional descriptions",
+  "coverage_start": "mixed reference dates within annual report",
+  "coverage_end": "mixed reference dates within annual report",
+  "collector": {
+    "path": "collectors/hidta_publications.py",
+    "commit": "23529ea8ac5004d4e4dd5c88a641d4f8e4054d76"
+  },
+  "snapshot": "first-2025-12",
+  "manual_steps": "none",
+  "notes": "Full original GET by access_test/row_08/probe.py; registered without a repeat request. Source: Office of National Drug Control Policy. Do not treat a report year as the effective date of a county designation."
+}
