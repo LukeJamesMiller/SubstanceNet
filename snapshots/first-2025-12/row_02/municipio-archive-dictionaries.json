@@ -1,0 +1,1176 @@
+{
+  "PEP_2015_PEPANNRES.zip": {
+    "member": "PEP_2015_PEPANNRES_with_ann.csv",
+    "source_sha256": "5b3cd9285db9d02830cdc5b0552823a43fd4645e265e48e513bdc397c9e05507",
+    "field_names": [
+      "GEO.id",
+      "GEO.id2",
+      "GEO.display-label",
+      "rescen42010",
+      "resbase42010",
+      "respop72010",
+      "respop72011",
+      "respop72012",
+      "respop72013",
+      "respop72014",
+      "respop72015"
+    ],
+    "field_labels": [
+      "Id",
+      "Id2",
+      "Geography",
+      "April 1, 2010 - Census",
+      "April 1, 2010 - Estimates Base",
+      "Population Estimate (as of July 1) - 2010",
+      "Population Estimate (as of July 1) - 2011",
+      "Population Estimate (as of July 1) - 2012",
+      "Population Estimate (as of July 1) - 2013",
+      "Population Estimate (as of July 1) - 2014",
+      "Population Estimate (as of July 1) - 2015"
+    ],
+    "variables": {
+      "rescen42010": {
+        "source_name": "rescen42010",
+        "definition": "April 1, 2010 - Census",
+        "unit": "persons",
+        "period_start": "2010-04-01",
+        "period_end": "2010-04-01"
+      },
+      "resbase42010": {
+        "source_name": "resbase42010",
+        "definition": "April 1, 2010 - Estimates Base",
+        "unit": "persons",
+        "period_start": "2010-04-01",
+        "period_end": "2010-04-01"
+      },
+      "respop72010": {
+        "source_name": "respop72010",
+        "definition": "Population Estimate (as of July 1) - 2010",
+        "unit": "persons",
+        "period_start": "2010-07-01",
+        "period_end": "2010-07-01"
+      },
+      "respop72011": {
+        "source_name": "respop72011",
+        "definition": "Population Estimate (as of July 1) - 2011",
+        "unit": "persons",
+        "period_start": "2011-07-01",
+        "period_end": "2011-07-01"
+      },
+      "respop72012": {
+        "source_name": "respop72012",
+        "definition": "Population Estimate (as of July 1) - 2012",
+        "unit": "persons",
+        "period_start": "2012-07-01",
+        "period_end": "2012-07-01"
+      },
+      "respop72013": {
+        "source_name": "respop72013",
+        "definition": "Population Estimate (as of July 1) - 2013",
+        "unit": "persons",
+        "period_start": "2013-07-01",
+        "period_end": "2013-07-01"
+      },
+      "respop72014": {
+        "source_name": "respop72014",
+        "definition": "Population Estimate (as of July 1) - 2014",
+        "unit": "persons",
+        "period_start": "2014-07-01",
+        "period_end": "2014-07-01"
+      },
+      "respop72015": {
+        "source_name": "respop72015",
+        "definition": "Population Estimate (as of July 1) - 2015",
+        "unit": "persons",
+        "period_start": "2015-07-01",
+        "period_end": "2015-07-01"
+      }
+    }
+  },
+  "PEP_2015_PEPANNCHG.ST05.zip": {
+    "member": "PEP_2015_PEPANNCHG.ST05_with_ann.csv",
+    "source_sha256": "c568ef2c2d3db916a66ffd81c7964bbc94bffadae29253f2eca88eccbcbe177a",
+    "field_names": [
+      "GEO.id",
+      "GEO.id2",
+      "GEO.display-label",
+      "GC.target-geo-id",
+      "GC.target-geo-id2",
+      "GC.display-label",
+      "GC.display-label",
+      "respop72014",
+      "respop72015",
+      "numdiff20142015",
+      "percdiff20142015",
+      "rank72014",
+      "rank72015",
+      "numrank20142015",
+      "percrank20142015"
+    ],
+    "field_labels": [
+      "Id",
+      "Id2",
+      "Geography",
+      "Target Geo Id",
+      "Target Geo Id2",
+      "Geography",
+      "Geography",
+      "Population Estimate (as of July 1) - 2014",
+      "Population Estimate (as of July 1) - 2015",
+      "Change, 2014 to 2015 - Number",
+      "Change, 2014 to 2015 - Percent [1]",
+      "Rankings - Population Estimate (as of July 1) - 2014",
+      "Rankings - Population Estimate (as of July 1) - 2015",
+      "Rankings - Change, 2014 to 2015 - Number",
+      "Rankings - Change, 2014 to 2015 - Percent"
+    ],
+    "variables": {
+      "respop72014": {
+        "source_name": "respop72014",
+        "definition": "Population Estimate (as of July 1) - 2014",
+        "unit": "persons",
+        "period_start": "2014-07-01",
+        "period_end": "2014-07-01"
+      },
+      "respop72015": {
+        "source_name": "respop72015",
+        "definition": "Population Estimate (as of July 1) - 2015",
+        "unit": "persons",
+        "period_start": "2015-07-01",
+        "period_end": "2015-07-01"
+      },
+      "numdiff20142015": {
+        "source_name": "numdiff20142015",
+        "definition": "Change, 2014 to 2015 - Number",
+        "unit": "persons",
+        "period_start": "2014-07-01",
+        "period_end": "2015-07-01"
+      },
+      "percdiff20142015": {
+        "source_name": "percdiff20142015",
+        "definition": "Change, 2014 to 2015 - Percent [1]",
+        "unit": "percent",
+        "period_start": "2014-07-01",
+        "period_end": "2015-07-01"
+      },
+      "rank72014": {
+        "source_name": "rank72014",
+        "definition": "Rankings - Population Estimate (as of July 1) - 2014",
+        "unit": "rank",
+        "period_start": "2014-07-01",
+        "period_end": "2014-07-01"
+      },
+      "rank72015": {
+        "source_name": "rank72015",
+        "definition": "Rankings - Population Estimate (as of July 1) - 2015",
+        "unit": "rank",
+        "period_start": "2015-07-01",
+        "period_end": "2015-07-01"
+      },
+      "numrank20142015": {
+        "source_name": "numrank20142015",
+        "definition": "Rankings - Change, 2014 to 2015 - Number",
+        "unit": "rank",
+        "period_start": "2014-07-01",
+        "period_end": "2015-07-01"
+      },
+      "percrank20142015": {
+        "source_name": "percrank20142015",
+        "definition": "Rankings - Change, 2014 to 2015 - Percent",
+        "unit": "rank",
+        "period_start": "2014-07-01",
+        "period_end": "2015-07-01"
+      }
+    }
+  },
+  "PEP_2015_PEPCUMCHG.ST05.zip": {
+    "member": "PEP_2015_PEPCUMCHG.ST05_with_ann.csv",
+    "source_sha256": "348a64ceab772e0353a3573fce857d5f4896315d56f867315d5319aa5d10629f",
+    "field_names": [
+      "GEO.id",
+      "GEO.id2",
+      "GEO.display-label",
+      "GC.target-geo-id",
+      "GC.target-geo-id2",
+      "GC.display-label",
+      "GC.display-label",
+      "resbase42010",
+      "respop72015",
+      "numdiff20102015",
+      "percdiff20102015",
+      "rank42010",
+      "rank72015",
+      "numrank20102015",
+      "percrank20102015"
+    ],
+    "field_labels": [
+      "Id",
+      "Id2",
+      "Geography",
+      "Target Geo Id",
+      "Target Geo Id2",
+      "Geography",
+      "Geography",
+      "Population Estimate - April 1, 2010 Estimates Base",
+      "Population Estimate - July 1, 2015",
+      "Change, 2010 to 2015 - Number",
+      "Change, 2010 to 2015 - Percent [1]",
+      "Rankings - Population Estimate - April 1, 2010 Estimates Base",
+      "Rankings - Population Estimate - July 1, 2015",
+      "Rankings - Change, 2010 to 2015 - Number",
+      "Rankings - Change, 2010 to 2015 - Percent"
+    ],
+    "variables": {
+      "resbase42010": {
+        "source_name": "resbase42010",
+        "definition": "Population Estimate - April 1, 2010 Estimates Base",
+        "unit": "persons",
+        "period_start": "2010-04-01",
+        "period_end": "2010-04-01"
+      },
+      "respop72015": {
+        "source_name": "respop72015",
+        "definition": "Population Estimate - July 1, 2015",
+        "unit": "persons",
+        "period_start": "2015-07-01",
+        "period_end": "2015-07-01"
+      },
+      "numdiff20102015": {
+        "source_name": "numdiff20102015",
+        "definition": "Change, 2010 to 2015 - Number",
+        "unit": "persons",
+        "period_start": "2010-04-01",
+        "period_end": "2015-07-01"
+      },
+      "percdiff20102015": {
+        "source_name": "percdiff20102015",
+        "definition": "Change, 2010 to 2015 - Percent [1]",
+        "unit": "percent",
+        "period_start": "2010-04-01",
+        "period_end": "2015-07-01"
+      },
+      "rank42010": {
+        "source_name": "rank42010",
+        "definition": "Rankings - Population Estimate - April 1, 2010 Estimates Base",
+        "unit": "rank",
+        "period_start": "2010-04-01",
+        "period_end": "2010-04-01"
+      },
+      "rank72015": {
+        "source_name": "rank72015",
+        "definition": "Rankings - Population Estimate - July 1, 2015",
+        "unit": "rank",
+        "period_start": "2015-07-01",
+        "period_end": "2015-07-01"
+      },
+      "numrank20102015": {
+        "source_name": "numrank20102015",
+        "definition": "Rankings - Change, 2010 to 2015 - Number",
+        "unit": "rank",
+        "period_start": "2010-04-01",
+        "period_end": "2015-07-01"
+      },
+      "percrank20102015": {
+        "source_name": "percrank20102015",
+        "definition": "Rankings - Change, 2010 to 2015 - Percent",
+        "unit": "rank",
+        "period_start": "2010-04-01",
+        "period_end": "2015-07-01"
+      }
+    }
+  },
+  "PEP_2016_PEPANNRES.zip": {
+    "member": "PEP_2016_PEPANNRES_with_ann.csv",
+    "source_sha256": "e5a621fdac0c93cdf6389066d1cb5b2c2ebdf0b26902ba001cb0472b1e2b91c1",
+    "field_names": [
+      "GEO.id",
+      "GEO.id2",
+      "GEO.display-label",
+      "rescen42010",
+      "resbase42010",
+      "respop72010",
+      "respop72011",
+      "respop72012",
+      "respop72013",
+      "respop72014",
+      "respop72015",
+      "respop72016"
+    ],
+    "field_labels": [
+      "Id",
+      "Id2",
+      "Geography",
+      "April 1, 2010 - Census",
+      "April 1, 2010 - Estimates Base",
+      "Population Estimate (as of July 1) - 2010",
+      "Population Estimate (as of July 1) - 2011",
+      "Population Estimate (as of July 1) - 2012",
+      "Population Estimate (as of July 1) - 2013",
+      "Population Estimate (as of July 1) - 2014",
+      "Population Estimate (as of July 1) - 2015",
+      "Population Estimate (as of July 1) - 2016"
+    ],
+    "variables": {
+      "rescen42010": {
+        "source_name": "rescen42010",
+        "definition": "April 1, 2010 - Census",
+        "unit": "persons",
+        "period_start": "2010-04-01",
+        "period_end": "2010-04-01"
+      },
+      "resbase42010": {
+        "source_name": "resbase42010",
+        "definition": "April 1, 2010 - Estimates Base",
+        "unit": "persons",
+        "period_start": "2010-04-01",
+        "period_end": "2010-04-01"
+      },
+      "respop72010": {
+        "source_name": "respop72010",
+        "definition": "Population Estimate (as of July 1) - 2010",
+        "unit": "persons",
+        "period_start": "2010-07-01",
+        "period_end": "2010-07-01"
+      },
+      "respop72011": {
+        "source_name": "respop72011",
+        "definition": "Population Estimate (as of July 1) - 2011",
+        "unit": "persons",
+        "period_start": "2011-07-01",
+        "period_end": "2011-07-01"
+      },
+      "respop72012": {
+        "source_name": "respop72012",
+        "definition": "Population Estimate (as of July 1) - 2012",
+        "unit": "persons",
+        "period_start": "2012-07-01",
+        "period_end": "2012-07-01"
+      },
+      "respop72013": {
+        "source_name": "respop72013",
+        "definition": "Population Estimate (as of July 1) - 2013",
+        "unit": "persons",
+        "period_start": "2013-07-01",
+        "period_end": "2013-07-01"
+      },
+      "respop72014": {
+        "source_name": "respop72014",
+        "definition": "Population Estimate (as of July 1) - 2014",
+        "unit": "persons",
+        "period_start": "2014-07-01",
+        "period_end": "2014-07-01"
+      },
+      "respop72015": {
+        "source_name": "respop72015",
+        "definition": "Population Estimate (as of July 1) - 2015",
+        "unit": "persons",
+        "period_start": "2015-07-01",
+        "period_end": "2015-07-01"
+      },
+      "respop72016": {
+        "source_name": "respop72016",
+        "definition": "Population Estimate (as of July 1) - 2016",
+        "unit": "persons",
+        "period_start": "2016-07-01",
+        "period_end": "2016-07-01"
+      }
+    }
+  },
+  "PEP_2016_PEPANNCHG.ST05.zip": {
+    "member": "PEP_2016_PEPANNCHG.ST05_with_ann.csv",
+    "source_sha256": "ac458e6d0c829da3c9cc5f56a218e121b2514f3639104654b6e3926360fd671a",
+    "field_names": [
+      "GEO.id",
+      "GEO.id2",
+      "GEO.display-label",
+      "GC.target-geo-id",
+      "GC.target-geo-id2",
+      "GC.display-label",
+      "GC.display-label",
+      "respop72015",
+      "respop72016",
+      "numdiff20152016",
+      "percdiff20152016",
+      "rank72015",
+      "rank72016",
+      "numrank20152016",
+      "percrank20152016"
+    ],
+    "field_labels": [
+      "Id",
+      "Id2",
+      "Geography",
+      "Target Geo Id",
+      "Target Geo Id2",
+      "Geography",
+      "Geography",
+      "Population Estimates (as of July 1) - 2015",
+      "Population Estimates (as of July 1) - 2016",
+      "Change, 2015 to 2016 - Number",
+      "Change, 2015 to 2016 - Percent [1]",
+      "Rankings - Population Estimates (as of July 1) - 2015",
+      "Rankings - Population Estimates (as of July 1) - 2016",
+      "Rankings - Change, 2015 to 2016 - Number",
+      "Rankings - Change, 2015 to 2016 - Percent"
+    ],
+    "variables": {
+      "respop72015": {
+        "source_name": "respop72015",
+        "definition": "Population Estimates (as of July 1) - 2015",
+        "unit": "persons",
+        "period_start": "2015-07-01",
+        "period_end": "2015-07-01"
+      },
+      "respop72016": {
+        "source_name": "respop72016",
+        "definition": "Population Estimates (as of July 1) - 2016",
+        "unit": "persons",
+        "period_start": "2016-07-01",
+        "period_end": "2016-07-01"
+      },
+      "numdiff20152016": {
+        "source_name": "numdiff20152016",
+        "definition": "Change, 2015 to 2016 - Number",
+        "unit": "persons",
+        "period_start": "2015-07-01",
+        "period_end": "2016-07-01"
+      },
+      "percdiff20152016": {
+        "source_name": "percdiff20152016",
+        "definition": "Change, 2015 to 2016 - Percent [1]",
+        "unit": "percent",
+        "period_start": "2015-07-01",
+        "period_end": "2016-07-01"
+      },
+      "rank72015": {
+        "source_name": "rank72015",
+        "definition": "Rankings - Population Estimates (as of July 1) - 2015",
+        "unit": "rank",
+        "period_start": "2015-07-01",
+        "period_end": "2015-07-01"
+      },
+      "rank72016": {
+        "source_name": "rank72016",
+        "definition": "Rankings - Population Estimates (as of July 1) - 2016",
+        "unit": "rank",
+        "period_start": "2016-07-01",
+        "period_end": "2016-07-01"
+      },
+      "numrank20152016": {
+        "source_name": "numrank20152016",
+        "definition": "Rankings - Change, 2015 to 2016 - Number",
+        "unit": "rank",
+        "period_start": "2015-07-01",
+        "period_end": "2016-07-01"
+      },
+      "percrank20152016": {
+        "source_name": "percrank20152016",
+        "definition": "Rankings - Change, 2015 to 2016 - Percent",
+        "unit": "rank",
+        "period_start": "2015-07-01",
+        "period_end": "2016-07-01"
+      }
+    }
+  },
+  "PEP_2016_PEPCUMCHG.ST05.zip": {
+    "member": "PEP_2016_PEPCUMCHG.ST05_with_ann.csv",
+    "source_sha256": "9ddea991b83a4410c2229764904e18d7f941b56f9d57dfc08648b81849ec76aa",
+    "field_names": [
+      "GEO.id",
+      "GEO.id2",
+      "GEO.display-label",
+      "GC.target-geo-id",
+      "GC.target-geo-id2",
+      "GC.display-label",
+      "GC.display-label",
+      "resbase42010",
+      "respop72016",
+      "numdiff20102016",
+      "percdiff20102016",
+      "rank42010",
+      "rank72016",
+      "numrank20102016",
+      "percrank20102016"
+    ],
+    "field_labels": [
+      "Id",
+      "Id2",
+      "Geography",
+      "Target Geo Id",
+      "Target Geo Id2",
+      "Geography",
+      "Geography",
+      "Population Estimate - April 1, 2010 Estimates Base",
+      "Population Estimate - July 1, 2016",
+      "Change, 2010 to 2016 - Number",
+      "Change, 2010 to 2016 - Percent [1]",
+      "Rankings - Population Estimate - April 1, 2010 Estimates Base",
+      "Rankings - Population Estimate - July 1, 2016",
+      "Rankings - Change, 2010 to 2016 - Number",
+      "Rankings - Change, 2010 to 2016 - Percent"
+    ],
+    "variables": {
+      "resbase42010": {
+        "source_name": "resbase42010",
+        "definition": "Population Estimate - April 1, 2010 Estimates Base",
+        "unit": "persons",
+        "period_start": "2010-04-01",
+        "period_end": "2010-04-01"
+      },
+      "respop72016": {
+        "source_name": "respop72016",
+        "definition": "Population Estimate - July 1, 2016",
+        "unit": "persons",
+        "period_start": "2016-07-01",
+        "period_end": "2016-07-01"
+      },
+      "numdiff20102016": {
+        "source_name": "numdiff20102016",
+        "definition": "Change, 2010 to 2016 - Number",
+        "unit": "persons",
+        "period_start": "2010-04-01",
+        "period_end": "2016-07-01"
+      },
+      "percdiff20102016": {
+        "source_name": "percdiff20102016",
+        "definition": "Change, 2010 to 2016 - Percent [1]",
+        "unit": "percent",
+        "period_start": "2010-04-01",
+        "period_end": "2016-07-01"
+      },
+      "rank42010": {
+        "source_name": "rank42010",
+        "definition": "Rankings - Population Estimate - April 1, 2010 Estimates Base",
+        "unit": "rank",
+        "period_start": "2010-04-01",
+        "period_end": "2010-04-01"
+      },
+      "rank72016": {
+        "source_name": "rank72016",
+        "definition": "Rankings - Population Estimate - July 1, 2016",
+        "unit": "rank",
+        "period_start": "2016-07-01",
+        "period_end": "2016-07-01"
+      },
+      "numrank20102016": {
+        "source_name": "numrank20102016",
+        "definition": "Rankings - Change, 2010 to 2016 - Number",
+        "unit": "rank",
+        "period_start": "2010-04-01",
+        "period_end": "2016-07-01"
+      },
+      "percrank20102016": {
+        "source_name": "percrank20102016",
+        "definition": "Rankings - Change, 2010 to 2016 - Percent",
+        "unit": "rank",
+        "period_start": "2010-04-01",
+        "period_end": "2016-07-01"
+      }
+    }
+  },
+  "PEP_2017_PEPANNRES.zip": {
+    "member": "PEP_2017_PEPANNRES_with_ann.csv",
+    "source_sha256": "d1dafa8486d62564aca8956db4476e0cad52bc645987892fb98f84da03533651",
+    "field_names": [
+      "GEO.id",
+      "GEO.id2",
+      "GEO.display-label",
+      "rescen42010",
+      "resbase42010",
+      "respop72010",
+      "respop72011",
+      "respop72012",
+      "respop72013",
+      "respop72014",
+      "respop72015",
+      "respop72016",
+      "respop72017"
+    ],
+    "field_labels": [
+      "Id",
+      "Id2",
+      "Geography",
+      "April 1, 2010 - Census",
+      "April 1, 2010 - Estimates Base",
+      "Population Estimate (as of July 1) - 2010",
+      "Population Estimate (as of July 1) - 2011",
+      "Population Estimate (as of July 1) - 2012",
+      "Population Estimate (as of July 1) - 2013",
+      "Population Estimate (as of July 1) - 2014",
+      "Population Estimate (as of July 1) - 2015",
+      "Population Estimate (as of July 1) - 2016",
+      "Population Estimate (as of July 1) - 2017"
+    ],
+    "variables": {
+      "rescen42010": {
+        "source_name": "rescen42010",
+        "definition": "April 1, 2010 - Census",
+        "unit": "persons",
+        "period_start": "2010-04-01",
+        "period_end": "2010-04-01"
+      },
+      "resbase42010": {
+        "source_name": "resbase42010",
+        "definition": "April 1, 2010 - Estimates Base",
+        "unit": "persons",
+        "period_start": "2010-04-01",
+        "period_end": "2010-04-01"
+      },
+      "respop72010": {
+        "source_name": "respop72010",
+        "definition": "Population Estimate (as of July 1) - 2010",
+        "unit": "persons",
+        "period_start": "2010-07-01",
+        "period_end": "2010-07-01"
+      },
+      "respop72011": {
+        "source_name": "respop72011",
+        "definition": "Population Estimate (as of July 1) - 2011",
+        "unit": "persons",
+        "period_start": "2011-07-01",
+        "period_end": "2011-07-01"
+      },
+      "respop72012": {
+        "source_name": "respop72012",
+        "definition": "Population Estimate (as of July 1) - 2012",
+        "unit": "persons",
+        "period_start": "2012-07-01",
+        "period_end": "2012-07-01"
+      },
+      "respop72013": {
+        "source_name": "respop72013",
+        "definition": "Population Estimate (as of July 1) - 2013",
+        "unit": "persons",
+        "period_start": "2013-07-01",
+        "period_end": "2013-07-01"
+      },
+      "respop72014": {
+        "source_name": "respop72014",
+        "definition": "Population Estimate (as of July 1) - 2014",
+        "unit": "persons",
+        "period_start": "2014-07-01",
+        "period_end": "2014-07-01"
+      },
+      "respop72015": {
+        "source_name": "respop72015",
+        "definition": "Population Estimate (as of July 1) - 2015",
+        "unit": "persons",
+        "period_start": "2015-07-01",
+        "period_end": "2015-07-01"
+      },
+      "respop72016": {
+        "source_name": "respop72016",
+        "definition": "Population Estimate (as of July 1) - 2016",
+        "unit": "persons",
+        "period_start": "2016-07-01",
+        "period_end": "2016-07-01"
+      },
+      "respop72017": {
+        "source_name": "respop72017",
+        "definition": "Population Estimate (as of July 1) - 2017",
+        "unit": "persons",
+        "period_start": "2017-07-01",
+        "period_end": "2017-07-01"
+      }
+    }
+  },
+  "PEP_2017_PEPANNCHG.ST05.zip": {
+    "member": "PEP_2017_PEPANNCHG.ST05_with_ann.csv",
+    "source_sha256": "fb3942262792c830586ba728f11f095e74868ef6b5d3a09c375065fdf50761b6",
+    "field_names": [
+      "GEO.id",
+      "GEO.id2",
+      "GEO.display-label",
+      "GC.target-geo-id",
+      "GC.target-geo-id2",
+      "GC.display-label",
+      "GC.display-label",
+      "respop72016",
+      "respop72017",
+      "numdiff20152017",
+      "percdiff20152017",
+      "rank72016",
+      "rank72017",
+      "numrank20152017",
+      "percrank20152017"
+    ],
+    "field_labels": [
+      "Id",
+      "Id2",
+      "Geography",
+      "Target Geo Id",
+      "Target Geo Id2",
+      "Geography",
+      "Geography",
+      "Population Estimate (as of July 1) - 2016",
+      "Population Estimate (as of July 1) - 2017",
+      "Change, 2016 to 2017 - Number",
+      "Change, 2016 to 2017 - Percent [1]",
+      "Rankings - Population Estimate (as of July 1) - 2016",
+      "Rankings - Population Estimate (as of July 1) - 2017",
+      "Rankings - Change, 2016 to 2017 - Number",
+      "Rankings - Change, 2016 to 2017 - Percent"
+    ],
+    "variables": {
+      "respop72016": {
+        "source_name": "respop72016",
+        "definition": "Population Estimate (as of July 1) - 2016",
+        "unit": "persons",
+        "period_start": "2016-07-01",
+        "period_end": "2016-07-01"
+      },
+      "respop72017": {
+        "source_name": "respop72017",
+        "definition": "Population Estimate (as of July 1) - 2017",
+        "unit": "persons",
+        "period_start": "2017-07-01",
+        "period_end": "2017-07-01"
+      },
+      "numdiff20152017": {
+        "source_name": "numdiff20152017",
+        "definition": "Change, 2016 to 2017 - Number",
+        "unit": "persons",
+        "period_start": "2016-07-01",
+        "period_end": "2017-07-01"
+      },
+      "percdiff20152017": {
+        "source_name": "percdiff20152017",
+        "definition": "Change, 2016 to 2017 - Percent [1]",
+        "unit": "percent",
+        "period_start": "2016-07-01",
+        "period_end": "2017-07-01"
+      },
+      "rank72016": {
+        "source_name": "rank72016",
+        "definition": "Rankings - Population Estimate (as of July 1) - 2016",
+        "unit": "rank",
+        "period_start": "2016-07-01",
+        "period_end": "2016-07-01"
+      },
+      "rank72017": {
+        "source_name": "rank72017",
+        "definition": "Rankings - Population Estimate (as of July 1) - 2017",
+        "unit": "rank",
+        "period_start": "2017-07-01",
+        "period_end": "2017-07-01"
+      },
+      "numrank20152017": {
+        "source_name": "numrank20152017",
+        "definition": "Rankings - Change, 2016 to 2017 - Number",
+        "unit": "rank",
+        "period_start": "2016-07-01",
+        "period_end": "2017-07-01"
+      },
+      "percrank20152017": {
+        "source_name": "percrank20152017",
+        "definition": "Rankings - Change, 2016 to 2017 - Percent",
+        "unit": "rank",
+        "period_start": "2016-07-01",
+        "period_end": "2017-07-01"
+      }
+    }
+  },
+  "PEP_2017_PEPCUMCHG.ST05.zip": {
+    "member": "PEP_2017_PEPCUMCHG.ST05_with_ann.csv",
+    "source_sha256": "be713e8ebdab8d6630109b634e6cbab9d51ea85fc678ced530d2892bd79626ad",
+    "field_names": [
+      "GEO.id",
+      "GEO.id2",
+      "GEO.display-label",
+      "GC.target-geo-id",
+      "GC.target-geo-id2",
+      "GC.display-label",
+      "GC.display-label",
+      "resbase42010",
+      "respop72017",
+      "numdiff20102017",
+      "percdiff20102017",
+      "rank42010",
+      "rank72017",
+      "numrank20102017",
+      "percrank20102017"
+    ],
+    "field_labels": [
+      "Id",
+      "Id2",
+      "Geography",
+      "Target Geo Id",
+      "Target Geo Id2",
+      "Geography",
+      "Geography",
+      "Population Estimate - April 1, 2010 Estimates Base",
+      "Population Estimate - July 1, 2017",
+      "Change, 2010 to 2017 - Number",
+      "Change, 2010 to 2017 - Percent [1]",
+      "Rankings - Population Estimate - April 1, 2010 Estimates Base",
+      "Rankings - Population Estimate - July 1, 2017",
+      "Rankings - Change, 2010 to 2017 - Number",
+      "Rankings - Change, 2010 to 2017 - Percent"
+    ],
+    "variables": {
+      "resbase42010": {
+        "source_name": "resbase42010",
+        "definition": "Population Estimate - April 1, 2010 Estimates Base",
+        "unit": "persons",
+        "period_start": "2010-04-01",
+        "period_end": "2010-04-01"
+      },
+      "respop72017": {
+        "source_name": "respop72017",
+        "definition": "Population Estimate - July 1, 2017",
+        "unit": "persons",
+        "period_start": "2017-07-01",
+        "period_end": "2017-07-01"
+      },
+      "numdiff20102017": {
+        "source_name": "numdiff20102017",
+        "definition": "Change, 2010 to 2017 - Number",
+        "unit": "persons",
+        "period_start": "2010-04-01",
+        "period_end": "2017-07-01"
+      },
+      "percdiff20102017": {
+        "source_name": "percdiff20102017",
+        "definition": "Change, 2010 to 2017 - Percent [1]",
+        "unit": "percent",
+        "period_start": "2010-04-01",
+        "period_end": "2017-07-01"
+      },
+      "rank42010": {
+        "source_name": "rank42010",
+        "definition": "Rankings - Population Estimate - April 1, 2010 Estimates Base",
+        "unit": "rank",
+        "period_start": "2010-04-01",
+        "period_end": "2010-04-01"
+      },
+      "rank72017": {
+        "source_name": "rank72017",
+        "definition": "Rankings - Population Estimate - July 1, 2017",
+        "unit": "rank",
+        "period_start": "2017-07-01",
+        "period_end": "2017-07-01"
+      },
+      "numrank20102017": {
+        "source_name": "numrank20102017",
+        "definition": "Rankings - Change, 2010 to 2017 - Number",
+        "unit": "rank",
+        "period_start": "2010-04-01",
+        "period_end": "2017-07-01"
+      },
+      "percrank20102017": {
+        "source_name": "percrank20102017",
+        "definition": "Rankings - Change, 2010 to 2017 - Percent",
+        "unit": "rank",
+        "period_start": "2010-04-01",
+        "period_end": "2017-07-01"
+      }
+    }
+  },
+  "PEP_2018_PEPANNRES.zip": {
+    "member": "PEP_2018_PEPANNRES_with_ann.csv",
+    "source_sha256": "8301203c6b5d2372b0d6f06d4eedd8497ade0ee67f64be26983df2b051da5630",
+    "field_names": [
+      "GEO.id",
+      "GEO.id2",
+      "GEO.display-label",
+      "rescen42010",
+      "resbase42010",
+      "respop72010",
+      "respop72011",
+      "respop72012",
+      "respop72013",
+      "respop72014",
+      "respop72015",
+      "respop72016",
+      "respop72017",
+      "respop72018"
+    ],
+    "field_labels": [
+      "Id",
+      "Id2",
+      "Geography",
+      "April 1, 2010 - Census",
+      "April 1, 2010 - Estimates Base",
+      "Population Estimate (as of July 1) - 2010",
+      "Population Estimate (as of July 1) - 2011",
+      "Population Estimate (as of July 1) - 2012",
+      "Population Estimate (as of July 1) - 2013",
+      "Population Estimate (as of July 1) - 2014",
+      "Population Estimate (as of July 1) - 2015",
+      "Population Estimate (as of July 1) - 2016",
+      "Population Estimate (as of July 1) - 2017",
+      "Population Estimate (as of July 1) - 2018"
+    ],
+    "variables": {
+      "rescen42010": {
+        "source_name": "rescen42010",
+        "definition": "April 1, 2010 - Census",
+        "unit": "persons",
+        "period_start": "2010-04-01",
+        "period_end": "2010-04-01"
+      },
+      "resbase42010": {
+        "source_name": "resbase42010",
+        "definition": "April 1, 2010 - Estimates Base",
+        "unit": "persons",
+        "period_start": "2010-04-01",
+        "period_end": "2010-04-01"
+      },
+      "respop72010": {
+        "source_name": "respop72010",
+        "definition": "Population Estimate (as of July 1) - 2010",
+        "unit": "persons",
+        "period_start": "2010-07-01",
+        "period_end": "2010-07-01"
+      },
+      "respop72011": {
+        "source_name": "respop72011",
+        "definition": "Population Estimate (as of July 1) - 2011",
+        "unit": "persons",
+        "period_start": "2011-07-01",
+        "period_end": "2011-07-01"
+      },
+      "respop72012": {
+        "source_name": "respop72012",
+        "definition": "Population Estimate (as of July 1) - 2012",
+        "unit": "persons",
+        "period_start": "2012-07-01",
+        "period_end": "2012-07-01"
+      },
+      "respop72013": {
+        "source_name": "respop72013",
+        "definition": "Population Estimate (as of July 1) - 2013",
+        "unit": "persons",
+        "period_start": "2013-07-01",
+        "period_end": "2013-07-01"
+      },
+      "respop72014": {
+        "source_name": "respop72014",
+        "definition": "Population Estimate (as of July 1) - 2014",
+        "unit": "persons",
+        "period_start": "2014-07-01",
+        "period_end": "2014-07-01"
+      },
+      "respop72015": {
+        "source_name": "respop72015",
+        "definition": "Population Estimate (as of July 1) - 2015",
+        "unit": "persons",
+        "period_start": "2015-07-01",
+        "period_end": "2015-07-01"
+      },
+      "respop72016": {
+        "source_name": "respop72016",
+        "definition": "Population Estimate (as of July 1) - 2016",
+        "unit": "persons",
+        "period_start": "2016-07-01",
+        "period_end": "2016-07-01"
+      },
+      "respop72017": {
+        "source_name": "respop72017",
+        "definition": "Population Estimate (as of July 1) - 2017",
+        "unit": "persons",
+        "period_start": "2017-07-01",
+        "period_end": "2017-07-01"
+      },
+      "respop72018": {
+        "source_name": "respop72018",
+        "definition": "Population Estimate (as of July 1) - 2018",
+        "unit": "persons",
+        "period_start": "2018-07-01",
+        "period_end": "2018-07-01"
+      }
+    }
+  },
+  "PEP_2018_PEPANNCHG.ST05.zip": {
+    "member": "PEP_2018_PEPANNCHG.ST05_with_ann.csv",
+    "source_sha256": "71f78786d52a73e31bafbdfbeac0394e8f803bce97f74b15dc43b541e4c13a6b",
+    "field_names": [
+      "GEO.id",
+      "GEO.id2",
+      "GEO.display-label",
+      "GC.target-geo-id",
+      "GC.target-geo-id2",
+      "GC.display-label",
+      "GC.display-label",
+      "respop72017",
+      "respop72018",
+      "numdiff20172018",
+      "percdiff20172018",
+      "rank72017",
+      "rank72018",
+      "numrank20172018",
+      "percrank20172018"
+    ],
+    "field_labels": [
+      "Id",
+      "Id2",
+      "Geography",
+      "Target Geo Id",
+      "Target Geo Id2",
+      "Geography",
+      "Geography",
+      "Population Estimate (as of July 1) - 2017",
+      "Population Estimate (as of July 1) - 2018",
+      "Change, 2017 to 2018 - Number",
+      "Change, 2017 to 2018 - Percent [1]",
+      "Rankings - Population Estimate (as of July 1) - 2017",
+      "Rankings - Population Estimate (as of July 1) - 2018",
+      "Rankings - Change, 2017 to 2018 - Number",
+      "Rankings - Change, 2017 to 2018 - Percent"
+    ],
+    "variables": {
+      "respop72017": {
+        "source_name": "respop72017",
+        "definition": "Population Estimate (as of July 1) - 2017",
+        "unit": "persons",
+        "period_start": "2017-07-01",
+        "period_end": "2017-07-01"
+      },
+      "respop72018": {
+        "source_name": "respop72018",
+        "definition": "Population Estimate (as of July 1) - 2018",
+        "unit": "persons",
+        "period_start": "2018-07-01",
+        "period_end": "2018-07-01"
+      },
+      "numdiff20172018": {
+        "source_name": "numdiff20172018",
+        "definition": "Change, 2017 to 2018 - Number",
+        "unit": "persons",
+        "period_start": "2017-07-01",
+        "period_end": "2018-07-01"
+      },
+      "percdiff20172018": {
+        "source_name": "percdiff20172018",
+        "definition": "Change, 2017 to 2018 - Percent [1]",
+        "unit": "percent",
+        "period_start": "2017-07-01",
+        "period_end": "2018-07-01"
+      },
+      "rank72017": {
+        "source_name": "rank72017",
+        "definition": "Rankings - Population Estimate (as of July 1) - 2017",
+        "unit": "rank",
+        "period_start": "2017-07-01",
+        "period_end": "2017-07-01"
+      },
+      "rank72018": {
+        "source_name": "rank72018",
+        "definition": "Rankings - Population Estimate (as of July 1) - 2018",
+        "unit": "rank",
+        "period_start": "2018-07-01",
+        "period_end": "2018-07-01"
+      },
+      "numrank20172018": {
+        "source_name": "numrank20172018",
+        "definition": "Rankings - Change, 2017 to 2018 - Number",
+        "unit": "rank",
+        "period_start": "2017-07-01",
+        "period_end": "2018-07-01"
+      },
+      "percrank20172018": {
+        "source_name": "percrank20172018",
+        "definition": "Rankings - Change, 2017 to 2018 - Percent",
+        "unit": "rank",
+        "period_start": "2017-07-01",
+        "period_end": "2018-07-01"
+      }
+    }
+  },
+  "PEP_2018_PEPCUMCHG.ST05.zip": {
+    "member": "PEP_2018_PEPCUMCHG.ST05_with_ann.csv",
+    "source_sha256": "21abf0fc9aca4bee2ced2bd5eaa34cdcd8ca4f17b02acafecacde2405cbea75e",
+    "field_names": [
+      "GEO.id",
+      "GEO.id2",
+      "GEO.display-label",
+      "GC.target-geo-id",
+      "GC.target-geo-id2",
+      "GC.display-label",
+      "GC.display-label",
+      "resbase42010",
+      "respop72018",
+      "numdiff20102018",
+      "percdiff20102018",
+      "rank42010",
+      "rank72018",
+      "numrank20102018",
+      "percrank20102018"
+    ],
+    "field_labels": [
+      "Id",
+      "Id2",
+      "Geography",
+      "Target Geo Id",
+      "Target Geo Id2",
+      "Geography",
+      "Geography",
+      "Population Estimate - April 1, 2010 Estimates Base",
+      "Population Estimate - July 1, 2018",
+      "Change, 2010 to 2018 - Number",
+      "Change, 2010 to 2018 - Percent [1]",
+      "Rankings - Population Estimate - April 1, 2010 Estimates Base",
+      "Rankings - Population Estimate - July 1, 2018",
+      "Rankings - Change, 2010 to 2018 - Number",
+      "Rankings - Change, 2010 to 2018 - Percent"
+    ],
+    "variables": {
+      "resbase42010": {
+        "source_name": "resbase42010",
+        "definition": "Population Estimate - April 1, 2010 Estimates Base",
+        "unit": "persons",
+        "period_start": "2010-04-01",
+        "period_end": "2010-04-01"
+      },
+      "respop72018": {
+        "source_name": "respop72018",
+        "definition": "Population Estimate - July 1, 2018",
+        "unit": "persons",
+        "period_start": "2018-07-01",
+        "period_end": "2018-07-01"
+      },
+      "numdiff20102018": {
+        "source_name": "numdiff20102018",
+        "definition": "Change, 2010 to 2018 - Number",
+        "unit": "persons",
+        "period_start": "2010-04-01",
+        "period_end": "2018-07-01"
+      },
+      "percdiff20102018": {
+        "source_name": "percdiff20102018",
+        "definition": "Change, 2010 to 2018 - Percent [1]",
+        "unit": "percent",
+        "period_start": "2010-04-01",
+        "period_end": "2018-07-01"
+      },
+      "rank42010": {
+        "source_name": "rank42010",
+        "definition": "Rankings - Population Estimate - April 1, 2010 Estimates Base",
+        "unit": "rank",
+        "period_start": "2010-04-01",
+        "period_end": "2010-04-01"
+      },
+      "rank72018": {
+        "source_name": "rank72018",
+        "definition": "Rankings - Population Estimate - July 1, 2018",
+        "unit": "rank",
+        "period_start": "2018-07-01",
+        "period_end": "2018-07-01"
+      },
+      "numrank20102018": {
+        "source_name": "numrank20102018",
+        "definition": "Rankings - Change, 2010 to 2018 - Number",
+        "unit": "rank",
+        "period_start": "2010-04-01",
+        "period_end": "2018-07-01"
+      },
+      "percrank20102018": {
+        "source_name": "percrank20102018",
+        "definition": "Rankings - Change, 2010 to 2018 - Percent",
+        "unit": "rank",
+        "period_start": "2010-04-01",
+        "period_end": "2018-07-01"
+      }
+    }
+  }
+}
