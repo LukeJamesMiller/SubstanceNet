@@ -322,22 +322,22 @@ All eight Deferred rows await new official routes or changed access. No individu
 
 - **State:** running
 - **Run:** 20261204T023610Z-c35c31ab
-- **Updated (UTC):** 2026-12-04T03:30:36.446328+00:00
-- **Completed work units:** 23
+- **Updated (UTC):** 2026-12-04T03:37:03.017657+00:00
+- **Completed work units:** 24
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 23 includes this checkpoint. Earlier publication operations: 23.
+- **Ordinary work published:** The normal checked publication for unit 24 includes this checkpoint. Earlier publication operations: 24.
 - **Run report path:** results/20261204T023610Z-c35c31ab.md
-- **Run API estimate:** $30.058565
-- **Project API estimate:** $288.512783
+- **Run API estimate:** $30.441465
+- **Project API estimate:** $288.895683
 
 **Reason**
 
-Parsed the 2020–2022 domestic Census County Business Patterns files. All 3,273,402 records reconstructed from the derived tables. The tables preserve 37,133,306 cells marked `N` and 9,820,206 noise-infused values. The scoped manifest check verified 86 files. No new download or owner action was needed.
+Parsed the 2017–2019 domestic Census County Business Patterns files and reconstructed all 3,261,150 source records. The 2017 file contains 379,572 employment and payroll cells printed as zero but flagged as withheld. The derived tables preserve the printed zeros and flags without treating them as observed values. The scoped manifest check verified all 110 row 38 files.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $69.941435.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $69.558535.
 
 **Next action**
 
-Parse and verify the six remaining domestic county files for 2014–2019 from the saved originals.
+Parse and verify the three remaining domestic county files for 2014–2016, including the pre-2017 release.
 
 <!-- substancenet-supervisor-status:end -->

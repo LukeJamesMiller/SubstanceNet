@@ -665,5 +665,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 24,
+    "completed_utc": "2026-12-04T03:37:03.017657+00:00",
+    "status": "continue",
+    "work_category": "parsing",
+    "source_rows": [
+      38
+    ],
+    "detail": "Parsed the 2017\u20132019 domestic Census County Business Patterns files and reconstructed all 3,261,150 source records. The 2017 file contains 379,572 employment and payroll cells printed as zero but flagged as withheld. The derived tables preserve the printed zeros and flags without treating them as observed values. The scoped manifest check verified all 110 row 38 files.",
+    "elapsed_seconds": 280.958,
+    "api_calls": 4,
+    "model_cost_usd": 0.3829004,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 30.4414652,
+      "project_usd": 288.8956832,
+      "remaining_usd": 69.5585348,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
