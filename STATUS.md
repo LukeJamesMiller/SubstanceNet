@@ -314,22 +314,22 @@ All eight Deferred rows await new official routes or changed access. No individu
 
 - **State:** running
 - **Run:** 20261204T004405Z-4a021f56
-- **Updated (UTC):** 2026-12-04T00:57:45.632941+00:00
-- **Completed work units:** 4
+- **Updated (UTC):** 2026-12-04T01:00:33.104766+00:00
+- **Completed work units:** 5
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 4 includes this checkpoint. Earlier publication operations: 3.
+- **Ordinary work published:** The normal checked publication for unit 5 includes this checkpoint. Earlier publication operations: 4.
 - **Run report path:** results/20261204T004405Z-4a021f56.md
-- **Run API estimate:** $5.080188
-- **Project API estimate:** $243.771223
+- **Run API estimate:** $6.237687
+- **Project API estimate:** $244.928721
 
 **Reason**
 
-Collected seven ACS county-to-county migration workbooks totaling 379,661,887 bytes. They cover pooled survey windows from 2010–2014 through the final 2016–2020 edition. All seven passed integrity and credential checks. Sample validation across all 364 jurisdiction sheets found one blank estimate and margin, which were preserved without assigning a cause. Full parsing and county roster checks remain pending.
+Collected seven county-to-county migration workbooks totaling 213,318,039 bytes. They add household characteristics for 2010–2014 and demographic characteristics for 2011–2015. Archive integrity and credential checks passed. Header and first-record checks passed on all 364 new worksheets. Full parsing and suppression counts remain pending.
 
-Configured run cap $100.0; cumulative project cap $300.0; remaining estimated allowance $56.228777.
+Configured run cap $100.0; cumulative project cap $300.0; remaining estimated allowance $55.071279.
 
 **Next action**
 
-Collect the distinct migration-flow characteristic tables linked from the 2010–2014 and 2011–2015 edition pages.
+Collect the separately published county net and gross migration tables, then parse the saved workbooks.
 
 <!-- substancenet-supervisor-status:end -->
