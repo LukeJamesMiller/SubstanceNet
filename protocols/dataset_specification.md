@@ -229,7 +229,7 @@ Run these checks before the run report. Report each one with its result.
 | 11 | [NCHS model-based county overdose rates](../access_test/row_11/record.md) | County API |
 | 12 | [CDC provisional overdose counts by drug class](../access_test/row_12/record.md) | Two public APIs and CSV exports |
 | 13 | [NCHS provisional COVID-19 deaths by county](../access_test/row_13/record.md) | Public API and CSV export |
-| 14 | [CDC opioid dispensing rates](../access_test/row_14/research_20261203T022819Z-35c5d659_76f17483a0d7/record.md) | Authorized CDC tables and official archive under Q-011. |
+| 14 | [CDC opioid dispensing rates](../access_test/row_14/research_20261203T022819Z-35c5d659_76f17483a0d7/record.md) | Authorized CDC tables and official archive under Q-011. For 2019–2024 use the unchanged owner-supplied county-map JSON, source page and provenance under Q-037. Preserve dates, source notes and unavailable markers. Any CSV made from the JSON is derived. No duplicate CSV export is required. |
 | 16 | [CMS Medicare Part D opioid prescribing rates by geography](../access_test/row_16/record.md) | Public API and CSV |
 | 17 | [CMS Medicaid opioid prescribing rates by geography](../access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/record.md) | API |
 | 18 | [CMS Medicare Part D prescribers](../access_test/row_18/research_20261203T022819Z-35c5d659_70da8b8920f1/record.md) | Dated API |
@@ -252,7 +252,7 @@ Run these checks before the run report. Report each one with its result.
 | 42 | [Census Building Permits Survey](../access_test/row_42/research_20261203T022819Z-35c5d659_992de5b12ed6/record.md) | Annual county file |
 | 43 | [HUD Comprehensive Housing Affordability Strategy](../access_test/row_43/research_20261203T022819Z-35c5d659_a71e66695216/record.md) | HUD GIS query |
 | 44 | [HUD Point-in-Time counts](../access_test/row_44/research_20261203T022819Z-35c5d659_f03954fab8a2/record.md) | Annual Continuum of Care PDF |
-| 45 | [Eviction Lab](../access_test/row_45/research_20261203T022819Z-35c5d659_c9ed6c0211b8/record.md) | Authorized signed-out manual county file route. |
+| 45 | [Eviction Lab](../access_test/row_45/research_20261203T022819Z-35c5d659_c9ed6c0211b8/record.md) | Authorized signed-out manual county file route. Under Q-036 register the supplied proprietary county counts, estimates codebook and README. Keep proprietary counts separate from modeled estimates. |
 | 46 | [FBI Crime Data Explorer](../access_test/row_46/research_20261203T022819Z-35c5d659_26c5d9302160/record.md) | FBI file broker for arrests and incident archives, subject to Q-019 limits. |
 | 47 | [ACS 5-year county tables](../access_test/row_47/research_20261203T022819Z-35c5d659_7d56790aca18/record.md) | Public Summary File |
 | 48 | [CDC Social Vulnerability Index](../access_test/row_48/research_20261203T022819Z-35c5d659_52da2aba29f6/record.md) | Direct county files; no systematic Esri retrieval. |

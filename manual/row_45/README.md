@@ -1,4 +1,8 @@
-# Eviction Lab manual collection handoff
+# Manual handoff: row 45
+
+The three requested originals have arrived. No repeat download is requested. The publisher download times were not supplied. See the [file register](../packages/collection-20261204/registration.json).
+
+## Original handoff instructions (historical)
 
 Open the [Eviction Lab directory](https://data-downloads.evictionlab.org/#estimating-eviction-prevalance-across-us/) in a signed-out browser. Automated retrieval from the directory and its file store is disallowed. Check the README and file-specific notices before downloading another county file. Stop and record any additional restriction, login or agreement. Do not use the legacy email form.
 

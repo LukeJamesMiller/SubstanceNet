@@ -1,5 +1,11 @@
 # SubstanceNet status
 
+## December 4 collection handoffs and recovered work
+
+Rows 14, 23 and 45: all eight newly supplied originals are [registered](manual/packages/collection-20261204/registration.json). Q-036 and Q-037 are ruled, not pending. No second download is requested. The six CBP and Eviction Lab browser download times were not supplied. Integrate these files into the first snapshot. The older handoff requests below are historical.
+
+Row 44: 383 additional 2024 local HUD reports (74,483,068 bytes) were recovered from the interrupted run. All 88,856 counts reconstruct. In 2024, 384 of 387 roster entries now have reports including DC. The AL-508, AS-500 and MP-500 paths returned HTTP 404. Use an alternate official attachment or changed access for these three; HUD use remains approved. The 2025 roster remains executable.
+
 ## Publication recovery
 
 The previous run published 14 units before its row 2 push timed out after 180 seconds. The recovered historical demographic files and the remote supervisor closeout are retained in the merge. The active supervisor block below is from the new run.
