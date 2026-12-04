@@ -1,0 +1,164 @@
+{
+  "input_sha256": {
+    "social_capital_county.csv": "69de384096214aad20d0739d522b3731d6fa9bee5cff32c66eb5df89b8fb3828",
+    "readme.pdf": "431f73ada2720112f6eea209377719a8ccac99766a44fa3d6b25ae55b2844723"
+  },
+  "variables": {
+    "county": {
+      "source_name": "county",
+      "definition": "5-digit county FIPS code.",
+      "unit": "identifier",
+      "source": "readme.pdf, section 2.1"
+    },
+    "county_name": {
+      "source_name": "county_name",
+      "definition": "Name of the county and state.",
+      "unit": "name",
+      "source": "readme.pdf, section 2.1"
+    },
+    "num_below_p50": {
+      "source_name": "num_below_p50",
+      "definition": "Number of children with below-national-median parental household income. This variable is not constructed using Facebook data; it is obtained from publicly available data posted at the Opportunity Atlas website (Chetty et al. 2018).",
+      "unit": "children",
+      "source": "readme.pdf, section 2.1"
+    },
+    "pop2018": {
+      "source_name": "pop2018",
+      "definition": "Population in 2018. This variable is not constructed using Facebook data; it is obtained from publicly available data posted at the Census website (American Community Survey).",
+      "unit": "persons",
+      "source": "readme.pdf, section 2.1"
+    },
+    "ec_county": {
+      "source_name": "ec_county",
+      "definition": "Baseline definition of economic connectedness: two times the share of high-SES friends among low-SES individuals, averaged over all low-SES individuals in the county. See equations (1), (2), and (3) of Chetty et al. (2022a) for a formal definition. We calculate SES as in Supplementary Information B.1 of Chetty et al. (2022a). We add noise to protect privacy, as described in Section 3 of this document. This variable is mapped in Figure 2A of Chetty et al. (2022a).",
+      "unit": "dimensionless",
+      "source": "readme.pdf, section 2.1"
+    },
+    "ec_se_county": {
+      "source_name": "ec_se_county",
+      "definition": "The standard error of economic connectedness, incorporating both sampling error and error from the addition of noise to protect privacy. The variance due to sampling error is calculated using a bootstrap approach described in Chetty et al. (2022a). We then add the noise variance that we apply to protect privacy to generate a combined standard error.",
+      "unit": "dimensionless",
+      "source": "readme.pdf, section 2.1"
+    },
+    "child_ec_county": {
+      "source_name": "child_ec_county",
+      "definition": "Childhood economic connectedness: two times the share of highparental-SES friends among low-parental-SES individuals averaged over all low-parental-SES individuals in the county, calculated using only individuals’ high school friends. This statistic is estimated on the subsample of individuals who can be linked to a parent with a valid SES prediction and matched to a high school. We link individuals to parents as described in Supplementary Information A.1 of Chetty et al. (2022a), and calculate SES as in Supplementary Information B.1 of Chetty et al. (2022a). When calculating childhood economic connectedness by county, we assign individuals to the counties where their high schools are located rather than counties where they currently live, in order to map people to the places where they grew up.",
+      "unit": "dimensionless",
+      "source": "readme.pdf, section 2.1"
+    },
+    "child_ec_se_county": {
+      "source_name": "child_ec_se_county",
+      "definition": "The standard error of childhood economic connectedness, incorporating both sampling error and error from the addition of noise to protect privacy.",
+      "unit": "dimensionless",
+      "source": "readme.pdf, section 2.1"
+    },
+    "ec_grp_mem_county": {
+      "source_name": "ec_grp_mem_county",
+      "definition": "Two times the share of high-SES friends among low-SES individuals averaged over all low-SES individuals in the county, restricting attention to friendships that we can allocate to the group in which they were formed as described in Supplementary Information B.1 and B.2 of Chetty et al. (2022b).",
+      "unit": "dimensionless",
+      "source": "readme.pdf, section 2.1"
+    },
+    "ec_high_county": {
+      "source_name": "ec_high_county",
+      "definition": "Economic connectedness for high-SES individuals: two times the share of high-SES friends among high-SES individuals, averaged over all high-SES individuals in the county.",
+      "unit": "dimensionless",
+      "source": "readme.pdf, section 2.1"
+    },
+    "ec_high_se_county": {
+      "source_name": "ec_high_se_county",
+      "definition": "The standard error of economic connectedness for high-SES individuals, incorporating both sampling error and error from the addition of noise to protect privacy.",
+      "unit": "dimensionless",
+      "source": "readme.pdf, section 2.1"
+    },
+    "child_high_ec_county": {
+      "source_name": "child_high_ec_county",
+      "definition": "Childhood economic connectedness (calculated using only an individual’s high school friends and the individual’s and friends’ parental SES) for high-SES individuals.",
+      "unit": "dimensionless",
+      "source": "readme.pdf, section 2.1"
+    },
+    "child_high_ec_se_county": {
+      "source_name": "child_high_ec_se_county",
+      "definition": "The standard error of childhood economic connectedness for highSES individuals, incorporating both sampling error and error from the addition of noise to protect privacy.",
+      "unit": "dimensionless",
+      "source": "readme.pdf, section 2.1"
+    },
+    "ec_grp_mem_high_county": {
+      "source_name": "ec_grp_mem_high_county",
+      "definition": "Two times the share of high-SES friends among high-SES individuals averaged over all high-SES individuals in the county, restricting attention to friendships that we can allocate to the group in which they were formed.",
+      "unit": "dimensionless",
+      "source": "readme.pdf, section 2.1"
+    },
+    "exposure_grp_mem_county": {
+      "source_name": "exposure_grp_mem_county",
+      "definition": "Mean exposure to high-SES individuals by county for low-SES individuals: two times the average share of high-SES individuals in individuals’ groups, averaged over low-SES users. We assign Facebook users to groups within settings as described in Supplementary Information B.1 of Chetty et al. (2022b). We calculate SES as in Supplementary Information B.1 of Chetty et al. (2022a). This variable is plotted in Figure 4A of Chetty et al. (2022b).",
+      "unit": "dimensionless",
+      "source": "readme.pdf, section 2.1"
+    },
+    "exposure_grp_mem_high_county": {
+      "source_name": "exposure_grp_mem_high_county",
+      "definition": "Mean exposure to high-SES individuals by county for high-SES individuals: two times the average share of high-SES individuals in individuals’ groups, averaged over high-SES users.",
+      "unit": "dimensionless",
+      "source": "readme.pdf, section 2.1"
+    },
+    "child_exposure_county": {
+      "source_name": "child_exposure_county",
+      "definition": "Mean exposure to high-parental-SES peers in high school, averaged over low-parental-SES individuals. We assign Facebook users to high schools as described in Supplementary Information B.1 of Chetty et al. (2022b). This statistic is estimated on the subsample of individuals who can be linked to a parent with a valid SES prediction and matched to a high school. We link individuals to parents as described in Supplementary Information A.1 of Chetty et al. (2022a), and calculate SES as in Supplementary Information B.1 of Chetty et al. (2022a). When calculating childhood exposure by county, we assign individuals to the counties where their high schools are located rather than counties where they currently live, in order to map people to the places where they grew up.",
+      "unit": "dimensionless",
+      "source": "readme.pdf, section 2.1"
+    },
+    "child_high_exposure_county": {
+      "source_name": "child_high_exposure_county",
+      "definition": "Mean exposure to high-parental-SES peers in high school, averaged over high-parental-SES individuals.",
+      "unit": "dimensionless",
+      "source": "readme.pdf, section 2.1"
+    },
+    "bias_grp_mem_county": {
+      "source_name": "bias_grp_mem_county",
+      "definition": "ec grp mem county divided by exposure grp mem county, all subtracted from one. Note that this estimate of friending bias is not identical to what one would obtain by calculating friending bias at the group level and then taking means by county because of covariances between exposure and friending bias across groups (see the Exposure, bias and upward income mobility section of Methods of Chetty et al. (2022b) for further discussion). Nevertheless, these approximate estimates of friending bias are correlated above 0.85 with estimates that are aggregated up from group-level statistics. This variable is plotted in Figure 4C of Chetty et al. (2022b).",
+      "unit": "dimensionless",
+      "source": "readme.pdf, section 2.1"
+    },
+    "bias_grp_mem_high_county": {
+      "source_name": "bias_grp_mem_high_county",
+      "definition": "ec grp mem high county divided by exposure grp mem high county, all subtracted from one.",
+      "unit": "dimensionless",
+      "source": "readme.pdf, section 2.1"
+    },
+    "child_bias_county": {
+      "source_name": "child_bias_county",
+      "definition": "child ec county divided by child exposure county, all subtracted from one.",
+      "unit": "dimensionless",
+      "source": "readme.pdf, section 2.1"
+    },
+    "child_high_bias_county": {
+      "source_name": "child_high_bias_county",
+      "definition": "child high ec county divided by child high exposure county, all subtracted from one.",
+      "unit": "dimensionless",
+      "source": "readme.pdf, section 2.1"
+    },
+    "clustering_county": {
+      "source_name": "clustering_county",
+      "definition": "The average fraction of an individual’s friend pairs who are also friends with each other. See equations (4) and (5) of Chetty et al. (2022a). We include links to people outside the county when calculating individual clustering (equation 4), but only average clustering over individuals in the relevant county to compute clustering at the county level (equation 5). We add noise to protect privacy, as described in Section 3 of this document.",
+      "unit": "fraction",
+      "source": "readme.pdf, section 2.1"
+    },
+    "support_ratio_county": {
+      "source_name": "support_ratio_county",
+      "definition": "The proportion of within-county friendships where the pair of friends share a third mutual friend within the same county. See equation (6) of Chetty et al. (2022a). We add noise to protect privacy, as described in Section 3 of this document.",
+      "unit": "proportion",
+      "source": "readme.pdf, section 2.1"
+    },
+    "volunteering_rate_county": {
+      "source_name": "volunteering_rate_county",
+      "definition": "The percentage of Facebook users who are members of a group which is predicted to be about ‘volunteering’ or ‘activism’ based on group title and other group characteristics. We do not include groups that have the privacy setting ‘secret’ enabled. We additionally manually review the 50 largest such groups in the United States and the largest group in each state, and remove the very small number of groups that are clearly misclassified. We add noise to protect privacy, as described in Section 3.",
+      "unit": "published rate, unscaled",
+      "source": "readme.pdf, section 2.1"
+    },
+    "civic_organizations_county": {
+      "source_name": "civic_organizations_county",
+      "definition": "The number of Facebook Pages predicted to be “Public Good” pages based on page title, category, and other page characteristics, per 1,000 users in the county. We remove pages that do not have a website linked, do not have a description on their Facebook page or do not have an address listed. We then assign the page to a county on the basis of its listed address. We add noise to protect privacy, as described in Section 3.",
+      "unit": "qualifying pages per 1,000 users",
+      "source": "readme.pdf, section 2.1"
+    }
+  }
+}

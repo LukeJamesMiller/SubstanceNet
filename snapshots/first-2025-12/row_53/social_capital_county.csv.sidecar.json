@@ -1,0 +1,33 @@
+{
+  "source_row": 53,
+  "source_name": "Opportunity Insights Social Capital Atlas",
+  "source_address": "https://data.humdata.org/dataset/85ee8e10-0c66-4635-b997-79b6fad44c71/resource/ec896b64-c922-4737-b759-e4bd7f73b8cc/download/social_capital_county.csv",
+  "request": {
+    "method": "GET",
+    "destination_host": "s3.us-east-1.amazonaws.com",
+    "destination_path": "/hdx-production-filestore/resources/ec896b64-c922-4737-b759-e4bd7f73b8cc/social_capital_county.csv",
+    "query": "[signed query withheld]"
+  },
+  "retrieved_utc": "2026-12-03T20:02:38.188952+00:00",
+  "file_name": "social_capital_county.csv",
+  "sha256": "69de384096214aad20d0739d522b3731d6fa9bee5cff32c66eb5df89b8fb3828",
+  "file_bytes": 717799,
+  "release": "August 1, 2022 Social Capital Atlas",
+  "status_in_source": "not stated",
+  "terms_file": {
+    "path": "snapshots/first-2025-12/row_53/license.pdf",
+    "sha256": "da52166ec629b316d94f1d87f3331b0f861f8d1204cf1eb9ddf244248e5bbcd6",
+    "authorization": "Q-029"
+  },
+  "native_geography": "county",
+  "native_time_step": "static",
+  "coverage_start": "not stated",
+  "coverage_end": "not stated",
+  "collector": {
+    "path": "collectors/social_capital_atlas.py",
+    "commit": "a727b3ef0e00eb3f63e20a7ac56ae20058ffce8b"
+  },
+  "snapshot": "first-2025-12",
+  "manual_steps": "none",
+  "notes": "Whole verified publisher response from access_test/row_53/research_20261203T193537Z-9fe6a610_82846d8c00d9/evidence"
+}

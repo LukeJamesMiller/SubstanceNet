@@ -1,0 +1,45 @@
+{
+  "input_sha256": {
+    "social_capital_county.csv": "69de384096214aad20d0739d522b3731d6fa9bee5cff32c66eb5df89b8fb3828",
+    "readme.pdf": "431f73ada2720112f6eea209377719a8ccac99766a44fa3d6b25ae55b2844723"
+  },
+  "counties": 3089,
+  "blank_by_variable": {
+    "child_ec_county": 360,
+    "child_ec_se_county": 360,
+    "child_high_ec_county": 360,
+    "child_high_ec_se_county": 360,
+    "child_exposure_county": 360,
+    "child_high_exposure_county": 360,
+    "child_bias_county": 360,
+    "child_high_bias_county": 360,
+    "ec_county": 71,
+    "ec_se_county": 71,
+    "ec_grp_mem_county": 77,
+    "ec_high_county": 71,
+    "ec_high_se_county": 71,
+    "ec_grp_mem_high_county": 77,
+    "exposure_grp_mem_county": 77,
+    "exposure_grp_mem_high_county": 77,
+    "bias_grp_mem_county": 77,
+    "bias_grp_mem_high_county": 77,
+    "pop2018": 106,
+    "num_below_p50": 2
+  },
+  "explicit_suppression_markers": 0,
+  "blank_meaning": "No cell-specific reason is published. Do not infer suppressed counts. The codebook reports seven excluded counties.",
+  "geography": "County vintage unstated. Check only: compare left-padded identifiers to release-year Census roster. Preserve the published identifiers.",
+  "unmatched_published_codes": [
+    "2261",
+    "9001",
+    "9003",
+    "9005",
+    "9007",
+    "9009",
+    "9011",
+    "9013",
+    "9015"
+  ],
+  "period": "Static release; only pop2018 has a stated observation year. High school county and residential county are distinct definitions.",
+  "privacy": "The codebook documents minimum cell sizes and noise. Include license.pdf and citations.txt with any distribution."
+}
