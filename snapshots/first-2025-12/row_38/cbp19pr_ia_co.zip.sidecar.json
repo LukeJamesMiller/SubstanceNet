@@ -1,0 +1,48 @@
+{
+  "source_row": 38,
+  "source_name": "Census County Business Patterns",
+  "source_address": "https://www2.census.gov/programs-surveys/cbp/datasets/2019/cbp19pr_ia_co.zip",
+  "request": "GET; no query",
+  "retrieved_utc": "2026-12-04T00:51:01.758080+00:00",
+  "file_name": "cbp19pr_ia_co.zip",
+  "file_bytes": 154620,
+  "sha256": "b3409b84744b35e9e358c97ac7e4b803a2ebcbdc43b27c22fac40181729d3a83",
+  "release": "County Business Patterns: 2019",
+  "status_in_source": "not stated",
+  "terms_file": [
+    {
+      "path": "access_test/row_01/evidence/open-gov.html",
+      "sha256": "d852565863684ce5a7f9f9d97d620cd40499889b16cd4e9e49f5d307173c0f71",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_01/evidence/citation.html",
+      "sha256": "57fc505296550fa204f2aef22e9c1fc0e54553f9b8e3e6fb2f3d7223c8199137",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_01/evidence/open-data.html",
+      "sha256": "93d00da45a86668b8aa8a101f3c934e2bc90a4c89826eb858f59429da626812a",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_01/evidence/files-robots.txt",
+      "sha256": "556079bfdc70dd9a582e93f15d6ce906c00338960ece05ef6126e29ada018627",
+      "accepted": false
+    }
+  ],
+  "native_geography": "county and county equivalent; includes county unspecified categories",
+  "native_time_step": "annual",
+  "coverage_start": "2019",
+  "coverage_end": "2019",
+  "collector": {
+    "path": "collectors/census_business_patterns.py",
+    "commit": "cc761dac653baf13db4cdc888bce0e66c7f8ee81"
+  },
+  "snapshot": "first-2025-12",
+  "manual_steps": "none",
+  "notes": "Source: U.S. Census Bureau, 2019 County Business Patterns, cbp19pr_ia_co.zip.",
+  "members": [
+    "cbp19pr_ia_co.txt"
+  ]
+}

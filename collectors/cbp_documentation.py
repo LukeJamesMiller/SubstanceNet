@@ -1,6 +1,8 @@
 """Read Census County Business Patterns edition dates and the two county layouts."""
 from datetime import UTC, datetime
 from pathlib import Path
+import re
+from urllib.parse import urljoin
 from time import sleep
 from urllib.error import HTTPError
 from urllib.robotparser import RobotFileParser
@@ -22,12 +24,20 @@ def document():
     rules.parse(ROBOTS.read_text().splitlines())
     addresses = [YEAR_PAGE.format(year=year) for year in (2014, 2015)]
     addresses.extend(LAYOUT+name+'-record-layout.html' for name in ('county', 'county-puerto-rico'))
+    listing = DIRECTORY / 'county-record-layout.html'
+    if listing.exists():
+        links = re.findall(r'href="([^"<>]+county[-_]layout[-_]\d{4}\.txt)"', listing.read_text())
+        assert len(links) == 5
+        addresses.extend(urljoin(HOST, link) for link in links)
+    file_rules = RobotFileParser()
+    file_rules.parse(ROBOTS.with_name('files-robots.txt').read_text().splitlines())
     for address in addresses:
         path = DIRECTORY / Path(address).name
         receipt = path.with_suffix('.request.json')
         if receipt.exists():
             continue
-        assert rules.can_fetch(USER_AGENT,address)
+        applicable = file_rules if address.startswith('https://www2.census.gov/') else rules
+        assert applicable.can_fetch(USER_AGENT,address)
         sleep(1)
         metadata = dict(address=address, requested_utc=datetime.now(UTC).isoformat())
         try:
