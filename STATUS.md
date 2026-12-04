@@ -320,22 +320,22 @@ All eight Deferred rows await new official routes or changed access. No individu
 
 - **State:** running
 - **Run:** 20261204T023610Z-c35c31ab
-- **Updated (UTC):** 2026-12-04T03:08:44.534481+00:00
-- **Completed work units:** 13
+- **Updated (UTC):** 2026-12-04T03:11:08.704170+00:00
+- **Completed work units:** 14
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 13 includes this checkpoint. Earlier publication operations: 13.
+- **Ordinary work published:** The normal checked publication for unit 14 includes this checkpoint. Earlier publication operations: 14.
 - **Run report path:** results/20261204T023610Z-c35c31ab.md
-- **Run API estimate:** $17.898029
-- **Project API estimate:** $276.352247
+- **Run API estimate:** $19.117577
+- **Project API estimate:** $277.571795
 
 **Reason**
 
-Reconstructed all 78,597 county-date records in the five national grouped-age population files for Vintages 2021–2025. All 7,073,730 measures were numeric, with no missing or suppressed cells. Every county identifier matched its documented boundary-year roster. Local manifest verification passed for all 754 row 2 files.
+Reconstructed all 81,706 records and 7,353,540 measure cells in the 102 state grouped-age files for Census Vintages 2019 and 2020. Preserved 180 Alaska `X` markers as inapplicable, not suppressed or zero. Every county code matched its release-year roster; the 2019 boundary vintage remains unstated. Scoped manifest verification passed for all 858 row 2 files. No owner action is needed.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $82.101971.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $80.882423.
 
 **Next action**
 
-Parse the 2019 and 2020 state grouped-age files using their release-specific layouts. Preserve the published Alaska X markers without assigning numeric values.
+Parse the saved domestic single-year age files using their edition-specific Census layouts and verify reconstruction against the originals.
 
 <!-- substancenet-supervisor-status:end -->
