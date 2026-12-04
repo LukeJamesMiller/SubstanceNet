@@ -1,4 +1,4 @@
-"""Collect published ACS county-pair total and characteristic migration workbooks in previous-residence order."""
+"""Collect published ACS county-pair total and characteristic migration workbooks and in-, out-, net- and gross-flow tables."""
 import argparse
 from datetime import UTC, datetime
 import io
@@ -34,13 +34,14 @@ def workbook_inventory():
     for year in YEARS:
         receipt = json.loads((LISTINGS/f'county-{year}.json').read_text())
         yield year, receipt['address']
-        if year not in CHARACTERISTICS:
-            continue
         listing = LISTINGS/f'edition-{year}.response'
         metadata = json.loads(listing.with_suffix('.json').read_text())
         assert digest(listing.read_bytes()) == metadata['sha256']
         links = re.findall(r'href="(//www2\.census\.gov/[^" ]+)"', listing.read_text())
-        for characteristic in CHARACTERISTICS[year]:
+        suffix = f'/county-to-county-{year-4}-{year}-ins-outs-nets-gross.xlsx'
+        net_link, = [link for link in links if link.endswith(suffix)]
+        yield year, 'https:'+net_link
+        for characteristic in CHARACTERISTICS.get(year, ()):
             suffix = f'/county-to-county-by-{characteristic}-{year-4}-{year}-previous-residence-sort.xlsx'
             link, = [link for link in links if link.endswith(suffix)]
             yield year, 'https:'+link
@@ -75,7 +76,7 @@ def collect(label, end_month):
     for year, address in workbook_inventory():
         assert rules.can_fetch(USER_AGENT,address)
         name = address.rsplit('/',1)[-1]
-        assert name.endswith(f'{year-4}-{year}-previous-residence-sort.xlsx')
+        assert name.endswith((f'{year-4}-{year}-previous-residence-sort.xlsx', f'{year-4}-{year}-ins-outs-nets-gross.xlsx'))
         path = destination/name
         if name in files:
             assert digest(path.read_bytes()) == files[name]

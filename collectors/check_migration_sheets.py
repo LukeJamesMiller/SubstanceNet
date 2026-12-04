@@ -50,6 +50,8 @@ def check(label, characteristics):
     profiles = {}
     for year, address in workbook_inventory():
         path = directory/Path(address).name
+        if not path.name.endswith('previous-residence-sort.xlsx'):
+            continue
         if ('-by-' in path.name) != characteristics:
             continue
         assert digest(path.read_bytes()) == manifest['files'][path.name]
