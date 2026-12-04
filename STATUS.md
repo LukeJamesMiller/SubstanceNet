@@ -20,10 +20,12 @@
 
 No question is open. The [eight December 4 handoff originals](manual/packages/collection-20261204/registration.json) for rows 14, 23 and 45 are registered and integrated. Six CBP and Eviction Lab download times were not supplied; do not infer them or request duplicate files. Q-035 canceled earlier MIT Election Lab versions. No version comparisons or repeat downloads for verification are due.
 
-1. Check the dated Federal Register notices for HRSA shortage area designation attachments, including the predecessor. Keep geographic and facility designations as published.
+1. Start the LEHD origin-destination collection from the checked Census inventory under Q-024. Verify original gzip files against the published checksums. Check the environment for Release publication access before claiming any asset is published.
 2. Continue unblocked selected sources. Use GitHub Release assets for rows 18, 29, 47, 50 and 56 under their source-specific rulings. Do not infer historical observations from current registry entries. Verify new batches locally before moving on.
 
 ## Technical blockers and history
+
+- **HRSA shortage area designations (row 27):** All [11 GovInfo listing notices](snapshots/first-2025-12/row_27/notice-coverage.json) identify an as-of date, including May 13, 2016. None links a dated workbook directly. The referenced HRSA pages publish the October 15, 2024 listings or current data, not verified historical attachments. Ten inventoried dates still lack primary care and mental health files; 2025 coverage is unverified. Q-016 permits the warehouse listings. Seek an official historical download index, not present-day substitutes.
 
 - **HUD Point-in-Time counts (row 44):** The snapshot holds 3,486 reports for 2017–2025. Of 3,500 distinct addresses suggested by the annual rosters, [14 returned HTTP 404](snapshots/first-2025-12/row_44/local-report-failures.json), including NH-50x and ZZ-999 in 2022. Seek alternate HUD links, not corrected codes. The 2016 predecessor was announced November 17, 2016; the DC PDF and redirected workbook landing page returned HTTP 404. Seek an official working predecessor attachment. HUD publication remains authorized. See the [run report](results/20261204T135333Z-0ab42e79.md) for counts by year. Preserve the 2018 blanks, 2021 survey exclusions, [2022 carryover notes](snapshots/first-2025-12/row_44/regional-counts-2022-issues.json), and GA-504’s printed 2024 count date in the 2025 edition.
 - CDC WONDER: the county forms returned HTTP 403 from the droplet. Q-005 authorizes use and Q-010 verifies three manual tests, not a full county-period export. A working collection route is still needed.

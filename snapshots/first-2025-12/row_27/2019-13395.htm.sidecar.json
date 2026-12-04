@@ -1,0 +1,35 @@
+{
+  "source_row": 27,
+  "source_name": "HRSA shortage area designations",
+  "source_address": "https://www.govinfo.gov/content/pkg/FR-2019-06-25/html/2019-13395.htm",
+  "request": "GET; no query",
+  "retrieved_utc": "2026-12-04T15:07:46.204199+00:00",
+  "sha256": "5b7d17cb5ecfa255f8b2bb81fe42a3ba265b3c914ff2ff9de3dd122b67e51f4a",
+  "file_name": "2019-13395.htm",
+  "file_bytes": 8090,
+  "release": "Federal Register 2019-06-25, 2019-13395",
+  "status_in_source": "published notice",
+  "terms_file": [
+    {
+      "path": "access_test/row_08/evidence/govinfo-robots.txt",
+      "sha256": "44c5698f1245cef059b8722b6108a87a128c61dbf4c25fbe11402952b805309c",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_08/evidence/govinfo-policy.html",
+      "sha256": "d9e3a2f1cb4486ab4ecc4eff640f94f9a9bb8655ca71ff00694b236e7011ad1c",
+      "accepted": false
+    }
+  ],
+  "native_geography": "national designation listing notice",
+  "native_time_step": "dated notice",
+  "coverage_start": "2019-06-25",
+  "coverage_end": "2019-06-25",
+  "collector": {
+    "path": "collectors/hrsa_designation_notices.py",
+    "commit": "d9af56b583fef535ee3199a23e56d61f6d217137"
+  },
+  "snapshot": "first-2025-12",
+  "manual_steps": "none",
+  "notes": "Source: HRSA. Dates identify notice publication, not the as-of date of the underlying designation list. The notice is not a historical workbook."
+}
