@@ -315,23 +315,21 @@ All eight Deferred rows await new official routes or changed access. No individu
 ## Supervisor Status
 
 - **State:** running
-- **Run:** 20261204T004405Z-4a021f56
-- **Updated (UTC):** 2026-12-04T02:20:20.729773+00:00
-- **Completed work units:** 15
+- **Run:** 20261204T023610Z-c35c31ab
+- **Updated (UTC):** 2026-12-04T02:36:12.133257+00:00
+- **Completed work units:** 0
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 15 includes this checkpoint. Earlier publication operations: 14.
-- **Run report path:** results/20261204T004405Z-4a021f56.md
-- **Run API estimate:** $19.763184
+- **Ordinary work published:** No publication has been attempted in this run yet.
+- **Run report path:** results/20261204T023610Z-c35c31ab.md
+- **Run API estimate:** $0.000000
 - **Project API estimate:** $258.454218
 
 **Reason**
 
-Collected eight historical Census county demographic files totaling 1,239,204,982 bytes and 5,313,863 records. All eight originals passed credential screening and reassembled to their recorded hashes. All county identifiers matched the reference rosters checked. The 4,408 published X cells were preserved, not treated as zeros or suppressed counts. Row 2 remains partial.
-
-Configured run cap $100.0; cumulative project cap $300.0; remaining estimated allowance $41.545782.
+The manually initiated supervisor run is active.
 
 **Next action**
 
-Collect the separate county and Puerto Rico municipio age-and-sex products through the approved Census bulk-file route, then build and verify the row 2 long tables.
+See the project progress below and the current run report.
 
 <!-- substancenet-supervisor-status:end -->
