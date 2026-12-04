@@ -40,22 +40,22 @@
 
 - **State:** running
 - **Run:** 20261204T135333Z-0ab42e79
-- **Updated (UTC):** 2026-12-04T15:16:48.465580+00:00
-- **Completed work units:** 14
+- **Updated (UTC):** 2026-12-04T15:20:22.915187+00:00
+- **Completed work units:** 15
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 14 includes this checkpoint. Earlier publication operations: 15.
+- **Ordinary work published:** The normal checked publication for unit 15 includes this checkpoint. Earlier publication operations: 16.
 - **Run report path:** results/20261204T135333Z-0ab42e79.md
-- **Run API estimate:** $12.703548
-- **Project API estimate:** $320.782288
+- **Run API estimate:** $13.708464
+- **Project API estimate:** $321.787204
 
 **Reason**
 
-Staged all 36 inventoried 2017 LEHD archives for Arkansas, Arizona, and California. All 417,739,689 compressed bytes passed local integrity checks, and every decompressed file matched its Census checksum. Across four states, 48 of 4,764 inventoried archives are now staged. None has been published as a Release asset; Q-038 remains open.
+Verified both FHWA National Highway System inventories and collected 3,000 of 491,605 May 2024 segments and 1,400 of 492,005 August 2025 segments. All ten feature responses are bundled with their unchanged vintage metadata. Geometry, identifier, checksum and manifest checks passed. Smaller pages resolved an August request timeout. Both vintages remain partial.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $87.296452.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $86.291536.
 
 **Next action**
 
-Verify the May 2024 and August 2025 FHWA National Highway System layer inventories and their required metadata before collecting geometry. Further LEHD staging can proceed without the Release credential.
+Resume highway collection from the saved object-ID cursors using 500-feature May pages and 200-feature August pages. No owner action is required for this work.
 
 <!-- substancenet-supervisor-status:end -->
