@@ -20,17 +20,25 @@ SECTIONS = ('Summary ', 'Demographic summary ')
 NUMBER = re.compile(r'\d{1,3}(?:,\d{3})*')
 COLUMN_TOLERANCE = 12
 DASH = '—'
+CARRYOVER_NOTE = ('†{code} conducted a sheltered-only count in 2022, and a partial unsheltered count in 2021. '
+                  'Unsheltered totals are carried over from 2021 and as a result demographic sub-totals may not sum to reported population total.')
 NO_UNSHELTERED_COUNT = ('**{code} did not conduct an unsheltered count in {year}, '
                         'for this reason no population by age subtotals are available for persons over age 24.')
 
 
-def table_rows(original):
+def table_rows(original, carryover_notes):
     """Read every line inside the printed table bounds, including continuations."""
     columns = None
     for page_number, page in enumerate(PdfReader(original).pages, 1):
         section = None
         for line in page.extract_text(extraction_mode='layout').splitlines():
             text = line.strip()
+            if text.startswith('†'):
+                code = original.name.split('_')[3][:6]
+                expected_note = CARRYOVER_NOTE.format(code=code)
+                assert original.name.endswith('_2022.pdf') and text.startswith(expected_note)
+                carryover_notes[original.name] = expected_note
+                break
             if text.startswith('* Safe Haven'):
                 break
             if text.startswith(SECTIONS):
@@ -76,6 +84,7 @@ def derive(snapshot, regional=False, regional_year=2023):
     expected = []
     totals = {}
     count_notes = {}
+    carryover_notes = {}
     with (directory / table).open('w', newline='') as stream:
         writer = csv.writer(stream, lineterminator='\n')
         writer.writerow(PAGE_FIELDS)
@@ -91,7 +100,7 @@ def derive(snapshot, regional=False, regional_year=2023):
             year = int(receipt['release'].split()[1])  # Table layout follows the edition, not the count date.
             code = receipt['native_geography'].split(': ')[1]
             assert date == receipt['coverage_end'] and code in original.name
-            printed = list(table_rows(original))
+            printed = list(table_rows(original, carryover_notes))
             note = None
             if year != 2021 and any(column.endswith('**') for column in printed[0][-2]):
                 note = NO_UNSHELTERED_COUNT.format(code=code, year=year)
@@ -127,6 +136,9 @@ def derive(snapshot, regional=False, regional_year=2023):
                             flag = 'count_note_in_source' if note else 'potentially_incomplete_by_source'
                             if note and note.startswith('Double asterisk'):
                                 flag = 'unexplained_column_annotation'
+                    if original.name in carryover_notes and column in ('Unsheltered', 'Total') and numeric:
+                        assert flag == 'observed'
+                        flag = 'report_has_carryover_note'
                     flags[flag] += 1
                     unit = 'households' if 'household type reported' in section else 'persons'
                     dictionary[variable] = dict(source_name=heading, definition=variable, unit=unit)
@@ -149,7 +161,7 @@ def derive(snapshot, regional=False, regional_year=2023):
         assert next(reader, None) is None
     save_json(directory / dictionary_name, dictionary)
     save_json(directory / issues, dict(rows_by_count_date=totals, cells_by_flag=flags,
-              suppression_markers=0, count_notes=count_notes, unexplained_column_annotation="Numeric count under a double asterisk without a matching explanation on page one.", unexplained_dash="Printed hyphen under an unexplained double asterisk; no numeric value assigned.", unavailable_age_subtotal='Printed hyphen: no population by age subtotal is available.', count_note_in_source='Printed numeric count in a column carrying the report-specific unsheltered count note.', excluded_by_source='HUD excluded unsheltered and total subgroup counts in 2021. Preserve each printed dash without a numeric value.',
+              suppression_markers=0, count_notes=count_notes, carryover_notes=carryover_notes, report_has_carryover_note="Unsheltered or total count in a report that carries forward unsheltered totals. Not all subgroup cells are identified as carried forward.", unexplained_column_annotation="Numeric count under a double asterisk without a matching explanation on page one.", unexplained_dash="Printed hyphen under an unexplained double asterisk; no numeric value assigned.", unavailable_age_subtotal='Printed hyphen: no population by age subtotal is available.', count_note_in_source='Printed numeric count in a column carrying the report-specific unsheltered count note.', excluded_by_source='HUD excluded unsheltered and total subgroup counts in 2021. Preserve each printed dash without a numeric value.',
               caution='Counts refer to a single night in the Continuum of Care. Shelter definitions and demographic headings are report-specific. Do not sum overlapping subpopulations.'))
     for name in (table, dictionary_name, issues):
         body = (directory / name).read_bytes()
