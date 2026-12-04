@@ -314,22 +314,22 @@ All eight Deferred rows await new official routes or changed access. No individu
 
 - **State:** running
 - **Run:** 20261204T004405Z-4a021f56
-- **Updated (UTC):** 2026-12-04T01:57:14.552619+00:00
-- **Completed work units:** 10
+- **Updated (UTC):** 2026-12-04T02:05:29.394178+00:00
+- **Completed work units:** 11
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 10 includes this checkpoint. Earlier publication operations: 9.
+- **Ordinary work published:** The normal checked publication for unit 11 includes this checkpoint. Earlier publication operations: 10.
 - **Run report path:** results/20261204T004405Z-4a021f56.md
-- **Run API estimate:** $12.267530
-- **Project API estimate:** $250.958565
+- **Run API estimate:** $13.665691
+- **Project API estimate:** $252.356725
 
 **Reason**
 
-Reconstructed all 767,871 records in the four 2011–2015 ACS county-to-county migration workbooks by age, sex, race and Hispanic origin. Preserved 15,900 controlled-estimate margin markers and 7,124 unheaded numbers without interpreting them as suppressions or flows. All 21 collected row 58 workbooks now have reconstructed tables. Local integrity checks passed for all 844 row 58 files.
+Reconstructed all 4,064,208 state and county records from the 2014–2024 Census Small Area Health Insurance Estimates CSVs and the 2023 supplement. All 12 tables matched their parsed originals. The tables preserve 17,052 missing cells and distinguish modeled estimates from margins of error. Integrity checks passed for all 86 row 33 files. No 2025 estimates were listed, and the predecessor publication date remains unverified.
 
-Configured run cap $100.0; cumulative project cap $300.0; remaining estimated allowance $49.041435.
+Configured run cap $100.0; cumulative project cap $300.0; remaining estimated allowance $47.643275.
 
 **Next action**
 
-Parse the collected Census Small Area Health Insurance Estimates archives for row 33 and verify demographic strata, margins and Kalawao markers against the saved originals.
+Collect Census county population estimates for row 2 through the approved bulk-file route, including county totals and the separate age, sex, and race files.
 
 <!-- substancenet-supervisor-status:end -->
