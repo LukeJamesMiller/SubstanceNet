@@ -320,22 +320,22 @@ All eight Deferred rows await new official routes or changed access. No individu
 
 - **State:** running
 - **Run:** 20261204T023610Z-c35c31ab
-- **Updated (UTC):** 2026-12-04T03:03:12.534071+00:00
-- **Completed work units:** 10
+- **Updated (UTC):** 2026-12-04T03:05:26.119276+00:00
+- **Completed work units:** 11
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 10 includes this checkpoint. Earlier publication operations: 10.
+- **Ordinary work published:** The normal checked publication for unit 11 includes this checkpoint. Earlier publication operations: 11.
 - **Run report path:** results/20261204T023610Z-c35c31ab.md
-- **Run API estimate:** $14.101877
-- **Project API estimate:** $272.556095
+- **Run API estimate:** $15.609366
+- **Project API estimate:** $274.063584
 
 **Reason**
 
-Collected five Census age-and-sex tables for Puerto Rico municipios, covering Vintages 2015–2019 (1,048,966 original bytes). Local reconstruction matched all 1,248 records and 377,676 measure cells. Each release covered all 78 municipios; no suppression markers occurred. The row 2 manifest check verified 731 files. No owner action is needed.
+Reconstructed all 123,708 records and 628,992 measure cells in nine Puerto Rico municipio age-and-sex files. Every municipio matched its documented boundary-year roster. The Vintage 2020 file has 13 date codes rather than the 14 in its updated layout, so the final 78 records retain their source code without an inferred month. Local manifest verification passed for all 742 row 2 files.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $85.898123.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $84.390634.
 
 **Next action**
 
-Reconstruct the collected 2020–2025 municipio age-and-sex files using their edition-specific layouts.
+Collect the separately listed Vintage 2020 municipios-directory file and verify whether it supplies the missing reference date.
 
 <!-- substancenet-supervisor-status:end -->

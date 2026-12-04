@@ -288,5 +288,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 11,
+    "completed_utc": "2026-12-04T03:05:26.119276+00:00",
+    "status": "continue",
+    "work_category": "parsing",
+    "source_rows": [
+      2
+    ],
+    "detail": "Reconstructed all 123,708 records and 628,992 measure cells in nine Puerto Rico municipio age-and-sex files. Every municipio matched its documented boundary-year roster. The Vintage 2020 file has 13 date codes rather than the 14 in its updated layout, so the final 78 records retain their source code without an inferred month. Local manifest verification passed for all 742 row 2 files.",
+    "elapsed_seconds": 130.107,
+    "api_calls": 16,
+    "model_cost_usd": 1.5074888,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 15.6093656,
+      "project_usd": 274.0635836,
+      "remaining_usd": 84.3906344,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
