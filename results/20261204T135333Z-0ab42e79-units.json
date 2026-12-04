@@ -1296,5 +1296,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 45,
+    "completed_utc": "2026-12-04T19:48:24.564973+00:00",
+    "status": "continue",
+    "work_category": "collection",
+    "source_rows": [
+      56
+    ],
+    "detail": "Staged and verified 96 Census LEHD originals for eight more workplace jurisdictions in 2020. The files contain 63,706,370 block-pair records in 381,896,643 compressed bytes. Publisher checksums, file integrity, identifiers, counts and calendar-year coverage passed. Overall, 2,088 of 4,764 inventoried files are staged; none has been published as a Release asset. No action is required from Luke.",
+    "elapsed_seconds": 522.814,
+    "api_calls": 3,
+    "model_cost_usd": 0.2031664,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 35.5961994,
+      "project_usd": 343.6749394,
+      "remaining_usd": 64.4038006,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

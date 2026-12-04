@@ -68,22 +68,22 @@ The [Drive listing](collection_records/drive/visible-files.json) contains 50 vis
 
 - **State:** running
 - **Run:** 20261204T135333Z-0ab42e79
-- **Updated (UTC):** 2026-12-04T19:39:37.981355+00:00
-- **Completed work units:** 44
+- **Updated (UTC):** 2026-12-04T19:48:24.564973+00:00
+- **Completed work units:** 45
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 44 includes this checkpoint. Earlier publication operations: 49.
+- **Ordinary work published:** The normal checked publication for unit 45 includes this checkpoint. Earlier publication operations: 50.
 - **Run report path:** results/20261204T135333Z-0ab42e79.md
-- **Run API estimate:** $35.393033
-- **Project API estimate:** $343.471773
+- **Run API estimate:** $35.596199
+- **Project API estimate:** $343.674939
 
 **Reason**
 
-Staged 96 Census LEHD originals for eight additional 2020 workplace jurisdictions: 511,834,202 compressed bytes and 83,896,361 block-pair records. Publisher checksum, format, identifier and count checks passed. In total, 1,992 of 4,764 inventoried files are staged; none has been published as a GitHub Release asset. The Drive listing contained the same 50 file IDs. No action is required from Luke.
+Staged and verified 96 Census LEHD originals for eight more workplace jurisdictions in 2020. The files contain 63,706,370 block-pair records in 381,896,643 compressed bytes. Publisher checksums, file integrity, identifiers, counts and calendar-year coverage passed. Overall, 2,088 of 4,764 inventoried files are staged; none has been published as a Release asset. No action is required from Luke.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $64.606967.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $64.403801.
 
 **Next action**
 
-Continue staging the 2020 LEHD inventory with Kentucky. Check disk capacity before each workplace; 6.2 GiB remained after this batch.
+Continue with Mississippi’s 2020 files. Check capacity before each workplace transfer; 5.9 GiB remained after this batch.
 
 <!-- substancenet-supervisor-status:end -->
