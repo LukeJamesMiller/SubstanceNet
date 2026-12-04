@@ -11,9 +11,9 @@ validate_q011 = import_module(
     "access_test.row_14.research_20261203T022819Z-35c5d659_76f17483a0d7.validate_q011"
 )
 
-MANIFEST = Path('observation_manifest.json')
-REVIEW = Path('BROWSER_REVIEW.md')
-CHECKSUMS = Path('SHA256SUMS.txt')
+MANIFEST = Path('manual/packages/cdc-browser-20261203/observation_manifest.json')
+REVIEW = Path('manual/packages/cdc-browser-20261203/BROWSER_REVIEW.md')
+CHECKSUMS = Path('manual/packages/cdc-browser-20261203/SHA256SUMS.txt')
 ROW_NOTES = Path('access_test/row_14/q011_browser_20261203/notes.md')
 ROW_DOCUMENTS = (MANIFEST, REVIEW, ROW_NOTES)
 LIVE = 'https://www.cdc.gov/overdose-prevention/data-research/facts-stats/opioid-dispensing-rate-maps.html'
@@ -37,7 +37,7 @@ def verify_documents():
     declared_hashes = {}
     for line in CHECKSUMS.read_text(encoding='utf-8').splitlines():
         checksum, name = line.split(maxsplit=1)
-        path = Path(name)
+        path = Path(name) if Path(name).parent != Path(".") else CHECKSUMS.parent / name
         assert path not in declared_hashes, path
         declared_hashes[path] = checksum
     for path in ROW_DOCUMENTS:

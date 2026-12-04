@@ -57,7 +57,7 @@ def verify_upload(repository, archive_path):
         ['git', 'rev-parse', f'{UPLOAD_COMMIT}:{ARCHIVE_NAME}'], cwd=repository, text=True,
     ).strip()
     actual_blob = subprocess.check_output(
-        ['git', 'hash-object', '--no-filters', ARCHIVE_NAME], cwd=repository, text=True,
+        ['git', 'hash-object', '--no-filters', archive_path], cwd=repository, text=True,
     ).strip()
     assert actual_blob == expected_blob, 'Local ZIP does not match the owner-uploaded Git blob'
     with archive_path.open('rb') as archive_bytes:
@@ -173,7 +173,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--repository', type=Path, default=Path.cwd())
     repository = parser.parse_args().repository.resolve()
-    archive_path = repository / ARCHIVE_NAME
+    archive_path = repository / 'manual/row_36' / ARCHIVE_NAME
     blob, archive_hash = verify_upload(repository, archive_path)
     with ZipFile(archive_path) as archive:
         member_count, uncompressed_bytes = verify_archive_integrity(archive)

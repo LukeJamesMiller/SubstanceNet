@@ -9,15 +9,15 @@ REPOSITORY = Path(__file__).resolve().parents[3]
 ROW = REPOSITORY / "access_test/row_15"
 BROWSER_DIRECTORY = ROW / "q012_browser_20261203"
 BROWSER_NOTES = BROWSER_DIRECTORY / "notes.md"
-BROWSER_REVIEW = REPOSITORY / "BROWSER_REVIEW.md"
-MANIFEST = REPOSITORY / "observation_manifest.json"
-CHECKSUMS = REPOSITORY / "SHA256SUMS.txt"
+BROWSER_REVIEW = REPOSITORY / "manual/packages/cdc-browser-20261203/BROWSER_REVIEW.md"
+MANIFEST = REPOSITORY / "manual/packages/cdc-browser-20261203/observation_manifest.json"
+CHECKSUMS = REPOSITORY / "manual/packages/cdc-browser-20261203/SHA256SUMS.txt"
 PACKAGE_FILES = [
     BROWSER_NOTES,
     BROWSER_REVIEW,
     MANIFEST,
-    REPOSITORY / "Q011_Q012_Rulings.md",
-    REPOSITORY / "STATUS_ENTRY.md",
+    REPOSITORY / "manual/packages/cdc-browser-20261203/Q011_Q012_Rulings.md",
+    REPOSITORY / "manual/packages/cdc-browser-20261203/STATUS_ENTRY.md",
 ]
 PRIOR_TEST = ROW / "research_20261203T022819Z-35c5d659_adcdb67934bb"
 POLICY_URL = "https://www.cdc.gov/other/agencymaterials.html"
@@ -55,7 +55,7 @@ def verify_package_hashes():
         relative_path = package_file.relative_to(REPOSITORY).as_posix()
         package_bytes = package_file.read_bytes()
         actual_digest = hashlib.sha256(package_bytes).hexdigest()
-        require(actual_digest == published_checksums[relative_path], f"SHA-256 mismatch: {relative_path}")
+        require(actual_digest == published_checksums[package_file.name if package_file.parent == CHECKSUMS.parent else relative_path], f"SHA-256 mismatch: {relative_path}")
         require(0 < len(package_bytes) <= BYTE_LIMIT, f"Unexpected file size: {relative_path}")
         print(f"Package SHA-256 PASS | {relative_path} | {len(package_bytes)} bytes | {actual_digest}")
     require(sorted(BROWSER_DIRECTORY.iterdir()) == [BROWSER_NOTES], "Row 15 browser package inventory changed")

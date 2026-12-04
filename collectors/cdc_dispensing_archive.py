@@ -16,7 +16,7 @@ YEARS = (2017, 2018, 2020)
 NOTICE = ('Source: CDC, National Center for Injury Prevention and Control; IQVIA dispensing data. '
           'Originals are available free from CDC. Derived outputs are SubstanceNet calculations. '
           'No endorsement by CDC or IQVIA is implied.')
-POLICY = Path('BROWSER_REVIEW.md')
+POLICY = Path('manual/packages/cdc-browser-20261203/BROWSER_REVIEW.md')
 ROW = 'row_14'
 
 

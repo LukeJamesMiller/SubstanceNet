@@ -8,7 +8,7 @@ import re
 from urllib.parse import urlsplit
 
 
-CAPTURE_PATH = Path("Eviction Lab Data Downloads.html")
+CAPTURE_PATH = Path("manual/row_45/Eviction Lab Data Downloads.html")
 EVIDENCE_PATH = Path(__file__).with_name("capture-inventory.json")
 EXPECTED_SIZE = 44_688
 EXPECTED_HASH = "559d9bebcdef8f5e1a67d44f38ce1d62c06c0066365acc240f542b884ef240b5"

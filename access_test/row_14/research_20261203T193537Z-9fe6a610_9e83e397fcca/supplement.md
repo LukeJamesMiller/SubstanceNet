@@ -43,10 +43,10 @@ python3 -B -m access_test.row_14.research_20261203T193537Z-9fe6a610_9e83e397fcca
 
 [record]: ../research_20261203T022819Z-35c5d659_76f17483a0d7/record.md
 [prior-validator]: ../research_20261203T022819Z-35c5d659_76f17483a0d7/validate_q011.py
-[review]: ../../../BROWSER_REVIEW.md
+[review]: ../../../manual/packages/cdc-browser-20261203/BROWSER_REVIEW.md
 [notes]: ../q011_browser_20261203/notes.md
-[manifest]: ../../../observation_manifest.json
-[checksums]: ../../../SHA256SUMS.txt
+[manifest]: ../../../manual/packages/cdc-browser-20261203/observation_manifest.json
+[checksums]: ../../../manual/packages/cdc-browser-20261203/SHA256SUMS.txt
 [ruling]: ../../../QUESTIONS.md#q-011-ruled
 [live]: https://www.cdc.gov/overdose-prevention/data-research/facts-stats/opioid-dispensing-rate-maps.html
 [archive17]: https://archive.cdc.gov/www_cdc_gov/drugoverdose/rxrate-maps/county2017.html

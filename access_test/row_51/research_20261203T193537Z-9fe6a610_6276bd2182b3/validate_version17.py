@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 METADATA = ROOT.parent / 'research_20261203T022819Z-35c5d659_7c8699b13d42/evidence/dv-versions.body'
-ORIGINAL = ROOT.parents[2] / 'countypres_2000-2024.tab'
+ORIGINAL = ROOT.parents[2] / 'manual/row_51/countypres_2000-2024.tab'
 COLUMNS = 'year state state_po county_name county_fips office candidate party candidatevotes totalvotes version mode'.split()
 
 

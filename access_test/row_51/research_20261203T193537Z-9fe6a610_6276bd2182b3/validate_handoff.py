@@ -10,7 +10,7 @@ from pathlib import Path
 from zipfile import ZipFile
 
 REPOSITORY = Path(__file__).resolve().parents[3]
-ARCHIVE = REPOSITORY / "dataverse_files.zip"
+ARCHIVE = REPOSITORY / "manual/row_51/dataverse_files.zip"
 VERSION_RECEIPT = (
     REPOSITORY / "access_test/row_51/research_20261203T022819Z-35c5d659_7c8699b13d42"
     / "evidence/dv-versions.json"

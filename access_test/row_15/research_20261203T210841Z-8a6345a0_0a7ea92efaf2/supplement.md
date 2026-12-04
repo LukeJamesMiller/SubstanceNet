@@ -4,7 +4,7 @@
 
 ## What the recovery tested
 
-The [Q-012 browser notes](../q012_browser_20261203/notes.md) and [observation manifest](../../../observation_manifest.json) document the two separate public `Download Data (CSV)` controls at `2026-12-03T02:01:17.776Z`. The browser did not click either button. Neither button exposed an `href`. The capture contains no live session, page source, handler, request trace or downloaded file to replay. The buttons might generate files in the browser or issue requests. The captured evidence does not distinguish those cases.
+The [Q-012 browser notes](../q012_browser_20261203/notes.md) and [observation manifest](../../../manual/packages/cdc-browser-20261203/observation_manifest.json) document the two separate public `Download Data (CSV)` controls at `2026-12-03T02:01:17.776Z`. The browser did not click either button. Neither button exposed an `href`. The capture contains no live session, page source, handler, request trace or downloaded file to replay. The buttons might generate files in the browser or issue requests. The captured evidence does not distinguish those cases.
 
 The previous droplet GETs failed before the controls could be reached. The [buprenorphine receipt](../research_20261203T022819Z-35c5d659_adcdb67934bb/buprenorphine-get.json) records HTTP 403 and a 479-byte HTML denial at `2026-12-03T02:30:38+00:00`. The [naloxone receipt](../research_20261203T022819Z-35c5d659_adcdb67934bb/naloxone-get.json) records HTTP 403 and a 483-byte HTML denial at `2026-12-03T02:30:39+00:00`. No unchanged map request was repeated; no button click or numerical request ran this pass.
 

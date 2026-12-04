@@ -132,7 +132,7 @@ def derive(archive, directory, label):
 def collect(label,end_month):
     """Register the whole owner handoff, never requesting the robots-excluded URL."""
     assert re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]*',label) and re.fullmatch(r'\d{4}-(0[1-9]|1[0-2])',end_month) and end_month>='2017-01'
-    body = (ROOT/NAME).read_bytes()
+    body = (ROOT/'manual/row_36'/NAME).read_bytes()
     assert digest(body)==ARCHIVE_HASH
     receipt = json.loads(TERMS.with_suffix('.html.json').read_text())
     assert digest(TERMS.read_bytes())==receipt['sha256']

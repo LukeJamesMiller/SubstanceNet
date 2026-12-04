@@ -16,7 +16,7 @@ HANDOFF_COMMIT = '7a23d24f6a19e753a0572289dc42d1595711d675'
 HANDOFF_SHA256 = 'c8c1c4c30395799079bb85741714fc5543cf68c4ce460abf6339a22461312971'
 HANDOFF_SIZE = 4_193_454
 MAXIMUM_TEST_BYTES = 10_000_000
-CAPTURE_FILE = 'Eviction Lab Data Downloads.html'
+CAPTURE_FILE = 'manual/row_45/Eviction Lab Data Downloads.html'
 CAPTURE_SHA256 = '559d9bebcdef8f5e1a67d44f38ce1d62c06c0066365acc240f542b884ef240b5'
 INVENTORY_PATH = Path('access_test/row_45/research_20261203T193537Z-9fe6a610_d65ac702e8ea/capture-inventory.json')
 ANNOUNCEMENT_PATH = Path('access_test/row_45/research_20261203T022819Z-35c5d659_c9ed6c0211b8/v2-release.body')
@@ -49,7 +49,7 @@ MAPBOX_SECRET_PATTERN = re.compile(rb'\bsk\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10
 
 def verify_provenance():
     """Check the owner upload and match it to the prior directory evidence."""
-    data = (REPOSITORY / HANDOFF_FILE).read_bytes()
+    data = (REPOSITORY / 'manual/row_45' / HANDOFF_FILE).read_bytes()
     blob_specification = f'{HANDOFF_COMMIT}:{HANDOFF_FILE}'
     committed = subprocess.check_output(['git', 'show', blob_specification], cwd=REPOSITORY)
     assert data == committed, 'Owner upload bytes differ from the pinned Git blob'

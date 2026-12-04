@@ -22,7 +22,7 @@ NOTICE = ACCESS / 'research_20261203T193537Z-9fe6a610_6276bd2182b3/guest-notice.
 RETURNS = 'countypres_2000-2024.tab'
 BOOK = 'County Presidential Returns 2000-2024.md'
 SOURCES = 'sources-president.csv'
-ARCHIVE = ROOT / 'dataverse_files.zip'
+ARCHIVE = ROOT / 'manual/row_51/dataverse_files.zip'
 COLUMNS = 'year state state_po county_name county_fips office candidate party candidatevotes totalvotes version mode'.split()
 MEASURES = ['candidatevotes', 'totalvotes']
 CONTEXT = [name for name in COLUMNS if name not in MEASURES]
@@ -119,7 +119,7 @@ def collect(label, end_month):
             metadata = attachment['dataFile']
             name = metadata.get('originalFileName', metadata['filename'])
             assert name in (RETURNS, BOOK, SOURCES)
-            body = (ROOT / RETURNS).read_bytes() if name == RETURNS else archive.read(name)
+            body = (ROOT / 'manual/row_51' / RETURNS).read_bytes() if name == RETURNS else archive.read(name)
             assert metadata['checksum'] == dict(type='MD5',value=hashlib.md5(body).hexdigest())
             assert len(body) == metadata.get('originalFileSize',metadata['filesize'])
             (staging/name).write_bytes(body)
