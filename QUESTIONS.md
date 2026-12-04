@@ -468,7 +468,7 @@ Question: Will you supply the CDC county opioid dispensing CSV export for 2019â€
 Ruling:Approved with a different official retrieval route. Use the unchanged CDC county-map JSON supplied in SubstanceNet_Collection_Handoff.zip, together with its source page and provenance. Its public address is https://www.cdc.gov/overdose-prevention/modules/rx-dispensing/county-opioid-dispensing.json. This covers the requested 2019â€“2024 county observations under Q-011. Preserve the original JSON, actual publication and retrieval dates, source notes, and unavailable-data markers. Any CSV generated from it must be labeled derived. Register the supplied originals and close the manual CSV handoff; no duplicate browser export or version comparison is required.
 
 [Full record](docs/history/questions-001-037.md#q-037-ruled).
-## Q-038 (open)
+## Q-038 (ruled)
 
 Asked: 2026-12-04
 
