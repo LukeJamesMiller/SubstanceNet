@@ -61,4 +61,5 @@ if __name__ == '__main__':
     parser.add_argument('snapshot')
     parser.add_argument('end_month')
     arguments = parser.parse_args()
-    collect(arguments.snapshot, arguments.end_month)
+    from derive_dispensing_archive import finish
+    finish(collect(arguments.snapshot, arguments.end_month), arguments.snapshot, arguments.end_month)

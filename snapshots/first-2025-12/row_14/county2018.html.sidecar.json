@@ -1,0 +1,29 @@
+{
+  "source_row": 14,
+  "source_name": "CDC opioid dispensing rates",
+  "source_address": "https://archive.cdc.gov/www_cdc_gov/drugoverdose/rxrate-maps/county2018.html",
+  "request": "GET; no query",
+  "retrieved_utc": "2026-12-04T00:14:41.590115+00:00",
+  "sha256": "3ef013d978230185b9cac6684ccf5cde7bd7bb609b0eed24f8176312f9c0e7a9",
+  "file_name": "county2018.html",
+  "file_bytes": 281154,
+  "release": "CDC Archives 2018 county page",
+  "status_in_source": "archived; no longer updated",
+  "terms_file": {
+    "path": "BROWSER_REVIEW.md",
+    "sha256": "395c7b7a6e940aece7217c2ce183f8e9a4aa3bdef1db07b5b3b84f8475b78675",
+    "authority": "Q-011",
+    "accepted": false
+  },
+  "native_geography": "county",
+  "native_time_step": "annual",
+  "coverage_start": "2018",
+  "coverage_end": "2018",
+  "collector": {
+    "path": "collectors/cdc_dispensing_archive.py",
+    "commit": "afeff9bdc3f17045dbc80db2bd9ffed1b88a0ec7"
+  },
+  "snapshot": "first-2025-12",
+  "manual_steps": "none for the data request",
+  "notes": "Source: CDC, National Center for Injury Prevention and Control; IQVIA dispensing data. Originals are available free from CDC. Derived outputs are SubstanceNet calculations. No endorsement by CDC or IQVIA is implied."
+}
