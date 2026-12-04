@@ -68,22 +68,22 @@ The [Drive listing](collection_records/drive/visible-files.json) contains 50 vis
 
 - **State:** running
 - **Run:** 20261204T135333Z-0ab42e79
-- **Updated (UTC):** 2026-12-04T18:19:11.364055+00:00
-- **Completed work units:** 36
+- **Updated (UTC):** 2026-12-04T18:28:41.121233+00:00
+- **Completed work units:** 37
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 36 includes this checkpoint. Earlier publication operations: 41.
+- **Ordinary work published:** The normal checked publication for unit 37 includes this checkpoint. Earlier publication operations: 42.
 - **Run report path:** results/20261204T135333Z-0ab42e79.md
-- **Run API estimate:** $32.114123
-- **Project API estimate:** $340.192863
+- **Run API estimate:** $32.913934
+- **Project API estimate:** $340.992674
 
 **Reason**
 
-Parsed 72 of the 4,427 area tables in the 2017 BLS quarterly employment and wage archive. All 47 fields of 260,068 source records were reconstructed from the derived tables. The 8,322,176 numeric cells retain their published values and group disclosure codes; a flagged group does not establish that every cell was suppressed. No owner action is required.
+Staged 72 verified 2019 LEHD originals for six workplace states: 554,673,431 compressed bytes and 91,481,652 block-pair records. Publisher checksums and record-format checks passed. In total, 1,272 of 4,764 inventoried files are staged; none has been published as a Release asset. Installed the credential-forwarding fix for the next normal supervisor launch. Four synthetic tests passed; live upload access remains untested. The Drive recheck found no new file IDs. No action is required from Luke.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $67.885877.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $67.086066.
 
 **Next action**
 
-Parse the next 2017 partition in archive order, checking disk capacity first. Continue recovery work independently; the 2023 archive and required predecessor remain unverified.
+Stage the next 2019 LEHD workplace group under Q-024. Check available disk before each bulk batch and keep staged originals distinct from published assets.
 
 <!-- substancenet-supervisor-status:end -->
