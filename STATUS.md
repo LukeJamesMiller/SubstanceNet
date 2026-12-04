@@ -44,22 +44,22 @@
 
 - **State:** running
 - **Run:** 20261204T135333Z-0ab42e79
-- **Updated (UTC):** 2026-12-04T16:26:27.558883+00:00
-- **Completed work units:** 24
+- **Updated (UTC):** 2026-12-04T16:33:22.041026+00:00
+- **Completed work units:** 25
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 24 includes this checkpoint. Earlier publication operations: 25.
+- **Ordinary work published:** The normal checked publication for unit 25 includes this checkpoint. Earlier publication operations: 26.
 - **Run report path:** results/20261204T135333Z-0ab42e79.md
-- **Run API estimate:** $18.395257
-- **Project API estimate:** $326.473997
+- **Run API estimate:** $19.276291
+- **Project API estimate:** $327.355031
 
 **Reason**
 
-Staged and verified the complete 2017 and 2018 CMS Medicare Part D prescriber files: 2,367,833 provider-year records and 1,284,830,258 bytes. Validation distinguished suppressed blanks from published zeros. CMS returned HTTP 429 for 2019; no 2019 file was staged. All 600 inventoried 2017 LEHD files are now staged and verified. These originals are not yet published as Release assets; Q-038 remains open.
+Staged the national 2020–2024 ACS five-year Summary File, geography file and table shells: three Census originals totaling 12,467,131,251 bytes. All original hashes and all 1,200 ZIP member integrity checks passed. Seven ordered parts reconstructed the ZIP to its original hash. One table was checked for county identifiers and published markers; full parsing and archive content screening remain. Q-038 blocks Release publication, not further collection.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $81.604743.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $80.723709.
 
 **Next action**
 
-Inventory and stage the ACS 5-year national release archives and continue with 2018 LEHD workplace files. Leave the throttled CMS address idle until access changes.
+Inventory and stage earlier ACS five-year releases, starting with the 2011–2015 predecessor, while preserving each release’s geography and table documentation.
 
 <!-- substancenet-supervisor-status:end -->
