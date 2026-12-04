@@ -1,0 +1,104 @@
+{
+  "emp": {
+    "column": "emp",
+    "definition": "Total Mid-March Employees with Noise",
+    "unit": "employees",
+    "layout": "https://www2.census.gov/programs-surveys/cbp/technical-documentation/records-layouts/2020_record_layouts/county-layout-2020.txt"
+  },
+  "qp1": {
+    "column": "qp1",
+    "definition": "Total First Quarter Payroll ($1,000) with Noise",
+    "unit": "thousands of dollars",
+    "layout": "https://www2.census.gov/programs-surveys/cbp/technical-documentation/records-layouts/2020_record_layouts/county-layout-2020.txt"
+  },
+  "ap": {
+    "column": "ap",
+    "definition": "Total Annual Payroll ($1,000) with Noise",
+    "unit": "thousands of dollars",
+    "layout": "https://www2.census.gov/programs-surveys/cbp/technical-documentation/records-layouts/2020_record_layouts/county-layout-2020.txt"
+  },
+  "est": {
+    "column": "est",
+    "definition": "Total Number of Establishments",
+    "unit": "establishments",
+    "layout": "https://www2.census.gov/programs-surveys/cbp/technical-documentation/records-layouts/2020_record_layouts/county-layout-2020.txt"
+  },
+  "n<5": {
+    "column": "n<5",
+    "definition": "Number of Establishments: Less than 5 Employee Size Class",
+    "unit": "establishments",
+    "layout": "https://www2.census.gov/programs-surveys/cbp/technical-documentation/records-layouts/2020_record_layouts/county-layout-2020.txt"
+  },
+  "n5_9": {
+    "column": "n5_9",
+    "definition": "Number of Establishments: 5-9 Employee Size Class",
+    "unit": "establishments",
+    "layout": "https://www2.census.gov/programs-surveys/cbp/technical-documentation/records-layouts/2020_record_layouts/county-layout-2020.txt"
+  },
+  "n10_19": {
+    "column": "n10_19",
+    "definition": "Number of Establishments: 10-19 Employee Size Class",
+    "unit": "establishments",
+    "layout": "https://www2.census.gov/programs-surveys/cbp/technical-documentation/records-layouts/2020_record_layouts/county-layout-2020.txt"
+  },
+  "n20_49": {
+    "column": "n20_49",
+    "definition": "Number of Establishments: 20-49 Employee Size Class",
+    "unit": "establishments",
+    "layout": "https://www2.census.gov/programs-surveys/cbp/technical-documentation/records-layouts/2020_record_layouts/county-layout-2020.txt"
+  },
+  "n50_99": {
+    "column": "n50_99",
+    "definition": "Number of Establishments: 50-99 Employee Size Class",
+    "unit": "establishments",
+    "layout": "https://www2.census.gov/programs-surveys/cbp/technical-documentation/records-layouts/2020_record_layouts/county-layout-2020.txt"
+  },
+  "n100_249": {
+    "column": "n100_249",
+    "definition": "Number of Establishments: 100-249 Employee Size Class",
+    "unit": "establishments",
+    "layout": "https://www2.census.gov/programs-surveys/cbp/technical-documentation/records-layouts/2020_record_layouts/county-layout-2020.txt"
+  },
+  "n250_499": {
+    "column": "n250_499",
+    "definition": "Number of Establishments: 250-499 Employee Size Class",
+    "unit": "establishments",
+    "layout": "https://www2.census.gov/programs-surveys/cbp/technical-documentation/records-layouts/2020_record_layouts/county-layout-2020.txt"
+  },
+  "n500_999": {
+    "column": "n500_999",
+    "definition": "Number of Establishments: 500-999 Employee Size Class",
+    "unit": "establishments",
+    "layout": "https://www2.census.gov/programs-surveys/cbp/technical-documentation/records-layouts/2020_record_layouts/county-layout-2020.txt"
+  },
+  "n1000": {
+    "column": "n1000",
+    "definition": "Number of Establishments: 1,000 or More Employee Size Class",
+    "unit": "establishments",
+    "layout": "https://www2.census.gov/programs-surveys/cbp/technical-documentation/records-layouts/2020_record_layouts/county-layout-2020.txt"
+  },
+  "n1000_1": {
+    "column": "n1000_1",
+    "definition": "Number of Establishments: Employment Size Class: 1,000-1,499 Employees",
+    "unit": "establishments",
+    "layout": "https://www2.census.gov/programs-surveys/cbp/technical-documentation/records-layouts/2020_record_layouts/county-layout-2020.txt"
+  },
+  "n1000_2": {
+    "column": "n1000_2",
+    "definition": "Number of Establishments: Employment Size Class: 1,500-2,499 Employees",
+    "unit": "establishments",
+    "layout": "https://www2.census.gov/programs-surveys/cbp/technical-documentation/records-layouts/2020_record_layouts/county-layout-2020.txt"
+  },
+  "n1000_3": {
+    "column": "n1000_3",
+    "definition": "Number of Establishments: Employment Size Class: 2,500-4,999 Employees",
+    "unit": "establishments",
+    "layout": "https://www2.census.gov/programs-surveys/cbp/technical-documentation/records-layouts/2020_record_layouts/county-layout-2020.txt"
+  },
+  "n1000_4": {
+    "column": "n1000_4",
+    "definition": "Number of Establishments: Employment Size Class: 5,000 or More Employees",
+    "unit": "establishments",
+    "layout": "https://www2.census.gov/programs-surveys/cbp/technical-documentation/records-layouts/2020_record_layouts/county-layout-2020.txt"
+  }
+}
