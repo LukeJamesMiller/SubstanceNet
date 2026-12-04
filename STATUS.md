@@ -68,22 +68,22 @@ The [Drive listing](collection_records/drive/visible-files.json) contains 50 vis
 
 - **State:** running
 - **Run:** 20261204T135333Z-0ab42e79
-- **Updated (UTC):** 2026-12-04T19:29:44.447931+00:00
-- **Completed work units:** 43
+- **Updated (UTC):** 2026-12-04T19:39:37.981355+00:00
+- **Completed work units:** 44
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 43 includes this checkpoint. Earlier publication operations: 48.
+- **Ordinary work published:** The normal checked publication for unit 44 includes this checkpoint. Earlier publication operations: 49.
 - **Run report path:** results/20261204T135333Z-0ab42e79.md
-- **Run API estimate:** $34.867057
-- **Project API estimate:** $342.945797
+- **Run API estimate:** $35.393033
+- **Project API estimate:** $343.471773
 
 **Reason**
 
-Staged 96 Census LEHD originals for eight 2020 workplace jurisdictions, totaling 547,566,434 compressed bytes and 90,902,348 block-pair records. Their filenames match the inventory, and all checksum, decompression, schema and identifier checks passed. Across all years, 1,896 of 4,764 originals are staged; none has been published as a Release asset. No action is required from Luke.
+Staged 96 Census LEHD originals for eight additional 2020 workplace jurisdictions: 511,834,202 compressed bytes and 83,896,361 block-pair records. Publisher checksum, format, identifier and count checks passed. In total, 1,992 of 4,764 inventoried files are staged; none has been published as a GitHub Release asset. The Drive listing contained the same 50 file IDs. No action is required from Luke.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $65.132943.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $64.606967.
 
 **Next action**
 
-Stage the next 2020 workplace groups while disk capacity permits. The volume has 6.7 GiB free.
+Continue staging the 2020 LEHD inventory with Kentucky. Check disk capacity before each workplace; 6.2 GiB remained after this batch.
 
 <!-- substancenet-supervisor-status:end -->
