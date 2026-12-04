@@ -23,7 +23,8 @@ REPORTS = 'row_44'
 GAPS = 'local-report-failures.json'
 HISTORY = 'cart-boundary-rosters.json'
 HISTORICAL_COUNTS = {'2017/2017-01-01': 396, '2018/2018-01-01': 393, '2019/2019-01-01': 394,
-                     '2020/2020-01-01': 384, '2021/2021-01-01': 385}
+                     '2020/2020-01-01': 384, '2021/2021-01-01': 385,
+                     '2022/2022-01-01': 383, '2022/2023-01-01': 384}
 MAX_FIELD = 100_000_000
 
 
@@ -39,12 +40,15 @@ def annual_inventory(base, end_month):
     history = json.loads(historical_file.read_text())
     for vintage, expected in HISTORICAL_COUNTS.items():
         year, boundary_date = vintage.split('/')
-        if boundary_date[:7] > end_month:
+        if f'{year}-01' > end_month:
             continue
         codes = history[vintage]
         assert len(set(codes)) == len(codes) == expected
         assert all(re.fullmatch(r'[A-Za-z]{2}-[A-Za-z0-9]{3}', code) for code in codes)
-        result[year] = dict(roster_files={HISTORY: checksum}, boundary_date=boundary_date, codes=sorted(codes))
+        edition = result.setdefault(year, dict(roster_files={HISTORY: checksum}, boundary_dates=[], codes=[]))
+        edition['boundary_dates'].append(boundary_date)
+        # The source rosters stay distinct. Only the report request addresses are unique.
+        edition['codes'] = sorted(set(edition['codes']).union(codes))
     for year, expected in YEARS.items():
         if f'{year}-01' > end_month:
             continue
