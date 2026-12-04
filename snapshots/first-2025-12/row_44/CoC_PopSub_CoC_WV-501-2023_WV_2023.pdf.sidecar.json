@@ -1,0 +1,40 @@
+{
+  "source_row": 44,
+  "source_name": "HUD Point-in-Time counts",
+  "source_address": "https://files.hudexchange.info/reports/published/CoC_PopSub_CoC_WV-501-2023_WV_2023.pdf",
+  "request": "GET; no query",
+  "retrieved_utc": "2026-12-04T04:42:54.581047+00:00",
+  "sha256": "2430718a5250b88f6fcfa647fb2b38f231e9d1e3c8f5899c1b6b779ddb406ba6",
+  "file_name": "CoC_PopSub_CoC_WV-501-2023_WV_2023.pdf",
+  "file_bytes": 85535,
+  "release": "HUD 2023 Continuum of Care Homeless Assistance Programs",
+  "status_in_source": "not stated",
+  "terms_file": [
+    {
+      "path": "access_test/row_05/evidence/hud-pub.pdf",
+      "sha256": "a3c7695daad70e117c64d3522fe4855e1689ccde744e7dbe88258e7cecdf12f8",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_05/evidence/hud-govern.pdf",
+      "sha256": "27a2d9568da1953bcad8347d1ba7a635474bfd075627f595d7f8efe7cf329a9a",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_05/evidence/q003-file-robots.txt",
+      "sha256": "4b514fb988fff8c317dd2ad84f1f42e1f37f8cb16d62f0ddc88eb1c99ca68a18",
+      "accepted": false
+    }
+  ],
+  "native_geography": "Continuum of Care: WV-501",
+  "native_time_step": "annual single-night count",
+  "coverage_start": "2023-01-25",
+  "coverage_end": "2023-01-25",
+  "collector": {
+    "path": "collectors/hud_pit_regional.py",
+    "commit": "5284a5c4f9f06ec351dc24ff86eabf382ccb1092"
+  },
+  "snapshot": "first-2025-12",
+  "manual_steps": "none",
+  "notes": "Source: U.S. Department of Housing and Urban Development. The count date and Continuum of Care identifier are printed in the report."
+}
