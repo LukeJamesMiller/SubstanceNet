@@ -1,0 +1,955 @@
+{
+  "document": "access_test/row_48/research_20261203T022819Z-35c5d659_ef127aaca021/evidence/documentation-2022-standard.body",
+  "sha256": "c4cf98150bb26f993d10857b4891ea280380f43515956d66579b61956424c1d5",
+  "fields": {
+    "ST": {
+      "source_name": "ST",
+      "definition": "State-level FIPS code",
+      "page": 7,
+      "unit": "identifier or text"
+    },
+    "STATE": {
+      "source_name": "STATE",
+      "definition": "State name",
+      "page": 7,
+      "unit": "identifier or text"
+    },
+    "ST_ABBR": {
+      "source_name": "ST_ABBR",
+      "definition": "State abbreviation",
+      "page": 7,
+      "unit": "identifier or text"
+    },
+    "STCNTY": {
+      "source_name": "STCNTY",
+      "definition": "County-level FIPS code",
+      "page": 7,
+      "unit": "identifier or text"
+    },
+    "COUNTY": {
+      "source_name": "COUNTY",
+      "definition": "County name",
+      "page": 7,
+      "unit": "identifier or text"
+    },
+    "FIPS": {
+      "source_name": "FIPS",
+      "definition": "Tract-level geographic identification",
+      "page": 7,
+      "unit": "identifier or text"
+    },
+    "LOCATION": {
+      "source_name": "LOCATION",
+      "definition": "Text description of tract, county, state",
+      "page": 7,
+      "unit": "identifier or text"
+    },
+    "AREA_SQMI": {
+      "source_name": "AREA_SQMI",
+      "definition": "Tract area in square miles",
+      "page": 7,
+      "unit": "square miles"
+    },
+    "E_TOTPOP": {
+      "source_name": "E_TOTPOP",
+      "definition": "Population estimate, 2018-2022 ACS",
+      "page": 7,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "M_TOTPOP": {
+      "source_name": "M_TOTPOP",
+      "definition": "Population estimate MOE, 2018-2022 ACS",
+      "page": 7,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "E_HU": {
+      "source_name": "E_HU",
+      "definition": "Housing units estimate, 2018-2022 ACS",
+      "page": 7,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "M_HU": {
+      "source_name": "M_HU",
+      "definition": "Housing units estimate MOE, 2018-2022 ACS",
+      "page": 7,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "E_HH": {
+      "source_name": "E_HH",
+      "definition": "Households estimate, 2018-2022 ACS",
+      "page": 7,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "M_HH": {
+      "source_name": "M_HH",
+      "definition": "Households estimate MOE, 2018-2022 ACS",
+      "page": 7,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "E_POV150": {
+      "source_name": "E_POV150",
+      "definition": "Persons below 150% poverty estimate, 2018-2022 ACS",
+      "page": 7,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "M_POV150": {
+      "source_name": "M_POV150",
+      "definition": "Persons below 150% poverty estimate MOE, 2018-2022 ACS",
+      "page": 7,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "E_UNEMP": {
+      "source_name": "E_UNEMP",
+      "definition": "Civilian (age 16+) unemployed estimate, 2018-2022 ACS",
+      "page": 8,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "M_UNEMP": {
+      "source_name": "M_UNEMP",
+      "definition": "Civilian (age 16+) unemployed estimate MOE, 2018-2022 ACS",
+      "page": 8,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "E_HBURD": {
+      "source_name": "E_HBURD",
+      "definition": "Housing cost-burdened occupied housing units with annual income less than $75,000 (30%+ of income spent on housing costs) estimate, 2018-2022 ACS",
+      "page": 8,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "M_HBURD": {
+      "source_name": "M_HBURD",
+      "definition": "Housing cost-burdened occupied housing units with annual income less than $75,000 (30%+ of income spent on housing costs) estimate MOE, 2018-2022 ACS",
+      "page": 8,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "E_NOHSDP": {
+      "source_name": "E_NOHSDP",
+      "definition": "Persons (age 25+) with no high school diploma estimate, 2018-2022 ACS",
+      "page": 8,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "M_NOHSDP": {
+      "source_name": "M_NOHSDP",
+      "definition": "Persons (age 25+) with no high school diploma estimate MOE, 2018-2022 ACS",
+      "page": 8,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "E_UNINSUR": {
+      "source_name": "E_UNINSUR",
+      "definition": "Uninsured in the total civilian noninstitutionalized population estimate, 2018-2022 ACS",
+      "page": 8,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "M_UNINSUR": {
+      "source_name": "M_UNINSUR",
+      "definition": "Uninsured in the total civilian noninstitutionalized population estimate MOE, 2018-2022 ACS",
+      "page": 8,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "E_AGE65": {
+      "source_name": "E_AGE65",
+      "definition": "Persons aged 65 and older estimate, 2018- 2022 ACS",
+      "page": 8,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "M_AGE65": {
+      "source_name": "M_AGE65",
+      "definition": "Persons aged 65 and older estimate MOE, 2018-2022 ACS",
+      "page": 8,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "E_AGE17": {
+      "source_name": "E_AGE17",
+      "definition": "Persons aged 17 and younger estimate, 2018-2022 ACS",
+      "page": 8,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "M_AGE17": {
+      "source_name": "M_AGE17",
+      "definition": "Persons aged 17 and younger estimate MOE, 2018-2022 ACS",
+      "page": 8,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "E_DISABL": {
+      "source_name": "E_DISABL",
+      "definition": "Civilian noninstitutionalized population with a disability estimate, 2018-2022 ACS",
+      "page": 8,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "M_DISABL": {
+      "source_name": "M_DISABL",
+      "definition": "Civilian noninstitutionalized population with a disability estimate MOE, 2018-2022 ACS",
+      "page": 8,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "E_SNGPNT": {
+      "source_name": "E_SNGPNT",
+      "definition": "Single-parent household with children under 18 estimate, 2018-2022 ACS",
+      "page": 8,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "M_SNGPNT": {
+      "source_name": "M_SNGPNT",
+      "definition": "Single-parent household with children under 18 estimate MOE, 2018-2022 ACS",
+      "page": 8,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "E_LIMENG": {
+      "source_name": "E_LIMENG",
+      "definition": "Persons (age 5+) who speak English \"less than well\" estimate, 2018-2022 ACS",
+      "page": 8,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "M_LIMENG": {
+      "source_name": "M_LIMENG",
+      "definition": "Persons (age 5+) who speak English \"less than well\" estimate MOE, 2018-2022 ACS",
+      "page": 9,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "E_MINRTY": {
+      "source_name": "E_MINRTY",
+      "definition": "Minority (Hispanic or Latino (of any race); Black and African American, Not Hispanic or Latino; American Indian and Alaska Native, Not Hispanic or Latino; Asian, Not Hispanic or Latino; Native Hawaiian and Other Pacific Islander, Not Hispanic or Latino; Two or More Races, Not Hispanic or Latino; Other Races, Not Hispanic or Latino) estimate, 2018-2022 ACS*",
+      "page": 9,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "M_MINRTY": {
+      "source_name": "M_MINRTY",
+      "definition": "Minority (Hispanic or Latino (of any race); Black and African American, Not Hispanic or Latino; American Indian and Alaska Native, Not Hispanic or Latino; Asian, Not Hispanic or Latino; Native Hawaiian and Other Pacific Islander, Not Hispanic or Latino; Two or More Races, Not Hispanic or Latino; Other Races, Not Hispanic or Latino) estimate MOE, 2018-2022 ACS*",
+      "page": 9,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "E_MUNIT": {
+      "source_name": "E_MUNIT",
+      "definition": "Housing in structures with 10 or more units estimate, 2018-2022 ACS",
+      "page": 9,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "M_MUNIT": {
+      "source_name": "M_MUNIT",
+      "definition": "Housing in structures with 10 or more units estimate MOE, 2018-2022 ACS",
+      "page": 9,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "E_MOBILE": {
+      "source_name": "E_MOBILE",
+      "definition": "Mobile homes estimate, 2018-2022 ACS",
+      "page": 9,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "M_MOBILE": {
+      "source_name": "M_MOBILE",
+      "definition": "Mobile homes estimate MOE, 2018-2022 ACS",
+      "page": 9,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "E_CROWD": {
+      "source_name": "E_CROWD",
+      "definition": "At household level (occupied housing units), more people than rooms estimate, 2018- 2022 ACS",
+      "page": 9,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "M_CROWD": {
+      "source_name": "M_CROWD",
+      "definition": "At household level (occupied housing units), more people than rooms estimate MOE, 2018-2022 ACS",
+      "page": 10,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "E_NOVEH": {
+      "source_name": "E_NOVEH",
+      "definition": "Households with no vehicle available estimate, 2018-2022 ACS",
+      "page": 10,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "M_NOVEH": {
+      "source_name": "M_NOVEH",
+      "definition": "Households with no vehicle available estimate MOE, 2018-2022 ACS",
+      "page": 10,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "E_GROUPQ": {
+      "source_name": "E_GROUPQ",
+      "definition": "Persons in group quarters estimate, 2018- 2022 ACS",
+      "page": 10,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "M_GROUPQ": {
+      "source_name": "M_GROUPQ",
+      "definition": "Persons in group quarters estimate MOE, 2018-2022 ACS",
+      "page": 10,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "EP_POV150": {
+      "source_name": "EP_POV150",
+      "definition": "Percentage of persons below 150% poverty estimate",
+      "page": 10,
+      "unit": "percent"
+    },
+    "MP_POV150": {
+      "source_name": "MP_POV150",
+      "definition": "Percentage of persons below 150% poverty estimate MOE",
+      "page": 10,
+      "unit": "percentage points"
+    },
+    "EP_UNEMP": {
+      "source_name": "EP_UNEMP",
+      "definition": "Unemployment Rate estimate",
+      "page": 10,
+      "unit": "percent"
+    },
+    "MP_UNEMP": {
+      "source_name": "MP_UNEMP",
+      "definition": "Unemployment Rate estimate MOE",
+      "page": 10,
+      "unit": "percentage points"
+    },
+    "EP_HBURD": {
+      "source_name": "EP_HBURD",
+      "definition": "Percentage of housing cost-burdened occupied housing units with annual income less than $75,000 (30%+ of income spent on housing costs) estimate, 2018-2022 ACS estimate, 2018-2022 ACS",
+      "page": 10,
+      "unit": "percent"
+    },
+    "MP_HBURD": {
+      "source_name": "MP_HBURD",
+      "definition": "Percentage of housing cost-burdened occupied housing units with annual income less than $75,000 (30%+ of income spent on housing costs) estimate MOE, 2018-2022 ACS",
+      "page": 10,
+      "unit": "percentage points"
+    },
+    "EP_NOHSDP": {
+      "source_name": "EP_NOHSDP",
+      "definition": "Percentage of persons with no high school diploma (age 25+) estimate",
+      "page": 10,
+      "unit": "percent"
+    },
+    "MP_NOHSDP": {
+      "source_name": "MP_NOHSDP",
+      "definition": "Percentage of persons with no high school diploma (25+) estimate MOE",
+      "page": 10,
+      "unit": "percentage points"
+    },
+    "EP_UNINSUR": {
+      "source_name": "EP_UNINSUR",
+      "definition": "Percentage uninsured in the total civilian noninstitutionalized population estimate, 2018-2022 ACS",
+      "page": 10,
+      "unit": "percent"
+    },
+    "MP_UNINSUR": {
+      "source_name": "MP_UNINSUR",
+      "definition": "Percentage uninsured in the total civilian noninstitutionalized population estimate MOE, 2018-2022 ACS",
+      "page": 10,
+      "unit": "percentage points"
+    },
+    "EP_AGE65": {
+      "source_name": "EP_AGE65",
+      "definition": "Percentage of persons aged 65 and older estimate, 2018-2022 ACS",
+      "page": 10,
+      "unit": "percent"
+    },
+    "MP_AGE65": {
+      "source_name": "MP_AGE65",
+      "definition": "Percentage of persons aged 65 and older estimate MOE, 2018-2022 ACS",
+      "page": 11,
+      "unit": "percentage points"
+    },
+    "EP_AGE17": {
+      "source_name": "EP_AGE17",
+      "definition": "Percentage of persons aged 17 and younger estimate, 2018-2022 ACS",
+      "page": 11,
+      "unit": "percent"
+    },
+    "MP_AGE17": {
+      "source_name": "MP_AGE17",
+      "definition": "Percentage of persons aged 17 and younger estimate MOE, 2018-2022 ACS",
+      "page": 11,
+      "unit": "percentage points"
+    },
+    "EP_DISABL": {
+      "source_name": "EP_DISABL",
+      "definition": "Percentage of civilian noninstitutionalized population with a disability estimate, 2018- 2022 ACS",
+      "page": 11,
+      "unit": "percent"
+    },
+    "MP_DISABL": {
+      "source_name": "MP_DISABL",
+      "definition": "Percentage of civilian noninstitutionalized population with a disability estimate MOE, 2018-2022 ACS",
+      "page": 11,
+      "unit": "percentage points"
+    },
+    "EP_SNGPNT": {
+      "source_name": "EP_SNGPNT",
+      "definition": "Percentage of single-parent households with children under 18 estimate, 2018-2022 ACS",
+      "page": 11,
+      "unit": "percent"
+    },
+    "MP_SNGPNT": {
+      "source_name": "MP_SNGPNT",
+      "definition": "Percentage of single-parent households with children under 18 estimate MOE, 2018-2022 ACS",
+      "page": 11,
+      "unit": "percentage points"
+    },
+    "EP_LIMENG": {
+      "source_name": "EP_LIMENG",
+      "definition": "Percentage of persons (age 5+) who speak English \"less than well\" estimate, 2018-2022 ACS",
+      "page": 11,
+      "unit": "percent"
+    },
+    "MP_LIMENG": {
+      "source_name": "MP_LIMENG",
+      "definition": "Percentage of persons (age 5+) who speak English \"less than well\" estimate MOE, 2018- 2022 ACS",
+      "page": 11,
+      "unit": "percentage points"
+    },
+    "EP_MINRTY": {
+      "source_name": "EP_MINRTY",
+      "definition": "Percentage minority (Hispanic or Latino (of any race); Black and African American, Not Hispanic or Latino; American Indian and Alaska Native, Not Hispanic or Latino; Asian, Not Hispanic or Latino; Native Hawaiian and Other Pacific Islander, Not Hispanic or Latino; Two or More Races, Not Hispanic or Latino; Other Races, Not Hispanic or Latino) estimate, 2018-2022 ACS*",
+      "page": 11,
+      "unit": "percent"
+    },
+    "MP_MINRTY": {
+      "source_name": "MP_MINRTY",
+      "definition": "Percentage minority (Hispanic or Latino (of any race); Black and African American, Not Hispanic or Latino; American Indian and Alaska Native, Not Hispanic or Latino; Asian, Not Hispanic or Latino; Native Hawaiian and Other Pacific Islander, Not Hispanic or Latino; Two or More Races, Not Hispanic or Latino; Other Races, Not Hispanic or Latino) estimate MOE, 2018-2022 ACS*",
+      "page": 11,
+      "unit": "percentage points"
+    },
+    "EP_MUNIT": {
+      "source_name": "EP_MUNIT",
+      "definition": "Percentage of housing in structures with 10 or more units estimate",
+      "page": 12,
+      "unit": "percent"
+    },
+    "MP_MUNIT": {
+      "source_name": "MP_MUNIT",
+      "definition": "Percentage of housing in structures with 10 or more units estimate MOE",
+      "page": 12,
+      "unit": "percentage points"
+    },
+    "EP_MOBILE": {
+      "source_name": "EP_MOBILE",
+      "definition": "Percentage of mobile homes estimate",
+      "page": 12,
+      "unit": "percent"
+    },
+    "MP_MOBILE": {
+      "source_name": "MP_MOBILE",
+      "definition": "Percentage of mobile homes estimate MOE",
+      "page": 12,
+      "unit": "percentage points"
+    },
+    "EP_CROWD": {
+      "source_name": "EP_CROWD",
+      "definition": "Percentage of occupied housing units with more people than rooms estimate",
+      "page": 12,
+      "unit": "percent"
+    },
+    "MP_CROWD": {
+      "source_name": "MP_CROWD",
+      "definition": "Percentage of occupied housing units with more people than rooms estimate MOE",
+      "page": 12,
+      "unit": "percentage points"
+    },
+    "EP_NOVEH": {
+      "source_name": "EP_NOVEH",
+      "definition": "Percentage of households with no vehicle available estimate",
+      "page": 12,
+      "unit": "percent"
+    },
+    "MP_NOVEH": {
+      "source_name": "MP_NOVEH",
+      "definition": "Percentage of households with no vehicle available estimate MOE",
+      "page": 12,
+      "unit": "percentage points"
+    },
+    "EP_GROUPQ": {
+      "source_name": "EP_GROUPQ",
+      "definition": "Percentage of persons in group quarters estimate, 2018-2022 ACS",
+      "page": 12,
+      "unit": "percent"
+    },
+    "MP_GROUPQ": {
+      "source_name": "MP_GROUPQ",
+      "definition": "Percentage of persons in group quarters estimate MOE, 2018-2022 ACS",
+      "page": 12,
+      "unit": "percentage points"
+    },
+    "EPL_POV150": {
+      "source_name": "EPL_POV150",
+      "definition": "Percentile percentage of persons below 150% poverty estimate",
+      "page": 12,
+      "unit": "percentile rank"
+    },
+    "EPL_UNEMP": {
+      "source_name": "EPL_UNEMP",
+      "definition": "Percentile percentage of civilian (age 16+) unemployed estimate",
+      "page": 12,
+      "unit": "percentile rank"
+    },
+    "EPL_HBURD": {
+      "source_name": "EPL_HBURD",
+      "definition": "Percentile percentage of housing cost- burdened occupied housing units estimate",
+      "page": 12,
+      "unit": "percentile rank"
+    },
+    "EPL_NOHSDP": {
+      "source_name": "EPL_NOHSDP",
+      "definition": "Percentile percentage of persons with no high school diploma (age 25+) estimate",
+      "page": 12,
+      "unit": "percentile rank"
+    },
+    "EPL_UNINSUR": {
+      "source_name": "EPL_UNINSUR",
+      "definition": "Percentile percentage of uninsured estimate",
+      "page": 12,
+      "unit": "percentile rank"
+    },
+    "SPL_THEME1": {
+      "source_name": "SPL_THEME1",
+      "definition": "Sum of series for Socioeconomic Status theme",
+      "page": 12,
+      "unit": "sum of percentile ranks"
+    },
+    "RPL_THEME1": {
+      "source_name": "RPL_THEME1",
+      "definition": "Percentile ranking for Socioeconomic Status theme summary",
+      "page": 12,
+      "unit": "percentile rank"
+    },
+    "EPL_AGE65": {
+      "source_name": "EPL_AGE65",
+      "definition": "Percentile percentage of persons aged 65 and older estimate",
+      "page": 12,
+      "unit": "percentile rank"
+    },
+    "EPL_AGE17": {
+      "source_name": "EPL_AGE17",
+      "definition": "Percentile percentage of persons aged 17 and younger estimate",
+      "page": 12,
+      "unit": "percentile rank"
+    },
+    "EPL_DISABL": {
+      "source_name": "EPL_DISABL",
+      "definition": "Percentile percentage of civilian noninstitutionalized population with a disability estimate",
+      "page": 12,
+      "unit": "percentile rank"
+    },
+    "EPL_SNGPNT": {
+      "source_name": "EPL_SNGPNT",
+      "definition": "Percentile percentage of single-parent households with children under 18 estimate",
+      "page": 13,
+      "unit": "percentile rank"
+    },
+    "EPL_LIMENG": {
+      "source_name": "EPL_LIMENG",
+      "definition": "Percentile percentage of persons (age 5+) who speak English \"less than well\" estimate",
+      "page": 13,
+      "unit": "percentile rank"
+    },
+    "SPL_THEME2": {
+      "source_name": "SPL_THEME2",
+      "definition": "Sum of series for Household Characteristics theme",
+      "page": 13,
+      "unit": "sum of percentile ranks"
+    },
+    "RPL_THEME2": {
+      "source_name": "RPL_THEME2",
+      "definition": "Percentile ranking for Household Characteristics theme summary",
+      "page": 13,
+      "unit": "percentile rank"
+    },
+    "EPL_MINRTY": {
+      "source_name": "EPL_MINRTY",
+      "definition": "Percentile percentage minority (Hispanic or Latino (of any race); Black and African American, Not Hispanic or Latino; American Indian and Alaska Native, Not Hispanic or Latino; Asian, Not Hispanic or Latino; Native Hawaiian and Other Pacific Islander, Not Hispanic or Latino; Two or More Races, Not Hispanic or Latino; Other Races, Not Hispanic or Latino) estimate*",
+      "page": 13,
+      "unit": "percentile rank"
+    },
+    "SPL_THEME3": {
+      "source_name": "SPL_THEME3",
+      "definition": "Sum of series for Racial and Ethnic Minority Status theme",
+      "page": 13,
+      "unit": "sum of percentile ranks"
+    },
+    "RPL_THEME3": {
+      "source_name": "RPL_THEME3",
+      "definition": "Percentile ranking for Racial and Ethnic Minority Status theme",
+      "page": 13,
+      "unit": "percentile rank"
+    },
+    "EPL_MUNIT": {
+      "source_name": "EPL_MUNIT",
+      "definition": "Percentile percentage housing in structures with 10 or more units estimate",
+      "page": 13,
+      "unit": "percentile rank"
+    },
+    "EPL_MOBILE": {
+      "source_name": "EPL_MOBILE",
+      "definition": "Percentile percentage mobile homes estimate",
+      "page": 13,
+      "unit": "percentile rank"
+    },
+    "EPL_CROWD": {
+      "source_name": "EPL_CROWD",
+      "definition": "Percentile percentage households with more people than rooms estimate",
+      "page": 13,
+      "unit": "percentile rank"
+    },
+    "EPL_NOVEH": {
+      "source_name": "EPL_NOVEH",
+      "definition": "Percentile percentage households with no vehicle available estimate",
+      "page": 13,
+      "unit": "percentile rank"
+    },
+    "EPL_GROUPQ": {
+      "source_name": "EPL_GROUPQ",
+      "definition": "Percentile percentage of persons in group quarters estimate",
+      "page": 13,
+      "unit": "percentile rank"
+    },
+    "SPL_THEME4": {
+      "source_name": "SPL_THEME4",
+      "definition": "Sum of series for Housing Type/ Transportation theme",
+      "page": 13,
+      "unit": "sum of percentile ranks"
+    },
+    "RPL_THEME4": {
+      "source_name": "RPL_THEME4",
+      "definition": "Percentile ranking for Housing Type/ Transportation theme",
+      "page": 13,
+      "unit": "percentile rank"
+    },
+    "SPL_THEMES": {
+      "source_name": "SPL_THEMES",
+      "definition": "Sum of series themes",
+      "page": 13,
+      "unit": "sum of percentile ranks"
+    },
+    "RPL_THEMES": {
+      "source_name": "RPL_THEMES",
+      "definition": "Overall percentile ranking",
+      "page": 13,
+      "unit": "percentile rank"
+    },
+    "F_POV150": {
+      "source_name": "F_POV150",
+      "definition": "Flag - the percentage of persons below 150% poverty is in the 90th percentile (1 = yes, 0 = no)",
+      "page": 14,
+      "unit": "flag or count of flags as defined"
+    },
+    "F_UNEMP": {
+      "source_name": "F_UNEMP",
+      "definition": "Flag - the percentage of civilian unemployed is in the 90th percentile (1 = yes, 0 = no)",
+      "page": 14,
+      "unit": "flag or count of flags as defined"
+    },
+    "F_HBURD": {
+      "source_name": "F_HBURD",
+      "definition": "Flag - the percentage of housing cost- burdened occupied housing units is in the 90th percentile (1 = yes, 0 = no)",
+      "page": 14,
+      "unit": "flag or count of flags as defined"
+    },
+    "F_NOHSDP": {
+      "source_name": "F_NOHSDP",
+      "definition": "Flag - the percentage of persons with no high school diploma is in the 90th percentile (1 = yes, 0 = no)",
+      "page": 14,
+      "unit": "flag or count of flags as defined"
+    },
+    "F_UNINSUR": {
+      "source_name": "F_UNINSUR",
+      "definition": "Flag - the percentage of uninsured is in the 90th percentile (1 = yes, 0 = no)",
+      "page": 14,
+      "unit": "flag or count of flags as defined"
+    },
+    "F_THEME1": {
+      "source_name": "F_THEME1",
+      "definition": "Sum of flags for Socioeconomic Status theme",
+      "page": 14,
+      "unit": "flag or count of flags as defined"
+    },
+    "F_AGE65": {
+      "source_name": "F_AGE65",
+      "definition": "Flag - the percentage of persons aged 65 and older is in the 90th percentile (1 = yes, 0 = no)",
+      "page": 14,
+      "unit": "flag or count of flags as defined"
+    },
+    "F_AGE17": {
+      "source_name": "F_AGE17",
+      "definition": "Flag - the percentage of persons aged 17 and younger is in the 90th percentile (1 = yes, 0 = no)",
+      "page": 14,
+      "unit": "flag or count of flags as defined"
+    },
+    "F_DISABL": {
+      "source_name": "F_DISABL",
+      "definition": "Flag - the percentage of persons with a disability is in the 90th percentile (1 = yes, 0 = no)",
+      "page": 14,
+      "unit": "flag or count of flags as defined"
+    },
+    "F_SNGPNT": {
+      "source_name": "F_SNGPNT",
+      "definition": "Flag - the percentage of single-parent households is in the 90th percentile (1 = yes, 0 = no)",
+      "page": 14,
+      "unit": "flag or count of flags as defined"
+    },
+    "F_LIMENG": {
+      "source_name": "F_LIMENG",
+      "definition": "Flag - the percentage those with limited English is in the 90th percentile (1 = yes, 0 = no)",
+      "page": 14,
+      "unit": "flag or count of flags as defined"
+    },
+    "F_THEME2": {
+      "source_name": "F_THEME2",
+      "definition": "Sum of flags for Household Characteristics theme",
+      "page": 14,
+      "unit": "flag or count of flags as defined"
+    },
+    "F_MINRTY": {
+      "source_name": "F_MINRTY",
+      "definition": "Flag - the percentage of minority is in the 90th percentile (1 = yes, 0 = no)",
+      "page": 14,
+      "unit": "flag or count of flags as defined"
+    },
+    "F_THEME3": {
+      "source_name": "F_THEME3",
+      "definition": "Sum of flags for Racial and Ethnic Minority Status theme",
+      "page": 14,
+      "unit": "flag or count of flags as defined"
+    },
+    "F_MUNIT": {
+      "source_name": "F_MUNIT",
+      "definition": "Flag - the percentage of households in multi- unit housing is in the 90th percentile (1 = yes, 0 = no)",
+      "page": 14,
+      "unit": "flag or count of flags as defined"
+    },
+    "F_MOBILE": {
+      "source_name": "F_MOBILE",
+      "definition": "Flag - the percentage of mobile homes is in the 90th percentile (1 = yes, 0 = no)",
+      "page": 14,
+      "unit": "flag or count of flags as defined"
+    },
+    "F_CROWD": {
+      "source_name": "F_CROWD",
+      "definition": "Flag - the percentage of crowded households is in the 90th percentile (1 = yes, 0 = no)",
+      "page": 15,
+      "unit": "flag or count of flags as defined"
+    },
+    "F_NOVEH": {
+      "source_name": "F_NOVEH",
+      "definition": "Flag - the percentage of households with no vehicles is in the 90th percentile (1 = yes, 0 = no)",
+      "page": 15,
+      "unit": "flag or count of flags as defined"
+    },
+    "F_GROUPQ": {
+      "source_name": "F_GROUPQ",
+      "definition": "Flag - the percentage of persons in group quarters is in the 90th percentile (1 = yes, 0 = no)",
+      "page": 15,
+      "unit": "flag or count of flags as defined"
+    },
+    "F_THEME4": {
+      "source_name": "F_THEME4",
+      "definition": "Sum of flags for Housing Type/ Transportation theme",
+      "page": 15,
+      "unit": "flag or count of flags as defined"
+    },
+    "F_TOTAL": {
+      "source_name": "F_TOTAL",
+      "definition": "Sum of flags for the four themes",
+      "page": 15,
+      "unit": "flag or count of flags as defined"
+    },
+    "E_DAYPOP": {
+      "source_name": "E_DAYPOP",
+      "definition": "Adjunct variable - Estimated daytime population, LandScan 2021**",
+      "page": 15,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "E_NOINT": {
+      "source_name": "E_NOINT",
+      "definition": "Adjunct variable - Households without an internet subscription estimate, 2018-2022 ACS",
+      "page": 15,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "M_NOINT": {
+      "source_name": "M_NOINT",
+      "definition": "Adjunct variable - Households without an internet subscription estimate MOE, 2018- 2022 ACS",
+      "page": 15,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "E_AFAM": {
+      "source_name": "E_AFAM",
+      "definition": "Adjunct variable - Black/African American, not Hispanic or Latino persons estimate, 2018-2022 ACS",
+      "page": 15,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "M_AFAM": {
+      "source_name": "M_AFAM",
+      "definition": "Adjunct variable - Black/African American, not Hispanic or Latino persons estimate MOE, 2018-2022 ACS",
+      "page": 15,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "E_HISP": {
+      "source_name": "E_HISP",
+      "definition": "Adjunct variable – Hispanic or Latino persons estimate, 2018-2022 ACS",
+      "page": 15,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "M_HISP": {
+      "source_name": "M_HISP",
+      "definition": "Adjunct variable – Hispanic or Latino persons estimate MOE, 2018-2022 ACS",
+      "page": 15,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "E_ASIAN": {
+      "source_name": "E_ASIAN",
+      "definition": "Adjunct variable – Asian, not Hispanic or Latino persons estimate, 2018-2022 ACS",
+      "page": 15,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "M_ASIAN": {
+      "source_name": "M_ASIAN",
+      "definition": "Adjunct variable – Asian, not Hispanic or Latino persons estimate MOE, 2018-2022 ACS",
+      "page": 15,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "E_AIAN": {
+      "source_name": "E_AIAN",
+      "definition": "Adjunct variable - American Indian or Alaska Native, not Hispanic or Latino persons estimate, 2018-2022 ACS",
+      "page": 15,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "M_AIAN": {
+      "source_name": "M_AIAN",
+      "definition": "Adjunct variable - American Indian or Alaska Native, not Hispanic or Latino persons estimate MOE, 2018-2022 ACS",
+      "page": 15,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "E_NHPI": {
+      "source_name": "E_NHPI",
+      "definition": "Adjunct variable - Native Hawaiian or Other Pacific Islander, not Hispanic or Latino persons estimate, 2018-2022 ACS",
+      "page": 16,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "M_NHPI": {
+      "source_name": "M_NHPI",
+      "definition": "Adjunct variable - Native Hawaiian or Other Pacific Islander, not Hispanic or Latino persons estimate MOE, 2018-2022 ACS",
+      "page": 16,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "E_TWOMORE": {
+      "source_name": "E_TWOMORE",
+      "definition": "Adjunct variable - Two or more races, not Hispanic or Latino persons estimate, 2018- 2022 ACS",
+      "page": 16,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "M_TWOMORE": {
+      "source_name": "M_TWOMORE",
+      "definition": "Adjunct variable - Two or more races, not Hispanic or Latino persons estimate MOE, 2018-2022 ACS",
+      "page": 16,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "E_OTHERRACE": {
+      "source_name": "E_OTHERRACE",
+      "definition": "Adjunct variable - Some other race, not Hispanic or Latino persons estimate, 2018- 2022 ACS",
+      "page": 16,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "M_OTHERRACE": {
+      "source_name": "M_OTHERRACE",
+      "definition": "Adjunct variable - Some other race, not Hispanic or Latino persons estimate MOE, 2018-2022 ACS",
+      "page": 16,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "EP_NOINT": {
+      "source_name": "EP_NOINT",
+      "definition": "Adjunct variable - Percentage of households without an internet subscription estimate, 2018-2022 ACS",
+      "page": 16,
+      "unit": "percent"
+    },
+    "MP_NOINT": {
+      "source_name": "MP_NOINT",
+      "definition": "Adjunct variable - Percentage of households without an internet subscription estimate MOE, 2018-2022 ACS",
+      "page": 16,
+      "unit": "percentage points"
+    },
+    "EP_AFAM": {
+      "source_name": "EP_AFAM",
+      "definition": "Adjunct variable - Percentage of Black/African American, not Hispanic or Latino persons estimate, 2018-2022 ACS",
+      "page": 16,
+      "unit": "percent"
+    },
+    "MP_AFAM": {
+      "source_name": "MP_AFAM",
+      "definition": "Adjunct variable - Percentage of Black/African American, not Hispanic or Latino persons estimate MOE, 2018-2022 ACS",
+      "page": 16,
+      "unit": "percentage points"
+    },
+    "EP_HISP": {
+      "source_name": "EP_HISP",
+      "definition": "Adjunct variable - Percentage of Hispanic or Latino persons estimate, 2018-2022 ACS",
+      "page": 16,
+      "unit": "percent"
+    },
+    "MP_HISP": {
+      "source_name": "MP_HISP",
+      "definition": "Adjunct variable - Percentage of Hispanic or Latino persons estimate MOE, 2018-2022 ACS",
+      "page": 16,
+      "unit": "percentage points"
+    },
+    "EP_ASIAN": {
+      "source_name": "EP_ASIAN",
+      "definition": "Adjunct variable - Percentage of Asian, not Hispanic or Latino persons estimate, 2018- 2022 ACS",
+      "page": 16,
+      "unit": "percent"
+    },
+    "MP_ASIAN": {
+      "source_name": "MP_ASIAN",
+      "definition": "Adjunct variable - Percentage of Asian, not Hispanic or Latino persons estimate MOE, 2018-2022 ACS",
+      "page": 16,
+      "unit": "percentage points"
+    },
+    "EP_AIAN": {
+      "source_name": "EP_AIAN",
+      "definition": "Adjunct variable - Percentage of American Indian or Alaska Native, not Hispanic or Latino persons estimate, 2018-2022 ACS",
+      "page": 17,
+      "unit": "percent"
+    },
+    "MP_AIAN": {
+      "source_name": "MP_AIAN",
+      "definition": "Adjunct variable - Percentage of American Indian or Alaska Native, not Hispanic or Latino persons estimate MOE, 2018-2022 ACS",
+      "page": 17,
+      "unit": "percentage points"
+    },
+    "EP_NHPI": {
+      "source_name": "EP_NHPI",
+      "definition": "Adjunct variable - Percentage of Native Hawaiian or Other Pacific Islander, not Hispanic or Latino persons estimate, 2018- 2022 ACS",
+      "page": 17,
+      "unit": "percent"
+    },
+    "MP_NHPI": {
+      "source_name": "MP_NHPI",
+      "definition": "Adjunct variable - Percentage of Native Hawaiian or Other Pacific Islander, not Hispanic or Latino persons estimate MOE, 2018-2022 ACS",
+      "page": 17,
+      "unit": "percentage points"
+    },
+    "EP_TWOMORE": {
+      "source_name": "EP_TWOMORE",
+      "definition": "Adjunct variable - Percentage of two or more races, not Hispanic or Latino persons estimate, 2018-2022 ACS",
+      "page": 17,
+      "unit": "percent"
+    },
+    "MP_TWOMORE": {
+      "source_name": "MP_TWOMORE",
+      "definition": "Adjunct variable - Percentage of two or more races, not Hispanic or Latino persons estimate MOE, 2018-2022 ACS",
+      "page": 17,
+      "unit": "percentage points"
+    },
+    "EP_OTHERRACE": {
+      "source_name": "EP_OTHERRACE",
+      "definition": "Adjunct variable - Percentage of some other race, not Hispanic or Latino persons estimate, 2018-2022 ACS",
+      "page": 17,
+      "unit": "percent"
+    },
+    "MP_OTHERRACE": {
+      "source_name": "MP_OTHERRACE",
+      "definition": "Adjunct variable - Percentage of some other race, not Hispanic or Latino persons estimate MOE, 2018-2022 ACS",
+      "page": 17,
+      "unit": "percentage points"
+    }
+  },
+  "note": "The documentation describes tract fields. In these county files FIPS identifies a county and AREA_SQMI describes county area."
+}
