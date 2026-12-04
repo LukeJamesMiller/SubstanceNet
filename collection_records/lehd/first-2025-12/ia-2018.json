@@ -1,0 +1,518 @@
+[
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/ia/od/ia_od_aux_JT00_2018.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T17:17:57.366027+00:00",
+    "sha256": "7ba1022dde98315a66383e3d3ab4f23b144403137bdf0737b7725294f54b8416",
+    "file_name": "ia_od_aux_JT00_2018.csv.gz",
+    "file_bytes": 807429,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nIA (Iowa)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2018-01-01",
+    "coverage_end": "2018-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "2f856e6bf17144cdf7a28f2dda004ecaf0fe9434"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 00:30:33 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/ia/od/ia_od_aux_JT00_2018.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T17:17:55.365202+00:00",
+    "publisher_checksum_file_sha256": "b4c93b01ad557e61bd9111bdf627a7e608b33ea712314114350520d8e6b0a091",
+    "publisher_checksum_decompressed_sha256": "bb299826dce54b4d5b18cc6303bfb37160f560eb210a2fb479a0429166b1b051",
+    "block_pair_records": 107687,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2018/ia_od_aux_JT00_2018.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/ia/od/ia_od_aux_JT01_2018.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T17:18:01.366615+00:00",
+    "sha256": "4caa0e22b44af741bcd2dfbed161fe42ac6b7ccde6504c7185f68b363974b979",
+    "file_name": "ia_od_aux_JT01_2018.csv.gz",
+    "file_bytes": 746641,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nIA (Iowa)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2018-01-01",
+    "coverage_end": "2018-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "2f856e6bf17144cdf7a28f2dda004ecaf0fe9434"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 00:30:37 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/ia/od/ia_od_aux_JT01_2018.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T17:17:59.668528+00:00",
+    "publisher_checksum_file_sha256": "fe38fd55489932c1fed0551897ec4c86b62c5a188619c10eb463b3724103af77",
+    "publisher_checksum_decompressed_sha256": "14d0059447f270a2345049395daddb93398810b45639af35cf6adf4393f478f1",
+    "block_pair_records": 99588,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2018/ia_od_aux_JT01_2018.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/ia/od/ia_od_aux_JT02_2018.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T17:18:05.367281+00:00",
+    "sha256": "b4d0c780d5b4867eb93dd0ad87a8d25b818fdcd2457fd268ca4c17a9abb441bc",
+    "file_name": "ia_od_aux_JT02_2018.csv.gz",
+    "file_bytes": 738079,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nIA (Iowa)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2018-01-01",
+    "coverage_end": "2018-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "2f856e6bf17144cdf7a28f2dda004ecaf0fe9434"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 00:30:40 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/ia/od/ia_od_aux_JT02_2018.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T17:18:03.643567+00:00",
+    "publisher_checksum_file_sha256": "f5820420a1a5aca0009684b5469e6e4ed0be7e24e1cf20cdf1864ab4f3305d0e",
+    "publisher_checksum_decompressed_sha256": "a012aa73716633c82c25b940a4dc626506e60a264732942dbbb33e3def4d1859",
+    "block_pair_records": 98518,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2018/ia_od_aux_JT02_2018.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/ia/od/ia_od_aux_JT03_2018.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T17:18:09.367079+00:00",
+    "sha256": "53bdcc6209dcca3033df7943a7a3d1c934aea256f1b77c0e5a8cba766918fa9b",
+    "file_name": "ia_od_aux_JT03_2018.csv.gz",
+    "file_bytes": 682975,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nIA (Iowa)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2018-01-01",
+    "coverage_end": "2018-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "2f856e6bf17144cdf7a28f2dda004ecaf0fe9434"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 00:30:43 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/ia/od/ia_od_aux_JT03_2018.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T17:18:07.615697+00:00",
+    "publisher_checksum_file_sha256": "1bd14232883509be649e33d4de41fa6546b686ab2f3e40ea5a540f70e1290f31",
+    "publisher_checksum_decompressed_sha256": "4a84aac0e1e21cb56440f2bc82f763a6283246eecd06bc26990631f42d37b087",
+    "block_pair_records": 91174,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2018/ia_od_aux_JT03_2018.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/ia/od/ia_od_aux_JT04_2018.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T17:18:13.370919+00:00",
+    "sha256": "9463f822d1416a6bd2dc5b019fa0f48e90e6fe4208dfbb253ce7c806aa3f479e",
+    "file_name": "ia_od_aux_JT04_2018.csv.gz",
+    "file_bytes": 3141,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nIA (Iowa)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2018-01-01",
+    "coverage_end": "2018-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "2f856e6bf17144cdf7a28f2dda004ecaf0fe9434"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 00:30:44 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/ia/od/ia_od_aux_JT04_2018.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T17:18:11.817183+00:00",
+    "publisher_checksum_file_sha256": "7e2b8fa452daf1621905c44b20f3e6fddb42bdd848ef6a5ced06df915cdec391",
+    "publisher_checksum_decompressed_sha256": "039ae5341405ef242dd8e449dea801825cbe0f18c68694c97d5475204bab700d",
+    "block_pair_records": 300,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2018/ia_od_aux_JT04_2018.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/ia/od/ia_od_aux_JT05_2018.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T17:18:17.367069+00:00",
+    "sha256": "841e16eb8c6e9ae66d51a936d6f2d4eb1602b2992a4fb69f2956e99ba4646ac8",
+    "file_name": "ia_od_aux_JT05_2018.csv.gz",
+    "file_bytes": 3096,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nIA (Iowa)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2018-01-01",
+    "coverage_end": "2018-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "2f856e6bf17144cdf7a28f2dda004ecaf0fe9434"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 00:30:44 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/ia/od/ia_od_aux_JT05_2018.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T17:18:15.368970+00:00",
+    "publisher_checksum_file_sha256": "9ab293cad78eea13634a9aa32d5be80df998a321e50bc3776898cb8d31784eb1",
+    "publisher_checksum_decompressed_sha256": "e6132090d66b2b01790e9a3c5350dfaacf3b584b994ec7b010b9b2d229936de7",
+    "block_pair_records": 295,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2018/ia_od_aux_JT05_2018.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/ia/od/ia_od_main_JT00_2018.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T17:18:21.368135+00:00",
+    "sha256": "52f745755387691e082e21d2467ef2a8370e937c6a2686a8aa6501761914cf47",
+    "file_name": "ia_od_main_JT00_2018.csv.gz",
+    "file_bytes": 7643522,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nIA (Iowa)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2018-01-01",
+    "coverage_end": "2018-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "2f856e6bf17144cdf7a28f2dda004ecaf0fe9434"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 00:31:22 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/ia/od/ia_od_main_JT00_2018.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T17:18:19.370256+00:00",
+    "publisher_checksum_file_sha256": "9914e6adcc24b82ce9145752f32c196c71a7e223463e924ee1f94ad243d16e3a",
+    "publisher_checksum_decompressed_sha256": "cebc876b44e558f0d53c2ffbc50b128165106e6a159c46250f803040eea203da",
+    "block_pair_records": 1284173,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2018/ia_od_main_JT00_2018.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/ia/od/ia_od_main_JT01_2018.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T17:18:26.529758+00:00",
+    "sha256": "cb25a2065adc5cadafd484658629fd0a4a2052b6b94f97ca511453fd8620e1ae",
+    "file_name": "ia_od_main_JT01_2018.csv.gz",
+    "file_bytes": 7087475,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nIA (Iowa)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2018-01-01",
+    "coverage_end": "2018-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "2f856e6bf17144cdf7a28f2dda004ecaf0fe9434"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 00:32:02 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/ia/od/ia_od_main_JT01_2018.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T17:18:26.480938+00:00",
+    "publisher_checksum_file_sha256": "3e0f4c7513ba703e163a68394982f09da047de4d0044183edd84aabe36448fe0",
+    "publisher_checksum_decompressed_sha256": "2bb56fc87e0e6156ea42baa6c91fa72b985a4b0f5b3efbb21313cb958bea5ff0",
+    "block_pair_records": 1190656,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2018/ia_od_main_JT01_2018.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/ia/od/ia_od_main_JT02_2018.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T17:18:32.247275+00:00",
+    "sha256": "87b011771a539249880bcef73e801bd918240f59e0ea81b869485243eee9905b",
+    "file_name": "ia_od_main_JT02_2018.csv.gz",
+    "file_bytes": 6622897,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nIA (Iowa)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2018-01-01",
+    "coverage_end": "2018-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "2f856e6bf17144cdf7a28f2dda004ecaf0fe9434"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 00:32:38 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/ia/od/ia_od_main_JT02_2018.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T17:18:32.194390+00:00",
+    "publisher_checksum_file_sha256": "d645d38e702f6159c460fdcc3c8097f061a9c5f5841b502a8c2260920f2c55c3",
+    "publisher_checksum_decompressed_sha256": "2c1dc557e96acc4f2295b55857d0cd7bd9436baec5ddcb7238253c8a79c5376f",
+    "block_pair_records": 1098989,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2018/ia_od_main_JT02_2018.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/ia/od/ia_od_main_JT03_2018.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T17:18:37.031695+00:00",
+    "sha256": "7a8d9adf5a172f393d5839c8407c8481cd01065b430c43f3cc6334ebbcfe332c",
+    "file_name": "ia_od_main_JT03_2018.csv.gz",
+    "file_bytes": 6135228,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nIA (Iowa)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2018-01-01",
+    "coverage_end": "2018-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "2f856e6bf17144cdf7a28f2dda004ecaf0fe9434"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 00:33:13 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/ia/od/ia_od_main_JT03_2018.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T17:18:36.984230+00:00",
+    "publisher_checksum_file_sha256": "626ed8c75177b6172713359ad61f0a714af93a0ce4c4e30a52096850461e7e8f",
+    "publisher_checksum_decompressed_sha256": "4e80b2072842a4e2e54065be773d83bb99b41b31b1abde46b8091f73a10ad8c3",
+    "block_pair_records": 1017589,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2018/ia_od_main_JT03_2018.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/ia/od/ia_od_main_JT04_2018.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T17:18:41.460300+00:00",
+    "sha256": "791c6aef8503f19dfa485c52179eab893255fb6e9f2445eb63da885589e46193",
+    "file_name": "ia_od_main_JT04_2018.csv.gz",
+    "file_bytes": 35235,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nIA (Iowa)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2018-01-01",
+    "coverage_end": "2018-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "2f856e6bf17144cdf7a28f2dda004ecaf0fe9434"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 00:33:16 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/ia/od/ia_od_main_JT04_2018.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T17:18:41.408258+00:00",
+    "publisher_checksum_file_sha256": "cc372e096e0c561a1791db037592460202fc69fb198d4d0d852bce2bfd1e4218",
+    "publisher_checksum_decompressed_sha256": "d6ce29f215dbe563f51a87ead3c66642e2d72dede89b6e0ae849ac34e758528b",
+    "block_pair_records": 6146,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2018/ia_od_main_JT04_2018.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/ia/od/ia_od_main_JT05_2018.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T17:18:45.459998+00:00",
+    "sha256": "c98eed64a8d66d962b805e0ec6643e3ae3194566f034068e4491690c6402a433",
+    "file_name": "ia_od_main_JT05_2018.csv.gz",
+    "file_bytes": 34671,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nIA (Iowa)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2018-01-01",
+    "coverage_end": "2018-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "2f856e6bf17144cdf7a28f2dda004ecaf0fe9434"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 00:33:16 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/ia/od/ia_od_main_JT05_2018.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T17:18:43.478765+00:00",
+    "publisher_checksum_file_sha256": "2eeba53ab0d56789c6cf01901e7ab17a9a173d777c8258e95ec15e6e3d44195d",
+    "publisher_checksum_decompressed_sha256": "33deb606e23afe8f0afce9d473580a493673ad1cacadcbd6d025a148086c066e",
+    "block_pair_records": 6035,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2018/ia_od_main_JT05_2018.csv.gz"
+  }
+]

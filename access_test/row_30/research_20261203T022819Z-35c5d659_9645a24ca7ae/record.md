@@ -103,3 +103,7 @@ The two HHS catalog changes for the 2024 substance use treatment directory point
 ### Q-034 recovery pass
 
 Deferred. The migrated 2024 directory returned HTTP 403 before revealing an Excel link or applicable notices. No historical addresses or facility services were retrieved. Wait for a publisher-confirmed attachment with notices or materially changed access. [Evidence](../research_20261203T210841Z-8a6345a0_37343e1fddc4/supplement.md).
+
+## Owner handoff recovery
+
+[Handoff evidence](../../../collection_records/drive/row-30-directory-leads.json). Four directory workbook names match the owner guide. Worker setup failed before any request (Git worktree add exited 128). Publisher terms and facility files were not verified. Inspect applicable directory notices and unchanged workbooks via permitted access or private staging. Keep directory editions separate from survey years. Result: Deferred.

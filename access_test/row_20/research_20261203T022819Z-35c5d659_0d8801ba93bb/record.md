@@ -89,3 +89,7 @@ The two HHS catalog changes for the 2022 admissions report point to the same SAM
 ### Q-034 recovery pass
 
 Deferred. The 2022 detailed tables and year-specific admissions interface returned HTTP 403. Four HHS metadata replies established neither a permitted attachment nor redistribution terms. Annual state and any published metro admissions counts by primary substance will be absent from the first collection. Wait for an official aggregate attachment with applicable terms or materially changed access. [Request evidence](../research_20261203T210841Z-8a6345a0_2f4ec2a2f2da/supplement.md).
+
+## Owner handoff recovery
+
+[Handoff evidence](../research_20261204T135333Z-0ab42e79_6a749fc0816c/record.md). Three SAMHSA documentation requests returned HTTP 403. The two listed TEDS-A episode packages do not establish access to published admissions aggregates. Obtain applicable terms and a permitted published state or metro aggregate file; do not reconstruct counts from episodes. Result: Deferred.

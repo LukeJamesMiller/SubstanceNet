@@ -67,3 +67,7 @@ Two NBER papers document use of OPTIC policy data. One cites a 2022 edition obta
 ### Q-034 recovery pass
 
 Deferred. The RAND package index and newsletter returned HTTP 403. The USC search timed out. OPTIC package terms remain unverified; the PDAPS non-commercial restriction applies only to PDAPS. State effective dates for Good Samaritan, naloxone, monitoring and medical marijuana laws will be absent from the first collection. Wait for a publisher-confirmed OPTIC package link and notices or changed access. [Request evidence](../research_20261203T210841Z-8a6345a0_def60905ac6e/supplement.md).
+
+## Owner handoff recovery
+
+[Handoff evidence](../research_20261204T135333Z-0ab42e79_c8c849aaa6d5/record.md). Four RAND documentation requests returned HTTP 403. The four listed OPTIC ZIP names do not establish reuse terms or access to originals. Inspect RAND notices from a permitted route, then validate original state policy packages if terms pass. PDAPS restrictions do not decide RAND terms. Result: Deferred.

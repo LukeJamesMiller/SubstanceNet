@@ -27,10 +27,14 @@ The [Drive listing](collection_records/drive/visible-files.json) contains 50 vis
 **CDC buprenorphine and naloxone dispensing rates (row 15):** Both official JSONs were validated from the [owner ZIP](SubstanceNet_Deferred_Source_Recovery.zip), not downloaded from Drive. The [derived tables](snapshots/first-2025-12/row_15/manifest.json) reconstruct all 612 state-year-product records. Neither map supplies 2017, 2018 or 2025. No predecessor is verified. Q-012 applies. No CSV export is due.
 
 1. Stage the remaining ACS 5-year Summary File editions from the [Census directory inventory](collection_records/acs-summary-file/listings/), beginning with 2016. The [2011–2015 predecessor](collection_records/acs-summary-file/first-2025-12/2015/) and [2020–2024 edition](collection_records/acs-summary-file/first-2025-12/2024/) account for 11 staged originals and 22,963,086,767 bytes under Q-031. Both national predecessor geography groups are intact, including 244 empty members in the tract and block-group archive. The parser initially rejected those empty members; the corrected check retained them. County geography and Alabama sequence checks passed locally. Q-038 blocks Release upload, not staging or parsing. No row 47 derived table is complete. Monitor available staging space before retrieving more national archives.
-2. Continue staging LEHD origin-destination files under Q-024. The [staging manifests](collection_records/lehd/first-2025-12/) cover all 600 inventoried 2017 files for 50 workplace jurisdictions (2,844,122,254 compressed bytes). All passed the publisher checksums. These are staged outside Git, not published. Five 2018 jurisdictions (Alabama, Arkansas, Arizona, California and Colorado) add 60 checked originals and 518,378,120 bytes. Of 4,764 inventoried files, 4,104 remain unstaged. The next staging command is `python3 collectors/lehd_origin_destination.py first-2025-12 2025-12`.
+2. Continue staging LEHD origin-destination files under Q-024. The [staging manifests](collection_records/lehd/first-2025-12/) cover all 600 inventoried 2017 files for 50 workplace jurisdictions (2,844,122,254 compressed bytes). All passed the publisher checksums. These are staged outside Git, not published. Fifteen 2018 jurisdictions add 180 checked originals and 1,076,241,717 bytes. Across both years 780 of 4,764 files are staged; 3,984 remain. The next staging command is `python3 collectors/lehd_origin_destination.py first-2025-12 2025-12`.
 3. Continue unblocked selected sources. Use GitHub Release assets for rows 18, 29, 47, 50 and 56 under their source-specific rulings. Do not infer historical observations from current registry entries. Verify new batches locally before moving on.
 
 ## Technical blockers and history
+
+- **SAMHSA Treatment Episode Data Set (row 20):** The [two episode packages and codebook](access_test/row_20/research_20261204T135333Z-0ab42e79_6a749fc0816c/handoff-inventory.json) do not establish a route to published admissions aggregates. The new 2024 report page and two codebook URLs returned HTTP 403. Seek the published tables and applicable terms; do not substitute counts constructed from the episodes.
+- **State drug policy dates (row 25):** The [four RAND OPTIC packages](access_test/row_25/research_20261204T135333Z-0ab42e79_c8c849aaa6d5/handoff-leads.json) match the supplied filenames. All four new RAND documentation requests returned HTTP 403. Applicable notices and original ZIPs are still needed; the PDAPS restriction does not settle RAND use.
+- **SAMHSA treatment facility directories (row 30):** Worker setup stopped at `git worktree add` (exit 128); no source request ran. Coordinator matched four [2022–2025 workbook leads](collection_records/drive/row-30-directory-leads.json) to the guide. It describes 2021–2024 survey years. No workbook, publisher notice or service definition was verified. Check the directory notices first. Each linked inventory gives the public links and private staging destinations for the listed files. The handoff is authorized; it does not establish publisher reuse rights. Do not retry the disallowed Drive attachment route.
 
 - **Drive recovery, rows 19, 34 and 35:** The download host returned HTTP 200 for robots.txt with `Disallow: /`. No original was requested from that host. Row 19 has 12 visible leads; the SAMHSA policy and two methodology URLs returned HTTP 403. Inspect applicable notices before a numerical test. Row 34 has ten visible leads and two HTML viewer replies, not county data. Row 35 has eight visible ZIP names; 2023 is not in the inspected listing. BLS CC0 remains applicable. These three sources remain Deferred. For a private local transfer, copy unchanged originals from the public viewer links to `~/.substancenet-drive/<Drive file ID>/<listed filename>` on the droplet. The [NSDUH handoff inventory](access_test/row_19/research_20261204T135333Z-0ab42e79_a76374f8f7ee/handoff-leads.json), [LAUS handoff inventory](access_test/row_34/research_20261204T135333Z-0ab42e79_08a83762ceb4/laus-drive-leads.json) and [QCEW handoff inventory](access_test/row_35/research_20261204T135333Z-0ab42e79_c3589372b803/inventory.json) give exact filenames, IDs and links. Start with the NSDUH methodology and applicable notices, the LAUS county file with its dictionaries, and the 2017 quarterly QCEW ZIP. A permitted alternative delivery method can also supply the bytes; no new publisher download or storage ruling is requested.
 
@@ -50,22 +54,25 @@ The [Drive listing](collection_records/drive/visible-files.json) contains 50 vis
 
 - **State:** running
 - **Run:** 20261204T135333Z-0ab42e79
-- **Updated (UTC):** 2026-12-04T17:05:32.125812+00:00
+- **Updated (UTC):** 2026-12-04T17:11:11.071840+00:00
 - **Completed work units:** 28
 - **Source progress:** 61/61 investigated; 53 Ready; 7 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 28 includes this checkpoint. Earlier publication operations: 32.
 - **Run report path:** results/20261204T135333Z-0ab42e79.md
-- **Run API estimate:** $24.885204
-- **Project API estimate:** $332.963944
+- **Run API estimate:** $25.609954
+- **Project API estimate:** $333.688694
+
+**Latest source investigations (subject to coordinator review)**
+
+Row 20: complete. The bounded recovery pass is complete. Row 20 remains Deferred. The handoff lists two TEDS-A episode ZIPs and one codebook, but no published aggregate attachment or locally staged copy. The new SAMHSA 2024 aggregate page and both codebook URLs returned HTTP 403. No numerical test ran, no terms were accepted, and the Drive attachment host was not contacted because its robots file disallows access. The record maps filenames, Drive IDs, publisher URLs, and exact private transfer destinations. The next step is to obtain the aggregate product's applicable terms and a permitted original or, for an oversized file, a header receipt. Episode files do not substitute for published state or metropolitan admissions counts.
+Row 25: partial. Row 25 remains Deferred. Four new RAND documentation requests returned HTTP 403, so package-specific reuse terms could not be verified. All four publisher ZIP URLs were matched to exact Drive file IDs and private staging paths. No payload was retrieved or verified, and no private copy was present. The next step is to obtain the RAND notices through a permitted route, then validate unchanged originals through the authorized private handoff if the terms pass. The existing PDAPS finding is unchanged.
+Row 30: error. Worker setup failed: Command '['git', '-C', '/home/substancenet/SubstanceNet', 'worktree', 'add', '--detach', '/home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_worktrees/20261204T135333Z-0ab42e79/row_30_9a0004471017', '2f856e6bf17144cdf7a28f2dda004ecaf0fe9434']' returned non-zero exit status 128.
 
 **Reason**
 
-Git publication succeeded at ea863028. The merge preserved both the owner update and all unit 28 work without rewriting history. The checkout is clean, and main matches origin/main. All 60 staged LEHD files passed size, compressed-hash and publisher-checksum checks. The recovery evidence checks passed for rows 19, 34 and 35; those rows remain Deferred. No Release assets were uploaded.
-
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $75.114796.
+Source workers returned evidence for coordinator review.
 
 **Next action**
 
-Continue staging the remaining 2018 LEHD files. Release publication remains separate from the successful Git push; no new owner credential is requested.
+Review and register the imported evidence; continue with untouched sources.
 
 <!-- substancenet-supervisor-status:end -->

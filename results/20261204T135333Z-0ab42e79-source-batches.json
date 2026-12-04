@@ -175,5 +175,158 @@
     "parallelism": 3,
     "review_required": true,
     "checkpoint_path": "/home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261204T135333Z-0ab42e79/batch_0001.json"
+  },
+  {
+    "results": [
+      {
+        "row": 20,
+        "status": "complete",
+        "summary": "The bounded recovery pass is complete. Row 20 remains Deferred. The handoff lists two TEDS-A episode ZIPs and one codebook, but no published aggregate attachment or locally staged copy. The new SAMHSA 2024 aggregate page and both codebook URLs returned HTTP 403. No numerical test ran, no terms were accepted, and the Drive attachment host was not contacted because its robots file disallows access. The record maps filenames, Drive IDs, publisher URLs, and exact private transfer destinations. The next step is to obtain the aggregate product's applicable terms and a permitted original or, for an oversized file, a header receipt. Episode files do not substitute for published state or metropolitan admissions counts.",
+        "record": "access_test/row_20/research_20261204T135333Z-0ab42e79_6a749fc0816c/record.md",
+        "proposed_questions": [],
+        "api_calls": 8,
+        "review_required": true,
+        "artifact_paths": [
+          "access_test/row_20/research_20261204T135333Z-0ab42e79_6a749fc0816c/aggregate-2024.html",
+          "access_test/row_20/research_20261204T135333Z-0ab42e79_6a749fc0816c/codebook-2006-2023.html",
+          "access_test/row_20/research_20261204T135333Z-0ab42e79_6a749fc0816c/codebook-2024.html",
+          "access_test/row_20/research_20261204T135333Z-0ab42e79_6a749fc0816c/documentation_probe.py",
+          "access_test/row_20/research_20261204T135333Z-0ab42e79_6a749fc0816c/handoff-inventory.json",
+          "access_test/row_20/research_20261204T135333Z-0ab42e79_6a749fc0816c/map_handoff.py",
+          "access_test/row_20/research_20261204T135333Z-0ab42e79_6a749fc0816c/record.md",
+          "access_test/row_20/research_20261204T135333Z-0ab42e79_6a749fc0816c/requests.jsonl"
+        ],
+        "validation_errors": [],
+        "elapsed_seconds": 108.817,
+        "artifacts": [
+          {
+            "path": "access_test/row_20/research_20261204T135333Z-0ab42e79_6a749fc0816c/aggregate-2024.html",
+            "bytes": 118,
+            "sha256": "58bf2215b395dcac74c009aa98701854e43cbe54a1cd3a95fee6a647ca9910d4"
+          },
+          {
+            "path": "access_test/row_20/research_20261204T135333Z-0ab42e79_6a749fc0816c/codebook-2006-2023.html",
+            "bytes": 118,
+            "sha256": "58bf2215b395dcac74c009aa98701854e43cbe54a1cd3a95fee6a647ca9910d4"
+          },
+          {
+            "path": "access_test/row_20/research_20261204T135333Z-0ab42e79_6a749fc0816c/codebook-2024.html",
+            "bytes": 118,
+            "sha256": "58bf2215b395dcac74c009aa98701854e43cbe54a1cd3a95fee6a647ca9910d4"
+          },
+          {
+            "path": "access_test/row_20/research_20261204T135333Z-0ab42e79_6a749fc0816c/documentation_probe.py",
+            "bytes": 3676,
+            "sha256": "5742cbc8d4c2e03c131375c811c7ace2bdcb72385e9c47c21929b74491ae909b"
+          },
+          {
+            "path": "access_test/row_20/research_20261204T135333Z-0ab42e79_6a749fc0816c/handoff-inventory.json",
+            "bytes": 3362,
+            "sha256": "865b7dce08d6a1833acbb2c2c4ea5afbf92dd6dacc697879719e41d419c5026d"
+          },
+          {
+            "path": "access_test/row_20/research_20261204T135333Z-0ab42e79_6a749fc0816c/map_handoff.py",
+            "bytes": 5048,
+            "sha256": "52fb8456f5b949f673985221e7d98c2c4cdf6cc8db03bfab162677234a777793"
+          },
+          {
+            "path": "access_test/row_20/research_20261204T135333Z-0ab42e79_6a749fc0816c/record.md",
+            "bytes": 12671,
+            "sha256": "846eca5b4497790c268eb00e1fc9d35690ba269507e53b11affbd75907a94947"
+          },
+          {
+            "path": "access_test/row_20/research_20261204T135333Z-0ab42e79_6a749fc0816c/requests.jsonl",
+            "bytes": 1409,
+            "sha256": "44ed642020504cee7b415478e1af031ac610e719f1df22305d5d5190548ecc0a"
+          }
+        ],
+        "recovery_path": null
+      },
+      {
+        "row": 25,
+        "status": "partial",
+        "summary": "Row 25 remains Deferred. Four new RAND documentation requests returned HTTP 403, so package-specific reuse terms could not be verified. All four publisher ZIP URLs were matched to exact Drive file IDs and private staging paths. No payload was retrieved or verified, and no private copy was present. The next step is to obtain the RAND notices through a permitted route, then validate unchanged originals through the authorized private handoff if the terms pass. The existing PDAPS finding is unchanged.",
+        "record": "access_test/row_25/research_20261204T135333Z-0ab42e79_c8c849aaa6d5/record.md",
+        "proposed_questions": [],
+        "api_calls": 12,
+        "review_required": true,
+        "artifact_paths": [
+          "access_test/row_25/research_20261204T135333Z-0ab42e79_c8c849aaa6d5/check_handoff.py",
+          "access_test/row_25/research_20261204T135333Z-0ab42e79_c8c849aaa6d5/gsl-pdmp-publication.body",
+          "access_test/row_25/research_20261204T135333Z-0ab42e79_c8c849aaa6d5/handoff-leads.json",
+          "access_test/row_25/research_20261204T135333Z-0ab42e79_c8c849aaa6d5/medical-marijuana-publication.body",
+          "access_test/row_25/research_20261204T135333Z-0ab42e79_c8c849aaa6d5/naloxone-publication.body",
+          "access_test/row_25/research_20261204T135333Z-0ab42e79_c8c849aaa6d5/probe.py",
+          "access_test/row_25/research_20261204T135333Z-0ab42e79_c8c849aaa6d5/record.md",
+          "access_test/row_25/research_20261204T135333Z-0ab42e79_c8c849aaa6d5/requests.jsonl",
+          "access_test/row_25/research_20261204T135333Z-0ab42e79_c8c849aaa6d5/reuse-permissions.body"
+        ],
+        "validation_errors": [],
+        "elapsed_seconds": 144.155,
+        "artifacts": [
+          {
+            "path": "access_test/row_25/research_20261204T135333Z-0ab42e79_c8c849aaa6d5/check_handoff.py",
+            "bytes": 5254,
+            "sha256": "dade8f994f1c95369b9d055b8450b49269d0e201550fca0949f13565b55414cc"
+          },
+          {
+            "path": "access_test/row_25/research_20261204T135333Z-0ab42e79_c8c849aaa6d5/gsl-pdmp-publication.body",
+            "bytes": 919,
+            "sha256": "38f5fa85ad85530f733687f6a4a9fe02904bf708b6531a5d2819bb6fb4429dd3"
+          },
+          {
+            "path": "access_test/row_25/research_20261204T135333Z-0ab42e79_c8c849aaa6d5/handoff-leads.json",
+            "bytes": 2935,
+            "sha256": "78b12c3ec6cb48a7065a443e0ea033a4d3e2bf490549dcf6fe8fe24c1e7846f2"
+          },
+          {
+            "path": "access_test/row_25/research_20261204T135333Z-0ab42e79_c8c849aaa6d5/medical-marijuana-publication.body",
+            "bytes": 919,
+            "sha256": "905ddf4eabd39062a8ffa963d88719c1e9b931ff110be8ed9e026772eb79bebf"
+          },
+          {
+            "path": "access_test/row_25/research_20261204T135333Z-0ab42e79_c8c849aaa6d5/naloxone-publication.body",
+            "bytes": 919,
+            "sha256": "ba7a9a987312cf3593c02dddb3e94f2e0f1cfd46bbb56883ea7b76477d790cfa"
+          },
+          {
+            "path": "access_test/row_25/research_20261204T135333Z-0ab42e79_c8c849aaa6d5/probe.py",
+            "bytes": 4936,
+            "sha256": "f9d6292c8156c2962489d5604e4862600eadba80363f3137da5e31ed8bd2f46c"
+          },
+          {
+            "path": "access_test/row_25/research_20261204T135333Z-0ab42e79_c8c849aaa6d5/record.md",
+            "bytes": 10021,
+            "sha256": "8d6479668f90b6aa425c8c2fbe1d00fb6cd181929c0bb59ef8f4a3b9ba8d2098"
+          },
+          {
+            "path": "access_test/row_25/research_20261204T135333Z-0ab42e79_c8c849aaa6d5/requests.jsonl",
+            "bytes": 1726,
+            "sha256": "00db4600750ac58bc096453a56e601aff198b8df777a3d34681656c71fe41d18"
+          },
+          {
+            "path": "access_test/row_25/research_20261204T135333Z-0ab42e79_c8c849aaa6d5/reuse-permissions.body",
+            "bytes": 919,
+            "sha256": "ed14faa7dee181f635c48c14e73129521d89633724986e8f92a7f9c864b1b7af"
+          }
+        ],
+        "recovery_path": "/home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_worktrees/20261204T135333Z-0ab42e79/row_25_c8c849aaa6d5"
+      },
+      {
+        "row": 30,
+        "status": "error",
+        "summary": "Worker setup failed: Command '['git', '-C', '/home/substancenet/SubstanceNet', 'worktree', 'add', '--detach', '/home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_worktrees/20261204T135333Z-0ab42e79/row_30_9a0004471017', '2f856e6bf17144cdf7a28f2dda004ecaf0fe9434']' returned non-zero exit status 128.",
+        "artifact_paths": [],
+        "api_calls": 0,
+        "elapsed_seconds": 0,
+        "recovery_path": null,
+        "review_required": true
+      }
+    ],
+    "elapsed_seconds": 316.458,
+    "api_calls": 20,
+    "parallelism": 2,
+    "review_required": true,
+    "checkpoint_path": "/home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261204T135333Z-0ab42e79/batch_0002.json"
   }
 ]

@@ -122,8 +122,8 @@
     "record": "access_test/row_20/research_20261203T022819Z-35c5d659_0d8801ba93bb/record.md",
     "result": "Deferred",
     "question_numbers": [],
-    "reason": "The 2022 detailed tables and year-specific admissions interface returned HTTP 403. Four HHS metadata replies established neither a permitted attachment nor redistribution terms.",
-    "next_action": "Wait for an official aggregate attachment with applicable terms or materially changed access."
+    "reason": "Three SAMHSA documentation requests returned HTTP 403. The two listed TEDS-A episode packages do not establish access to published admissions aggregates.",
+    "next_action": "Obtain applicable terms and a permitted published state or metro aggregate file; do not reconstruct counts from episodes."
   },
   "21": {
     "record": "access_test/row_21/research_20261203T022819Z-35c5d659_32f1cda76e12/record.md",
@@ -155,8 +155,8 @@
     "record": "access_test/row_25/research_20261203T022819Z-35c5d659_e81f99eafd70/record.md",
     "result": "Deferred",
     "question_numbers": [],
-    "reason": "The RAND package index and newsletter returned HTTP 403. The USC search timed out. OPTIC package terms remain unverified; the PDAPS non-commercial restriction applies only to PDAPS.",
-    "next_action": "Wait for a publisher-confirmed OPTIC package link and notices or changed access."
+    "reason": "Four RAND documentation requests returned HTTP 403. The four listed OPTIC ZIP names do not establish reuse terms or access to originals.",
+    "next_action": "Inspect RAND notices from a permitted route, then validate original state policy packages if terms pass. PDAPS restrictions do not decide RAND terms."
   },
   "26": {
     "record": "access_test/row_26/research_20261203T022819Z-35c5d659_2880855c15ca/record.md",
@@ -186,8 +186,8 @@
     "record": "access_test/row_30/research_20261203T022819Z-35c5d659_9645a24ca7ae/record.md",
     "result": "Deferred",
     "question_numbers": [],
-    "reason": "The migrated 2024 directory returned HTTP 403 before revealing an Excel link or applicable notices. No historical addresses or facility services were retrieved.",
-    "next_action": "Wait for a publisher-confirmed attachment with notices or materially changed access."
+    "reason": "Four directory workbook names match the owner guide. Worker setup failed before any request (Git worktree add exited 128). Publisher terms and facility files were not verified.",
+    "next_action": "Inspect applicable directory notices and unchanged workbooks via permitted access or private staging. Keep directory editions separate from survey years."
   },
   "31": {
     "record": "access_test/row_31/research_20261203T022819Z-35c5d659_1c657481661a/record.md",
