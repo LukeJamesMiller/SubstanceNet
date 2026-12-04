@@ -66,22 +66,22 @@ The [Drive listing](collection_records/drive/visible-files.json) contains 50 vis
 
 - **State:** running
 - **Run:** 20261204T135333Z-0ab42e79
-- **Updated (UTC):** 2026-12-04T18:02:51.879760+00:00
-- **Completed work units:** 31
+- **Updated (UTC):** 2026-12-04T18:05:07.107381+00:00
+- **Completed work units:** 32
 - **Source progress:** 61/61 investigated; 53 Ready; 7 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 31 includes this checkpoint. Earlier publication operations: 36.
+- **Ordinary work published:** The normal checked publication for unit 32 includes this checkpoint. Earlier publication operations: 37.
 - **Run report path:** results/20261204T135333Z-0ab42e79.md
-- **Run API estimate:** $27.489408
-- **Project API estimate:** $335.568148
+- **Run API estimate:** $28.363113
+- **Project API estimate:** $336.441853
 
 **Reason**
 
-Fixed the failed Git publication. Merge 24ae91f3 preserved both the local work and the owner's two new commits without rewriting history. Post-merge checks passed for all 300 newly staged LEHD files, and checked publication to main succeeded. The originals remain staged, not published as Release assets.
+Recorded collection status and responsibility for all 53 selected sources: 15 complete, 33 in progress, one blocked and four not started. Transferred seven BLS dictionaries from the owner’s Drive folder. All seven passed size, SHA-256 and table-width checks (442,061 bytes total). Row 34 remains Deferred: the dictionaries do not establish county-month observations. No action is required from Luke for this batch.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $72.510592.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $71.636887.
 
 **Next action**
 
-Build the collection progress table for all 53 selected sources from existing records, then resume the authorized Drive handoff transfers and record their actual outcomes.
+Test the BLS series dictionary and county attachment through the authorized Drive route, using a header-only check for an oversized file. Continue independent recovery work on the other supplied sources.
 
 <!-- substancenet-supervisor-status:end -->
