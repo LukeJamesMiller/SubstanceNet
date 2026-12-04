@@ -68,22 +68,22 @@ The [Drive listing](collection_records/drive/visible-files.json) contains 50 vis
 
 - **State:** running
 - **Run:** 20261204T135333Z-0ab42e79
-- **Updated (UTC):** 2026-12-04T18:13:07.860157+00:00
-- **Completed work units:** 34
+- **Updated (UTC):** 2026-12-04T18:15:59.223204+00:00
+- **Completed work units:** 35
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 34 includes this checkpoint. Earlier publication operations: 39.
+- **Ordinary work published:** The normal checked publication for unit 35 includes this checkpoint. Earlier publication operations: 40.
 - **Run report path:** results/20261204T135333Z-0ab42e79.md
-- **Run API estimate:** $30.501830
-- **Project API estimate:** $338.580570
+- **Run API estimate:** $31.348910
+- **Project API estimate:** $339.427650
 
 **Reason**
 
-Registered eight BLS quarterly employment and wage archives for 2017–2022 and 2024–2025. The snapshot indexes 3,253,209,137 bytes of Drive-hosted originals. All eight local copies matched their recorded sizes and hashes. The Autauga County files contained all four quarters in each edition; this does not establish nationwide coverage. The 2023 archive, predecessor release, and national derived tables remain outstanding. No action is required from Luke.
+Registered nine Drive-hosted BLS originals and verified their sizes and SHA-256 hashes. Reconstructed all 6,154,704 county labor force observations, preserving annual averages, preliminary flags, footnotes and 13,844 unavailable values. Row 34 remains In progress: the predecessor release date and county geography vintage are unverified. No action is required from Luke.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $69.498170.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $68.651090.
 
 **Next action**
 
-Parse the staged BLS Local Area Unemployment Statistics county file for row 34, preserving footnotes and distinguishing monthly observations from annual averages.
+Parse the registered row 35 quarterly employment and wage archives in disk-bounded partitions, preserving disclosure codes and checking reconstructed records against each original.
 
 <!-- substancenet-supervisor-status:end -->
