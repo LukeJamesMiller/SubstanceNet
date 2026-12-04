@@ -1,0 +1,19 @@
+{
+  "features_by_edition": {
+    "2016/2016-01-01": 399,
+    "2017/2017-01-01": 396,
+    "2018/2018-01-01": 393,
+    "2019/2019-01-01": 394,
+    "2020/2020-01-01": 384,
+    "2021/2021-01-01": 385,
+    "2022/2023-01-01": 384,
+    "2022/2022-01-01": 383
+  },
+  "flags": {
+    "observed": 168635,
+    "missing_in_source": 43389
+  },
+  "explicit_suppression_markers": "none documented for the boundary layer",
+  "time": "YEAR and VINTAGE_DATE are separate source fields, not an observation interval. Period bounds are empty.",
+  "geography": "Codes are native identifiers. A polygon is not proof of a Point-in-Time report. Preserve repeated codes and source placeholders. No county overlay was computed."
+}

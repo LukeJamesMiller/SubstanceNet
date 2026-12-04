@@ -1,0 +1,476 @@
+{
+  "OBJECTID": {
+    "source_name": "OBJECTID",
+    "alias": "OBJECTID",
+    "source_type": "esriFieldTypeOID",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "COCNAME": {
+    "source_name": "COCNAME",
+    "alias": "COCNAME",
+    "source_type": "esriFieldTypeString",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "STUSAB": {
+    "source_name": "STUSAB",
+    "alias": "STUSAB",
+    "source_type": "esriFieldTypeString",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "COCNUM": {
+    "source_name": "COCNUM",
+    "alias": "COCNUM",
+    "source_type": "esriFieldTypeString",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "STATE_NAME": {
+    "source_name": "STATE_NAME",
+    "alias": "STATE_NAME",
+    "source_type": "esriFieldTypeString",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "STATUS": {
+    "source_name": "STATUS",
+    "alias": "STATUS",
+    "source_type": "esriFieldTypeString",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "NEEDSTATUS": {
+    "source_name": "NEEDSTATUS",
+    "alias": "NEEDSTATUS",
+    "source_type": "esriFieldTypeString",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "PPRN": {
+    "source_name": "PPRN",
+    "alias": "PPRN",
+    "source_type": "esriFieldTypeInteger",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "ES_CN_HWACW": {
+    "source_name": "ES_CN_HWACW",
+    "alias": "ES_CN_HWACW",
+    "source_type": "esriFieldTypeInteger",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "ES_CN_HWOA_TOT": {
+    "source_name": "ES_CN_HWOA_TOT",
+    "alias": "ES_CN_HWOA_TOT",
+    "source_type": "esriFieldTypeInteger",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "ES_CN_HWOC": {
+    "source_name": "ES_CN_HWOC",
+    "alias": "ES_CN_HWOC",
+    "source_type": "esriFieldTypeSmallInteger",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "ES_CN_VET": {
+    "source_name": "ES_CN_VET",
+    "alias": "ES_CN_VET",
+    "source_type": "esriFieldTypeSmallInteger",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "ES_VSO_HWAC_TOT": {
+    "source_name": "ES_VSO_HWAC_TOT",
+    "alias": "ES_VSO_HWAC_TOT",
+    "source_type": "esriFieldTypeSmallInteger",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "ES_VSO_HWOA_TOT": {
+    "source_name": "ES_VSO_HWOA_TOT",
+    "alias": "ES_VSO_HWOA_TOT",
+    "source_type": "esriFieldTypeSmallInteger",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "ES_VSO_HWOC_TOT": {
+    "source_name": "ES_VSO_HWOC_TOT",
+    "alias": "ES_VSO_HWOC_TOT",
+    "source_type": "esriFieldTypeSmallInteger",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "ES_VSO_VET_TOT": {
+    "source_name": "ES_VSO_VET_TOT",
+    "alias": "ES_VSO_VET_TOT",
+    "source_type": "esriFieldTypeSmallInteger",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "TH_CN_HWAC_TOT": {
+    "source_name": "TH_CN_HWAC_TOT",
+    "alias": "TH_CN_HWAC_TOT",
+    "source_type": "esriFieldTypeSmallInteger",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "TH_CN_HWOA": {
+    "source_name": "TH_CN_HWOA",
+    "alias": "TH_CN_HWOA",
+    "source_type": "esriFieldTypeSmallInteger",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "TH_CN_HWOC": {
+    "source_name": "TH_CN_HWOC",
+    "alias": "TH_CN_HWOC",
+    "source_type": "esriFieldTypeSmallInteger",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "TH_CN_VET": {
+    "source_name": "TH_CN_VET",
+    "alias": "TH_CN_VET",
+    "source_type": "esriFieldTypeSmallInteger",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "RRH_CN_HWAC_TOT": {
+    "source_name": "RRH_CN_HWAC_TOT",
+    "alias": "RRH_CN_HWAC_TOT",
+    "source_type": "esriFieldTypeSmallInteger",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "RRH_CN_HWOA": {
+    "source_name": "RRH_CN_HWOA",
+    "alias": "RRH_CN_HWOA",
+    "source_type": "esriFieldTypeSmallInteger",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "RRH_CN_HWOC": {
+    "source_name": "RRH_CN_HWOC",
+    "alias": "RRH_CN_HWOC",
+    "source_type": "esriFieldTypeSmallInteger",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "RRH_CN_VET": {
+    "source_name": "RRH_CN_VET",
+    "alias": "RRH_CN_VET",
+    "source_type": "esriFieldTypeSmallInteger",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "PSH_CN_HWAC_TOT": {
+    "source_name": "PSH_CN_HWAC_TOT",
+    "alias": "PSH_CN_HWAC_TOT",
+    "source_type": "esriFieldTypeInteger",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "PSH_CN_HWOA": {
+    "source_name": "PSH_CN_HWOA",
+    "alias": "PSH_CN_HWOA",
+    "source_type": "esriFieldTypeInteger",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "PSH_CN_HWOC": {
+    "source_name": "PSH_CN_HWOC",
+    "alias": "PSH_CN_HWOC",
+    "source_type": "esriFieldTypeSmallInteger",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "PSH_CN_VET": {
+    "source_name": "PSH_CN_VET",
+    "alias": "PSH_CN_VET",
+    "source_type": "esriFieldTypeSmallInteger",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "PSH_CN_CH": {
+    "source_name": "PSH_CN_CH",
+    "alias": "PSH_CN_CH",
+    "source_type": "esriFieldTypeSmallInteger",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "PSH_U_HWAC_TOT": {
+    "source_name": "PSH_U_HWAC_TOT",
+    "alias": "PSH_U_HWAC_TOT",
+    "source_type": "esriFieldTypeSmallInteger",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "PSH_U_HWOA": {
+    "source_name": "PSH_U_HWOA",
+    "alias": "PSH_U_HWOA",
+    "source_type": "esriFieldTypeSmallInteger",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "PSH_U_HWOC": {
+    "source_name": "PSH_U_HWOC",
+    "alias": "PSH_U_HWOC",
+    "source_type": "esriFieldTypeSmallInteger",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "PSH_U_VET": {
+    "source_name": "PSH_U_VET",
+    "alias": "PSH_U_VET",
+    "source_type": "esriFieldTypeSmallInteger",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "PSH_U_CH": {
+    "source_name": "PSH_U_CH",
+    "alias": "PSH_U_CH",
+    "source_type": "esriFieldTypeSmallInteger",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "SH_CN_HWOA": {
+    "source_name": "SH_CN_HWOA",
+    "alias": "SH_CN_HWOA",
+    "source_type": "esriFieldTypeSmallInteger",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "SH_CN_HWOC": {
+    "source_name": "SH_CN_HWOC",
+    "alias": "SH_CN_HWOC",
+    "source_type": "esriFieldTypeSmallInteger",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "SH_CN_VET": {
+    "source_name": "SH_CN_VET",
+    "alias": "SH_CN_VET",
+    "source_type": "esriFieldTypeSmallInteger",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "SH_PERS_HWOA": {
+    "source_name": "SH_PERS_HWOA",
+    "alias": "SH_PERS_HWOA",
+    "source_type": "esriFieldTypeInteger",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "UNSH_PERS_HWOA": {
+    "source_name": "UNSH_PERS_HWOA",
+    "alias": "UNSH_PERS_HWOA",
+    "source_type": "esriFieldTypeInteger",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "SH_PERS_HWOC": {
+    "source_name": "SH_PERS_HWOC",
+    "alias": "SH_PERS_HWOC",
+    "source_type": "esriFieldTypeSmallInteger",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "UNSH_PERS_HWOC": {
+    "source_name": "UNSH_PERS_HWOC",
+    "alias": "UNSH_PERS_HWOC",
+    "source_type": "esriFieldTypeSmallInteger",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "SH_PERS_HWAC": {
+    "source_name": "SH_PERS_HWAC",
+    "alias": "SH_PERS_HWAC",
+    "source_type": "esriFieldTypeInteger",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "UNSH_PERS_HWAC": {
+    "source_name": "UNSH_PERS_HWAC",
+    "alias": "UNSH_PERS_HWAC",
+    "source_type": "esriFieldTypeSmallInteger",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "SH_CH": {
+    "source_name": "SH_CH",
+    "alias": "SH_CH",
+    "source_type": "esriFieldTypeSmallInteger",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "UNSH_CH": {
+    "source_name": "UNSH_CH",
+    "alias": "UNSH_CH",
+    "source_type": "esriFieldTypeSmallInteger",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "SH_UY": {
+    "source_name": "SH_UY",
+    "alias": "SH_UY",
+    "source_type": "esriFieldTypeSmallInteger",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "UNSH_UY": {
+    "source_name": "UNSH_UY",
+    "alias": "UNSH_UY",
+    "source_type": "esriFieldTypeSmallInteger",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "SH_VETS": {
+    "source_name": "SH_VETS",
+    "alias": "SH_VETS",
+    "source_type": "esriFieldTypeSmallInteger",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "UNSH_VETS": {
+    "source_name": "UNSH_VETS",
+    "alias": "UNSH_VETS",
+    "source_type": "esriFieldTypeSmallInteger",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "STATE": {
+    "source_name": "STATE",
+    "alias": "STATE",
+    "source_type": "esriFieldTypeString",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "CONTACT_TYPE": {
+    "source_name": "CONTACT_TYPE",
+    "alias": "Contact_Type",
+    "source_type": "esriFieldTypeString",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "PREFIX": {
+    "source_name": "PREFIX",
+    "alias": "Prefix",
+    "source_type": "esriFieldTypeString",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "FIRST_NAME": {
+    "source_name": "FIRST_NAME",
+    "alias": "First_Name",
+    "source_type": "esriFieldTypeString",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "LAST_NAME": {
+    "source_name": "LAST_NAME",
+    "alias": "Last_Name",
+    "source_type": "esriFieldTypeString",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "SUFFIX": {
+    "source_name": "SUFFIX",
+    "alias": "Suffix",
+    "source_type": "esriFieldTypeString",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "TITLE": {
+    "source_name": "TITLE",
+    "alias": "Title",
+    "source_type": "esriFieldTypeString",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "PRIMARY_PHONE": {
+    "source_name": "PRIMARY_PHONE",
+    "alias": "Primary_Phone",
+    "source_type": "esriFieldTypeString",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "PRIMARY_PHONE_EXT": {
+    "source_name": "PRIMARY_PHONE_EXT",
+    "alias": "Primary_Phone_Ext",
+    "source_type": "esriFieldTypeInteger",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "FAX": {
+    "source_name": "FAX",
+    "alias": "Fax",
+    "source_type": "esriFieldTypeString",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "EMAIL_ADDRESS": {
+    "source_name": "EMAIL_ADDRESS",
+    "alias": "Email_Address",
+    "source_type": "esriFieldTypeString",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "YEAR": {
+    "source_name": "YEAR",
+    "alias": "YEAR",
+    "source_type": "esriFieldTypeString",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "SHAPE.AREA": {
+    "source_name": "SHAPE.AREA",
+    "alias": "SHAPE.AREA",
+    "source_type": "esriFieldTypeDouble",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "SHAPE.LEN": {
+    "source_name": "SHAPE.LEN",
+    "alias": "SHAPE.LEN",
+    "source_type": "esriFieldTypeDouble",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "PPRN_AMT": {
+    "source_name": "PPRN_AMT",
+    "alias": "PPRN_AMT",
+    "source_type": "esriFieldTypeDouble",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "VINTAGE_DATE": {
+    "source_name": "VINTAGE_DATE",
+    "alias": "VINTAGE_DATE",
+    "source_type": "esriFieldTypeDate",
+    "definition": "not stated in query schema",
+    "unit": "milliseconds since Unix epoch"
+  },
+  "COC_SH_COUNT": {
+    "source_name": "COC_SH_COUNT",
+    "alias": "COC_SH_COUNT",
+    "source_type": "esriFieldTypeInteger",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "COC_UNSH_COUNT": {
+    "source_name": "COC_UNSH_COUNT",
+    "alias": "COC_UNSH_COUNT",
+    "source_type": "esriFieldTypeInteger",
+    "definition": "not stated in query schema",
+    "unit": "not stated in query schema"
+  },
+  "geometry": {
+    "source_name": "geometry",
+    "definition": "Unmodified rings object in the HUD query response",
+    "unit": "EPSG:3857 coordinate metres"
+  }
+}

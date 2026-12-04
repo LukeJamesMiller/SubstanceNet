@@ -1,0 +1,58 @@
+{
+  "source_row": 5,
+  "source_name": "HUD Continuum of Care boundary files",
+  "source_address": "https://egis.hud.gov/arcgis/rest/services/cart/CARTMapService/MapServer/4/query?where=YEAR%3D%272022%27&outFields=%2A&returnGeometry=true&orderByFields=OBJECTID+ASC&resultRecordCount=24&resultOffset=552&f=json",
+  "request": {
+    "where": "YEAR='2022'",
+    "outFields": "*",
+    "returnGeometry": "true",
+    "orderByFields": "OBJECTID ASC",
+    "resultRecordCount": 24,
+    "resultOffset": 552,
+    "f": "json"
+  },
+  "retrieved_utc": "2026-12-04T14:23:24.523924+00:00",
+  "sha256": "6da5ccf48e5f8510d99c1cc7d0b96a96306235edd49040311f5b4a4c5db907ed",
+  "file_name": "cart-2022-offset-0552.json",
+  "file_bytes": 18408490,
+  "release": "HUD CART YEAR=2022",
+  "status_in_source": "not stated",
+  "terms_file": [
+    {
+      "path": "access_test/row_05/evidence/hud-govern.pdf",
+      "sha256": "27a2d9568da1953bcad8347d1ba7a635474bfd075627f595d7f8efe7cf329a9a",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_05/evidence/hud-pub.pdf",
+      "sha256": "a3c7695daad70e117c64d3522fe4855e1689ccde744e7dbe88258e7cecdf12f8",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_05/evidence/egis-robots.txt",
+      "sha256": "dc1d54dab6ec8c00f70137927504e4f222c8395f10760b6beecfcfa94e08249f",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_05/evidence/cart-info.txt",
+      "sha256": "6c2e32218b441cb8364582c67f75a2ec07adba61578d43d204ed1434fed00a41",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_05/evidence/cart-metadata-srv.txt",
+      "sha256": "cd746fddc63794f68c918a8801f7c8fffea80c48563f1704ed7ec355f97159eb",
+      "accepted": false
+    }
+  ],
+  "native_geography": "Continuum of Care",
+  "native_time_step": "annual boundary edition",
+  "coverage_start": "2022",
+  "coverage_end": "2022",
+  "collector": {
+    "path": "collectors/hud_coc_history.py",
+    "commit": "35b06a00598962b51051d2f069aae58307fbe551"
+  },
+  "snapshot": "first-2025-12",
+  "manual_steps": "none",
+  "notes": "Source: HUD. YEAR is a boundary label, not a validity interval. VINTAGE_DATE is preserved on each feature."
+}
