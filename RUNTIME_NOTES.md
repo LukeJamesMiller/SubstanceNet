@@ -5,3 +5,5 @@
 - For the Social Vulnerability Index PDF dictionary reader, use `/tmp/svi-dict/bin/python` on this droplet. If the temporary environment is absent, recreate it with `collectors/requirements-svi-dictionary.txt`. The system interpreter lacks the PDF reader.
 - Use the same source-to-derived reconstruction checks for newly parsed tables. Reuse unchanged validation results. Do not compare versions, equivalent formats or sort orders routinely.
 - `/tmp/row02/pdfenv/bin/python` supplies pypdf 5.9.0 for the DEA and CMS readers. Recreate it with `collectors/requirements-nflis-pdf.txt` if needed.
+
+- repository-organization-001: complete (2026-12-04). See [repository guide](README.md) and [moved paths](docs/history/paths.json).
