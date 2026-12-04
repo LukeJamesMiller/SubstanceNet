@@ -230,5 +230,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 9,
+    "completed_utc": "2026-12-04T01:44:27.012139+00:00",
+    "status": "continue",
+    "work_category": "parsing",
+    "source_rows": [
+      58
+    ],
+    "detail": "Reconstructed all 264,172 records in the three 2010\u20132014 ACS county migration workbooks on household characteristics. Preserved 520,210 unavailable cells and the publisher\u2019s suppression notes without inferring omitted flows. Local integrity checks passed for all 624 row 58 files. No owner action is needed.",
+    "elapsed_seconds": 237.427,
+    "api_calls": 13,
+    "model_cost_usd": 1.252856,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 300.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 10.9924008,
+      "project_usd": 249.6834352,
+      "remaining_usd": 50.31656480000001,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

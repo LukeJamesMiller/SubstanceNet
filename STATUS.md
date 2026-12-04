@@ -314,22 +314,22 @@ All eight Deferred rows await new official routes or changed access. No individu
 
 - **State:** running
 - **Run:** 20261204T004405Z-4a021f56
-- **Updated (UTC):** 2026-12-04T01:39:35.781127+00:00
-- **Completed work units:** 8
+- **Updated (UTC):** 2026-12-04T01:44:27.012139+00:00
+- **Completed work units:** 9
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 8 includes this checkpoint. Earlier publication operations: 7.
+- **Ordinary work published:** The normal checked publication for unit 9 includes this checkpoint. Earlier publication operations: 8.
 - **Run report path:** results/20261204T004405Z-4a021f56.md
-- **Run API estimate:** $9.739545
-- **Project API estimate:** $248.430579
+- **Run API estimate:** $10.992401
+- **Project API estimate:** $249.683435
 
 **Reason**
 
-Reconstructed all 1,900,335 records in seven ACS county-to-county migration workbooks by previous residence. The tables preserve 2,917,328 unavailable cells and 6,990 unlabeled Puerto Rico values without treating them as migration flows. Source-to-derived reconstruction passed on all 364 worksheets. Local manifest, hash and sidecar checks passed for 459 row 58 files. No new download or owner action was required.
+Reconstructed all 264,172 records in the three 2010–2014 ACS county migration workbooks on household characteristics. Preserved 520,210 unavailable cells and the publisher’s suppression notes without inferring omitted flows. Local integrity checks passed for all 624 row 58 files. No owner action is needed.
 
-Configured run cap $100.0; cumulative project cap $300.0; remaining estimated allowance $51.569421.
+Configured run cap $100.0; cumulative project cap $300.0; remaining estimated allowance $50.316565.
 
 **Next action**
 
-Parse the seven characteristic-specific migration workbooks, preserving their category codes, margins of error and suppression notes.
+Parse the four 2011–2015 migration workbooks by sex, age, race and Hispanic origin, preserving remainder-of-state origins separately from counties.
 
 <!-- substancenet-supervisor-status:end -->
