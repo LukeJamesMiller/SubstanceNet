@@ -322,22 +322,22 @@ All eight Deferred rows await new official routes or changed access. No individu
 
 - **State:** running
 - **Run:** 20261204T023610Z-c35c31ab
-- **Updated (UTC):** 2026-12-04T04:03:22.391924+00:00
-- **Completed work units:** 28
+- **Updated (UTC):** 2026-12-04T04:13:28.685941+00:00
+- **Completed work units:** 29
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 28 includes this checkpoint. Earlier publication operations: 28.
+- **Ordinary work published:** The normal checked publication for unit 29 includes this checkpoint. Earlier publication operations: 29.
 - **Run report path:** results/20261204T023610Z-c35c31ab.md
-- **Run API estimate:** $34.719498
-- **Project API estimate:** $293.173716
+- **Run API estimate:** $36.014471
+- **Project API estimate:** $294.468689
 
 **Reason**
 
-Reconstructed all 1,014,866 county demographic records from Census Vintages 2015 and 2016. All 74,085,218 population counts were numeric, with no missing or suppressed cells. Original hashes, source-to-derived reconstruction, release-year county roster checks, and scoped manifest verification passed. Neither layout states a county boundary vintage; none was inferred.
+Reconstructed all 1,970,034 records in the Census Vintage 2017–2019 county demographic files from 80 long-table partitions. All 143,812,482 population counts were numeric; none was missing or suppressed. Every county identifier matched its release-year roster, though the layouts do not establish the boundary year. Local manifest verification passed for all 1,217 row 2 files.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $65.280502.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $63.985529.
 
 **Next action**
 
-Parse the Vintage 2017–2019 joint demographic files using their saved edition-specific layouts. Six earlier-series files remain unparsed in total.
+Parse the two Vintage 2020 demographic products and the separate 2010–2020 intercensal series using their own layouts. Preserve the published Alaska X markers and verify each table against its original.
 
 <!-- substancenet-supervisor-status:end -->
