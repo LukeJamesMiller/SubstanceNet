@@ -1,0 +1,518 @@
+[
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/mi/od/mi_od_aux_JT00_2017.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T15:45:58.388555+00:00",
+    "sha256": "044a9738c7950e76067584b260eb5eed9beef5390cfeb6fd40ec1dae4a6ef202",
+    "file_name": "mi_od_aux_JT00_2017.csv.gz",
+    "file_bytes": 612127,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nMI (Michigan)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2017-01-01",
+    "coverage_end": "2017-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "a892267dfd02969e397369bbe04995c54d042bea"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 02:34:58 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/mi/od/mi_od_aux_JT00_2017.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T15:45:56.391219+00:00",
+    "publisher_checksum_file_sha256": "13dd950ec1b5245acd606ba2400a05be8a537b185f62a65ea43d171aa03c065a",
+    "publisher_checksum_decompressed_sha256": "71306623d8ea59313d545c5330d453691ac188c1a8697a98367e4dcaac279159",
+    "block_pair_records": 70124,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2017/mi_od_aux_JT00_2017.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/mi/od/mi_od_aux_JT01_2017.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T15:46:02.393025+00:00",
+    "sha256": "6ea270ff46703700a9fe39c5e1976a20a69d5aa50eaea1b5a1d851a3f6c86e6a",
+    "file_name": "mi_od_aux_JT01_2017.csv.gz",
+    "file_bytes": 571859,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nMI (Michigan)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2017-01-01",
+    "coverage_end": "2017-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "a892267dfd02969e397369bbe04995c54d042bea"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 02:35:01 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/mi/od/mi_od_aux_JT01_2017.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T15:46:00.785690+00:00",
+    "publisher_checksum_file_sha256": "7f1f1cafb0cb87f69b57e22d4385a31f75d1de286d1dffc467934d92cc87aff4",
+    "publisher_checksum_decompressed_sha256": "ebacb3f63177bb539c5791ddbce45d83cc0cf8c753a2f1c4060da936ccb3911a",
+    "block_pair_records": 65436,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2017/mi_od_aux_JT01_2017.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/mi/od/mi_od_aux_JT02_2017.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T15:46:06.384718+00:00",
+    "sha256": "b01f87287c65e3b60b60c0a765bdfa373e22c5ab2265c559daaada298f83afdb",
+    "file_name": "mi_od_aux_JT02_2017.csv.gz",
+    "file_bytes": 534650,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nMI (Michigan)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2017-01-01",
+    "coverage_end": "2017-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "a892267dfd02969e397369bbe04995c54d042bea"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 02:35:04 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/mi/od/mi_od_aux_JT02_2017.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T15:46:04.609217+00:00",
+    "publisher_checksum_file_sha256": "3ce80fb6bfe30f651582d19b274509a19853731af0be9a4e88fbf97d60a28461",
+    "publisher_checksum_decompressed_sha256": "e0009fc39b84d89eb984b15c550925447202acec3781174d92b73069f99f81c7",
+    "block_pair_records": 60060,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2017/mi_od_aux_JT02_2017.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/mi/od/mi_od_aux_JT03_2017.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T15:46:10.391602+00:00",
+    "sha256": "c5ee65b363973a9eccbccfc7ea9660171437fc04921cb226c0a200c7432bdef8",
+    "file_name": "mi_od_aux_JT03_2017.csv.gz",
+    "file_bytes": 499460,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nMI (Michigan)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2017-01-01",
+    "coverage_end": "2017-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "a892267dfd02969e397369bbe04995c54d042bea"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 02:35:07 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/mi/od/mi_od_aux_JT03_2017.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T15:46:08.713100+00:00",
+    "publisher_checksum_file_sha256": "c16d3311d7056202bd8e37260697098519e7fae92fbc5dc07e1117d85e6d6c19",
+    "publisher_checksum_decompressed_sha256": "7d3f41e792b76d69810379c37fb94d47092f7713e6d498b737c6a396ec9b059e",
+    "block_pair_records": 56081,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2017/mi_od_aux_JT03_2017.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/mi/od/mi_od_aux_JT04_2017.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T15:46:14.396211+00:00",
+    "sha256": "e78cf03873e70b310ee3b03529695ee84b5d3cc593b6dac742a64e33adf40d05",
+    "file_name": "mi_od_aux_JT04_2017.csv.gz",
+    "file_bytes": 4539,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nMI (Michigan)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2017-01-01",
+    "coverage_end": "2017-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "a892267dfd02969e397369bbe04995c54d042bea"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 02:35:08 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/mi/od/mi_od_aux_JT04_2017.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T15:46:12.597526+00:00",
+    "publisher_checksum_file_sha256": "1c74a639565fea3532a9ceeba9a493e81df95682b7a9f029de301ecbe9ef1be1",
+    "publisher_checksum_decompressed_sha256": "f8a71499651890e2b6a8eeed6fda8e81361a962af7c727a61904b062cd43373f",
+    "block_pair_records": 500,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2017/mi_od_aux_JT04_2017.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/mi/od/mi_od_aux_JT05_2017.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T15:46:18.394196+00:00",
+    "sha256": "c8e4ac15ed119b8deed5fe5594212a540001a6258ae1e54aecb1e6f6876d1b90",
+    "file_name": "mi_od_aux_JT05_2017.csv.gz",
+    "file_bytes": 4491,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nMI (Michigan)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2017-01-01",
+    "coverage_end": "2017-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "a892267dfd02969e397369bbe04995c54d042bea"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 02:35:08 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/mi/od/mi_od_aux_JT05_2017.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T15:46:16.396221+00:00",
+    "publisher_checksum_file_sha256": "b607b5c1965eaf0c28e7c0596199d14fe885e710583cc7236ed4df67b0499612",
+    "publisher_checksum_decompressed_sha256": "81c54dad61028f933d8655ffa0e009c4c3d2944675da01764def68dcd12ffae4",
+    "block_pair_records": 494,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2017/mi_od_aux_JT05_2017.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/mi/od/mi_od_main_JT00_2017.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T15:46:22.392733+00:00",
+    "sha256": "d673e2a186fbdda8a100d1b98c950a8a1dc294b9061fc327d2a6e0140e85cb4c",
+    "file_name": "mi_od_main_JT00_2017.csv.gz",
+    "file_bytes": 22533334,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nMI (Michigan)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2017-01-01",
+    "coverage_end": "2017-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "a892267dfd02969e397369bbe04995c54d042bea"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 02:37:08 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/mi/od/mi_od_main_JT00_2017.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T15:46:20.394176+00:00",
+    "publisher_checksum_file_sha256": "9b6a532292c79ded33ee6aef34e9fe0bff2030d1bee405a433dce916b3b31450",
+    "publisher_checksum_decompressed_sha256": "f2dac889f01c8b7ff133366ba84009d61b9e6f065e197d60a54e5a67e65c6dc0",
+    "block_pair_records": 3828193,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2017/mi_od_main_JT00_2017.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/mi/od/mi_od_main_JT01_2017.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T15:46:33.056837+00:00",
+    "sha256": "2e4c25f43e1cd9658a1f66585380c5273158a02f085128fc00fe68b03d0250a7",
+    "file_name": "mi_od_main_JT01_2017.csv.gz",
+    "file_bytes": 21217951,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nMI (Michigan)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2017-01-01",
+    "coverage_end": "2017-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "a892267dfd02969e397369bbe04995c54d042bea"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 02:39:27 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/mi/od/mi_od_main_JT01_2017.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T15:46:33.002369+00:00",
+    "publisher_checksum_file_sha256": "befb1e2a91cc66ec24178c95179a845e3394c8a85ebba38af493d1219cf015e0",
+    "publisher_checksum_decompressed_sha256": "32637c3083dc797ed34343a611b988223799af21a3d9a0b94064ee5587a6b813",
+    "block_pair_records": 3601755,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2017/mi_od_main_JT01_2017.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/mi/od/mi_od_main_JT02_2017.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T15:46:43.041446+00:00",
+    "sha256": "ad8036b5061244d1ffa93f265e6811af0358f54d0fbffb98ba38479c30f44b0f",
+    "file_name": "mi_od_main_JT02_2017.csv.gz",
+    "file_bytes": 20218801,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nMI (Michigan)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2017-01-01",
+    "coverage_end": "2017-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "a892267dfd02969e397369bbe04995c54d042bea"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 02:41:35 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/mi/od/mi_od_main_JT02_2017.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T15:46:42.989931+00:00",
+    "publisher_checksum_file_sha256": "49c22c518db86732d174d374da2b92ea7d37b5f185a1779e8ec0ba157a08409c",
+    "publisher_checksum_decompressed_sha256": "232c221221fd2053b2f1b943c56ab9ec7baaf2db169eef3aa0d75e151e75c0e8",
+    "block_pair_records": 3395896,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2017/mi_od_main_JT02_2017.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/mi/od/mi_od_main_JT03_2017.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T15:46:52.800578+00:00",
+    "sha256": "c118ce6dcfc187c528c9693efc74c2ea20737fe0d23ba0f117e4ae1923890590",
+    "file_name": "mi_od_main_JT03_2017.csv.gz",
+    "file_bytes": 19033981,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nMI (Michigan)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2017-01-01",
+    "coverage_end": "2017-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "a892267dfd02969e397369bbe04995c54d042bea"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 02:43:27 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/mi/od/mi_od_main_JT03_2017.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T15:46:52.749855+00:00",
+    "publisher_checksum_file_sha256": "f9f01e996eafbfb4a5b6fa006e49bc703c59fdc4019d2115bdd21b4ac8133747",
+    "publisher_checksum_decompressed_sha256": "38747d58374ed15626e39246ec9611eda1050b313fb450ff0ec955557e09b630",
+    "block_pair_records": 3194736,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2017/mi_od_main_JT03_2017.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/mi/od/mi_od_main_JT04_2017.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T15:47:02.786222+00:00",
+    "sha256": "611f8a401ab430a449f779e04be6adfa223560a4ceb8e2b295dd6ca7dde3f47b",
+    "file_name": "mi_od_main_JT04_2017.csv.gz",
+    "file_bytes": 82245,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nMI (Michigan)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2017-01-01",
+    "coverage_end": "2017-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "a892267dfd02969e397369bbe04995c54d042bea"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 02:43:44 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/mi/od/mi_od_main_JT04_2017.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T15:47:02.730265+00:00",
+    "publisher_checksum_file_sha256": "682655eca92105a7067d485625019be6b1e94e11a0b029898d5b77c0964cd51f",
+    "publisher_checksum_decompressed_sha256": "071cb1e2b5116a8de2be4f101b4ab72e9bfcf47bc2b243369f359c393961a92e",
+    "block_pair_records": 14481,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2017/mi_od_main_JT04_2017.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/mi/od/mi_od_main_JT05_2017.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T15:47:06.778909+00:00",
+    "sha256": "1e63f6c6816a3b9c1b6da0492c2c7f1a541c8c95a4beda28b0f8e56604c6e5e2",
+    "file_name": "mi_od_main_JT05_2017.csv.gz",
+    "file_bytes": 81210,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nMI (Michigan)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2017-01-01",
+    "coverage_end": "2017-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "a892267dfd02969e397369bbe04995c54d042bea"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 02:43:45 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/mi/od/mi_od_main_JT05_2017.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T15:47:04.826111+00:00",
+    "publisher_checksum_file_sha256": "543e7f937d4016e495d7215765b08246bc9cce9db7904372b8d11643e46ad19a",
+    "publisher_checksum_decompressed_sha256": "b9c7e06724017418d4476a1583c14b242b49b0136ca5c2cdd9992c2256a95a19",
+    "block_pair_records": 14288,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2017/mi_od_main_JT05_2017.csv.gz"
+  }
+]

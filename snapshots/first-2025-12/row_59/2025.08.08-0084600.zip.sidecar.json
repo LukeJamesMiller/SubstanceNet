@@ -1,0 +1,58 @@
+{
+  "source_row": 59,
+  "source_name": "FHWA National Highway System",
+  "source_address": "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Highway_System/FeatureServer/0/query?where=OBJECTID+%3E+84600&outFields=%2A&orderByFields=OBJECTID+ASC&returnGeometry=true&resultRecordCount=200&f=json",
+  "request": {
+    "where": "OBJECTID > 84600",
+    "outFields": "*",
+    "orderByFields": "OBJECTID ASC",
+    "returnGeometry": "true",
+    "resultRecordCount": 200,
+    "f": "json"
+  },
+  "retrieved_utc": "2026-12-04T15:41:14.840910+00:00",
+  "file_name": "2025.08.08-0084600.zip",
+  "file_bytes": 53332,
+  "sha256": "0e2d1f688242a50be972070404b08bc7d3fd26cbe9a34f65e29c408e68f74327",
+  "original_response": {
+    "member": "features.json",
+    "sha256": "7db13053fcf26cd64410e5f3b190f2912e13d3b211073c873395d6b219204a3d",
+    "bytes": 214854,
+    "address": "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Highway_System/FeatureServer/0/query?where=OBJECTID+%3E+84600&outFields=%2A&orderByFields=OBJECTID+ASC&returnGeometry=true&resultRecordCount=200&f=json",
+    "retrieved_utc": "2026-12-04T15:41:14.840910+00:00"
+  },
+  "release": "2025.08.08",
+  "status_in_source": "not marked provisional or final",
+  "terms_file": [
+    {
+      "path": "access_test/row_59/research_20261203T193537Z-9fe6a610_d86a1e87d0d7/ntad-item.response",
+      "sha256": "d68d784446c2325418e168b3c214726c1936db3f5309bb4603fe644c60866970",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_59/research_20261203T193537Z-9fe6a610_d86a1e87d0d7/ntad-iso.response",
+      "sha256": "e4c5536a3293b319d4ac9b381ee6a2b051491471d01e39ac34a0a2a7316207c9",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_59/research_20261203T193537Z-9fe6a610_d86a1e87d0d7/august-layer-xml.response",
+      "sha256": "57e44127f70445c5d1bc86e0d67a21373b0af7a4f31ad28b07e9cf3c9984b813",
+      "accepted": false
+    }
+  ],
+  "native_geography": "road segment",
+  "native_time_step": "dated network edition",
+  "coverage_start": "2025-08-08",
+  "coverage_end": "2025-08-08",
+  "collector": {
+    "path": "collectors/national_highway_system.py",
+    "commit": "a892267dfd02969e397369bbe04995c54d042bea"
+  },
+  "snapshot": "first-2025-12",
+  "manual_steps": "none",
+  "notes": "Generated distribution ZIP. Original feature query bytes and complete publisher metadata are members. Preserve the metadata in every transfer under Q-022.",
+  "previous_object_id": 84600,
+  "last_object_id": 84800,
+  "feature_count": 200,
+  "coordinate_count": 2386
+}

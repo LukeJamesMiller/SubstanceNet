@@ -1,0 +1,53 @@
+{
+  "source_row": 59,
+  "source_name": "FHWA National Highway System",
+  "source_address": "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/National_Highway_System_NHS/FeatureServer/16/query?where=OBJECTID+%3E+282000&outFields=%2A&orderByFields=OBJECTID+ASC&returnGeometry=true&resultRecordCount=500&f=json",
+  "request": {
+    "where": "OBJECTID > 282000",
+    "outFields": "*",
+    "orderByFields": "OBJECTID ASC",
+    "returnGeometry": "true",
+    "resultRecordCount": 500,
+    "f": "json"
+  },
+  "retrieved_utc": "2026-12-04T15:42:30.347529+00:00",
+  "file_name": "2024.05.01-0282000.zip",
+  "file_bytes": 97470,
+  "sha256": "02d95b028e14ab5b858b1cb22a717cef6eb17bfb4498da2a72bcb1a5b9f76fb8",
+  "original_response": {
+    "member": "features.json",
+    "sha256": "e35ccc8cda01619ff291f899b31c20274524b13f5cfa56c2f418b2fa4ee4b6ed",
+    "bytes": 604128,
+    "address": "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/National_Highway_System_NHS/FeatureServer/16/query?where=OBJECTID+%3E+282000&outFields=%2A&orderByFields=OBJECTID+ASC&returnGeometry=true&resultRecordCount=500&f=json",
+    "retrieved_utc": "2026-12-04T15:42:30.347529+00:00"
+  },
+  "release": "2024.05.01",
+  "status_in_source": "not marked provisional or final",
+  "terms_file": [
+    {
+      "path": "access_test/row_59/research_20261203T193537Z-9fe6a610_d86a1e87d0d7/fhwa-item.response",
+      "sha256": "6bfc351831991d729b79be6f6db64c531b0cc94a9476c0a10aad7efc18674bd9",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_59/research_20261203T193537Z-9fe6a610_d86a1e87d0d7/may-item-xml.response",
+      "sha256": "cd7be8d4343d12b05ea2b9b7840e729dab469f7b99c76ef7fa384e93c4dd3c95",
+      "accepted": false
+    }
+  ],
+  "native_geography": "road segment",
+  "native_time_step": "dated network edition",
+  "coverage_start": "2024-05-01",
+  "coverage_end": "2024-05-01",
+  "collector": {
+    "path": "collectors/national_highway_system.py",
+    "commit": "a892267dfd02969e397369bbe04995c54d042bea"
+  },
+  "snapshot": "first-2025-12",
+  "manual_steps": "none",
+  "notes": "Generated distribution ZIP. Original feature query bytes and complete publisher metadata are members. Preserve the metadata in every transfer under Q-022.",
+  "previous_object_id": 282000,
+  "last_object_id": 282500,
+  "feature_count": 500,
+  "coordinate_count": 7450
+}
