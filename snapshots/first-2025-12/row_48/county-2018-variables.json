@@ -1,0 +1,745 @@
+{
+  "document": "access_test/row_48/research_20261203T022819Z-35c5d659_ef127aaca021/evidence/documentation-2018.body",
+  "sha256": "4d4aedcc879ce4011c169a649a9de1c9a209b2c103650f2d53acc238e86480ab",
+  "fields": {
+    "ST": {
+      "source_name": "ST",
+      "definition": "State-level FIPS code",
+      "page": 6,
+      "unit": "identifier or text"
+    },
+    "STATE": {
+      "source_name": "STATE",
+      "definition": "code State name",
+      "page": 6,
+      "unit": "identifier or text"
+    },
+    "ST_ABBR": {
+      "source_name": "ST_ABBR",
+      "definition": "State abbreviation",
+      "page": 6,
+      "unit": "identifier or text"
+    },
+    "COUNTY": {
+      "source_name": "COUNTY",
+      "definition": "County name",
+      "page": 6,
+      "unit": "identifier or text"
+    },
+    "FIPS": {
+      "source_name": "FIPS",
+      "definition": "Tract-level FIPS code",
+      "page": 6,
+      "unit": "identifier or text"
+    },
+    "LOCATION": {
+      "source_name": "LOCATION",
+      "definition": "cToedxte description of tract, county, state",
+      "page": 6,
+      "unit": "identifier or text"
+    },
+    "AREA_SQMI": {
+      "source_name": "AREA_SQMI",
+      "definition": "state Tract area in square miles",
+      "page": 6,
+      "unit": "square miles"
+    },
+    "E_TOTPOP": {
+      "source_name": "E_TOTPOP",
+      "definition": "Population estimate, 2014-2018 ACS",
+      "page": 7,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "M_TOTPOP": {
+      "source_name": "M_TOTPOP",
+      "definition": "2P0o1p4u-la2t0i1o8n ACS estimate MOE, 2014-2018 ACS",
+      "page": 7,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "E_HU": {
+      "source_name": "E_HU",
+      "definition": "2H0o1u4s-in2g0 1u8n iAtsC S estimate, 2014-2018 ACS",
+      "page": 7,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "M_HU": {
+      "source_name": "M_HU",
+      "definition": "2H0o1u4s-in2g0 1u8n iAtsC S estimate MOE, 2014-2018 ACS",
+      "page": 7,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "E_HH": {
+      "source_name": "E_HH",
+      "definition": "2H0o1u4s-e2h0o1ld8s A CS estimate, 2014-2018 ACS",
+      "page": 7,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "M_HH": {
+      "source_name": "M_HH",
+      "definition": "2H0o1u4s-e2h0o1ld8s A CS estimate MOE, 2014-2018 ACS",
+      "page": 7,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "E_POV": {
+      "source_name": "E_POV",
+      "definition": "2P0er1s4o-n2s0 1b8e lAoCwS poverty estimate, 2014-2018 ACS",
+      "page": 7,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "M_POV": {
+      "source_name": "M_POV",
+      "definition": "2P0er1s4o-n2s0 1b8e lAoCwS poverty estimate MOE, 2014-2018 ACS",
+      "page": 7,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "E_UNEMP": {
+      "source_name": "E_UNEMP",
+      "definition": "2C0iv1il4ia-2n0 (1a8g eA CS 16+) unemployed estimate, 2014-2018 ACS",
+      "page": 7,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "M_UNEMP": {
+      "source_name": "M_UNEMP",
+      "definition": "2C0iv1il4ia-2n0 (1a8g eA CS 16+) unemployed estimate MOE, 2014-2018 ACS",
+      "page": 7,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "E_PCI": {
+      "source_name": "E_PCI",
+      "definition": "Per capita income estimate, 2014-2018 ACS",
+      "page": 8,
+      "unit": "dollars per person"
+    },
+    "M_PCI": {
+      "source_name": "M_PCI",
+      "definition": "2P0er1 4ca-2p0it1a8 ACS income estimate MOE, 2014-2018 ACS",
+      "page": 8,
+      "unit": "dollars per person"
+    },
+    "E_NOHSDP": {
+      "source_name": "E_NOHSDP",
+      "definition": "2P0er1s4o-n2s0 1(a8g Ae CS 25+) with no high school diploma estimate, 2014-2018 ACS",
+      "page": 8,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "M_NOHSDP": {
+      "source_name": "M_NOHSDP",
+      "definition": "2P0er1s4o-n2s0 1(a8g Ae CS 25+) with no high school diploma estimate MOE, 2014-2018 ACS",
+      "page": 8,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "E_AGE65": {
+      "source_name": "E_AGE65",
+      "definition": "2P0er1s4o-n2s0 1a8ge AdC S 65 and older estimate, 2014-2018 ACS",
+      "page": 8,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "M_AGE65": {
+      "source_name": "M_AGE65",
+      "definition": "2P0er1s4o-n2s0 1a8ge AdC S 65 and older estimate MOE, 2014-2018 ACS",
+      "page": 8,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "E_AGE17": {
+      "source_name": "E_AGE17",
+      "definition": "2P0er1s4o-n2s0 1a8ge AdC S 17 and younger estimate, 2014-2018 ACS",
+      "page": 8,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "M_AGE17": {
+      "source_name": "M_AGE17",
+      "definition": "2P0er1s4o-n2s0 1a8ge AdC S 17 and younger estimate MOE, 2014-2018 ACS",
+      "page": 8,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "E_DISABL": {
+      "source_name": "E_DISABL",
+      "definition": "Civilian noninstitutiona lized population with a disability estimate, 2014-2018 ACS",
+      "page": 9,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "M_DISABL": {
+      "source_name": "M_DISABL",
+      "definition": "2C0iv1il4ia-2n0 18 ACS noninstitutiona lized population with a disability estimate MOE, 2014-2018 ACS",
+      "page": 9,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "E_SNGPNT": {
+      "source_name": "E_SNGPNT",
+      "definition": "2Si0n1g4le-2 p0a1r8e nAtC S household with children under 18 estimate, 2014-2018 ACS",
+      "page": 9,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "M_SNGPNT": {
+      "source_name": "M_SNGPNT",
+      "definition": "2Si0n1g4le-2 p0a1r8e nAtC S household with children under 18 estimate MOE, 2014-2018 ACS",
+      "page": 9,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "E_MINRTY": {
+      "source_name": "E_MINRTY",
+      "definition": "2M0i1n4o-r2it0y1 (8a lAl CS persons except white, non- Hispanic) estimate, 2014-2018 ACS",
+      "page": 9,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "M_MINRTY": {
+      "source_name": "M_MINRTY",
+      "definition": "2M0i1n4o-r2it0y1 (8a lAl CS persons except white, non- Hispanic) estimate MOE, 2014-2018 ACS",
+      "page": 9,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "E_LIMENG": {
+      "source_name": "E_LIMENG",
+      "definition": "Persons (age 5+) who speak English \"less than well\" estimate, 2014-2018 ACS",
+      "page": 10,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "M_LIMENG": {
+      "source_name": "M_LIMENG",
+      "definition": "Persons (age 5+) who speak English \"less than well\" estimate MOE, 2014-2018 ACS",
+      "page": 11,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "E_MUNIT": {
+      "source_name": "E_MUNIT",
+      "definition": "Housing in structures with 10 or more units estimate, 2014-2018 ACS",
+      "page": 11,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "M_MUNIT": {
+      "source_name": "M_MUNIT",
+      "definition": "Housing in structures with 10 or more units estimate MOE, 2014- 2018 ACS",
+      "page": 12,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "E_MOBILE": {
+      "source_name": "E_MOBILE",
+      "definition": "2M0o1b8i lAeC hSo mes estimate, 2014-2018 ACS",
+      "page": 12,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "M_MOBILE": {
+      "source_name": "M_MOBILE",
+      "definition": "2M0o1b4i-l2e0 h1o8m AeCsS estimate MOE, 2014-2018 ACS",
+      "page": 12,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "E_CROWD": {
+      "source_name": "E_CROWD",
+      "definition": "2A0t 1h4o-u2s0e1h8o AldC S level (occupied housing units), more people than rooms estimate, 2014-2018 ACS",
+      "page": 12,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "M_CROWD": {
+      "source_name": "M_CROWD",
+      "definition": "2A0t 1h4o-u2s0e1h8o AldC S level (occupied housing units), more people than rooms estimate MOE, 2014-2018 ACS",
+      "page": 12,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "E_NOVEH": {
+      "source_name": "E_NOVEH",
+      "definition": "2H0o1u4s-e2h0o1ld8s A CS with no vehicle available estimate, 2014-2018 ACS",
+      "page": 12,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "M_NOVEH": {
+      "source_name": "M_NOVEH",
+      "definition": "2H0o1u4s-e2h0o1ld8s A CS with no vehicle available estimate MOE, 2014-2018 ACS",
+      "page": 12,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "E_GROUPQ": {
+      "source_name": "E_GROUPQ",
+      "definition": "2P0er1s4o-n2s0 1in8 ACS group quarters estimate, 2014-2018 ACS",
+      "page": 12,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "M_GROUPQ": {
+      "source_name": "M_GROUPQ",
+      "definition": "Persons in group quarters estimate MOE, 2014-2018 ACS",
+      "page": 13,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "EP_POV": {
+      "source_name": "EP_POV",
+      "definition": "2P0er1c4e-n2t0a1g8e AoCf S persons below poverty estimate",
+      "page": 13,
+      "unit": "percent"
+    },
+    "MP_POV": {
+      "source_name": "MP_POV",
+      "definition": "ePsetricmeanttea ge of persons below poverty estimate MOE",
+      "page": 13,
+      "unit": "percentage points"
+    },
+    "EP_UNEMP": {
+      "source_name": "EP_UNEMP",
+      "definition": "estimate MOE Unemploymen t Rate estimate",
+      "page": 13,
+      "unit": "percent"
+    },
+    "MP_UNEMP": {
+      "source_name": "MP_UNEMP",
+      "definition": "Unemploymen t Rate estimate MOE",
+      "page": 13,
+      "unit": "percentage points"
+    },
+    "EP_PCI": {
+      "source_name": "EP_PCI",
+      "definition": "MPeOr Ec a pita income estimate, 2014-2018 ACS",
+      "page": 13,
+      "unit": "dollars per person"
+    },
+    "MP_PCI": {
+      "source_name": "MP_PCI",
+      "definition": "2P0er1 4ca-2p0it1a8 ACS income estimate MOE, 2014-2018 ACS",
+      "page": 13,
+      "unit": "dollars per person"
+    },
+    "EP_NOHSDP": {
+      "source_name": "EP_NOHSDP",
+      "definition": "2P0er1c4e-n2t0a1g8e AoCf S persons with no high school diploma (age 25+) estimate",
+      "page": 13,
+      "unit": "percent"
+    },
+    "MP_NOHSDP": {
+      "source_name": "MP_NOHSDP",
+      "definition": "2P5e+rc)e ensttaimgea toef persons with no high school diploma (25+) estimate MOE",
+      "page": 13,
+      "unit": "percentage points"
+    },
+    "EP_AGE65": {
+      "source_name": "EP_AGE65",
+      "definition": "Percentage of persons aged 65 and older estimate, 2014-2018 ACS",
+      "page": 14,
+      "unit": "percent"
+    },
+    "MP_AGE65": {
+      "source_name": "MP_AGE65",
+      "definition": "2P0er1c4e-n2t0a1g8e AoCf S persons aged 65 and older estimate MOE, 2014-2018 ACS",
+      "page": 14,
+      "unit": "percentage points"
+    },
+    "EP_AGE17": {
+      "source_name": "EP_AGE17",
+      "definition": "2014-2018 ACS Percentage of persons aged 17 and younger estimate, 2014-2018 ACS",
+      "page": 14,
+      "unit": "percent"
+    },
+    "MP_AGE17": {
+      "source_name": "MP_AGE17",
+      "definition": "Percentage of persons aged 17 and younger estimate MOE, 2014-2018 ACS",
+      "page": 14,
+      "unit": "percentage points"
+    },
+    "EP_DISABL": {
+      "source_name": "EP_DISABL",
+      "definition": "Percentage of civilian noninstitutiona lized population with a disability estimate, 2014-2018 ACS",
+      "page": 15,
+      "unit": "percent"
+    },
+    "MP_DISABL": {
+      "source_name": "MP_DISABL",
+      "definition": "2P0er1c4e-n2t0a1g8e AoCf S civilian noninstitutiona lized population with a disability estimate MOE, 2014-2018 ACS",
+      "page": 15,
+      "unit": "percentage points"
+    },
+    "EP_SNGPNT": {
+      "source_name": "EP_SNGPNT",
+      "definition": "2014-2018 ACS Percentage of single parent households with children under 18 estimate, 2014-2018 ACS",
+      "page": 15,
+      "unit": "percent"
+    },
+    "MP_SNGPNT": {
+      "source_name": "MP_SNGPNT",
+      "definition": "Percentage of single parent households with children under 18 estimate MOE, 2014-2018 ACS",
+      "page": 16,
+      "unit": "percentage points"
+    },
+    "EP_MINRTY": {
+      "source_name": "EP_MINRTY",
+      "definition": "Percentage minority (all persons except white, non- Hispanic) estimate, 2014-2018 ACS",
+      "page": 16,
+      "unit": "percent"
+    },
+    "MP_MINRTY": {
+      "source_name": "MP_MINRTY",
+      "definition": "Percentage minority (all persons except white, non- Hispanic) estimate MOE, 2014-2018 ACS",
+      "page": 16,
+      "unit": "percentage points"
+    },
+    "EP_LIMENG": {
+      "source_name": "EP_LIMENG",
+      "definition": "Percentage of persons (age 5+) who speak English \"less than well\" estimate, 2014-2018 ACS",
+      "page": 17,
+      "unit": "percent"
+    },
+    "MP_LIMENG": {
+      "source_name": "MP_LIMENG",
+      "definition": "Percentage of persons (age 5+) who speak English \"less than well\" estimate MOE, 2014-2018 ACS",
+      "page": 17,
+      "unit": "percentage points"
+    },
+    "EP_MUNIT": {
+      "source_name": "EP_MUNIT",
+      "definition": "Percentage of housing in structures with 10 or more units estimate",
+      "page": 17,
+      "unit": "percent"
+    },
+    "MP_MUNIT": {
+      "source_name": "MP_MUNIT",
+      "definition": "Percentage of housing in structures with 10 or more units estimate MOE",
+      "page": 18,
+      "unit": "percentage points"
+    },
+    "EP_MOBILE": {
+      "source_name": "EP_MOBILE",
+      "definition": "Percentage of mobile homes estimate",
+      "page": 18,
+      "unit": "percent"
+    },
+    "MP_MOBILE": {
+      "source_name": "MP_MOBILE",
+      "definition": "ePsetricmeanttea ge of mobile homes estimate MOE",
+      "page": 18,
+      "unit": "percentage points"
+    },
+    "EP_CROWD": {
+      "source_name": "EP_CROWD",
+      "definition": "estimate MOE Percentage of occupied housing units with more people than rooms estimate",
+      "page": 18,
+      "unit": "percent"
+    },
+    "MP_CROWD": {
+      "source_name": "MP_CROWD",
+      "definition": "Percentage of occupied housing units with more people than rooms estimate MOE",
+      "page": 19,
+      "unit": "percentage points"
+    },
+    "EP_NOVEH": {
+      "source_name": "EP_NOVEH",
+      "definition": "Percentage of households with no vehicle available estimate",
+      "page": 19,
+      "unit": "percent"
+    },
+    "MP_NOVEH": {
+      "source_name": "MP_NOVEH",
+      "definition": "ePsetricmeanttea ge of households with no vehicle available estimate MOE",
+      "page": 19,
+      "unit": "percentage points"
+    },
+    "EP_GROUPQ": {
+      "source_name": "EP_GROUPQ",
+      "definition": "estimate MOE Percentage of persons in group quarters estimate, 2014-2018 ACS",
+      "page": 19,
+      "unit": "percent"
+    },
+    "MP_GROUPQ": {
+      "source_name": "MP_GROUPQ",
+      "definition": "Percentage of persons in group quarters estimate MOE, 2014-2018 ACS",
+      "page": 20,
+      "unit": "percentage points"
+    },
+    "EPL_POV": {
+      "source_name": "EPL_POV",
+      "definition": "Percentile Percentage of persons below poverty estimate",
+      "page": 20,
+      "unit": "percentile rank"
+    },
+    "EPL_UNEMP": {
+      "source_name": "EPL_UNEMP",
+      "definition": "ePsetricmeantteil e Percentage of civilian (age 16+) unemployed estimate",
+      "page": 20,
+      "unit": "percentile rank"
+    },
+    "EPL_PCI": {
+      "source_name": "EPL_PCI",
+      "definition": "estimate Percentile per capita income estimate",
+      "page": 20,
+      "unit": "percentile rank"
+    },
+    "EPL_NOHSDP": {
+      "source_name": "EPL_NOHSDP",
+      "definition": "Percentile Percentage of persons with no high school diploma (age 25+) estimate",
+      "page": 21,
+      "unit": "percentile rank"
+    },
+    "SPL_THEME1": {
+      "source_name": "SPL_THEME1",
+      "definition": "25+) estimate Sum of series for Socioeconomic theme",
+      "page": 21,
+      "unit": "sum of percentile ranks"
+    },
+    "RPL_THEME1": {
+      "source_name": "RPL_THEME1",
+      "definition": "Percentile ranking for Socioeconomic theme summary",
+      "page": 21,
+      "unit": "percentile rank"
+    },
+    "EPL_AGE65": {
+      "source_name": "EPL_AGE65",
+      "definition": "Percentile percentage of persons aged 65 and older estimate",
+      "page": 21,
+      "unit": "percentile rank"
+    },
+    "EPL_AGE17": {
+      "source_name": "EPL_AGE17",
+      "definition": "Percentile percentage of persons aged 17 and younger estimate",
+      "page": 21,
+      "unit": "percentile rank"
+    },
+    "EPL_DISABL": {
+      "source_name": "EPL_DISABL",
+      "definition": "ePsetricmeantteil e percentage of civilian noninstitutiona lized population with a disability estimate",
+      "page": 21,
+      "unit": "percentile rank"
+    },
+    "EPL_SNGPNT": {
+      "source_name": "EPL_SNGPNT",
+      "definition": "Percentile percentage of single parent households with children under 18 estimate",
+      "page": 22,
+      "unit": "percentile rank"
+    },
+    "SPL_THEME2": {
+      "source_name": "SPL_THEME2",
+      "definition": "eSustmim oaft ese ries for Household Composition theme",
+      "page": 22,
+      "unit": "sum of percentile ranks"
+    },
+    "RPL_THEME2": {
+      "source_name": "RPL_THEME2",
+      "definition": "tPheermceen tile ranking for Household Composition theme summary",
+      "page": 22,
+      "unit": "percentile rank"
+    },
+    "EPL_MINRTY": {
+      "source_name": "EPL_MINRTY",
+      "definition": "sPuemrcmenatriyle percentage minority (all persons except white, non- Hispanic) estimate",
+      "page": 22,
+      "unit": "percentile rank"
+    },
+    "EPL_LIMENG": {
+      "source_name": "EPL_LIMENG",
+      "definition": "ePsetricmeantteil e percentage of persons (age 5+) who speak English \"less than well\" estimate",
+      "page": 22,
+      "unit": "percentile rank"
+    },
+    "SPL_THEME3": {
+      "source_name": "SPL_THEME3",
+      "definition": "eSustmim oaft ese ries for Minority Status/Languag e theme",
+      "page": 22,
+      "unit": "sum of percentile ranks"
+    },
+    "RPL_THEME3": {
+      "source_name": "RPL_THEME3",
+      "definition": "Percentile ranking for Minority Status/Languag e theme",
+      "page": 23,
+      "unit": "percentile rank"
+    },
+    "EPL_MUNIT": {
+      "source_name": "EPL_MUNIT",
+      "definition": "Percentile percentage housing in structures with 10 or more units estimate",
+      "page": 23,
+      "unit": "percentile rank"
+    },
+    "EPL_MOBILE": {
+      "source_name": "EPL_MOBILE",
+      "definition": "units estimate Percentile percentage mobile homes estimate",
+      "page": 23,
+      "unit": "percentile rank"
+    },
+    "EPL_CROWD": {
+      "source_name": "EPL_CROWD",
+      "definition": "Percentile percentage households with more people than rooms estimate",
+      "page": 23,
+      "unit": "percentile rank"
+    },
+    "EPL_NOVEH": {
+      "source_name": "EPL_NOVEH",
+      "definition": "ePsetricmeantteil e percentage households with no vehicle available estimate",
+      "page": 23,
+      "unit": "percentile rank"
+    },
+    "EPL_GROUPQ": {
+      "source_name": "EPL_GROUPQ",
+      "definition": "estimate Percentile percentage of persons in group quarters estimate",
+      "page": 23,
+      "unit": "percentile rank"
+    },
+    "SPL_THEME4": {
+      "source_name": "SPL_THEME4",
+      "definition": "Sum of series for Housing Type/ Transportation theme",
+      "page": 24,
+      "unit": "sum of percentile ranks"
+    },
+    "RPL_THEME4": {
+      "source_name": "RPL_THEME4",
+      "definition": "theme Percentile ranking for Housing Type/ Transportation theme",
+      "page": 24,
+      "unit": "percentile rank"
+    },
+    "SPL_THEMES": {
+      "source_name": "SPL_THEMES",
+      "definition": "Sum of series themes",
+      "page": 24,
+      "unit": "sum of percentile ranks"
+    },
+    "RPL_THEMES": {
+      "source_name": "RPL_THEMES",
+      "definition": "Overall percentile ranking",
+      "page": 24,
+      "unit": "percentile rank"
+    },
+    "F_POV": {
+      "source_name": "F_POV",
+      "definition": "Flag - the percentage of persons in poverty is in the 90th percentile (1 = yes, 0 = no)",
+      "page": 24,
+      "unit": "flag or count of flags as defined"
+    },
+    "F_UNEMP": {
+      "source_name": "F_UNEMP",
+      "definition": "yFleasg, 0- t=h en o) percentage of civilian unemployed is in the 90th percentile (1 = yes, 0 = no)",
+      "page": 24,
+      "unit": "flag or count of flags as defined"
+    },
+    "F_PCI": {
+      "source_name": "F_PCI",
+      "definition": "Flag - per capita income is in the 90th percentile (1 = yes, 0 = no)",
+      "page": 25,
+      "unit": "flag or count of flags as defined"
+    },
+    "F_NOHSDP": {
+      "source_name": "F_NOHSDP",
+      "definition": "yFleasg, 0- t=h en o) percentage of persons with no high school diploma is in the 90th percentile (1 = yes, 0 = no)",
+      "page": 25,
+      "unit": "flag or count of flags as defined"
+    },
+    "F_THEME1": {
+      "source_name": "F_THEME1",
+      "definition": "yes, 0 = no) Sum of flags for Socioeconomic Status theme",
+      "page": 25,
+      "unit": "flag or count of flags as defined"
+    },
+    "F_AGE65": {
+      "source_name": "F_AGE65",
+      "definition": "Flag - the percentage of persons aged 65 and older is in the 90th percentile (1 = yes, 0 = no)",
+      "page": 25,
+      "unit": "flag or count of flags as defined"
+    },
+    "F_AGE17": {
+      "source_name": "F_AGE17",
+      "definition": "yFleasg, 0- t=h en o) percentage of persons aged 17 and younger is in the 90th percentile (1 = yes, 0 = no)",
+      "page": 25,
+      "unit": "flag or count of flags as defined"
+    },
+    "F_DISABL": {
+      "source_name": "F_DISABL",
+      "definition": "yFleasg, 0- t=h en o) percentage of persons with a disability is in the 90th percentile (1 = yes, 0 = no)",
+      "page": 25,
+      "unit": "flag or count of flags as defined"
+    },
+    "F_SNGPNT": {
+      "source_name": "F_SNGPNT",
+      "definition": "Flag - the percentage of single parent households is in the 90th percentile (1 = yes, 0 = no)",
+      "page": 26,
+      "unit": "flag or count of flags as defined"
+    },
+    "F_THEME2": {
+      "source_name": "F_THEME2",
+      "definition": "ySeusm, 0o f= fnlaog)s for Household Composition theme",
+      "page": 26,
+      "unit": "flag or count of flags as defined"
+    },
+    "F_MINRTY": {
+      "source_name": "F_MINRTY",
+      "definition": "tFhlaegm -e t he percentage of minority is in the 90th percentile (1 = yes, 0 = no)",
+      "page": 26,
+      "unit": "flag or count of flags as defined"
+    },
+    "F_LIMENG": {
+      "source_name": "F_LIMENG",
+      "definition": "yFleasg, 0- t=h en o) percentage those with limited English is in the 90th percentile (1 = yes, 0 = no)",
+      "page": 26,
+      "unit": "flag or count of flags as defined"
+    },
+    "F_THEME3": {
+      "source_name": "F_THEME3",
+      "definition": "ySeusm, 0o f= fnlaog)s for Minority Status/Languag e theme",
+      "page": 26,
+      "unit": "flag or count of flags as defined"
+    },
+    "F_MUNIT": {
+      "source_name": "F_MUNIT",
+      "definition": "eFl athge -m thee percentage of households in multi-unit housing is in the 90th percentile (1 = yes, 0 = no)",
+      "page": 26,
+      "unit": "flag or count of flags as defined"
+    },
+    "F_MOBILE": {
+      "source_name": "F_MOBILE",
+      "definition": "Flag - the percentage of mobile homes is in the 90th percentile (1 = yes, 0 = no)",
+      "page": 27,
+      "unit": "flag or count of flags as defined"
+    },
+    "F_CROWD": {
+      "source_name": "F_CROWD",
+      "definition": "yFleasg, 0- t=h en o) percentage of crowded households is in the 90th percentile (1 = yes, 0 = no)",
+      "page": 27,
+      "unit": "flag or count of flags as defined"
+    },
+    "F_NOVEH": {
+      "source_name": "F_NOVEH",
+      "definition": "yFleasg, 0- t=h en o) percentage of households with no vehicles is in the 90th percentile (1 = yes, 0 = no)",
+      "page": 27,
+      "unit": "flag or count of flags as defined"
+    },
+    "F_GROUPQ": {
+      "source_name": "F_GROUPQ",
+      "definition": "yFleasg, 0- t=h en o) percentage of persons in institutionalize d group quarters is in the 90th percentile (1 = yes, 0 = no)",
+      "page": 27,
+      "unit": "flag or count of flags as defined"
+    },
+    "F_THEME4": {
+      "source_name": "F_THEME4",
+      "definition": "ySeusm, 0o f= fnlaog)s for Housing Type/ Transportation theme",
+      "page": 27,
+      "unit": "flag or count of flags as defined"
+    },
+    "F_TOTAL": {
+      "source_name": "F_TOTAL",
+      "definition": "theme Sum of flags for the four themes",
+      "page": 27,
+      "unit": "flag or count of flags as defined"
+    },
+    "E_UNINSUR": {
+      "source_name": "E_UNINSUR",
+      "definition": "Adjunct variable - Uninsured in the total civilian noninstitutiona lized population estimate, 2014-2018 ACS",
+      "page": 28,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "M_UNINSUR": {
+      "source_name": "M_UNINSUR",
+      "definition": "2A0d1ju4n-2ct0 18 ACS variable - Uninsured in the total civilian noninstitutiona lized population estimate MOE, 2014-2018 ACS",
+      "page": 28,
+      "unit": "count of the population or housing unit named in the definition"
+    },
+    "EP_UNINSUR": {
+      "source_name": "EP_UNINSUR",
+      "definition": "2A0d1ju4n-2ct0 18 ACS variable - Percentage uninsured in the total civilian noninstitutiona lized population estimate, 2014-2018 ACS",
+      "page": 28,
+      "unit": "percent"
+    },
+    "MP_UNINSUR": {
+      "source_name": "MP_UNINSUR",
+      "definition": "Adjunct variable - Percentage uninsured in the total civilian noninstitutiona lized population estimate MOE, 2014-2018 ACS",
+      "page": 29,
+      "unit": "percentage points"
+    },
+    "E_DAYPOP": {
+      "source_name": "E_DAYPOP",
+      "definition": "2014-2018 ACS Adjunct variable - Estimated daytime population, LandScan 2018",
+      "page": 29,
+      "unit": "count of the population or housing unit named in the definition"
+    }
+  },
+  "note": "The documentation describes tract fields. In these county files FIPS identifies a county and AREA_SQMI describes county area."
+}
