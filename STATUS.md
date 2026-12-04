@@ -322,22 +322,22 @@ All eight Deferred rows await new official routes or changed access. No individu
 
 - **State:** running
 - **Run:** 20261204T023610Z-c35c31ab
-- **Updated (UTC):** 2026-12-04T03:25:30.858495+00:00
-- **Completed work units:** 22
+- **Updated (UTC):** 2026-12-04T03:30:36.446328+00:00
+- **Completed work units:** 23
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 22 includes this checkpoint. Earlier publication operations: 22.
+- **Ordinary work published:** The normal checked publication for unit 23 includes this checkpoint. Earlier publication operations: 23.
 - **Run report path:** results/20261204T023610Z-c35c31ab.md
-- **Run API estimate:** $29.096047
-- **Project API estimate:** $287.550265
+- **Run API estimate:** $30.058565
+- **Project API estimate:** $288.512783
 
 **Reason**
 
-Reconstructed all 1,100,961 records in the 2023 domestic Census County Business Patterns file across six ordered partitions. The tables preserve 12,476,809 cells marked `N` and keep 10,525 unspecified-county records separate from named counties. Local reconstruction, flag counts, credential screening and all 62 row-level manifest checks passed. No owner action is needed.
+Parsed the 2020–2022 domestic Census County Business Patterns files. All 3,273,402 records reconstructed from the derived tables. The tables preserve 37,133,306 cells marked `N` and 9,820,206 noise-infused values. The scoped manifest check verified 86 files. No new download or owner action was needed.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $70.903953.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $69.941435.
 
 **Next action**
 
-Parse and verify the nine remaining domestic County Business Patterns files for 2014–2022 using the saved originals and edition-specific layouts.
+Parse and verify the six remaining domestic county files for 2014–2019 from the saved originals.
 
 <!-- substancenet-supervisor-status:end -->
