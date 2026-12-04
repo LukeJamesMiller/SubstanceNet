@@ -1,0 +1,57 @@
+{
+  "input_sha256": "6bfd6d22baf192e95ef6236a7de234f376ccaed7e7e73a8002ba210b36825dbf",
+  "table": "proprietary-counts.csv.gz",
+  "county_years": 59717,
+  "first_year": 2000,
+  "last_year": 2018,
+  "missing_cells": {
+    "filings": 14073,
+    "filing_rate": 14086,
+    "threatened": 14073,
+    "threatened_rate": 14086,
+    "judgements": 14073,
+    "judgement_rate": 14086
+  },
+  "suppression_markers": 0,
+  "boundary_vintage": "not stated",
+  "not_in_year_roster": {
+    "2015": [
+      "02270",
+      "46113",
+      "51515"
+    ],
+    "2016": [
+      "02270",
+      "46113",
+      "51515"
+    ],
+    "2017": [
+      "02270",
+      "46113",
+      "51515"
+    ],
+    "2018": [
+      "02270",
+      "46113",
+      "51515"
+    ]
+  },
+  "years_without_roster": [
+    "2000",
+    "2001",
+    "2002",
+    "2003",
+    "2004",
+    "2005",
+    "2006",
+    "2007",
+    "2008",
+    "2009",
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2014"
+  ],
+  "notes": "Blank cells have no stated reason. Do not substitute modeled estimates. The estimates codebook is not a codebook for proprietary rates."
+}

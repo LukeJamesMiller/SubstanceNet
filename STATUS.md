@@ -9,13 +9,15 @@
 
 - **CDC opioid dispensing rates (row 14):** The 2017 and 2018 county tables and the 2019–2024 county map are parsed. The map supplies 18,864 county-years, including 356 unavailable rates. The last pre-2017 release remains unverified. No 2025 observations are in the supplied map. See the [county-map checks](snapshots/first-2025-12/row_14/county-map-issues.json).
 
+- **CBP nationwide drug seizures (row 23):** All six listed CSVs and the December 2022 dictionary are in the snapshot. The earliest supplied observation is October 2018. Keep field offices and sectors separate from counties. See the [historical release checks](snapshots/first-2025-12/row_23/historical-issues.json).
+- **Eviction Lab (row 45):** Both county products cover 2000–2018. The [proprietary counts](snapshots/first-2025-12/row_45/proprietary-issues.json) reconstruct 59,717 records separately from the estimates. The estimates codebook is in the snapshot; it does not define the proprietary rate denominator.
+
 ## Owner actions and next work
 
-No question is open. The [eight December 4 handoff originals](manual/packages/collection-20261204/registration.json) for rows 14, 23 and 45 are registered. The two CDC files are integrated; six CBP and Eviction Lab files await integration. Six CBP and Eviction Lab download times were not supplied; do not infer them or request duplicate files. Q-035 canceled earlier MIT Election Lab versions. No version comparisons or repeat downloads for verification are due.
+No question is open. The [eight December 4 handoff originals](manual/packages/collection-20261204/registration.json) for rows 14, 23 and 45 are registered and integrated. Six CBP and Eviction Lab download times were not supplied; do not infer them or request duplicate files. Q-035 canceled earlier MIT Election Lab versions. No version comparisons or repeat downloads for verification are due.
 
-1. Add the two historical CBP releases and dictionary under Q-014. Integrate the separate Eviction Lab proprietary counts and documentation under Q-036.
-2. Continue the 2025 HUD Point-in-Time count roster. In 2024, 384 of 387 areas have reports. The AL-508, AS-500 and MP-500 attachment paths returned HTTP 404. Two 2023 reports also remain missing. Seek publisher-linked alternatives, not retries of unchanged addresses. Earlier rosters and the predecessor are outstanding.
-3. Continue unblocked selected sources. Use GitHub Release assets for rows 18, 29, 47, 50 and 56 under their source-specific rulings. Do not infer historical observations from current registry entries. Verify new batches locally before moving on.
+1. Continue the 2025 HUD Point-in-Time count roster. In 2024, 384 of 387 areas have reports. The AL-508, AS-500 and MP-500 attachment paths returned HTTP 404. Two 2023 reports also remain missing. Seek publisher-linked alternatives, not retries of unchanged addresses. Earlier rosters and the predecessor are outstanding.
+2. Continue unblocked selected sources. Use GitHub Release assets for rows 18, 29, 47, 50 and 56 under their source-specific rulings. Do not infer historical observations from current registry entries. Verify new batches locally before moving on.
 
 ## Technical blockers and history
 

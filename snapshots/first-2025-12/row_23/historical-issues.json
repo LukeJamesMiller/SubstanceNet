@@ -1,0 +1,29 @@
+{
+  "inputs": {
+    "nationwide-drugs-fy19-fy22.csv": "daa0806c41367e478d12ed742ac4a55487361b52894f46316396667b9ed3847c",
+    "nationwide-drugs-fy20-fy23.csv": "5c93d66cf3498ac977064f384e029588f7ad1f410e71db328f7168b40db999db"
+  },
+  "editions": {
+    "nationwide-drugs-fy19-fy22.csv": {
+      "areas": 41,
+      "months": 48,
+      "records": 10092,
+      "start": "2018-10",
+      "end": "2022-09"
+    },
+    "nationwide-drugs-fy20-fy23.csv": {
+      "areas": 41,
+      "months": 48,
+      "records": 9924,
+      "start": "2019-10",
+      "end": "2023-09"
+    }
+  },
+  "flags": {
+    "observed": 40032
+  },
+  "markers": "All measures numeric; no printed suppression. Absent combinations are not zero.",
+  "geography": "Area names identify offices and sectors. No county attribution or boundary vintage assigned.",
+  "calendar": "Source months are nested in October–September fiscal years. FYTD is preserved. Release dates differ from observations.",
+  "definitions": "Counting across drug categories and the Other Drugs** footnote remain unverified. No aggregation."
+}

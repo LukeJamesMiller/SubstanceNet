@@ -1,0 +1,40 @@
+{
+  "source_row": 23,
+  "source_name": "CBP nationwide drug seizures",
+  "file_name": "nationwide-drug-seizures-data-dictionary.pdf",
+  "file_bytes": 237472,
+  "sha256": "7bc7a28da1de19a5d866834b4140b5c42c5324766d0f3e37f2c2c05906abd3d3",
+  "source_address": "https://www.cbp.gov/sites/default/files/assets/documents/2022-Dec/nationwide-drug-seizures-data-dictionary.pdf",
+  "retrieved_utc": "not supplied; public address from handoff instructions",
+  "release": "Nationwide Drug Seizures Data Dictionary",
+  "request": "Public attachment; exact manual request not supplied.",
+  "manual_steps": "Owner supplied unchanged CBP attachments under Q-014.",
+  "terms_file": [
+    {
+      "path": "access_test/row_23/research_20261203T022819Z-35c5d659_e09f04be5661/cbp-robots.response",
+      "sha256": "07151bb4dfddb54087bfdd9ed293791340386eea4e2f54cf899eb395da6d3055",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_23/research_20261203T022819Z-35c5d659_e09f04be5661/cbp-policy.response",
+      "sha256": "4feff896cabdf11cf6386125fbb0eb29d8683cf753a218819a9af91c1f97216a",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_23/research_20261203T022819Z-35c5d659_e09f04be5661/copyright.response",
+      "sha256": "537506ed2a39a55a5110c5e15848a743c61b6caf66a367501361ad2403393a9e",
+      "accepted": false
+    }
+  ],
+  "status_in_source": "not stated",
+  "native_geography": "CBP area of responsibility",
+  "native_time_step": "month in fiscal year",
+  "coverage_start": "not applicable; documentation",
+  "coverage_end": "not applicable; documentation",
+  "collector": {
+    "path": "collectors/cbp_handoff.py",
+    "commit": "f1019bdecc61e8e03ace2bf0f937e9035bab403b"
+  },
+  "snapshot": "first-2025-12",
+  "notes": "Source: U.S. Customs and Border Protection, Nationwide Drug Seizures."
+}
