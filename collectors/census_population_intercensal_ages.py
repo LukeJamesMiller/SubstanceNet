@@ -34,7 +34,8 @@ def collect(label,end_month):
         body = download(address)
         retrieved = datetime.now(UTC).isoformat()
         screen(body)
-        assert body.startswith(b'SUMLEV,STATE,COUNTY,STNAME,CTYNAME,YEAR,')
+        heading = body.splitlines()[0].removeprefix(b'\xef\xbb\xbf').upper()
+        assert b'SUMLEV' in heading and b'YEAR' in heading and b'MEDIAN_AGE' in heading, repr(heading[:100])
         path.write_bytes(body)
         sidecar = directory/(name+'.sidecar.json')
         save_json(sidecar,dict(source_row=2,source_name=SOURCE,source_address=address,request='GET; no query',
