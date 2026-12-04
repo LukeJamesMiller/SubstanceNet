@@ -324,24 +324,22 @@ All eight Deferred rows await new official routes or changed access. No individu
 <!-- substancenet-supervisor-status:start -->
 ## Supervisor Status
 
-- **State:** running
+- **State:** failed
 - **Run:** 20261204T023610Z-c35c31ab
-- **Updated (UTC):** 2026-12-04T04:45:21.158805+00:00
+- **Updated (UTC):** 2026-12-04T04:50:29.210200+00:00
 - **Completed work units:** 39
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 39 includes this checkpoint. Earlier publication operations: 39.
+- **Ordinary work published:** 40 project publication operation(s) completed. Unfinished changes, if any, remain local.
 - **Run report path:** results/20261204T023610Z-c35c31ab.md
-- **Run API estimate:** $48.550731
-- **Project API estimate:** $307.004949
+- **Run API estimate:** $49.624522
+- **Project API estimate:** $308.078740
 
 **Reason**
 
-Collected 269 additional HUD Point-in-Time reports (23,101,892 bytes). The snapshot now covers 385 of 387 Continuum of Care identifiers on the 2023 roster. The American Samoa and Northern Mariana Islands report addresses returned HTTP 404; neither missing report was treated as a zero. All 82,944 cells in the 384 non-DC reports reconstructed, including 440 hyphens marking unavailable age subtotals. The row 44 manifest check verified 798 files.
-
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $51.449269.
+RateLimitError: Error code: 429 - Your API key has reached its configured spend limit. Update your limit at https://platform.openai.com/goto/api-keys/key_ahoSi6skLinORIYh?target_org_id=org-fzxvhB1cUGkXejiCH26y8oqx&amp;target_project_id=proj_MCcAMblZQkS1hbNRlb5cCTmz.
 
 **Next action**
 
-Collect and validate local reports for the 2024 and 2025 rosters. Revisit the two missing 2023 reports only with a new official address or changed access.
+Resolve or explicitly override the reported blocker, then rerun with --resume-incomplete.
 
 <!-- substancenet-supervisor-status:end -->
