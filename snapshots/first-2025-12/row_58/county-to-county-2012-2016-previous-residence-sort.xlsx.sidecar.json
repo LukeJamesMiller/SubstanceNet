@@ -1,0 +1,45 @@
+{
+  "source_row": 58,
+  "source_name": "ACS county-to-county migration flows",
+  "source_address": "https://www2.census.gov/programs-surveys/demo/tables/geographic-mobility/2016/county-to-county-migration-2012-2016/county-to-county-migration-flows/county-to-county-2012-2016-previous-residence-sort.xlsx",
+  "request": "GET; no query",
+  "retrieved_utc": "2026-12-04T00:56:11.861501+00:00",
+  "file_name": "county-to-county-2012-2016-previous-residence-sort.xlsx",
+  "file_bytes": 55326459,
+  "sha256": "844ac7e8cf92b4517c2961c99c1d7c737e4bd1e7f4f050113e4e7d28ebc79bec",
+  "release": "2012-2016 ACS County-to-County Migration Flows",
+  "status_in_source": "not stated",
+  "terms_file": [
+    {
+      "path": "access_test/row_01/evidence/open-gov.html",
+      "sha256": "d852565863684ce5a7f9f9d97d620cd40499889b16cd4e9e49f5d307173c0f71",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_01/evidence/citation.html",
+      "sha256": "57fc505296550fa204f2aef22e9c1fc0e54553f9b8e3e6fb2f3d7223c8199137",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_01/evidence/open-data.html",
+      "sha256": "93d00da45a86668b8aa8a101f3c934e2bc90a4c89826eb858f59429da626812a",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_01/evidence/files-robots.txt",
+      "sha256": "556079bfdc70dd9a582e93f15d6ce906c00338960ece05ef6126e29ada018627",
+      "accepted": false
+    }
+  ],
+  "native_geography": "previous and current residences; counties, equivalents and noncounty origins",
+  "native_time_step": "five-year pooled survey estimate",
+  "coverage_start": "2012-01-01",
+  "coverage_end": "2016-12-31",
+  "collector": {
+    "path": "collectors/acs_migration.py",
+    "commit": "f86f727f2adaf3b6b2a4a915c99b6375b9223eff"
+  },
+  "snapshot": "first-2025-12",
+  "manual_steps": "none",
+  "notes": "Source: U.S. Census Bureau, 2012-2016 American Community Survey, County-to-County Migration Flows."
+}
