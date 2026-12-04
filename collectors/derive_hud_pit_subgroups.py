@@ -19,6 +19,8 @@ PAGE_FIELDS = FIELDS + ['page', 'section', 'household_context']
 SECTIONS = ('Summary ', 'Demographic summary ')
 NUMBER = re.compile(r'\d{1,3}(?:,\d{3})*')
 DASH = '—'
+NO_UNSHELTERED_COUNT = ('**{code} did not conduct an unsheltered count in {year}, '
+                        'for this reason no population by age subtotals are available for persons over age 24.')
 
 
 def table_rows(original):
@@ -58,6 +60,7 @@ def derive(snapshot, regional=False):
     flags = Counter()
     expected = []
     totals = {}
+    count_notes = {}
     with (directory / table).open('w', newline='') as stream:
         writer = csv.writer(stream, lineterminator='\n')
         writer.writerow(PAGE_FIELDS)
@@ -72,6 +75,12 @@ def derive(snapshot, regional=False):
             code = receipt['native_geography'].split(': ')[1]
             assert date == receipt['coverage_end'] and code in original.name
             printed = list(table_rows(original))
+            note = None
+            if year != 2021 and any(column.endswith('**') for column in printed[0][-2]):
+                note = NO_UNSHELTERED_COUNT.format(code=code, year=year)
+                page_text = PdfReader(original).pages[0].extract_text(extraction_mode='layout')
+                assert note in page_text, original.name
+                count_notes[original.name] = note
             assert len(printed) == COUNTS[year - 2017]
             totals[code+" / "+date if regional else date] = len(printed) if regional else len(printed) - len(ROWS)
             for page, section, parent, heading, columns, cells in printed:
@@ -83,14 +92,18 @@ def derive(snapshot, regional=False):
                     variable = ' / '.join(filter(None, pieces))
                     numeric = cell.replace(',', '')
                     flag = 'observed'
-                    if cell == DASH:
+                    if cell == '-' and note:
+                        assert column.endswith('**') and heading.startswith(('Persons Age', 'Persons Over Age'))
+                        numeric = ''
+                        flag = 'unavailable_age_subtotal'
+                    elif cell == DASH:
                         assert year == 2021 and column.endswith('**')
                         numeric = ''
                         flag = 'excluded_by_source'
                     else:
                         assert NUMBER.fullmatch(cell), cell
                         if column.endswith('**'):
-                            flag = 'potentially_incomplete_by_source'
+                            flag = 'count_note_in_source' if note else 'potentially_incomplete_by_source'
                     flags[flag] += 1
                     unit = 'households' if 'household type reported' in section else 'persons'
                     dictionary[variable] = dict(source_name=heading, definition=variable, unit=unit)
@@ -113,7 +126,7 @@ def derive(snapshot, regional=False):
         assert next(reader, None) is None
     save_json(directory / dictionary_name, dictionary)
     save_json(directory / issues, dict(rows_by_count_date=totals, cells_by_flag=flags,
-              suppression_markers=0, excluded_by_source='HUD excluded unsheltered and total subgroup counts in 2021. Preserve each printed dash without a numeric value.',
+              suppression_markers=0, count_notes=count_notes, unavailable_age_subtotal='Printed hyphen: no population by age subtotal is available.', count_note_in_source='Printed numeric count in a column carrying the report-specific unsheltered count note.', excluded_by_source='HUD excluded unsheltered and total subgroup counts in 2021. Preserve each printed dash without a numeric value.',
               caution='Counts refer to a single night in the Continuum of Care. Shelter definitions and demographic headings are report-specific. Do not sum overlapping subpopulations.'))
     for name in (table, dictionary_name, issues):
         body = (directory / name).read_bytes()
