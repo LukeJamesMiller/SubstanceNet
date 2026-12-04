@@ -24,6 +24,7 @@ HEADER = FIELDS[:-1]+KEYS
 PRINTED_LAYOUTS = {f'cc-est{year}-alldata.pdf' for year in range(2017, 2020)}
 POST_CENSUS_FLAG = 'area_formed_after_census'
 VINTAGE_2020_LAYOUTS = {'cc-est2020-alldata.pdf', 'cc-est2020-alldata6.pdf'}
+INTERCENSAL_LAYOUT = 'cc-est2020int-alldata.pdf'
 PRINTED_DATE = re.compile(r'^\s*(\d+) = (\d/\d/\d(?: *\d){3}) ([^\n]+)', re.M)
 
 
@@ -65,7 +66,7 @@ def layout_metadata(path, fields):
     plain = '\n'.join(page.extract_text() for page in pages)
     dates = {}
     date_rows = DATE_LINE.findall(plain)
-    if path.name in PRINTED_LAYOUTS | VINTAGE_2020_LAYOUTS:
+    if path.name in PRINTED_LAYOUTS | VINTAGE_2020_LAYOUTS | {INTERCENSAL_LAYOUT}:
         date_text = '\n'.join(' '.join(line.split()) for line in lines)
         date_rows = PRINTED_DATE.findall(date_text)
     for code, date, meaning in date_rows:
@@ -79,6 +80,11 @@ def layout_metadata(path, fields):
         boundary = BOUNDARY.search(' '.join(text.split()))[1]
         assert boundary == '2020' and 'formed after the 2010 Census' in text
         age_text = text
+    if path.name == INTERCENSAL_LAYOUT:
+        assert 'All geographic boundaries for the 2010-2020 Intercensal estimates series are as 2020.' in ' '.join(text.split())
+        boundary = '2020'
+        age_text = text
+        assert dates['1']['meaning'] == 'population estimates base' and dates['12']['meaning'] == 'Census population'
     ages = dict(re.findall(r'^\s*(\d+)\s*= (Total|Age [^\n]+?)\s*$', age_text, re.M))
     assert len(ages) == 19 and ages['18'] == 'Age 85 years or older'
     return dict(variables=variables, dates=dates, ages=ages, boundary_year=boundary,

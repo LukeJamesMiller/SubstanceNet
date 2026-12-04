@@ -25,5 +25,19 @@ def collect_layouts():
             retrieve(urljoin(index, link), DOCUMENTS/name, rules)
 
 
+def intercensal_layout():
+    """Read the separate intercensal directory, not the Vintage 2020 layouts."""
+    _, rules = policies(False)
+    index = f'{BASE}2010-2020/intercensal/'
+    body = retrieve(index, DOCUMENTS/'intercensal-index.html', rules)
+    assert b'county/' in LINK.findall(body)
+    index = urljoin(index, 'county/')
+    body = retrieve(index, DOCUMENTS/'intercensal-county-index.html', rules)
+    links = [link.decode() for link in LINK.findall(body)]
+    name, = [link for link in links if link.lower() == 'cc-est2020int-alldata.pdf']
+    retrieve(urljoin(index, name), DOCUMENTS/name.lower(), rules)
+
+
 if __name__ == '__main__':
     collect_layouts()
+    intercensal_layout()

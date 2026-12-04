@@ -95,7 +95,7 @@ def collect(label, end_month):
         receipt = dict(source_row=2,source_name=SOURCE,source_address=address,request='GET; no query',
             retrieved_utc=retrieved,sha256=digest(body),file_name=name,file_bytes=len(body),release=release,
             status_in_source='not stated',terms_file=notices,native_geography='county or equivalent',
-            native_time_step='estimates base and annual July 1 population',coverage_start='2010-04-01',coverage_end='2020-04-01' if 'intercensal' in release else f'{year}-07-01',
+            native_time_step=('April 2010 estimates base, annual July 1 estimates, and April 2020 Census population' if 'intercensal' in release else 'estimates base and annual July 1 population'),coverage_start='2010-04-01',coverage_end='2020-04-01' if 'intercensal' in release else f'{year}-07-01',
             collector=dict(path=str(Path(__file__).relative_to(ROOT)),commit=revision),snapshot=label,manual_steps='none',
             notes=CREDIT+' Counts of residents. Hispanic origin is not a race. Date codes belong to the named release.')
         if len(body) > GIT_LIMIT:
