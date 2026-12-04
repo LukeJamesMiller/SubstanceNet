@@ -25,6 +25,10 @@ def inspect_tree(base, label, year, rules):
             if child.endswith('/') and child != 'totals/':
                 body = retrieve(urljoin(address, child), DIRECTORY/f'{label}-{Path(child).name}.html', rules)
                 print(year, [link.decode() for link in LINK.findall(body) if link.lower().endswith((b'.zip', b'.csv', b'.xlsx'))], flush=True)
+                if label == 'tables-2019':
+                    layout, = [link.decode() for link in LINK.findall(body) if link.lower().endswith(b'agesex.pdf')]
+                    retrieve(urljoin(urljoin(address, child), layout), DIRECTORY/layout, rules)
+
 
 def inventory():
     """Check dataset and table listings, which have different products."""
