@@ -18,6 +18,7 @@ COUNTS = (45, 45, 45, 45, 45, 46, 54, 58, 49)  # Includes the two summary lines 
 PAGE_FIELDS = FIELDS + ['page', 'section', 'household_context']
 SECTIONS = ('Summary ', 'Demographic summary ')
 NUMBER = re.compile(r'\d{1,3}(?:,\d{3})*')
+COLUMN_TOLERANCE = 12
 DASH = '—'
 NO_UNSHELTERED_COUNT = ('**{code} did not conduct an unsheltered count in {year}, '
                         'for this reason no population by age subtotals are available for persons over age 24.')
@@ -38,9 +39,23 @@ def table_rows(original):
                 parent = ''
             elif text.startswith('Emergency Shelter'):
                 columns = re.split(r' {2,}', text)
+                centers = [line.index(column) + len(column) / 2 for column in columns]
                 assert tuple(column.rstrip('*') for column in columns) == COLUMNS
             elif section and text and text != 'Sheltered':
                 heading, *cells = re.split(r' {2,}', text)
+                # A partially blank row needs layout positions, not left-packed values.
+                if columns and len(cells) < len(columns):
+                    assert heading in ('Children of Parenting Youth', 'Victims of Domestic Violence'), text
+                    positioned = [''] * len(columns)
+                    offset = line.index(heading) + len(heading)
+                    for cell in cells:
+                        start = line.index(cell, offset)
+                        offset = start + len(cell)
+                        distances = [abs(start + len(cell) / 2 - center) for center in centers]
+                        index = distances.index(min(distances))
+                        assert distances[index] < COLUMN_TOLERANCE and not positioned[index]
+                        positioned[index] = cell
+                    cells = positioned
                 assert columns and len(cells) == len(columns), text
                 if heading.startswith('Persons in households'):
                     parent = heading
@@ -96,7 +111,9 @@ def derive(snapshot, regional=False, regional_year=2023):
                     variable = ' / '.join(filter(None, pieces))
                     numeric = cell.replace(',', '')
                     flag = 'observed'
-                    if cell == '-' and note:
+                    if cell == '':
+                        flag = 'missing_in_source'
+                    elif cell == '-' and note:
                         assert column.endswith('**') and heading.startswith(('Persons Age', 'Persons Over Age'))
                         numeric = ''
                         flag = 'unexplained_dash' if note.startswith('Double asterisk') else 'unavailable_age_subtotal'
