@@ -326,22 +326,22 @@ All eight Deferred rows await new official routes or changed access. No individu
 
 - **State:** running
 - **Run:** 20261204T023610Z-c35c31ab
-- **Updated (UTC):** 2026-12-04T04:36:08.058540+00:00
-- **Completed work units:** 36
+- **Updated (UTC):** 2026-12-04T04:37:51.910284+00:00
+- **Completed work units:** 37
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 36 includes this checkpoint. Earlier publication operations: 36.
+- **Ordinary work published:** The normal checked publication for unit 37 includes this checkpoint. Earlier publication operations: 37.
 - **Run report path:** results/20261204T023610Z-c35c31ab.md
-- **Run API estimate:** $44.999294
-- **Project API estimate:** $303.453512
+- **Run API estimate:** $46.277108
+- **Project API estimate:** $304.731326
 
 **Reason**
 
-Reconstructed all 414 subgroup rows in the nine District of Columbia HUD Point-in-Time reports for 2017–2025. Of 1,656 cells, 1,570 contain reported counts and 86 retain HUD’s 2021 exclusion dash without a numeric value. All rows reconstructed exactly, and the scoped manifest check verified 25 files. No new owner action is needed.
+Collected 15 HUD Point-in-Time reports for Alaska, Alabama and Arkansas in 2023. All 810 printed rows reconstructed from 3,240 counts, with no explicit suppression markers. The scoped snapshot manifest verified 60 files. The 2023 American Samoa report request returned HTTP 404; its address is recorded as a gap, not evidence of a zero count.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $55.000706.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $53.722892.
 
 **Next action**
 
-Use annual Continuum of Care rosters to inventory and collect reports outside the District of Columbia. The required pre-2017 release remains unverified.
+Continue collecting the remaining local reports identified by the 2023–2025 Continuum of Care rosters. Retry American Samoa only if an alternate official attachment or changed access is verified.
 
 <!-- substancenet-supervisor-status:end -->
