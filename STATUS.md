@@ -322,22 +322,22 @@ All eight Deferred rows await new official routes or changed access. No individu
 
 - **State:** running
 - **Run:** 20261204T023610Z-c35c31ab
-- **Updated (UTC):** 2026-12-04T03:13:57.084768+00:00
-- **Completed work units:** 15
+- **Updated (UTC):** 2026-12-04T03:15:50.359115+00:00
+- **Completed work units:** 16
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 15 includes this checkpoint. Earlier publication operations: 15.
+- **Ordinary work published:** The normal checked publication for unit 16 includes this checkpoint. Earlier publication operations: 16.
 - **Run report path:** results/20261204T023610Z-c35c31ab.md
-- **Run API estimate:** $20.227631
-- **Project API estimate:** $278.681849
+- **Run API estimate:** $21.676682
+- **Project API estimate:** $280.130900
 
 **Reason**
 
-Reconstructed all 4,866,912 county-date-age records from 153 Census files for Vintages 2023–2025. All 14,600,736 population cells were numeric; none was missing or suppressed. Source hashes matched the sidecars and manifest, and scoped verification passed for all 1,013 row 2 files. No new download or owner action was needed.
+Collected and verified ten Federal Register notices, including the April 2016 predecessor. They name 76 HIDTA additions and nine removals. Only the removals have stated effective dates. All 85 events retain their source clauses; no county code or membership duration was inferred. The notices do not establish a complete January 2017 roster.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $79.772369.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $78.323318.
 
 **Next action**
 
-Reconstruct the national joint age, sex and race estimates from the saved originals, starting with Vintages 2021–2025 and their Census layouts.
+Collect the 2021, 2023 and 2024 reports to Congress and the September 2025 designation announcement.
 
 <!-- substancenet-supervisor-status:end -->

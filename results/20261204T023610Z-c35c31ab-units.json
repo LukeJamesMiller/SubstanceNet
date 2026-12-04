@@ -433,5 +433,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 16,
+    "completed_utc": "2026-12-04T03:15:50.359115+00:00",
+    "status": "continue",
+    "work_category": "mixed",
+    "source_rows": [
+      8
+    ],
+    "detail": "Collected and verified ten Federal Register notices, including the April 2016 predecessor. They name 76 HIDTA additions and nine removals. Only the removals have stated effective dates. All 85 events retain their source clauses; no county code or membership duration was inferred. The notices do not establish a complete January 2017 roster.",
+    "elapsed_seconds": 97.544,
+    "api_calls": 13,
+    "model_cost_usd": 1.4490508,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 21.6766816,
+      "project_usd": 280.1308996,
+      "remaining_usd": 78.3233184,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
