@@ -18,7 +18,7 @@ DATE_LINE = re.compile(r'^\s*(\d+) = (\d/\d/\d{3}\s?\d) ([^\n]+)', re.M)
 BOUNDARY = re.compile(r'geographic boundaries for (?:the|these) \d{4} population estimates(?: series)? are as of January 1, (\d{4})')
 
 
-def interpret(layout, measures):
+def interpret(layout, measures, *, require_boundary=True):
     """Read age measures, date key and geographic reference from this edition, not its filename."""
     checksum = digest(layout.read_bytes())
     assert checksum == json.loads(layout.with_suffix('.pdf.json').read_text())['sha256']
@@ -32,7 +32,9 @@ def interpret(layout, measures):
         assert code not in dates
         date = datetime.strptime(printed_date.replace(' ',''),'%m/%d/%Y').date().isoformat()
         dates[code] = dict(date=date,description=description.strip())
-    boundary, = BOUNDARY.findall(' '.join(text.split()))
+    boundaries = BOUNDARY.findall(' '.join(text.split()))
+    assert len(boundaries) == 1 or (not require_boundary and not boundaries)
+    boundary = boundaries[0] if boundaries else ""
     return dict(layout=layout.name,layout_sha256=checksum,variables=definitions,dates=dates,boundary_year=boundary)
 
 

@@ -1,0 +1,1027 @@
+{
+  "flag_meanings": {
+    "area_not_formed_at_census": "The area did not exist at the 2010 Census. X is not a suppression."
+  },
+  "files": {
+    "cc-est2019-agesex-01.csv": {
+      "source_sha256": "24c406d587cdea7400f79262e0d90d8d8d2c6352fed9ccfa3a8f372f34014ed7",
+      "records": 804,
+      "counties": 67,
+      "measure_cells": 72360,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": 2019,
+      "unmatched_codes": []
+    },
+    "cc-est2019-agesex-02.csv": {
+      "source_sha256": "595c5228719a3100e8293ba8bb005dc9fdb17e6c9ff55db4784e0ff6ada93ccc",
+      "records": 348,
+      "counties": 29,
+      "measure_cells": 31320,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": 2019,
+      "unmatched_codes": []
+    },
+    "cc-est2019-agesex-04.csv": {
+      "source_sha256": "01b879ec201dbadd3d3a1d444d04781fec0f812ef37a97d3c25ccbfa78ef51e1",
+      "records": 180,
+      "counties": 15,
+      "measure_cells": 16200,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": 2019,
+      "unmatched_codes": []
+    },
+    "cc-est2019-agesex-05.csv": {
+      "source_sha256": "5fc3eca554eb53b4c5f247769784a49b889ec36cbea1005debe9a43766f3cf0a",
+      "records": 900,
+      "counties": 75,
+      "measure_cells": 81000,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": 2019,
+      "unmatched_codes": []
+    },
+    "cc-est2019-agesex-06.csv": {
+      "source_sha256": "ab1e2cff43e0ea1e49f41592ea490f4f7c07fce95d477f32ce5d898aac4cf18b",
+      "records": 696,
+      "counties": 58,
+      "measure_cells": 62640,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": 2019,
+      "unmatched_codes": []
+    },
+    "cc-est2019-agesex-08.csv": {
+      "source_sha256": "d042e3a751729a6c4d668f0828739b3daa862d57ef828012b1a3eaa000a775b1",
+      "records": 768,
+      "counties": 64,
+      "measure_cells": 69120,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": 2019,
+      "unmatched_codes": []
+    },
+    "cc-est2019-agesex-09.csv": {
+      "source_sha256": "6cfcd0e3af60baf4a10dccaf7725c9332745f05dee30e66732489a6ab93dadc2",
+      "records": 96,
+      "counties": 8,
+      "measure_cells": 8640,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": 2019,
+      "unmatched_codes": []
+    },
+    "cc-est2019-agesex-10.csv": {
+      "source_sha256": "7afda5d3baf9683ba31516186858dd6385bd27529e9035ef955cdb83adab1062",
+      "records": 36,
+      "counties": 3,
+      "measure_cells": 3240,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": 2019,
+      "unmatched_codes": []
+    },
+    "cc-est2019-agesex-11.csv": {
+      "source_sha256": "bd0976bec07e08a02dc7dc535b71f489f406e68d468fae5bfd21c85b92f9f2e8",
+      "records": 12,
+      "counties": 1,
+      "measure_cells": 1080,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": 2019,
+      "unmatched_codes": []
+    },
+    "cc-est2019-agesex-12.csv": {
+      "source_sha256": "6fcb746d61e864e679df3ad0e2570088973fb8ac1f6d6e055077b1ea82b62504",
+      "records": 804,
+      "counties": 67,
+      "measure_cells": 72360,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": 2019,
+      "unmatched_codes": []
+    },
+    "cc-est2019-agesex-13.csv": {
+      "source_sha256": "9172c9831f9cd1007f356614ae1376d29000700d8267d234b1fcaba9a9380c52",
+      "records": 1908,
+      "counties": 159,
+      "measure_cells": 171720,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": 2019,
+      "unmatched_codes": []
+    },
+    "cc-est2019-agesex-15.csv": {
+      "source_sha256": "f48b96067a45fa8a1020f8d86889b836853bf5bcd2a0a2bbd38f4c9be80fb42c",
+      "records": 60,
+      "counties": 5,
+      "measure_cells": 5400,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": 2019,
+      "unmatched_codes": []
+    },
+    "cc-est2019-agesex-16.csv": {
+      "source_sha256": "485ae56ec7b8407b0c04c09825d6156551ee1fe4b388e258fd9fe3dbb7b01d0f",
+      "records": 528,
+      "counties": 44,
+      "measure_cells": 47520,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": 2019,
+      "unmatched_codes": []
+    },
+    "cc-est2019-agesex-17.csv": {
+      "source_sha256": "9729d9134a87a1cf114367c59f56b271f04d304c0f7614ed41056c6c6500b5ba",
+      "records": 1224,
+      "counties": 102,
+      "measure_cells": 110160,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": 2019,
+      "unmatched_codes": []
+    },
+    "cc-est2019-agesex-18.csv": {
+      "source_sha256": "ba25c0cda8ccb5712a3b7d5c528c536f346ce2f907031fcfebfb152e2ea5ca3a",
+      "records": 1104,
+      "counties": 92,
+      "measure_cells": 99360,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": 2019,
+      "unmatched_codes": []
+    },
+    "cc-est2019-agesex-19.csv": {
+      "source_sha256": "79bc8ae7ad8c8fbab72ff41d15ad85c1d71d44eec9ecd4025a59777212e7e8c0",
+      "records": 1188,
+      "counties": 99,
+      "measure_cells": 106920,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": 2019,
+      "unmatched_codes": []
+    },
+    "cc-est2019-agesex-20.csv": {
+      "source_sha256": "4c2eede5df7c8abb4db9ef43455ef1ab8ec90c8020277df7013de51456c42aea",
+      "records": 1260,
+      "counties": 105,
+      "measure_cells": 113400,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": 2019,
+      "unmatched_codes": []
+    },
+    "cc-est2019-agesex-21.csv": {
+      "source_sha256": "158304897408c1530d049c3f9218278fb8356075d894e88c49269d9f6ab26bde",
+      "records": 1440,
+      "counties": 120,
+      "measure_cells": 129600,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": 2019,
+      "unmatched_codes": []
+    },
+    "cc-est2019-agesex-22.csv": {
+      "source_sha256": "aaf9042298e00fe37fbb1aaa507a09c93781cb44bcf646f1dc4ec5e606187921",
+      "records": 768,
+      "counties": 64,
+      "measure_cells": 69120,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": 2019,
+      "unmatched_codes": []
+    },
+    "cc-est2019-agesex-23.csv": {
+      "source_sha256": "cfe40e6efc91458382a1358f26a038797bb6e97a78926077dcc012516c1c3019",
+      "records": 192,
+      "counties": 16,
+      "measure_cells": 17280,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": 2019,
+      "unmatched_codes": []
+    },
+    "cc-est2019-agesex-24.csv": {
+      "source_sha256": "b70d95abf213f3285b2a8ebe6ba0879ec203aadd74861130daf69c039fe8e614",
+      "records": 288,
+      "counties": 24,
+      "measure_cells": 25920,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": 2019,
+      "unmatched_codes": []
+    },
+    "cc-est2019-agesex-25.csv": {
+      "source_sha256": "69f6f7e0c6bbf6680c7541caea236af24f436de4f5b4f2c529763e2c0199955c",
+      "records": 168,
+      "counties": 14,
+      "measure_cells": 15120,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": 2019,
+      "unmatched_codes": []
+    },
+    "cc-est2019-agesex-26.csv": {
+      "source_sha256": "d4895ee0d1c98a938451368adabb5715a39167953a6f836b92b8656b960430c3",
+      "records": 996,
+      "counties": 83,
+      "measure_cells": 89640,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": 2019,
+      "unmatched_codes": []
+    },
+    "cc-est2019-agesex-27.csv": {
+      "source_sha256": "cc45338622a4937bf9edee1a8038889a81e94055f2f5b764b5d0c11254e679eb",
+      "records": 1044,
+      "counties": 87,
+      "measure_cells": 93960,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": 2019,
+      "unmatched_codes": []
+    },
+    "cc-est2019-agesex-28.csv": {
+      "source_sha256": "a0a1d8201d2b7503e90a205b2099eff169f714c83066ad0c19849fbf69339e8c",
+      "records": 984,
+      "counties": 82,
+      "measure_cells": 88560,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": 2019,
+      "unmatched_codes": []
+    },
+    "cc-est2019-agesex-29.csv": {
+      "source_sha256": "8ab99963fef808cbb02e982d52e41fae53b495b3f59270580796805eb3460d13",
+      "records": 1380,
+      "counties": 115,
+      "measure_cells": 124200,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": 2019,
+      "unmatched_codes": []
+    },
+    "cc-est2019-agesex-30.csv": {
+      "source_sha256": "649b555036d00bc440c1645ce1242f2994d3552f2d21f658f983f87ac08b7736",
+      "records": 672,
+      "counties": 56,
+      "measure_cells": 60480,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": 2019,
+      "unmatched_codes": []
+    },
+    "cc-est2019-agesex-31.csv": {
+      "source_sha256": "c5ff23b0690c358f621b7019981e078da5fd6915eaafda450b768b1c05ac8a43",
+      "records": 1116,
+      "counties": 93,
+      "measure_cells": 100440,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": 2019,
+      "unmatched_codes": []
+    },
+    "cc-est2019-agesex-32.csv": {
+      "source_sha256": "4fb647f363d42a28369272f1d808c2899eae5aa64e749e75fbadc82b6b7cb87a",
+      "records": 204,
+      "counties": 17,
+      "measure_cells": 18360,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": 2019,
+      "unmatched_codes": []
+    },
+    "cc-est2019-agesex-33.csv": {
+      "source_sha256": "fd956603e1a31afdab0550f86df49dbde2c2858a1594953b6414d20fcd1c01d0",
+      "records": 120,
+      "counties": 10,
+      "measure_cells": 10800,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": 2019,
+      "unmatched_codes": []
+    },
+    "cc-est2019-agesex-34.csv": {
+      "source_sha256": "db5fdbcecdd277a9b452b4bf355131dc9b8e97bfb85a25f64c479f764847d9ac",
+      "records": 252,
+      "counties": 21,
+      "measure_cells": 22680,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": 2019,
+      "unmatched_codes": []
+    },
+    "cc-est2019-agesex-35.csv": {
+      "source_sha256": "71a1a0a4b2ccc4742c001c374d17d0bcb44f7aac73efbe6aff09fc6bcf4e5ebc",
+      "records": 396,
+      "counties": 33,
+      "measure_cells": 35640,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": 2019,
+      "unmatched_codes": []
+    },
+    "cc-est2019-agesex-36.csv": {
+      "source_sha256": "13f11d06dd8241267d5e1f0fcf68159f56ddd96bd8428c433de47aeb25567d42",
+      "records": 744,
+      "counties": 62,
+      "measure_cells": 66960,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": 2019,
+      "unmatched_codes": []
+    },
+    "cc-est2019-agesex-37.csv": {
+      "source_sha256": "f82cd2108d249975b7b967e427dce79fba451091991fb91d1c8a4d23d6e674da",
+      "records": 1200,
+      "counties": 100,
+      "measure_cells": 108000,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": 2019,
+      "unmatched_codes": []
+    },
+    "cc-est2019-agesex-38.csv": {
+      "source_sha256": "a16ab1cb446e7e1a9348787948c142bcae76f2f6fc97b71a901c6112406768af",
+      "records": 636,
+      "counties": 53,
+      "measure_cells": 57240,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": 2019,
+      "unmatched_codes": []
+    },
+    "cc-est2019-agesex-39.csv": {
+      "source_sha256": "24eeb90ef4aa1826b4e7f67265508c9d35486fc8ab319b57e657d24eb8e062c0",
+      "records": 1056,
+      "counties": 88,
+      "measure_cells": 95040,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": 2019,
+      "unmatched_codes": []
+    },
+    "cc-est2019-agesex-40.csv": {
+      "source_sha256": "afa0727f1a556e01730dce4a67c2b289cc60d285a36bbc9d28c82817b03b6941",
+      "records": 924,
+      "counties": 77,
+      "measure_cells": 83160,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": 2019,
+      "unmatched_codes": []
+    },
+    "cc-est2019-agesex-41.csv": {
+      "source_sha256": "c64063b309d4a2f1db2e7092fe183088aa9b7e8cf2d0c5bd02ce4ce2bf07f154",
+      "records": 432,
+      "counties": 36,
+      "measure_cells": 38880,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": 2019,
+      "unmatched_codes": []
+    },
+    "cc-est2019-agesex-42.csv": {
+      "source_sha256": "b2c818e37728029a0e6d016146c4f90ba3ccf75c09eec4c0457fc7416bc0a937",
+      "records": 804,
+      "counties": 67,
+      "measure_cells": 72360,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": 2019,
+      "unmatched_codes": []
+    },
+    "cc-est2019-agesex-44.csv": {
+      "source_sha256": "19126f8cbfd563ef033c3404675df718aa8346192d2b842d5c0f801b85138fc5",
+      "records": 60,
+      "counties": 5,
+      "measure_cells": 5400,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": 2019,
+      "unmatched_codes": []
+    },
+    "cc-est2019-agesex-45.csv": {
+      "source_sha256": "94cab9918fd3a820e4c65e623f3c509b7ea001b90517e88bbee328d0adc47b57",
+      "records": 552,
+      "counties": 46,
+      "measure_cells": 49680,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": 2019,
+      "unmatched_codes": []
+    },
+    "cc-est2019-agesex-46.csv": {
+      "source_sha256": "ea117397d66c0e12d4b9532d0bbf017f73b64082d1ff9b40779e1f46ef43132b",
+      "records": 792,
+      "counties": 66,
+      "measure_cells": 71280,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": 2019,
+      "unmatched_codes": []
+    },
+    "cc-est2019-agesex-47.csv": {
+      "source_sha256": "63dbe263304e87824768f1403a87d3b6ce60ab178a830044fb7db63843268d3d",
+      "records": 1140,
+      "counties": 95,
+      "measure_cells": 102600,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": 2019,
+      "unmatched_codes": []
+    },
+    "cc-est2019-agesex-48.csv": {
+      "source_sha256": "5b89c12e96f4a0bec70088cfb6d613cf0dc49d077d432d4c3ec3c6773f90f2a5",
+      "records": 3048,
+      "counties": 254,
+      "measure_cells": 274320,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": 2019,
+      "unmatched_codes": []
+    },
+    "cc-est2019-agesex-49.csv": {
+      "source_sha256": "2af8319d85d38fc6ba5dc732b6e69a743c24b1d7c53ac31b607c93ec6140bfac",
+      "records": 348,
+      "counties": 29,
+      "measure_cells": 31320,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": 2019,
+      "unmatched_codes": []
+    },
+    "cc-est2019-agesex-50.csv": {
+      "source_sha256": "568a739caaa14f7684adf4f0575f09bf4f4a8a4cb25d73b762c1762cd8d8d13f",
+      "records": 168,
+      "counties": 14,
+      "measure_cells": 15120,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": 2019,
+      "unmatched_codes": []
+    },
+    "cc-est2019-agesex-51.csv": {
+      "source_sha256": "66d354ed978f634c3b8de3563d1a2025d20d76523a7c9a847438861e95f83bab",
+      "records": 1596,
+      "counties": 133,
+      "measure_cells": 143640,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": 2019,
+      "unmatched_codes": []
+    },
+    "cc-est2019-agesex-53.csv": {
+      "source_sha256": "a2bf7e88af6d2637346d864d0eb854a8932487863ff2aeabdd0f1c1f858faa28",
+      "records": 468,
+      "counties": 39,
+      "measure_cells": 42120,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": 2019,
+      "unmatched_codes": []
+    },
+    "cc-est2019-agesex-54.csv": {
+      "source_sha256": "7a812d2c13ee79e17f2dfb3a4911d7d5502d999c7d487bbf02972e1a97bc10ef",
+      "records": 660,
+      "counties": 55,
+      "measure_cells": 59400,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": 2019,
+      "unmatched_codes": []
+    },
+    "cc-est2019-agesex-55.csv": {
+      "source_sha256": "3093245c420ada6270c05713e5e5dd71ac868c5d2d909b5718827a50491cc2e3",
+      "records": 864,
+      "counties": 72,
+      "measure_cells": 77760,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": 2019,
+      "unmatched_codes": []
+    },
+    "cc-est2019-agesex-56.csv": {
+      "source_sha256": "c50514910deb20a38d5228239076159293eaca23775a679dd28e3ccb4c3a0ec5",
+      "records": 276,
+      "counties": 23,
+      "measure_cells": 24840,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": 2019,
+      "unmatched_codes": []
+    },
+    "CC-EST2020-AGESEX-01.csv": {
+      "source_sha256": "3d17983ade49d0fd7ae10df6fcd96e190eba482fc8a265d11e974a0d3b779887",
+      "records": 938,
+      "counties": 67,
+      "measure_cells": 84420,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": "2020",
+      "unmatched_codes": []
+    },
+    "CC-EST2020-AGESEX-02.csv": {
+      "source_sha256": "990fe394d36105b21bd6d3335406369a2f30cd0f642caac25956445a7f5bc297",
+      "records": 420,
+      "counties": 30,
+      "measure_cells": 37800,
+      "inapplicable_cells": 180,
+      "explicit_suppressions": 0,
+      "roster_year": "2020",
+      "unmatched_codes": []
+    },
+    "CC-EST2020-AGESEX-04.csv": {
+      "source_sha256": "d339f430a559b8015a17e3cca3e89870ed902a4fdb014098e4853eea24ab7841",
+      "records": 210,
+      "counties": 15,
+      "measure_cells": 18900,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": "2020",
+      "unmatched_codes": []
+    },
+    "CC-EST2020-AGESEX-05.csv": {
+      "source_sha256": "4e4c31fcf309b9ffa4e560fbdb888f5c3be393e945464ae3724c71bd0ba97602",
+      "records": 1050,
+      "counties": 75,
+      "measure_cells": 94500,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": "2020",
+      "unmatched_codes": []
+    },
+    "CC-EST2020-AGESEX-06.csv": {
+      "source_sha256": "971ed048f6f3d26e13745c4970eab51f2bcbec2fa209e14b5cce176013821b4a",
+      "records": 812,
+      "counties": 58,
+      "measure_cells": 73080,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": "2020",
+      "unmatched_codes": []
+    },
+    "CC-EST2020-AGESEX-08.csv": {
+      "source_sha256": "c4d25fe86590062541761b59f3e17b550ad791b026f324d8ad18c5baeb62aef1",
+      "records": 896,
+      "counties": 64,
+      "measure_cells": 80640,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": "2020",
+      "unmatched_codes": []
+    },
+    "CC-EST2020-AGESEX-09.csv": {
+      "source_sha256": "58b06b427939964926aa4ed8cca6efb0f114b96e1eb990e567982a6bf6af1423",
+      "records": 112,
+      "counties": 8,
+      "measure_cells": 10080,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": "2020",
+      "unmatched_codes": []
+    },
+    "CC-EST2020-AGESEX-10.csv": {
+      "source_sha256": "16da1321dcf8a1dcf5b8ea42e41488c3878bdb0646bcc5529e8039631df8515a",
+      "records": 42,
+      "counties": 3,
+      "measure_cells": 3780,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": "2020",
+      "unmatched_codes": []
+    },
+    "CC-EST2020-AGESEX-11.csv": {
+      "source_sha256": "0e7fa054ccfa1b0e29f99ca6546902fd7e24d67bf3ddcec5b3330c9ab7258fbb",
+      "records": 14,
+      "counties": 1,
+      "measure_cells": 1260,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": "2020",
+      "unmatched_codes": []
+    },
+    "CC-EST2020-AGESEX-12.csv": {
+      "source_sha256": "b92285e4b8cdb60bba4ddb1e57a87458009db4a7c60064e8f19c5b14da3c7d5a",
+      "records": 938,
+      "counties": 67,
+      "measure_cells": 84420,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": "2020",
+      "unmatched_codes": []
+    },
+    "CC-EST2020-AGESEX-13.csv": {
+      "source_sha256": "335c091593dbbbda3b774cbdc8b4b359ee8d99bf8ed2f43c2a43cda6265c4f7d",
+      "records": 2226,
+      "counties": 159,
+      "measure_cells": 200340,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": "2020",
+      "unmatched_codes": []
+    },
+    "CC-EST2020-AGESEX-15.csv": {
+      "source_sha256": "5716f5e011eb38a14619f527046dd9435e5f0fc37967164ac227f651dabf2ca8",
+      "records": 70,
+      "counties": 5,
+      "measure_cells": 6300,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": "2020",
+      "unmatched_codes": []
+    },
+    "CC-EST2020-AGESEX-16.csv": {
+      "source_sha256": "1257e7ef23983e1fc7e0fd756386db4043d89561794221fa6238c3d87400ab88",
+      "records": 616,
+      "counties": 44,
+      "measure_cells": 55440,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": "2020",
+      "unmatched_codes": []
+    },
+    "CC-EST2020-AGESEX-17.csv": {
+      "source_sha256": "247ffd6d766faf50c2a76a069a8f96adecddf08a83b9bd76f0a4712bf19a8d39",
+      "records": 1428,
+      "counties": 102,
+      "measure_cells": 128520,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": "2020",
+      "unmatched_codes": []
+    },
+    "CC-EST2020-AGESEX-18.csv": {
+      "source_sha256": "01765611b6d10b772974cf10b9f199f9c17436d5c0dbb4776dd4bbf017f0f4ab",
+      "records": 1288,
+      "counties": 92,
+      "measure_cells": 115920,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": "2020",
+      "unmatched_codes": []
+    },
+    "CC-EST2020-AGESEX-19.csv": {
+      "source_sha256": "0a4d41a6869f23488a4914a6a86ed1758743041e09e56e69759718abefc31064",
+      "records": 1386,
+      "counties": 99,
+      "measure_cells": 124740,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": "2020",
+      "unmatched_codes": []
+    },
+    "CC-EST2020-AGESEX-20.csv": {
+      "source_sha256": "7c1235fa4eeefd655827f340c5f2c18fafc48e0b65f1be1cdf875aae2bc06763",
+      "records": 1470,
+      "counties": 105,
+      "measure_cells": 132300,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": "2020",
+      "unmatched_codes": []
+    },
+    "CC-EST2020-AGESEX-21.csv": {
+      "source_sha256": "a059773b0647c391a710762f26f606b3e8c1bc4967b666c44a49de7a6822e7b7",
+      "records": 1680,
+      "counties": 120,
+      "measure_cells": 151200,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": "2020",
+      "unmatched_codes": []
+    },
+    "CC-EST2020-AGESEX-22.csv": {
+      "source_sha256": "0f2dd9bd694936b05fadaac1d58766c450249079decf03f9eea314a65639b054",
+      "records": 896,
+      "counties": 64,
+      "measure_cells": 80640,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": "2020",
+      "unmatched_codes": []
+    },
+    "CC-EST2020-AGESEX-23.csv": {
+      "source_sha256": "8ceb4003261d602a3148dd220b11ded6189da23d2b157325f157e5d57217a539",
+      "records": 224,
+      "counties": 16,
+      "measure_cells": 20160,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": "2020",
+      "unmatched_codes": []
+    },
+    "CC-EST2020-AGESEX-24.csv": {
+      "source_sha256": "760621f7d59357a92a2fbc49fa8e357bd3eb27761c122034feb2b53d24725485",
+      "records": 336,
+      "counties": 24,
+      "measure_cells": 30240,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": "2020",
+      "unmatched_codes": []
+    },
+    "CC-EST2020-AGESEX-25.csv": {
+      "source_sha256": "189e0a626cba645626fedff53ceec70171c834babfc634e4f14eafc51c12014d",
+      "records": 196,
+      "counties": 14,
+      "measure_cells": 17640,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": "2020",
+      "unmatched_codes": []
+    },
+    "CC-EST2020-AGESEX-26.csv": {
+      "source_sha256": "ace7272affb48f3bbe6e2c974a9c27d77f32cc8eafacddb9d71973d97cf93472",
+      "records": 1162,
+      "counties": 83,
+      "measure_cells": 104580,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": "2020",
+      "unmatched_codes": []
+    },
+    "CC-EST2020-AGESEX-27.csv": {
+      "source_sha256": "69ac2db8260f9b4e4a98322b2c0d2755207f1aba53bb8d5b7d8aba1517efedfa",
+      "records": 1218,
+      "counties": 87,
+      "measure_cells": 109620,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": "2020",
+      "unmatched_codes": []
+    },
+    "CC-EST2020-AGESEX-28.csv": {
+      "source_sha256": "ea4408ea0dbfbdee0fe27cf0b47b8e5b0bd125988dc9ec4a9f598dff1278afbd",
+      "records": 1148,
+      "counties": 82,
+      "measure_cells": 103320,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": "2020",
+      "unmatched_codes": []
+    },
+    "CC-EST2020-AGESEX-29.csv": {
+      "source_sha256": "5b91f41bdb6a7fdf6bf0b16b4965d15fb04db487e0a6afe764daed633f96b12d",
+      "records": 1610,
+      "counties": 115,
+      "measure_cells": 144900,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": "2020",
+      "unmatched_codes": []
+    },
+    "CC-EST2020-AGESEX-30.csv": {
+      "source_sha256": "a10de276bd5b0c17690212ce14c13cdc1d29b7d7081a85ef16312ae8e1b99bbe",
+      "records": 784,
+      "counties": 56,
+      "measure_cells": 70560,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": "2020",
+      "unmatched_codes": []
+    },
+    "CC-EST2020-AGESEX-31.csv": {
+      "source_sha256": "ea194c9eb1da2185a947d2a85352b0e4bb5d2da71a0c9d7a6b291b3fb44f8fbf",
+      "records": 1302,
+      "counties": 93,
+      "measure_cells": 117180,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": "2020",
+      "unmatched_codes": []
+    },
+    "CC-EST2020-AGESEX-32.csv": {
+      "source_sha256": "f0a790040f852f9cbd101bd6fc1499fb6776e51940f868c669e5126d3ded73ec",
+      "records": 238,
+      "counties": 17,
+      "measure_cells": 21420,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": "2020",
+      "unmatched_codes": []
+    },
+    "CC-EST2020-AGESEX-33.csv": {
+      "source_sha256": "7053a1e9ae75966f42c5190f114270c682d864b6c11bfa60efd9f99cc9c4d0b6",
+      "records": 140,
+      "counties": 10,
+      "measure_cells": 12600,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": "2020",
+      "unmatched_codes": []
+    },
+    "CC-EST2020-AGESEX-34.csv": {
+      "source_sha256": "1d8be18b9ccad5367547561e73206e7a3d19f4b1ed0f7ee8915fbd1c85994ab0",
+      "records": 294,
+      "counties": 21,
+      "measure_cells": 26460,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": "2020",
+      "unmatched_codes": []
+    },
+    "CC-EST2020-AGESEX-35.csv": {
+      "source_sha256": "a22c64dd07107854499197a90ead16a4608291de9d55ed6ebba592a422d9dcc8",
+      "records": 462,
+      "counties": 33,
+      "measure_cells": 41580,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": "2020",
+      "unmatched_codes": []
+    },
+    "CC-EST2020-AGESEX-36.csv": {
+      "source_sha256": "b4b7aab02baa1c3ff33103cbe91fd4902c3b60e78af4b28fbfe6fadb20a54a18",
+      "records": 868,
+      "counties": 62,
+      "measure_cells": 78120,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": "2020",
+      "unmatched_codes": []
+    },
+    "CC-EST2020-AGESEX-37.csv": {
+      "source_sha256": "a9f72a6e043150716aa49212f7f7ae05997e7fe427179617eaba858dbcfca7a5",
+      "records": 1400,
+      "counties": 100,
+      "measure_cells": 126000,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": "2020",
+      "unmatched_codes": []
+    },
+    "CC-EST2020-AGESEX-38.csv": {
+      "source_sha256": "1bf1e758780eeb344e66befd393f96c5f50afba71edd3708056535530440f8a5",
+      "records": 742,
+      "counties": 53,
+      "measure_cells": 66780,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": "2020",
+      "unmatched_codes": []
+    },
+    "CC-EST2020-AGESEX-39.csv": {
+      "source_sha256": "f9aaca71cd55c2d4594b981e77b2fea530734f9ba29582cdd4854b0cfb336123",
+      "records": 1232,
+      "counties": 88,
+      "measure_cells": 110880,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": "2020",
+      "unmatched_codes": []
+    },
+    "CC-EST2020-AGESEX-40.csv": {
+      "source_sha256": "e354ec45e0632c886bc976ddb734c402464ea90ae18efa8eb348b2fd3d4c0a04",
+      "records": 1078,
+      "counties": 77,
+      "measure_cells": 97020,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": "2020",
+      "unmatched_codes": []
+    },
+    "CC-EST2020-AGESEX-41.csv": {
+      "source_sha256": "a1b363de31fc7994905c043149ef96e540f63688f46445d98e9074f07a85bbac",
+      "records": 504,
+      "counties": 36,
+      "measure_cells": 45360,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": "2020",
+      "unmatched_codes": []
+    },
+    "CC-EST2020-AGESEX-42.csv": {
+      "source_sha256": "3002970bd12a6bf4fafcaa362a3b61762337cad9d5c428aa177278605e01ac98",
+      "records": 938,
+      "counties": 67,
+      "measure_cells": 84420,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": "2020",
+      "unmatched_codes": []
+    },
+    "CC-EST2020-AGESEX-44.csv": {
+      "source_sha256": "3abc8f3c70b7871d28e2b0ce23fd1394493d4c7d24966b4c044b9d13e17f8f8d",
+      "records": 70,
+      "counties": 5,
+      "measure_cells": 6300,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": "2020",
+      "unmatched_codes": []
+    },
+    "CC-EST2020-AGESEX-45.csv": {
+      "source_sha256": "3f52d3c7affa6c7a98913b4507ba851e95b7edde03da4087198ed74a69e1d297",
+      "records": 644,
+      "counties": 46,
+      "measure_cells": 57960,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": "2020",
+      "unmatched_codes": []
+    },
+    "CC-EST2020-AGESEX-46.csv": {
+      "source_sha256": "e3b58418e432256c27d5f16f5f096f7da9fc48eb4f10bdce5aea2c7dddcf1ff3",
+      "records": 924,
+      "counties": 66,
+      "measure_cells": 83160,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": "2020",
+      "unmatched_codes": []
+    },
+    "CC-EST2020-AGESEX-47.csv": {
+      "source_sha256": "75665137a8d1ed03344f79adcc1e3d697605c12d228fba251f0fbc1a740faa72",
+      "records": 1330,
+      "counties": 95,
+      "measure_cells": 119700,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": "2020",
+      "unmatched_codes": []
+    },
+    "CC-EST2020-AGESEX-48.csv": {
+      "source_sha256": "3e0a6de84f01b85950ff98eb2f66682e8cc1e131733180fddadb49b5a77f9365",
+      "records": 3556,
+      "counties": 254,
+      "measure_cells": 320040,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": "2020",
+      "unmatched_codes": []
+    },
+    "CC-EST2020-AGESEX-49.csv": {
+      "source_sha256": "0ae2a86d942f2fed41877670d0d7a7277845c5abb8a787546a6739805139770e",
+      "records": 406,
+      "counties": 29,
+      "measure_cells": 36540,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": "2020",
+      "unmatched_codes": []
+    },
+    "CC-EST2020-AGESEX-50.csv": {
+      "source_sha256": "acab92234f2194215349b07bd9e764f8b830ff4388d5b22ca3ab487c8ba1d15c",
+      "records": 196,
+      "counties": 14,
+      "measure_cells": 17640,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": "2020",
+      "unmatched_codes": []
+    },
+    "CC-EST2020-AGESEX-51.csv": {
+      "source_sha256": "6c427227652e8b5a7a51995822a3e390b1972e72202c953f959216ae896024dd",
+      "records": 1862,
+      "counties": 133,
+      "measure_cells": 167580,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": "2020",
+      "unmatched_codes": []
+    },
+    "CC-EST2020-AGESEX-53.csv": {
+      "source_sha256": "c25dc450c836c17fcdd0d41efa92d43d828e9630f6c9c5ef41cec7d67c4e5aeb",
+      "records": 546,
+      "counties": 39,
+      "measure_cells": 49140,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": "2020",
+      "unmatched_codes": []
+    },
+    "CC-EST2020-AGESEX-54.csv": {
+      "source_sha256": "d1748be4b5cd15399c372cf6f6fd030976fb97954899d1643cff2612d58a1029",
+      "records": 770,
+      "counties": 55,
+      "measure_cells": 69300,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": "2020",
+      "unmatched_codes": []
+    },
+    "CC-EST2020-AGESEX-55.csv": {
+      "source_sha256": "0f93824529e3b45e77fdcf07f79a64c77179e735312a9d2ea4442c01f4512a65",
+      "records": 1008,
+      "counties": 72,
+      "measure_cells": 90720,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": "2020",
+      "unmatched_codes": []
+    },
+    "CC-EST2020-AGESEX-56.csv": {
+      "source_sha256": "c40cdfb5c93bd4d474d9751ed78ab893d55856fa5243da62b4298b41c172bebe",
+      "records": 322,
+      "counties": 23,
+      "measure_cells": 28980,
+      "inapplicable_cells": 0,
+      "explicit_suppressions": 0,
+      "roster_year": "2020",
+      "unmatched_codes": []
+    }
+  }
+}
