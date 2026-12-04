@@ -13,6 +13,7 @@ from time import monotonic
 
 from pypdf import PdfReader
 from census_population_joint import KEYS, PROFILE, ROW, SNAPSHOTS, MANIFEST, digest, save_json, screen
+from census_population_joint_historical import PROFILE as HISTORICAL_PROFILE
 from census_population import county_codes
 from derive_population_municipio_archives import FIELDS
 from derive_municipio_age_series import DATE_LINE, BOUNDARY
@@ -56,8 +57,11 @@ def layout_metadata(path, fields):
     for code, date, meaning in DATE_LINE.findall(plain):
         assert code not in dates
         dates[code] = dict(date=datetime.strptime(date.replace(' ', ''), '%m/%d/%Y').date().isoformat(), meaning=meaning.strip())
-    boundary, = BOUNDARY.findall(' '.join(plain.split()))
-    ages = dict(re.findall(r'^\s*(\d+) = (Total|Age [^\n]+?)\s*$', plain, re.M))
+    boundaries = BOUNDARY.findall(' '.join(plain.split()))
+    assert len(boundaries) <= 1
+    boundary = boundaries[0] if boundaries else ''
+    age_text = plain if boundaries else text
+    ages = dict(re.findall(r'^\s*(\d+) = (Total|Age [^\n]+?)\s*$', age_text, re.M))
     assert len(ages) == 19 and ages['18'] == 'Age 85 years or older'
     return dict(variables=variables, dates=dates, ages=ages, boundary_year=boundary,
                 layout_address=receipt['address'], layout_sha256=receipt['sha256'])
@@ -101,8 +105,9 @@ def derive(label, name, layout, encoding):
     manifest = json.loads((directory/MANIFEST).read_text())
     files = manifest['files']
     receipt = json.loads((directory/(name+'.sidecar.json')).read_text())
-    profile_bytes = (directory/PROFILE).read_bytes()
-    assert digest(profile_bytes) == files[PROFILE]
+    profile_name = HISTORICAL_PROFILE if HISTORICAL_PROFILE in files and name in json.loads((directory/HISTORICAL_PROFILE).read_text()) else PROFILE
+    profile_bytes = (directory/profile_name).read_bytes()
+    assert digest(profile_bytes) == files[profile_name]
     facts = json.loads(profile_bytes)[name]
     assert not facts['nonnumeric_population_cells']
     stem = Path(name).stem
@@ -124,7 +129,8 @@ def derive(label, name, layout, encoding):
             metadata = layout_metadata(layout, fields)
             assert set(metadata['dates']) == set(facts['date_codes']) and set(metadata['ages']) == set(facts['age_codes'])
             boundary_year = metadata['boundary_year']
-            roster = county_codes(directory.parent/'row_01'/f'all-geocodes-v{boundary_year}.xlsx')
+            roster_year = boundary_year or receipt['release'].removeprefix('Vintage ')
+            roster = county_codes(directory.parent/'row_01'/f'all-geocodes-v{roster_year}.xlsx')
             identifiers = set()
             assert not facts['outside_vintage_roster']
             while records := list(islice(reader, PART_RECORDS)):
@@ -136,10 +142,15 @@ def derive(label, name, layout, encoding):
         assert offset == facts['records'] and len(identifiers) == facts['counties']
         metadata.update(fields=fields, source_sha256=receipt['sha256'], encoding=encoding)
         save_json(staging/(stem+'-definitions.json'), metadata)
-        save_json(staging/(stem+'-issues.json'), dict(source_sha256=receipt['sha256'], records=offset,
+        issues = dict(source_sha256=receipt['sha256'], records=offset,
             measures=offset*len(facts['population_fields']), suppressed_cells=0, missing_cells=0,
-            county_identifiers=facts['counties'], jurisdictions=facts['jurisdiction_count'], outside_boundary_year_roster=sorted(identifiers-roster),
-            interpretation='AGEGRP includes a total. Race alone or in combination categories overlap. Hispanic origin is not a race. Do not sum across these groups.'))
+            county_identifiers=facts['counties'], jurisdictions=facts['jurisdiction_count'], 
+            interpretation='AGEGRP includes a total. Race alone or in combination categories overlap. Hispanic origin is not a race. Do not sum across these groups.')
+        if boundary_year:
+            issues['outside_boundary_year_roster'] = sorted(identifiers-roster)
+        else:
+            issues.update(roster_reference_year=roster_year, outside_reference_roster=sorted(identifiers-roster))
+        save_json(staging/(stem+'-issues.json'), issues)
         for path in sorted(staging.iterdir()):
             if path == original:
                 continue
