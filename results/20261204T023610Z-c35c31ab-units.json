@@ -230,5 +230,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 9,
+    "completed_utc": "2026-12-04T03:00:46.178668+00:00",
+    "status": "continue",
+    "work_category": "parsing",
+    "source_rows": [
+      2
+    ],
+    "detail": "Reconstructed all 1,106 published population values in the Vintage 2020 Puerto Rico CSV. The territory summary remains separate from the 78 municipios. Every municipio identifier matched the January 1, 2020 Census roster. No suppression markers occurred. Local manifest checks passed for all 713 row 2 files.",
+    "elapsed_seconds": 64.73,
+    "api_calls": 8,
+    "model_cost_usd": 1.0444204,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 12.3450024,
+      "project_usd": 270.7992204,
+      "remaining_usd": 87.6549976,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

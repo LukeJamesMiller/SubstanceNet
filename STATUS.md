@@ -320,22 +320,22 @@ All eight Deferred rows await new official routes or changed access. No individu
 
 - **State:** running
 - **Run:** 20261204T023610Z-c35c31ab
-- **Updated (UTC):** 2026-12-04T02:59:39.308298+00:00
-- **Completed work units:** 8
+- **Updated (UTC):** 2026-12-04T03:00:46.178668+00:00
+- **Completed work units:** 9
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 8 includes this checkpoint. Earlier publication operations: 8.
+- **Ordinary work published:** The normal checked publication for unit 9 includes this checkpoint. Earlier publication operations: 9.
 - **Run report path:** results/20261204T023610Z-c35c31ab.md
-- **Run API estimate:** $11.300582
-- **Project API estimate:** $269.754800
+- **Run API estimate:** $12.345002
+- **Project API estimate:** $270.799220
 
 **Reason**
 
-Reconstructed all 4,250 geographic records and 49,973 measure cells from 15 Census population workbooks. Preserved 53 inapplicable ranks and 25 dashes meaning zero or rounds to zero. The workbooks identify areas by name; no county codes were inferred. Local reconstruction, hash, manifest, and credential checks passed.
+Reconstructed all 1,106 published population values in the Vintage 2020 Puerto Rico CSV. The territory summary remains separate from the 78 municipios. Every municipio identifier matched the January 1, 2020 Census roster. No suppression markers occurred. Local manifest checks passed for all 713 row 2 files.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $88.699418.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $87.654998.
 
 **Next action**
 
-Parse the Vintage 2020 Puerto Rico municipio CSV using the publisher’s linked record layout, then continue with the remaining demographic files.
+Inventory earlier Puerto Rico municipio age-and-sex files through the approved Census bulk directories, then derive the remaining demographic tables.
 
 <!-- substancenet-supervisor-status:end -->
