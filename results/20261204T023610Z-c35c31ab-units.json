@@ -346,5 +346,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 13,
+    "completed_utc": "2026-12-04T03:08:44.534481+00:00",
+    "status": "continue",
+    "work_category": "parsing",
+    "source_rows": [
+      2
+    ],
+    "detail": "Reconstructed all 78,597 county-date records in the five national grouped-age population files for Vintages 2021\u20132025. All 7,073,730 measures were numeric, with no missing or suppressed cells. Every county identifier matched its documented boundary-year roster. Local manifest verification passed for all 754 row 2 files.",
+    "elapsed_seconds": 127.088,
+    "api_calls": 12,
+    "model_cost_usd": 1.1771892,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 17.8980288,
+      "project_usd": 276.3522468,
+      "remaining_usd": 82.10197120000001,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

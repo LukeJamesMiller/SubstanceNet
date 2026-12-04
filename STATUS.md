@@ -320,22 +320,22 @@ All eight Deferred rows await new official routes or changed access. No individu
 
 - **State:** running
 - **Run:** 20261204T023610Z-c35c31ab
-- **Updated (UTC):** 2026-12-04T03:06:35.052670+00:00
-- **Completed work units:** 12
+- **Updated (UTC):** 2026-12-04T03:08:44.534481+00:00
+- **Completed work units:** 13
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 12 includes this checkpoint. Earlier publication operations: 12.
+- **Ordinary work published:** The normal checked publication for unit 13 includes this checkpoint. Earlier publication operations: 13.
 - **Run report path:** results/20261204T023610Z-c35c31ab.md
-- **Run API estimate:** $16.720840
-- **Project API estimate:** $275.175058
+- **Run API estimate:** $17.898029
+- **Project API estimate:** $276.352247
 
 **Reason**
 
-Collected the 503,474-byte Census municipio age-and-sex file. It covers all 78 Puerto Rico municipios at 14 date codes, including separate April 1 and July 1, 2020 estimates. Local reconstruction reproduced all 1,092 records and 98,280 measure cells. All identifiers matched the 2020 roster, and scoped manifest verification passed for 747 row 2 files. The shorter file’s final date remains unresolved; no date was inferred.
+Reconstructed all 78,597 county-date records in the five national grouped-age population files for Vintages 2021–2025. All 7,073,730 measures were numeric, with no missing or suppressed cells. Every county identifier matched its documented boundary-year roster. Local manifest verification passed for all 754 row 2 files.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $83.279160.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $82.101971.
 
 **Next action**
 
-Parse the saved domestic grouped-age population files using their release-specific Census layouts.
+Parse the 2019 and 2020 state grouped-age files using their release-specific layouts. Preserve the published Alaska X markers without assigning numeric values.
 
 <!-- substancenet-supervisor-status:end -->
