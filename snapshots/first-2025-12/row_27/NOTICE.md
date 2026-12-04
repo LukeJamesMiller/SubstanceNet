@@ -1,0 +1,1 @@
+Contains information from the HRSA Data Warehouse (https://healthdata.gov/d/b9j7-b9an), made available under the Open Database License 1.0 (https://opendatacommons.org/licenses/odbl/1.0/). The same license applies to these derived tables. No HRSA or HHS endorsement is implied.

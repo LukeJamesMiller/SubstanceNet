@@ -1,0 +1,29 @@
+{
+  "source_row": 27,
+  "source_name": "HRSA shortage area designations",
+  "source_address": "https://data.hrsa.gov/DataDownload/FRN/F_BCD_HPSA_H7_FederalRegister.xlsx",
+  "request": "GET; no query",
+  "retrieved_utc": "2026-12-04T00:13:27.972805+00:00",
+  "sha256": "7fe1868c275712cb71e4782ee3d927bf59cce2703ab28a54cd4962c7229dc4a4",
+  "file_name": "F_BCD_HPSA_H7_FederalRegister.xlsx",
+  "file_bytes": 286220,
+  "release": "November 5, 2024 Federal Register notice",
+  "status_in_source": "not stated",
+  "terms_file": {
+    "path": "access_test/row_09/evidence/odc-plain.txt",
+    "sha256": "607680718977f6f6c9607972afd98f208573f19251315ed1362a8589b51beaf5",
+    "accepted": false,
+    "authority": "Q-016"
+  },
+  "native_geography": "facility, geographic area or population group; state and county labels",
+  "native_time_step": "notice as-of date",
+  "coverage_start": "2024-10-15",
+  "coverage_end": "2024-10-15",
+  "collector": {
+    "path": "collectors/hrsa_shortage_areas.py",
+    "commit": "5d0cb6c2cd99a97fc6eb5b5adc7591aac1eee9f5"
+  },
+  "snapshot": "first-2025-12",
+  "manual_steps": "none",
+  "notes": "Contains information from the HRSA Data Warehouse (https://healthdata.gov/d/b9j7-b9an), made available under the Open Database License 1.0 (https://opendatacommons.org/licenses/odbl/1.0/). The same license applies to these derived tables. No HRSA or HHS endorsement is implied."
+}

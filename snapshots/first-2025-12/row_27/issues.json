@@ -1,0 +1,35 @@
+{
+  "products": {
+    "primary-care": {
+      "source_file": "D_BCD_HPSA_H1_FederalRegister.xlsx",
+      "sha256": "1a071d00c97335412a92b30d33f0da9d7f241dcdbfec2ddcfcef8f101064e9bb",
+      "records": 7687,
+      "state_county_label_pairs": 2978,
+      "designation_types": {
+        "geographic area": 1216,
+        "population group": 2069,
+        "facility": 4402
+      },
+      "blank_cells": 0,
+      "explicit_suppression_markers": 0,
+      "suppression_policy": "not stated"
+    },
+    "mental-health": {
+      "source_file": "F_BCD_HPSA_H7_FederalRegister.xlsx",
+      "sha256": "7fe1868c275712cb71e4782ee3d927bf59cce2703ab28a54cd4962c7229dc4a4",
+      "records": 7690,
+      "state_county_label_pairs": 3140,
+      "designation_types": {
+        "geographic area": 2060,
+        "facility": 4465,
+        "population group": 1165
+      },
+      "blank_cells": 0,
+      "explicit_suppression_markers": 0,
+      "suppression_policy": "not stated"
+    }
+  },
+  "geography": "No HPSA code or county FIPS. County labels are not whole-county designations.",
+  "status": "Designated or proposed for withdrawal. No row-level status column.",
+  "boundary_vintage": "not stated"
+}
