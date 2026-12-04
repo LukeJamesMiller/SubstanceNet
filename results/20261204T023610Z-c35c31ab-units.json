@@ -1,0 +1,31 @@
+[
+  {
+    "unit": 1,
+    "completed_utc": "2026-12-04T02:41:16.556521+00:00",
+    "status": "continue",
+    "work_category": "mixed",
+    "source_rows": [
+      2
+    ],
+    "detail": "Merged and published the interrupted row 2 collection without rewriting history. Verified all 124 previously listed file hashes and all nine split-original hashes. Then collected eight Census Puerto Rico age-and-sex files totaling 9,843,427 bytes. They contain 122,694 records; all 78 municipios matched each vintage roster. The final row 2 manifest check passed for 142 files. Row 2 remains partial. No owner action is needed.",
+    "elapsed_seconds": 304.413,
+    "api_calls": 23,
+    "model_cost_usd": 1.8246584,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 1.8246584,
+      "project_usd": 260.2788764,
+      "remaining_usd": 98.1753416,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
+  }
+]

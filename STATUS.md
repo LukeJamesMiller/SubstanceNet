@@ -318,20 +318,22 @@ All eight Deferred rows await new official routes or changed access. No individu
 
 - **State:** running
 - **Run:** 20261204T023610Z-c35c31ab
-- **Updated (UTC):** 2026-12-04T02:36:12.133257+00:00
-- **Completed work units:** 0
+- **Updated (UTC):** 2026-12-04T02:41:16.556521+00:00
+- **Completed work units:** 1
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** No publication has been attempted in this run yet.
+- **Ordinary work published:** The normal checked publication for unit 1 includes this checkpoint. Earlier publication operations: 1.
 - **Run report path:** results/20261204T023610Z-c35c31ab.md
-- **Run API estimate:** $0.000000
-- **Project API estimate:** $258.454218
+- **Run API estimate:** $1.824658
+- **Project API estimate:** $260.278876
 
 **Reason**
 
-The manually initiated supervisor run is active.
+Merged and published the interrupted row 2 collection without rewriting history. Verified all 124 previously listed file hashes and all nine split-original hashes. Then collected eight Census Puerto Rico age-and-sex files totaling 9,843,427 bytes. They contain 122,694 records; all 78 municipios matched each vintage roster. The final row 2 manifest check passed for 142 files. Row 2 remains partial. No owner action is needed.
+
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $98.175342.
 
 **Next action**
 
-See the project progress below and the current run report.
+Collect the domestic grouped-age and single-year age-and-sex files through the approved Census bulk route, then check the earlier Puerto Rico municipio inventory.
 
 <!-- substancenet-supervisor-status:end -->
