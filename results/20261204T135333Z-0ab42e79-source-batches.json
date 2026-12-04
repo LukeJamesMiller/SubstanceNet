@@ -1,0 +1,179 @@
+[
+  {
+    "results": [
+      {
+        "row": 19,
+        "status": "partial",
+        "summary": "Row 19 remains Deferred. Matched 12 visible Drive file IDs to SAMHSA attachment leads for the 2016\u20132018 and 2021\u20132023 releases. The methodology file view returned HTTP 200, but the Drive download host disallows automated requests in robots.txt. The SAMHSA methodology HTML, PDF, and policy lead each returned HTTP 403. Publisher-specific reuse terms remain unverified. No original was downloaded and no numerical test ran. Next, obtain the methodology and applicable notices through a permitted route or private local handoff before testing a workbook.",
+        "record": "access_test/row_19/research_20261204T135333Z-0ab42e79_a76374f8f7ee/record.md",
+        "proposed_questions": [],
+        "api_calls": 13,
+        "review_required": true,
+        "artifact_paths": [
+          "access_test/row_19/research_20261204T135333Z-0ab42e79_a76374f8f7ee/drive-usercontent-robots.json",
+          "access_test/row_19/research_20261204T135333Z-0ab42e79_a76374f8f7ee/drive-usercontent-robots.txt",
+          "access_test/row_19/research_20261204T135333Z-0ab42e79_a76374f8f7ee/drive-view-findings.json",
+          "access_test/row_19/research_20261204T135333Z-0ab42e79_a76374f8f7ee/handoff-leads.json",
+          "access_test/row_19/research_20261204T135333Z-0ab42e79_a76374f8f7ee/probe.py",
+          "access_test/row_19/research_20261204T135333Z-0ab42e79_a76374f8f7ee/record.md",
+          "access_test/row_19/research_20261204T135333Z-0ab42e79_a76374f8f7ee/requests.jsonl"
+        ],
+        "validation_errors": [],
+        "elapsed_seconds": 119.592,
+        "artifacts": [
+          {
+            "path": "access_test/row_19/research_20261204T135333Z-0ab42e79_a76374f8f7ee/drive-usercontent-robots.json",
+            "bytes": 415,
+            "sha256": "f20d55862eed1396bbf2264db0feb1de7aed9f366c993c5c525164485fd8e112"
+          },
+          {
+            "path": "access_test/row_19/research_20261204T135333Z-0ab42e79_a76374f8f7ee/drive-usercontent-robots.txt",
+            "bytes": 26,
+            "sha256": "331ea9090db0c9f6f597bd9840fd5b171830f6e0b3ba1cb24dfa91f0c95aedc1"
+          },
+          {
+            "path": "access_test/row_19/research_20261204T135333Z-0ab42e79_a76374f8f7ee/drive-view-findings.json",
+            "bytes": 212,
+            "sha256": "d91c1e0d8fa438884ab22b2e78f39db4273b6899f00587f50d600d20c1beef92"
+          },
+          {
+            "path": "access_test/row_19/research_20261204T135333Z-0ab42e79_a76374f8f7ee/handoff-leads.json",
+            "bytes": 9911,
+            "sha256": "9a2dd3a1d89a18d45cc4a02b7711fb139bd33f707f2102516d4f09367fc5b2f4"
+          },
+          {
+            "path": "access_test/row_19/research_20261204T135333Z-0ab42e79_a76374f8f7ee/probe.py",
+            "bytes": 8817,
+            "sha256": "26829b57ec0e1ae5d23a2836deaceb7442a6e39d4ae58eb150f2c0e289f92f65"
+          },
+          {
+            "path": "access_test/row_19/research_20261204T135333Z-0ab42e79_a76374f8f7ee/record.md",
+            "bytes": 7066,
+            "sha256": "0cf6a944bc98b08851e3f662f9f404d44f1bc196fdd31c0cadc81740ac023126"
+          },
+          {
+            "path": "access_test/row_19/research_20261204T135333Z-0ab42e79_a76374f8f7ee/requests.jsonl",
+            "bytes": 2148,
+            "sha256": "e2b4d3cd9a3c5c0b64fd311b1cac113eebb12bd7382c693d323f109ee8416f3b"
+          }
+        ],
+        "recovery_path": "/home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_worktrees/20261204T135333Z-0ab42e79/row_19_a76374f8f7ee"
+      },
+      {
+        "row": 34,
+        "status": "partial",
+        "summary": "Row 34 remains Deferred. The verified recovery guide and Drive inventory identify the county file and nine companion dictionaries. The guide reports a publisher header size of 338,548,716 bytes for the county file, above the access-test limit. The two Drive viewer requests returned HTML, not originals. The attachment host disallows automated access, so no attachment was requested. No county observations, series-to-area mappings, or monthly coverage were validated. Continue with a permitted publisher route or unchanged originals staged outside Git.",
+        "record": "access_test/row_34/research_20261204T135333Z-0ab42e79_08a83762ceb4/record.md",
+        "proposed_questions": [],
+        "api_calls": 8,
+        "review_required": true,
+        "artifact_paths": [
+          "access_test/row_34/research_20261204T135333Z-0ab42e79_08a83762ceb4/attachment-robots.txt",
+          "access_test/row_34/research_20261204T135333Z-0ab42e79_08a83762ceb4/download-probe.json",
+          "access_test/row_34/research_20261204T135333Z-0ab42e79_08a83762ceb4/download_probe.py",
+          "access_test/row_34/research_20261204T135333Z-0ab42e79_08a83762ceb4/laus-drive-leads.json",
+          "access_test/row_34/research_20261204T135333Z-0ab42e79_08a83762ceb4/probe.json",
+          "access_test/row_34/research_20261204T135333Z-0ab42e79_08a83762ceb4/probe.py",
+          "access_test/row_34/research_20261204T135333Z-0ab42e79_08a83762ceb4/record.md",
+          "access_test/row_34/research_20261204T135333Z-0ab42e79_08a83762ceb4/validate.py"
+        ],
+        "validation_errors": [],
+        "elapsed_seconds": 100.229,
+        "artifacts": [
+          {
+            "path": "access_test/row_34/research_20261204T135333Z-0ab42e79_08a83762ceb4/attachment-robots.txt",
+            "bytes": 26,
+            "sha256": "331ea9090db0c9f6f597bd9840fd5b171830f6e0b3ba1cb24dfa91f0c95aedc1"
+          },
+          {
+            "path": "access_test/row_34/research_20261204T135333Z-0ab42e79_08a83762ceb4/download-probe.json",
+            "bytes": 1700,
+            "sha256": "8bc1f1edcf50846ed5ca52154f6b2c70866272baa149de266f57b44f7385d6c3"
+          },
+          {
+            "path": "access_test/row_34/research_20261204T135333Z-0ab42e79_08a83762ceb4/download_probe.py",
+            "bytes": 4412,
+            "sha256": "5c2b3b1de105417c963f8a91dbb3acaa87e02e43a87f2e3427df4ffa5edadd5b"
+          },
+          {
+            "path": "access_test/row_34/research_20261204T135333Z-0ab42e79_08a83762ceb4/laus-drive-leads.json",
+            "bytes": 5965,
+            "sha256": "fe78f7cc4323058a9771420f02a2e52cd046aaf28eb5a40acea876de262bc924"
+          },
+          {
+            "path": "access_test/row_34/research_20261204T135333Z-0ab42e79_08a83762ceb4/probe.json",
+            "bytes": 1781,
+            "sha256": "7a56ee712a9fddbab40bd99ed2773eedb24de34fed17affffea090eaa99d2fa5"
+          },
+          {
+            "path": "access_test/row_34/research_20261204T135333Z-0ab42e79_08a83762ceb4/probe.py",
+            "bytes": 5535,
+            "sha256": "c31be725c36f49f7d7a321113dca51d2758043fcb7b23af7b0b1f5dd10d8322b"
+          },
+          {
+            "path": "access_test/row_34/research_20261204T135333Z-0ab42e79_08a83762ceb4/record.md",
+            "bytes": 6036,
+            "sha256": "7412c498a8ae55968ce981ec394737470fb8df43868d15fadd2c1bb883b2b130"
+          },
+          {
+            "path": "access_test/row_34/research_20261204T135333Z-0ab42e79_08a83762ceb4/validate.py",
+            "bytes": 3634,
+            "sha256": "f3b622cb1833e11242e772b71324e54ca9ec285cfe26177f8f6e7b686a2a2511"
+          }
+        ],
+        "recovery_path": "/home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_worktrees/20261204T135333Z-0ab42e79/row_34_08a83762ceb4"
+      },
+      {
+        "row": 35,
+        "status": "partial",
+        "summary": "Row 35 remains Deferred. The Drive download host returned HTTP 200 for robots.txt with `Disallow: /`, so no archive HEAD or download was attempted. The owner guide reports successful publisher HEADs for 2017 (396,016,900 bytes) and 2025 (395,331,401 bytes); those sizes do not verify the Drive payloads. The Drive listing contains eight matching archives but no 2023 archive. The next step is to establish a permitted payload route or validate an unchanged archive supplied through local staging.",
+        "record": "access_test/row_35/research_20261204T135333Z-0ab42e79_c3589372b803/record.md",
+        "proposed_questions": [],
+        "api_calls": 7,
+        "review_required": true,
+        "artifact_paths": [
+          "access_test/row_35/research_20261204T135333Z-0ab42e79_c3589372b803/drive-head.json",
+          "access_test/row_35/research_20261204T135333Z-0ab42e79_c3589372b803/drive-usercontent-robots.txt",
+          "access_test/row_35/research_20261204T135333Z-0ab42e79_c3589372b803/inventory.json",
+          "access_test/row_35/research_20261204T135333Z-0ab42e79_c3589372b803/probe.py",
+          "access_test/row_35/research_20261204T135333Z-0ab42e79_c3589372b803/record.md"
+        ],
+        "validation_errors": [],
+        "elapsed_seconds": 56.988,
+        "artifacts": [
+          {
+            "path": "access_test/row_35/research_20261204T135333Z-0ab42e79_c3589372b803/drive-head.json",
+            "bytes": 443,
+            "sha256": "6e87a1510eac55d353d891bf283cadefc2c4417d54ba951271dfdb6c256f91f0"
+          },
+          {
+            "path": "access_test/row_35/research_20261204T135333Z-0ab42e79_c3589372b803/drive-usercontent-robots.txt",
+            "bytes": 26,
+            "sha256": "331ea9090db0c9f6f597bd9840fd5b171830f6e0b3ba1cb24dfa91f0c95aedc1"
+          },
+          {
+            "path": "access_test/row_35/research_20261204T135333Z-0ab42e79_c3589372b803/inventory.json",
+            "bytes": 2779,
+            "sha256": "561ef0ee08a71b399bd7a6e7a84eb3f0790139cf82b1c391b8e855d9d193cc35"
+          },
+          {
+            "path": "access_test/row_35/research_20261204T135333Z-0ab42e79_c3589372b803/probe.py",
+            "bytes": 3299,
+            "sha256": "9fd5dd8a934b1be7bddc9e66512aa2f621ea79a7532b8da711124d33d8ad0fcc"
+          },
+          {
+            "path": "access_test/row_35/research_20261204T135333Z-0ab42e79_c3589372b803/record.md",
+            "bytes": 5848,
+            "sha256": "0e7310da6df6529d80a68b745e415b3cc282a8d8f3276f2037ffe59ec5832228"
+          }
+        ],
+        "recovery_path": "/home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_worktrees/20261204T135333Z-0ab42e79/row_35_c3589372b803"
+      }
+    ],
+    "elapsed_seconds": 374.495,
+    "api_calls": 28,
+    "parallelism": 3,
+    "review_required": true,
+    "checkpoint_path": "/home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261204T135333Z-0ab42e79/batch_0001.json"
+  }
+]

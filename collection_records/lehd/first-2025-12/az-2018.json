@@ -1,0 +1,518 @@
+[
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/az/od/az_od_aux_JT00_2018.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T16:58:15.923973+00:00",
+    "sha256": "47e43a3867f8dd2664cc8d7ab356e220e24e6b3b056186c8b89ebf0e30cb0640",
+    "file_name": "az_od_aux_JT00_2018.csv.gz",
+    "file_bytes": 380372,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nAZ (Arizona)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2018-01-01",
+    "coverage_end": "2018-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "630be7ac099c72e70bbd28944e49433df16b39b7"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Thu, 30 Mar 2023 21:35:13 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/az/od/az_od_aux_JT00_2018.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T16:58:13.930207+00:00",
+    "publisher_checksum_file_sha256": "c334b533245283435a8d373d7c7b30a9587d1f4af0c55d89640d7bb49771fdd5",
+    "publisher_checksum_decompressed_sha256": "1e91d361b0f49001d1088ca2968c3fdb7404d82678cccf26fc6d3e45c653712b",
+    "block_pair_records": 44110,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2018/az_od_aux_JT00_2018.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/az/od/az_od_aux_JT01_2018.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T16:58:19.925029+00:00",
+    "sha256": "105433c78645fb98192ee787b09d85f6b4c24b2080f24b21c774178758fb4a15",
+    "file_name": "az_od_aux_JT01_2018.csv.gz",
+    "file_bytes": 350868,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nAZ (Arizona)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2018-01-01",
+    "coverage_end": "2018-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "630be7ac099c72e70bbd28944e49433df16b39b7"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Thu, 30 Mar 2023 21:35:15 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/az/od/az_od_aux_JT01_2018.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T16:58:18.078601+00:00",
+    "publisher_checksum_file_sha256": "69f38df52d84566ab618e7ad350916d99240233cc8717d9d94cac8160a03fdf7",
+    "publisher_checksum_decompressed_sha256": "45b762dbe7b6b7596f22de324c94aac7eeb01998aa3876cc6dcab8539066c3b1",
+    "block_pair_records": 40552,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2018/az_od_aux_JT01_2018.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/az/od/az_od_aux_JT02_2018.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T16:58:23.927751+00:00",
+    "sha256": "db645b259b4e15cdb8cf319e601d6bc14c7f54bbe977bef1926d49482370696a",
+    "file_name": "az_od_aux_JT02_2018.csv.gz",
+    "file_bytes": 332366,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nAZ (Arizona)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2018-01-01",
+    "coverage_end": "2018-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "630be7ac099c72e70bbd28944e49433df16b39b7"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Thu, 30 Mar 2023 21:35:16 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/az/od/az_od_aux_JT02_2018.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T16:58:22.082263+00:00",
+    "publisher_checksum_file_sha256": "d0ecea3238fe2f785aea7b5caebb6b0a55ffd324cdee4177dcc2663c4d0a21f5",
+    "publisher_checksum_decompressed_sha256": "0254a42de75370540c72402b89ed1bb372b94caaeab2557f5d808139d4303044",
+    "block_pair_records": 37646,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2018/az_od_aux_JT02_2018.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/az/od/az_od_aux_JT03_2018.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T16:58:27.925954+00:00",
+    "sha256": "7ed872676a74395488601c3cf2147448c229f66aba326f8735d89a1895c5b66a",
+    "file_name": "az_od_aux_JT03_2018.csv.gz",
+    "file_bytes": 305321,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nAZ (Arizona)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2018-01-01",
+    "coverage_end": "2018-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "630be7ac099c72e70bbd28944e49433df16b39b7"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Thu, 30 Mar 2023 21:35:18 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/az/od/az_od_aux_JT03_2018.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T16:58:26.080485+00:00",
+    "publisher_checksum_file_sha256": "72cedd74a998a9a35731220e0686eed96ec31302c1be0a89362e92bc32d29a2a",
+    "publisher_checksum_decompressed_sha256": "e2586b41da5698eda6fd80c7257dd6a0968979a751790b2bcb98232b989e95bc",
+    "block_pair_records": 34410,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2018/az_od_aux_JT03_2018.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/az/od/az_od_aux_JT04_2018.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T16:58:31.929956+00:00",
+    "sha256": "638c41ea470c72bcbae27bfa7f9f0c636935f2002c075bb83294402b2dce557c",
+    "file_name": "az_od_aux_JT04_2018.csv.gz",
+    "file_bytes": 7304,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nAZ (Arizona)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2018-01-01",
+    "coverage_end": "2018-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "630be7ac099c72e70bbd28944e49433df16b39b7"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Thu, 30 Mar 2023 21:35:18 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/az/od/az_od_aux_JT04_2018.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T16:58:30.071084+00:00",
+    "publisher_checksum_file_sha256": "8f119f859535bfbddb62b1a39be30c281a47a5990c09def71835a7172e3f94c0",
+    "publisher_checksum_decompressed_sha256": "219bc62f78d3b0a0aece00d84f4766cd6660c162bb649ec9132db7682001332e",
+    "block_pair_records": 909,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2018/az_od_aux_JT04_2018.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/az/od/az_od_aux_JT05_2018.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T16:58:35.989674+00:00",
+    "sha256": "cbb2b9fb9e74d8e89825cc892bd39ab56709ebb1c24d18b6711503a57210d62a",
+    "file_name": "az_od_aux_JT05_2018.csv.gz",
+    "file_bytes": 7246,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nAZ (Arizona)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2018-01-01",
+    "coverage_end": "2018-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "630be7ac099c72e70bbd28944e49433df16b39b7"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Thu, 30 Mar 2023 21:35:18 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/az/od/az_od_aux_JT05_2018.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T16:58:33.929024+00:00",
+    "publisher_checksum_file_sha256": "19fecb8bc6c61bb268998fa31e3483d0f086df20da18df7749b1cdba425f6c04",
+    "publisher_checksum_decompressed_sha256": "7ad8537c0732ba1c09f3d8b478e0b72e6aae9755f086e7dd97e3fed792dc0500",
+    "block_pair_records": 903,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2018/az_od_aux_JT05_2018.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/az/od/az_od_main_JT00_2018.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T16:58:39.924014+00:00",
+    "sha256": "b31a91cba4a168126f57b48a56f1e30dfbbe721cc59568dbc5f4a390858187e1",
+    "file_name": "az_od_main_JT00_2018.csv.gz",
+    "file_bytes": 14459355,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nAZ (Arizona)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2018-01-01",
+    "coverage_end": "2018-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "630be7ac099c72e70bbd28944e49433df16b39b7"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Thu, 30 Mar 2023 21:36:13 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/az/od/az_od_main_JT00_2018.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T16:58:37.931207+00:00",
+    "publisher_checksum_file_sha256": "36c0e7a8d650ad73840966fedf16b4a4192f4976df2680746433b86ad07a8b20",
+    "publisher_checksum_decompressed_sha256": "181e8b7e7aa5526cb747558efe3f7f767655f6ea6c1da0481ee9dce582fec38d",
+    "block_pair_records": 2507503,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2018/az_od_main_JT00_2018.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/az/od/az_od_main_JT01_2018.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T16:58:48.015558+00:00",
+    "sha256": "84f7d8fd5c518775dc1d3e2c4bc3beb2cd5f80672adc0736a487886746b5102a",
+    "file_name": "az_od_main_JT01_2018.csv.gz",
+    "file_bytes": 13549261,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nAZ (Arizona)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2018-01-01",
+    "coverage_end": "2018-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "630be7ac099c72e70bbd28944e49433df16b39b7"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Thu, 30 Mar 2023 21:37:12 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/az/od/az_od_main_JT01_2018.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T16:58:47.961505+00:00",
+    "publisher_checksum_file_sha256": "800073fb346e01f7ba2e598dab165d3a3546e04d50c8c0b98d038ba1285d0923",
+    "publisher_checksum_decompressed_sha256": "c3fe7d6753ed691ece4a984763ca5967be4eed21dc584825a8391e567881e607",
+    "block_pair_records": 2348453,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2018/az_od_main_JT01_2018.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/az/od/az_od_main_JT02_2018.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T16:58:55.812219+00:00",
+    "sha256": "9a32659abdf070ef661c7a2196ab7889d52cfbf8ce69ad5928cbefce5c1c8f0f",
+    "file_name": "az_od_main_JT02_2018.csv.gz",
+    "file_bytes": 13094837,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nAZ (Arizona)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2018-01-01",
+    "coverage_end": "2018-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "630be7ac099c72e70bbd28944e49433df16b39b7"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Thu, 30 Mar 2023 21:38:08 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/az/od/az_od_main_JT02_2018.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T16:58:55.761615+00:00",
+    "publisher_checksum_file_sha256": "ea41caadbc93a1082da26c6440b681fa6749a6b352c83373463f82222541ff86",
+    "publisher_checksum_decompressed_sha256": "39e5dd46d3faff20aa73b6c80d709da903793c3646dbce49995ac3753a2c7c7f",
+    "block_pair_records": 2244384,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2018/az_od_main_JT02_2018.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/az/od/az_od_main_JT03_2018.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T16:59:03.576475+00:00",
+    "sha256": "35388b99bea984f7232ce7195359b1b3686b9176ad59c51f1800715c9a3ff9f8",
+    "file_name": "az_od_main_JT03_2018.csv.gz",
+    "file_bytes": 12241069,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nAZ (Arizona)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2018-01-01",
+    "coverage_end": "2018-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "630be7ac099c72e70bbd28944e49433df16b39b7"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Thu, 30 Mar 2023 21:39:01 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/az/od/az_od_main_JT03_2018.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T16:59:03.525532+00:00",
+    "publisher_checksum_file_sha256": "2fb7097345f40652ef9e6ba16708ae02c77082e254d5fc980ec110ec216b412b",
+    "publisher_checksum_decompressed_sha256": "23cc715a5928873781494601cd029f8efa212524e6dbe0a12d131e48a25e8ebf",
+    "block_pair_records": 2095227,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2018/az_od_main_JT03_2018.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/az/od/az_od_main_JT04_2018.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T16:59:11.151791+00:00",
+    "sha256": "47c7f88123fd39373647b434ea3cfbe2ba79eb6651c6100e75cc270d37ac08ab",
+    "file_name": "az_od_main_JT04_2018.csv.gz",
+    "file_bytes": 104363,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nAZ (Arizona)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2018-01-01",
+    "coverage_end": "2018-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "630be7ac099c72e70bbd28944e49433df16b39b7"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Thu, 30 Mar 2023 21:39:09 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/az/od/az_od_main_JT04_2018.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T16:59:11.097192+00:00",
+    "publisher_checksum_file_sha256": "7fde2e7a834bda3c2409d156cd7b8763939372718062356ec73388c7cdc090d1",
+    "publisher_checksum_decompressed_sha256": "5c2c201b973f849ba481b388380e686d02fbbc94355d50e1d7d29c10b40a76f5",
+    "block_pair_records": 19358,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2018/az_od_main_JT04_2018.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/az/od/az_od_main_JT05_2018.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T16:59:15.150922+00:00",
+    "sha256": "419266f19f7e4be800cb9eca84e573342dce76c6ca7f7da31a61e81410286386",
+    "file_name": "az_od_main_JT05_2018.csv.gz",
+    "file_bytes": 103494,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nAZ (Arizona)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2018-01-01",
+    "coverage_end": "2018-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "630be7ac099c72e70bbd28944e49433df16b39b7"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Thu, 30 Mar 2023 21:39:09 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/az/od/az_od_main_JT05_2018.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T16:59:13.199227+00:00",
+    "publisher_checksum_file_sha256": "13b4e5bda083d183e507c040ea4a3682d30df55f39229d4f626b1dd32c14e092",
+    "publisher_checksum_decompressed_sha256": "bbccda9fd64c7a7b7d07c2d845acce4d0c4841de6c46855b87274f64beda7ce5",
+    "block_pair_records": 19199,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2018/az_od_main_JT05_2018.csv.gz"
+  }
+]

@@ -96,3 +96,7 @@ Timestamps are UTC. GET hashes below are for the public path shown. The catalog 
 ## Q-034 recovery pass
 
 The Delaware bulk HEAD and two BLS documentation GETs returned HTTP 403. CC0 still applies; the error size is not the data-file size. Wait for a newly documented permitted bulk file or changed access. No county-month unemployment or labor-force data enter collection. See the [recovery evidence](../research_20261203T210841Z-8a6345a0_863e0a0b11a2/supplement.md).
+
+## Owner Drive recovery
+
+[Recovery evidence](../research_20261204T135333Z-0ab42e79_08a83762ceb4/record.md). Drive returned HTML for the county and series file viewers. The attachment host disallows automated retrieval. No county-month observations verified. Validate the owner-staged county file and matching series and area dictionaries outside Git. Result: Deferred.

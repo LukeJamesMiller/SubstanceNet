@@ -115,8 +115,8 @@
     "record": "access_test/row_19/research_20261203T022819Z-35c5d659_d396bbe929ef/record.md",
     "result": "Deferred",
     "question_numbers": [],
-    "reason": "Six new SAMHSA documentation requests returned HTTP 403. Neither HHS catalog response supplied a verified attachment or applicable reuse terms.",
-    "next_action": "Wait for a publisher-confirmed table attachment or changed access. No substate prevalence estimates or region definitions enter collection."
+    "reason": "Three SAMHSA policy or methods requests returned HTTP 403. Drive returned only a document viewer; attachment requests are disallowed. No numerical table tested.",
+    "next_action": "Validate privately staged SAMHSA notices and methodology before testing a workbook."
   },
   "20": {
     "record": "access_test/row_20/research_20261203T022819Z-35c5d659_0d8801ba93bb/record.md",
@@ -208,15 +208,15 @@
     "record": "access_test/row_34/research_20261203T022819Z-35c5d659_f0b6a9e2fcce/record.md",
     "result": "Deferred",
     "question_numbers": [],
-    "reason": "The Delaware bulk HEAD and two BLS documentation GETs returned HTTP 403. CC0 still applies; the error size is not the data-file size.",
-    "next_action": "Wait for a newly documented permitted bulk file or changed access. No county-month unemployment or labor-force data enter collection."
+    "reason": "Drive returned HTML for the county and series file viewers. The attachment host disallows automated retrieval. No county-month observations verified.",
+    "next_action": "Validate the owner-staged county file and matching series and area dictionaries outside Git."
   },
   "35": {
     "record": "access_test/row_35/research_20261203T022819Z-35c5d659_1089209081ad/record.md",
     "result": "Deferred",
     "question_numbers": [],
-    "reason": "The 2017 and 2025 quarterly By Area archive HEADs and the CSV-slice documentation GET returned HTTP 403. CC0 applies to the files, but neither archive size nor coverage was verified.",
-    "next_action": "Wait for a newly documented permitted historical file route or materially changed access."
+    "reason": "Eight archive names are visible. Drive robots excludes even a HEAD on the download path. Publisher sizes in the recovery guide do not verify a Drive payload.",
+    "next_action": "Validate a privately staged quarterly archive; check for the unlisted 2023 ZIP in a later inventory."
   },
   "36": {
     "record": "access_test/row_36/research_20261203T022819Z-35c5d659_72465491415d/record.md",

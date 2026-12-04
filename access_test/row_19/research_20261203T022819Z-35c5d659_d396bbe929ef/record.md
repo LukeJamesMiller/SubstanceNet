@@ -70,3 +70,7 @@ Six HHS metadata-history records returned HTTP 200. All point to the same three 
 ## Q-034 recovery pass
 
 Six new SAMHSA documentation requests returned HTTP 403. Neither HHS catalog response supplied a verified attachment or applicable reuse terms. Wait for a publisher-confirmed table attachment or changed access. No substate prevalence estimates or region definitions enter collection. See the [recovery evidence](../research_20261203T210841Z-8a6345a0_071e931bb15e/supplement.md).
+
+## Owner Drive recovery
+
+[Recovery evidence](../research_20261204T135333Z-0ab42e79_a76374f8f7ee/record.md). Three SAMHSA policy or methods requests returned HTTP 403. Drive returned only a document viewer; attachment requests are disallowed. No numerical table tested. Validate privately staged SAMHSA notices and methodology before testing a workbook. Result: Deferred.

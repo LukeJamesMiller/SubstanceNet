@@ -22,15 +22,17 @@
 
 [Q-038](QUESTIONS.md#q-038-ruled) authorizes the existing GitHub API credential for Release publication. `SUBSTANCENET_RELEASE_TOKEN` is absent from the collector environment. No authenticated upload was attempted, so no authentication or repository permission failure is established. Supply the existing credential through that variable; no new token or storage ruling is needed. Luke marked Q-038 ruled in `cf0d9c2e`. The authorized Release uploads remain pending. The [eight December 4 handoff originals](manual/packages/collection-20261204/registration.json) for rows 14, 23 and 45 are registered and integrated. Six CBP and Eviction Lab download times were not supplied; do not infer them or request duplicate files. Q-035 canceled earlier MIT Election Lab versions. No version comparisons or repeat downloads for verification are due.
 
-The [Drive listing](collection_records/drive/visible-files.json) contains 50 visible file IDs. Names are leads, not verified payloads. Use the BLS and SAMHSA files for bounded recovery next. Keep Drive originals outside Git. Do not infer upload or publisher retrieval times from modification times.
+The [Drive listing](collection_records/drive/visible-files.json) contains 50 visible file IDs. Names are leads, not verified payloads. The attachment host disallows automated requests, including HEAD. Do not repeat those requests. Keep Drive originals outside Git. Do not infer upload or publisher retrieval times from modification times.
 
 **CDC buprenorphine and naloxone dispensing rates (row 15):** Both official JSONs were validated from the [owner ZIP](SubstanceNet_Deferred_Source_Recovery.zip), not downloaded from Drive. The [derived tables](snapshots/first-2025-12/row_15/manifest.json) reconstruct all 612 state-year-product records. Neither map supplies 2017, 2018 or 2025. No predecessor is verified. Q-012 applies. No CSV export is due.
 
 1. Stage the remaining ACS 5-year Summary File editions from the [Census directory inventory](collection_records/acs-summary-file/listings/), beginning with 2016. The [2011–2015 predecessor](collection_records/acs-summary-file/first-2025-12/2015/) and [2020–2024 edition](collection_records/acs-summary-file/first-2025-12/2024/) account for 11 staged originals and 22,963,086,767 bytes under Q-031. Both national predecessor geography groups are intact, including 244 empty members in the tract and block-group archive. The parser initially rejected those empty members; the corrected check retained them. County geography and Alabama sequence checks passed locally. Q-038 blocks Release upload, not staging or parsing. No row 47 derived table is complete. Monitor available staging space before retrieving more national archives.
-2. Continue staging LEHD origin-destination files under Q-024. The [staging manifests](collection_records/lehd/first-2025-12/) cover all 600 inventoried 2017 files for 50 workplace jurisdictions (2,844,122,254 compressed bytes). All passed the publisher checksums. These are staged outside Git, not published. Of 4,764 inventoried files, 4,164 remain. The next staging command is `python3 collectors/lehd_origin_destination.py first-2025-12 2025-12`.
+2. Continue staging LEHD origin-destination files under Q-024. The [staging manifests](collection_records/lehd/first-2025-12/) cover all 600 inventoried 2017 files for 50 workplace jurisdictions (2,844,122,254 compressed bytes). All passed the publisher checksums. These are staged outside Git, not published. Five 2018 jurisdictions (Alabama, Arkansas, Arizona, California and Colorado) add 60 checked originals and 518,378,120 bytes. Of 4,764 inventoried files, 4,104 remain unstaged. The next staging command is `python3 collectors/lehd_origin_destination.py first-2025-12 2025-12`.
 3. Continue unblocked selected sources. Use GitHub Release assets for rows 18, 29, 47, 50 and 56 under their source-specific rulings. Do not infer historical observations from current registry entries. Verify new batches locally before moving on.
 
 ## Technical blockers and history
+
+- **Drive recovery, rows 19, 34 and 35:** The download host returned HTTP 200 for robots.txt with `Disallow: /`. No original was requested from that host. Row 19 has 12 visible leads; the SAMHSA policy and two methodology URLs returned HTTP 403. Inspect applicable notices before a numerical test. Row 34 has ten visible leads and two HTML viewer replies, not county data. Row 35 has eight visible ZIP names; 2023 is not in the inspected listing. BLS CC0 remains applicable. These three sources remain Deferred. For a private local transfer, copy unchanged originals from the public viewer links to `~/.substancenet-drive/<Drive file ID>/<listed filename>` on the droplet. The [NSDUH handoff inventory](access_test/row_19/research_20261204T135333Z-0ab42e79_a76374f8f7ee/handoff-leads.json), [LAUS handoff inventory](access_test/row_34/research_20261204T135333Z-0ab42e79_08a83762ceb4/laus-drive-leads.json) and [QCEW handoff inventory](access_test/row_35/research_20261204T135333Z-0ab42e79_c3589372b803/inventory.json) give exact filenames, IDs and links. Start with the NSDUH methodology and applicable notices, the LAUS county file with its dictionaries, and the 2017 quarterly QCEW ZIP. A permitted alternative delivery method can also supply the bytes; no new publisher download or storage ruling is requested.
 
 - **CMS Medicare Part D prescribers (row 18):** The [2017 and 2018 originals](collection_records/part-d-prescribers/first-2025-12/) are staged under Q-030 (1,284,830,258 bytes; 2,367,833 provider-year records). The 2019 original returned HTTP 429. Do not repeat the same request without changed access. Six inventoried years remain unstaged; 2025 and the original pre-2017 release are unverified. Seek a CMS-confirmed bulk link or evidence throttling has cleared. Q-038 blocks Release upload only.
 - **CMS Provider of Services file (row 29):** All three Q4 2025 originals are [staged and checked](collection_records/provider-of-services/first-2025-12/) under Q-032 (352,767,462 bytes). They are not published Release assets. The Q3 2025 QIES bulk request returned HTTP 429 again after an idle interval. The collector persisted a cooldown until at least 15:38:26 UTC on December 4. Leave that address idle pending a changed access route or evidence that throttling cleared. The Q1 2025 QIES label conflict, missing early quarters and predecessor publication date remain unresolved. Q-038 blocks upload only.
@@ -48,22 +50,25 @@ The [Drive listing](collection_records/drive/visible-files.json) contains 50 vis
 
 - **State:** running
 - **Run:** 20261204T135333Z-0ab42e79
-- **Updated (UTC):** 2026-12-04T16:49:35.279237+00:00
+- **Updated (UTC):** 2026-12-04T16:56:08.323157+00:00
 - **Completed work units:** 27
 - **Source progress:** 61/61 investigated; 53 Ready; 7 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 27 includes this checkpoint. Earlier publication operations: 30.
 - **Run report path:** results/20261204T135333Z-0ab42e79.md
-- **Run API estimate:** $22.877831
-- **Project API estimate:** $330.956571
+- **Run API estimate:** $23.916498
+- **Project API estimate:** $331.995238
+
+**Latest source investigations (subject to coordinator review)**
+
+Row 19: partial. Row 19 remains Deferred. Matched 12 visible Drive file IDs to SAMHSA attachment leads for the 2016–2018 and 2021–2023 releases. The methodology file view returned HTTP 200, but the Drive download host disallows automated requests in robots.txt. The SAMHSA methodology HTML, PDF, and policy lead each returned HTTP 403. Publisher-specific reuse terms remain unverified. No original was downloaded and no numerical test ran. Next, obtain the methodology and applicable notices through a permitted route or private local handoff before testing a workbook.
+Row 34: partial. Row 34 remains Deferred. The verified recovery guide and Drive inventory identify the county file and nine companion dictionaries. The guide reports a publisher header size of 338,548,716 bytes for the county file, above the access-test limit. The two Drive viewer requests returned HTML, not originals. The attachment host disallows automated access, so no attachment was requested. No county observations, series-to-area mappings, or monthly coverage were validated. Continue with a permitted publisher route or unchanged originals staged outside Git.
+Row 35: partial. Row 35 remains Deferred. The Drive download host returned HTTP 200 for robots.txt with `Disallow: /`, so no archive HEAD or download was attempted. The owner guide reports successful publisher HEADs for 2017 (396,016,900 bytes) and 2025 (395,331,401 bytes); those sizes do not verify the Drive payloads. The Drive listing contains eight matching archives but no 2023 archive. The next step is to establish a permitted payload route or validate an unchanged archive supplied through local staging.
 
 **Reason**
 
-Merged both concurrent owner edits without rewriting history or losing local work. Publication succeeded at c138faa8. The checkout is clean, and main matches origin/main. Row 15 checks passed for both original hashes, all eight snapshot files, and all 1,224 derived cells from 612 source records. The approved GitHub Release uploads remain pending because SUBSTANCENET_RELEASE_TOKEN is absent; no upload was attempted.
-
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $77.122169.
+Source workers returned evidence for coordinator review.
 
 **Next action**
 
-Test the owner-supplied Drive files for rows 19, 34 and 35 against the access and use requirements before adding them to the fixed source list.
+Review and register the imported evidence; continue with untouched sources.
 
 <!-- substancenet-supervisor-status:end -->

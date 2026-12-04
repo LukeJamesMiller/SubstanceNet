@@ -103,3 +103,7 @@ Timestamps are UTC. A hash is the SHA-256 of the linked public copy. For every s
 ### Q-034 recovery pass
 
 Deferred. The 2017 and 2025 quarterly By Area archive HEADs and the CSV-slice documentation GET returned HTTP 403. CC0 applies to the files, but neither archive size nor coverage was verified. Quarterly county-by-industry employment and wages will be absent from the first collection. Wait for a newly documented permitted historical file route or materially changed access. [Request evidence](../research_20261203T210841Z-8a6345a0_b137cf88407f/supplement.md).
+
+## Owner Drive recovery
+
+[Recovery evidence](../research_20261204T135333Z-0ab42e79_c3589372b803/record.md). Eight archive names are visible. Drive robots excludes even a HEAD on the download path. Publisher sizes in the recovery guide do not verify a Drive payload. Validate a privately staged quarterly archive; check for the unlisted 2023 ZIP in a later inventory. Result: Deferred.
