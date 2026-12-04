@@ -57,16 +57,30 @@ def collect(label, end_month):
         assert robots.can_fetch(USER_AGENT,address)
         sleep(PAUSE)
         print(f'{monotonic()-started:.1f}s: requesting {name}',flush=True)
-        body = download(address)
-        retrieved = datetime.now(UTC).isoformat()
-        screen(body)
+        # Retain screened bytes privately through parser failures without another GET.
+        from tempfile import gettempdir
+        cache = Path(gettempdir()) / ('substancenet-places-' + label)
+        cache.mkdir(mode=0o700,exist_ok=True)
+        staged = cache/name
+        stamp = staged.with_suffix('.receipt.json')
+        if staged.exists():
+            body = staged.read_bytes()
+            cached = json.loads(stamp.read_text())
+            assert cached['address'] == address and cached['sha256'] == digest(body)
+            retrieved = cached['time']
+        else:
+            body = download(address)
+            retrieved = datetime.now(UTC).isoformat()
+            screen(body)
+            staged.write_bytes(body)
+            save_json(stamp,dict(address=address,time=retrieved,sha256=digest(body)))
         reader = csv.DictReader(io.TextIOWrapper(io.BytesIO(body),encoding='utf-8-sig',newline=''))
         columns = [column['name'] for column in profile['columns']]
         assert reader.fieldnames == columns, reader.fieldnames
         years = Counter()
         for record in reader:
             assert None not in record and None not in record.values()
-            if 'LocationID' in record:
+            if 'LocationID' in record and record['StateAbbr'] != 'US':
                 assert re.fullmatch(r'\d{5}',record['LocationID'])
             assert record['Data_Value_Unit'] and record['MeasureId']
             years[record['Year']] += 1
@@ -76,13 +90,15 @@ def collect(label, end_month):
         (directory/name).write_bytes(body)
         save_json(sidecar,dict(source_row=32,source_name='CDC PLACES',source_address=address,request={'accessType':'DOWNLOAD'},
             retrieved_utc=retrieved,file_name=name,file_bytes=len(body),sha256=digest(body),release=profile['name'],
-            status_in_source='modeled estimates',native_geography='county',native_time_step='survey year',
+            status_in_source='modeled estimates',native_geography='county and national summary records',native_time_step='survey year',
             coverage_start=min(years),coverage_end=max(years),terms_file=dict(path=str(path.relative_to(ROOT)),sha256=receipt['sha256'],accepted=False),
             collector=dict(path=str(Path(__file__).relative_to(ROOT)),commit=revision),snapshot=label,manual_steps='none',
             notes='Source: Centers for Disease Control and Prevention, PLACES. No endorsement is implied.',records_by_survey_year=years))
         files[name] = digest(body)
         files[sidecar.name] = digest(sidecar.read_bytes())
         save_json(manifest,dict(snapshot=label,snapshot_date=retrieved[:10],end_month=end_month,files=files))
+        staged.unlink()
+        stamp.unlink()
         print(f'{monotonic()-started:.1f}s: validated {sum(years.values())} records; {len(body)} bytes',flush=True)
 
 
