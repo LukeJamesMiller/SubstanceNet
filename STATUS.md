@@ -35,22 +35,22 @@ No question is open. The [eight December 4 handoff originals](manual/packages/co
 
 - **State:** running
 - **Run:** 20261204T135333Z-0ab42e79
-- **Updated (UTC):** 2026-12-04T14:10:31.580042+00:00
-- **Completed work units:** 5
+- **Updated (UTC):** 2026-12-04T14:27:06.814499+00:00
+- **Completed work units:** 6
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 5 includes this checkpoint. Earlier publication operations: 5.
+- **Ordinary work published:** The normal checked publication for unit 6 includes this checkpoint. Earlier publication operations: 6.
 - **Run report path:** results/20261204T135333Z-0ab42e79.md
-- **Run API estimate:** $6.659546
-- **Project API estimate:** $314.738286
+- **Run API estimate:** $7.459315
+- **Project API estimate:** $315.538055
 
 **Reason**
 
-Collected 385 new HUD Point-in-Time reports totaling 70,994,684 bytes. Including the previously collected District of Columbia report, the snapshot now covers 386 of 388 areas on the 2025 roster. Local reconstruction verified all 75,460 new count cells. The AS-500 and MP-500 report addresses returned HTTP 404; neither missing report was treated as zero. No owner action is needed.
+Collected 133 HUD boundary responses totaling 1,047,672,672 bytes. All 3,118 features matched the inventory for eight boundary vintages labeled 2016–2022. Local reconstruction preserved every polygon, attribute and null value. The 2016 vintage is verified, but its first publication date is not. No owner action is needed.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $93.340454.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $92.540685.
 
 **Next action**
 
-Collect earlier HUD Continuum of Care boundary layers for row 5 and use their year-specific identifiers to locate historical row 44 reports.
+Use the 396 identifiers on the 2017 boundary roster to locate and validate missing HUD Point-in-Time reports for row 44. A boundary record alone does not establish that a report exists.
 
 <!-- substancenet-supervisor-status:end -->

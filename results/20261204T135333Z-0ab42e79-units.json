@@ -151,5 +151,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 6,
+    "completed_utc": "2026-12-04T14:27:06.814499+00:00",
+    "status": "continue",
+    "work_category": "mixed",
+    "source_rows": [
+      5
+    ],
+    "detail": "Collected 133 HUD boundary responses totaling 1,047,672,672 bytes. All 3,118 features matched the inventory for eight boundary vintages labeled 2016\u20132022. Local reconstruction preserved every polygon, attribute and null value. The 2016 vintage is verified, but its first publication date is not. No owner action is needed.",
+    "elapsed_seconds": 977.526,
+    "api_calls": 10,
+    "model_cost_usd": 0.7997692,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 7.4593148000000005,
+      "project_usd": 315.5380548,
+      "remaining_usd": 92.5406852,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
