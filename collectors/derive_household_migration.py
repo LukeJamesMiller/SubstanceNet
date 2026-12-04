@@ -192,7 +192,6 @@ def derive(label, characteristic):
         save_json(staging/(prefix+'-issues.json'),dict(input_sha256=checksum, counts=counts, explicit_suppression_markers=0,
             **({'additional_flags':{'unlabeled_in_source':'Number in a column without a heading. Its meaning and unit were not inferred.', 'controlled_estimate_margin':'The source prints five asterisks when the estimate is controlled to an independent population estimate and effectively has no sampling error.'}} if counts['unlabeled_in_source'] else {}),
             survey_end_roster_exceptions=sorted(exceptions) if roster is not None else 'no reference roster',
-            
             notes='Five-year pooled age groups. Blank cells have no numeric value. Margin markers are not suppressions. See the worksheet footnotes for age codes. No boundary vintage was inferred.' if characteristic == 'age' else 'The publisher warns that suppression prevents calculating county inflows and outflows by summing these flow records. No omitted flow was reconstructed. See worksheet footnotes for characteristic definitions. Five-year pooled estimates. County population and mobility totals repeat across flow records. Do not sum these totals across pairs. Pair code is previous residence followed by current residence. Blank cells represent unavailable estimates. No boundary vintage was inferred.'))
         for artifact in staging.iterdir():
             payload = artifact.read_bytes()
