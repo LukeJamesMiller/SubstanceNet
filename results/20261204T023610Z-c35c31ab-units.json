@@ -723,5 +723,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 26,
+    "completed_utc": "2026-12-04T03:51:35.370334+00:00",
+    "status": "continue",
+    "work_category": "parsing",
+    "source_rows": [
+      2
+    ],
+    "detail": "Reconstructed all 418,152 records in the Census Vintage 2025 county demographic file. Its 30,525,096 population counts contained no missing or suppressed cells. All 3,144 county identifiers matched the January 1, 2025 roster. The original file hash, source-to-derived reconstruction, and scoped manifest checks passed. No new download or owner decision was needed.",
+    "elapsed_seconds": 163.249,
+    "api_calls": 9,
+    "model_cost_usd": 0.8274692,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 32.1880872,
+      "project_usd": 290.6423052,
+      "remaining_usd": 67.8119128,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
