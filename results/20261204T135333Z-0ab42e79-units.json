@@ -738,5 +738,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 26,
+    "completed_utc": "2026-12-04T16:44:50.093393+00:00",
+    "status": "continue",
+    "work_category": "mixed",
+    "source_rows": [
+      47
+    ],
+    "detail": "Staged eight originals for the 2011\u20132015 ACS five-year predecessor release, totaling 10,495,955,516 bytes. File lengths and hashes passed, and ordered parts reconstructed both national archives. The geography file contained 3,220 distinct county identifiers; all 244 Alabama estimate and margin sequences joined to 67 counties each. The files are staged, not published. Full parsing and archive credential screening remain.",
+    "elapsed_seconds": 685.627,
+    "api_calls": 13,
+    "model_cost_usd": 0.7668408,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 20.043132,
+      "project_usd": 328.121872,
+      "remaining_usd": 79.956868,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

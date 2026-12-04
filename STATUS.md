@@ -44,22 +44,22 @@
 
 - **State:** running
 - **Run:** 20261204T135333Z-0ab42e79
-- **Updated (UTC):** 2026-12-04T16:33:22.041026+00:00
-- **Completed work units:** 25
+- **Updated (UTC):** 2026-12-04T16:44:50.093393+00:00
+- **Completed work units:** 26
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 25 includes this checkpoint. Earlier publication operations: 26.
+- **Ordinary work published:** The normal checked publication for unit 26 includes this checkpoint. Earlier publication operations: 27.
 - **Run report path:** results/20261204T135333Z-0ab42e79.md
-- **Run API estimate:** $19.276291
-- **Project API estimate:** $327.355031
+- **Run API estimate:** $20.043132
+- **Project API estimate:** $328.121872
 
 **Reason**
 
-Staged the national 2020–2024 ACS five-year Summary File, geography file and table shells: three Census originals totaling 12,467,131,251 bytes. All original hashes and all 1,200 ZIP member integrity checks passed. Seven ordered parts reconstructed the ZIP to its original hash. One table was checked for county identifiers and published markers; full parsing and archive content screening remain. Q-038 blocks Release publication, not further collection.
+Staged eight originals for the 2011–2015 ACS five-year predecessor release, totaling 10,495,955,516 bytes. File lengths and hashes passed, and ordered parts reconstructed both national archives. The geography file contained 3,220 distinct county identifiers; all 244 Alabama estimate and margin sequences joined to 67 counties each. The files are staged, not published. Full parsing and archive credential screening remain.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $80.723709.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $79.956868.
 
 **Next action**
 
-Inventory and stage earlier ACS five-year releases, starting with the 2011–2015 predecessor, while preserving each release’s geography and table documentation.
+Stage the 2012–2016 ACS five-year release from the verified Census inventory, checking available disk space first. Q-038 blocks Release upload but not staging or parsing.
 
 <!-- substancenet-supervisor-status:end -->
