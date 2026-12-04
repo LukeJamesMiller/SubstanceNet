@@ -18,6 +18,9 @@ REPORT = ROOT / 'collection_records/lehd'
 sys.path.insert(0, str(TRANSFER))
 import transfer_draft as transfer
 
+# Validate native block identifiers and integer counts without coercing identifiers.
+OD_RECORD = re.compile(rb'[0-9]{15},[0-9]{15},(?:[0-9]+,){10}[0-9]{8}\r?\n?')
+
 
 def initial_source():
     """Reuse approved terms for the first collection. Check current host rules."""
@@ -60,6 +63,12 @@ def run(snapshot, end_month):
                 transfer.safe_write(version_path, version_body)
                 receipt = {'url': version_url, 'utc': retrieved, 'sha256': transfer.digest(version_body), 'bytes': len(version_body)}
                 transfer.safe_write(version_path.with_suffix('.receipt.json'), (json.dumps(receipt, indent=2)+'\n').encode())
+            notices = report.parent / 'source-notices' / year
+            notices.mkdir(parents=True, exist_ok=True)
+            version_receipt = version_path.with_suffix('.receipt.json')
+            assert json.loads(version_receipt.read_text())['sha256'] == transfer.file_digest(version_path)
+            for document in (version_path, version_receipt):
+                transfer.safe_write(notices / document.name, document.read_bytes())
             version = version_path.read_text().strip()
             assert re.search(r'(?m)^Release Format Version 8\.\d+$', version) and f'{workplace.upper()} (' in version
             records = []
@@ -70,10 +79,11 @@ def run(snapshot, end_month):
                     next(stream)
                     count = 0
                     for line in stream:
-                        fields = line.rstrip(b'\r\n').split(b',')
-                        assert len(fields) == 13 and all(len(code) == 15 and code.isdigit() for code in fields[:2])
-                        assert all(value.isdigit() for value in fields[2:])
+                        assert OD_RECORD.fullmatch(line), f'Unexpected block-pair record in {asset["filename"]}'
                         count += 1
+                checksum = control_root / (asset['filename'][:-3] + '.sha256sum')
+                assert transfer.file_digest(checksum) == local['publisher_checksum_file_sha256']
+                transfer.safe_write(notices / checksum.name, checksum.read_bytes())
                 records.append({**local, 'block_pair_records': count, 'publication_status': 'staged only', 'planned_asset_url': asset['asset_url']})
                 print(asset['filename'], count, 'records;', round(time.monotonic()-started), 'seconds', flush=True)
             report.write_text(json.dumps(records, indent=2)+'\n')
