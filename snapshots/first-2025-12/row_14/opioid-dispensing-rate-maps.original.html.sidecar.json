@@ -1,0 +1,29 @@
+{
+  "source_row": 14,
+  "source_name": "CDC opioid dispensing rates",
+  "source_address": "https://www.cdc.gov/overdose-prevention/data-research/facts-stats/opioid-dispensing-rate-maps.html",
+  "request": "GET; no query",
+  "retrieved_utc": "2026-12-04T12:55:07.249193+00:00",
+  "sha256": "f5ee358de6c133e663f555500a86a0f3e89f99a964181d96f099489aa1b592b7",
+  "file_name": "opioid-dispensing-rate-maps.original.html",
+  "file_bytes": 62205,
+  "release": "CDC County Opioid Dispensing Rates, 2019–2024 (August 11, 2026 page)",
+  "status_in_source": "not stated",
+  "terms_file": {
+    "path": "manual/packages/cdc-browser-20261203/BROWSER_REVIEW.md",
+    "sha256": "395c7b7a6e940aece7217c2ce183f8e9a4aa3bdef1db07b5b3b84f8475b78675",
+    "accepted": false,
+    "authority": "Q-011; Q-037"
+  },
+  "native_geography": "county map; accompanying page also describes states",
+  "native_time_step": "annual",
+  "coverage_start": "2019",
+  "coverage_end": "2024",
+  "collector": {
+    "path": "collectors/dispensing_county_map.py",
+    "commit": "bb02bef14ec58bc396951aa45c8758056d4fe2c1"
+  },
+  "snapshot": "first-2025-12",
+  "manual_steps": "Luke supplied the unchanged CDC responses and HTTP receipts in the December 4 handoff.",
+  "notes": "Source: CDC; IQVIA Xponent 2019–2024. Originals are available free from CDC. Derived tables are SubstanceNet calculations. No endorsement is implied."
+}

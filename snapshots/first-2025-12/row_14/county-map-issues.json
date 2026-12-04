@@ -1,0 +1,67 @@
+{
+  "table": "county-map-2019-2024.csv",
+  "source_sha256": "40c694e01f426321b5d58d346eb2bab8857157c56395566d5e979b7dc872e3f5",
+  "records_by_year": {
+    "2019": 3144,
+    "2020": 3144,
+    "2021": 3144,
+    "2022": 3144,
+    "2023": 3144,
+    "2024": 3144
+  },
+  "unavailable_cells": {
+    "opioid_dispensing_rate": 356,
+    "Opioid Dispensing Rate (per 100 persons)": 356
+  },
+  "flag_definitions": {
+    "unavailable_by_source": "Counties with unavailable dispensing rates either have no dispensed prescriptions or no reported prescribers."
+  },
+  "suppression_markers": 0,
+  "geography": "Prescriber location from 2019; geographic vintage not stated. Codes retained as published.",
+  "not_in_observation_year_roster": {
+    "2019": [
+      "02063",
+      "02066"
+    ],
+    "2020": [
+      "02261"
+    ],
+    "2021": [
+      "02261"
+    ],
+    "2022": [
+      "02261",
+      "09001",
+      "09003",
+      "09005",
+      "09007",
+      "09009",
+      "09011",
+      "09013",
+      "09015"
+    ],
+    "2023": [
+      "02261",
+      "09001",
+      "09003",
+      "09005",
+      "09007",
+      "09009",
+      "09011",
+      "09013",
+      "09015"
+    ],
+    "2024": [
+      "02261",
+      "09001",
+      "09003",
+      "09005",
+      "09007",
+      "09009",
+      "09011",
+      "09013",
+      "09015"
+    ]
+  },
+  "last_observation": "2024"
+}
