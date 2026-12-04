@@ -482,4 +482,18 @@ Blocked: Automated Release publication for rows 18, 29, 47, 50 and 56. This does
 
 Done meanwhile: Staged and verified all 12 Alabama 2017 LEHD origin-destination files (38,734,133 compressed bytes) from Census. Other sources and further staging can proceed.
 
-Ruling:
+Ruling:Authorized. Reuse my existing GitHub API credential for the already
+approved Release uploads. A newly created or separately dedicated token
+is not required if the existing credential has the necessary access to
+LukeJamesMiller/SubstanceNet.
+
+Use SUBSTANCENET_RELEASE_TOKEN when supplied through the environment.
+
+Once the credential is available, proceed with the approved publication
+for rows 18, 29, 47, 50 and 56. Preserve the existing storage rulings.
+Mark Q-038 resolved after successful authenticated publication.
+
+If publication fails, report the exact technical failure in STATUS.md,
+distinguishing a missing credential from an authentication failure or
+insufficient repository permission where the response establishes that
+distinction. Continue all other unblocked work.
