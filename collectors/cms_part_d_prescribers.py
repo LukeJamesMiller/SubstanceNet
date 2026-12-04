@@ -50,7 +50,7 @@ def profile(path):
             states[record[positions['Prscrbr_State_Abrvtn']]] += 1
             zip_lengths[len(record[positions['Prscrbr_Zip5']])] += 1
             value = record[positions[CLAIMS]]
-            if value in ('', '0'):
+            if not value or re.fullmatch(r'0+(?:\.0+)?', value):
                 blank_or_zero[value] += 1
             for field, position in flag_positions.items():
                 flags[field][record[position]] += 1
