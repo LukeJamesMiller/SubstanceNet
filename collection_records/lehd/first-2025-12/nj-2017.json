@@ -1,0 +1,518 @@
+[
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/nj/od/nj_od_aux_JT00_2017.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T15:57:34.599984+00:00",
+    "sha256": "5f6c42194d3931f1a165508be6be317cafcdd0bddf2efe4ab3020ed599f1cd59",
+    "file_name": "nj_od_aux_JT00_2017.csv.gz",
+    "file_bytes": 2910930,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nNJ (New Jersey)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2017-01-01",
+    "coverage_end": "2017-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "338aca40bef6ed91e83e9ae10297b090235ce5e7"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 04:21:41 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/nj/od/nj_od_aux_JT00_2017.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T15:57:32.592840+00:00",
+    "publisher_checksum_file_sha256": "49cf3fad09fd4c6efb8f138ec8afba35cc3cdd8135bcbd79d87b78f371ef1bac",
+    "publisher_checksum_decompressed_sha256": "84945f0235503e3258ef1469de45bda464cf8d2e444c8821cd634dccf10381ae",
+    "block_pair_records": 395157,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2017/nj_od_aux_JT00_2017.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/nj/od/nj_od_aux_JT01_2017.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T15:57:38.596038+00:00",
+    "sha256": "2f207e041fac2c6c69fedb5e3590497bf03ea602c46b1c179a63116030b905d1",
+    "file_name": "nj_od_aux_JT01_2017.csv.gz",
+    "file_bytes": 2692060,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nNJ (New Jersey)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2017-01-01",
+    "coverage_end": "2017-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "338aca40bef6ed91e83e9ae10297b090235ce5e7"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 04:21:57 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/nj/od/nj_od_aux_JT01_2017.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T15:57:38.063601+00:00",
+    "publisher_checksum_file_sha256": "7d45e9ebe0ca1f92acb68be034aabcce230be38ce4aa8a821c945f15f8b2ab1b",
+    "publisher_checksum_decompressed_sha256": "74372f7cdabaa61161bbd8b25cbfcb3852f257c1ceb7023ea1411320055f44c9",
+    "block_pair_records": 366032,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2017/nj_od_aux_JT01_2017.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/nj/od/nj_od_aux_JT02_2017.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T15:57:42.595234+00:00",
+    "sha256": "6b837618b1019930c0de59e91534a2d7a73c54ca2546adfb54be9c5ab6ccdc5d",
+    "file_name": "nj_od_aux_JT02_2017.csv.gz",
+    "file_bytes": 2703701,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nNJ (New Jersey)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2017-01-01",
+    "coverage_end": "2017-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "338aca40bef6ed91e83e9ae10297b090235ce5e7"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 04:22:12 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/nj/od/nj_od_aux_JT02_2017.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T15:57:42.007926+00:00",
+    "publisher_checksum_file_sha256": "2b06a42f2f2768ba5c3dd86873a8767041eed0f33fa66721971a177509569e2c",
+    "publisher_checksum_decompressed_sha256": "498ba72d0059ce96d451f06bf057c32c9296fe8bfb94c28d95a10026a4c7bf6b",
+    "block_pair_records": 365317,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2017/nj_od_aux_JT02_2017.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/nj/od/nj_od_aux_JT03_2017.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T15:57:47.316277+00:00",
+    "sha256": "a81d56c64011123422def75b65f8bfd511a72395ab37b96b39b03cf42c224df0",
+    "file_name": "nj_od_aux_JT03_2017.csv.gz",
+    "file_bytes": 2500015,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nNJ (New Jersey)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2017-01-01",
+    "coverage_end": "2017-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "338aca40bef6ed91e83e9ae10297b090235ce5e7"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 04:22:26 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/nj/od/nj_od_aux_JT03_2017.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T15:57:47.266285+00:00",
+    "publisher_checksum_file_sha256": "12d28595ce193d72b7086a76483a463e6f3bfa618ca77a96d8ee4217ed64721f",
+    "publisher_checksum_decompressed_sha256": "0ebcba7945ec8fb017f2013366aca89a4e4c3608d24a265429479fab6b32c560",
+    "block_pair_records": 338213,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2017/nj_od_aux_JT03_2017.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/nj/od/nj_od_aux_JT04_2017.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T15:57:51.318572+00:00",
+    "sha256": "aa2d35ce10c49218754febf8508bc0b2e168c73ce1022e4fb71495f325319d69",
+    "file_name": "nj_od_aux_JT04_2017.csv.gz",
+    "file_bytes": 10339,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nNJ (New Jersey)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2017-01-01",
+    "coverage_end": "2017-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "338aca40bef6ed91e83e9ae10297b090235ce5e7"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 04:22:29 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/nj/od/nj_od_aux_JT04_2017.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T15:57:50.386202+00:00",
+    "publisher_checksum_file_sha256": "9a6ade91470edf5545a9e2cc1dcb94597023757e9cefcb6f3fc850a85de2b33a",
+    "publisher_checksum_decompressed_sha256": "ffd3178163bd2229c6da5c91b1185062d343aad37d063a449289ea5b89505201",
+    "block_pair_records": 1229,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2017/nj_od_aux_JT04_2017.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/nj/od/nj_od_aux_JT05_2017.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T15:57:55.323739+00:00",
+    "sha256": "0d9d245942dbed22f17b7faeee9ae7eb4ed224968b9fa68cde7c9c41acd8610a",
+    "file_name": "nj_od_aux_JT05_2017.csv.gz",
+    "file_bytes": 10183,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nNJ (New Jersey)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2017-01-01",
+    "coverage_end": "2017-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "338aca40bef6ed91e83e9ae10297b090235ce5e7"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 04:22:29 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/nj/od/nj_od_aux_JT05_2017.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T15:57:53.322236+00:00",
+    "publisher_checksum_file_sha256": "18029079b2ce7cf6857273fc4a543e6dd86cf4060b6a01529c7708768027ca97",
+    "publisher_checksum_decompressed_sha256": "e771b14281eea83b0841ac9371bcc80f4f56b6050fab902429b41660326d313a",
+    "block_pair_records": 1207,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2017/nj_od_aux_JT05_2017.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/nj/od/nj_od_main_JT00_2017.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T15:57:59.315988+00:00",
+    "sha256": "b0258cde2d8453d7efd6d843727d445bc8527efe8288c86671a4cda756a451af",
+    "file_name": "nj_od_main_JT00_2017.csv.gz",
+    "file_bytes": 19797458,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nNJ (New Jersey)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2017-01-01",
+    "coverage_end": "2017-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "338aca40bef6ed91e83e9ae10297b090235ce5e7"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 04:24:14 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/nj/od/nj_od_main_JT00_2017.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T15:57:57.320240+00:00",
+    "publisher_checksum_file_sha256": "db8be0d00cdfe731ada1f4728c975cc816a2bc120546735efd430ec8c3c05f9e",
+    "publisher_checksum_decompressed_sha256": "d5208a9efb76ea01181e1e56ca2433bbdf387d60a946e724fa6040c67ea4c1f4",
+    "block_pair_records": 3325965,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2017/nj_od_main_JT00_2017.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/nj/od/nj_od_main_JT01_2017.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T15:58:09.694795+00:00",
+    "sha256": "6322896e869210b9d5fc438b803aa829578501ca825e04b7de2b259c6f30679f",
+    "file_name": "nj_od_main_JT01_2017.csv.gz",
+    "file_bytes": 18208856,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nNJ (New Jersey)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2017-01-01",
+    "coverage_end": "2017-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "338aca40bef6ed91e83e9ae10297b090235ce5e7"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 04:26:12 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/nj/od/nj_od_main_JT01_2017.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T15:58:09.642782+00:00",
+    "publisher_checksum_file_sha256": "4bc361a4a52cd02c1841aff16868475e92c1b4cefbaf43bbd7355d49d430dba9",
+    "publisher_checksum_decompressed_sha256": "7be7ef6613a00962c8b7851c9c95c3c9f067ff2ad41fe7d7e8c85817b0fa743b",
+    "block_pair_records": 3055917,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2017/nj_od_main_JT01_2017.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/nj/od/nj_od_main_JT02_2017.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T15:58:19.458513+00:00",
+    "sha256": "a72179a1ed120da2d383aaae9599fb5eb811fc2102324d6d0df7e5e735a454ec",
+    "file_name": "nj_od_main_JT02_2017.csv.gz",
+    "file_bytes": 17467620,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nNJ (New Jersey)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2017-01-01",
+    "coverage_end": "2017-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "338aca40bef6ed91e83e9ae10297b090235ce5e7"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 04:28:04 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/nj/od/nj_od_main_JT02_2017.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T15:58:19.408593+00:00",
+    "publisher_checksum_file_sha256": "f91d68b8374c3abb264d397ad3161b060550c95d77595548c10c3cd211fbc490",
+    "publisher_checksum_decompressed_sha256": "ebbe4fccdd9301a4a9d65a1f58b371c70f7a58e7972ae0f550569f82f21fd49b",
+    "block_pair_records": 2891161,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2017/nj_od_main_JT02_2017.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/nj/od/nj_od_main_JT03_2017.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T15:58:28.654886+00:00",
+    "sha256": "34e941ba68f132debfdc32b28d3115898c99b96976d5f0f57da8bf73804537c6",
+    "file_name": "nj_od_main_JT03_2017.csv.gz",
+    "file_bytes": 16006646,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nNJ (New Jersey)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2017-01-01",
+    "coverage_end": "2017-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "338aca40bef6ed91e83e9ae10297b090235ce5e7"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 04:29:48 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/nj/od/nj_od_main_JT03_2017.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T15:58:28.604992+00:00",
+    "publisher_checksum_file_sha256": "e71688f47a2e1593a0c351ae868e611578de4e2ff2b9dc13bcf0f51ee572a5b0",
+    "publisher_checksum_decompressed_sha256": "959389c830a57cf78caf499031723f9816bcd634d26e2235ac6496d288c2d06b",
+    "block_pair_records": 2643923,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2017/nj_od_main_JT03_2017.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/nj/od/nj_od_main_JT04_2017.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T15:58:38.539788+00:00",
+    "sha256": "2cce3a7a4ae0ec96a544d9429b019b9c4282d0366da42612c3a6de5b85aecd54",
+    "file_name": "nj_od_main_JT04_2017.csv.gz",
+    "file_bytes": 52314,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nNJ (New Jersey)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2017-01-01",
+    "coverage_end": "2017-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "338aca40bef6ed91e83e9ae10297b090235ce5e7"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 04:30:04 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/nj/od/nj_od_main_JT04_2017.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T15:58:38.487838+00:00",
+    "publisher_checksum_file_sha256": "328393f79eb94e95dff3428a2867c8397e6d7548626c7727c7c109c69cdb591c",
+    "publisher_checksum_decompressed_sha256": "a00ceb7cc63d6002ca71d9f90be7824a547a8280f4d59edf66962c12179f8fcc",
+    "block_pair_records": 8762,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2017/nj_od_main_JT04_2017.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/nj/od/nj_od_main_JT05_2017.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T15:58:42.538280+00:00",
+    "sha256": "74b00971a49fec5e6521d94e2525c034fac00594b540e371851563e795e0d0d8",
+    "file_name": "nj_od_main_JT05_2017.csv.gz",
+    "file_bytes": 51615,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nNJ (New Jersey)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2017-01-01",
+    "coverage_end": "2017-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "338aca40bef6ed91e83e9ae10297b090235ce5e7"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 04:30:05 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/nj/od/nj_od_main_JT05_2017.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T15:58:40.571168+00:00",
+    "publisher_checksum_file_sha256": "55c23e298b4b034cbaa142227e4f6c767396d472085ed6e3ef59467c7c865d3b",
+    "publisher_checksum_decompressed_sha256": "2be630e5539ccab40ab21c2fcd4962fb794b6fe069854586cdf1b8d3e86a04e5",
+    "block_pair_records": 8641,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2017/nj_od_main_JT05_2017.csv.gz"
+  }
+]
