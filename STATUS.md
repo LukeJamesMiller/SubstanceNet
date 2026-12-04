@@ -310,20 +310,22 @@ All eight Deferred rows await new official routes or changed access. No individu
 
 - **State:** running
 - **Run:** 20261204T004405Z-4a021f56
-- **Updated (UTC):** 2026-12-04T00:44:06.427798+00:00
-- **Completed work units:** 0
+- **Updated (UTC):** 2026-12-04T00:47:32.141749+00:00
+- **Completed work units:** 1
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** No publication has been attempted in this run yet.
+- **Ordinary work published:** The normal checked publication for unit 1 includes this checkpoint. Earlier publication operations: 0.
 - **Run report path:** results/20261204T004405Z-4a021f56.md
-- **Run API estimate:** $0.000000
-- **Project API estimate:** $238.691034
+- **Run API estimate:** $1.208803
+- **Project API estimate:** $239.899838
 
 **Reason**
 
-The manually initiated supervisor run is active.
+Merged the divergent histories without rewriting either branch or changing any owner ruling. Six CDC PLACES derived tables reconstructed all 1,251,074 source records and preserved all 198 suppressed estimate and confidence-limit cells. All 31 files passed the scoped manifest and integrity checks. The 175,952 county records without an identifier and nine survey-year roster exceptions are documented; no county codes were inferred.
+
+Configured run cap $100.0; cumulative project cap $300.0; remaining estimated allowance $60.100162.
 
 **Next action**
 
-See the project progress below and the current run report.
+Collect the Census County Business Patterns annual county and island-area archives for row 38, including the required predecessor, and verify their coverage and published flags.
 
 <!-- substancenet-supervisor-status:end -->
