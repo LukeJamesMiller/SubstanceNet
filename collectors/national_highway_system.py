@@ -14,7 +14,7 @@ from census_health_insurance import screen
 from highway_inventory import BASE, CREDIT, EVIDENCE, LAYERS, RECORDS
 
 PAGE_SIZES = {'2024.05.01': 500, '2025.08.08': 200}
-PAGES_PER_EDITION = 2
+PAGES_PER_EDITION = 50
 ROW = 'row_59'
 SOURCE = 'FHWA National Highway System'
 PROGRAM = 'collectors/national_highway_system.py'
