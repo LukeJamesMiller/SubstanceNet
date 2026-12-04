@@ -1,0 +1,45 @@
+{
+  "source_row": 2,
+  "source_name": "Census county population estimates",
+  "source_address": "https://www2.census.gov/programs-surveys/popest/datasets/2010-2019/counties/asrh/cc-est2019-agesex-47.csv",
+  "request": "GET; no query",
+  "retrieved_utc": "2026-12-04T02:42:34.802294+00:00",
+  "sha256": "63dbe263304e87824768f1403a87d3b6ce60ab178a830044fb7db63843268d3d",
+  "file_name": "cc-est2019-agesex-47.csv",
+  "file_bytes": 537272,
+  "release": "Vintage 2019",
+  "status_in_source": "not stated",
+  "terms_file": [
+    {
+      "path": "access_test/row_01/evidence/open-gov.html",
+      "sha256": "d852565863684ce5a7f9f9d97d620cd40499889b16cd4e9e49f5d307173c0f71",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_01/evidence/citation.html",
+      "sha256": "57fc505296550fa204f2aef22e9c1fc0e54553f9b8e3e6fb2f3d7223c8199137",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_01/evidence/open-data.html",
+      "sha256": "93d00da45a86668b8aa8a101f3c934e2bc90a4c89826eb858f59429da626812a",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_01/evidence/files-robots.txt",
+      "sha256": "556079bfdc70dd9a582e93f15d6ce906c00338960ece05ef6126e29ada018627",
+      "accepted": false
+    }
+  ],
+  "native_geography": "county or equivalent",
+  "native_time_step": "annual and estimates base",
+  "coverage_start": "2010-04-01",
+  "coverage_end": "2019-07-01",
+  "collector": {
+    "path": "collectors/census_population_grouped_age.py",
+    "commit": "e69ccd898f5e13ea381fc73acc574e82e5302960"
+  },
+  "snapshot": "first-2025-12",
+  "manual_steps": "none",
+  "notes": "Source: U.S. Census Bureau, Population Division. Age-group population in persons; median ages in years."
+}
