@@ -1,0 +1,518 @@
+[
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/oh/od/oh_od_aux_JT00_2018.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T17:43:58.349554+00:00",
+    "sha256": "c56cc738ade029caeb1bd75a5937fed683ca0b906f9f690e107b64293c3877d2",
+    "file_name": "oh_od_aux_JT00_2018.csv.gz",
+    "file_bytes": 1607669,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nOH (Ohio)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2018-01-01",
+    "coverage_end": "2018-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "ae46cd2a06cee070e869618c3838bcbf4b483d30"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 05:39:05 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/oh/od/oh_od_aux_JT00_2018.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T17:43:56.347543+00:00",
+    "publisher_checksum_file_sha256": "308e3bc73240a8e2340a3e67e1717667895feda6e30eab2a795cf2a0f541f19e",
+    "publisher_checksum_decompressed_sha256": "7e0fc76746db606ed4350c10e2cae2b21f1e1c3afed2ca15937fbd64eae005b2",
+    "block_pair_records": 208953,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2018/oh_od_aux_JT00_2018.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/oh/od/oh_od_aux_JT01_2018.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T17:44:02.350585+00:00",
+    "sha256": "908c4a59c70e4b154ea40c73925ed483ea2a9c2b824bb1297a73925155f13c7d",
+    "file_name": "oh_od_aux_JT01_2018.csv.gz",
+    "file_bytes": 1505638,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nOH (Ohio)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2018-01-01",
+    "coverage_end": "2018-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "ae46cd2a06cee070e869618c3838bcbf4b483d30"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 05:39:13 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/oh/od/oh_od_aux_JT01_2018.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T17:44:00.992298+00:00",
+    "publisher_checksum_file_sha256": "2548aff1529754cca379a4c572ce9e6208b02a0f89ea4709d094bd7748bc3b26",
+    "publisher_checksum_decompressed_sha256": "832e107a7848e44ccdad273c89b65bcbcd3d29c6770ac518cd124847138f9399",
+    "block_pair_records": 196051,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2018/oh_od_aux_JT01_2018.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/oh/od/oh_od_aux_JT02_2018.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T17:44:06.347488+00:00",
+    "sha256": "34434e0afd284a0ab50f86355e9b71ad39b5875d959fe6de1cc21986ce34284e",
+    "file_name": "oh_od_aux_JT02_2018.csv.gz",
+    "file_bytes": 1473182,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nOH (Ohio)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2018-01-01",
+    "coverage_end": "2018-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "ae46cd2a06cee070e869618c3838bcbf4b483d30"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 05:39:21 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/oh/od/oh_od_aux_JT02_2018.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T17:44:05.039992+00:00",
+    "publisher_checksum_file_sha256": "9b0bac29abed1e4c4ad4b3e0560e0eb9dedfc5a3673e3af0536d33a76ef3786c",
+    "publisher_checksum_decompressed_sha256": "1fdb5300052580605acffb34415403fb253af280b822f38a59ae26d82a558de8",
+    "block_pair_records": 191327,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2018/oh_od_aux_JT02_2018.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/oh/od/oh_od_aux_JT03_2018.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T17:44:10.354436+00:00",
+    "sha256": "e0210e108b161a82de29545f643cbeb0f0a4398d58b2cf7d10eff4ad8084ad98",
+    "file_name": "oh_od_aux_JT03_2018.csv.gz",
+    "file_bytes": 1383632,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nOH (Ohio)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2018-01-01",
+    "coverage_end": "2018-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "ae46cd2a06cee070e869618c3838bcbf4b483d30"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 05:39:29 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/oh/od/oh_od_aux_JT03_2018.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T17:44:08.927885+00:00",
+    "publisher_checksum_file_sha256": "43c2992dee6c385d0947635a66b2fd56b1e04932d99d9d08293ab2857f480e9d",
+    "publisher_checksum_decompressed_sha256": "343dc533e7f469b0209b0c64a10eecab2d90c0c6eac66d0be1e237a5f71fe1b2",
+    "block_pair_records": 180016,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2018/oh_od_aux_JT03_2018.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/oh/od/oh_od_aux_JT04_2018.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T17:44:14.351001+00:00",
+    "sha256": "4d792838c24ee65e5b7fad748fcb12751e5d15676bf584e0341f5a00b95656e0",
+    "file_name": "oh_od_aux_JT04_2018.csv.gz",
+    "file_bytes": 9383,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nOH (Ohio)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2018-01-01",
+    "coverage_end": "2018-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "ae46cd2a06cee070e869618c3838bcbf4b483d30"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 05:39:30 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/oh/od/oh_od_aux_JT04_2018.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T17:44:13.044382+00:00",
+    "publisher_checksum_file_sha256": "ba2dac1049f5b15cfdc5135fb452ff646e4d76de7ea7882c8fd02e98dca3b794",
+    "publisher_checksum_decompressed_sha256": "f288b68d97d188d08623986ee4cb1bce145d4bd9e6e12522f50d3daf881b4f0e",
+    "block_pair_records": 1336,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2018/oh_od_aux_JT04_2018.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/oh/od/oh_od_aux_JT05_2018.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T17:44:18.349394+00:00",
+    "sha256": "584fdbb700ee71f0a6c196cdbb39e27ba2f24287ae00c72294a6837bc31e4734",
+    "file_name": "oh_od_aux_JT05_2018.csv.gz",
+    "file_bytes": 9188,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nOH (Ohio)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2018-01-01",
+    "coverage_end": "2018-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "ae46cd2a06cee070e869618c3838bcbf4b483d30"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 05:39:30 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/oh/od/oh_od_aux_JT05_2018.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T17:44:16.352576+00:00",
+    "publisher_checksum_file_sha256": "ab7507ab6b69dcb1c7c5e89945f621b98187a3332045147f6c9676529bbab4a4",
+    "publisher_checksum_decompressed_sha256": "469e6ee8b734cb8728197a9900e6f34774e387784196b4410e20a09d4316e50c",
+    "block_pair_records": 1300,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2018/oh_od_aux_JT05_2018.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/oh/od/oh_od_main_JT00_2018.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T17:44:22.351708+00:00",
+    "sha256": "8829a7185280d23b80f414c2149e831c5ba850c731ab94b731f35afa706da4ee",
+    "file_name": "oh_od_main_JT00_2018.csv.gz",
+    "file_bytes": 28080691,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nOH (Ohio)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2018-01-01",
+    "coverage_end": "2018-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "ae46cd2a06cee070e869618c3838bcbf4b483d30"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 05:42:02 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/oh/od/oh_od_main_JT00_2018.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T17:44:20.357961+00:00",
+    "publisher_checksum_file_sha256": "4a4d7ca428a8d9606b60dcf7a602ba33947798305bfb77c82109430c62dd4f4b",
+    "publisher_checksum_decompressed_sha256": "3b762d4ef83b79b21c7be998311c2e5e25babd97bef5690744ec8284037a1fe2",
+    "block_pair_records": 4694532,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2018/oh_od_main_JT00_2018.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/oh/od/oh_od_main_JT01_2018.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T17:44:36.686655+00:00",
+    "sha256": "670a190de82f582f133bd92a2b517cbf2fbb32ada2fa5cbf9ad72f40de65f3bc",
+    "file_name": "oh_od_main_JT01_2018.csv.gz",
+    "file_bytes": 26313544,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nOH (Ohio)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2018-01-01",
+    "coverage_end": "2018-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "ae46cd2a06cee070e869618c3838bcbf4b483d30"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 05:44:44 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/oh/od/oh_od_main_JT01_2018.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T17:44:36.180679+00:00",
+    "publisher_checksum_file_sha256": "096a283026b68a196ded1ce1208607fb993f595ccdbdf0696456d832e1d3485d",
+    "publisher_checksum_decompressed_sha256": "a5227b6984baa0e4917f10c17de9f9b8a1067a4b162105e343d3d81fb5069df8",
+    "block_pair_records": 4395704,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2018/oh_od_main_JT01_2018.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/oh/od/oh_od_main_JT02_2018.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T17:44:48.376100+00:00",
+    "sha256": "3f53cd23002ad0a719a2d0dbfb7fe5501dde07960a94b592445b690447fd0bfe",
+    "file_name": "oh_od_main_JT02_2018.csv.gz",
+    "file_bytes": 25051620,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nOH (Ohio)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2018-01-01",
+    "coverage_end": "2018-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "ae46cd2a06cee070e869618c3838bcbf4b483d30"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 05:47:18 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/oh/od/oh_od_main_JT02_2018.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T17:44:48.325315+00:00",
+    "publisher_checksum_file_sha256": "ae8bbef8c16b471a3e1fc461e9c0a532e4d7a06a66a84de053667681197e97a0",
+    "publisher_checksum_decompressed_sha256": "727c780dd51506daa7038a216a04f74c43400240fe2c01c3f2b7b9aa79003c24",
+    "block_pair_records": 4139234,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2018/oh_od_main_JT02_2018.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/oh/od/oh_od_main_JT03_2018.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T17:45:00.234431+00:00",
+    "sha256": "37c1fe429421c226b705efe0ade4ba2985e94ee3445345c85f850a71be29a7d6",
+    "file_name": "oh_od_main_JT03_2018.csv.gz",
+    "file_bytes": 23485401,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nOH (Ohio)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2018-01-01",
+    "coverage_end": "2018-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "ae46cd2a06cee070e869618c3838bcbf4b483d30"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 05:49:42 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/oh/od/oh_od_main_JT03_2018.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T17:45:00.181568+00:00",
+    "publisher_checksum_file_sha256": "3fa80e5e568cd571c4f33554c3d47d5f802f57d8cbab4edbb3752d14d860759b",
+    "publisher_checksum_decompressed_sha256": "2537ed6ddd1fb85a0c9738d5b90d172df9ab71a4a05527590815724940d270e8",
+    "block_pair_records": 3876501,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2018/oh_od_main_JT03_2018.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/oh/od/oh_od_main_JT04_2018.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T17:45:11.423731+00:00",
+    "sha256": "a690e0687ab2f46d84bc2c812f2faa2541089140e1cf74857f22d118da30d208",
+    "file_name": "oh_od_main_JT04_2018.csv.gz",
+    "file_bytes": 114483,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nOH (Ohio)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2018-01-01",
+    "coverage_end": "2018-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "ae46cd2a06cee070e869618c3838bcbf4b483d30"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 05:49:58 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/oh/od/oh_od_main_JT04_2018.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T17:45:11.373731+00:00",
+    "publisher_checksum_file_sha256": "c2b462d78f851f83ce2c281d2b6b3ee0dc9616c15c52510e3b15491d504bc313",
+    "publisher_checksum_decompressed_sha256": "aa291d25751f28a131b1441ed602e8bc8174f8e373264fdbfab0f73f940198b1",
+    "block_pair_records": 20744,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2018/oh_od_main_JT04_2018.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/oh/od/oh_od_main_JT05_2018.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T17:45:15.425820+00:00",
+    "sha256": "09207b3235cf37e6953d67c7649cb2b5965aa50c46a14513654872a4a19960a4",
+    "file_name": "oh_od_main_JT05_2018.csv.gz",
+    "file_bytes": 112933,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nOH (Ohio)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2018-01-01",
+    "coverage_end": "2018-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "ae46cd2a06cee070e869618c3838bcbf4b483d30"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 05:49:59 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/oh/od/oh_od_main_JT05_2018.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T17:45:13.477119+00:00",
+    "publisher_checksum_file_sha256": "faaa93340b4d5cda27ed6c50ddcab200ac617cd09bef69218fc7e43e94883374",
+    "publisher_checksum_decompressed_sha256": "de48934af7821ad0f2ee89e25b02da1746a223032990ab2315138831b7e715b4",
+    "block_pair_records": 20442,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2018/oh_od_main_JT05_2018.csv.gz"
+  }
+]
