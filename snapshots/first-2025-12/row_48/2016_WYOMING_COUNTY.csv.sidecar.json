@@ -1,0 +1,45 @@
+{
+  "source_row": 48,
+  "source_name": "CDC Social Vulnerability Index",
+  "source_address": "https://svi2.cdc.gov/webapi/Documents/download?year=2016&type=csv&category=states_counties&name=WYOMING_COUNTY",
+  "request": {
+    "year": "2016",
+    "type": "csv",
+    "category": "states_counties",
+    "name": "WYOMING_COUNTY"
+  },
+  "retrieved_utc": "2026-12-04T00:02:56.240095+00:00",
+  "sha256": "70c682d20e47f7bf36a253c9e6e6acfee515300a73b436f5261925159ffb9e08",
+  "file_name": "2016_WYOMING_COUNTY.csv",
+  "file_bytes": 17168,
+  "release": "2016",
+  "status_in_source": "not stated",
+  "terms_file": [
+    {
+      "path": "access_test/row_14/evidence/notice-rights.txt",
+      "sha256": "9ab54e21b000d2252dc59d44299ccd092d2ea277e17378bd9ab291dc8102ee96",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_48/research_20261203T022819Z-35c5d659_52da2aba29f6/evidence/download-page.body",
+      "sha256": "6ccb46a3657bd2163f6105113fbd4df9dc7976e5a61ac99714617c8be1a0e196",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_48/research_20261203T022819Z-35c5d659_ef127aaca021/evidence/ornl-portal-script.body",
+      "sha256": "158942432cd5fd008d4e6f576b37c8cf0a8409d4ab26cee85f9009f6c373e1d7",
+      "accepted": false
+    }
+  ],
+  "native_geography": "county; Wyoming ranking cohort",
+  "native_time_step": "index edition",
+  "coverage_start": "2012 (ACS input window)",
+  "coverage_end": "2016 (ACS input window)",
+  "collector": {
+    "path": "collectors/cdc_vulnerability_jurisdictions.py",
+    "commit": "a9017afb126c8b425e7c493e5e8e1a980b40bc97"
+  },
+  "snapshot": "first-2025-12",
+  "manual_steps": "none",
+  "notes": "Centers for Disease Control and Prevention/ Agency for Toxic Substances and Disease Registry/ Geospatial Research, Analysis, and Services Program. CDC/ATSDR Social Vulnerability Index 2016 Database Wyoming. https://www.atsdr.cdc.gov/place-health/php/svi/svi-data-documentation-download.html Accessed on 2026-12-04. Original available free from CDC/ATSDR. No agency endorsement implied. Derived outputs are SubstanceNet calculations. The daytime population estimate derives from LandScan USA 2016, https://doi.org/10.48690/1523377. Human Geography, Geospatial Science and Human Security Division, Oak Ridge National Laboratory; US DOD. https://creativecommons.org/licenses/by/4.0/ applies to the input, not the entire CSV."
+}
