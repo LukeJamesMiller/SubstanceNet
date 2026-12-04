@@ -95,8 +95,10 @@ def collect_regional(label, end_month, batch_limit=None):
             dates = DATE.findall(page)
             assert len(dates) == 1 and code in page and 'Homeless' in page
             date = datetime.strptime(dates[0],'%m/%d/%Y').date()
-            assert str(date.year) == year
-            receipt = dict(source_row=44,source_name=NAME,source_address=address,request='GET; no query',retrieved_utc=retrieved,sha256=digest(body),file_name=name,file_bytes=len(body),release=f'HUD {year} Continuum of Care Homeless Assistance Programs',status_in_source='not stated',terms_file=policies,native_geography='Continuum of Care: '+code,native_time_step='annual single-night count',coverage_start=str(date),coverage_end=str(date),collector=dict(path=str(Path(__file__).relative_to(ROOT)),commit=revision),snapshot=label,manual_steps='none',notes='Source: U.S. Department of Housing and Urban Development. The count date and Continuum of Care identifier are printed in the report.')
+            # The edition and the printed count date are separate publisher fields.
+            assert f'HUD {year} Continuum of Care Homeless Assistance Programs' in page
+            date_note = '' if str(date.year) == year else ' The printed count year differs from the edition. Neither has been corrected.'
+            receipt = dict(source_row=44,source_name=NAME,source_address=address,request='GET; no query',retrieved_utc=retrieved,sha256=digest(body),file_name=name,file_bytes=len(body),release=f'HUD {year} Continuum of Care Homeless Assistance Programs',status_in_source='not stated',terms_file=policies,native_geography='Continuum of Care: '+code,native_time_step='annual single-night count',coverage_start=str(date),coverage_end=str(date),collector=dict(path=str(Path(__file__).relative_to(ROOT)),commit=revision),snapshot=label,manual_steps='none',notes='Source: U.S. Department of Housing and Urban Development. The count date and Continuum of Care identifier are printed in the report.' + date_note)
             original.write_bytes(body)
             sidecar = Path(str(original)+'.sidecar.json')
             save_json(sidecar,receipt)
