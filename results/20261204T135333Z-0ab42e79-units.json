@@ -441,5 +441,35 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 16,
+    "completed_utc": "2026-12-04T15:24:44.228585+00:00",
+    "status": "continue",
+    "work_category": "collection",
+    "source_rows": [
+      56,
+      59
+    ],
+    "detail": "Collected 8,000 additional May 2024 highway segments and 3,200 August 2025 segments with their original vintage metadata. Staged 48 additional 2017 LEHD archives totaling 104,281,011 compressed bytes. Highway integrity and geometry checks passed, and all LEHD publisher checksums matched. Both sources remain partial. Q-038 blocks Release publication, not further collection.",
+    "elapsed_seconds": 257.623,
+    "api_calls": 6,
+    "model_cost_usd": 0.420312,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 14.1287764,
+      "project_usd": 322.2075164,
+      "remaining_usd": 85.87122360000001,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

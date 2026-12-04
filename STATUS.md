@@ -40,22 +40,22 @@
 
 - **State:** running
 - **Run:** 20261204T135333Z-0ab42e79
-- **Updated (UTC):** 2026-12-04T15:20:22.915187+00:00
-- **Completed work units:** 15
+- **Updated (UTC):** 2026-12-04T15:24:44.228585+00:00
+- **Completed work units:** 16
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 15 includes this checkpoint. Earlier publication operations: 16.
+- **Ordinary work published:** The normal checked publication for unit 16 includes this checkpoint. Earlier publication operations: 17.
 - **Run report path:** results/20261204T135333Z-0ab42e79.md
-- **Run API estimate:** $13.708464
-- **Project API estimate:** $321.787204
+- **Run API estimate:** $14.128776
+- **Project API estimate:** $322.207516
 
 **Reason**
 
-Verified both FHWA National Highway System inventories and collected 3,000 of 491,605 May 2024 segments and 1,400 of 492,005 August 2025 segments. All ten feature responses are bundled with their unchanged vintage metadata. Geometry, identifier, checksum and manifest checks passed. Smaller pages resolved an August request timeout. Both vintages remain partial.
+Collected 8,000 additional May 2024 highway segments and 3,200 August 2025 segments with their original vintage metadata. Staged 48 additional 2017 LEHD archives totaling 104,281,011 compressed bytes. Highway integrity and geometry checks passed, and all LEHD publisher checksums matched. Both sources remain partial. Q-038 blocks Release publication, not further collection.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $86.291536.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $85.871224.
 
 **Next action**
 
-Resume highway collection from the saved object-ID cursors using 500-feature May pages and 200-feature August pages. No owner action is required for this work.
+Stage the verified dated CMS Provider of Services originals under Q-032 while Release publication awaits the credential requested in Q-038.
 
 <!-- substancenet-supervisor-status:end -->
