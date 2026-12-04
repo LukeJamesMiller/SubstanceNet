@@ -1,0 +1,40 @@
+{
+  "source_row": 61,
+  "source_name": "NOAA county climate series (nClimDiv)",
+  "source_address": "https://www.ncei.noaa.gov/monitoring-content/data/us/climdiv/monthly/current/county-readme.txt",
+  "request": "GET; no query",
+  "retrieved_utc": "2026-12-03T04:15:37.313983+00:00",
+  "sha256": "4e208f4c090e63bdc4133de367e40635dfcb668bee17c14f8a85a6418b249810",
+  "file_name": "county-readme.txt",
+  "file_bytes": 7807,
+  "release": "undated documentation in current directory",
+  "status_in_source": "no individual provisional or final flags",
+  "terms_file": [
+    {
+      "path": "access_test/row_61/research_20261203T022819Z-35c5d659_94c4d14ac47e/evidence/metadata.response",
+      "sha256": "1f4a8bf49e4e439713bb593ed8299a0d1daec3e597f2585c3413b8ac734c4ef9",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_61/research_20261203T022819Z-35c5d659_94c4d14ac47e/evidence/ncei-policy.response",
+      "sha256": "a4e474df6b7c4fa43a45aa538125811e76dc48d3710f9433323484c32d873b40",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_61/research_20261203T022819Z-35c5d659_94c4d14ac47e/evidence/ncei-robots.response",
+      "sha256": "33fb2a90503c56a9c49e30edcfdbacb4f4449c85ed4230fa455ed385385cda6f",
+      "accepted": false
+    }
+  ],
+  "native_geography": "county or equivalent; NOAA identifier",
+  "native_time_step": "not applicable",
+  "coverage_start": "not applicable; file documentation",
+  "coverage_end": "not applicable; file documentation",
+  "collector": {
+    "path": "collectors/noaa_county_climate.py",
+    "commit": "ac6a4fd3a59f55bf154b622d9e65141ff3bb6b6d"
+  },
+  "snapshot": "first-2025-12",
+  "manual_steps": "none",
+  "notes": "Vose, Russell S.; Applequist, Scott; Squires, Mike; Durre, Imke; Menne, Matthew J.; Williams, Claude N., Jr.; Fenimore, Chris; Gleason, Karin; Arndt, Derek (2014): NOAA Monthly U.S. Climate Divisional Database (NClimDiv). County temperature and precipitation. NOAA National Climatic Data Center. doi:10.7289/V5M32STR. Accessed 2026-12-03. Coverage years include missing-value fields."
+}
