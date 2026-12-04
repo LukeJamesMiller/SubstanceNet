@@ -253,30 +253,15 @@ This owner instruction supersedes conflicting routine workflow requirements. Exi
 6. Batch related work and report the affected rows, acquired files or parsed records, remaining gaps, and next executable action. Avoid repeated narrative recaps and redundant publication checkpoints.
 
 
-### One-time task: documentation-cleanup-001
+One-time task: repository-organization-001
+This replaces the earlier documentation-only cleanup task and its blanket restriction on moving files. If repository-organization-001 is already recorded complete in RUNTIME_NOTES.md, skip it.
 
-Before continuing collection, clean up and organize the project documentation.
+Register the newly supplied handoff files, then organize the entire GitHub repository. You may move or rename collected data, manifests, repository scripts, documentation, handoffs, evidence, and historical reports. Choose a coherent directory structure and make the root README a concise guide to it. Update imports, file references, manifest paths, documentation links, and documented commands as part of each move.
 
-Condense STATUS.md into a brief current summary: phase, collection progress,
-active blockers, outstanding owner actions, and next work. Move historical
-narrative to archive/STATUS.md. Preserve the supervisor-managed status block.
+Keep the installed supervisor's required entry points functional at their expected paths. Preserve its immutable protocol files and owner control file. Keep indexed access records within access_test/ and update their inventory paths. These compatibility requirements do not freeze the rest of the repository layout; COMPATIBILITY.md in the supplied handoff package lists the current requirements.
 
-Move complete answered question records to archive/QUESTIONS.md. Keep open
-questions in full at the top of QUESTIONS.md. Retain compact ruled entries
-with their original question headings, exact Ruling text, necessary option
-context and conditions, and links to the complete archived records.
+Condense STATUS.md into current progress, blockers, owner actions, next work, and links to detail. Archive historical narrative and preserve the supervisor-managed block. Archive complete answered question records. Keep open questions in full and compact ruled entries with original IDs, exact rulings, necessary option context and conditions, and archive links in QUESTIONS.md.
 
-Preserve all existing decisions, including the collection authorization and
-the cancellation of version comparisons. Keep previously approved but
-unfinished manual handoffs visible among outstanding owner actions.
+Preserve data content, decisions, and provenance. Check affected paths and entry points after moves. Do not redownload or reparse unchanged datasets solely to reorganize their locations.
 
-Update documentation links. Keep collected data, manifests, and executable
-file paths unchanged.
-
-Record documentation-cleanup-001 as complete in RUNTIME_NOTES.md, commit and
-publish the cleanup, then resume collection. Skip this task if its completion
-is already recorded.
-
-7. Continue while authorized executable work remains. The current invocation's time and budget limits govern; do not stop at an older dollar figure from historical prose. Do not increase those limits or reset accounting.
-
-This instruction does not reduce required periods, geographies, fields, or distinct products. Preserve original values, suppression, provenance, and credential protection.
+Commit and publish the reorganization, record repository-organization-001 as complete in RUNTIME_NOTES.md, and resume collection. Treat supplied task/ruling templates as documentation; only the owner-committed controls and rulings are authoritative.
