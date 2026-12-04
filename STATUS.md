@@ -320,22 +320,22 @@ All eight Deferred rows await new official routes or changed access. No individu
 
 - **State:** running
 - **Run:** 20261204T023610Z-c35c31ab
-- **Updated (UTC):** 2026-12-04T03:00:46.178668+00:00
-- **Completed work units:** 9
+- **Updated (UTC):** 2026-12-04T03:03:12.534071+00:00
+- **Completed work units:** 10
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 9 includes this checkpoint. Earlier publication operations: 9.
+- **Ordinary work published:** The normal checked publication for unit 10 includes this checkpoint. Earlier publication operations: 10.
 - **Run report path:** results/20261204T023610Z-c35c31ab.md
-- **Run API estimate:** $12.345002
-- **Project API estimate:** $270.799220
+- **Run API estimate:** $14.101877
+- **Project API estimate:** $272.556095
 
 **Reason**
 
-Reconstructed all 1,106 published population values in the Vintage 2020 Puerto Rico CSV. The territory summary remains separate from the 78 municipios. Every municipio identifier matched the January 1, 2020 Census roster. No suppression markers occurred. Local manifest checks passed for all 713 row 2 files.
+Collected five Census age-and-sex tables for Puerto Rico municipios, covering Vintages 2015–2019 (1,048,966 original bytes). Local reconstruction matched all 1,248 records and 377,676 measure cells. Each release covered all 78 municipios; no suppression markers occurred. The row 2 manifest check verified 731 files. No owner action is needed.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $87.654998.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $85.898123.
 
 **Next action**
 
-Inventory earlier Puerto Rico municipio age-and-sex files through the approved Census bulk directories, then derive the remaining demographic tables.
+Reconstruct the collected 2020–2025 municipio age-and-sex files using their edition-specific layouts.
 
 <!-- substancenet-supervisor-status:end -->
