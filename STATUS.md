@@ -322,22 +322,22 @@ All eight Deferred rows await new official routes or changed access. No individu
 
 - **State:** running
 - **Run:** 20261204T023610Z-c35c31ab
-- **Updated (UTC):** 2026-12-04T03:19:09.278051+00:00
-- **Completed work units:** 18
+- **Updated (UTC):** 2026-12-04T03:20:24.400645+00:00
+- **Completed work units:** 19
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 18 includes this checkpoint. Earlier publication operations: 18.
+- **Ordinary work published:** The normal checked publication for unit 19 includes this checkpoint. Earlier publication operations: 19.
 - **Run report path:** results/20261204T023610Z-c35c31ab.md
-- **Run API estimate:** $24.278874
-- **Project API estimate:** $282.733092
+- **Run API estimate:** $25.488590
+- **Project API estimate:** $283.942808
 
 **Reason**
 
-Parsed all 99 regional entries in the 2021, 2023 and 2024 HIDTA reports. The derived table reconstructs each regional designation year and Location description. All three original PDF hashes matched, and scoped verification passed for 38 files. No county effective dates were inferred. Committed as cecd105.
+Indexed 690 county mentions in 42 of the 99 HIDTA regional descriptions. Every extracted name matched its exact span in the saved report text, and the scoped manifest check verified all 41 row 8 files. No county codes or designation dates were inferred. Committed as 6241962.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $75.721126.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $74.511410.
 
 **Next action**
 
-Extract explicitly designated areas from the Location descriptions, keeping office and task-force locations separate. The January 2017 county membership baseline remains unverified.
+Parse the remaining 57 regional descriptions, distinguishing explicit designations from office locations, partial-county designations, and noncounty jurisdictions.
 
 <!-- substancenet-supervisor-status:end -->
