@@ -322,22 +322,22 @@ All eight Deferred rows await new official routes or changed access. No individu
 
 - **State:** running
 - **Run:** 20261204T023610Z-c35c31ab
-- **Updated (UTC):** 2026-12-04T03:51:35.370334+00:00
-- **Completed work units:** 26
+- **Updated (UTC):** 2026-12-04T03:57:22.504443+00:00
+- **Completed work units:** 27
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 26 includes this checkpoint. Earlier publication operations: 26.
+- **Ordinary work published:** The normal checked publication for unit 27 includes this checkpoint. Earlier publication operations: 27.
 - **Run report path:** results/20261204T023610Z-c35c31ab.md
-- **Run API estimate:** $32.188087
-- **Project API estimate:** $290.642305
+- **Run API estimate:** $33.385966
+- **Project API estimate:** $291.840184
 
 **Reason**
 
-Reconstructed all 418,152 records in the Census Vintage 2025 county demographic file. Its 30,525,096 population counts contained no missing or suppressed cells. All 3,144 county identifiers matched the January 1, 2025 roster. The original file hash, source-to-derived reconstruction, and scoped manifest checks passed. No new download or owner decision was needed.
+Reconstructed all 1,075,191 records in the Vintage 2021–2024 Census county population files by age, sex, race and Hispanic origin. All 78,488,943 population cells were numeric, with none missing or suppressed. Every county identifier matched its documented boundary-year roster. Local manifest verification passed for all 1,085 row 2 files.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $67.811913.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $66.614034.
 
 **Next action**
 
-Use the edition-specific layouts to parse and verify the remaining 12 saved county demographic files, starting with Vintages 2021–2024.
+Parse the eight earlier joint demographic files using their edition-specific layouts. Preserve the published X markers in the Vintage 2020 files.
 
 <!-- substancenet-supervisor-status:end -->
