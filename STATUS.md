@@ -320,22 +320,22 @@ All eight Deferred rows await new official routes or changed access. No individu
 
 - **State:** running
 - **Run:** 20261204T023610Z-c35c31ab
-- **Updated (UTC):** 2026-12-04T02:56:56.849658+00:00
-- **Completed work units:** 6
+- **Updated (UTC):** 2026-12-04T02:58:13.495510+00:00
+- **Completed work units:** 7
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 6 includes this checkpoint. Earlier publication operations: 6.
+- **Ordinary work published:** The normal checked publication for unit 7 includes this checkpoint. Earlier publication operations: 7.
 - **Run report path:** results/20261204T023610Z-c35c31ab.md
-- **Run API estimate:** $8.826799
-- **Project API estimate:** $267.281017
+- **Run API estimate:** $10.016230
+- **Project API estimate:** $268.470448
 
 **Reason**
 
-Reconstructed all 35,133 state and county records in the eleven national Census population and components files for Vintages 2015–2025. All 3,506,659 measure cells matched the saved originals. Two inapplicable census counts retain their published X markers. Every county identifier matched its documented boundary-year roster, including Vintage 2021, which uses 2020 boundaries. The scoped manifest check verified 679 files.
+Reconstructed all 944 geographic records and 8,020 measure cells in the 12 Puerto Rico population and change archives for Vintages 2015–2018. All 78 municipio identifiers matched their documented boundary-year rosters. The tables preserve 32 inapplicable territory ranks and a 2017 discrepancy between field names and printed dates. Local integrity checks passed for all 693 row 2 files. No owner action is needed.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $91.173201.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $89.983770.
 
 **Next action**
 
-Parse and reconstruct the separate Puerto Rico municipio population and components files and the county and municipio intercensal tables.
+Parse and verify the remaining Puerto Rico and intercensal population workbooks and the Vintage 2020 municipio CSV.
 
 <!-- substancenet-supervisor-status:end -->
