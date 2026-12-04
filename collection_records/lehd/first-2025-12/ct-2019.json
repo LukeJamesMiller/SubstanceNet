@@ -1,0 +1,518 @@
+[
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/ct/od/ct_od_aux_JT00_2019.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T18:27:21.189757+00:00",
+    "sha256": "557fc6010899677088f6d15102c77db63e946fa5ab4f9a27ec439f38763b5192",
+    "file_name": "ct_od_aux_JT00_2019.csv.gz",
+    "file_bytes": 967761,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nCT (Connecticut)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2019-01-01",
+    "coverage_end": "2019-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "b029bec32df3b660ec83132dfb682e9c6cce01aa"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Thu, 30 Mar 2023 23:12:42 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/ct/od/ct_od_aux_JT00_2019.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T18:27:19.184575+00:00",
+    "publisher_checksum_file_sha256": "62cf5037eb56fd0cc3c80db721360f2e15d5a1eda0c862053eed629e3cda825c",
+    "publisher_checksum_decompressed_sha256": "cd12fe6cb0ab65794b9bc155780b61bd7197ca07eb8eaf035d4f4d237a1fa4ef",
+    "block_pair_records": 128840,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/ct_od_aux_JT00_2019.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/ct/od/ct_od_aux_JT01_2019.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T18:27:25.185373+00:00",
+    "sha256": "4cbad3844605a1102ca3595b697ee0b7ebf94c8270837d2d66973e79db8d07c6",
+    "file_name": "ct_od_aux_JT01_2019.csv.gz",
+    "file_bytes": 884892,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nCT (Connecticut)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2019-01-01",
+    "coverage_end": "2019-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "b029bec32df3b660ec83132dfb682e9c6cce01aa"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Thu, 30 Mar 2023 23:12:47 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/ct/od/ct_od_aux_JT01_2019.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T18:27:23.521285+00:00",
+    "publisher_checksum_file_sha256": "8a18994333caa5837404bda2c18ab8fe655eb0eebbf9189346102b54bb2a536f",
+    "publisher_checksum_decompressed_sha256": "015eabf414f99c18fb73e603228502685fd9910f748aeebf42949e4ae7e7ab23",
+    "block_pair_records": 118100,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/ct_od_aux_JT01_2019.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/ct/od/ct_od_aux_JT02_2019.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T18:27:29.183989+00:00",
+    "sha256": "bf49ed89f729a429fe2ba85cc89f3cd51a999af00859dd6f70e792f0ae72945a",
+    "file_name": "ct_od_aux_JT02_2019.csv.gz",
+    "file_bytes": 896169,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nCT (Connecticut)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2019-01-01",
+    "coverage_end": "2019-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "b029bec32df3b660ec83132dfb682e9c6cce01aa"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Thu, 30 Mar 2023 23:12:52 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/ct/od/ct_od_aux_JT02_2019.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T18:27:27.519806+00:00",
+    "publisher_checksum_file_sha256": "d8314c8c5267450fe15c5ea3dced429b38e978cafad7c6cb1067e3f360cbfcad",
+    "publisher_checksum_decompressed_sha256": "d1638415bdbacb625f610a24d2febe6451043681f109530e71ee3c5eabb17830",
+    "block_pair_records": 118659,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/ct_od_aux_JT02_2019.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/ct/od/ct_od_aux_JT03_2019.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T18:27:33.184256+00:00",
+    "sha256": "9127cb361c26fd286e0dd5f2625dadb3f0a292743822695e3057f43b8741d6bb",
+    "file_name": "ct_od_aux_JT03_2019.csv.gz",
+    "file_bytes": 818817,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nCT (Connecticut)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2019-01-01",
+    "coverage_end": "2019-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "b029bec32df3b660ec83132dfb682e9c6cce01aa"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Thu, 30 Mar 2023 23:12:56 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/ct/od/ct_od_aux_JT03_2019.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T18:27:31.628558+00:00",
+    "publisher_checksum_file_sha256": "0bd892e13755a2a3ce1a7b03e69e5e4f2d15b23412a0bfe37e55b84e323103c7",
+    "publisher_checksum_decompressed_sha256": "44e7d669b75efdbdfeec9266b76dcdeaa8b5bcd7c88800947d3564d3edd9011f",
+    "block_pair_records": 108691,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/ct_od_aux_JT03_2019.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/ct/od/ct_od_aux_JT04_2019.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T18:27:37.186901+00:00",
+    "sha256": "ddf0002ed36c59ab5e39bc6682a4c74ce8e0918e295f077da835b0c4603bd51c",
+    "file_name": "ct_od_aux_JT04_2019.csv.gz",
+    "file_bytes": 3015,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nCT (Connecticut)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2019-01-01",
+    "coverage_end": "2019-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "b029bec32df3b660ec83132dfb682e9c6cce01aa"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Thu, 30 Mar 2023 23:12:57 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/ct/od/ct_od_aux_JT04_2019.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T18:27:35.528852+00:00",
+    "publisher_checksum_file_sha256": "c474692387f1079ce303ff1176945d7f7d8bfaab3c57b7480a1e7aed9c2093f4",
+    "publisher_checksum_decompressed_sha256": "99d3cf28403865c8444e37d0d8c8263e754a0ea3fe82e52042759a94fb4708d5",
+    "block_pair_records": 345,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/ct_od_aux_JT04_2019.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/ct/od/ct_od_aux_JT05_2019.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T18:27:41.184541+00:00",
+    "sha256": "e5a50880efe350500ec1d6ff43d7dfa90e3d7f608d3917af526ac55b56eaa0b6",
+    "file_name": "ct_od_aux_JT05_2019.csv.gz",
+    "file_bytes": 2992,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nCT (Connecticut)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2019-01-01",
+    "coverage_end": "2019-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "b029bec32df3b660ec83132dfb682e9c6cce01aa"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Thu, 30 Mar 2023 23:12:57 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/ct/od/ct_od_aux_JT05_2019.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T18:27:39.188635+00:00",
+    "publisher_checksum_file_sha256": "8d0b6563c61a6dbee9e1e4bd42d660ff6869404912d35e8e4364b3b26d74faa1",
+    "publisher_checksum_decompressed_sha256": "a7c550e76f4b0504972b377942405eb54f73a7700950f125f5dc0c36d14d81f0",
+    "block_pair_records": 342,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/ct_od_aux_JT05_2019.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/ct/od/ct_od_main_JT00_2019.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T18:27:45.184863+00:00",
+    "sha256": "37a8e241a33b25664c2e2d34d9cf6edc0416827041d5e83e4ccbd984c2dfbe05",
+    "file_name": "ct_od_main_JT00_2019.csv.gz",
+    "file_bytes": 7688653,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nCT (Connecticut)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2019-01-01",
+    "coverage_end": "2019-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "b029bec32df3b660ec83132dfb682e9c6cce01aa"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Thu, 30 Mar 2023 23:13:39 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/ct/od/ct_od_main_JT00_2019.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T18:27:43.188980+00:00",
+    "publisher_checksum_file_sha256": "50fda947ed4b01542ec1c98e80094182d8a05ea676791b0651ce3864db7b579c",
+    "publisher_checksum_decompressed_sha256": "c29b79de8a1ea73d9056a340cefb790cec2ed173884846e40d160082c6001740",
+    "block_pair_records": 1334778,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/ct_od_main_JT00_2019.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/ct/od/ct_od_main_JT01_2019.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T18:27:51.067678+00:00",
+    "sha256": "9fe0f1d53fb9ad11390013f276e361522b64e731dfb26d10866c6c902952cdff",
+    "file_name": "ct_od_main_JT01_2019.csv.gz",
+    "file_bytes": 7045978,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nCT (Connecticut)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2019-01-01",
+    "coverage_end": "2019-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "b029bec32df3b660ec83132dfb682e9c6cce01aa"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Thu, 30 Mar 2023 23:14:20 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/ct/od/ct_od_main_JT01_2019.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T18:27:51.014620+00:00",
+    "publisher_checksum_file_sha256": "4b607aadda1a0760a0e0c324519feb5f2a75eb91c98037d22d74be46ed1c3ba5",
+    "publisher_checksum_decompressed_sha256": "07e25f5dc6cda4233ec097c68d07fe719120c9a8bf190ab00adbd3283434cddf",
+    "block_pair_records": 1224522,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/ct_od_main_JT01_2019.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/ct/od/ct_od_main_JT02_2019.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T18:27:57.210998+00:00",
+    "sha256": "4d35ebd165684a937bb42bce761c582708c19349472cffbb4c77155e8b337d60",
+    "file_name": "ct_od_main_JT02_2019.csv.gz",
+    "file_bytes": 6895040,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nCT (Connecticut)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2019-01-01",
+    "coverage_end": "2019-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "b029bec32df3b660ec83132dfb682e9c6cce01aa"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Thu, 30 Mar 2023 23:14:59 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/ct/od/ct_od_main_JT02_2019.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T18:27:57.156057+00:00",
+    "publisher_checksum_file_sha256": "96c5da395f7f7fc8ca5c7cf66a6c26b1451dafbe8545421cef2245c753588c26",
+    "publisher_checksum_decompressed_sha256": "ab5eb4be1c0b63bd9992d161099e2c81a0e1d9e1d586f5f5f053d6bc6840f959",
+    "block_pair_records": 1185834,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/ct_od_main_JT02_2019.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/ct/od/ct_od_main_JT03_2019.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T18:28:02.608288+00:00",
+    "sha256": "a57e228bb5a8246c77fc4d82d8c5870c82323d4280bf45046f339235466276fe",
+    "file_name": "ct_od_main_JT03_2019.csv.gz",
+    "file_bytes": 6297863,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nCT (Connecticut)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2019-01-01",
+    "coverage_end": "2019-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "b029bec32df3b660ec83132dfb682e9c6cce01aa"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Thu, 30 Mar 2023 23:15:36 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/ct/od/ct_od_main_JT03_2019.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T18:28:02.556220+00:00",
+    "publisher_checksum_file_sha256": "3d312315de81a7dd7d739b99b2b086a27eb427735df9f9df9b2cae07033f6523",
+    "publisher_checksum_decompressed_sha256": "199482034fc42708ac067db5107cce3fe9b922aa5077456c33d1bfe55da504ad",
+    "block_pair_records": 1082978,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/ct_od_main_JT03_2019.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/ct/od/ct_od_main_JT04_2019.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T18:28:07.565460+00:00",
+    "sha256": "7f8ec09ed141746026321b946fecdf20c5b2104219f28bc183d442cc9d296192",
+    "file_name": "ct_od_main_JT04_2019.csv.gz",
+    "file_bytes": 23130,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nCT (Connecticut)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2019-01-01",
+    "coverage_end": "2019-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "b029bec32df3b660ec83132dfb682e9c6cce01aa"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Thu, 30 Mar 2023 23:15:38 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/ct/od/ct_od_main_JT04_2019.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T18:28:07.500497+00:00",
+    "publisher_checksum_file_sha256": "79dae71e6679109ce54b3350b55e193e0570d8505b60d118c3fba66693cac63e",
+    "publisher_checksum_decompressed_sha256": "e54c7088142bc9a8e614ad6bbb967676ffb3eb697ed9fb876baa7a3649e21004",
+    "block_pair_records": 4309,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/ct_od_main_JT04_2019.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/ct/od/ct_od_main_JT05_2019.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T18:28:11.554522+00:00",
+    "sha256": "99e0e10073d14eb68ead53852d5179150873daa7c9ba2e9ab316fa7b26fe1f2b",
+    "file_name": "ct_od_main_JT05_2019.csv.gz",
+    "file_bytes": 22659,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nCT (Connecticut)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2019-01-01",
+    "coverage_end": "2019-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "b029bec32df3b660ec83132dfb682e9c6cce01aa"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Thu, 30 Mar 2023 23:15:38 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/ct/od/ct_od_main_JT05_2019.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T18:28:09.570082+00:00",
+    "publisher_checksum_file_sha256": "0fceea0ea3a864b10aaf7c1a79c87e03a2a483ca45564436bdb7bb432407f13a",
+    "publisher_checksum_decompressed_sha256": "d8be9c42a9480e5b23ed7b7374a5d834a28f8e7c56035a228b65330541a5ed55",
+    "block_pair_records": 4219,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/ct_od_main_JT05_2019.csv.gz"
+  }
+]
