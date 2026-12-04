@@ -8,6 +8,8 @@ import json
 from pathlib import Path
 import subprocess
 import time
+from urllib.error import HTTPError
+from email.utils import parsedate_to_datetime
 from urllib.parse import unquote, urlsplit
 
 from census_gazetteer import ROOT, digest, save_json
@@ -19,6 +21,7 @@ REPORTS = ROOT / 'collection_records/provider-of-services'
 INVENTORY = next((ROOT / 'access_test/row_29').glob('*/storage-inventory.csv'))
 NOTICES = ('legacy-catalog.txt','api-faq.txt','works-current.txt','data-robots-final.txt')
 UNRESOLVED_LABEL = ('qies','2025-01-01')
+BACKOFF_SECONDS = 300
 SOURCE = 'CMS Provider of Services file'
 PROGRAM = 'collectors/cms_provider_of_services.py'
 RELEASE_ROOT = 'https://github.com/LukeJamesMiller/SubstanceNet/releases/download/'
@@ -64,6 +67,9 @@ def stage(label, end_month):
     assert len(entries)==69
     terms = notices()
     revision = subprocess.check_output(['git','rev-parse','HEAD'],text=True,cwd=ROOT).strip()
+    cooldown = STAGING/label/'provider-of-services'/'retry-after.txt'
+    if cooldown.exists() and float(cooldown.read_text()) > time.time():
+        raise RuntimeError('CMS cooldown remains active; leave this source idle.')
     client = CMSFiles()
     start = time.monotonic()
     for quarter in sorted({row['quarter_start'] for row in entries},reverse=True):
@@ -85,7 +91,19 @@ def stage(label, end_month):
             if not sidecar.exists():
                 assert not original.exists()
                 print(f'{time.monotonic()-start:.1f}s GET {family} {quarter}',flush=True)
-                body = client.get(url)
+                try:
+                    body = client.get(url)
+                except HTTPError as error:
+                    if error.code != 429:
+                        raise
+                    # Persist the wait across invocations and stop this batch on throttling.
+                    header = error.headers.get('Retry-After')
+                    until = time.time() + BACKOFF_SECONDS
+                    if header:
+                        deadline = time.time() + int(header) if header.isdigit() else parsedate_to_datetime(header).timestamp()
+                        until = max(until,deadline)
+                    cooldown.write_text(str(until))
+                    raise
                 timestamp = datetime.now(UTC).isoformat()
                 screen(body)
                 assert not body.lstrip().startswith(b'<') and (not row['advertised_bytes'] or len(body)==int(row['advertised_bytes']))
