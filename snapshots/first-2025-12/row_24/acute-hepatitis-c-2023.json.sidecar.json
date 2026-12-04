@@ -1,0 +1,51 @@
+{
+  "source_row": 24,
+  "source_name": "CDC AtlasPlus",
+  "source_address": "https://gis.cdc.gov/api/AtlasPlus/qtOutputData",
+  "request": "{\"VariableIDs\":\"212,5001,5002,5003,5004,5005,5006,5007,5008,5009,5010,5011,5012,5013,5014,5015,5016,5017,5018,5019,5020,5021,5022,5023,5024,5025,5026,5027,5028,5029,5030,5031,5032,5033,5034,5035,5036,5037,5038,5039,5040,5041,5042,5043,5044,5045,5046,5047,5048,5049,5050,5051,5052,5053,8471,5054,8451,5055,5056,545,651,551,601,801\"}",
+  "retrieved_utc": "2026-12-04T02:47:55.171027+00:00",
+  "sha256": "b2cb2652258733cf19c2cea333b7916c1e5d8ab48ac51c6b84432817524c0b83",
+  "file_name": "acute-hepatitis-c-2023.json",
+  "file_bytes": 4380,
+  "release": "CDC AtlasPlus live table",
+  "status_in_source": "not stated",
+  "terms_file": [
+    {
+      "path": "access_test/row_14/evidence/notice-rights.txt",
+      "sha256": "9ab54e21b000d2252dc59d44299ccd092d2ea277e17378bd9ab291dc8102ee96",
+      "address": "https://search.cdc.gov/srch/internet/browse2?wt=json&q=%22copyright%22+AND+%22CDC%22+AND+%28%22public+domain%22+OR+%22permission%22%29&fq=title%3A%28%22CDC+Materials%22+OR+%22Use+of+Agency+Materials%22+OR+%22Use+of+CDC+Materials%22+OR+%22Use+of+Materials%22+OR+%22Use+of+Content%22+OR+%22Copyright%22+OR+%22Website%22+OR+%22Policies%22%29&rows=10&fl=title%2Curl%2Cdescription",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_24/research_20261203T022819Z-35c5d659_105df0643213/evidence/gis-robots.body",
+      "sha256": "90b2d35cd5e08370ed20db81197dd9da1a4dbb421f71293fd5733ea49eb7b3e1",
+      "address": "https://gis.cdc.gov/robots.txt",
+      "accepted": false
+    }
+  ],
+  "native_geography": "state or state-level jurisdiction",
+  "native_time_step": "annual",
+  "coverage_start": "2023-01-01",
+  "coverage_end": "2023-12-31",
+  "collector": {
+    "path": "collectors/cdc_atlasplus.py",
+    "commit": "3bd7d51740c70d5ec436c1ab180e74a7cef43ae1"
+  },
+  "snapshot": "first-2025-12",
+  "manual_steps": "none",
+  "notes": "Centers for Disease Control and Prevention. NCHHSTP AtlasPlus. Originals are available free from CDC. CDC does not endorse SubstanceNet. Derived outputs are SubstanceNet calculations.",
+  "documentation": [
+    {
+      "path": "access_test/row_24/research_20261203T193537Z-9fe6a610_d9c7c4b0b732/evidence/table-choices.body",
+      "sha256": "240a44b2fa47466dd3f75d181d6ac51df6b1e305fa0f0c90078c8aaa5c04e4d1",
+      "address": "https://gis.cdc.gov/api/AtlasPlus/getInitData/00",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_24/research_20261203T022819Z-35c5d659_105df0643213/evidence/gis-footnotes.body",
+      "sha256": "59862e1e53283959f47887b9082ebd575b5a929e82734f334e0b0c34f16a748b",
+      "address": "https://gis.cdc.gov/api/AtlasPlus/getFootnotes",
+      "accepted": false
+    }
+  ]
+}
