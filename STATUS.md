@@ -16,11 +16,12 @@
 
 No question is open. The [eight December 4 handoff originals](manual/packages/collection-20261204/registration.json) for rows 14, 23 and 45 are registered and integrated. Six CBP and Eviction Lab download times were not supplied; do not infer them or request duplicate files. Q-035 canceled earlier MIT Election Lab versions. No version comparisons or repeat downloads for verification are due.
 
-1. Continue the 2025 HUD Point-in-Time count roster. In 2024, 384 of 387 areas have reports. The AL-508, AS-500 and MP-500 attachment paths returned HTTP 404. Two 2023 reports also remain missing. Seek publisher-linked alternatives, not retries of unchanged addresses. Earlier rosters and the predecessor are outstanding.
+1. Collect earlier HUD Continuum of Care boundary layers (row 5). Their identifiers can establish year-specific candidate rosters for HUD Point-in-Time counts (row 44). Do not apply the 2025 roster to earlier years.
 2. Continue unblocked selected sources. Use GitHub Release assets for rows 18, 29, 47, 50 and 56 under their source-specific rulings. Do not infer historical observations from current registry entries. Verify new batches locally before moving on.
 
 ## Technical blockers and history
 
+- **HUD Point-in-Time counts (row 44):** The 2025 roster has 386 reports for 388 areas. The [failures](snapshots/first-2025-12/row_44/local-report-failures.json) record HTTP 404 for AS-500 and MP-500 in each of 2023–2025 and AL-508 in 2024. HUD publication remains authorized. Seek publisher-linked alternatives. The 2025 GA-504 report prints January 22, 2024 as its count date; both labels are preserved. The [2025 regional table checks](snapshots/first-2025-12/row_44/regional-counts-2025-issues.json) cover 385 newly acquired reports; DC was parsed separately. Earlier rosters and the predecessor are outstanding.
 - CDC WONDER: the county forms returned HTTP 403 from the droplet. Q-005 authorizes use and Q-010 verifies three manual tests, not a full county-period export. A working collection route is still needed.
 - CDC AtlasPlus: three county HIV POSTs timed out before headers. Q-015 still applies. Use changed endpoint access or a verified bulk route. Do not backfill from state results.
 - HUD-USPS: Q-006 authorizes `HUD_API_TOKEN` via the Authorization header. Dated single-ZIP requests worked; national enumeration is unverified. The terms and documentation returned empty HTTP 202 replies. Use the dated route, not the 404 list path.

@@ -73,7 +73,7 @@ def derive(snapshot, regional=False, regional_year=2023):
             checksum = digest(original.read_bytes())
             assert receipt['sha256'] == checksum == manifest['files'][original.name]
             date = receipt['coverage_start']
-            year = int(date[:4])
+            year = int(receipt['release'].split()[1])  # Table layout follows the edition, not the count date.
             code = receipt['native_geography'].split(': ')[1]
             assert date == receipt['coverage_end'] and code in original.name
             printed = list(table_rows(original))
@@ -82,7 +82,7 @@ def derive(snapshot, regional=False, regional_year=2023):
                 note = NO_UNSHELTERED_COUNT.format(code=code, year=year)
                 page_text = PdfReader(original).pages[0].extract_text(extraction_mode='layout')
                 if note not in page_text:
-                    assert year == 2024 and not any(line.lstrip().startswith("**") for line in page_text.splitlines()), original.name
+                    assert year in (2024, 2025) and not any(line.lstrip().startswith("**") for line in page_text.splitlines()), original.name
                     note = "Double asterisk printed without a matching note on the first page."
                 count_notes[original.name] = note
             assert len(printed) == COUNTS[year - 2017]
