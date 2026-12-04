@@ -1,0 +1,518 @@
+[
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/wi/od/wi_od_aux_JT00_2019.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T19:16:27.689675+00:00",
+    "sha256": "19ab2eef4058f943265c4486d3eae13b954aaac05bf6cbfa9705a7c60188c1f7",
+    "file_name": "wi_od_aux_JT00_2019.csv.gz",
+    "file_bytes": 864548,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nWI (Wisconsin)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2019-01-01",
+    "coverage_end": "2019-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "cb3a30a79988f947e4d173dcbdea37b32e6b9fb2"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 09:17:09 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/wi/od/wi_od_aux_JT00_2019.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T19:16:25.691338+00:00",
+    "publisher_checksum_file_sha256": "b5c924fd15517b1e7e8c155fe978f78fbc34b339b9e9b3b645544b765373a3f4",
+    "publisher_checksum_decompressed_sha256": "f0c6773ebe215e110d79e8fab67b071943a06866601191b4d15980f08de09e8a",
+    "block_pair_records": 107949,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/wi_od_aux_JT00_2019.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/wi/od/wi_od_aux_JT01_2019.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T19:16:31.949926+00:00",
+    "sha256": "fcb99f7066ce4accc8b74bc8f295ee41008f1e836a0af4cf892988d1e2710e57",
+    "file_name": "wi_od_aux_JT01_2019.csv.gz",
+    "file_bytes": 788468,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nWI (Wisconsin)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2019-01-01",
+    "coverage_end": "2019-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "cb3a30a79988f947e4d173dcbdea37b32e6b9fb2"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 09:17:13 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/wi/od/wi_od_aux_JT01_2019.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T19:16:30.078226+00:00",
+    "publisher_checksum_file_sha256": "3aa5056706f1a7a47638c185b7b3cac96a68553eff2b9da2c5b8e8b784afa053",
+    "publisher_checksum_decompressed_sha256": "cce34051c870d5664cfc2c66f88243b8a63103d5bacbc10ec2f744a7307dc768",
+    "block_pair_records": 98411,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/wi_od_aux_JT01_2019.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/wi/od/wi_od_aux_JT02_2019.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T19:16:35.695173+00:00",
+    "sha256": "c45c1e304eb3e43295f0170ffc387d91b7c5c70c9c59b791b475fb38155b780d",
+    "file_name": "wi_od_aux_JT02_2019.csv.gz",
+    "file_bytes": 789759,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nWI (Wisconsin)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2019-01-01",
+    "coverage_end": "2019-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "cb3a30a79988f947e4d173dcbdea37b32e6b9fb2"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 09:17:16 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/wi/od/wi_od_aux_JT02_2019.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T19:16:34.086649+00:00",
+    "publisher_checksum_file_sha256": "3257ea3cfd994f4270b6bc0c63e79ada43be563dba417674746bc0f4a016393c",
+    "publisher_checksum_decompressed_sha256": "7eb400f21deada88961ad4618fcb6cd7d87e42e8c0fa5b36e92311da66b38947",
+    "block_pair_records": 98317,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/wi_od_aux_JT02_2019.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/wi/od/wi_od_aux_JT03_2019.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T19:16:39.812207+00:00",
+    "sha256": "f4ae5291e74ab2e8f032e765d4d6ab021a509e913b494fc042fe2a5a6e275afc",
+    "file_name": "wi_od_aux_JT03_2019.csv.gz",
+    "file_bytes": 721371,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nWI (Wisconsin)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2019-01-01",
+    "coverage_end": "2019-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "cb3a30a79988f947e4d173dcbdea37b32e6b9fb2"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 09:17:19 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/wi/od/wi_od_aux_JT03_2019.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T19:16:37.970019+00:00",
+    "publisher_checksum_file_sha256": "2637e7cb91e82003176a9289e45168fe19ebcc616254c6c6e364a79df0bb28d3",
+    "publisher_checksum_decompressed_sha256": "13341b621ca01ad166a708d672158b7649e44a0c4e5c08f9544143222355e6df",
+    "block_pair_records": 89745,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/wi_od_aux_JT03_2019.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/wi/od/wi_od_aux_JT04_2019.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T19:16:43.896359+00:00",
+    "sha256": "3535569d4b87bc860dcfe71a5cd2144c25ae357d894b286b03382b7d9e80329a",
+    "file_name": "wi_od_aux_JT04_2019.csv.gz",
+    "file_bytes": 4325,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nWI (Wisconsin)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2019-01-01",
+    "coverage_end": "2019-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "cb3a30a79988f947e4d173dcbdea37b32e6b9fb2"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 09:17:19 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/wi/od/wi_od_aux_JT04_2019.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T19:16:42.116658+00:00",
+    "publisher_checksum_file_sha256": "6e196f4b638bf865032f6141a7243fd064c0be58823f831326bf4049340e36d6",
+    "publisher_checksum_decompressed_sha256": "099fc0a441972c33eb544b3d9414ec41e588c0f017d9a50dd1e802284ba713ba",
+    "block_pair_records": 440,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/wi_od_aux_JT04_2019.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/wi/od/wi_od_aux_JT05_2019.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T19:16:47.696091+00:00",
+    "sha256": "43702a10f25903c69e9b8faa5b5ce4724fa1552e54cb89176147465c254a880f",
+    "file_name": "wi_od_aux_JT05_2019.csv.gz",
+    "file_bytes": 4233,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nWI (Wisconsin)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2019-01-01",
+    "coverage_end": "2019-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "cb3a30a79988f947e4d173dcbdea37b32e6b9fb2"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 09:17:19 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/wi/od/wi_od_aux_JT05_2019.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T19:16:45.695225+00:00",
+    "publisher_checksum_file_sha256": "5896e4270f793f03dd72c4c712ff83b0f09752d2618066ef9b34a5e1e609aefc",
+    "publisher_checksum_decompressed_sha256": "080f00cc6b44d173f4df179b7e7079eba2356d43070d7146d3e18e89535e7940",
+    "block_pair_records": 429,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/wi_od_aux_JT05_2019.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/wi/od/wi_od_main_JT00_2019.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T19:16:51.693785+00:00",
+    "sha256": "154e24d9c66a8b9993b566762f5384df0869579ceadbdc90901d54b51961b631",
+    "file_name": "wi_od_main_JT00_2019.csv.gz",
+    "file_bytes": 14885797,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nWI (Wisconsin)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2019-01-01",
+    "coverage_end": "2019-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "cb3a30a79988f947e4d173dcbdea37b32e6b9fb2"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 09:18:32 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/wi/od/wi_od_main_JT00_2019.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T19:16:49.695741+00:00",
+    "publisher_checksum_file_sha256": "eeab059ff79f5cbfb56b77238c101f51b473e50798061b039e1411c9c7e2fcdd",
+    "publisher_checksum_decompressed_sha256": "43c051016da670b4ae9f38ee7b7174486603592225075e526be1caf41deaff6a",
+    "block_pair_records": 2530894,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/wi_od_main_JT00_2019.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/wi/od/wi_od_main_JT01_2019.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T19:17:00.735003+00:00",
+    "sha256": "7deafba682734b446822d12a0514185553a7dafbef8d621b8bde20f66e8fbe09",
+    "file_name": "wi_od_main_JT01_2019.csv.gz",
+    "file_bytes": 13737209,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nWI (Wisconsin)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2019-01-01",
+    "coverage_end": "2019-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "cb3a30a79988f947e4d173dcbdea37b32e6b9fb2"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 09:19:43 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/wi/od/wi_od_main_JT01_2019.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T19:17:00.683523+00:00",
+    "publisher_checksum_file_sha256": "b43d1c724b182ccb857c5c27643d66b59cd9037219d69b2060556162acf40397",
+    "publisher_checksum_decompressed_sha256": "b016a7a10c85fd09277f183cc220915dd05383f62a2a029a88e85c761c107791",
+    "block_pair_records": 2334088,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/wi_od_main_JT01_2019.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/wi/od/wi_od_main_JT02_2019.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T19:17:09.024650+00:00",
+    "sha256": "a14dbfcb0fd6d941b1edb270f7dea2175f0b961961874321990b07df559d3a5f",
+    "file_name": "wi_od_main_JT02_2019.csv.gz",
+    "file_bytes": 13204412,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nWI (Wisconsin)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2019-01-01",
+    "coverage_end": "2019-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "cb3a30a79988f947e4d173dcbdea37b32e6b9fb2"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 09:20:53 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/wi/od/wi_od_main_JT02_2019.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T19:17:08.974004+00:00",
+    "publisher_checksum_file_sha256": "e875cb5f3a4e428e74533255670d3f93a241475b180e149bb6c3f3b2b7837478",
+    "publisher_checksum_decompressed_sha256": "6f1cd57d358d67cb957a21a0901767c22b3c2049ae7749704f1617407ee06fe1",
+    "block_pair_records": 2219191,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/wi_od_main_JT02_2019.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/wi/od/wi_od_main_JT03_2019.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T19:17:16.760229+00:00",
+    "sha256": "2fac3fcaed80c34d49887ba51f2cc68444c5b7d953275e1ab8a6086ec695090c",
+    "file_name": "wi_od_main_JT03_2019.csv.gz",
+    "file_bytes": 12184543,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nWI (Wisconsin)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2019-01-01",
+    "coverage_end": "2019-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "cb3a30a79988f947e4d173dcbdea37b32e6b9fb2"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 09:21:58 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/wi/od/wi_od_main_JT03_2019.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T19:17:16.708574+00:00",
+    "publisher_checksum_file_sha256": "c45921fef6e005daee0ac73ffa7039c0d61d9a7c0d626c10347885a03c1d59a4",
+    "publisher_checksum_decompressed_sha256": "fa34191f4d8461686a4972036cffe8c32229c93efd2c9e6c59def786099190d2",
+    "block_pair_records": 2045578,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/wi_od_main_JT03_2019.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/wi/od/wi_od_main_JT04_2019.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T19:17:24.121170+00:00",
+    "sha256": "7c4a1c738a115a9daee21d811af48b854fd89bfb48fc236c5f30f95155b67a72",
+    "file_name": "wi_od_main_JT04_2019.csv.gz",
+    "file_bytes": 65385,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nWI (Wisconsin)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2019-01-01",
+    "coverage_end": "2019-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "cb3a30a79988f947e4d173dcbdea37b32e6b9fb2"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 09:22:02 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/wi/od/wi_od_main_JT04_2019.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T19:17:24.066676+00:00",
+    "publisher_checksum_file_sha256": "55032a955806df3608cbe5abe1fb96dfd7779600c64b9552387d5c0ab0233975",
+    "publisher_checksum_decompressed_sha256": "390d5fd8e4726d757e50c4bf77b09aa9e0cb2277a1bd7f9ffaabeb61f004937c",
+    "block_pair_records": 11724,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/wi_od_main_JT04_2019.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/wi/od/wi_od_main_JT05_2019.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T19:17:28.122886+00:00",
+    "sha256": "e0001019094d4edab3a2bc466353d942afeb938e0917f873a3aab62848f0c0b1",
+    "file_name": "wi_od_main_JT05_2019.csv.gz",
+    "file_bytes": 63985,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nWI (Wisconsin)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2019-01-01",
+    "coverage_end": "2019-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "cb3a30a79988f947e4d173dcbdea37b32e6b9fb2"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 09:22:02 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/wi/od/wi_od_main_JT05_2019.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T19:17:26.146333+00:00",
+    "publisher_checksum_file_sha256": "196438ffc1d92040bba11650d5f352d25e9be8a045f2143c9b8e208f76e6fb3b",
+    "publisher_checksum_decompressed_sha256": "558d0fd103b252891237a326613c927dc2444257da33fbf0eac9bdeebbc149ef",
+    "block_pair_records": 11435,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/wi_od_main_JT05_2019.csv.gz"
+  }
+]
