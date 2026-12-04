@@ -16,12 +16,14 @@
 
 - **HUD Comprehensive Housing Affordability Strategy (row 43):** All 3,221 county features in the HUD eGIS inventory are [collected and reconstructed](snapshots/first-2025-12/row_43/data-issues.json). The service provides no observation period or county vintage. The HUD User file selector returned an empty HTTP 202; seek a dated official county attachment before assigning any observations to collection years. HUD eGIS publication is authorized.
 
+- **FHWA National Highway System (row 59):** Both authorized editions are [collected and reconstructed](snapshots/first-2025-12/row_59/manifest.json): 491,605 May 2024 segments and 492,005 August 2025 segments. Each derived distribution includes the full original edition metadata. Native attributes and geometry remain separate by edition; no county edges have been constructed.
+
 ## Owner actions and next work
 
 [Q-038](QUESTIONS.md#q-038-open) requests `SUBSTANCENET_RELEASE_TOKEN` in the collector environment for GitHub Release publication. No change of storage is requested. The [eight December 4 handoff originals](manual/packages/collection-20261204/registration.json) for rows 14, 23 and 45 are registered and integrated. Six CBP and Eviction Lab download times were not supplied; do not infer them or request duplicate files. Q-035 canceled earlier MIT Election Lab versions. No version comparisons or repeat downloads for verification are due.
 
-1. Parse the two acquired FHWA National Highway System editions. The [snapshot](snapshots/first-2025-12/row_59/manifest.json) matches both [layer counts](collection_records/highways): 491,605 May 2024 segments and 492,005 August 2025 segments. Each response is bundled with complete vintage metadata. No further geometry download is due. Keep attributes and native line geometry separate by edition. No county edges have been constructed.
-2. Continue staging LEHD origin-destination files under Q-024. The [staging manifests](collection_records/lehd/first-2025-12/) cover 396 inventoried 2017 files for 33 workplace jurisdictions (1,765,304,391 compressed bytes). All passed the publisher checksums. These are staged outside Git, not published. Of 4,764 inventoried files, 4,368 remain. The next staging command is `python3 collectors/lehd_origin_destination.py first-2025-12 2025-12`.
+1. Stage the dated CMS Medicare Part D prescriber originals (row 18) under Q-030. The inventoried 2017–2024 resources advertise 5,611,680,182 bytes. Q-038 blocks Release upload, not staging. Do not infer the publication date of the predecessor from a later reissue.
+2. Continue staging LEHD origin-destination files under Q-024. The [staging manifests](collection_records/lehd/first-2025-12/) cover 528 inventoried 2017 files for 44 workplace jurisdictions (2,629,728,519 compressed bytes). All passed the publisher checksums. These are staged outside Git, not published. Of 4,764 inventoried files, 4,236 remain. The next staging command is `python3 collectors/lehd_origin_destination.py first-2025-12 2025-12`.
 3. Continue unblocked selected sources. Use GitHub Release assets for rows 18, 29, 47, 50 and 56 under their source-specific rulings. Do not infer historical observations from current registry entries. Verify new batches locally before moving on.
 
 ## Technical blockers and history

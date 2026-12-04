@@ -67,6 +67,21 @@ def check(snapshot, baseline):
     """Report only newly acquired groups and pages. Do not compare source editions."""
     totals = defaultdict(Counter)
     for path in changed_files(snapshot, baseline):
+        if path.name.startswith('native-') and path.suffix == '.zip':
+            edition = path.name.split('-')[1]
+            with ZipFile(path) as archive:
+                for name in archive.namelist():
+                    screen(archive.read(name))
+                for name in LAYERS[edition][1]:
+                    assert archive.read(name) == (EVIDENCE / name).read_bytes()
+                assert archive.read('ACKNOWLEDGMENT.txt').decode() == CREDIT
+                inputs = json.loads(archive.read('input-hashes.json'))
+                for original, hashes in inputs.items():
+                    receipt = json.loads((path.parent / (original + '.sidecar.json')).read_bytes())
+                    assert hashes['archive_sha256'] == receipt['sha256']
+                    assert hashes['feature_response_sha256'] == receipt['original_response']['sha256']
+            totals[edition].update(derived_parts=1, derived_archive_bytes=path.stat().st_size, input_pages=len(inputs))
+            continue
         if path.suffix == '.zip':
             assert Path(str(path) + '.sidecar.json').is_file()
             continue

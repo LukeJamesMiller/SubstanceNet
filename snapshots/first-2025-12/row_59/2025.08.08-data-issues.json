@@ -1,0 +1,13 @@
+{
+  "counts": {
+    "segments": 492005,
+    "observed": 14325559,
+    "missing_in_source": 3386621,
+    "blank_or_spaces": 2564545,
+    "null": 822076
+  },
+  "explicit_suppression_markers": "None documented. Literal code values retained.",
+  "geography": "Edition-specific line segments. No county assignment.",
+  "period": "Point-in-time network edition; YEAR is a separate source field.",
+  "blanks": "Nulls keep the JSON token null. Empty and space-only strings retain the source text."
+}

@@ -1,0 +1,441 @@
+{
+  "OBJECTID": {
+    "source_field": {
+      "name": "OBJECTID",
+      "type": "esriFieldTypeOID",
+      "alias": "OBJECTID",
+      "sqlType": "sqlTypeOther",
+      "domain": null,
+      "defaultValue": null
+    },
+    "definition": "not stated",
+    "unit": "not stated"
+  },
+  "VERSION": {
+    "source_field": {
+      "name": "VERSION",
+      "type": "esriFieldTypeString",
+      "alias": "VERSION",
+      "sqlType": "sqlTypeOther",
+      "length": "16",
+      "domain": null,
+      "defaultValue": null
+    },
+    "definition": "not stated",
+    "unit": "not stated"
+  },
+  "YEAR": {
+    "source_field": {
+      "name": "YEAR",
+      "type": "esriFieldTypeDouble",
+      "alias": "YEAR",
+      "sqlType": "sqlTypeOther",
+      "domain": null,
+      "defaultValue": null
+    },
+    "definition": "not stated",
+    "unit": "not stated"
+  },
+  "STFIPS": {
+    "source_field": {
+      "name": "STFIPS",
+      "type": "esriFieldTypeDouble",
+      "alias": "STFIPS",
+      "sqlType": "sqlTypeOther",
+      "domain": null,
+      "defaultValue": null
+    },
+    "definition": "not stated",
+    "unit": "not stated"
+  },
+  "CTFIPS": {
+    "source_field": {
+      "name": "CTFIPS",
+      "type": "esriFieldTypeDouble",
+      "alias": "CTFIPS",
+      "sqlType": "sqlTypeOther",
+      "domain": null,
+      "defaultValue": null
+    },
+    "definition": "not stated",
+    "unit": "not stated"
+  },
+  "ROUTEID": {
+    "source_field": {
+      "name": "ROUTEID",
+      "type": "esriFieldTypeString",
+      "alias": "ROUTEID",
+      "sqlType": "sqlTypeOther",
+      "length": "50",
+      "domain": null,
+      "defaultValue": null
+    },
+    "definition": "not stated",
+    "unit": "not stated"
+  },
+  "BEGINPOINT": {
+    "source_field": {
+      "name": "BEGINPOINT",
+      "type": "esriFieldTypeDouble",
+      "alias": "BEGINPOINT",
+      "sqlType": "sqlTypeOther",
+      "domain": null,
+      "defaultValue": null
+    },
+    "definition": "not stated",
+    "unit": "not stated"
+  },
+  "ENDPOINT": {
+    "source_field": {
+      "name": "ENDPOINT",
+      "type": "esriFieldTypeDouble",
+      "alias": "ENDPOINT",
+      "sqlType": "sqlTypeOther",
+      "domain": null,
+      "defaultValue": null
+    },
+    "definition": "not stated",
+    "unit": "not stated"
+  },
+  "SIGN1": {
+    "source_field": {
+      "name": "SIGN1",
+      "type": "esriFieldTypeString",
+      "alias": "SIGN1",
+      "sqlType": "sqlTypeOther",
+      "length": "6",
+      "domain": null,
+      "defaultValue": null
+    },
+    "definition": "not stated",
+    "unit": "not stated"
+  },
+  "SIGNT1": {
+    "source_field": {
+      "name": "SIGNT1",
+      "type": "esriFieldTypeString",
+      "alias": "SIGNT1",
+      "sqlType": "sqlTypeOther",
+      "length": "6",
+      "domain": null,
+      "defaultValue": null
+    },
+    "definition": "not stated",
+    "unit": "not stated"
+  },
+  "SIGNN1": {
+    "source_field": {
+      "name": "SIGNN1",
+      "type": "esriFieldTypeString",
+      "alias": "SIGNN1",
+      "sqlType": "sqlTypeOther",
+      "length": "6",
+      "domain": null,
+      "defaultValue": null
+    },
+    "definition": "not stated",
+    "unit": "not stated"
+  },
+  "LNAME": {
+    "source_field": {
+      "name": "LNAME",
+      "type": "esriFieldTypeString",
+      "alias": "LNAME",
+      "sqlType": "sqlTypeOther",
+      "length": "50",
+      "domain": null,
+      "defaultValue": null
+    },
+    "definition": "not stated",
+    "unit": "not stated"
+  },
+  "NHS": {
+    "source_field": {
+      "name": "NHS",
+      "type": "esriFieldTypeDouble",
+      "alias": "NHS",
+      "sqlType": "sqlTypeOther",
+      "domain": null,
+      "defaultValue": null
+    },
+    "definition": "not stated",
+    "unit": "not stated"
+  },
+  "STATUS": {
+    "source_field": {
+      "name": "STATUS",
+      "type": "esriFieldTypeDouble",
+      "alias": "STATUS",
+      "sqlType": "sqlTypeOther",
+      "domain": null,
+      "defaultValue": null
+    },
+    "definition": "not stated",
+    "unit": "not stated"
+  },
+  "FACID": {
+    "source_field": {
+      "name": "FACID",
+      "type": "esriFieldTypeString",
+      "alias": "FACID",
+      "sqlType": "sqlTypeOther",
+      "length": "8",
+      "domain": null,
+      "defaultValue": null
+    },
+    "definition": "not stated",
+    "unit": "not stated"
+  },
+  "CONNID": {
+    "source_field": {
+      "name": "CONNID",
+      "type": "esriFieldTypeString",
+      "alias": "CONNID",
+      "sqlType": "sqlTypeOther",
+      "length": "10",
+      "domain": null,
+      "defaultValue": null
+    },
+    "definition": "not stated",
+    "unit": "not stated"
+  },
+  "CONNDES": {
+    "source_field": {
+      "name": "CONNDES",
+      "type": "esriFieldTypeString",
+      "alias": "CONNDES",
+      "sqlType": "sqlTypeOther",
+      "length": "100",
+      "domain": null,
+      "defaultValue": null
+    },
+    "definition": "not stated",
+    "unit": "not stated"
+  },
+  "CONNMILES": {
+    "source_field": {
+      "name": "CONNMILES",
+      "type": "esriFieldTypeDouble",
+      "alias": "CONNMILES",
+      "sqlType": "sqlTypeOther",
+      "domain": null,
+      "defaultValue": null
+    },
+    "definition": "not stated",
+    "unit": "not stated"
+  },
+  "ACLASS": {
+    "source_field": {
+      "name": "ACLASS",
+      "type": "esriFieldTypeString",
+      "alias": "ACLASS",
+      "sqlType": "sqlTypeOther",
+      "length": "2",
+      "domain": null,
+      "defaultValue": null
+    },
+    "definition": "not stated",
+    "unit": "not stated"
+  },
+  "FCLASS": {
+    "source_field": {
+      "name": "FCLASS",
+      "type": "esriFieldTypeDouble",
+      "alias": "FCLASS",
+      "sqlType": "sqlTypeOther",
+      "domain": null,
+      "defaultValue": null
+    },
+    "definition": "not stated",
+    "unit": "not stated"
+  },
+  "FACILITYT": {
+    "source_field": {
+      "name": "FACILITYT",
+      "type": "esriFieldTypeDouble",
+      "alias": "FACILITYT",
+      "sqlType": "sqlTypeOther",
+      "domain": null,
+      "defaultValue": null
+    },
+    "definition": "not stated",
+    "unit": "not stated"
+  },
+  "THROUGH_LA": {
+    "source_field": {
+      "name": "THROUGH_LA",
+      "type": "esriFieldTypeDouble",
+      "alias": "THROUGH_LA",
+      "sqlType": "sqlTypeOther",
+      "domain": null,
+      "defaultValue": null
+    },
+    "definition": "not stated",
+    "unit": "not stated"
+  },
+  "SPEED_LIMI": {
+    "source_field": {
+      "name": "SPEED_LIMI",
+      "type": "esriFieldTypeDouble",
+      "alias": "SPEED_LIMI",
+      "sqlType": "sqlTypeOther",
+      "domain": null,
+      "defaultValue": null
+    },
+    "definition": "not stated",
+    "unit": "not stated"
+  },
+  "OWNERSHIP": {
+    "source_field": {
+      "name": "OWNERSHIP",
+      "type": "esriFieldTypeDouble",
+      "alias": "OWNERSHIP",
+      "sqlType": "sqlTypeOther",
+      "domain": null,
+      "defaultValue": null
+    },
+    "definition": "not stated",
+    "unit": "not stated"
+  },
+  "URBANCODE": {
+    "source_field": {
+      "name": "URBANCODE",
+      "type": "esriFieldTypeDouble",
+      "alias": "URBANCODE",
+      "sqlType": "sqlTypeOther",
+      "domain": null,
+      "defaultValue": null
+    },
+    "definition": "not stated",
+    "unit": "not stated"
+  },
+  "AADT": {
+    "source_field": {
+      "name": "AADT",
+      "type": "esriFieldTypeDouble",
+      "alias": "AADT",
+      "sqlType": "sqlTypeOther",
+      "domain": null,
+      "defaultValue": null
+    },
+    "definition": "not stated",
+    "unit": "not stated"
+  },
+  "AADT_COM": {
+    "source_field": {
+      "name": "AADT_COM",
+      "type": "esriFieldTypeDouble",
+      "alias": "AADT_COM",
+      "sqlType": "sqlTypeOther",
+      "domain": null,
+      "defaultValue": null
+    },
+    "definition": "not stated",
+    "unit": "not stated"
+  },
+  "AADT_SINGL": {
+    "source_field": {
+      "name": "AADT_SINGL",
+      "type": "esriFieldTypeDouble",
+      "alias": "AADT_SINGL",
+      "sqlType": "sqlTypeOther",
+      "domain": null,
+      "defaultValue": null
+    },
+    "definition": "not stated",
+    "unit": "not stated"
+  },
+  "FUT_AADT": {
+    "source_field": {
+      "name": "FUT_AADT",
+      "type": "esriFieldTypeDouble",
+      "alias": "FUT_AADT",
+      "sqlType": "sqlTypeOther",
+      "domain": null,
+      "defaultValue": null
+    },
+    "definition": "not stated",
+    "unit": "not stated"
+  },
+  "FUT_YEAR": {
+    "source_field": {
+      "name": "FUT_YEAR",
+      "type": "esriFieldTypeDate",
+      "alias": "FUT_YEAR",
+      "sqlType": "sqlTypeOther",
+      "length": "8",
+      "domain": null,
+      "defaultValue": null
+    },
+    "definition": "not stated",
+    "unit": "not stated"
+  },
+  "MILES": {
+    "source_field": {
+      "name": "MILES",
+      "type": "esriFieldTypeDouble",
+      "alias": "MILES",
+      "sqlType": "sqlTypeOther",
+      "domain": null,
+      "defaultValue": null
+    },
+    "definition": "not stated",
+    "unit": "miles"
+  },
+  "UPDATE_DAT": {
+    "source_field": {
+      "name": "UPDATE_DAT",
+      "type": "esriFieldTypeDate",
+      "alias": "UPDATE_DAT",
+      "sqlType": "sqlTypeOther",
+      "length": "8",
+      "domain": null,
+      "defaultValue": null
+    },
+    "definition": "not stated",
+    "unit": "not stated"
+  },
+  "NHS_ACTION": {
+    "source_field": {
+      "name": "NHS_ACTION",
+      "type": "esriFieldTypeString",
+      "alias": "NHS_ACTION",
+      "sqlType": "sqlTypeOther",
+      "length": "50",
+      "domain": null,
+      "defaultValue": null
+    },
+    "definition": "not stated",
+    "unit": "not stated"
+  },
+  "FILE_NAME": {
+    "source_field": {
+      "name": "FILE_NAME",
+      "type": "esriFieldTypeString",
+      "alias": "FILE_NAME",
+      "sqlType": "sqlTypeOther",
+      "length": "45",
+      "domain": null,
+      "defaultValue": null
+    },
+    "definition": "not stated",
+    "unit": "not stated"
+  },
+  "Shape__Length": {
+    "source_field": {
+      "name": "Shape__Length",
+      "type": "esriFieldTypeDouble",
+      "alias": "Shape__Length",
+      "sqlType": "sqlTypeDouble",
+      "domain": null,
+      "defaultValue": null
+    },
+    "definition": "not stated",
+    "unit": "not stated"
+  },
+  "geometry": {
+    "definition": "esriGeometryPolyline",
+    "unit": "longitude/latitude degrees (WKID 4326)",
+    "source_field": "geometry"
+  }
+}
