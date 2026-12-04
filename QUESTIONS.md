@@ -1,6 +1,6 @@
 # Questions
 
-No questions are open. The entries below retain Luke’s rulings verbatim. The full records preserve the original alternatives, recommendations, evidence and action dates. Historical file links in rulings identify the handoffs as supplied; see [current handoff locations](docs/history/paths.json).
+Q-038 is open. The ruled entries below retain Luke’s rulings verbatim. The full records preserve the original alternatives, recommendations, evidence and action dates. Historical file links in rulings identify the handoffs as supplied; see [current handoff locations](docs/history/paths.json).
 
 ## Q-001 (ruled)
 
@@ -468,3 +468,18 @@ Question: Will you supply the CDC county opioid dispensing CSV export for 2019�
 Ruling:Approved with a different official retrieval route. Use the unchanged CDC county-map JSON supplied in SubstanceNet_Collection_Handoff.zip, together with its source page and provenance. Its public address is https://www.cdc.gov/overdose-prevention/modules/rx-dispensing/county-opioid-dispensing.json. This covers the requested 2019–2024 county observations under Q-011. Preserve the original JSON, actual publication and retrieval dates, source notes, and unavailable-data markers. Any CSV generated from it must be labeled derived. Register the supplied originals and close the manual CSV handoff; no duplicate browser export or version comparison is required.
 
 [Full record](docs/history/questions-001-037.md#q-037-ruled).
+## Q-038 (open)
+
+Asked: 2026-12-04
+
+Question: Will you supply a repository-scoped GitHub Release credential through `SUBSTANCENET_RELEASE_TOKEN` for the already approved Release uploads?
+
+Options: (a) Supply a token with Contents write access limited to `LukeJamesMiller/SubstanceNet` in the collector environment; do not put it in Git, a question response, or a command line. (b) Defer supplying the credential; staging can continue but no Release assets can be published through the prepared uploader.
+
+Recommendation: Choose (a). The supervisor publishes Git commits, but the collector has no environment credential for the separate Release API.
+
+Blocked: Automated Release publication for rows 18, 29, 47, 50 and 56. This does not reopen their storage decisions.
+
+Done meanwhile: Staged and verified all 12 Alabama 2017 LEHD origin-destination files (38,734,133 compressed bytes) from Census. Other sources and further staging can proceed.
+
+Ruling:
