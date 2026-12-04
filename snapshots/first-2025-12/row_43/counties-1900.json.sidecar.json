@@ -1,0 +1,58 @@
+{
+  "source_row": 43,
+  "source_name": "HUD Comprehensive Housing Affordability Strategy",
+  "source_address": "https://egis.hud.gov/arcgis/rest/services/cpdmaps/AcsThematicCounty/MapServer/4/query?where=1%3D1&outFields=%2A&returnGeometry=true&orderByFields=OBJECTID+ASC&resultOffset=1900&resultRecordCount=50&f=json",
+  "request": {
+    "where": "1=1",
+    "outFields": "*",
+    "returnGeometry": "true",
+    "orderByFields": "OBJECTID ASC",
+    "resultOffset": 1900,
+    "resultRecordCount": 50,
+    "f": "json"
+  },
+  "retrieved_utc": "2026-12-04T15:02:59.709737+00:00",
+  "file_name": "counties-1900.json",
+  "file_bytes": 6076353,
+  "sha256": "b9a1e218b64599ea84933ff03ee5ae71ffc8da7a09fa9d1eb5c126174220075c",
+  "release": "HUD eGIS AcsThematicCounty layer 4 (undated)",
+  "status_in_source": "not stated",
+  "terms_file": [
+    {
+      "path": "access_test/row_05/evidence/hud-govern.pdf",
+      "sha256": "27a2d9568da1953bcad8347d1ba7a635474bfd075627f595d7f8efe7cf329a9a",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_05/evidence/hud-pub.pdf",
+      "sha256": "a3c7695daad70e117c64d3522fe4855e1689ccde744e7dbe88258e7cecdf12f8",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_05/evidence/egis-robots.txt",
+      "sha256": "dc1d54dab6ec8c00f70137927504e4f222c8395f10760b6beecfcfa94e08249f",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_43/research_20261203T022819Z-35c5d659_a71e66695216/evidence/county-chas-layer.json",
+      "sha256": "e52d8dbfff84564b4e6c1917d698f7b823e81fcb51e7a2b21d96ff240961f7c7",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_43/research_20261203T022819Z-35c5d659_a71e66695216/evidence/county-chas-metadata.xml",
+      "sha256": "745f69e93c5147f24f5b60f03789bc3dbd94d0aed0c8ee55533c22cc1bd58c89",
+      "accepted": false
+    }
+  ],
+  "native_geography": "county",
+  "native_time_step": "not stated in thematic service",
+  "coverage_start": "not stated",
+  "coverage_end": "not stated",
+  "collector": {
+    "path": "collectors/hud_housing_affordability.py",
+    "commit": "8731f8a01cf10e7f480317656aeaf290949b93fa"
+  },
+  "snapshot": "first-2025-12",
+  "manual_steps": "none",
+  "notes": "Source: HUD and U.S. Census Bureau. The separate hosted edition does not date this thematic layer."
+}

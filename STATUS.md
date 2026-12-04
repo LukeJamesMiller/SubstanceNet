@@ -2,7 +2,7 @@
 
 ## Collection in progress
 
-[Q-034](QUESTIONS.md#q-034-ruled) selected 52 sources. The [first snapshot](snapshots/first-2025-12/manifest.json) has files for 41. Eleven selected sources have no snapshot files yet: 9, 18, 26, 28, 29, 43, 46, 47, 50, 56 and 59. File presence is not proof of complete coverage. The phase checks have not passed. No class parameters or defaults have been designated.
+[Q-034](QUESTIONS.md#q-034-ruled) selected 52 sources. The [first snapshot](snapshots/first-2025-12/manifest.json) has files for 42. Ten selected sources have no snapshot files yet: 9, 18, 26, 28, 29, 46, 47, 50, 56 and 59. File presence is not proof of complete coverage. The phase checks have not passed. No class parameters or defaults have been designated.
 
 - **Collected for the inventoried products:** rows 3, 6, 7, 12, 13, 49, 51–55. The [detailed collection record](docs/history/status-20261204.md#current-phase-and-decision) gives the source-specific periods, checks and caveats. Rows 32, 38 and 58 also have reconstructed tables for all inventoried releases; this does not establish all predecessor dates.
 - **Partial:** Other sources with snapshot files still have coverage, product or parsing gaps. Each source directory has its own manifest. The [access inventory](access_test/SUMMARY.md) is not a collection checklist. Rows 15, 19, 20, 25, 30, 34, 35 and 60 remain Deferred outside the first collection. Row 31 is Out.
@@ -14,11 +14,13 @@
 - **CBP nationwide drug seizures (row 23):** All six listed CSVs and the December 2022 dictionary are in the snapshot. The earliest supplied observation is October 2018. Keep field offices and sectors separate from counties. See the [historical release checks](snapshots/first-2025-12/row_23/historical-issues.json).
 - **Eviction Lab (row 45):** Both county products cover 2000–2018. The [proprietary counts](snapshots/first-2025-12/row_45/proprietary-issues.json) reconstruct 59,717 records separately from the estimates. The estimates codebook is in the snapshot; it does not define the proprietary rate denominator.
 
+- **HUD Comprehensive Housing Affordability Strategy (row 43):** All 3,221 county features in the HUD eGIS inventory are [collected and reconstructed](snapshots/first-2025-12/row_43/data-issues.json). The service provides no observation period or county vintage. The HUD User file selector returned an empty HTTP 202; seek a dated official county attachment before assigning any observations to collection years. HUD eGIS publication is authorized.
+
 ## Owner actions and next work
 
 No question is open. The [eight December 4 handoff originals](manual/packages/collection-20261204/registration.json) for rows 14, 23 and 45 are registered and integrated. Six CBP and Eviction Lab download times were not supplied; do not infer them or request duplicate files. Q-035 canceled earlier MIT Election Lab versions. No version comparisons or repeat downloads for verification are due.
 
-1. Collect the HUD Comprehensive Housing Affordability Strategy county layer from the authorized HUD eGIS route. Preserve all fields. Do not assign the date of a different hosted layer. Seek dated county editions separately.
+1. Check the dated Federal Register notices for HRSA shortage area designation attachments, including the predecessor. Keep geographic and facility designations as published.
 2. Continue unblocked selected sources. Use GitHub Release assets for rows 18, 29, 47, 50 and 56 under their source-specific rulings. Do not infer historical observations from current registry entries. Verify new batches locally before moving on.
 
 ## Technical blockers and history
