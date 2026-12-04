@@ -1,0 +1,518 @@
+[
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/mt/od/mt_od_aux_JT00_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T19:49:28.967976+00:00",
+    "sha256": "fee3f98e620b9afd24e66016138b7f84b321729802939fbe4c9fa3ff1ca1a146",
+    "file_name": "mt_od_aux_JT00_2020.csv.gz",
+    "file_bytes": 122885,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nMT (Montana)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "8cb710b370172026e1885866207f759718de0201"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 03:39:59 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/mt/od/mt_od_aux_JT00_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T19:49:26.969827+00:00",
+    "publisher_checksum_file_sha256": "77b883a64c4635aecfe0ec4ece992bd9d119115bf4277e2481abf157ce509325",
+    "publisher_checksum_decompressed_sha256": "30bb7f26d50cf7d5abab6fd5bcea70d10701a6eb2b2fbfd5778023a87d56f829",
+    "block_pair_records": 12823,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/mt_od_aux_JT00_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/mt/od/mt_od_aux_JT01_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T19:49:32.966301+00:00",
+    "sha256": "df4d41a34d5cb1e098444a3d8d05f2bf60b2d2d963c5e35f4f41ab9416935762",
+    "file_name": "mt_od_aux_JT01_2020.csv.gz",
+    "file_bytes": 113550,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nMT (Montana)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "8cb710b370172026e1885866207f759718de0201"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 03:39:59 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/mt/od/mt_od_aux_JT01_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T19:49:31.611854+00:00",
+    "publisher_checksum_file_sha256": "39f299ddddf5fb9e540f532c06c15ad34e078b6fe2ef68cc601cce23eb1eb89c",
+    "publisher_checksum_decompressed_sha256": "7ab292d8b1596bcd33e0732a07559895d3e682202edd2345bfd633dbfefeada3",
+    "block_pair_records": 11800,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/mt_od_aux_JT01_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/mt/od/mt_od_aux_JT02_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T19:49:36.964729+00:00",
+    "sha256": "a345144a1b9cb106b5d38ae38d9d091e0cd590c418f6d612f314478bac590f29",
+    "file_name": "mt_od_aux_JT02_2020.csv.gz",
+    "file_bytes": 105892,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nMT (Montana)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "8cb710b370172026e1885866207f759718de0201"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 03:40:00 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/mt/od/mt_od_aux_JT02_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T19:49:35.018954+00:00",
+    "publisher_checksum_file_sha256": "041e8c6b902cdec5c3ff7ba27a5a8007ac710cd4a058c6ec661c432d77eb8ee2",
+    "publisher_checksum_decompressed_sha256": "fbcf5113b1cb63159f9d953ba1683af35108af90b6362384a69eb276d2df10a8",
+    "block_pair_records": 10948,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/mt_od_aux_JT02_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/mt/od/mt_od_aux_JT03_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T19:49:40.968382+00:00",
+    "sha256": "f041f51466bb981b4f2b64327656a9e83f6ddd0431acb6f772bd4b19742db09a",
+    "file_name": "mt_od_aux_JT03_2020.csv.gz",
+    "file_bytes": 97705,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nMT (Montana)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "8cb710b370172026e1885866207f759718de0201"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 03:40:00 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/mt/od/mt_od_aux_JT03_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T19:49:39.023645+00:00",
+    "publisher_checksum_file_sha256": "c1d6ba6756d96b5ec6b313fa6ffdfead10ddf52bcf8477c5187cfe36dbbd6d1d",
+    "publisher_checksum_decompressed_sha256": "22ac7db3988f7ed47b8a790746d5a0d424f8cbb3a4fa39f9a9e884a7213351db",
+    "block_pair_records": 10047,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/mt_od_aux_JT03_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/mt/od/mt_od_aux_JT04_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T19:49:44.965283+00:00",
+    "sha256": "2bb53727f8336631f0820d878860f1e08b5319815e18962f510dfd93e8bebac3",
+    "file_name": "mt_od_aux_JT04_2020.csv.gz",
+    "file_bytes": 2997,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nMT (Montana)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "8cb710b370172026e1885866207f759718de0201"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 03:40:00 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/mt/od/mt_od_aux_JT04_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T19:49:43.014458+00:00",
+    "publisher_checksum_file_sha256": "5e3804c62722008a4406e130acc21d9e5ed216fdd999db7330a620244cf22137",
+    "publisher_checksum_decompressed_sha256": "85b44913ee5853377ec80a9aa3835d198df9d01a6665aa1a04693a1e5ee5b9ad",
+    "block_pair_records": 269,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/mt_od_aux_JT04_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/mt/od/mt_od_aux_JT05_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T19:49:48.972159+00:00",
+    "sha256": "a33bce37c60b931826cfcc6315d215086946c705ee22328b37adf370ff950ed6",
+    "file_name": "mt_od_aux_JT05_2020.csv.gz",
+    "file_bytes": 2980,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nMT (Montana)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "8cb710b370172026e1885866207f759718de0201"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 03:40:00 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/mt/od/mt_od_aux_JT05_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T19:49:46.969038+00:00",
+    "publisher_checksum_file_sha256": "873b250f284aa02f357a1ee935bad2ad4514ce9d34da2cef214393b3411738f7",
+    "publisher_checksum_decompressed_sha256": "4b34f4f71b8d0c1eaf2d2afdbb81d3547faa294adb7a6d9c1cd6a611d4c022db",
+    "block_pair_records": 268,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/mt_od_aux_JT05_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/mt/od/mt_od_main_JT00_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T19:49:52.969141+00:00",
+    "sha256": "6785f1734c24cef61b2aee125cafc52631207a46310ec331aca0990dbe26cc34",
+    "file_name": "mt_od_main_JT00_2020.csv.gz",
+    "file_bytes": 2276162,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nMT (Montana)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "8cb710b370172026e1885866207f759718de0201"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 03:40:13 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/mt/od/mt_od_main_JT00_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T19:49:50.973156+00:00",
+    "publisher_checksum_file_sha256": "1181656a2ee8cc65fc89f528b21f0150468f7a11ef39cc91d0e4449cdb343ec4",
+    "publisher_checksum_decompressed_sha256": "29cace4759f81d858c57a7c670417c928c3eb41a1d45631a0d944c3d17869849",
+    "block_pair_records": 392007,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/mt_od_main_JT00_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/mt/od/mt_od_main_JT01_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T19:49:56.971222+00:00",
+    "sha256": "ae037649287c5f8eabd3166e09765bc79afcc86300c75c33eb267ad5d57c7656",
+    "file_name": "mt_od_main_JT01_2020.csv.gz",
+    "file_bytes": 2135758,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nMT (Montana)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "8cb710b370172026e1885866207f759718de0201"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 03:40:25 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/mt/od/mt_od_main_JT01_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T19:49:56.185949+00:00",
+    "publisher_checksum_file_sha256": "a1d53ba7da40f8fe862b8c51fa7e8c77b0e39ce8df24c743bce712ea3d9bd2ac",
+    "publisher_checksum_decompressed_sha256": "e24f3e677d8f5f7b23b4e9070442876f1ba65bc8ceb2cf4f293a06c41db52fc4",
+    "block_pair_records": 367574,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/mt_od_main_JT01_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/mt/od/mt_od_main_JT02_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T19:50:00.972302+00:00",
+    "sha256": "1d2fc34cf5dc758099933f5e452f6eb585c9fcec0ad5cfa2875939d44c86d825",
+    "file_name": "mt_od_main_JT02_2020.csv.gz",
+    "file_bytes": 1952756,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nMT (Montana)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "8cb710b370172026e1885866207f759718de0201"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 03:40:36 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/mt/od/mt_od_main_JT02_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T19:50:00.170149+00:00",
+    "publisher_checksum_file_sha256": "d465b175c9a23856a0d606e0411fffcefc51cb88b374f20243d4d187f1c53183",
+    "publisher_checksum_decompressed_sha256": "64695a4edc1da5e58f6f44bc7cadde1fdb62a6ce22f77a0ecae7edf54cb7c527",
+    "block_pair_records": 331782,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/mt_od_main_JT02_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/mt/od/mt_od_main_JT03_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T19:50:04.968043+00:00",
+    "sha256": "6fe5ad0c9a78c2847a3aa530406f0d3c3bbbf58717d5e93960a0975068c40770",
+    "file_name": "mt_od_main_JT03_2020.csv.gz",
+    "file_bytes": 1825614,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nMT (Montana)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "8cb710b370172026e1885866207f759718de0201"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 03:40:46 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/mt/od/mt_od_main_JT03_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T19:50:03.802919+00:00",
+    "publisher_checksum_file_sha256": "8e6ceabb373c2c8069104a8b1a3c50d1ce52477008430d0d58eaf71ebd30c681",
+    "publisher_checksum_decompressed_sha256": "38899e6d38654dc6303092f2194a44a4a57eaf0614993b9e4ff7763f3434f588",
+    "block_pair_records": 309493,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/mt_od_main_JT03_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/mt/od/mt_od_main_JT04_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T19:50:08.968558+00:00",
+    "sha256": "a0be800f72f5812cdb542cf61886e0cc2a1ce43b0a6ce65d894f9e432a3884b5",
+    "file_name": "mt_od_main_JT04_2020.csv.gz",
+    "file_bytes": 35977,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nMT (Montana)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "8cb710b370172026e1885866207f759718de0201"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 03:40:46 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/mt/od/mt_od_main_JT04_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T19:50:07.936475+00:00",
+    "publisher_checksum_file_sha256": "a84564a06be0a684b08bbac2119abbcfaaaa8db9223989d936ee459844b98474",
+    "publisher_checksum_decompressed_sha256": "8a1da4b709f4a6df10dafd2ec070d1aa8f7b02d25fcd6c00a3fddc95bab58f16",
+    "block_pair_records": 6524,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/mt_od_main_JT04_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/mt/od/mt_od_main_JT05_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T19:50:12.971779+00:00",
+    "sha256": "fe08275c3422ec8222fde5a81161446eaa21e9c75e607940e95302ab2bd6efb2",
+    "file_name": "mt_od_main_JT05_2020.csv.gz",
+    "file_bytes": 35715,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nMT (Montana)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "8cb710b370172026e1885866207f759718de0201"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 03:40:47 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/mt/od/mt_od_main_JT05_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T19:50:10.988888+00:00",
+    "publisher_checksum_file_sha256": "4ad5b23c7a97e5b27cb202e7e330fa44c793781f970a10076109fd73e5af277d",
+    "publisher_checksum_decompressed_sha256": "e489f1a628f49c13da3b8dc6dd5cbbe38e44ac7a1fe14d07f9e3c97f8327e523",
+    "block_pair_records": 6484,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/mt_od_main_JT05_2020.csv.gz"
+  }
+]
