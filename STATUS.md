@@ -322,22 +322,22 @@ All eight Deferred rows await new official routes or changed access. No individu
 
 - **State:** running
 - **Run:** 20261204T023610Z-c35c31ab
-- **Updated (UTC):** 2026-12-04T03:22:51.781647+00:00
-- **Completed work units:** 21
+- **Updated (UTC):** 2026-12-04T03:25:30.858495+00:00
+- **Completed work units:** 22
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 21 includes this checkpoint. Earlier publication operations: 21.
+- **Ordinary work published:** The normal checked publication for unit 22 includes this checkpoint. Earlier publication operations: 22.
 - **Run report path:** results/20261204T023610Z-c35c31ab.md
-- **Run API estimate:** $27.910282
-- **Project API estimate:** $286.364500
+- **Run API estimate:** $29.096047
+- **Project API estimate:** $287.550265
 
 **Reason**
 
-Indexed 471 place mentions in the remaining 27 HIDTA report sections. All 99 sections have now been reviewed. Every extracted name matched its source text, and the scoped manifest check verified all 44 row 8 files. Facility locations were not treated as formal county designations. The January 2017 baseline remains unverified. Committed as 2f8b29d.
+Reconstructed all 1,100,961 records in the 2023 domestic Census County Business Patterns file across six ordered partitions. The tables preserve 12,476,809 cells marked `N` and keep 10,525 unspecified-county records separate from named counties. Local reconstruction, flag counts, credential screening and all 62 row-level manifest checks passed. No owner action is needed.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $72.089718.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $70.903953.
 
 **Next action**
 
-Parse the domestic Census County Business Patterns files for row 38 from the saved originals, preserving withheld values and their source flags.
+Parse and verify the nine remaining domestic County Business Patterns files for 2014–2022 using the saved originals and edition-specific layouts.
 
 <!-- substancenet-supervisor-status:end -->
