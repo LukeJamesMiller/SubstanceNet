@@ -375,5 +375,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 14,
+    "completed_utc": "2026-12-04T02:14:36.317749+00:00",
+    "status": "continue",
+    "work_category": "collection",
+    "source_rows": [
+      2
+    ],
+    "detail": "Collected five national Census county demographic files for Vintages 2021\u20132025. The 373,093,414 original bytes contain 1,493,343 county-date-age records. Every county identifier matched its vintage roster, and no explicit suppression marker appeared. The split Vintage 2025 file reassembled to its original SHA-256. All 94 row 2 files passed scoped manifest checks. Long-table reconstruction remains outstanding.",
+    "elapsed_seconds": 136.832,
+    "api_calls": 15,
+    "model_cost_usd": 1.4756568,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 300.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 18.3453876,
+      "project_usd": 257.036422,
+      "remaining_usd": 42.963577999999984,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

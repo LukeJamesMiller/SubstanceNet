@@ -316,22 +316,22 @@ All eight Deferred rows await new official routes or changed access. No individu
 
 - **State:** running
 - **Run:** 20261204T004405Z-4a021f56
-- **Updated (UTC):** 2026-12-04T02:12:16.558260+00:00
-- **Completed work units:** 13
+- **Updated (UTC):** 2026-12-04T02:14:36.317749+00:00
+- **Completed work units:** 14
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 13 includes this checkpoint. Earlier publication operations: 12.
+- **Ordinary work published:** The normal checked publication for unit 14 includes this checkpoint. Earlier publication operations: 13.
 - **Run report path:** results/20261204T004405Z-4a021f56.md
-- **Run API estimate:** $16.869731
-- **Project API estimate:** $255.560765
+- **Run API estimate:** $18.345388
+- **Project API estimate:** $257.036422
 
 **Reason**
 
-Collected 28 Census population files totaling 633,253 bytes, including Puerto Rico municipio totals and changes and the separate 2010–2020 intercensal totals. Verified 5,273 geographic records and the hashes, sidecars and manifest entries for all 82 row 2 files. Row 2 remains partial; no owner action is needed.
+Collected five national Census county demographic files for Vintages 2021–2025. The 373,093,414 original bytes contain 1,493,343 county-date-age records. Every county identifier matched its vintage roster, and no explicit suppression marker appeared. The split Vintage 2025 file reassembled to its original SHA-256. All 94 row 2 files passed scoped manifest checks. Long-table reconstruction remains outstanding.
 
-Configured run cap $100.0; cumulative project cap $300.0; remaining estimated allowance $44.439235.
+Configured run cap $100.0; cumulative project cap $300.0; remaining estimated allowance $42.963578.
 
 **Next action**
 
-Collect the distinct Census age, sex and race files through the approved bulk route. Split oversized originals losslessly and verify reassembly against their whole-file hashes.
+Collect the 2010-based county demographic releases, including the predecessor, and the separate 2010–2020 intercensal series through the approved Census bulk-file route.
 
 <!-- substancenet-supervisor-status:end -->
