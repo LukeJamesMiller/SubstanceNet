@@ -265,3 +265,66 @@ Condense STATUS.md into current progress, blockers, owner actions, next work, an
 Preserve data content, decisions, and provenance. Check affected paths and entry points after moves. Do not redownload or reparse unchanged datasets solely to reorganize their locations.
 
 Commit and publish the reorganization, record repository-organization-001 as complete in RUNTIME_NOTES.md, and resume collection. Treat supplied task/ruling templates as documentation; only the owner-committed controls and rulings are authoritative.
+
+
+### Owner instruction: Google Drive recovery handoff
+
+Use this Google Drive folder for recovered source files and their
+supporting documentation:
+
+https://drive.google.com/drive/folders/1bvZm4DISzN42ZxqBFVIiuROpzLsU6NMi?usp=sharing
+
+I authorize downloading and processing the files in this folder.
+Treat them as owner-supplied copies of publisher files. Filenames
+are unchanged. Match them to the source records and recovery guide.
+The original publisher remains the data source; Drive is the handoff
+and storage location.
+
+#### Storage
+
+Google Drive is approved external storage for these originals.
+This supersedes requirements to upload these same payloads to Git
+or duplicate them as GitHub Release assets.
+
+Keep local processing copies outside tracked Git content. Keep code,
+manifests, sidecars, provenance, retrieval instructions, and derived
+outputs that fit repository limits in GitHub.
+
+Record each original's Drive file ID and download link, original
+filename, byte count, SHA-256 hash, and publisher URL where established.
+Support these external originals in the manifests and retrieval
+instructions, validating their local processing copies normally.
+Preserve the original bytes.
+
+#### Retrieval times
+
+I downloaded these files moments before uploading them. Use a known
+upload timestamp as the approximate publisher retrieval time, marked
+as owner-estimated. Do not treat a generic modification timestamp as
+a verified upload time.
+
+If the upload timestamp is unavailable, retain my statement and mark
+the precise publisher retrieval time unknown. Record the agent's
+actual download time from Drive separately. Missing precise owner
+timestamps must not block integration or trigger repeat downloads.
+
+#### Integration and continued work
+
+Process files already available. I authorize a new recovery pass for
+rows 15, 19, 20, 25, 30, 34, 35, and 60 using these supplied files and
+documents. Add each successfully recovered source to the fixed source
+list when it satisfies the existing access and use requirements.
+Apply the existing source-specific authorizations without reopening
+settled decisions.
+
+For row 15, accept the two official CDC state-map JSON originals under
+Q-012. A duplicate CSV export is unnecessary.
+
+Uploads may continue. Recheck the folder between later work batches.
+Record processed file IDs and hashes so completed files are not
+downloaded or processed repeatedly. Preserve actual geographic and
+temporal coverage.
+
+If Drive access or an individual file fails, report the exact problem
+and the action needed in STATUS.md, then continue other unblocked work.
+Do not wait for every deferred source or every upload before proceeding.
