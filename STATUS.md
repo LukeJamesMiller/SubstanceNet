@@ -48,22 +48,22 @@ The [Drive listing](collection_records/drive/visible-files.json) contains 50 vis
 
 - **State:** running
 - **Run:** 20261204T135333Z-0ab42e79
-- **Updated (UTC):** 2026-12-04T16:46:05.124667+00:00
-- **Completed work units:** 26
-- **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 26 includes this checkpoint. Earlier publication operations: 28.
+- **Updated (UTC):** 2026-12-04T16:48:31.967362+00:00
+- **Completed work units:** 27
+- **Source progress:** 61/61 investigated; 53 Ready; 7 Deferred; 0 Needs Luke; 0 No route; 1 Out
+- **Ordinary work published:** The normal checked publication for unit 27 includes this checkpoint. Earlier publication operations: 29.
 - **Run report path:** results/20261204T135333Z-0ab42e79.md
-- **Run API estimate:** $20.413501
-- **Project API estimate:** $328.492241
+- **Run API estimate:** $22.076013
+- **Project API estimate:** $330.154753
 
 **Reason**
 
-Fixed the failed Git publication by merging both owner commits with the local work. Neither history was rewritten. The checked push of commit 13315087 succeeded. After the merge, all eight staged ACS predecessor originals matched their recorded sizes and hashes, and both sets of archive parts reconstructed correctly. The ACS data remain staged, not published as Release assets.
+Recovered and added row 15 to the fixed source list. Both CDC dispensing maps matched their publisher receipts. The derived tables reconstructed all 612 state-year rates and their legend categories for 2019–2024, covering all 50 states and DC. Neither map contains 2017, 2018 or 2025. The fixed list now has 53 sources; seven candidates remain Deferred and one is Out.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $79.586499.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $77.923987.
 
 **Next action**
 
-Validate the two supplied CDC state-map JSONs for row 15 under Q-012 and inventory the authorized Drive handoff for other recovered sources.
+Use the 50 visible file IDs in the owner’s Drive folder to test recovery of rows 19, 34 and 35. Verify file contents and applicable publisher terms before adding a source. Keep Drive retrieval times separate from publisher retrieval times.
 
 <!-- substancenet-supervisor-status:end -->
