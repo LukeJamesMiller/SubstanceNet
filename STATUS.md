@@ -2,6 +2,8 @@
 
 ## Publication recovery
 
+The previous run published 14 units before its row 2 push timed out after 180 seconds. The recovered historical demographic files and the remote supervisor closeout are retained in the merge. The active supervisor block below is from the new run.
+
 GitHub rejected unpublished commit `7a82898` because four CMS.gov documentation responses carried a Mapbox credential. Under the recovery instructions at `71b28e7`, the original local history, working tree and worker artifacts were backed up outside the repository with account-only access. The replacement starts at the published status and owner history. Four explicitly labeled sanitized copies replace the original website responses. The [manifest](access_test/row_16/redactions.json) distinguishes the original and public hashes and sizes. No scientific data were redacted. Clean replacement `551086b` passed ordinary publication. The rejected commit is not its ancestor.
 
 ## Current phase and decision
