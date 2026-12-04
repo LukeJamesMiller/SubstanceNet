@@ -317,5 +317,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 12,
+    "completed_utc": "2026-12-04T03:06:35.052670+00:00",
+    "status": "continue",
+    "work_category": "mixed",
+    "source_rows": [
+      2
+    ],
+    "detail": "Collected the 503,474-byte Census municipio age-and-sex file. It covers all 78 Puerto Rico municipios at 14 date codes, including separate April 1 and July 1, 2020 estimates. Local reconstruction reproduced all 1,092 records and 98,280 measure cells. All identifiers matched the 2020 roster, and scoped manifest verification passed for 747 row 2 files. The shorter file\u2019s final date remains unresolved; no date was inferred.",
+    "elapsed_seconds": 65.795,
+    "api_calls": 11,
+    "model_cost_usd": 1.1114739999999999,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 16.7208396,
+      "project_usd": 275.1750576,
+      "remaining_usd": 83.2791604,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

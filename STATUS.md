@@ -320,22 +320,22 @@ All eight Deferred rows await new official routes or changed access. No individu
 
 - **State:** running
 - **Run:** 20261204T023610Z-c35c31ab
-- **Updated (UTC):** 2026-12-04T03:05:26.119276+00:00
-- **Completed work units:** 11
+- **Updated (UTC):** 2026-12-04T03:06:35.052670+00:00
+- **Completed work units:** 12
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 11 includes this checkpoint. Earlier publication operations: 11.
+- **Ordinary work published:** The normal checked publication for unit 12 includes this checkpoint. Earlier publication operations: 12.
 - **Run report path:** results/20261204T023610Z-c35c31ab.md
-- **Run API estimate:** $15.609366
-- **Project API estimate:** $274.063584
+- **Run API estimate:** $16.720840
+- **Project API estimate:** $275.175058
 
 **Reason**
 
-Reconstructed all 123,708 records and 628,992 measure cells in nine Puerto Rico municipio age-and-sex files. Every municipio matched its documented boundary-year roster. The Vintage 2020 file has 13 date codes rather than the 14 in its updated layout, so the final 78 records retain their source code without an inferred month. Local manifest verification passed for all 742 row 2 files.
+Collected the 503,474-byte Census municipio age-and-sex file. It covers all 78 Puerto Rico municipios at 14 date codes, including separate April 1 and July 1, 2020 estimates. Local reconstruction reproduced all 1,092 records and 98,280 measure cells. All identifiers matched the 2020 roster, and scoped manifest verification passed for 747 row 2 files. The shorter file’s final date remains unresolved; no date was inferred.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $84.390634.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $83.279160.
 
 **Next action**
 
-Collect the separately listed Vintage 2020 municipios-directory file and verify whether it supplies the missing reference date.
+Parse the saved domestic grouped-age population files using their release-specific Census layouts.
 
 <!-- substancenet-supervisor-status:end -->
