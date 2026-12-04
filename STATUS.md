@@ -68,22 +68,22 @@ The [Drive listing](collection_records/drive/visible-files.json) contains 50 vis
 
 - **State:** running
 - **Run:** 20261204T135333Z-0ab42e79
-- **Updated (UTC):** 2026-12-04T19:52:43.204758+00:00
-- **Completed work units:** 46
+- **Updated (UTC):** 2026-12-04T19:53:12.004960+00:00
+- **Completed work units:** 47
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 46 includes this checkpoint. Earlier publication operations: 51.
+- **Ordinary work published:** The normal checked publication for unit 47 includes this checkpoint. Earlier publication operations: 52.
 - **Run report path:** results/20261204T135333Z-0ab42e79.md
-- **Run API estimate:** $35.809512
-- **Project API estimate:** $343.888252
+- **Run API estimate:** $36.082804
+- **Project API estimate:** $344.161544
 
 **Reason**
 
-Staged 48 Census LEHD originals for Mississippi, Montana, North Carolina and North Dakota for 2020. The files contain 20,118,800 block-pair records in 123,159,019 compressed bytes. All 48 matched the inventory and passed checksum, format, identifier and count checks. Overall, 2,136 of 4,764 inventoried files are staged; none has been published as a Release asset. No action is required from Luke.
+The LEHD collector now checks available disk space before each workplace transfer and reserves 5 GB for other work. Local checks verified that it counts only pending files and rejects a transfer one byte below the required capacity. No originals were downloaded or published in this unit.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $64.190488.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $63.917196.
 
 **Next action**
 
-Stage Nebraska’s 2020 files next. Check disk capacity before each workplace transfer; 5.8 GiB remained after this batch.
+Stage Nebraska’s 12 calendar-2020 files. Their 18,473,165 inventoried bytes fit within the available capacity without using the reserve.
 
 <!-- substancenet-supervisor-status:end -->

@@ -1354,5 +1354,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 47,
+    "completed_utc": "2026-12-04T19:53:12.004960+00:00",
+    "status": "continue",
+    "work_category": "validation",
+    "source_rows": [
+      56
+    ],
+    "detail": "The LEHD collector now checks available disk space before each workplace transfer and reserves 5 GB for other work. Local checks verified that it counts only pending files and rejects a transfer one byte below the required capacity. No originals were downloaded or published in this unit.",
+    "elapsed_seconds": 25.879,
+    "api_calls": 4,
+    "model_cost_usd": 0.2732916,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 36.0828038,
+      "project_usd": 344.1615438,
+      "remaining_usd": 63.9171962,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
