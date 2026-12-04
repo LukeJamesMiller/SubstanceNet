@@ -1,0 +1,40 @@
+{
+  "geography": "NOAA identifiers are not Census county GEOIDs. See bulk-coverage.json for crosswalk exceptions.",
+  "undocumented_temperature_marker": "Literal -99.90. Not documented as missing. No numeric temperature assigned.",
+  "modeled_by_source": "County values in nClimDiv were derived from area-weighted averages of grid-point estimates interpolated from station data.",
+  "tables": {
+    "pcpncy.tsv.gz": {
+      "source": "climdiv-pcpncy-v1.0.0-20261105",
+      "source_sha256": "1f21b2435a29cc40369a4666a69b4f6d851643bad2811f7b8f1bab6521217b27",
+      "table_sha256": "ce7568361ab6d27b78a19073bbaf925a37bedbe0fe445b916a03aeec719d1dbd",
+      "flags": {
+        "modeled_by_source": 4954084,
+        "missing_in_source": 6284
+      },
+      "citation": "Vose, Russell S.; Applequist, Scott; Squires, Mike; Durre, Imke; Menne, Matthew J.; Williams, Claude N., Jr.; Fenimore, Chris; Gleason, Karin; Arndt, Derek (2014): NOAA Monthly U.S. Climate Divisional Database (NClimDiv). County temperature and precipitation. NOAA National Climatic Data Center. doi:10.7289/V5M32STR. Accessed 2026-12-04. Coverage years include missing-value fields.",
+      "in_scope_county_months": 339336
+    },
+    "tmaxcy.tsv.gz": {
+      "source": "climdiv-tmaxcy-v1.0.0-20261105",
+      "source_sha256": "200f381b4d865a2eeedf729fb1aa6034a4aa81ccf03988d9f9f174954870189c",
+      "table_sha256": "dadd39252359f51ade204251319a3c9450f180b271728c7d7a9be9674b35c2b0",
+      "flags": {
+        "modeled_by_source": 4954084,
+        "undocumented_temperature_marker": 6284
+      },
+      "citation": "Vose, Russell S.; Applequist, Scott; Squires, Mike; Durre, Imke; Menne, Matthew J.; Williams, Claude N., Jr.; Fenimore, Chris; Gleason, Karin; Arndt, Derek (2014): NOAA Monthly U.S. Climate Divisional Database (NClimDiv). County temperature and precipitation. NOAA National Climatic Data Center. doi:10.7289/V5M32STR. Accessed 2026-12-04. Coverage years include missing-value fields.",
+      "in_scope_county_months": 339336
+    },
+    "tmincy.tsv.gz": {
+      "source": "climdiv-tmincy-v1.0.0-20261105",
+      "source_sha256": "8f6fabd5cc2e92f18c006ec986a5c7989769f51bd67c58ba288fa5fbdeefc152",
+      "table_sha256": "f54fd288e380445eae766c9781ff0ba3204414a392f711247a60be5265340cab",
+      "flags": {
+        "modeled_by_source": 4954084,
+        "undocumented_temperature_marker": 6284
+      },
+      "citation": "Vose, Russell S.; Applequist, Scott; Squires, Mike; Durre, Imke; Menne, Matthew J.; Williams, Claude N., Jr.; Fenimore, Chris; Gleason, Karin; Arndt, Derek (2014): NOAA Monthly U.S. Climate Divisional Database (NClimDiv). County temperature and precipitation. NOAA National Climatic Data Center. doi:10.7289/V5M32STR. Accessed 2026-12-04. Coverage years include missing-value fields.",
+      "in_scope_county_months": 339336
+    }
+  }
+}

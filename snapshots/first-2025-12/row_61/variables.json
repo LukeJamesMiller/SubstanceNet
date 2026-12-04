@@ -1,0 +1,23 @@
+{
+  "pcpncy": {
+    "source_name": "Precipitation",
+    "definition": "County values in nClimDiv were derived from area-weighted averages of grid-point estimates interpolated from station data.",
+    "element_code": "01",
+    "unit": "inches",
+    "documentation": "county-readme.txt"
+  },
+  "tmaxcy": {
+    "source_name": "Maximum Temperature",
+    "definition": "County values in nClimDiv were derived from area-weighted averages of grid-point estimates interpolated from station data.",
+    "element_code": "27",
+    "unit": "degrees Fahrenheit",
+    "documentation": "county-readme.txt"
+  },
+  "tmincy": {
+    "source_name": "Minimum Temperature",
+    "definition": "County values in nClimDiv were derived from area-weighted averages of grid-point estimates interpolated from station data.",
+    "element_code": "28",
+    "unit": "degrees Fahrenheit",
+    "documentation": "county-readme.txt"
+  }
+}
