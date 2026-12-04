@@ -146,6 +146,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('snapshot')
     parser.add_argument('--regional', action='store_true')
-    parser.add_argument('--regional-year', type=int, choices=(2023, 2024, 2025), default=2023)
+    parser.add_argument('--regional-year', type=int, choices=range(2017, 2026), default=2023)
     arguments = parser.parse_args()
     derive(arguments.snapshot, arguments.regional, arguments.regional_year)

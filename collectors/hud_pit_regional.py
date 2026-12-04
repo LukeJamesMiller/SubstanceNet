@@ -21,6 +21,8 @@ INVENTORY = 'annual-report-candidates.json'
 BOUNDARY = 'row_05'
 REPORTS = 'row_44'
 GAPS = 'local-report-failures.json'
+HISTORY = 'cart-boundary-rosters.json'
+HISTORICAL_COUNTS = {'2017/2017-01-01': 396}
 MAX_FIELD = 100_000_000
 
 
@@ -30,6 +32,18 @@ def annual_inventory(base, end_month):
     result = {}
     source = base/BOUNDARY
     manifest = json.loads((source/MANIFEST).read_text())
+    historical_file = source/HISTORY
+    checksum = digest(historical_file.read_bytes())
+    assert checksum == manifest['files'][HISTORY]
+    history = json.loads(historical_file.read_text())
+    for vintage, expected in HISTORICAL_COUNTS.items():
+        year, boundary_date = vintage.split('/')
+        if boundary_date[:7] > end_month:
+            continue
+        codes = history[vintage]
+        assert len(set(codes)) == len(codes) == expected
+        assert all(re.fullmatch(r'[A-Za-z]{2}-[A-Za-z0-9]{3}', code) for code in codes)
+        result[year] = dict(roster_files={HISTORY: checksum}, boundary_date=boundary_date, codes=sorted(codes))
     for year, expected in YEARS.items():
         if f'{year}-01' > end_month:
             continue
