@@ -320,22 +320,22 @@ All eight Deferred rows await new official routes or changed access. No individu
 
 - **State:** running
 - **Run:** 20261204T023610Z-c35c31ab
-- **Updated (UTC):** 2026-12-04T02:48:49.109167+00:00
-- **Completed work units:** 4
+- **Updated (UTC):** 2026-12-04T02:54:33.871527+00:00
+- **Completed work units:** 5
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 4 includes this checkpoint. Earlier publication operations: 4.
+- **Ordinary work published:** The normal checked publication for unit 5 includes this checkpoint. Earlier publication operations: 5.
 - **Run report path:** results/20261204T023610Z-c35c31ab.md
-- **Run API estimate:** $6.180739
-- **Project API estimate:** $264.634957
+- **Run API estimate:** $7.349472
+- **Project API estimate:** $265.803690
 
 **Reason**
 
-Collected and reconstructed seven CDC AtlasPlus acute hepatitis C tables for 2017–2023. They cover all 58 selectable state-level jurisdictions. Of 406 jurisdiction-years, 314 have published numbers, 78 are unavailable, and 14 are labeled “No reported cases” without a numeric count. No null was converted to zero. All seven originals reconstructed byte for byte, and the row manifest and sidecar checks passed. The selector lists no 2024 or 2025 observations.
+Three CDC AtlasPlus county HIV diagnosis requests timed out before response headers, including a single-county request for the District of Columbia in 2017. No county observations were collected or inferred. The seven previously collected state hepatitis C responses remain unchanged. The collector and failure records were committed; no owner action is needed.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $93.819261.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $92.650528.
 
 **Next action**
 
-Collect CDC AtlasPlus county HIV diagnoses under Q-015, respecting the 254-county query limit and preserving source flags and caveats.
+Parse and validate the collected Census county population estimates for row 2. Resume county HIV collection only when endpoint access changes or a verified official bulk route becomes available.
 
 <!-- substancenet-supervisor-status:end -->
