@@ -491,5 +491,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 18,
+    "completed_utc": "2026-12-04T03:19:09.278051+00:00",
+    "status": "continue",
+    "work_category": "parsing",
+    "source_rows": [
+      8
+    ],
+    "detail": "Parsed all 99 regional entries in the 2021, 2023 and 2024 HIDTA reports. The derived table reconstructs each regional designation year and Location description. All three original PDF hashes matched, and scoped verification passed for 38 files. No county effective dates were inferred. Committed as cecd105.",
+    "elapsed_seconds": 121.413,
+    "api_calls": 13,
+    "model_cost_usd": 1.3555496,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 24.2788736,
+      "project_usd": 282.7330916,
+      "remaining_usd": 75.7211264,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

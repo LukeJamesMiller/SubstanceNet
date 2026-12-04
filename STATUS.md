@@ -322,22 +322,22 @@ All eight Deferred rows await new official routes or changed access. No individu
 
 - **State:** running
 - **Run:** 20261204T023610Z-c35c31ab
-- **Updated (UTC):** 2026-12-04T03:17:04.941454+00:00
-- **Completed work units:** 17
+- **Updated (UTC):** 2026-12-04T03:19:09.278051+00:00
+- **Completed work units:** 18
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 17 includes this checkpoint. Earlier publication operations: 17.
+- **Ordinary work published:** The normal checked publication for unit 18 includes this checkpoint. Earlier publication operations: 18.
 - **Run report path:** results/20261204T023610Z-c35c31ab.md
-- **Run API estimate:** $22.923324
-- **Project API estimate:** $281.377542
+- **Run API estimate:** $24.278874
+- **Project API estimate:** $282.733092
 
 **Reason**
 
-Row 8 now holds 14 originals totaling 7,202,319 bytes. Collected two reports from GovInfo and registered two previously verified White House originals without downloading them again. Both county designations in the September 2025 announcement reconstructed exactly. The scoped manifest check passed for all 35 row files. No owner action is needed.
+Parsed all 99 regional entries in the 2021, 2023 and 2024 HIDTA reports. The derived table reconstructs each regional designation year and Location description. All three original PDF hashes matched, and scoped verification passed for 38 files. No county effective dates were inferred. Committed as cecd105.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $77.076676.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $75.721126.
 
 **Next action**
 
-Parse regional membership descriptions from the 2021, 2023 and 2024 reports to Congress. Keep membership distinct from task force locations and leave the January 2017 baseline unresolved unless supported by dated evidence.
+Extract explicitly designated areas from the Location descriptions, keeping office and task-force locations separate. The January 2017 county membership baseline remains unverified.
 
 <!-- substancenet-supervisor-status:end -->
