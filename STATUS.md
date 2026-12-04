@@ -306,22 +306,22 @@ All eight Deferred rows await new official routes or changed access. No individu
 <!-- substancenet-supervisor-status:start -->
 ## Supervisor Status
 
-- **State:** running
+- **State:** failed
 - **Run:** 20261203T230425Z-a70d0066
-- **Updated (UTC):** 2026-12-03T23:04:26.814061+00:00
-- **Completed work units:** 0
+- **Updated (UTC):** 2026-12-04T00:37:08.121798+00:00
+- **Completed work units:** 31
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** No publication has been attempted in this run yet.
+- **Ordinary work published:** 32 project publication operation(s) completed. Unfinished changes, if any, remain local.
 - **Run report path:** results/20261203T230425Z-a70d0066.md
-- **Run API estimate:** $0.000000
-- **Project API estimate:** $187.139842
+- **Run API estimate:** $51.551192
+- **Project API estimate:** $238.691034
 
 **Reason**
 
-The manually initiated supervisor run is active.
+Interrupted by the operator. Inspect pending API charges and unfinished files before resuming.
 
 **Next action**
 
-See the project progress below and the current run report.
+Resolve or explicitly override the reported blocker, then rerun with --resume-incomplete.
 
 <!-- substancenet-supervisor-status:end -->
