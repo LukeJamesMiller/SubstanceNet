@@ -1,0 +1,40 @@
+{
+  "source_row": 33,
+  "source_name": "Census Small Area Health Insurance Estimates",
+  "source_address": "https://www2.census.gov/programs-surveys/sahie/datasets/time-series/estimates-acs/sahie-2024-csv.zip",
+  "request": "GET; no query",
+  "retrieved_utc": "2026-12-04T00:17:52.067815+00:00",
+  "sha256": "5ec0a0cc5cb2e4e17cf046d9f68508decfdb4d9bbb982781d94bbf56ce50347a",
+  "file_name": "sahie-2024-csv.zip",
+  "file_bytes": 13653790,
+  "release": "2024 SAHIE",
+  "status_in_source": "not stated",
+  "terms_file": [
+    {
+      "path": "access_test/row_01/evidence/open-gov.html",
+      "sha256": "d852565863684ce5a7f9f9d97d620cd40499889b16cd4e9e49f5d307173c0f71",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_01/evidence/citation.html",
+      "sha256": "57fc505296550fa204f2aef22e9c1fc0e54553f9b8e3e6fb2f3d7223c8199137",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_01/evidence/open-data.html",
+      "sha256": "93d00da45a86668b8aa8a101f3c934e2bc90a4c89826eb858f59429da626812a",
+      "accepted": false
+    }
+  ],
+  "native_geography": "state and county",
+  "native_time_step": "annual",
+  "coverage_start": "2024",
+  "coverage_end": "2024",
+  "collector": {
+    "path": "collectors/census_health_insurance.py",
+    "commit": "6bb3fe70a93bc71c53601cdaead7c4c7e3e96caa"
+  },
+  "snapshot": "first-2025-12",
+  "manual_steps": "none",
+  "notes": "Source: Small Area Health Insurance Estimates Program, U.S. Census Bureau."
+}
