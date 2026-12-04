@@ -21,6 +21,8 @@ from split_original import GIT_LIMIT, verify_parts
 
 PART_RECORDS = 25000
 HEADER = FIELDS[:-1]+KEYS
+PRINTED_LAYOUTS = {f'cc-est{year}-alldata.pdf' for year in range(2017, 2020)}
+PRINTED_DATE = re.compile(r'^\s*(\d+) = (\d/\d/\d(?: *\d){3}) ([^\n]+)', re.M)
 
 
 def layout_metadata(path, fields):
@@ -39,6 +41,9 @@ def layout_metadata(path, fields):
     for line in section.splitlines():
         if not line:
             continue
+        # The 2017 PDF inserts whitespace inside the HAAC_MALE heading.
+        if path.name == 'cc-est2017-alldata.pdf':
+            line = re.sub(r'^HAAC_M\s+ALE\b', 'HAAC_MALE', line)
         word, remainder = line.split(maxsplit=1) if ' ' in line else (line, '')
         if word in fields:
             assert word not in definitions
@@ -54,9 +59,13 @@ def layout_metadata(path, fields):
         variables[field] = dict(source_name=field, definition=description, unit='persons')
     plain = '\n'.join(page.extract_text() for page in pages)
     dates = {}
-    for code, date, meaning in DATE_LINE.findall(plain):
+    date_rows = DATE_LINE.findall(plain)
+    if path.name in PRINTED_LAYOUTS:
+        date_text = '\n'.join(' '.join(line.split()) for line in lines)
+        date_rows = PRINTED_DATE.findall(date_text)
+    for code, date, meaning in date_rows:
         assert code not in dates
-        dates[code] = dict(date=datetime.strptime(date.replace(' ', ''), '%m/%d/%Y').date().isoformat(), meaning=meaning.strip())
+        dates[code] = dict(date=datetime.strptime(date.replace(' ', ''), '%m/%d/%Y').date().isoformat(), meaning=' '.join(meaning.split()))
     boundaries = BOUNDARY.findall(' '.join(plain.split()))
     assert len(boundaries) <= 1
     boundary = boundaries[0] if boundaries else ''

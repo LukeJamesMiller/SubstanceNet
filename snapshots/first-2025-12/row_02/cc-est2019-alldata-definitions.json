@@ -1,0 +1,527 @@
+{
+  "variables": {
+    "TOT_POP": {
+      "source_name": "TOT_POP",
+      "definition": "Total population",
+      "unit": "persons"
+    },
+    "TOT_MALE": {
+      "source_name": "TOT_MALE",
+      "definition": "Total male population",
+      "unit": "persons"
+    },
+    "TOT_FEMALE": {
+      "source_name": "TOT_FEMALE",
+      "definition": "Total female population",
+      "unit": "persons"
+    },
+    "WA_MALE": {
+      "source_name": "WA_MALE",
+      "definition": "White alone male population",
+      "unit": "persons"
+    },
+    "WA_FEMALE": {
+      "source_name": "WA_FEMALE",
+      "definition": "White alone female population",
+      "unit": "persons"
+    },
+    "BA_MALE": {
+      "source_name": "BA_MALE",
+      "definition": "Black or African American alone male population",
+      "unit": "persons"
+    },
+    "BA_FEMALE": {
+      "source_name": "BA_FEMALE",
+      "definition": "Black or African American alone female population",
+      "unit": "persons"
+    },
+    "IA_MALE": {
+      "source_name": "IA_MALE",
+      "definition": "American Indian and Alaska Native alone male population",
+      "unit": "persons"
+    },
+    "IA_FEMALE": {
+      "source_name": "IA_FEMALE",
+      "definition": "American Indian and Alaska Native alone female population",
+      "unit": "persons"
+    },
+    "AA_MALE": {
+      "source_name": "AA_MALE",
+      "definition": "Asian alone male population",
+      "unit": "persons"
+    },
+    "AA_FEMALE": {
+      "source_name": "AA_FEMALE",
+      "definition": "Asian alone female population",
+      "unit": "persons"
+    },
+    "NA_MALE": {
+      "source_name": "NA_MALE",
+      "definition": "Native Hawaiian and Other Pacific Islander alone male population",
+      "unit": "persons"
+    },
+    "NA_FEMALE": {
+      "source_name": "NA_FEMALE",
+      "definition": "Native Hawaiian and Other Pacific Islander alone female population",
+      "unit": "persons"
+    },
+    "TOM_MALE": {
+      "source_name": "TOM_MALE",
+      "definition": "Two or More Races male population",
+      "unit": "persons"
+    },
+    "TOM_FEMALE": {
+      "source_name": "TOM_FEMALE",
+      "definition": "Two or More Races female population",
+      "unit": "persons"
+    },
+    "WAC_MALE": {
+      "source_name": "WAC_MALE",
+      "definition": "White alone or in combination male population",
+      "unit": "persons"
+    },
+    "WAC_FEMALE": {
+      "source_name": "WAC_FEMALE",
+      "definition": "White alone or in combination female population",
+      "unit": "persons"
+    },
+    "BAC_MALE": {
+      "source_name": "BAC_MALE",
+      "definition": "Black or African American alone or in combination male population",
+      "unit": "persons"
+    },
+    "BAC_FEMALE": {
+      "source_name": "BAC_FEMALE",
+      "definition": "Black or African American alone or in combination female population",
+      "unit": "persons"
+    },
+    "IAC_MALE": {
+      "source_name": "IAC_MALE",
+      "definition": "American Indian and Alaska Native alone or in combination male population",
+      "unit": "persons"
+    },
+    "IAC_FEMALE": {
+      "source_name": "IAC_FEMALE",
+      "definition": "American Indian and Alaska Native alone or in combination female population",
+      "unit": "persons"
+    },
+    "AAC_MALE": {
+      "source_name": "AAC_MALE",
+      "definition": "Asian alone or in combination male population",
+      "unit": "persons"
+    },
+    "AAC_FEMALE": {
+      "source_name": "AAC_FEMALE",
+      "definition": "Asian alone or in combination female population",
+      "unit": "persons"
+    },
+    "NAC_MALE": {
+      "source_name": "NAC_MALE",
+      "definition": "Native Hawaiian and Other Pacific Islander alone or in combination male population",
+      "unit": "persons"
+    },
+    "NAC_FEMALE": {
+      "source_name": "NAC_FEMALE",
+      "definition": "Native Hawaiian and Other Pacific Islander alone or in combination female population",
+      "unit": "persons"
+    },
+    "NH_MALE": {
+      "source_name": "NH_MALE",
+      "definition": "Not Hispanic male population",
+      "unit": "persons"
+    },
+    "NH_FEMALE": {
+      "source_name": "NH_FEMALE",
+      "definition": "Not Hispanic female population",
+      "unit": "persons"
+    },
+    "NHWA_MALE": {
+      "source_name": "NHWA_MALE",
+      "definition": "Not Hispanic, White alone male population",
+      "unit": "persons"
+    },
+    "NHWA_FEMALE": {
+      "source_name": "NHWA_FEMALE",
+      "definition": "Not Hispanic, White alone female population",
+      "unit": "persons"
+    },
+    "NHBA_MALE": {
+      "source_name": "NHBA_MALE",
+      "definition": "Not Hispanic, Black or African American alone male population",
+      "unit": "persons"
+    },
+    "NHBA_FEMALE": {
+      "source_name": "NHBA_FEMALE",
+      "definition": "Not Hispanic, Black or African American alone female population",
+      "unit": "persons"
+    },
+    "NHIA_MALE": {
+      "source_name": "NHIA_MALE",
+      "definition": "Not Hispanic, American Indian and Alaska Native alone male population",
+      "unit": "persons"
+    },
+    "NHIA_FEMALE": {
+      "source_name": "NHIA_FEMALE",
+      "definition": "Not Hispanic, American Indian and Alaska Native alone female population",
+      "unit": "persons"
+    },
+    "NHAA_MALE": {
+      "source_name": "NHAA_MALE",
+      "definition": "Not Hispanic, Asian alone male population",
+      "unit": "persons"
+    },
+    "NHAA_FEMALE": {
+      "source_name": "NHAA_FEMALE",
+      "definition": "Not Hispanic, Asian alone female population",
+      "unit": "persons"
+    },
+    "NHNA_MALE": {
+      "source_name": "NHNA_MALE",
+      "definition": "Not Hispanic, Native Hawaiian and Other Pacific Islander alone male population",
+      "unit": "persons"
+    },
+    "NHNA_FEMALE": {
+      "source_name": "NHNA_FEMALE",
+      "definition": "Not Hispanic, Native Hawaiian and Other Pacific Islander alone female population",
+      "unit": "persons"
+    },
+    "NHTOM_MALE": {
+      "source_name": "NHTOM_MALE",
+      "definition": "Not Hispanic, Two or More Races male population",
+      "unit": "persons"
+    },
+    "NHTOM_FEMALE": {
+      "source_name": "NHTOM_FEMALE",
+      "definition": "Not Hispanic, Two or More Races female population",
+      "unit": "persons"
+    },
+    "NHWAC_MALE": {
+      "source_name": "NHWAC_MALE",
+      "definition": "Not Hispanic, White alone or in combination male population",
+      "unit": "persons"
+    },
+    "NHWAC_FEMALE": {
+      "source_name": "NHWAC_FEMALE",
+      "definition": "Not Hispanic, White alone or in combination female population",
+      "unit": "persons"
+    },
+    "NHBAC_MALE": {
+      "source_name": "NHBAC_MALE",
+      "definition": "Not Hispanic, Black or African American alone or in combination male population",
+      "unit": "persons"
+    },
+    "NHBAC_FEMALE": {
+      "source_name": "NHBAC_FEMALE",
+      "definition": "Not Hispanic, Black or African American alone or in combination female population",
+      "unit": "persons"
+    },
+    "NHIAC_MALE": {
+      "source_name": "NHIAC_MALE",
+      "definition": "Not Hispanic, American Indian and Alaska Native alone or in combination male population",
+      "unit": "persons"
+    },
+    "NHIAC_FEMALE": {
+      "source_name": "NHIAC_FEMALE",
+      "definition": "Not Hispanic, American Indian and Alaska Native alone or in combination female population",
+      "unit": "persons"
+    },
+    "NHAAC_MALE": {
+      "source_name": "NHAAC_MALE",
+      "definition": "Not Hispanic, Asian alone or in combination male population",
+      "unit": "persons"
+    },
+    "NHAAC_FEMALE": {
+      "source_name": "NHAAC_FEMALE",
+      "definition": "Not Hispanic, Asian alone or in combination female population",
+      "unit": "persons"
+    },
+    "NHNAC_MALE": {
+      "source_name": "NHNAC_MALE",
+      "definition": "Not Hispanic, Native Hawaiian and Other Pacific Islander alone or in combination male population",
+      "unit": "persons"
+    },
+    "NHNAC_FEMALE": {
+      "source_name": "NHNAC_FEMALE",
+      "definition": "Not Hispanic, Native Hawaiian and Other Pacific Islander alone or in combination female population",
+      "unit": "persons"
+    },
+    "H_MALE": {
+      "source_name": "H_MALE",
+      "definition": "Hispanic male population",
+      "unit": "persons"
+    },
+    "H_FEMALE": {
+      "source_name": "H_FEMALE",
+      "definition": "Hispanic female population",
+      "unit": "persons"
+    },
+    "HWA_MALE": {
+      "source_name": "HWA_MALE",
+      "definition": "Hispanic, White alone male population",
+      "unit": "persons"
+    },
+    "HWA_FEMALE": {
+      "source_name": "HWA_FEMALE",
+      "definition": "Hispanic, White alone female population",
+      "unit": "persons"
+    },
+    "HBA_MALE": {
+      "source_name": "HBA_MALE",
+      "definition": "Hispanic, Black or African American alone male population",
+      "unit": "persons"
+    },
+    "HBA_FEMALE": {
+      "source_name": "HBA_FEMALE",
+      "definition": "Hispanic, Black or African American alone female population",
+      "unit": "persons"
+    },
+    "HIA_MALE": {
+      "source_name": "HIA_MALE",
+      "definition": "Hispanic, American Indian and Alaska Native alone male population",
+      "unit": "persons"
+    },
+    "HIA_FEMALE": {
+      "source_name": "HIA_FEMALE",
+      "definition": "Hispanic, American Indian and Alaska Native alone female population",
+      "unit": "persons"
+    },
+    "HAA_MALE": {
+      "source_name": "HAA_MALE",
+      "definition": "Hispanic, Asian alone male population",
+      "unit": "persons"
+    },
+    "HAA_FEMALE": {
+      "source_name": "HAA_FEMALE",
+      "definition": "Hispanic, Asian alone female population",
+      "unit": "persons"
+    },
+    "HNA_MALE": {
+      "source_name": "HNA_MALE",
+      "definition": "Hispanic, Native Hawaiian and Other Pacific Islander alone male population",
+      "unit": "persons"
+    },
+    "HNA_FEMALE": {
+      "source_name": "HNA_FEMALE",
+      "definition": "Hispanic, Native Hawaiian and Other Pacific Islander alone female population",
+      "unit": "persons"
+    },
+    "HTOM_MALE": {
+      "source_name": "HTOM_MALE",
+      "definition": "Hispanic, Two or More Races male population",
+      "unit": "persons"
+    },
+    "HTOM_FEMALE": {
+      "source_name": "HTOM_FEMALE",
+      "definition": "Hispanic, Two or More Races female population",
+      "unit": "persons"
+    },
+    "HWAC_MALE": {
+      "source_name": "HWAC_MALE",
+      "definition": "Hispanic, White alone or in combination male population",
+      "unit": "persons"
+    },
+    "HWAC_FEMALE": {
+      "source_name": "HWAC_FEMALE",
+      "definition": "Hispanic, White alone or in combination female population",
+      "unit": "persons"
+    },
+    "HBAC_MALE": {
+      "source_name": "HBAC_MALE",
+      "definition": "Hispanic, Black or African American alone or in combination male population",
+      "unit": "persons"
+    },
+    "HBAC_FEMALE": {
+      "source_name": "HBAC_FEMALE",
+      "definition": "Hispanic, Black or African American alone or in combination female population",
+      "unit": "persons"
+    },
+    "HIAC_MALE": {
+      "source_name": "HIAC_MALE",
+      "definition": "Hispanic, American Indian and Alaska Native alone or in combination male population",
+      "unit": "persons"
+    },
+    "HIAC_FEMALE": {
+      "source_name": "HIAC_FEMALE",
+      "definition": "Hispanic, American Indian and Alaska Native alone or in combination female population",
+      "unit": "persons"
+    },
+    "HAAC_MALE": {
+      "source_name": "HAAC_MALE",
+      "definition": "Hispanic, Asian alone or in combination male population",
+      "unit": "persons"
+    },
+    "HAAC_FEMALE": {
+      "source_name": "HAAC_FEMALE",
+      "definition": "Hispanic, Asian alone or in combination female population",
+      "unit": "persons"
+    },
+    "HNAC_MALE": {
+      "source_name": "HNAC_MALE",
+      "definition": "Hispanic, Native Hawaiian and Other Pacific Islander alone or in combination male population",
+      "unit": "persons"
+    },
+    "HNAC_FEMALE": {
+      "source_name": "HNAC_FEMALE",
+      "definition": "Hispanic, Native Hawaiian and Other Pacific Islander alone or in combination female population",
+      "unit": "persons"
+    }
+  },
+  "dates": {
+    "1": {
+      "date": "2010-04-01",
+      "meaning": "Census population"
+    },
+    "2": {
+      "date": "2010-04-01",
+      "meaning": "population estimates base"
+    },
+    "3": {
+      "date": "2010-07-01",
+      "meaning": "population estimate"
+    },
+    "4": {
+      "date": "2011-07-01",
+      "meaning": "population estimate"
+    },
+    "5": {
+      "date": "2012-07-01",
+      "meaning": "population estimate"
+    },
+    "6": {
+      "date": "2013-07-01",
+      "meaning": "population estimate"
+    },
+    "7": {
+      "date": "2014-07-01",
+      "meaning": "population estimate"
+    },
+    "8": {
+      "date": "2015-07-01",
+      "meaning": "population estimate"
+    },
+    "9": {
+      "date": "2016-07-01",
+      "meaning": "population estimate"
+    },
+    "10": {
+      "date": "2017-07-01",
+      "meaning": "population estimate"
+    },
+    "11": {
+      "date": "2018-07-01",
+      "meaning": "population estimate"
+    },
+    "12": {
+      "date": "2019-07-01",
+      "meaning": "population estimate"
+    }
+  },
+  "ages": {
+    "0": "Total",
+    "1": "Age 0 to 4 years",
+    "2": "Age 5 to 9 years",
+    "3": "Age 10 to 14 years",
+    "4": "Age 15 to 19 years",
+    "5": "Age 20 to 24 years",
+    "6": "Age 25 to 29 years",
+    "7": "Age 30 to 34 years",
+    "8": "Age 35 to 39 years",
+    "9": "Age 40 to 44 years",
+    "10": "Age 45 to 49 years",
+    "11": "Age 50 to 54 years",
+    "12": "Age 55 to 59 years",
+    "13": "Age 60 to 64years",
+    "14": "Age 65 to 69 years",
+    "15": "Age 70 to 74 years",
+    "16": "Age 75 to 79 years",
+    "17": "Age 80 to 84 years",
+    "18": "Age 85 years or older"
+  },
+  "boundary_year": "",
+  "layout_address": "https://www2.census.gov/programs-surveys/popest/technical-documentation/file-layouts/2010-2019/cc-est2019-alldata.pdf",
+  "layout_sha256": "3fc263c0a3dfaabad835e0b9c1daad4e7965221f47b195fc7e0aa83dd4ebe0aa",
+  "fields": [
+    "SUMLEV",
+    "STATE",
+    "COUNTY",
+    "STNAME",
+    "CTYNAME",
+    "YEAR",
+    "AGEGRP",
+    "TOT_POP",
+    "TOT_MALE",
+    "TOT_FEMALE",
+    "WA_MALE",
+    "WA_FEMALE",
+    "BA_MALE",
+    "BA_FEMALE",
+    "IA_MALE",
+    "IA_FEMALE",
+    "AA_MALE",
+    "AA_FEMALE",
+    "NA_MALE",
+    "NA_FEMALE",
+    "TOM_MALE",
+    "TOM_FEMALE",
+    "WAC_MALE",
+    "WAC_FEMALE",
+    "BAC_MALE",
+    "BAC_FEMALE",
+    "IAC_MALE",
+    "IAC_FEMALE",
+    "AAC_MALE",
+    "AAC_FEMALE",
+    "NAC_MALE",
+    "NAC_FEMALE",
+    "NH_MALE",
+    "NH_FEMALE",
+    "NHWA_MALE",
+    "NHWA_FEMALE",
+    "NHBA_MALE",
+    "NHBA_FEMALE",
+    "NHIA_MALE",
+    "NHIA_FEMALE",
+    "NHAA_MALE",
+    "NHAA_FEMALE",
+    "NHNA_MALE",
+    "NHNA_FEMALE",
+    "NHTOM_MALE",
+    "NHTOM_FEMALE",
+    "NHWAC_MALE",
+    "NHWAC_FEMALE",
+    "NHBAC_MALE",
+    "NHBAC_FEMALE",
+    "NHIAC_MALE",
+    "NHIAC_FEMALE",
+    "NHAAC_MALE",
+    "NHAAC_FEMALE",
+    "NHNAC_MALE",
+    "NHNAC_FEMALE",
+    "H_MALE",
+    "H_FEMALE",
+    "HWA_MALE",
+    "HWA_FEMALE",
+    "HBA_MALE",
+    "HBA_FEMALE",
+    "HIA_MALE",
+    "HIA_FEMALE",
+    "HAA_MALE",
+    "HAA_FEMALE",
+    "HNA_MALE",
+    "HNA_FEMALE",
+    "HTOM_MALE",
+    "HTOM_FEMALE",
+    "HWAC_MALE",
+    "HWAC_FEMALE",
+    "HBAC_MALE",
+    "HBAC_FEMALE",
+    "HIAC_MALE",
+    "HIAC_FEMALE",
+    "HAAC_MALE",
+    "HAAC_FEMALE",
+    "HNAC_MALE",
+    "HNAC_FEMALE"
+  ],
+  "source_sha256": "dacae130ea0a61078aff7bb74b88b0436e5735c7cfbc663cc1d89cb9e89267a2",
+  "encoding": "latin1"
+}
