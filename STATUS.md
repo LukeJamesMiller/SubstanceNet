@@ -66,24 +66,28 @@ The [Drive listing](collection_records/drive/visible-files.json) contains 50 vis
 <!-- substancenet-supervisor-status:start -->
 ## Supervisor Status
 
-- **State:** running
+- **State:** stopped
 - **Run:** 20261204T135333Z-0ab42e79
-- **Updated (UTC):** 2026-12-04T19:53:12.004960+00:00
+- **Updated (UTC):** 2026-12-04T19:53:33.560614+00:00
 - **Completed work units:** 47
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 47 includes this checkpoint. Earlier publication operations: 52.
+- **Research recovery checkpoints:** /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261204T135333Z-0ab42e79/batch_0001.json, /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261204T135333Z-0ab42e79/batch_0002.json, /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261204T135333Z-0ab42e79/batch_0003.json
+- **Ordinary work published:** 53 project publication operation(s) completed. Unfinished changes, if any, remain local.
 - **Run report path:** results/20261204T135333Z-0ab42e79.md
-- **Run API estimate:** $36.082804
-- **Project API estimate:** $344.161544
+- **Run API estimate:** $36.534475
+- **Project API estimate:** $344.613215
+
+**Latest source investigations (subject to coordinator review)**
+
+Row 34: error. Worker setup failed: Command '['git', '-C', '/home/substancenet/SubstanceNet', 'worktree', 'add', '--detach', '/home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_worktrees/20261204T135333Z-0ab42e79/row_34_78e8d4b0828f', '659a7b5f8e4ae371427df0104e59623b95d7e305']' returned non-zero exit status 128.
+Row 35: error. Worker setup failed: Command '['git', '-C', '/home/substancenet/SubstanceNet', 'worktree', 'add', '--detach', '/home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_worktrees/20261204T135333Z-0ab42e79/row_35_f6893a9d4f04', '659a7b5f8e4ae371427df0104e59623b95d7e305']' returned non-zero exit status 128.
 
 **Reason**
 
-The LEHD collector now checks available disk space before each workplace transfer and reserves 5 GB for other work. Local checks verified that it counts only pending files and rejects a transfer one byte below the required capacity. No originals were downloaded or published in this unit.
-
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $63.917196.
+RunLimitReached: Run time limit reached before an API request.
 
 **Next action**
 
-Stage Nebraska’s 12 calendar-2020 files. Their 18,473,165 inventoried bytes fit within the available capacity without using the reserve.
+Start another manual run when ready; use --resume-incomplete if unfinished changes remain.
 
 <!-- substancenet-supervisor-status:end -->
