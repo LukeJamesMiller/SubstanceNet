@@ -322,22 +322,22 @@ All eight Deferred rows await new official routes or changed access. No individu
 
 - **State:** running
 - **Run:** 20261204T023610Z-c35c31ab
-- **Updated (UTC):** 2026-12-04T04:21:28.463365+00:00
-- **Completed work units:** 30
+- **Updated (UTC):** 2026-12-04T04:26:56.658044+00:00
+- **Completed work units:** 31
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 30 includes this checkpoint. Earlier publication operations: 30.
+- **Ordinary work published:** The normal checked publication for unit 31 includes this checkpoint. Earlier publication operations: 31.
 - **Run report path:** results/20261204T023610Z-c35c31ab.md
-- **Run API estimate:** $37.332057
-- **Project API estimate:** $295.786275
+- **Run API estimate:** $38.510950
+- **Project API estimate:** $296.965168
 
 **Reason**
 
-Reconstructed all 1,612,359 records in the two Vintage 2020 Census county demographic files. Of 92,621,067 population cells, 4,408 retain the published `X`: the two Alaska census areas did not exist at the 2010 Census. These cells were not treated as zeros or suppressions. All county identifiers matched the documented 2020 roster, and manifest verification passed for all 1,287 row 2 files.
+Reconstructed all 716,604 records in the Census 2010–2020 intercensal county demographic file. Its 52,312,092 population cells were numeric, with no missing or suppressed values. All 3,143 county identifiers matched the documented 2020 boundary roster. Verified 1,318 row 2 snapshot files locally.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $62.667943.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $61.489050.
 
 **Next action**
 
-Retrieve the Census layout for the 2010–2020 intercensal demographic file, verify its date codes and geography, and reconstruct the saved original.
+Inventory the separate intercensal county age-and-sex product identified in the Census layout directory and collect its required observations through the approved bulk route.
 
 <!-- substancenet-supervisor-status:end -->
