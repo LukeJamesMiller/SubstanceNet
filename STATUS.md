@@ -54,22 +54,22 @@ The [Drive listing](collection_records/drive/visible-files.json) contains 50 vis
 
 - **State:** running
 - **Run:** 20261204T135333Z-0ab42e79
-- **Updated (UTC):** 2026-12-04T17:23:34.168618+00:00
-- **Completed work units:** 29
+- **Updated (UTC):** 2026-12-04T17:34:18.691977+00:00
+- **Completed work units:** 30
 - **Source progress:** 61/61 investigated; 53 Ready; 7 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 29 includes this checkpoint. Earlier publication operations: 33.
+- **Ordinary work published:** The normal checked publication for unit 30 includes this checkpoint. Earlier publication operations: 34.
 - **Run report path:** results/20261204T135333Z-0ab42e79.md
-- **Run API estimate:** $26.241993
-- **Project API estimate:** $334.320733
+- **Run API estimate:** $26.887658
+- **Project API estimate:** $334.966398
 
 **Reason**
 
-Staged and verified 120 additional 2018 LEHD files for ten workplace jurisdictions: 557,863,597 compressed bytes and 91,321,456 block-pair records. Across 2017 and 2018, 780 files are staged and 3,984 remain. No Release assets were published. Rows 20 and 25 remain Deferred after publisher documentation requests returned HTTP 403. The row 30 worker failed during setup; four directory leads were matched locally, but no workbook was verified. The fixed list remains at 53 sources.
+Staged and verified 120 original 2018 LEHD files for ten workplace jurisdictions: 455,337,443 compressed bytes and 75,622,585 block-pair records. Publisher checksums and local manifest checks passed. Overall, 900 of 4,764 inventoried files are staged. No Release assets were uploaded.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $73.758007.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $73.112342.
 
 **Next action**
 
-Check available staging space, then continue the remaining 2018 LEHD jurisdictions. Use local parsing work where disk capacity limits new downloads. Do not repeat the blocked Drive or publisher requests without a changed route.
+Stage the next 2018 workplace-year with the LEHD collector. Monitor the approximately 15 GiB of free space before larger downloads.
 
 <!-- substancenet-supervisor-status:end -->
