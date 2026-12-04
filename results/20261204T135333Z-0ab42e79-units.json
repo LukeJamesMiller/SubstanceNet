@@ -1093,5 +1093,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 38,
+    "completed_utc": "2026-12-04T18:38:19.734161+00:00",
+    "status": "continue",
+    "work_category": "collection",
+    "source_rows": [
+      56
+    ],
+    "detail": "Staged 96 Census LEHD originals for eight more 2019 workplace jurisdictions. All 467,316,816 compressed bytes passed publisher checksum checks, and all 76,326,871 block-pair records passed format checks. Across all years, 1,368 of 4,764 inventoried originals are staged; 3,396 remain. No Release assets were published. The Drive inventory remains unchanged at 50 file IDs. No action is required from Luke.",
+    "elapsed_seconds": 575.149,
+    "api_calls": 5,
+    "model_cost_usd": 0.3144348,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 33.2283686,
+      "project_usd": 341.3071086,
+      "remaining_usd": 66.77163139999999,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

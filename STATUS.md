@@ -68,22 +68,22 @@ The [Drive listing](collection_records/drive/visible-files.json) contains 50 vis
 
 - **State:** running
 - **Run:** 20261204T135333Z-0ab42e79
-- **Updated (UTC):** 2026-12-04T18:28:41.121233+00:00
-- **Completed work units:** 37
+- **Updated (UTC):** 2026-12-04T18:38:19.734161+00:00
+- **Completed work units:** 38
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 37 includes this checkpoint. Earlier publication operations: 42.
+- **Ordinary work published:** The normal checked publication for unit 38 includes this checkpoint. Earlier publication operations: 43.
 - **Run report path:** results/20261204T135333Z-0ab42e79.md
-- **Run API estimate:** $32.913934
-- **Project API estimate:** $340.992674
+- **Run API estimate:** $33.228369
+- **Project API estimate:** $341.307109
 
 **Reason**
 
-Staged 72 verified 2019 LEHD originals for six workplace states: 554,673,431 compressed bytes and 91,481,652 block-pair records. Publisher checksums and record-format checks passed. In total, 1,272 of 4,764 inventoried files are staged; none has been published as a Release asset. Installed the credential-forwarding fix for the next normal supervisor launch. Four synthetic tests passed; live upload access remains untested. The Drive recheck found no new file IDs. No action is required from Luke.
+Staged 96 Census LEHD originals for eight more 2019 workplace jurisdictions. All 467,316,816 compressed bytes passed publisher checksum checks, and all 76,326,871 block-pair records passed format checks. Across all years, 1,368 of 4,764 inventoried originals are staged; 3,396 remain. No Release assets were published. The Drive inventory remains unchanged at 50 file IDs. No action is required from Luke.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $67.086066.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $66.771631.
 
 **Next action**
 
-Stage the next 2019 LEHD workplace group under Q-024. Check available disk before each bulk batch and keep staged originals distinct from published assets.
+Stage the next 2019 workplace group, starting with Indiana. Check disk capacity before each batch; 9.0 GiB remained after this one.
 
 <!-- substancenet-supervisor-status:end -->
