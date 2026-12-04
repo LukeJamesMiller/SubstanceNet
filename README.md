@@ -71,3 +71,5 @@ Run `python3 collectors/derive_gazetteer.py LABEL` after collecting the Gazettee
 `python3 collectors/census_population_single_age.py LABEL 2025-12` adds the domestic county population files by single year of age and sex to an initialized row 2 snapshot. `python3 collectors/profile_population_single_age.py LABEL` checks their county, date and age coverage locally.
 
 For the 2015–2019 Puerto Rico municipio age-and-sex tables, run `python3 collectors/inventory_municipio_characteristics.py` and `python3 collectors/census_population_municipio_historical.py LABEL 2025-12`. Run `collectors/derive_municipio_historical_ages.py LABEL` with the pinned pypdf interpreter in `RUNTIME_NOTES.md` to reconstruct the saved records locally.
+
+`python3 collectors/hidta_designations.py LABEL 2025-12` collects the ten inventoried Federal Register designation notices. `python3 collectors/derive_hidta_notices.py LABEL` reads them locally. It preserves named additions and removals without dating them from the notice publication day or assigning county codes. These events are not a national membership roster.

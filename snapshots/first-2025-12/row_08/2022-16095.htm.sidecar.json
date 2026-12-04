@@ -1,0 +1,35 @@
+{
+  "source_row": 8,
+  "source_name": "HIDTA county designations",
+  "source_address": "https://www.govinfo.gov/content/pkg/FR-2022-07-27/html/2022-16095.htm",
+  "request": "GET; no query",
+  "retrieved_utc": "2026-12-04T03:14:46.466902+00:00",
+  "sha256": "8ccb4b230198655b27385d5fc70cafca15c585628acf226321dd4b390d0952cb",
+  "file_name": "2022-16095.htm",
+  "file_bytes": 1898,
+  "release": "Federal Register 2022-07-27, 2022-16095",
+  "status_in_source": "published notice",
+  "terms_file": [
+    {
+      "path": "access_test/row_08/evidence/govinfo-robots.txt",
+      "sha256": "44c5698f1245cef059b8722b6108a87a128c61dbf4c25fbe11402952b805309c",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_08/evidence/govinfo-policy.html",
+      "sha256": "d9e3a2f1cb4486ab4ecc4eff640f94f9a9bb8655ca71ff00694b236e7011ad1c",
+      "accepted": false
+    }
+  ],
+  "native_geography": "named areas; see notice",
+  "native_time_step": "irregular designation notice",
+  "coverage_start": "2022-07-27",
+  "coverage_end": "2022-07-27",
+  "collector": {
+    "path": "collectors/hidta_designations.py",
+    "commit": "d3bb0c6c5eea1430a4dd66bd54820e51017ec277"
+  },
+  "snapshot": "first-2025-12",
+  "manual_steps": "none",
+  "notes": "Source: Office of National Drug Control Policy. Coverage dates identify publication, not county designation effective dates."
+}
