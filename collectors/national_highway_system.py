@@ -13,7 +13,7 @@ from census_gazetteer import ROOT, SNAPSHOTS, digest, download, save_json
 from census_health_insurance import screen
 from highway_inventory import BASE, CREDIT, EVIDENCE, LAYERS, RECORDS
 
-PAGE_SIZE = 500
+PAGE_SIZES = {'2024.05.01': 500, '2025.08.08': 200}
 PAGES_PER_EDITION = 2
 ROW = 'row_59'
 SOURCE = 'FHWA National Highway System'
@@ -31,6 +31,7 @@ def collect(label, end_month):
     manifest_path = directory / MANIFEST
     manifest = json.loads(manifest_path.read_text()) if manifest_path.exists() else dict(snapshot=label, end_month=end_month, snapshot_date=datetime.now(UTC).date().isoformat(), files={})
     for version, (layer, notices) in LAYERS.items():
+        page_size = PAGE_SIZES[version]
         with ZipFile(RECORDS / f'{version}-inventory.zip') as inventory:
             counts = json.loads(inventory.read('inventory.json'))['features']
             count, = [feature['attributes'] for feature in counts]
@@ -52,7 +53,7 @@ def collect(label, end_month):
         for page in range(PAGES_PER_EDITION):
             if collected == total:
                 break
-            query = dict(where=f'OBJECTID > {cursor}', outFields='*', orderByFields='OBJECTID ASC', returnGeometry='true', resultRecordCount=PAGE_SIZE, f='json')
+            query = dict(where=f'OBJECTID > {cursor}', outFields='*', orderByFields='OBJECTID ASC', returnGeometry='true', resultRecordCount=page_size, f='json')
             address = BASE + layer + '/query?' + urlencode(query)
             print(version, collected, '/', total, flush=True)
             body = download(address)
@@ -61,7 +62,7 @@ def collect(label, end_month):
             decoded = json.loads(body)
             assert decoded['geometryType'] == 'esriGeometryPolyline' and decoded['spatialReference']['wkid'] == 4326
             features = decoded['features']
-            assert 0 < len(features) <= min(total-collected, PAGE_SIZE)
+            assert 0 < len(features) <= min(total-collected, page_size)
             fields = {column['name'] for column in decoded['fields']}
             previous = cursor
             vertices = 0
