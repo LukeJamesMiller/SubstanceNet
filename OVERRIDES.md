@@ -351,3 +351,31 @@ this run. Continue collection and staging in the meantime.
 
 Record this as a runtime credential-forwarding fix. Q-038 is already
 authorized; no additional owner credential entry is required.
+
+
+### Report collection completion and responsibility clearly
+
+Maintain a collection progress table covering every selected source.
+Use existing manifests, collection records, and completed checks.
+Do not initiate new downloads or repeat validation solely to produce
+this report.
+
+Assign each source one current state: Complete, In progress, Blocked,
+or Not started. Record the remaining work and who is responsible.
+Distinguish downloaded/staged files from published snapshot files.
+
+At the top of STATUS.md, report totals from that table, followed by
+“Action required from Luke” and “Next agent actions.” Keep the detailed
+table in a separate linked document.
+
+Use Complete when the approved collection scope and required outputs
+are finished and supported by recorded checks. Keep documented source
+limitations separate from unfinished collection tasks.
+
+Access-test Ready and Needs Luke counts must not stand in for collection
+completion or current owner actions.
+
+If progress requires my decision, authentication, or manual transfer,
+state the exact action prominently and link the corresponding question.
+Otherwise, identify the issue as agent work or a documented limitation.
+Apply existing authorizations without asking for them again.
