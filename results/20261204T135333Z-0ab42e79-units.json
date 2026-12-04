@@ -30,5 +30,38 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 2,
+    "completed_utc": "2026-12-04T14:00:49.793739+00:00",
+    "status": "continue",
+    "work_category": "integration",
+    "source_rows": [
+      14,
+      15,
+      36,
+      45,
+      51
+    ],
+    "detail": "Completed and published repository-organization-001. All 11 relocated handoff files matched their prior Git blobs, all 61 access records resolved, and all 37 owner rulings were preserved verbatim. The affected snapshot manifests passed local hash checks. No observations were redownloaded or reparsed. The first snapshot contains files for 41 of 52 selected sources; collection is not complete.",
+    "elapsed_seconds": 201.52,
+    "api_calls": 19,
+    "model_cost_usd": 2.1732468,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 3.9673760000000002,
+      "project_usd": 312.046116,
+      "remaining_usd": 96.032624,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

@@ -28,22 +28,22 @@ No question is open. The [eight December 4 handoff originals](manual/packages/co
 
 - **State:** running
 - **Run:** 20261204T135333Z-0ab42e79
-- **Updated (UTC):** 2026-12-04T13:57:06.135314+00:00
-- **Completed work units:** 1
+- **Updated (UTC):** 2026-12-04T14:00:49.793739+00:00
+- **Completed work units:** 2
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 1 includes this checkpoint. Earlier publication operations: 0.
+- **Ordinary work published:** The normal checked publication for unit 2 includes this checkpoint. Earlier publication operations: 2.
 - **Run report path:** results/20261204T135333Z-0ab42e79.md
-- **Run API estimate:** $1.794129
-- **Project API estimate:** $309.872869
+- **Run API estimate:** $3.967376
+- **Project API estimate:** $312.046116
 
 **Reason**
 
-Recovered 383 HUD Point-in-Time reports for 2024 and verified all 88,856 published count cells against the saved PDFs. Three roster entries still lack reports after HTTP 404 responses. Merged the owner’s rulings without rewriting history. Registered eight CDC, CBP and Eviction Lab handoff files totaling 10,788,614 bytes. The six individually uploaded files lack publisher download times; none were inferred. Registration is complete, but snapshot integration is not.
+Completed and published repository-organization-001. All 11 relocated handoff files matched their prior Git blobs, all 61 access records resolved, and all 37 owner rulings were preserved verbatim. The affected snapshot manifests passed local hash checks. No observations were redownloaded or reparsed. The first snapshot contains files for 41 of 52 selected sources; collection is not complete.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $98.205871.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $96.032624.
 
 **Next action**
 
-Finish repository-organization-001, check affected paths and supervisor entry points, then integrate and parse the registered handoffs. Continue the 2025 HUD report roster without retrying unchanged failed addresses.
+Integrate the registered CDC county dispensing JSON for 2019–2024 under Q-037, verify its derived table against the original, then process the CBP and Eviction Lab handoffs. No owner action is needed.
 
 <!-- substancenet-supervisor-status:end -->
