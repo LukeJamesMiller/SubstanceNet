@@ -1,4 +1,5 @@
 """Verify a changed source and update only its entries in the existing snapshot manifest."""
+from packed_handoff import verify_member
 from split_original import verify_parts
 
 import argparse
@@ -33,7 +34,9 @@ def index(label, row):
             receipt = json.loads(path.read_text())
             assert all(value not in ('',None,[],{}) for value in receipt.values())
             original = receipt['file_name']
-            if 'ordered_parts' in receipt:
+            if 'packed_original' in receipt:
+                verify_member(receipt, source)
+            elif 'ordered_parts' in receipt:
                 verify_parts(destination, receipt, source)
             else:
                 assert name == original+'.sidecar.json' and receipt['sha256'] == source['files'][original]

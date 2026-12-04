@@ -1,5 +1,6 @@
 """Index every file in a snapshot, checking source inventories before writing."""
 
+from packed_handoff import verify_member
 from split_original import verify_parts
 
 import argparse
@@ -33,7 +34,9 @@ def index_snapshot(label):
             if name.endswith('.sidecar.json'):
                 sidecar = json.loads(path.read_text())
                 assert all(value not in (None, '', [], {}) for value in sidecar.values())
-                if 'ordered_parts' in sidecar:
+                if 'packed_original' in sidecar:
+                    verify_member(sidecar, metadata)
+                elif 'ordered_parts' in sidecar:
                     verify_parts(entry, sidecar, metadata)
                 else:
                     assert sidecar['sha256'] == expected[sidecar['file_name']]
