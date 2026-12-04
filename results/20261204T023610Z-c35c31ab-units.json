@@ -462,5 +462,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 17,
+    "completed_utc": "2026-12-04T03:17:04.941454+00:00",
+    "status": "continue",
+    "work_category": "mixed",
+    "source_rows": [
+      8
+    ],
+    "detail": "Row 8 now holds 14 originals totaling 7,202,319 bytes. Collected two reports from GovInfo and registered two previously verified White House originals without downloading them again. Both county designations in the September 2025 announcement reconstructed exactly. The scoped manifest check passed for all 35 row files. No owner action is needed.",
+    "elapsed_seconds": 72.151,
+    "api_calls": 11,
+    "model_cost_usd": 1.2466424,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 22.923324,
+      "project_usd": 281.377542,
+      "remaining_usd": 77.07667599999999,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

@@ -322,22 +322,22 @@ All eight Deferred rows await new official routes or changed access. No individu
 
 - **State:** running
 - **Run:** 20261204T023610Z-c35c31ab
-- **Updated (UTC):** 2026-12-04T03:15:50.359115+00:00
-- **Completed work units:** 16
+- **Updated (UTC):** 2026-12-04T03:17:04.941454+00:00
+- **Completed work units:** 17
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 16 includes this checkpoint. Earlier publication operations: 16.
+- **Ordinary work published:** The normal checked publication for unit 17 includes this checkpoint. Earlier publication operations: 17.
 - **Run report path:** results/20261204T023610Z-c35c31ab.md
-- **Run API estimate:** $21.676682
-- **Project API estimate:** $280.130900
+- **Run API estimate:** $22.923324
+- **Project API estimate:** $281.377542
 
 **Reason**
 
-Collected and verified ten Federal Register notices, including the April 2016 predecessor. They name 76 HIDTA additions and nine removals. Only the removals have stated effective dates. All 85 events retain their source clauses; no county code or membership duration was inferred. The notices do not establish a complete January 2017 roster.
+Row 8 now holds 14 originals totaling 7,202,319 bytes. Collected two reports from GovInfo and registered two previously verified White House originals without downloading them again. Both county designations in the September 2025 announcement reconstructed exactly. The scoped manifest check passed for all 35 row files. No owner action is needed.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $78.323318.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $77.076676.
 
 **Next action**
 
-Collect the 2021, 2023 and 2024 reports to Congress and the September 2025 designation announcement.
+Parse regional membership descriptions from the 2021, 2023 and 2024 reports to Congress. Keep membership distinct from task force locations and leave the January 2017 baseline unresolved unless supported by dated evidence.
 
 <!-- substancenet-supervisor-status:end -->
