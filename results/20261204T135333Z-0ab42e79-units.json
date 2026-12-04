@@ -471,5 +471,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 17,
+    "completed_utc": "2026-12-04T15:26:40.888040+00:00",
+    "status": "continue",
+    "work_category": "collection",
+    "source_rows": [
+      29
+    ],
+    "detail": "Staged all three Q4 2025 CMS Provider of Services CSVs: 352,767,462 bytes and 807,093 records. Each file matched its publisher-reported size and passed local hash and CSV checks. The files are staged, not published; Q-038 blocks Release uploads. The Q3 2025 QIES request returned HTTP 429, and no file was recorded for it.",
+    "elapsed_seconds": 111.868,
+    "api_calls": 8,
+    "model_cost_usd": 0.6202592,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 14.7490356,
+      "project_usd": 322.8277756,
+      "remaining_usd": 85.2509644,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

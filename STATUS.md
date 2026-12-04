@@ -41,22 +41,22 @@
 
 - **State:** running
 - **Run:** 20261204T135333Z-0ab42e79
-- **Updated (UTC):** 2026-12-04T15:24:44.228585+00:00
-- **Completed work units:** 16
+- **Updated (UTC):** 2026-12-04T15:26:40.888040+00:00
+- **Completed work units:** 17
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 16 includes this checkpoint. Earlier publication operations: 17.
+- **Ordinary work published:** The normal checked publication for unit 17 includes this checkpoint. Earlier publication operations: 18.
 - **Run report path:** results/20261204T135333Z-0ab42e79.md
-- **Run API estimate:** $14.128776
-- **Project API estimate:** $322.207516
+- **Run API estimate:** $14.749036
+- **Project API estimate:** $322.827776
 
 **Reason**
 
-Collected 8,000 additional May 2024 highway segments and 3,200 August 2025 segments with their original vintage metadata. Staged 48 additional 2017 LEHD archives totaling 104,281,011 compressed bytes. Highway integrity and geometry checks passed, and all LEHD publisher checksums matched. Both sources remain partial. Q-038 blocks Release publication, not further collection.
+Staged all three Q4 2025 CMS Provider of Services CSVs: 352,767,462 bytes and 807,093 records. Each file matched its publisher-reported size and passed local hash and CSV checks. The files are staged, not published; Q-038 blocks Release uploads. The Q3 2025 QIES request returned HTTP 429, and no file was recorded for it.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $85.871224.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $85.250964.
 
 **Next action**
 
-Stage the verified dated CMS Provider of Services originals under Q-032 while Release publication awaits the credential requested in Q-038.
+Continue LEHD staging while CMS is idle, then resume the remaining CMS quarters with rate-limit backoff.
 
 <!-- substancenet-supervisor-status:end -->
