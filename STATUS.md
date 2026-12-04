@@ -314,22 +314,22 @@ All eight Deferred rows await new official routes or changed access. No individu
 
 - **State:** running
 - **Run:** 20261204T004405Z-4a021f56
-- **Updated (UTC):** 2026-12-04T01:15:29.784132+00:00
-- **Completed work units:** 7
+- **Updated (UTC):** 2026-12-04T01:39:35.781127+00:00
+- **Completed work units:** 8
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 7 includes this checkpoint. Earlier publication operations: 6.
+- **Ordinary work published:** The normal checked publication for unit 8 includes this checkpoint. Earlier publication operations: 7.
 - **Run report path:** results/20261204T004405Z-4a021f56.md
-- **Run API estimate:** $8.134051
-- **Project API estimate:** $246.825085
+- **Run API estimate:** $9.739545
+- **Project API estimate:** $248.430579
 
 **Reason**
 
-Reconstructed all 3,092,711 records in the seven ACS county migration balance workbooks. The derived tables preserve 733,708 unavailable cells as blanks and retain 71,617 records with a noncounty endpoint. All coded county endpoints matched the available 2015–2020 survey-end rosters; no 2014 roster was available. Local reconstruction and manifest checks passed. No new download or owner action was needed.
+Reconstructed all 1,900,335 records in seven ACS county-to-county migration workbooks by previous residence. The tables preserve 2,917,328 unavailable cells and 6,990 unlabeled Puerto Rico values without treating them as migration flows. Source-to-derived reconstruction passed on all 364 worksheets. Local manifest, hash and sidecar checks passed for 459 row 58 files. No new download or owner action was required.
 
-Configured run cap $100.0; cumulative project cap $300.0; remaining estimated allowance $53.174915.
+Configured run cap $100.0; cumulative project cap $300.0; remaining estimated allowance $51.569421.
 
 **Next action**
 
-Parse the seven previous-residence total-flow workbooks, then the seven characteristic-specific workbooks, preserving their distinct suppression rules.
+Parse the seven characteristic-specific migration workbooks, preserving their category codes, margins of error and suppression notes.
 
 <!-- substancenet-supervisor-status:end -->
