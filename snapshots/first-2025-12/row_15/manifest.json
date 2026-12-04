@@ -1,0 +1,26 @@
+{
+  "snapshot": "first-2025-12",
+  "end_month": "2025-12",
+  "snapshot_date": "2026-12-03",
+  "packed_originals": {
+    "state-buprenorphine-dispensing.json": {
+      "archive": "SubstanceNet_Deferred_Source_Recovery.zip",
+      "member": "row_15/state-buprenorphine-dispensing.json",
+      "sha256": "0532f0da37f8927dc2775e5db38d0703bbef1c3c5a2195934662a3b08b538f69"
+    },
+    "state-naloxone-dispensing.json": {
+      "archive": "SubstanceNet_Deferred_Source_Recovery.zip",
+      "member": "row_15/state-naloxone-dispensing.json",
+      "sha256": "c9e5bee5ec09f85c6b26f525e15f26d222c69121b0ec5c5291efd6213abc921f"
+    }
+  },
+  "files": {
+    "NOTICE.md": "bfbc1b985a6a2187738ec1f004bf0ca41dcea61c3db41138ec1c01dd548a9613",
+    "buprenorphine.csv": "e38e6331b1769e3faae8a0eed8a714eef9af183a18f4cc3d0174f69bd3ff4dff",
+    "data-issues.json": "b867f36f399dd6a83a4dc37c1f8ad8453fd178bfd1ffb9efb386f2857622583b",
+    "naloxone.csv": "d29e51891378c6b32aaa32d80ab2c33221be0d81d9e044e39d78a6b19796acc8",
+    "state-buprenorphine-dispensing.json.sidecar.json": "bb15629a26a9775ddfff5a078f25f19c1796194405752aa0cbf392cde9b0792a",
+    "state-naloxone-dispensing.json.sidecar.json": "59bf5ce019ff225b201e5b11fa25123febb80c3d56a13d3489f93d32c2f639c6",
+    "variable-dictionary.json": "fbac497cad793379673b3e598319d800ab70cc69a7d31a9d534da03599aaddd7"
+  }
+}

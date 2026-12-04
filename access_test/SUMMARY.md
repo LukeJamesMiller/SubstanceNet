@@ -1,6 +1,6 @@
 # Candidate source access tests
 
-All 61 sources were assessed. Under Q-034, 52 Ready sources are selected. None of the eight recovery rows became Ready. They remain Deferred outside the first collection. Row 31 remains Out. No source awaits an access ruling.
+All 61 sources were assessed. The fixed list now has 53 Ready sources, including row 15 recovered under `66a696c5`. Seven remain Deferred outside collection. Row 31 is Out. No source awaits an access ruling.
 
 | Row | Source | Kind of route | Barrier | Terms result | Test fetch | Collection period held | Size | Result | Questions |
 |---|---|---|---|---|---|---|---|---|---|
@@ -18,7 +18,7 @@ All 61 sources were assessed. Under Q-034, 52 Ready sources are selected. None o
 | 12 | [CDC provisional overdose counts by drug class](row_12/record.md) | Two public APIs and CSV exports | None | Public domain; approved non-endorsement condition | HTTP 200: one state-period (two indicators), one region-period-drug and four record inventories | State: all 108 ending months in 2017–2025. Region: all 84 in 2019–2025 | Estimated CSVs: 15.37 MB in scope; 19.27 MB whole; largest 17.94 MB | Ready | None |
 | 13 | [NCHS provisional COVID-19 deaths by county](row_13/record.md) | Public API and CSV export | None | Public domain; approved non-endorsement condition | HTTP 200: one county-week and two record inventories | 170 week ends, January 4, 2020 to April 1, 2023 | Estimated 129 MB whole, all in scope | Ready | None |
 | 14 | [CDC opioid dispensing rates](row_14/research_20261203T022819Z-35c5d659_76f17483a0d7/record.md) | Official archive HTML; live map | None | Q-011 authorized | 2018 table HTTP 200; current map HTTP 403 | 2018 numerical; 2017 and 2020 headers; current descriptions 2019–2024 | 281,154 bytes tested | Ready | [Q-011](../QUESTIONS.md#q-011-ruled) |
-| 15 | [CDC buprenorphine and naloxone dispensing rates](row_15/research_20261203T022819Z-35c5d659_adcdb67934bb/record.md) | Two state web tables | None documented | Q-012 authorized | Both GETs returned 403; browser notes confirm two CSV controls, not numerical exports [Recovery](row_15/research_20261203T210841Z-8a6345a0_0a7ea92efaf2/supplement.md): Both Q-012 export controls lack captured file addresses. A CDC attachment search timed out before headers. Neither authorized state CSV was obtained. | Map descriptions: 2019–2024; no verified observations | Not stated | Deferred | [Q-012](../QUESTIONS.md#q-012-ruled) |
+| 15 | [CDC buprenorphine and naloxone dispensing rates](row_15/research_20261203T022819Z-35c5d659_adcdb67934bb/record.md) | Two official state-map JSON files | Owner handoff received | Q-012 authorized | Two HTTP 200 responses; 306 state-years each | 2019–2024 | 115,545 bytes; largest 59,319 | Ready | [Q-012](../QUESTIONS.md#q-012-ruled) |
 | 16 | [CMS Medicare Part D opioid prescribing rates by geography](row_16/record.md) | Public API and CSV; interactive map documented | None | Public domain; no implied endorsement | HTTP 200; Autauga County, 2024: 9.63 opioid claims per 100 Part D claims | Eight annual data years, 2017–2024; current file also holds 2013–2016 | 34,083,649 bytes (one cumulative CSV) | Ready | None |
 | 17 | [CMS Medicaid opioid prescribing rates by geography](row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/record.md) | API; CSV | None | Public domain; non-endorsement | One county-year HTTP 200; CSV headers only | 2017–2024 county observations in current release | 41,882,695-byte CSV | Ready | None |
 | 18 | [CMS Medicare Part D prescribers](row_18/research_20261203T022819Z-35c5d659_70da8b8920f1/record.md) | Dated API; annual CSVs | None | Public domain; non-endorsement | 2024 sample HTTP 200; CSV HEAD only | 2017–2024; 2014 release announced in 2016 | 5,611,680,182 bytes for eight in-period CSVs | Ready | [Q-030](../QUESTIONS.md#q-030-ruled) |
@@ -68,8 +68,4 @@ All 61 sources were assessed. Under Q-034, 52 Ready sources are selected. None o
 
 ## What Luke must supply
 
-Q-034 is ruled. Row 23 is among the approved sources. No credential is requested.
-
-| Source | What is needed | Where to get it | Environment variable | Question |
-|---|---|---|---|---|
-| CBP nationwide drug seizures | Supply the original FY19–FY22 and FY20–FY23 CSVs and December 2022 dictionary with public addresses and UTC times to `manual/row_23/` | [CBP attachment list](https://www.cbp.gov/document/stats/nationwide-drug-seizures) | None | [Q-014](../QUESTIONS.md#q-014-ruled) |
+No access-test handoffs remain due. The Q-014 historical CBP originals have been supplied. Collection-only credential needs are in [STATUS.md](../STATUS.md).

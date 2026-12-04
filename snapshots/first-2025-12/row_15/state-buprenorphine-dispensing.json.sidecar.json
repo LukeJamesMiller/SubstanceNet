@@ -1,0 +1,34 @@
+{
+  "source_row": 15,
+  "source_name": "CDC buprenorphine and naloxone dispensing rates",
+  "source_address": "https://www.cdc.gov/overdose-prevention/modules/rx-dispensing/state-buprenorphine-dispensing.json",
+  "request": "GET; no query",
+  "retrieved_utc": "2026-12-04T14:49:55.316775+00:00",
+  "sha256": "0532f0da37f8927dc2775e5db38d0703bbef1c3c5a2195934662a3b08b538f69",
+  "file_name": "state-buprenorphine-dispensing.json",
+  "file_bytes": 59319,
+  "release": "State Buprenorphine Dispensing Rates (August 11, 2026 page)",
+  "status_in_source": "not stated; subject to change",
+  "terms_file": {
+    "path": "manual/packages/cdc-browser-20261203/BROWSER_REVIEW.md",
+    "sha256": "395c7b7a6e940aece7217c2ce183f8e9a4aa3bdef1db07b5b3b84f8475b78675",
+    "accepted": false,
+    "authority": "Q-012; 66a696c5"
+  },
+  "native_geography": "state of prescriber",
+  "native_time_step": "annual",
+  "coverage_start": "2019",
+  "coverage_end": "2024",
+  "collector": {
+    "path": "collectors/state_dispensing_maps.py",
+    "commit": "639d5fcff357c9f44dc8108530c089a89039cd8e"
+  },
+  "snapshot": "first-2025-12",
+  "manual_steps": "Owner supplied the CDC response in the recovery ZIP. Receipt records publisher request start.",
+  "notes": "Source: CDC. Source for all dispensing data: IQVIA Xponent 2019–2024.\nThe originals are available free from CDC. The derived tables are SubstanceNet calculations. CDC and IQVIA do not endorse them.\nNote: Data are subject to change with future updates. These are retail prescriptions per 100 persons at prescriber locations, not patients or doses. Census populations supply denominators. Mail-order prescriptions are excluded. Buprenorphine excludes formulations commonly prescribed for pain (Belbuca and Butrans). Naloxone excludes over-the-counter products.\n",
+  "packed_original": {
+    "archive": "SubstanceNet_Deferred_Source_Recovery.zip",
+    "member": "row_15/state-buprenorphine-dispensing.json",
+    "sha256": "0532f0da37f8927dc2775e5db38d0703bbef1c3c5a2195934662a3b08b538f69"
+  }
+}

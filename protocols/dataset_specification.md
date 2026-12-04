@@ -212,7 +212,7 @@ Run these checks before the run report. Report each one with its result.
 
 ## 3. Fixed source list
 
-[Q-034](../QUESTIONS.md#q-034-ruled) and the owner override at `288902b0442b021482931f3d4024a918114eaf20` select the following 52 sources. Use the permitted routes in the linked records and the source-specific rulings in section 2. No additional filter or aggregation is approved. Preserve whole originals. Rows 15, 19, 20, 25, 30, 34, 35 and 60 remain Deferred outside this collection. Row 31 remains Out.
+[Q-034](../QUESTIONS.md#q-034-ruled) and the owner override at `288902b0442b021482931f3d4024a918114eaf20` selected 52 sources. The owner recovery instruction at `66a696c57d11d856d32b1c1c477823db78977f50` adds recovered row 15 for a total of 53. Use the permitted routes in the linked records and the source-specific rulings in section 2. No additional filter or aggregation is approved. Preserve whole originals. Rows 19, 20, 25, 30, 34, 35 and 60 remain Deferred outside this collection. Row 31 remains Out.
 
 | Row | Source and access record | Collection route |
 |---|---|---|
@@ -230,6 +230,7 @@ Run these checks before the run report. Report each one with its result.
 | 12 | [CDC provisional overdose counts by drug class](../access_test/row_12/record.md) | Two public APIs and CSV exports |
 | 13 | [NCHS provisional COVID-19 deaths by county](../access_test/row_13/record.md) | Public API and CSV export |
 | 14 | [CDC opioid dispensing rates](../access_test/row_14/research_20261203T022819Z-35c5d659_76f17483a0d7/record.md) | Authorized CDC tables and official archive under Q-011. For 2019–2024 use the unchanged owner-supplied county-map JSON, source page and provenance under Q-037. Preserve dates, source notes and unavailable markers. Any CSV made from the JSON is derived. No duplicate CSV export is required. |
+| 15 | [CDC buprenorphine and naloxone dispensing rates](../access_test/row_15/research_20261203T022819Z-35c5d659_adcdb67934bb/record.md) | Two official state-map JSON originals supplied under Q-012 and `66a696c5`; no duplicate CSV export. |
 | 16 | [CMS Medicare Part D opioid prescribing rates by geography](../access_test/row_16/record.md) | Public API and CSV |
 | 17 | [CMS Medicaid opioid prescribing rates by geography](../access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/record.md) | API |
 | 18 | [CMS Medicare Part D prescribers](../access_test/row_18/research_20261203T022819Z-35c5d659_70da8b8920f1/record.md) | Dated API |

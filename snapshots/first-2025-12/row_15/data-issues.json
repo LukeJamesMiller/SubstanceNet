@@ -1,0 +1,28 @@
+{
+  "inputs": {
+    "buprenorphine.csv": {
+      "archive": "SubstanceNet_Deferred_Source_Recovery.zip",
+      "member": "row_15/state-buprenorphine-dispensing.json",
+      "sha256": "0532f0da37f8927dc2775e5db38d0703bbef1c3c5a2195934662a3b08b538f69"
+    },
+    "naloxone.csv": {
+      "archive": "SubstanceNet_Deferred_Source_Recovery.zip",
+      "member": "row_15/state-naloxone-dispensing.json",
+      "sha256": "c9e5bee5ec09f85c6b26f525e15f26d222c69121b0ec5c5291efd6213abc921f"
+    }
+  },
+  "records_per_product": 306,
+  "states_per_year": 51,
+  "years": [
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024"
+  ],
+  "suppressed_rate_cells": 0,
+  "missing_rate_cells": 0,
+  "geography": "State FIPS as printed, including unpadded strings. Geography vintage not stated. No county observations.",
+  "gaps": "Neither map contains 2017, 2018 or 2025. No earlier release verified."
+}
