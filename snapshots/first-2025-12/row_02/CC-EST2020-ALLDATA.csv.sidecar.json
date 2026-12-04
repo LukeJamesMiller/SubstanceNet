@@ -1,0 +1,62 @@
+{
+  "source_row": 2,
+  "source_name": "Census county population estimates",
+  "source_address": "https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/counties/asrh/CC-EST2020-ALLDATA.csv",
+  "request": "GET; no query",
+  "retrieved_utc": "2026-12-04T02:18:52.794730+00:00",
+  "sha256": "fee8e56744f65584129357d783b88e76a9a712536d6237e527fc809dc2055249",
+  "file_name": "CC-EST2020-ALLDATA.csv",
+  "file_bytes": 191943177,
+  "release": "Vintage 2020",
+  "status_in_source": "not stated",
+  "terms_file": [
+    {
+      "path": "access_test/row_01/evidence/open-gov.html",
+      "sha256": "d852565863684ce5a7f9f9d97d620cd40499889b16cd4e9e49f5d307173c0f71",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_01/evidence/citation.html",
+      "sha256": "57fc505296550fa204f2aef22e9c1fc0e54553f9b8e3e6fb2f3d7223c8199137",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_01/evidence/open-data.html",
+      "sha256": "93d00da45a86668b8aa8a101f3c934e2bc90a4c89826eb858f59429da626812a",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_01/evidence/files-robots.txt",
+      "sha256": "556079bfdc70dd9a582e93f15d6ce906c00338960ece05ef6126e29ada018627",
+      "accepted": false
+    }
+  ],
+  "native_geography": "county or equivalent",
+  "native_time_step": "estimates base and annual July 1 population",
+  "coverage_start": "2010-04-01",
+  "coverage_end": "2020-07-01",
+  "collector": {
+    "path": "collectors/census_population_joint_historical.py",
+    "commit": "5937c3ae989cff443778592d1ccd2654a631d1aa"
+  },
+  "snapshot": "first-2025-12",
+  "manual_steps": "none",
+  "notes": "Source: U.S. Census Bureau, Population Division. Counts of residents. Hispanic origin is not a race. Date codes belong to the named release.",
+  "ordered_parts": [
+    {
+      "file_name": "CC-EST2020-ALLDATA.csv.part001",
+      "file_bytes": 67108864,
+      "sha256": "9e1c86355cf8641bd2afecc2ba2030ff7f75b1ce7523c466462e77121811abbb"
+    },
+    {
+      "file_name": "CC-EST2020-ALLDATA.csv.part002",
+      "file_bytes": 67108864,
+      "sha256": "b3383811188c6ef210e663c9df7383beee87afa8994a942a5faff5a06d33c5b6"
+    },
+    {
+      "file_name": "CC-EST2020-ALLDATA.csv.part003",
+      "file_bytes": 57725449,
+      "sha256": "73f755ec38189ef00862f2073158868e851cf9f42d53abe43ad0d7c4b7b40264"
+    }
+  ]
+}

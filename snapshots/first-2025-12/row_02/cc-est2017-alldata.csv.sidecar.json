@@ -1,0 +1,62 @@
+{
+  "source_row": 2,
+  "source_name": "Census county population estimates",
+  "source_address": "https://www2.census.gov/programs-surveys/popest/datasets/2010-2017/counties/asrh/cc-est2017-alldata.csv",
+  "request": "GET; no query",
+  "retrieved_utc": "2026-12-04T02:17:32.974865+00:00",
+  "sha256": "d0fb38e6b774bdbe435f1bf0a3ec3537da046a39f345e2ec3b6e88200b0a10f2",
+  "file_name": "cc-est2017-alldata.csv",
+  "file_bytes": 146528401,
+  "release": "Vintage 2017",
+  "status_in_source": "not stated",
+  "terms_file": [
+    {
+      "path": "access_test/row_01/evidence/open-gov.html",
+      "sha256": "d852565863684ce5a7f9f9d97d620cd40499889b16cd4e9e49f5d307173c0f71",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_01/evidence/citation.html",
+      "sha256": "57fc505296550fa204f2aef22e9c1fc0e54553f9b8e3e6fb2f3d7223c8199137",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_01/evidence/open-data.html",
+      "sha256": "93d00da45a86668b8aa8a101f3c934e2bc90a4c89826eb858f59429da626812a",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_01/evidence/files-robots.txt",
+      "sha256": "556079bfdc70dd9a582e93f15d6ce906c00338960ece05ef6126e29ada018627",
+      "accepted": false
+    }
+  ],
+  "native_geography": "county or equivalent",
+  "native_time_step": "estimates base and annual July 1 population",
+  "coverage_start": "2010-04-01",
+  "coverage_end": "2017-07-01",
+  "collector": {
+    "path": "collectors/census_population_joint_historical.py",
+    "commit": "5937c3ae989cff443778592d1ccd2654a631d1aa"
+  },
+  "snapshot": "first-2025-12",
+  "manual_steps": "none",
+  "notes": "Source: U.S. Census Bureau, Population Division. Counts of residents. Hispanic origin is not a race. Date codes belong to the named release.",
+  "ordered_parts": [
+    {
+      "file_name": "cc-est2017-alldata.csv.part001",
+      "file_bytes": 67108864,
+      "sha256": "58a4d9e54c1cd42f483aa8a8c80c28960646c08940a1c61d18b0f6916e1e6ddb"
+    },
+    {
+      "file_name": "cc-est2017-alldata.csv.part002",
+      "file_bytes": 67108864,
+      "sha256": "92db1b6726ee2a18813c73ba39e0475c6b2336d40f1dc37ad9e7aead5e5a50cd"
+    },
+    {
+      "file_name": "cc-est2017-alldata.csv.part003",
+      "file_bytes": 12310673,
+      "sha256": "4ac7ce85a3a2a1fa6a5a3b6ce4842903ea877df1f008262322c6f1d32abf9a2f"
+    }
+  ]
+}
