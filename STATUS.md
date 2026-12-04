@@ -322,22 +322,22 @@ All eight Deferred rows await new official routes or changed access. No individu
 
 - **State:** running
 - **Run:** 20261204T023610Z-c35c31ab
-- **Updated (UTC):** 2026-12-04T04:26:56.658044+00:00
-- **Completed work units:** 31
+- **Updated (UTC):** 2026-12-04T04:30:22.080571+00:00
+- **Completed work units:** 32
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 31 includes this checkpoint. Earlier publication operations: 31.
+- **Ordinary work published:** The normal checked publication for unit 32 includes this checkpoint. Earlier publication operations: 32.
 - **Run report path:** results/20261204T023610Z-c35c31ab.md
-- **Run API estimate:** $38.510950
-- **Project API estimate:** $296.965168
+- **Run API estimate:** $39.929852
+- **Project API estimate:** $298.384070
 
 **Reason**
 
-Reconstructed all 716,604 records in the Census 2010–2020 intercensal county demographic file. Its 52,312,092 population cells were numeric, with no missing or suppressed values. All 3,143 county identifiers matched the documented 2020 boundary roster. Verified 1,318 row 2 snapshot files locally.
+Collected two Census intercensal age-and-sex files totaling 17,768,454 bytes. Corrected a header check for Puerto Rico’s distinct file layout. Both derived tables reconstructed all 38,652 records and 3,478,680 measure cells. No measure was missing or suppressed. All 3,143 domestic county identifiers and 78 municipio identifiers matched the 2020 roster. The scoped manifest check passed for 1,326 files.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $61.489050.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $60.070148.
 
 **Next action**
 
-Inventory the separate intercensal county age-and-sex product identified in the Census layout directory and collect its required observations through the approved bulk route.
+Collect and parse the FY 2025 HUD Fair Market Rents notice for row 40. Keep its published area revisions distinct from the still-missing national base schedules.
 
 <!-- substancenet-supervisor-status:end -->

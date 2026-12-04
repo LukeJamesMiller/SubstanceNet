@@ -897,5 +897,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 32,
+    "completed_utc": "2026-12-04T04:30:22.080571+00:00",
+    "status": "continue",
+    "work_category": "mixed",
+    "source_rows": [
+      2
+    ],
+    "detail": "Collected two Census intercensal age-and-sex files totaling 17,768,454 bytes. Corrected a header check for Puerto Rico\u2019s distinct file layout. Both derived tables reconstructed all 38,652 records and 3,478,680 measure cells. No measure was missing or suppressed. All 3,143 domestic county identifiers and 78 municipio identifiers matched the 2020 roster. The scoped manifest check passed for 1,326 files.",
+    "elapsed_seconds": 142.327,
+    "api_calls": 14,
+    "model_cost_usd": 1.4189011999999999,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 39.9298516,
+      "project_usd": 298.3840696,
+      "remaining_usd": 60.0701484,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
