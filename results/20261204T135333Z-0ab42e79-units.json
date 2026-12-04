@@ -238,5 +238,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 9,
+    "completed_utc": "2026-12-04T14:51:49.713694+00:00",
+    "status": "continue",
+    "work_category": "mixed",
+    "source_rows": [
+      44
+    ],
+    "detail": "Collected 767 HUD Point-in-Time reports. Including the previously collected District of Columbia reports, the snapshot now covers every area on the 2020 roster (384 of 384) and the 2021 roster (385 of 385). Local reconstruction verified 138,060 count cells in the new reports. For 2021, it preserved 33,375 printed dashes as source exclusions\u2014not zeros\u2014and flagged 1,185 numeric counts as potentially incomplete. No new request failed. The row 44 manifest and sidecar checks passed for 6,239 files.",
+    "elapsed_seconds": 470.685,
+    "api_calls": 5,
+    "model_cost_usd": 0.2938072,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 8.9937808,
+      "project_usd": 317.0725208,
+      "remaining_usd": 91.0062192,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

@@ -35,22 +35,22 @@ No question is open. The [eight December 4 handoff originals](manual/packages/co
 
 - **State:** running
 - **Run:** 20261204T135333Z-0ab42e79
-- **Updated (UTC):** 2026-12-04T14:43:26.799576+00:00
-- **Completed work units:** 8
+- **Updated (UTC):** 2026-12-04T14:51:49.713694+00:00
+- **Completed work units:** 9
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 8 includes this checkpoint. Earlier publication operations: 8.
+- **Ordinary work published:** The normal checked publication for unit 9 includes this checkpoint. Earlier publication operations: 9.
 - **Run report path:** results/20261204T135333Z-0ab42e79.md
-- **Run API estimate:** $8.699974
-- **Project API estimate:** $316.778714
+- **Run API estimate:** $8.993781
+- **Project API estimate:** $317.072521
 
 **Reason**
 
-Collected 782 new HUD Point-in-Time reports. Including the previously collected District of Columbia reports, the snapshot covers 392 of 393 roster areas in 2018 and 392 of 394 in 2019. MA-51X returned HTTP 404 in both years; AR-504 returned HTTP 404 in 2019. Local reconstruction verified all 140,760 count cells in the new reports, preserving ten blank 2018 cells. The scoped manifest and sidecar checks passed for 4,699 files.
+Collected 767 HUD Point-in-Time reports. Including the previously collected District of Columbia reports, the snapshot now covers every area on the 2020 roster (384 of 384) and the 2021 roster (385 of 385). Local reconstruction verified 138,060 count cells in the new reports. For 2021, it preserved 33,375 printed dashes as source exclusions—not zeros—and flagged 1,185 numeric counts as potentially incomplete. No new request failed. The row 44 manifest and sidecar checks passed for 6,239 files.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $91.300026.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $91.006219.
 
 **Next action**
 
-Collect and validate the 2020 and 2021 HUD Point-in-Time reports from their historical rosters. Revisit the missing reports only with alternate publisher links or changed access.
+Use both HUD boundary rosters labeled 2022 to locate that year's reports. Preserve the distinct boundary vintages, request each report address once, and validate the published identifiers, dates, and counts.
 
 <!-- substancenet-supervisor-status:end -->
