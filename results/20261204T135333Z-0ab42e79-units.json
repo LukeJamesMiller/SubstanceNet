@@ -1209,5 +1209,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 42,
+    "completed_utc": "2026-12-04T19:19:35.106253+00:00",
+    "status": "continue",
+    "work_category": "collection",
+    "source_rows": [
+      56
+    ],
+    "detail": "Staged the final 144 Census LEHD originals for 2019. All 600 inventoried files for that year are now staged, and their filenames match the inventory exactly. Publisher checksums, decompression, schema and identifier checks passed for the new files. Across all years, 1,800 of 4,764 originals are staged; none has been published as a Release asset. No action is required from Luke.",
+    "elapsed_seconds": 813.059,
+    "api_calls": 5,
+    "model_cost_usd": 0.3010176,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 34.6002594,
+      "project_usd": 342.6789994,
+      "remaining_usd": 65.3997406,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

@@ -68,22 +68,22 @@ The [Drive listing](collection_records/drive/visible-files.json) contains 50 vis
 
 - **State:** running
 - **Run:** 20261204T135333Z-0ab42e79
-- **Updated (UTC):** 2026-12-04T19:05:58.254621+00:00
-- **Completed work units:** 41
+- **Updated (UTC):** 2026-12-04T19:19:35.106253+00:00
+- **Completed work units:** 42
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 41 includes this checkpoint. Earlier publication operations: 46.
+- **Ordinary work published:** The normal checked publication for unit 42 includes this checkpoint. Earlier publication operations: 47.
 - **Run report path:** results/20261204T135333Z-0ab42e79.md
-- **Run API estimate:** $34.299242
-- **Project API estimate:** $342.377982
+- **Run API estimate:** $34.600259
+- **Project API estimate:** $342.678999
 
 **Reason**
 
-Staged 96 Census LEHD originals for eight 2019 workplace states. The files contain 100,815,637 block-pair records in 609,750,887 compressed bytes. Publisher checksum, decompression, schema and identifier checks passed. Across all years, 1,656 of 4,764 inventoried originals are staged; none has been published as a Release asset. No action is required from Luke.
+Staged the final 144 Census LEHD originals for 2019. All 600 inventoried files for that year are now staged, and their filenames match the inventory exactly. Publisher checksums, decompression, schema and identifier checks passed for the new files. Across all years, 1,800 of 4,764 originals are staged; none has been published as a Release asset. No action is required from Luke.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $65.700758.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $65.399741.
 
 **Next action**
 
-Continue staging the remaining 2019 workplaces, checking disk capacity before each transfer. The volume has 7.8 GiB free.
+Begin staging the 2020 LEHD inventory, checking disk capacity before each workplace transfer. The volume has 7.2 GiB free.
 
 <!-- substancenet-supervisor-status:end -->
