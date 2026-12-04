@@ -42,7 +42,7 @@ def collect(label, end_month):
             screen(body)
             records = csv.reader(io.StringIO(body.decode('latin1'), newline=''))
             headings = next(records)
-            assert 'COUNTY' in headings and 'YEAR' in headings and 'STATE' in headings, headings[:10]
+            assert 'MUNICIPIO' in headings and 'YEAR' in headings, headings[:10]
             path.write_bytes(body)
             sidecar = directory / (name + '.sidecar.json')
             save_json(sidecar, dict(source_row=2, source_name=SOURCE, source_address=address,
