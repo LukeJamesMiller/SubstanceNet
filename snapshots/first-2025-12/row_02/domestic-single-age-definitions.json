@@ -1,0 +1,185 @@
+{
+  "2023": {
+    "layout": "cc-est2023-syasex.pdf",
+    "layout_sha256": "38f40c7565a4dc96592e72b6c4720ea150c255cc6bddc34bfb203758632aab53",
+    "variables": {
+      "TOT_POP": {
+        "source_name": "TOT_POP",
+        "definition": "Total Population",
+        "unit": "persons"
+      },
+      "TOT_MALE": {
+        "source_name": "TOT_MALE",
+        "definition": "Total Male Population",
+        "unit": "persons"
+      },
+      "TOT_FEMALE": {
+        "source_name": "TOT_FEMALE",
+        "definition": "Total Female Population",
+        "unit": "persons"
+      }
+    },
+    "dates": {
+      "1": {
+        "date": "2020-04-01",
+        "description": "population estimates base"
+      },
+      "2": {
+        "date": "2020-07-01",
+        "description": "population estimate"
+      },
+      "3": {
+        "date": "2021-07-01",
+        "description": "population estimate"
+      },
+      "4": {
+        "date": "2022-07-01",
+        "description": "population estimate"
+      },
+      "5": {
+        "date": "2023-07-01",
+        "description": "population estimate"
+      }
+    },
+    "boundary_year": "2023",
+    "fields": [
+      "SUMLEV",
+      "STATE",
+      "COUNTY",
+      "STNAME",
+      "CTYNAME",
+      "YEAR",
+      "AGE",
+      "TOT_POP",
+      "TOT_MALE",
+      "TOT_FEMALE"
+    ],
+    "age_key": "AGE is single-year of age (0, 1, 2,… 84, 85+ years)."
+  },
+  "2024": {
+    "layout": "cc-est2024-syasex.pdf",
+    "layout_sha256": "39f0624afa15b991acc85c5cdc65af122ce4e8b424383a045051276464a0069b",
+    "variables": {
+      "TOT_POP": {
+        "source_name": "TOT_POP",
+        "definition": "Total Population",
+        "unit": "persons"
+      },
+      "TOT_MALE": {
+        "source_name": "TOT_MALE",
+        "definition": "Total Male Population",
+        "unit": "persons"
+      },
+      "TOT_FEMALE": {
+        "source_name": "TOT_FEMALE",
+        "definition": "Total Female Population",
+        "unit": "persons"
+      }
+    },
+    "dates": {
+      "1": {
+        "date": "2020-04-01",
+        "description": "population estimates base"
+      },
+      "2": {
+        "date": "2020-07-01",
+        "description": "population estimate"
+      },
+      "3": {
+        "date": "2021-07-01",
+        "description": "population estimate"
+      },
+      "4": {
+        "date": "2022-07-01",
+        "description": "population estimate"
+      },
+      "5": {
+        "date": "2023-07-01",
+        "description": "population estimate"
+      },
+      "6": {
+        "date": "2024-07-01",
+        "description": "population estimate"
+      }
+    },
+    "boundary_year": "2024",
+    "fields": [
+      "SUMLEV",
+      "STATE",
+      "COUNTY",
+      "STNAME",
+      "CTYNAME",
+      "YEAR",
+      "AGE",
+      "TOT_POP",
+      "TOT_MALE",
+      "TOT_FEMALE"
+    ],
+    "age_key": "AGE is single-year of age (0, 1, 2,… 84, 85+ years)."
+  },
+  "2025": {
+    "layout": "cc-est2025-syasex.pdf",
+    "layout_sha256": "2327acfb0b470134e79e6ecc351b42ebb85fbb9d4646fb3878ef507577704468",
+    "variables": {
+      "TOT_POP": {
+        "source_name": "TOT_POP",
+        "definition": "Total Population",
+        "unit": "persons"
+      },
+      "TOT_MALE": {
+        "source_name": "TOT_MALE",
+        "definition": "Total Male Population",
+        "unit": "persons"
+      },
+      "TOT_FEMALE": {
+        "source_name": "TOT_FEMALE",
+        "definition": "Total Female Population",
+        "unit": "persons"
+      }
+    },
+    "dates": {
+      "1": {
+        "date": "2020-04-01",
+        "description": "population estimates base"
+      },
+      "2": {
+        "date": "2020-07-01",
+        "description": "population estimate"
+      },
+      "3": {
+        "date": "2021-07-01",
+        "description": "population estimate"
+      },
+      "4": {
+        "date": "2022-07-01",
+        "description": "population estimate"
+      },
+      "5": {
+        "date": "2023-07-01",
+        "description": "population estimate"
+      },
+      "6": {
+        "date": "2024-07-01",
+        "description": "population estimate"
+      },
+      "7": {
+        "date": "2025-07-01",
+        "description": "population estimate"
+      }
+    },
+    "boundary_year": "2025",
+    "fields": [
+      "SUMLEV",
+      "STATE",
+      "COUNTY",
+      "STNAME",
+      "CTYNAME",
+      "YEAR",
+      "AGE",
+      "TOT_POP",
+      "TOT_MALE",
+      "TOT_FEMALE"
+    ],
+    "age_key": "AGE is single-year of age (0, 1, 2,… 84, 85+ years)."
+  }
+}
