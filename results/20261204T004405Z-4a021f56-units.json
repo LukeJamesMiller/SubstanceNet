@@ -172,5 +172,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 7,
+    "completed_utc": "2026-12-04T01:15:29.784132+00:00",
+    "status": "continue",
+    "work_category": "parsing",
+    "source_rows": [
+      58
+    ],
+    "detail": "Reconstructed all 3,092,711 records in the seven ACS county migration balance workbooks. The derived tables preserve 733,708 unavailable cells as blanks and retain 71,617 records with a noncounty endpoint. All coded county endpoints matched the available 2015\u20132020 survey-end rosters; no 2014 roster was available. Local reconstruction and manifest checks passed. No new download or owner action was needed.",
+    "elapsed_seconds": 720.698,
+    "api_calls": 9,
+    "model_cost_usd": 0.8114088,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 300.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 8.1340508,
+      "project_usd": 246.8250852,
+      "remaining_usd": 53.17491480000001,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

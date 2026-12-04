@@ -314,22 +314,22 @@ All eight Deferred rows await new official routes or changed access. No individu
 
 - **State:** running
 - **Run:** 20261204T004405Z-4a021f56
-- **Updated (UTC):** 2026-12-04T01:02:47.188592+00:00
-- **Completed work units:** 6
+- **Updated (UTC):** 2026-12-04T01:15:29.784132+00:00
+- **Completed work units:** 7
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 6 includes this checkpoint. Earlier publication operations: 5.
+- **Ordinary work published:** The normal checked publication for unit 7 includes this checkpoint. Earlier publication operations: 6.
 - **Run report path:** results/20261204T004405Z-4a021f56.md
-- **Run API estimate:** $7.322642
-- **Project API estimate:** $246.013676
+- **Run API estimate:** $8.134051
+- **Project API estimate:** $246.825085
 
 **Reason**
 
-Collected seven Census county-to-county migration workbooks containing inflows, counterflows, net migration and gross migration for five-year periods ending in 2014–2020. The seven originals total 241,012,930 bytes. Integrity, sidecar and manifest checks passed. Sample checks across all 364 worksheets confirmed flow direction and margin-of-error headings. The 47 blank measure cells in the sampled records were not interpreted as zeros or suppressions.
+Reconstructed all 3,092,711 records in the seven ACS county migration balance workbooks. The derived tables preserve 733,708 unavailable cells as blanks and retain 71,617 records with a noncounty endpoint. All coded county endpoints matched the available 2015–2020 survey-end rosters; no 2014 roster was available. Local reconstruction and manifest checks passed. No new download or owner action was needed.
 
-Configured run cap $100.0; cumulative project cap $300.0; remaining estimated allowance $53.986324.
+Configured run cap $100.0; cumulative project cap $300.0; remaining estimated allowance $53.174915.
 
 **Next action**
 
-Parse the saved county-pair workbooks into long tables, verify reconstruction against the originals, and check geographic identifiers and source markers across all records.
+Parse the seven previous-residence total-flow workbooks, then the seven characteristic-specific workbooks, preserving their distinct suppression rules.
 
 <!-- substancenet-supervisor-status:end -->
