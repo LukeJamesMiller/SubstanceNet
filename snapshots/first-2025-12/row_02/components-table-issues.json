@@ -1,0 +1,153 @@
+{
+  "tables": {
+    "2015": {
+      "original": "co-est2015-alldata.csv",
+      "sha256": "db83e6a598301e8e7fd6e5b0ed71e73c8e4f700540f54af62a2efd7020942af2",
+      "records": {
+        "state": 51,
+        "county": 3142
+      },
+      "measure_cells": {
+        "observed": 296949
+      },
+      "geo_vintage": "2015",
+      "county_codes_outside_boundary_year_roster": []
+    },
+    "2016": {
+      "original": "co-est2016-alldata.csv",
+      "sha256": "51550f951cd08c8e3b49d994f66eea1c3aa86db729dc199105e555e101c94125",
+      "records": {
+        "state": 51,
+        "county": 3142
+      },
+      "measure_cells": {
+        "observed": 348037
+      },
+      "geo_vintage": "2016",
+      "county_codes_outside_boundary_year_roster": []
+    },
+    "2017": {
+      "original": "co-est2017-alldata.csv",
+      "sha256": "2fe7b96731d62def805de3616fcdbf30be008c17aefa12de751e0f04136f818b",
+      "records": {
+        "state": 51,
+        "county": 3142
+      },
+      "measure_cells": {
+        "observed": 399125
+      },
+      "geo_vintage": "2017",
+      "county_codes_outside_boundary_year_roster": []
+    },
+    "2018": {
+      "original": "co-est2018-alldata.csv",
+      "sha256": "53735dd399c4b2bf667e82e5f5605146286bf0e486d43e897a83fe1b05eb802d",
+      "records": {
+        "state": 51,
+        "county": 3142
+      },
+      "measure_cells": {
+        "observed": 450213
+      },
+      "geo_vintage": "2018",
+      "county_codes_outside_boundary_year_roster": []
+    },
+    "2019": {
+      "original": "co-est2019-alldata.csv",
+      "sha256": "654032fbb805bc9a7c124ba04ad47e170f5d9dc9d4974a73edfc20598fde77d8",
+      "records": {
+        "state": 51,
+        "county": 3142
+      },
+      "measure_cells": {
+        "observed": 501301
+      },
+      "geo_vintage": "2019",
+      "county_codes_outside_boundary_year_roster": []
+    },
+    "2020": {
+      "original": "co-est2020-alldata.csv",
+      "sha256": "983708e1b68c8e7c4ecbef4d45137bea34ee286abe07662ccc0d6dfc6411fe83",
+      "records": {
+        "state": 51,
+        "county": 3143
+      },
+      "measure_cells": {
+        "observed": 552560,
+        "area_not_yet_formed": 2
+      },
+      "geo_vintage": "2020",
+      "county_codes_outside_boundary_year_roster": []
+    },
+    "2021": {
+      "original": "co-est2021-alldata.csv",
+      "sha256": "684883133405a88edbd43156382ccd7771fe1d6608b7ea1b992cb28bb6d31c83",
+      "records": {
+        "state": 51,
+        "county": 3143
+      },
+      "measure_cells": {
+        "observed": 89432
+      },
+      "geo_vintage": "2020",
+      "county_codes_outside_boundary_year_roster": []
+    },
+    "2022": {
+      "original": "co-est2022-alldata.csv",
+      "sha256": "dc531340e127d323319100fd4eeb36ba5a25a3d067d3e6c63de1c0e187016cfa",
+      "records": {
+        "state": 51,
+        "county": 3144
+      },
+      "measure_cells": {
+        "observed": 140580
+      },
+      "geo_vintage": "2022",
+      "county_codes_outside_boundary_year_roster": []
+    },
+    "2023": {
+      "original": "co-est2023-alldata.csv",
+      "sha256": "38dd59c70ef8067a3d476b6f5039e60f288e2d492015525ba9711faffd12c418",
+      "records": {
+        "state": 51,
+        "county": 3144
+      },
+      "measure_cells": {
+        "observed": 191700
+      },
+      "geo_vintage": "2023",
+      "county_codes_outside_boundary_year_roster": []
+    },
+    "2024": {
+      "original": "co-est2024-alldata.csv",
+      "sha256": "abcc8720d669e793bbfdcd440eeec37a78db3b452adbe4ccd1eadf7c72b522b9",
+      "records": {
+        "state": 51,
+        "county": 3144
+      },
+      "measure_cells": {
+        "observed": 242820
+      },
+      "geo_vintage": "2024",
+      "county_codes_outside_boundary_year_roster": []
+    },
+    "2025": {
+      "original": "co-est2025-alldata.csv",
+      "sha256": "4f5a499d851e2cb48fd7a5405e5a9235453a8a66933657aacd10df0e264f35d5",
+      "records": {
+        "state": 51,
+        "county": 3144
+      },
+      "measure_cells": {
+        "observed": 293940
+      },
+      "geo_vintage": "2025",
+      "county_codes_outside_boundary_year_roster": []
+    }
+  },
+  "flags": {
+    "area_not_yet_formed": "X denotes an area formed after the 2010 Census. No census count or numeric value is supplied."
+  },
+  "timing": "Stock dates, population-change endpoints and component reference intervals follow the individual record layouts. Rates are per thousand, not counts.",
+  "geography": "State records are not counties. Each layout identifies the boundary year. Vintage 2021 uses January 1, 2020 geography."
+}
