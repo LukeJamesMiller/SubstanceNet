@@ -500,5 +500,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 18,
+    "completed_utc": "2026-12-04T15:32:59.875091+00:00",
+    "status": "continue",
+    "work_category": "collection",
+    "source_rows": [
+      56
+    ],
+    "detail": "Staged all 60 inventoried 2017 LEHD origin-destination files for Florida, Georgia, Hawaii, Iowa, and Idaho. All publisher checksums, local compressed hashes, sizes, and record-format checks passed. The batch contains 314,334,351 compressed bytes and 50,978,466 records across overlapping job types. In total, 156 of 4,764 inventoried files are staged. None is a published Release asset; Q-038 blocks upload, not collection.",
+    "elapsed_seconds": 376.982,
+    "api_calls": 6,
+    "model_cost_usd": 0.5133252,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 15.2623608,
+      "project_usd": 323.3411008,
+      "remaining_usd": 84.7376392,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

@@ -41,22 +41,22 @@
 
 - **State:** running
 - **Run:** 20261204T135333Z-0ab42e79
-- **Updated (UTC):** 2026-12-04T15:26:40.888040+00:00
-- **Completed work units:** 17
+- **Updated (UTC):** 2026-12-04T15:32:59.875091+00:00
+- **Completed work units:** 18
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 17 includes this checkpoint. Earlier publication operations: 18.
+- **Ordinary work published:** The normal checked publication for unit 18 includes this checkpoint. Earlier publication operations: 19.
 - **Run report path:** results/20261204T135333Z-0ab42e79.md
-- **Run API estimate:** $14.749036
-- **Project API estimate:** $322.827776
+- **Run API estimate:** $15.262361
+- **Project API estimate:** $323.341101
 
 **Reason**
 
-Staged all three Q4 2025 CMS Provider of Services CSVs: 352,767,462 bytes and 807,093 records. Each file matched its publisher-reported size and passed local hash and CSV checks. The files are staged, not published; Q-038 blocks Release uploads. The Q3 2025 QIES request returned HTTP 429, and no file was recorded for it.
+Staged all 60 inventoried 2017 LEHD origin-destination files for Florida, Georgia, Hawaii, Iowa, and Idaho. All publisher checksums, local compressed hashes, sizes, and record-format checks passed. The batch contains 314,334,351 compressed bytes and 50,978,466 records across overlapping job types. In total, 156 of 4,764 inventoried files are staged. None is a published Release asset; Q-038 blocks upload, not collection.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $85.250964.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $84.737639.
 
 **Next action**
 
-Continue LEHD staging while CMS is idle, then resume the remaining CMS quarters with rate-limit backoff.
+Stage the next inventoried LEHD workplace groups and continue FHWA highway geometry collection from the saved cursors.
 
 <!-- substancenet-supervisor-status:end -->
