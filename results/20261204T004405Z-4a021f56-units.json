@@ -404,5 +404,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 15,
+    "completed_utc": "2026-12-04T02:20:20.729773+00:00",
+    "status": "continue",
+    "work_category": "collection",
+    "source_rows": [
+      2
+    ],
+    "detail": "Collected eight historical Census county demographic files totaling 1,239,204,982 bytes and 5,313,863 records. All eight originals passed credential screening and reassembled to their recorded hashes. All county identifiers matched the reference rosters checked. The 4,408 published X cells were preserved, not treated as zeros or suppressed counts. Row 2 remains partial.",
+    "elapsed_seconds": 271.772,
+    "api_calls": 16,
+    "model_cost_usd": 1.417796,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 300.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 19.7631836,
+      "project_usd": 258.454218,
+      "remaining_usd": 41.545781999999974,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

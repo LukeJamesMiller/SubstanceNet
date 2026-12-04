@@ -316,22 +316,22 @@ All eight Deferred rows await new official routes or changed access. No individu
 
 - **State:** running
 - **Run:** 20261204T004405Z-4a021f56
-- **Updated (UTC):** 2026-12-04T02:14:36.317749+00:00
-- **Completed work units:** 14
+- **Updated (UTC):** 2026-12-04T02:20:20.729773+00:00
+- **Completed work units:** 15
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 14 includes this checkpoint. Earlier publication operations: 13.
+- **Ordinary work published:** The normal checked publication for unit 15 includes this checkpoint. Earlier publication operations: 14.
 - **Run report path:** results/20261204T004405Z-4a021f56.md
-- **Run API estimate:** $18.345388
-- **Project API estimate:** $257.036422
+- **Run API estimate:** $19.763184
+- **Project API estimate:** $258.454218
 
 **Reason**
 
-Collected five national Census county demographic files for Vintages 2021–2025. The 373,093,414 original bytes contain 1,493,343 county-date-age records. Every county identifier matched its vintage roster, and no explicit suppression marker appeared. The split Vintage 2025 file reassembled to its original SHA-256. All 94 row 2 files passed scoped manifest checks. Long-table reconstruction remains outstanding.
+Collected eight historical Census county demographic files totaling 1,239,204,982 bytes and 5,313,863 records. All eight originals passed credential screening and reassembled to their recorded hashes. All county identifiers matched the reference rosters checked. The 4,408 published X cells were preserved, not treated as zeros or suppressed counts. Row 2 remains partial.
 
-Configured run cap $100.0; cumulative project cap $300.0; remaining estimated allowance $42.963578.
+Configured run cap $100.0; cumulative project cap $300.0; remaining estimated allowance $41.545782.
 
 **Next action**
 
-Collect the 2010-based county demographic releases, including the predecessor, and the separate 2010–2020 intercensal series through the approved Census bulk-file route.
+Collect the separate county and Puerto Rico municipio age-and-sex products through the approved Census bulk-file route, then build and verify the row 2 long tables.
 
 <!-- substancenet-supervisor-status:end -->
