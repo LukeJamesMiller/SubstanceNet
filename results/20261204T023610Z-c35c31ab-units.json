@@ -984,5 +984,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 35,
+    "completed_utc": "2026-12-04T04:34:43.834391+00:00",
+    "status": "continue",
+    "work_category": "mixed",
+    "source_rows": [
+      44
+    ],
+    "detail": "Collected nine HUD Point-in-Time reports for the District of Columbia covering January 2017\u20132025 (1,084,181 original bytes). Reconstructed all 72 household and person summary cells, retaining HUD\u2019s 2021 completeness warning and its 2025 change in how Safe Haven programs are classified. The scoped manifest check passed for 22 files. National coverage remains incomplete.",
+    "elapsed_seconds": 87.614,
+    "api_calls": 13,
+    "model_cost_usd": 1.3203048,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 43.7965556,
+      "project_usd": 302.2507736,
+      "remaining_usd": 56.2034444,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

@@ -326,22 +326,22 @@ All eight Deferred rows await new official routes or changed access. No individu
 
 - **State:** running
 - **Run:** 20261204T023610Z-c35c31ab
-- **Updated (UTC):** 2026-12-04T04:33:14.029114+00:00
-- **Completed work units:** 34
+- **Updated (UTC):** 2026-12-04T04:34:43.834391+00:00
+- **Completed work units:** 35
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 34 includes this checkpoint. Earlier publication operations: 34.
+- **Ordinary work published:** The normal checked publication for unit 35 includes this checkpoint. Earlier publication operations: 35.
 - **Run report path:** results/20261204T023610Z-c35c31ab.md
-- **Run API estimate:** $42.476251
-- **Project API estimate:** $300.930469
+- **Run API estimate:** $43.796556
+- **Project API estimate:** $302.250774
 
 **Reason**
 
-Verified the five FY 2020 HUD Fair Market Rent bedroom headings against the printed Federal Register notice. All six area names and 30 amounts matched. Rebuilt the 540-cell rent table and verified all 26 row-40 manifest entries. National base schedules remain absent.
+Collected nine HUD Point-in-Time reports for the District of Columbia covering January 2017–2025 (1,084,181 original bytes). Reconstructed all 72 household and person summary cells, retaining HUD’s 2021 completeness warning and its 2025 change in how Safe Haven programs are classified. The scoped manifest check passed for 22 files. National coverage remains incomplete.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $57.523749.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $56.203444.
 
 **Next action**
 
-Collect HUD Point-in-Time reports through the verified District of Columbia routes, then use annual Continuum of Care rosters to identify the remaining reports.
+Parse the remaining subgroup tables, preserving HUD’s exclusion markers, and use annual Continuum of Care rosters to inventory reports outside the District of Columbia.
 
 <!-- substancenet-supervisor-status:end -->
