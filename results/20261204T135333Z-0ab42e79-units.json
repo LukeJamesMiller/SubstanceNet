@@ -63,5 +63,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 3,
+    "completed_utc": "2026-12-04T14:02:19.592792+00:00",
+    "status": "continue",
+    "work_category": "mixed",
+    "source_rows": [
+      14
+    ],
+    "detail": "Integrated the two authorized CDC originals and reconstructed all eight published fields for 18,864 county-years from 2019\u20132024. Preserved all 356 unavailable rates without treating them as zeros or suppressions. The scoped manifest and sidecar checks passed for all 19 row 14 files. The pre-2017 predecessor remains unverified, and the supplied map contains no 2025 observations.",
+    "elapsed_seconds": 87.967,
+    "api_calls": 9,
+    "model_cost_usd": 0.7665468,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 4.7339228,
+      "project_usd": 312.8126628,
+      "remaining_usd": 95.2660772,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

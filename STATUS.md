@@ -30,22 +30,22 @@ No question is open. The [eight December 4 handoff originals](manual/packages/co
 
 - **State:** running
 - **Run:** 20261204T135333Z-0ab42e79
-- **Updated (UTC):** 2026-12-04T14:00:49.793739+00:00
-- **Completed work units:** 2
+- **Updated (UTC):** 2026-12-04T14:02:19.592792+00:00
+- **Completed work units:** 3
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 2 includes this checkpoint. Earlier publication operations: 2.
+- **Ordinary work published:** The normal checked publication for unit 3 includes this checkpoint. Earlier publication operations: 3.
 - **Run report path:** results/20261204T135333Z-0ab42e79.md
-- **Run API estimate:** $3.967376
-- **Project API estimate:** $312.046116
+- **Run API estimate:** $4.733923
+- **Project API estimate:** $312.812663
 
 **Reason**
 
-Completed and published repository-organization-001. All 11 relocated handoff files matched their prior Git blobs, all 61 access records resolved, and all 37 owner rulings were preserved verbatim. The affected snapshot manifests passed local hash checks. No observations were redownloaded or reparsed. The first snapshot contains files for 41 of 52 selected sources; collection is not complete.
+Integrated the two authorized CDC originals and reconstructed all eight published fields for 18,864 county-years from 2019–2024. Preserved all 356 unavailable rates without treating them as zeros or suppressions. The scoped manifest and sidecar checks passed for all 19 row 14 files. The pre-2017 predecessor remains unverified, and the supplied map contains no 2025 observations.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $96.032624.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $95.266077.
 
 **Next action**
 
-Integrate the registered CDC county dispensing JSON for 2019–2024 under Q-037, verify its derived table against the original, then process the CBP and Eviction Lab handoffs. No owner action is needed.
+Integrate and validate the two historical CBP seizure CSVs and their data dictionary for row 23, then process the separate Eviction Lab proprietary counts and documentation for row 45.
 
 <!-- substancenet-supervisor-status:end -->
