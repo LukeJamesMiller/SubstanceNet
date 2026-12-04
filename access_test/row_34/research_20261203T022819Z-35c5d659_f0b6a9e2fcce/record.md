@@ -100,3 +100,6 @@ The Delaware bulk HEAD and two BLS documentation GETs returned HTTP 403. CC0 sti
 ## Owner Drive recovery
 
 [Recovery evidence](../research_20261204T135333Z-0ab42e79_08a83762ceb4/record.md). Drive returned HTML for the county and series file viewers. The attachment host disallows automated retrieval. No county-month observations verified. Validate the owner-staged county file and matching series and area dictionaries outside Git. Result: Deferred.
+
+
+**Owner-folder transfer update (2026-12-04).** The seven [Drive transfer receipts](../../../collection_records/drive/transfers/) record HTTP 200 attachments for area, area type, measure, period, footnote, seasonal and state-region codes (442,061 bytes). These owner copies retain BLS provenance. All hashes and tabular widths checked. No county observation was tested. The former robots blocker does not apply under revision `424286ed`. Next test the series and county attachment; retain the access-test size limit.

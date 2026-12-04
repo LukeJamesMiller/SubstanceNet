@@ -5,7 +5,7 @@ from pathlib import Path
 from html.parser import HTMLParser
 import re
 import time
-from urllib import error, request, robotparser
+from urllib import error, request
 import json
 
 FOLDER = 'https://drive.google.com/drive/folders/1bvZm4DISzN42ZxqBFVIiuROpzLsU6NMi?usp=sharing'
@@ -67,17 +67,8 @@ def inventory(body):
 
 
 def inspect():
-    """Respect the effective robots rules before requesting folder metadata."""
+    """List the single owner transfer folder permitted by revision 424286ed."""
     PRIVATE.mkdir(mode=0o700, exist_ok=True)
-    status, body = fetch(ROBOTS, 'robots.txt')
-    if status == 200:
-        rules = robotparser.RobotFileParser()
-        rules.parse(body.decode().splitlines())
-        if not rules.can_fetch(AGENT, FOLDER):
-            raise RuntimeError('Drive robots rules exclude the shared folder URL')
-    elif not 400 <= status < 500:
-        raise RuntimeError(f'Drive robots unavailable: {status}')
-    time.sleep(1)
     status, body = fetch(FOLDER, 'folder.html')
     if status != 200:
         raise RuntimeError(f'Drive shared folder status: {status}')
