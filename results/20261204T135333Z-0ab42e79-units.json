@@ -529,5 +529,35 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 19,
+    "completed_utc": "2026-12-04T15:35:57.867726+00:00",
+    "status": "continue",
+    "work_category": "collection",
+    "source_rows": [
+      29,
+      59
+    ],
+    "detail": "Collected and verified 80,000 additional May 2024 highway segments and 32,000 August 2025 segments. The snapshot now holds 91,000 of 491,605 May segments and 36,600 of 492,005 August segments. All 320 new pages retain their original vintage metadata. The separate CMS Q3 2025 Provider of Services request again returned HTTP 429; no file was registered.",
+    "elapsed_seconds": 174.901,
+    "api_calls": 8,
+    "model_cost_usd": 0.4104724,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 15.6728332,
+      "project_usd": 323.7515732,
+      "remaining_usd": 84.3271668,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

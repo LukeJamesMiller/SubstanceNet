@@ -41,22 +41,22 @@
 
 - **State:** running
 - **Run:** 20261204T135333Z-0ab42e79
-- **Updated (UTC):** 2026-12-04T15:32:59.875091+00:00
-- **Completed work units:** 18
+- **Updated (UTC):** 2026-12-04T15:35:57.867726+00:00
+- **Completed work units:** 19
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 18 includes this checkpoint. Earlier publication operations: 19.
+- **Ordinary work published:** The normal checked publication for unit 19 includes this checkpoint. Earlier publication operations: 20.
 - **Run report path:** results/20261204T135333Z-0ab42e79.md
-- **Run API estimate:** $15.262361
-- **Project API estimate:** $323.341101
+- **Run API estimate:** $15.672833
+- **Project API estimate:** $323.751573
 
 **Reason**
 
-Staged all 60 inventoried 2017 LEHD origin-destination files for Florida, Georgia, Hawaii, Iowa, and Idaho. All publisher checksums, local compressed hashes, sizes, and record-format checks passed. The batch contains 314,334,351 compressed bytes and 50,978,466 records across overlapping job types. In total, 156 of 4,764 inventoried files are staged. None is a published Release asset; Q-038 blocks upload, not collection.
+Collected and verified 80,000 additional May 2024 highway segments and 32,000 August 2025 segments. The snapshot now holds 91,000 of 491,605 May segments and 36,600 of 492,005 August segments. All 320 new pages retain their original vintage metadata. The separate CMS Q3 2025 Provider of Services request again returned HTTP 429; no file was registered.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $84.737639.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $84.327167.
 
 **Next action**
 
-Stage the next inventoried LEHD workplace groups and continue FHWA highway geometry collection from the saved cursors.
+Resume both highway layers from their saved object-ID cursors. Leave the throttled CMS address idle pending changed access.
 
 <!-- substancenet-supervisor-status:end -->
