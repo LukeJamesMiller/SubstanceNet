@@ -1,0 +1,518 @@
+[
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/co/od/co_od_aux_JT00_2017.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T15:20:34.596573+00:00",
+    "sha256": "6acf98b59da2cb0f01cf16e2c6b2cf6f6b0d0cc0822b29e4ccdd31a2ed2effc3",
+    "file_name": "co_od_aux_JT00_2017.csv.gz",
+    "file_bytes": 394016,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nCO (Colorado)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2017-01-01",
+    "coverage_end": "2017-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "34d83e0c30624a7999fe2434aacd9782a625928e"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Thu, 30 Mar 2023 22:59:46 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/co/od/co_od_aux_JT00_2017.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T15:20:32.596788+00:00",
+    "publisher_checksum_file_sha256": "dc27d9080986761ef4269d15e699bc37001d1b3189406be25d581447980b7b9f",
+    "publisher_checksum_decompressed_sha256": "734f25139083eacd05836f7b832df19a8f451e6b1ab0d3b4f59f7985d7f8412d",
+    "block_pair_records": 42575,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2017/co_od_aux_JT00_2017.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/co/od/co_od_aux_JT01_2017.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T15:20:38.597556+00:00",
+    "sha256": "0e166539dca5e8c51054eb1f9a62e3787c06f4c7bfeefeda48bdb620efa26589",
+    "file_name": "co_od_aux_JT01_2017.csv.gz",
+    "file_bytes": 355529,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nCO (Colorado)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2017-01-01",
+    "coverage_end": "2017-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "34d83e0c30624a7999fe2434aacd9782a625928e"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Thu, 30 Mar 2023 22:59:47 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/co/od/co_od_aux_JT01_2017.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T15:20:36.784680+00:00",
+    "publisher_checksum_file_sha256": "b64d29d73c834656329c49b3f0c907136d079c6a087849e812b4b0156308fb93",
+    "publisher_checksum_decompressed_sha256": "7fc00f174e03e016901b849d8df911a08fdedaa3e84b8335b17827bb0e804445",
+    "block_pair_records": 38196,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2017/co_od_aux_JT01_2017.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/co/od/co_od_aux_JT02_2017.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T15:20:42.597616+00:00",
+    "sha256": "b4f3ac2d39d6db1d823b2ddc926cafaf78a394f82d03e10daf63f3f7aa404287",
+    "file_name": "co_od_aux_JT02_2017.csv.gz",
+    "file_bytes": 357085,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nCO (Colorado)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2017-01-01",
+    "coverage_end": "2017-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "34d83e0c30624a7999fe2434aacd9782a625928e"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Thu, 30 Mar 2023 22:59:49 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/co/od/co_od_aux_JT02_2017.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T15:20:40.734128+00:00",
+    "publisher_checksum_file_sha256": "56cfcb7810805c66fcb38c85e2f4b94b8a92cfcab52c7eb8d0ba1c633f220a2c",
+    "publisher_checksum_decompressed_sha256": "aa643f71e90aa6f0c66d2890ae866661a82a1c5aa083bf5d4665831025b2c9ad",
+    "block_pair_records": 38104,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2017/co_od_aux_JT02_2017.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/co/od/co_od_aux_JT03_2017.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T15:20:46.598293+00:00",
+    "sha256": "dad30a1e350fba567499656bd1a2dfb8574b2baef499055f3901cbc649e447e2",
+    "file_name": "co_od_aux_JT03_2017.csv.gz",
+    "file_bytes": 321578,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nCO (Colorado)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2017-01-01",
+    "coverage_end": "2017-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "34d83e0c30624a7999fe2434aacd9782a625928e"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Thu, 30 Mar 2023 22:59:50 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/co/od/co_od_aux_JT03_2017.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T15:20:44.702960+00:00",
+    "publisher_checksum_file_sha256": "6c55441f42524bfb4c3ec40bcfbbeab69a51e7405d4a294f1f42d8ad0b249645",
+    "publisher_checksum_decompressed_sha256": "49a0df322cb1672defa61932af4b3673a4aa2eb906d053e9ae1c16a52c77e5dc",
+    "block_pair_records": 34089,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2017/co_od_aux_JT03_2017.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/co/od/co_od_aux_JT04_2017.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T15:20:50.595641+00:00",
+    "sha256": "fa6c49537bfb1c6971064b2fe4e3a0a965d5d9e7b812b3d368862a2029b83b2e",
+    "file_name": "co_od_aux_JT04_2017.csv.gz",
+    "file_bytes": 4104,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nCO (Colorado)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2017-01-01",
+    "coverage_end": "2017-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "34d83e0c30624a7999fe2434aacd9782a625928e"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Thu, 30 Mar 2023 22:59:50 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/co/od/co_od_aux_JT04_2017.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T15:20:48.714740+00:00",
+    "publisher_checksum_file_sha256": "3f4ac2f39160ad9c31c89c25e6cf34a21ea4a2b741fe7582c3d9ef82c7a216f5",
+    "publisher_checksum_decompressed_sha256": "0437ae39ec8549ac7e864b8eabfb36bba3931350c269301f947a6c6f80644edc",
+    "block_pair_records": 371,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2017/co_od_aux_JT04_2017.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/co/od/co_od_aux_JT05_2017.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T15:20:54.597049+00:00",
+    "sha256": "e59d35e5e4d2a3689c5b912dd12690acc18d5ea9b83352f390535dbbaa54afba",
+    "file_name": "co_od_aux_JT05_2017.csv.gz",
+    "file_bytes": 4074,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nCO (Colorado)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2017-01-01",
+    "coverage_end": "2017-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "34d83e0c30624a7999fe2434aacd9782a625928e"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Thu, 30 Mar 2023 22:59:50 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/co/od/co_od_aux_JT05_2017.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T15:20:52.597663+00:00",
+    "publisher_checksum_file_sha256": "3afac63e3b9e1e0316d773d5c08133b4c56c2c065c89a6b752fe5c6579338a36",
+    "publisher_checksum_decompressed_sha256": "c336df3c2003341269c7fd562c8bb793733527b3902ae619819071c967423736",
+    "block_pair_records": 369,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2017/co_od_aux_JT05_2017.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/co/od/co_od_main_JT00_2017.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T15:20:58.595471+00:00",
+    "sha256": "bb2daa37471a193f229a41ac48d20eafac0e0ab8e505f26b893b53ea0bb45859",
+    "file_name": "co_od_main_JT00_2017.csv.gz",
+    "file_bytes": 13597733,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nCO (Colorado)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2017-01-01",
+    "coverage_end": "2017-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "34d83e0c30624a7999fe2434aacd9782a625928e"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Thu, 30 Mar 2023 23:00:47 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/co/od/co_od_main_JT00_2017.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T15:20:56.599973+00:00",
+    "publisher_checksum_file_sha256": "bf22eff1b89c32a7df95ca1baf9b519362f91dd423ef2ce02b6f465c2277ef34",
+    "publisher_checksum_decompressed_sha256": "462478532d300bd4cf1d6489cd423e9ade07134fadf4bb35f076d67d4b2f9b4e",
+    "block_pair_records": 2296775,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2017/co_od_main_JT00_2017.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/co/od/co_od_main_JT01_2017.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T15:21:07.279348+00:00",
+    "sha256": "3656ce13beb206572797eaf1680463e540045516c47bfb1cf6fb29e7a43a4378",
+    "file_name": "co_od_main_JT01_2017.csv.gz",
+    "file_bytes": 12724470,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nCO (Colorado)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2017-01-01",
+    "coverage_end": "2017-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "34d83e0c30624a7999fe2434aacd9782a625928e"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Thu, 30 Mar 2023 23:01:51 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/co/od/co_od_main_JT01_2017.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T15:21:07.229392+00:00",
+    "publisher_checksum_file_sha256": "78f3ff6fa9c73e6e64e84bdd6e53845e6b83dfc067871a38ca8a5418edb0201d",
+    "publisher_checksum_decompressed_sha256": "57ffe8041ca3ef8e2c1260238270ac4e83bd50ce107063c90ef3b8e99dbf6802",
+    "block_pair_records": 2149134,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2017/co_od_main_JT01_2017.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/co/od/co_od_main_JT02_2017.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T15:21:14.700671+00:00",
+    "sha256": "5207e7e70c6f8235924ad0e3fd1ab6266322cbde6fcc9c7b9b1973a705cd31f5",
+    "file_name": "co_od_main_JT02_2017.csv.gz",
+    "file_bytes": 12160698,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nCO (Colorado)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2017-01-01",
+    "coverage_end": "2017-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "34d83e0c30624a7999fe2434aacd9782a625928e"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Thu, 30 Mar 2023 23:02:51 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/co/od/co_od_main_JT02_2017.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T15:21:14.650874+00:00",
+    "publisher_checksum_file_sha256": "18b457330fdf37110d405130c03e04d77d1b55b3c1d0eb75972a385fe56d9aca",
+    "publisher_checksum_decompressed_sha256": "f692c8b826f1ae48d6f981127dd49e398305dfd3c2a34cebd1229631d42cc74c",
+    "block_pair_records": 2023802,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2017/co_od_main_JT02_2017.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/co/od/co_od_main_JT03_2017.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T15:21:21.971313+00:00",
+    "sha256": "16121d46563a792e7f0ea691bdcd2fea5e84db437c0ccc446aa9beb3f77b7561",
+    "file_name": "co_od_main_JT03_2017.csv.gz",
+    "file_bytes": 11356140,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nCO (Colorado)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2017-01-01",
+    "coverage_end": "2017-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "34d83e0c30624a7999fe2434aacd9782a625928e"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Thu, 30 Mar 2023 23:03:47 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/co/od/co_od_main_JT03_2017.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T15:21:21.920983+00:00",
+    "publisher_checksum_file_sha256": "0a373522b8be84533cb231874f12ac86f0c2e70ccb118ddb2de25d8ad3b0a80f",
+    "publisher_checksum_decompressed_sha256": "55f27791bc7276d625a81c8231c137a558acf933bd50410dda368d3c560c994a",
+    "block_pair_records": 1888025,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2017/co_od_main_JT03_2017.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/co/od/co_od_main_JT04_2017.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T15:21:28.965182+00:00",
+    "sha256": "8a65edbd18d9d397ebf9944f7e35cb6718d89ab7406e43098dc651cba95f2ee5",
+    "file_name": "co_od_main_JT04_2017.csv.gz",
+    "file_bytes": 124370,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nCO (Colorado)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2017-01-01",
+    "coverage_end": "2017-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "34d83e0c30624a7999fe2434aacd9782a625928e"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Thu, 30 Mar 2023 23:03:58 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/co/od/co_od_main_JT04_2017.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T15:21:28.917748+00:00",
+    "publisher_checksum_file_sha256": "30ef4dc5f772703741b837171a905cc50bbec63784c0ce5ddbfb20fed6fef439",
+    "publisher_checksum_decompressed_sha256": "3906a4a2900e8581620e4203abd81fac873ea201aab0870ec4ecf701bad585cd",
+    "block_pair_records": 23018,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2017/co_od_main_JT04_2017.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/co/od/co_od_main_JT05_2017.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T15:21:32.966941+00:00",
+    "sha256": "e5fd679be5395fc5141b92dffb4bb73c885cfcabccbbec00d41fc78269bbec09",
+    "file_name": "co_od_main_JT05_2017.csv.gz",
+    "file_bytes": 123424,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nCO (Colorado)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2017-01-01",
+    "coverage_end": "2017-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "34d83e0c30624a7999fe2434aacd9782a625928e"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Thu, 30 Mar 2023 23:03:58 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/co/od/co_od_main_JT05_2017.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T15:21:31.047260+00:00",
+    "publisher_checksum_file_sha256": "9da16a7cd99e6a28d97d386142dd76b9466c12876e46c65e5703983e04e5eb77",
+    "publisher_checksum_decompressed_sha256": "94c1df466037dd1bc2e6d21611e76cb34057130369b1dc9778a2cb6a28d52ac9",
+    "block_pair_records": 22840,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2017/co_od_main_JT05_2017.csv.gz"
+  }
+]
