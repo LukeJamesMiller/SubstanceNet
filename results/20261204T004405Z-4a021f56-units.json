@@ -143,5 +143,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 6,
+    "completed_utc": "2026-12-04T01:02:47.188592+00:00",
+    "status": "continue",
+    "work_category": "collection",
+    "source_rows": [
+      58
+    ],
+    "detail": "Collected seven Census county-to-county migration workbooks containing inflows, counterflows, net migration and gross migration for five-year periods ending in 2014\u20132020. The seven originals total 241,012,930 bytes. Integrity, sidecar and manifest checks passed. Sample checks across all 364 worksheets confirmed flow direction and margin-of-error headings. The 47 blank measure cells in the sampled records were not interpreted as zeros or suppressions.",
+    "elapsed_seconds": 103.121,
+    "api_calls": 11,
+    "model_cost_usd": 1.0849552,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 300.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 7.322642,
+      "project_usd": 246.0136764,
+      "remaining_usd": 53.98632359999999,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
