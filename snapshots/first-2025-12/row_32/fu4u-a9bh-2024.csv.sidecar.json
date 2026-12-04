@@ -1,0 +1,34 @@
+{
+  "source_row": 32,
+  "source_name": "CDC PLACES",
+  "source_address": "https://data.cdc.gov/api/v3/views/fu4u-a9bh/export.csv?accessType=DOWNLOAD",
+  "request": {
+    "accessType": "DOWNLOAD"
+  },
+  "retrieved_utc": "2026-12-04T00:35:17.994395+00:00",
+  "file_name": "fu4u-a9bh-2024.csv",
+  "file_bytes": 66276295,
+  "sha256": "710646e805aa7af92276ac9627b63c78532c81d799cb5db9ba647c015e24177c",
+  "release": "PLACES: Local Data for Better Health, County Data 2024 release",
+  "status_in_source": "modeled estimates",
+  "native_geography": "county and national summary records",
+  "native_time_step": "survey year",
+  "coverage_start": "2021",
+  "coverage_end": "2022",
+  "terms_file": {
+    "path": "access_test/row_32/research_20261203T022819Z-35c5d659_61f630071b82/evidence/profile-2024.body",
+    "sha256": "27ab8fd682c58289ab4fe7e94b4e0a0244ca476f0174a278082fe7e9e61d6871",
+    "accepted": false
+  },
+  "collector": {
+    "path": "collectors/cdc_places.py",
+    "commit": "de1697df916751be86f24db301df16308f962bdd"
+  },
+  "snapshot": "first-2025-12",
+  "manual_steps": "none",
+  "notes": "Source: Centers for Disease Control and Prevention, PLACES. No endorsement is implied.",
+  "records_by_survey_year": {
+    "2022": 216262,
+    "2021": 24624
+  }
+}
