@@ -314,22 +314,22 @@ All eight Deferred rows await new official routes or changed access. No individu
 
 - **State:** running
 - **Run:** 20261204T004405Z-4a021f56
-- **Updated (UTC):** 2026-12-04T00:55:19.613769+00:00
-- **Completed work units:** 3
+- **Updated (UTC):** 2026-12-04T00:57:45.632941+00:00
+- **Completed work units:** 4
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 3 includes this checkpoint. Earlier publication operations: 2.
+- **Ordinary work published:** The normal checked publication for unit 4 includes this checkpoint. Earlier publication operations: 3.
 - **Run report path:** results/20261204T004405Z-4a021f56.md
-- **Run API estimate:** $3.544836
-- **Project API estimate:** $242.235870
+- **Run API estimate:** $5.080188
+- **Project API estimate:** $243.771223
 
 **Reason**
 
-Reconstructed all 232,587 records in the ten Puerto Rico and Island Areas Census County Business Patterns files for 2014–2023. The derived tables preserve 259,858 suppressed zeros and 1,309,618 unavailable size-class cells without treating either as observed counts. Scoped integrity checks passed for all 54 row 38 files. The ten domestic files are collected but still need long-table parsing.
+Collected seven ACS county-to-county migration workbooks totaling 379,661,887 bytes. They cover pooled survey windows from 2010–2014 through the final 2016–2020 edition. All seven passed integrity and credential checks. Sample validation across all 364 jurisdiction sheets found one blank estimate and margin, which were preserved without assigning a cause. Full parsing and county roster checks remain pending.
 
-Configured run cap $100.0; cumulative project cap $300.0; remaining estimated allowance $57.764130.
+Configured run cap $100.0; cumulative project cap $300.0; remaining estimated allowance $56.228777.
 
 **Next action**
 
-Collect the approved ACS county-to-county migration releases through the final 2016–2020 edition under Q-025.
+Collect the distinct migration-flow characteristic tables linked from the 2010–2014 and 2011–2015 edition pages.
 
 <!-- substancenet-supervisor-status:end -->

@@ -85,5 +85,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 4,
+    "completed_utc": "2026-12-04T00:57:45.632941+00:00",
+    "status": "continue",
+    "work_category": "collection",
+    "source_rows": [
+      58
+    ],
+    "detail": "Collected seven ACS county-to-county migration workbooks totaling 379,661,887 bytes. They cover pooled survey windows from 2010\u20132014 through the final 2016\u20132020 edition. All seven passed integrity and credential checks. Sample validation across all 364 jurisdiction sheets found one blank estimate and margin, which were preserved without assigning a cause. Full parsing and county roster checks remain pending.",
+    "elapsed_seconds": 141.603,
+    "api_calls": 16,
+    "model_cost_usd": 1.5353527999999999,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 300.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 5.0801884,
+      "project_usd": 243.7712228,
+      "remaining_usd": 56.228777199999996,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
