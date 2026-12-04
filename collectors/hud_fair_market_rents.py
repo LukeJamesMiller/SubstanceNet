@@ -15,6 +15,8 @@ MANIFEST = 'manifest.json'
 POLICIES = ('row_08/evidence/govinfo-robots.txt', 'row_08/evidence/govinfo-policy.html',
             'row_05/evidence/hud-pub.pdf', 'row_05/evidence/hud-govern.pdf')
 BASE = 'https://www.govinfo.gov/content/pkg/FR-{date}/html/{number}.htm'
+PRINT_NOTICE = '2020-04996'
+PRINT_BASE = 'https://www.govinfo.gov/content/pkg/FR-{date}/pdf/{number}.pdf'
 # Publication dates and document numbers from the verified Federal Register inventory.
 NOTICES = [('2016-11-07','2016-26874',2017), ('2017-03-30','2017-06298',2017),
            ('2018-02-20','2018-03398',2018), ('2019-03-14','2019-04691',2019),
@@ -45,18 +47,25 @@ def collect(label, end_month):
     revision = subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
     metadata = json.loads(manifest.read_text()) if manifest.exists() else dict(snapshot=label,end_month=end_month,snapshot_date=datetime.now(UTC).date().isoformat(),files={})
     assert metadata['end_month'] == end_month
-    for date, number, fiscal_year in NOTICES:
+    # The 2020 HTML lacks a bedroom heading. Collect its printed table to resolve the units.
+    jobs = [(date, number, year, False) for date, number, year in NOTICES]
+    jobs.extend((date, number, year, True) for date, number, year in NOTICES if number == PRINT_NOTICE)
+    for date, number, fiscal_year, printed in jobs:
         if date[:7] > end_month:
             continue
-        address = BASE.format(date=date,number=number)
-        original = directory/(number+'.htm')
+        template = PRINT_BASE if printed else BASE
+        address = template.format(date=date,number=number)
+        original = directory/(number+('.pdf' if printed else '.htm'))
         if original.name in metadata['files']:
             assert digest(original.read_bytes()) == metadata['files'][original.name]
             continue
         assert not original.exists() and rules.can_fetch(USER_AGENT,address)
         body = download(address)
         retrieved = datetime.now(UTC).isoformat()
-        assert ('FR Doc No: '+number).encode() in body and b'DEPARTMENT OF HOUSING AND URBAN DEVELOPMENT' in body and b'Fair Market Rent' in body
+        if printed:
+            assert body.startswith(b'%PDF-') and b'%%EOF' in body[-256:]
+        else:
+            assert ('FR Doc No: '+number).encode() in body and b'DEPARTMENT OF HOUSING AND URBAN DEVELOPMENT' in body and b'Fair Market Rent' in body
         screen(body)
         receipt = dict(source_row=40,source_name=SOURCE,source_address=address,request='GET; no query',retrieved_utc=retrieved,sha256=digest(body),file_name=original.name,file_bytes=len(body),release=f'FY {fiscal_year}, Federal Register {date}, {number}',status_in_source='published notice',terms_file=policies,native_geography='HUD rent area as named; no inferred county code',native_time_step='federal fiscal year with within-year effective date',coverage_start=f'FY {fiscal_year}; see effective date in notice',coverage_end=f'FY {fiscal_year}',collector=dict(path=str(Path(__file__).relative_to(ROOT)),commit=revision),snapshot=label,manual_steps='none',notes='Source: U.S. Department of Housing and Urban Development, Federal Register. This is not the national base schedule.')
         original.write_bytes(body)
