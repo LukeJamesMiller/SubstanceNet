@@ -309,14 +309,14 @@ All eight Deferred rows await new official routes or changed access. No individu
 ## Supervisor Status
 
 - **State:** running
-- **Run:** 20261203T230425Z-a70d0066
-- **Updated (UTC):** 2026-12-03T23:04:26.814061+00:00
+- **Run:** 20261204T004405Z-4a021f56
+- **Updated (UTC):** 2026-12-04T00:44:06.427798+00:00
 - **Completed work units:** 0
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
 - **Ordinary work published:** No publication has been attempted in this run yet.
-- **Run report path:** results/20261203T230425Z-a70d0066.md
+- **Run report path:** results/20261204T004405Z-4a021f56.md
 - **Run API estimate:** $0.000000
-- **Project API estimate:** $187.139842
+- **Project API estimate:** $238.691034
 
 **Reason**
 
