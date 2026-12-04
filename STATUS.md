@@ -41,22 +41,22 @@
 
 - **State:** running
 - **Run:** 20261204T135333Z-0ab42e79
-- **Updated (UTC):** 2026-12-04T15:40:28.882746+00:00
-- **Completed work units:** 20
+- **Updated (UTC):** 2026-12-04T15:50:01.584527+00:00
+- **Completed work units:** 21
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 20 includes this checkpoint. Earlier publication operations: 21.
+- **Ordinary work published:** The normal checked publication for unit 21 includes this checkpoint. Earlier publication operations: 22.
 - **Run report path:** results/20261204T135333Z-0ab42e79.md
-- **Run API estimate:** $16.054055
-- **Project API estimate:** $324.132795
+- **Run API estimate:** $16.362942
+- **Project API estimate:** $324.441682
 
 **Reason**
 
-Collected and verified 120,000 additional May 2024 highway segments and 48,000 August 2025 segments. Each response retains its edition metadata and acknowledgment. Staged all 36 inventoried 2017 LEHD files for Illinois, Indiana, and Kansas; all publisher checksums and local size and hash checks passed. No request failed. Q-038 still blocks Release publication, not collection.
+Acquired all 491,605 inventoried May 2024 highway segments. The August 2025 snapshot now holds 204,600 of 492,005 segments. All new pages passed geometry, identifier, metadata and integrity checks. Staged and verified 84 additional 2017 LEHD files for seven states. They remain unpublished pending Q-038. No source request failed.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $83.945945.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $83.637058.
 
 **Next action**
 
-Resume highway collection from 211,000 of 491,605 May segments and 84,600 of 492,005 August segments. Continue staging the remaining LEHD workplace groups.
+Collect the remaining 287,405 August 2025 highway segments from the saved cursor and stage the next LEHD workplace groups. No additional May geometry download is needed.
 
 <!-- substancenet-supervisor-status:end -->
