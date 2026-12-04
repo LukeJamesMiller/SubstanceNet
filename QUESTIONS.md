@@ -720,7 +720,7 @@ Ruling: Use the three validated version 17 originals only. Cancel the request fo
 
 Acted on: 2026-12-03, 29ffead.
 
-## Q-036 (open)
+## Q-036 (ruled)
 
 Asked: 2026-12-04
 
@@ -734,9 +734,9 @@ Blocked: Collection of the second county file. No account or additional permissi
 
 Done meanwhile: Reconstructed the complete modeled-estimates CSV and verified its hash in both snapshots. No browser request or form submission was made for you.
 
-Ruling:
+Ruling:Approved, option (a). I will supply county_proprietary_2000_2018.csv, county_eviction_estimates_codebook.xlsx, and README_estimating_eviction.txt from Eviction Lab’s public directory, with their public addresses and retrieval times. Record this as an approved manual handoff. Once supplied, register the originals and collect the second county product under the applicable existing authorization, preserving its distinction from the modeled estimates. Continue other authorized work while the files are pending.
 
-## Q-037 (open)
+## Q-037 (ruled)
 
 Asked: 2026-12-04
 
@@ -750,4 +750,4 @@ Blocked: The 2019–2024 county dispensing observations. No new permission for u
 
 Done meanwhile: Collected and reconstructed the archived 2017 and 2018 tables. Both archive attachment paths for the 2020 table returned HTTP 404. The archived 2019 table with conflicting year labels was not used.
 
-Ruling:
+Ruling:Approved with a different official retrieval route. Use the unchanged CDC county-map JSON supplied in SubstanceNet_Collection_Handoff.zip, together with its source page and provenance. Its public address is https://www.cdc.gov/overdose-prevention/modules/rx-dispensing/county-opioid-dispensing.json. This covers the requested 2019–2024 county observations under Q-011. Preserve the original JSON, actual publication and retrieval dates, source notes, and unavailable-data markers. Any CSV generated from it must be labeled derived. Register the supplied originals and close the manual CSV handoff; no duplicate browser export or version comparison is required.
