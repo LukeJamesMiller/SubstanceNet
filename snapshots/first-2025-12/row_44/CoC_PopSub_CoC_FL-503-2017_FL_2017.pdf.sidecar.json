@@ -1,0 +1,40 @@
+{
+  "source_row": 44,
+  "source_name": "HUD Point-in-Time counts",
+  "source_address": "https://files.hudexchange.info/reports/published/CoC_PopSub_CoC_FL-503-2017_FL_2017.pdf",
+  "request": "GET; no query",
+  "retrieved_utc": "2026-12-04T14:30:26.519908+00:00",
+  "sha256": "0c64cb478c315b41848251e7d2df3268d46a31433dd613563f0cd9900c772799",
+  "file_name": "CoC_PopSub_CoC_FL-503-2017_FL_2017.pdf",
+  "file_bytes": 88700,
+  "release": "HUD 2017 Continuum of Care Homeless Assistance Programs",
+  "status_in_source": "not stated",
+  "terms_file": [
+    {
+      "path": "access_test/row_05/evidence/hud-pub.pdf",
+      "sha256": "a3c7695daad70e117c64d3522fe4855e1689ccde744e7dbe88258e7cecdf12f8",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_05/evidence/hud-govern.pdf",
+      "sha256": "27a2d9568da1953bcad8347d1ba7a635474bfd075627f595d7f8efe7cf329a9a",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_05/evidence/q003-file-robots.txt",
+      "sha256": "4b514fb988fff8c317dd2ad84f1f42e1f37f8cb16d62f0ddc88eb1c99ca68a18",
+      "accepted": false
+    }
+  ],
+  "native_geography": "Continuum of Care: FL-503",
+  "native_time_step": "annual single-night count",
+  "coverage_start": "2017-02-18",
+  "coverage_end": "2017-02-18",
+  "collector": {
+    "path": "collectors/hud_pit_regional.py",
+    "commit": "bdd95de3bae23099565e47d0c628bbd644579418"
+  },
+  "snapshot": "first-2025-12",
+  "manual_steps": "none",
+  "notes": "Source: U.S. Department of Housing and Urban Development. The count date and Continuum of Care identifier are printed in the report."
+}
