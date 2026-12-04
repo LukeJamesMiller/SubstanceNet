@@ -43,33 +43,35 @@ def collect(label, end_month):
     assert inventory['end_month'] == end_month
     revision = subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
     started = time.monotonic()
-    for offset in range(0,len(counties),LIMIT):
-        block = counties[offset:offset+LIMIT]
-        path = directory/f'hiv-diagnoses-overall-counties-{offset:04}.json'
-        if path.name in inventory['files']:
-            assert digest(path.read_bytes()) == inventory['files'][path.name]
-            continue
-        assert not path.exists()
-        race, sex, age, transmission = GROUP
-        selection = [INDICATOR,*block,*years,age,race,sex,transmission]
-        query = json.dumps({'VariableIDs':','.join(map(str,selection))},separators=(',',':'))
-        with urlopen(Request(API,data=query.encode(),headers=HEADERS),timeout=90) as response:
-            assert response.status == 200 and response.geturl() == API
-            body = response.read()
-        retrieved = datetime.now(UTC).isoformat()
-        screen(body)
-        rows = json.loads(body)['sourcedata']
-        assert rows and all(len(record)==16 and record[0]==INDICATOR and record[1] in years and record[2] in block and record[4:8]==GROUP for record in rows)
-        assert len(rows) == len({(record[1],record[2]) for record in rows})
-        periods = {years[record[1]] for record in rows}
-        path.write_bytes(body)
-        sidecar = Path(str(path)+'.sidecar.json')
-        save_json(sidecar,dict(source_row=24,source_name='CDC AtlasPlus',source_address=API,request=query,retrieved_utc=retrieved,sha256=digest(body),file_name=path.name,file_bytes=len(body),release='CDC AtlasPlus live table',status_in_source='See year-specific technical notes; not uniform.',terms_file=notices,native_geography='county or county equivalent',native_time_step='annual',coverage_start=min(periods)+'-01-01',coverage_end=max(periods)+'-12-31',collector=dict(path=str(Path(__file__).relative_to(ROOT)),commit=revision),snapshot=label,manual_steps='none',notes=CREDIT,documentation=references))
-        for saved in (path,sidecar):
-            inventory['files'][saved.name] = digest(saved.read_bytes())
-        save_json(manifest,inventory)
-        print(f'{time.monotonic()-started:.1f}s: offset {offset}, {len(rows)} records',flush=True)
-        time.sleep(1.2)
+    # Annual requests bound the server work for this high-dimensional table.
+    for year_id in sorted(years):
+        for offset in range(0,len(counties),LIMIT):
+            block = counties[offset:offset+LIMIT]
+            path = directory/f'hiv-diagnoses-overall-{years[year_id]}-counties-{offset:04}.json'
+            if path.name in inventory['files']:
+                assert digest(path.read_bytes()) == inventory['files'][path.name]
+                continue
+            assert not path.exists()
+            race, sex, age, transmission = GROUP
+            selection = [INDICATOR,*block,year_id,age,race,sex,transmission]
+            query = json.dumps({'VariableIDs':','.join(map(str,selection))},separators=(',',':'))
+            with urlopen(Request(API,data=query.encode(),headers=HEADERS),timeout=90) as response:
+                assert response.status == 200 and response.geturl() == API
+                body = response.read()
+            retrieved = datetime.now(UTC).isoformat()
+            screen(body)
+            rows = json.loads(body)['sourcedata']
+            assert rows and all(len(record)==16 and record[0]==INDICATOR and record[1] == year_id and record[2] in block and record[4:8]==GROUP for record in rows)
+            assert len(rows) == len({(record[1],record[2]) for record in rows})
+            periods = {years[record[1]] for record in rows}
+            path.write_bytes(body)
+            sidecar = Path(str(path)+'.sidecar.json')
+            save_json(sidecar,dict(source_row=24,source_name='CDC AtlasPlus',source_address=API,request=query,retrieved_utc=retrieved,sha256=digest(body),file_name=path.name,file_bytes=len(body),release='CDC AtlasPlus live table',status_in_source='See year-specific technical notes; not uniform.',terms_file=notices,native_geography='county or county equivalent',native_time_step='annual',coverage_start=min(periods)+'-01-01',coverage_end=max(periods)+'-12-31',collector=dict(path=str(Path(__file__).relative_to(ROOT)),commit=revision),snapshot=label,manual_steps='none',notes=CREDIT,documentation=references))
+            for saved in (path,sidecar):
+                inventory['files'][saved.name] = digest(saved.read_bytes())
+            save_json(manifest,inventory)
+            print(f'{time.monotonic()-started:.1f}s: offset {offset}, {len(rows)} records',flush=True)
+            time.sleep(1.2)
 
 
 if __name__ == '__main__':
