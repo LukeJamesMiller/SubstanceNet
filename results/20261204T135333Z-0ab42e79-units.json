@@ -267,5 +267,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 10,
+    "completed_utc": "2026-12-04T14:58:28.999311+00:00",
+    "status": "continue",
+    "work_category": "mixed",
+    "source_rows": [
+      44
+    ],
+    "detail": "Collected 383 new HUD Point-in-Time reports for 2022. Including DC, 384 of 386 roster-derived addresses yielded reports; NH-50x and ZZ-999 returned HTTP 404. Local reconstruction verified all 70,472 count cells in the new reports. Three reports explicitly carry forward unsheltered totals from 2021; their notes are preserved, and 276 cells in the affected columns are flagged. Across 2017\u20132025, the snapshot holds 3,486 reports from 3,500 roster-derived addresses. The 2016 predecessor data remain missing.",
+    "elapsed_seconds": 345.668,
+    "api_calls": 10,
+    "model_cost_usd": 0.6462019999999999,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 9.6399828,
+      "project_usd": 317.7187228,
+      "remaining_usd": 90.3600172,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

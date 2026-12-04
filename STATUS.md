@@ -35,22 +35,22 @@ No question is open. The [eight December 4 handoff originals](manual/packages/co
 
 - **State:** running
 - **Run:** 20261204T135333Z-0ab42e79
-- **Updated (UTC):** 2026-12-04T14:51:49.713694+00:00
-- **Completed work units:** 9
+- **Updated (UTC):** 2026-12-04T14:58:28.999311+00:00
+- **Completed work units:** 10
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 9 includes this checkpoint. Earlier publication operations: 9.
+- **Ordinary work published:** The normal checked publication for unit 10 includes this checkpoint. Earlier publication operations: 10.
 - **Run report path:** results/20261204T135333Z-0ab42e79.md
-- **Run API estimate:** $8.993781
-- **Project API estimate:** $317.072521
+- **Run API estimate:** $9.639983
+- **Project API estimate:** $317.718723
 
 **Reason**
 
-Collected 767 HUD Point-in-Time reports. Including the previously collected District of Columbia reports, the snapshot now covers every area on the 2020 roster (384 of 384) and the 2021 roster (385 of 385). Local reconstruction verified 138,060 count cells in the new reports. For 2021, it preserved 33,375 printed dashes as source exclusions—not zeros—and flagged 1,185 numeric counts as potentially incomplete. No new request failed. The row 44 manifest and sidecar checks passed for 6,239 files.
+Collected 383 new HUD Point-in-Time reports for 2022. Including DC, 384 of 386 roster-derived addresses yielded reports; NH-50x and ZZ-999 returned HTTP 404. Local reconstruction verified all 70,472 count cells in the new reports. Three reports explicitly carry forward unsheltered totals from 2021; their notes are preserved, and 276 cells in the affected columns are flagged. Across 2017–2025, the snapshot holds 3,486 reports from 3,500 roster-derived addresses. The 2016 predecessor data remain missing.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $91.006219.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $90.360017.
 
 **Next action**
 
-Use both HUD boundary rosters labeled 2022 to locate that year's reports. Preserve the distinct boundary vintages, request each report address once, and validate the published identifiers, dates, and counts.
+Collect row 43 county housing cost-burden indicators from the authorized HUD eGIS layer. Preserve all source fields and leave the observation period unverified unless documentation establishes it for that layer.
 
 <!-- substancenet-supervisor-status:end -->
