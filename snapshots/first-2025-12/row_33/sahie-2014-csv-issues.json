@@ -1,0 +1,24 @@
+{
+  "input_sha256": "1d8d171b7a006ebc06a9667fe546245edb75b23085626dda999a6dcce3817731",
+  "table": "sahie-2014-csv-cells.tsv.gz",
+  "reconstructed_rows_sha256": "df8dec77e823a8519eb0eb2b49b7e8089c23df47bf8c3ce71ed2be1b929b867f",
+  "records_by_geocat": {
+    "40": 18666,
+    "50": 301632
+  },
+  "records_by_agecat": {
+    "0": 60228,
+    "1": 60228,
+    "2": 60228,
+    "3": 60228,
+    "4": 19158,
+    "5": 60228
+  },
+  "value_flags": {
+    "modeled_by_source": 2241414,
+    "margin_reported": 2241414,
+    "missing_in_source": 1344
+  },
+  "explicit_suppression_markers": 0,
+  "notes": "Annual modeled estimates. State and county demographic strata differ. Preserve padded fields. Census treats Kalawao as missing. Printed zero margins denote less than one person or less than 0.1 percentage point. Boundary vintage is unstated. See annual-coverage.json for observation-year roster checks."
+}
