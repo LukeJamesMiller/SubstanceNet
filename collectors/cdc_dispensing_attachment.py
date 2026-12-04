@@ -7,7 +7,7 @@ from html.parser import HTMLParser
 
 from cdc_dispensing_archive import TEST, download, digest, save_json
 
-PREFIX = 'https://archive.cdc.gov/www_cdc_gov'
+PREFIX = 'https://archive.cdc.gov'
 EXPECTED = '/drugoverdose/data-files/2020-County-Rx-Map.csv'
 
 
@@ -21,7 +21,7 @@ class Attachment(HTMLParser):
 
 
 def attachment(staging):
-    """Resolve the embedded path in CDC's archived www.cdc.gov namespace."""
+    """Resolve the root-relative data-file on the serving origin."""
     parser = Attachment()
     parser.paths = []
     parser.feed((staging / 'county2020.html').read_text())
