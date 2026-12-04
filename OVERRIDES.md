@@ -328,3 +328,26 @@ temporal coverage.
 If Drive access or an individual file fails, report the exact problem
 and the action needed in STATUS.md, then continue other unblocked work.
 Do not wait for every deferred source or every upload before proceeding.
+
+
+### Reuse the existing GitHub credential automatically
+
+The supervisor already has my GitHub API credential. Do not request
+another token or require me to export an additional variable.
+
+I authorize a minimal edit to:
+~/substancenet-runtime/substancenet_supervisor.py
+
+In run_shell(), immediately after copying os.environ and before removing
+GITHUB_TOKEN and GH_TOKEN, populate SUBSTANCENET_RELEASE_TOKEN from the
+existing SUBSTANCENET_RELEASE_TOKEN, GITHUB_TOKEN, or GH_TOKEN, in that
+order, using the first nonempty value.
+
+Preserve existing credential redaction and all other runtime behavior.
+Never print or save the token value.
+
+Apply the edit for the next normal launch. Do not interrupt or restart
+this run. Continue collection and staging in the meantime.
+
+Record this as a runtime credential-forwarding fix. Q-038 is already
+authorized; no additional owner credential entry is required.
