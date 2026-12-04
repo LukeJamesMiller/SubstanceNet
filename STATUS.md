@@ -318,22 +318,22 @@ All eight Deferred rows await new official routes or changed access. No individu
 
 - **State:** running
 - **Run:** 20261204T023610Z-c35c31ab
-- **Updated (UTC):** 2026-12-04T02:41:16.556521+00:00
-- **Completed work units:** 1
+- **Updated (UTC):** 2026-12-04T02:43:51.287846+00:00
+- **Completed work units:** 2
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 1 includes this checkpoint. Earlier publication operations: 1.
+- **Ordinary work published:** The normal checked publication for unit 2 includes this checkpoint. Earlier publication operations: 2.
 - **Run report path:** results/20261204T023610Z-c35c31ab.md
-- **Run API estimate:** $1.824658
-- **Project API estimate:** $260.278876
+- **Run API estimate:** $3.376424
+- **Project API estimate:** $261.830642
 
 **Reason**
 
-Merged and published the interrupted row 2 collection without rewriting history. Verified all 124 previously listed file hashes and all nine split-original hashes. Then collected eight Census Puerto Rico age-and-sex files totaling 9,843,427 bytes. They contain 122,694 records; all 78 municipios matched each vintage roster. The final row 2 manifest check passed for 142 files. Row 2 remains partial. No owner action is needed.
+Collected 108 Census county and Puerto Rico municipio grouped-age files totaling 74,692,930 bytes. Local checks verified 161,317 records, matched every geographic identifier to its release-year roster, and preserved all 180 published X markers. The Vintage 2020 national file returned an HTML rejection; the 51 listed state files supplied domestic coverage instead. No owner action is needed.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $98.175342.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $96.623576.
 
 **Next action**
 
-Collect the domestic grouped-age and single-year age-and-sex files through the approved Census bulk route, then check the earlier Puerto Rico municipio inventory.
+Collect the domestic single-year-of-age files from the Census state listings, then check the earlier Puerto Rico municipio inventory.
 
 <!-- substancenet-supervisor-status:end -->

@@ -27,5 +27,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 2,
+    "completed_utc": "2026-12-04T02:43:51.287846+00:00",
+    "status": "continue",
+    "work_category": "collection",
+    "source_rows": [
+      2
+    ],
+    "detail": "Collected 108 Census county and Puerto Rico municipio grouped-age files totaling 74,692,930 bytes. Local checks verified 161,317 records, matched every geographic identifier to its release-year roster, and preserved all 180 published X markers. The Vintage 2020 national file returned an HTML rejection; the 51 listed state files supplied domestic coverage instead. No owner action is needed.",
+    "elapsed_seconds": 151.336,
+    "api_calls": 18,
+    "model_cost_usd": 1.5517652,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 3.3764236,
+      "project_usd": 261.8306416,
+      "remaining_usd": 96.6235764,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
