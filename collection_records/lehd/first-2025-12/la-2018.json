@@ -1,0 +1,518 @@
+[
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/la/od/la_od_aux_JT00_2018.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T17:25:41.816769+00:00",
+    "sha256": "b7d452d0b5b419efa25e59d10857aaeb0fc20e37deeec9c0050abc5200fa8bdb",
+    "file_name": "la_od_aux_JT00_2018.csv.gz",
+    "file_bytes": 700735,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nLA (Louisiana)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2018-01-01",
+    "coverage_end": "2018-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "73435f0ec6b92ba54b6259f468f1535b15b40163"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 01:54:24 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/la/od/la_od_aux_JT00_2018.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T17:25:39.813635+00:00",
+    "publisher_checksum_file_sha256": "422c72438dd38038d426d6a00a26507a5d9cab40789011d8e18a12690302188c",
+    "publisher_checksum_decompressed_sha256": "92d344632134164d0521f8613c1868ac341f7ad81a16043c37b72ca7fc44d600",
+    "block_pair_records": 87500,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2018/la_od_aux_JT00_2018.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/la/od/la_od_aux_JT01_2018.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T17:25:45.814628+00:00",
+    "sha256": "dca343f0c887ec6b42cb664ee1d69b6c1c822d7d3700c63be8c23ccaaa8a6a8e",
+    "file_name": "la_od_aux_JT01_2018.csv.gz",
+    "file_bytes": 656386,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nLA (Louisiana)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2018-01-01",
+    "coverage_end": "2018-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "73435f0ec6b92ba54b6259f468f1535b15b40163"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 01:54:27 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/la/od/la_od_aux_JT01_2018.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T17:25:44.203253+00:00",
+    "publisher_checksum_file_sha256": "8639edef5909bab5a0d9c2b02f23a3e333cce456771a6dfcfb342b43ee41a7f5",
+    "publisher_checksum_decompressed_sha256": "966cd940bdd3edaf606e55b986c361098bd353f492699a8d547ffe69dcb31bdd",
+    "block_pair_records": 82106,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2018/la_od_aux_JT01_2018.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/la/od/la_od_aux_JT02_2018.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T17:25:49.811300+00:00",
+    "sha256": "d8c2df3b760630d104161cce5afbc47f7fdfc0a94d72808c1c5a73b5bfeb6143",
+    "file_name": "la_od_aux_JT02_2018.csv.gz",
+    "file_bytes": 647283,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nLA (Louisiana)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2018-01-01",
+    "coverage_end": "2018-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "73435f0ec6b92ba54b6259f468f1535b15b40163"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 01:54:30 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/la/od/la_od_aux_JT02_2018.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T17:25:48.103707+00:00",
+    "publisher_checksum_file_sha256": "dd9ae30af1531e9014c02a2f2d416b2f9fd7bf4a9ae97286a3a82552356de017",
+    "publisher_checksum_decompressed_sha256": "5f6550833eddb7d243f1046e2ff166b0e2d742bd9bea87fc45f3c8009ee4a16b",
+    "block_pair_records": 80575,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2018/la_od_aux_JT02_2018.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/la/od/la_od_aux_JT03_2018.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T17:25:53.817312+00:00",
+    "sha256": "ca65d02e7f8ed8578dd2de23f0d9ff4774a4997b9384347488bc760b15565d71",
+    "file_name": "la_od_aux_JT03_2018.csv.gz",
+    "file_bytes": 607391,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nLA (Louisiana)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2018-01-01",
+    "coverage_end": "2018-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "73435f0ec6b92ba54b6259f468f1535b15b40163"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 01:54:33 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/la/od/la_od_aux_JT03_2018.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T17:25:52.095299+00:00",
+    "publisher_checksum_file_sha256": "454a57afcb08e68072d70b95b4bc8fbe6e5f3321c9cfa656a2f77cbfa6e61d2f",
+    "publisher_checksum_decompressed_sha256": "4cba15b45d2b6706fc96932734338fe6cdd11a1747534c4cf77164bde6902670",
+    "block_pair_records": 75679,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2018/la_od_aux_JT03_2018.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/la/od/la_od_aux_JT04_2018.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T17:25:57.812679+00:00",
+    "sha256": "f7dfe1ffca0f6a00c1a60d8da6bb99e9f554901c0372dc9dc758c0475fad75c5",
+    "file_name": "la_od_aux_JT04_2018.csv.gz",
+    "file_bytes": 4818,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nLA (Louisiana)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2018-01-01",
+    "coverage_end": "2018-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "73435f0ec6b92ba54b6259f468f1535b15b40163"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 01:54:33 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/la/od/la_od_aux_JT04_2018.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T17:25:56.069005+00:00",
+    "publisher_checksum_file_sha256": "6f48d5c6580f785695fe7d724b1975e9bad0f9817d618ff94d9b64fc30f22696",
+    "publisher_checksum_decompressed_sha256": "c5ffb9f1a857ad64c20b689e568cae37658255bd02d5d5e1ff8d5bc7c0dec737",
+    "block_pair_records": 512,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2018/la_od_aux_JT04_2018.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/la/od/la_od_aux_JT05_2018.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T17:26:01.815243+00:00",
+    "sha256": "09bebfff32d97d7c2d7811aa0511e977148c2aac2b7499a94d8c90d04bdb880c",
+    "file_name": "la_od_aux_JT05_2018.csv.gz",
+    "file_bytes": 4775,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nLA (Louisiana)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2018-01-01",
+    "coverage_end": "2018-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "73435f0ec6b92ba54b6259f468f1535b15b40163"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 01:54:33 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/la/od/la_od_aux_JT05_2018.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T17:25:59.817392+00:00",
+    "publisher_checksum_file_sha256": "688413a0d50d37873b1c04e3246ec01475b2bfd40c5f7df0ee56ccf8bfcb4b2b",
+    "publisher_checksum_decompressed_sha256": "773655309d02bf3bc2722f0c4bb85f33b1c0b1621311424391e6904e10f4165b",
+    "block_pair_records": 507,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2018/la_od_aux_JT05_2018.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/la/od/la_od_main_JT00_2018.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T17:26:05.818117+00:00",
+    "sha256": "84297775d0515ee3fd7f52e64b0265b2ab741ed1c47e90b3bc09946e29ef2ea2",
+    "file_name": "la_od_main_JT00_2018.csv.gz",
+    "file_bytes": 9784352,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nLA (Louisiana)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2018-01-01",
+    "coverage_end": "2018-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "73435f0ec6b92ba54b6259f468f1535b15b40163"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 01:55:23 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/la/od/la_od_main_JT00_2018.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T17:26:03.817510+00:00",
+    "publisher_checksum_file_sha256": "ded51877b51e76945ee714433b861dfb692279243b25e92fea1ba48a4c9a57a8",
+    "publisher_checksum_decompressed_sha256": "07ed954a6c5daae1ae9c4ef97fa2f5e380959e9e7939ba154e3eb44bb2e8840a",
+    "block_pair_records": 1628479,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2018/la_od_main_JT00_2018.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/la/od/la_od_main_JT01_2018.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T17:26:12.337145+00:00",
+    "sha256": "0b7748c8f26dcdd26f0429b4b22a9bf707c21397fc437459f56f57935d79778c",
+    "file_name": "la_od_main_JT01_2018.csv.gz",
+    "file_bytes": 9162001,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nLA (Louisiana)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2018-01-01",
+    "coverage_end": "2018-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "73435f0ec6b92ba54b6259f468f1535b15b40163"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 01:56:14 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/la/od/la_od_main_JT01_2018.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T17:26:12.284296+00:00",
+    "publisher_checksum_file_sha256": "18cb5181daa890763cfd0b3a3410f9a8134bac66ea774939cfedcf48e8674462",
+    "publisher_checksum_decompressed_sha256": "f737552efa7573593a21c84adf8356d77a0b0c68cc58abde50efcaa96260c8bf",
+    "block_pair_records": 1522806,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2018/la_od_main_JT01_2018.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/la/od/la_od_main_JT02_2018.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T17:26:18.304348+00:00",
+    "sha256": "2f8c177ee5a6c0a6837d1b1f727e99f2505a770f6ef1f03b73da624a8d43b0bc",
+    "file_name": "la_od_main_JT02_2018.csv.gz",
+    "file_bytes": 8711433,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nLA (Louisiana)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2018-01-01",
+    "coverage_end": "2018-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "73435f0ec6b92ba54b6259f468f1535b15b40163"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 01:57:02 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/la/od/la_od_main_JT02_2018.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T17:26:18.251596+00:00",
+    "publisher_checksum_file_sha256": "b9df701d473c98d434a98f504d35e9a17511598a3e54ef882f3dea3abd4df41f",
+    "publisher_checksum_decompressed_sha256": "c1f0067131d6b5320e8d6247dafc52cb92ae37d40c249c629e505713b6688df0",
+    "block_pair_records": 1432679,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2018/la_od_main_JT02_2018.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/la/od/la_od_main_JT03_2018.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T17:26:24.398014+00:00",
+    "sha256": "a3ae5b5880105352302e9bf20b97ce9325108bf57aa6da3f6ed2953a9ec0a8b8",
+    "file_name": "la_od_main_JT03_2018.csv.gz",
+    "file_bytes": 8142865,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nLA (Louisiana)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2018-01-01",
+    "coverage_end": "2018-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "73435f0ec6b92ba54b6259f468f1535b15b40163"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 01:57:47 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/la/od/la_od_main_JT03_2018.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T17:26:24.344904+00:00",
+    "publisher_checksum_file_sha256": "52b7b88dca53700e4bc20f2ffd9a10eb828cd74fad6c58b6bf934b10cc4d1d5b",
+    "publisher_checksum_decompressed_sha256": "28ecffc390e72f000515387dbe5b2422dd508552185eaa421e1f77b6fb5de2a1",
+    "block_pair_records": 1336158,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2018/la_od_main_JT03_2018.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/la/od/la_od_main_JT04_2018.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T17:26:29.744477+00:00",
+    "sha256": "728c84938f4aae81b2a2aa622d68b271f8f1a0a0ae0863288204b9ee7a775c4b",
+    "file_name": "la_od_main_JT04_2018.csv.gz",
+    "file_bytes": 62000,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nLA (Louisiana)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2018-01-01",
+    "coverage_end": "2018-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "73435f0ec6b92ba54b6259f468f1535b15b40163"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 01:57:52 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/la/od/la_od_main_JT04_2018.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T17:26:29.689944+00:00",
+    "publisher_checksum_file_sha256": "04daf5cb8abdcafb70c833c7eccbe445b965b3d50043f1866f94d46393b25fbd",
+    "publisher_checksum_decompressed_sha256": "defef401455e6203d6fe5420760ef2d19910c46e25e76adf1a33409ffbb0c55e",
+    "block_pair_records": 10824,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2018/la_od_main_JT04_2018.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/la/od/la_od_main_JT05_2018.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T17:26:33.739064+00:00",
+    "sha256": "e08275b920883a91e72b1f3a70237137721e80d0748884b16c89fc9be29bafcd",
+    "file_name": "la_od_main_JT05_2018.csv.gz",
+    "file_bytes": 61350,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nLA (Louisiana)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2018-01-01",
+    "coverage_end": "2018-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "73435f0ec6b92ba54b6259f468f1535b15b40163"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 01:57:52 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/la/od/la_od_main_JT05_2018.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T17:26:31.765905+00:00",
+    "publisher_checksum_file_sha256": "26846043967bad7db83e3e6aead27a831f197e52e8e2c7a1147244c460583ba2",
+    "publisher_checksum_decompressed_sha256": "4433100b5f2daf5ec2aa08ad6e1a6cb131cc2190aaeedc167ad6b05e7ceedf60",
+    "block_pair_records": 10698,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2018/la_od_main_JT05_2018.csv.gz"
+  }
+]
