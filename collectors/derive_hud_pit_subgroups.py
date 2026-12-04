@@ -49,13 +49,13 @@ def table_rows(original):
                 yield page_number, section, parent if nested else '', heading, columns, cells
 
 
-def derive(snapshot, regional=False):
+def derive(snapshot, regional=False, regional_year=2023):
     """Write the subgroup table and reconstruct its printed rows in order."""
     directory = SNAPSHOTS / snapshot / ROW
     manifest = json.loads((directory / MANIFEST).read_text())
     table, dictionary_name, issues = (TABLE, DICTIONARY, ISSUES)
     if regional:
-        table, dictionary_name, issues = (name.replace("dc-subgroups", "regional-counts") for name in (TABLE, DICTIONARY, ISSUES))
+        table, dictionary_name, issues = (name.replace("dc-subgroups", "regional-counts" if regional_year == 2023 else f"regional-counts-{regional_year}") for name in (TABLE, DICTIONARY, ISSUES))
     dictionary = {}
     flags = Counter()
     expected = []
@@ -66,6 +66,8 @@ def derive(snapshot, regional=False):
         writer.writerow(PAGE_FIELDS)
         for original in sorted(directory.glob('*.pdf')):
             if ('DC-500' in original.name) == regional:
+                continue
+            if regional and not original.name.endswith(f'_{regional_year}.pdf'):
                 continue
             receipt = json.loads(Path(str(original) + '.sidecar.json').read_text())
             checksum = digest(original.read_bytes())
@@ -79,7 +81,9 @@ def derive(snapshot, regional=False):
             if year != 2021 and any(column.endswith('**') for column in printed[0][-2]):
                 note = NO_UNSHELTERED_COUNT.format(code=code, year=year)
                 page_text = PdfReader(original).pages[0].extract_text(extraction_mode='layout')
-                assert note in page_text, original.name
+                if note not in page_text:
+                    assert year == 2024 and not any(line.lstrip().startswith("**") for line in page_text.splitlines()), original.name
+                    note = "Double asterisk printed without a matching note on the first page."
                 count_notes[original.name] = note
             assert len(printed) == COUNTS[year - 2017]
             totals[code+" / "+date if regional else date] = len(printed) if regional else len(printed) - len(ROWS)
@@ -95,7 +99,7 @@ def derive(snapshot, regional=False):
                     if cell == '-' and note:
                         assert column.endswith('**') and heading.startswith(('Persons Age', 'Persons Over Age'))
                         numeric = ''
-                        flag = 'unavailable_age_subtotal'
+                        flag = 'unexplained_dash' if note.startswith('Double asterisk') else 'unavailable_age_subtotal'
                     elif cell == DASH:
                         assert year == 2021 and column.endswith('**')
                         numeric = ''
@@ -104,6 +108,8 @@ def derive(snapshot, regional=False):
                         assert NUMBER.fullmatch(cell), cell
                         if column.endswith('**'):
                             flag = 'count_note_in_source' if note else 'potentially_incomplete_by_source'
+                            if note and note.startswith('Double asterisk'):
+                                flag = 'unexplained_column_annotation'
                     flags[flag] += 1
                     unit = 'households' if 'household type reported' in section else 'persons'
                     dictionary[variable] = dict(source_name=heading, definition=variable, unit=unit)
@@ -126,7 +132,7 @@ def derive(snapshot, regional=False):
         assert next(reader, None) is None
     save_json(directory / dictionary_name, dictionary)
     save_json(directory / issues, dict(rows_by_count_date=totals, cells_by_flag=flags,
-              suppression_markers=0, count_notes=count_notes, unavailable_age_subtotal='Printed hyphen: no population by age subtotal is available.', count_note_in_source='Printed numeric count in a column carrying the report-specific unsheltered count note.', excluded_by_source='HUD excluded unsheltered and total subgroup counts in 2021. Preserve each printed dash without a numeric value.',
+              suppression_markers=0, count_notes=count_notes, unexplained_column_annotation="Numeric count under a double asterisk without a matching explanation on page one.", unexplained_dash="Printed hyphen under an unexplained double asterisk; no numeric value assigned.", unavailable_age_subtotal='Printed hyphen: no population by age subtotal is available.', count_note_in_source='Printed numeric count in a column carrying the report-specific unsheltered count note.', excluded_by_source='HUD excluded unsheltered and total subgroup counts in 2021. Preserve each printed dash without a numeric value.',
               caution='Counts refer to a single night in the Continuum of Care. Shelter definitions and demographic headings are report-specific. Do not sum overlapping subpopulations.'))
     for name in (table, dictionary_name, issues):
         body = (directory / name).read_bytes()
@@ -140,5 +146,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('snapshot')
     parser.add_argument('--regional', action='store_true')
+    parser.add_argument('--regional-year', type=int, choices=(2023, 2024, 2025), default=2023)
     arguments = parser.parse_args()
-    derive(arguments.snapshot, arguments.regional)
+    derive(arguments.snapshot, arguments.regional, arguments.regional_year)
