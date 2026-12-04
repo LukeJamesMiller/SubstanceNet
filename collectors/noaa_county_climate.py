@@ -54,9 +54,17 @@ def collect(label, end_month):
         if name in files:
             assert digest((dest/name).read_bytes()) == files[name]
             continue
-        time.sleep(2)
-        body = download(DIRECTORY + name)
-        stamp = datetime.now(UTC).isoformat()
+        if name in DOCUMENTS and not update:
+            receipt = receipts[DOCUMENTS[name]]
+            assert receipt['status'] == 200 and receipt['url'] == DIRECTORY + name
+            body = (EVIDENCE.parent / receipt['file']).read_bytes()
+            assert digest(body) == receipt['sha256']
+            stamp = receipt['retrieval_utc']
+        else:
+            time.sleep(2)
+            print('Requesting',name,flush=True)
+            body = download(DIRECTORY + name)
+            stamp = datetime.now(UTC).isoformat()
         screen(body)
         if name in DOCUMENTS:
             assert b'county' in body.lower() and b'<html' not in body.lower()
