@@ -54,25 +54,22 @@ The [Drive listing](collection_records/drive/visible-files.json) contains 50 vis
 
 - **State:** running
 - **Run:** 20261204T135333Z-0ab42e79
-- **Updated (UTC):** 2026-12-04T17:11:11.071840+00:00
-- **Completed work units:** 28
+- **Updated (UTC):** 2026-12-04T17:23:34.168618+00:00
+- **Completed work units:** 29
 - **Source progress:** 61/61 investigated; 53 Ready; 7 Deferred; 0 Needs Luke; 0 No route; 1 Out
+- **Ordinary work published:** The normal checked publication for unit 29 includes this checkpoint. Earlier publication operations: 33.
 - **Run report path:** results/20261204T135333Z-0ab42e79.md
-- **Run API estimate:** $25.609954
-- **Project API estimate:** $333.688694
-
-**Latest source investigations (subject to coordinator review)**
-
-Row 20: complete. The bounded recovery pass is complete. Row 20 remains Deferred. The handoff lists two TEDS-A episode ZIPs and one codebook, but no published aggregate attachment or locally staged copy. The new SAMHSA 2024 aggregate page and both codebook URLs returned HTTP 403. No numerical test ran, no terms were accepted, and the Drive attachment host was not contacted because its robots file disallows access. The record maps filenames, Drive IDs, publisher URLs, and exact private transfer destinations. The next step is to obtain the aggregate product's applicable terms and a permitted original or, for an oversized file, a header receipt. Episode files do not substitute for published state or metropolitan admissions counts.
-Row 25: partial. Row 25 remains Deferred. Four new RAND documentation requests returned HTTP 403, so package-specific reuse terms could not be verified. All four publisher ZIP URLs were matched to exact Drive file IDs and private staging paths. No payload was retrieved or verified, and no private copy was present. The next step is to obtain the RAND notices through a permitted route, then validate unchanged originals through the authorized private handoff if the terms pass. The existing PDAPS finding is unchanged.
-Row 30: error. Worker setup failed: Command '['git', '-C', '/home/substancenet/SubstanceNet', 'worktree', 'add', '--detach', '/home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_worktrees/20261204T135333Z-0ab42e79/row_30_9a0004471017', '2f856e6bf17144cdf7a28f2dda004ecaf0fe9434']' returned non-zero exit status 128.
+- **Run API estimate:** $26.241993
+- **Project API estimate:** $334.320733
 
 **Reason**
 
-Source workers returned evidence for coordinator review.
+Staged and verified 120 additional 2018 LEHD files for ten workplace jurisdictions: 557,863,597 compressed bytes and 91,321,456 block-pair records. Across 2017 and 2018, 780 files are staged and 3,984 remain. No Release assets were published. Rows 20 and 25 remain Deferred after publisher documentation requests returned HTTP 403. The row 30 worker failed during setup; four directory leads were matched locally, but no workbook was verified. The fixed list remains at 53 sources.
+
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $73.758007.
 
 **Next action**
 
-Review and register the imported evidence; continue with untouched sources.
+Check available staging space, then continue the remaining 2018 LEHD jurisdictions. Use local parsing work where disk capacity limits new downloads. Do not repeat the blocked Drive or publisher requests without a changed route.
 
 <!-- substancenet-supervisor-status:end -->
