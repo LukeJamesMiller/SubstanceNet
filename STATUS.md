@@ -2,7 +2,7 @@
 
 ## Collection in progress
 
-[Q-034](QUESTIONS.md#q-034-ruled) selected 52 sources. The [first snapshot](snapshots/first-2025-12/manifest.json) has files for 42. Ten selected sources have no snapshot files yet: 9, 18, 26, 28, 29, 46, 47, 50, 56 and 59. File presence is not proof of complete coverage. The phase checks have not passed. No class parameters or defaults have been designated.
+[Q-034](QUESTIONS.md#q-034-ruled) selected 52 sources. The [first snapshot](snapshots/first-2025-12/manifest.json) has files for 43. Nine selected sources have no snapshot files yet: 9, 18, 26, 28, 29, 46, 47, 50 and 56. File presence is not proof of complete coverage. The phase checks have not passed. No class parameters or defaults have been designated.
 
 - **Collected for the inventoried products:** rows 3, 6, 7, 12, 13, 49, 51–55. The [detailed collection record](docs/history/status-20261204.md#current-phase-and-decision) gives the source-specific periods, checks and caveats. Rows 32, 38 and 58 also have reconstructed tables for all inventoried releases; this does not establish all predecessor dates.
 - **Partial:** Other sources with snapshot files still have coverage, product or parsing gaps. Each source directory has its own manifest. The [access inventory](access_test/SUMMARY.md) is not a collection checklist. Rows 15, 19, 20, 25, 30, 34, 35 and 60 remain Deferred outside the first collection. Row 31 is Out.
@@ -20,7 +20,7 @@
 
 [Q-038](QUESTIONS.md#q-038-open) requests `SUBSTANCENET_RELEASE_TOKEN` in the collector environment for GitHub Release publication. No change of storage is requested. The [eight December 4 handoff originals](manual/packages/collection-20261204/registration.json) for rows 14, 23 and 45 are registered and integrated. Six CBP and Eviction Lab download times were not supplied; do not infer them or request duplicate files. Q-035 canceled earlier MIT Election Lab versions. No version comparisons or repeat downloads for verification are due.
 
-1. Collect the FHWA National Highway System vintages under Q-022. Verify each live layer’s vintage and inventory before requesting geometry. Include the unchanged original metadata in every feature distribution.
+1. Continue the FHWA National Highway System from its saved object-ID cursors. The [layer inventories](collection_records/highways) contain 491,605 May 2024 and 492,005 August 2025 segments. The [partial snapshot](snapshots/first-2025-12/row_59/manifest.json) holds 3,000 and 1,400 respectively, each page bundled with complete vintage metadata under Q-022. An August request for 500 features timed out before headers. The collector resumed successfully with 200-feature pages. Keep counts separate by vintage; no county edges have been constructed.
 2. Continue staging LEHD origin-destination files under Q-024. The [staging manifests](collection_records/lehd/first-2025-12/) cover all 48 inventoried 2017 files for Alabama, Arkansas, Arizona and California (456,473,822 compressed bytes). All passed the publisher checksums. These are staged outside Git, not published. Of 4,764 inventoried files, 4,716 remain. The next staging command is `python3 collectors/lehd_origin_destination.py first-2025-12 2025-12`.
 3. Continue unblocked selected sources. Use GitHub Release assets for rows 18, 29, 47, 50 and 56 under their source-specific rulings. Do not infer historical observations from current registry entries. Verify new batches locally before moving on.
 
