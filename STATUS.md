@@ -68,22 +68,22 @@ The [Drive listing](collection_records/drive/visible-files.json) contains 50 vis
 
 - **State:** running
 - **Run:** 20261204T135333Z-0ab42e79
-- **Updated (UTC):** 2026-12-04T18:55:40.181663+00:00
-- **Completed work units:** 40
+- **Updated (UTC):** 2026-12-04T19:05:58.254621+00:00
+- **Completed work units:** 41
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 40 includes this checkpoint. Earlier publication operations: 45.
+- **Ordinary work published:** The normal checked publication for unit 41 includes this checkpoint. Earlier publication operations: 46.
 - **Run report path:** results/20261204T135333Z-0ab42e79.md
-- **Run API estimate:** $34.068337
-- **Project API estimate:** $342.147077
+- **Run API estimate:** $34.299242
+- **Project API estimate:** $342.377982
 
 **Reason**
 
-Staged and validated 96 Census LEHD originals for eight 2019 workplace states: 271,623,693 compressed bytes and 44,713,900 block-pair records. Publisher checksums, decompression, identifier and record-format checks passed. Overall, 1,560 of 4,764 inventoried files are staged; none has been published as a Release asset. The Drive inventory remained unchanged at 50 visible files. No action is required from Luke.
+Staged 96 Census LEHD originals for eight 2019 workplace states. The files contain 100,815,637 block-pair records in 609,750,887 compressed bytes. Publisher checksum, decompression, schema and identifier checks passed. Across all years, 1,656 of 4,764 inventoried originals are staged; none has been published as a Release asset. No action is required from Luke.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $65.931663.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $65.700758.
 
 **Next action**
 
-Stage the next 2019 LEHD workplace groups, checking available disk space before each transfer.
+Continue staging the remaining 2019 workplaces, checking disk capacity before each transfer. The volume has 7.8 GiB free.
 
 <!-- substancenet-supervisor-status:end -->
