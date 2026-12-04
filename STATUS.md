@@ -312,22 +312,22 @@ All eight Deferred rows await new official routes or changed access. No individu
 
 - **State:** running
 - **Run:** 20261204T004405Z-4a021f56
-- **Updated (UTC):** 2026-12-04T00:53:09.350594+00:00
-- **Completed work units:** 2
+- **Updated (UTC):** 2026-12-04T00:55:19.613769+00:00
+- **Completed work units:** 3
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 2 includes this checkpoint. Earlier publication operations: 1.
+- **Ordinary work published:** The normal checked publication for unit 3 includes this checkpoint. Earlier publication operations: 2.
 - **Run report path:** results/20261204T004405Z-4a021f56.md
-- **Run API estimate:** $2.352120
-- **Project API estimate:** $241.043154
+- **Run API estimate:** $3.544836
+- **Project API estimate:** $242.235870
 
 **Reason**
 
-Collected 20 Census County Business Patterns archives for 2014–2023, including the verified predecessor. The archives contain 14,244,955 records across the 50 states, District of Columbia and five territories. All 42 files passed scoped integrity and manifest checks. The parser verified that 11,778,736 employment or payroll cells contain printed zeros flagged as withheld. No 2024 or 2025 archive was listed. No owner action is needed.
+Reconstructed all 232,587 records in the ten Puerto Rico and Island Areas Census County Business Patterns files for 2014–2023. The derived tables preserve 259,858 suppressed zeros and 1,309,618 unavailable size-class cells without treating either as observed counts. Scoped integrity checks passed for all 54 row 38 files. The ten domestic files are collected but still need long-table parsing.
 
-Configured run cap $100.0; cumulative project cap $300.0; remaining estimated allowance $58.956846.
+Configured run cap $100.0; cumulative project cap $300.0; remaining estimated allowance $57.764130.
 
 **Next action**
 
-Derive and reconstruct the ten Puerto Rico and Island Areas county tables using the saved edition-specific layouts, preserving withheld zeros and unavailable size-class markers.
+Collect the approved ACS county-to-county migration releases through the final 2016–2020 edition under Q-025.
 
 <!-- substancenet-supervisor-status:end -->
