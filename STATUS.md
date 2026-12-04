@@ -322,22 +322,22 @@ All eight Deferred rows await new official routes or changed access. No individu
 
 - **State:** running
 - **Run:** 20261204T023610Z-c35c31ab
-- **Updated (UTC):** 2026-12-04T03:37:03.017657+00:00
-- **Completed work units:** 24
+- **Updated (UTC):** 2026-12-04T03:47:17.780524+00:00
+- **Completed work units:** 25
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 24 includes this checkpoint. Earlier publication operations: 24.
+- **Ordinary work published:** The normal checked publication for unit 25 includes this checkpoint. Earlier publication operations: 25.
 - **Run report path:** results/20261204T023610Z-c35c31ab.md
-- **Run API estimate:** $30.441465
-- **Project API estimate:** $288.895683
+- **Run API estimate:** $31.360618
+- **Project API estimate:** $289.814836
 
 **Reason**
 
-Parsed the 2017–2019 domestic Census County Business Patterns files and reconstructed all 3,261,150 source records. The 2017 file contains 379,572 employment and payroll cells printed as zero but flagged as withheld. The derived tables preserve the printed zeros and flags without treating them as observed values. The scoped manifest check verified all 110 row 38 files.
+Parsed the 2014–2016 domestic Census County Business Patterns files. All 6,376,855 records reconstructed in source order. The tables preserve 11,139,306 printed zeros as suppressed rather than observed. Integrity and manifest checks passed for all 149 row 38 files. All 20 collected county archives now have reconstructed tables.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $69.558535.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $68.639382.
 
 **Next action**
 
-Parse and verify the three remaining domestic county files for 2014–2016, including the pre-2017 release.
+Parse the saved Census county population estimates by age, sex and race for row 2, and verify reconstruction against the originals.
 
 <!-- substancenet-supervisor-status:end -->
