@@ -1,6 +1,12 @@
 # Row 34 — BLS Local Area Unemployment Statistics
 
-**Result: Deferred.** The [BLS catalog entry][catalog] confirms a county component, monthly estimates and CC0 for the LAUS data resources. Both first-party file header tests returned HTTP 403. The interactive and API hosts serve `Disallow: /`. No numerical observation or county data-file size was verified.
+**Current result: Ready.** Owner-supplied BLS original `la.data.64.County.txt`: HTTP 206 attachment headers establish 338,548,716 bytes. The [header receipt](../../../collection_records/drive/headers/1o65UX6AjG89bvjYF1xAoKAelHF6K8Gif.json) identifies the request, time, returned name and size. No body was saved for the oversized access test. BLS CC0 applies. Drive is the transfer route, not the publisher. Numerical coverage and predecessor availability remain collection checks.
+
+Collection subsequently staged the full county and series attachments. All 6,154,704 data rows have five fields. All 12,900 native series identifiers join to the dictionary. Years span 1990–2026; M13 denotes an annual average, not a month. See the [local validation](../../../collection_records/drive/checks/bls-recovered.json).
+
+## Earlier investigations
+
+**Earlier result: Deferred.** The [BLS catalog entry][catalog] confirms a county component, monthly estimates and CC0 for the LAUS data resources. Both first-party file header tests returned HTTP 403. The interactive and API hosts serve `Disallow: /`. No numerical observation or county data-file size was verified.
 
 | Field | Finding |
 | --- | --- |

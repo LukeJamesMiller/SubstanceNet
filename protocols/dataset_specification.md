@@ -212,7 +212,7 @@ Run these checks before the run report. Report each one with its result.
 
 ## 3. Fixed source list
 
-[Q-034](../QUESTIONS.md#q-034-ruled) and the owner override at `288902b0442b021482931f3d4024a918114eaf20` selected 52 sources. The owner recovery instruction at `66a696c57d11d856d32b1c1c477823db78977f50` adds recovered row 15 for a total of 53. Use the permitted routes in the linked records and the source-specific rulings in section 2. No additional filter or aggregation is approved. Preserve whole originals. Rows 19, 20, 25, 30, 34, 35 and 60 remain Deferred outside this collection. Row 31 remains Out.
+[Q-034](../QUESTIONS.md#q-034-ruled) and the owner override at `288902b0442b021482931f3d4024a918114eaf20` selected 52 sources. The owner recovery instruction at `66a696c57d11d856d32b1c1c477823db78977f50` adds recovered row 15 for a total of 53. Use the permitted routes in the linked records and the source-specific rulings in section 2. No additional filter or aggregation is approved. Preserve whole originals. The same recovery instruction adds rows 34 and 35 through the Drive route authorized at `424286ed`, bringing the fixed list to 55. Rows 19, 20, 25, 30 and 60 remain Deferred outside this collection. Row 31 remains Out.
 
 | Row | Source and access record | Collection route |
 |---|---|---|
@@ -244,6 +244,8 @@ Run these checks before the run report. Report each one with its result.
 | 29 | [CMS Provider of Services file](../access_test/row_29/research_20261203T022819Z-35c5d659_c5757f3d645f/record.md) | Dated API and CSV |
 | 32 | [CDC PLACES](../access_test/row_32/research_20261203T022819Z-35c5d659_61f630071b82/record.md) | Public API and CSV |
 | 33 | [Census Small Area Health Insurance Estimates](../access_test/row_33/research_20261203T022819Z-35c5d659_87ca2ee69467/record.md) | Bulk ZIP |
+| 34 | [BLS Local Area Unemployment Statistics](../access_test/row_34/research_20261203T022819Z-35c5d659_f0b6a9e2fcce/record.md) | BLS original files through the owner-authorized Drive handoff. |
+| 35 | [BLS Quarterly Census of Employment and Wages](../access_test/row_35/research_20261203T022819Z-35c5d659_1089209081ad/record.md) | BLS original files through the owner-authorized Drive handoff. |
 | 36 | [BEA county personal income](../access_test/row_36/research_20261203T022819Z-35c5d659_72465491415d/record.md) | Public iTable for personal income and GDP; manual CAINC35 archive. |
 | 37 | [Census Small Area Income and Poverty Estimates](../access_test/row_37/research_20261203T022819Z-35c5d659_232b291b8bc1/record.md) | Annual files |
 | 38 | [Census County Business Patterns](../access_test/row_38/research_20261203T022819Z-35c5d659_7b3dd73e37cb/record.md) | Bulk ZIP |

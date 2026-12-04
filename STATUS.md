@@ -2,7 +2,7 @@
 
 ## Collection totals
 
-Of 53 selected sources, **15 are Complete, 33 In progress, 1 Blocked and 4 Not started**. The [source progress table](collection_records/PROGRESS.md) identifies remaining work and responsibility for every source. Files for 44 sources are in the snapshot. Four more have staging records only. No GitHub Release upload is counted as complete.
+Of 55 selected sources, **15 are Complete, 35 In progress, 1 Blocked and 4 Not started**. The [source progress table](collection_records/PROGRESS.md) identifies remaining work and responsibility for every source. Files for 44 sources are in the snapshot. Six more have staging records only. No GitHub Release upload is counted as complete.
 
 ## Action required from Luke
 
@@ -10,14 +10,14 @@ None for this batch. Do not supply another GitHub token under [Q-038](QUESTIONS.
 
 ## Next agent actions
 
-Use the authorized Drive links to inspect recovery files. Start with the BLS county and series evidence and the official quarterly archive. Continue staged-file parsing and the 2019 LEHD inventory independently. Preserve about 14 GiB of free space when planning the next bulk download.
+Use the authorized Drive links to inspect recovery files. Parse the staged BLS county series and acquire the remaining listed QCEW archives. Continue staged-file parsing and the 2019 LEHD inventory independently. Check free disk space when planning the next bulk download.
 
 ## Collection in progress
 
-[Q-034](QUESTIONS.md#q-034-ruled) selected 52 sources. The owner recovery instruction at `66a696c5` adds row 15, bringing the list to 53. The [first snapshot](snapshots/first-2025-12/manifest.json) has files for 44. Nine selected sources have no snapshot files yet: 9, 18, 26, 28, 29, 46, 47, 50 and 56. File presence is not proof of complete coverage. The phase checks have not passed. No class parameters or defaults have been designated.
+[Q-034](QUESTIONS.md#q-034-ruled) selected 52 sources. The owner recovery instruction at `66a696c5` adds row 15, followed by rows 34 and 35 under `424286ed`, bringing the list to 55. The [first snapshot](snapshots/first-2025-12/manifest.json) has files for 44. Eleven selected sources have no snapshot files yet: 9, 18, 26, 28, 29, 34, 35, 46, 47, 50 and 56. File presence is not proof of complete coverage. The phase checks have not passed. No class parameters or defaults have been designated.
 
 - **Collected for the inventoried products:** rows 3, 6, 7, 12, 13, 49, 51–55. The [detailed collection record](docs/history/status-20261204.md#current-phase-and-decision) gives the source-specific periods, checks and caveats. Rows 32, 38 and 58 also have reconstructed tables for all inventoried releases; this does not establish all predecessor dates.
-- **Partial:** Other sources with snapshot files still have coverage, product or parsing gaps. Each source directory has its own manifest. The [access inventory](access_test/SUMMARY.md) is not a collection checklist. Rows 19, 20, 25, 30, 34, 35 and 60 remain Deferred outside the first collection. Row 31 is Out. The new owner handoff at `66a696c5` authorizes a further recovery pass for the eight Deferred sources. Row 15 now meets Ready criteria. The other seven have not yet passed.
+- **Partial:** Other sources with snapshot files still have coverage, product or parsing gaps. Each source directory has its own manifest. The [access inventory](access_test/SUMMARY.md) is not a collection checklist. Rows 19, 20, 25, 30 and 60 remain Deferred outside the first collection. Row 31 is Out. The new owner handoff at `66a696c5` authorizes a further recovery pass for the eight Deferred sources. Rows 15, 34 and 35 now meet Ready criteria.
 
 - **HUD Continuum of Care boundaries (row 5):** The historical HUD GIS layer yielded 3,118 features in eight vintage groups labeled 2016–2022. All attributes and polygons reconstructed. The two vintages labeled 2022 remain distinct. Three national boundary archives cover 2023–2025. These are native grantee areas, not county assignments. The first publication date of the 2016 predecessor candidate is unverified.
 
@@ -48,7 +48,7 @@ The [Drive listing](collection_records/drive/visible-files.json) contains 50 vis
 - **State drug policy dates (row 25):** The [four RAND OPTIC packages](access_test/row_25/research_20261204T135333Z-0ab42e79_c8c849aaa6d5/handoff-leads.json) match the supplied filenames. All four new RAND documentation requests returned HTTP 403. Applicable notices and original ZIPs are still needed; the PDAPS restriction does not settle RAND use.
 - **SAMHSA treatment facility directories (row 30):** Worker setup stopped at `git worktree add` (exit 128); no source request ran. Coordinator matched four [2022–2025 workbook leads](collection_records/drive/row-30-directory-leads.json) to the guide. It describes 2021–2024 survey years. No workbook, publisher notice or service definition was verified. Check the directory notices first. Each linked inventory gives the public links and private staging destinations for the listed files. The handoff is authorized; it does not establish publisher reuse rights. Normal Drive transfer is now authorized.
 
-- **Drive recovery, rows 19, 34 and 35:** The download host returned HTTP 200 for robots.txt with `Disallow: /`. The scoped transfer override removes this former blocker. Row 19 has 12 visible leads; the SAMHSA policy and two methodology URLs returned HTTP 403. Inspect applicable notices before a numerical test. Row 34 has ten visible leads and two HTML viewer replies, not county data. Row 35 has eight visible ZIP names; 2023 is not in the inspected listing. BLS CC0 remains applicable. These three sources remain Deferred. Seven LAUS dictionaries are now staged privately by the agent. No owner transfer is requested. The [NSDUH handoff inventory](access_test/row_19/research_20261204T135333Z-0ab42e79_a76374f8f7ee/handoff-leads.json), [LAUS handoff inventory](access_test/row_34/research_20261204T135333Z-0ab42e79_08a83762ceb4/laus-drive-leads.json) and [QCEW handoff inventory](access_test/row_35/research_20261204T135333Z-0ab42e79_c3589372b803/inventory.json) give exact filenames, IDs and links. Start with the NSDUH methodology and applicable notices, the LAUS county file with its dictionaries, and the 2017 quarterly QCEW ZIP. A permitted alternative delivery method can also supply the bytes; no new publisher download or storage ruling is requested.
+- **Drive recovery:** Rows 34 and 35 passed the oversized-file header tests. Worker setup failed twice at `git worktree add` (exit 128, no source requests). The coordinator verified three attachment headers and staged the LAUS series dictionary, county data and 2017 QCEW archive. See the [local checks](collection_records/drive/checks/bls-recovered.json). The county series cover 1990–2026; the 2017 ZIP has 4,427 area CSVs. No original is tracked in Git. Parse the staged files, stage other QCEW editions and identify the predecessor and missing 2023 attachment. The BLS CC0 findings apply. No manual transfer needed. Row 19 remains Deferred: the SAMHSA policy and two methodology URLs returned HTTP 403. Inspect the supplied methods documentation before testing a table. Drive robots is not a blocker.
 
 - **CMS Medicare Part D prescribers (row 18):** The [2017 and 2018 originals](collection_records/part-d-prescribers/first-2025-12/) are staged under Q-030 (1,284,830,258 bytes; 2,367,833 provider-year records). The 2019 original returned HTTP 429. Do not repeat the same request without changed access. Six inventoried years remain unstaged; 2025 and the original pre-2017 release are unverified. Seek a CMS-confirmed bulk link or evidence throttling has cleared. Q-038 blocks Release upload only.
 - **CMS Provider of Services file (row 29):** All three Q4 2025 originals are [staged and checked](collection_records/provider-of-services/first-2025-12/) under Q-032 (352,767,462 bytes). They are not published Release assets. The Q3 2025 QIES bulk request returned HTTP 429 again after an idle interval. The collector persisted a cooldown until at least 15:38:26 UTC on December 4. Leave that address idle pending a changed access route or evidence that throttling cleared. The Q1 2025 QIES label conflict, missing early quarters and predecessor publication date remain unresolved. Q-038 blocks upload only.
@@ -66,22 +66,24 @@ The [Drive listing](collection_records/drive/visible-files.json) contains 50 vis
 
 - **State:** running
 - **Run:** 20261204T135333Z-0ab42e79
-- **Updated (UTC):** 2026-12-04T18:05:07.107381+00:00
+- **Updated (UTC):** 2026-12-04T18:08:02.369635+00:00
 - **Completed work units:** 32
 - **Source progress:** 61/61 investigated; 53 Ready; 7 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 32 includes this checkpoint. Earlier publication operations: 37.
 - **Run report path:** results/20261204T135333Z-0ab42e79.md
-- **Run API estimate:** $28.363113
-- **Project API estimate:** $336.441853
+- **Run API estimate:** $28.849761
+- **Project API estimate:** $336.928501
+
+**Latest source investigations (subject to coordinator review)**
+
+Row 34: error. Worker setup failed: Command '['git', '-C', '/home/substancenet/SubstanceNet', 'worktree', 'add', '--detach', '/home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_worktrees/20261204T135333Z-0ab42e79/row_34_78e8d4b0828f', '659a7b5f8e4ae371427df0104e59623b95d7e305']' returned non-zero exit status 128.
+Row 35: error. Worker setup failed: Command '['git', '-C', '/home/substancenet/SubstanceNet', 'worktree', 'add', '--detach', '/home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_worktrees/20261204T135333Z-0ab42e79/row_35_f6893a9d4f04', '659a7b5f8e4ae371427df0104e59623b95d7e305']' returned non-zero exit status 128.
 
 **Reason**
 
-Recorded collection status and responsibility for all 53 selected sources: 15 complete, 33 in progress, one blocked and four not started. Transferred seven BLS dictionaries from the owner’s Drive folder. All seven passed size, SHA-256 and table-width checks (442,061 bytes total). Row 34 remains Deferred: the dictionaries do not establish county-month observations. No action is required from Luke for this batch.
-
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $71.636887.
+Source workers returned evidence for coordinator review.
 
 **Next action**
 
-Test the BLS series dictionary and county attachment through the authorized Drive route, using a header-only check for an oversized file. Continue independent recovery work on the other supplied sources.
+Review and register the imported evidence; continue with untouched sources.
 
 <!-- substancenet-supervisor-status:end -->

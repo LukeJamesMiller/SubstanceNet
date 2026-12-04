@@ -1,6 +1,12 @@
 # Row 35 — BLS Quarterly Census of Employment and Wages
 
-**Result: Deferred.** The [BLS catalog entry][catalog] identifies QCEW as a quarterly source of county employment and wages by industry. It licenses the data distribution under CC0. Two file header requests received HTTP 403. The QCEW Open Data Access host prohibits automated access. No county observation or release inventory was verified.
+**Current result: Ready.** Owner-supplied BLS original `2017_qtrly_by_area.zip`: HTTP 206 attachment headers establish 396,016,900 bytes. The [header receipt](../../../collection_records/drive/headers/1hZVFTlBHGsgB1GOF5YNvy3WbyHGDouR2.json) identifies the request, time, returned name and size. No body was saved for the oversized access test. BLS CC0 applies. Drive is the transfer route, not the publisher. Numerical coverage and predecessor availability remain collection checks.
+
+Collection subsequently staged the complete 2017 archive. All ZIP member CRCs passed. The Autauga County member contains 918 rows per quarter, 827 distinct industry codes and three disclosure markers. The archive has 4,427 CSV members, not all counties. See the [local validation](../../../collection_records/drive/checks/bls-recovered.json).
+
+## Earlier investigations
+
+**Earlier result: Deferred.** The [BLS catalog entry][catalog] identifies QCEW as a quarterly source of county employment and wages by industry. It licenses the data distribution under CC0. Two file header requests received HTTP 403. The QCEW Open Data Access host prohibits automated access. No county observation or release inventory was verified.
 
 | Field | Finding |
 | --- | --- |

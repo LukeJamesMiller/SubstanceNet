@@ -15,6 +15,10 @@ LISTING = RECORDS / 'visible-files.json'
 RECEIPTS = RECORDS / 'transfers'
 ADDRESS = 'https://drive.usercontent.google.com/download?export=download&id='
 LIMIT = 10_000_000
+SELECTED_ATTACHMENTS = {
+    "la.data.64.County.txt": 338548716,
+    "2017_qtrly_by_area.zip": 396016900,
+}
 BLOCK = 65536
 HOSTS = {'drive.usercontent.google.com', 'drive.google.com'}
 
@@ -49,7 +53,9 @@ def transfer(name, publisher_url):
             return
         raise ValueError('Prior transfer failed. Require changed access before retrying.')
     assert not destination.exists() and not partial.exists()
-    url = ADDRESS + identifier
+    expected = SELECTED_ATTACHMENTS.get(name)
+    limit = expected or LIMIT
+    url = ADDRESS + identifier + ("&confirm=t" if expected else "")
     record = dict(**entry, download_url=url, publisher_url=publisher_url, request_utc=datetime.now(UTC).isoformat(),
                   publisher_retrieved_utc=None, publisher_time_note='Owner downloaded moments before upload. Upload time unknown.')
     try:
@@ -58,18 +64,19 @@ def transfer(name, publisher_url):
             if response.status != 200 or 'attachment' not in response.headers.get('Content-Disposition', '').lower():
                 raise ValueError('No HTTP 200 attachment; response not stored as original')
             length = response.headers.get('Content-Length')
-            if length and int(length) > LIMIT:
+            if length and int(length) > limit:
                 raise ValueError('Attachment exceeds bounded transfer limit')
             checksum = hashlib.sha256()
             size = 0
             with partial.open('xb') as stream:
                 while chunk := response.read(BLOCK):
                     size += len(chunk)
-                    if size > LIMIT:
+                    if size > limit:
                         raise ValueError('Attachment exceeds bounded transfer limit')
                     stream.write(chunk)
                     checksum.update(chunk)
             assert size and (not length or size == int(length))
+            assert expected is None or size == expected
             partial.rename(destination)
             record.update(result='staged', agent_download_utc=datetime.now(UTC).isoformat(), file_bytes=size, sha256=checksum.hexdigest())
     except error.HTTPError as failure:

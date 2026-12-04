@@ -328,5 +328,34 @@
     "parallelism": 2,
     "review_required": true,
     "checkpoint_path": "/home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261204T135333Z-0ab42e79/batch_0002.json"
+  },
+  {
+    "results": [
+      {
+        "row": 34,
+        "status": "error",
+        "summary": "Worker setup failed: Command '['git', '-C', '/home/substancenet/SubstanceNet', 'worktree', 'add', '--detach', '/home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_worktrees/20261204T135333Z-0ab42e79/row_34_78e8d4b0828f', '659a7b5f8e4ae371427df0104e59623b95d7e305']' returned non-zero exit status 128.",
+        "artifact_paths": [],
+        "api_calls": 0,
+        "elapsed_seconds": 0,
+        "recovery_path": null,
+        "review_required": true
+      },
+      {
+        "row": 35,
+        "status": "error",
+        "summary": "Worker setup failed: Command '['git', '-C', '/home/substancenet/SubstanceNet', 'worktree', 'add', '--detach', '/home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_worktrees/20261204T135333Z-0ab42e79/row_35_f6893a9d4f04', '659a7b5f8e4ae371427df0104e59623b95d7e305']' returned non-zero exit status 128.",
+        "artifact_paths": [],
+        "api_calls": 0,
+        "elapsed_seconds": 0,
+        "recovery_path": null,
+        "review_required": true
+      }
+    ],
+    "elapsed_seconds": 160.719,
+    "api_calls": 0,
+    "parallelism": 0,
+    "review_required": true,
+    "checkpoint_path": "/home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_batches/20261204T135333Z-0ab42e79/batch_0003.json"
   }
 ]
