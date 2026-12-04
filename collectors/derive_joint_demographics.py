@@ -22,6 +22,8 @@ from split_original import GIT_LIMIT, verify_parts
 PART_RECORDS = 25000
 HEADER = FIELDS[:-1]+KEYS
 PRINTED_LAYOUTS = {f'cc-est{year}-alldata.pdf' for year in range(2017, 2020)}
+POST_CENSUS_FLAG = 'area_formed_after_census'
+VINTAGE_2020_LAYOUTS = {'cc-est2020-alldata.pdf', 'cc-est2020-alldata6.pdf'}
 PRINTED_DATE = re.compile(r'^\s*(\d+) = (\d/\d/\d(?: *\d){3}) ([^\n]+)', re.M)
 
 
@@ -55,22 +57,29 @@ def layout_metadata(path, fields):
     variables = {}
     for field in fields[len(KEYS):]:
         description = ' '.join(definitions[field].split())
+        if path.name == 'cc-est2020-alldata.pdf':
+            for split, word in [('pop ulation', 'population'), ('fe male', 'female'), ('Nati ve', 'Native'), ('o r', 'or')]:
+                description = description.replace(split, word)
         assert description.endswith('population')
         variables[field] = dict(source_name=field, definition=description, unit='persons')
     plain = '\n'.join(page.extract_text() for page in pages)
     dates = {}
     date_rows = DATE_LINE.findall(plain)
-    if path.name in PRINTED_LAYOUTS:
+    if path.name in PRINTED_LAYOUTS | VINTAGE_2020_LAYOUTS:
         date_text = '\n'.join(' '.join(line.split()) for line in lines)
         date_rows = PRINTED_DATE.findall(date_text)
     for code, date, meaning in date_rows:
         assert code not in dates
-        dates[code] = dict(date=datetime.strptime(date.replace(' ', ''), '%m/%d/%Y').date().isoformat(), meaning=' '.join(meaning.split()))
+        dates[code] = dict(date=datetime.strptime(date.replace(' ', ''), '%m/%d/%Y').date().isoformat(), meaning=' '.join(meaning.split()).replace('est imate', 'estimate'))
     boundaries = BOUNDARY.findall(' '.join(plain.split()))
     assert len(boundaries) <= 1
     boundary = boundaries[0] if boundaries else ''
     age_text = plain if boundaries else text
-    ages = dict(re.findall(r'^\s*(\d+) = (Total|Age [^\n]+?)\s*$', age_text, re.M))
+    if path.name in VINTAGE_2020_LAYOUTS:
+        boundary = BOUNDARY.search(' '.join(text.split()))[1]
+        assert boundary == '2020' and 'formed after the 2010 Census' in text
+        age_text = text
+    ages = dict(re.findall(r'^\s*(\d+)\s*= (Total|Age [^\n]+?)\s*$', age_text, re.M))
     assert len(ages) == 19 and ages['18'] == 'Age 85 years or older'
     return dict(variables=variables, dates=dates, ages=ages, boundary_year=boundary,
                 layout_address=receipt['address'], layout_sha256=receipt['sha256'])
@@ -79,6 +88,7 @@ def layout_metadata(path, fields):
 def partition(path, records, fields, metadata, release, offset):
     """Put each measure on its own line; recover every input field from the stored lines."""
     measures = fields[len(KEYS):]
+    inapplicable = 0
     with path.open('wb') as raw, gzip.GzipFile(filename='', fileobj=raw, mode='wb', compresslevel=4, mtime=0) as compressed, io.TextIOWrapper(compressed, encoding='utf-8') as stream:
         stream.write('\t'.join(HEADER)+'\n')
         for position, record in enumerate(records, offset+1):
@@ -91,6 +101,11 @@ def partition(path, records, fields, metadata, release, offset):
             prefix = '\t'.join(('county', state+county, metadata['boundary_year'], date, date, ''))
             suffix = '\t'.join(('', 'observed', release, str(position), *context))+'\n'
             for field, value in zip(measures, record[len(KEYS):], strict=True):
+                if value == 'X':
+                    assert release.startswith('Vintage 2020') and state+county in {'02063','02066'} and date_code == '1'
+                    stream.write(prefix+field+'\tX\t'+suffix.replace('observed', POST_CENSUS_FLAG, 1))
+                    inapplicable += 1
+                    continue
                 assert value.isascii() and value.isdigit()
                 stream.write(prefix+field+'\t'+value+'\t'+value+suffix)
     with gzip.open(path, 'rt', encoding='utf-8') as stream:
@@ -101,11 +116,14 @@ def partition(path, records, fields, metadata, release, offset):
                 cell = stream.readline().rstrip('\n').split('\t')
                 if not rebuilt:
                     rebuilt.extend(cell[11:])
-                assert cell[11:] == original[:len(KEYS)] and cell[5] == field and cell[6] == cell[7]
-                assert cell[8:11] == ['observed', release, str(position)]
+                assert cell[11:] == original[:len(KEYS)] and cell[5] == field
+                flag = POST_CENSUS_FLAG if cell[6] == 'X' else 'observed'
+                assert cell[7] == ('' if cell[6] == 'X' else cell[6])
+                assert cell[8:11] == [flag, release, str(position)]
                 rebuilt.append(cell[6])
             assert rebuilt == original
         assert not stream.readline()
+    return inapplicable
 
 
 def derive(label, name, layout, encoding):
@@ -118,7 +136,9 @@ def derive(label, name, layout, encoding):
     profile_bytes = (directory/profile_name).read_bytes()
     assert digest(profile_bytes) == files[profile_name]
     facts = json.loads(profile_bytes)[name]
-    assert not facts['nonnumeric_population_cells']
+    markers = facts['nonnumeric_population_cells']
+    assert not set(markers)-{'X'}
+    inapplicable = 0
     stem = Path(name).stem
     started = monotonic()
     with TemporaryDirectory() as scratch:
@@ -144,7 +164,7 @@ def derive(label, name, layout, encoding):
             assert not facts['outside_vintage_roster']
             while records := list(islice(reader, PART_RECORDS)):
                 path = staging/f'{stem}-from-{offset+1:07}.tsv.gz'
-                partition(path, records, fields, metadata, receipt['release'], offset)
+                inapplicable += partition(path, records, fields, metadata, receipt['release'], offset)
                 identifiers.update(record[1]+record[2] for record in records)
                 offset += len(records)
                 print(f'{monotonic()-started:.1f}s: reconstructed {offset} records', flush=True)
@@ -155,6 +175,11 @@ def derive(label, name, layout, encoding):
             measures=offset*len(facts['population_fields']), suppressed_cells=0, missing_cells=0,
             county_identifiers=facts['counties'], jurisdictions=facts['jurisdiction_count'], 
             interpretation='AGEGRP includes a total. Race alone or in combination categories overlap. Hispanic origin is not a race. Do not sum across these groups.')
+        assert inapplicable == markers.get('X', 0)
+        if inapplicable:
+            issues.update(area_formed_after_census=inapplicable, flag_definition='X: no April 2010 enumeration for areas formed after the 2010 Census. Not suppression.')
+        if 'six-race-group' in receipt['release']:
+            issues['interpretation'] = 'AGEGRP includes a total. Five race-alone groups and Two or More Races are reported. Hispanic origin is not a race.'
         if boundary_year:
             issues['outside_boundary_year_roster'] = sorted(identifiers-roster)
         else:
