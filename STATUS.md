@@ -324,22 +324,22 @@ All eight Deferred rows await new official routes or changed access. No individu
 
 - **State:** running
 - **Run:** 20261204T023610Z-c35c31ab
-- **Updated (UTC):** 2026-12-04T04:32:01.261532+00:00
-- **Completed work units:** 33
+- **Updated (UTC):** 2026-12-04T04:33:14.029114+00:00
+- **Completed work units:** 34
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 33 includes this checkpoint. Earlier publication operations: 33.
+- **Ordinary work published:** The normal checked publication for unit 34 includes this checkpoint. Earlier publication operations: 34.
 - **Run report path:** results/20261204T023610Z-c35c31ab.md
-- **Run API estimate:** $41.285066
-- **Project API estimate:** $299.739284
+- **Run API estimate:** $42.476251
+- **Project API estimate:** $300.930469
 
 **Reason**
 
-Collected ten HUD Fair Market Rents notices totaling 163,917 bytes. Nine contain schedules covering 108 area records and 540 rent amounts. All 540 amounts reconstructed as published, and the row 40 manifest check passed for 24 files. The FY 2020 HTML has five amounts under four displaced bedroom headings, so its 30 values retain their printed positions without an inferred bedroom count. National base schedules remain missing.
+Verified the five FY 2020 HUD Fair Market Rent bedroom headings against the printed Federal Register notice. All six area names and 30 amounts matched. Rebuilt the 540-cell rent table and verified all 26 row-40 manifest entries. National base schedules remain absent.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $58.714934.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $57.523749.
 
 **Next action**
 
-Check the FY 2020 headings against the official printed notice, then pursue dated national schedule attachments without repeating the failed HUD User requests.
+Collect HUD Point-in-Time reports through the verified District of Columbia routes, then use annual Continuum of Care rosters to identify the remaining reports.
 
 <!-- substancenet-supervisor-status:end -->

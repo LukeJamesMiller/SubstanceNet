@@ -955,5 +955,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 34,
+    "completed_utc": "2026-12-04T04:33:14.029114+00:00",
+    "status": "continue",
+    "work_category": "mixed",
+    "source_rows": [
+      40
+    ],
+    "detail": "Verified the five FY 2020 HUD Fair Market Rent bedroom headings against the printed Federal Register notice. All six area names and 30 amounts matched. Rebuilt the 540-cell rent table and verified all 26 row-40 manifest entries. National base schedules remain absent.",
+    "elapsed_seconds": 69.285,
+    "api_calls": 12,
+    "model_cost_usd": 1.1911844,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 42.4762508,
+      "project_usd": 300.9304688,
+      "remaining_usd": 57.5237492,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
