@@ -1,0 +1,1269 @@
+{
+  "ACCESS2:CrdPrv:Data_Value": {
+    "column": "Data_Value",
+    "definition": "Data Value, such as 14.7",
+    "unit": "%",
+    "measure": "Current lack of health insurance among adults aged 18-64 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "ACCESS2:CrdPrv:Low_Confidence_Limit": {
+    "column": "Low_Confidence_Limit",
+    "definition": "Low confidence limit",
+    "unit": "%",
+    "measure": "Current lack of health insurance among adults aged 18-64 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "ACCESS2:CrdPrv:High_Confidence_Limit": {
+    "column": "High_Confidence_Limit",
+    "definition": "High confidence limit",
+    "unit": "%",
+    "measure": "Current lack of health insurance among adults aged 18-64 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "TotalPopulation": {
+    "column": "TotalPopulation",
+    "definition": "Total population of census 2020 estimates",
+    "unit": "persons",
+    "measure": null,
+    "estimate_type": null
+  },
+  "DIABETES:CrdPrv:Data_Value": {
+    "column": "Data_Value",
+    "definition": "Data Value, such as 14.7",
+    "unit": "%",
+    "measure": "Diagnosed diabetes among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "DIABETES:CrdPrv:Low_Confidence_Limit": {
+    "column": "Low_Confidence_Limit",
+    "definition": "Low confidence limit",
+    "unit": "%",
+    "measure": "Diagnosed diabetes among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "DIABETES:CrdPrv:High_Confidence_Limit": {
+    "column": "High_Confidence_Limit",
+    "definition": "High confidence limit",
+    "unit": "%",
+    "measure": "Diagnosed diabetes among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "CHECKUP:AgeAdjPrv:Data_Value": {
+    "column": "Data_Value",
+    "definition": "Data Value, such as 14.7",
+    "unit": "%",
+    "measure": "Visits to doctor for routine checkup within the past year among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "CHECKUP:AgeAdjPrv:Low_Confidence_Limit": {
+    "column": "Low_Confidence_Limit",
+    "definition": "Low confidence limit",
+    "unit": "%",
+    "measure": "Visits to doctor for routine checkup within the past year among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "CHECKUP:AgeAdjPrv:High_Confidence_Limit": {
+    "column": "High_Confidence_Limit",
+    "definition": "High confidence limit",
+    "unit": "%",
+    "measure": "Visits to doctor for routine checkup within the past year among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "CERVICAL:CrdPrv:Data_Value": {
+    "column": "Data_Value",
+    "definition": "Data Value, such as 14.7",
+    "unit": "%",
+    "measure": "Cervical cancer screening among adult women aged 21-65 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "CERVICAL:CrdPrv:Low_Confidence_Limit": {
+    "column": "Low_Confidence_Limit",
+    "definition": "Low confidence limit",
+    "unit": "%",
+    "measure": "Cervical cancer screening among adult women aged 21-65 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "CERVICAL:CrdPrv:High_Confidence_Limit": {
+    "column": "High_Confidence_Limit",
+    "definition": "High confidence limit",
+    "unit": "%",
+    "measure": "Cervical cancer screening among adult women aged 21-65 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "DEPRESSION:CrdPrv:Data_Value": {
+    "column": "Data_Value",
+    "definition": "Data Value, such as 14.7",
+    "unit": "%",
+    "measure": "Depression among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "DEPRESSION:CrdPrv:Low_Confidence_Limit": {
+    "column": "Low_Confidence_Limit",
+    "definition": "Low confidence limit",
+    "unit": "%",
+    "measure": "Depression among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "DEPRESSION:CrdPrv:High_Confidence_Limit": {
+    "column": "High_Confidence_Limit",
+    "definition": "High confidence limit",
+    "unit": "%",
+    "measure": "Depression among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "OBESITY:CrdPrv:Data_Value": {
+    "column": "Data_Value",
+    "definition": "Data Value, such as 14.7",
+    "unit": "%",
+    "measure": "Obesity among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "OBESITY:CrdPrv:Low_Confidence_Limit": {
+    "column": "Low_Confidence_Limit",
+    "definition": "Low confidence limit",
+    "unit": "%",
+    "measure": "Obesity among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "OBESITY:CrdPrv:High_Confidence_Limit": {
+    "column": "High_Confidence_Limit",
+    "definition": "High confidence limit",
+    "unit": "%",
+    "measure": "Obesity among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "STROKE:AgeAdjPrv:Data_Value": {
+    "column": "Data_Value",
+    "definition": "Data Value, such as 14.7",
+    "unit": "%",
+    "measure": "Stroke among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "STROKE:AgeAdjPrv:Low_Confidence_Limit": {
+    "column": "Low_Confidence_Limit",
+    "definition": "Low confidence limit",
+    "unit": "%",
+    "measure": "Stroke among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "STROKE:AgeAdjPrv:High_Confidence_Limit": {
+    "column": "High_Confidence_Limit",
+    "definition": "High confidence limit",
+    "unit": "%",
+    "measure": "Stroke among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "ARTHRITIS:CrdPrv:Data_Value": {
+    "column": "Data_Value",
+    "definition": "Data Value, such as 14.7",
+    "unit": "%",
+    "measure": "Arthritis among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "ARTHRITIS:CrdPrv:Low_Confidence_Limit": {
+    "column": "Low_Confidence_Limit",
+    "definition": "Low confidence limit",
+    "unit": "%",
+    "measure": "Arthritis among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "ARTHRITIS:CrdPrv:High_Confidence_Limit": {
+    "column": "High_Confidence_Limit",
+    "definition": "High confidence limit",
+    "unit": "%",
+    "measure": "Arthritis among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "BPHIGH:CrdPrv:Data_Value": {
+    "column": "Data_Value",
+    "definition": "Data Value, such as 14.7",
+    "unit": "%",
+    "measure": "High blood pressure among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "BPHIGH:CrdPrv:Low_Confidence_Limit": {
+    "column": "Low_Confidence_Limit",
+    "definition": "Low confidence limit",
+    "unit": "%",
+    "measure": "High blood pressure among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "BPHIGH:CrdPrv:High_Confidence_Limit": {
+    "column": "High_Confidence_Limit",
+    "definition": "High confidence limit",
+    "unit": "%",
+    "measure": "High blood pressure among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "DENTAL:CrdPrv:Data_Value": {
+    "column": "Data_Value",
+    "definition": "Data Value, such as 14.7",
+    "unit": "%",
+    "measure": "Visits to dentist or dental clinic among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "DENTAL:CrdPrv:Low_Confidence_Limit": {
+    "column": "Low_Confidence_Limit",
+    "definition": "Low confidence limit",
+    "unit": "%",
+    "measure": "Visits to dentist or dental clinic among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "DENTAL:CrdPrv:High_Confidence_Limit": {
+    "column": "High_Confidence_Limit",
+    "definition": "High confidence limit",
+    "unit": "%",
+    "measure": "Visits to dentist or dental clinic among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "COPD:AgeAdjPrv:Data_Value": {
+    "column": "Data_Value",
+    "definition": "Data Value, such as 14.7",
+    "unit": "%",
+    "measure": "Chronic obstructive pulmonary disease among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "COPD:AgeAdjPrv:Low_Confidence_Limit": {
+    "column": "Low_Confidence_Limit",
+    "definition": "Low confidence limit",
+    "unit": "%",
+    "measure": "Chronic obstructive pulmonary disease among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "COPD:AgeAdjPrv:High_Confidence_Limit": {
+    "column": "High_Confidence_Limit",
+    "definition": "High confidence limit",
+    "unit": "%",
+    "measure": "Chronic obstructive pulmonary disease among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "DENTAL:AgeAdjPrv:Data_Value": {
+    "column": "Data_Value",
+    "definition": "Data Value, such as 14.7",
+    "unit": "%",
+    "measure": "Visits to dentist or dental clinic among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "DENTAL:AgeAdjPrv:Low_Confidence_Limit": {
+    "column": "Low_Confidence_Limit",
+    "definition": "Low confidence limit",
+    "unit": "%",
+    "measure": "Visits to dentist or dental clinic among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "DENTAL:AgeAdjPrv:High_Confidence_Limit": {
+    "column": "High_Confidence_Limit",
+    "definition": "High confidence limit",
+    "unit": "%",
+    "measure": "Visits to dentist or dental clinic among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "CASTHMA:AgeAdjPrv:Data_Value": {
+    "column": "Data_Value",
+    "definition": "Data Value, such as 14.7",
+    "unit": "%",
+    "measure": "Current asthma among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "CASTHMA:AgeAdjPrv:Low_Confidence_Limit": {
+    "column": "Low_Confidence_Limit",
+    "definition": "Low confidence limit",
+    "unit": "%",
+    "measure": "Current asthma among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "CASTHMA:AgeAdjPrv:High_Confidence_Limit": {
+    "column": "High_Confidence_Limit",
+    "definition": "High confidence limit",
+    "unit": "%",
+    "measure": "Current asthma among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "COPD:CrdPrv:Data_Value": {
+    "column": "Data_Value",
+    "definition": "Data Value, such as 14.7",
+    "unit": "%",
+    "measure": "Chronic obstructive pulmonary disease among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "COPD:CrdPrv:Low_Confidence_Limit": {
+    "column": "Low_Confidence_Limit",
+    "definition": "Low confidence limit",
+    "unit": "%",
+    "measure": "Chronic obstructive pulmonary disease among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "COPD:CrdPrv:High_Confidence_Limit": {
+    "column": "High_Confidence_Limit",
+    "definition": "High confidence limit",
+    "unit": "%",
+    "measure": "Chronic obstructive pulmonary disease among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "CHECKUP:CrdPrv:Data_Value": {
+    "column": "Data_Value",
+    "definition": "Data Value, such as 14.7",
+    "unit": "%",
+    "measure": "Visits to doctor for routine checkup within the past year among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "CHECKUP:CrdPrv:Low_Confidence_Limit": {
+    "column": "Low_Confidence_Limit",
+    "definition": "Low confidence limit",
+    "unit": "%",
+    "measure": "Visits to doctor for routine checkup within the past year among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "CHECKUP:CrdPrv:High_Confidence_Limit": {
+    "column": "High_Confidence_Limit",
+    "definition": "High confidence limit",
+    "unit": "%",
+    "measure": "Visits to doctor for routine checkup within the past year among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "CASTHMA:CrdPrv:Data_Value": {
+    "column": "Data_Value",
+    "definition": "Data Value, such as 14.7",
+    "unit": "%",
+    "measure": "Current asthma among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "CASTHMA:CrdPrv:Low_Confidence_Limit": {
+    "column": "Low_Confidence_Limit",
+    "definition": "Low confidence limit",
+    "unit": "%",
+    "measure": "Current asthma among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "CASTHMA:CrdPrv:High_Confidence_Limit": {
+    "column": "High_Confidence_Limit",
+    "definition": "High confidence limit",
+    "unit": "%",
+    "measure": "Current asthma among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "CANCER:CrdPrv:Data_Value": {
+    "column": "Data_Value",
+    "definition": "Data Value, such as 14.7",
+    "unit": "%",
+    "measure": "Cancer (excluding skin cancer) among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "CANCER:CrdPrv:Low_Confidence_Limit": {
+    "column": "Low_Confidence_Limit",
+    "definition": "Low confidence limit",
+    "unit": "%",
+    "measure": "Cancer (excluding skin cancer) among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "CANCER:CrdPrv:High_Confidence_Limit": {
+    "column": "High_Confidence_Limit",
+    "definition": "High confidence limit",
+    "unit": "%",
+    "measure": "Cancer (excluding skin cancer) among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "CSMOKING:AgeAdjPrv:Data_Value": {
+    "column": "Data_Value",
+    "definition": "Data Value, such as 14.7",
+    "unit": "%",
+    "measure": "Current smoking among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "CSMOKING:AgeAdjPrv:Low_Confidence_Limit": {
+    "column": "Low_Confidence_Limit",
+    "definition": "Low confidence limit",
+    "unit": "%",
+    "measure": "Current smoking among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "CSMOKING:AgeAdjPrv:High_Confidence_Limit": {
+    "column": "High_Confidence_Limit",
+    "definition": "High confidence limit",
+    "unit": "%",
+    "measure": "Current smoking among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "STROKE:CrdPrv:Data_Value": {
+    "column": "Data_Value",
+    "definition": "Data Value, such as 14.7",
+    "unit": "%",
+    "measure": "Stroke among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "STROKE:CrdPrv:Low_Confidence_Limit": {
+    "column": "Low_Confidence_Limit",
+    "definition": "Low confidence limit",
+    "unit": "%",
+    "measure": "Stroke among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "STROKE:CrdPrv:High_Confidence_Limit": {
+    "column": "High_Confidence_Limit",
+    "definition": "High confidence limit",
+    "unit": "%",
+    "measure": "Stroke among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "TEETHLOST:CrdPrv:Data_Value": {
+    "column": "Data_Value",
+    "definition": "Data Value, such as 14.7",
+    "unit": "%",
+    "measure": "All teeth lost among adults aged >=65 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "TEETHLOST:CrdPrv:Low_Confidence_Limit": {
+    "column": "Low_Confidence_Limit",
+    "definition": "Low confidence limit",
+    "unit": "%",
+    "measure": "All teeth lost among adults aged >=65 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "TEETHLOST:CrdPrv:High_Confidence_Limit": {
+    "column": "High_Confidence_Limit",
+    "definition": "High confidence limit",
+    "unit": "%",
+    "measure": "All teeth lost among adults aged >=65 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "MAMMOUSE:CrdPrv:Data_Value": {
+    "column": "Data_Value",
+    "definition": "Data Value, such as 14.7",
+    "unit": "%",
+    "measure": "Mammography use among women aged 50-74 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "MAMMOUSE:CrdPrv:Low_Confidence_Limit": {
+    "column": "Low_Confidence_Limit",
+    "definition": "Low confidence limit",
+    "unit": "%",
+    "measure": "Mammography use among women aged 50-74 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "MAMMOUSE:CrdPrv:High_Confidence_Limit": {
+    "column": "High_Confidence_Limit",
+    "definition": "High confidence limit",
+    "unit": "%",
+    "measure": "Mammography use among women aged 50-74 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "COLON_SCREEN:AgeAdjPrv:Data_Value": {
+    "column": "Data_Value",
+    "definition": "Data Value, such as 14.7",
+    "unit": "%",
+    "measure": "Fecal occult blood test, sigmoidoscopy, or colonoscopy among adults aged 50-75 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "COLON_SCREEN:AgeAdjPrv:Low_Confidence_Limit": {
+    "column": "Low_Confidence_Limit",
+    "definition": "Low confidence limit",
+    "unit": "%",
+    "measure": "Fecal occult blood test, sigmoidoscopy, or colonoscopy among adults aged 50-75 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "COLON_SCREEN:AgeAdjPrv:High_Confidence_Limit": {
+    "column": "High_Confidence_Limit",
+    "definition": "High confidence limit",
+    "unit": "%",
+    "measure": "Fecal occult blood test, sigmoidoscopy, or colonoscopy among adults aged 50-75 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "CANCER:AgeAdjPrv:Data_Value": {
+    "column": "Data_Value",
+    "definition": "Data Value, such as 14.7",
+    "unit": "%",
+    "measure": "Cancer (excluding skin cancer) among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "CANCER:AgeAdjPrv:Low_Confidence_Limit": {
+    "column": "Low_Confidence_Limit",
+    "definition": "Low confidence limit",
+    "unit": "%",
+    "measure": "Cancer (excluding skin cancer) among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "CANCER:AgeAdjPrv:High_Confidence_Limit": {
+    "column": "High_Confidence_Limit",
+    "definition": "High confidence limit",
+    "unit": "%",
+    "measure": "Cancer (excluding skin cancer) among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "DIABETES:AgeAdjPrv:Data_Value": {
+    "column": "Data_Value",
+    "definition": "Data Value, such as 14.7",
+    "unit": "%",
+    "measure": "Diagnosed diabetes among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "DIABETES:AgeAdjPrv:Low_Confidence_Limit": {
+    "column": "Low_Confidence_Limit",
+    "definition": "Low confidence limit",
+    "unit": "%",
+    "measure": "Diagnosed diabetes among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "DIABETES:AgeAdjPrv:High_Confidence_Limit": {
+    "column": "High_Confidence_Limit",
+    "definition": "High confidence limit",
+    "unit": "%",
+    "measure": "Diagnosed diabetes among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "CHOLSCREEN:CrdPrv:Data_Value": {
+    "column": "Data_Value",
+    "definition": "Data Value, such as 14.7",
+    "unit": "%",
+    "measure": "Cholesterol screening among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "CHOLSCREEN:CrdPrv:Low_Confidence_Limit": {
+    "column": "Low_Confidence_Limit",
+    "definition": "Low confidence limit",
+    "unit": "%",
+    "measure": "Cholesterol screening among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "CHOLSCREEN:CrdPrv:High_Confidence_Limit": {
+    "column": "High_Confidence_Limit",
+    "definition": "High confidence limit",
+    "unit": "%",
+    "measure": "Cholesterol screening among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "CERVICAL:AgeAdjPrv:Data_Value": {
+    "column": "Data_Value",
+    "definition": "Data Value, such as 14.7",
+    "unit": "%",
+    "measure": "Cervical cancer screening among adult women aged 21-65 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "CERVICAL:AgeAdjPrv:Low_Confidence_Limit": {
+    "column": "Low_Confidence_Limit",
+    "definition": "Low confidence limit",
+    "unit": "%",
+    "measure": "Cervical cancer screening among adult women aged 21-65 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "CERVICAL:AgeAdjPrv:High_Confidence_Limit": {
+    "column": "High_Confidence_Limit",
+    "definition": "High confidence limit",
+    "unit": "%",
+    "measure": "Cervical cancer screening among adult women aged 21-65 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "BPMED:AgeAdjPrv:Data_Value": {
+    "column": "Data_Value",
+    "definition": "Data Value, such as 14.7",
+    "unit": "%",
+    "measure": "Taking medicine for high blood pressure control among adults aged >=18 years with high blood pressure",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "BPMED:AgeAdjPrv:Low_Confidence_Limit": {
+    "column": "Low_Confidence_Limit",
+    "definition": "Low confidence limit",
+    "unit": "%",
+    "measure": "Taking medicine for high blood pressure control among adults aged >=18 years with high blood pressure",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "BPMED:AgeAdjPrv:High_Confidence_Limit": {
+    "column": "High_Confidence_Limit",
+    "definition": "High confidence limit",
+    "unit": "%",
+    "measure": "Taking medicine for high blood pressure control among adults aged >=18 years with high blood pressure",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "DEPRESSION:AgeAdjPrv:Data_Value": {
+    "column": "Data_Value",
+    "definition": "Data Value, such as 14.7",
+    "unit": "%",
+    "measure": "Depression among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "DEPRESSION:AgeAdjPrv:Low_Confidence_Limit": {
+    "column": "Low_Confidence_Limit",
+    "definition": "Low confidence limit",
+    "unit": "%",
+    "measure": "Depression among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "DEPRESSION:AgeAdjPrv:High_Confidence_Limit": {
+    "column": "High_Confidence_Limit",
+    "definition": "High confidence limit",
+    "unit": "%",
+    "measure": "Depression among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "CHD:AgeAdjPrv:Data_Value": {
+    "column": "Data_Value",
+    "definition": "Data Value, such as 14.7",
+    "unit": "%",
+    "measure": "Coronary heart disease among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "CHD:AgeAdjPrv:Low_Confidence_Limit": {
+    "column": "Low_Confidence_Limit",
+    "definition": "Low confidence limit",
+    "unit": "%",
+    "measure": "Coronary heart disease among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "CHD:AgeAdjPrv:High_Confidence_Limit": {
+    "column": "High_Confidence_Limit",
+    "definition": "High confidence limit",
+    "unit": "%",
+    "measure": "Coronary heart disease among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "ARTHRITIS:AgeAdjPrv:Data_Value": {
+    "column": "Data_Value",
+    "definition": "Data Value, such as 14.7",
+    "unit": "%",
+    "measure": "Arthritis among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "ARTHRITIS:AgeAdjPrv:Low_Confidence_Limit": {
+    "column": "Low_Confidence_Limit",
+    "definition": "Low confidence limit",
+    "unit": "%",
+    "measure": "Arthritis among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "ARTHRITIS:AgeAdjPrv:High_Confidence_Limit": {
+    "column": "High_Confidence_Limit",
+    "definition": "High confidence limit",
+    "unit": "%",
+    "measure": "Arthritis among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "CHOLSCREEN:AgeAdjPrv:Data_Value": {
+    "column": "Data_Value",
+    "definition": "Data Value, such as 14.7",
+    "unit": "%",
+    "measure": "Cholesterol screening among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "CHOLSCREEN:AgeAdjPrv:Low_Confidence_Limit": {
+    "column": "Low_Confidence_Limit",
+    "definition": "Low confidence limit",
+    "unit": "%",
+    "measure": "Cholesterol screening among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "CHOLSCREEN:AgeAdjPrv:High_Confidence_Limit": {
+    "column": "High_Confidence_Limit",
+    "definition": "High confidence limit",
+    "unit": "%",
+    "measure": "Cholesterol screening among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "BINGE:CrdPrv:Data_Value": {
+    "column": "Data_Value",
+    "definition": "Data Value, such as 14.7",
+    "unit": "%",
+    "measure": "Binge drinking among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "BINGE:CrdPrv:Low_Confidence_Limit": {
+    "column": "Low_Confidence_Limit",
+    "definition": "Low confidence limit",
+    "unit": "%",
+    "measure": "Binge drinking among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "BINGE:CrdPrv:High_Confidence_Limit": {
+    "column": "High_Confidence_Limit",
+    "definition": "High confidence limit",
+    "unit": "%",
+    "measure": "Binge drinking among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "BINGE:AgeAdjPrv:Data_Value": {
+    "column": "Data_Value",
+    "definition": "Data Value, such as 14.7",
+    "unit": "%",
+    "measure": "Binge drinking among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "BINGE:AgeAdjPrv:Low_Confidence_Limit": {
+    "column": "Low_Confidence_Limit",
+    "definition": "Low confidence limit",
+    "unit": "%",
+    "measure": "Binge drinking among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "BINGE:AgeAdjPrv:High_Confidence_Limit": {
+    "column": "High_Confidence_Limit",
+    "definition": "High confidence limit",
+    "unit": "%",
+    "measure": "Binge drinking among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "OBESITY:AgeAdjPrv:Data_Value": {
+    "column": "Data_Value",
+    "definition": "Data Value, such as 14.7",
+    "unit": "%",
+    "measure": "Obesity among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "OBESITY:AgeAdjPrv:Low_Confidence_Limit": {
+    "column": "Low_Confidence_Limit",
+    "definition": "Low confidence limit",
+    "unit": "%",
+    "measure": "Obesity among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "OBESITY:AgeAdjPrv:High_Confidence_Limit": {
+    "column": "High_Confidence_Limit",
+    "definition": "High confidence limit",
+    "unit": "%",
+    "measure": "Obesity among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "CHD:CrdPrv:Data_Value": {
+    "column": "Data_Value",
+    "definition": "Data Value, such as 14.7",
+    "unit": "%",
+    "measure": "Coronary heart disease among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "CHD:CrdPrv:Low_Confidence_Limit": {
+    "column": "Low_Confidence_Limit",
+    "definition": "Low confidence limit",
+    "unit": "%",
+    "measure": "Coronary heart disease among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "CHD:CrdPrv:High_Confidence_Limit": {
+    "column": "High_Confidence_Limit",
+    "definition": "High confidence limit",
+    "unit": "%",
+    "measure": "Coronary heart disease among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "BPHIGH:AgeAdjPrv:Data_Value": {
+    "column": "Data_Value",
+    "definition": "Data Value, such as 14.7",
+    "unit": "%",
+    "measure": "High blood pressure among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "BPHIGH:AgeAdjPrv:Low_Confidence_Limit": {
+    "column": "Low_Confidence_Limit",
+    "definition": "Low confidence limit",
+    "unit": "%",
+    "measure": "High blood pressure among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "BPHIGH:AgeAdjPrv:High_Confidence_Limit": {
+    "column": "High_Confidence_Limit",
+    "definition": "High confidence limit",
+    "unit": "%",
+    "measure": "High blood pressure among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "CSMOKING:CrdPrv:Data_Value": {
+    "column": "Data_Value",
+    "definition": "Data Value, such as 14.7",
+    "unit": "%",
+    "measure": "Current smoking among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "CSMOKING:CrdPrv:Low_Confidence_Limit": {
+    "column": "Low_Confidence_Limit",
+    "definition": "Low confidence limit",
+    "unit": "%",
+    "measure": "Current smoking among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "CSMOKING:CrdPrv:High_Confidence_Limit": {
+    "column": "High_Confidence_Limit",
+    "definition": "High confidence limit",
+    "unit": "%",
+    "measure": "Current smoking among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "TEETHLOST:AgeAdjPrv:Data_Value": {
+    "column": "Data_Value",
+    "definition": "Data Value, such as 14.7",
+    "unit": "%",
+    "measure": "All teeth lost among adults aged >=65 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "TEETHLOST:AgeAdjPrv:Low_Confidence_Limit": {
+    "column": "Low_Confidence_Limit",
+    "definition": "Low confidence limit",
+    "unit": "%",
+    "measure": "All teeth lost among adults aged >=65 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "TEETHLOST:AgeAdjPrv:High_Confidence_Limit": {
+    "column": "High_Confidence_Limit",
+    "definition": "High confidence limit",
+    "unit": "%",
+    "measure": "All teeth lost among adults aged >=65 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "COREM:CrdPrv:Data_Value": {
+    "column": "Data_Value",
+    "definition": "Data Value, such as 14.7",
+    "unit": "%",
+    "measure": "Older adult men aged >=65 years who are up to date on a core set of clinical preventive services: Flu shot past year, PPV shot ever, Colorectal cancer screening",
+    "estimate_type": "Crude prevalence"
+  },
+  "COREM:CrdPrv:Low_Confidence_Limit": {
+    "column": "Low_Confidence_Limit",
+    "definition": "Low confidence limit",
+    "unit": "%",
+    "measure": "Older adult men aged >=65 years who are up to date on a core set of clinical preventive services: Flu shot past year, PPV shot ever, Colorectal cancer screening",
+    "estimate_type": "Crude prevalence"
+  },
+  "COREM:CrdPrv:High_Confidence_Limit": {
+    "column": "High_Confidence_Limit",
+    "definition": "High confidence limit",
+    "unit": "%",
+    "measure": "Older adult men aged >=65 years who are up to date on a core set of clinical preventive services: Flu shot past year, PPV shot ever, Colorectal cancer screening",
+    "estimate_type": "Crude prevalence"
+  },
+  "GHLTH:AgeAdjPrv:Data_Value": {
+    "column": "Data_Value",
+    "definition": "Data Value, such as 14.7",
+    "unit": "%",
+    "measure": "Fair or poor self-rated health status among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "GHLTH:AgeAdjPrv:Low_Confidence_Limit": {
+    "column": "Low_Confidence_Limit",
+    "definition": "Low confidence limit",
+    "unit": "%",
+    "measure": "Fair or poor self-rated health status among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "GHLTH:AgeAdjPrv:High_Confidence_Limit": {
+    "column": "High_Confidence_Limit",
+    "definition": "High confidence limit",
+    "unit": "%",
+    "measure": "Fair or poor self-rated health status among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "COLON_SCREEN:CrdPrv:Data_Value": {
+    "column": "Data_Value",
+    "definition": "Data Value, such as 14.7",
+    "unit": "%",
+    "measure": "Fecal occult blood test, sigmoidoscopy, or colonoscopy among adults aged 50-75 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "COLON_SCREEN:CrdPrv:Low_Confidence_Limit": {
+    "column": "Low_Confidence_Limit",
+    "definition": "Low confidence limit",
+    "unit": "%",
+    "measure": "Fecal occult blood test, sigmoidoscopy, or colonoscopy among adults aged 50-75 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "COLON_SCREEN:CrdPrv:High_Confidence_Limit": {
+    "column": "High_Confidence_Limit",
+    "definition": "High confidence limit",
+    "unit": "%",
+    "measure": "Fecal occult blood test, sigmoidoscopy, or colonoscopy among adults aged 50-75 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "MAMMOUSE:AgeAdjPrv:Data_Value": {
+    "column": "Data_Value",
+    "definition": "Data Value, such as 14.7",
+    "unit": "%",
+    "measure": "Mammography use among women aged 50-74 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "MAMMOUSE:AgeAdjPrv:Low_Confidence_Limit": {
+    "column": "Low_Confidence_Limit",
+    "definition": "Low confidence limit",
+    "unit": "%",
+    "measure": "Mammography use among women aged 50-74 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "MAMMOUSE:AgeAdjPrv:High_Confidence_Limit": {
+    "column": "High_Confidence_Limit",
+    "definition": "High confidence limit",
+    "unit": "%",
+    "measure": "Mammography use among women aged 50-74 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "ACCESS2:AgeAdjPrv:Data_Value": {
+    "column": "Data_Value",
+    "definition": "Data Value, such as 14.7",
+    "unit": "%",
+    "measure": "Current lack of health insurance among adults aged 18-64 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "ACCESS2:AgeAdjPrv:Low_Confidence_Limit": {
+    "column": "Low_Confidence_Limit",
+    "definition": "Low confidence limit",
+    "unit": "%",
+    "measure": "Current lack of health insurance among adults aged 18-64 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "ACCESS2:AgeAdjPrv:High_Confidence_Limit": {
+    "column": "High_Confidence_Limit",
+    "definition": "High confidence limit",
+    "unit": "%",
+    "measure": "Current lack of health insurance among adults aged 18-64 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "SLEEP:AgeAdjPrv:Data_Value": {
+    "column": "Data_Value",
+    "definition": "Data Value, such as 14.7",
+    "unit": "%",
+    "measure": "Sleeping less than 7 hours among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "SLEEP:AgeAdjPrv:Low_Confidence_Limit": {
+    "column": "Low_Confidence_Limit",
+    "definition": "Low confidence limit",
+    "unit": "%",
+    "measure": "Sleeping less than 7 hours among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "SLEEP:AgeAdjPrv:High_Confidence_Limit": {
+    "column": "High_Confidence_Limit",
+    "definition": "High confidence limit",
+    "unit": "%",
+    "measure": "Sleeping less than 7 hours among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "SLEEP:CrdPrv:Data_Value": {
+    "column": "Data_Value",
+    "definition": "Data Value, such as 14.7",
+    "unit": "%",
+    "measure": "Sleeping less than 7 hours among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "SLEEP:CrdPrv:Low_Confidence_Limit": {
+    "column": "Low_Confidence_Limit",
+    "definition": "Low confidence limit",
+    "unit": "%",
+    "measure": "Sleeping less than 7 hours among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "SLEEP:CrdPrv:High_Confidence_Limit": {
+    "column": "High_Confidence_Limit",
+    "definition": "High confidence limit",
+    "unit": "%",
+    "measure": "Sleeping less than 7 hours among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "KIDNEY:CrdPrv:Data_Value": {
+    "column": "Data_Value",
+    "definition": "Data Value, such as 14.7",
+    "unit": "%",
+    "measure": "Chronic kidney disease among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "KIDNEY:CrdPrv:Low_Confidence_Limit": {
+    "column": "Low_Confidence_Limit",
+    "definition": "Low confidence limit",
+    "unit": "%",
+    "measure": "Chronic kidney disease among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "KIDNEY:CrdPrv:High_Confidence_Limit": {
+    "column": "High_Confidence_Limit",
+    "definition": "High confidence limit",
+    "unit": "%",
+    "measure": "Chronic kidney disease among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "MHLTH:AgeAdjPrv:Data_Value": {
+    "column": "Data_Value",
+    "definition": "Data Value, such as 14.7",
+    "unit": "%",
+    "measure": "Mental health not good for >=14 days among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "MHLTH:AgeAdjPrv:Low_Confidence_Limit": {
+    "column": "Low_Confidence_Limit",
+    "definition": "Low confidence limit",
+    "unit": "%",
+    "measure": "Mental health not good for >=14 days among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "MHLTH:AgeAdjPrv:High_Confidence_Limit": {
+    "column": "High_Confidence_Limit",
+    "definition": "High confidence limit",
+    "unit": "%",
+    "measure": "Mental health not good for >=14 days among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "KIDNEY:AgeAdjPrv:Data_Value": {
+    "column": "Data_Value",
+    "definition": "Data Value, such as 14.7",
+    "unit": "%",
+    "measure": "Chronic kidney disease among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "KIDNEY:AgeAdjPrv:Low_Confidence_Limit": {
+    "column": "Low_Confidence_Limit",
+    "definition": "Low confidence limit",
+    "unit": "%",
+    "measure": "Chronic kidney disease among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "KIDNEY:AgeAdjPrv:High_Confidence_Limit": {
+    "column": "High_Confidence_Limit",
+    "definition": "High confidence limit",
+    "unit": "%",
+    "measure": "Chronic kidney disease among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "LPA:AgeAdjPrv:Data_Value": {
+    "column": "Data_Value",
+    "definition": "Data Value, such as 14.7",
+    "unit": "%",
+    "measure": "No leisure-time physical activity among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "LPA:AgeAdjPrv:Low_Confidence_Limit": {
+    "column": "Low_Confidence_Limit",
+    "definition": "Low confidence limit",
+    "unit": "%",
+    "measure": "No leisure-time physical activity among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "LPA:AgeAdjPrv:High_Confidence_Limit": {
+    "column": "High_Confidence_Limit",
+    "definition": "High confidence limit",
+    "unit": "%",
+    "measure": "No leisure-time physical activity among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "PHLTH:CrdPrv:Data_Value": {
+    "column": "Data_Value",
+    "definition": "Data Value, such as 14.7",
+    "unit": "%",
+    "measure": "Physical health not good for >=14 days among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "PHLTH:CrdPrv:Low_Confidence_Limit": {
+    "column": "Low_Confidence_Limit",
+    "definition": "Low confidence limit",
+    "unit": "%",
+    "measure": "Physical health not good for >=14 days among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "PHLTH:CrdPrv:High_Confidence_Limit": {
+    "column": "High_Confidence_Limit",
+    "definition": "High confidence limit",
+    "unit": "%",
+    "measure": "Physical health not good for >=14 days among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "GHLTH:CrdPrv:Data_Value": {
+    "column": "Data_Value",
+    "definition": "Data Value, such as 14.7",
+    "unit": "%",
+    "measure": "Fair or poor self-rated health status among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "GHLTH:CrdPrv:Low_Confidence_Limit": {
+    "column": "Low_Confidence_Limit",
+    "definition": "Low confidence limit",
+    "unit": "%",
+    "measure": "Fair or poor self-rated health status among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "GHLTH:CrdPrv:High_Confidence_Limit": {
+    "column": "High_Confidence_Limit",
+    "definition": "High confidence limit",
+    "unit": "%",
+    "measure": "Fair or poor self-rated health status among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "PHLTH:AgeAdjPrv:Data_Value": {
+    "column": "Data_Value",
+    "definition": "Data Value, such as 14.7",
+    "unit": "%",
+    "measure": "Physical health not good for >=14 days among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "PHLTH:AgeAdjPrv:Low_Confidence_Limit": {
+    "column": "Low_Confidence_Limit",
+    "definition": "Low confidence limit",
+    "unit": "%",
+    "measure": "Physical health not good for >=14 days among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "PHLTH:AgeAdjPrv:High_Confidence_Limit": {
+    "column": "High_Confidence_Limit",
+    "definition": "High confidence limit",
+    "unit": "%",
+    "measure": "Physical health not good for >=14 days among adults aged >=18 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "LPA:CrdPrv:Data_Value": {
+    "column": "Data_Value",
+    "definition": "Data Value, such as 14.7",
+    "unit": "%",
+    "measure": "No leisure-time physical activity among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "LPA:CrdPrv:Low_Confidence_Limit": {
+    "column": "Low_Confidence_Limit",
+    "definition": "Low confidence limit",
+    "unit": "%",
+    "measure": "No leisure-time physical activity among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "LPA:CrdPrv:High_Confidence_Limit": {
+    "column": "High_Confidence_Limit",
+    "definition": "High confidence limit",
+    "unit": "%",
+    "measure": "No leisure-time physical activity among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "MHLTH:CrdPrv:Data_Value": {
+    "column": "Data_Value",
+    "definition": "Data Value, such as 14.7",
+    "unit": "%",
+    "measure": "Mental health not good for >=14 days among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "MHLTH:CrdPrv:Low_Confidence_Limit": {
+    "column": "Low_Confidence_Limit",
+    "definition": "Low confidence limit",
+    "unit": "%",
+    "measure": "Mental health not good for >=14 days among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "MHLTH:CrdPrv:High_Confidence_Limit": {
+    "column": "High_Confidence_Limit",
+    "definition": "High confidence limit",
+    "unit": "%",
+    "measure": "Mental health not good for >=14 days among adults aged >=18 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "COREM:AgeAdjPrv:Data_Value": {
+    "column": "Data_Value",
+    "definition": "Data Value, such as 14.7",
+    "unit": "%",
+    "measure": "Older adult men aged >=65 years who are up to date on a core set of clinical preventive services: Flu shot past year, PPV shot ever, Colorectal cancer screening",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "COREM:AgeAdjPrv:Low_Confidence_Limit": {
+    "column": "Low_Confidence_Limit",
+    "definition": "Low confidence limit",
+    "unit": "%",
+    "measure": "Older adult men aged >=65 years who are up to date on a core set of clinical preventive services: Flu shot past year, PPV shot ever, Colorectal cancer screening",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "COREM:AgeAdjPrv:High_Confidence_Limit": {
+    "column": "High_Confidence_Limit",
+    "definition": "High confidence limit",
+    "unit": "%",
+    "measure": "Older adult men aged >=65 years who are up to date on a core set of clinical preventive services: Flu shot past year, PPV shot ever, Colorectal cancer screening",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "HIGHCHOL:AgeAdjPrv:Data_Value": {
+    "column": "Data_Value",
+    "definition": "Data Value, such as 14.7",
+    "unit": "%",
+    "measure": "High cholesterol among adults aged >=18 years who have been screened in the past 5 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "HIGHCHOL:AgeAdjPrv:Low_Confidence_Limit": {
+    "column": "Low_Confidence_Limit",
+    "definition": "Low confidence limit",
+    "unit": "%",
+    "measure": "High cholesterol among adults aged >=18 years who have been screened in the past 5 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "HIGHCHOL:AgeAdjPrv:High_Confidence_Limit": {
+    "column": "High_Confidence_Limit",
+    "definition": "High confidence limit",
+    "unit": "%",
+    "measure": "High cholesterol among adults aged >=18 years who have been screened in the past 5 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "COREW:AgeAdjPrv:Data_Value": {
+    "column": "Data_Value",
+    "definition": "Data Value, such as 14.7",
+    "unit": "%",
+    "measure": "Older adult women aged >=65 years who are up to date on a core set of clinical preventive services: Flu shot past year, PPV shot ever, Colorectal cancer screening, and Mammogram past 2 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "COREW:AgeAdjPrv:Low_Confidence_Limit": {
+    "column": "Low_Confidence_Limit",
+    "definition": "Low confidence limit",
+    "unit": "%",
+    "measure": "Older adult women aged >=65 years who are up to date on a core set of clinical preventive services: Flu shot past year, PPV shot ever, Colorectal cancer screening, and Mammogram past 2 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "COREW:AgeAdjPrv:High_Confidence_Limit": {
+    "column": "High_Confidence_Limit",
+    "definition": "High confidence limit",
+    "unit": "%",
+    "measure": "Older adult women aged >=65 years who are up to date on a core set of clinical preventive services: Flu shot past year, PPV shot ever, Colorectal cancer screening, and Mammogram past 2 years",
+    "estimate_type": "Age-adjusted prevalence"
+  },
+  "COREW:CrdPrv:Data_Value": {
+    "column": "Data_Value",
+    "definition": "Data Value, such as 14.7",
+    "unit": "%",
+    "measure": "Older adult women aged >=65 years who are up to date on a core set of clinical preventive services: Flu shot past year, PPV shot ever, Colorectal cancer screening, and Mammogram past 2 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "COREW:CrdPrv:Low_Confidence_Limit": {
+    "column": "Low_Confidence_Limit",
+    "definition": "Low confidence limit",
+    "unit": "%",
+    "measure": "Older adult women aged >=65 years who are up to date on a core set of clinical preventive services: Flu shot past year, PPV shot ever, Colorectal cancer screening, and Mammogram past 2 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "COREW:CrdPrv:High_Confidence_Limit": {
+    "column": "High_Confidence_Limit",
+    "definition": "High confidence limit",
+    "unit": "%",
+    "measure": "Older adult women aged >=65 years who are up to date on a core set of clinical preventive services: Flu shot past year, PPV shot ever, Colorectal cancer screening, and Mammogram past 2 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "HIGHCHOL:CrdPrv:Data_Value": {
+    "column": "Data_Value",
+    "definition": "Data Value, such as 14.7",
+    "unit": "%",
+    "measure": "High cholesterol among adults aged >=18 years who have been screened in the past 5 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "HIGHCHOL:CrdPrv:Low_Confidence_Limit": {
+    "column": "Low_Confidence_Limit",
+    "definition": "Low confidence limit",
+    "unit": "%",
+    "measure": "High cholesterol among adults aged >=18 years who have been screened in the past 5 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "HIGHCHOL:CrdPrv:High_Confidence_Limit": {
+    "column": "High_Confidence_Limit",
+    "definition": "High confidence limit",
+    "unit": "%",
+    "measure": "High cholesterol among adults aged >=18 years who have been screened in the past 5 years",
+    "estimate_type": "Crude prevalence"
+  },
+  "BPMED:CrdPrv:Data_Value": {
+    "column": "Data_Value",
+    "definition": "Data Value, such as 14.7",
+    "unit": "%",
+    "measure": "Taking medicine for high blood pressure control among adults aged >=18 years with high blood pressure",
+    "estimate_type": "Crude prevalence"
+  },
+  "BPMED:CrdPrv:Low_Confidence_Limit": {
+    "column": "Low_Confidence_Limit",
+    "definition": "Low confidence limit",
+    "unit": "%",
+    "measure": "Taking medicine for high blood pressure control among adults aged >=18 years with high blood pressure",
+    "estimate_type": "Crude prevalence"
+  },
+  "BPMED:CrdPrv:High_Confidence_Limit": {
+    "column": "High_Confidence_Limit",
+    "definition": "High confidence limit",
+    "unit": "%",
+    "measure": "Taking medicine for high blood pressure control among adults aged >=18 years with high blood pressure",
+    "estimate_type": "Crude prevalence"
+  }
+}
