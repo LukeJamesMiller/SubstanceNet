@@ -1,0 +1,25 @@
+"""Cache the linked Census layouts for four national joint demographic tables."""
+from urllib.parse import urljoin
+
+from census_population import policies
+from inventory_municipio_characteristics import LINK
+from population_component_layouts import BASE, DOCUMENTS, retrieve
+
+YEARS = range(2021, 2025)
+
+
+def collect_layouts():
+    """Use the saved directories and host rules. Preserve each edition's own PDF."""
+    _, rules = policies(False)
+    for year in YEARS:
+        index = f'{BASE}2020-{year}/'
+        body = retrieve(index, DOCUMENTS/f'index-{year}.html', rules)
+        name = f'cc-est{year}-alldata.pdf'
+        matches = [link.decode() for link in LINK.findall(body) if link.decode().lower() == name]
+        assert matches
+        link = name if name in matches else matches[0]
+        retrieve(urljoin(index, link), DOCUMENTS/name, rules)
+
+
+if __name__ == '__main__':
+    collect_layouts()

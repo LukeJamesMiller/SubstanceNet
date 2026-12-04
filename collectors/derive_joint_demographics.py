@@ -13,6 +13,7 @@ from time import monotonic
 
 from pypdf import PdfReader
 from census_population_joint import KEYS, PROFILE, ROW, SNAPSHOTS, MANIFEST, digest, save_json, screen
+from census_population import county_codes
 from derive_population_municipio_archives import FIELDS
 from derive_municipio_age_series import DATE_LINE, BOUNDARY
 from split_original import GIT_LIMIT, verify_parts
@@ -122,18 +123,22 @@ def derive(label, name, layout, encoding):
             assert fields == KEYS+facts['population_fields']
             metadata = layout_metadata(layout, fields)
             assert set(metadata['dates']) == set(facts['date_codes']) and set(metadata['ages']) == set(facts['age_codes'])
-            assert receipt['release'] == 'Vintage '+metadata['boundary_year'] and not facts['outside_vintage_roster']
+            boundary_year = metadata['boundary_year']
+            roster = county_codes(directory.parent/'row_01'/f'all-geocodes-v{boundary_year}.xlsx')
+            identifiers = set()
+            assert not facts['outside_vintage_roster']
             while records := list(islice(reader, PART_RECORDS)):
                 path = staging/f'{stem}-from-{offset+1:07}.tsv.gz'
                 partition(path, records, fields, metadata, receipt['release'], offset)
+                identifiers.update(record[1]+record[2] for record in records)
                 offset += len(records)
                 print(f'{monotonic()-started:.1f}s: reconstructed {offset} records', flush=True)
-        assert offset == facts['records']
+        assert offset == facts['records'] and len(identifiers) == facts['counties']
         metadata.update(fields=fields, source_sha256=receipt['sha256'], encoding=encoding)
         save_json(staging/(stem+'-definitions.json'), metadata)
         save_json(staging/(stem+'-issues.json'), dict(source_sha256=receipt['sha256'], records=offset,
             measures=offset*len(facts['population_fields']), suppressed_cells=0, missing_cells=0,
-            county_identifiers=facts['counties'], jurisdictions=facts['jurisdiction_count'], outside_boundary_year_roster=[],
+            county_identifiers=facts['counties'], jurisdictions=facts['jurisdiction_count'], outside_boundary_year_roster=sorted(identifiers-roster),
             interpretation='AGEGRP includes a total. Race alone or in combination categories overlap. Hispanic origin is not a race. Do not sum across these groups.'))
         for path in sorted(staging.iterdir()):
             if path == original:
