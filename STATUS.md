@@ -35,22 +35,22 @@ No question is open. The [eight December 4 handoff originals](manual/packages/co
 
 - **State:** running
 - **Run:** 20261204T135333Z-0ab42e79
-- **Updated (UTC):** 2026-12-04T14:27:06.814499+00:00
-- **Completed work units:** 6
+- **Updated (UTC):** 2026-12-04T14:34:09.669476+00:00
+- **Completed work units:** 7
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 6 includes this checkpoint. Earlier publication operations: 6.
+- **Ordinary work published:** The normal checked publication for unit 7 includes this checkpoint. Earlier publication operations: 7.
 - **Run report path:** results/20261204T135333Z-0ab42e79.md
-- **Run API estimate:** $7.459315
-- **Project API estimate:** $315.538055
+- **Run API estimate:** $8.197095
+- **Project API estimate:** $316.275835
 
 **Reason**
 
-Collected 133 HUD boundary responses totaling 1,047,672,672 bytes. All 3,118 features matched the inventory for eight boundary vintages labeled 2016–2022. Local reconstruction preserved every polygon, attribute and null value. The 2016 vintage is verified, but its first publication date is not. No owner action is needed.
+Collected 393 new HUD Point-in-Time reports for 2017. Including the previously collected District of Columbia report, 394 of 396 roster areas have a report. AR-504 and MA-599 returned HTTP 404; their counts remain absent, not zero. Local reconstruction verified all 70,740 count cells in the new reports. The row 44 manifest and sidecar checks passed for 3,129 files, and the credential screen passed for all 795 staged files.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $92.540685.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $91.802905.
 
 **Next action**
 
-Use the 396 identifiers on the 2017 boundary roster to locate and validate missing HUD Point-in-Time reports for row 44. A boundary record alone does not establish that a report exists.
+Collect and validate the 2018 HUD Point-in-Time reports using the 393-area historical roster. Revisit the two missing 2017 reports only with new publisher links or changed access.
 
 <!-- substancenet-supervisor-status:end -->

@@ -180,5 +180,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 7,
+    "completed_utc": "2026-12-04T14:34:09.669476+00:00",
+    "status": "continue",
+    "work_category": "mixed",
+    "source_rows": [
+      44
+    ],
+    "detail": "Collected 393 new HUD Point-in-Time reports for 2017. Including the previously collected District of Columbia report, 394 of 396 roster areas have a report. AR-504 and MA-599 returned HTTP 404; their counts remain absent, not zero. Local reconstruction verified all 70,740 count cells in the new reports. The row 44 manifest and sidecar checks passed for 3,129 files, and the credential screen passed for all 795 staged files.",
+    "elapsed_seconds": 281.282,
+    "api_calls": 13,
+    "model_cost_usd": 0.7377804,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 8.1970952,
+      "project_usd": 316.2758352,
+      "remaining_usd": 91.8029048,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
