@@ -1,0 +1,518 @@
+[
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/in/od/in_od_aux_JT00_2019.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T18:38:31.562984+00:00",
+    "sha256": "2e91d35fc906ba4d68e7d6c8b6dea72b59414e14d1361fe58764230dea4f5830",
+    "file_name": "in_od_aux_JT00_2019.csv.gz",
+    "file_bytes": 1402398,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nIN (Indiana)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2019-01-01",
+    "coverage_end": "2019-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "6796b34eab0e6ed433fd2b22a8520e0fa27de7c9"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 01:17:50 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/in/od/in_od_aux_JT00_2019.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T18:38:29.561460+00:00",
+    "publisher_checksum_file_sha256": "3c5d92f844b0da83ee76b557fea6df7f44a453b5956bfa5a9941be339dc5518f",
+    "publisher_checksum_decompressed_sha256": "ee793bfd01579f8d85ad3747e8ecd138eb3279961d8662bbfa942a54cffaad50",
+    "block_pair_records": 180078,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/in_od_aux_JT00_2019.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/in/od/in_od_aux_JT01_2019.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T18:38:35.559965+00:00",
+    "sha256": "72a213a8d3e307ad4665fb57ff1e55752ea0264df28ad967fa17690c83943e16",
+    "file_name": "in_od_aux_JT01_2019.csv.gz",
+    "file_bytes": 1302438,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nIN (Indiana)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2019-01-01",
+    "coverage_end": "2019-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "6796b34eab0e6ed433fd2b22a8520e0fa27de7c9"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 01:17:57 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/in/od/in_od_aux_JT01_2019.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T18:38:34.406043+00:00",
+    "publisher_checksum_file_sha256": "aa4627b5ffcb80a974a709e099b5b4d2e85d011461e9c1df963431836c9bd1f4",
+    "publisher_checksum_decompressed_sha256": "a54ed60153e010ba16e5ab8ba9c20d5ae145b81ceca607c89f959f9d10cf4bbe",
+    "block_pair_records": 167251,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/in_od_aux_JT01_2019.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/in/od/in_od_aux_JT02_2019.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T18:38:39.564689+00:00",
+    "sha256": "d60b82acc50753171b3b38107adfebd52ea4f705b7f2842be7e02c93ff1cd9cb",
+    "file_name": "in_od_aux_JT02_2019.csv.gz",
+    "file_bytes": 1297388,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nIN (Indiana)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2019-01-01",
+    "coverage_end": "2019-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "6796b34eab0e6ed433fd2b22a8520e0fa27de7c9"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 01:18:03 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/in/od/in_od_aux_JT02_2019.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T18:38:38.088485+00:00",
+    "publisher_checksum_file_sha256": "42308ed83f5147085d253103867609b39b59a08269de143c54b8a5d2702a08ec",
+    "publisher_checksum_decompressed_sha256": "a51cb21398d3c653d6cc4286e358075de1bbfeae97a8a1849db80cbb3de36b5c",
+    "block_pair_records": 166250,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/in_od_aux_JT02_2019.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/in/od/in_od_aux_JT03_2019.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T18:38:43.563924+00:00",
+    "sha256": "07d69b5ba0516188d4c315cc512eed9a6d17b4e49afc55da000fe4c03714b150",
+    "file_name": "in_od_aux_JT03_2019.csv.gz",
+    "file_bytes": 1206127,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nIN (Indiana)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2019-01-01",
+    "coverage_end": "2019-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "6796b34eab0e6ed433fd2b22a8520e0fa27de7c9"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 01:18:09 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/in/od/in_od_aux_JT03_2019.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T18:38:42.222588+00:00",
+    "publisher_checksum_file_sha256": "4bb09f9012a5165d62bdd1732f3d9cb8a0d94e6e8bd463c4b4684ff75e9f545e",
+    "publisher_checksum_decompressed_sha256": "a26c5c87e3fb1d604354f71fb4f6bcc777933f2349f874bd13f764e928235fd3",
+    "block_pair_records": 154631,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/in_od_aux_JT03_2019.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/in/od/in_od_aux_JT04_2019.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T18:38:47.565625+00:00",
+    "sha256": "05ab87fc0af6e19e2e30f02c2de3680c5d842b48e67590b57a3343746eb3678c",
+    "file_name": "in_od_aux_JT04_2019.csv.gz",
+    "file_bytes": 8055,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nIN (Indiana)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2019-01-01",
+    "coverage_end": "2019-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "6796b34eab0e6ed433fd2b22a8520e0fa27de7c9"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 01:18:09 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/in/od/in_od_aux_JT04_2019.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T18:38:46.126911+00:00",
+    "publisher_checksum_file_sha256": "5d74791cfa5ebf86f322ac84d0927f0064bd3b92f594a87d203fda76c30efce9",
+    "publisher_checksum_decompressed_sha256": "c0f0ed209e9cbfd3fb2d5750e728ce4ddd621ff6d2d5721dd4f8b2acba03649b",
+    "block_pair_records": 1092,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/in_od_aux_JT04_2019.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/in/od/in_od_aux_JT05_2019.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T18:38:51.563542+00:00",
+    "sha256": "7afd3656c8ae6d88f0f52048da42ef8f40f5b7a3ab51bffe8ce41e023d9986dc",
+    "file_name": "in_od_aux_JT05_2019.csv.gz",
+    "file_bytes": 7863,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nIN (Indiana)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2019-01-01",
+    "coverage_end": "2019-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "6796b34eab0e6ed433fd2b22a8520e0fa27de7c9"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 01:18:09 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/in/od/in_od_aux_JT05_2019.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T18:38:49.566049+00:00",
+    "publisher_checksum_file_sha256": "464141d475dce5a115f9995fcc2117d443702162959320538826c0fdab82bfa9",
+    "publisher_checksum_decompressed_sha256": "d6a6ae43afcdd3a079ea81a821bd41f97c2d072094381efc306401ee7931c1b8",
+    "block_pair_records": 1057,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/in_od_aux_JT05_2019.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/in/od/in_od_main_JT00_2019.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T18:38:55.563858+00:00",
+    "sha256": "2f81e37e0195190e26adc6869fd2c09cc51b5ff431c297723dff4129c8126254",
+    "file_name": "in_od_main_JT00_2019.csv.gz",
+    "file_bytes": 15326623,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nIN (Indiana)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2019-01-01",
+    "coverage_end": "2019-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "6796b34eab0e6ed433fd2b22a8520e0fa27de7c9"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 01:19:27 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/in/od/in_od_main_JT00_2019.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T18:38:53.576389+00:00",
+    "publisher_checksum_file_sha256": "5e188ea8936a4fea6243a36bcefeb8aad48a0eea4b4f38c464e19ac6bac563b3",
+    "publisher_checksum_decompressed_sha256": "254c6ba1bf95e23acd4c822e79525ee9b171c3a6aec6363bdebf02f921cb071c",
+    "block_pair_records": 2581244,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/in_od_main_JT00_2019.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/in/od/in_od_main_JT01_2019.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T18:39:03.753587+00:00",
+    "sha256": "ad6ba35f81250950ebcd8fcacff17a2734a6b72977c3e0e54456dc7c2dbe9038",
+    "file_name": "in_od_main_JT01_2019.csv.gz",
+    "file_bytes": 14346198,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nIN (Indiana)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2019-01-01",
+    "coverage_end": "2019-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "6796b34eab0e6ed433fd2b22a8520e0fa27de7c9"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 01:20:44 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/in/od/in_od_main_JT01_2019.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T18:39:03.698579+00:00",
+    "publisher_checksum_file_sha256": "dbcc1e829206081b85b914ff9d1ed871e10bb061d2474400703b7b26f7475248",
+    "publisher_checksum_decompressed_sha256": "d6ba86ec2666a73c676a247bb7bc91fc6b5e7802a8b2c4ab024dc27b424fdf42",
+    "block_pair_records": 2415522,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/in_od_main_JT01_2019.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/in/od/in_od_main_JT02_2019.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T18:39:12.448093+00:00",
+    "sha256": "2580c3b052c530b4e8d02a85066918e04781d17a8a6ba9a33a176870867600f4",
+    "file_name": "in_od_main_JT02_2019.csv.gz",
+    "file_bytes": 13810206,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nIN (Indiana)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2019-01-01",
+    "coverage_end": "2019-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "6796b34eab0e6ed433fd2b22a8520e0fa27de7c9"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 01:21:57 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/in/od/in_od_main_JT02_2019.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T18:39:12.398553+00:00",
+    "publisher_checksum_file_sha256": "ed17ee40da1c9ad25f9310037457b94bbce263230a34bdc56910ae3ddcb3f11b",
+    "publisher_checksum_decompressed_sha256": "cdac4cc440ce8d03356145f37f3c7fe2f15c6de4ba138cf4910855e3d1dead3d",
+    "block_pair_records": 2298966,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/in_od_main_JT02_2019.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/in/od/in_od_main_JT03_2019.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T18:39:19.889256+00:00",
+    "sha256": "5e8dd0db960ec0ae9f343ce3c31296cb59e7bc16b3a77dc587823535cc0cb286",
+    "file_name": "in_od_main_JT03_2019.csv.gz",
+    "file_bytes": 12920362,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nIN (Indiana)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2019-01-01",
+    "coverage_end": "2019-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "6796b34eab0e6ed433fd2b22a8520e0fa27de7c9"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 01:23:07 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/in/od/in_od_main_JT03_2019.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T18:39:19.837853+00:00",
+    "publisher_checksum_file_sha256": "1a8590fa8d6107d14c0caac235b3f01eed3e555342a15706571009debe99035c",
+    "publisher_checksum_decompressed_sha256": "57bc6e118de420e4d22d75dbc8d407c27b95df8061b37fd56c01ec1ab07b4c27",
+    "block_pair_records": 2149566,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/in_od_main_JT03_2019.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/in/od/in_od_main_JT04_2019.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T18:39:27.603112+00:00",
+    "sha256": "99fb0479afb5d6391f0d17daaffa889091faf29d76964d67e3553c32cba2101e",
+    "file_name": "in_od_main_JT04_2019.csv.gz",
+    "file_bytes": 58054,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nIN (Indiana)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2019-01-01",
+    "coverage_end": "2019-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "6796b34eab0e6ed433fd2b22a8520e0fa27de7c9"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 01:23:11 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/in/od/in_od_main_JT04_2019.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T18:39:27.552118+00:00",
+    "publisher_checksum_file_sha256": "96be61f1c4031b4b41b353814ea11cc561283d576004a2f5f59a85c8e57efbf2",
+    "publisher_checksum_decompressed_sha256": "c607e3336189f860c7b9f45ec5d71af10b08098d84099b77a17b7ea8e1d45903",
+    "block_pair_records": 10262,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/in_od_main_JT04_2019.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/in/od/in_od_main_JT05_2019.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-04T18:39:31.602119+00:00",
+    "sha256": "31db52340e64d1d6506e873623ae336896511a63fc0be7bff8f33ba9d4e53c18",
+    "file_name": "in_od_main_JT05_2019.csv.gz",
+    "file_bytes": 57458,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nIN (Indiana)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2019-01-01",
+    "coverage_end": "2019-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "6796b34eab0e6ed433fd2b22a8520e0fa27de7c9"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 01:23:11 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/in/od/in_od_main_JT05_2019.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-04T18:39:29.651221+00:00",
+    "publisher_checksum_file_sha256": "79a0c1905981b0e4577ab8f9a19ae7a42b675a8b3b91245bac778342689fbde1",
+    "publisher_checksum_decompressed_sha256": "3b8711126cd60e5763c5876acfa3a08ab40c8aab1a06cbad18be9096eecf78d9",
+    "block_pair_records": 10153,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/in_od_main_JT05_2019.csv.gz"
+  }
+]
