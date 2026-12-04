@@ -143,5 +143,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 6,
+    "completed_utc": "2026-12-04T02:56:56.849658+00:00",
+    "status": "continue",
+    "work_category": "parsing",
+    "source_rows": [
+      2
+    ],
+    "detail": "Reconstructed all 35,133 state and county records in the eleven national Census population and components files for Vintages 2015\u20132025. All 3,506,659 measure cells matched the saved originals. Two inapplicable census counts retain their published X markers. Every county identifier matched its documented boundary-year roster, including Vintage 2021, which uses 2020 boundaries. The scoped manifest check verified 679 files.",
+    "elapsed_seconds": 141.027,
+    "api_calls": 14,
+    "model_cost_usd": 1.4773264,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 8.8267988,
+      "project_usd": 267.2810168,
+      "remaining_usd": 91.1732012,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

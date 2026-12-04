@@ -320,22 +320,22 @@ All eight Deferred rows await new official routes or changed access. No individu
 
 - **State:** running
 - **Run:** 20261204T023610Z-c35c31ab
-- **Updated (UTC):** 2026-12-04T02:54:33.871527+00:00
-- **Completed work units:** 5
+- **Updated (UTC):** 2026-12-04T02:56:56.849658+00:00
+- **Completed work units:** 6
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 5 includes this checkpoint. Earlier publication operations: 5.
+- **Ordinary work published:** The normal checked publication for unit 6 includes this checkpoint. Earlier publication operations: 6.
 - **Run report path:** results/20261204T023610Z-c35c31ab.md
-- **Run API estimate:** $7.349472
-- **Project API estimate:** $265.803690
+- **Run API estimate:** $8.826799
+- **Project API estimate:** $267.281017
 
 **Reason**
 
-Three CDC AtlasPlus county HIV diagnosis requests timed out before response headers, including a single-county request for the District of Columbia in 2017. No county observations were collected or inferred. The seven previously collected state hepatitis C responses remain unchanged. The collector and failure records were committed; no owner action is needed.
+Reconstructed all 35,133 state and county records in the eleven national Census population and components files for Vintages 2015–2025. All 3,506,659 measure cells matched the saved originals. Two inapplicable census counts retain their published X markers. Every county identifier matched its documented boundary-year roster, including Vintage 2021, which uses 2020 boundaries. The scoped manifest check verified 679 files.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $92.650528.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $91.173201.
 
 **Next action**
 
-Parse and validate the collected Census county population estimates for row 2. Resume county HIV collection only when endpoint access changes or a verified official bulk route becomes available.
+Parse and reconstruct the separate Puerto Rico municipio population and components files and the county and municipio intercensal tables.
 
 <!-- substancenet-supervisor-status:end -->
