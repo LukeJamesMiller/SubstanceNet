@@ -39,22 +39,22 @@ No question is open. The [eight December 4 handoff originals](manual/packages/co
 
 - **State:** running
 - **Run:** 20261204T135333Z-0ab42e79
-- **Updated (UTC):** 2026-12-04T15:06:24.358082+00:00
-- **Completed work units:** 11
+- **Updated (UTC):** 2026-12-04T15:08:49.327395+00:00
+- **Completed work units:** 12
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 11 includes this checkpoint. Earlier publication operations: 11.
+- **Ordinary work published:** The normal checked publication for unit 12 includes this checkpoint. Earlier publication operations: 12.
 - **Run report path:** results/20261204T135333Z-0ab42e79.md
-- **Run API estimate:** $10.610327
-- **Project API estimate:** $318.689067
+- **Run API estimate:** $11.351929
+- **Project API estimate:** $319.430669
 
 **Reason**
 
-Collected all 3,221 county features from the HUD eGIS housing affordability layer. All 39 attributes and each polygon reconstructed from the derived tables, preserving 11 source nulls. Integrity and sidecar checks passed for 200 files. The layer does not identify its observation period or county vintage, so it cannot establish dated coverage for 2017–2025. The snapshot now contains files for 42 of the 52 selected sources.
+Collected 11 HRSA designation notices (99,171 bytes), including the notice for the May 13, 2016 predecessor. Each notice identifies a listing date, but none links directly to a dated data file. Only the October 15, 2024 primary care and mental health workbooks are in the snapshot. Ten listing dates still lack both products, and 2025 coverage remains unverified. Integrity and sidecar checks passed for all 34 row-27 files.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $89.389673.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $88.648071.
 
 **Next action**
 
-Inspect dated Federal Register notices for historical HRSA shortage area designation attachments, including the required pre-2017 release.
+Begin LEHD origin-destination collection under Q-024. Verify the original compressed files against Census checksums and confirm GitHub Release access before reporting any asset as published.
 
 <!-- substancenet-supervisor-status:end -->
