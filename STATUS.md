@@ -68,22 +68,22 @@ The [Drive listing](collection_records/drive/visible-files.json) contains 50 vis
 
 - **State:** running
 - **Run:** 20261204T135333Z-0ab42e79
-- **Updated (UTC):** 2026-12-04T18:38:19.734161+00:00
-- **Completed work units:** 38
+- **Updated (UTC):** 2026-12-04T18:47:13.510127+00:00
+- **Completed work units:** 39
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 38 includes this checkpoint. Earlier publication operations: 43.
+- **Ordinary work published:** The normal checked publication for unit 39 includes this checkpoint. Earlier publication operations: 44.
 - **Run report path:** results/20261204T135333Z-0ab42e79.md
-- **Run API estimate:** $33.228369
-- **Project API estimate:** $341.307109
+- **Run API estimate:** $33.525333
+- **Project API estimate:** $341.604073
 
 **Reason**
 
-Staged 96 Census LEHD originals for eight more 2019 workplace jurisdictions. All 467,316,816 compressed bytes passed publisher checksum checks, and all 76,326,871 block-pair records passed format checks. Across all years, 1,368 of 4,764 inventoried originals are staged; 3,396 remain. No Release assets were published. The Drive inventory remains unchanged at 50 file IDs. No action is required from Luke.
+Staged 96 Census LEHD originals for eight more 2019 workplace jurisdictions. All 384,931,888 compressed bytes passed publisher checksum checks, and all 63,792,539 block-pair records passed format checks. Across all years, 1,464 of 4,764 inventoried originals are staged; 3,300 remain. No Release assets were published. The Drive inventory remained unchanged at 50 visible file IDs. No action is required from Luke.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $66.771631.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $66.474667.
 
 **Next action**
 
-Stage the next 2019 workplace group, starting with Indiana. Check disk capacity before each batch; 9.0 GiB remained after this one.
+Stage the next 2019 workplace group, starting with Minnesota. Check disk capacity before each transfer; 8.6 GiB remained after this batch.
 
 <!-- substancenet-supervisor-status:end -->
