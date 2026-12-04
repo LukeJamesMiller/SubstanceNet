@@ -326,22 +326,22 @@ All eight Deferred rows await new official routes or changed access. No individu
 
 - **State:** running
 - **Run:** 20261204T023610Z-c35c31ab
-- **Updated (UTC):** 2026-12-04T04:40:54.608921+00:00
-- **Completed work units:** 38
+- **Updated (UTC):** 2026-12-04T04:45:21.158805+00:00
+- **Completed work units:** 39
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 38 includes this checkpoint. Earlier publication operations: 38.
+- **Ordinary work published:** The normal checked publication for unit 39 includes this checkpoint. Earlier publication operations: 39.
 - **Run report path:** results/20261204T023610Z-c35c31ab.md
-- **Run API estimate:** $47.473512
-- **Project API estimate:** $305.927730
+- **Run API estimate:** $48.550731
+- **Project API estimate:** $307.004949
 
 **Reason**
 
-Collected 100 additional 2023 HUD Point-in-Time reports (8,593,059 bytes). All 115 regional reports collected so far reconstruct exactly: 6,210 printed rows and 24,840 cells. Seventeen reports lacked an unsheltered count; their 340 unavailable age subtotals remain hyphens, not zeros. The row 44 manifest check verified 260 files. The previously failed American Samoa address was not retried.
+Collected 269 additional HUD Point-in-Time reports (23,101,892 bytes). The snapshot now covers 385 of 387 Continuum of Care identifiers on the 2023 roster. The American Samoa and Northern Mariana Islands report addresses returned HTTP 404; neither missing report was treated as a zero. All 82,944 cells in the 384 non-DC reports reconstructed, including 440 hyphens marking unavailable age subtotals. The row 44 manifest check verified 798 files.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $52.526488.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $51.449269.
 
 **Next action**
 
-Collect and validate the remaining untried 2023 Continuum of Care reports, then proceed through the 2024 and 2025 rosters.
+Collect and validate local reports for the 2024 and 2025 rosters. Revisit the two missing 2023 reports only with a new official address or changed access.
 
 <!-- substancenet-supervisor-status:end -->

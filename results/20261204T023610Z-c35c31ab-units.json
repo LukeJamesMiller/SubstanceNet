@@ -1100,5 +1100,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 39,
+    "completed_utc": "2026-12-04T04:45:21.158805+00:00",
+    "status": "continue",
+    "work_category": "mixed",
+    "source_rows": [
+      44
+    ],
+    "detail": "Collected 269 additional HUD Point-in-Time reports (23,101,892 bytes). The snapshot now covers 385 of 387 Continuum of Care identifiers on the 2023 roster. The American Samoa and Northern Mariana Islands report addresses returned HTTP 404; neither missing report was treated as a zero. All 82,944 cells in the 384 non-DC reports reconstructed, including 440 hyphens marking unavailable age subtotals. The row 44 manifest check verified 798 files.",
+    "elapsed_seconds": 260.613,
+    "api_calls": 11,
+    "model_cost_usd": 1.0772192,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 48.5507308,
+      "project_usd": 307.0049488,
+      "remaining_usd": 51.4492692,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
