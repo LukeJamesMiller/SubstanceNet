@@ -48,22 +48,22 @@ The [Drive listing](collection_records/drive/visible-files.json) contains 50 vis
 
 - **State:** running
 - **Run:** 20261204T135333Z-0ab42e79
-- **Updated (UTC):** 2026-12-04T16:48:31.967362+00:00
+- **Updated (UTC):** 2026-12-04T16:49:35.279237+00:00
 - **Completed work units:** 27
 - **Source progress:** 61/61 investigated; 53 Ready; 7 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 27 includes this checkpoint. Earlier publication operations: 29.
+- **Ordinary work published:** The normal checked publication for unit 27 includes this checkpoint. Earlier publication operations: 30.
 - **Run report path:** results/20261204T135333Z-0ab42e79.md
-- **Run API estimate:** $22.076013
-- **Project API estimate:** $330.154753
+- **Run API estimate:** $22.877831
+- **Project API estimate:** $330.956571
 
 **Reason**
 
-Recovered and added row 15 to the fixed source list. Both CDC dispensing maps matched their publisher receipts. The derived tables reconstructed all 612 state-year rates and their legend categories for 2019–2024, covering all 50 states and DC. Neither map contains 2017, 2018 or 2025. The fixed list now has 53 sources; seven candidates remain Deferred and one is Out.
+Merged both concurrent owner edits without rewriting history or losing local work. Publication succeeded at c138faa8. The checkout is clean, and main matches origin/main. Row 15 checks passed for both original hashes, all eight snapshot files, and all 1,224 derived cells from 612 source records. The approved GitHub Release uploads remain pending because SUBSTANCENET_RELEASE_TOKEN is absent; no upload was attempted.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $77.923987.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $77.122169.
 
 **Next action**
 
-Use the 50 visible file IDs in the owner’s Drive folder to test recovery of rows 19, 34 and 35. Verify file contents and applicable publisher terms before adding a source. Keep Drive retrieval times separate from publisher retrieval times.
+Test the owner-supplied Drive files for rows 19, 34 and 35 against the access and use requirements before adding them to the fixed source list.
 
 <!-- substancenet-supervisor-status:end -->

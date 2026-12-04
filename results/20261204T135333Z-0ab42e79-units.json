@@ -770,16 +770,16 @@
   },
   {
     "unit": 27,
-    "completed_utc": "2026-12-04T16:48:31.967362+00:00",
+    "completed_utc": "2026-12-04T16:49:35.279237+00:00",
     "status": "continue",
-    "work_category": "mixed",
+    "work_category": "integration",
     "source_rows": [
       15
     ],
-    "detail": "Recovered and added row 15 to the fixed source list. Both CDC dispensing maps matched their publisher receipts. The derived tables reconstructed all 612 state-year rates and their legend categories for 2019\u20132024, covering all 50 states and DC. Neither map contains 2017, 2018 or 2025. The fixed list now has 53 sources; seven candidates remain Deferred and one is Out.",
-    "elapsed_seconds": 144.758,
-    "api_calls": 16,
-    "model_cost_usd": 1.662512,
+    "detail": "Merged both concurrent owner edits without rewriting history or losing local work. Publication succeeded at c138faa8. The checkout is clean, and main matches origin/main. Row 15 checks passed for both original hashes, all eight snapshot files, and all 1,224 derived cells from 612 source records. The approved GitHub Release uploads remain pending because SUBSTANCENET_RELEASE_TOKEN is absent; no upload was attempted.",
+    "elapsed_seconds": 208.07,
+    "api_calls": 27,
+    "model_cost_usd": 2.46433,
     "configured_limits": {
       "run_budget_usd": 100.0,
       "project_budget_usd": 450.0,
@@ -790,9 +790,9 @@
       "source_max_calls": 24
     },
     "spending": {
-      "run_usd": 22.0760128,
-      "project_usd": 330.1547528,
-      "remaining_usd": 77.9239872,
+      "run_usd": 22.8778308,
+      "project_usd": 330.9565708,
+      "remaining_usd": 77.1221692,
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
