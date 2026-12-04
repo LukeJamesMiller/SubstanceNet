@@ -16,6 +16,8 @@ INDICATOR = 203
 LEVEL = 1003
 GROUP = [551, 601, 650, 801]
 LIMIT = 254
+# Start with small jurisdictions. Never send more than the CDC county limit.
+BATCH_WIDTH = 32
 HEADERS = {'User-Agent': USER_AGENT, 'Content-Type': 'application/json; charset=utf-8',
            'Referer': PAGE, 'Origin': ORIGIN, 'X-Requested-With': 'XMLHttpRequest'}
 
@@ -33,6 +35,16 @@ def collect(label, end_month):
     selector = json.loads(SELECTOR.read_bytes())
     counties = sorted(item['id'] for item in selector['varvals'] if item.get('geoLevel') == LEVEL)
     assert len(counties) == len(set(counties)) == 3241
+    jurisdictions = {}
+    for item in selector['varvals']:
+        if item.get('geoLevel') == LEVEL:
+            jurisdictions.setdefault(item['fips'][:2], []).append(item['id'])
+    blocks = []
+    for members in sorted(jurisdictions.values(), key=len):
+        members.sort()
+        for start in range(0,len(members),BATCH_WIDTH):
+            blocks.append(members[start:start+BATCH_WIDTH])
+    assert sum(map(len,blocks)) == len(counties) and BATCH_WIDTH <= LIMIT
     configurations = []
     for disease in selector['combo']['diseases']:
         configurations.extend(config for config in disease['combinations'] if config[0] == INDICATOR and config[3:] == [*GROUP, LEVEL])
@@ -45,8 +57,7 @@ def collect(label, end_month):
     started = time.monotonic()
     # Annual requests bound the server work for this high-dimensional table.
     for year_id in sorted(years):
-        for offset in range(0,len(counties),LIMIT):
-            block = counties[offset:offset+LIMIT]
+        for offset, block in enumerate(blocks):
             path = directory/f'hiv-diagnoses-overall-{years[year_id]}-counties-{offset:04}.json'
             if path.name in inventory['files']:
                 assert digest(path.read_bytes()) == inventory['files'][path.name]
