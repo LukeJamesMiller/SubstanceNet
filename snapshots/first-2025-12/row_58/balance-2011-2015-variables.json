@@ -1,0 +1,50 @@
+{
+  "flow_b_to_a": {
+    "source_name": "Flow from Geography B to Geography A – Estimate",
+    "unit": "people",
+    "definition": "Flow from Geography B to Geography A",
+    "notes": "Geography A precedes B in geo_code, irrespective of the direction named by the measure."
+  },
+  "flow_b_to_a_moe": {
+    "source_name": "Flow from Geography B to Geography A – MOE",
+    "unit": "people",
+    "definition": "MOE - Margin of error based on 90% confidence interval.",
+    "notes": "Geography A precedes B in geo_code, irrespective of the direction named by the measure."
+  },
+  "counterflow_a_to_b": {
+    "source_name": "Counterflow from Geography A to Geography B – Estimate",
+    "unit": "people",
+    "definition": "Counterflow from Geography A to Geography B",
+    "notes": "Geography A precedes B in geo_code, irrespective of the direction named by the measure."
+  },
+  "counterflow_a_to_b_moe": {
+    "source_name": "Counterflow from Geography A to Geography B – MOE",
+    "unit": "people",
+    "definition": "MOE - Margin of error based on 90% confidence interval.",
+    "notes": "Geography A precedes B in geo_code, irrespective of the direction named by the measure."
+  },
+  "net_b_to_a": {
+    "source_name": "Net Migration from Geography B to Geography A – Estimate",
+    "unit": "people",
+    "definition": "Net Migration from Geography B to Geography A",
+    "notes": "Geography A precedes B in geo_code, irrespective of the direction named by the measure."
+  },
+  "net_b_to_a_moe": {
+    "source_name": "Net Migration from Geography B to Geography A – MOE",
+    "unit": "people",
+    "definition": "MOE - Margin of error based on 90% confidence interval.",
+    "notes": "Geography A precedes B in geo_code, irrespective of the direction named by the measure."
+  },
+  "gross_a_and_b": {
+    "source_name": "Gross Migration between Geography A and Geography B – Estimate",
+    "unit": "people",
+    "definition": "Gross Migration between Geography A and Geography B",
+    "notes": "Geography A precedes B in geo_code, irrespective of the direction named by the measure."
+  },
+  "gross_a_and_b_moe": {
+    "source_name": "Gross Migration between Geography A and Geography B – MOE",
+    "unit": "people",
+    "definition": "MOE - Margin of error based on 90% confidence interval.",
+    "notes": "Geography A precedes B in geo_code, irrespective of the direction named by the measure."
+  }
+}

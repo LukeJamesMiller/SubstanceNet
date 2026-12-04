@@ -1,0 +1,26 @@
+{
+  "input_sha256": "a1a576ce1c661871deadd93c8380cfca083b6b44baddef5acdbc7c5041352d09",
+  "reconstructed_rows_sha256": "c89baf636c2dbd04f82871e417765349d2d67978c1d176cc8fcc0bf1156d8d4b",
+  "counts": {
+    "observed": 1752883,
+    "margin_reported": 1752883,
+    "county_pair": 435702,
+    "missing_in_source": 60450,
+    "county_area_pair": 10075
+  },
+  "explicit_suppression_markers": 0,
+  "blank_cell_note": "Blank cells represent estimates that are not available.",
+  "noncounty_b_records": {
+    "ASI Asia": 2256,
+    "EUR Europe": 1858,
+    "CAM Central America": 1490,
+    "CAR Caribbean": 799,
+    "SAM South America": 878,
+    "AFR Africa": 944,
+    "OCE Oceania and At Sea": 571,
+    "NAM Northern America": 887,
+    "ISL U.S. Island Areas": 392
+  },
+  "survey_end_roster_exceptions": "no reference roster",
+  "notes": "Five-year pooled estimates. Blank cells are not reported zeros. Geographic vintage is unstated. No county was assigned to a foreign region or island area."
+}
