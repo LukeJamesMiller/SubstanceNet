@@ -92,5 +92,35 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 4,
+    "completed_utc": "2026-12-04T14:04:21.690874+00:00",
+    "status": "continue",
+    "work_category": "mixed",
+    "source_rows": [
+      23,
+      45
+    ],
+    "detail": "Integrated six originals totaling 6,255,948 bytes. The two historical CBP releases reconstructed all 20,016 records; coverage begins in October 2018. The separate Eviction Lab proprietary counts reconstructed all 59,717 county-years through 2018, preserving 84,477 blank cells without treating them as zeros. Both sources passed scoped manifest, sidecar, and integrity checks. All eight December 4 handoff files are now integrated. No owner action is needed for these files.",
+    "elapsed_seconds": 119.28,
+    "api_calls": 10,
+    "model_cost_usd": 0.798396,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 5.5323188,
+      "project_usd": 313.6110588,
+      "remaining_usd": 94.4676812,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

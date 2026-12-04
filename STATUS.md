@@ -32,22 +32,22 @@ No question is open. The [eight December 4 handoff originals](manual/packages/co
 
 - **State:** running
 - **Run:** 20261204T135333Z-0ab42e79
-- **Updated (UTC):** 2026-12-04T14:02:19.592792+00:00
-- **Completed work units:** 3
+- **Updated (UTC):** 2026-12-04T14:04:21.690874+00:00
+- **Completed work units:** 4
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 3 includes this checkpoint. Earlier publication operations: 3.
+- **Ordinary work published:** The normal checked publication for unit 4 includes this checkpoint. Earlier publication operations: 4.
 - **Run report path:** results/20261204T135333Z-0ab42e79.md
-- **Run API estimate:** $4.733923
-- **Project API estimate:** $312.812663
+- **Run API estimate:** $5.532319
+- **Project API estimate:** $313.611059
 
 **Reason**
 
-Integrated the two authorized CDC originals and reconstructed all eight published fields for 18,864 county-years from 2019–2024. Preserved all 356 unavailable rates without treating them as zeros or suppressions. The scoped manifest and sidecar checks passed for all 19 row 14 files. The pre-2017 predecessor remains unverified, and the supplied map contains no 2025 observations.
+Integrated six originals totaling 6,255,948 bytes. The two historical CBP releases reconstructed all 20,016 records; coverage begins in October 2018. The separate Eviction Lab proprietary counts reconstructed all 59,717 county-years through 2018, preserving 84,477 blank cells without treating them as zeros. Both sources passed scoped manifest, sidecar, and integrity checks. All eight December 4 handoff files are now integrated. No owner action is needed for these files.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $95.266077.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $94.467681.
 
 **Next action**
 
-Integrate and validate the two historical CBP seizure CSVs and their data dictionary for row 23, then process the separate Eviction Lab proprietary counts and documentation for row 45.
+Continue collection and validation of the 2025 HUD Point-in-Time reports by Continuum of Care.
 
 <!-- substancenet-supervisor-status:end -->
