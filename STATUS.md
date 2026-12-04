@@ -316,22 +316,22 @@ All eight Deferred rows await new official routes or changed access. No individu
 
 - **State:** running
 - **Run:** 20261204T004405Z-4a021f56
-- **Updated (UTC):** 2026-12-04T02:05:29.394178+00:00
-- **Completed work units:** 11
+- **Updated (UTC):** 2026-12-04T02:10:00.877042+00:00
+- **Completed work units:** 12
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 11 includes this checkpoint. Earlier publication operations: 10.
+- **Ordinary work published:** The normal checked publication for unit 12 includes this checkpoint. Earlier publication operations: 11.
 - **Run report path:** results/20261204T004405Z-4a021f56.md
-- **Run API estimate:** $13.665691
-- **Project API estimate:** $252.356725
+- **Run API estimate:** $15.102867
+- **Project API estimate:** $253.793902
 
 **Reason**
 
-Reconstructed all 4,064,208 state and county records from the 2014–2024 Census Small Area Health Insurance Estimates CSVs and the 2023 supplement. All 12 tables matched their parsed originals. The tables preserve 17,052 missing cells and distinguish modeled estimates from margins of error. Integrity checks passed for all 86 row 33 files. No 2025 estimates were listed, and the predecessor publication date remains unverified.
+Collected 11 Census county population and components CSVs for Vintages 2015–2025, totaling 25,427,680 bytes. All 34,572 county records matched their vintage-specific county rosters. The 561 state records remain separate. All 24 files passed scoped integrity checks. Row 2 remains partial; no owner action is needed.
 
-Configured run cap $100.0; cumulative project cap $300.0; remaining estimated allowance $47.643275.
+Configured run cap $100.0; cumulative project cap $300.0; remaining estimated allowance $46.206098.
 
 **Next action**
 
-Collect Census county population estimates for row 2 through the approved bulk-file route, including county totals and the separate age, sex, and race files.
+Collect the separate Puerto Rico municipio totals and intercensal population estimates through the approved Census bulk-file route, then collect the demographic files and parse their published measures.
 
 <!-- substancenet-supervisor-status:end -->
