@@ -1,3 +1,6 @@
 # Preserve the source bytes, including the publisher's line endings.
 access_test/**/evidence/** -text
 access_test/row_09/q010_browser_20261203/** -text
+
+snapshots/**/row_02/cc-est*.csv -text -diff
+snapshots/**/row_02/*.part[0-9][0-9][0-9] binary
