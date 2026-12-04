@@ -1,0 +1,126 @@
+{
+  "snapshot": "first-2025-12",
+  "end_month": "2025-12",
+  "snapshot_date": "2026-12-03",
+  "external_originals": {
+    "la.data.64.County.txt": {
+      "drive_file_id": "1o65UX6AjG89bvjYF1xAoKAelHF6K8Gif",
+      "file_bytes": 338548716,
+      "sha256": "fd5b61100c6dbc7eb826717f6e4ae7ae0a76933b6b3e3eed59dd4338f55d9bab",
+      "source_address": "https://drive.usercontent.google.com/download?export=download&id=1o65UX6AjG89bvjYF1xAoKAelHF6K8Gif&confirm=t"
+    },
+    "la.series.txt": {
+      "drive_file_id": "1cWOgB_p2Esz5onDHiHVeXvDOMIgD00Q_",
+      "file_bytes": 4086542,
+      "sha256": "0222cb48dfcab17da4c6e1cdfc61830e830f403be8b89374a394fb8f4ac60bba",
+      "source_address": "https://drive.usercontent.google.com/download?export=download&id=1cWOgB_p2Esz5onDHiHVeXvDOMIgD00Q_"
+    },
+    "la.measure.txt": {
+      "drive_file_id": "1hgKvfTyBQC3hHjR37j1rCXm_MjVt-8d1",
+      "file_bytes": 205,
+      "sha256": "b43486145486a91cf5f9cb1a1109b1a2a4ca0d0c5a9a7d5e0f7178949b5dfee7",
+      "source_address": "https://drive.usercontent.google.com/download?export=download&id=1hgKvfTyBQC3hHjR37j1rCXm_MjVt-8d1"
+    },
+    "la.area.txt": {
+      "drive_file_id": "1FRfygUJE0S0BXBRwkAhntTxoXz3p70V1",
+      "file_bytes": 439599,
+      "sha256": "7f1dcbd6a2506d92d65641609cf08bd04f0a534503c6d0f23497f284dce1fc45",
+      "source_address": "https://drive.usercontent.google.com/download?export=download&id=1FRfygUJE0S0BXBRwkAhntTxoXz3p70V1"
+    },
+    "la.area_type.txt": {
+      "drive_file_id": "1FiztvTZMgsFMzhb721dfC911o7WzSMM_",
+      "file_bytes": 455,
+      "sha256": "be709b0f5fa834cb905059c81630611ee994ed5da0f324a820d994dcebd4d026",
+      "source_address": "https://drive.usercontent.google.com/download?export=download&id=1FiztvTZMgsFMzhb721dfC911o7WzSMM_"
+    },
+    "la.footnote.txt": {
+      "drive_file_id": "1GcLrwwaGiMN52HT-suRzLrcp9mQP24M4",
+      "file_bytes": 706,
+      "sha256": "e68dbc2ea353d57047b57ec28ac01a4f5d06cff98a87c16fe4ab32daa2d2df34",
+      "source_address": "https://drive.usercontent.google.com/download?export=download&id=1GcLrwwaGiMN52HT-suRzLrcp9mQP24M4"
+    },
+    "la.period": {
+      "drive_file_id": "1WhgxuCI0mWB42edCONtcWWhgPknc1i9p",
+      "file_bytes": 252,
+      "sha256": "3a6636301c03a15da1cfa37522aeaccda45fa2bf92d325677d7b6c258ab0cd7d",
+      "source_address": "https://drive.usercontent.google.com/download?export=download&id=1WhgxuCI0mWB42edCONtcWWhgPknc1i9p"
+    },
+    "la.seasonal": {
+      "drive_file_id": "1fCY3nWoOC-fU8JdTbmqVDYTbk-njpTTR",
+      "file_bytes": 79,
+      "sha256": "801baddf3511b8d9b03c0dbd1a9d9365c668b911a2228c6c594ea8a684ace5d7",
+      "source_address": "https://drive.usercontent.google.com/download?export=download&id=1fCY3nWoOC-fU8JdTbmqVDYTbk-njpTTR"
+    },
+    "la.state_region_division.txt": {
+      "drive_file_id": "1In8C19oVuRZIeQzNjpEYfmG5H0kpiLsw",
+      "file_bytes": 765,
+      "sha256": "9adb91f291c5a8ad5d4b835eab45aaf174f049129ef1b1f7687655b1cb3af33c",
+      "source_address": "https://drive.usercontent.google.com/download?export=download&id=1In8C19oVuRZIeQzNjpEYfmG5H0kpiLsw"
+    }
+  },
+  "files": {
+    "county-01.csv.gz": "e8601775847bf1915543fbe09baa678dece0fe7e746d71162f417c4b1ece1a0c",
+    "county-02.csv.gz": "f600362c229f4df7781f137938df117c8a32cb814c5f1ddba81918ffcfe6113c",
+    "county-04.csv.gz": "e0593eb320d297c7e37f46d693e7b734487fa6ac6e086b21c07f060c0b5c8fec",
+    "county-05.csv.gz": "8b00b3d2d9990da40f9edc6f4515fb70a980ba8776154f754a45f9379bf8c337",
+    "county-06.csv.gz": "8e998e0304b8c479d90f36f33e09fff5c125fb608504587bc6d5637f1f1032f0",
+    "county-08.csv.gz": "f83eaaa1df0ca5e5e6271004df8623002765efd154c9e25aac710ec961fb04bb",
+    "county-09.csv.gz": "c897283339ecd133b598c0cc2105c1e819b49fbefe7a4c169c3d59d0bf9e58aa",
+    "county-10.csv.gz": "2f349308e0cbe1db483cefea6f58f129785cd866d125270307ca4e4722aaf3ec",
+    "county-11.csv.gz": "721f619cd50ecc2f73c1c9272986eb77c507dc46103c3bdb0995dd5b5e280c80",
+    "county-12.csv.gz": "230ae17bf5b6cee662c8b621abc7a5476beb9d252828ee87f90dac15ec435b61",
+    "county-13.csv.gz": "a765f6f3c8fa467ccaed651570f27cf22fdb73612cd16f426ff49825734482f2",
+    "county-15.csv.gz": "2646f00a42d968b6181437a2fda7ff8d1258c777d8c05e8583f36d8dc1bab404",
+    "county-16.csv.gz": "66b595244c0c72849dcd5c50122f92b9014309b910acf996457e9c0c76c777d8",
+    "county-17.csv.gz": "d2cea73ffb323d54d6cd89a9a0e94ae0d09f65de78da2e1384fef00d96b67509",
+    "county-18.csv.gz": "f429969d53eec8043a3c8ee30fe084a35b10ab54438588c2a203faf93aafa0f8",
+    "county-19.csv.gz": "51b40af40ee558d65ea830946f3b4952066c22e0e656218fa9fbfb403545b426",
+    "county-20.csv.gz": "eb53f971052e3eee715b7abf612be889461d44c7347d336c9423370737085700",
+    "county-21.csv.gz": "ebd0dbd3498e28bc3ee4e9470f5b79c7fff4de4c2d26bf333fad3800d9e56980",
+    "county-22.csv.gz": "70947e2613ee64af93abd955054b98efc5215dc7f84b12dd76305d9890759980",
+    "county-23.csv.gz": "695a3f7455e0f2804ea9d03fd40633db7f69ec26592cab3fb93b3691791fa509",
+    "county-24.csv.gz": "dbd81c2fa713e0860c6593daf4bac716c4e36ac1c34bb2070c1e8dd286668fd8",
+    "county-25.csv.gz": "cc6c5e71284cb3a1ce40048ee9c127f241cf3225cfb5cdfdf09d8a4d6b5e3b4a",
+    "county-26.csv.gz": "97f2fa6cbd6ef96c823e365c1753767342bf6125aacb0afb9e3bc6949705e6dc",
+    "county-27.csv.gz": "e85bf9ee9d2e876d4a5f8c8daec66ded9dbdb1d9d41eefbd121654141c6542ea",
+    "county-28.csv.gz": "759c5b19c293aa0e3396d8f51c48512b3450ca1e8e303fee425e01162a099b94",
+    "county-29.csv.gz": "a7a403370464faa6d44a361050c50c67e908831c0b2a2a61c010531967f0bb15",
+    "county-30.csv.gz": "87294bc0ae07ab96a263134ead9b4063924e18ef6b0194a88d46c56263de1de9",
+    "county-31.csv.gz": "9100f2bf8452e670e245390fec8bdbd842dab7d047c0451557686a150026fd4c",
+    "county-32.csv.gz": "3d62f73b959763199dfcc6a39a16d5fb547d12e27c9956bc8059f455da503a5f",
+    "county-33.csv.gz": "89386767ed26be5afb798d431413342728323efd94acd44f6fc9f9e147ba28cc",
+    "county-34.csv.gz": "aa040e18a35ee846b868dd41d5cafd99a86cf8d31e0871b98e1d78ffb5502238",
+    "county-35.csv.gz": "951ccf6d3a7ebd35592089d6c5ab2951e35558f8f2accf4fdb093c3bbe24dc1e",
+    "county-36.csv.gz": "bbc91176b6caa275dce69f42dcbadc31b39d473797d48eeb744771f8464293f7",
+    "county-37.csv.gz": "08bae00cff05d7eab2ee86afbfd8258a202044e5ac4c85bad41336970676e607",
+    "county-38.csv.gz": "fd07e2e8d5502b1884b942ef7919d6b2c43c48550926aacd01fb01faae701e00",
+    "county-39.csv.gz": "c8ddba68054813555e2f97059543dd916873768f7a83d0231facbc592e4e307d",
+    "county-40.csv.gz": "15e9dfb4f88abfe027b73971a11aae15abe6daf8c39f8830e011d26038d9df28",
+    "county-41.csv.gz": "2c462ea698554f946ba69d2c756a79b0d919bf89d2a1b0f210ac2dea0203a0e4",
+    "county-42.csv.gz": "ad243b7888472a8e0a3832aa6f760ef66062b85df0d95553c3ac8e1eaed9c13f",
+    "county-44.csv.gz": "5f280a4964a39df84b35bf6ce7c930259c9f1efeda0be98cf80f4c341a55f14c",
+    "county-45.csv.gz": "b30e866c64c409a374040defe8af6d0e9520e81831e7c4496d45054b91aa547f",
+    "county-46.csv.gz": "314626f3bf27d5c21af6743e8df6a2cc9bff6d26f5c80ed7be41b61a87aed0bf",
+    "county-47.csv.gz": "ebe20dc2ea157a97e7508b2d137e4e22b874e3940c4be3e1cdba7fbc8b8d9c56",
+    "county-48.csv.gz": "2a95b4fab752eb444e0e3ce3a98199a7e981391989eac18bb2290274fbc10d93",
+    "county-49.csv.gz": "25a7bf9f8c1f588f37445915c6e28ccf8af5a24847042751843b916da0aa28c6",
+    "county-50.csv.gz": "1084220419b0521d80f1709fef72dc8392de88cb8b3177c934f89d89a27312da",
+    "county-51.csv.gz": "1fc745b0f3c3478ee6a6b92174017c8c0cbf9542d4f78693258e996f9c5dbc0a",
+    "county-53.csv.gz": "66fa9d6813513075bc6c0873f1c2213ccf09fc18a0f67e454e380947382db207",
+    "county-54.csv.gz": "3e2f01a41d4318ffc8027ff8148d580d0906e2a3cd05c818158379c7d52ed8b0",
+    "county-55.csv.gz": "10fada9c22864bc727328fc7609c7f17c1dc89a48c1177fdb1852649595ba13a",
+    "county-56.csv.gz": "2fee55134b0c1a7407d04f81955de83208fdd713c68bf89ca5c8e6ab7485176b",
+    "county-72.csv.gz": "b27fa86a14f03c24663526de51c233e2860737c5f0125c4bc5f9325d3946add0",
+    "data-issues.json": "d2868a238ae6352b488c9e599e95c63efc40bb03c0588a4332ae616e73d2b2c0",
+    "la.area.txt.sidecar.json": "9292955b516a62d80644f8c4273b4905cd940c4ad6c0ebfbfc01dab05b6ee7c1",
+    "la.area_type.txt.sidecar.json": "097661cb45af8df37257b7e463e0936ae7768074e69f93e8daba5827658872d8",
+    "la.data.64.County.txt.sidecar.json": "3f4add4cd5f8bba4c264a6017c67c2bd9a74e8d24531fba4f7b5e0ec8843fdbd",
+    "la.footnote.txt.sidecar.json": "11fc2a271bb1856ff1434bb6e81368521f94cf00c5a7a773385b3cb426b8e106",
+    "la.measure.txt.sidecar.json": "dc5780c35e3dae65dc706373b6daf91d39c56714b33cafb0449cbe23b7ed884c",
+    "la.period.sidecar.json": "0952e6a055f3645bb890347d7d390084bc45204c41d8ca1fdfa250d73b428749",
+    "la.seasonal.sidecar.json": "b3db01e969b13ca021628da41b912c2db95a61d039cc7eccd4992466503b8cf1",
+    "la.series.txt.sidecar.json": "70136683d0b473ef77371a734226b02895414f68caa22ef9cc73d75ae74b218e",
+    "la.state_region_division.txt.sidecar.json": "c10c5af7480e4ed7f16c1b8ed60a5685effa18cfb4c91dfad32ba450f3cc481d",
+    "variables.json": "45a76b853d7135acfdea233f84ad99b87d874c436b204e9147ffde4d726dd0c6"
+  }
+}

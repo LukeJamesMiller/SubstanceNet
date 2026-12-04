@@ -1,0 +1,30 @@
+{
+  "source_row": 34,
+  "source_name": "BLS Local Area Unemployment Statistics",
+  "source_address": "https://drive.usercontent.google.com/download?export=download&id=1cWOgB_p2Esz5onDHiHVeXvDOMIgD00Q_",
+  "publisher_address": "https://download.bls.gov/pub/time.series/la/la.series",
+  "request": "Drive attachment GET",
+  "retrieved_utc": "2026-12-04T18:08:31.198500+00:00",
+  "drive_file_id": "1cWOgB_p2Esz5onDHiHVeXvDOMIgD00Q_",
+  "file_name": "la.series.txt",
+  "file_bytes": 4086542,
+  "sha256": "0222cb48dfcab17da4c6e1cdfc61830e830f403be8b89374a394fb8f4ac60bba",
+  "release": "la.series.txt",
+  "status_in_source": "see source footnotes",
+  "terms_file": {
+    "path": "access_test/row_34/research_20261203T022819Z-35c5d659_f0b6a9e2fcce/evidence/federal-catalog-product.sanitized.body",
+    "sha256": "8fea8fe040fccdd9710b791640b3301057a392d6175fc9a8b623f3035e8f26a9",
+    "accepted": false
+  },
+  "native_geography": "BLS lookup table",
+  "native_time_step": "lookup table",
+  "coverage_start": "not applicable to lookup",
+  "coverage_end": "not applicable to lookup",
+  "snapshot": "first-2025-12",
+  "collector": {
+    "program": "collectors/drive_handoff_transfer.py",
+    "working_copy_preserved_in_commit": "64d71070"
+  },
+  "manual_steps": "Owner transferred the unchanged publisher file to Drive moments after download.",
+  "notes": "Precise publisher retrieval time unknown."
+}

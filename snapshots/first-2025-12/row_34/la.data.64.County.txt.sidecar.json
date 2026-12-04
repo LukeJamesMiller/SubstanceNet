@@ -1,0 +1,30 @@
+{
+  "source_row": 34,
+  "source_name": "BLS Local Area Unemployment Statistics",
+  "source_address": "https://drive.usercontent.google.com/download?export=download&id=1o65UX6AjG89bvjYF1xAoKAelHF6K8Gif&confirm=t",
+  "publisher_address": "https://download.bls.gov/pub/time.series/la/la.data.64.County",
+  "request": "Drive attachment GET",
+  "retrieved_utc": "2026-12-04T18:08:53.328042+00:00",
+  "drive_file_id": "1o65UX6AjG89bvjYF1xAoKAelHF6K8Gif",
+  "file_name": "la.data.64.County.txt",
+  "file_bytes": 338548716,
+  "sha256": "fd5b61100c6dbc7eb826717f6e4ae7ae0a76933b6b3e3eed59dd4338f55d9bab",
+  "release": "la.data.64.County.txt",
+  "status_in_source": "see source footnotes",
+  "terms_file": {
+    "path": "access_test/row_34/research_20261203T022819Z-35c5d659_f0b6a9e2fcce/evidence/federal-catalog-product.sanitized.body",
+    "sha256": "8fea8fe040fccdd9710b791640b3301057a392d6175fc9a8b623f3035e8f26a9",
+    "accepted": false
+  },
+  "native_geography": "county and equivalent",
+  "native_time_step": "month and annual average",
+  "coverage_start": "1990-01-01",
+  "coverage_end": "2026-10-31",
+  "snapshot": "first-2025-12",
+  "collector": {
+    "program": "collectors/drive_handoff_transfer.py",
+    "working_copy_preserved_in_commit": "64d71070"
+  },
+  "manual_steps": "Owner transferred the unchanged publisher file to Drive moments after download.",
+  "notes": "Precise publisher retrieval time unknown."
+}
