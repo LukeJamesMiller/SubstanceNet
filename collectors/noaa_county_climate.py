@@ -38,7 +38,7 @@ def collect(label, end_month):
         if update and digest(download(receipt['url'])) != receipt['sha256']:
             raise RuntimeError(f'Changed NOAA policy response: {key}; skipped collection.')
         terms.append(dict(path=str(path.relative_to(ROOT)), sha256=receipt['sha256'], accepted=False))
-    listing = download(DIRECTORY).decode()
+    listing = download(DIRECTORY).decode() if update else (EVIDENCE/'catalog-current.response').read_text()
     names = []
     for product in ELEMENTS:
         matches = re.findall(r'href="(climdiv-'+product+r'-v[\d.]+-\d{8})"', listing)
