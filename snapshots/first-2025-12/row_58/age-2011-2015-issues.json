@@ -1,0 +1,33 @@
+{
+  "input_sha256": "e98c5bf530396590b86bae42e0a8b558aa8b4f1339bf4d20a2e0274c24c0ce4a",
+  "counts": {
+    "characteristic_04": 45017,
+    "observed": 4981433,
+    "margin_reported": 4965533,
+    "missing_in_source": 853126,
+    "records": 361008,
+    "characteristic_05": 38154,
+    "characteristic_06": 31447,
+    "characteristic_07": 25625,
+    "characteristic_08": 22999,
+    "characteristic_14": 8539,
+    "characteristic_01": 20094,
+    "characteristic_11": 18673,
+    "characteristic_02": 31421,
+    "characteristic_15": 14638,
+    "characteristic_03": 34505,
+    "characteristic_09": 21274,
+    "characteristic_10": 20836,
+    "characteristic_12": 15905,
+    "characteristic_13": 11881,
+    "controlled_estimate_margin": 15900,
+    "unlabeled_in_source": 7124
+  },
+  "explicit_suppression_markers": 0,
+  "additional_flags": {
+    "unlabeled_in_source": "Number in a column without a heading. Its meaning and unit were not inferred.",
+    "controlled_estimate_margin": "The source prints five asterisks when the estimate is controlled to an independent population estimate and effectively has no sampling error."
+  },
+  "survey_end_roster_exceptions": [],
+  "notes": "Five-year pooled age groups. Blank cells have no numeric value. Margin markers are not suppressions. See the worksheet footnotes for age codes. No boundary vintage was inferred."
+}
