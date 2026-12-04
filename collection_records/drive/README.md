@@ -1,0 +1,7 @@
+# Restoring the BLS quarterly By Area archives
+
+The [source manifest](../../snapshots/first-2025-12/row_35/manifest.json) indexes eight unchanged ZIP archives. The Bureau of Labor Statistics is the publisher. Luke transferred the originals to Google Drive. The sidecars give the public Drive download address, file ID, publisher address, size, hash and actual Drive retrieval time. The precise publisher retrieval time is unknown.
+
+From the repository root, run `python3 collectors/qcew_by_area.py first-2025-12 2025-12`. Allow at least 3.3 GB of local storage for all eight original ZIPs. The program stores local copies under `~/.substancenet-drive/<Drive file ID>/`. It checks a restored copy against the receipt before using it. It does not replace an existing verified copy or its retrieval receipt. No Google account credential is needed for the public attachments. The QCEW access record identifies the product-specific CC0 declaration.
+
+The coverage check uses the archive inventory and the Autauga County CSV. It is not an enumeration of all county-industry observations. Do not treat a numeric zero as proof of disclosure: retain the disclosure fields with the values. Neither the required predecessor nor the 2023 ZIP is registered.

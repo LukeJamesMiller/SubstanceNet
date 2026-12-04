@@ -45,15 +45,26 @@ def transfer(name, publisher_url):
     partial = directory / (name + '.partial')
     RECEIPTS.mkdir(exist_ok=True)
     receipt = RECEIPTS / (identifier + '.json')
+    prior = None
     if receipt.exists():
         prior = json.loads(receipt.read_bytes())
         if prior['result'] == 'staged':
-            with destination.open('rb') as stream:
-                assert hashlib.file_digest(stream, 'sha256').hexdigest() == prior['sha256']
-            return
-        raise ValueError('Prior transfer failed. Require changed access before retrying.')
+            if destination.exists():
+                with destination.open('rb') as stream:
+                    assert hashlib.file_digest(stream, 'sha256').hexdigest() == prior['sha256']
+                return
+        else:
+            raise ValueError('Prior transfer failed. Require changed access before retrying.')
     assert not destination.exists() and not partial.exists()
     expected = SELECTED_ATTACHMENTS.get(name)
+    # Collection attachments must match the verified handoff ID, filename and byte range.
+    if re.fullmatch(r'20[0-9]{2}_qtrly_by_area\.zip', name):
+        header = json.loads((RECORDS / 'headers' / (identifier + '.json')).read_bytes())
+        assert header['http_status'] == 206 and header['file_name'] == name
+        assert header['Content-Disposition'] == f'attachment; filename="{name}"'
+        match = re.fullmatch(r'bytes 0-0/(\d+)', header['Content-Range'])
+        assert match
+        expected = int(match[1])
     limit = expected or LIMIT
     url = ADDRESS + identifier + ("&confirm=t" if expected else "")
     record = dict(**entry, download_url=url, publisher_url=publisher_url, request_utc=datetime.now(UTC).isoformat(),
@@ -77,6 +88,8 @@ def transfer(name, publisher_url):
                     checksum.update(chunk)
             assert size and (not length or size == int(length))
             assert expected is None or size == expected
+            if prior is not None:
+                assert size == prior['file_bytes'] and checksum.hexdigest() == prior['sha256']
             partial.rename(destination)
             record.update(result='staged', agent_download_utc=datetime.now(UTC).isoformat(), file_bytes=size, sha256=checksum.hexdigest())
     except error.HTTPError as failure:
@@ -85,7 +98,11 @@ def transfer(name, publisher_url):
         record.update(result='failed', reason=str(failure.reason) if isinstance(failure,error.URLError) else str(failure))
     finally:
         partial.unlink(missing_ok=True)
-    receipt.write_text(json.dumps(record, indent=2)+'\n')
+    # Restoration must not change the original retrieval provenance.
+    if prior is None:
+        receipt.write_text(json.dumps(record, indent=2)+'\n')
+    else:
+        (directory / 'restoration.json').write_text(json.dumps(record, indent=2)+'\n')
     print(name, record['result'], record.get('http_status'), record.get('file_bytes', record.get('reason')))
     if record['result'] != 'staged':
         raise SystemExit(1)

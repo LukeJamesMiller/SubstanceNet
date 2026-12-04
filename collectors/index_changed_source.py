@@ -1,4 +1,5 @@
 """Verify a changed source and update only its entries in the existing snapshot manifest."""
+from drive_original import verify_drive_original
 from packed_handoff import verify_member
 from split_original import verify_parts
 
@@ -34,7 +35,9 @@ def index(label, row):
             receipt = json.loads(path.read_text())
             assert all(value not in ('',None,[],{}) for value in receipt.values())
             original = receipt['file_name']
-            if 'packed_original' in receipt:
+            if 'drive_file_id' in receipt:
+                verify_drive_original(receipt, source)
+            elif 'packed_original' in receipt:
                 verify_member(receipt, source)
             elif 'ordered_parts' in receipt:
                 verify_parts(destination, receipt, source)

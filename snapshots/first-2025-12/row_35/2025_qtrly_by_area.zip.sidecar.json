@@ -1,0 +1,32 @@
+{
+  "source_row": 35,
+  "source_name": "BLS Quarterly Census of Employment and Wages",
+  "source_address": "https://drive.usercontent.google.com/download?export=download&id=1-FO5c0zqM0-nKmYeR3fWB2sx_TCzWfT4&confirm=t",
+  "drive_file_id": "1-FO5c0zqM0-nKmYeR3fWB2sx_TCzWfT4",
+  "publisher_address": "https://data.bls.gov/cew/data/files/2025/csv/2025_qtrly_by_area.zip",
+  "request": "Drive attachment GET",
+  "retrieved_utc": "2026-12-04T18:11:16.553739+00:00",
+  "publisher_retrieved_utc": "unknown; owner downloaded moments before upload",
+  "file_name": "2025_qtrly_by_area.zip",
+  "file_bytes": 395331401,
+  "sha256": "ef4beb033c9ae003b7aeeef8fb09c9ee9ab286cc891bc9c11b2ff3bdf0b94a91",
+  "release": "2025_qtrly_by_area.zip",
+  "status_in_source": "not stated",
+  "terms_file": {
+    "path": "access_test/row_35/research_20261203T022819Z-35c5d659_1089209081ad/evidence/catalog-bls.sanitized.body",
+    "sha256": "7d18ff24277257cc8a9fb99d5c9be8850ed001f381c16531c21900c574647d32",
+    "accepted": false
+  },
+  "native_geography": "BLS area; includes counties and statewide records",
+  "native_time_step": "quarter",
+  "coverage_start": "2025-01-01",
+  "coverage_end": "2025-12-31",
+  "collector": {
+    "program": "collectors/drive_handoff_transfer.py",
+    "commit": "0141dcf4; working copy identified by script SHA-256",
+    "sha256": "75b8e39f77dc9f0ab1f2f03c8bff66de5a1de51c876797e31351944fd47aacbb"
+  },
+  "snapshot": "first-2025-12",
+  "manual_steps": "Owner downloaded the publisher original and uploaded it to the shared folder.",
+  "notes": "Original stored on Drive, not in Git. Four quarters checked for Autauga County; not a nationwide coverage check."
+}
