@@ -318,22 +318,22 @@ All eight Deferred rows await new official routes or changed access. No individu
 
 - **State:** running
 - **Run:** 20261204T023610Z-c35c31ab
-- **Updated (UTC):** 2026-12-04T02:43:51.287846+00:00
-- **Completed work units:** 2
+- **Updated (UTC):** 2026-12-04T02:46:34.836319+00:00
+- **Completed work units:** 3
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 2 includes this checkpoint. Earlier publication operations: 2.
+- **Ordinary work published:** The normal checked publication for unit 3 includes this checkpoint. Earlier publication operations: 3.
 - **Run report path:** results/20261204T023610Z-c35c31ab.md
-- **Run API estimate:** $3.376424
-- **Project API estimate:** $261.830642
+- **Run API estimate:** $4.799220
+- **Project API estimate:** $263.253438
 
 **Reason**
 
-Collected 108 Census county and Puerto Rico municipio grouped-age files totaling 74,692,930 bytes. Local checks verified 161,317 records, matched every geographic identifier to its release-year roster, and preserved all 180 published X markers. The Vintage 2020 national file returned an HTML rejection; the 51 listed state files supplied domestic coverage instead. No owner action is needed.
+Collected 153 Census county population files for Vintages 2023–2025 (270,029,430 bytes). Local checks verified 4,866,912 county-date-age records. Each vintage covers all 3,144 domestic counties or equivalents in its reference roster. All three population fields were numeric. The scoped manifest check passed for all 666 row 2 files. Long-table derivation and the earlier Puerto Rico municipio inventory remain open.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $96.623576.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $95.200780.
 
 **Next action**
 
-Collect the domestic single-year-of-age files from the Census state listings, then check the earlier Puerto Rico municipio inventory.
+Collect the authorized CDC AtlasPlus county HIV diagnosis and state acute hepatitis C exports for row 24 under Q-015, preserving their distinct geographies and source flags.
 
 <!-- substancenet-supervisor-status:end -->

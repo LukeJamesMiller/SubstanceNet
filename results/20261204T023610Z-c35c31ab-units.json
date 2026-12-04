@@ -56,5 +56,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 3,
+    "completed_utc": "2026-12-04T02:46:34.836319+00:00",
+    "status": "continue",
+    "work_category": "mixed",
+    "source_rows": [
+      2
+    ],
+    "detail": "Collected 153 Census county population files for Vintages 2023\u20132025 (270,029,430 bytes). Local checks verified 4,866,912 county-date-age records. Each vintage covers all 3,144 domestic counties or equivalents in its reference roster. All three population fields were numeric. The scoped manifest check passed for all 666 row 2 files. Long-table derivation and the earlier Puerto Rico municipio inventory remain open.",
+    "elapsed_seconds": 147.888,
+    "api_calls": 16,
+    "model_cost_usd": 1.4227964,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 4.79922,
+      "project_usd": 263.253438,
+      "remaining_usd": 95.20078,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
