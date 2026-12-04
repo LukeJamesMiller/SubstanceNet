@@ -19,6 +19,8 @@ TERMS = ROOT / 'access_test/row_35/research_20261203T022819Z-35c5d659_1089209081
 PREVIOUS = ROOT / 'collection_records/drive/checks/bls-recovered.json'
 SOURCE = 'BLS Quarterly Census of Employment and Wages'
 ROW = 'row_35'
+LAYOUT = 'naics-based-quarterly-layout-csv.csv'
+LAYOUT_PAGE = 'https://www.bls.gov/cew/about-data/downloadable-file-layouts/quarterly/naics-based-quarterly-layout.htm'
 TRANSFER_2018_ONWARD_SHA256 = '75b8e39f77dc9f0ab1f2f03c8bff66de5a1de51c876797e31351944fd47aacbb'
 
 
@@ -51,6 +53,24 @@ def check_archive(path, year):
     assert set(counts) == set('1234')
     return dict(csv_members=len(members), sample=sample, sample_quarter_counts=counts,
                 sample_disclosure_codes=disclosure, sample_industries=len(industries))
+
+
+def register_layout(directory, manifest):
+    """Register the publisher field layout separately from the annual observations."""
+    transfer(LAYOUT, 'Direct CSV address not established. Publisher layout page: '+LAYOUT_PAGE)
+    local, = PRIVATE.glob('*/'+LAYOUT)
+    identifier = local.parent.name
+    receipt = json.loads((RECEIPTS/(identifier+'.json')).read_bytes())
+    sidecar = dict(source_row=35, source_name=SOURCE, source_address=receipt['download_url'],
+        drive_file_id=identifier, publisher_documentation=LAYOUT_PAGE, request='Drive attachment GET',
+        retrieved_utc=receipt['agent_download_utc'], publisher_retrieved_utc='unknown; owner downloaded moments before upload',
+        file_name=LAYOUT,file_bytes=receipt['file_bytes'],sha256=receipt['sha256'],release=LAYOUT,status_in_source='not stated',
+        terms_file=dict(path=str(TERMS.relative_to(ROOT)),sha256=digest(TERMS),accepted=False),
+        native_geography='field layout',native_time_step='field layout',coverage_start='not applicable',coverage_end='not applicable',
+        collector=dict(program='collectors/drive_handoff_transfer.py',commit='495b97bf'),snapshot=manifest['snapshot'],
+        manual_steps='Owner transferred original to Drive.',notes='Direct publisher CSV address not established. The documentation page is not the direct attachment.')
+    save_json(directory/(LAYOUT+'.sidecar.json'),sidecar)
+    manifest['external_originals'][LAYOUT] = {key:sidecar[key] for key in ('drive_file_id','file_bytes','sha256','source_address')}
 
 
 def collect(label, end_month):
@@ -91,6 +111,7 @@ def collect(label, end_month):
         save_json(directory / (name+'.sidecar.json'),sidecar)
         manifest['external_originals'][name] = {key: sidecar[key] for key in ('drive_file_id','file_bytes','sha256','source_address')}
         print(year, checks[year]['csv_members'], flush=True)
+    register_layout(directory,manifest)
     save_json(directory/'archive-checks.json',checks)
     manifest['files'] = {path.name:digest(path) for path in sorted(directory.iterdir()) if path.name != 'manifest.json'}
     save_json(directory/'manifest.json',manifest)

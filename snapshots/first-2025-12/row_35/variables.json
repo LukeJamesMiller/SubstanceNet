@@ -1,0 +1,382 @@
+{
+  "fields": [
+    {
+      "field_number": "1",
+      "field_name": "area_fips",
+      "data_type": "Text",
+      "max_length": "5",
+      "field_description": "5-character FIPS code",
+      "variable": "area_fips"
+    },
+    {
+      "field_number": "2",
+      "field_name": "own_code",
+      "data_type": "Text",
+      "max_length": "1",
+      "field_description": "1-character ownership code",
+      "variable": "own_code"
+    },
+    {
+      "field_number": "3",
+      "field_name": "industry_code",
+      "data_type": "Text",
+      "max_length": "6",
+      "field_description": "6-character Industry Code (NAICS, SuperSector)",
+      "variable": "industry_code"
+    },
+    {
+      "field_number": "4",
+      "field_name": "agglvl_code",
+      "data_type": "Text",
+      "max_length": "2",
+      "field_description": "2-character aggregation level code",
+      "variable": "agglvl_code"
+    },
+    {
+      "field_number": "5",
+      "field_name": "size_code",
+      "data_type": "Text",
+      "max_length": "1",
+      "field_description": "1-character size code",
+      "variable": "size_code"
+    },
+    {
+      "field_number": "6",
+      "field_name": "year",
+      "data_type": "Text",
+      "max_length": "4",
+      "field_description": "4-character year",
+      "variable": "year"
+    },
+    {
+      "field_number": "7",
+      "field_name": "qtr",
+      "data_type": "Text",
+      "max_length": "1",
+      "field_description": "1-character quarter (always A for annual)",
+      "variable": "qtr"
+    },
+    {
+      "field_number": "8",
+      "field_name": "disclosure_code",
+      "data_type": "Text",
+      "max_length": "1",
+      "field_description": "1-character disclosure code (either ' '(blank) or 'N' not disclosed)",
+      "variable": "disclosure_code"
+    },
+    {
+      "field_number": "9",
+      "field_name": "area_title",
+      "data_type": "Text",
+      "max_length": "80",
+      "field_description": "Multi-character area title associated with the area's FIPS (Excluded from singlefile)",
+      "variable": "area_title"
+    },
+    {
+      "field_number": "10",
+      "field_name": "own_title",
+      "data_type": "Text",
+      "max_length": "80",
+      "field_description": "Multi-character ownership title associated with the ownership code (Excluded from singlefile)",
+      "variable": "own_title"
+    },
+    {
+      "field_number": "11",
+      "field_name": "industry_title",
+      "data_type": "Text",
+      "max_length": "80",
+      "field_description": "Multi-character industry title associated with the industry code (Excluded from singlefile)",
+      "variable": "industry_title"
+    },
+    {
+      "field_number": "12",
+      "field_name": "agglvl_title",
+      "data_type": "Text",
+      "max_length": "80",
+      "field_description": "Multi-character aggregation title associated with the agglvl code (Excluded from singlefile)",
+      "variable": "agglvl_title"
+    },
+    {
+      "field_number": "13",
+      "field_name": "size_title",
+      "data_type": "Text",
+      "max_length": "80",
+      "field_description": "Multi-character size title associated with the size code (Excluded from singlefile)",
+      "variable": "size_title"
+    },
+    {
+      "field_number": "14",
+      "field_name": "qtrly_estabs",
+      "data_type": "Numeric",
+      "max_length": "8",
+      "field_description": "Count of establishments for a given quarter",
+      "variable": "qtrly_estabs_count"
+    },
+    {
+      "field_number": "15",
+      "field_name": "month1_emplvl",
+      "data_type": "Numeric",
+      "max_length": "9",
+      "field_description": "Employment level for the first month of a given quarter",
+      "variable": "month1_emplvl"
+    },
+    {
+      "field_number": "16",
+      "field_name": "month2_emplvl",
+      "data_type": "Numeric",
+      "max_length": "9",
+      "field_description": "Employment level for the second month of a given quarter",
+      "variable": "month2_emplvl"
+    },
+    {
+      "field_number": "17",
+      "field_name": "month3_emplvl",
+      "data_type": "Numeric",
+      "max_length": "9",
+      "field_description": "Employment level for the third month of a  given quarter",
+      "variable": "month3_emplvl"
+    },
+    {
+      "field_number": "18",
+      "field_name": "total_qtrly_wages",
+      "data_type": "Numeric",
+      "max_length": "15",
+      "field_description": "Total wages for a given quarter",
+      "variable": "total_qtrly_wages"
+    },
+    {
+      "field_number": "19",
+      "field_name": "taxable_qtrly_wages",
+      "data_type": "Numeric",
+      "max_length": "15",
+      "field_description": "Taxable wages for a given quarter",
+      "variable": "taxable_qtrly_wages"
+    },
+    {
+      "field_number": "20",
+      "field_name": "qtrly_contributions",
+      "data_type": "Numeric",
+      "max_length": "13",
+      "field_description": "Quarterly contributions for a given quarter",
+      "variable": "qtrly_contributions"
+    },
+    {
+      "field_number": "21",
+      "field_name": "avg_wkly_wage",
+      "data_type": "Numeric",
+      "max_length": "8",
+      "field_description": "Average weekly wage for a given quarter",
+      "variable": "avg_wkly_wage"
+    },
+    {
+      "field_number": "22",
+      "field_name": "lq_disclosure_code",
+      "data_type": "Text",
+      "max_length": "1",
+      "field_description": "1-character location-quotient disclosure code (either ' '(blank) or 'N' not disclosed",
+      "variable": "lq_disclosure_code"
+    },
+    {
+      "field_number": "23",
+      "field_name": "lq_qtrly_estabs",
+      "data_type": "Numeric",
+      "max_length": "8",
+      "field_description": "Location quotient of the quarterly establishment count relative to the U.S. (Rounded to hundredths place)",
+      "variable": "lq_qtrly_estabs_count"
+    },
+    {
+      "field_number": "24",
+      "field_name": "lq_month1_emplvl",
+      "data_type": "Numeric",
+      "max_length": "8",
+      "field_description": "Location quotient of the emloyment level for the first month of a given quarter relative to the U.S. (Rounded to hundredths place)",
+      "variable": "lq_month1_emplvl"
+    },
+    {
+      "field_number": "25",
+      "field_name": "lq_month2_emplvl",
+      "data_type": "Numeric",
+      "max_length": "8",
+      "field_description": "Location quotient of the emloyment level for the second month of a given quarter relative to the U.S. (Rounded to hundredths place)",
+      "variable": "lq_month2_emplvl"
+    },
+    {
+      "field_number": "26",
+      "field_name": "lq_month3_emplvl",
+      "data_type": "Numeric",
+      "max_length": "8",
+      "field_description": "Location quotient of the emloyment level for the third month of a given quarter relative to the U.S. (Rounded to hundredths place)",
+      "variable": "lq_month3_emplvl"
+    },
+    {
+      "field_number": "27",
+      "field_name": "lq_total_qtrly_wages",
+      "data_type": "Numeric",
+      "max_length": "8",
+      "field_description": "Location quotient of the total wages for a given quarter relative to the U.S. (Rounded to hundredths place)",
+      "variable": "lq_total_qtrly_wages"
+    },
+    {
+      "field_number": "28",
+      "field_name": "lq_taxable_qtrly_wages",
+      "data_type": "Numeric",
+      "max_length": "8",
+      "field_description": "Location quotient of the total taxable wages for a given quarter relative to the U.S. (Rounded to hundredths place)",
+      "variable": "lq_taxable_qtrly_wages"
+    },
+    {
+      "field_number": "29",
+      "field_name": "lq_qtrly_contributions",
+      "data_type": "Numeric",
+      "max_length": "8",
+      "field_description": "Location quotient of the total contributions for a given quarter relative to the U.S. (Rounded to hundredths place)",
+      "variable": "lq_qtrly_contributions"
+    },
+    {
+      "field_number": "30",
+      "field_name": "lq_avg_wkly_wage",
+      "data_type": "Numeric",
+      "max_length": "8",
+      "field_description": "Location quotient of the average weekly wage for a given quarter relative to the U.S. (Rounded to hundredths place)",
+      "variable": "lq_avg_wkly_wage"
+    },
+    {
+      "field_number": "31",
+      "field_name": "oty_disclosure_code",
+      "data_type": "Text",
+      "max_length": "1",
+      "field_description": "1-character over-the-year disclosure code (either ' '(blank) or 'N' not disclosed)",
+      "variable": "oty_disclosure_code"
+    },
+    {
+      "field_number": "32",
+      "field_name": "oty_qtrly_estabs_chg",
+      "data_type": "Numeric",
+      "max_length": "8",
+      "field_description": "Over-the-year change in the count of establishments for a given quarter",
+      "variable": "oty_qtrly_estabs_count_chg"
+    },
+    {
+      "field_number": "33",
+      "field_name": "oty_qtrly_estabs_pct_chg",
+      "data_type": "Numeric",
+      "max_length": "8",
+      "field_description": "Over-the-year percent change in the count of establishments for a given quarter (Rounded to the tenths place)",
+      "variable": "oty_qtrly_estabs_count_pct_chg"
+    },
+    {
+      "field_number": "34",
+      "field_name": "oty_month1_emplvl_chg",
+      "data_type": "Numeric",
+      "max_length": "9",
+      "field_description": "Over-the-year change in the first month's employment level of a given quarter",
+      "variable": "oty_month1_emplvl_chg"
+    },
+    {
+      "field_number": "35",
+      "field_name": "oty_month1_emplvl_pct_chg",
+      "data_type": "Numeric",
+      "max_length": "8",
+      "field_description": "Over-the-year percent change in the first month's employment level of a given quarter (Rounded to the tenths place)",
+      "variable": "oty_month1_emplvl_pct_chg"
+    },
+    {
+      "field_number": "36",
+      "field_name": "oty_month2_emplvl_chg",
+      "data_type": "Numeric",
+      "max_length": "9",
+      "field_description": "Over-the-year change in the second month's employment level of a given quarter",
+      "variable": "oty_month2_emplvl_chg"
+    },
+    {
+      "field_number": "37",
+      "field_name": "oty_month2_emplvl_pct_chg",
+      "data_type": "Numeric",
+      "max_length": "8",
+      "field_description": "Over-the-year percent change in the second month's employment level of a given quarter (Rounded to the tenths place)",
+      "variable": "oty_month2_emplvl_pct_chg"
+    },
+    {
+      "field_number": "38",
+      "field_name": "oty_month3_emplvl_chg",
+      "data_type": "Numeric",
+      "max_length": "9",
+      "field_description": "Over-the-year change in the third month's employment level of a given quarter",
+      "variable": "oty_month3_emplvl_chg"
+    },
+    {
+      "field_number": "39",
+      "field_name": "oty_month3_emplvl_pct_chg",
+      "data_type": "Numeric",
+      "max_length": "8",
+      "field_description": "Over-the-year percent change in the third month's employment level of a given quarter (Rounded to the tenths place)",
+      "variable": "oty_month3_emplvl_pct_chg"
+    },
+    {
+      "field_number": "40",
+      "field_name": "oty_total_qtrly_wages_chg",
+      "data_type": "Numeric",
+      "max_length": "15",
+      "field_description": "Over-the-year change in total quarterly wages for a given quarter",
+      "variable": "oty_total_qtrly_wages_chg"
+    },
+    {
+      "field_number": "41",
+      "field_name": "oty_total_qtrly_wages_pct_chg",
+      "data_type": "Numeric",
+      "max_length": "8",
+      "field_description": "Over-the-year percent change in total quarterly wages for a given quarter (Rounded to the tenths place)",
+      "variable": "oty_total_qtrly_wages_pct_chg"
+    },
+    {
+      "field_number": "42",
+      "field_name": "oty_taxable_qtrly_wages_chg",
+      "data_type": "Numeric",
+      "max_length": "15",
+      "field_description": "Over-the-year change in taxable quarterly wages for a given quarter",
+      "variable": "oty_taxable_qtrly_wages_chg"
+    },
+    {
+      "field_number": "43",
+      "field_name": "oty_taxable_qtrly_wages_pct_chg",
+      "data_type": "Numeric",
+      "max_length": "8",
+      "field_description": "Over-the-year percent change in taxable quarterly wages for a given quarter (Rounded to the tenths place)",
+      "variable": "oty_taxable_qtrly_wages_pct_chg"
+    },
+    {
+      "field_number": "44",
+      "field_name": "oty_qtrly_contributions_chg",
+      "data_type": "Numeric",
+      "max_length": "13",
+      "field_description": "Over-the-year change in quarterly contributions for a given quarter",
+      "variable": "oty_qtrly_contributions_chg"
+    },
+    {
+      "field_number": "45",
+      "field_name": "oty_qtrly_contributions_pct_chg",
+      "data_type": "Numeric",
+      "max_length": "8",
+      "field_description": "Over-the-year percent change in quarterly contributions for a given quarter (Rounded to the tenths place)",
+      "variable": "oty_qtrly_contributions_pct_chg"
+    },
+    {
+      "field_number": "46",
+      "field_name": "oty_avg_wkly_wage_chg",
+      "data_type": "Numeric",
+      "max_length": "8",
+      "field_description": "Over-the-year change in average weekly wage for a given quarter",
+      "variable": "oty_avg_wkly_wage_chg"
+    },
+    {
+      "field_number": "47",
+      "field_name": "oty_avg_wkly_wage_pct_chg",
+      "data_type": "Numeric",
+      "max_length": "8",
+      "field_description": "Over-the-year percent change in average weekly wage for a given quarter (Rounded to the tenths place)",
+      "variable": "oty_avg_wkly_wage_pct_chg"
+    }
+  ],
+  "layout_receipt": "collection_records/drive/transfers/1eRLQqTM3BPimwOHBP6qSyWM-J01g5OK_.json",
+  "notes": "The BLS layout calls establishment counts qtrly_estabs; the By Area CSV adds _count. Location quotients are ratios; pct_chg fields are percentages. Employment fields count jobs, establishment fields count establishments, wage and contribution amounts are dollars. Month-specific fields cover individual calendar months. N is a disclosure marker at group level, not evidence that every numeric cell in that group is suppressed. Dash disclosure codes are not defined in this layout. No published zero is replaced or interpreted as independently observed in a flagged group."
+}
