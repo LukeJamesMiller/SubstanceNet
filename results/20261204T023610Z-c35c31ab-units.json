@@ -839,5 +839,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 30,
+    "completed_utc": "2026-12-04T04:21:28.463365+00:00",
+    "status": "continue",
+    "work_category": "parsing",
+    "source_rows": [
+      2
+    ],
+    "detail": "Reconstructed all 1,612,359 records in the two Vintage 2020 Census county demographic files. Of 92,621,067 population cells, 4,408 retain the published `X`: the two Alaska census areas did not exist at the 2010 Census. These cells were not treated as zeros or suppressions. All county identifiers matched the documented 2020 roster, and manifest verification passed for all 1,287 row 2 files.",
+    "elapsed_seconds": 392.079,
+    "api_calls": 14,
+    "model_cost_usd": 1.317586,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 37.3320572,
+      "project_usd": 295.7862752,
+      "remaining_usd": 62.6679428,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

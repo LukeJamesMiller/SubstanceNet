@@ -322,22 +322,22 @@ All eight Deferred rows await new official routes or changed access. No individu
 
 - **State:** running
 - **Run:** 20261204T023610Z-c35c31ab
-- **Updated (UTC):** 2026-12-04T04:13:28.685941+00:00
-- **Completed work units:** 29
+- **Updated (UTC):** 2026-12-04T04:21:28.463365+00:00
+- **Completed work units:** 30
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 29 includes this checkpoint. Earlier publication operations: 29.
+- **Ordinary work published:** The normal checked publication for unit 30 includes this checkpoint. Earlier publication operations: 30.
 - **Run report path:** results/20261204T023610Z-c35c31ab.md
-- **Run API estimate:** $36.014471
-- **Project API estimate:** $294.468689
+- **Run API estimate:** $37.332057
+- **Project API estimate:** $295.786275
 
 **Reason**
 
-Reconstructed all 1,970,034 records in the Census Vintage 2017–2019 county demographic files from 80 long-table partitions. All 143,812,482 population counts were numeric; none was missing or suppressed. Every county identifier matched its release-year roster, though the layouts do not establish the boundary year. Local manifest verification passed for all 1,217 row 2 files.
+Reconstructed all 1,612,359 records in the two Vintage 2020 Census county demographic files. Of 92,621,067 population cells, 4,408 retain the published `X`: the two Alaska census areas did not exist at the 2010 Census. These cells were not treated as zeros or suppressions. All county identifiers matched the documented 2020 roster, and manifest verification passed for all 1,287 row 2 files.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $63.985529.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $62.667943.
 
 **Next action**
 
-Parse the two Vintage 2020 demographic products and the separate 2010–2020 intercensal series using their own layouts. Preserve the published Alaska X markers and verify each table against its original.
+Retrieve the Census layout for the 2010–2020 intercensal demographic file, verify its date codes and geography, and reconstruct the saved original.
 
 <!-- substancenet-supervisor-status:end -->
