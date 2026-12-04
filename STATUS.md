@@ -46,22 +46,22 @@ First process the [December 4 recovery handoff](SubstanceNet_Deferred_Source_Rec
 
 - **State:** running
 - **Run:** 20261204T135333Z-0ab42e79
-- **Updated (UTC):** 2026-12-04T16:44:50.093393+00:00
+- **Updated (UTC):** 2026-12-04T16:46:05.124667+00:00
 - **Completed work units:** 26
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 26 includes this checkpoint. Earlier publication operations: 27.
+- **Ordinary work published:** The normal checked publication for unit 26 includes this checkpoint. Earlier publication operations: 28.
 - **Run report path:** results/20261204T135333Z-0ab42e79.md
-- **Run API estimate:** $20.043132
-- **Project API estimate:** $328.121872
+- **Run API estimate:** $20.413501
+- **Project API estimate:** $328.492241
 
 **Reason**
 
-Staged eight originals for the 2011–2015 ACS five-year predecessor release, totaling 10,495,955,516 bytes. File lengths and hashes passed, and ordered parts reconstructed both national archives. The geography file contained 3,220 distinct county identifiers; all 244 Alabama estimate and margin sequences joined to 67 counties each. The files are staged, not published. Full parsing and archive credential screening remain.
+Fixed the failed Git publication by merging both owner commits with the local work. Neither history was rewritten. The checked push of commit 13315087 succeeded. After the merge, all eight staged ACS predecessor originals matched their recorded sizes and hashes, and both sets of archive parts reconstructed correctly. The ACS data remain staged, not published as Release assets.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $79.956868.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $79.586499.
 
 **Next action**
 
-Stage the 2012–2016 ACS five-year release from the verified Census inventory, checking available disk space first. Q-038 blocks Release upload but not staging or parsing.
+Validate the two supplied CDC state-map JSONs for row 15 under Q-012 and inventory the authorized Drive handoff for other recovered sources.
 
 <!-- substancenet-supervisor-status:end -->
