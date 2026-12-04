@@ -1,0 +1,60 @@
+{
+  "source_row": 47,
+  "source_name": "ACS 5-year county tables",
+  "source_address": "https://www2.census.gov/programs-surveys/acs/summary_file/2015/documentation/tech_docs/ACS_2015_SF_5YR_Appendices.xls",
+  "request": "GET; no query",
+  "retrieved_utc": "2026-12-04T16:34:15.423256+00:00",
+  "sha256": "433d000b23df52cc8549add19bc0b0430dc52816a4f6fffd0a908c67ff6f2006",
+  "file_name": "ACS_2015_SF_5YR_Appendices.xls",
+  "file_bytes": 273920,
+  "release": "2011–2015 ACS 5-Year Estimates",
+  "status_in_source": "not stated",
+  "terms_file": [
+    {
+      "path": "access_test/row_01/evidence/open-gov.html",
+      "sha256": "d852565863684ce5a7f9f9d97d620cd40499889b16cd4e9e49f5d307173c0f71",
+      "address": "https://www.census.gov/about/policies/open-gov.html",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_01/evidence/open-data.html",
+      "sha256": "93d00da45a86668b8aa8a101f3c934e2bc90a4c89826eb858f59429da626812a",
+      "address": "https://www.census.gov/topics/research/research-transparency-public-access/open-data.html",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_01/evidence/citation.html",
+      "sha256": "57fc505296550fa204f2aef22e9c1fc0e54553f9b8e3e6fb2f3d7223c8199137",
+      "address": "https://www.census.gov/about/policies/citation.html",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_01/evidence/policies.html",
+      "sha256": "64a9b8fa19800f7f0083c7fbf9f53338f5b210cca76c1ee12b676f72dbaeae84",
+      "address": "https://www.census.gov/about/policies.html",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_01/evidence/files-robots.txt",
+      "sha256": "556079bfdc70dd9a582e93f15d6ce906c00338960ece05ef6126e29ada018627",
+      "address": "https://www2.census.gov/robots.txt",
+      "accepted": false
+    }
+  ],
+  "native_geography": "multiple published ACS geographies; see file group",
+  "native_time_step": "five-year estimate",
+  "coverage_start": "2011-01-01",
+  "coverage_end": "2015-12-31",
+  "collector": {
+    "path": "collectors/acs_sequence_files.py",
+    "commit": "2896d5ec45385b40bca438fa2e237d0cc0d6a278"
+  },
+  "snapshot": "first-2025-12",
+  "manual_steps": "none",
+  "notes": "United States Census Bureau, American Community Survey five-year Summary File; sequence-based distribution.",
+  "publication_status": "staged only",
+  "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/first-2025-12-acs-summary-2015/ACS_2015_SF_5YR_Appendices.xls",
+  "profile": {
+    "magic_hex": "d0cf11e0a1b11ae1"
+  }
+}

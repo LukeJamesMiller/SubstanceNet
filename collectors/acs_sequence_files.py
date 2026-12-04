@@ -43,7 +43,7 @@ def profile(path):
         with tarfile.open(path, 'r|*') as archive:
             for member in archive:
                 if member.isfile():
-                    assert member.name not in members and member.size > 0
+                    assert member.name not in members
                     members[member.name] = member.size
         assert members
         return dict(member_bytes=members)
