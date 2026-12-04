@@ -41,22 +41,22 @@
 
 - **State:** running
 - **Run:** 20261204T135333Z-0ab42e79
-- **Updated (UTC):** 2026-12-04T15:50:01.584527+00:00
-- **Completed work units:** 21
+- **Updated (UTC):** 2026-12-04T16:01:18.971128+00:00
+- **Completed work units:** 22
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 21 includes this checkpoint. Earlier publication operations: 22.
+- **Ordinary work published:** The normal checked publication for unit 22 includes this checkpoint. Earlier publication operations: 23.
 - **Run report path:** results/20261204T135333Z-0ab42e79.md
-- **Run API estimate:** $16.362942
-- **Project API estimate:** $324.441682
+- **Run API estimate:** $16.983805
+- **Project API estimate:** $325.062545
 
 **Reason**
 
-Acquired all 491,605 inventoried May 2024 highway segments. The August 2025 snapshot now holds 204,600 of 492,005 segments. All new pages passed geometry, identifier, metadata and integrity checks. Staged and verified 84 additional 2017 LEHD files for seven states. They remain unpublished pending Q-038. No source request failed.
+Both authorized FHWA highway editions are fully acquired: 491,605 May 2024 segments and 492,005 August 2025 segments. Counts matched the publisher inventories, and local integrity and metadata checks passed. Staged 120 additional LEHD files, bringing the total to 396 of 4,764. Their checksums passed; Release publication remains blocked by Q-038. No transfer failed.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $83.637058.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $83.016195.
 
 **Next action**
 
-Collect the remaining 287,405 August 2025 highway segments from the saved cursor and stage the next LEHD workplace groups. No additional May geometry download is needed.
+Parse the saved highway attributes and geometry at native segment level, and continue staging the next LEHD workplace group without repeating completed downloads.
 
 <!-- substancenet-supervisor-status:end -->
