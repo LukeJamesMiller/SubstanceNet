@@ -75,7 +75,7 @@ def collect(label, end_month):
             staged.write_bytes(body)
             save_json(stamp,dict(address=address,time=retrieved,sha256=digest(body)))
         reader = csv.DictReader(io.TextIOWrapper(io.BytesIO(body),encoding='utf-8-sig',newline=''))
-        columns = [column['name'] for column in profile['columns']]
+        columns = [column['name'] for column in profile['columns'] if 'computationStrategy' not in column]
         assert reader.fieldnames == columns, reader.fieldnames
         years = Counter()
         for record in reader:
