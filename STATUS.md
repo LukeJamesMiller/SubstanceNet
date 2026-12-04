@@ -322,22 +322,22 @@ All eight Deferred rows await new official routes or changed access. No individu
 
 - **State:** running
 - **Run:** 20261204T023610Z-c35c31ab
-- **Updated (UTC):** 2026-12-04T03:21:33.378304+00:00
-- **Completed work units:** 20
+- **Updated (UTC):** 2026-12-04T03:22:51.781647+00:00
+- **Completed work units:** 21
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 20 includes this checkpoint. Earlier publication operations: 20.
+- **Ordinary work published:** The normal checked publication for unit 21 includes this checkpoint. Earlier publication operations: 21.
 - **Run report path:** results/20261204T023610Z-c35c31ab.md
-- **Run API estimate:** $26.713419
-- **Project API estimate:** $285.167637
+- **Run API estimate:** $27.910282
+- **Project API estimate:** $286.364500
 
 **Reason**
 
-Parsed 30 additional HIDTA regional descriptions from the saved reports. The index now covers 72 of 99 descriptions and contains 1,410 county mentions and 24 Louisiana parish mentions. All 1,434 names matched their recorded source-text positions, and all 41 row 8 files passed scoped manifest verification. No county code or designation date was inferred.
+Indexed 471 place mentions in the remaining 27 HIDTA report sections. All 99 sections have now been reviewed. Every extracted name matched its source text, and the scoped manifest check verified all 44 row 8 files. Facility locations were not treated as formal county designations. The January 2017 baseline remains unverified. Committed as 2f8b29d.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $73.286581.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $72.089718.
 
 **Next action**
 
-Review the remaining 27 descriptions for explicit designations, distinguishing counties, cities, reservations and judicial districts from office and task-force locations.
+Parse the domestic Census County Business Patterns files for row 38 from the saved originals, preserving withheld values and their source flags.
 
 <!-- substancenet-supervisor-status:end -->

@@ -578,5 +578,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 21,
+    "completed_utc": "2026-12-04T03:22:51.781647+00:00",
+    "status": "continue",
+    "work_category": "parsing",
+    "source_rows": [
+      8
+    ],
+    "detail": "Indexed 471 place mentions in the remaining 27 HIDTA report sections. All 99 sections have now been reviewed. Every extracted name matched its source text, and the scoped manifest check verified all 44 row 8 files. Facility locations were not treated as formal county designations. The January 2017 baseline remains unverified. Committed as 2f8b29d.",
+    "elapsed_seconds": 76.27,
+    "api_calls": 11,
+    "model_cost_usd": 1.1968624,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 27.9102816,
+      "project_usd": 286.3644996,
+      "remaining_usd": 72.0897184,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
