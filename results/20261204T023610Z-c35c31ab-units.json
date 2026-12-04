@@ -85,5 +85,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 4,
+    "completed_utc": "2026-12-04T02:48:49.109167+00:00",
+    "status": "continue",
+    "work_category": "mixed",
+    "source_rows": [
+      24
+    ],
+    "detail": "Collected and reconstructed seven CDC AtlasPlus acute hepatitis C tables for 2017\u20132023. They cover all 58 selectable state-level jurisdictions. Of 406 jurisdiction-years, 314 have published numbers, 78 are unavailable, and 14 are labeled \u201cNo reported cases\u201d without a numeric count. No null was converted to zero. All seven originals reconstructed byte for byte, and the row manifest and sidecar checks passed. The selector lists no 2024 or 2025 observations.",
+    "elapsed_seconds": 109.042,
+    "api_calls": 13,
+    "model_cost_usd": 1.3815192,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 6.1807392,
+      "project_usd": 264.6349572,
+      "remaining_usd": 93.8192608,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

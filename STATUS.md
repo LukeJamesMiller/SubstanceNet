@@ -320,22 +320,22 @@ All eight Deferred rows await new official routes or changed access. No individu
 
 - **State:** running
 - **Run:** 20261204T023610Z-c35c31ab
-- **Updated (UTC):** 2026-12-04T02:46:34.836319+00:00
-- **Completed work units:** 3
+- **Updated (UTC):** 2026-12-04T02:48:49.109167+00:00
+- **Completed work units:** 4
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 3 includes this checkpoint. Earlier publication operations: 3.
+- **Ordinary work published:** The normal checked publication for unit 4 includes this checkpoint. Earlier publication operations: 4.
 - **Run report path:** results/20261204T023610Z-c35c31ab.md
-- **Run API estimate:** $4.799220
-- **Project API estimate:** $263.253438
+- **Run API estimate:** $6.180739
+- **Project API estimate:** $264.634957
 
 **Reason**
 
-Collected 153 Census county population files for Vintages 2023–2025 (270,029,430 bytes). Local checks verified 4,866,912 county-date-age records. Each vintage covers all 3,144 domestic counties or equivalents in its reference roster. All three population fields were numeric. The scoped manifest check passed for all 666 row 2 files. Long-table derivation and the earlier Puerto Rico municipio inventory remain open.
+Collected and reconstructed seven CDC AtlasPlus acute hepatitis C tables for 2017–2023. They cover all 58 selectable state-level jurisdictions. Of 406 jurisdiction-years, 314 have published numbers, 78 are unavailable, and 14 are labeled “No reported cases” without a numeric count. No null was converted to zero. All seven originals reconstructed byte for byte, and the row manifest and sidecar checks passed. The selector lists no 2024 or 2025 observations.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $95.200780.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $93.819261.
 
 **Next action**
 
-Collect the authorized CDC AtlasPlus county HIV diagnosis and state acute hepatitis C exports for row 24 under Q-015, preserving their distinct geographies and source flags.
+Collect CDC AtlasPlus county HIV diagnoses under Q-015, respecting the 254-county query limit and preserving source flags and caveats.
 
 <!-- substancenet-supervisor-status:end -->
