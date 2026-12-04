@@ -296,5 +296,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 11,
+    "completed_utc": "2026-12-04T15:06:24.358082+00:00",
+    "status": "continue",
+    "work_category": "mixed",
+    "source_rows": [
+      43
+    ],
+    "detail": "Collected all 3,221 county features from the HUD eGIS housing affordability layer. All 39 attributes and each polygon reconstructed from the derived tables, preserving 11 source nulls. Integrity and sidecar checks passed for 200 files. The layer does not identify its observation period or county vintage, so it cannot establish dated coverage for 2017\u20132025. The snapshot now contains files for 42 of the 52 selected sources.",
+    "elapsed_seconds": 457.659,
+    "api_calls": 13,
+    "model_cost_usd": 0.9703444,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 10.6103272,
+      "project_usd": 318.6890672,
+      "remaining_usd": 89.3896728,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

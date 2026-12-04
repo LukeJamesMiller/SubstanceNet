@@ -37,22 +37,22 @@ No question is open. The [eight December 4 handoff originals](manual/packages/co
 
 - **State:** running
 - **Run:** 20261204T135333Z-0ab42e79
-- **Updated (UTC):** 2026-12-04T14:58:28.999311+00:00
-- **Completed work units:** 10
+- **Updated (UTC):** 2026-12-04T15:06:24.358082+00:00
+- **Completed work units:** 11
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 10 includes this checkpoint. Earlier publication operations: 10.
+- **Ordinary work published:** The normal checked publication for unit 11 includes this checkpoint. Earlier publication operations: 11.
 - **Run report path:** results/20261204T135333Z-0ab42e79.md
-- **Run API estimate:** $9.639983
-- **Project API estimate:** $317.718723
+- **Run API estimate:** $10.610327
+- **Project API estimate:** $318.689067
 
 **Reason**
 
-Collected 383 new HUD Point-in-Time reports for 2022. Including DC, 384 of 386 roster-derived addresses yielded reports; NH-50x and ZZ-999 returned HTTP 404. Local reconstruction verified all 70,472 count cells in the new reports. Three reports explicitly carry forward unsheltered totals from 2021; their notes are preserved, and 276 cells in the affected columns are flagged. Across 2017–2025, the snapshot holds 3,486 reports from 3,500 roster-derived addresses. The 2016 predecessor data remain missing.
+Collected all 3,221 county features from the HUD eGIS housing affordability layer. All 39 attributes and each polygon reconstructed from the derived tables, preserving 11 source nulls. Integrity and sidecar checks passed for 200 files. The layer does not identify its observation period or county vintage, so it cannot establish dated coverage for 2017–2025. The snapshot now contains files for 42 of the 52 selected sources.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $90.360017.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $89.389673.
 
 **Next action**
 
-Collect row 43 county housing cost-burden indicators from the authorized HUD eGIS layer. Preserve all source fields and leave the observation period unverified unless documentation establishes it for that layer.
+Inspect dated Federal Register notices for historical HRSA shortage area designation attachments, including the required pre-2017 release.
 
 <!-- substancenet-supervisor-status:end -->
