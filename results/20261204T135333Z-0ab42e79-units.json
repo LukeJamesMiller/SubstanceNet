@@ -679,5 +679,35 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 24,
+    "completed_utc": "2026-12-04T16:26:27.558883+00:00",
+    "status": "continue",
+    "work_category": "collection",
+    "source_rows": [
+      18,
+      56
+    ],
+    "detail": "Staged and verified the complete 2017 and 2018 CMS Medicare Part D prescriber files: 2,367,833 provider-year records and 1,284,830,258 bytes. Validation distinguished suppressed blanks from published zeros. CMS returned HTTP 429 for 2019; no 2019 file was staged. All 600 inventoried 2017 LEHD files are now staged and verified. These originals are not yet published as Release assets; Q-038 remains open.",
+    "elapsed_seconds": 465.082,
+    "api_calls": 12,
+    "model_cost_usd": 0.8201272,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 18.3952572,
+      "project_usd": 326.4739972,
+      "remaining_usd": 81.6047428,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

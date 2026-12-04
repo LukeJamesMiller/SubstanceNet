@@ -44,22 +44,22 @@
 
 - **State:** running
 - **Run:** 20261204T135333Z-0ab42e79
-- **Updated (UTC):** 2026-12-04T16:17:54.531502+00:00
-- **Completed work units:** 23
+- **Updated (UTC):** 2026-12-04T16:26:27.558883+00:00
+- **Completed work units:** 24
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 23 includes this checkpoint. Earlier publication operations: 24.
+- **Ordinary work published:** The normal checked publication for unit 24 includes this checkpoint. Earlier publication operations: 25.
 - **Run report path:** results/20261204T135333Z-0ab42e79.md
-- **Run API estimate:** $17.575130
-- **Project API estimate:** $325.653870
+- **Run API estimate:** $18.395257
+- **Project API estimate:** $326.473997
 
 **Reason**
 
-Reconstructed all 491,605 May 2024 and 492,005 August 2025 highway segments from the saved originals. Every derived attribute and geometry matched its source; no county edges were inferred. Staged and verified 132 more LEHD files, bringing the total to 528 of 4,764. Q-038 blocks Release publication, not staging.
+Staged and verified the complete 2017 and 2018 CMS Medicare Part D prescriber files: 2,367,833 provider-year records and 1,284,830,258 bytes. Validation distinguished suppressed blanks from published zeros. CMS returned HTTP 429 for 2019; no 2019 file was staged. All 600 inventoried 2017 LEHD files are now staged and verified. These originals are not yet published as Release assets; Q-038 remains open.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $82.424870.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $81.604743.
 
 **Next action**
 
-Stage the inventoried 2017–2024 CMS Medicare Part D prescriber originals under Q-030 and continue staging the remaining LEHD workplace groups under Q-024.
+Inventory and stage the ACS 5-year national release archives and continue with 2018 LEHD workplace files. Leave the throttled CMS address idle until access changes.
 
 <!-- substancenet-supervisor-status:end -->
