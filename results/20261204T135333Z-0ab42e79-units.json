@@ -1,0 +1,34 @@
+[
+  {
+    "unit": 1,
+    "completed_utc": "2026-12-04T13:57:06.135314+00:00",
+    "status": "continue",
+    "work_category": "integration",
+    "source_rows": [
+      14,
+      23,
+      44,
+      45
+    ],
+    "detail": "Recovered 383 HUD Point-in-Time reports for 2024 and verified all 88,856 published count cells against the saved PDFs. Three roster entries still lack reports after HTTP 404 responses. Merged the owner\u2019s rulings without rewriting history. Registered eight CDC, CBP and Eviction Lab handoff files totaling 10,788,614 bytes. The six individually uploaded files lack publisher download times; none were inferred. Registration is complete, but snapshot integration is not.",
+    "elapsed_seconds": 210.757,
+    "api_calls": 12,
+    "model_cost_usd": 1.7941292,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 1.7941292,
+      "project_usd": 309.8728692,
+      "remaining_usd": 98.2058708,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
+  }
+]

@@ -332,20 +332,22 @@ All eight Deferred rows await new official routes or changed access. No individu
 
 - **State:** running
 - **Run:** 20261204T135333Z-0ab42e79
-- **Updated (UTC):** 2026-12-04T13:53:35.367633+00:00
-- **Completed work units:** 0
+- **Updated (UTC):** 2026-12-04T13:57:06.135314+00:00
+- **Completed work units:** 1
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** No publication has been attempted in this run yet.
+- **Ordinary work published:** The normal checked publication for unit 1 includes this checkpoint. Earlier publication operations: 0.
 - **Run report path:** results/20261204T135333Z-0ab42e79.md
-- **Run API estimate:** $0.000000
-- **Project API estimate:** $308.078740
+- **Run API estimate:** $1.794129
+- **Project API estimate:** $309.872869
 
 **Reason**
 
-The manually initiated supervisor run is active.
+Recovered 383 HUD Point-in-Time reports for 2024 and verified all 88,856 published count cells against the saved PDFs. Three roster entries still lack reports after HTTP 404 responses. Merged the owner’s rulings without rewriting history. Registered eight CDC, CBP and Eviction Lab handoff files totaling 10,788,614 bytes. The six individually uploaded files lack publisher download times; none were inferred. Registration is complete, but snapshot integration is not.
+
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $98.205871.
 
 **Next action**
 
-See the project progress below and the current run report.
+Finish repository-organization-001, check affected paths and supervisor entry points, then integrate and parse the registered handoffs. Continue the 2025 HUD report roster without retrying unchanged failed addresses.
 
 <!-- substancenet-supervisor-status:end -->
