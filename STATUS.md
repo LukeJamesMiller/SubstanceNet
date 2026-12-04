@@ -54,22 +54,22 @@ The [Drive listing](collection_records/drive/visible-files.json) contains 50 vis
 
 - **State:** running
 - **Run:** 20261204T135333Z-0ab42e79
-- **Updated (UTC):** 2026-12-04T18:02:10.018224+00:00
+- **Updated (UTC):** 2026-12-04T18:02:51.879760+00:00
 - **Completed work units:** 31
 - **Source progress:** 61/61 investigated; 53 Ready; 7 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 31 includes this checkpoint. Earlier publication operations: 35.
+- **Ordinary work published:** The normal checked publication for unit 31 includes this checkpoint. Earlier publication operations: 36.
 - **Run report path:** results/20261204T135333Z-0ab42e79.md
-- **Run API estimate:** $27.175006
-- **Project API estimate:** $335.253746
+- **Run API estimate:** $27.489408
+- **Project API estimate:** $335.568148
 
 **Reason**
 
-Staged and verified the remaining 300 LEHD files for 2018. All 600 inventoried files for that year are now staged, totaling 2,888,427,033 compressed bytes. Publisher and local checksum checks passed. Across all years, 1,200 of 4,764 files are staged; none has been published as a Release asset. The Drive handoff listing was unchanged.
+Fixed the failed Git publication. Merge 24ae91f3 preserved both the local work and the owner's two new commits without rewriting history. Post-merge checks passed for all 300 newly staged LEHD files, and checked publication to main succeeded. The originals remain staged, not published as Release assets.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $72.824994.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $72.510592.
 
 **Next action**
 
-Begin staging the 2019 LEHD files. Check available disk space before retrieving another large ACS archive.
+Build the collection progress table for all 53 selected sources from existing records, then resume the authorized Drive handoff transfers and record their actual outcomes.
 
 <!-- substancenet-supervisor-status:end -->

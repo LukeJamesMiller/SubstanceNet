@@ -892,16 +892,16 @@
   },
   {
     "unit": 31,
-    "completed_utc": "2026-12-04T18:02:10.018224+00:00",
+    "completed_utc": "2026-12-04T18:02:51.879760+00:00",
     "status": "continue",
-    "work_category": "collection",
+    "work_category": "integration",
     "source_rows": [
       56
     ],
-    "detail": "Staged and verified the remaining 300 LEHD files for 2018. All 600 inventoried files for that year are now staged, totaling 2,888,427,033 compressed bytes. Publisher and local checksum checks passed. Across all years, 1,200 of 4,764 files are staged; none has been published as a Release asset. The Drive handoff listing was unchanged.",
-    "elapsed_seconds": 1667.62,
-    "api_calls": 6,
-    "model_cost_usd": 0.2873484,
+    "detail": "Fixed the failed Git publication. Merge 24ae91f3 preserved both the local work and the owner's two new commits without rewriting history. Post-merge checks passed for all 300 newly staged LEHD files, and checked publication to main succeeded. The originals remain staged, not published as Release assets.",
+    "elapsed_seconds": 1709.483,
+    "api_calls": 13,
+    "model_cost_usd": 0.60175,
     "configured_limits": {
       "run_budget_usd": 100.0,
       "project_budget_usd": 450.0,
@@ -912,9 +912,9 @@
       "source_max_calls": 24
     },
     "spending": {
-      "run_usd": 27.1750062,
-      "project_usd": 335.2537462,
-      "remaining_usd": 72.8249938,
+      "run_usd": 27.4894078,
+      "project_usd": 335.5681478,
+      "remaining_usd": 72.5105922,
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
