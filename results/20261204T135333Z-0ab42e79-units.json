@@ -947,5 +947,35 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 33,
+    "completed_utc": "2026-12-04T18:10:05.916752+00:00",
+    "status": "continue",
+    "work_category": "mixed",
+    "source_rows": [
+      34,
+      35
+    ],
+    "detail": "Recovered BLS rows 34 and 35, bringing the fixed list to 55 sources. Staged and hash-verified three owner-supplied originals totaling 738,652,158 bytes. All 12,900 LAUS county series matched the series dictionary. The 2017 QCEW archive passed integrity checks, and its Autauga County file contained all four quarters. Both collections remain in progress; no action is required from Luke.",
+    "elapsed_seconds": 296.045,
+    "api_calls": 13,
+    "model_cost_usd": 1.1541856,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 29.5172982,
+      "project_usd": 337.5960382,
+      "remaining_usd": 70.4827018,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

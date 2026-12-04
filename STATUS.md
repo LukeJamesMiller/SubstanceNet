@@ -66,24 +66,22 @@ The [Drive listing](collection_records/drive/visible-files.json) contains 50 vis
 
 - **State:** running
 - **Run:** 20261204T135333Z-0ab42e79
-- **Updated (UTC):** 2026-12-04T18:08:02.369635+00:00
-- **Completed work units:** 32
-- **Source progress:** 61/61 investigated; 53 Ready; 7 Deferred; 0 Needs Luke; 0 No route; 1 Out
+- **Updated (UTC):** 2026-12-04T18:10:05.916752+00:00
+- **Completed work units:** 33
+- **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
+- **Ordinary work published:** The normal checked publication for unit 33 includes this checkpoint. Earlier publication operations: 38.
 - **Run report path:** results/20261204T135333Z-0ab42e79.md
-- **Run API estimate:** $28.849761
-- **Project API estimate:** $336.928501
-
-**Latest source investigations (subject to coordinator review)**
-
-Row 34: error. Worker setup failed: Command '['git', '-C', '/home/substancenet/SubstanceNet', 'worktree', 'add', '--detach', '/home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_worktrees/20261204T135333Z-0ab42e79/row_34_78e8d4b0828f', '659a7b5f8e4ae371427df0104e59623b95d7e305']' returned non-zero exit status 128.
-Row 35: error. Worker setup failed: Command '['git', '-C', '/home/substancenet/SubstanceNet', 'worktree', 'add', '--detach', '/home/substancenet/.substancenet-runtime/e9ec1268e482f85d/research_worktrees/20261204T135333Z-0ab42e79/row_35_f6893a9d4f04', '659a7b5f8e4ae371427df0104e59623b95d7e305']' returned non-zero exit status 128.
+- **Run API estimate:** $29.517298
+- **Project API estimate:** $337.596038
 
 **Reason**
 
-Source workers returned evidence for coordinator review.
+Recovered BLS rows 34 and 35, bringing the fixed list to 55 sources. Staged and hash-verified three owner-supplied originals totaling 738,652,158 bytes. All 12,900 LAUS county series matched the series dictionary. The 2017 QCEW archive passed integrity checks, and its Autauga County file contained all four quarters. Both collections remain in progress; no action is required from Luke.
+
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $70.482702.
 
 **Next action**
 
-Review and register the imported evidence; continue with untouched sources.
+Build and verify the LAUS derived table from the staged county file, preserving footnotes and annual averages. Stage the remaining listed QCEW archives and check for the missing 2023 and predecessor releases.
 
 <!-- substancenet-supervisor-status:end -->
