@@ -39,22 +39,22 @@
 
 - **State:** running
 - **Run:** 20261204T135333Z-0ab42e79
-- **Updated (UTC):** 2026-12-04T15:08:49.327395+00:00
-- **Completed work units:** 12
+- **Updated (UTC):** 2026-12-04T15:11:09.389526+00:00
+- **Completed work units:** 13
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 12 includes this checkpoint. Earlier publication operations: 12.
+- **Ordinary work published:** The normal checked publication for unit 13 includes this checkpoint. Earlier publication operations: 14.
 - **Run report path:** results/20261204T135333Z-0ab42e79.md
-- **Run API estimate:** $11.351929
-- **Project API estimate:** $319.430669
+- **Run API estimate:** $12.329708
+- **Project API estimate:** $320.408448
 
 **Reason**
 
-Collected 11 HRSA designation notices (99,171 bytes), including the notice for the May 13, 2016 predecessor. Each notice identifies a listing date, but none links directly to a dated data file. Only the October 15, 2024 primary care and mental health workbooks are in the snapshot. Ten listing dates still lack both products, and 2025 coverage remains unverified. Integrity and sidecar checks passed for all 34 row-27 files.
+Staged all 12 Alabama 2017 LEHD origin-destination files: 38,734,133 compressed bytes and 6,254,680 records across overlapping job types. All files matched Census checksums, and both block identifiers passed validation on every record. No Release assets were published. Q-038 requests the missing Release credential; it does not block further collection.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $88.648071.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $87.670292.
 
 **Next action**
 
-Begin LEHD origin-destination collection under Q-024. Verify the original compressed files against Census checksums and confirm GitHub Release access before reporting any asset as published.
+Stage the next 2017 workplace group from the verified Census inventory and continue other selected sources without waiting for Q-038.
 
 <!-- substancenet-supervisor-status:end -->

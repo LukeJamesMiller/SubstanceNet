@@ -354,5 +354,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 13,
+    "completed_utc": "2026-12-04T15:11:09.389526+00:00",
+    "status": "continue",
+    "work_category": "collection",
+    "source_rows": [
+      56
+    ],
+    "detail": "Staged all 12 Alabama 2017 LEHD origin-destination files: 38,734,133 compressed bytes and 6,254,680 records across overlapping job types. All files matched Census checksums, and both block identifiers passed validation on every record. No Release assets were published. Q-038 requests the missing Release credential; it does not block further collection.",
+    "elapsed_seconds": 137.286,
+    "api_calls": 12,
+    "model_cost_usd": 0.9777788,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 12.329708,
+      "project_usd": 320.408448,
+      "remaining_usd": 87.670292,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
