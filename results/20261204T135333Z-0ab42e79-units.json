@@ -1035,5 +1035,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 36,
+    "completed_utc": "2026-12-04T18:19:11.364055+00:00",
+    "status": "continue",
+    "work_category": "parsing",
+    "source_rows": [
+      35
+    ],
+    "detail": "Parsed 72 of the 4,427 area tables in the 2017 BLS quarterly employment and wage archive. All 47 fields of 260,068 source records were reconstructed from the derived tables. The 8,322,176 numeric cells retain their published values and group disclosure codes; a flagged group does not establish that every cell was suppressed. No owner action is required.",
+    "elapsed_seconds": 176.949,
+    "api_calls": 10,
+    "model_cost_usd": 0.7652128,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 32.1141226,
+      "project_usd": 340.1928626,
+      "remaining_usd": 67.8858774,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

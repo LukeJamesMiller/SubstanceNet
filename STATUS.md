@@ -68,22 +68,22 @@ The [Drive listing](collection_records/drive/visible-files.json) contains 50 vis
 
 - **State:** running
 - **Run:** 20261204T135333Z-0ab42e79
-- **Updated (UTC):** 2026-12-04T18:15:59.223204+00:00
-- **Completed work units:** 35
+- **Updated (UTC):** 2026-12-04T18:19:11.364055+00:00
+- **Completed work units:** 36
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 35 includes this checkpoint. Earlier publication operations: 40.
+- **Ordinary work published:** The normal checked publication for unit 36 includes this checkpoint. Earlier publication operations: 41.
 - **Run report path:** results/20261204T135333Z-0ab42e79.md
-- **Run API estimate:** $31.348910
-- **Project API estimate:** $339.427650
+- **Run API estimate:** $32.114123
+- **Project API estimate:** $340.192863
 
 **Reason**
 
-Registered nine Drive-hosted BLS originals and verified their sizes and SHA-256 hashes. Reconstructed all 6,154,704 county labor force observations, preserving annual averages, preliminary flags, footnotes and 13,844 unavailable values. Row 34 remains In progress: the predecessor release date and county geography vintage are unverified. No action is required from Luke.
+Parsed 72 of the 4,427 area tables in the 2017 BLS quarterly employment and wage archive. All 47 fields of 260,068 source records were reconstructed from the derived tables. The 8,322,176 numeric cells retain their published values and group disclosure codes; a flagged group does not establish that every cell was suppressed. No owner action is required.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $68.651090.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $67.885877.
 
 **Next action**
 
-Parse the registered row 35 quarterly employment and wage archives in disk-bounded partitions, preserving disclosure codes and checking reconstructed records against each original.
+Parse the next 2017 partition in archive order, checking disk capacity first. Continue recovery work independently; the 2023 archive and required predecessor remain unverified.
 
 <!-- substancenet-supervisor-status:end -->
