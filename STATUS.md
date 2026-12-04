@@ -314,24 +314,22 @@ All eight Deferred rows await new official routes or changed access. No individu
 <!-- substancenet-supervisor-status:start -->
 ## Supervisor Status
 
-- **State:** running
+- **State:** failed
 - **Run:** 20261204T004405Z-4a021f56
-- **Updated (UTC):** 2026-12-04T02:14:36.317749+00:00
+- **Updated (UTC):** 2026-12-04T02:23:33.934562+00:00
 - **Completed work units:** 14
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 14 includes this checkpoint. Earlier publication operations: 13.
+- **Ordinary work published:** 14 project publication operation(s) completed. Unfinished changes, if any, remain local.
 - **Run report path:** results/20261204T004405Z-4a021f56.md
-- **Run API estimate:** $18.345388
-- **Project API estimate:** $257.036422
+- **Run API estimate:** $19.763184
+- **Project API estimate:** $258.454218
 
 **Reason**
 
-Collected five national Census county demographic files for Vintages 2021–2025. The 373,093,414 original bytes contain 1,493,343 county-date-age records. Every county identifier matched its vintage roster, and no explicit suppression marker appeared. The split Vintage 2025 file reassembled to its original SHA-256. All 94 row 2 files passed scoped manifest checks. Long-table reconstruction remains outstanding.
-
-Configured run cap $100.0; cumulative project cap $300.0; remaining estimated allowance $42.963578.
+TimeoutExpired: Command '['git', '-C', '/home/substancenet/SubstanceNet', 'push', 'origin', 'HEAD:main']' timed out after 180 seconds
 
 **Next action**
 
-Collect the 2010-based county demographic releases, including the predecessor, and the separate 2010–2020 intercensal series through the approved Census bulk-file route.
+Resolve or explicitly override the reported blocker, then rerun with --resume-incomplete.
 
 <!-- substancenet-supervisor-status:end -->
