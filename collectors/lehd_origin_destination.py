@@ -3,6 +3,7 @@ import argparse
 import gzip
 import json
 import re
+import shutil
 import sys
 import time
 from pathlib import Path
@@ -15,6 +16,8 @@ SOURCE_DOC = next(EVIDENCE.glob('research_*/evidence/lehd-data.response'))
 OPEN_DOC = ROOT / 'access_test/row_04/evidence/open-gov.html'
 STAGING = Path.home() / 'substancenet-release-staging'
 REPORT = ROOT / 'collection_records/lehd'
+# Leave working space for Git, manifests and other collectors on the shared disk.
+RESERVED_FREE_BYTES = 5_000_000_000
 sys.path.insert(0, str(TRANSFER))
 import transfer_draft as transfer
 
@@ -36,6 +39,16 @@ def initial_source():
     return source
 
 
+def check_capacity(group, data_root):
+    """Check the next workplace against free space on the staging filesystem."""
+    pending_bytes = sum(asset['bytes'] for asset in group if not (data_root / asset['filename']).exists())
+    available_bytes = shutil.disk_usage(data_root).free
+    if available_bytes < pending_bytes + RESERVED_FREE_BYTES:
+        raise RuntimeError(f'Insufficient staging space: {pending_bytes} inventoried bytes pending; '
+                           f'{available_bytes} bytes available; {RESERVED_FREE_BYTES} bytes reserved')
+    return pending_bytes, available_bytes
+
+
 def run(snapshot, end_month):
     """Stage the next group; never count unpublished files as snapshot assets."""
     assert snapshot == 'first-2025-12' and end_month == '2025-12', 'Refresh the inventory and terms for later snapshots'
@@ -51,10 +64,11 @@ def run(snapshot, end_month):
                 continue
             group = [asset for asset in assets if asset['workplace'] == workplace]
             assert len(group) == 12
-            source = initial_source()
             data_root, control_root = transfer.paths_for(STAGING / snapshot, year)
             for directory in (data_root, control_root, report.parent):
                 directory.mkdir(parents=True, exist_ok=True)
+            check_capacity(group, data_root)
+            source = initial_source()
             version_url = f'{transfer.CURRENT}{workplace}/version.txt'
             version_path = control_root / f'{workplace}-version.txt'
             if not version_path.exists():
