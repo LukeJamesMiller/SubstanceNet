@@ -1,0 +1,35 @@
+{
+  "source_row": 57,
+  "source_name": "IRS county-to-county migration",
+  "source_address": "https://www.irs.gov/pub/irs-soi/1617migrationdata.zip",
+  "request": "GET; no query",
+  "retrieved_utc": "2026-12-04T00:30:14.998746+00:00",
+  "sha256": "50d54b50165dbeef8e03dd68e0d7d0ab01ec58d94d9531bf7705a6a62d1ddd7d",
+  "file_name": "1617migrationdata.zip",
+  "file_bytes": 9788994,
+  "release": "2016–2017 migration data",
+  "status_in_source": "not stated",
+  "terms_file": [
+    {
+      "path": "access_test/row_57/research_20261203T022819Z-35c5d659_219f17b22c9a/evidence/terms.body",
+      "sha256": "9e8765349430cf9d0ade2122c1d9c2b6348d7a04b03e2d5f411c89366cdb27b2",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_57/research_20261203T022819Z-35c5d659_219f17b22c9a/evidence/irs-robots.body",
+      "sha256": "a847662017650507cb5ed22919ab668944eebb40abdd67da197a1bb3cf915b0b",
+      "accepted": false
+    }
+  ],
+  "native_geography": "county and state flows, including summaries",
+  "native_time_step": "consecutive filing-year pair",
+  "coverage_start": "2016",
+  "coverage_end": "2017",
+  "collector": {
+    "path": "collectors/irs_migration.py",
+    "commit": "905e7ea20ab443dc56bcdaa8c757b4152d9fc6fa"
+  },
+  "snapshot": "first-2025-12",
+  "manual_steps": "none",
+  "notes": "Source: Internal Revenue Service, Statistics of Income. Whole release bundle."
+}
