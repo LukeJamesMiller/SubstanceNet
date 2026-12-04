@@ -259,5 +259,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 10,
+    "completed_utc": "2026-12-04T01:57:14.552619+00:00",
+    "status": "continue",
+    "work_category": "parsing",
+    "source_rows": [
+      58
+    ],
+    "detail": "Reconstructed all 767,871 records in the four 2011\u20132015 ACS county-to-county migration workbooks by age, sex, race and Hispanic origin. Preserved 15,900 controlled-estimate margin markers and 7,124 unheaded numbers without interpreting them as suppressions or flows. All 21 collected row 58 workbooks now have reconstructed tables. Local integrity checks passed for all 844 row 58 files.",
+    "elapsed_seconds": 758.266,
+    "api_calls": 14,
+    "model_cost_usd": 1.2751296,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 300.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 12.2675304,
+      "project_usd": 250.9585648,
+      "remaining_usd": 49.041435199999995,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

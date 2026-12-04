@@ -314,22 +314,22 @@ All eight Deferred rows await new official routes or changed access. No individu
 
 - **State:** running
 - **Run:** 20261204T004405Z-4a021f56
-- **Updated (UTC):** 2026-12-04T01:44:27.012139+00:00
-- **Completed work units:** 9
+- **Updated (UTC):** 2026-12-04T01:57:14.552619+00:00
+- **Completed work units:** 10
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 9 includes this checkpoint. Earlier publication operations: 8.
+- **Ordinary work published:** The normal checked publication for unit 10 includes this checkpoint. Earlier publication operations: 9.
 - **Run report path:** results/20261204T004405Z-4a021f56.md
-- **Run API estimate:** $10.992401
-- **Project API estimate:** $249.683435
+- **Run API estimate:** $12.267530
+- **Project API estimate:** $250.958565
 
 **Reason**
 
-Reconstructed all 264,172 records in the three 2010–2014 ACS county migration workbooks on household characteristics. Preserved 520,210 unavailable cells and the publisher’s suppression notes without inferring omitted flows. Local integrity checks passed for all 624 row 58 files. No owner action is needed.
+Reconstructed all 767,871 records in the four 2011–2015 ACS county-to-county migration workbooks by age, sex, race and Hispanic origin. Preserved 15,900 controlled-estimate margin markers and 7,124 unheaded numbers without interpreting them as suppressions or flows. All 21 collected row 58 workbooks now have reconstructed tables. Local integrity checks passed for all 844 row 58 files.
 
-Configured run cap $100.0; cumulative project cap $300.0; remaining estimated allowance $50.316565.
+Configured run cap $100.0; cumulative project cap $300.0; remaining estimated allowance $49.041435.
 
 **Next action**
 
-Parse the four 2011–2015 migration workbooks by sex, age, race and Hispanic origin, preserving remainder-of-state origins separately from counties.
+Parse the collected Census Small Area Health Insurance Estimates archives for row 33 and verify demographic strata, margins and Kalawao markers against the saved originals.
 
 <!-- substancenet-supervisor-status:end -->
