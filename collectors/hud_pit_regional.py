@@ -8,6 +8,7 @@ from pathlib import Path
 import re
 import subprocess
 import time
+from urllib.error import HTTPError
 
 from pypdf import PdfReader
 from census_population import ROOT, SNAPSHOTS, digest, download, save_json, screen
@@ -19,6 +20,7 @@ MANIFEST = 'manifest.json'
 INVENTORY = 'annual-report-candidates.json'
 BOUNDARY = 'row_05'
 REPORTS = 'row_44'
+GAPS = 'local-report-failures.json'
 MAX_FIELD = 100_000_000
 
 
@@ -63,6 +65,8 @@ def collect_regional(label, end_month, batch_limit=None):
     save_json(directory/INVENTORY,inventory)
     metadata['files'][INVENTORY] = digest((directory/INVENTORY).read_bytes())
     save_json(manifest,metadata)
+    gap_file = directory/GAPS
+    gaps = json.loads(gap_file.read_text()) if gap_file.exists() else {}
     count = 0
     for year, edition in inventory.items():
         for code in edition['codes']:
@@ -73,8 +77,17 @@ def collect_regional(label, end_month, batch_limit=None):
                 continue
             assert not original.exists()
             address = DIRECTORY+name
+            if address in gaps:
+                continue  # A recorded failed route requires changed input before retry.
             print(f'{time.monotonic()-started:.1f}s: {address}',flush=True)
-            body = download(address)
+            try:
+                body = download(address)
+            except HTTPError as error:
+                gaps[address] = dict(status=error.code,code=code,year=year,next_action="Locate an official alternate attachment or verify changed access.")
+                save_json(gap_file,gaps)
+                metadata['files'][GAPS] = digest(gap_file.read_bytes())
+                save_json(manifest,metadata)
+                raise
             retrieved = datetime.now(UTC).isoformat()
             screen(body)
             assert body.startswith(b'%PDF-') and b'%%EOF' in body[-256:]
@@ -93,3 +106,5 @@ def collect_regional(label, end_month, batch_limit=None):
             count += 1
             if count == batch_limit:
                 return
+    if gaps:
+        raise RuntimeError(f"Incomplete local report inventory: see {gap_file}")
