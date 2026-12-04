@@ -926,5 +926,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 33,
+    "completed_utc": "2026-12-04T04:32:01.261532+00:00",
+    "status": "continue",
+    "work_category": "mixed",
+    "source_rows": [
+      40
+    ],
+    "detail": "Collected ten HUD Fair Market Rents notices totaling 163,917 bytes. Nine contain schedules covering 108 area records and 540 rent amounts. All 540 amounts reconstructed as published, and the row 40 manifest check passed for 24 files. The FY 2020 HTML has five amounts under four displaced bedroom headings, so its 30 values retain their printed positions without an inferred bedroom count. National base schedules remain missing.",
+    "elapsed_seconds": 87.702,
+    "api_calls": 11,
+    "model_cost_usd": 1.3552148,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 41.2850664,
+      "project_usd": 299.7392844,
+      "remaining_usd": 58.7149336,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

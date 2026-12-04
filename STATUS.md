@@ -324,22 +324,22 @@ All eight Deferred rows await new official routes or changed access. No individu
 
 - **State:** running
 - **Run:** 20261204T023610Z-c35c31ab
-- **Updated (UTC):** 2026-12-04T04:30:22.080571+00:00
-- **Completed work units:** 32
+- **Updated (UTC):** 2026-12-04T04:32:01.261532+00:00
+- **Completed work units:** 33
 - **Source progress:** 61/61 investigated; 52 Ready; 8 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 32 includes this checkpoint. Earlier publication operations: 32.
+- **Ordinary work published:** The normal checked publication for unit 33 includes this checkpoint. Earlier publication operations: 33.
 - **Run report path:** results/20261204T023610Z-c35c31ab.md
-- **Run API estimate:** $39.929852
-- **Project API estimate:** $298.384070
+- **Run API estimate:** $41.285066
+- **Project API estimate:** $299.739284
 
 **Reason**
 
-Collected two Census intercensal age-and-sex files totaling 17,768,454 bytes. Corrected a header check for Puerto Rico’s distinct file layout. Both derived tables reconstructed all 38,652 records and 3,478,680 measure cells. No measure was missing or suppressed. All 3,143 domestic county identifiers and 78 municipio identifiers matched the 2020 roster. The scoped manifest check passed for 1,326 files.
+Collected ten HUD Fair Market Rents notices totaling 163,917 bytes. Nine contain schedules covering 108 area records and 540 rent amounts. All 540 amounts reconstructed as published, and the row 40 manifest check passed for 24 files. The FY 2020 HTML has five amounts under four displaced bedroom headings, so its 30 values retain their printed positions without an inferred bedroom count. National base schedules remain missing.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $60.070148.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $58.714934.
 
 **Next action**
 
-Collect and parse the FY 2025 HUD Fair Market Rents notice for row 40. Keep its published area revisions distinct from the still-missing national base schedules.
+Check the FY 2020 headings against the official printed notice, then pursue dated national schedule attachments without repeating the failed HUD User requests.
 
 <!-- substancenet-supervisor-status:end -->
