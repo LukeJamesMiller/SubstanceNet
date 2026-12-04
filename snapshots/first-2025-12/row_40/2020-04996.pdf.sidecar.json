@@ -1,0 +1,45 @@
+{
+  "source_row": 40,
+  "source_name": "HUD Fair Market Rents",
+  "source_address": "https://www.govinfo.gov/content/pkg/FR-2020-03-11/pdf/2020-04996.pdf",
+  "request": "GET; no query",
+  "retrieved_utc": "2026-12-04T04:32:20.032546+00:00",
+  "sha256": "07e2c7a8858dcaa826be6b774c085f4c25db8836b012e1178654fb0b4f3b92c7",
+  "file_name": "2020-04996.pdf",
+  "file_bytes": 233440,
+  "release": "FY 2020, Federal Register 2020-03-11, 2020-04996",
+  "status_in_source": "published notice",
+  "terms_file": [
+    {
+      "path": "access_test/row_08/evidence/govinfo-robots.txt",
+      "sha256": "44c5698f1245cef059b8722b6108a87a128c61dbf4c25fbe11402952b805309c",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_08/evidence/govinfo-policy.html",
+      "sha256": "d9e3a2f1cb4486ab4ecc4eff640f94f9a9bb8655ca71ff00694b236e7011ad1c",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_05/evidence/hud-pub.pdf",
+      "sha256": "a3c7695daad70e117c64d3522fe4855e1689ccde744e7dbe88258e7cecdf12f8",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_05/evidence/hud-govern.pdf",
+      "sha256": "27a2d9568da1953bcad8347d1ba7a635474bfd075627f595d7f8efe7cf329a9a",
+      "accepted": false
+    }
+  ],
+  "native_geography": "HUD rent area as named; no inferred county code",
+  "native_time_step": "federal fiscal year with within-year effective date",
+  "coverage_start": "FY 2020; see effective date in notice",
+  "coverage_end": "FY 2020",
+  "collector": {
+    "path": "collectors/hud_fair_market_rents.py",
+    "commit": "87f22f468bb3ec026ad1bd84852e7edfbd746e9f"
+  },
+  "snapshot": "first-2025-12",
+  "manual_steps": "none",
+  "notes": "Source: U.S. Department of Housing and Urban Development, Federal Register. This is not the national base schedule."
+}
