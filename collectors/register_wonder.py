@@ -34,7 +34,7 @@ def encode(record):
     return (json.dumps(record, indent=2) + '\n').encode()
 
 
-def register(snapshot, end_month):
+def register(snapshot, end_month, original_directory=PRIVATE):
     """Join browser receipts to staged files and check the changed snapshot row."""
     directory = ROOT / 'snapshots' / snapshot
     metadata = json.loads((directory / MANIFEST).read_text())
@@ -59,7 +59,7 @@ def register(snapshot, end_month):
             assert manifest['files'][filename] == receipt['sha256']
             assert filename+'.sidecar.json' in manifest['files']
             continue
-        content = (PRIVATE / filename).read_bytes()
+        content = (original_directory / filename).read_bytes()
         assert sha256(content).hexdigest() == receipt['sha256'] and len(content) == receipt['file_bytes']
         assert not TOKEN_PATTERN.search(content) and not any(secret in content for secret in secrets), filename
         data, footer = content.decode('utf-8-sig').split('"---"',1)
@@ -101,5 +101,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('snapshot')
     parser.add_argument('end_month')
+    parser.add_argument('--original-dir', type=Path, default=PRIVATE,
+                        help='Coordinator staging directory for the originals being registered')
     options = parser.parse_args()
-    register(options.snapshot, options.end_month)
+    register(options.snapshot, options.end_month, options.original_dir)

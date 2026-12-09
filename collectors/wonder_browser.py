@@ -5,18 +5,12 @@ import io
 from datetime import UTC, datetime, timedelta
 from hashlib import sha256
 import json
+import os
 import re
-import subprocess
-import time
-from pathlib import Path
 from urllib.parse import urlsplit
 
 from playwright.sync_api import TimeoutError as BrowserTimeout, sync_playwright
 
-ROOT = Path(__file__).resolve().parents[1]
-RECORDS = ROOT / 'collection_records' / 'wonder'
-PRIVATE = Path.home() / '.substancenet-wonder'
-NEXT_START = RECORDS / 'next-browser-start.txt'
 ENTRY_TIMEOUT_MS = 180_000
 MIN_INTERVAL = timedelta(seconds=65)
 THROTTLE_WAIT = timedelta(minutes=30)
@@ -54,7 +48,7 @@ def plan():
                 show_zero=True, show_suppressed=True, optional_totals=False, jobs=jobs)
 
 
-def collect_export(page, database, year, pilot, record, months=None, outcome="drug-and-alcohol"):
+def collect_export(page, database, year, record, attempt, before_request, months, outcome):
     """Collect a native county export and validate the requested outcome and period."""
     fields = {'B_1': database+'.V9-level2', 'B_2': database+'.V1-level1',
               'B_3': database+'.V25-level1', 'F_'+database+'.V1': str(year),
@@ -72,6 +66,7 @@ def collect_export(page, database, year, pilot, record, months=None, outcome="dr
     if months:
         record['stage'] = 'expand year in public month finder'
         page.locator(f'[name="{date_name}"]').select_option(str(year))
+        before_request()
         with page.expect_navigation(wait_until='domcontentloaded', timeout=90000):
             page.locator(f'[name="finder-action-{database}.V1-Open"]').click()
         month_codes = page.locator(f'[name="{date_name}"] option').evaluate_all('(items) => items.map(item => item.value)')
@@ -82,8 +77,6 @@ def collect_export(page, database, year, pilot, record, months=None, outcome="dr
             selected.extend(matches)
         fields[date_name] = selected
         fields['B_2'] = database+'.V1-level2'
-    if pilot:
-        fields['F_'+database+'.V9'] = '11'
     record['stage'] = 'outcome form selections'
     page.locator(f'[name="O_ucd"][value="{underlying}"]').check()
     for name, value in fields.items():
@@ -114,36 +107,48 @@ def collect_export(page, database, year, pilot, record, months=None, outcome="dr
 
     def note_dialog(dialog):
         """Do not silently accept additional terms or unknown confirmations."""
-        (PRIVATE / 'last-submit-dialog.txt').write_text(dialog.message)
+        (attempt / 'submit-dialog.txt').write_text(dialog.message)
         record['dialog_type'] = dialog.type
         dialog.dismiss()
 
     page.on('response', note_response)
     page.on('dialog', note_dialog)
+    before_request()
     try:
         with page.expect_download(timeout=180000) as pending:
             page.locator('[name="action-Send"]').first.click(no_wait_after=True)
     except BrowserTimeout:
         # Keep any returned error or warning private; a timeout alone does not identify its cause.
-        (PRIVATE / 'latest-submit-page.txt').write_text(page.locator('body').inner_text())
+        (attempt / 'submit-page.txt').write_text(page.locator('body').inner_text())
         record['failure'] = 'Timed out waiting for the TSV download; inspect private submit-page text.'
         raise
     download = pending.value
     assert not download.failure()
-    name = f'{database}-{year}-{outcome}-annual-' + ('DC-pilot.tsv' if pilot else '01.tsv')
+    name = f'{database}-{year}-{outcome}-annual-01.tsv'
     if months:
         name = f'{database}-{year}-{outcome}-monthly-{months[0]:02}.tsv'
-    path = PRIVATE / name
-    assert not path.exists(), 'Refusing to replace a saved original'
-    download.save_as(path)
+    path = attempt / name
+    temporary = attempt / (name + '.incoming')
+    if path.exists() or temporary.exists():
+        raise FileExistsError('Refusing to replace a saved original or incomplete download')
+    download.save_as(temporary)
+    with temporary.open('rb') as saved:
+        os.fsync(saved.fileno())
+    os.link(temporary, path)
+    temporary.unlink()
+    sync_directory(attempt)
     record['downloaded_utc'] = datetime.now(UTC).isoformat()
     record['suggested_filename'] = download.suggested_filename
     body = path.read_bytes()
     record.update(file_name=name, file_bytes=len(body), sha256=sha256(body).hexdigest(), stage='validate original')
+    record.update(validate_export(body, year, months, outcome, selected if months else None))
+
+
+def validate_export(body, year, months, outcome, selected):
+    """Validate the untouched native TSV, including the published query footer."""
     text = body.decode('utf-8-sig')
     reader = csv.DictReader(io.StringIO(text.split('"---"',1)[0]), delimiter='\t')
     rows = list(reader)
-    record['columns'] = reader.fieldnames
     assert all(field in reader.fieldnames for field in (['Deaths'] if months else ANNUAL)), reader.fieldnames
     county_field = next(field for field in reader.fieldnames if 'County' in field and field.endswith(' Code'))
     assert rows and all(len(row[county_field]) == 5 and row[county_field].isdigit() and not row[county_field].startswith('72') for row in rows)
@@ -166,97 +171,100 @@ def collect_export(page, database, year, pilot, record, months=None, outcome="dr
     assert all(row['Notes'] != 'Total' for row in rows)
     keys = {(row[county_field], row[period_field], row.get('UCD - Drug/Alcohol Induced Code', outcome)) for row in rows}
     assert len(keys) == len(rows) == (2 if outcome == 'drug-and-alcohol' else 1) * len(periods) * len({row[county_field] for row in rows})
-    assert all(row['Deaths'] == 'Suppressed' or row['Deaths'].isdigit() for row in rows)
+    assert all(row['Deaths'] in ('Suppressed', '0') or
+               (row['Deaths'].isdecimal() and int(row['Deaths']) >= 10) for row in rows)
     if not months:
         assert 'Calculate Rates Per: 100,000' in text
     assert 'Show Totals: Disabled' in text
-    if pilot:
-        assert len(rows) == 2 and {row[county_field] for row in rows} == {'11001'}
     for required in ('Suggested Citation:', 'Caveats:', 'Query Parameters:', 'Show Suppressed: True', 'Show Zero Values: True'):
         assert required in text, required
-    record.update(stage='validated export', rows=len(rows), counties=len({row[county_field] for row in rows}))
+    return dict(stage='validated export', rows=len(rows), columns=reader.fieldnames,
+                counties=len({row[county_field] for row in rows}))
 
 
-def inspect(database, receipt, agree, year, pilot, months=None, outcome="drug-and-alcohol"):
-    """Visit the actual request form; keep page source and session material outside Git."""
-    # Respect the shared browser cooldown across separate foreground batches.
-    if NEXT_START.exists():
-        wait = (datetime.fromisoformat(NEXT_START.read_text().strip()) - datetime.now(UTC)).total_seconds()
-        if wait > MIN_INTERVAL.total_seconds():
-            raise RuntimeError('WONDER cooldown active until ' + NEXT_START.read_text().strip())
-        if wait > 0:
-            time.sleep(wait)
-    NEXT_START.write_text((datetime.now(UTC) + MIN_INTERVAL).isoformat() + '\n')
-    PRIVATE.mkdir(exist_ok=True, mode=0o700)
-    address = ENTRY[database]
-    revision = subprocess.check_output(['git','rev-parse','HEAD'], cwd=ROOT, text=True).strip()
-    record = dict(address=address, collector_commit=revision, utc=datetime.now(UTC).isoformat(), stage='browser launch')
+def sync_directory(path):
+    """Persist directory entries before the transaction advances."""
+    descriptor = os.open(path, os.O_RDONLY | os.O_DIRECTORY)
     try:
-        with sync_playwright() as playwright:
-            browser = playwright.chromium.launch()
-            record['chromium'] = browser.version
-            page = browser.new_page(user_agent=AGENT)
-            def respect_throttling(response):
-                """Persist the publisher's 30-minute hold on any rate-limited request."""
-                if response.status == 429:
-                    NEXT_START.write_text((datetime.now(UTC) + THROTTLE_WAIT).isoformat() + '\n')
-                    record['cooldown_until_utc'] = NEXT_START.read_text().strip()
-
-            page.on('response', respect_throttling)
-            record['stage'] = 'public form navigation'
-            record['entry_timeout_ms'] = ENTRY_TIMEOUT_MS
-            try:
-                response = page.goto(address, wait_until='domcontentloaded', timeout=ENTRY_TIMEOUT_MS)
-            except BrowserTimeout:
-                record['error'] = 'Entry navigation timed out before DOMContentLoaded'
-                raise
-            assert response is not None
-            record['http_status'] = response.status
-            record['destination_path'] = urlsplit(response.url).path
-            record['title'] = page.title()
-            body = page.content().encode('utf-8')
-            record['rendered_dom_sha256'] = sha256(body).hexdigest()
-            (PRIVATE / f'{database}-form.html').write_bytes(body)
-            if not response.ok:
-                raise RuntimeError(f'Public form navigation returned HTTP {response.status}')
-            (PRIVATE / f'{database}-entry.txt').write_text(page.locator('body').inner_text(), encoding='utf-8')
-            record['form_count'] = page.locator('form').count()
-            record['control_count'] = page.locator('input,select,button').count()
-            if agree:
-                displayed = page.locator('body').inner_text()
-                terms = (RECORDS / f'{database.lower()}-agreement.txt').read_text()
-                assert terms in displayed, 'Agreement not verified: do not accept'
-                record['stage'] = 'agreement submission'
-                record['agreement_sha256'] = sha256(terms.encode()).hexdigest()
-                record['clicked_utc'] = datetime.now(UTC).isoformat()
-                with page.expect_navigation(wait_until='domcontentloaded', timeout=90000) as navigation:
-                    page.get_by_role('button', name='I Agree', exact=True).click()
-                reply = navigation.value
-                record['agreement_reply_status'] = reply.status if reply else None
-                record['agreement_reply_title'] = page.title()
-                assert reply and reply.ok, f'Agreement submission failed: {record["agreement_reply_status"]}'
-                (PRIVATE / f'{database}-request.html').write_text(page.content(), encoding='utf-8')
-                record['request_controls'] = page.locator('input,select,button').count()
-            if year:
-                collect_export(page, database, year, pilot, record, months, outcome)
+        os.fsync(descriptor)
     finally:
-        receipt.write_text(json.dumps(record, indent=2) + '\n')
+        os.close(descriptor)
+
+
+def inspect(job, attempt, terms, record, begin_network, throttle, before_request):
+    """Use the authorized public route; all browser evidence stays in the attempt."""
+    database = job['database']
+    year = int(job['start'][:4])
+    months = None
+    if job['frequency'] == 'monthly':
+        months = (int(job['start'][-2:]), int(job['end'][-2:]))
+    address = ENTRY[database]
+    record.update(address=address, utc=datetime.now(UTC).isoformat(), stage='browser launch')
+    with sync_playwright() as playwright:
+        browser_environment = {name: value for name, value in os.environ.items()
+                               if not re.search(r'(?:TOKEN|API_KEY|PASSWORD)$', name)}
+        browser_environment.update(XDG_CACHE_HOME=str(attempt / 'chrome-cache'),
+                                   XDG_CONFIG_HOME=str(attempt / 'chrome-config'))
+        browser = playwright.chromium.launch(downloads_path=str(attempt / 'browser-downloads'),
+                                             env=browser_environment)
+        record['chromium'] = browser.version
+        page = browser.new_page(user_agent=AGENT, service_workers='block')
+
+        def respect_throttling(response):
+            """Durably extend the hold on any WONDER HTTP 429."""
+            if response.status == 429 and urlsplit(response.url).hostname == urlsplit(address).hostname:
+                record['throttled'] = True
+                record['cooldown_until_utc'] = throttle(response.headers.get('retry-after'))
+
+        def guard_route(route):
+            """Prevent further browser requests after a throttle response."""
+            if record.get('throttled'):
+                route.abort()
+            else:
+                route.continue_()
+
+        page.on('response', respect_throttling)
+        page.route('**/*', guard_route)
+        record['stage'] = 'public form navigation'
+        record['entry_timeout_ms'] = ENTRY_TIMEOUT_MS
+        begin_network()
+        try:
+            response = page.goto(address, wait_until='domcontentloaded', timeout=ENTRY_TIMEOUT_MS)
+        except BrowserTimeout:
+            record['error'] = 'Entry navigation timed out before DOMContentLoaded'
+            raise
+        assert response is not None
+        record['http_status'] = response.status
+        record['destination_path'] = urlsplit(response.url).path
+        record['title'] = page.title()
+        body = page.content().encode('utf-8')
+        record['rendered_dom_sha256'] = sha256(body).hexdigest()
+        (attempt / 'form.html').write_bytes(body)
+        if not response.ok:
+            raise RuntimeError(f'Public form navigation returned HTTP {response.status}')
+        displayed = page.locator('body').inner_text()
+        (attempt / 'entry.txt').write_text(displayed, encoding='utf-8')
+        record['form_count'] = page.locator('form').count()
+        record['control_count'] = page.locator('input,select,button').count()
+        assert terms.decode('utf-8') in displayed, 'Agreement not verified: do not accept'
+        before_request()
+        record['stage'] = 'agreement submission'
+        record['agreement_sha256'] = sha256(terms).hexdigest()
+        record['clicked_utc'] = datetime.now(UTC).isoformat()
+        with page.expect_navigation(wait_until='domcontentloaded', timeout=90000) as navigation:
+            page.get_by_role('button', name='I Agree', exact=True).click()
+        reply = navigation.value
+        record['agreement_reply_status'] = reply.status if reply else None
+        record['agreement_reply_title'] = page.title()
+        assert reply and reply.ok, f'Agreement submission failed: {record["agreement_reply_status"]}'
+        (attempt / 'request.html').write_text(page.content(), encoding='utf-8')
+        record['request_controls'] = page.locator('input,select,button').count()
+        collect_export(page, database, year, record, attempt, before_request, months, job['outcome'])
+        browser.close()
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action', choices=['plan','inspect'])
-    parser.add_argument('--database', choices=['D176','D77'], default='D176')
-    parser.add_argument('--year', type=int)
-    parser.add_argument('--pilot', action='store_true')
-    parser.add_argument('--agree', action='store_true')
-    parser.add_argument('--receipt', type=Path)
-    options = parser.parse_args()
-    if options.action == 'plan':
-        print(json.dumps(plan(), indent=2))
-    else:
-        if not options.receipt:
-            parser.error('inspect requires --receipt PATH')
-        if options.year and (not options.agree or not (2018 <= options.year <= 2025 and options.database == 'D176' or options.year == 2017 and options.database == 'D77')):
-            parser.error('Export requires a verified agreement and in-scope year')
-        inspect(options.database, options.receipt, options.agree, options.year, options.pilot)
+    parser.add_argument('action', choices=['plan'])
+    parser.parse_args()
+    print(json.dumps(plan(), indent=2))
