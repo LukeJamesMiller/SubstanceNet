@@ -843,5 +843,35 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 30,
+    "completed_utc": "2026-12-09T20:18:49.017516+00:00",
+    "status": "continue",
+    "work_category": "collection",
+    "source_rows": [
+      9,
+      56
+    ],
+    "detail": "Registered six CDC WONDER exports for July\u2013December 2024: 37,704 county-month-outcome rows, with 13,517 suppressed death counts and 22,957 explicit zeros preserved. All six Git-staged originals matched their sidecar hashes. Monthly overdose and alcohol coverage now spans January 2018\u2013December 2024; 148 of 291 mortality jobs have snapshot originals. Uploaded and verified 24 Massachusetts and Maryland LEHD files. The unpublished 2017 draft now holds 240 of 600 files. No owner action is required.",
+    "elapsed_seconds": 387.173,
+    "api_calls": 7,
+    "model_cost_usd": 0.5962716,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 15.9068032,
+      "project_usd": 360.5200178,
+      "remaining_usd": 84.0931968,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
