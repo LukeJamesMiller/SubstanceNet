@@ -68,20 +68,22 @@ The [Drive listing](collection_records/drive/visible-files.json) contains 50 vis
 
 - **State:** running
 - **Run:** 20261209T174402Z-8063765b
-- **Updated (UTC):** 2026-12-09T17:44:04.344962+00:00
-- **Completed work units:** 0
+- **Updated (UTC):** 2026-12-09T17:48:19.229347+00:00
+- **Completed work units:** 1
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** No publication has been attempted in this run yet.
+- **Ordinary work published:** The normal checked publication for unit 1 includes this checkpoint. Earlier publication operations: 1.
 - **Run report path:** results/20261209T174402Z-8063765b.md
-- **Run API estimate:** $0.000000
-- **Project API estimate:** $344.613215
+- **Run API estimate:** $1.755666
+- **Project API estimate:** $346.368881
 
 **Reason**
 
-The manually initiated supervisor run is active.
+CDC WONDER browser collection now works on the droplet. A 2019 District of Columbia pilot succeeded, followed by the national 2018 annual export for drug-overdose and alcohol-induced deaths: 6,284 rows across 3,142 county codes. One of 171 planned collection jobs is validated; 170 remain. The national original is staged privately, not published. Q-039 asks how to handle publication of its 1,169 explicit zero counts under the CDC agreement. That question does not block collection.
+
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $98.244334.
 
 **Next action**
 
-See the project progress below and the current run report.
+Resume with the 2019–2025 D176 annual drug-overdose and alcohol-induced exports. Then validate the monthly and individual-outcome queries and the D77 route for 2017.
 
 <!-- substancenet-supervisor-status:end -->
