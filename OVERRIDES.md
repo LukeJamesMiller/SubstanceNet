@@ -418,3 +418,139 @@ If an actual access failure remains, report the affected file, the
 response, and the specific action needed. Continue other accessible
 files. Update STATUS.md to distinguish the removed robots blocker from
 the actual transfer results.
+
+### MCOD: implement browser collection and proceed
+
+Prioritize a focused engineering pass on row 9, CDC WONDER multiple
+cause of death, during the next run.
+
+The task is to establish automated browser collection and collect the
+approved data. Existing Q-005 and Q-010 authorizations remain in force.
+Do not reopen those decisions on the same evidence.
+
+#### Establish the browser route
+
+1. Check the existing approved handoff locations for MCOD exports
+   already supplied. Register usable files and their actual coverage.
+
+2. Have the Astra coordinator install or reuse a suitable browser
+   automation environment on the Droplet, such as Playwright with
+   Chromium. Keep the collector program in the repository.
+
+3. Use the coordinator's run_shell for browser setup and collection.
+   Source workers may assist with code or documentation, but their
+   five-minute command limit is unsuitable for slow WONDER exports.
+
+4. Test the ordinary public web form in that browser. Complete one
+   small export using the approved selections. This is a new browser
+   route test, not another repetition of the failed plain HTTP probes.
+
+5. Distinguish browser installation problems, page-access denials,
+   form-interaction errors, query failures, and download failures.
+   Correct ordinary implementation problems. Record the actual
+   failure if the browser cannot access the form.
+
+6. If the export succeeds, proceed directly to implementing and
+   running the collection batches. No additional owner approval is
+   required to continue the approved scope.
+
+#### Collection scope
+
+- Period: January 2017 through December 2025.
+- Geography: U.S. county of residence, excluding Puerto Rico.
+- Time resolution: both annual and monthly, collected independently.
+- Population: all ages, sexes, races, and Hispanic origins combined.
+- Keep broad totals and the drug-specific series below.
+- Omit detailed intent, alcohol-subcategory, and demographic splits.
+
+Use D176, the 2018–Last Week dashboard, for 2018–2025. Its 2018–2024
+death records are final; 2025 is provisional. Use D77, the 1999–2020
+database, for 2017. Preserve the release labels in the outputs.
+Do not download overlapping editions to compare their versions.
+
+Collect these outcomes:
+
+1. Total drug-overdose deaths: underlying drug-poisoning categories
+   D1–D4, across all intents.
+
+2. Alcohol-induced deaths: the published broad alcohol-induced
+   category A, with no multiple-cause drug filter.
+
+3. All suicides: the published intentional self-harm/suicide category,
+   with no drug or alcohol restriction.
+
+4. Drug-specific overdose deaths: underlying categories D1–D4 plus
+   a separate multiple-cause filter for each series:
+   - Any opioid: T40.0, T40.1, T40.2, T40.3, T40.4, T40.6.
+   - Heroin: T40.1.
+   - Natural and semisynthetic opioids: T40.2.
+   - Methadone: T40.3.
+   - Synthetic opioids other than methadone: T40.4.
+   - Cocaine: T40.5.
+   - Psychostimulants with abuse potential: T43.6.
+
+The drug-specific series overlap. Do not sum them to construct total
+overdose deaths.
+
+Annual measures: deaths, population, crude rate, crude-rate 95%
+confidence interval, and crude-rate standard error, where available.
+
+Monthly measure: deaths.
+
+For combined drug/alcohol exports, retain distinct broad drug and
+alcohol rows using the parent Drug/Alcohol Induced grouping. Do not
+combine the two outcomes into a single count.
+
+Export original TSV files. Show zero values and suppressed values.
+Turn off optional totals. Preserve unavailable values, suppression,
+reliability flags, citations, caveats, and query settings.
+
+#### Execute collection efficiently
+
+Implement a deterministic collector that fills forms, submits queries,
+and saves downloads. Do not require a model call for each field or file.
+
+Create a resumable job manifest identifying the database, outcome,
+geography, time period, measures, and completion state of each job.
+
+Batch requests within WONDER's row limits. Use six-month batches for
+nationwide combined drug/alcohol monthly exports and one-year batches
+for individual monthly outcome series. Split further if an observed
+row-limit or timeout response requires it, without adding statistical
+subgroups.
+
+Run finite foreground batches within the coordinator's command and
+run deadlines. Save each completed export and its manifest entry
+before starting the next request. Resume missing or failed jobs.
+Keep browser session state outside Git.
+
+Preserve original bytes and record hashes, public source addresses,
+retrieval times, and query parameters. Apply the existing storage
+decisions. Do not reconstruct suppressed counts or treat missing rows
+as zero.
+
+#### If the Droplet browser route remains blocked
+
+Record the exact failed step and response. Stop repeating unchanged
+access denials.
+
+Prepare the collector for execution on my Windows computer, with
+explicit installation and launch instructions. Mark that local route
+untested until it is actually run. Preparing this handoff does not
+authorize remote execution on my computer.
+
+Continue other selected sources. Do not make the entire run wait for
+MCOD, and do not assume that a Droplet failure means I must manually
+perform every export.
+
+#### Reporting
+
+Update the existing collection progress table and STATUS.md with:
+- Whether browser access and a complete export have succeeded.
+- Completed and remaining collection jobs.
+- Actual outcome, year, and monthly/annual coverage.
+- The current blocker and next action, if any.
+- Whether anything is required from me.
+
+Use concise shell descriptions identifying the MCOD batch being run.
+Do not mark row 9 Complete based only on access-test exports.
