@@ -68,22 +68,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261209T174402Z-8063765b
-- **Updated (UTC):** 2026-12-09T21:19:45.139917+00:00
-- **Completed work units:** 38
+- **Updated (UTC):** 2026-12-09T21:29:08.727945+00:00
+- **Completed work units:** 39
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 38 includes this checkpoint. Earlier publication operations: 39.
+- **Ordinary work published:** The normal checked publication for unit 39 includes this checkpoint. Earlier publication operations: 40.
 - **Run report path:** results/20261209T174402Z-8063765b.md
-- **Run API estimate:** $19.619914
-- **Project API estimate:** $364.233129
+- **Run API estimate:** $20.242717
+- **Project API estimate:** $364.855932
 
 **Reason**
 
-Registered eight CDC WONDER annual exports for overdose deaths involving synthetic opioids other than methadone. They cover 25,136 county-year records for 2018–2025 and preserve 10,723 suppressed counts and 8,281 explicit zeros. All eight staged originals matched their sidecar hashes. Row 9 now has 200 of 291 jobs registered. For LEHD, 96 additional verified originals brought the unpublished 2017 draft Release to 552 of 600 assets. No owner action is required.
+Registered eight CDC WONDER annual exports for cocaine-involved overdose deaths: 25,136 county-year records for 2018–2025. All original hashes matched, and all 8,254 suppressed counts and 13,991 explicit zeros were preserved. Row 9 now has 208 of 291 jobs registered. Published all 600 inventoried 2017 LEHD originals for 50 workplace jurisdictions (2,844,122,254 bytes). All published asset URLs, sizes and digests matched the manifest. No owner action is required.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $80.380086.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $79.757283.
 
 **Next action**
 
-Collect the 2018–2025 annual cocaine-involved overdose exports at the reduced request frequency. Upload and verify the remaining 48 staged 2017 LEHD assets before publishing the Release.
+Collect the 2018–2025 annual exports for overdose deaths involving psychostimulants with abuse potential. Begin uploading the staged 2018 LEHD originals to their draft Release.
 
 <!-- substancenet-supervisor-status:end -->
