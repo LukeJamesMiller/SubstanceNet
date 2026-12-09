@@ -873,5 +873,35 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 31,
+    "completed_utc": "2026-12-09T20:25:10.852235+00:00",
+    "status": "continue",
+    "work_category": "collection",
+    "source_rows": [
+      9,
+      56
+    ],
+    "detail": "Registered six provisional CDC WONDER exports for January\u2013June 2025. The 37,704 county-month-outcome rows preserve 13,534 suppressed death counts and 22,854 explicit zeros. All six original hashes matched their sidecars. Monthly overdose and alcohol coverage now runs from January 2018 through June 2025; 154 of 291 mortality jobs have registered originals. Uploaded and verified 24 Maine and Michigan LEHD files. The unpublished 2017 draft now holds 264 of 600 files. No owner action is required.",
+    "elapsed_seconds": 377.731,
+    "api_calls": 4,
+    "model_cost_usd": 0.292778,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 16.1995812,
+      "project_usd": 360.8127958,
+      "remaining_usd": 83.8004188,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

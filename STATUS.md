@@ -68,22 +68,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261209T174402Z-8063765b
-- **Updated (UTC):** 2026-12-09T20:18:49.017516+00:00
-- **Completed work units:** 30
+- **Updated (UTC):** 2026-12-09T20:25:10.852235+00:00
+- **Completed work units:** 31
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 30 includes this checkpoint. Earlier publication operations: 31.
+- **Ordinary work published:** The normal checked publication for unit 31 includes this checkpoint. Earlier publication operations: 32.
 - **Run report path:** results/20261209T174402Z-8063765b.md
-- **Run API estimate:** $15.906803
-- **Project API estimate:** $360.520018
+- **Run API estimate:** $16.199581
+- **Project API estimate:** $360.812796
 
 **Reason**
 
-Registered six CDC WONDER exports for July–December 2024: 37,704 county-month-outcome rows, with 13,517 suppressed death counts and 22,957 explicit zeros preserved. All six Git-staged originals matched their sidecar hashes. Monthly overdose and alcohol coverage now spans January 2018–December 2024; 154 of 291 mortality jobs have snapshot originals. Uploaded and verified 24 Massachusetts and Maryland LEHD files. The unpublished 2017 draft now holds 240 of 600 files. No owner action is required.
+Registered six provisional CDC WONDER exports for January–June 2025. The 37,704 county-month-outcome rows preserve 13,534 suppressed death counts and 22,854 explicit zeros. All six original hashes matched their sidecars. Monthly overdose and alcohol coverage now runs from January 2018 through June 2025; 154 of 291 mortality jobs have registered originals. Uploaded and verified 24 Maine and Michigan LEHD files. The unpublished 2017 draft now holds 264 of 600 files. No owner action is required.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $84.093197.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $83.800419.
 
 **Next action**
 
-Collect the January–June 2025 provisional monthly overdose and alcohol exports at the established request frequency, and upload the next 24 staged 2017 LEHD files.
+Collect the July–December 2025 provisional monthly overdose and alcohol exports at the established request frequency, and upload the next 24 staged 2017 LEHD files.
 
 <!-- substancenet-supervisor-status:end -->
