@@ -68,22 +68,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261209T174402Z-8063765b
-- **Updated (UTC):** 2026-12-09T18:59:39.236795+00:00
-- **Completed work units:** 17
+- **Updated (UTC):** 2026-12-09T19:03:03.356618+00:00
+- **Completed work units:** 18
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 17 includes this checkpoint. Earlier publication operations: 17.
+- **Ordinary work published:** The normal checked publication for unit 18 includes this checkpoint. Earlier publication operations: 18.
 - **Run report path:** results/20261209T174402Z-8063765b.md
-- **Run API estimate:** $9.925620
-- **Project API estimate:** $354.538834
+- **Run API estimate:** $10.131674
+- **Project API estimate:** $354.744888
 
 **Reason**
 
-Uploaded all 24 District of Columbia and Delaware 2017 LEHD originals (20,941,598 bytes). GitHub sizes and SHA-256 digests matched both staging manifests. The draft Release now holds 96 of 600 originals (560,754,833 bytes); none is public. No owner action is required for this batch.
+Uploaded all 24 Florida and Georgia 2017 LEHD originals (261,280,757 bytes). GitHub sizes and SHA-256 digests matched the staging manifests. The unpublished draft Release now holds 120 of 600 originals (822,035,590 bytes); 480 uploads remain.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $90.074380.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $89.868326.
 
 **Next action**
 
-Upload the Florida and Georgia 2017 LEHD originals. Resume CDC WONDER collection after its cooldown expires at 19:03:24 UTC.
+Resume private CDC WONDER collection with the November–December 2020 county suicide export after the cooldown expires at 19:03:24 UTC, using the increased request spacing.
 
 <!-- substancenet-supervisor-status:end -->
