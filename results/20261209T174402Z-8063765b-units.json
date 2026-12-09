@@ -462,5 +462,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 17,
+    "completed_utc": "2026-12-09T18:59:39.236795+00:00",
+    "status": "continue",
+    "work_category": "collection",
+    "source_rows": [
+      56
+    ],
+    "detail": "Uploaded all 24 District of Columbia and Delaware 2017 LEHD originals (20,941,598 bytes). GitHub sizes and SHA-256 digests matched both staging manifests. The draft Release now holds 96 of 600 originals (560,754,833 bytes); none is public. No owner action is required for this batch.",
+    "elapsed_seconds": 216.657,
+    "api_calls": 6,
+    "model_cost_usd": 0.5067612,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 9.9256196,
+      "project_usd": 354.5388342,
+      "remaining_usd": 90.0743804,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

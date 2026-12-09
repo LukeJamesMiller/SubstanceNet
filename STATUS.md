@@ -68,22 +68,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261209T174402Z-8063765b
-- **Updated (UTC):** 2026-12-09T18:56:00.124546+00:00
-- **Completed work units:** 16
+- **Updated (UTC):** 2026-12-09T18:59:39.236795+00:00
+- **Completed work units:** 17
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 16 includes this checkpoint. Earlier publication operations: 16.
+- **Ordinary work published:** The normal checked publication for unit 17 includes this checkpoint. Earlier publication operations: 17.
 - **Run report path:** results/20261209T174402Z-8063765b.md
-- **Run API estimate:** $9.418858
-- **Project API estimate:** $354.032073
+- **Run API estimate:** $9.925620
+- **Project API estimate:** $354.538834
 
 **Reason**
 
-Uploaded 24 Colorado and Connecticut 2017 LEHD originals (83,339,413 bytes). All 24 matched their staging manifests and GitHub-reported SHA-256 digests. The annual draft Release now holds 72 of 600 originals; none is public. No owner action is needed for this batch.
+Uploaded all 24 District of Columbia and Delaware 2017 LEHD originals (20,941,598 bytes). GitHub sizes and SHA-256 digests matched both staging manifests. The draft Release now holds 96 of 600 originals (560,754,833 bytes); none is public. No owner action is required for this batch.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $90.581142.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $90.074380.
 
 **Next action**
 
-Upload and verify the District of Columbia and Delaware 2017 originals. Resume CDC WONDER no earlier than 19:03:24 UTC.
+Upload the Florida and Georgia 2017 LEHD originals. Resume CDC WONDER collection after its cooldown expires at 19:03:24 UTC.
 
 <!-- substancenet-supervisor-status:end -->
