@@ -1505,17 +1505,17 @@
   },
   {
     "unit": 52,
-    "completed_utc": "2026-12-09T23:14:54.832674+00:00",
+    "completed_utc": "2026-12-09T23:15:46.177005+00:00",
     "status": "continue",
-    "work_category": "collection",
+    "work_category": "integration",
     "source_rows": [
       9,
       56
     ],
-    "detail": "Row 9 registered six final CDC WONDER exports for 2021. Monthly heroin mortality coverage now spans January 2018 through December 2021. The new files contain 37,704 county-month observations, preserving 4,045 suppressed counts and 33,549 explicit zeros. All six hashes matched their sidecars. Of 371 planned mortality jobs, 288 have registered originals and 83 remain. Row 56 published all 600 inventoried 2018 LEHD originals (2,888,427,033 bytes). The public asset URLs, sizes and digests matched the receipts. No action is required from Luke.",
-    "elapsed_seconds": 373.814,
-    "api_calls": 5,
-    "model_cost_usd": 0.3920324,
+    "detail": "The corrected push to main succeeded. A conflict-free merge preserved all three local commits and Luke\u2019s new storage instruction at 18e89c06 without rewriting history. After the merge, validation passed for all 577 CDC WONDER files and all 1,201 local LEHD snapshot files. Neither manifest changed. No source files were redownloaded, and no action is required from Luke.",
+    "elapsed_seconds": 425.158,
+    "api_calls": 13,
+    "model_cost_usd": 0.8336188,
     "configured_limits": {
       "run_budget_usd": 100.0,
       "project_budget_usd": 450.0,
@@ -1526,9 +1526,9 @@
       "source_max_calls": 24
     },
     "spending": {
-      "run_usd": 26.2656496,
-      "project_usd": 370.8788642,
-      "remaining_usd": 73.7343504,
+      "run_usd": 26.707235999999998,
+      "project_usd": 371.3204506,
+      "remaining_usd": 73.292764,
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }

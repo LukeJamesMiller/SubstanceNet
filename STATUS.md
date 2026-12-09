@@ -68,22 +68,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261209T174402Z-8063765b
-- **Updated (UTC):** 2026-12-09T23:14:54.832674+00:00
+- **Updated (UTC):** 2026-12-09T23:15:46.177005+00:00
 - **Completed work units:** 52
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 52 includes this checkpoint. Earlier publication operations: 53.
+- **Ordinary work published:** The normal checked publication for unit 52 includes this checkpoint. Earlier publication operations: 54.
 - **Run report path:** results/20261209T174402Z-8063765b.md
-- **Run API estimate:** $26.265650
-- **Project API estimate:** $370.878864
+- **Run API estimate:** $26.707236
+- **Project API estimate:** $371.320451
 
 **Reason**
 
-Row 9 registered six final CDC WONDER exports for 2021. Monthly heroin mortality coverage now spans January 2018 through December 2021. The new files contain 37,704 county-month observations, preserving 4,045 suppressed counts and 33,549 explicit zeros. All six hashes matched their sidecars. Of 371 planned mortality jobs, 288 have registered originals and 83 remain. Row 56 published all 600 inventoried 2018 LEHD originals (2,888,427,033 bytes). The public asset URLs, sizes and digests matched the receipts. No action is required from Luke.
+The corrected push to main succeeded. A conflict-free merge preserved all three local commits and Luke’s new storage instruction at 18e89c06 without rewriting history. After the merge, validation passed for all 577 CDC WONDER files and all 1,201 local LEHD snapshot files. Neither manifest changed. No source files were redownloaded, and no action is required from Luke.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $73.734350.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $73.292764.
 
 **Next action**
 
-Collect the six 2022 monthly heroin exports at the established request interval and begin uploading the 600 staged 2019 LEHD originals to a draft Release.
+Migrate bulk staging to /mnt/substancenet_data and verify filenames, permissions and hashes before removing old copies. Continue the 2022 monthly heroin exports and the staged 2019 LEHD uploads.
 
 <!-- substancenet-supervisor-status:end -->
