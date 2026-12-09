@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RECORDS = ROOT / 'collection_records' / 'wonder'
 PRIVATE = Path.home() / '.substancenet-wonder'
 NEXT_START = RECORDS / 'next-browser-start.txt'
+ENTRY_TIMEOUT_MS = 180_000
 MIN_INTERVAL = timedelta(seconds=65)
 THROTTLE_WAIT = timedelta(minutes=30)
 AGENT = 'SubstanceNet-collector (research dataset; University of Missouri-Kansas City)'
@@ -203,7 +204,12 @@ def inspect(database, receipt, agree, year, pilot, months=None, outcome="drug-an
 
             page.on('response', respect_throttling)
             record['stage'] = 'public form navigation'
-            response = page.goto(address, wait_until='domcontentloaded', timeout=90000)
+            record['entry_timeout_ms'] = ENTRY_TIMEOUT_MS
+            try:
+                response = page.goto(address, wait_until='domcontentloaded', timeout=ENTRY_TIMEOUT_MS)
+            except BrowserTimeout:
+                record['error'] = 'Entry navigation timed out before DOMContentLoaded'
+                raise
             assert response is not None
             record['http_status'] = response.status
             record['destination_path'] = urlsplit(response.url).path
