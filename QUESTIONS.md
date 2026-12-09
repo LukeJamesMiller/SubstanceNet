@@ -1,6 +1,6 @@
 # Questions
 
-Q-038 is open. The ruled entries below retain Luke’s rulings verbatim. The full records preserve the original alternatives, recommendations, evidence and action dates. Historical file links in rulings identify the handoffs as supplied; see [current handoff locations](docs/history/paths.json).
+No question is open. The ruled entries below retain Luke’s rulings verbatim. The full records preserve the original alternatives, recommendations, evidence and action dates. Historical file links in rulings identify the handoffs as supplied; see [current handoff locations](docs/history/paths.json).
 
 ## Q-001 (ruled)
 
@@ -498,7 +498,7 @@ distinguishing a missing credential from an authentication failure or
 insufficient repository permission where the response establishes that
 distinction. Continue all other unblocked work.
 
-## Q-039 (open)
+## Q-039 (ruled)
 
 Asked: 2026-12-09
 
@@ -554,3 +554,5 @@ https://wonder.cdc.gov/datause.html
 Update STATUS.md and the collection progress table to reflect this
 ruling. Do not reopen Q-039 on the same evidence. Bring materially new
 CDC guidance that contradicts this interpretation back to me.
+
+Acted on: 2026-12-09, b0ab0f3e.
