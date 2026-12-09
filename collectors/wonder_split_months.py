@@ -11,9 +11,12 @@ def split_remaining(outcome):
     """Retain the failed receipt and preserve the planned observations without overlap."""
     manifest = json.loads(PLAN.read_text())
     revised = []
-    width = 2 if outcome == 'suicide' else 1
+    width = 1 if outcome == 'drug-and-alcohol' else 2
     reason = ('The nationwide 2018 monthly suicide year returned HTTP 400 and did not '
               'produce a download within 180 seconds.') if outcome == 'suicide' else REASON
+    if outcome == 'any-opioid':
+        reason = ('The nationwide January–December 2018 monthly any-opioid query returned '
+                  'HTTP 400. No TSV was delivered within 180 seconds.')
     for job in manifest['jobs']:
         prefix = (job['database'], job['outcome'], job['frequency'])
         if (prefix != ('D176', outcome, 'monthly') or job['state'] == COMPLETED
@@ -42,5 +45,5 @@ def split_remaining(outcome):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--outcome', choices=['drug-and-alcohol','suicide'], default='drug-and-alcohol')
+    parser.add_argument('--outcome', choices=['drug-and-alcohol','suicide','any-opioid'], default='drug-and-alcohol')
     split_remaining(parser.parse_args().outcome)
