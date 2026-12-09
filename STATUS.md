@@ -70,22 +70,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261209T232920Z-5be5a609
-- **Updated (UTC):** 2026-12-09T23:51:17.518244+00:00
-- **Completed work units:** 4
+- **Updated (UTC):** 2026-12-09T23:54:09.069838+00:00
+- **Completed work units:** 5
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 4 includes this checkpoint. Earlier publication operations: 4.
+- **Ordinary work published:** The normal checked publication for unit 5 includes this checkpoint. Earlier publication operations: 5.
 - **Run report path:** results/20261209T232920Z-5be5a609.md
-- **Run API estimate:** $9.715343
-- **Project API estimate:** $383.879978
+- **Run API estimate:** $11.141452
+- **Project API estimate:** $385.306087
 
 **Reason**
 
-Registered the January–February 2023 CDC WONDER heroin export: 6,284 county-month records, with all 354 suppressed counts and 5,920 explicit zeros preserved. The snapshot now contains 295 of 371 planned exports. Verified 12 Alabama 2019 LEHD draft assets totaling 39,664,237 bytes; none is published. Corrected a local receipt-path failure before resuming uploads. No action is required from Luke.
+Registered the complete 2017 Medicare Part D prescriber address table: all 1,162,898 records and 84 fields reconstruct to the published CSV’s SHA-256. Six more 2017 QCEW partitions passed validation, bringing coverage to 2,294,064 records in 588 of 4,427 archive members. The June 2017 FCC Form 477 transfer timed out after 115,343,360 bytes; the truncated gzip was not registered or published. No action is required from Luke.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $90.284657.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $88.858548.
 
 **Next action**
 
-Review and integrate the completed 2017 Medicare Part D parser output and the next QCEW partitions. Continue the private CDC WONDER and LEHD batches, registering only verified results.
+Review and integrate completed private jobs as they finish. Continue QCEW parsing and investigate a resumable official FCC archive rather than retrying the interrupted national export.
 
 <!-- substancenet-supervisor-status:end -->

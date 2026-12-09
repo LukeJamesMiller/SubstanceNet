@@ -140,5 +140,40 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 5,
+    "completed_utc": "2026-12-09T23:54:09.069838+00:00",
+    "status": "continue",
+    "work_category": "mixed",
+    "source_rows": [
+      18,
+      35,
+      50
+    ],
+    "detail": "Registered the complete 2017 Medicare Part D prescriber address table: all 1,162,898 records and 84 fields reconstruct to the published CSV\u2019s SHA-256. Six more 2017 QCEW partitions passed validation, bringing coverage to 2,294,064 records in 588 of 4,427 archive members. The June 2017 FCC Form 477 transfer timed out after 115,343,360 bytes; the truncated gzip was not registered or published. No action is required from Luke.",
+    "elapsed_seconds": 168.127,
+    "api_calls": 26,
+    "model_cost_usd": 1.4261088,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 500.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 11.1414515,
+      "project_usd": 385.3060869,
+      "remaining_usd": 88.8585485,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
