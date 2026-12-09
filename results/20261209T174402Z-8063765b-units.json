@@ -903,5 +903,35 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 32,
+    "completed_utc": "2026-12-09T20:31:42.920776+00:00",
+    "status": "continue",
+    "work_category": "collection",
+    "source_rows": [
+      9,
+      56
+    ],
+    "detail": "Registered six provisional CDC WONDER exports for July\u2013December 2025. Their 37,704 rows preserve 13,337 suppressed death counts and 23,186 explicit zeros. All six original hashes matched their sidecars. Annual and monthly county exports now cover overdose deaths, alcohol-induced deaths, and suicides throughout 2018\u20132025. Of 291 planned mortality jobs, 160 have registered originals; drug-specific series, 2017 exports, and derived tables remain outstanding. Uploaded and verified 24 Minnesota and Missouri LEHD files, bringing the unpublished 2017 draft to 288 of 600 files. No owner action is required.",
+    "elapsed_seconds": 388.005,
+    "api_calls": 4,
+    "model_cost_usd": 0.3315752,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 16.5311564,
+      "project_usd": 361.144371,
+      "remaining_usd": 83.4688436,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
