@@ -678,12 +678,110 @@
       "group_induced_parent": false,
       "frequency": "monthly",
       "start": "2018-01",
+      "end": "2018-02",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "validated-private-original",
+      "failed_window_receipt": "collection_records/wonder/D176-2018-suicide-monthly-01-window-failed.json",
+      "split_reason": "The nationwide 2018 monthly suicide year returned HTTP 400 and did not produce a download within 180 seconds.",
+      "receipt": "collection_records/wonder/D176-2018-suicide-monthly-01.json"
+    },
+    {
+      "job_id": "D176-2018-suicide-monthly-03",
+      "database": "D176",
+      "outcome": "suicide",
+      "underlying": "Intentional self-harm (suicide)",
+      "multiple_cause": [],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2018-03",
+      "end": "2018-04",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "validated-private-original",
+      "failed_window_receipt": "collection_records/wonder/D176-2018-suicide-monthly-01-window-failed.json",
+      "split_reason": "The nationwide 2018 monthly suicide year returned HTTP 400 and did not produce a download within 180 seconds.",
+      "receipt": "collection_records/wonder/D176-2018-suicide-monthly-03.json"
+    },
+    {
+      "job_id": "D176-2018-suicide-monthly-05",
+      "database": "D176",
+      "outcome": "suicide",
+      "underlying": "Intentional self-harm (suicide)",
+      "multiple_cause": [],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2018-05",
+      "end": "2018-06",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "validated-private-original",
+      "failed_window_receipt": "collection_records/wonder/D176-2018-suicide-monthly-01-window-failed.json",
+      "split_reason": "The nationwide 2018 monthly suicide year returned HTTP 400 and did not produce a download within 180 seconds.",
+      "receipt": "collection_records/wonder/D176-2018-suicide-monthly-05.json"
+    },
+    {
+      "job_id": "D176-2018-suicide-monthly-07",
+      "database": "D176",
+      "outcome": "suicide",
+      "underlying": "Intentional self-harm (suicide)",
+      "multiple_cause": [],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2018-07",
+      "end": "2018-08",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "validated-private-original",
+      "failed_window_receipt": "collection_records/wonder/D176-2018-suicide-monthly-01-window-failed.json",
+      "split_reason": "The nationwide 2018 monthly suicide year returned HTTP 400 and did not produce a download within 180 seconds.",
+      "receipt": "collection_records/wonder/D176-2018-suicide-monthly-07.json"
+    },
+    {
+      "job_id": "D176-2018-suicide-monthly-09",
+      "database": "D176",
+      "outcome": "suicide",
+      "underlying": "Intentional self-harm (suicide)",
+      "multiple_cause": [],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2018-09",
+      "end": "2018-10",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "validated-private-original",
+      "failed_window_receipt": "collection_records/wonder/D176-2018-suicide-monthly-01-window-failed.json",
+      "split_reason": "The nationwide 2018 monthly suicide year returned HTTP 400 and did not produce a download within 180 seconds.",
+      "receipt": "collection_records/wonder/D176-2018-suicide-monthly-09.json"
+    },
+    {
+      "job_id": "D176-2018-suicide-monthly-11",
+      "database": "D176",
+      "outcome": "suicide",
+      "underlying": "Intentional self-harm (suicide)",
+      "multiple_cause": [],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2018-11",
       "end": "2018-12",
       "measures": [
         "Deaths"
       ],
       "release_status": "final",
-      "state": "pending"
+      "state": "validated-private-original",
+      "failed_window_receipt": "collection_records/wonder/D176-2018-suicide-monthly-01-window-failed.json",
+      "split_reason": "The nationwide 2018 monthly suicide year returned HTTP 400 and did not produce a download within 180 seconds.",
+      "receipt": "collection_records/wonder/D176-2018-suicide-monthly-11.json"
     },
     {
       "job_id": "D176-2018-any-opioid-annual-01",
@@ -1251,12 +1349,98 @@
       "group_induced_parent": false,
       "frequency": "monthly",
       "start": "2019-01",
+      "end": "2019-02",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The nationwide 2018 monthly suicide year returned HTTP 400 and did not produce a download within 180 seconds."
+    },
+    {
+      "job_id": "D176-2019-suicide-monthly-03",
+      "database": "D176",
+      "outcome": "suicide",
+      "underlying": "Intentional self-harm (suicide)",
+      "multiple_cause": [],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2019-03",
+      "end": "2019-04",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The nationwide 2018 monthly suicide year returned HTTP 400 and did not produce a download within 180 seconds."
+    },
+    {
+      "job_id": "D176-2019-suicide-monthly-05",
+      "database": "D176",
+      "outcome": "suicide",
+      "underlying": "Intentional self-harm (suicide)",
+      "multiple_cause": [],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2019-05",
+      "end": "2019-06",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The nationwide 2018 monthly suicide year returned HTTP 400 and did not produce a download within 180 seconds."
+    },
+    {
+      "job_id": "D176-2019-suicide-monthly-07",
+      "database": "D176",
+      "outcome": "suicide",
+      "underlying": "Intentional self-harm (suicide)",
+      "multiple_cause": [],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2019-07",
+      "end": "2019-08",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The nationwide 2018 monthly suicide year returned HTTP 400 and did not produce a download within 180 seconds."
+    },
+    {
+      "job_id": "D176-2019-suicide-monthly-09",
+      "database": "D176",
+      "outcome": "suicide",
+      "underlying": "Intentional self-harm (suicide)",
+      "multiple_cause": [],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2019-09",
+      "end": "2019-10",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The nationwide 2018 monthly suicide year returned HTTP 400 and did not produce a download within 180 seconds."
+    },
+    {
+      "job_id": "D176-2019-suicide-monthly-11",
+      "database": "D176",
+      "outcome": "suicide",
+      "underlying": "Intentional self-harm (suicide)",
+      "multiple_cause": [],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2019-11",
       "end": "2019-12",
       "measures": [
         "Deaths"
       ],
       "release_status": "final",
-      "state": "pending"
+      "state": "pending",
+      "split_reason": "The nationwide 2018 monthly suicide year returned HTTP 400 and did not produce a download within 180 seconds."
     },
     {
       "job_id": "D176-2019-any-opioid-annual-01",
@@ -1824,12 +2008,98 @@
       "group_induced_parent": false,
       "frequency": "monthly",
       "start": "2020-01",
+      "end": "2020-02",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The nationwide 2018 monthly suicide year returned HTTP 400 and did not produce a download within 180 seconds."
+    },
+    {
+      "job_id": "D176-2020-suicide-monthly-03",
+      "database": "D176",
+      "outcome": "suicide",
+      "underlying": "Intentional self-harm (suicide)",
+      "multiple_cause": [],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2020-03",
+      "end": "2020-04",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The nationwide 2018 monthly suicide year returned HTTP 400 and did not produce a download within 180 seconds."
+    },
+    {
+      "job_id": "D176-2020-suicide-monthly-05",
+      "database": "D176",
+      "outcome": "suicide",
+      "underlying": "Intentional self-harm (suicide)",
+      "multiple_cause": [],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2020-05",
+      "end": "2020-06",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The nationwide 2018 monthly suicide year returned HTTP 400 and did not produce a download within 180 seconds."
+    },
+    {
+      "job_id": "D176-2020-suicide-monthly-07",
+      "database": "D176",
+      "outcome": "suicide",
+      "underlying": "Intentional self-harm (suicide)",
+      "multiple_cause": [],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2020-07",
+      "end": "2020-08",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The nationwide 2018 monthly suicide year returned HTTP 400 and did not produce a download within 180 seconds."
+    },
+    {
+      "job_id": "D176-2020-suicide-monthly-09",
+      "database": "D176",
+      "outcome": "suicide",
+      "underlying": "Intentional self-harm (suicide)",
+      "multiple_cause": [],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2020-09",
+      "end": "2020-10",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The nationwide 2018 monthly suicide year returned HTTP 400 and did not produce a download within 180 seconds."
+    },
+    {
+      "job_id": "D176-2020-suicide-monthly-11",
+      "database": "D176",
+      "outcome": "suicide",
+      "underlying": "Intentional self-harm (suicide)",
+      "multiple_cause": [],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2020-11",
       "end": "2020-12",
       "measures": [
         "Deaths"
       ],
       "release_status": "final",
-      "state": "pending"
+      "state": "pending",
+      "split_reason": "The nationwide 2018 monthly suicide year returned HTTP 400 and did not produce a download within 180 seconds."
     },
     {
       "job_id": "D176-2020-any-opioid-annual-01",
@@ -2397,12 +2667,98 @@
       "group_induced_parent": false,
       "frequency": "monthly",
       "start": "2021-01",
+      "end": "2021-02",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The nationwide 2018 monthly suicide year returned HTTP 400 and did not produce a download within 180 seconds."
+    },
+    {
+      "job_id": "D176-2021-suicide-monthly-03",
+      "database": "D176",
+      "outcome": "suicide",
+      "underlying": "Intentional self-harm (suicide)",
+      "multiple_cause": [],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2021-03",
+      "end": "2021-04",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The nationwide 2018 monthly suicide year returned HTTP 400 and did not produce a download within 180 seconds."
+    },
+    {
+      "job_id": "D176-2021-suicide-monthly-05",
+      "database": "D176",
+      "outcome": "suicide",
+      "underlying": "Intentional self-harm (suicide)",
+      "multiple_cause": [],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2021-05",
+      "end": "2021-06",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The nationwide 2018 monthly suicide year returned HTTP 400 and did not produce a download within 180 seconds."
+    },
+    {
+      "job_id": "D176-2021-suicide-monthly-07",
+      "database": "D176",
+      "outcome": "suicide",
+      "underlying": "Intentional self-harm (suicide)",
+      "multiple_cause": [],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2021-07",
+      "end": "2021-08",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The nationwide 2018 monthly suicide year returned HTTP 400 and did not produce a download within 180 seconds."
+    },
+    {
+      "job_id": "D176-2021-suicide-monthly-09",
+      "database": "D176",
+      "outcome": "suicide",
+      "underlying": "Intentional self-harm (suicide)",
+      "multiple_cause": [],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2021-09",
+      "end": "2021-10",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The nationwide 2018 monthly suicide year returned HTTP 400 and did not produce a download within 180 seconds."
+    },
+    {
+      "job_id": "D176-2021-suicide-monthly-11",
+      "database": "D176",
+      "outcome": "suicide",
+      "underlying": "Intentional self-harm (suicide)",
+      "multiple_cause": [],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2021-11",
       "end": "2021-12",
       "measures": [
         "Deaths"
       ],
       "release_status": "final",
-      "state": "pending"
+      "state": "pending",
+      "split_reason": "The nationwide 2018 monthly suicide year returned HTTP 400 and did not produce a download within 180 seconds."
     },
     {
       "job_id": "D176-2021-any-opioid-annual-01",
@@ -2958,12 +3314,98 @@
       "group_induced_parent": false,
       "frequency": "monthly",
       "start": "2022-01",
+      "end": "2022-02",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The nationwide 2018 monthly suicide year returned HTTP 400 and did not produce a download within 180 seconds."
+    },
+    {
+      "job_id": "D176-2022-suicide-monthly-03",
+      "database": "D176",
+      "outcome": "suicide",
+      "underlying": "Intentional self-harm (suicide)",
+      "multiple_cause": [],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2022-03",
+      "end": "2022-04",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The nationwide 2018 monthly suicide year returned HTTP 400 and did not produce a download within 180 seconds."
+    },
+    {
+      "job_id": "D176-2022-suicide-monthly-05",
+      "database": "D176",
+      "outcome": "suicide",
+      "underlying": "Intentional self-harm (suicide)",
+      "multiple_cause": [],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2022-05",
+      "end": "2022-06",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The nationwide 2018 monthly suicide year returned HTTP 400 and did not produce a download within 180 seconds."
+    },
+    {
+      "job_id": "D176-2022-suicide-monthly-07",
+      "database": "D176",
+      "outcome": "suicide",
+      "underlying": "Intentional self-harm (suicide)",
+      "multiple_cause": [],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2022-07",
+      "end": "2022-08",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The nationwide 2018 monthly suicide year returned HTTP 400 and did not produce a download within 180 seconds."
+    },
+    {
+      "job_id": "D176-2022-suicide-monthly-09",
+      "database": "D176",
+      "outcome": "suicide",
+      "underlying": "Intentional self-harm (suicide)",
+      "multiple_cause": [],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2022-09",
+      "end": "2022-10",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The nationwide 2018 monthly suicide year returned HTTP 400 and did not produce a download within 180 seconds."
+    },
+    {
+      "job_id": "D176-2022-suicide-monthly-11",
+      "database": "D176",
+      "outcome": "suicide",
+      "underlying": "Intentional self-harm (suicide)",
+      "multiple_cause": [],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2022-11",
       "end": "2022-12",
       "measures": [
         "Deaths"
       ],
       "release_status": "final",
-      "state": "pending"
+      "state": "pending",
+      "split_reason": "The nationwide 2018 monthly suicide year returned HTTP 400 and did not produce a download within 180 seconds."
     },
     {
       "job_id": "D176-2022-any-opioid-annual-01",
@@ -3519,12 +3961,98 @@
       "group_induced_parent": false,
       "frequency": "monthly",
       "start": "2023-01",
+      "end": "2023-02",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The nationwide 2018 monthly suicide year returned HTTP 400 and did not produce a download within 180 seconds."
+    },
+    {
+      "job_id": "D176-2023-suicide-monthly-03",
+      "database": "D176",
+      "outcome": "suicide",
+      "underlying": "Intentional self-harm (suicide)",
+      "multiple_cause": [],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2023-03",
+      "end": "2023-04",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The nationwide 2018 monthly suicide year returned HTTP 400 and did not produce a download within 180 seconds."
+    },
+    {
+      "job_id": "D176-2023-suicide-monthly-05",
+      "database": "D176",
+      "outcome": "suicide",
+      "underlying": "Intentional self-harm (suicide)",
+      "multiple_cause": [],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2023-05",
+      "end": "2023-06",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The nationwide 2018 monthly suicide year returned HTTP 400 and did not produce a download within 180 seconds."
+    },
+    {
+      "job_id": "D176-2023-suicide-monthly-07",
+      "database": "D176",
+      "outcome": "suicide",
+      "underlying": "Intentional self-harm (suicide)",
+      "multiple_cause": [],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2023-07",
+      "end": "2023-08",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The nationwide 2018 monthly suicide year returned HTTP 400 and did not produce a download within 180 seconds."
+    },
+    {
+      "job_id": "D176-2023-suicide-monthly-09",
+      "database": "D176",
+      "outcome": "suicide",
+      "underlying": "Intentional self-harm (suicide)",
+      "multiple_cause": [],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2023-09",
+      "end": "2023-10",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The nationwide 2018 monthly suicide year returned HTTP 400 and did not produce a download within 180 seconds."
+    },
+    {
+      "job_id": "D176-2023-suicide-monthly-11",
+      "database": "D176",
+      "outcome": "suicide",
+      "underlying": "Intentional self-harm (suicide)",
+      "multiple_cause": [],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2023-11",
       "end": "2023-12",
       "measures": [
         "Deaths"
       ],
       "release_status": "final",
-      "state": "pending"
+      "state": "pending",
+      "split_reason": "The nationwide 2018 monthly suicide year returned HTTP 400 and did not produce a download within 180 seconds."
     },
     {
       "job_id": "D176-2023-any-opioid-annual-01",
@@ -4080,12 +4608,98 @@
       "group_induced_parent": false,
       "frequency": "monthly",
       "start": "2024-01",
+      "end": "2024-02",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The nationwide 2018 monthly suicide year returned HTTP 400 and did not produce a download within 180 seconds."
+    },
+    {
+      "job_id": "D176-2024-suicide-monthly-03",
+      "database": "D176",
+      "outcome": "suicide",
+      "underlying": "Intentional self-harm (suicide)",
+      "multiple_cause": [],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2024-03",
+      "end": "2024-04",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The nationwide 2018 monthly suicide year returned HTTP 400 and did not produce a download within 180 seconds."
+    },
+    {
+      "job_id": "D176-2024-suicide-monthly-05",
+      "database": "D176",
+      "outcome": "suicide",
+      "underlying": "Intentional self-harm (suicide)",
+      "multiple_cause": [],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2024-05",
+      "end": "2024-06",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The nationwide 2018 monthly suicide year returned HTTP 400 and did not produce a download within 180 seconds."
+    },
+    {
+      "job_id": "D176-2024-suicide-monthly-07",
+      "database": "D176",
+      "outcome": "suicide",
+      "underlying": "Intentional self-harm (suicide)",
+      "multiple_cause": [],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2024-07",
+      "end": "2024-08",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The nationwide 2018 monthly suicide year returned HTTP 400 and did not produce a download within 180 seconds."
+    },
+    {
+      "job_id": "D176-2024-suicide-monthly-09",
+      "database": "D176",
+      "outcome": "suicide",
+      "underlying": "Intentional self-harm (suicide)",
+      "multiple_cause": [],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2024-09",
+      "end": "2024-10",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The nationwide 2018 monthly suicide year returned HTTP 400 and did not produce a download within 180 seconds."
+    },
+    {
+      "job_id": "D176-2024-suicide-monthly-11",
+      "database": "D176",
+      "outcome": "suicide",
+      "underlying": "Intentional self-harm (suicide)",
+      "multiple_cause": [],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2024-11",
       "end": "2024-12",
       "measures": [
         "Deaths"
       ],
       "release_status": "final",
-      "state": "pending"
+      "state": "pending",
+      "split_reason": "The nationwide 2018 monthly suicide year returned HTTP 400 and did not produce a download within 180 seconds."
     },
     {
       "job_id": "D176-2024-any-opioid-annual-01",
@@ -4641,12 +5255,98 @@
       "group_induced_parent": false,
       "frequency": "monthly",
       "start": "2025-01",
+      "end": "2025-02",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "provisional",
+      "state": "pending",
+      "split_reason": "The nationwide 2018 monthly suicide year returned HTTP 400 and did not produce a download within 180 seconds."
+    },
+    {
+      "job_id": "D176-2025-suicide-monthly-03",
+      "database": "D176",
+      "outcome": "suicide",
+      "underlying": "Intentional self-harm (suicide)",
+      "multiple_cause": [],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2025-03",
+      "end": "2025-04",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "provisional",
+      "state": "pending",
+      "split_reason": "The nationwide 2018 monthly suicide year returned HTTP 400 and did not produce a download within 180 seconds."
+    },
+    {
+      "job_id": "D176-2025-suicide-monthly-05",
+      "database": "D176",
+      "outcome": "suicide",
+      "underlying": "Intentional self-harm (suicide)",
+      "multiple_cause": [],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2025-05",
+      "end": "2025-06",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "provisional",
+      "state": "pending",
+      "split_reason": "The nationwide 2018 monthly suicide year returned HTTP 400 and did not produce a download within 180 seconds."
+    },
+    {
+      "job_id": "D176-2025-suicide-monthly-07",
+      "database": "D176",
+      "outcome": "suicide",
+      "underlying": "Intentional self-harm (suicide)",
+      "multiple_cause": [],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2025-07",
+      "end": "2025-08",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "provisional",
+      "state": "pending",
+      "split_reason": "The nationwide 2018 monthly suicide year returned HTTP 400 and did not produce a download within 180 seconds."
+    },
+    {
+      "job_id": "D176-2025-suicide-monthly-09",
+      "database": "D176",
+      "outcome": "suicide",
+      "underlying": "Intentional self-harm (suicide)",
+      "multiple_cause": [],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2025-09",
+      "end": "2025-10",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "provisional",
+      "state": "pending",
+      "split_reason": "The nationwide 2018 monthly suicide year returned HTTP 400 and did not produce a download within 180 seconds."
+    },
+    {
+      "job_id": "D176-2025-suicide-monthly-11",
+      "database": "D176",
+      "outcome": "suicide",
+      "underlying": "Intentional self-harm (suicide)",
+      "multiple_cause": [],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2025-11",
       "end": "2025-12",
       "measures": [
         "Deaths"
       ],
       "release_status": "provisional",
-      "state": "pending"
+      "state": "pending",
+      "split_reason": "The nationwide 2018 monthly suicide year returned HTTP 400 and did not produce a download within 180 seconds."
     },
     {
       "job_id": "D176-2025-any-opioid-annual-01",

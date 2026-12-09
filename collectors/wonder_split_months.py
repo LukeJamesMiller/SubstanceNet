@@ -1,4 +1,5 @@
 """Split remaining D176 combined monthly windows after observed multimonth failures."""
+import argparse
 import json
 from wonder_batch import COMPLETED, PLAN, RECORDS, save_plan
 
@@ -6,14 +7,17 @@ REASON = ('The January–June and January–March 2018 downloads timed out. The 
           'query returned HTTP 400 and no export. One-month national exports succeeded.')
 
 
-def split_remaining():
+def split_remaining(outcome):
     """Retain the failed receipt and preserve the planned observations without overlap."""
     manifest = json.loads(PLAN.read_text())
     revised = []
+    width = 2 if outcome == 'suicide' else 1
+    reason = ('The nationwide 2018 monthly suicide year returned HTTP 400 and did not '
+              'produce a download within 180 seconds.') if outcome == 'suicide' else REASON
     for job in manifest['jobs']:
         prefix = (job['database'], job['outcome'], job['frequency'])
-        if (prefix != ('D176', 'drug-and-alcohol', 'monthly') or job['state'] == COMPLETED
-                or job['start'] == job['end']):
+        if (prefix != ('D176', outcome, 'monthly') or job['state'] == COMPLETED
+                or int(job['end'][-2:]) - int(job['start'][-2:]) < width):
             revised.append(job)
             continue
         if job['state'] == 'failed':
@@ -23,18 +27,20 @@ def split_remaining():
             receipt.rename(archived)
             job['failed_window_receipt'] = str(archived.relative_to(RECORDS.parents[1]))
             del job['receipt']
-        for number in range(int(job['start'][-2:]), int(job['end'][-2:])+1):
+        for number in range(int(job['start'][-2:]), int(job['end'][-2:])+1, width):
             month = f'{number:02}'
             period = job['start'][:5]+month
             revised.append(dict(job, job_id=job['job_id'][:-2]+month, state='pending',
-                                start=period, end=period, split_reason=REASON))
+                                start=period, end=job['start'][:5]+f'{min(number+width-1,int(job["end"][-2:])):02}', split_reason=reason))
     identifiers = {job['job_id'] for job in revised}
     assert len(identifiers) == len(revised)
-    assert sum(job['database']=='D176' and job['outcome']=='drug-and-alcohol' and job['frequency']=='monthly'
-               for job in revised) == 96
+    assert sum(job['database']=='D176' and job['outcome']==outcome and job['frequency']=='monthly'
+               for job in revised) == 96 // width
     manifest['jobs'] = revised
     save_plan(manifest)
 
 
 if __name__ == '__main__':
-    split_remaining()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--outcome', choices=['drug-and-alcohol','suicide'], default='drug-and-alcohol')
+    split_remaining(parser.parse_args().outcome)
