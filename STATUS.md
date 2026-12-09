@@ -71,22 +71,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261209T232920Z-5be5a609
-- **Updated (UTC):** 2026-12-09T23:54:09.069838+00:00
-- **Completed work units:** 5
+- **Updated (UTC):** 2026-12-09T23:59:22.941911+00:00
+- **Completed work units:** 6
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 5 includes this checkpoint. Earlier publication operations: 5.
+- **Ordinary work published:** The normal checked publication for unit 6 includes this checkpoint. Earlier publication operations: 6.
 - **Run report path:** results/20261209T232920Z-5be5a609.md
-- **Run API estimate:** $11.141452
-- **Project API estimate:** $385.306087
+- **Run API estimate:** $13.437537
+- **Project API estimate:** $387.602172
 
 **Reason**
 
-Registered the complete 2017 Medicare Part D prescriber address table: all 1,162,898 records and 84 fields reconstruct to the published CSV’s SHA-256. Six more 2017 QCEW partitions passed validation, bringing coverage to 2,294,064 records in 588 of 4,427 archive members. The June 2017 FCC Form 477 transfer timed out after 115,343,360 bytes; the truncated gzip was not registered or published. No action is required from Luke.
+Registered five CDC WONDER exports covering March–December 2023. Monthly heroin mortality coverage now spans January 2018 through December 2023, with 300 of 371 planned exports registered. The 2018 Medicare Part D address table reconstructed all 1,204,935 records and matched the original CSV’s SHA-256. Verified 36 of 600 originals on the unpublished 2019 LEHD draft. Historical NPPES files and a resumable FCC archive remain unverified. No action is required from Luke.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $88.858548.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $86.266268.
 
 **Next action**
 
-Review and integrate completed private jobs as they finish. Continue QCEW parsing and investigate a resumable official FCC archive rather than retrying the interrupted national export.
+Review the 2024 CDC WONDER exports, the next 24 LEHD draft uploads, and completed QCEW and ACS batches as their receipts become available. Continue the FBI inventory and NOAA temperature recovery independently.
 
 <!-- substancenet-supervisor-status:end -->

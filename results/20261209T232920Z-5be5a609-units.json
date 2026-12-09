@@ -175,5 +175,44 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 6,
+    "completed_utc": "2026-12-09T23:59:22.941911+00:00",
+    "status": "continue",
+    "work_category": "mixed",
+    "source_rows": [
+      9,
+      18,
+      26,
+      46,
+      50,
+      56,
+      61
+    ],
+    "detail": "Registered five CDC WONDER exports covering March\u2013December 2023. Monthly heroin mortality coverage now spans January 2018 through December 2023, with 300 of 371 planned exports registered. The 2018 Medicare Part D address table reconstructed all 1,204,935 records and matched the original CSV\u2019s SHA-256. Verified 36 of 600 originals on the unpublished 2019 LEHD draft. Historical NPPES files and a resumable FCC archive remain unverified. No action is required from Luke.",
+    "elapsed_seconds": 186.028,
+    "api_calls": 41,
+    "model_cost_usd": 2.0099203,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 500.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 13.4375368,
+      "project_usd": 387.6021722,
+      "remaining_usd": 86.2662682,
+      "run_reserved_usd": 0.296195,
+      "project_reserved_usd": 0.296195
+    }
   }
 ]
