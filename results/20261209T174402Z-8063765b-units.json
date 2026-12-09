@@ -578,5 +578,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 21,
+    "completed_utc": "2026-12-09T19:23:29.683490+00:00",
+    "status": "continue",
+    "work_category": "collection",
+    "source_rows": [
+      9
+    ],
+    "detail": "Validated six private CDC WONDER exports covering all 12 months of 2023: 37,704 county-month suicide records across 3,142 county codes. File sizes and SHA-256 hashes matched the receipts. Monthly suicide coverage is now continuous from January 2018 through December 2023. Across all outcomes, 100 of 291 jobs are validated and 191 remain. No mortality payload was published; Q-039 concerns publication only.",
+    "elapsed_seconds": 376.615,
+    "api_calls": 6,
+    "model_cost_usd": 0.5198056,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 11.272798,
+      "project_usd": 355.8860126,
+      "remaining_usd": 88.727202,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
