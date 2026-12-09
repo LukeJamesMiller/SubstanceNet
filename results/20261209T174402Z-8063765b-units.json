@@ -346,5 +346,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 13,
+    "completed_utc": "2026-12-09T18:44:15.430928+00:00",
+    "status": "continue",
+    "work_category": "collection",
+    "source_rows": [
+      56
+    ],
+    "detail": "Staged and verified 12 Nevada 2020 LEHD originals: 22,738,024 compressed bytes and 4,003,983 native block-pair records. They are not yet published. New York staging stopped before any source request: it needs 65,947,955 more free bytes to preserve the 5 GB disk reserve. The Drive folder still showed the same 50 files; no payload was downloaded. No new owner action is required.",
+    "elapsed_seconds": 113.213,
+    "api_calls": 9,
+    "model_cost_usd": 0.5622572,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 8.1292748,
+      "project_usd": 352.7424894,
+      "remaining_usd": 91.8707252,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

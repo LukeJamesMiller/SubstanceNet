@@ -68,22 +68,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261209T174402Z-8063765b
-- **Updated (UTC):** 2026-12-09T18:42:18.723132+00:00
-- **Completed work units:** 12
+- **Updated (UTC):** 2026-12-09T18:44:15.430928+00:00
+- **Completed work units:** 13
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 12 includes this checkpoint. Earlier publication operations: 12.
+- **Ordinary work published:** The normal checked publication for unit 13 includes this checkpoint. Earlier publication operations: 13.
 - **Run report path:** results/20261209T174402Z-8063765b.md
-- **Run API estimate:** $7.567018
-- **Project API estimate:** $352.180232
+- **Run API estimate:** $8.129275
+- **Project API estimate:** $352.742489
 
 **Reason**
 
-Published the 2017 and 2018 CMS Medicare Part D prescriber originals as public GitHub Release assets: 1,284,830,258 bytes covering 2,367,833 prescriber-year records. Both public asset digests and sizes matched the staged originals. Verified both sidecars and the snapshot manifest entries. Row 18 remains In progress: parsing and six inventoried years remain outstanding. No new owner action is required.
+Staged and verified 12 Nevada 2020 LEHD originals: 22,738,024 compressed bytes and 4,003,983 native block-pair records. They are not yet published. New York staging stopped before any source request: it needs 65,947,955 more free bytes to preserve the 5 GB disk reserve. The Drive folder still showed the same 50 files; no payload was downloaded. No new owner action is required.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $92.432982.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $91.870725.
 
 **Next action**
 
-Recheck the owner’s Drive folder for new handoffs, then stage the 2020 Nevada LEHD workplace files if the 5 GB disk reserve permits. Resume CDC WONDER no earlier than 19:03:24 UTC.
+Begin resumable Release uploads of the 600 staged 2017 LEHD originals under Q-024. Resume CDC WONDER no earlier than 19:03:24 UTC with the reduced request frequency.
 
 <!-- substancenet-supervisor-status:end -->
