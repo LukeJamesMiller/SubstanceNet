@@ -1,0 +1,51 @@
+{
+  "source_row": 9,
+  "source_name": "CDC WONDER multiple cause of death",
+  "source_address": "https://wonder.cdc.gov/mcd-icd10-provisional.html",
+  "request": {
+    "B_1": "D176.V9-level2",
+    "B_2": "D176.V1-level1",
+    "B_3": "*None*",
+    "F_D176.V1": "2023",
+    "F_D176.V25": [
+      "D1",
+      "D2",
+      "D3",
+      "D4"
+    ],
+    "O_export-format": "tsv",
+    "O_mcd": "D176.V13",
+    "V_D176.V13": "T40.4",
+    "M_31": true,
+    "M_32": true,
+    "O_show_zeros": true,
+    "O_show_suppressed": true,
+    "O_change_action-Send-Export Results": true,
+    "O_show_totals": false,
+    "O_ucd": "D176.V25"
+  },
+  "retrieved_utc": "2026-12-09T21:12:35.889213+00:00",
+  "sha256": "0b8f80273d356c8c721fd073490db68a4270ee199773a534d095516c3e2f9308",
+  "file_name": "D176-2023-synthetic-other-than-methadone-annual-01.tsv",
+  "file_bytes": 277639,
+  "release": "Provisional Mortality Statistics, 2018 through Last Week",
+  "status_in_source": "final",
+  "terms_file": {
+    "path": "collection_records/wonder/d176-agreement.txt",
+    "sha256": "6536a889dcc8939a7df1c9181d352fc7b1238bf2b4be58ee7ad55eadb98d7171",
+    "accepted_utc": "2026-12-09T21:12:28.733827+00:00"
+  },
+  "native_geography": "US county of residence excluding Puerto Rico",
+  "native_time_step": "annual",
+  "coverage_start": "2023-01",
+  "coverage_end": "2023-12",
+  "collector": {
+    "name": "collectors/wonder_browser.py",
+    "commit": "08b0d722b4bd86f720e7017bbe9ea6ea4c5ea0ab",
+    "browser_receipt": "collection_records/wonder/D176-2023-synthetic-other-than-methadone-annual-01.json",
+    "receipt_commit": "f2a1ce34fafaf06c2895c047fb2e34c1e36e56db"
+  },
+  "snapshot": "first-2025-12",
+  "manual_steps": "None",
+  "notes": "Public browser entry and selected controls recorded. See original footer for query settings, citations and caveats. Q-039 applies."
+}
