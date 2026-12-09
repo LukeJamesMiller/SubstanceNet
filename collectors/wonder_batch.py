@@ -32,6 +32,14 @@ def run_batch(limit, frequency, outcome):
         if path.exists():
             raise FileExistsError(f'Inspect the unregistered private original before resuming {identifier}')
         receipt = RECORDS / (identifier + '.json')
+        if receipt.exists() and job['state'] == 'failed':
+            # Keep the prior response when resuming a failed query after a cooldown.
+            history = job.setdefault('failed_receipts', [])
+            archived = receipt.with_name(receipt.stem + f'-attempt-{len(history)+1}.json')
+            assert not archived.exists()
+            receipt.rename(archived)
+            history.append(str(archived.relative_to(RECORDS.parents[1])))
+            save_plan(manifest)
         job['receipt'] = 'collection_records/wonder/' + receipt.name
         print(f'{identifier}: starting after {time.monotonic()-started:.1f}s', flush=True)
         try:

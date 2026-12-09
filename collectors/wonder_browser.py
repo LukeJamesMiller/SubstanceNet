@@ -2,10 +2,11 @@
 import argparse
 import csv
 import io
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from hashlib import sha256
 import json
 import re
+import time
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -14,6 +15,9 @@ from playwright.sync_api import TimeoutError as BrowserTimeout, sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 RECORDS = ROOT / 'collection_records' / 'wonder'
 PRIVATE = Path.home() / '.substancenet-wonder'
+NEXT_START = RECORDS / 'next-browser-start.txt'
+MIN_INTERVAL = timedelta(seconds=65)
+THROTTLE_WAIT = timedelta(minutes=30)
 AGENT = 'SubstanceNet-collector (research dataset; University of Missouri-Kansas City)'
 ENTRY = {'D176': 'https://wonder.cdc.gov/mcd-icd10-provisional.html',
          'D77': 'https://wonder.cdc.gov/mcd-icd10.html'}
@@ -155,6 +159,14 @@ def collect_export(page, database, year, pilot, record, months=None, outcome="dr
 
 def inspect(database, receipt, agree, year, pilot, months=None, outcome="drug-and-alcohol"):
     """Visit the actual request form; keep page source and session material outside Git."""
+    # Respect the shared browser cooldown across separate foreground batches.
+    if NEXT_START.exists():
+        wait = (datetime.fromisoformat(NEXT_START.read_text().strip()) - datetime.now(UTC)).total_seconds()
+        if wait > MIN_INTERVAL.total_seconds():
+            raise RuntimeError('WONDER cooldown active until ' + NEXT_START.read_text().strip())
+        if wait > 0:
+            time.sleep(wait)
+    NEXT_START.write_text((datetime.now(UTC) + MIN_INTERVAL).isoformat() + '\n')
     PRIVATE.mkdir(exist_ok=True, mode=0o700)
     address = ENTRY[database]
     record = dict(address=address, utc=datetime.now(UTC).isoformat(), stage='browser launch')
@@ -163,6 +175,13 @@ def inspect(database, receipt, agree, year, pilot, months=None, outcome="drug-an
             browser = playwright.chromium.launch()
             record['chromium'] = browser.version
             page = browser.new_page(user_agent=AGENT)
+            def respect_throttling(response):
+                """Persist the publisher's 30-minute hold on any rate-limited request."""
+                if response.status == 429:
+                    NEXT_START.write_text((datetime.now(UTC) + THROTTLE_WAIT).isoformat() + '\n')
+                    record['cooldown_until_utc'] = NEXT_START.read_text().strip()
+
+            page.on('response', respect_throttling)
             record['stage'] = 'public form navigation'
             response = page.goto(address, wait_until='domcontentloaded', timeout=90000)
             assert response is not None
