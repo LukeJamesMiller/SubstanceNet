@@ -69,5 +69,40 @@
       "run_reserved_usd": 0.96428,
       "project_reserved_usd": 0.96428
     }
+  },
+  {
+    "unit": 3,
+    "completed_utc": "2026-12-09T23:47:16.602888+00:00",
+    "status": "continue",
+    "work_category": "mixed",
+    "source_rows": [
+      35,
+      47,
+      56
+    ],
+    "detail": "Staged and verified the 2012\u20132016 ACS geography archive. It identifies 3,220 counties and equivalents, including 78 in Puerto Rico; it contains no estimates and is not yet published. Registered 68 more 2017 QCEW area files after reconstructing all 252,416 records. QCEW now covers 214 of 4,427 files for 2017. Launched the first 12-asset 2019 LEHD draft upload; no assets from that batch are counted as published. No action is required from Luke.",
+    "elapsed_seconds": 116.088,
+    "api_calls": 28,
+    "model_cost_usd": 1.429992,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 500.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 7.0747452,
+      "project_usd": 381.2393806,
+      "remaining_usd": 92.9252548,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

@@ -69,22 +69,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261209T232920Z-5be5a609
-- **Updated (UTC):** 2026-12-09T23:45:12.747160+00:00
-- **Completed work units:** 2
+- **Updated (UTC):** 2026-12-09T23:47:16.602888+00:00
+- **Completed work units:** 3
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 2 includes this checkpoint. Earlier publication operations: 2.
+- **Ordinary work published:** The normal checked publication for unit 3 includes this checkpoint. Earlier publication operations: 3.
 - **Run report path:** results/20261209T232920Z-5be5a609.md
-- **Run API estimate:** $5.613782
-- **Project API estimate:** $379.778417
+- **Run API estimate:** $7.074745
+- **Project API estimate:** $381.239381
 
 **Reason**
 
-Registered 74 more 2017 BLS QCEW archive members. All 257,604 source records reconstructed, bringing verified coverage to 146 of 4,427 members. The Medicare Part D parser trial reproduced all 84 fields and 44,887 source bytes for the first 100 prescribers in 2017; full-year parsing remains underway. The Drive folder still lists the same 50 files. No action is required from Luke.
+Staged and verified the 2012–2016 ACS geography archive. It identifies 3,220 counties and equivalents, including 78 in Puerto Rico; it contains no estimates and is not yet published. Registered 68 more 2017 QCEW area files after reconstructing all 252,416 records. QCEW now covers 214 of 4,427 files for 2017. Launched the first 12-asset 2019 LEHD draft upload; no assets from that batch are counted as published. No action is required from Luke.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $93.421938.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $92.925255.
 
 **Next action**
 
-Validate and register the next completed private partition. Review the CDC WONDER launcher before starting a single paced collection process, without waiting for unrelated jobs.
+Review the private WONDER launcher before starting the paced 2023 heroin exports. Verify the LEHD draft receipt and integrate completed QCEW and ACS batches independently.
 
 <!-- substancenet-supervisor-status:end -->
