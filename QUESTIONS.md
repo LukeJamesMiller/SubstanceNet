@@ -512,4 +512,45 @@ Blocked: Public distribution of affected originals or derivatives. This does not
 
 Done meanwhile: Validated the droplet browser route and a two-row annual pilot. Staged the national 2018 annual drug-overdose and alcohol-induced export privately. Continue remaining jobs without reconstructing suppressed values.
 
-Ruling:
+Ruling:  Adopt option (c): apply CDC's documented, dataset-specific suppression
+policy effective May 2023 and preserve explicit zeros released by CDC.
+
+I authorize public distribution of row 9 original exports containing
+explicit zero death counts returned by CDC WONDER, while retaining all
+source-applied suppression, reliability flags, citations, and caveats.
+
+Basis:
+
+- The D176 documentation states that suppression changed in May 2023
+  to counts of one through nine, and that zero counts were suppressed
+  before that change.
+- The MCOD 1999–2020 documentation describes the same policy change.
+- WONDER's FAQ permits redistribution of its public-use information
+  and directs users to dataset-specific suppression documentation.
+
+Read the general agreement's "nine or fewer" wording in light of
+that explicit dataset-specific policy. Record the wording inconsistency
+and this owner interpretation. Do not describe it as a separate CDC
+clarification or waiver.
+
+Preserve zeros only where CDC explicitly returned a zero. Never infer
+zero from a missing row, blank value, or suppression marker. Preserve
+all source-suppressed cells without reconstructing their values.
+
+Do not replace CDC-released zeros with missing or withheld values
+solely because of the general agreement wording already considered
+in this ruling.
+
+Continue the approved annual and monthly collection and publish
+completed originals under the existing storage decisions. Preserve
+the original bytes and existing provenance.
+
+Retain the supporting documentation in the source record:
+https://wonder.cdc.gov/wonder/help/mcd-provisional.html
+https://wonder.cdc.gov/wonder/help/mcd.html
+https://wonder.cdc.gov/wonder/help/faq.html
+https://wonder.cdc.gov/datause.html
+
+Update STATUS.md and the collection progress table to reflect this
+ruling. Do not reopen Q-039 on the same evidence. Bring materially new
+CDC guidance that contradicts this interpretation back to me.
