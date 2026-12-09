@@ -1,0 +1,51 @@
+{
+  "source_row": 9,
+  "source_name": "CDC WONDER multiple cause of death",
+  "source_address": "https://wonder.cdc.gov/mcd-icd10-provisional.html",
+  "request": {
+    "B_1": "D176.V9-level2",
+    "B_2": "D176.V1-level1",
+    "B_3": "*None*",
+    "F_D176.V1": "2024",
+    "F_D176.V25": [
+      "D1",
+      "D2",
+      "D3",
+      "D4"
+    ],
+    "O_export-format": "tsv",
+    "O_mcd": "D176.V13",
+    "V_D176.V13": "T43.6",
+    "M_31": true,
+    "M_32": true,
+    "O_show_zeros": true,
+    "O_show_suppressed": true,
+    "O_change_action-Send-Export Results": true,
+    "O_show_totals": false,
+    "O_ucd": "D176.V25"
+  },
+  "retrieved_utc": "2026-12-09T21:36:06.883521+00:00",
+  "sha256": "78146048a67793ae3d4dd9a9539a07dc030ce8dcc12eab9eea0c082091224825",
+  "file_name": "D176-2024-psychostimulants-annual-01.tsv",
+  "file_bytes": 285911,
+  "release": "Provisional Mortality Statistics, 2018 through Last Week",
+  "status_in_source": "final",
+  "terms_file": {
+    "path": "collection_records/wonder/d176-agreement.txt",
+    "sha256": "6536a889dcc8939a7df1c9181d352fc7b1238bf2b4be58ee7ad55eadb98d7171",
+    "accepted_utc": "2026-12-09T21:35:59.900838+00:00"
+  },
+  "native_geography": "US county of residence excluding Puerto Rico",
+  "native_time_step": "annual",
+  "coverage_start": "2024-01",
+  "coverage_end": "2024-12",
+  "collector": {
+    "name": "collectors/wonder_browser.py",
+    "commit": "a67b00394d0ffd28d2664d968d2b447f9ac09e25",
+    "browser_receipt": "collection_records/wonder/D176-2024-psychostimulants-annual-01.json",
+    "receipt_commit": "4d7bc9d9de0e7c78c89d11c756f3232363b53534"
+  },
+  "snapshot": "first-2025-12",
+  "manual_steps": "None",
+  "notes": "Public browser entry and selected controls recorded. See original footer for query settings, citations and caveats. Q-039 applies."
+}
