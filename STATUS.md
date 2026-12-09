@@ -68,22 +68,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261209T174402Z-8063765b
-- **Updated (UTC):** 2026-12-09T19:30:09.951157+00:00
-- **Completed work units:** 22
+- **Updated (UTC):** 2026-12-09T19:36:34.448557+00:00
+- **Completed work units:** 23
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 22 includes this checkpoint. Earlier publication operations: 22.
+- **Ordinary work published:** The normal checked publication for unit 23 includes this checkpoint. Earlier publication operations: 23.
 - **Run report path:** results/20261209T174402Z-8063765b.md
-- **Run API estimate:** $11.526950
-- **Project API estimate:** $356.140165
+- **Run API estimate:** $11.806356
+- **Project API estimate:** $356.419571
 
 **Reason**
 
-Validated six private CDC WONDER exports covering all 12 months of 2024: 37,704 county-month suicide records across 3,142 county codes. File sizes and SHA-256 hashes matched the receipts. Final monthly suicide coverage is now continuous from January 2018 through December 2024. Across all outcomes, 106 of 291 jobs are validated and 185 remain. No mortality data were published; Q-039 concerns publication only.
+Validated six private CDC WONDER exports covering all 12 months of 2025: 37,704 county-month suicide records across 3,142 county codes. File sizes and SHA-256 hashes matched the receipts. Annual and monthly suicide exports now independently cover 2018–2025; 2025 is provisional, and 2017 remains outstanding. Across all outcomes, 112 of 291 jobs are validated and 179 remain. No mortality data were published pending Q-039.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $88.473050.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $88.193644.
 
 **Next action**
 
-Collect and validate the six two-month county suicide exports for 2025 at the established request pace, retaining their provisional status.
+Resume monthly county overdose and alcohol exports beginning January 2022, retaining separate rows for the two outcomes.
 
 <!-- substancenet-supervisor-status:end -->
