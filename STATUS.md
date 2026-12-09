@@ -68,22 +68,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261209T174402Z-8063765b
-- **Updated (UTC):** 2026-12-09T19:03:03.356618+00:00
-- **Completed work units:** 18
+- **Updated (UTC):** 2026-12-09T19:10:32.337972+00:00
+- **Completed work units:** 19
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 18 includes this checkpoint. Earlier publication operations: 18.
+- **Ordinary work published:** The normal checked publication for unit 19 includes this checkpoint. Earlier publication operations: 19.
 - **Run report path:** results/20261209T174402Z-8063765b.md
-- **Run API estimate:** $10.131674
-- **Project API estimate:** $354.744888
+- **Run API estimate:** $10.497310
+- **Project API estimate:** $355.110525
 
 **Reason**
 
-Uploaded all 24 Florida and Georgia 2017 LEHD originals (261,280,757 bytes). GitHub sizes and SHA-256 digests matched the staging manifests. The unpublished draft Release now holds 120 of 600 originals (822,035,590 bytes); 480 uploads remain.
+Seven CDC WONDER exports succeeded after the rate-limit hold, extending monthly county suicide coverage through December 2021 without a gap. The private originals contain 43,988 county-month records across 14 months; all seven file sizes and SHA-256 hashes matched their receipts. Of 291 planned jobs, 88 are validated and 203 remain. No mortality data were published. Q-039 remains open for publication only.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $89.868326.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $89.502690.
 
 **Next action**
 
-Resume private CDC WONDER collection with the November–December 2020 county suicide export after the cooldown expires at 19:03:24 UTC, using the increased request spacing.
+Collect the six two-month suicide exports for 2022, retaining the 65-second minimum between job starts.
 
 <!-- substancenet-supervisor-status:end -->
