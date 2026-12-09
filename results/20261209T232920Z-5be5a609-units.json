@@ -1,9 +1,9 @@
 [
   {
     "unit": 1,
-    "completed_utc": "2026-12-09T23:41:33.849526+00:00",
+    "completed_utc": "2026-12-09T23:42:20.419309+00:00",
     "status": "continue",
-    "work_category": "mixed",
+    "work_category": "integration",
     "source_rows": [
       9,
       18,
@@ -11,10 +11,10 @@
       29,
       56
     ],
-    "detail": "Recovered the interrupted reports and merged origin/main without losing either history or changing owner rulings. Registered six CDC WONDER exports covering all 12 months of 2022 heroin deaths; 294 of 371 planned jobs now have snapshot originals. Staged and verified 36 LEHD originals for New York, Ohio and Oklahoma in 2020; these are not yet published. Reconstructed all 807,093 Q4 2025 CMS Provider of Services address records. HRSA historical site files remain unavailable through the tested routes. The Medicare Part D parser worker produced no artifact. Updated the progress table and run report, scanned 126 changed files, and committed the batch. No action is required from Luke.",
-    "elapsed_seconds": 732.009,
-    "api_calls": 76,
-    "model_cost_usd": 2.7271843000000002,
+    "detail": "The corrected push to main succeeded at 34a62679. The merge preserved both the completed collection work and Luke\u2019s new instructions at 1e8d5e67 without rewriting history. After the merge, all 589 CDC WONDER snapshot files and 28 CMS Provider of Services snapshot files passed local validation. Neither index changed, and no source download was repeated. No action is required from Luke.",
+    "elapsed_seconds": 778.578,
+    "api_calls": 94,
+    "model_cost_usd": 3.2683349,
     "configured_limits": {
       "run_budget_usd": 100.0,
       "project_budget_usd": 500.0,
@@ -29,11 +29,11 @@
       "production_root": "/mnt/substancenet_data"
     },
     "spending": {
-      "run_usd": 2.7271843000000002,
-      "project_usd": 376.8918197,
-      "remaining_usd": 97.2728157,
-      "run_reserved_usd": 0.0,
-      "project_reserved_usd": 0.0
+      "run_usd": 3.2683349,
+      "project_usd": 377.4329703,
+      "remaining_usd": 96.2330151,
+      "run_reserved_usd": 0.49865,
+      "project_reserved_usd": 0.49865
     }
   }
 ]
