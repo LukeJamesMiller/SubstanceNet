@@ -68,22 +68,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261209T174402Z-8063765b
-- **Updated (UTC):** 2026-12-09T18:44:15.430928+00:00
-- **Completed work units:** 13
+- **Updated (UTC):** 2026-12-09T18:48:58.056439+00:00
+- **Completed work units:** 14
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 13 includes this checkpoint. Earlier publication operations: 13.
+- **Ordinary work published:** The normal checked publication for unit 14 includes this checkpoint. Earlier publication operations: 14.
 - **Run report path:** results/20261209T174402Z-8063765b.md
-- **Run API estimate:** $8.129275
-- **Project API estimate:** $352.742489
+- **Run API estimate:** $8.954148
+- **Project API estimate:** $353.567363
 
 **Reason**
 
-Staged and verified 12 Nevada 2020 LEHD originals: 22,738,024 compressed bytes and 4,003,983 native block-pair records. They are not yet published. New York staging stopped before any source request: it needs 65,947,955 more free bytes to preserve the 5 GB disk reserve. The Drive folder still showed the same 50 files; no payload was downloaded. No new owner action is required.
+Uploaded 24 Alabama and Arkansas 2017 LEHD originals (62,227,511 bytes) to the annual draft GitHub Release. All 24 matched their staging receipts and GitHub-reported digests. None is public yet; 576 of the 600 inventoried 2017 files remain to upload. Commit: 687521bc.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $91.870725.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $91.045852.
 
 **Next action**
 
-Begin resumable Release uploads of the 600 staged 2017 LEHD originals under Q-024. Resume CDC WONDER no earlier than 19:03:24 UTC with the reduced request frequency.
+Upload and verify the 24 Arizona and California 2017 originals. Keep the Release in draft until all 600 assets are verified. Resume CDC WONDER no earlier than 19:03:24 UTC.
 
 <!-- substancenet-supervisor-status:end -->

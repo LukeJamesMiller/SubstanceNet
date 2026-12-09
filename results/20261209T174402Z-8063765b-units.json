@@ -375,5 +375,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 14,
+    "completed_utc": "2026-12-09T18:48:58.056439+00:00",
+    "status": "continue",
+    "work_category": "collection",
+    "source_rows": [
+      56
+    ],
+    "detail": "Uploaded 24 Alabama and Arkansas 2017 LEHD originals (62,227,511 bytes) to the annual draft GitHub Release. All 24 matched their staging receipts and GitHub-reported digests. None is public yet; 576 of the 600 inventoried 2017 files remain to upload. Commit: 687521bc.",
+    "elapsed_seconds": 280.124,
+    "api_calls": 11,
+    "model_cost_usd": 0.8248736,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 8.9541484,
+      "project_usd": 353.567363,
+      "remaining_usd": 91.0458516,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
