@@ -68,22 +68,22 @@ The [Drive listing](collection_records/drive/visible-files.json) contains 50 vis
 
 - **State:** running
 - **Run:** 20261209T174402Z-8063765b
-- **Updated (UTC):** 2026-12-09T17:51:24.814004+00:00
-- **Completed work units:** 2
+- **Updated (UTC):** 2026-12-09T18:07:19.550279+00:00
+- **Completed work units:** 3
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 2 includes this checkpoint. Earlier publication operations: 2.
+- **Ordinary work published:** The normal checked publication for unit 3 includes this checkpoint. Earlier publication operations: 3.
 - **Run report path:** results/20261209T174402Z-8063765b.md
-- **Run API estimate:** $2.365789
-- **Project API estimate:** $346.979003
+- **Run API estimate:** $3.145720
+- **Project API estimate:** $347.758935
 
 **Reason**
 
-Collected and validated seven national CDC WONDER annual exports for 2019–2025. Together with 2018, eight exports contain 50,272 county-outcome rows for drug-overdose and alcohol-induced deaths, reported separately. The 2018–2024 observations are final; 2025 is provisional. All seven new files passed coverage, identifier, measure, query-setting and integrity checks. The originals remain privately staged pending Q-039; that question does not block collection. Eight of 171 national jobs are validated, with 163 remaining.
+Collected and validated all 12 monthly CDC WONDER exports for 2018: 75,408 rows covering 3,142 counties, with drug-overdose and alcohol-induced deaths kept separate. Six-month and three-month requests failed, but single-month requests succeeded without changing coverage. Together with the 2018–2025 annual exports, 20 of 251 jobs are validated and privately staged. Q-039 holds publication, not collection.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $97.634211.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $96.854280.
 
 **Next action**
 
-Implement and validate the first six-month national drug-overdose and alcohol-induced deaths export, then resume the remaining monthly batches.
+Collect the 2019 monthly overdose and alcohol exports using the validated single-month route, then implement the suicide and drug-specific queries.
 
 <!-- substancenet-supervisor-status:end -->

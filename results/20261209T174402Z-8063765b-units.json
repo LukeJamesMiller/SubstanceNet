@@ -56,5 +56,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 3,
+    "completed_utc": "2026-12-09T18:07:19.550279+00:00",
+    "status": "continue",
+    "work_category": "collection",
+    "source_rows": [
+      9
+    ],
+    "detail": "Collected and validated all 12 monthly CDC WONDER exports for 2018: 75,408 rows covering 3,142 counties, with drug-overdose and alcohol-induced deaths kept separate. Six-month and three-month requests failed, but single-month requests succeeded without changing coverage. Together with the 2018\u20132025 annual exports, 20 of 251 jobs are validated and privately staged. Q-039 holds publication, not collection.",
+    "elapsed_seconds": 952.039,
+    "api_calls": 13,
+    "model_cost_usd": 0.7799312,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 3.14572,
+      "project_usd": 347.7589346,
+      "remaining_usd": 96.85428,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
