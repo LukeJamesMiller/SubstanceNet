@@ -68,22 +68,22 @@ The [Drive listing](collection_records/drive/visible-files.json) contains 50 vis
 
 - **State:** running
 - **Run:** 20261209T174402Z-8063765b
-- **Updated (UTC):** 2026-12-09T18:40:26.103364+00:00
-- **Completed work units:** 11
+- **Updated (UTC):** 2026-12-09T18:42:18.723132+00:00
+- **Completed work units:** 12
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 11 includes this checkpoint. Earlier publication operations: 11.
+- **Ordinary work published:** The normal checked publication for unit 12 includes this checkpoint. Earlier publication operations: 12.
 - **Run report path:** results/20261209T174402Z-8063765b.md
-- **Run API estimate:** $6.773117
-- **Project API estimate:** $351.386331
+- **Run API estimate:** $7.567018
+- **Project API estimate:** $352.180232
 
 **Reason**
 
-Published all three Q4 2025 CMS Provider of Services originals as public GitHub Release assets (352,767,462 bytes). Signed-out GitHub metadata confirmed each file’s name, size, SHA-256 and public URL. The snapshot manifest and sidecars are registered and verified. Row 29 remains In progress: the native address tables still need parsing, and earlier-quarter coverage is unresolved. No action is required from Luke for these uploads.
+Published the 2017 and 2018 CMS Medicare Part D prescriber originals as public GitHub Release assets: 1,284,830,258 bytes covering 2,367,833 prescriber-year records. Both public asset digests and sizes matched the staged originals. Verified both sidecars and the snapshot manifest entries. Row 18 remains In progress: parsing and six inventoried years remain outstanding. No new owner action is required.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $93.226883.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $92.432982.
 
 **Next action**
 
-Publish and verify the staged 2017 and 2018 CMS Medicare Part D prescriber originals under Q-030 while the CDC WONDER cooldown remains in effect.
+Recheck the owner’s Drive folder for new handoffs, then stage the 2020 Nevada LEHD workplace files if the 5 GB disk reserve permits. Resume CDC WONDER no earlier than 19:03:24 UTC.
 
 <!-- substancenet-supervisor-status:end -->

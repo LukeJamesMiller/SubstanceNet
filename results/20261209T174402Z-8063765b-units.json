@@ -317,5 +317,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 12,
+    "completed_utc": "2026-12-09T18:42:18.723132+00:00",
+    "status": "continue",
+    "work_category": "integration",
+    "source_rows": [
+      18
+    ],
+    "detail": "Published the 2017 and 2018 CMS Medicare Part D prescriber originals as public GitHub Release assets: 1,284,830,258 bytes covering 2,367,833 prescriber-year records. Both public asset digests and sizes matched the staged originals. Verified both sidecars and the snapshot manifest entries. Row 18 remains In progress: parsing and six inventoried years remain outstanding. No new owner action is required.",
+    "elapsed_seconds": 109.363,
+    "api_calls": 10,
+    "model_cost_usd": 0.7939008,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 7.5670176,
+      "project_usd": 352.1802322,
+      "remaining_usd": 92.4329824,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
