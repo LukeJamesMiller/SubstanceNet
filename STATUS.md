@@ -10,7 +10,7 @@ Do not supply another GitHub token under [Q-038](QUESTIONS.md#q-038-ruled) or co
 
 ## Next agent actions
 
-Continue D176 monthly heroin exports for 2023. Keep the reduced request frequency. Review the first private draft upload batch for the staged 2019 LEHD originals. Draft uploads are not published assets. Release staging now resolves to the mounted volume. Continue the next 2020 LEHD workplace group there. Use the authorized Drive links to inspect recovery files. For QCEW, locate the missing 2023 file and predecessor, and continue parsing the eight registered archives in bounded batches. Continue staged-file parsing and the 2020 LEHD inventory independently. Check free disk space when planning the next bulk download.
+Continue D176 monthly heroin exports for 2023. Use the [private production launcher](collection_records/wonder/private-production.md). Its singleton lock and persistent cooldown were initialized from the legacy state. The first 12 staged 2019 LEHD originals (Alabama, 39,664,237 bytes) have matching GitHub draft asset digests. Review the next 24-asset batch. Draft uploads are not published assets. Release staging now resolves to the mounted volume. Continue the next 2020 LEHD workplace group there. Use the authorized Drive links to inspect recovery files. For QCEW, locate the missing 2023 file and predecessor, and continue parsing the eight registered archives in bounded batches. Continue staged-file parsing and the 2020 LEHD inventory independently. Check free disk space when planning the next bulk download.
 
 ## Collection in progress
 
