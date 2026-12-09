@@ -139,7 +139,7 @@ def partition(directory,archive,names,prefix,release,layout):
     return dict(members=names,source_rows=ordinal,area_counts=counts,quarter_counts=quarters,group_codes=codes,long_cells=sum(flags.values()),cell_flags=flags)
 
 
-def run(label, private_output=None):
+def run(label, private_output=None, prior_parts=()):
     """Find the next contiguous unread block; advance only after reconstruction and indexing."""
     directory = SNAPSHOTS/label/ROW
     destination = directory
@@ -156,6 +156,10 @@ def run(label, private_output=None):
         previous = []
         for check in sorted(directory.glob(release[:4]+'-part-*-checks.json')):
             previous.extend(json.loads(check.read_bytes())['members'])
+        # Advance within a private batch using only finished, reconstructed parts.
+        for prior in prior_parts:
+            for check in sorted(prior.glob(release[:4]+'-part-*-checks.json')):
+                previous.extend(json.loads(check.read_bytes())['members'])
         with zipfile.ZipFile(path) as archive:
             inventory = [info for info in archive.infolist() if info.filename.endswith('.csv')]
             assert [info.filename for info in inventory[:len(previous)]]==previous
@@ -178,7 +182,7 @@ def run(label, private_output=None):
             outputs = {path.name: digest(path) for path in destination.iterdir()}
             save_json(destination/'partition-hashes.json', outputs)
             print(prefix,len(names),result['source_rows'],result['long_cells'],flush=True)
-            return
+            return True
         save_json(directory/'variables.json',dict(fields=layout,layout_receipt='collection_records/drive/transfers/'+receipt['drive_file_id']+'.json',notes='The BLS layout calls establishment counts qtrly_estabs; the By Area CSV adds _count. Location quotients are ratios; pct_chg fields are percentages. Employment fields count jobs, establishment fields count establishments, wage and contribution amounts are dollars. Month-specific fields cover individual calendar months. N is a disclosure marker at group level, not evidence that every numeric cell in that group is suppressed. Dash disclosure codes are not defined in this layout. No published zero is replaced or interpreted as independently observed in a flagged group.'))
         for output in list(directory.glob(prefix+'-*'))+[directory/'variables.json']:
             manifest['files'][output.name]=digest(output)
@@ -193,5 +197,15 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('snapshot')
     parser.add_argument('--private-output',type=Path)
+    parser.add_argument('--parts',type=int,default=1,choices=range(1,9))
     arguments = parser.parse_args()
-    run(arguments.snapshot, arguments.private_output)
+    if arguments.parts == 1:
+        run(arguments.snapshot, arguments.private_output)
+    else:
+        assert arguments.private_output is not None
+        prior_parts = []
+        for number in range(arguments.parts):
+            output = arguments.private_output / f'partition-{number:02}'
+            if not run(arguments.snapshot, output, prior_parts):
+                break
+            prior_parts.append(output)
