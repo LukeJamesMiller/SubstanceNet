@@ -574,3 +574,30 @@ local copies. Do not redownload migrated files.
 Maintain the existing disk-space reserve and check
 capacity on the filesystem actually used for staging.
 Continue collection without restarting the supervisor.
+
+### Nonblocking production and incremental publication
+
+Do not execute established long-running collectors through the
+coordinator's blocking run_shell tool.
+
+Prioritize adapting WONDER to run as an asynchronous deterministic
+production command in private workspace mode. Move mutable job state,
+cooldowns, receipts and collection outputs outside the shared checkout.
+
+Preserve existing progress, query settings, provenance, suppression
+handling and CDC request pacing. Maintain exactly one active WONDER
+collection process.
+
+Apply the same execution pattern to other established collectors
+where practical.
+
+Keep independent production slots occupied while executable work
+remains. As jobs finish, review and integrate their results, dispatch
+replacement jobs, and publish validated progress.
+
+Do not wait for unrelated private production jobs to finish before
+publishing completed work. Avoid repeated collection-wide checks
+solely to publish incremental results.
+
+The coordinator should coordinate production, not perform its
+repetitive operations.
