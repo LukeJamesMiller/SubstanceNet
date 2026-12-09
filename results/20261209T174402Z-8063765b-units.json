@@ -1442,5 +1442,35 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 50,
+    "completed_utc": "2026-12-09T23:01:51.956027+00:00",
+    "status": "continue",
+    "work_category": "collection",
+    "source_rows": [
+      9,
+      56
+    ],
+    "detail": "Row 9 registered six final CDC WONDER exports covering every month of 2019: 37,704 county-month heroin observations, with 5,331 suppressed counts and 32,182 explicit zeros preserved. All six staged hashes matched their sidecars. Monthly heroin coverage now spans 2018\u20132019; 276 of 371 planned mortality jobs have registered originals. Row 56 uploaded 48 verified LEHD originals to the unpublished 2018 draft, bringing it to 516 of 600 assets. Neither source requires action from Luke.",
+    "elapsed_seconds": 412.998,
+    "api_calls": 7,
+    "model_cost_usd": 0.6169203999999999,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 25.5678996,
+      "project_usd": 370.1811142,
+      "remaining_usd": 74.4321004,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
