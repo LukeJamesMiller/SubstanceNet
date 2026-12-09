@@ -68,22 +68,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261209T174402Z-8063765b
-- **Updated (UTC):** 2026-12-09T19:52:22.328388+00:00
-- **Completed work units:** 26
+- **Updated (UTC):** 2026-12-09T19:59:09.579107+00:00
+- **Completed work units:** 27
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 26 includes this checkpoint. Earlier publication operations: 27.
+- **Ordinary work published:** The normal checked publication for unit 27 includes this checkpoint. Earlier publication operations: 28.
 - **Run report path:** results/20261209T174402Z-8063765b.md
-- **Run API estimate:** $14.059081
-- **Project API estimate:** $358.672295
+- **Run API estimate:** $14.684566
+- **Project API estimate:** $359.297781
 
 **Reason**
 
-Registered 130 unchanged CDC WONDER exports in snapshot commit becf92b2: 105,739,695 bytes and 754,080 rows. All 124 Git payloads matched their original SHA-256 hashes. The files retain 313,158 suppressed death counts and 430,400 explicit zeros under Q-039. Annual overdose, alcohol and suicide coverage spans 2018–2025. Monthly suicide coverage spans the same period; monthly overdose and alcohol coverage runs through June 2023. Of 291 collection jobs, 161 remain. No action is required from Luke.
+Registered six CDC WONDER exports for January–June 2023, preserving 37,704 county-month rows with separate overdose and alcohol outcomes. All six Git-staged originals matched their sidecar hashes. The snapshot now contains 130 of 291 planned mortality exports. Uploaded and verified 24 Idaho and Illinois LEHD originals; the unpublished 2017 draft Release now holds 168 of 600 assets. No action is required from Luke.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $85.940919.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $85.315434.
 
 **Next action**
 
-Collect January–June 2023 monthly overdose and alcohol exports at the established request pace, and continue uploading staged 2017 LEHD originals to the draft Release.
+Collect the July–December 2023 monthly overdose and alcohol exports at the established request interval. Continue uploading verified 2017 LEHD originals to the draft Release.
 
 <!-- substancenet-supervisor-status:end -->
