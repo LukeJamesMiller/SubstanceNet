@@ -1,0 +1,81 @@
+{
+  "attempt_id": "D176-2023-heroin-monthly-11-43a54967637440a39aa404cfa1363cda",
+  "job": {
+    "job_id": "D176-2023-heroin-monthly-11",
+    "database": "D176",
+    "outcome": "heroin",
+    "underlying": "D1,D2,D3,D4",
+    "multiple_cause": [
+      "T40.1"
+    ],
+    "group_induced_parent": false,
+    "frequency": "monthly",
+    "start": "2023-11",
+    "end": "2023-12",
+    "measures": [
+      "Deaths"
+    ],
+    "release_status": "final"
+  },
+  "collector_commit": "0380c366623cc2b4bb0d7059fe9d0177d23c4f4e",
+  "address": "https://wonder.cdc.gov/mcd-icd10-provisional.html",
+  "utc": "2026-12-09T23:55:23.207246+00:00",
+  "stage": "validated export",
+  "chromium": "141.0.7390.37",
+  "entry_timeout_ms": 180000,
+  "http_status": 200,
+  "destination_path": "/mcd-icd10-provisional.html",
+  "title": "Provisional Mortality Statistics, 2018 through Last Week Request",
+  "rendered_dom_sha256": "48f5cc94c3f7a98df8e7b6ba9655ea3b8c3a4a84cd5a0032ebc6d1481330b67e",
+  "form_count": 2,
+  "control_count": 20,
+  "agreement_sha256": "6536a889dcc8939a7df1c9181d352fc7b1238bf2b4be58ee7ad55eadb98d7171",
+  "clicked_utc": "2026-12-09T23:55:24.736905+00:00",
+  "agreement_reply_status": 200,
+  "agreement_reply_title": "Provisional Mortality Statistics, 2018 through Last Week Request Form",
+  "request_controls": 304,
+  "controls": {
+    "B_1": "D176.V9-level2",
+    "B_2": "D176.V1-level2",
+    "B_3": "*None*",
+    "F_D176.V1": [
+      "2023/11",
+      "2023/12"
+    ],
+    "F_D176.V25": [
+      "D1",
+      "D2",
+      "D3",
+      "D4"
+    ],
+    "O_export-format": "tsv",
+    "O_mcd": "D176.V13",
+    "V_D176.V13": "T40.1",
+    "O_show_zeros": true,
+    "O_show_suppressed": true,
+    "O_change_action-Send-Export Results": true,
+    "O_show_totals": false,
+    "O_ucd": "D176.V25"
+  },
+  "query_http_status": 200,
+  "query_content_type": "text/html;charset=ISO-8859-1",
+  "downloaded_utc": "2026-12-09T23:55:36.114816+00:00",
+  "suggested_filename": "Provisional Mortality Statistics, 2018 through Last Week.tsv",
+  "file_name": "D176-2023-heroin-monthly-11.tsv",
+  "file_bytes": 729811,
+  "sha256": "f6c4e61b648fc6b29bd470a25576b039ec3056fcc781437d3fbb12bcfdecedf5",
+  "rows": 6284,
+  "columns": [
+    "Notes",
+    "Residence County (without Puerto Rico)",
+    "Residence County (without Puerto Rico) Code",
+    "Month",
+    "Month Code",
+    "Deaths",
+    "Population",
+    "Crude Rate",
+    "Crude Rate Lower 95% Confidence Interval",
+    "Crude Rate Upper 95% Confidence Interval"
+  ],
+  "counties": 3142
+}
