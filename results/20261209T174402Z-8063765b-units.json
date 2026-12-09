@@ -1292,5 +1292,35 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 45,
+    "completed_utc": "2026-12-09T22:20:46.192839+00:00",
+    "status": "continue",
+    "work_category": "collection",
+    "source_rows": [
+      9,
+      56
+    ],
+    "detail": "The November\u2013December 2021 CDC WONDER retry succeeded. Seven verified exports added 43,988 county-month observations, extending monthly any-opioid coverage through December 2022. All 15,364 suppressed counts and 26,304 explicit zeros were preserved. Row 9 now has snapshot originals for 246 of 331 jobs. For LEHD, 48 uploads passed size and digest checks, bringing the unpublished 2018 draft to 228 of 600 assets. No action is required from Luke.",
+    "elapsed_seconds": 446.427,
+    "api_calls": 6,
+    "model_cost_usd": 0.3921112,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 23.17414,
+      "project_usd": 367.7873546,
+      "remaining_usd": 76.82586,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

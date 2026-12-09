@@ -68,22 +68,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261209T174402Z-8063765b
-- **Updated (UTC):** 2026-12-09T22:13:14.312648+00:00
-- **Completed work units:** 44
+- **Updated (UTC):** 2026-12-09T22:20:46.192839+00:00
+- **Completed work units:** 45
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 44 includes this checkpoint. Earlier publication operations: 45.
+- **Ordinary work published:** The normal checked publication for unit 45 includes this checkpoint. Earlier publication operations: 46.
 - **Run report path:** results/20261209T174402Z-8063765b.md
-- **Run API estimate:** $22.782029
-- **Project API estimate:** $367.395243
+- **Run API estimate:** $23.174140
+- **Project API estimate:** $367.787355
 
 **Reason**
 
-Registered five CDC WONDER exports covering January–October 2021: 31,420 county-month observations. All five Git-staged hashes matched their sidecars. The November–December export timed out while opening the public entry page, before query submission. Row 9 now has validated originals for 239 of 331 jobs. Uploaded 24 verified Illinois and Indiana LEHD originals to the unpublished 2018 draft, bringing it to 180 of 600 assets. No action is required from Luke.
+The November–December 2021 CDC WONDER retry succeeded. Seven verified exports added 43,988 county-month observations, extending monthly any-opioid coverage through December 2022. All 15,364 suppressed counts and 26,304 explicit zeros were preserved. Row 9 now has snapshot originals for 246 of 331 jobs. For LEHD, 48 uploads passed size and digest checks, bringing the unpublished 2018 draft to 228 of 600 assets. No action is required from Luke.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $77.217971.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $76.825860.
 
 **Next action**
 
-Continue the 2018 LEHD draft uploads during the WONDER idle interval. Then resume the November–December 2021 any-opioid job with a longer entry-navigation timeout.
+Collect the six 2023 monthly any-opioid exports at the reduced request frequency and continue uploading staged 2018 LEHD originals.
 
 <!-- substancenet-supervisor-status:end -->
