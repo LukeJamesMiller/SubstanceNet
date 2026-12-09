@@ -67,23 +67,21 @@ The [Drive listing](collection_records/drive/visible-files.json) contains 50 vis
 ## Supervisor Status
 
 - **State:** running
-- **Run:** 20261204T135333Z-0ab42e79
-- **Updated (UTC):** 2026-12-04T19:53:12.004960+00:00
-- **Completed work units:** 47
+- **Run:** 20261209T174402Z-8063765b
+- **Updated (UTC):** 2026-12-09T17:44:04.344962+00:00
+- **Completed work units:** 0
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 47 includes this checkpoint. Earlier publication operations: 52.
-- **Run report path:** results/20261204T135333Z-0ab42e79.md
-- **Run API estimate:** $36.082804
-- **Project API estimate:** $344.161544
+- **Ordinary work published:** No publication has been attempted in this run yet.
+- **Run report path:** results/20261209T174402Z-8063765b.md
+- **Run API estimate:** $0.000000
+- **Project API estimate:** $344.613215
 
 **Reason**
 
-The LEHD collector now checks available disk space before each workplace transfer and reserves 5 GB for other work. Local checks verified that it counts only pending files and rejects a transfer one byte below the required capacity. No originals were downloaded or published in this unit.
-
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $63.917196.
+The manually initiated supervisor run is active.
 
 **Next action**
 
-Stage Nebraska’s 12 calendar-2020 files. Their 18,473,165 inventoried bytes fit within the available capacity without using the reserve.
+See the project progress below and the current run report.
 
 <!-- substancenet-supervisor-status:end -->
