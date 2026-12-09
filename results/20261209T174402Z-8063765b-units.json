@@ -1412,5 +1412,35 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 49,
+    "completed_utc": "2026-12-09T22:54:54.807011+00:00",
+    "status": "continue",
+    "work_category": "collection",
+    "source_rows": [
+      9,
+      56
+    ],
+    "detail": "Registered six final CDC WONDER exports covering monthly heroin-involved overdose deaths for January\u2013December 2018. The 37,704 county-month observations preserve 5,258 suppressed counts and 32,193 explicit zeros. All six staged hashes matched their sidecars. Splitting the heroin queries into two-month windows changed the job count, not the collection scope: 270 of 371 jobs now have snapshot originals. Uploaded and verified 48 more 2018 LEHD originals. The unpublished draft holds 468 of 600 assets. No owner action is required.",
+    "elapsed_seconds": 435.371,
+    "api_calls": 7,
+    "model_cost_usd": 0.493016,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 24.9509792,
+      "project_usd": 369.5641938,
+      "remaining_usd": 75.0490208,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
