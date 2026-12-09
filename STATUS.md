@@ -68,22 +68,22 @@ The [Drive listing](collection_records/drive/visible-files.json) contains 50 vis
 
 - **State:** running
 - **Run:** 20261209T174402Z-8063765b
-- **Updated (UTC):** 2026-12-09T18:21:39.209773+00:00
-- **Completed work units:** 7
+- **Updated (UTC):** 2026-12-09T18:26:50.405103+00:00
+- **Completed work units:** 8
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 7 includes this checkpoint. Earlier publication operations: 7.
+- **Ordinary work published:** The normal checked publication for unit 8 includes this checkpoint. Earlier publication operations: 8.
 - **Run report path:** results/20261209T174402Z-8063765b.md
-- **Run API estimate:** $4.491856
-- **Project API estimate:** $349.105071
+- **Run API estimate:** $4.859251
+- **Project API estimate:** $349.472465
 
 **Reason**
 
-Collected and validated all eight annual CDC WONDER county exports for suicide deaths, 2018–2025, using the broad intentional self-harm category without a drug or alcohol restriction. The files contain 25,136 county-year rows and total 2,387,201 bytes. All eight matched their recorded sizes and SHA-256 hashes. The 2025 observations are provisional. Across row 9, 64 of 251 jobs are validated and 221 remain. Originals remain private pending Q-039.
+The nationwide 2018 monthly suicide query returned HTTP 400 and produced no download. Six two-month queries succeeded, covering January–December 2018 with 37,704 county-month rows. All six originals passed coverage and integrity checks and remain private pending Q-039. The revised plan covers all 96 D176 suicide months without overlap. Across row 9, 70 of 291 jobs are validated and 221 remain.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $95.508144.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $95.140749.
 
 **Next action**
 
-Test a nationwide one-year monthly suicide export, then implement and validate the drug-specific overdose selectors.
+Resume monthly suicide collection for 2019 using two-month windows, then implement and validate the drug-specific overdose selectors.
 
 <!-- substancenet-supervisor-status:end -->

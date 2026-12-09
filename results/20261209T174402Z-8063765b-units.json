@@ -201,5 +201,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 8,
+    "completed_utc": "2026-12-09T18:26:50.405103+00:00",
+    "status": "continue",
+    "work_category": "collection",
+    "source_rows": [
+      9
+    ],
+    "detail": "The nationwide 2018 monthly suicide query returned HTTP 400 and produced no download. Six two-month queries succeeded, covering January\u2013December 2018 with 37,704 county-month rows. All six originals passed coverage and integrity checks and remain private pending Q-039. The revised plan covers all 96 D176 suicide months without overlap. Across row 9, 70 of 291 jobs are validated and 221 remain.",
+    "elapsed_seconds": 308.735,
+    "api_calls": 5,
+    "model_cost_usd": 0.3673948,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 4.8592508,
+      "project_usd": 349.4724654,
+      "remaining_usd": 95.1407492,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
