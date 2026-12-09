@@ -68,22 +68,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261209T174402Z-8063765b
-- **Updated (UTC):** 2026-12-09T19:36:34.448557+00:00
-- **Completed work units:** 23
+- **Updated (UTC):** 2026-12-09T19:43:07.352077+00:00
+- **Completed work units:** 24
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 23 includes this checkpoint. Earlier publication operations: 23.
+- **Ordinary work published:** The normal checked publication for unit 24 includes this checkpoint. Earlier publication operations: 24.
 - **Run report path:** results/20261209T174402Z-8063765b.md
-- **Run API estimate:** $11.806356
-- **Project API estimate:** $356.419571
+- **Run API estimate:** $12.103729
+- **Project API estimate:** $356.716944
 
 **Reason**
 
-Validated six private CDC WONDER exports covering all 12 months of 2025: 37,704 county-month suicide records across 3,142 county codes. File sizes and SHA-256 hashes matched the receipts. Annual and monthly suicide exports now independently cover 2018–2025; 2025 is provisional, and 2017 remains outstanding. Across all outcomes, 112 of 291 jobs are validated and 179 remain. No mortality data were published pending Q-039.
+Validated six final CDC WONDER exports for January–June 2022. They contain 37,704 rows across 3,142 county codes, with separate rows for overdose and alcohol-induced deaths. File sizes and SHA-256 hashes matched the receipts. Monthly coverage for both outcomes now runs from January 2018 through June 2022. Across all outcomes, 118 of 291 jobs are validated and 173 remain. The originals remain private pending Q-039.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $88.193644.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $87.896271.
 
 **Next action**
 
-Resume monthly county overdose and alcohol exports beginning July 2022, retaining separate rows for the two outcomes.
+Collect July–December 2022 county overdose and alcohol-induced deaths using one paced request per month.
 
 <!-- substancenet-supervisor-status:end -->
