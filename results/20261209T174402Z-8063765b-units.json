@@ -259,5 +259,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 10,
+    "completed_utc": "2026-12-09T18:38:39.150960+00:00",
+    "status": "continue",
+    "work_category": "collection",
+    "source_rows": [
+      56
+    ],
+    "detail": "Staged and verified 48 original 2020 LEHD files for Nebraska, New Hampshire, New Jersey, and New Mexico. They contain 20,080,207 native block-pair records and total 121,573,369 compressed bytes. All publisher checksum and record-format checks passed. Overall, 2,184 of 4,764 inventoried files are staged; none are counted as published. The forwarded GitHub credential successfully read repository metadata, but asset upload remains untested.",
+    "elapsed_seconds": 288.482,
+    "api_calls": 10,
+    "model_cost_usd": 0.5892232000000001,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 6.146764,
+      "project_usd": 350.7599786,
+      "remaining_usd": 93.853236,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

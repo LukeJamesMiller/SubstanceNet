@@ -68,22 +68,22 @@ The [Drive listing](collection_records/drive/visible-files.json) contains 50 vis
 
 - **State:** running
 - **Run:** 20261209T174402Z-8063765b
-- **Updated (UTC):** 2026-12-09T18:33:48.209327+00:00
-- **Completed work units:** 9
+- **Updated (UTC):** 2026-12-09T18:38:39.150960+00:00
+- **Completed work units:** 10
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 9 includes this checkpoint. Earlier publication operations: 9.
+- **Ordinary work published:** The normal checked publication for unit 10 includes this checkpoint. Earlier publication operations: 10.
 - **Run report path:** results/20261209T174402Z-8063765b.md
-- **Run API estimate:** $5.557541
-- **Project API estimate:** $350.170755
+- **Run API estimate:** $6.146764
+- **Project API estimate:** $350.759979
 
 **Reason**
 
-Validated 11 private CDC WONDER exports containing 69,124 county-month rows. Monthly all-suicide coverage now spans January 2018 through October 2020. The November–December 2020 query returned HTTP 429 and produced no file. The collector now enforces CDC’s 30-minute hold and spaces job starts by at least 65 seconds. Across all mortality outcomes, 81 of 291 jobs are validated; 210 remain. No mortality values were published.
+Staged and verified 48 original 2020 LEHD files for Nebraska, New Hampshire, New Jersey, and New Mexico. They contain 20,080,207 native block-pair records and total 121,573,369 compressed bytes. All publisher checksum and record-format checks passed. Overall, 2,184 of 4,764 inventoried files are staged; none are counted as published. The forwarded GitHub credential successfully read repository metadata, but asset upload remains untested.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $94.442459.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $93.853236.
 
 **Next action**
 
-Stage Nebraska’s 12 inventoried 2020 LEHD files during the cooldown. Resume the November–December 2020 WONDER job no earlier than 19:03:24 UTC on December 9.
+Upload a staged row 29 CMS Provider of Services original and verify its Release asset size and SHA-256 while CDC WONDER is cooling down. Nevada is the next 2020 LEHD workplace.
 
 <!-- substancenet-supervisor-status:end -->
