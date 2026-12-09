@@ -1,0 +1,63 @@
+{
+  "address": "https://wonder.cdc.gov/mcd-icd10-provisional.html",
+  "collector_commit": "7c56240da15111b9558ebb04be59176c29bb4cf1",
+  "utc": "2026-12-09T22:21:12.743949+00:00",
+  "stage": "validated export",
+  "chromium": "141.0.7390.37",
+  "entry_timeout_ms": 180000,
+  "http_status": 200,
+  "destination_path": "/mcd-icd10-provisional.html",
+  "title": "Provisional Mortality Statistics, 2018 through Last Week Request",
+  "rendered_dom_sha256": "5df01458d6cb357ac19563942df4a65f3ab254da9d967f10c78cd89e103dc42a",
+  "form_count": 2,
+  "control_count": 20,
+  "agreement_sha256": "6536a889dcc8939a7df1c9181d352fc7b1238bf2b4be58ee7ad55eadb98d7171",
+  "clicked_utc": "2026-12-09T22:21:14.980470+00:00",
+  "agreement_reply_status": 200,
+  "agreement_reply_title": "Provisional Mortality Statistics, 2018 through Last Week Request Form",
+  "request_controls": 304,
+  "controls": {
+    "B_1": "D176.V9-level2",
+    "B_2": "D176.V1-level2",
+    "B_3": "*None*",
+    "F_D176.V1": [
+      "2023/01",
+      "2023/02"
+    ],
+    "F_D176.V25": [
+      "D1",
+      "D2",
+      "D3",
+      "D4"
+    ],
+    "O_export-format": "tsv",
+    "O_mcd": "D176.V13",
+    "V_D176.V13": "T40.0\nT40.1\nT40.2\nT40.3\nT40.4\nT40.6",
+    "O_show_zeros": true,
+    "O_show_suppressed": true,
+    "O_change_action-Send-Export Results": true,
+    "O_show_totals": false,
+    "O_ucd": "D176.V25"
+  },
+  "query_http_status": 200,
+  "query_content_type": "text/html;charset=ISO-8859-1",
+  "downloaded_utc": "2026-12-09T22:21:27.975313+00:00",
+  "suggested_filename": "Provisional Mortality Statistics, 2018 through Last Week.tsv",
+  "file_name": "D176-2023-any-opioid-monthly-01.tsv",
+  "file_bytes": 748137,
+  "sha256": "4d94b98e4a137fa79eea31c91145bd7f96af5068ba59a2604a7e60009b43a036",
+  "columns": [
+    "Notes",
+    "Residence County (without Puerto Rico)",
+    "Residence County (without Puerto Rico) Code",
+    "Month",
+    "Month Code",
+    "Deaths",
+    "Population",
+    "Crude Rate",
+    "Crude Rate Lower 95% Confidence Interval",
+    "Crude Rate Upper 95% Confidence Interval"
+  ],
+  "rows": 6284,
+  "counties": 3142
+}
