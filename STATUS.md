@@ -68,22 +68,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261209T174402Z-8063765b
-- **Updated (UTC):** 2026-12-09T21:06:28.481820+00:00
-- **Completed work units:** 37
+- **Updated (UTC):** 2026-12-09T21:19:45.139917+00:00
+- **Completed work units:** 38
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 37 includes this checkpoint. Earlier publication operations: 38.
+- **Ordinary work published:** The normal checked publication for unit 38 includes this checkpoint. Earlier publication operations: 39.
 - **Run report path:** results/20261209T174402Z-8063765b.md
-- **Run API estimate:** $19.034665
-- **Project API estimate:** $363.647879
+- **Run API estimate:** $19.619914
+- **Project API estimate:** $364.233129
 
 **Reason**
 
-Registered eight CDC WONDER annual exports for overdose deaths involving methadone (T40.3), covering 25,136 county-year records from 2018 through 2025. All eight original hashes matched their sidecars. The exports preserve 5,850 suppressed death counts and 18,738 explicit zeros. Records are final through 2024 and provisional for 2025. Row 9 now has 200 of 291 planned exports; monthly methadone exports and derived tables remain outstanding. For row 56, 48 verified workplace files were added to the unpublished 2017 LEHD draft Release, bringing it to 552 of 600 assets. No action is required from Luke.
+Registered eight CDC WONDER annual exports for overdose deaths involving synthetic opioids other than methadone. They cover 25,136 county-year records for 2018–2025 and preserve 10,723 suppressed counts and 8,281 explicit zeros. All eight staged originals matched their sidecar hashes. Row 9 now has 200 of 291 jobs registered. For LEHD, 96 additional verified originals brought the unpublished 2017 draft Release to 552 of 600 assets. No owner action is required.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $80.965335.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $80.380086.
 
 **Next action**
 
-Collect the 2018–2025 annual exports for overdose deaths involving synthetic opioids other than methadone (T40.4), and continue uploading the remaining 48 staged 2017 LEHD assets.
+Collect the 2018–2025 annual cocaine-involved overdose exports at the reduced request frequency. Upload and verify the remaining 48 staged 2017 LEHD assets before publishing the Release.
 
 <!-- substancenet-supervisor-status:end -->

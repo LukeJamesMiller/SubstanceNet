@@ -1083,5 +1083,35 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 38,
+    "completed_utc": "2026-12-09T21:19:45.139917+00:00",
+    "status": "continue",
+    "work_category": "collection",
+    "source_rows": [
+      9,
+      56
+    ],
+    "detail": "Registered eight CDC WONDER annual exports for overdose deaths involving synthetic opioids other than methadone. They cover 25,136 county-year records for 2018\u20132025 and preserve 10,723 suppressed counts and 8,281 explicit zeros. All eight staged originals matched their sidecar hashes. Row 9 now has 200 of 291 jobs registered. For LEHD, 96 additional verified originals brought the unpublished 2017 draft Release to 552 of 600 assets. No owner action is required.",
+    "elapsed_seconds": 793.219,
+    "api_calls": 7,
+    "model_cost_usd": 0.5852496,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 19.6199144,
+      "project_usd": 364.233129,
+      "remaining_usd": 80.3800856,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
