@@ -1,0 +1,47 @@
+{
+  "source_row": 56,
+  "source_name": "LEHD origin-destination files",
+  "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/ks/od/ks_od_main_JT01_2018.csv.gz",
+  "request": "GET, Accept-Encoding: identity; no query",
+  "retrieved_utc": "2026-12-04T17:24:21.726925+00:00",
+  "sha256": "2e3536aad245d502d82dd8ca30d8a5573202dc0a6fe9a91eb32a13a798ceb0c8",
+  "file_name": "ks_od_main_JT01_2018.csv.gz",
+  "file_bytes": 5940840,
+  "release": "LEHD Origin-Destination Employment Statistics (LODES)\nKS (Kansas)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+  "status_in_source": "not stated",
+  "terms_file": {
+    "https://lehd.ces.census.gov/data/": {
+      "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+      "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+      "accepted": false
+    },
+    "https://www.census.gov/about/policies/open-gov.html": {
+      "path": "access_test/row_04/evidence/open-gov.html",
+      "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+      "accepted": false
+    }
+  },
+  "native_geography": "directed census tabulation block pair",
+  "native_time_step": "annual",
+  "coverage_start": "2018-01-01",
+  "coverage_end": "2018-12-31",
+  "collector": {
+    "name": "transfer_draft.py",
+    "commit": "73435f0ec6b92ba54b6259f468f1535b15b40163"
+  },
+  "snapshot": "first-2025-12",
+  "manual_steps": "none",
+  "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+  "last_modified": "Fri, 31 Mar 2023 01:36:35 GMT",
+  "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/ks/od/ks_od_main_JT01_2018.csv.sha256sum",
+  "publisher_checksum_retrieved_utc": "2026-12-04T17:24:21.673124+00:00",
+  "publisher_checksum_file_sha256": "2c944f2ea2bd68ed7da372ed9500a554a6daeb5eba55e7d4effab33aa84f5172",
+  "publisher_checksum_decompressed_sha256": "db6a387996b7ce0287d1193cf2c98437145b34c3832c3fce3b55239ff12471eb",
+  "block_pair_records": 1003134,
+  "publication_status": "published Release asset",
+  "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2018/ks_od_main_JT01_2018.csv.gz",
+  "asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2018/ks_od_main_JT01_2018.csv.gz",
+  "release_asset_id": 857498921,
+  "release_published_utc": "2026-12-09T23:13:31Z",
+  "staging_path": "first-2025-12/originals/2018/ks_od_main_JT01_2018.csv.gz"
+}
