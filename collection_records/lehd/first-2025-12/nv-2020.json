@@ -1,0 +1,518 @@
+[
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/nv/od/nv_od_aux_JT00_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-09T18:42:41.695457+00:00",
+    "sha256": "c308911f138ad0062452ae03249b5ce129175808c223c24d40a42d18879805a0",
+    "file_name": "nv_od_aux_JT00_2020.csv.gz",
+    "file_bytes": 470095,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nNV (Nevada)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "062afd9a4922bbbe3bc6aab9b8fc551f27c0262b"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 04:49:46 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/nv/od/nv_od_aux_JT00_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-09T18:42:39.695567+00:00",
+    "publisher_checksum_file_sha256": "70c06e6990fab0ef546f4387710f2bdc8ee7716980283db1c014cc069a5ae193",
+    "publisher_checksum_decompressed_sha256": "8316bb6aa638dbed8b3fd64c4fc7181e1041ebea705964973e5fed10cd03d209",
+    "block_pair_records": 58014,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/nv_od_aux_JT00_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/nv/od/nv_od_aux_JT01_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-09T18:42:45.694022+00:00",
+    "sha256": "dc430c4b6da778952130b21f212fb52b11198fcfdb624f4b96bda56562cc772c",
+    "file_name": "nv_od_aux_JT01_2020.csv.gz",
+    "file_bytes": 433313,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nNV (Nevada)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "062afd9a4922bbbe3bc6aab9b8fc551f27c0262b"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 04:49:48 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/nv/od/nv_od_aux_JT01_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-09T18:42:43.913750+00:00",
+    "publisher_checksum_file_sha256": "528261143d00d74cc6738502c3782bf004f3ddb19e0abc928852ac0cf689f8d8",
+    "publisher_checksum_decompressed_sha256": "cef2b1c59ec6335a83c00bf3544deabf29f682a59154dbf319065e83890385b4",
+    "block_pair_records": 53278,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/nv_od_aux_JT01_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/nv/od/nv_od_aux_JT02_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-09T18:42:49.713492+00:00",
+    "sha256": "a7d3bc2f19acd0876bde324dccb9548e97a89b3890eeed8a6684f483e2f9620d",
+    "file_name": "nv_od_aux_JT02_2020.csv.gz",
+    "file_bytes": 441937,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nNV (Nevada)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "062afd9a4922bbbe3bc6aab9b8fc551f27c0262b"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 04:49:50 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/nv/od/nv_od_aux_JT02_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-09T18:42:47.858623+00:00",
+    "publisher_checksum_file_sha256": "5c6d4e6a65558a3f9ebb81b9e6b5cea419e8bf52b5144261796337df8df38b51",
+    "publisher_checksum_decompressed_sha256": "5c4c57f40efa22538c39aa848b866b76c07ddc830c8ebf9abae19cece3072499",
+    "block_pair_records": 54114,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/nv_od_aux_JT02_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/nv/od/nv_od_aux_JT03_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-09T18:42:53.701952+00:00",
+    "sha256": "c4e5c0c6d0cc9b8e253a80b98fb26f737de6fac12b6f03ad712b2d93d54379a0",
+    "file_name": "nv_od_aux_JT03_2020.csv.gz",
+    "file_bytes": 406140,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nNV (Nevada)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "062afd9a4922bbbe3bc6aab9b8fc551f27c0262b"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 04:49:52 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/nv/od/nv_od_aux_JT03_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-09T18:42:51.866972+00:00",
+    "publisher_checksum_file_sha256": "cf2601feb19a1fc167de7a4c3fe576c19534cf229609ccc285d8d074ba1eaa81",
+    "publisher_checksum_decompressed_sha256": "51c02097c513988f984e6ecbc9a9973174c7909381a5e610ec8ad8b872f04687",
+    "block_pair_records": 49558,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/nv_od_aux_JT03_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/nv/od/nv_od_aux_JT04_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-09T18:42:57.691621+00:00",
+    "sha256": "b398270e9b6459d9c0b56543394a44fc2a9dc4e9e737b05f97beaf75b0fa6bae",
+    "file_name": "nv_od_aux_JT04_2020.csv.gz",
+    "file_bytes": 3146,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nNV (Nevada)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "062afd9a4922bbbe3bc6aab9b8fc551f27c0262b"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 04:49:52 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/nv/od/nv_od_aux_JT04_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-09T18:42:55.863467+00:00",
+    "publisher_checksum_file_sha256": "b946f7762d8be635b67a34c555d31c593b5172be7de2d0c0fec6feccb4e20477",
+    "publisher_checksum_decompressed_sha256": "353e07eb878be9c3cae56a6878a632e0cd9ba133dba92b25e18b8cc63071e460",
+    "block_pair_records": 333,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/nv_od_aux_JT04_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/nv/od/nv_od_aux_JT05_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-09T18:43:01.697106+00:00",
+    "sha256": "ecf7bf4ba944a4ab1d51edde731ad14026503eb57b38813fae2d0951eb94e191",
+    "file_name": "nv_od_aux_JT05_2020.csv.gz",
+    "file_bytes": 3121,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nNV (Nevada)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "062afd9a4922bbbe3bc6aab9b8fc551f27c0262b"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 04:49:52 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/nv/od/nv_od_aux_JT05_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-09T18:42:59.696082+00:00",
+    "publisher_checksum_file_sha256": "414ea3049b59c4a1742149c87d286bf6889cea83128990a151e60d9f74aaf113",
+    "publisher_checksum_decompressed_sha256": "9bd5b7c09b4e0db6583f126220e1a683af00b7928d42b55942761f6d06ea2521",
+    "block_pair_records": 329,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/nv_od_aux_JT05_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/nv/od/nv_od_main_JT00_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-09T18:43:05.695319+00:00",
+    "sha256": "211f80cd3b6967185dd670bf4aa2bee3175ce54d3c8aadab14688b19fa1d2a72",
+    "file_name": "nv_od_main_JT00_2020.csv.gz",
+    "file_bytes": 5608097,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nNV (Nevada)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "062afd9a4922bbbe3bc6aab9b8fc551f27c0262b"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 04:50:22 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/nv/od/nv_od_main_JT00_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-09T18:43:03.700040+00:00",
+    "publisher_checksum_file_sha256": "48c5122a5a42c8dff5f74d12219da2ab6648aad3f203ae908a2eaf2478ffc4a7",
+    "publisher_checksum_decompressed_sha256": "01e6c2dd0e745ad749607d23a80f275ad3e3214c95873593542d9b5321553956",
+    "block_pair_records": 1015288,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/nv_od_main_JT00_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/nv/od/nv_od_main_JT01_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-09T18:43:10.162452+00:00",
+    "sha256": "5d395e4e299d35a51cdb06b47720eccd8de972150d62ce9d482af7ef673e60ff",
+    "file_name": "nv_od_main_JT01_2020.csv.gz",
+    "file_bytes": 5271009,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nNV (Nevada)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "062afd9a4922bbbe3bc6aab9b8fc551f27c0262b"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 04:50:49 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/nv/od/nv_od_main_JT01_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-09T18:43:10.113990+00:00",
+    "publisher_checksum_file_sha256": "7b3a1c6645e4e2e9ccb527a0e32c4f19bd78d7c94d0103c81103c0611cf598cf",
+    "publisher_checksum_decompressed_sha256": "ba57bc29f45700bb20dc78c90a01bb067f6c1bac16ba7c3379669fd08fcb065b",
+    "block_pair_records": 954203,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/nv_od_main_JT01_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/nv/od/nv_od_main_JT02_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-09T18:43:14.582770+00:00",
+    "sha256": "59c0c49d9ce380e2a173a43618f2be8deba3fb616d2d6affa0a23d85c4268c51",
+    "file_name": "nv_od_main_JT02_2020.csv.gz",
+    "file_bytes": 5177121,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nNV (Nevada)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "062afd9a4922bbbe3bc6aab9b8fc551f27c0262b"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 04:51:15 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/nv/od/nv_od_main_JT02_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-09T18:43:14.531545+00:00",
+    "publisher_checksum_file_sha256": "8dc32b4c3b0143c835ffc591e27a3d485115b5ec0cc7f2d52870987b1c882045",
+    "publisher_checksum_decompressed_sha256": "981a4be1abcb4c3c607b465d589b3d7b7f9dee20854beece3f67f6e0355465c4",
+    "block_pair_records": 931943,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/nv_od_main_JT02_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/nv/od/nv_od_main_JT03_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-09T18:43:18.887502+00:00",
+    "sha256": "5e39db01e2c15b15fb100c8b18e3cbdc08fccdd93c77eab3a5c70be8a2e3c67b",
+    "file_name": "nv_od_main_JT03_2020.csv.gz",
+    "file_bytes": 4852803,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nNV (Nevada)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "062afd9a4922bbbe3bc6aab9b8fc551f27c0262b"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 04:51:40 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/nv/od/nv_od_main_JT03_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-09T18:43:18.836756+00:00",
+    "publisher_checksum_file_sha256": "644218411ade6d3d1ba1a1fcbebeaa021f91e1889cc435b1e7193a41189dfbdf",
+    "publisher_checksum_decompressed_sha256": "4d39cebdd87be8ccddb603767b5987e75709affbe8adebf202557726ae721a7c",
+    "block_pair_records": 872730,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/nv_od_main_JT03_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/nv/od/nv_od_main_JT04_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-09T18:43:23.056817+00:00",
+    "sha256": "d88bfb44873a418ab1775f50d6975ef653f4fcf82300464d85765dd86b74650b",
+    "file_name": "nv_od_main_JT04_2020.csv.gz",
+    "file_bytes": 35768,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nNV (Nevada)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "062afd9a4922bbbe3bc6aab9b8fc551f27c0262b"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 04:51:40 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/nv/od/nv_od_main_JT04_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-09T18:43:23.006673+00:00",
+    "publisher_checksum_file_sha256": "d1ab7d7f6cb88193ace2bcca3b1528e1da42cade6589c88dd5a9e70915ab3cb2",
+    "publisher_checksum_decompressed_sha256": "f03f227ed613311e5e73e6ff80d18ed33f317a2dd8e4f2737ecc63d608a4bc39",
+    "block_pair_records": 7121,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/nv_od_main_JT04_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/nv/od/nv_od_main_JT05_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-09T18:43:27.057661+00:00",
+    "sha256": "37dc624b807cdb0bc5ae569f724e0679e7a79b3a10ad484663f8a6d6fa6e514e",
+    "file_name": "nv_od_main_JT05_2020.csv.gz",
+    "file_bytes": 35474,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nNV (Nevada)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "062afd9a4922bbbe3bc6aab9b8fc551f27c0262b"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 04:51:40 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/nv/od/nv_od_main_JT05_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-09T18:43:25.079198+00:00",
+    "publisher_checksum_file_sha256": "0f03fb89cb6ceb309224c3df85238efdd1d8f4bde4a574c1df0e358e3ab757af",
+    "publisher_checksum_decompressed_sha256": "ba9ad9db16166a4a1bc54edb279dc9fb34eadc073cd205d0becd3add295744f0",
+    "block_pair_records": 7072,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/nv_od_main_JT05_2020.csv.gz"
+  }
+]
