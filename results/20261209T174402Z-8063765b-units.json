@@ -549,5 +549,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 20,
+    "completed_utc": "2026-12-09T19:17:10.652805+00:00",
+    "status": "continue",
+    "work_category": "collection",
+    "source_rows": [
+      9
+    ],
+    "detail": "Collected and verified six CDC WONDER exports covering all 12 months of 2022: 37,704 county-month suicide records across 3,142 county codes. All file sizes and SHA-256 hashes matched their receipts. Monthly suicide coverage now runs continuously from January 2018 through December 2022. Of 291 planned jobs, 94 are validated and 197 remain. The originals remain private pending Q-039; collection does not require a ruling.",
+    "elapsed_seconds": 396.001,
+    "api_calls": 3,
+    "model_cost_usd": 0.2556824,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 10.7529924,
+      "project_usd": 355.366207,
+      "remaining_usd": 89.2470076,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

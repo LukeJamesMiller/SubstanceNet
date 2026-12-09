@@ -68,22 +68,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261209T174402Z-8063765b
-- **Updated (UTC):** 2026-12-09T19:10:32.337972+00:00
-- **Completed work units:** 19
+- **Updated (UTC):** 2026-12-09T19:17:10.652805+00:00
+- **Completed work units:** 20
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 19 includes this checkpoint. Earlier publication operations: 19.
+- **Ordinary work published:** The normal checked publication for unit 20 includes this checkpoint. Earlier publication operations: 20.
 - **Run report path:** results/20261209T174402Z-8063765b.md
-- **Run API estimate:** $10.497310
-- **Project API estimate:** $355.110525
+- **Run API estimate:** $10.752992
+- **Project API estimate:** $355.366207
 
 **Reason**
 
-Seven CDC WONDER exports succeeded after the rate-limit hold, extending monthly county suicide coverage through December 2021 without a gap. The private originals contain 43,988 county-month records across 14 months; all seven file sizes and SHA-256 hashes matched their receipts. Of 291 planned jobs, 88 are validated and 203 remain. No mortality data were published. Q-039 remains open for publication only.
+Collected and verified six CDC WONDER exports covering all 12 months of 2022: 37,704 county-month suicide records across 3,142 county codes. All file sizes and SHA-256 hashes matched their receipts. Monthly suicide coverage now runs continuously from January 2018 through December 2022. Of 291 planned jobs, 94 are validated and 197 remain. The originals remain private pending Q-039; collection does not require a ruling.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $89.502690.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $89.247008.
 
 **Next action**
 
-Collect the six two-month suicide exports for 2022, retaining the 65-second minimum between job starts.
+Collect the six two-month county suicide exports for 2023, keeping at least 65 seconds between job starts.
 
 <!-- substancenet-supervisor-status:end -->
