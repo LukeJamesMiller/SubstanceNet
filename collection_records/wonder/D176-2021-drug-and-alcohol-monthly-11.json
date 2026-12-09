@@ -1,0 +1,61 @@
+{
+  "address": "https://wonder.cdc.gov/mcd-icd10-provisional.html",
+  "utc": "2026-12-09T18:18:49.813578+00:00",
+  "stage": "validated export",
+  "chromium": "141.0.7390.37",
+  "http_status": 200,
+  "destination_path": "/mcd-icd10-provisional.html",
+  "title": "Provisional Mortality Statistics, 2018 through Last Week Request",
+  "rendered_dom_sha256": "a86ef5b572e153e2866fe68364291df2c4f75a1a8b682bd4d00c65445ba2357f",
+  "form_count": 2,
+  "control_count": 20,
+  "agreement_sha256": "6536a889dcc8939a7df1c9181d352fc7b1238bf2b4be58ee7ad55eadb98d7171",
+  "clicked_utc": "2026-12-09T18:18:51.453961+00:00",
+  "agreement_reply_status": 200,
+  "agreement_reply_title": "Provisional Mortality Statistics, 2018 through Last Week Request Form",
+  "request_controls": 304,
+  "controls": {
+    "B_1": "D176.V9-level2",
+    "B_2": "D176.V1-level2",
+    "B_3": "D176.V25-level1",
+    "F_D176.V1": [
+      "2021/11"
+    ],
+    "F_D176.V25": [
+      "A",
+      "D1",
+      "D2",
+      "D3",
+      "D4"
+    ],
+    "O_export-format": "tsv",
+    "O_show_zeros": true,
+    "O_show_suppressed": true,
+    "O_change_action-Send-Export Results": true,
+    "O_show_totals": false,
+    "O_ucd": "D176.V25"
+  },
+  "query_http_status": 200,
+  "query_content_type": "text/html;charset=ISO-8859-1",
+  "downloaded_utc": "2026-12-09T18:19:08.279139+00:00",
+  "suggested_filename": "Provisional Mortality Statistics, 2018 through Last Week.tsv",
+  "file_name": "D176-2021-drug-and-alcohol-monthly-11.tsv",
+  "file_bytes": 923662,
+  "sha256": "ba6159b83b46b8757e753cb3d8328bd96382b80eda1488aa450806a2043a3d7f",
+  "columns": [
+    "Notes",
+    "Residence County (without Puerto Rico)",
+    "Residence County (without Puerto Rico) Code",
+    "Month",
+    "Month Code",
+    "UCD - Drug/Alcohol Induced",
+    "UCD - Drug/Alcohol Induced Code",
+    "Deaths",
+    "Population",
+    "Crude Rate",
+    "Crude Rate Lower 95% Confidence Interval",
+    "Crude Rate Upper 95% Confidence Interval"
+  ],
+  "rows": 6284,
+  "counties": 3142
+}
