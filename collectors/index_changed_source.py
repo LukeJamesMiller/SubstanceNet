@@ -1,5 +1,6 @@
 """Verify a changed source and update only its entries in the existing snapshot manifest."""
 from drive_original import verify_drive_original
+from release_original import verify_release_original
 from packed_handoff import verify_member
 from split_original import verify_parts
 
@@ -37,6 +38,8 @@ def index(label, row):
             original = receipt['file_name']
             if 'drive_file_id' in receipt:
                 verify_drive_original(receipt, source)
+            elif 'release_asset_id' in receipt:
+                verify_release_original(receipt, source)
             elif 'packed_original' in receipt:
                 verify_member(receipt, source)
             elif 'ordered_parts' in receipt:

@@ -1,0 +1,47 @@
+{
+  "source_row": 56,
+  "source_name": "LEHD origin-destination files",
+  "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/nh/od/nh_od_main_JT04_2017.csv.gz",
+  "request": "GET, Accept-Encoding: identity; no query",
+  "retrieved_utc": "2026-12-04T15:57:24.335969+00:00",
+  "sha256": "b567337f407d76f0b2b41e6eb942c2c58b7ccc6f03e31d838f73c495ae58d597",
+  "file_name": "nh_od_main_JT04_2017.csv.gz",
+  "file_bytes": 13589,
+  "release": "LEHD Origin-Destination Employment Statistics (LODES)\nNH (New Hampshire)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+  "status_in_source": "not stated",
+  "terms_file": {
+    "https://lehd.ces.census.gov/data/": {
+      "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+      "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+      "accepted": false
+    },
+    "https://www.census.gov/about/policies/open-gov.html": {
+      "path": "access_test/row_04/evidence/open-gov.html",
+      "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+      "accepted": false
+    }
+  },
+  "native_geography": "directed census tabulation block pair",
+  "native_time_step": "annual",
+  "coverage_start": "2017-01-01",
+  "coverage_end": "2017-12-31",
+  "collector": {
+    "name": "transfer_draft.py",
+    "commit": "338aca40bef6ed91e83e9ae10297b090235ce5e7"
+  },
+  "snapshot": "first-2025-12",
+  "manual_steps": "none",
+  "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+  "last_modified": "Fri, 31 Mar 2023 04:18:53 GMT",
+  "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/nh/od/nh_od_main_JT04_2017.csv.sha256sum",
+  "publisher_checksum_retrieved_utc": "2026-12-04T15:57:23.575095+00:00",
+  "publisher_checksum_file_sha256": "2df118bb8a15e05d1a60ce58b3589aa327befa6bd7a2767a8e52c16f25850a52",
+  "publisher_checksum_decompressed_sha256": "4a26898892d1af5efd72dfd1c062e6e71a212c0dbe7fc89e57fb485c59931971",
+  "block_pair_records": 2544,
+  "publication_status": "published Release asset",
+  "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2017/nh_od_main_JT04_2017.csv.gz",
+  "asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2017/nh_od_main_JT04_2017.csv.gz",
+  "release_asset_id": 857174762,
+  "release_published_utc": "2026-12-09T21:28:37Z",
+  "staging_path": "first-2025-12/originals/2017/nh_od_main_JT04_2017.csv.gz"
+}

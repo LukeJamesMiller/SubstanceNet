@@ -1,0 +1,47 @@
+{
+  "source_row": 56,
+  "source_name": "LEHD origin-destination files",
+  "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/fl/od/fl_od_aux_JT03_2017.csv.gz",
+  "request": "GET, Accept-Encoding: identity; no query",
+  "retrieved_utc": "2026-12-04T15:27:05.425732+00:00",
+  "sha256": "1d7d772f0396fa2f73498ab5f8acfa096cb8b0f22f5207a6c4e9ad94290239b1",
+  "file_name": "fl_od_aux_JT03_2017.csv.gz",
+  "file_bytes": 774001,
+  "release": "LEHD Origin-Destination Employment Statistics (LODES)\nFL (Florida)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+  "status_in_source": "not stated",
+  "terms_file": {
+    "https://lehd.ces.census.gov/data/": {
+      "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+      "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+      "accepted": false
+    },
+    "https://www.census.gov/about/policies/open-gov.html": {
+      "path": "access_test/row_04/evidence/open-gov.html",
+      "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+      "accepted": false
+    }
+  },
+  "native_geography": "directed census tabulation block pair",
+  "native_time_step": "annual",
+  "coverage_start": "2017-01-01",
+  "coverage_end": "2017-12-31",
+  "collector": {
+    "name": "transfer_draft.py",
+    "commit": "2bd892d22358898d716224b66f8984dfcbbe842e"
+  },
+  "snapshot": "first-2025-12",
+  "manual_steps": "none",
+  "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+  "last_modified": "Thu, 30 Mar 2023 23:25:00 GMT",
+  "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/fl/od/fl_od_aux_JT03_2017.csv.sha256sum",
+  "publisher_checksum_retrieved_utc": "2026-12-04T15:27:03.808970+00:00",
+  "publisher_checksum_file_sha256": "3bee2370a36244217d0614f2ad2f2079a444f6ace3f8265e29db0a15d8d6b80c",
+  "publisher_checksum_decompressed_sha256": "f47f534a3b2d777c4901788973687aada696960456a62398bee979c2abe1e18a",
+  "block_pair_records": 83262,
+  "publication_status": "published Release asset",
+  "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2017/fl_od_aux_JT03_2017.csv.gz",
+  "asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2017/fl_od_aux_JT03_2017.csv.gz",
+  "release_asset_id": 856791568,
+  "release_published_utc": "2026-12-09T21:28:37Z",
+  "staging_path": "first-2025-12/originals/2017/fl_od_aux_JT03_2017.csv.gz"
+}

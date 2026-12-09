@@ -1,0 +1,47 @@
+{
+  "source_row": 56,
+  "source_name": "LEHD origin-destination files",
+  "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/id/od/id_od_aux_JT00_2017.csv.gz",
+  "request": "GET, Accept-Encoding: identity; no query",
+  "retrieved_utc": "2026-12-04T15:31:49.113470+00:00",
+  "sha256": "2456f6d02171202289deeee0273d9f957f06fa3c57e6c8811b91f4da8ae06d09",
+  "file_name": "id_od_aux_JT00_2017.csv.gz",
+  "file_bytes": 311148,
+  "release": "LEHD Origin-Destination Employment Statistics (LODES)\nID (Idaho)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+  "status_in_source": "not stated",
+  "terms_file": {
+    "https://lehd.ces.census.gov/data/": {
+      "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+      "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+      "accepted": false
+    },
+    "https://www.census.gov/about/policies/open-gov.html": {
+      "path": "access_test/row_04/evidence/open-gov.html",
+      "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+      "accepted": false
+    }
+  },
+  "native_geography": "directed census tabulation block pair",
+  "native_time_step": "annual",
+  "coverage_start": "2017-01-01",
+  "coverage_end": "2017-12-31",
+  "collector": {
+    "name": "transfer_draft.py",
+    "commit": "2bd892d22358898d716224b66f8984dfcbbe842e"
+  },
+  "snapshot": "first-2025-12",
+  "manual_steps": "none",
+  "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+  "last_modified": "Fri, 31 Mar 2023 00:40:48 GMT",
+  "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/id/od/id_od_aux_JT00_2017.csv.sha256sum",
+  "publisher_checksum_retrieved_utc": "2026-12-04T15:31:47.115297+00:00",
+  "publisher_checksum_file_sha256": "a0b8f9e2f8f218bfe0a1be5b7bf397fab6aa06284867250615af57bef179fee3",
+  "publisher_checksum_decompressed_sha256": "e9e4d6062d92a9b1b286f1364ebd3c5067caff87ba93aaff89017adef3ab8c09",
+  "block_pair_records": 37967,
+  "publication_status": "published Release asset",
+  "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2017/id_od_aux_JT00_2017.csv.gz",
+  "asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2017/id_od_aux_JT00_2017.csv.gz",
+  "release_asset_id": 856988601,
+  "release_published_utc": "2026-12-09T21:28:37Z",
+  "staging_path": "first-2025-12/originals/2017/id_od_aux_JT00_2017.csv.gz"
+}

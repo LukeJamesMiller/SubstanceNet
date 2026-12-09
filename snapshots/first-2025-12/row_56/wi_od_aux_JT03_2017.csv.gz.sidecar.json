@@ -1,0 +1,47 @@
+{
+  "source_row": 56,
+  "source_name": "LEHD origin-destination files",
+  "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/wi/od/wi_od_aux_JT03_2017.csv.gz",
+  "request": "GET, Accept-Encoding: identity; no query",
+  "retrieved_utc": "2026-12-04T16:22:49.270055+00:00",
+  "sha256": "6858dcf5839fa4153919719c44b883db766d2b2d3ef0c2b447b887649e6858a8",
+  "file_name": "wi_od_aux_JT03_2017.csv.gz",
+  "file_bytes": 679788,
+  "release": "LEHD Origin-Destination Employment Statistics (LODES)\nWI (Wisconsin)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+  "status_in_source": "not stated",
+  "terms_file": {
+    "https://lehd.ces.census.gov/data/": {
+      "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+      "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+      "accepted": false
+    },
+    "https://www.census.gov/about/policies/open-gov.html": {
+      "path": "access_test/row_04/evidence/open-gov.html",
+      "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+      "accepted": false
+    }
+  },
+  "native_geography": "directed census tabulation block pair",
+  "native_time_step": "annual",
+  "coverage_start": "2017-01-01",
+  "coverage_end": "2017-12-31",
+  "collector": {
+    "name": "transfer_draft.py",
+    "commit": "1f2f0942b721cd90a020bd1d4c295bd9c490ad17"
+  },
+  "snapshot": "first-2025-12",
+  "manual_steps": "none",
+  "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+  "last_modified": "Fri, 31 Mar 2023 09:17:18 GMT",
+  "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/wi/od/wi_od_aux_JT03_2017.csv.sha256sum",
+  "publisher_checksum_retrieved_utc": "2026-12-04T16:22:47.723386+00:00",
+  "publisher_checksum_file_sha256": "9cab18c1d348e8a09dfd84ff90719288f0747059dbd7694a6b7931cefde944a2",
+  "publisher_checksum_decompressed_sha256": "d8584c2ecdf35f35f8af71c35b18bff84037133eccecaf91516c1765d8f387fc",
+  "block_pair_records": 84531,
+  "publication_status": "published Release asset",
+  "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2017/wi_od_aux_JT03_2017.csv.gz",
+  "asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2017/wi_od_aux_JT03_2017.csv.gz",
+  "release_asset_id": 857313388,
+  "release_published_utc": "2026-12-09T21:28:37Z",
+  "staging_path": "first-2025-12/originals/2017/wi_od_aux_JT03_2017.csv.gz"
+}
