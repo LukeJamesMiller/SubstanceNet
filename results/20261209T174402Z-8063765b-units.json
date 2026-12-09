@@ -288,5 +288,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 11,
+    "completed_utc": "2026-12-09T18:40:26.103364+00:00",
+    "status": "continue",
+    "work_category": "integration",
+    "source_rows": [
+      29
+    ],
+    "detail": "Published all three Q4 2025 CMS Provider of Services originals as public GitHub Release assets (352,767,462 bytes). Signed-out GitHub metadata confirmed each file\u2019s name, size, SHA-256 and public URL. The snapshot manifest and sidecars are registered and verified. Row 29 remains In progress: the native address tables still need parsing, and earlier-quarter coverage is unresolved. No action is required from Luke for these uploads.",
+    "elapsed_seconds": 103.733,
+    "api_calls": 7,
+    "model_cost_usd": 0.6263528,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 6.7731168,
+      "project_usd": 351.3863314,
+      "remaining_usd": 93.2268832,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

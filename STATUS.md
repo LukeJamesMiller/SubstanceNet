@@ -68,22 +68,22 @@ The [Drive listing](collection_records/drive/visible-files.json) contains 50 vis
 
 - **State:** running
 - **Run:** 20261209T174402Z-8063765b
-- **Updated (UTC):** 2026-12-09T18:38:39.150960+00:00
-- **Completed work units:** 10
+- **Updated (UTC):** 2026-12-09T18:40:26.103364+00:00
+- **Completed work units:** 11
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 10 includes this checkpoint. Earlier publication operations: 10.
+- **Ordinary work published:** The normal checked publication for unit 11 includes this checkpoint. Earlier publication operations: 11.
 - **Run report path:** results/20261209T174402Z-8063765b.md
-- **Run API estimate:** $6.146764
-- **Project API estimate:** $350.759979
+- **Run API estimate:** $6.773117
+- **Project API estimate:** $351.386331
 
 **Reason**
 
-Staged and verified 48 original 2020 LEHD files for Nebraska, New Hampshire, New Jersey, and New Mexico. They contain 20,080,207 native block-pair records and total 121,573,369 compressed bytes. All publisher checksum and record-format checks passed. Overall, 2,184 of 4,764 inventoried files are staged; none are counted as published. The forwarded GitHub credential successfully read repository metadata, but asset upload remains untested.
+Published all three Q4 2025 CMS Provider of Services originals as public GitHub Release assets (352,767,462 bytes). Signed-out GitHub metadata confirmed each file’s name, size, SHA-256 and public URL. The snapshot manifest and sidecars are registered and verified. Row 29 remains In progress: the native address tables still need parsing, and earlier-quarter coverage is unresolved. No action is required from Luke for these uploads.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $93.853236.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $93.226883.
 
 **Next action**
 
-Upload a staged row 29 CMS Provider of Services original and verify its Release asset size and SHA-256 while CDC WONDER is cooling down. Nevada is the next 2020 LEHD workplace.
+Publish and verify the staged 2017 and 2018 CMS Medicare Part D prescriber originals under Q-030 while the CDC WONDER cooldown remains in effect.
 
 <!-- substancenet-supervisor-status:end -->
