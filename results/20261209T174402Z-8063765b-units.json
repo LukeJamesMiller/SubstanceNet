@@ -1053,5 +1053,35 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 37,
+    "completed_utc": "2026-12-09T21:06:28.481820+00:00",
+    "status": "continue",
+    "work_category": "collection",
+    "source_rows": [
+      9,
+      56
+    ],
+    "detail": "Registered eight CDC WONDER annual exports for overdose deaths involving methadone (T40.3), covering 25,136 county-year records from 2018 through 2025. All eight original hashes matched their sidecars. The exports preserve 5,850 suppressed death counts and 18,738 explicit zeros. Records are final through 2024 and provisional for 2025. Row 9 now has 192 of 291 planned exports; monthly methadone exports and derived tables remain outstanding. For row 56, 48 verified workplace files were added to the unpublished 2017 LEHD draft Release, bringing it to 456 of 600 assets. No action is required from Luke.",
+    "elapsed_seconds": 513.984,
+    "api_calls": 4,
+    "model_cost_usd": 0.3341268,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 19.0346648,
+      "project_usd": 363.6478794,
+      "remaining_usd": 80.9653352,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
