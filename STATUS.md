@@ -68,22 +68,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261209T174402Z-8063765b
-- **Updated (UTC):** 2026-12-09T20:31:42.920776+00:00
-- **Completed work units:** 32
+- **Updated (UTC):** 2026-12-09T20:36:11.458831+00:00
+- **Completed work units:** 33
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 32 includes this checkpoint. Earlier publication operations: 33.
+- **Ordinary work published:** The normal checked publication for unit 33 includes this checkpoint. Earlier publication operations: 34.
 - **Run report path:** results/20261209T174402Z-8063765b.md
-- **Run API estimate:** $16.531156
-- **Project API estimate:** $361.144371
+- **Run API estimate:** $17.441808
+- **Project API estimate:** $362.055023
 
 **Reason**
 
-Registered six provisional CDC WONDER exports for July–December 2025. Their 37,704 rows preserve 13,337 suppressed death counts and 23,186 explicit zeros. All six original hashes matched their sidecars. Annual and monthly county exports now cover overdose deaths, alcohol-induced deaths, and suicides throughout 2018–2025. Of 291 planned mortality jobs, 160 have registered originals; drug-specific series, 2017 exports, and derived tables remain outstanding. Uploaded and verified 24 Minnesota and Missouri LEHD files, bringing the unpublished 2017 draft to 288 of 600 files. No owner action is required.
+Registered four CDC WONDER annual any-opioid exports for 2018–2021. The 12,568 county-year rows preserve 5,765 suppressed death counts and 3,394 explicit zeros. Each export confirmed the six requested opioid codes and four underlying overdose categories. All four staged TSV hashes matched their sidecars. Row 9 now has 164 of 291 jobs registered. Uploaded 24 verified Mississippi and Montana files to the unpublished 2017 LEHD draft Release, bringing it to 312 of 600 assets. No owner action is required.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $83.468844.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $82.558192.
 
 **Next action**
 
-Implement and validate the 2018 annual any-opioid query, checking both the underlying overdose categories and the multiple-cause opioid codes. Continue uploading staged 2017 LEHD files.
+Collect the 2022–2025 annual any-opioid exports at the reduced request frequency and continue uploading the remaining 288 staged 2017 LEHD assets.
 
 <!-- substancenet-supervisor-status:end -->
