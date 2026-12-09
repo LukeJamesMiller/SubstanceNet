@@ -68,22 +68,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261209T174402Z-8063765b
-- **Updated (UTC):** 2026-12-09T20:05:25.506463+00:00
-- **Completed work units:** 28
+- **Updated (UTC):** 2026-12-09T20:12:16.550847+00:00
+- **Completed work units:** 29
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 28 includes this checkpoint. Earlier publication operations: 29.
+- **Ordinary work published:** The normal checked publication for unit 29 includes this checkpoint. Earlier publication operations: 30.
 - **Run report path:** results/20261209T174402Z-8063765b.md
-- **Run API estimate:** $14.985264
-- **Project API estimate:** $359.598479
+- **Run API estimate:** $15.310532
+- **Project API estimate:** $359.923746
 
 **Reason**
 
-Registered six CDC WONDER exports for July–December 2023. Monthly county coverage for overdose and alcohol-induced deaths is now continuous from January 2018 through June 2024, with the outcomes kept separate. All six original file hashes matched their sidecars. Of 291 planned mortality exports, 136 are registered and 149 remain. Uploaded and verified 24 Indiana and Kansas LEHD files, bringing the unpublished 2017 draft Release to 192 of 600 assets. No action is required from Luke.
+Registered six CDC WONDER monthly exports for January–June 2024. They contain 37,704 county-month-outcome rows, with overdose and alcohol-induced deaths kept separate. All six original file hashes matched their sidecars. Monthly coverage now extends continuously from January 2018 through June 2024; 142 of 291 planned mortality exports are registered. Uploaded and verified 24 Kentucky and Louisiana LEHD files, bringing the unpublished 2017 draft Release to 216 of 600 assets. No action is required from Luke.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $85.014736.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $84.689468.
 
 **Next action**
 
-Collect January–June 2024 monthly overdose and alcohol-induced deaths at the established request interval, and continue uploading verified 2017 LEHD files to the draft Release.
+Collect July–December 2024 monthly overdose and alcohol-induced deaths at the established request interval. Continue uploading verified 2017 LEHD files to the draft Release.
 
 <!-- substancenet-supervisor-status:end -->
