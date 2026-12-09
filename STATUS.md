@@ -68,22 +68,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261209T174402Z-8063765b
-- **Updated (UTC):** 2026-12-09T19:50:39.464663+00:00
-- **Completed work units:** 25
+- **Updated (UTC):** 2026-12-09T19:52:22.328388+00:00
+- **Completed work units:** 26
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 25 includes this checkpoint. Earlier publication operations: 26.
+- **Ordinary work published:** The normal checked publication for unit 26 includes this checkpoint. Earlier publication operations: 27.
 - **Run report path:** results/20261209T174402Z-8063765b.md
-- **Run API estimate:** $13.207311
-- **Project API estimate:** $357.820526
+- **Run API estimate:** $14.059081
+- **Project API estimate:** $358.672295
 
 **Reason**
 
-Fixed the failed push by merging Luke’s concurrent Q-039 ruling without rewriting history. Checked publication succeeded at b27a963f. Verified that the published branch contains both the collection commit and the owner ruling. All six July–December 2022 mortality exports still match their recorded sizes and SHA-256 hashes. The unpublished 2017 LEHD draft still contains 144 assets totaling 861,563,164 bytes. No downloads were repeated.
+Registered 124 unchanged CDC WONDER exports in snapshot commit becf92b2: 100,206,880 bytes and 754,080 rows. All 124 Git payloads matched their original SHA-256 hashes. The files retain 298,584 suppressed death counts and 409,022 explicit zeros under Q-039. Annual overdose, alcohol and suicide coverage spans 2018–2025. Monthly suicide coverage spans the same period; monthly overdose and alcohol coverage runs through December 2022. Of 291 collection jobs, 167 remain. No action is required from Luke.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $86.792689.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $85.940919.
 
 **Next action**
 
-Register and publish the 124 staged CDC WONDER originals under Q-039, preserving explicit zeros and source suppression. Then resume monthly collection from January 2023 and continue the 2017 LEHD draft uploads.
+Collect January–June 2023 monthly overdose and alcohol exports at the established request pace, and continue uploading staged 2017 LEHD originals to the draft Release.
 
 <!-- substancenet-supervisor-status:end -->
