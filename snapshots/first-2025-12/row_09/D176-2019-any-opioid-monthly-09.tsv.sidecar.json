@@ -1,0 +1,52 @@
+{
+  "source_row": 9,
+  "source_name": "CDC WONDER multiple cause of death",
+  "source_address": "https://wonder.cdc.gov/mcd-icd10-provisional.html",
+  "request": {
+    "B_1": "D176.V9-level2",
+    "B_2": "D176.V1-level2",
+    "B_3": "*None*",
+    "F_D176.V1": [
+      "2019/09",
+      "2019/10"
+    ],
+    "F_D176.V25": [
+      "D1",
+      "D2",
+      "D3",
+      "D4"
+    ],
+    "O_export-format": "tsv",
+    "O_mcd": "D176.V13",
+    "V_D176.V13": "T40.0\nT40.1\nT40.2\nT40.3\nT40.4\nT40.6",
+    "O_show_zeros": true,
+    "O_show_suppressed": true,
+    "O_change_action-Send-Export Results": true,
+    "O_show_totals": false,
+    "O_ucd": "D176.V25"
+  },
+  "retrieved_utc": "2026-12-09T21:53:50.011002+00:00",
+  "sha256": "f7b76de1b996d106e59f3d2f7361fb74d97a4cc6c91bf045129b8864e0e24553",
+  "file_name": "D176-2019-any-opioid-monthly-09.tsv",
+  "file_bytes": 743454,
+  "release": "Provisional Mortality Statistics, 2018 through Last Week",
+  "status_in_source": "final",
+  "terms_file": {
+    "path": "collection_records/wonder/d176-agreement.txt",
+    "sha256": "6536a889dcc8939a7df1c9181d352fc7b1238bf2b4be58ee7ad55eadb98d7171",
+    "accepted_utc": "2026-12-09T21:53:38.875118+00:00"
+  },
+  "native_geography": "US county of residence excluding Puerto Rico",
+  "native_time_step": "monthly",
+  "coverage_start": "2019-09",
+  "coverage_end": "2019-10",
+  "collector": {
+    "name": "collectors/wonder_browser.py",
+    "commit": "7712cce00914e4f7b4cc845bd3f1ab50f96867f2",
+    "browser_receipt": "collection_records/wonder/D176-2019-any-opioid-monthly-09.json",
+    "receipt_commit": "74382f4ba5faaa4aa44fea89498af00225eb8d6c"
+  },
+  "snapshot": "first-2025-12",
+  "manual_steps": "None",
+  "notes": "Public browser entry and selected controls recorded. See original footer for query settings, citations and caveats. Q-039 applies."
+}

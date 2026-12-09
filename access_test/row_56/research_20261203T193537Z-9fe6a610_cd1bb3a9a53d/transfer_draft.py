@@ -338,6 +338,9 @@ class ReleaseService:
             require(response.status in expected, f'GitHub {method} to {host} returned HTTP {response.status}; stop')
             payload = response.read(METADATA_LIMIT + 1)
             require(len(payload) <= METADATA_LIMIT, 'GitHub metadata response exceeds limit')
+            if response.status == 204:
+                require(not payload, 'Unexpected response body for HTTP 204')
+                return {'status': 204}
             result = json.loads(payload)
             if response.status == 404:
                 return {'status': response.status}
