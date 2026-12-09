@@ -68,22 +68,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261209T174402Z-8063765b
-- **Updated (UTC):** 2026-12-09T23:01:51.956027+00:00
-- **Completed work units:** 50
+- **Updated (UTC):** 2026-12-09T23:08:37.278298+00:00
+- **Completed work units:** 51
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 50 includes this checkpoint. Earlier publication operations: 51.
+- **Ordinary work published:** The normal checked publication for unit 51 includes this checkpoint. Earlier publication operations: 52.
 - **Run report path:** results/20261209T174402Z-8063765b.md
-- **Run API estimate:** $25.567900
-- **Project API estimate:** $370.181114
+- **Run API estimate:** $25.873617
+- **Project API estimate:** $370.486832
 
 **Reason**
 
-Row 9 registered six final CDC WONDER exports covering every month of 2019: 37,704 county-month heroin observations, with 5,331 suppressed counts and 32,182 explicit zeros preserved. All six staged hashes matched their sidecars. Monthly heroin coverage now spans 2018–2019; 276 of 371 planned mortality jobs have registered originals. Row 56 uploaded 48 verified LEHD originals to the unpublished 2018 draft, bringing it to 516 of 600 assets. Neither source requires action from Luke.
+Row 9 registered six final CDC WONDER exports for 2020, extending monthly heroin mortality coverage from January 2018 through December 2020. The new files contain 37,704 county-month observations and preserve 5,157 suppressed counts and 32,375 explicit zeros. All six hashes matched their sidecars. Of 371 planned mortality jobs, 282 have registered originals and 89 remain. Row 56 added 48 verified assets to the unpublished 2018 LEHD draft; 564 of 600 are now uploaded. No action is required from Luke.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $74.432100.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $74.126383.
 
 **Next action**
 
-Collect the six 2020 monthly heroin exports at the established request interval and continue uploading the remaining 36 staged assets to the 2018 LEHD draft.
+Collect the six 2021 monthly heroin exports at the established request interval. Upload the remaining 36 LEHD assets, verify the complete 2018 roster, and publish the Release if all checks pass.
 
 <!-- substancenet-supervisor-status:end -->
