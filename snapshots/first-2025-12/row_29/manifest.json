@@ -1,0 +1,33 @@
+{
+  "snapshot": "first-2025-12",
+  "end_month": "2025-12",
+  "snapshot_date": "2026-12-03",
+  "files": {
+    "Hospital_and_other.DATA.Q4_2025.csv.sidecar.json": "526fb71288c21aedc68daa5fc7ac22e02c25152b69a68638147c5947f0bd6688",
+    "POS_File_iQIES_Q4_2025.csv.sidecar.json": "213f947b769d2c6dee1167844dc774321d4b07a170c0715b5996b927edd1b885",
+    "POS_CLIA_Q4_2025.csv.sidecar.json": "ab9946e0f590cb13b746b2c1c2b8a5ad8db15d23ad3f1e6f8e88bf6f7a52a0c1"
+  },
+  "external_originals": {
+    "Hospital_and_other.DATA.Q4_2025.csv": {
+      "release_asset_id": 856716459,
+      "asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/first-2025-12-pos-qies-2025-10-01/Hospital_and_other.DATA.Q4_2025.csv",
+      "file_bytes": 51436939,
+      "sha256": "32b84da5c1ec9737d9f62dc4e1d397e9c60b78051d971048d899a005c6b8841e",
+      "source_address": "https://data.cms.gov/sites/default/files/2026-01/c500f848-83b3-4f29-a677-562243a2f23b/Hospital_and_other.DATA.Q4_2025.csv"
+    },
+    "POS_File_iQIES_Q4_2025.csv": {
+      "release_asset_id": 856716782,
+      "asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/first-2025-12-pos-iqies-2025-10-01/POS_File_iQIES_Q4_2025.csv",
+      "file_bytes": 84037163,
+      "sha256": "8bae9ae47f4f9095b0befcbf675873ca70929079314e0727027de0a56c1d2bc2",
+      "source_address": "https://data.cms.gov/sites/default/files/2026-01/ae2f97b6-19d8-4d61-9f46-60c383369d64/POS_File_iQIES_Q4_2025.csv"
+    },
+    "POS_CLIA_Q4_2025.csv": {
+      "release_asset_id": 856717220,
+      "asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/first-2025-12-pos-clia-2025-10-01/POS_CLIA_Q4_2025.csv",
+      "file_bytes": 217293360,
+      "sha256": "159eaa366b64979cba282ab1104c88b4790dac5fe833d15e4fb4beebf65c2002",
+      "source_address": "https://data.cms.gov/sites/default/files/2026-06/6d3223d7-b015-4400-8e38-34f4d596e7d8/POS_CLIA_Q4_2025.csv"
+    }
+  }
+}

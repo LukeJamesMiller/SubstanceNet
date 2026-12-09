@@ -1,6 +1,7 @@
 """Index every file in a snapshot, checking source inventories before writing."""
 
 from drive_original import verify_drive_original
+from release_original import verify_release_original
 from packed_handoff import verify_member
 from split_original import verify_parts
 
@@ -37,6 +38,8 @@ def index_snapshot(label):
                 assert all(value not in (None, '', [], {}) for value in sidecar.values())
                 if 'drive_file_id' in sidecar:
                     verify_drive_original(sidecar, metadata)
+                elif 'release_asset_id' in sidecar:
+                    verify_release_original(sidecar, metadata)
                 elif 'packed_original' in sidecar:
                     verify_member(sidecar, metadata)
                 elif 'ordered_parts' in sidecar:
