@@ -10,7 +10,7 @@ Do not supply another GitHub token under [Q-038](QUESTIONS.md#q-038-ruled) or co
 
 ## Next agent actions
 
-Continue D176 monthly heroin exports for 2022. Keep the reduced request frequency. Begin uploading the staged 2019 LEHD originals. Hold New York 2020 staging until the free-space check passes. Use the authorized Drive links to inspect recovery files. For QCEW, locate the missing 2023 file and predecessor, and continue parsing the eight registered archives in bounded batches. Continue staged-file parsing and the 2020 LEHD inventory independently. Check free disk space when planning the next bulk download.
+Continue D176 monthly heroin exports for 2022. Keep the reduced request frequency. Begin uploading the staged 2019 LEHD originals. Migrate the bulk staging directory to `/mnt/substancenet_data` at the next checkpoint under owner revision `18e89c06`. Verify filenames, permissions and hashes before removing any old copy. Resume New York 2020 only after checking the reserve on the staging filesystem. Use the authorized Drive links to inspect recovery files. For QCEW, locate the missing 2023 file and predecessor, and continue parsing the eight registered archives in bounded batches. Continue staged-file parsing and the 2020 LEHD inventory independently. Check free disk space when planning the next bulk download.
 
 ## Collection in progress
 
