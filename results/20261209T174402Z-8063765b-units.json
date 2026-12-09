@@ -433,5 +433,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 16,
+    "completed_utc": "2026-12-09T18:56:00.124546+00:00",
+    "status": "continue",
+    "work_category": "collection",
+    "source_rows": [
+      56
+    ],
+    "detail": "Uploaded 24 Colorado and Connecticut 2017 LEHD originals (83,339,413 bytes). All 24 matched their staging manifests and GitHub-reported SHA-256 digests. The annual draft Release now holds 72 of 600 originals; none is public. No owner action is needed for this batch.",
+    "elapsed_seconds": 206.045,
+    "api_calls": 3,
+    "model_cost_usd": 0.237786,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 9.4188584,
+      "project_usd": 354.032073,
+      "remaining_usd": 90.5811416,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
