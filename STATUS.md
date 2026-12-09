@@ -69,22 +69,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261209T232920Z-5be5a609
-- **Updated (UTC):** 2026-12-09T23:47:16.602888+00:00
-- **Completed work units:** 3
+- **Updated (UTC):** 2026-12-09T23:51:17.518244+00:00
+- **Completed work units:** 4
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 3 includes this checkpoint. Earlier publication operations: 3.
+- **Ordinary work published:** The normal checked publication for unit 4 includes this checkpoint. Earlier publication operations: 4.
 - **Run report path:** results/20261209T232920Z-5be5a609.md
-- **Run API estimate:** $7.074745
-- **Project API estimate:** $381.239381
+- **Run API estimate:** $9.715343
+- **Project API estimate:** $383.879978
 
 **Reason**
 
-Staged and verified the 2012–2016 ACS geography archive. It identifies 3,220 counties and equivalents, including 78 in Puerto Rico; it contains no estimates and is not yet published. Registered 68 more 2017 QCEW area files after reconstructing all 252,416 records. QCEW now covers 214 of 4,427 files for 2017. Launched the first 12-asset 2019 LEHD draft upload; no assets from that batch are counted as published. No action is required from Luke.
+Registered the January–February 2023 CDC WONDER heroin export: 6,284 county-month records, with all 354 suppressed counts and 5,920 explicit zeros preserved. The snapshot now contains 295 of 371 planned exports. Verified 12 Alabama 2019 LEHD draft assets totaling 39,664,237 bytes; none is published. Corrected a local receipt-path failure before resuming uploads. No action is required from Luke.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $92.925255.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $90.284657.
 
 **Next action**
 
-Review the private WONDER launcher before starting the paced 2023 heroin exports. Verify the LEHD draft receipt and integrate completed QCEW and ACS batches independently.
+Review and integrate the completed 2017 Medicare Part D parser output and the next QCEW partitions. Continue the private CDC WONDER and LEHD batches, registering only verified results.
 
 <!-- substancenet-supervisor-status:end -->

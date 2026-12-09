@@ -104,5 +104,41 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 4,
+    "completed_utc": "2026-12-09T23:51:17.518244+00:00",
+    "status": "continue",
+    "work_category": "mixed",
+    "source_rows": [
+      9,
+      18,
+      26,
+      56
+    ],
+    "detail": "Registered the January\u2013February 2023 CDC WONDER heroin export: 6,284 county-month records, with all 354 suppressed counts and 5,920 explicit zeros preserved. The snapshot now contains 295 of 371 planned exports. Verified 12 Alabama 2019 LEHD draft assets totaling 39,664,237 bytes; none is published. Corrected a local receipt-path failure before resuming uploads. No action is required from Luke.",
+    "elapsed_seconds": 231.246,
+    "api_calls": 61,
+    "model_cost_usd": 2.6405975,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 500.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 9.7153427,
+      "project_usd": 383.8799781,
+      "remaining_usd": 90.28465729999999,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
