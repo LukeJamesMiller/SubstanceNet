@@ -67,18 +67,18 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 ## Supervisor Status
 
 - **State:** failed
-- **Run:** 20261209T174402Z-8063765b
-- **Updated (UTC):** 2026-12-09T23:24:23.204444+00:00
-- **Completed work units:** 52
+- **Run:** 20261209T232530Z-40a96ea8
+- **Updated (UTC):** 2026-12-09T23:25:30.418248+00:00
+- **Completed work units:** 0
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** 55 project publication operation(s) completed. Unfinished changes, if any, remain local.
-- **Run report path:** results/20261209T174402Z-8063765b.md
-- **Run API estimate:** $27.312241
+- **Ordinary work published:** No model work ran in this invocation.
+- **Run report path:** results/20261209T232530Z-40a96ea8.md
+- **Run API estimate:** $0.000000
 - **Project API estimate:** $371.925455
 
 **Reason**
 
-Interrupted by the operator. Inspect pending API charges and unfinished files before resuming.
+BudgetExceeded: API charge remains unknown. Reconcile pending request(s) before starting another call: 8d80886b2a554ac3a1e58126b90836c7
 
 **Next action**
 
