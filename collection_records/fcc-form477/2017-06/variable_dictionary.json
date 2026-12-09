@@ -1,0 +1,121 @@
+[
+  {
+    "name": "logrecno",
+    "publisher_label": "Logical Record Number",
+    "publisher_definition": "A logical record number created to relate the broadband deployment tables to the Imputations Table",
+    "publisher_data_type": "number",
+    "unit": null
+  },
+  {
+    "name": "provider_id",
+    "publisher_label": "Provider ID",
+    "publisher_definition": "\t\nfiling number (assigned by FCC)",
+    "publisher_data_type": "text",
+    "unit": null
+  },
+  {
+    "name": "frn",
+    "publisher_label": "FRN",
+    "publisher_definition": "FCC registration number",
+    "publisher_data_type": "text",
+    "unit": null
+  },
+  {
+    "name": "providername",
+    "publisher_label": "Provider Name",
+    "publisher_definition": "Provider name",
+    "publisher_data_type": "text",
+    "unit": null
+  },
+  {
+    "name": "dbaname",
+    "publisher_label": "DBA Name",
+    "publisher_definition": "\"Doing business as\" name. If the DBA Name field as filed contained no information that could be used to identify the provider, we replaced it with the Provider Name field.",
+    "publisher_data_type": "text",
+    "unit": null
+  },
+  {
+    "name": "holdingcompanyname",
+    "publisher_label": "Holding Company Name",
+    "publisher_definition": "\t\nHolding company name (as filed on Form 477)",
+    "publisher_data_type": "text",
+    "unit": null
+  },
+  {
+    "name": "hoconum",
+    "publisher_label": "Holding Company Number",
+    "publisher_definition": "Holding company number (assigned by FCC)",
+    "publisher_data_type": "number",
+    "unit": null
+  },
+  {
+    "name": "hocofinal",
+    "publisher_label": "Holding Company Final",
+    "publisher_definition": "Holding company name (attribution by FCC)",
+    "publisher_data_type": "text",
+    "unit": null
+  },
+  {
+    "name": "stateabbr",
+    "publisher_label": "State",
+    "publisher_definition": "2-letter state abbreviation used by the US Postal Service",
+    "publisher_data_type": "text",
+    "unit": null
+  },
+  {
+    "name": "blockcode",
+    "publisher_label": "Census Block FIPS Code",
+    "publisher_definition": "15-digit census block code used in the 2010 US Census. A provider that reports deployment of a particular technology and bandwidth in a particular census block may not necessarily offer that particular service everywhere in the census block. Accordingly, a list of providers deployed in a census block does not necessarily reflect the number of choices available to any particular household or business location in that block, and the number of such providers in the census block does not purport to measure competition.",
+    "publisher_data_type": "text",
+    "unit": null
+  },
+  {
+    "name": "techcode",
+    "publisher_label": "Technology Code",
+    "publisher_definition": "2-digit code indicating the Technology of Transmission used to offer broadband service. 10=Asymetrical xDSL | 11=ADSL2 | 12=VDSL | 20=Symetrical xDSL | 30=Other Copper Wireline | 40=Cable Modem | 41=Cable Modem-DOCSIS1,1.1, and 2.0 | 42=Cable Modem-DOCSIS 3.0 | 43=Cable Modem-DOCSIS 3.1 | 50=Optical Carrier/Fiber to the End User | 60=Satellite | 70=Terrestrial Fixed Wireless | 90=Electric Power Line | 0=All Other",
+    "publisher_data_type": "number",
+    "unit": null
+  },
+  {
+    "name": "consumer",
+    "publisher_label": "Consumer",
+    "publisher_definition": "(0/1) where 1 = Provider can or does offer consumer/mass market/residential service in the block. If indicator=1 and both bandwidths were 0, the indicator was changed to 0. If indicator=0 and both bandwidths were nonzero, the indictor was changed to 1. If indicator=0 and one of the bandwidths was zero, nonzero bandwidths were changed to 0.",
+    "publisher_data_type": "number",
+    "unit": null
+  },
+  {
+    "name": "maxaddown",
+    "publisher_label": "Max Advertised Downstream Speed (mbps)",
+    "publisher_definition": "Maximum advertised downstream speed/bandwidth offered by the provider in the block for Consumer service. IF <1 Mbps, we left the data unchanged. IF >=1 and <2 Mbps, we rounded to the nearest tenth. IF >=2 and <10 Mbps, we truncated to the nearest integer. IF >=10 and <1000 Mbps, we rounded to the nearest integer. IF >=1000 Mbps, the published bandwidth =1000 Mbps. IF =256 or 512 or 768 Mbps, we assumed the number should have been reported in kbps and divided by 1000.",
+    "publisher_data_type": "number",
+    "unit": "Mbps"
+  },
+  {
+    "name": "maxadup",
+    "publisher_label": "Max Advertised Upstream Speed (mbps)",
+    "publisher_definition": "Maximum advertised upstream speed/bandwidth offered by the provider in the block for Consumer service. IF <1 Mbps, we left the data unchanged. IF >=1 and <2 Mbps, we rounded to the nearest tenth. IF >=2 and <10 Mbps, we truncated to the nearest integer. IF >=10 and <1000 Mbps, we rounded to the nearest integer. IF >=1000 Mbps, the published bandwidth =1000 Mbps. IF =256 or 512 or 768 Mbps, we assumed the number should have been reported in kbps and divided by 1000.",
+    "publisher_data_type": "number",
+    "unit": "Mbps"
+  },
+  {
+    "name": "business",
+    "publisher_label": "Business",
+    "publisher_definition": "(0/1) where 1 = Provider can or does offer business/government service in the block. If indicator=0 and both bandwidths were nonzero, the indictor was changed to 1. If indicator=0 and one of the bandwidths was zero, the nonzero bandwidth was changed to 0.",
+    "publisher_data_type": "number",
+    "unit": null
+  },
+  {
+    "name": "maxcirdown",
+    "publisher_label": "Max CIR Downstream Speed (mbps)",
+    "publisher_definition": "Maximum contractual downstream bandwidth offered by the provider in the block for Business service (filer directed to report 0 if the contracted service is sold on a \"best efforts\" basis without a guaranteed data-throughput rate). IF <1 Mbps, we left the data unchanged. IF >=1 and <2 Mbps, we rounded to the nearest tenth. IF >=2 and <10 Mbps, we truncated to the nearest integer. IF >=10 and <1000 Mbps, we rounded to the nearest integer. IF >=1000 Mbps, the published bandwidth =1000 Mbps. IF =256 or 512 or 768 Mbps, we assumed the number should have been reported in kbps and divided by 1000.",
+    "publisher_data_type": "number",
+    "unit": "Mbps"
+  },
+  {
+    "name": "maxcirup",
+    "publisher_label": "Max CIR Upstream Speed (mbps)",
+    "publisher_definition": "Maximum contractual upstream bandwidth offered by the provider in the block for Business service (filer directed to report 0 if the contracted service is sold on a \"best efforts\" basis without a guaranteed data-throughput rate). IF <1 Mbps, we left the data unchanged. IF >=1 and <2 Mbps, we rounded to the nearest tenth. IF >=2 and <10 Mbps, we truncated to the nearest integer. IF >=10 and <1000 Mbps, we rounded to the nearest integer. IF >=1000 Mbps, the published bandwidth =1000 Mbps. IF =256 or 512 or 768 Mbps, we assumed the number should have been reported in kbps and divided by 1000.",
+    "publisher_data_type": "number",
+    "unit": "Mbps"
+  }
+]

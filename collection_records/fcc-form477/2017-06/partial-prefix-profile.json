@@ -1,0 +1,296 @@
+{
+  "rows": 1000000,
+  "leading_zero_block_rows": 136507,
+  "malformed_block_rows": 0,
+  "malformed_state_rows": 0,
+  "state_rows": {
+    "IN": 11426,
+    "TX": 28032,
+    "WI": 52811,
+    "IL": 96894,
+    "OH": 32169,
+    "NM": 2417,
+    "NJ": 131945,
+    "KY": 8370,
+    "AR": 4521,
+    "CO": 47848,
+    "WA": 93762,
+    "CA": 54982,
+    "PR": 72705,
+    "MS": 10511,
+    "OK": 35878,
+    "MO": 13706,
+    "UT": 47177,
+    "CT": 1148,
+    "NC": 12855,
+    "ME": 3896,
+    "AK": 13206,
+    "ID": 34556,
+    "MI": 6027,
+    "WY": 4141,
+    "OR": 10486,
+    "NV": 11062,
+    "PA": 31512,
+    "ND": 12471,
+    "VA": 4192,
+    "AL": 4467,
+    "NH": 2278,
+    "NY": 16403,
+    "SC": 8237,
+    "KS": 8242,
+    "AZ": 10335,
+    "IA": 9701,
+    "LA": 1065,
+    "DC": 329,
+    "NE": 6855,
+    "FL": 6119,
+    "MN": 3904,
+    "GA": 13055,
+    "TN": 3429,
+    "WV": 3009,
+    "SD": 4999,
+    "MA": 1820,
+    "MT": 912,
+    "MD": 3439,
+    "VT": 429,
+    "DE": 126,
+    "RI": 94,
+    "HI": 38,
+    "VI": 9
+  },
+  "state_to_fips_prefixes": {
+    "IN": [
+      "18"
+    ],
+    "TX": [
+      "48"
+    ],
+    "WI": [
+      "55"
+    ],
+    "IL": [
+      "17"
+    ],
+    "OH": [
+      "39"
+    ],
+    "NM": [
+      "35"
+    ],
+    "NJ": [
+      "34"
+    ],
+    "KY": [
+      "21"
+    ],
+    "AR": [
+      "05"
+    ],
+    "CO": [
+      "08"
+    ],
+    "WA": [
+      "53"
+    ],
+    "CA": [
+      "06"
+    ],
+    "PR": [
+      "72"
+    ],
+    "MS": [
+      "28"
+    ],
+    "OK": [
+      "40"
+    ],
+    "MO": [
+      "29"
+    ],
+    "UT": [
+      "49"
+    ],
+    "CT": [
+      "09"
+    ],
+    "NC": [
+      "37"
+    ],
+    "ME": [
+      "23"
+    ],
+    "AK": [
+      "02"
+    ],
+    "ID": [
+      "16"
+    ],
+    "MI": [
+      "26"
+    ],
+    "WY": [
+      "56"
+    ],
+    "OR": [
+      "41"
+    ],
+    "NV": [
+      "32"
+    ],
+    "PA": [
+      "42"
+    ],
+    "ND": [
+      "38"
+    ],
+    "VA": [
+      "51"
+    ],
+    "AL": [
+      "01"
+    ],
+    "NH": [
+      "33"
+    ],
+    "NY": [
+      "36"
+    ],
+    "SC": [
+      "45"
+    ],
+    "KS": [
+      "20"
+    ],
+    "AZ": [
+      "04"
+    ],
+    "IA": [
+      "19"
+    ],
+    "LA": [
+      "22"
+    ],
+    "DC": [
+      "11"
+    ],
+    "NE": [
+      "31"
+    ],
+    "FL": [
+      "12"
+    ],
+    "MN": [
+      "27"
+    ],
+    "GA": [
+      "13"
+    ],
+    "TN": [
+      "47"
+    ],
+    "WV": [
+      "54"
+    ],
+    "SD": [
+      "46"
+    ],
+    "MA": [
+      "25"
+    ],
+    "MT": [
+      "30"
+    ],
+    "MD": [
+      "24"
+    ],
+    "VT": [
+      "50"
+    ],
+    "DE": [
+      "10"
+    ],
+    "RI": [
+      "44"
+    ],
+    "HI": [
+      "15"
+    ],
+    "VI": [
+      "78"
+    ]
+  },
+  "malformed_frn_rows": 0,
+  "leading_zero_frn_rows": 1000000,
+  "technology_rows": {
+    "10": 29097,
+    "70": 545843,
+    "42": 62143,
+    "30": 104049,
+    "11": 40698,
+    "50": 170812,
+    "41": 6386,
+    "40": 2616,
+    "12": 20968,
+    "60": 12164,
+    "20": 5153,
+    "0": 11,
+    "43": 55,
+    "90": 5
+  },
+  "blank_cells": {
+    "logrecno": 0,
+    "provider_id": 0,
+    "frn": 0,
+    "providername": 0,
+    "dbaname": 0,
+    "holdingcompanyname": 0,
+    "hoconum": 0,
+    "hocofinal": 0,
+    "stateabbr": 0,
+    "blockcode": 0,
+    "techcode": 0,
+    "consumer": 0,
+    "maxaddown": 0,
+    "maxadup": 0,
+    "business": 0,
+    "maxcirdown": 0,
+    "maxcirup": 0
+  },
+  "comma_grouped_speed_cells": {
+    "maxcirdown": 403221,
+    "maxcirup": 402280,
+    "maxaddown": 46134,
+    "maxadup": 21157
+  },
+  "non_decimal_speed_cells": {},
+  "non_binary_indicator_cells": {},
+  "header": [
+    "Logical Record Number",
+    "Provider ID",
+    "FRN",
+    "Provider Name",
+    "DBA Name",
+    "Holding Company Name",
+    "Holding Company Number",
+    "Holding Company Final",
+    "State",
+    "Census Block FIPS Code",
+    "Technology Code",
+    "Consumer",
+    "Max Advertised Downstream Speed (mbps)",
+    "Max Advertised Upstream Speed (mbps)",
+    "Business",
+    "Max CIR Downstream Speed (mbps)",
+    "Max CIR Upstream Speed (mbps)"
+  ],
+  "distinct_county_prefixes": 2453,
+  "complete_export_profile": false,
+  "suppression": "No marker documented; blank fields counted without interpretation",
+  "expected_cached_rows": 70168830,
+  "period_reference_date": "2017-06-30",
+  "period_source": "FCC catalog and profile title; no per-record date inferred",
+  "observation_geography": "Provider/technology claims at the reported census-block level",
+  "matched_cached_rows": false,
+  "partial_payload_sha256": "2eb2252bb8420367f5d078f7268d4651e4fe4c445e58cd7d5ad83aebe15efb5c",
+  "request_outcome": "failed"
+}

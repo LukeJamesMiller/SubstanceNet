@@ -1,0 +1,23 @@
+{
+  "address": "https://opendata.fcc.gov/api/v3/views/9r8r-g7ut/export.csv?accessType=DOWNLOAD",
+  "request_headers": {
+    "Accept-Encoding": "gzip",
+    "Accept": "text/csv",
+    "User-Agent": "SubstanceNet historical FCC Form 477 collector"
+  },
+  "method": "GET",
+  "started_utc": "2026-12-09T23:44:10.930029+00:00",
+  "status": "failed",
+  "bytes": 115343360,
+  "http_status": 200,
+  "headers": {
+    "Content-Type": "text/csv; charset=utf-8",
+    "Content-Encoding": "gzip",
+    "Last-Modified": "Wed, 09 Dec 2026 23:44:14 GMT",
+    "ETag": "W/\"gBdQuFjb_fcXhWIp8EkVsvj0xJQLq1dCFJIDIV03lvE--gzip\""
+  },
+  "error": "Transfer exceeded 220 seconds",
+  "ended_utc": "2026-12-09T23:47:50.930666+00:00",
+  "sha256_of_saved_payload_bytes": "2eb2252bb8420367f5d078f7268d4651e4fe4c445e58cd7d5ad83aebe15efb5c",
+  "partial_file": "9r8r-g7ut.part"
+}
