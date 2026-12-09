@@ -68,22 +68,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261209T174402Z-8063765b
-- **Updated (UTC):** 2026-12-09T21:39:18.903380+00:00
-- **Completed work units:** 40
+- **Updated (UTC):** 2026-12-09T21:48:52.189678+00:00
+- **Completed work units:** 41
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 40 includes this checkpoint. Earlier publication operations: 41.
+- **Ordinary work published:** The normal checked publication for unit 41 includes this checkpoint. Earlier publication operations: 42.
 - **Run report path:** results/20261209T174402Z-8063765b.md
-- **Run API estimate:** $20.649189
-- **Project API estimate:** $365.262403
+- **Run API estimate:** $21.324853
+- **Project API estimate:** $365.938067
 
 **Reason**
 
-Registered eight annual CDC WONDER exports for overdose deaths involving psychostimulants with abuse potential. All 25,136 county-year records were retained, including 13,025 suppressed counts and 7,924 explicit zeros. All eight staged files matched their sidecar hashes. Annual coverage now spans 2018–2025 for all ten requested outcomes; 216 of 291 collection jobs are registered. For LEHD, 72 of 600 verified 2018 originals are in the unpublished draft Release. No owner action is needed.
+Registered six CDC WONDER originals covering January–December 2018 for monthly any-opioid overdose deaths. The full-year request returned HTTP 400 and produced no download; six two-month requests succeeded. The exports contain 37,704 county-month rows and preserve 9,975 suppressed counts and 26,523 explicit zeros. All six staged hashes matched their sidecars. Row 9 now has validated originals for 222 of 331 planned jobs; 109 remain. No action is required from Luke.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $79.350811.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $78.675147.
 
 **Next action**
 
-Run the national 2018 monthly any-opioid query at the reduced request frequency. Continue uploading the remaining 528 staged 2018 LEHD originals.
+Collect the six 2019 two-month any-opioid exports with the existing request interval and cooldown guard.
 
 <!-- substancenet-supervisor-status:end -->
