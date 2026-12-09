@@ -993,5 +993,35 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 35,
+    "completed_utc": "2026-12-09T20:49:23.954949+00:00",
+    "status": "continue",
+    "work_category": "collection",
+    "source_rows": [
+      9,
+      56
+    ],
+    "detail": "Row 9 registered eight CDC WONDER annual heroin exports for 2018\u20132025: 25,136 county-year records, preserving 6,924 suppressed death counts and 16,871 explicit zeros. All eight staged TSV hashes matched their sidecars. The 2025 records are provisional. Row 9 now has originals for 176 of 291 jobs; derived tables remain outstanding. Row 56 added 24 verified Nebraska and New Hampshire workplace files to the unpublished 2017 LEHD draft Release, bringing it to 360 of 600 assets. No action is required from Luke.",
+    "elapsed_seconds": 530.858,
+    "api_calls": 8,
+    "model_cost_usd": 0.6244616000000001,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 18.392706,
+      "project_usd": 363.0059206,
+      "remaining_usd": 81.607294,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
