@@ -2,15 +2,15 @@
 
 ## Collection totals
 
-Of 55 selected sources, **15 are Complete, 35 In progress, 1 Blocked and 4 Not started**. The [source progress table](collection_records/PROGRESS.md) identifies remaining work and responsibility for every source. The snapshot covers 46 sources, including nine Drive-hosted originals for row 34 and nine for row 35. Four more sources have staging records only. No GitHub Release upload is counted as complete.
+Of 55 selected sources, **15 are Complete, 36 In progress, 0 Blocked and 4 Not started**. The [source progress table](collection_records/PROGRESS.md) identifies remaining work and responsibility for every source. The snapshot covers 46 sources, including nine Drive-hosted originals for row 34 and nine for row 35. Five more sources have staging records only. No GitHub Release upload is counted as complete.
 
 ## Action required from Luke
 
-None for this batch. Do not supply another GitHub token under [Q-038](QUESTIONS.md#q-038-ruled) or copy Drive files by hand. The CDC WONDER collection route is a technical blocker, not a new terms decision.
+Do not supply another GitHub token under [Q-038](QUESTIONS.md#q-038-ruled) or copy Drive files by hand. Row 9: decide how to handle publication of originals containing publisher-reported zeros under the D176 agreement (Q-039). Collection can continue privately.
 
 ## Next agent actions
 
-Use the authorized Drive links to inspect recovery files. For QCEW, locate the missing 2023 file and predecessor, and continue parsing the eight registered archives in bounded batches. Continue staged-file parsing and the 2020 LEHD inventory independently. Check free disk space when planning the next bulk download.
+Continue CDC WONDER: collect the remaining annual and monthly jobs in finite browser batches. Use the authorized Drive links to inspect recovery files. For QCEW, locate the missing 2023 file and predecessor, and continue parsing the eight registered archives in bounded batches. Continue staged-file parsing and the 2020 LEHD inventory independently. Check free disk space when planning the next bulk download.
 
 ## Collection in progress
 
@@ -57,7 +57,7 @@ The [Drive listing](collection_records/drive/visible-files.json) contains 50 vis
 - **HRSA shortage area designations (row 27):** All [11 GovInfo listing notices](snapshots/first-2025-12/row_27/notice-coverage.json) identify an as-of date, including May 13, 2016. None links a dated workbook directly. The referenced HRSA pages publish the October 15, 2024 listings or current data, not verified historical attachments. Ten inventoried dates still lack primary care and mental health files; 2025 coverage is unverified. Q-016 permits the warehouse listings. Seek an official historical download index, not present-day substitutes.
 
 - **HUD Point-in-Time counts (row 44):** The snapshot holds 3,486 reports for 2017–2025. Of 3,500 distinct addresses suggested by the annual rosters, [14 returned HTTP 404](snapshots/first-2025-12/row_44/local-report-failures.json), including NH-50x and ZZ-999 in 2022. Seek alternate HUD links, not corrected codes. The 2016 predecessor was announced November 17, 2016; the DC PDF and redirected workbook landing page returned HTTP 404. Seek an official working predecessor attachment. HUD publication remains authorized. See the [run report](results/20261204T135333Z-0ab42e79.md) for counts by year. Preserve the 2018 blanks, 2021 survey exclusions, [2022 carryover notes](snapshots/first-2025-12/row_44/regional-counts-2022-issues.json), and GA-504’s printed 2024 count date in the 2025 edition.
-- CDC WONDER: the county forms returned HTTP 403 from the droplet. Q-005 authorizes use and Q-010 verifies three manual tests, not a full county-period export. A working collection route is still needed.
+- **CDC WONDER (row 9):** Chromium opened the D176 agreement and request form (HTTP 200). Direct form navigation without the agreement session returned HTTP 500. A complete annual 2019 District of Columbia pilot succeeded. The national 2018 annual overdose and alcohol TSV is staged privately: 6,284 county-outcome rows for 3,142 county codes, including 3,404 suppressed counts. It includes 1,169 explicit zero-count cells. Q-039 concerns publication, not collection. One of [171 baseline jobs](collection_records/wonder/job-plan.json) has a validated original. No monthly, suicide, drug-specific or D77 collection jobs have finished. No local Windows run or manual exports needed.
 - CDC AtlasPlus: three county HIV POSTs timed out before headers. Q-015 still applies. Use changed endpoint access or a verified bulk route. Do not backfill from state results.
 - HUD-USPS: Q-006 authorizes `HUD_API_TOKEN` via the Authorization header. Dated single-ZIP requests worked; national enumeration is unverified. The terms and documentation returned empty HTTP 202 replies. Use the dated route, not the 404 list path.
 - See the [archived collection record](docs/history/status-20261204.md) for per-source failures, authorization and next technical steps. Older requests in that record do not supersede the [current rulings](QUESTIONS.md). [Historical run reports](results/archive/2026-12/) retain the checks as run.

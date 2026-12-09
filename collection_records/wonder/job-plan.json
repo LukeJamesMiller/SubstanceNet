@@ -1,0 +1,3493 @@
+{
+  "geography": "US county of residence excluding Puerto Rico",
+  "population": "All combined",
+  "show_zero": true,
+  "show_suppressed": true,
+  "optional_totals": false,
+  "jobs": [
+    {
+      "job_id": "D77-2017-drug-and-alcohol-annual-01",
+      "database": "D77",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "annual",
+      "start": "2017-01",
+      "end": "2017-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D77-2017-drug-and-alcohol-monthly-01",
+      "database": "D77",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2017-01",
+      "end": "2017-06",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D77-2017-drug-and-alcohol-monthly-07",
+      "database": "D77",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2017-07",
+      "end": "2017-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D77-2017-suicide-annual-01",
+      "database": "D77",
+      "outcome": "suicide",
+      "underlying": "Intentional self-harm (suicide)",
+      "multiple_cause": [],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2017-01",
+      "end": "2017-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D77-2017-suicide-monthly-01",
+      "database": "D77",
+      "outcome": "suicide",
+      "underlying": "Intentional self-harm (suicide)",
+      "multiple_cause": [],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2017-01",
+      "end": "2017-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D77-2017-any-opioid-annual-01",
+      "database": "D77",
+      "outcome": "any-opioid",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.0",
+        "T40.1",
+        "T40.2",
+        "T40.3",
+        "T40.4",
+        "T40.6"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2017-01",
+      "end": "2017-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D77-2017-any-opioid-monthly-01",
+      "database": "D77",
+      "outcome": "any-opioid",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.0",
+        "T40.1",
+        "T40.2",
+        "T40.3",
+        "T40.4",
+        "T40.6"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2017-01",
+      "end": "2017-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D77-2017-heroin-annual-01",
+      "database": "D77",
+      "outcome": "heroin",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.1"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2017-01",
+      "end": "2017-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D77-2017-heroin-monthly-01",
+      "database": "D77",
+      "outcome": "heroin",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.1"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2017-01",
+      "end": "2017-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D77-2017-natural-semisynthetic-annual-01",
+      "database": "D77",
+      "outcome": "natural-semisynthetic",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.2"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2017-01",
+      "end": "2017-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D77-2017-natural-semisynthetic-monthly-01",
+      "database": "D77",
+      "outcome": "natural-semisynthetic",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.2"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2017-01",
+      "end": "2017-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D77-2017-methadone-annual-01",
+      "database": "D77",
+      "outcome": "methadone",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.3"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2017-01",
+      "end": "2017-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D77-2017-methadone-monthly-01",
+      "database": "D77",
+      "outcome": "methadone",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.3"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2017-01",
+      "end": "2017-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D77-2017-synthetic-other-than-methadone-annual-01",
+      "database": "D77",
+      "outcome": "synthetic-other-than-methadone",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.4"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2017-01",
+      "end": "2017-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D77-2017-synthetic-other-than-methadone-monthly-01",
+      "database": "D77",
+      "outcome": "synthetic-other-than-methadone",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.4"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2017-01",
+      "end": "2017-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D77-2017-cocaine-annual-01",
+      "database": "D77",
+      "outcome": "cocaine",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.5"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2017-01",
+      "end": "2017-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D77-2017-cocaine-monthly-01",
+      "database": "D77",
+      "outcome": "cocaine",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.5"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2017-01",
+      "end": "2017-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D77-2017-psychostimulants-annual-01",
+      "database": "D77",
+      "outcome": "psychostimulants",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T43.6"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2017-01",
+      "end": "2017-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D77-2017-psychostimulants-monthly-01",
+      "database": "D77",
+      "outcome": "psychostimulants",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T43.6"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2017-01",
+      "end": "2017-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2018-drug-and-alcohol-annual-01",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "annual",
+      "start": "2018-01",
+      "end": "2018-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "validated-private-original",
+      "receipt": "collection_records/wonder/2018-annual-combined.json"
+    },
+    {
+      "job_id": "D176-2018-drug-and-alcohol-monthly-01",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2018-01",
+      "end": "2018-06",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2018-drug-and-alcohol-monthly-07",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2018-07",
+      "end": "2018-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2018-suicide-annual-01",
+      "database": "D176",
+      "outcome": "suicide",
+      "underlying": "Intentional self-harm (suicide)",
+      "multiple_cause": [],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2018-01",
+      "end": "2018-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2018-suicide-monthly-01",
+      "database": "D176",
+      "outcome": "suicide",
+      "underlying": "Intentional self-harm (suicide)",
+      "multiple_cause": [],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2018-01",
+      "end": "2018-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2018-any-opioid-annual-01",
+      "database": "D176",
+      "outcome": "any-opioid",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.0",
+        "T40.1",
+        "T40.2",
+        "T40.3",
+        "T40.4",
+        "T40.6"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2018-01",
+      "end": "2018-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2018-any-opioid-monthly-01",
+      "database": "D176",
+      "outcome": "any-opioid",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.0",
+        "T40.1",
+        "T40.2",
+        "T40.3",
+        "T40.4",
+        "T40.6"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2018-01",
+      "end": "2018-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2018-heroin-annual-01",
+      "database": "D176",
+      "outcome": "heroin",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.1"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2018-01",
+      "end": "2018-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2018-heroin-monthly-01",
+      "database": "D176",
+      "outcome": "heroin",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.1"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2018-01",
+      "end": "2018-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2018-natural-semisynthetic-annual-01",
+      "database": "D176",
+      "outcome": "natural-semisynthetic",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.2"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2018-01",
+      "end": "2018-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2018-natural-semisynthetic-monthly-01",
+      "database": "D176",
+      "outcome": "natural-semisynthetic",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.2"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2018-01",
+      "end": "2018-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2018-methadone-annual-01",
+      "database": "D176",
+      "outcome": "methadone",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.3"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2018-01",
+      "end": "2018-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2018-methadone-monthly-01",
+      "database": "D176",
+      "outcome": "methadone",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.3"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2018-01",
+      "end": "2018-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2018-synthetic-other-than-methadone-annual-01",
+      "database": "D176",
+      "outcome": "synthetic-other-than-methadone",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.4"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2018-01",
+      "end": "2018-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2018-synthetic-other-than-methadone-monthly-01",
+      "database": "D176",
+      "outcome": "synthetic-other-than-methadone",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.4"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2018-01",
+      "end": "2018-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2018-cocaine-annual-01",
+      "database": "D176",
+      "outcome": "cocaine",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.5"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2018-01",
+      "end": "2018-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2018-cocaine-monthly-01",
+      "database": "D176",
+      "outcome": "cocaine",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.5"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2018-01",
+      "end": "2018-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2018-psychostimulants-annual-01",
+      "database": "D176",
+      "outcome": "psychostimulants",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T43.6"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2018-01",
+      "end": "2018-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2018-psychostimulants-monthly-01",
+      "database": "D176",
+      "outcome": "psychostimulants",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T43.6"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2018-01",
+      "end": "2018-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2019-drug-and-alcohol-annual-01",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "annual",
+      "start": "2019-01",
+      "end": "2019-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2019-drug-and-alcohol-monthly-01",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2019-01",
+      "end": "2019-06",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2019-drug-and-alcohol-monthly-07",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2019-07",
+      "end": "2019-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2019-suicide-annual-01",
+      "database": "D176",
+      "outcome": "suicide",
+      "underlying": "Intentional self-harm (suicide)",
+      "multiple_cause": [],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2019-01",
+      "end": "2019-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2019-suicide-monthly-01",
+      "database": "D176",
+      "outcome": "suicide",
+      "underlying": "Intentional self-harm (suicide)",
+      "multiple_cause": [],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2019-01",
+      "end": "2019-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2019-any-opioid-annual-01",
+      "database": "D176",
+      "outcome": "any-opioid",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.0",
+        "T40.1",
+        "T40.2",
+        "T40.3",
+        "T40.4",
+        "T40.6"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2019-01",
+      "end": "2019-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2019-any-opioid-monthly-01",
+      "database": "D176",
+      "outcome": "any-opioid",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.0",
+        "T40.1",
+        "T40.2",
+        "T40.3",
+        "T40.4",
+        "T40.6"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2019-01",
+      "end": "2019-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2019-heroin-annual-01",
+      "database": "D176",
+      "outcome": "heroin",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.1"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2019-01",
+      "end": "2019-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2019-heroin-monthly-01",
+      "database": "D176",
+      "outcome": "heroin",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.1"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2019-01",
+      "end": "2019-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2019-natural-semisynthetic-annual-01",
+      "database": "D176",
+      "outcome": "natural-semisynthetic",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.2"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2019-01",
+      "end": "2019-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2019-natural-semisynthetic-monthly-01",
+      "database": "D176",
+      "outcome": "natural-semisynthetic",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.2"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2019-01",
+      "end": "2019-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2019-methadone-annual-01",
+      "database": "D176",
+      "outcome": "methadone",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.3"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2019-01",
+      "end": "2019-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2019-methadone-monthly-01",
+      "database": "D176",
+      "outcome": "methadone",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.3"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2019-01",
+      "end": "2019-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2019-synthetic-other-than-methadone-annual-01",
+      "database": "D176",
+      "outcome": "synthetic-other-than-methadone",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.4"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2019-01",
+      "end": "2019-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2019-synthetic-other-than-methadone-monthly-01",
+      "database": "D176",
+      "outcome": "synthetic-other-than-methadone",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.4"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2019-01",
+      "end": "2019-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2019-cocaine-annual-01",
+      "database": "D176",
+      "outcome": "cocaine",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.5"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2019-01",
+      "end": "2019-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2019-cocaine-monthly-01",
+      "database": "D176",
+      "outcome": "cocaine",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.5"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2019-01",
+      "end": "2019-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2019-psychostimulants-annual-01",
+      "database": "D176",
+      "outcome": "psychostimulants",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T43.6"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2019-01",
+      "end": "2019-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2019-psychostimulants-monthly-01",
+      "database": "D176",
+      "outcome": "psychostimulants",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T43.6"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2019-01",
+      "end": "2019-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2020-drug-and-alcohol-annual-01",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "annual",
+      "start": "2020-01",
+      "end": "2020-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2020-drug-and-alcohol-monthly-01",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2020-01",
+      "end": "2020-06",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2020-drug-and-alcohol-monthly-07",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2020-07",
+      "end": "2020-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2020-suicide-annual-01",
+      "database": "D176",
+      "outcome": "suicide",
+      "underlying": "Intentional self-harm (suicide)",
+      "multiple_cause": [],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2020-01",
+      "end": "2020-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2020-suicide-monthly-01",
+      "database": "D176",
+      "outcome": "suicide",
+      "underlying": "Intentional self-harm (suicide)",
+      "multiple_cause": [],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2020-01",
+      "end": "2020-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2020-any-opioid-annual-01",
+      "database": "D176",
+      "outcome": "any-opioid",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.0",
+        "T40.1",
+        "T40.2",
+        "T40.3",
+        "T40.4",
+        "T40.6"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2020-01",
+      "end": "2020-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2020-any-opioid-monthly-01",
+      "database": "D176",
+      "outcome": "any-opioid",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.0",
+        "T40.1",
+        "T40.2",
+        "T40.3",
+        "T40.4",
+        "T40.6"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2020-01",
+      "end": "2020-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2020-heroin-annual-01",
+      "database": "D176",
+      "outcome": "heroin",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.1"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2020-01",
+      "end": "2020-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2020-heroin-monthly-01",
+      "database": "D176",
+      "outcome": "heroin",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.1"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2020-01",
+      "end": "2020-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2020-natural-semisynthetic-annual-01",
+      "database": "D176",
+      "outcome": "natural-semisynthetic",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.2"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2020-01",
+      "end": "2020-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2020-natural-semisynthetic-monthly-01",
+      "database": "D176",
+      "outcome": "natural-semisynthetic",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.2"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2020-01",
+      "end": "2020-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2020-methadone-annual-01",
+      "database": "D176",
+      "outcome": "methadone",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.3"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2020-01",
+      "end": "2020-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2020-methadone-monthly-01",
+      "database": "D176",
+      "outcome": "methadone",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.3"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2020-01",
+      "end": "2020-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2020-synthetic-other-than-methadone-annual-01",
+      "database": "D176",
+      "outcome": "synthetic-other-than-methadone",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.4"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2020-01",
+      "end": "2020-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2020-synthetic-other-than-methadone-monthly-01",
+      "database": "D176",
+      "outcome": "synthetic-other-than-methadone",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.4"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2020-01",
+      "end": "2020-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2020-cocaine-annual-01",
+      "database": "D176",
+      "outcome": "cocaine",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.5"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2020-01",
+      "end": "2020-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2020-cocaine-monthly-01",
+      "database": "D176",
+      "outcome": "cocaine",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.5"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2020-01",
+      "end": "2020-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2020-psychostimulants-annual-01",
+      "database": "D176",
+      "outcome": "psychostimulants",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T43.6"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2020-01",
+      "end": "2020-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2020-psychostimulants-monthly-01",
+      "database": "D176",
+      "outcome": "psychostimulants",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T43.6"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2020-01",
+      "end": "2020-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2021-drug-and-alcohol-annual-01",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "annual",
+      "start": "2021-01",
+      "end": "2021-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2021-drug-and-alcohol-monthly-01",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2021-01",
+      "end": "2021-06",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2021-drug-and-alcohol-monthly-07",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2021-07",
+      "end": "2021-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2021-suicide-annual-01",
+      "database": "D176",
+      "outcome": "suicide",
+      "underlying": "Intentional self-harm (suicide)",
+      "multiple_cause": [],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2021-01",
+      "end": "2021-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2021-suicide-monthly-01",
+      "database": "D176",
+      "outcome": "suicide",
+      "underlying": "Intentional self-harm (suicide)",
+      "multiple_cause": [],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2021-01",
+      "end": "2021-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2021-any-opioid-annual-01",
+      "database": "D176",
+      "outcome": "any-opioid",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.0",
+        "T40.1",
+        "T40.2",
+        "T40.3",
+        "T40.4",
+        "T40.6"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2021-01",
+      "end": "2021-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2021-any-opioid-monthly-01",
+      "database": "D176",
+      "outcome": "any-opioid",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.0",
+        "T40.1",
+        "T40.2",
+        "T40.3",
+        "T40.4",
+        "T40.6"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2021-01",
+      "end": "2021-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2021-heroin-annual-01",
+      "database": "D176",
+      "outcome": "heroin",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.1"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2021-01",
+      "end": "2021-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2021-heroin-monthly-01",
+      "database": "D176",
+      "outcome": "heroin",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.1"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2021-01",
+      "end": "2021-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2021-natural-semisynthetic-annual-01",
+      "database": "D176",
+      "outcome": "natural-semisynthetic",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.2"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2021-01",
+      "end": "2021-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2021-natural-semisynthetic-monthly-01",
+      "database": "D176",
+      "outcome": "natural-semisynthetic",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.2"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2021-01",
+      "end": "2021-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2021-methadone-annual-01",
+      "database": "D176",
+      "outcome": "methadone",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.3"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2021-01",
+      "end": "2021-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2021-methadone-monthly-01",
+      "database": "D176",
+      "outcome": "methadone",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.3"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2021-01",
+      "end": "2021-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2021-synthetic-other-than-methadone-annual-01",
+      "database": "D176",
+      "outcome": "synthetic-other-than-methadone",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.4"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2021-01",
+      "end": "2021-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2021-synthetic-other-than-methadone-monthly-01",
+      "database": "D176",
+      "outcome": "synthetic-other-than-methadone",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.4"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2021-01",
+      "end": "2021-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2021-cocaine-annual-01",
+      "database": "D176",
+      "outcome": "cocaine",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.5"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2021-01",
+      "end": "2021-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2021-cocaine-monthly-01",
+      "database": "D176",
+      "outcome": "cocaine",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.5"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2021-01",
+      "end": "2021-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2021-psychostimulants-annual-01",
+      "database": "D176",
+      "outcome": "psychostimulants",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T43.6"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2021-01",
+      "end": "2021-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2021-psychostimulants-monthly-01",
+      "database": "D176",
+      "outcome": "psychostimulants",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T43.6"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2021-01",
+      "end": "2021-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2022-drug-and-alcohol-annual-01",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "annual",
+      "start": "2022-01",
+      "end": "2022-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2022-drug-and-alcohol-monthly-01",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2022-01",
+      "end": "2022-06",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2022-drug-and-alcohol-monthly-07",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2022-07",
+      "end": "2022-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2022-suicide-annual-01",
+      "database": "D176",
+      "outcome": "suicide",
+      "underlying": "Intentional self-harm (suicide)",
+      "multiple_cause": [],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2022-01",
+      "end": "2022-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2022-suicide-monthly-01",
+      "database": "D176",
+      "outcome": "suicide",
+      "underlying": "Intentional self-harm (suicide)",
+      "multiple_cause": [],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2022-01",
+      "end": "2022-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2022-any-opioid-annual-01",
+      "database": "D176",
+      "outcome": "any-opioid",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.0",
+        "T40.1",
+        "T40.2",
+        "T40.3",
+        "T40.4",
+        "T40.6"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2022-01",
+      "end": "2022-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2022-any-opioid-monthly-01",
+      "database": "D176",
+      "outcome": "any-opioid",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.0",
+        "T40.1",
+        "T40.2",
+        "T40.3",
+        "T40.4",
+        "T40.6"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2022-01",
+      "end": "2022-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2022-heroin-annual-01",
+      "database": "D176",
+      "outcome": "heroin",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.1"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2022-01",
+      "end": "2022-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2022-heroin-monthly-01",
+      "database": "D176",
+      "outcome": "heroin",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.1"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2022-01",
+      "end": "2022-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2022-natural-semisynthetic-annual-01",
+      "database": "D176",
+      "outcome": "natural-semisynthetic",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.2"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2022-01",
+      "end": "2022-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2022-natural-semisynthetic-monthly-01",
+      "database": "D176",
+      "outcome": "natural-semisynthetic",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.2"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2022-01",
+      "end": "2022-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2022-methadone-annual-01",
+      "database": "D176",
+      "outcome": "methadone",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.3"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2022-01",
+      "end": "2022-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2022-methadone-monthly-01",
+      "database": "D176",
+      "outcome": "methadone",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.3"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2022-01",
+      "end": "2022-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2022-synthetic-other-than-methadone-annual-01",
+      "database": "D176",
+      "outcome": "synthetic-other-than-methadone",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.4"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2022-01",
+      "end": "2022-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2022-synthetic-other-than-methadone-monthly-01",
+      "database": "D176",
+      "outcome": "synthetic-other-than-methadone",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.4"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2022-01",
+      "end": "2022-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2022-cocaine-annual-01",
+      "database": "D176",
+      "outcome": "cocaine",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.5"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2022-01",
+      "end": "2022-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2022-cocaine-monthly-01",
+      "database": "D176",
+      "outcome": "cocaine",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.5"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2022-01",
+      "end": "2022-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2022-psychostimulants-annual-01",
+      "database": "D176",
+      "outcome": "psychostimulants",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T43.6"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2022-01",
+      "end": "2022-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2022-psychostimulants-monthly-01",
+      "database": "D176",
+      "outcome": "psychostimulants",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T43.6"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2022-01",
+      "end": "2022-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2023-drug-and-alcohol-annual-01",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "annual",
+      "start": "2023-01",
+      "end": "2023-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2023-drug-and-alcohol-monthly-01",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2023-01",
+      "end": "2023-06",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2023-drug-and-alcohol-monthly-07",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2023-07",
+      "end": "2023-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2023-suicide-annual-01",
+      "database": "D176",
+      "outcome": "suicide",
+      "underlying": "Intentional self-harm (suicide)",
+      "multiple_cause": [],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2023-01",
+      "end": "2023-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2023-suicide-monthly-01",
+      "database": "D176",
+      "outcome": "suicide",
+      "underlying": "Intentional self-harm (suicide)",
+      "multiple_cause": [],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2023-01",
+      "end": "2023-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2023-any-opioid-annual-01",
+      "database": "D176",
+      "outcome": "any-opioid",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.0",
+        "T40.1",
+        "T40.2",
+        "T40.3",
+        "T40.4",
+        "T40.6"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2023-01",
+      "end": "2023-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2023-any-opioid-monthly-01",
+      "database": "D176",
+      "outcome": "any-opioid",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.0",
+        "T40.1",
+        "T40.2",
+        "T40.3",
+        "T40.4",
+        "T40.6"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2023-01",
+      "end": "2023-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2023-heroin-annual-01",
+      "database": "D176",
+      "outcome": "heroin",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.1"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2023-01",
+      "end": "2023-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2023-heroin-monthly-01",
+      "database": "D176",
+      "outcome": "heroin",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.1"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2023-01",
+      "end": "2023-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2023-natural-semisynthetic-annual-01",
+      "database": "D176",
+      "outcome": "natural-semisynthetic",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.2"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2023-01",
+      "end": "2023-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2023-natural-semisynthetic-monthly-01",
+      "database": "D176",
+      "outcome": "natural-semisynthetic",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.2"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2023-01",
+      "end": "2023-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2023-methadone-annual-01",
+      "database": "D176",
+      "outcome": "methadone",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.3"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2023-01",
+      "end": "2023-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2023-methadone-monthly-01",
+      "database": "D176",
+      "outcome": "methadone",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.3"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2023-01",
+      "end": "2023-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2023-synthetic-other-than-methadone-annual-01",
+      "database": "D176",
+      "outcome": "synthetic-other-than-methadone",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.4"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2023-01",
+      "end": "2023-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2023-synthetic-other-than-methadone-monthly-01",
+      "database": "D176",
+      "outcome": "synthetic-other-than-methadone",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.4"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2023-01",
+      "end": "2023-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2023-cocaine-annual-01",
+      "database": "D176",
+      "outcome": "cocaine",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.5"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2023-01",
+      "end": "2023-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2023-cocaine-monthly-01",
+      "database": "D176",
+      "outcome": "cocaine",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.5"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2023-01",
+      "end": "2023-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2023-psychostimulants-annual-01",
+      "database": "D176",
+      "outcome": "psychostimulants",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T43.6"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2023-01",
+      "end": "2023-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2023-psychostimulants-monthly-01",
+      "database": "D176",
+      "outcome": "psychostimulants",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T43.6"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2023-01",
+      "end": "2023-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2024-drug-and-alcohol-annual-01",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "annual",
+      "start": "2024-01",
+      "end": "2024-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2024-drug-and-alcohol-monthly-01",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2024-01",
+      "end": "2024-06",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2024-drug-and-alcohol-monthly-07",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2024-07",
+      "end": "2024-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2024-suicide-annual-01",
+      "database": "D176",
+      "outcome": "suicide",
+      "underlying": "Intentional self-harm (suicide)",
+      "multiple_cause": [],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2024-01",
+      "end": "2024-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2024-suicide-monthly-01",
+      "database": "D176",
+      "outcome": "suicide",
+      "underlying": "Intentional self-harm (suicide)",
+      "multiple_cause": [],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2024-01",
+      "end": "2024-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2024-any-opioid-annual-01",
+      "database": "D176",
+      "outcome": "any-opioid",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.0",
+        "T40.1",
+        "T40.2",
+        "T40.3",
+        "T40.4",
+        "T40.6"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2024-01",
+      "end": "2024-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2024-any-opioid-monthly-01",
+      "database": "D176",
+      "outcome": "any-opioid",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.0",
+        "T40.1",
+        "T40.2",
+        "T40.3",
+        "T40.4",
+        "T40.6"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2024-01",
+      "end": "2024-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2024-heroin-annual-01",
+      "database": "D176",
+      "outcome": "heroin",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.1"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2024-01",
+      "end": "2024-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2024-heroin-monthly-01",
+      "database": "D176",
+      "outcome": "heroin",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.1"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2024-01",
+      "end": "2024-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2024-natural-semisynthetic-annual-01",
+      "database": "D176",
+      "outcome": "natural-semisynthetic",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.2"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2024-01",
+      "end": "2024-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2024-natural-semisynthetic-monthly-01",
+      "database": "D176",
+      "outcome": "natural-semisynthetic",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.2"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2024-01",
+      "end": "2024-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2024-methadone-annual-01",
+      "database": "D176",
+      "outcome": "methadone",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.3"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2024-01",
+      "end": "2024-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2024-methadone-monthly-01",
+      "database": "D176",
+      "outcome": "methadone",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.3"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2024-01",
+      "end": "2024-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2024-synthetic-other-than-methadone-annual-01",
+      "database": "D176",
+      "outcome": "synthetic-other-than-methadone",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.4"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2024-01",
+      "end": "2024-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2024-synthetic-other-than-methadone-monthly-01",
+      "database": "D176",
+      "outcome": "synthetic-other-than-methadone",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.4"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2024-01",
+      "end": "2024-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2024-cocaine-annual-01",
+      "database": "D176",
+      "outcome": "cocaine",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.5"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2024-01",
+      "end": "2024-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2024-cocaine-monthly-01",
+      "database": "D176",
+      "outcome": "cocaine",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.5"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2024-01",
+      "end": "2024-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2024-psychostimulants-annual-01",
+      "database": "D176",
+      "outcome": "psychostimulants",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T43.6"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2024-01",
+      "end": "2024-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2024-psychostimulants-monthly-01",
+      "database": "D176",
+      "outcome": "psychostimulants",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T43.6"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2024-01",
+      "end": "2024-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2025-drug-and-alcohol-annual-01",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "annual",
+      "start": "2025-01",
+      "end": "2025-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "provisional",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2025-drug-and-alcohol-monthly-01",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2025-01",
+      "end": "2025-06",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "provisional",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2025-drug-and-alcohol-monthly-07",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2025-07",
+      "end": "2025-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "provisional",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2025-suicide-annual-01",
+      "database": "D176",
+      "outcome": "suicide",
+      "underlying": "Intentional self-harm (suicide)",
+      "multiple_cause": [],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2025-01",
+      "end": "2025-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "provisional",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2025-suicide-monthly-01",
+      "database": "D176",
+      "outcome": "suicide",
+      "underlying": "Intentional self-harm (suicide)",
+      "multiple_cause": [],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2025-01",
+      "end": "2025-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "provisional",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2025-any-opioid-annual-01",
+      "database": "D176",
+      "outcome": "any-opioid",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.0",
+        "T40.1",
+        "T40.2",
+        "T40.3",
+        "T40.4",
+        "T40.6"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2025-01",
+      "end": "2025-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "provisional",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2025-any-opioid-monthly-01",
+      "database": "D176",
+      "outcome": "any-opioid",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.0",
+        "T40.1",
+        "T40.2",
+        "T40.3",
+        "T40.4",
+        "T40.6"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2025-01",
+      "end": "2025-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "provisional",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2025-heroin-annual-01",
+      "database": "D176",
+      "outcome": "heroin",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.1"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2025-01",
+      "end": "2025-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "provisional",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2025-heroin-monthly-01",
+      "database": "D176",
+      "outcome": "heroin",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.1"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2025-01",
+      "end": "2025-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "provisional",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2025-natural-semisynthetic-annual-01",
+      "database": "D176",
+      "outcome": "natural-semisynthetic",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.2"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2025-01",
+      "end": "2025-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "provisional",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2025-natural-semisynthetic-monthly-01",
+      "database": "D176",
+      "outcome": "natural-semisynthetic",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.2"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2025-01",
+      "end": "2025-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "provisional",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2025-methadone-annual-01",
+      "database": "D176",
+      "outcome": "methadone",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.3"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2025-01",
+      "end": "2025-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "provisional",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2025-methadone-monthly-01",
+      "database": "D176",
+      "outcome": "methadone",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.3"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2025-01",
+      "end": "2025-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "provisional",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2025-synthetic-other-than-methadone-annual-01",
+      "database": "D176",
+      "outcome": "synthetic-other-than-methadone",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.4"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2025-01",
+      "end": "2025-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "provisional",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2025-synthetic-other-than-methadone-monthly-01",
+      "database": "D176",
+      "outcome": "synthetic-other-than-methadone",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.4"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2025-01",
+      "end": "2025-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "provisional",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2025-cocaine-annual-01",
+      "database": "D176",
+      "outcome": "cocaine",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.5"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2025-01",
+      "end": "2025-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "provisional",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2025-cocaine-monthly-01",
+      "database": "D176",
+      "outcome": "cocaine",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T40.5"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2025-01",
+      "end": "2025-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "provisional",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2025-psychostimulants-annual-01",
+      "database": "D176",
+      "outcome": "psychostimulants",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T43.6"
+      ],
+      "group_induced_parent": false,
+      "frequency": "annual",
+      "start": "2025-01",
+      "end": "2025-12",
+      "measures": [
+        "Deaths",
+        "Population",
+        "Crude Rate",
+        "Crude Rate Lower 95% Confidence Interval",
+        "Crude Rate Upper 95% Confidence Interval",
+        "Crude Rate Standard Error"
+      ],
+      "release_status": "provisional",
+      "state": "pending"
+    },
+    {
+      "job_id": "D176-2025-psychostimulants-monthly-01",
+      "database": "D176",
+      "outcome": "psychostimulants",
+      "underlying": "D1,D2,D3,D4",
+      "multiple_cause": [
+        "T43.6"
+      ],
+      "group_induced_parent": false,
+      "frequency": "monthly",
+      "start": "2025-01",
+      "end": "2025-12",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "provisional",
+      "state": "pending"
+    }
+  ]
+}
