@@ -554,3 +554,23 @@ Update the existing collection progress table and STATUS.md with:
 
 Use concise shell descriptions identifying the MCOD batch being run.
 Do not mark row 9 Complete based only on access-test exports.
+
+
+### Additional storage
+
+A 200 GiB block storage volume is mounted at
+/mnt/substancenet_data.
+
+Use this volume for bulk data staging, archive extraction,
+and large derived datasets.
+
+Migrate existing large staging directories at safe
+collection checkpoints. Preserve filenames, manifests,
+permissions, hashes, and collector compatibility.
+
+Verify successful migration before removing the old
+local copies. Do not redownload migrated files.
+
+Maintain the existing disk-space reserve and check
+capacity on the filesystem actually used for staging.
+Continue collection without restarting the supervisor.
