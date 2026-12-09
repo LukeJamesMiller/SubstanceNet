@@ -1,0 +1,2100 @@
+{
+  "credit": "Source: Centers for Medicare & Medicaid Services (CMS). Derived by SubstanceNet. CMS does not endorse these outputs.",
+  "fields": [
+    {
+      "definitions": [
+        {
+          "definition": "Six or ten position identification number that is assigned to a certified provider. This is the CMS Certification Number (CCN).",
+          "mapping_sheet": null,
+          "publisher_field": "prvdr_num",
+          "publisher_format": "string",
+          "publisher_label": "Provider Number",
+          "workbook_row": 2
+        }
+      ],
+      "source_field": "prvdr_num",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "prvdr_num"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Name of the provider certified to participate in the Medicare and/or Medicaid programs.",
+          "mapping_sheet": null,
+          "publisher_field": "fac_name",
+          "publisher_format": "string",
+          "publisher_label": "Facility Name",
+          "workbook_row": 3
+        }
+      ],
+      "source_field": "fac_name",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "fac_name"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Identifies the subtype of the provider, within the primary category. Used in reporting to show the breakdown of provider categories.",
+          "mapping_sheet": "M12",
+          "publisher_field": "prvdr_sbtyp_id",
+          "publisher_format": "INT/Not Applicable",
+          "publisher_label": "Provider Subtype ID",
+          "workbook_row": 4
+        }
+      ],
+      "source_field": "prvdr_sbtyp_id",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "prvdr_sbtyp_id"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Number which may be assigned to a provider by the state Medicaid agency for external control or billing purposes.",
+          "mapping_sheet": null,
+          "publisher_field": "mdcd_vndr_num",
+          "publisher_format": "string",
+          "publisher_label": "Medicaid Vendor Number",
+          "workbook_row": 5
+        }
+      ],
+      "source_field": "mdcd_vndr_num",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "mdcd_vndr_num"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Date a provider is first approved to provide Medicare and/or Medicaid services.",
+          "mapping_sheet": null,
+          "publisher_field": "orgnl_prtcptn_dt",
+          "publisher_format": "yyyy-mm-dd",
+          "publisher_label": "Original Participation Date",
+          "workbook_row": 6
+        }
+      ],
+      "source_field": "orgnl_prtcptn_dt",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "orgnl_prtcptn_dt"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Identifies the type of provider participating in the Medicare/Medicaid program.",
+          "mapping_sheet": "M1",
+          "publisher_field": "prvdr_type_id",
+          "publisher_format": "INT",
+          "publisher_label": "Provider Type ID",
+          "workbook_row": 7
+        }
+      ],
+      "source_field": "prvdr_type_id",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "prvdr_type_id"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Street address where the provider is located.",
+          "mapping_sheet": null,
+          "publisher_field": "st_adr",
+          "publisher_format": "string",
+          "publisher_label": "Address: Street",
+          "workbook_row": 8
+        }
+      ],
+      "source_field": "st_adr",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "st_adr"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "City in which the provider is physically located.",
+          "mapping_sheet": null,
+          "publisher_field": "city_name",
+          "publisher_format": "string",
+          "publisher_label": "Address: City",
+          "workbook_row": 9
+        }
+      ],
+      "source_field": "city_name",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "city_name"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Social Security Administration geographic code indicating the county where the provider is located.",
+          "mapping_sheet": null,
+          "publisher_field": "ssa_cnty_cd",
+          "publisher_format": "string",
+          "publisher_label": "Social Security Administration County Code",
+          "workbook_row": 10
+        }
+      ],
+      "source_field": "ssa_cnty_cd",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "ssa_cnty_cd"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Five-digit ZIP code for a provider's physical address.",
+          "mapping_sheet": null,
+          "publisher_field": "zip_cd",
+          "publisher_format": "string",
+          "publisher_label": "ZIP Code",
+          "workbook_row": 11
+        }
+      ],
+      "source_field": "zip_cd",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "zip_cd"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Telephone number of the provider.",
+          "mapping_sheet": null,
+          "publisher_field": "phne_num",
+          "publisher_format": "INT",
+          "publisher_label": "Telephone Number",
+          "workbook_row": 12
+        }
+      ],
+      "source_field": "phne_num",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "phne_num"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "The most recent certification date for the provider.",
+          "mapping_sheet": null,
+          "publisher_field": "crtfctn_dt",
+          "publisher_format": "yyyy-mm-dd",
+          "publisher_label": "Certification Date",
+          "workbook_row": 13
+        }
+      ],
+      "source_field": "crtfctn_dt",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "crtfctn_dt"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Date the provider was terminated.",
+          "mapping_sheet": null,
+          "publisher_field": "trmntn_exprtn_dt",
+          "publisher_format": "yyyy-mm-dd",
+          "publisher_label": "Termination or Expiration Date",
+          "workbook_row": 14
+        }
+      ],
+      "source_field": "trmntn_exprtn_dt",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "trmntn_exprtn_dt"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Two-character state abbreviation.",
+          "mapping_sheet": null,
+          "publisher_field": "state_cd",
+          "publisher_format": "string",
+          "publisher_label": "State Abbreviation",
+          "workbook_row": 15
+        }
+      ],
+      "source_field": "state_cd",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "state_cd"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Social Security Administration geographic code indicating the state where the provider is located.",
+          "mapping_sheet": null,
+          "publisher_field": "ssa_state_cd",
+          "publisher_format": "string",
+          "publisher_label": "Social Security Administration State Code",
+          "workbook_row": 16
+        }
+      ],
+      "source_field": "ssa_state_cd",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "ssa_state_cd"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Identifies the region within a state where the provider is located.",
+          "mapping_sheet": null,
+          "publisher_field": "state_rgn_cd",
+          "publisher_format": "string",
+          "publisher_label": "State Region Code",
+          "workbook_row": 17
+        }
+      ],
+      "source_field": "state_rgn_cd",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "state_rgn_cd"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "The CMS Regional Office where a particular provider is located.",
+          "mapping_sheet": null,
+          "publisher_field": "rgn_cd",
+          "publisher_format": "string",
+          "publisher_label": "Region Code",
+          "workbook_row": 18
+        }
+      ],
+      "source_field": "rgn_cd",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "rgn_cd"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "FIPS State Code\n",
+          "mapping_sheet": "M3",
+          "publisher_field": "fips_state_cd",
+          "publisher_format": "string",
+          "publisher_label": "FIPS State Code",
+          "workbook_row": 19
+        }
+      ],
+      "source_field": "fips_state_cd",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "fips_state_cd"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "FIPS County Code",
+          "mapping_sheet": null,
+          "publisher_field": "fips_cnty_cd",
+          "publisher_format": "string",
+          "publisher_label": "FIPS County Code",
+          "workbook_row": 20
+        }
+      ],
+      "source_field": "fips_cnty_cd",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "fips_cnty_cd"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "CBSA (Core Based Statistical Area) geographic entities defined by the U.S. Office of Management and Budget (OMB) on June 6, 2003 for use by Federal statistical agencies in collecting, tabulating, and publishing Federal statistics. CBSA collectively refers to MSA.",
+          "mapping_sheet": null,
+          "publisher_field": "cbsa_cd",
+          "publisher_format": "string",
+          "publisher_label": "CBSA Code",
+          "workbook_row": 21
+        }
+      ],
+      "source_field": "cbsa_cd",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "cbsa_cd"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "CBSA (Core Based Statistical Area) indicates whether the county is defined as Urban or Rural.",
+          "mapping_sheet": null,
+          "publisher_field": "cbsa_urbn_rrl_ind",
+          "publisher_format": "string",
+          "publisher_label": "CBSA (Core Based Statistical Area) Urban Rural Indicator",
+          "workbook_row": 22
+        }
+      ],
+      "source_field": "cbsa_urbn_rrl_ind",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "cbsa_urbn_rrl_ind"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Indicates the accrediting organization deeming the provider. If a provider is deemed by multiple accrediting organizations then the accrediting organization with the earliest active deeming effective date is displayed in this field.",
+          "mapping_sheet": "M4",
+          "publisher_field": "acrdtn_type_cd",
+          "publisher_format": "INT",
+          "publisher_label": "Accreditation Type Code",
+          "workbook_row": 23
+        }
+      ],
+      "source_field": "acrdtn_type_cd",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "acrdtn_type_cd"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Number assigned to the Medicare Administrative Contractor, intermediary or carrier servicing this provider.",
+          "mapping_sheet": null,
+          "publisher_field": "intrmdry_carr_cd",
+          "publisher_format": "string",
+          "publisher_label": "Intermediary or Carrier Code",
+          "workbook_row": 24
+        }
+      ],
+      "source_field": "intrmdry_carr_cd",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "intrmdry_carr_cd"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Indicates if a provider is in compliance with program requirements based on an acceptable plan for correction of deficiencies.",
+          "mapping_sheet": null,
+          "publisher_field": "acptbl_poc_sw",
+          "publisher_format": "Yes/No/Not Available",
+          "publisher_label": "Compliance: Acceptable Plan of Correction",
+          "workbook_row": 25
+        }
+      ],
+      "source_field": "acptbl_poc_sw",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "acptbl_poc_sw"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "End date, consisting of the month and day, of the provider's fiscal year.",
+          "mapping_sheet": null,
+          "publisher_field": "fy_end_mo_day_cd",
+          "publisher_format": "string",
+          "publisher_label": "Fiscal Year End Date (MM-DD)",
+          "workbook_row": 26
+        }
+      ],
+      "source_field": "fy_end_mo_day_cd",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "fy_end_mo_day_cd"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Compliance status of a provider at the time of certification survey.",
+          "mapping_sheet": null,
+          "publisher_field": "cmplnc_stus_cd",
+          "publisher_format": "Yes/No",
+          "publisher_label": "Compliance Status Code",
+          "workbook_row": 27
+        }
+      ],
+      "source_field": "cmplnc_stus_cd",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "cmplnc_stus_cd"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Identifies the reason for the certification and the type of action from the official survey record.",
+          "mapping_sheet": null,
+          "publisher_field": "crtfctn_actn_type_cd",
+          "publisher_format": "string",
+          "publisher_label": "Type of Action Code",
+          "workbook_row": 28
+        }
+      ],
+      "source_field": "crtfctn_actn_type_cd",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "crtfctn_actn_type_cd"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Effective date of the most recent change of ownership for this provider. ",
+          "mapping_sheet": null,
+          "publisher_field": "chow_dt",
+          "publisher_format": "yyyy-mm-dd",
+          "publisher_label": "Change of Ownership Date",
+          "workbook_row": 29
+        }
+      ],
+      "source_field": "chow_dt",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "chow_dt"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Indicates how pharmaceutical services are provided.",
+          "mapping_sheet": "M5",
+          "publisher_field": "phrmcy_srvc_cd",
+          "publisher_format": "string",
+          "publisher_label": "Pharmacy Code",
+          "workbook_row": 30
+        }
+      ],
+      "source_field": "phrmcy_srvc_cd",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "phrmcy_srvc_cd"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Indicates how home health aide services are provided.",
+          "mapping_sheet": "M6",
+          "publisher_field": "hh_aide_srvc_cd",
+          "publisher_format": "string",
+          "publisher_label": "Home Health Aide Code",
+          "workbook_row": 31
+        }
+      ],
+      "source_field": "hh_aide_srvc_cd",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "hh_aide_srvc_cd"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Indicates how laboratory services are provided.",
+          "mapping_sheet": "M5",
+          "publisher_field": "lab_srvc_cd",
+          "publisher_format": "string",
+          "publisher_label": "Laboratory Code",
+          "workbook_row": 32
+        }
+      ],
+      "source_field": "lab_srvc_cd",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "lab_srvc_cd"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Number of full-time equivalent licensed practical or vocational nurses employed by a provider.",
+          "mapping_sheet": null,
+          "publisher_field": "lpn_lvn_cnt",
+          "publisher_format": "float",
+          "publisher_label": "LPN/LVN - Employee Number",
+          "workbook_row": 33
+        }
+      ],
+      "source_field": "lpn_lvn_cnt",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "lpn_lvn_cnt"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Indicates how medical social services are provided.",
+          "mapping_sheet": "M6",
+          "publisher_field": "mdcl_scl_srvc_cd",
+          "publisher_format": "string",
+          "publisher_label": "Medical Social Code",
+          "workbook_row": 34
+        }
+      ],
+      "source_field": "mdcl_scl_srvc_cd",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "mdcl_scl_srvc_cd"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Indicates how other services are provided.",
+          "mapping_sheet": "M6",
+          "publisher_field": "othr_srvc_cd",
+          "publisher_format": "string",
+          "publisher_label": "Other Code",
+          "workbook_row": 35
+        }
+      ],
+      "source_field": "othr_srvc_cd",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "othr_srvc_cd"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Indicates how occupational therapy services are provided.",
+          "mapping_sheet": "M6",
+          "publisher_field": "ot_srvc_cd",
+          "publisher_format": "string",
+          "publisher_label": "OT Code",
+          "workbook_row": 36
+        }
+      ],
+      "source_field": "ot_srvc_cd",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "ot_srvc_cd"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Indicates how nursing services are provided.",
+          "mapping_sheet": "M6",
+          "publisher_field": "nrsng_srvc_cd",
+          "publisher_format": "string",
+          "publisher_label": "Nursing Code",
+          "workbook_row": 37
+        }
+      ],
+      "source_field": "nrsng_srvc_cd",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "nrsng_srvc_cd"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Number of full-time equivalent other personnel employed by a provider.",
+          "mapping_sheet": null,
+          "publisher_field": "prsnel_othr_cnt",
+          "publisher_format": "float",
+          "publisher_label": "Other Personnel Number",
+          "workbook_row": 38
+        }
+      ],
+      "source_field": "prsnel_othr_cnt",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "prsnel_othr_cnt"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Indicates how physical therapy services are provided.",
+          "mapping_sheet": "M6",
+          "publisher_field": "pt_srvc_cd",
+          "publisher_format": "string",
+          "publisher_label": "PT Code",
+          "workbook_row": 39
+        }
+      ],
+      "source_field": "pt_srvc_cd",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "pt_srvc_cd"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Number of full-time equivalent registered nurses employed by a provider.",
+          "mapping_sheet": null,
+          "publisher_field": "rn_cnt",
+          "publisher_format": "float",
+          "publisher_label": "RN Number",
+          "workbook_row": 40
+        }
+      ],
+      "source_field": "rn_cnt",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "rn_cnt"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Date an ambulatory surgical center began providing healthcare services.",
+          "mapping_sheet": null,
+          "publisher_field": "asc_bgn_srvc_dt",
+          "publisher_format": "yyyy-mm-dd",
+          "publisher_label": "ASC Begin Service Date",
+          "workbook_row": 41
+        }
+      ],
+      "source_field": "asc_bgn_srvc_dt",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "asc_bgn_srvc_dt"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Indicates if dental surgery is offered by an ambulatory surgical center.",
+          "mapping_sheet": null,
+          "publisher_field": "dntl_srgry_sw",
+          "publisher_format": "Yes/No/Not Applicable/Not Available",
+          "publisher_label": "Surgical Specialty: Dental Indicator",
+          "workbook_row": 42
+        }
+      ],
+      "source_field": "dntl_srgry_sw",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "dntl_srgry_sw"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Indicates if endoscopy surgery is offered by an ambulatory surgical center.",
+          "mapping_sheet": null,
+          "publisher_field": "endscpy_srgry_sw",
+          "publisher_format": "Yes/No/Not Applicable/Not Available",
+          "publisher_label": "Surgical Specialty: Endoscopy Indicator",
+          "workbook_row": 43
+        }
+      ],
+      "source_field": "endscpy_srgry_sw",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "endscpy_srgry_sw"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Indicates if podiatric surgery is offered by an ambulatory surgical center.",
+          "mapping_sheet": null,
+          "publisher_field": "ft_srgry_sw",
+          "publisher_format": "Yes/No/Not Applicable/Not Available",
+          "publisher_label": "Surgical Specialty: Podiatry Indicator",
+          "workbook_row": 44
+        }
+      ],
+      "source_field": "ft_srgry_sw",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "ft_srgry_sw"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Indicates if obstetrics/gynecology surgery is offered by an ambulatory surgical center.",
+          "mapping_sheet": null,
+          "publisher_field": "ob_gyn_srgry_sw",
+          "publisher_format": "Yes/No/Not Applicable/Not Available",
+          "publisher_label": "Surgical Specialty: Obstetrics / Gynecology Indicator",
+          "workbook_row": 45
+        }
+      ],
+      "source_field": "ob_gyn_srgry_sw",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "ob_gyn_srgry_sw"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Number of operating rooms in an ambulatory surgical center.",
+          "mapping_sheet": null,
+          "publisher_field": "oprtg_room_cnt",
+          "publisher_format": "string",
+          "publisher_label": "Operating Room Count",
+          "workbook_row": 46
+        }
+      ],
+      "source_field": "oprtg_room_cnt",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "oprtg_room_cnt"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Number of procedure rooms in an ambulatory surgical center.",
+          "mapping_sheet": null,
+          "publisher_field": "procedure_room_cnt",
+          "publisher_format": "string",
+          "publisher_label": "Procedure Room Count",
+          "workbook_row": 47
+        }
+      ],
+      "source_field": "procedure_room_cnt",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "procedure_room_cnt"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Indicates if ophthalmologic surgery is offered by an ambulatory surgical center.",
+          "mapping_sheet": null,
+          "publisher_field": "opthmlgy_srgry_sw",
+          "publisher_format": "Yes/No/Not Applicable/Not Available",
+          "publisher_label": "Surgical Specialty: Ophthalmologic Indicator",
+          "workbook_row": 48
+        }
+      ],
+      "source_field": "opthmlgy_srgry_sw",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "opthmlgy_srgry_sw"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Indicates if orthopedic surgery is offered by an ambulatory surgical center.",
+          "mapping_sheet": null,
+          "publisher_field": "orthpdc_srgry_sw",
+          "publisher_format": "Yes/No/Not Applicable/Not Available",
+          "publisher_label": "Surgical Specialty: Orthopedic Indicator ",
+          "workbook_row": 49
+        }
+      ],
+      "source_field": "orthpdc_srgry_sw",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "orthpdc_srgry_sw"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Indicates if other surgery types are performed at an ambulatory surgical center.",
+          "mapping_sheet": null,
+          "publisher_field": "othr_srgry_sw",
+          "publisher_format": "Yes/No/Not Applicable/Not Available",
+          "publisher_label": "Surgical Specialty: Other Indicator",
+          "workbook_row": 50
+        }
+      ],
+      "source_field": "othr_srgry_sw",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "othr_srgry_sw"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Indicates if ear, nose and throat surgery is offered by an ambulatory surgical center.",
+          "mapping_sheet": null,
+          "publisher_field": "otlrynglgy_srgry_sw",
+          "publisher_format": "Yes/No/Not Applicable/Not Available",
+          "publisher_label": "Surgical Specialty: Ear/Nose/Throat Indicator",
+          "workbook_row": 51
+        }
+      ],
+      "source_field": "otlrynglgy_srgry_sw",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "otlrynglgy_srgry_sw"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Indicates if pain surgery is offered by an ambulatory surgical center.",
+          "mapping_sheet": null,
+          "publisher_field": "pain_srgry_sw",
+          "publisher_format": "Yes/No/Not Applicable/Not Available",
+          "publisher_label": "Surgical Specialty: Pain Indicator",
+          "workbook_row": 52
+        }
+      ],
+      "source_field": "pain_srgry_sw",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "pain_srgry_sw"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Indicates if plastic and reconstructive surgery is offered by an ambulatory surgical center.",
+          "mapping_sheet": null,
+          "publisher_field": "plstc_srgry_sw",
+          "publisher_format": "Yes/No/Not Applicable/Not Available",
+          "publisher_label": "Surgical Specialty: Plastic / Reconstructive",
+          "workbook_row": 53
+        }
+      ],
+      "source_field": "plstc_srgry_sw",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "plstc_srgry_sw"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Indicates how radiology services are provided.",
+          "mapping_sheet": "M7",
+          "publisher_field": "rdlgy_srvc_cd",
+          "publisher_format": "INT",
+          "publisher_label": "Radiology Code",
+          "workbook_row": 54
+        }
+      ],
+      "source_field": "rdlgy_srvc_cd",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "rdlgy_srvc_cd"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Indicates how appliance and equipment services are provided by a home health agency.",
+          "mapping_sheet": "M9",
+          "publisher_field": "aplnc_equip_srvc_cd",
+          "publisher_format": "string",
+          "publisher_label": "Appliance and Equipment Code",
+          "workbook_row": 55
+        }
+      ],
+      "source_field": "aplnc_equip_srvc_cd",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "aplnc_equip_srvc_cd"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Number of branches operated by the home health agency.",
+          "mapping_sheet": null,
+          "publisher_field": "brnch_cnt",
+          "publisher_format": "INT",
+          "publisher_label": "Branch Count",
+          "workbook_row": 56
+        }
+      ],
+      "source_field": "brnch_cnt",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "brnch_cnt"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Indicates if the home health agency operates any branches.",
+          "mapping_sheet": null,
+          "publisher_field": "brnch_oprtn_sw",
+          "publisher_format": "Yes/No/Not Applicable/Not Available",
+          "publisher_label": "Branch Operation Indicator",
+          "workbook_row": 57
+        }
+      ],
+      "source_field": "brnch_oprtn_sw",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "brnch_oprtn_sw"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Indicates if the home health agency has undergone a change of ownership since the last survey.",
+          "mapping_sheet": null,
+          "publisher_field": "chow_sw",
+          "publisher_format": "Yes/No/Not Applicable/Not Available",
+          "publisher_label": "Change of Ownership Indicator",
+          "workbook_row": 58
+        }
+      ],
+      "source_field": "chow_sw",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "chow_sw"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Number of full-time equivalent dietitians employed by a provider. ",
+          "mapping_sheet": null,
+          "publisher_field": "dietn_cnt",
+          "publisher_format": "float",
+          "publisher_label": "Dietitian Number",
+          "workbook_row": 59
+        }
+      ],
+      "source_field": "dietn_cnt",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "dietn_cnt"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Number of full-time equivalent home health aides employeed by a home health agency.",
+          "mapping_sheet": null,
+          "publisher_field": "hh_aide_cnt",
+          "publisher_format": "float",
+          "publisher_label": "Home Health Aide Number",
+          "workbook_row": 60
+        }
+      ],
+      "source_field": "hh_aide_cnt",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "hh_aide_cnt"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Indicates how the agency provides home health aide training and competency evaluation programs.",
+          "mapping_sheet": null,
+          "publisher_field": "hh_aide_trng_pgm_cd",
+          "publisher_format": "string",
+          "publisher_label": "Home Health Aide Training Program Code ",
+          "workbook_row": 61
+        }
+      ],
+      "source_field": "hh_aide_trng_pgm_cd",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "hh_aide_trng_pgm_cd"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Indicates how intern and resident services are provided by a home health agency.",
+          "mapping_sheet": "M9",
+          "publisher_field": "intrn_rsdnt_srvc_cd",
+          "publisher_format": "string",
+          "publisher_label": "Interns and Residents Code",
+          "workbook_row": 62
+        }
+      ],
+      "source_field": "intrn_rsdnt_srvc_cd",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "intrn_rsdnt_srvc_cd"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Indicates if the home health agency also participates in the Medicare program as a hospice.",
+          "mapping_sheet": null,
+          "publisher_field": "mdcr_hospc_sw",
+          "publisher_format": "Yes/No/Not Applicable/Not Available",
+          "publisher_label": "Hospice Indicator ",
+          "workbook_row": 63
+        }
+      ],
+      "source_field": "mdcr_hospc_sw",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "mdcr_hospc_sw"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Medicare hospice provider number",
+          "mapping_sheet": null,
+          "publisher_field": "medicare_hospice_provider_num",
+          "publisher_format": "string",
+          "publisher_label": "Medicare Hospice Provider Number",
+          "workbook_row": 64
+        }
+      ],
+      "source_field": "medicare_hospice_provider_num",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "medicare_hospice_provider_num"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Indicates how nutritional guidance services are provided by a home health agency.",
+          "mapping_sheet": "M9",
+          "publisher_field": "ntrtnl_gdnc_srvc_cd",
+          "publisher_format": "string",
+          "publisher_label": "Nutritional Guidance Code",
+          "workbook_row": 65
+        }
+      ],
+      "source_field": "ntrtnl_gdnc_srvc_cd",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "ntrtnl_gdnc_srvc_cd"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Total number of full-time equivalent occupational therapists employed by a provider.",
+          "mapping_sheet": null,
+          "publisher_field": "ocptnl_thrpst_cnt",
+          "publisher_format": "float",
+          "publisher_label": "OT - Total",
+          "workbook_row": 66
+        }
+      ],
+      "source_field": "ocptnl_thrpst_cnt",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "ocptnl_thrpst_cnt"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Indicates if the provider participates in Medicare, Medicaid, or both programs.",
+          "mapping_sheet": null,
+          "publisher_field": "pgm_prtcptn_cd",
+          "publisher_format": "string/Not Applicable/Not Available",
+          "publisher_label": "Program Participation Code",
+          "workbook_row": 67
+        }
+      ],
+      "source_field": "pgm_prtcptn_cd",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "pgm_prtcptn_cd"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Number of full-time equivalent physical therapists employed by a provider.",
+          "mapping_sheet": null,
+          "publisher_field": "phys_thrpst_stf_cnt",
+          "publisher_format": "float",
+          "publisher_label": "PT Number",
+          "workbook_row": 68
+        }
+      ],
+      "source_field": "phys_thrpst_stf_cnt",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "phys_thrpst_stf_cnt"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Number of full-time equivalent registered pharmacists employed by the provider.",
+          "mapping_sheet": null,
+          "publisher_field": "reg_phrmcst_cnt",
+          "publisher_format": "float",
+          "publisher_label": "Registered Pharmacist Number",
+          "workbook_row": 69
+        }
+      ],
+      "source_field": "reg_phrmcst_cnt",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "reg_phrmcst_cnt"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Number of subunits operated by the home health agency.",
+          "mapping_sheet": null,
+          "publisher_field": "sbunit_cnt",
+          "publisher_format": "INT",
+          "publisher_label": "Subunit Count Number",
+          "workbook_row": 70
+        }
+      ],
+      "source_field": "sbunit_cnt",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "sbunit_cnt"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Indicates if the home health agency operates any subunits.",
+          "mapping_sheet": null,
+          "publisher_field": "sbunit_oprtn_sw",
+          "publisher_format": "Yes/No/Not Applicable/Not Available",
+          "publisher_label": "Subunit Operation Indicator",
+          "workbook_row": 71
+        }
+      ],
+      "source_field": "sbunit_oprtn_sw",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "sbunit_oprtn_sw"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Indicates if the home health agency is a subunit of another agency.",
+          "mapping_sheet": null,
+          "publisher_field": "sbunit_sw",
+          "publisher_format": "Yes/No/Not Applicable/Not Available",
+          "publisher_label": "Subunit Indicator",
+          "workbook_row": 72
+        }
+      ],
+      "source_field": "sbunit_sw",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "sbunit_sw"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Number of full-time equivalent social workers employed by the provider.",
+          "mapping_sheet": null,
+          "publisher_field": "scl_workr_cnt",
+          "publisher_format": "float",
+          "publisher_label": "Social Worker Number",
+          "workbook_row": 73
+        }
+      ],
+      "source_field": "scl_workr_cnt",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "scl_workr_cnt"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Number of full-time equivalent speech pathologists or audiologists employed by the provider.",
+          "mapping_sheet": null,
+          "publisher_field": "spch_pthlgst_audlgst_cnt",
+          "publisher_format": "float",
+          "publisher_label": "Speech Pathologist/Audiologist Number",
+          "workbook_row": 74
+        }
+      ],
+      "source_field": "spch_pthlgst_audlgst_cnt",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "spch_pthlgst_audlgst_cnt"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Indicates how speech therapy services are provided by the home health agency.",
+          "mapping_sheet": "M9 ",
+          "publisher_field": "spch_thrpy_srvc_cd",
+          "publisher_format": "string",
+          "publisher_label": "Speech Therapy Code",
+          "workbook_row": 75
+        }
+      ],
+      "source_field": "spch_thrpy_srvc_cd",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "spch_thrpy_srvc_cd"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Indicates how vocational guidance services are provided by the home health agency.",
+          "mapping_sheet": "M9 ",
+          "publisher_field": "vctnl_gdnc_srvc_cd",
+          "publisher_format": "string",
+          "publisher_label": "Vocational Guidance Code",
+          "workbook_row": 76
+        }
+      ],
+      "source_field": "vctnl_gdnc_srvc_cd",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "vctnl_gdnc_srvc_cd"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Indicates the type of hospice",
+          "mapping_sheet": null,
+          "publisher_field": "hospice_type",
+          "publisher_format": "string",
+          "publisher_label": "Hospice Type",
+          "workbook_row": 77
+        }
+      ],
+      "source_field": "hospice_type",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "hospice_type"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Indicates the type of short-term inpatient care provided by the hospice.",
+          "mapping_sheet": "M11",
+          "publisher_field": "acute_resp_care_cd",
+          "publisher_format": "INT",
+          "publisher_label": "Short Term Inpatient Acute/Respite Care Code",
+          "workbook_row": 78
+        }
+      ],
+      "source_field": "acute_resp_care_cd",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "acute_resp_care_cd"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Indicates how counseling services are provided by the hospice.",
+          "mapping_sheet": "M10",
+          "publisher_field": "cnslng_srvc_cd",
+          "publisher_format": "INT",
+          "publisher_label": "Counseling Code",
+          "workbook_row": 79
+        }
+      ],
+      "source_field": "cnslng_srvc_cd",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "cnslng_srvc_cd"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Number of full-time equivalent counselors employed by the hospice.",
+          "mapping_sheet": null,
+          "publisher_field": "cnslr_emplee_cnt",
+          "publisher_format": "float",
+          "publisher_label": "Counselor - Employee Number",
+          "workbook_row": 80
+        }
+      ],
+      "source_field": "cnslr_emplee_cnt",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "cnslr_emplee_cnt"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Number of full-time equivalent counselors volunteering in a hospice.",
+          "mapping_sheet": null,
+          "publisher_field": "cnslr_vlntr_cnt",
+          "publisher_format": "float",
+          "publisher_label": "Counselor - Volunteer Number",
+          "workbook_row": 81
+        }
+      ],
+      "source_field": "cnslr_vlntr_cnt",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "cnslr_vlntr_cnt"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Total number of full-time equivalent employees of a provider.",
+          "mapping_sheet": null,
+          "publisher_field": "emplee_cnt",
+          "publisher_format": "float",
+          "publisher_label": "Total - Employee Number",
+          "workbook_row": 82
+        }
+      ],
+      "source_field": "emplee_cnt",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "emplee_cnt"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Number of full-time equivalent aides employed by the hospice.",
+          "mapping_sheet": null,
+          "publisher_field": "hh_aide_emplee_cnt",
+          "publisher_format": "float",
+          "publisher_label": "Aide - Employee Number",
+          "workbook_row": 83
+        }
+      ],
+      "source_field": "hh_aide_emplee_cnt",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "hh_aide_emplee_cnt"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Number of full-time equivalent aides volunteering in a hospice.",
+          "mapping_sheet": null,
+          "publisher_field": "hh_aide_vlntr_cnt",
+          "publisher_format": "float",
+          "publisher_label": "Aide - Volunteer Number",
+          "workbook_row": 84
+        }
+      ],
+      "source_field": "hh_aide_vlntr_cnt",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "hh_aide_vlntr_cnt"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Number of full-time equivalent homemakers employed by the hospice.",
+          "mapping_sheet": null,
+          "publisher_field": "hmmkr_emplee_cnt",
+          "publisher_format": "float",
+          "publisher_label": "Homemaker - Employee Number",
+          "workbook_row": 85
+        }
+      ],
+      "source_field": "hmmkr_emplee_cnt",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "hmmkr_emplee_cnt"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Indicates how homemaker services are provided by the hospice.",
+          "mapping_sheet": "M10",
+          "publisher_field": "hmmkr_srvc_cd",
+          "publisher_format": "INT",
+          "publisher_label": "Homemaker Code",
+          "workbook_row": 86
+        }
+      ],
+      "source_field": "hmmkr_srvc_cd",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "hmmkr_srvc_cd"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Number of full-time equivalent homemakers volunteering in a hospice.",
+          "mapping_sheet": null,
+          "publisher_field": "hmmkr_vlntr_cnt",
+          "publisher_format": "float",
+          "publisher_label": "Homemaker - Volunteer Number",
+          "workbook_row": 87
+        }
+      ],
+      "source_field": "hmmkr_vlntr_cnt",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "hmmkr_vlntr_cnt"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Number of full-time equivalent licensed practical or vocational nurses volunteering in the hospice.",
+          "mapping_sheet": null,
+          "publisher_field": "lpn_lvn_vlntr_cnt",
+          "publisher_format": "float",
+          "publisher_label": "LPN/LVN - Volunteer Number",
+          "workbook_row": 88
+        }
+      ],
+      "source_field": "lpn_lvn_vlntr_cnt",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "lpn_lvn_vlntr_cnt"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Number of full-time equivalent medical social workers employed by a provider.",
+          "mapping_sheet": null,
+          "publisher_field": "mdcl_scl_workr_cnt",
+          "publisher_format": "float",
+          "publisher_label": "Medical Social Worker - Employee Number",
+          "workbook_row": 89
+        }
+      ],
+      "source_field": "mdcl_scl_workr_cnt",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "mdcl_scl_workr_cnt"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Number of full-time equivalent medical social workers volunteering in the hospice.",
+          "mapping_sheet": null,
+          "publisher_field": "mdcl_scl_workr_vlntr_cnt",
+          "publisher_format": "float",
+          "publisher_label": "Medical Social Worker - Volunteer Number",
+          "workbook_row": 90
+        }
+      ],
+      "source_field": "mdcl_scl_workr_vlntr_cnt",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "mdcl_scl_workr_vlntr_cnt"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Indicates how medical supply services are provided by the hospice.",
+          "mapping_sheet": "M10",
+          "publisher_field": "mdcl_suply_srvc_cd",
+          "publisher_format": "INT",
+          "publisher_label": "Medical Supplies Code",
+          "workbook_row": 91
+        }
+      ],
+      "source_field": "mdcl_suply_srvc_cd",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "mdcl_suply_srvc_cd"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Number of full-time equivalent physicians employed by a provider.",
+          "mapping_sheet": null,
+          "publisher_field": "physn_cnt",
+          "publisher_format": "float",
+          "publisher_label": "Physician - Employee Number",
+          "workbook_row": 92
+        }
+      ],
+      "source_field": "physn_cnt",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "physn_cnt"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Indicates how physician services are provided by the hospice.",
+          "mapping_sheet": "M10",
+          "publisher_field": "physn_srvc_cd",
+          "publisher_format": "INT",
+          "publisher_label": "Physician Code",
+          "workbook_row": 93
+        }
+      ],
+      "source_field": "physn_srvc_cd",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "physn_srvc_cd"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Number of full-time equivalent physicians volunteering in a hospice.",
+          "mapping_sheet": null,
+          "publisher_field": "physn_vlntr_cnt",
+          "publisher_format": "float",
+          "publisher_label": "Physician - Volunteer Number",
+          "workbook_row": 94
+        }
+      ],
+      "source_field": "physn_vlntr_cnt",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "physn_vlntr_cnt"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Number of full-time equivalent registered nurses volunteering in a hospice.",
+          "mapping_sheet": null,
+          "publisher_field": "rn_vlntr_cnt",
+          "publisher_format": "float",
+          "publisher_label": "RN - Volunteer Number",
+          "workbook_row": 95
+        }
+      ],
+      "source_field": "rn_vlntr_cnt",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "rn_vlntr_cnt"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Indicates how short term inpatient care services are provided by the hospice.",
+          "mapping_sheet": "M10",
+          "publisher_field": "shrt_term_ip_srvc_cd",
+          "publisher_format": "INT",
+          "publisher_label": "Short Term Inpatient Care Code",
+          "workbook_row": 96
+        }
+      ],
+      "source_field": "shrt_term_ip_srvc_cd",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "shrt_term_ip_srvc_cd"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Indicates how speech pathology services are provided.",
+          "mapping_sheet": "M10",
+          "publisher_field": "spch_pthlgy_srvc_cd",
+          "publisher_format": "INT",
+          "publisher_label": "Speech Pathology Code",
+          "workbook_row": 97
+        }
+      ],
+      "source_field": "spch_pthlgy_srvc_cd",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "spch_pthlgy_srvc_cd"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Number of full-time equivalent volunteers in the hospice.",
+          "mapping_sheet": null,
+          "publisher_field": "vlntr_cnt",
+          "publisher_format": "float",
+          "publisher_label": "Total - Volunteer Number",
+          "workbook_row": 98
+        }
+      ],
+      "source_field": "vlntr_cnt",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "vlntr_cnt"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Number of full-time equivalent others volunteering in the hospice. ",
+          "mapping_sheet": null,
+          "publisher_field": "vlntr_othr_cnt",
+          "publisher_format": "float",
+          "publisher_label": "Other - Volunteer Number",
+          "workbook_row": 99
+        }
+      ],
+      "source_field": "vlntr_othr_cnt",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "vlntr_othr_cnt"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "The ID code of the federal certification status of the provider. ",
+          "mapping_sheet": null,
+          "publisher_field": "fed_crtfctn_stus_id",
+          "publisher_format": "INT",
+          "publisher_label": "Federal Certification Status ID",
+          "workbook_row": 100
+        }
+      ],
+      "source_field": "fed_crtfctn_stus_id",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "fed_crtfctn_stus_id"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "The name of the federal certification status of the provider.",
+          "mapping_sheet": null,
+          "publisher_field": "fed_crtfctn_stus_name",
+          "publisher_format": "string",
+          "publisher_label": "Federal Certification Status Name",
+          "workbook_row": 101
+        }
+      ],
+      "source_field": "fed_crtfctn_stus_name",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "fed_crtfctn_stus_name"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Indicates the current termination status for the provider. ",
+          "mapping_sheet": "M2",
+          "publisher_field": "pgm_trmntn_cd",
+          "publisher_format": "string",
+          "publisher_label": "Termination Code",
+          "workbook_row": 102
+        }
+      ],
+      "source_field": "pgm_trmntn_cd",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "pgm_trmntn_cd"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Indicates the ownership type of the provider.",
+          "mapping_sheet": null,
+          "publisher_field": "control_type",
+          "publisher_format": "string",
+          "publisher_label": "Ownership Type ",
+          "workbook_row": 103
+        }
+      ],
+      "source_field": "control_type",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "control_type"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Indicates the category-specific facility type code, for certain provider categories only. ",
+          "mapping_sheet": "M8 (Values Represented for HHA provider type only).",
+          "publisher_field": "gnrl_fac_type_cd",
+          "publisher_format": "INT",
+          "publisher_label": "Category-specific Facility Type Code",
+          "workbook_row": 104
+        }
+      ],
+      "source_field": "gnrl_fac_type_cd",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "gnrl_fac_type_cd"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "This is the date the query for the file was ran, and data populating the file was retrieved.",
+          "mapping_sheet": null,
+          "publisher_field": "processing_date",
+          "publisher_format": "yyyy-mm-dd",
+          "publisher_label": "Processing Date",
+          "workbook_row": 105
+        }
+      ],
+      "source_field": "processing_date",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "processing_date"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Number of beds in a special care unit dedicated for residents with AIDS.",
+          "mapping_sheet": null,
+          "publisher_field": "aids_bed_cnt",
+          "publisher_format": "INT/Not Applicable/Not Available",
+          "publisher_label": "AIDS Bed Count",
+          "workbook_row": 106
+        }
+      ],
+      "source_field": "aids_bed_cnt",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "aids_bed_cnt"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Number of beds in a special care unit dedicated for residents with Alzheimer's disease. ",
+          "mapping_sheet": null,
+          "publisher_field": "alzhmr_bed_cnt",
+          "publisher_format": "INT/Not Applicable/Not Available",
+          "publisher_label": "Alzheimer Bed Count",
+          "workbook_row": 107
+        }
+      ],
+      "source_field": "alzhmr_bed_cnt",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "alzhmr_bed_cnt"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Total number of beds in a provider, including those in non-participating or non-licensed areas.",
+          "mapping_sheet": null,
+          "publisher_field": "bed_cnt",
+          "publisher_format": "INT/Not Applicable/Not Available",
+          "publisher_label": "Bed Count",
+          "workbook_row": 108
+        }
+      ],
+      "source_field": "bed_cnt",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "bed_cnt"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Indicates if a waiver of the beds per room requirement has been approved for a facility.",
+          "mapping_sheet": null,
+          "publisher_field": "bed_per_room_wvr_sw",
+          "publisher_format": "Yes/No/Not Applicable/Not Available",
+          "publisher_label": "Beds Per Room Waiver Indicator",
+          "workbook_row": 109
+        }
+      ],
+      "source_field": "bed_per_room_wvr_sw",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "bed_per_room_wvr_sw"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Number of beds in Medicare and/or Medicaid certified areas within a facility.",
+          "mapping_sheet": null,
+          "publisher_field": "crtfd_bed_cnt",
+          "publisher_format": "INT/Not Applicable/Not Available",
+          "publisher_label": "Certified Bed Count",
+          "workbook_row": 110
+        }
+      ],
+      "source_field": "crtfd_bed_cnt",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "crtfd_bed_cnt"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Number of beds in a special care unit dedicated for residents who require dialysis.",
+          "mapping_sheet": null,
+          "publisher_field": "dlys_bed_cnt",
+          "publisher_format": "INT/Not Applicable/Not Available",
+          "publisher_label": "Dialysis Bed Count",
+          "workbook_row": 111
+        }
+      ],
+      "source_field": "dlys_bed_cnt",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "dlys_bed_cnt"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Number of beds in a special care unit dedicated for disabled children. ",
+          "mapping_sheet": null,
+          "publisher_field": "dsbl_chldrn_bed_cnt",
+          "publisher_format": "INT/Not Applicable/Not Available",
+          "publisher_label": "Disabled Children Bed Count",
+          "workbook_row": 112
+        }
+      ],
+      "source_field": "dsbl_chldrn_bed_cnt",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "dsbl_chldrn_bed_cnt"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Indicates if a facility is eligible to participate in the Medicare and/or Medicaid programs.",
+          "mapping_sheet": null,
+          "publisher_field": "elgblty_sw",
+          "publisher_format": "Yes/No/Not Applicable/Not Available",
+          "publisher_label": "Eligibility Indicator ",
+          "workbook_row": 113
+        }
+      ],
+      "source_field": "elgblty_sw",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "elgblty_sw"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Indicates if a facility conducts experimental research. ",
+          "mapping_sheet": null,
+          "publisher_field": "exprmt_rsrch_cndctd_sw",
+          "publisher_format": "Yes/No/Not Applicable/Not Available",
+          "publisher_label": "Research Conducted Indicator ",
+          "workbook_row": 114
+        }
+      ],
+      "source_field": "exprmt_rsrch_cndctd_sw",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "exprmt_rsrch_cndctd_sw"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "10-digit fax phone number of the primary contact or the operator of the provider. ",
+          "mapping_sheet": null,
+          "publisher_field": "fax_phne_num",
+          "publisher_format": "string/Not Applicable/Not Available",
+          "publisher_label": "Fax Phone Number ",
+          "workbook_row": 115
+        }
+      ],
+      "source_field": "fax_phne_num",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "fax_phne_num"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Number of beds in a special care unit dedicated for residents with head trauma. ",
+          "mapping_sheet": null,
+          "publisher_field": "head_trma_bed_cnt",
+          "publisher_format": "INT/Not Applicable/Not Available",
+          "publisher_label": "Head Trauma Bed Count",
+          "workbook_row": 116
+        }
+      ],
+      "source_field": "head_trma_bed_cnt",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "head_trma_bed_cnt"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Number of beds in a special care unit dedicated for residents with Huntington's disease. ",
+          "mapping_sheet": null,
+          "publisher_field": "hntgtn_dease_bed_cnt",
+          "publisher_format": "INT/Not Applicable/Not Available",
+          "publisher_label": "Huntington's Disease Bed Count",
+          "workbook_row": 117
+        }
+      ],
+      "source_field": "hntgtn_dease_bed_cnt",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "hntgtn_dease_bed_cnt"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Indicates if the provider is based in a hospital.",
+          "mapping_sheet": null,
+          "publisher_field": "hosp_bsd_sw",
+          "publisher_format": "Yes/No/Not Applicable/Not Available",
+          "publisher_label": "Hospital Based Indicator",
+          "workbook_row": 118
+        }
+      ],
+      "source_field": "hosp_bsd_sw",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "hosp_bsd_sw"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Number of beds in a special care unit dedicated for residents who require hospice care. ",
+          "mapping_sheet": null,
+          "publisher_field": "hospc_bed_cnt",
+          "publisher_format": "INT/Not Applicable/Not Available",
+          "publisher_label": "Hospice Bed Count",
+          "workbook_row": 119
+        }
+      ],
+      "source_field": "hospc_bed_cnt",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "hospc_bed_cnt"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Number assigned to the previous Medicare Administrative Contractor, intermediary or carrier servicing this provider.",
+          "mapping_sheet": null,
+          "publisher_field": "intrmdry_carr_prior_cd",
+          "publisher_format": "string/Not Applicable/Not Available",
+          "publisher_label": "Intermediary or Carrier Code ",
+          "workbook_row": 120
+        }
+      ],
+      "source_field": "intrmdry_carr_prior_cd",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "intrmdry_carr_prior_cd"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Indicates if a facility is part of a larger retirement community that provides several levels of care.",
+          "mapping_sheet": null,
+          "publisher_field": "isCCRC",
+          "publisher_format": "Yes/No/Not Applicable/Not Available",
+          "publisher_label": "Continuing Care Retirement Center Indicator",
+          "workbook_row": 121
+        }
+      ],
+      "source_field": "isCCRC",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "isCCRC"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Indicates if a waiver of any life safety code provision has been recommended for a provider. ",
+          "mapping_sheet": null,
+          "publisher_field": "lsc_wvr_sw",
+          "publisher_format": "Yes/No/Not Applicable/Not Available",
+          "publisher_label": "LSC Waiver Indicator",
+          "workbook_row": 122
+        }
+      ],
+      "source_field": "lsc_wvr_sw",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "lsc_wvr_sw"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Number of dually certified (Medicare/Medicaid) beds in a Skilled Nursing Facility.",
+          "mapping_sheet": null,
+          "publisher_field": "mdcr_mdcd_snf_bed_cnt",
+          "publisher_format": "INT/Not Applicable/Not Available",
+          "publisher_label": "Medicare Medicaid SNF Bed Count",
+          "workbook_row": 123
+        }
+      ],
+      "source_field": "mdcr_mdcd_snf_bed_cnt",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "mdcr_mdcd_snf_bed_cnt"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Number of Medicare-certified Skilled Nursing Facility beds. ",
+          "mapping_sheet": null,
+          "publisher_field": "mdcr_snf_bed_cnt",
+          "publisher_format": "INT/Not Applicable/Not Available",
+          "publisher_label": "Medicare SNF Bed Count",
+          "workbook_row": 124
+        }
+      ],
+      "source_field": "mdcr_snf_bed_cnt",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "mdcr_snf_bed_cnt"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Name of the multi-facility organization that owns the facility. ",
+          "mapping_sheet": null,
+          "publisher_field": "mlt_fac_org_name",
+          "publisher_format": "string/Not Applicable/Not Available",
+          "publisher_label": "Multi-facility Nursing Home Organization Name",
+          "workbook_row": 125
+        }
+      ],
+      "source_field": "mlt_fac_org_name",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "mlt_fac_org_name"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Indicates if a facility is owned by an organization that owns (or leases) two or more long term care facilities.",
+          "mapping_sheet": null,
+          "publisher_field": "mlt_ownd_fac_org_sw",
+          "publisher_format": "Yes/No/Not Applicable/Not Available",
+          "publisher_label": "Multiple Facility Organization Owned Indicator ",
+          "workbook_row": 126
+        }
+      ],
+      "source_field": "mlt_ownd_fac_org_sw",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "mlt_ownd_fac_org_sw"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Indicates if the facility has an organized family member group (Family Council).",
+          "mapping_sheet": null,
+          "publisher_field": "orgnz_fmly_mbr_grp_sw",
+          "publisher_format": "Yes/No/Not Applicable/Not Available",
+          "publisher_label": "Organized Family Group Indicator",
+          "workbook_row": 127
+        }
+      ],
+      "source_field": "orgnz_fmly_mbr_grp_sw",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "orgnz_fmly_mbr_grp_sw"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Indicates if the facility has an organized resident member group (Resident Council).",
+          "mapping_sheet": null,
+          "publisher_field": "orgnz_rsdnt_grp_sw",
+          "publisher_format": "Yes/No/Not Applicable/Not Available",
+          "publisher_label": "Organized Resident Group Indicator ",
+          "workbook_row": 128
+        }
+      ],
+      "source_field": "orgnz_rsdnt_grp_sw",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "orgnz_rsdnt_grp_sw"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Number of beds in a special care unit dedicated for residents with specialized rehab needs.",
+          "mapping_sheet": null,
+          "publisher_field": "rehab_bed_cnt",
+          "publisher_format": "INT/Not Applicable/Not Available",
+          "publisher_label": "Specialized Rehab Bed Count",
+          "workbook_row": 129
+        }
+      ],
+      "source_field": "rehab_bed_cnt",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "rehab_bed_cnt"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Indicates if a waiver of the patient room size provision has been recommended for a provider.",
+          "mapping_sheet": null,
+          "publisher_field": "room_size_wvr_sw",
+          "publisher_format": "Yes/No/Not Applicable/Not Available",
+          "publisher_label": "Patient Room Size Waiver Indicator",
+          "workbook_row": 130
+        }
+      ],
+      "source_field": "room_size_wvr_sw",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "room_size_wvr_sw"
+    },
+    {
+      "definitions": [
+        {
+          "definition": "Number of beds in a special care unit dedicated for residents requiring a ventilator and/or respiratory care.",
+          "mapping_sheet": null,
+          "publisher_field": "vntltr_bed_cnt",
+          "publisher_format": "INT/Not Applicable/Not Available",
+          "publisher_label": "Ventilator Bed Count",
+          "workbook_row": 131
+        }
+      ],
+      "source_field": "vntltr_bed_cnt",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "vntltr_bed_cnt"
+    }
+  ],
+  "notes": "Null unit means no separately verified unit; see publisher definition text. PDF line wrapping is joined with spaces. QIES category contexts are not narrowed to one definition. iQIES mapping sheet references point to the original workbook.",
+  "source": {
+    "bytes": 34678,
+    "evidence_path": "access_test/row_29/research_20261203T022819Z-35c5d659_c5757f3d645f/evidence/iqies-target-dictionary.body",
+    "headers": {
+      "Content-Length": "34678",
+      "Content-Type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    },
+    "method": "GET",
+    "retrieved_utc": "2026-12-03T03:06:30.752456+00:00",
+    "saved_body": "iqies-target-dictionary.body",
+    "sha256": "d2eac45000f2891cc4be35aba39014fdd06f32d56a3a760e61871bcb3a4e7d88",
+    "status": 200,
+    "url": "https://data.cms.gov/sites/default/files/2025-12/iQIES%20POS%20Data%20Dictionary.xlsx"
+  }
+}

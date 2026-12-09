@@ -2,7 +2,7 @@
 import hashlib
 from pathlib import Path
 
-STAGING = Path.home() / 'substancenet-release-staging'
+STAGING = (Path.home() / 'substancenet-release-staging').resolve()
 PUBLIC_ROOT = 'https://github.com/LukeJamesMiller/SubstanceNet/releases/download/'
 EXTERNAL_KEYS = ('release_asset_id', 'asset_url', 'file_bytes', 'sha256', 'source_address')
 

@@ -8,3 +8,4 @@
 
 - repository-organization-001: complete (2026-12-04). See [repository guide](README.md) and [moved paths](docs/history/paths.json).
 - Row 9 CDC WONDER: `~/wonder-browser/bin/python` runs `collectors/wonder_browser.py`. Pinned dependencies are in `collectors/requirements-wonder.txt`. Chromium headless shell 141.0.7390.37 required the Playwright Linux runtime libraries. Use the public agreement entry, not a fresh direct request to the controller. Browser artifacts and unpublished originals are private in `~/.substancenet-wonder/`.
+- Release staging: `~/substancenet-release-staging` resolves to `/mnt/substancenet_data/substancenet-release-staging`. Check capacity there. Compare resolved paths for containment. Do not copy migrated payloads back to the root filesystem.

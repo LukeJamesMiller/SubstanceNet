@@ -1,0 +1,16 @@
+{
+  "address": "https://data.hrsa.gov/data/reports/hcps",
+  "method": "GET",
+  "utc": "2026-12-09T23:32:53+00:00",
+  "user_agent": "SubstanceNet-collector (research dataset; University of Missouri-Kansas City)",
+  "status": 200,
+  "Content-Type": "text/html; charset=utf-8",
+  "bytes": 38909,
+  "sha256": "2837b18d0c0a5ce80e0882d445dcdef97ae579e9c081188043db811870a56f6f",
+  "quarantine": "substancenet-row28-quarantine-pnz07epc",
+  "redaction_count": 2,
+  "sanitized_sha256": "b4caedefe91a35ecca2a00164b5b69204dfc9720e9731175daa59e46fc9394c0",
+  "sanitized_bytes": 38931,
+  "redaction_method": "Replace matched incidental credential values only.",
+  "body_path": "evidence/sites-by-state-report.sanitized.body"
+}

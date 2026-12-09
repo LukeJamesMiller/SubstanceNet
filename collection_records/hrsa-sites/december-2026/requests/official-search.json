@@ -1,0 +1,16 @@
+{
+  "address": "https://data.hrsa.gov/Search?query=historical%20health%20center%20sites",
+  "method": "GET",
+  "utc": "2026-12-09T23:31:39+00:00",
+  "user_agent": "SubstanceNet-collector (research dataset; University of Missouri-Kansas City)",
+  "status": 200,
+  "Content-Type": "text/html; charset=utf-8",
+  "bytes": 60068,
+  "sha256": "de667c1bdf24cbd519ba34b68f35e6da53d51b75ee862f6b865ea6b4ce92e652",
+  "quarantine": "substancenet-row28-quarantine-bon9nkyb",
+  "redaction_count": 2,
+  "sanitized_sha256": "cba4387720918970d4b4a3d8bd2c37e3a41412f8479c26e8192cd46c737136e8",
+  "sanitized_bytes": 60090,
+  "redaction_method": "Replace matched incidental credential values only.",
+  "body_path": "evidence/official-search.sanitized.body"
+}

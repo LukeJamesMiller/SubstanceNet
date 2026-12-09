@@ -1,0 +1,16 @@
+{
+  "address": "https://data.hrsa.gov/data/data-explorer?ds=63",
+  "method": "GET",
+  "utc": "2026-12-09T23:32:53+00:00",
+  "user_agent": "SubstanceNet-collector (research dataset; University of Missouri-Kansas City)",
+  "status": 200,
+  "Content-Type": "text/html; charset=utf-8",
+  "bytes": 84207,
+  "sha256": "77c702a5a02ed0772220427a77e19a76afccfe045e4a3227662bb420630d87f8",
+  "quarantine": "substancenet-row28-quarantine-mb3t5xok",
+  "redaction_count": 2,
+  "sanitized_sha256": "94c9a2d972d9098800832b10872e06b4e36872adb1e25155279e4685c266b4a2",
+  "sanitized_bytes": 84229,
+  "redaction_method": "Replace matched incidental credential values only.",
+  "body_path": "evidence/health-sites-explorer.sanitized.body"
+}

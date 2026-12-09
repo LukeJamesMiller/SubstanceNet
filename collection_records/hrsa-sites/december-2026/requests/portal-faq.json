@@ -1,0 +1,16 @@
+{
+  "address": "https://data.hrsa.gov/about/faq",
+  "method": "GET",
+  "utc": "2026-12-09T23:32:37+00:00",
+  "user_agent": "SubstanceNet-collector (research dataset; University of Missouri-Kansas City)",
+  "status": 200,
+  "Content-Type": "text/html; charset=utf-8",
+  "bytes": 81418,
+  "sha256": "f69074dea52136169a261c412eda3ed9b9d6868f742a740256e2d2d081775635",
+  "quarantine": "substancenet-row28-quarantine-htuxbmsl",
+  "redaction_count": 2,
+  "sanitized_sha256": "8abcb71f2d19cd0d3383c3b6fb1725ac60fb87acdd050128cd4f711b7b22ab38",
+  "sanitized_bytes": 81440,
+  "redaction_method": "Replace matched incidental credential values only.",
+  "body_path": "evidence/portal-faq.sanitized.body"
+}

@@ -1,0 +1,16 @@
+{
+  "address": "https://data.hrsa.gov/Search?query=%22Health%20Center%20Service%20Delivery%22%20%22archive%22",
+  "method": "GET",
+  "utc": "2026-12-09T23:31:54+00:00",
+  "user_agent": "SubstanceNet-collector (research dataset; University of Missouri-Kansas City)",
+  "status": 200,
+  "Content-Type": "text/html; charset=utf-8",
+  "bytes": 60173,
+  "sha256": "5fe30cd4f7e85be8d904e5937d3703f0e6a8f17a76fed39129ca7052f690c9bb",
+  "quarantine": "substancenet-row28-quarantine-8o_oywh4",
+  "redaction_count": 2,
+  "sanitized_sha256": "d3f6fb7666ed3523a7050621ef546b5704c475d64906a3d03ab25ee6339ed23d",
+  "sanitized_bytes": 60195,
+  "redaction_method": "Replace matched incidental credential values only.",
+  "body_path": "evidence/archive-search.sanitized.body"
+}

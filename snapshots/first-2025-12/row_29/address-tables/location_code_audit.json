@@ -1,0 +1,98 @@
+{
+  "families": {
+    "clia": {
+      "affected_rows_by_field_combination": {
+        "SSA_CNTY_CD": 191
+      },
+      "manifest_sha256": "72c33460d2bcf6e53c769010df2e1499d2005eafcafa2c53994056a743e63743",
+      "nondigit_or_wrong_length_native_values": {
+        "FIPS_CNTY_CD": {},
+        "FIPS_STATE_CD": {},
+        "SSA_CNTY_CD": {
+          "01": 2,
+          "15-": 1,
+          "19": 47,
+          "19-": 1,
+          "25": 1,
+          "37": 100,
+          "40": 3,
+          "41": 1,
+          "46": 27,
+          "50": 4,
+          "60": 3,
+          "AZ": 1
+        },
+        "SSA_STATE_CD": {},
+        "ZIP_CD": {}
+      },
+      "provider_type_field": "PRVDR_CTGRY_CD",
+      "rows_by_provider_type_literal": {
+        "22": 671570
+      },
+      "source_sha256": "159eaa366b64979cba282ab1104c88b4790dac5fe833d15e4fb4beebf65c2002"
+    },
+    "iqies": {
+      "affected_rows_by_field_combination": {
+        "FIPS_STATE_CD + FIPS_CNTY_CD + SSA_STATE_CD + SSA_CNTY_CD": 515
+      },
+      "manifest_sha256": "bf7165a1bb62e0ee0e9dd5365c17c8bd0715c13f8ade12d7d733c0ced7abdb5a",
+      "nondigit_or_wrong_length_native_values": {
+        "FIPS_CNTY_CD": {
+          "Not Available": 515
+        },
+        "FIPS_STATE_CD": {
+          "Not Available": 515
+        },
+        "SSA_CNTY_CD": {
+          "Not Available": 515
+        },
+        "SSA_STATE_CD": {
+          "Not Available": 515
+        },
+        "ZIP_CD": {}
+      },
+      "provider_type_field": "prvdr_type_id",
+      "rows_by_provider_type_literal": {
+        "11": 8289,
+        "12": 9197,
+        "13": 58,
+        "20": 17061,
+        "3": 23396
+      },
+      "source_sha256": "8bae9ae47f4f9095b0befcbf675873ca70929079314e0727027de0a56c1d2bc2"
+    },
+    "qies": {
+      "affected_rows_by_field_combination": {
+        "SSA_CNTY_CD": 7
+      },
+      "manifest_sha256": "54e6ec780eb7beed21d14ec9ff99d051216a43b17b2e0e295712dd44762f8cd9",
+      "nondigit_or_wrong_length_native_values": {
+        "FIPS_CNTY_CD": {},
+        "FIPS_STATE_CD": {},
+        "SSA_CNTY_CD": {
+          "19": 3,
+          "AZ-": 4
+        },
+        "SSA_STATE_CD": {},
+        "ZIP_CD": {}
+      },
+      "provider_type_field": "PRVDR_CTGRY_CD",
+      "rows_by_provider_type_literal": {
+        "01": 13510,
+        "06": 714,
+        "07": 1729,
+        "08": 7581,
+        "09": 10872,
+        "11": 11505,
+        "12": 12758,
+        "14": 1619,
+        "17": 75,
+        "19": 1980,
+        "21": 15179
+      },
+      "source_sha256": "32b84da5c1ec9737d9f62dc4e1d397e9c60b78051d971048d899a005c6b8841e"
+    }
+  },
+  "program_sha256": "56ead798218e0bbf52f99d47f87e3e43a2474113af296c3a07f9e4203b9d8de4",
+  "reason": "Distinguish literal unavailability from other observed non-digit or wrong-width location fields."
+}

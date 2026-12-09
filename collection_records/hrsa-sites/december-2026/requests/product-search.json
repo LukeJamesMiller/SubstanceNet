@@ -1,0 +1,16 @@
+{
+  "address": "https://data.hrsa.gov/Search?query=Health%20Center%20Service%20Delivery%20and%20Look-Alike%20Sites",
+  "method": "GET",
+  "utc": "2026-12-09T23:31:40+00:00",
+  "user_agent": "SubstanceNet-collector (research dataset; University of Missouri-Kansas City)",
+  "status": 200,
+  "Content-Type": "text/html; charset=utf-8",
+  "bytes": 62265,
+  "sha256": "80193ab1d1a436a670ca54392b624009b7f8a684ca8749a1f3da0579c28d3e86",
+  "quarantine": "substancenet-row28-quarantine-80zvnhve",
+  "redaction_count": 2,
+  "sanitized_sha256": "04486d56b319816833e5b1a453b095cdb10d2c41d36c322fa9162521cc29e48a",
+  "sanitized_bytes": 62287,
+  "redaction_method": "Replace matched incidental credential values only.",
+  "body_path": "evidence/product-search.sanitized.body"
+}

@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+
+<html lang="en-US">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="description" content="Display search results." />
+    <meta name="keywords" content="Search" />
+    <title>Search</title>
+
+    
+
+
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="manifest" href="/Content/Styles/manifest.json">
+    <link rel="stylesheet" href="https://data.hrsa.gov/ux/public/uswds/css/styles.css">
+    <link href="https://data.hrsa.gov/ux/common/fontawesome/css/all.css" rel="stylesheet" />
+    <link href="/Content/Styles/print.css" media="print" rel="stylesheet" />
+    <script src="https://data.hrsa.gov/ux/public/uswds/js/uswds-init.min.js"></script>
+    <script>window.dataLayer = window.dataLayer || [];</script>
+
+    <script src="https://data.hrsa.gov/Scripts/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/js-cookie@3.0.8/dist/js.cookie.min.js"></script>
+
+    <!-- Placeholder for page-specific additional styles -->
+    
+    <!-- Placeholder for page-specific important scripts that must be loaded before main page content -->
+    
+
+    <!-- Google Tag Manager -->
+    <script>
+        (function (w, d, s, l, i) {
+            w[l] = w[l] || []; w[l].push(
+                { 'gtm.start': new Date().getTime(), event: 'gtm.js' }
+            ); var f = d.getElementsByTagName(s)[0],
+                j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+                    'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', 'GTM-MVDSQT');
+    </script>
+    <!-- End Google Tag Manager -->
+
+                                <script>!function(e){var n="https://s.go-mpulse.net/boomerang/";if("False"=="True")e.BOOMR_config=e.BOOMR_config||{},e.BOOMR_config.PageParams=e.BOOMR_config.PageParams||{},e.BOOMR_config.PageParams.pci=!0,n="https://s2.go-mpulse.net/boomerang/";if(window.BOOMR_API_key="[REDACTED INCIDENTAL WEBSITE CREDENTIAL]",function(){function e(){if(!i){var e=document.createElement("script");e.id="boomr-scr-as",e.src=window.BOOMR.url,e.async=!0,o.parentNode.appendChild(e),i=!0}}function t(e){i=!0;var n,t,a,r,d=document,O=window;if(window.BOOMR.snippetMethod=e?"if":"i",t=function(e,n){var t=d.createElement("script");t.id=n||"boomr-if-as",t.src=window.BOOMR.url,BOOMR_lstart=(new Date).getTime(),e=e||d.body,e.appendChild(t)},!window.addEventListener&&window.attachEvent&&navigator.userAgent.match(/MSIE [67]\./))return window.BOOMR.snippetMethod="s",void t(o.parentNode,"boomr-async");a=document.createElement("IFRAME"),a.src="about:blank",a.title="",a.role="presentation",a.loading="eager",r=(a.frameElement||a).style,r.width=0,r.height=0,r.border=0,r.display="none",o.parentNode.appendChild(a);try{O=a.contentWindow,d=O.document.open()}catch(_){n=document.domain,a.src="javascript:var d=document.open();d.domain='"+n+"';void(0);",O=a.contentWindow,d=O.document.open()}if(n)d._boomrl=function(){this.domain=n,t()},d.write("<bo"+"dy onload='document._boomrl();'>");else if(O._boomrl=function(){t()},O.addEventListener)O.addEventListener("load",O._boomrl,!1);else if(O.attachEvent)O.attachEvent("onload",O._boomrl);d.close()}function a(e){window.BOOMR_onload=e&&e.timeStamp||(new Date).getTime()}if(!window.BOOMR||!window.BOOMR.version&&!window.BOOMR.snippetExecuted){window.BOOMR=window.BOOMR||{},window.BOOMR.snippetStart=(new Date).getTime(),window.BOOMR.snippetExecuted=!0,window.BOOMR.snippetVersion=12,window.BOOMR.url=n+"[REDACTED INCIDENTAL WEBSITE CREDENTIAL]";var o=document.currentScript||document.getElementsByTagName("script")[0],i=!1,r=document.createElement("link");if(r.relList&&"function"==typeof r.relList.supports&&r.relList.supports("preload")&&"as"in r)window.BOOMR.snippetMethod="p",r.href=window.BOOMR.url,r.rel="preload",r.as="script",r.addEventListener("load",e),r.addEventListener("error",function(){t(!0)}),setTimeout(function(){if(!i)t(!0)},3e3),BOOMR_lstart=(new Date).getTime(),o.parentNode.appendChild(r);else t(!1);if(window.addEventListener)window.addEventListener("load",a,!1);else if(window.attachEvent)window.attachEvent("onload",a)}}(),"".length>0)if(e&&"performance"in e&&e.performance&&"function"==typeof e.performance.setResourceTimingBufferSize)e.performance.setResourceTimingBufferSize();!function(){if(BOOMR=e.BOOMR||{},BOOMR.plugins=BOOMR.plugins||{},!BOOMR.plugins.AK){var n=""=="true"?1:0,t="",a="novijgqxfajeu2yz4toa-f-ce2d7a54a-clientnsv4-s.akamaihd.net",o="false"=="true"?2:1,i={"ak.v":"41","ak.cp":"1962722","ak.ai":parseInt("1339402",10),"ak.ol":"0","ak.cr":1,"ak.ipv":4,"ak.proto":"http/1.1","ak.rid":"3ddb928","ak.r":41478,"ak.a2":n,"ak.m":"dscb","ak.n":"essl","ak.cport":58006,"ak.gh":"23.40.17.74","ak.quicv":"","ak.tlsv":"tls1.3","ak.0rtt":"","ak.0rtt.ed":"","ak.csrc":"-","ak.acc":"bbr","ak.t":"1796859100","ak.ak":"hOBiQwZUYzCg5VSAfCLimQ==7rqrwb4NmJ6XjjyfTNc31rAqpEyJuKozIxdtrzJ+5mKGrWqNds1ub/Sm0YUosP2aRPTGCLB4qXTiuR8ZwxGBBNJ639oHoOBPESdHNWPymsgnPzJpPkVp2V1eHkurVw7PfqWdUVxX2ulcT783Hl4ALGHHGW0DNAF2Mx0/Mb37Uzxwj0FVsekKrERrxG/a48LjIRyexhc4sULpksGZWJaR4/kacj7312gm5N6AbzqXmepu5cchJE3xBjGWv5e8mLVTeeIXSTLX7J+MyJCzFqokg3pKaPRzbv6z4e90RjGojPnSCPCWjzeWMe4mdd+0w1mJAiSEGKOFcRUnmF755EN+sLQt5Zcf5zeN3ejD8KzScCj5mOkPcYAGTtnXwX5I+wNGw2MknskI8ygUw5JhKgOPhXBYhag/j06pz34EfKSli1o=","ak.pv":"18","ak.dpoabenc":"","ak.tf":o};if(""!==t)i["ak.ruds"]=t;var r={i:!1,av:function(n){var t="http.initiator";if(n&&(!n[t]||"spa_hard"===n[t]))i["ak.feo"]=void 0!==e.aFeoApplied?1:0,BOOMR.addVar(i)},rv:function(){var e=["ak.cport","ak.cr","ak.csrc","ak.gh","ak.ipv","ak.m","ak.n","ak.ol","ak.proto","ak.quicv","ak.tlsv","ak.0rtt","ak.0rtt.ed","ak.r","ak.acc","ak.t","ak.tf"];BOOMR.removeVar(e)}};BOOMR.plugins.AK={akVars:i,akDNSPreFetchDomain:a,init:function(){if(!r.i){var e=BOOMR.subscribe;e("before_beacon",r.av,null,null),e("onbeacon",r.rv,null,null),r.i=!0}return this},is_complete:function(){return!0}}}}()}(window);</script></head>
+<body class="position-relative">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript>
+    <iframe sandbox="" src="https://www.googletagmanager.com/ns.html?id=GTM-MVDSQT"
+            height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe>
+  </noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <!-- USWDS HEADER -->
+  
+<a class="usa-skipnav no-print" href="#main-content">Skip to main content</a>
+<section class="usa-banner"
+         aria-label="Official website of the United States government">
+    <div class="usa-accordion">
+        <header class="usa-banner__header padding-x-2 tablet:padding-x-4 desktop:padding-x-5">
+            <div class="usa-banner__inner">
+                <div class="grid-col-auto">
+                    <img aria-hidden="true" class="usa-banner__header-flag" src="https://data.hrsa.gov/ux/public/uswds/img/us_flag_small.png" alt="US flag" />
+                </div>
+                <div class="grid-col-fill tablet:grid-col-auto" aria-hidden="true">
+                    <p class="usa-banner__header-text">
+                        An official website of the United States government
+                    </p>
+                    <p class="usa-banner__header-action">Here's how you know</p>
+                </div>
+                <button type="button" class="usa-accordion__button usa-banner__button no-print" aria-expanded="false" aria-controls="gov-banner-default">
+                    <span class="usa-banner__button-text">Here's how you know</span>
+                </button>
+            </div>
+        </header>
+        <div class="usa-banner__content usa-accordion__content padding-x-2 tablet:padding-x-4 desktop:padding-x-5" id="gov-banner-default" hidden>
+            <div class="grid-row">
+                <div class="usa-banner__guidance tablet:grid-col-6">
+                    <img class="usa-banner__icon usa-media-block__img"
+                         src="https://data.hrsa.gov/ux/public/uswds/img/icon-dot-gov.svg"
+                         alt=""
+                         aria-hidden="true" />
+                    <div class="usa-media-block__body">
+                        <p>
+                            <strong>The .gov means it's official.</strong><br />
+                            A <strong>.gov</strong> website belongs to an official government
+                            organization in the United States.
+                        </p>
+                    </div>
+                </div>
+                <div class="usa-banner__guidance tablet:grid-col-6">
+                    <img class="usa-banner__icon usa-media-block__img"
+                         src="https://data.hrsa.gov/ux/public/uswds/img/icon-https.svg"
+                         alt=""
+                         aria-hidden="true" />
+                    <div class="usa-media-block__body">
+                        <p>
+                            <strong>Secure .gov websites use HTTPS</strong><br />A
+                            <strong>lock icon</strong> <span aria-hidden="true">(
+                            <span>
+                                <i class="fa-solid fa-lock-keyhole"></i>
+                            </span>)</span> or <strong>https://</strong> means you’ve safely connected to
+                            the .gov website. Share sensitive information only on official,
+                            secure websites.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="usa-overlay"></div>
+<div id="notification"></div>
+
+<header class="usa-header usa-header--extended">
+  <div class="usa-navbar">
+    <div class="usa-logo">
+      <a href="https://data.hrsa.gov/" title="HRSA Data Warehouse Home">
+        <img class="maxh-6 padding-y-1 tablet:maxh-none tablet:padding-y-0" alt="HRSA Data Warehouse"
+             src="https://data.hrsa.gov/ux/common/img/hdw-logo-blue.png" />
+      </a>
+    </div>
+    <button type="button" class="usa-menu-btn height-auto">Menu</button>
+  </div>
+
+  <nav aria-label="Primary navigation" class="usa-nav no-print">
+    <div class="usa-nav__inner">
+      <div class="usa-nav__secondary display-none tablet:display-block">
+        <ul class="usa-nav__secondary-links">
+          <li class="usa-nav__secondary-item flex-align-self-end">
+            <a href="mailto:data@hrsa.gov" class="usa-nav-link"><span>Contact Us for Support</span></a>
+          </li>
+          <li class="usa-nav__secondary-item flex-align-self-end display-none tablet:display-block">
+            <a href="https://mydata.hrsa.gov/"
+               class="rich-tooltip__trigger usa-nav-link usa-link text-primary hover:text-primary-dark">
+              Internal HDW Sign On
+            </a>
+            <span class="rich-tooltip rich-tooltip--inverse rich-tooltip--left">
+              <span class="rich-tooltip__trigger display-inline-block"
+                    tabindex="0"
+                    role="button"
+                    aria-label="More information about Internal HDW Sign On"
+                    aria-describedby="mydtTooltipHeader">
+                <i class="fa-sm fa-regular fa-info-circle text-primary"></i>
+              </span>
+
+              <span class="rich-tooltip rich-tooltip__container margin-right-neg-1" 
+                    id="mydtTooltipHeader"
+                    role="tooltip">
+                <span class="rich-tooltip__body text-normal">
+                  The MyData site is an internal repository of HRSA data.<br/>
+                  It is only accessible to HRSA staff and authentication is required.
+                </span>
+              </span>
+            </span>
+          </li>
+        </ul>
+
+        <section aria-label="Search from top nav">
+          <form action="https://data.hrsa.gov/Search"
+                class="usa-search usa-search--small"
+                method="get"
+                role="search">
+            <label class="usa-sr-only" for="query1">Search</label>
+            <input class="usa-input radius-left-md" type="search" name="query" id="query1" placeholder="Search" />
+            <button class="usa-button" type="submit">
+              <img src="https://data.hrsa.gov/ux/public/uswds/img/usa-icons-bg/search--white.svg"
+                   class="usa-search__submit-icon"
+                   alt="Search" />
+            </button>
+          </form>
+        </section>
+      </div>
+
+      <button type="button" class="usa-nav__close">
+        <img src="https://data.hrsa.gov/ux/public/uswds/img/usa-icons/close.svg" alt="Close" />
+      </button>
+
+      <ul class="usa-nav__primary usa-accordion flex-justify"><li class="usa-nav__primary-item position-relative"><button type="button" class="usa-accordion__button usa-nav__link " aria-expanded="false" aria-controls="nav-menu-1"><span>Find Health Care</span></button><div id="nav-menu-1" class="usa-nav__submenu  " hidden><div class="grid-row"><div class="grid-col-12 tablet:grid-col-12"><ul class="usa-list usa-list--unstyled"><li class="usa-nav__submenu-item "><a href="https://findahealthcenter.hrsa.gov/"><span>Find a Health Center</span></a></li><li class="usa-nav__submenu-item "><a href="https://findhivcare.hrsa.gov/"><span>Find a Ryan White HIV/AIDS Medical Provider</span></a></li><li class="usa-nav__submenu-item "><a href="https://opotxfind.hrsa.gov/"><span>Find an Organ Transplant Center</span></a></li><li class="usa-nav__submenu-item "><a href="https://data.hrsa.gov/hdslocator/index.html"><span>Find a Migrant and Seasonal Head Start Center</span></a></li></ul></div></div></div></li><li class="usa-nav__primary-item position-relative"><button type="button" class="usa-accordion__button usa-nav__link " aria-expanded="false" aria-controls="nav-menu-2"><span>Data</span></button><div id="nav-menu-2" class="usa-nav__submenu tablet:width-mobile-lg tablet:left-neg-15 tablet-lg:left-0" hidden><div class="grid-row"><div class="grid-col-12 tablet:grid-col-6"><ul class="usa-list usa-list--unstyled"><li class="usa-nav__submenu-item "><a href="https://data.hrsa.gov/data/data-explorer"><span>Data Explorer</span></a></li><li class="usa-nav__submenu-item "><a href="https://data.hrsa.gov/data/geo"><span>Data by Geography</span></a></li><li class="usa-nav__submenu-item "><a href="https://data.hrsa.gov/data/dashboards"><span>Dashboards</span></a></li><li class="usa-nav__submenu-item "><a href="https://data.hrsa.gov/data/download"><span>Data Downloads</span></a></li><li class="usa-nav__submenu-item "><a href="https://data.hrsa.gov/data/data-sources"><span>Data Sources and Metadata</span></a></li></ul></div><div class="grid-col-12 tablet:grid-col-6"><ul class="usa-list usa-list--unstyled"><li class="usa-nav__submenu-item "><a href="https://data.hrsa.gov/data/fact-sheets"><span>HRSA Fact Sheets</span></a></li><li class="usa-nav__submenu-item "><a href="https://data.hrsa.gov/data/fact-sheet-maps"><span>HRSA Fact Sheet Maps</span></a></li><li class="usa-nav__submenu-item "><a href="https://data.hrsa.gov/data/reports"><span>Data Reports</span></a></li></ul></div></div></div></li><li class="usa-nav__primary-item position-relative"><button type="button" class="usa-accordion__button usa-nav__link " aria-expanded="false" aria-controls="nav-menu-3"><span>Topics</span></button><div id="nav-menu-3" class="usa-nav__submenu tablet:width-mobile-lg tablet:right-neg-15 tablet-lg:right-0" hidden><div class="grid-row"><div class="grid-col-12 tablet:grid-col-6"><ul class="usa-list usa-list--unstyled"><li class="usa-nav__submenu-item "><a href="https://data.hrsa.gov/topics/grants"><span>Grants</span></a></li><li class="usa-nav__submenu-item "><a href="https://data.hrsa.gov/topics/health-workforce"><span>Health Workforce</span></a></li><li class="usa-nav__submenu-item "><a href="https://data.hrsa.gov/topics/health-centers"><span>Health Centers</span></a></li><li class="usa-nav__submenu-item margin-left-4 "><a href="https://data.hrsa.gov/topics/health-centers/uds"><span class="text-normal">Health Center Program Uniform Data System (UDS) Data</span></a></li><li class="usa-nav__submenu-item "><a href="https://data.hrsa.gov/topics/health-systems"><span>Health Systems</span></a></li></ul></div><div class="grid-col-12 tablet:grid-col-6"><ul class="usa-list usa-list--unstyled"><li class="usa-nav__submenu-item "><a href="https://data.hrsa.gov/topics/service-delivery-sites"><span>Health Care and Service Delivery Sites</span></a></li><li class="usa-nav__submenu-item "><a href="https://data.hrsa.gov/topics/hiv-aids"><span>Ryan White HIV/AIDS Program</span></a></li><li class="usa-nav__submenu-item "><a href="https://data.hrsa.gov/topics/maternal-child-health"><span>Maternal and Child Health</span></a></li><li class="usa-nav__submenu-item "><a href="https://data.hrsa.gov/topics/rural-health"><span>Rural Health</span></a></li></ul></div></div></div></li><li class="usa-nav__primary-item position-relative"><button type="button" class="usa-accordion__button usa-nav__link " aria-expanded="false" aria-controls="nav-menu-4"><span>Tools</span></button><div id="nav-menu-4" class="usa-nav__submenu tablet:width-mobile-lg tablet:right-neg-15 tablet-lg:right-0" hidden><div class="grid-row"><div class="grid-col-12 tablet:grid-col-6"><div class="font-ui-3xs text-accent-warm-dark text-uppercase text-no-wrap padding-y-2 tablet:padding-bottom-1 padding-left-2">Featured Tools</div><ul class="usa-list usa-list--unstyled"><li class="usa-nav__submenu-item "><a href="https://data.hrsa.gov/tools/build-your-own-map"><span>Build Your Own Map</span></a></li><li class="usa-nav__submenu-item "><a href="https://geocarenavigator.hrsa.gov/"><span>Health Center Program GeoCare Navigator</span></a></li><li class="usa-nav__submenu-item "><a href="https://data.hrsa.gov/tools/high-need-mapping-tool"><span>High Need Mapping Tool</span></a></li><li class="usa-nav__submenu-item "><a href="https://data.hrsa.gov/topics/health-workforce/shortage-areas/hpsa-find"><span>HPSA Find</span></a></li><li class="usa-nav__submenu-item "><a href="https://data.hrsa.gov/topics/rural-health/rural-health-eligibility"><span>Rural Health Grants Eligibility Analyzer</span></a></li><li class="usa-nav__submenu-item "><a href="https://data.hrsa.gov/topics/health-workforce/shortage-areas/by-address"><span>Shortage Areas by Address</span></a></li><li class="usa-nav__submenu-item "><a href="https://data.hrsa.gov/topics/health-centers/sanam"><span>Unmet Need Score Map Tool</span></a></li></ul></div><div class="grid-col-12 tablet:grid-col-6"><div class="font-ui-3xs text-accent-warm-dark text-uppercase text-no-wrap padding-y-2 tablet:padding-bottom-1 padding-left-2">Medicare Eligibility Analyzers</div><ul class="usa-list usa-list--unstyled"><li class="usa-nav__submenu-item "><a href="https://data.hrsa.gov/tools/medicare/physician-bonus"><span>Physician Bonus Payment</span></a></li><li class="usa-nav__submenu-item "><a href="https://data.hrsa.gov/tools/medicare/telehealth"><span>Telehealth Payment</span></a></li><li><div class="border-bottom-1px border-base-light margin-x-2"></div></li><li><div class="font-ui-3xs text-accent-warm-dark text-uppercase text-no-wrap padding-y-2 tablet:padding-bottom-1 padding-left-2">Advanced Developer Tools</div></li><li class="usa-nav__submenu-item "><a href="https://data.hrsa.gov/tools/widgets"><span>Widgets</span></a></li><li class="usa-nav__submenu-item "><a href="https://data.hrsa.gov/tools/gis-developer-tools"><span>GIS Developer Tools</span></a></li><li class="usa-nav__submenu-item "><a href="https://data.hrsa.gov/tools/web-services"><span>Web Services/APIs</span></a></li><li class="usa-nav__submenu-item "><a href="https://data.hrsa.gov/tools/web-services/registration"><span>Web Services Registration</span></a></li></ul></div></div></div></li><li class="usa-nav__primary-item position-relative"><button type="button" class="usa-accordion__button usa-nav__link " aria-expanded="false" aria-controls="nav-menu-5"><span>About and Support</span></button><div id="nav-menu-5" class="usa-nav__submenu tablet:width-mobile-lg tablet:right-neg-3 tablet-lg:right-0" hidden><div class="grid-row"><div class="grid-col-12 tablet:grid-col-6"><div class="font-ui-3xs text-accent-warm-dark text-uppercase text-no-wrap padding-y-2 tablet:padding-bottom-1 padding-left-2">Support and Resources</div><ul class="usa-list usa-list--unstyled"><li class="usa-nav__submenu-item "><a href="https://data.hrsa.gov/about/get-started"><span>Get Started</span></a></li><li class="usa-nav__submenu-item "><a href="https://data.hrsa.gov/about/faq"><span>Frequently Asked Questions</span></a></li><li class="usa-nav__submenu-item "><a href="https://data.hrsa.gov/about/tutorials"><span>Tutorials</span></a></li><li class="usa-nav__submenu-item "><a href="https://data.hrsa.gov/about/glossary"><span>Glossary</span></a></li><li class="usa-nav__submenu-item "><a href="https://data.hrsa.gov/about/a-to-z"><span>A to Z Index</span></a></li><li class="usa-nav__submenu-item "><a href="https://data.hrsa.gov/about/site-map"><span>Site Map</span></a></li></ul></div><div class="grid-col-12 tablet:grid-col-6"><div class="font-ui-3xs text-accent-warm-dark text-uppercase text-no-wrap padding-y-2 tablet:padding-bottom-1 padding-left-2">About HDW</div><ul class="usa-list usa-list--unstyled"><li class="usa-nav__submenu-item "><a href="https://data.hrsa.gov/about/related-resources"><span>Related Resources</span></a></li><li class="usa-nav__submenu-item "><a href="https://data.hrsa.gov/about/aboutus"><span>About Us</span></a></li><li class="usa-nav__submenu-item "><a href="https://data.hrsa.gov/about/news-and-updates"><span>News and Updates</span></a></li><li class="usa-nav__submenu-item "><a href="https://data.hrsa.gov/about/HRSARegionalOffices"><span>HRSA Regional Office Map</span></a></li></ul></div></div></div></li></ul>
+
+      <div class="usa-nav__secondary tablet:display-none">
+        <ul class="usa-nav__secondary-links">
+          <li class="usa-nav__secondary-item flex-align-self-end">
+            <a href="mailto:data@hrsa.gov" class="usa-nav-link"><span>Contact Us for Support</span></a>
+          </li>
+        </ul>
+
+        <section aria-label="Search on mobile">
+          <form action="https://data.hrsa.gov/Search"
+                class="usa-search usa-search--small"
+                method="get"
+                role="search">
+            <label class="usa-sr-only" for="query2">Search</label>
+            <input class="usa-input radius-left-md" type="search" name="query" id="query2" placeholder="Search" />
+            <button class="usa-button" type="submit">
+              <img src="https://data.hrsa.gov/ux/public/uswds/img/usa-icons-bg/search--white.svg"
+                   class="usa-search__submit-icon"
+                   alt="Search" />
+            </button>
+          </form>
+        </section>
+      </div>
+    </div>
+  </nav>
+</header>
+
+  <!-- END USWDS HEADER-->
+
+<div class="grid-container padding-x-2 tablet:padding-x-4 desktop:padding-x-0">
+  
+
+
+
+<main id="main-content" class="padding-y-6 tablet:padding-y-5">
+  <div class="grid-row">
+    <div class="grid-col-12 desktop:grid-col-10 desktop:grid-offset-1">
+        <h1 class="font-heading-lg tablet:font-heading-2xl margin-bottom-6 margin-top-0">
+          Search Results for &quot;Health Center Service Delivery and Look-Alike Sites&quot;
+        </h1>
+      <section aria-label="Main search component">
+<form action="/Search" class="usa-search" id="srchForm" method="get" role="search">          <div class="usa-accordion flex-wrap">
+            <label class="usa-sr-only" for="Query">Search</label>
+            <input class="usa-input radius-left-md height-5 flex-fill" id="Query" type="search" name="Query" value="Health Center Service Delivery and Look-Alike Sites" placeholder="Enter text to search" />
+            <button class="usa-button height-5" type="submit">
+              <img src="https://data.hrsa.gov/ux/public/uswds/img/usa-icons-bg/search--white.svg" alt="Search" />
+            </button>
+            <button type="button" class="usa-accordion__button font-ui-2xs border-1px border-base-light text-base-darker tablet:width-auto tablet:margin-left-2 margin-top-2 tablet:margin-top-0 height-5 padding-top-105"
+                    aria-expanded="false" aria-controls="advanced-search-settings">
+              Advanced Search
+            </button>
+            <div id="advanced-search-settings" class="usa-accordion__content bg-primary-lightest width-full padding-x-2 tablet:padding-x-5 padding-bottom-3 tablet:padding-bottom-5 padding-top-4" hidden>
+              <h2 class="font-ui-md tablet:font-ui-lg text-semibold border-bottom-1px border-base padding-bottom-1 margin-top-0">
+                Advanced Search
+              </h2>
+              <div class="width-full">
+                <label class="usa-label" for="Category">Categories</label>
+                <select class="usa-select radius-md" id="Category" name="Category"><option selected="selected" value="">Everything</option>
+<option value="Dashboards">Only Dashboards</option>
+<option value="Data">Only Data</option>
+<option value="Fact Sheets">Only Fact Sheets</option>
+<option value="Health Workforce">Only Health Workforce</option>
+<option value="Maps">Only Maps</option>
+<option value="Resources">Only Resources</option>
+<option value="Tools">Only Tools</option>
+<option value="Widgets">Only Widgets</option>
+</select>
+                <label class="usa-label" for="ExcludeQuery">Without this</label>
+                <input class="usa-input radius-md" id="ExcludeQuery" name="ExcludeQuery" type="text" value="" />
+                  <div class="usa-checkbox bg-transparent">
+                    <input id="RefineSearch" name="RefineSearch" type="checkbox" class="usa-checkbox__input"
+                            value="true" />
+                    <label class="usa-label usa-checkbox__label" for="RefineSearch">Search these answers</label>
+                  </div>
+                  <input id="PreviousQuery" name="PreviousQuery" type="hidden" 
+                         value="Health Center Service Delivery and Look-Alike Sites" />
+              </div>
+              <ul class="usa-button-group display-flex flex-row flex-justify-end margin-x-0 margin-top-5">
+                <li class="usa-button-group__item">
+                  <button type="button" class="usa-button usa-button--outline width-auto" onclick="clearSearchForm()">Clear Fields</button>
+                </li>
+                <li class="usa-button-group__item">
+                  <button type="submit" class="usa-button radius-md width-auto padding-x-1">Search</button>
+                </li>
+              </ul>
+            </div>
+          </div>
+</form>      </section>
+    </div>
+  </div>
+
+
+
+    <section aria-label="Search results display options (top)" class="grid-row font-ui-sm margin-top-2 flex-align-center">
+      <div class="grid-col-12 desktop:grid-col-10 desktop:grid-offset-1">
+        <div class="grid-container">
+          <div class="grid-row text-no-wrap">
+            <div class="grid-col-12 tablet:grid-col-auto tablet:padding-right-0 display-flex flex-align-center">
+              Showing
+              <span class="text-bold margin-x-1">1 &ndash; 10</span>
+              of <span class="text-bold margin-x-1">118</span>
+              <span class="tablet:border-right-1px tablet:border-base-light tablet:padding-right-2">results</span>
+            </div>
+            <div class="grid-col-12 tablet:grid-col-auto flex-fill margin-top-2 tablet:margin-top-0 tablet:padding-left-2 display-flex flex-align-center">
+              Show
+              <select aria-label="Results per page" name="PageSize"
+                      class="usa-select width-auto radius-md inline-block margin-x-1 margin-top-0"
+                      onchange="window.location.href = this.options[this.selectedIndex].dataset.url">
+                  <option value="10"
+                          selected="selected"
+                          data-url="/search?Query=Health+Center+Service+Delivery+and+Look-Alike+Sites">
+                    10
+                  </option>
+                  <option value="25"
+                          data-url="/search?Query=Health+Center+Service+Delivery+and+Look-Alike+Sites&amp;PageSize=25">
+                    25
+                  </option>
+                  <option value="50"
+                          data-url="/search?Query=Health+Center+Service+Delivery+and+Look-Alike+Sites&amp;PageSize=50">
+                    50
+                  </option>
+              </select>
+              results per page
+            </div>
+            <div class="grid-col-12 desktop:grid-col-auto margin-top-4 desktop:margin-top-0">
+              Sort results by
+              <select aria-label="Sort results by" name="ResultsSort"
+                      class="usa-select width-full tablet:width-auto radius-md"
+                      onchange="window.location.href = this.options[this.selectedIndex].dataset.url">
+                  <option value="0"
+                          selected="selected"
+                          data-url="/search?Query=Health+Center+Service+Delivery+and+Look-Alike+Sites">
+                    Relevance
+                  </option>
+                  <option value="1"
+                          data-url="/search?Query=Health+Center+Service+Delivery+and+Look-Alike+Sites&amp;Sort=ModifiedDesc">
+                    Recently Updated
+                  </option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section aria-label="Search results" class="grid-row">
+      <div class="grid-col-12 desktop:grid-col-10 desktop:grid-offset-1">
+          <div class="border-bottom-1px text-base-darker border-base-light padding-y-4 display-flex">
+            <div class="minw-7 width-auto">
+              <h2 class="font-heading-lg text-primary">1.</h2>
+            </div>
+            <div>
+              <div class="display-flex flex-align-center">
+                <a href="https://data.hrsa.gov/data/download?titlefilter=Health%20Center%20Program%20Service%20Delivery%20and%20Look%E2%80%93Alike%20Sites" class="text-no-underline hover:text-underline hover:underline-primary">
+                  <h2 class="font-heading-lg text-primary">Data Downloads</h2>
+                </a>
+              </div>
+              <p class="font-ui-sm margin-top-0 text-ellipsis-1">https://data.hrsa.gov/...rvice Delivery and Look–Alike Sites</p>
+              <p class="text-ellipsis-3">
+                or Contact Form Freedom of Information Act (FOIA) <span class="text-bold">Health</span> <span class="text-bold">Center</span> Program <span class="text-bold">Service</span> <span class="text-bold">Delivery</span> <span class="text-bold">and</span> <span class="text-bold">Look-Alike</span> <span class="text-bold">Sites</span> This dataset provides a list of <span class="text-bold">Health</span> Resources <span class="text-bold">and</span> <span class="text-bold">Service</span>s ...
+              </p>
+              <span class="text-bold">Updated:</span> 12/08/2026
+            </div>
+          </div>
+          <div class="border-bottom-1px text-base-darker border-base-light padding-y-4 display-flex">
+            <div class="minw-7 width-auto">
+              <h2 class="font-heading-lg text-primary">2.</h2>
+            </div>
+            <div>
+              <div class="display-flex flex-align-center">
+                <a href="https://data.hrsa.gov/tools/data-reporting/program-data/national" class="text-no-underline hover:text-underline hover:underline-primary">
+                  <h2 class="font-heading-lg text-primary">National Health Center Program Uniform Data System (UDS) Awardee...</h2>
+                </a>
+              </div>
+              <p class="font-ui-sm margin-top-0 text-ellipsis-1">https://data.hrsa.gov/...ata-reporting/program-data/national</p>
+              <p class="text-ellipsis-3">
+                Visit the Data Downloads page to download publicly available UDS data <span class="text-bold">and</span> to access a list of federally-funded <span class="text-bold">Health</span> <span class="text-bold">Center</span> <span class="text-bold">Service</span> <span class="text-bold">Delivery</span> <span class="text-bold">and</span> <span class="text-bold">Look-Alike</span> <span class="text-bold">Sites</span> that provide ...
+              </p>
+              <span class="text-bold">Updated:</span> 12/05/2026
+            </div>
+          </div>
+          <div class="border-bottom-1px text-base-darker border-base-light padding-y-4 display-flex">
+            <div class="minw-7 width-auto">
+              <h2 class="font-heading-lg text-primary">3.</h2>
+            </div>
+            <div>
+              <div class="display-flex flex-align-center">
+                <a href="https://data.hrsa.gov/tools/data-reporting/program-data/national-lookalikes" class="text-no-underline hover:text-underline hover:underline-primary">
+                  <h2 class="font-heading-lg text-primary">National Health Center Program Uniform Data System (UDS) Look...</h2>
+                </a>
+              </div>
+              <p class="font-ui-sm margin-top-0 text-ellipsis-1">https://data.hrsa.gov/...ng/program-data/national-lookalikes</p>
+              <p class="text-ellipsis-3">
+                Visit the Data Downloads page to download publicly available UDS data <span class="text-bold">and</span> to access a list of federally-funded <span class="text-bold">Health</span> <span class="text-bold">Center</span> <span class="text-bold">Service</span> <span class="text-bold">Delivery</span> <span class="text-bold">and</span> <span class="text-bold">Look-Alike</span> <span class="text-bold">Sites</span> that provide ...
+              </p>
+              <span class="text-bold">Updated:</span> 12/05/2026
+            </div>
+          </div>
+          <div class="border-bottom-1px text-base-darker border-base-light padding-y-4 display-flex">
+            <div class="minw-7 width-auto">
+              <h2 class="font-heading-lg text-primary">4.</h2>
+            </div>
+            <div>
+              <div class="display-flex flex-align-center">
+                <a href="https://data.hrsa.gov/data/download?titleFilter=Health%20Center" class="text-no-underline hover:text-underline hover:underline-primary">
+                  <h2 class="font-heading-lg text-primary">Data Downloads</h2>
+                </a>
+              </div>
+              <p class="font-ui-sm margin-top-0 text-ellipsis-1">https://data.hrsa.gov/.../download?titleFilter=Health Center</p>
+              <p class="text-ellipsis-3">
+                ... Visit the <span class="text-bold">Health</span> <span class="text-bold">Center</span> Patient Survey Dashboard. <span class="text-bold">Health</span> <span class="text-bold">Center</span> Program <span class="text-bold">Service</span> <span class="text-bold">Delivery</span> <span class="text-bold">and</span> <span class="text-bold">Look-Alike</span> <span class="text-bold">Sites</span> This dataset provides a list of <span class="text-bold">Health</span> Resources <span class="text-bold">and</span> <span class="text-bold">Service</span>s ...
+              </p>
+              <span class="text-bold">Updated:</span> 12/08/2026
+            </div>
+          </div>
+          <div class="border-bottom-1px text-base-darker border-base-light padding-y-4 display-flex">
+            <div class="minw-7 width-auto">
+              <h2 class="font-heading-lg text-primary">5.</h2>
+            </div>
+            <div>
+              <div class="display-flex flex-align-center">
+                <a href="https://data.hrsa.gov/topics/health-centers/uds" class="text-no-underline hover:text-underline hover:underline-primary">
+                  <h2 class="font-heading-lg text-primary">Health Center Program Uniform Data System (UDS) Data</h2>
+                </a>
+              </div>
+              <p class="font-ui-sm margin-top-0 text-ellipsis-1">https://data.hrsa.gov/topics/health-centers/uds</p>
+              <p class="text-ellipsis-3">
+                ... <span class="text-bold">Center</span> Program <span class="text-bold">Look-Alike</span> Data (LAL) - 2025 XLSX (2.9 MB) <span class="text-bold">Health</span> <span class="text-bold">Center</span> <span class="text-bold">Service</span> <span class="text-bold">Delivery</span> <span class="text-bold">and</span> <span class="text-bold">Look-Alike</span> <span class="text-bold">Sites</span> Metadata (15.3 KB) XLSX (5.4 MB) CSV (12.5 MB) Related Tools ...
+              </p>
+              <span class="text-bold">Updated:</span> 12/05/2026
+            </div>
+          </div>
+          <div class="border-bottom-1px text-base-darker border-base-light padding-y-4 display-flex">
+            <div class="minw-7 width-auto">
+              <h2 class="font-heading-lg text-primary">6.</h2>
+            </div>
+            <div>
+              <div class="display-flex flex-align-center">
+                <a href="https://data.hrsa.gov/data/download" class="text-no-underline hover:text-underline hover:underline-primary">
+                  <h2 class="font-heading-lg text-primary">Data Downloads</h2>
+                </a>
+              </div>
+              <p class="font-ui-sm margin-top-0 text-ellipsis-1">https://data.hrsa.gov/data/download</p>
+              <p class="text-ellipsis-3">
+                ... Visit the <span class="text-bold">Health</span> <span class="text-bold">Center</span> Patient Survey Dashboard. <span class="text-bold">Health</span> <span class="text-bold">Center</span> Program <span class="text-bold">Service</span> <span class="text-bold">Delivery</span> <span class="text-bold">and</span> <span class="text-bold">Look-Alike</span> <span class="text-bold">Sites</span> This dataset provides a list of <span class="text-bold">Health</span> Resources <span class="text-bold">and</span> <span class="text-bold">Service</span>s ...
+              </p>
+              <span class="text-bold">Updated:</span> 12/08/2026
+            </div>
+          </div>
+          <div class="border-bottom-1px text-base-darker border-base-light padding-y-4 display-flex">
+            <div class="minw-7 width-auto">
+              <h2 class="font-heading-lg text-primary">7.</h2>
+            </div>
+            <div>
+              <div class="display-flex flex-align-center">
+                <a href="https://data.hrsa.gov/topics/health-centers" class="text-no-underline hover:text-underline hover:underline-primary">
+                  <h2 class="font-heading-lg text-primary">Health Centers</h2>
+                </a>
+              </div>
+              <p class="font-ui-sm margin-top-0 text-ellipsis-1">https://data.hrsa.gov/topics/health-centers</p>
+              <p class="text-ellipsis-3">
+                Resources <span class="text-bold">Health</span> <span class="text-bold">Center</span> Tools <span class="text-bold">Health</span> <span class="text-bold">Center</span> <span class="text-bold">Service</span> <span class="text-bold">Delivery</span> <span class="text-bold">Sites</span> Downloadable Data Data Source ... National <span class="text-bold">Health</span> <span class="text-bold">Center</span> Program Uniform Data System (UDS) <span class="text-bold">Look-Alike</span> Data ...
+              </p>
+              <span class="text-bold">Updated:</span> 12/08/2026
+            </div>
+          </div>
+          <div class="border-bottom-1px text-base-darker border-base-light padding-y-4 display-flex">
+            <div class="minw-7 width-auto">
+              <h2 class="font-heading-lg text-primary">8.</h2>
+            </div>
+            <div>
+              <div class="display-flex flex-align-center">
+                <a href="https://data.hrsa.gov/DataDownload/AHRF/AHRF%202023-2024%20User%20Tech.zip" class="text-no-underline hover:text-underline hover:underline-primary">
+                  <h2 class="font-heading-lg text-primary">AHRF 2023-2024 User Tech.zip</h2>
+                </a>
+              </div>
+              <p class="font-ui-sm margin-top-0 text-ellipsis-1">https://data.hrsa.gov/...d/AHRF/AHRF 2023-2024 User Tech.zip</p>
+              <p class="text-ellipsis-3">
+                ... Only are from the <span class="text-bold">Health</span> Resources <span class="text-bold">and</span> <span class="text-bold">Service</span>s Administration (HRSA) <span class="text-bold">Health</span> <span class="text-bold">Center</span> <span class="text-bold">Service</span> <span class="text-bold">Delivery</span> <span class="text-bold">and</span> <span class="text-bold">Look-Alike</span> <span class="text-bold">Sites</span> file, Data Warehouse https://data.hrsa.gov/data/download. ...
+              </p>
+              <span class="text-bold">Updated:</span> 09/11/2025
+            </div>
+          </div>
+          <div class="border-bottom-1px text-base-darker border-base-light padding-y-4 display-flex">
+            <div class="minw-7 width-auto">
+              <h2 class="font-heading-lg text-primary">9.</h2>
+            </div>
+            <div>
+              <div class="display-flex flex-align-center">
+                <a href="https://data.hrsa.gov/DataDownload/AHRF/AHRF_USER_TECH_2024-2025.zip" class="text-no-underline hover:text-underline hover:underline-primary">
+                  <h2 class="font-heading-lg text-primary">AHRF_USER_TECH_2024-2025.zip</h2>
+                </a>
+              </div>
+              <p class="font-ui-sm margin-top-0 text-ellipsis-1">https://data.hrsa.gov/...d/AHRF/AHRF_USER_TECH_2024-2025.zip</p>
+              <p class="text-ellipsis-3">
+                ... Community <span class="text-bold">Health</span> <span class="text-bold">Center</span>s (CHC) The 2024 <span class="text-bold">and</span> 2025 Community <span class="text-bold">Health</span> <span class="text-bold">Center</span>s (CHC), Grantees Only are from the HRSA <span class="text-bold">Health</span> <span class="text-bold">Center</span> <span class="text-bold">Service</span> <span class="text-bold">Delivery</span> <span class="text-bold">and</span> <span class="text-bold">Look-Alike</span> <span class="text-bold">Sites</span> file, Data ...
+              </p>
+              <span class="text-bold">Updated:</span> 12/18/2025
+            </div>
+          </div>
+          <div class="border-bottom-1px text-base-darker border-base-light padding-y-4 display-flex">
+            <div class="minw-7 width-auto">
+              <h2 class="font-heading-lg text-primary">10.</h2>
+            </div>
+            <div>
+              <div class="display-flex flex-align-center">
+                <a href="https://data.hrsa.gov/DataDownload/StaticDocuments/AHRF_CSV_2022-2023.zip" class="text-no-underline hover:text-underline hover:underline-primary">
+                  <h2 class="font-heading-lg text-primary">AHRF_CSV_2022-2023.zip</h2>
+                </a>
+              </div>
+              <p class="font-ui-sm margin-top-0 text-ellipsis-1">https://data.hrsa.gov/...ticDocuments/AHRF_CSV_2022-2023.zip</p>
+              <p class="text-ellipsis-3">
+                ... Only are from the <span class="text-bold">Health</span> Resources <span class="text-bold">and</span> <span class="text-bold">Service</span>s Administration (HRSA) <span class="text-bold">Health</span> <span class="text-bold">Center</span> <span class="text-bold">Service</span> <span class="text-bold">Delivery</span> <span class="text-bold">and</span> <span class="text-bold">Look-Alike</span> <span class="text-bold">Sites</span> file, Data Warehouse https://data.hrsa.gov/data/download. ...
+              </p>
+              <span class="text-bold">Updated:</span> 03/26/2026
+            </div>
+          </div>
+      </div>
+    </section>
+    <section aria-label="Search results display options and pagination (bottom)" class="grid-row font-ui-sm margin-top-4 flex-align-center">
+      <div class="grid-col-12 desktop:grid-col-10 desktop:grid-offset-1">
+        <div class="grid-container">
+          <div class="grid-row text-no-wrap">
+            <div class="grid-col-12 tablet:grid-col-auto tablet:padding-right-0 display-flex flex-align-center">
+              Showing
+              <span class="text-bold margin-x-1">1 &ndash; 10</span>
+              of <span class="text-bold margin-x-1">118</span>
+              <span class="tablet:border-right-1px tablet:border-base-light tablet:padding-right-2">results</span>
+            </div>
+            <div class="grid-col-12 tablet:grid-col-auto flex-fill margin-top-2 tablet:margin-top-0 tablet:padding-left-2 display-flex flex-align-center">
+              Show
+              <select aria-label="Results per page" name="PageSizeBottom"
+                      class="usa-select width-auto radius-md inline-block margin-x-1 margin-top-0"
+                      onchange="window.location.href = this.options[this.selectedIndex].dataset.url">
+                  <option value="10"
+                          selected="selected"
+                          data-url="/search?Query=Health+Center+Service+Delivery+and+Look-Alike+Sites">
+                    10
+                  </option>
+                  <option value="25"
+                          data-url="/search?Query=Health+Center+Service+Delivery+and+Look-Alike+Sites&amp;PageSize=25">
+                    25
+                  </option>
+                  <option value="50"
+                          data-url="/search?Query=Health+Center+Service+Delivery+and+Look-Alike+Sites&amp;PageSize=50">
+                    50
+                  </option>
+              </select>
+              results per page
+            </div>
+            <div class="grid-col-12 desktop:grid-col-auto">
+                <nav aria-label="Search Results Pagination" class="usa-pagination margin-left-0 flex-justify-start">
+                  <ul class="usa-pagination__list">
+                    <li class="usa-pagination__item usa-pagination__arrow margin-left-0">
+                      <a href="/Search?Query=Health%20Center%20Service%20Delivery%20and%20Look-Alike%20Sites&amp;PageSize=10&amp;Sort=Relevance&amp;CurrentPage=1&amp;NextPage=2&amp;RefineSearch=False" class="usa-pagination__link" aria-label="First page">
+                        <i class="fa-solid fa-backward-step"></i>
+                      </a>
+                    </li>
+
+                    <li class="usa-pagination__item usa-pagination__arrow">
+                      <a href="/Search?Query=Health%20Center%20Service%20Delivery%20and%20Look-Alike%20Sites&amp;PageSize=10&amp;Sort=Relevance&amp;CurrentPage=1&amp;NextPage=2&amp;RefineSearch=False" class="usa-pagination__link usa-pagination__previous-page" aria-label="Previous page">
+                        <i class="fa-solid fa-chevron-left"></i>
+                      </a>
+                    </li>
+
+
+                        <li class="usa-pagination__item usa-pagination__page-no">
+                          <a href="/Search?Query=Health%20Center%20Service%20Delivery%20and%20Look-Alike%20Sites&amp;PageSize=10&amp;Sort=Relevance&amp;CurrentPage=1&amp;NextPage=2&amp;RefineSearch=False" class="usa-pagination__button usa-current"
+                             aria-label="Page 1" aria-current="page">
+                            1
+                          </a>
+                        </li>
+                        <li class="usa-pagination__item usa-pagination__page-no">
+                          <a href="/Search?Query=Health%20Center%20Service%20Delivery%20and%20Look-Alike%20Sites&amp;PageSize=10&amp;Sort=Relevance&amp;CurrentPage=2&amp;NextPage=3&amp;RefineSearch=False" class="usa-pagination__button"
+                             aria-label="Page 2">
+                            2
+                          </a>
+                        </li>
+                        <li class="usa-pagination__item usa-pagination__page-no">
+                          <a href="/Search?Query=Health%20Center%20Service%20Delivery%20and%20Look-Alike%20Sites&amp;PageSize=10&amp;Sort=Relevance&amp;CurrentPage=3&amp;NextPage=4&amp;RefineSearch=False" class="usa-pagination__button"
+                             aria-label="Page 3">
+                            3
+                          </a>
+                        </li>
+
+                      <li class="usa-pagination__item usa-pagination__overflow" aria-label="ellipsis indicating non-visible pages">
+                        <span>…</span>
+                      </li>
+                      <li class="usa-pagination__item usa-pagination__page-no">
+                        <a href="/Search?Query=Health%20Center%20Service%20Delivery%20and%20Look-Alike%20Sites&amp;PageSize=10&amp;Sort=Relevance&amp;CurrentPage=12&amp;NextPage=13&amp;RefineSearch=False" class="usa-pagination__button"
+                           aria-label="Last page, page 12">
+                          12
+                        </a>
+                      </li>
+
+
+                    <li class="usa-pagination__item usa-pagination__arrow">
+                      <a href="/Search?Query=Health%20Center%20Service%20Delivery%20and%20Look-Alike%20Sites&amp;PageSize=10&amp;Sort=Relevance&amp;CurrentPage=2&amp;NextPage=3&amp;RefineSearch=False" class="usa-pagination__link usa-pagination__next-page" aria-label="Next page">
+                        <i class="fa-solid fa-chevron-right"></i>
+                      </a>
+                    </li>
+
+                    <li class="usa-pagination__item usa-pagination__arrow margin-right-0">
+                      <a href="/Search?Query=Health%20Center%20Service%20Delivery%20and%20Look-Alike%20Sites&amp;PageSize=10&amp;Sort=Relevance&amp;CurrentPage=12&amp;NextPage=13&amp;RefineSearch=False" class="usa-pagination__link" aria-label="Last page">
+                        <i class="fa-solid fa-forward-step"></i>
+                      </a>
+                    </li>
+                  </ul>
+                </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+</main>
+
+
+</div>
+
+  <!-- USWDS FOOTER -->
+  
+<footer class="usa-footer usa-footer--big">
+  <div class="usa-footer__return-to-top-container no-print">
+    <div class="usa-footer__return-to-top">
+      <a href="#" aria-label="Return to top">
+        <i class="fa-solid fa-xl fa-chevron-up line-height-serif-1"></i>
+        <span>Top</span>
+      </a>
+    </div>
+  </div>
+  <div class="usa-footer__primary-section bg-primary-darker text-white">
+    <div class="grid-container">
+      <div class="grid-row">
+        <div class="grid-col-12 desktop:grid-col-6">
+          <nav class="usa-footer__nav" aria-label="Footer navigation">
+            <div class="grid-row">
+              <div class="usa-footer__logo margin-bottom-2 tablet:margin-bottom-6 grid-col-12 tablet-lg:grid-col-auto print-no-margin">
+                <svg aria-hidden="true" focusable="false" role="img" aria-label="HRSA Data Warehouse" 
+                     viewBox="0 0 124 48" height="48" data-src="https://data.hrsa.gov/ux/common/img/hdw-logo.svg#logo" 
+                     data-unique-id-prefix="hdw-footer" data-cache="disabled" data-append="true">
+                  <use href="#hdw-footer-logo"></use>
+                </svg>
+              </div>
+              <div class="grid-col-12 desktop:grid-col-6 desktop:padding-x-6">
+                <div class="usa-footer__primary-content padding-x-0 padding-bottom-2 tablet:padding-bottom-3">
+                  <ul class="usa-list usa-list--unstyled">
+                    <li class="usa-footer__secondary-link">
+                      <a href="https://data.hrsa.gov/about/aboutus"
+                         class="hover:text-underline">About Us</a>
+                    </li>
+                    <li class="usa-footer__secondary-link">
+                      <a href="https://data.hrsa.gov/about/a-to-z"
+                         class="hover:text-underline">A to Z Index</a>
+                    </li>
+                    <li class="usa-footer__secondary-link">
+                      <a href="https://data.hrsa.gov/about/faq"
+                         class="hover:text-underline">FAQs</a>
+                    </li>
+                    <li class="usa-footer__secondary-link">
+                      <a href="https://data.hrsa.gov/about/site-map"
+                         class="hover:text-underline">Site Map</a>
+                    </li>
+                    <li class="usa-footer__secondary-link display-none desktop:display-block">
+                      <a href="https://mydata.hrsa.gov/" class="hover:text-underline">HDW Internal Sign On</a>
+                      <span class="rich-tooltip rich-tooltip--inverse">
+                        <span class="rich-tooltip__trigger display-inline-block" 
+                              tabindex="0" 
+                              role="button"
+                              aria-label="More information about Internal HDW Sign On"
+                              aria-describedby="mydtTooltipFooter">
+                          <i class="fa-regular fa-info-circle"></i>
+                        </span>
+
+                        <span class="rich-tooltip rich-tooltip__container maxw-card widescreen:maxw-card-lg"
+                              id="mydtTooltipFooter"
+                              role="tooltip">
+                          <span class="rich-tooltip__body text-normal">
+                            The MyData site is an internal repository of HRSA data.
+                            It is only accessible to HRSA staff and authentication is required.
+                          </span>
+                        </span>
+                      </span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </nav>
+        </div>
+        <div class="grid-col-12 desktop:grid-col-6 tablet:position-absolute desktop:position-relative tablet:text-right">
+          <div class="padding-bottom-205 tablet:padding-top-205 padding-x-2 tablet:padding-x-4 desktop:padding-x-5">
+            <a href="mailto:data@hrsa.gov" class="usa-button usa-button--outline usa-button--inverse font-ui-2xs width-auto margin-right-0">Contact Us for Support</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="usa-footer__secondary-section">
+    <div class="grid-container">
+      <div class="grid-row padding-x-2 tablet:padding-x-4 desktop:padding-x-5">
+        <div class="widescreen:grid-col-auto grid-col-12 display-flex tablet:flex-justify-center">
+          <div class="usa-footer__nav grid-row flex-align-self-center">
+            <div class="usa-footer__secondary-content">
+              <ul class="usa-list usa-list--unstyled display-block tablet:display-flex flex-wrap flex-justify-center">
+                <li class="usa-footer__secondary-link tablet:margin-left-neg-1">
+                  <a href="https://www.hhs.gov/plugins.html" class="hover:text-primary-darker" target="_blank">Viewers & Players</a>
+                </li>
+                <li class="usa-footer__secondary-link">
+                  <a href="https://www.hhs.gov/privacy/privacy-policy/index.html" class="hover:text-primary-darker" target="_blank">Privacy Policy</a>
+                </li>
+                <li class="usa-footer__secondary-link">
+                  <a href="https://www.hhs.gov/disclaimer.html" class="hover:text-primary-darker" target="_blank">Disclaimers</a>
+                </li>
+                <li class="usa-footer__secondary-link">
+                  <a href="https://www.hhs.gov/vulnerability-disclosure-policy/index.html" class="hover:text-primary-darker" target="_blank">Vulnerability Disclosure Policy</a>
+                </li>
+                <li class="usa-footer__secondary-link">
+                  <a href="https://www.hrsa.gov/about/508-resources.html" class="hover:text-primary-darker" target="_blank">Accessibility</a>
+                </li>
+                <li class="usa-footer__secondary-link">
+                  <a href="https://www.hrsa.gov/foia/index.html" target="_blank">Freedom of Information Act</a>
+                </li>
+                <li class="usa-footer__secondary-link">
+                  <a href="https://www.usa.gov/" class="hover:text-primary-darker" target="_blank">USA.gov</a>
+                </li>
+                <li class="usa-footer__secondary-link">
+                  <a href="https://www.whitehouse.gov/" class="hover:text-primary-darker" target="_blank">WhiteHouse.gov</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="widescreen:grid-col-auto grid-col-12">
+          <div class="usa-footer__contact-links margin-top-3 desktop:margin-top-105 widescreen:margin-y-0 widescreen:margin-right-neg-2">
+            <div class="usa-footer__social-links grid-row grid-gap-1 flex-justify-start tablet:flex-justify-center widescreen:flex-justify-end">
+              <div class="grid-col-auto flex-align-self-end">
+                <a href="https://www.hrsa.gov/" target="_blank" title="HRSA Health Resources & Services Administration" class="text-base-darker">
+                  <svg aria-hidden="true" focusable="false" role="img" aria-label="HRSA Data Warehouse"
+                       viewBox="0 0 100 34" height="34" data-src="https://data.hrsa.gov/ux/common/img/hrsa-logo.svg#logo"
+                       data-unique-id-prefix="hrsa-footer" data-cache="disabled" data-append="true">
+                    <use href="#hrsa-footer-logo"></use>
+                  </svg>
+                </a>
+              </div>
+              <div class="grid-col-auto">
+                <a class="usa-social-link" href="https://www.facebook.com/HRSAgov/" target="_blank"
+                   title="Visit the HRSA Facebook account">
+                  <svg class="usa-icon" aria-hidden="true" focusable="false" role="img"
+                       data-src="https://data.hrsa.gov/ux/public/uswds/img/sprite.svg#facebook"
+                       data-append="true" data-unique-ids="disabled" data-cache="disabled">
+                    <use href="#facebook" />
+                  </svg>
+                </a>
+                <a class="usa-social-link" href="https://youtube.com/user/hrsatube" target="_blank"
+                   title="Visit the HRSA YouTube account">
+                  <svg class="usa-icon" aria-hidden="true" focusable="false" role="img"
+                       data-src="https://data.hrsa.gov/ux/public/uswds/img/sprite.svg#youtube"
+                       data-append="true" data-unique-ids="disabled" data-cache="disabled">
+                    <use href="#youtube" />
+                  </svg>
+                </a>
+                <a class="usa-social-link" href="https://twitter.com/hrsagov" target="_blank"
+                   title="Visit the HRSA X (Twitter) account">
+                  <svg class="usa-icon" aria-hidden="true" focusable="false" role="img"
+                       data-src="https://data.hrsa.gov/ux/public/uswds/img/sprite.svg#x"
+                       data-append="true" data-unique-ids="disabled" data-cache="disabled">
+                    <use href="#x" />
+                  </svg>
+                </a>
+                <a class="usa-social-link" href="https://instagram.com/hrsagov/" target="_blank"
+                   title="Visit the HRSA Instagram account">
+                  <svg class="usa-icon" aria-hidden="true" focusable="false" role="img"
+                       data-src="https://data.hrsa.gov/ux/public/uswds/img/sprite.svg#instagram"
+                       data-append="true" data-unique-ids="disabled" data-cache="disabled">
+                    <use href="#instagram" />
+                  </svg>
+                </a>
+                <a class="usa-social-link" href="https://www.linkedin.com/company/us-government-department-of-health-&-human-services-hrsa" target="_blank"
+                   title="Visit the HRSA LinkedIn account">
+                  <svg class="usa-icon" aria-hidden="true" focusable="false" role="img"
+                       data-src="https://data.hrsa.gov/ux/public/uswds/img/sprite.svg#linkedin"
+                       data-append="true" data-unique-ids="disabled" data-cache="disabled">
+                    <use href="#linkedin" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+  <!-- END USWDS FOOTER -->
+  <!-- Placeholder for page-specific scripts that can be loaded after main page content -->
+  
+  <script>
+    function clearSearchForm() {
+      for (const input of document.querySelectorAll('#srchForm input')) {
+        switch (input.type) {
+          case "text":
+          case "search": // Add this line
+            input.value = "";
+            break;
+          case "checkbox":
+            input.checked = false;
+            break;
+        }
+      }
+
+      for (const sel of document.querySelectorAll("#srchForm select")) {
+        sel.selectedIndex = 0;
+      }
+    }
+  </script>
+
+
+  <script src="https://data.hrsa.gov/ux/common/js/svg-loader.js"></script>
+  <script src="https://data.hrsa.gov/ux/public/uswds/js/uswds.min.js"></script>
+
+  <script src="/Scripts/hdwScript.js"></script>
+  <script>
+    $(document).ready(function () {
+      GetNotifications('1', '3');
+      GetNotifications('1', '2');
+      GetNotifications('1', '1');
+	  });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,1565 @@
+{
+  "credit": "Source: Centers for Medicare & Medicaid Services (CMS). Derived by SubstanceNet. CMS does not endorse these outputs.",
+  "fields": [
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Identifies the subtype of the provider, within the primary category. Used in reporting to show the breakdown of provider categories, mainly for hospitals and SNFs.",
+          "publisher_format": "VARCHAR2",
+          "publisher_label": "Provider Category Subtype Code",
+          "sas_name_printed_page": 1
+        }
+      ],
+      "source_field": "PRVDR_CTGRY_SBTYP_CD",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "PRVDR_CTGRY_SBTYP_CD"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Identifies the type of provider participating in the Medicare/Medicaid program.",
+          "publisher_format": "VARCHAR2",
+          "publisher_label": "Provider Category Code",
+          "sas_name_printed_page": 1
+        }
+      ],
+      "source_field": "PRVDR_CTGRY_CD",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "PRVDR_CTGRY_CD"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Number of times this provider has undergone a change of ownership.",
+          "publisher_format": "NUMBER",
+          "publisher_label": "CHOW Count",
+          "sas_name_printed_page": 1
+        }
+      ],
+      "source_field": "CHOW_CNT",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "CHOW_CNT"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Effective date of the most recent change of ownership for this provider.",
+          "publisher_format": "DATE",
+          "publisher_label": "CHOW Date",
+          "sas_name_printed_page": 1
+        }
+      ],
+      "source_field": "CHOW_DT",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "CHOW_DT"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "City in which the provider is physically located.",
+          "publisher_format": "VARCHAR2",
+          "publisher_label": "Address: City",
+          "sas_name_printed_page": 1
+        }
+      ],
+      "source_field": "CITY_NAME",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "CITY_NAME"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Indicates if a provider is in compliance with program requirements based on an acceptable plan for correction of deficiencies.",
+          "publisher_format": "VARCHAR2",
+          "publisher_label": "Compliance: Acceptable POC",
+          "sas_name_printed_page": 1
+        }
+      ],
+      "source_field": "ACPTBL_POC_SW",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "ACPTBL_POC_SW"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Compliance status of a provider at the time of certification survey.",
+          "publisher_format": "VARCHAR2",
+          "publisher_label": "Compliance: Status",
+          "sas_name_printed_page": 1
+        }
+      ],
+      "source_field": "CMPLNC_STUS_CD",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "CMPLNC_STUS_CD"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Social Security Administration geographic code indicating the county where the provider is located.",
+          "publisher_format": "VARCHAR2",
+          "publisher_label": "SSA County Code SHORT DESCRIPTION                                LEN   START END",
+          "sas_name_printed_page": 2
+        }
+      ],
+      "source_field": "SSA_CNTY_CD",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "SSA_CNTY_CD"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Cross reference provider number",
+          "publisher_format": "CHAR",
+          "publisher_label": "Cross Ref Provider Number",
+          "sas_name_printed_page": 2
+        }
+      ],
+      "source_field": "CROSS_REF_PROVIDER_NUMBER",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "CROSS_REF_PROVIDER_NUMBER"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Equal to the exit date of the initial visit of the Health survey for certifications completed after July 28, 2012. For certifications prior to that date, the certification date is equal to the exit date of the initial visit of the Health survey or LSC survey, whichever is later.",
+          "publisher_format": "DATE",
+          "publisher_label": "Certification Date",
+          "sas_name_printed_page": 2
+        }
+      ],
+      "source_field": "CRTFCTN_DT",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "CRTFCTN_DT"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Indicates if a facility is eligible to participate in the Medicare and/or Medicaid programs.",
+          "publisher_format": "VARCHAR2",
+          "publisher_label": "Eligibility Indicator",
+          "sas_name_printed_page": 2
+        }
+      ],
+      "source_field": "ELGBLTY_SW",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "ELGBLTY_SW"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Name of the provider certified to participate in the Medicare and/or Medicaid programs.",
+          "publisher_format": "VARCHAR2",
+          "publisher_label": "Facility Name",
+          "sas_name_printed_page": 2
+        }
+      ],
+      "source_field": "FAC_NAME",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "FAC_NAME"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Number assigned to the Medicare Administrative Contractor, intermediary or carrier servicing this provider.",
+          "publisher_format": "VARCHAR2",
+          "publisher_label": "Medicare Administrative Contractor (MAC) or Intermediary or Carrier Code",
+          "sas_name_printed_page": 2
+        }
+      ],
+      "source_field": "INTRMDRY_CARR_CD",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "INTRMDRY_CARR_CD"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Number which may be assigned to a provider by the state Medicaid agency for external control or billing purposes.",
+          "publisher_format": "VARCHAR2",
+          "publisher_label": "Medicaid Vendor Number",
+          "sas_name_printed_page": 7
+        }
+      ],
+      "source_field": "MDCD_VNDR_NUM",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "MDCD_VNDR_NUM"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Date a provider is first approved to provide Medicare and/or Medicaid services.",
+          "publisher_format": "DATE",
+          "publisher_label": "Original Participation Date",
+          "sas_name_printed_page": 7
+        }
+      ],
+      "source_field": "ORGNL_PRTCPTN_DT",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "ORGNL_PRTCPTN_DT"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Effective date of the previous change of ownership for this provider.",
+          "publisher_format": "DATE",
+          "publisher_label": "Prior CHOW Date",
+          "sas_name_printed_page": 7
+        }
+      ],
+      "source_field": "CHOW_PRIOR_DT",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "CHOW_PRIOR_DT"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Number assigned to the previous Medicare Administrative Contractor, intermediary or carrier servicing this provider.",
+          "publisher_format": "VARCHAR2",
+          "publisher_label": "Prior Medicare Administrative Contractor (MAC) or Intermediary or Carrier Code",
+          "sas_name_printed_page": 7
+        }
+      ],
+      "source_field": "INTRMDRY_CARR_PRIOR_CD",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "INTRMDRY_CARR_PRIOR_CD"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Six or ten position identification number that is assigned to a certified provider. This is the CMS Certification Number.",
+          "publisher_format": "VARCHAR2",
+          "publisher_label": "CCN",
+          "sas_name_printed_page": 12
+        }
+      ],
+      "source_field": "PRVDR_NUM",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "PRVDR_NUM"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Indicates the CMS Regional Office responsible for the certification of the provider.",
+          "publisher_format": "VARCHAR2",
+          "publisher_label": "Region Code",
+          "sas_name_printed_page": 12
+        }
+      ],
+      "source_field": "RGN_CD",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "RGN_CD"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Indicates if the record is a skeleton record. Only a limited set of data is available for this provider; no survey data exists. Only provider categories 01,17,19,21and 22 can have skeleton providers.",
+          "publisher_format": "VARCHAR2",
+          "publisher_label": "Skeleton Record Indicator",
+          "sas_name_printed_page": 12
+        }
+      ],
+      "source_field": "SKLTN_REC_SW",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "SKLTN_REC_SW"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Two-character state abbreviation.",
+          "publisher_format": "VARCHAR2",
+          "publisher_label": "State Abbreviation",
+          "sas_name_printed_page": 13
+        }
+      ],
+      "source_field": "STATE_CD",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "STATE_CD"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Social Security Administration geographic code indicating the state where the provider is located.",
+          "publisher_format": "VARCHAR2",
+          "publisher_label": "SSA State Code",
+          "sas_name_printed_page": 14
+        }
+      ],
+      "source_field": "SSA_STATE_CD",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "SSA_STATE_CD"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Identifies the region within a state where the provider is located.",
+          "publisher_format": "VARCHAR2",
+          "publisher_label": "State Region Code",
+          "sas_name_printed_page": 15
+        }
+      ],
+      "source_field": "STATE_RGN_CD",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "STATE_RGN_CD"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Street address where the provider is located.",
+          "publisher_format": "VARCHAR2",
+          "publisher_label": "Address: Street",
+          "sas_name_printed_page": 20
+        }
+      ],
+      "source_field": "ST_ADR",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "ST_ADR"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Telephone number of the provider.",
+          "publisher_format": "VARCHAR2",
+          "publisher_label": "Telephone Number",
+          "sas_name_printed_page": 20
+        }
+      ],
+      "source_field": "PHNE_NUM",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "PHNE_NUM"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Indicates the current termination status for the provider.",
+          "publisher_format": "VARCHAR2",
+          "publisher_label": "Termination Code",
+          "sas_name_printed_page": 20
+        }
+      ],
+      "source_field": "PGM_TRMNTN_CD",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "PGM_TRMNTN_CD"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Date the provider was terminated. For CLIA providers, date the laboratory's certificate was terminated or the expiration date of the current CLIA certificate.",
+          "publisher_format": "DATE",
+          "publisher_label": "Termination or Expiration Date",
+          "sas_name_printed_page": 21
+        }
+      ],
+      "source_field": "TRMNTN_EXPRTN_DT",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "TRMNTN_EXPRTN_DT"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Identifies the reason for the certification. Type of action from the official survey record, CMS 1539 form.",
+          "publisher_format": "VARCHAR2",
+          "publisher_label": "Type of Action Code",
+          "sas_name_printed_page": 21
+        }
+      ],
+      "source_field": "CRTFCTN_ACTN_TYPE_CD",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "CRTFCTN_ACTN_TYPE_CD"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Indicates the ownership type of the provider.",
+          "publisher_format": "VARCHAR2",
+          "publisher_label": "Ownership Type Code",
+          "sas_name_printed_page": 21
+        }
+      ],
+      "source_field": "GNRL_CNTL_TYPE_CD",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "GNRL_CNTL_TYPE_CD"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Five-digit ZIP code for a provider's physical address.",
+          "publisher_format": "VARCHAR2",
+          "publisher_label": "Address: ZIP Code",
+          "sas_name_printed_page": 21
+        }
+      ],
+      "source_field": "ZIP_CD",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "ZIP_CD"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "FIPS State Code",
+          "publisher_format": "VARCHAR2",
+          "publisher_label": "FIPS State Code",
+          "sas_name_printed_page": 21
+        }
+      ],
+      "source_field": "FIPS_STATE_CD",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "FIPS_STATE_CD"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "FIPS County Code",
+          "publisher_format": "VARCHAR2",
+          "publisher_label": "FIPS County Code",
+          "sas_name_printed_page": 22
+        }
+      ],
+      "source_field": "FIPS_CNTY_CD",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "FIPS_CNTY_CD"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "CBSA (Core Based Statistical Area) indicates whether the county is defined as Urban or Rural.",
+          "publisher_format": "VARCHAR2",
+          "publisher_label": "CBSA Urban Rural Indicator",
+          "sas_name_printed_page": 22
+        }
+      ],
+      "source_field": "CBSA_URBN_RRL_IND",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "CBSA_URBN_RRL_IND"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "CBSA (Core Based Statistical Area) geographic entities defined by the U.S. Office of Management and Budget (OMB) on June 6, 2003 for use by Federal statistical agencies in collecting, tabulating, and publishing Federal statistics. CBSA collectively refers to MSA.",
+          "publisher_format": "VARCHAR2",
+          "publisher_label": "CBSA Code",
+          "sas_name_printed_page": 22
+        }
+      ],
+      "source_field": "CBSA_CD",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "CBSA_CD"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Second line of a laboratory's street address.",
+          "publisher_format": "VARCHAR2",
+          "publisher_label": "Address: Street 2nd Line",
+          "sas_name_printed_page": 22
+        }
+      ],
+      "source_field": "ADDTNL_ST_ADR",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "ADDTNL_ST_ADR"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Affiliated provider number 1",
+          "publisher_format": "CHAR",
+          "publisher_label": "Affiliated Provider Number 1",
+          "sas_name_printed_page": 23
+        }
+      ],
+      "source_field": "AFFILIATED_PROVIDER_NUMBER_1",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "AFFILIATED_PROVIDER_NUMBER_1"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Affiliated provider number 2",
+          "publisher_format": "CHAR",
+          "publisher_label": "Affiliated Provider Number 2",
+          "sas_name_printed_page": 23
+        }
+      ],
+      "source_field": "AFFILIATED_PROVIDER_NUMBER_2",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "AFFILIATED_PROVIDER_NUMBER_2"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Affiliated provider number 3",
+          "publisher_format": "CHAR",
+          "publisher_label": "Affiliated Provider Number 3",
+          "sas_name_printed_page": 23
+        }
+      ],
+      "source_field": "AFFILIATED_PROVIDER_NUMBER_3",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "AFFILIATED_PROVIDER_NUMBER_3"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Affiliated provider number 4",
+          "publisher_format": "CHAR",
+          "publisher_label": "Affiliated Provider Number 4",
+          "sas_name_printed_page": 23
+        }
+      ],
+      "source_field": "AFFILIATED_PROVIDER_NUMBER_4",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "AFFILIATED_PROVIDER_NUMBER_4"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Affiliated provider number 5",
+          "publisher_format": "CHAR",
+          "publisher_label": "Affiliated Provider Number 5",
+          "sas_name_printed_page": 23
+        }
+      ],
+      "source_field": "AFFILIATED_PROVIDER_NUMBER_5",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "AFFILIATED_PROVIDER_NUMBER_5"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Affiliated provider number 6",
+          "publisher_format": "CHAR",
+          "publisher_label": "Affiliated Provider Number 6",
+          "sas_name_printed_page": 23
+        }
+      ],
+      "source_field": "AFFILIATED_PROVIDER_NUMBER_6",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "AFFILIATED_PROVIDER_NUMBER_6"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Affiliated provider number 7",
+          "publisher_format": "CHAR",
+          "publisher_label": "Affiliated Provider Number 7",
+          "sas_name_printed_page": 23
+        }
+      ],
+      "source_field": "AFFILIATED_PROVIDER_NUMBER_7",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "AFFILIATED_PROVIDER_NUMBER_7"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Affiliated provider number 8",
+          "publisher_format": "CHAR",
+          "publisher_label": "Affiliated Provider Number 8",
+          "sas_name_printed_page": 23
+        }
+      ],
+      "source_field": "AFFILIATED_PROVIDER_NUMBER_8",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "AFFILIATED_PROVIDER_NUMBER_8"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Indicates if the lab reported that it is accredited by the American Association for Laboratory Accreditation. This information is from the lab's CMS-116.",
+          "publisher_format": "VARCHAR2",
+          "publisher_label": "AO A2LA Accredited Code",
+          "sas_name_printed_page": 23
+        }
+      ],
+      "source_field": "A2LA_ACRDTD_CD",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "A2LA_ACRDTD_CD"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Date the American Association for Laboratory Accreditation confirmed the lab is accredited. When the lab is accredited by multiple accrediting organizations, the earliest Y match date initiates billing of the certificate of accreditation fees.",
+          "publisher_format": "DATE",
+          "publisher_label": "AO A2LA Accredited Y Match Date",
+          "sas_name_printed_page": 23
+        }
+      ],
+      "source_field": "A2LA_ACRDTD_Y_MATCH_DT",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "A2LA_ACRDTD_Y_MATCH_DT"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Indicates if the lab is confirmed as accredited by the American Association for Laboratory Accreditation.",
+          "publisher_format": "VARCHAR2",
+          "publisher_label": "AO A2LA Accredited Y Match Indicator",
+          "sas_name_printed_page": 23
+        }
+      ],
+      "source_field": "A2LA_ACRDTD_Y_MATCH_SW",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "A2LA_ACRDTD_Y_MATCH_SW"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Indicates if the lab reported that it is accredited by the American Association of Blood Banks. This information is from the lab's CMS-116.",
+          "publisher_format": "VARCHAR2",
+          "publisher_label": "AO AABB Accredited Code",
+          "sas_name_printed_page": 24
+        }
+      ],
+      "source_field": "AABB_ACRDTD_CD",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "AABB_ACRDTD_CD"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Date the American Association of Blood Banks confirmed the lab is accredited. When the lab is accredited by multiple accrediting organizations, the earliest Y match date initiates billing of the certificate of accreditation fees.",
+          "publisher_format": "DATE",
+          "publisher_label": "AO AABB Accredited Y Match Date",
+          "sas_name_printed_page": 24
+        }
+      ],
+      "source_field": "AABB_ACRDTD_Y_MATCH_DT",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "AABB_ACRDTD_Y_MATCH_DT"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Indicates if the lab is confirmed as accredited by the American Association of Blood Banks.",
+          "publisher_format": "VARCHAR2",
+          "publisher_label": "AO AABB Accredited Y Match Indicator",
+          "sas_name_printed_page": 24
+        }
+      ],
+      "source_field": "AABB_ACRDTD_Y_MATCH_SW",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "AABB_ACRDTD_Y_MATCH_SW"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Indicates if the lab reported that it is accredited by the American Osteopathic Association. This information is from the lab's CMS-116.",
+          "publisher_format": "VARCHAR2",
+          "publisher_label": "AO AOA Accredited Code",
+          "sas_name_printed_page": 24
+        }
+      ],
+      "source_field": "AOA_ACRDTD_CD",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "AOA_ACRDTD_CD"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Date the American Osteopathic Association confirmed the lab is accredited. When the lab is accredited by multiple accrediting organizations, the earliest Y match date initiates billing of the certificate of accreditation fees.",
+          "publisher_format": "DATE",
+          "publisher_label": "AO AOA Accredited Y Match Date",
+          "sas_name_printed_page": 24
+        }
+      ],
+      "source_field": "AOA_ACRDTD_Y_MATCH_DT",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "AOA_ACRDTD_Y_MATCH_DT"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Indicates if the lab is confirmed as accredited by the American Osteopathic Association.",
+          "publisher_format": "VARCHAR2",
+          "publisher_label": "AO AOA Accredited Y Match Indicator",
+          "sas_name_printed_page": 24
+        }
+      ],
+      "source_field": "AOA_ACRDTD_Y_MATCH_SW",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "AOA_ACRDTD_Y_MATCH_SW"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Indicates if the lab reported that it is accredited by the American Society for Histocompatibility and Immunogenetics. This information is from the lab's CMS-116.",
+          "publisher_format": "VARCHAR2",
+          "publisher_label": "AO ASHI Accredited Code",
+          "sas_name_printed_page": 24
+        }
+      ],
+      "source_field": "ASHI_ACRDTD_CD",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "ASHI_ACRDTD_CD"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Date the American Society for Histocompatibility and Immunogenetics confirmed the lab is accredited. When the lab is accredited by multiple accrediting organizations, the earliest Y match date initiates billing of the certificate of accreditation fees.",
+          "publisher_format": "DATE",
+          "publisher_label": "AO ASHI Accredited Y Match Date",
+          "sas_name_printed_page": 24
+        }
+      ],
+      "source_field": "ASHI_ACRDTD_Y_MATCH_DT",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "ASHI_ACRDTD_Y_MATCH_DT"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Indicates if the lab is confirmed as accredited by the American Society for Histocompatibility and Immunogenetics.",
+          "publisher_format": "VARCHAR2",
+          "publisher_label": "AO ASHI Accredited Y Match Indicator",
+          "sas_name_printed_page": 25
+        }
+      ],
+      "source_field": "ASHI_ACRDTD_Y_MATCH_SW",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "ASHI_ACRDTD_Y_MATCH_SW"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Indicates if the lab reported that it is accredited by the College of American Pathologists. This information is from the lab's CMS-116.",
+          "publisher_format": "VARCHAR2",
+          "publisher_label": "AO CAP Accredited Code",
+          "sas_name_printed_page": 25
+        }
+      ],
+      "source_field": "CAP_ACRDTD_CD",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "CAP_ACRDTD_CD"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Date the College of American Pathologists confirmed the lab is accredited. When the lab is accredited by multiple accrediting organizations, the earliest Y match date initiates billing of the certificate of accreditation fees.",
+          "publisher_format": "DATE",
+          "publisher_label": "AO CAP Accredited Y Match Date",
+          "sas_name_printed_page": 25
+        }
+      ],
+      "source_field": "CAP_ACRDTD_Y_MATCH_DT",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "CAP_ACRDTD_Y_MATCH_DT"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Indicates if the lab is confirmed as accredited by the College of American Pathologists.",
+          "publisher_format": "VARCHAR2",
+          "publisher_label": "AO CAP Accredited Y Match Indicator",
+          "sas_name_printed_page": 25
+        }
+      ],
+      "source_field": "CAP_ACRDTD_Y_MATCH_SW",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "CAP_ACRDTD_Y_MATCH_SW"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Indicates if the lab reported that it is accredited by the Commission on Office Laboratory Accreditation. This information is from the lab's CMS-116.",
+          "publisher_format": "VARCHAR2",
+          "publisher_label": "AO COLA Accredited Code",
+          "sas_name_printed_page": 25
+        }
+      ],
+      "source_field": "COLA_ACRDTD_CD",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "COLA_ACRDTD_CD"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Date the Commission on Office Laboratory Accreditation confirmed the lab is accredited. When the lab is accredited by multiple accrediting organizations, the earliest Y match date initiates billing of the certificate of accreditation fees.",
+          "publisher_format": "DATE",
+          "publisher_label": "AO COLA Accredited Y Match Date",
+          "sas_name_printed_page": 25
+        }
+      ],
+      "source_field": "COLA_ACRDTD_Y_MATCH_DT",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "COLA_ACRDTD_Y_MATCH_DT"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Indicates if the lab is confirmed as accredited by the Commission on Office Laboratory Accreditation.",
+          "publisher_format": "VARCHAR2",
+          "publisher_label": "AO COLA Accredited Y Match Indicator",
+          "sas_name_printed_page": 25
+        }
+      ],
+      "source_field": "COLA_ACRDTD_Y_MATCH_SW",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "COLA_ACRDTD_Y_MATCH_SW"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Indicates if the lab reported that it is accredited by the Joint Commission. This information is from the lab's CMS-116.",
+          "publisher_format": "VARCHAR2",
+          "publisher_label": "AO JC Accredited Code",
+          "sas_name_printed_page": 25
+        }
+      ],
+      "source_field": "JCAHO_ACRDTD_CD",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "JCAHO_ACRDTD_CD"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Date the Joint Commission confirmed the lab is accredited. When the lab is accredited by multiple accrediting organizations, the earliest Y match date initiates billing of the certificate of accreditation fees.",
+          "publisher_format": "DATE",
+          "publisher_label": "AO JC Accredited Y Match Date",
+          "sas_name_printed_page": 26
+        }
+      ],
+      "source_field": "JCAHO_ACRDTD_Y_MATCH_DT",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "JCAHO_ACRDTD_Y_MATCH_DT"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Indicates if the lab is confirmed as accredited by the Joint Commission.",
+          "publisher_format": "VARCHAR2",
+          "publisher_label": "AO JC Accredited Y Match Indicator",
+          "sas_name_printed_page": 26
+        }
+      ],
+      "source_field": "JCAHO_ACRDTD_Y_MATCH_SW",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "JCAHO_ACRDTD_Y_MATCH_SW"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Date the CMS-116 application was entered in the online system and a CLIA number was issued.",
+          "publisher_format": "DATE",
+          "publisher_label": "Application Received SA Date",
+          "sas_name_printed_page": 26
+        }
+      ],
+      "source_field": "APLCTN_RCVD_DT",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "APLCTN_RCVD_DT"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Type of CLIA certificate applied for by a laboratory.",
+          "publisher_format": "VARCHAR2",
+          "publisher_label": "Application Type Code",
+          "sas_name_printed_page": 26
+        }
+      ],
+      "source_field": "APLCTN_TYPE_CD",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "APLCTN_TYPE_CD"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Indicates the category-specific facility type code, for certain provider categories only.",
+          "publisher_format": "VARCHAR2",
+          "publisher_label": "Category-specific Facility Type Code",
+          "sas_name_printed_page": 26
+        }
+      ],
+      "source_field": "GNRL_FAC_TYPE_CD",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "GNRL_FAC_TYPE_CD"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Start date of the certificate.",
+          "publisher_format": "DATE",
+          "publisher_label": "CLIA Certificate Effective Date SHORT DESCRIPTION                               LEN   START END",
+          "sas_name_printed_page": 27
+        }
+      ],
+      "source_field": "CRTFCT_EFCTV_DT",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "CRTFCT_EFCTV_DT"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Date the certificate was generated for mailing.",
+          "publisher_format": "DATE",
+          "publisher_label": "CLIA Certificate Mailed Date",
+          "sas_name_printed_page": 27
+        }
+      ],
+      "source_field": "CRTFCT_MAIL_DT",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "CRTFCT_MAIL_DT"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Type of certificate issued to the laboratory, based on the application type code.",
+          "publisher_format": "VARCHAR2",
+          "publisher_label": "CLIA Certificate Type Code",
+          "sas_name_printed_page": 27
+        }
+      ],
+      "source_field": "CRTFCT_TYPE_CD",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "CRTFCT_TYPE_CD"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Current Lab Classification",
+          "publisher_format": "CHAR",
+          "publisher_label": "Current CLIA Lab Clsfctn CD",
+          "sas_name_printed_page": 27
+        }
+      ],
+      "source_field": "CURRENT_CLIA_LAB_CLSFCTN_CD",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "CURRENT_CLIA_LAB_CLSFCTN_CD"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Laboratory Classification 1",
+          "publisher_format": "CHAR",
+          "publisher_label": "CLIA Lab Classification CD 1",
+          "sas_name_printed_page": 27
+        }
+      ],
+      "source_field": "CLIA_LAB_CLASSIFICATION_CD_1",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "CLIA_LAB_CLASSIFICATION_CD_1"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Laboratory Classification 10",
+          "publisher_format": "CHAR",
+          "publisher_label": "CLIA Lab Classification CD 10",
+          "sas_name_printed_page": 27
+        }
+      ],
+      "source_field": "CLIA_LAB_CLASSIFICATION_CD_10",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "CLIA_LAB_CLASSIFICATION_CD_10"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Laboratory Classification 2",
+          "publisher_format": "CHAR",
+          "publisher_label": "CLIA Lab Classification CD 2",
+          "sas_name_printed_page": 27
+        }
+      ],
+      "source_field": "CLIA_LAB_CLASSIFICATION_CD_2",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "CLIA_LAB_CLASSIFICATION_CD_2"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Laboratory Classification 3",
+          "publisher_format": "CHAR",
+          "publisher_label": "CLIA Lab Classification CD 3",
+          "sas_name_printed_page": 27
+        }
+      ],
+      "source_field": "CLIA_LAB_CLASSIFICATION_CD_3",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "CLIA_LAB_CLASSIFICATION_CD_3"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Laboratory Classification 4",
+          "publisher_format": "CHAR",
+          "publisher_label": "CLIA Lab Classification CD 4",
+          "sas_name_printed_page": 27
+        }
+      ],
+      "source_field": "CLIA_LAB_CLASSIFICATION_CD_4",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "CLIA_LAB_CLASSIFICATION_CD_4"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Laboratory Classification 5",
+          "publisher_format": "CHAR",
+          "publisher_label": "CLIA Lab Classification CD 5",
+          "sas_name_printed_page": 28
+        }
+      ],
+      "source_field": "CLIA_LAB_CLASSIFICATION_CD_5",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "CLIA_LAB_CLASSIFICATION_CD_5"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Laboratory Classification 6",
+          "publisher_format": "CHAR",
+          "publisher_label": "CLIA Lab Classification CD 6",
+          "sas_name_printed_page": 28
+        }
+      ],
+      "source_field": "CLIA_LAB_CLASSIFICATION_CD_6",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "CLIA_LAB_CLASSIFICATION_CD_6"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Laboratory Classification 7",
+          "publisher_format": "CHAR",
+          "publisher_label": "CLIA Lab Classification CD 7",
+          "sas_name_printed_page": 28
+        }
+      ],
+      "source_field": "CLIA_LAB_CLASSIFICATION_CD_7",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "CLIA_LAB_CLASSIFICATION_CD_7"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Laboratory Classification 8",
+          "publisher_format": "CHAR",
+          "publisher_label": "CLIA Lab Classification CD 8",
+          "sas_name_printed_page": 28
+        }
+      ],
+      "source_field": "CLIA_LAB_CLASSIFICATION_CD_8",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "CLIA_LAB_CLASSIFICATION_CD_8"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Laboratory Classification 9",
+          "publisher_format": "CHAR",
+          "publisher_label": "CLIA Lab Classification CD 9",
+          "sas_name_printed_page": 28
+        }
+      ],
+      "source_field": "CLIA_LAB_CLASSIFICATION_CD_9",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "CLIA_LAB_CLASSIFICATION_CD_9"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Contains medicare numbers from prior to CLIA88. Optional field.",
+          "publisher_format": "VARCHAR2",
+          "publisher_label": "CLIA Medicare Number",
+          "sas_name_printed_page": 28
+        }
+      ],
+      "source_field": "CLIA_MDCR_NUM",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "CLIA_MDCR_NUM"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Identifies a laboratory's active or terminated status. If terminated, identifies the reason.",
+          "publisher_format": "VARCHAR2",
+          "publisher_label": "CLIA Termination Code",
+          "sas_name_printed_page": 28
+        }
+      ],
+      "source_field": "CLIA_TRMNTN_CD",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "CLIA_TRMNTN_CD"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Indicates the lab's accreditation schedule code calculated by the CLIA system, based on the information in the most recent CMS-116 application form. Applies only to labs with a certificate of accreditation.",
+          "publisher_format": "VARCHAR2",
+          "publisher_label": "CMS-116 Accreditation Schedule Code",
+          "sas_name_printed_page": 29
+        }
+      ],
+      "source_field": "ACRDTN_SCHDL_CD",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "ACRDTN_SCHDL_CD"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Sum for all specialties as reported on the most recent CMS-116 application form. Applies only to labs with a certificate of accreditation.",
+          "publisher_format": "NUMBER",
+          "publisher_label": "CMS-116 Accredited Annual Test Volume",
+          "sas_name_printed_page": 29
+        }
+      ],
+      "source_field": "FORM_116_ACRDTD_TEST_VOL_CNT",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "FORM_116_ACRDTD_TEST_VOL_CNT"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Sum for all specialties as reported on the most recent CMS-116 application form. Applies only to labs with a certificate of compliance.",
+          "publisher_format": "NUMBER",
+          "publisher_label": "CMS-116 Annual Test Volume",
+          "sas_name_printed_page": 29
+        }
+      ],
+      "source_field": "FORM_116_TEST_VOL_CNT",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "FORM_116_TEST_VOL_CNT"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Number of laboratories with which the lab's director is affiliated.",
+          "publisher_format": "NUMBER",
+          "publisher_label": "Director Affiliated Lab Count",
+          "sas_name_printed_page": 29
+        }
+      ],
+      "source_field": "DRCTLY_AFLTD_LAB_CNT",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "DRCTLY_AFLTD_LAB_CNT"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "10-digit fax phone number of the primary contact or the operator of the provider.",
+          "publisher_format": "VARCHAR2",
+          "publisher_label": "Fax Phone Number",
+          "sas_name_printed_page": 29
+        }
+      ],
+      "source_field": "FAX_PHNE_NUM",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "FAX_PHNE_NUM"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "End date, consisting of the month and day, of the provider's fiscal year.",
+          "publisher_format": "VARCHAR2",
+          "publisher_label": "Fiscal Year End Date (MMDD)",
+          "sas_name_printed_page": 29
+        }
+      ],
+      "source_field": "FY_END_MO_DAY_CD",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "FY_END_MO_DAY_CD"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Indicates if a lab has applied for a single site CLIA certificate to cover multiple testing locations.",
+          "publisher_format": "VARCHAR2",
+          "publisher_label": "Multiple Site Certificate Indicator",
+          "sas_name_printed_page": 30
+        }
+      ],
+      "source_field": "MLT_SITE_EXCPTN_SW",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "MLT_SITE_EXCPTN_SW"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Indicates if the single site CLIA certificate is for a hospital with several labs on a single hospital campus and under common direction.",
+          "publisher_format": "VARCHAR2",
+          "publisher_label": "Multiple Site Exception: Hospital Campus Indicator",
+          "sas_name_printed_page": 30
+        }
+      ],
+      "source_field": "HOSP_LAB_EXCPTN_SW",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "HOSP_LAB_EXCPTN_SW"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Indicates if the single site CLIA certificate is for multiple sites with non-profit, federal, state or local government status and engaged in limited public health testing.",
+          "publisher_format": "VARCHAR2",
+          "publisher_label": "Multiple Site Exception: Public Health Indicator",
+          "sas_name_printed_page": 30
+        }
+      ],
+      "source_field": "NON_PRFT_EXCPTN_SW",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "NON_PRFT_EXCPTN_SW"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Indicates if the single site CLIA certificate is for a lab with multiple temporary testing sites.",
+          "publisher_format": "VARCHAR2",
+          "publisher_label": "Multiple Site Exception: Temporary Testing Site Indicator",
+          "sas_name_printed_page": 30
+        }
+      ],
+      "source_field": "LAB_TEMP_TSTG_SITE_SW",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "LAB_TEMP_TSTG_SITE_SW"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Total number of lab sites for which a lab has applied for a single certificate for multiple sites.",
+          "publisher_format": "NUMBER",
+          "publisher_label": "Multiple Site Lab Count",
+          "sas_name_printed_page": 30
+        }
+      ],
+      "source_field": "LAB_SITE_CNT",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "LAB_SITE_CNT"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Estimated total annual Provider Performed Microscopy tests performed by the lab.",
+          "publisher_format": "NUMBER",
+          "publisher_label": "PPM Test Volume Count",
+          "sas_name_printed_page": 30
+        }
+      ],
+      "source_field": "PPMP_TEST_VOL_CNT",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "PPMP_TEST_VOL_CNT"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Second line of a laboratory name.",
+          "publisher_format": "VARCHAR2",
+          "publisher_label": "Provider Name 2nd Line",
+          "sas_name_printed_page": 30
+        }
+      ],
+      "source_field": "ADDTNL_FAC_NAME",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "ADDTNL_FAC_NAME"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Related provider number",
+          "publisher_format": "CHAR",
+          "publisher_label": "Related Provider Number",
+          "sas_name_printed_page": 30
+        }
+      ],
+      "source_field": "RELATED_PROVIDER_NUMBER",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "RELATED_PROVIDER_NUMBER"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Applies to physician office labs when two or more physicians collectively pool resources to fund a lab's operation.",
+          "publisher_format": "VARCHAR2",
+          "publisher_label": "Shared Lab Indicator",
+          "sas_name_printed_page": 30
+        }
+      ],
+      "source_field": "SHR_LAB_SW",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "SHR_LAB_SW"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Shared lab xref number",
+          "publisher_format": "CHAR",
+          "publisher_label": "Shared Lab Xref Number",
+          "sas_name_printed_page": 30
+        }
+      ],
+      "source_field": "SHARED_LAB_XREF_NUMBER",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "SHARED_LAB_XREF_NUMBER"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Certificate Compliance schedule code based on the information gathered at survey.",
+          "publisher_format": "VARCHAR2",
+          "publisher_label": "Survey Compliance Certificate Schedule Code SHORT DESCRIPTION                                LEN   START END",
+          "sas_name_printed_page": 31
+        }
+      ],
+      "source_field": "FORM_1557_CRTFCT_SCHDL_CD",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "FORM_1557_CRTFCT_SCHDL_CD"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Compliance schedule code based on the information gathered at survey.",
+          "publisher_format": "VARCHAR2",
+          "publisher_label": "Survey Compliance Schedule Code",
+          "sas_name_printed_page": 31
+        }
+      ],
+      "source_field": "FORM_1557_CMPLNC_SCHDL_CD",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "FORM_1557_CMPLNC_SCHDL_CD"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Sum of tests performed annually in a laboratory, as verified at the time of the state survey.",
+          "publisher_format": "NUMBER",
+          "publisher_label": "Survey Test Volume Count",
+          "sas_name_printed_page": 31
+        }
+      ],
+      "source_field": "FORM_1557_TEST_VOL_CNT",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "FORM_1557_TEST_VOL_CNT"
+    },
+    {
+      "definitions": [
+        {
+          "category_code": "22",
+          "definition": "Estimated total annual waived tests performed by the lab.",
+          "publisher_format": "NUMBER",
+          "publisher_label": "Waived Test Volume Count",
+          "sas_name_printed_page": 31
+        }
+      ],
+      "source_field": "WVD_TEST_VOL_CNT",
+      "storage_type": "text",
+      "unit": null,
+      "variable": "WVD_TEST_VOL_CNT"
+    }
+  ],
+  "notes": "Null unit means no separately verified unit; see publisher definition text. PDF line wrapping is joined with spaces. QIES category contexts are not narrowed to one definition. iQIES mapping sheet references point to the original workbook.",
+  "source": {
+    "bytes": 415072,
+    "evidence_path": "access_test/row_29/research_20261203T022819Z-35c5d659_c5757f3d645f/evidence/clia-target-dictionary.body",
+    "headers": {
+      "Content-Length": "415072",
+      "Content-Type": "application/pdf"
+    },
+    "method": "GET",
+    "retrieved_utc": "2026-12-03T03:06:41.093358+00:00",
+    "saved_body": "clia-target-dictionary.body",
+    "sha256": "8887f8603550af0ec6cb793b1f1fcb61afd5ab1bea4c1ca5701f592b56e7be65",
+    "status": 200,
+    "url": "https://data.cms.gov/sites/default/files/2023-07/50eacc07-7930-4e62-97e3-e04a2dc1e2a3/P.QWB.POSQ.CLIA.LAYOUT.MAR23.pdf"
+  }
+}
