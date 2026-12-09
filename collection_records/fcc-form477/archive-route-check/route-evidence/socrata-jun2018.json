@@ -1,0 +1,19 @@
+{
+  "address": "https://opendata.fcc.gov/api/v3/views/ehbi-rr4z/export.csv?accessType=DOWNLOAD",
+  "method": "GET",
+  "request_headers": {
+    "User-Agent": "SubstanceNet-collector (research dataset; University of Missouri-Kansas City)",
+    "Accept-Encoding": "identity",
+    "Range": "bytes=0-511",
+    "Accept": "text/csv"
+  },
+  "started_at_utc": "2026-12-09T23:55:38.786115+00:00",
+  "http_status": 200,
+  "response_headers": {
+    "Content-Type": "text/csv; charset=utf-8",
+    "ETag": "W/\"Ht_R-3ZU_qfvn3ZxUTe0-rGhuaM0_NAFC76zdXZidc0--gzip\"",
+    "Last-Modified": "Wed, 09 Dec 2026 23:55:38 GMT"
+  },
+  "result": "no HTTP 206; stopped at headers without reading an export body",
+  "ended_at_utc": "2026-12-09T23:55:39.692275+00:00"
+}
