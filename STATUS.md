@@ -68,22 +68,22 @@ The [Drive listing](collection_records/drive/visible-files.json) contains 50 vis
 
 - **State:** running
 - **Run:** 20261209T174402Z-8063765b
-- **Updated (UTC):** 2026-12-09T18:07:19.550279+00:00
-- **Completed work units:** 3
+- **Updated (UTC):** 2026-12-09T18:11:11.369779+00:00
+- **Completed work units:** 4
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 3 includes this checkpoint. Earlier publication operations: 3.
+- **Ordinary work published:** The normal checked publication for unit 4 includes this checkpoint. Earlier publication operations: 4.
 - **Run report path:** results/20261209T174402Z-8063765b.md
-- **Run API estimate:** $3.145720
-- **Project API estimate:** $347.758935
+- **Run API estimate:** $3.404062
+- **Project API estimate:** $348.017276
 
 **Reason**
 
-Collected and validated all 12 monthly CDC WONDER exports for 2018: 75,408 rows covering 3,142 counties, with drug-overdose and alcohol-induced deaths kept separate. Six-month and three-month requests failed, but single-month requests succeeded without changing coverage. Together with the 2018–2025 annual exports, 20 of 251 jobs are validated and privately staged. Q-039 holds publication, not collection.
+Collected and validated all 12 CDC WONDER monthly exports for 2019. They contain 75,408 rows across 3,142 counties, with drug-overdose and alcohol-induced deaths kept separate. Monthly coverage now spans January 2018 through December 2019; annual coverage spans 2018–2025. All 32 validated originals remain privately staged pending Q-039. No job failed in this batch; 219 jobs remain.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $96.854280.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $96.595938.
 
 **Next action**
 
-Collect the 2019 monthly overdose and alcohol exports using the validated single-month route, then implement the suicide and drug-specific queries.
+Implement and validate the D176 suicide and drug-specific queries, then continue the combined monthly exports from January 2020.
 
 <!-- substancenet-supervisor-status:end -->
