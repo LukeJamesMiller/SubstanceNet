@@ -68,22 +68,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261209T174402Z-8063765b
-- **Updated (UTC):** 2026-12-09T18:48:58.056439+00:00
-- **Completed work units:** 14
+- **Updated (UTC):** 2026-12-09T18:52:31.805883+00:00
+- **Completed work units:** 15
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 14 includes this checkpoint. Earlier publication operations: 14.
+- **Ordinary work published:** The normal checked publication for unit 15 includes this checkpoint. Earlier publication operations: 15.
 - **Run report path:** results/20261209T174402Z-8063765b.md
-- **Run API estimate:** $8.954148
-- **Project API estimate:** $353.567363
+- **Run API estimate:** $9.181072
+- **Project API estimate:** $353.794287
 
 **Reason**
 
-Uploaded 24 Alabama and Arkansas 2017 LEHD originals (62,227,511 bytes) to the annual draft GitHub Release. All 24 matched their staging receipts and GitHub-reported digests. None is public yet; 576 of the 600 inventoried 2017 files remain to upload. Commit: 687521bc.
+Uploaded 24 Arizona and California 2017 LEHD originals (394,246,311 bytes). All matched their staging receipts and GitHub-reported sizes and SHA-256 digests. The annual draft Release now holds 48 of 600 originals; none is public. No owner action is needed for this batch.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $91.045852.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $90.818928.
 
 **Next action**
 
-Upload and verify the 24 Arizona and California 2017 originals. Keep the Release in draft until all 600 assets are verified. Resume CDC WONDER no earlier than 19:03:24 UTC.
+Upload and verify the 24 Colorado and Connecticut 2017 originals. Keep CDC WONDER idle until 19:03:24 UTC.
 
 <!-- substancenet-supervisor-status:end -->

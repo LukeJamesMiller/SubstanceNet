@@ -404,5 +404,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 15,
+    "completed_utc": "2026-12-09T18:52:31.805883+00:00",
+    "status": "continue",
+    "work_category": "collection",
+    "source_rows": [
+      56
+    ],
+    "detail": "Uploaded 24 Arizona and California 2017 LEHD originals (394,246,311 bytes). All matched their staging receipts and GitHub-reported sizes and SHA-256 digests. The annual draft Release now holds 48 of 600 originals; none is public. No owner action is needed for this batch.",
+    "elapsed_seconds": 211.326,
+    "api_calls": 3,
+    "model_cost_usd": 0.22692400000000001,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 9.1810724,
+      "project_usd": 353.794287,
+      "remaining_usd": 90.8189276,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
