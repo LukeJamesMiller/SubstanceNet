@@ -1,0 +1,36 @@
+{
+  "address": "https://wonder.cdc.gov/mcd-icd10-provisional.html",
+  "utc": "2026-12-09T18:29:44.466625+00:00",
+  "stage": "submit query and download TSV",
+  "chromium": "141.0.7390.37",
+  "http_status": 200,
+  "destination_path": "/mcd-icd10-provisional.html",
+  "title": "Provisional Mortality Statistics, 2018 through Last Week Request",
+  "rendered_dom_sha256": "c7dd79a64c89c666faa5731612c0ba65dd1c5ea87f914cfe4af020e51db48773",
+  "form_count": 2,
+  "control_count": 20,
+  "agreement_sha256": "6536a889dcc8939a7df1c9181d352fc7b1238bf2b4be58ee7ad55eadb98d7171",
+  "clicked_utc": "2026-12-09T18:29:46.027616+00:00",
+  "agreement_reply_status": 200,
+  "agreement_reply_title": "Provisional Mortality Statistics, 2018 through Last Week Request Form",
+  "request_controls": 304,
+  "controls": {
+    "B_1": "D176.V9-level2",
+    "B_2": "D176.V1-level2",
+    "B_3": "*None*",
+    "F_D176.V1": [
+      "2020/11",
+      "2020/12"
+    ],
+    "O_export-format": "tsv",
+    "V_D176.V4": "GR113-124",
+    "O_show_zeros": true,
+    "O_show_suppressed": true,
+    "O_change_action-Send-Export Results": true,
+    "O_show_totals": false,
+    "O_ucd": "D176.V4"
+  },
+  "query_http_status": 429,
+  "query_content_type": "text/html;charset=ISO-8859-1",
+  "failure": "Timed out waiting for the TSV download; inspect private submit-page text."
+}

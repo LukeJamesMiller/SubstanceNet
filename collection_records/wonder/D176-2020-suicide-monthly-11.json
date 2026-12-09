@@ -1,16 +1,16 @@
 {
   "address": "https://wonder.cdc.gov/mcd-icd10-provisional.html",
-  "utc": "2026-12-09T18:29:44.466625+00:00",
-  "stage": "submit query and download TSV",
+  "utc": "2026-12-09T19:03:23.227603+00:00",
+  "stage": "validated export",
   "chromium": "141.0.7390.37",
   "http_status": 200,
   "destination_path": "/mcd-icd10-provisional.html",
   "title": "Provisional Mortality Statistics, 2018 through Last Week Request",
-  "rendered_dom_sha256": "c7dd79a64c89c666faa5731612c0ba65dd1c5ea87f914cfe4af020e51db48773",
+  "rendered_dom_sha256": "0b50c9ed81234948c15a398aa42facbe6031cb04df1f2c1c5cd1ed2ecc10794f",
   "form_count": 2,
   "control_count": 20,
   "agreement_sha256": "6536a889dcc8939a7df1c9181d352fc7b1238bf2b4be58ee7ad55eadb98d7171",
-  "clicked_utc": "2026-12-09T18:29:46.027616+00:00",
+  "clicked_utc": "2026-12-09T19:03:25.035394+00:00",
   "agreement_reply_status": 200,
   "agreement_reply_title": "Provisional Mortality Statistics, 2018 through Last Week Request Form",
   "request_controls": 304,
@@ -30,7 +30,25 @@
     "O_show_totals": false,
     "O_ucd": "D176.V4"
   },
-  "query_http_status": 429,
+  "query_http_status": 200,
   "query_content_type": "text/html;charset=ISO-8859-1",
-  "failure": "Timed out waiting for the TSV download; inspect private submit-page text."
+  "downloaded_utc": "2026-12-09T19:03:36.866851+00:00",
+  "suggested_filename": "Provisional Mortality Statistics, 2018 through Last Week.tsv",
+  "file_name": "D176-2020-suicide-monthly-11.tsv",
+  "file_bytes": 749541,
+  "sha256": "6af9a2def83f77151948ddf928965ba68ef56a567eff0cd7dfffddffa91df6c0",
+  "columns": [
+    "Notes",
+    "Residence County (without Puerto Rico)",
+    "Residence County (without Puerto Rico) Code",
+    "Month",
+    "Month Code",
+    "Deaths",
+    "Population",
+    "Crude Rate",
+    "Crude Rate Lower 95% Confidence Interval",
+    "Crude Rate Upper 95% Confidence Interval"
+  ],
+  "rows": 6284,
+  "counties": 3142
 }
