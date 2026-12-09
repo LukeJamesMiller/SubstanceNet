@@ -88,6 +88,11 @@ def annual_export(page, database, year, pilot, record):
     assert all(row['Year Code'] == str(year) for row in rows)
     assert {row['UCD - Drug/Alcohol Induced Code'] for row in rows} == {'A','D'}
     assert all(row['Notes'] != 'Total' for row in rows)
+    keys = {(row[county_field], row['UCD - Drug/Alcohol Induced Code']) for row in rows}
+    assert len(keys) == len(rows) == 2 * len({row[county_field] for row in rows})
+    assert all(row['Deaths'] == 'Suppressed' or row['Deaths'].isdigit() for row in rows)
+    assert 'Calculate Rates Per: 100,000' in text
+    assert 'Show Totals: Disabled' in text
     if pilot:
         assert len(rows) == 2 and {row[county_field] for row in rows} == {'11001'}
     for required in ('Suggested Citation:', 'Caveats:', 'Query Parameters:', 'Show Suppressed: True', 'Show Zero Values: True'):

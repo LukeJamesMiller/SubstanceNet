@@ -1,0 +1,61 @@
+"""Resume a finite set of authorized county browser exports. Payloads stay private."""
+import argparse
+from hashlib import sha256
+import json
+import time
+
+from wonder_browser import PRIVATE, RECORDS, inspect
+
+PLAN = RECORDS / 'job-plan.json'
+COMPLETED = 'validated-private-original'
+
+
+def save_plan(manifest):
+    """Replace job state atomically after every query, including failed queries."""
+    temporary = PLAN.with_suffix('.tmp')
+    temporary.write_text(json.dumps(manifest, indent=2) + '\n')
+    temporary.replace(PLAN)
+
+
+def run_batch(limit):
+    """Skip completed jobs. Refuse to overwrite or resubmit an unregistered original."""
+    manifest = json.loads(PLAN.read_text())
+    started = time.monotonic()
+    finished = 0
+    for job in manifest['jobs']:
+        if (job['database'], job['outcome'], job['frequency']) != ('D176', 'drug-and-alcohol', 'annual'):
+            continue
+        if job['state'] == COMPLETED:
+            continue
+        identifier = job['job_id']
+        path = PRIVATE / (identifier + '.tsv')
+        if path.exists():
+            raise FileExistsError(f'Inspect the unregistered private original before resuming {identifier}')
+        receipt = RECORDS / (identifier + '.json')
+        job['receipt'] = 'collection_records/wonder/' + receipt.name
+        print(f'{identifier}: starting after {time.monotonic()-started:.1f}s', flush=True)
+        try:
+            inspect(job['database'], receipt, True, int(job['start'][:4]), False)
+            evidence = json.loads(receipt.read_text())
+            assert evidence['stage'] == 'validated export'
+            assert path.stat().st_size == evidence['file_bytes']
+            assert sha256(path.read_bytes()).hexdigest() == evidence['sha256']
+        except Exception:
+            job['state'] = 'failed'
+            save_plan(manifest)
+            raise
+        job['state'] = COMPLETED
+        save_plan(manifest)
+        finished += 1
+        print(f'{identifier}: privately staged; {finished} jobs in {time.monotonic()-started:.1f}s', flush=True)
+        if finished == limit:
+            break
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--limit', type=int, required=True)
+    options = parser.parse_args()
+    if options.limit < 1:
+        parser.error('limit must be positive')
+    run_batch(options.limit)
