@@ -497,3 +497,19 @@ If publication fails, report the exact technical failure in STATUS.md,
 distinguishing a missing credential from an authentication failure or
 insufficient repository permission where the response establishes that
 distinction. Continue all other unblocked work.
+
+## Q-039 (open)
+
+Asked: 2026-12-09
+
+Question: How should SubstanceNet handle public distribution of row 9 CDC WONDER originals containing explicit zero counts while retaining the approved zero-inclusive collection?
+
+Options: (a) Keep affected originals private pending written CDC clarification on publication of explicit zeros; publish only collection code, settings, hashes and non-disclosing coverage meanwhile. (b) Keep the affected originals private and authorize a separately labeled public derivative that withholds all cells representing nine or fewer deaths and associated rates or statistics, without distinguishing zero from other withheld counts; document the exception to whole-original publication.
+
+Recommendation: Choose (a) until CDC clarifies the scope. The 2018 national annual export contains 1,169 explicit zero death counts, and the [accepted D176 agreement](collection_records/wonder/d176-agreement.txt) says: “Not present or publish statistics representing nine or fewer births or deaths, including rates based on counts of nine or fewer births or deaths, in figures, graphs, maps, tables etc.”
+
+Blocked: Public distribution of affected originals or derivatives. This does not reopen authorization to use CDC WONDER or collect the approved data.
+
+Done meanwhile: Validated the droplet browser route and a two-row annual pilot. Staged the national 2018 annual drug-overdose and alcohol-induced export privately. Continue remaining jobs without reconstructing suppressed values.
+
+Ruling:
