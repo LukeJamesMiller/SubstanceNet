@@ -4,7 +4,7 @@ from hashlib import sha256
 import json
 import time
 
-from wonder_browser import PRIVATE, RECORDS, inspect
+from wonder_browser import OUTCOMES, PRIVATE, RECORDS, inspect
 
 PLAN = RECORDS / 'job-plan.json'
 COMPLETED = 'validated-private-original'
@@ -65,7 +65,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--limit', type=int, required=True)
     parser.add_argument('--frequency', choices=['annual','monthly'], default='annual')
-    parser.add_argument('--outcome', choices=['drug-and-alcohol','suicide'], default='drug-and-alcohol')
+    parser.add_argument('--outcome', choices=list(OUTCOMES), default='drug-and-alcohol')
     options = parser.parse_args()
     if options.limit < 1:
         parser.error('limit must be positive')

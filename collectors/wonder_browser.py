@@ -64,8 +64,9 @@ def collect_export(page, database, year, pilot, record, months=None, outcome="dr
         del fields['F_'+database+'.V25']
         fields['B_3'] = '*None*'
         fields['V_'+underlying] = 'GR113-124'
-    else:
-        assert outcome == 'drug-and-alcohol'
+    elif OUTCOMES[outcome][1]:
+        fields['F_'+underlying] = OUTCOMES[outcome][0].split(',')
+        fields['B_3'] = '*None*'
     date_name = 'F_'+database+'.V1'
     if months:
         record['stage'] = 'expand year in public month finder'
@@ -86,6 +87,15 @@ def collect_export(page, database, year, pilot, record, months=None, outcome="dr
     page.locator(f'[name="O_ucd"][value="{underlying}"]').check()
     for name, value in fields.items():
         page.locator(f'[name="{name}"]').select_option(value)
+    if OUTCOMES[outcome][1]:
+        # The first advanced finder box accepts any of its codes, one per line.
+        multiple = database+'.V13'
+        page.locator(f'[name="O_mcd"][value="{multiple}"]').check()
+        codes = '\n'.join(OUTCOMES[outcome][1])
+        page.locator(f'textarea[name="V_{multiple}"]').fill(codes)
+        assert not page.locator(f'textarea[name="V_{multiple}_AND"]').input_value().strip()
+        fields['O_mcd'] = multiple
+        fields['V_'+multiple] = codes
     rate_controls = () if months else ('M_31','M_32')
     for name in rate_controls + ('O_show_zeros','O_show_suppressed','O_change_action-Send-Export Results'):
         page.locator(f'[name="{name}"]').check()
@@ -142,11 +152,19 @@ def collect_export(page, database, year, pilot, record, months=None, outcome="dr
     if outcome == 'suicide':
         assert 'UCD - Drug/Alcohol Induced Code' not in reader.fieldnames
         assert 'Intentional self-harm (suicide)' in text.split('Query Parameters:', 1)[1]
+    elif OUTCOMES[outcome][1]:
+        assert 'UCD - Drug/Alcohol Induced Code' not in reader.fieldnames
+        settings = text.split('Query Parameters:', 1)[1].split('Group By:', 1)[0]
+        assert 'MCD - ICD-10 Codes:' in settings
+        assert set(re.findall(r'\bT\d{2}\.\d\b', settings)) == set(OUTCOMES[outcome][1]), settings
+        for category in ('X40-X44', 'X60-X64', 'X85', 'Y10-Y14'):
+            assert category in settings
+        assert 'Alcohol-induced causes' not in settings
     else:
         assert {row['UCD - Drug/Alcohol Induced Code'] for row in rows} == {'A','D'}
     assert all(row['Notes'] != 'Total' for row in rows)
     keys = {(row[county_field], row[period_field], row.get('UCD - Drug/Alcohol Induced Code', outcome)) for row in rows}
-    assert len(keys) == len(rows) == (1 if outcome == 'suicide' else 2) * len(periods) * len({row[county_field] for row in rows})
+    assert len(keys) == len(rows) == (2 if outcome == 'drug-and-alcohol' else 1) * len(periods) * len({row[county_field] for row in rows})
     assert all(row['Deaths'] == 'Suppressed' or row['Deaths'].isdigit() for row in rows)
     if not months:
         assert 'Calculate Rates Per: 100,000' in text
