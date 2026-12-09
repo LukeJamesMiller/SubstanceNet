@@ -68,22 +68,22 @@ The [Drive listing](collection_records/drive/visible-files.json) contains 50 vis
 
 - **State:** running
 - **Run:** 20261209T174402Z-8063765b
-- **Updated (UTC):** 2026-12-09T17:48:19.229347+00:00
-- **Completed work units:** 1
+- **Updated (UTC):** 2026-12-09T17:51:24.814004+00:00
+- **Completed work units:** 2
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 1 includes this checkpoint. Earlier publication operations: 1.
+- **Ordinary work published:** The normal checked publication for unit 2 includes this checkpoint. Earlier publication operations: 2.
 - **Run report path:** results/20261209T174402Z-8063765b.md
-- **Run API estimate:** $1.755666
-- **Project API estimate:** $346.368881
+- **Run API estimate:** $2.365789
+- **Project API estimate:** $346.979003
 
 **Reason**
 
-CDC WONDER browser collection now works on the droplet. A 2019 District of Columbia pilot succeeded, followed by the national 2018 annual export for drug-overdose and alcohol-induced deaths: 6,284 rows across 3,142 county codes. One of 171 planned collection jobs is validated; 170 remain. The national original is staged privately, not published. Q-039 asks how to handle publication of its 1,169 explicit zero counts under the CDC agreement. That question does not block collection.
+Collected and validated seven national CDC WONDER annual exports for 2019–2025. Together with 2018, eight exports contain 50,272 county-outcome rows for drug-overdose and alcohol-induced deaths, reported separately. The 2018–2024 observations are final; 2025 is provisional. All seven new files passed coverage, identifier, measure, query-setting and integrity checks. The originals remain privately staged pending Q-039; that question does not block collection. Eight of 171 national jobs are validated, with 163 remaining.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $98.244334.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $97.634211.
 
 **Next action**
 
-Resume with the 2019–2025 D176 annual drug-overdose and alcohol-induced exports. Then validate the monthly and individual-outcome queries and the D77 route for 2017.
+Implement and validate the first six-month national drug-overdose and alcohol-induced deaths export, then resume the remaining monthly batches.
 
 <!-- substancenet-supervisor-status:end -->

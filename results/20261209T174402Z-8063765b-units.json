@@ -27,5 +27,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 2,
+    "completed_utc": "2026-12-09T17:51:24.814004+00:00",
+    "status": "continue",
+    "work_category": "collection",
+    "source_rows": [
+      9
+    ],
+    "detail": "Collected and validated seven national CDC WONDER annual exports for 2019\u20132025. Together with 2018, eight exports contain 50,272 county-outcome rows for drug-overdose and alcohol-induced deaths, reported separately. The 2018\u20132024 observations are final; 2025 is provisional. All seven new files passed coverage, identifier, measure, query-setting and integrity checks. The originals remain privately staged pending Q-039; that question does not block collection. Eight of 171 national jobs are validated, with 163 remaining.",
+    "elapsed_seconds": 183.392,
+    "api_calls": 7,
+    "model_cost_usd": 0.6101224,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 2.3657888,
+      "project_usd": 346.9790034,
+      "remaining_usd": 97.6342112,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
