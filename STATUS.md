@@ -68,22 +68,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261209T174402Z-8063765b
-- **Updated (UTC):** 2026-12-09T22:40:46.205534+00:00
-- **Completed work units:** 47
+- **Updated (UTC):** 2026-12-09T22:47:35.436445+00:00
+- **Completed work units:** 48
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 47 includes this checkpoint. Earlier publication operations: 48.
+- **Ordinary work published:** The normal checked publication for unit 48 includes this checkpoint. Earlier publication operations: 49.
 - **Run report path:** results/20261209T174402Z-8063765b.md
-- **Run API estimate:** $24.144876
-- **Project API estimate:** $368.758091
+- **Run API estimate:** $24.457963
+- **Project API estimate:** $369.071178
 
 **Reason**
 
-Registered six CDC WONDER exports covering all of 2024 for monthly any-opioid overdose deaths. The 37,704 county-month observations retain 11,124 suppressed counts and 25,319 explicit zeros. All six staged hashes matched their sidecars. Row 9 now has 258 of 331 planned jobs registered; derived tables remain outstanding. Uploaded and verified 96 LEHD originals for eight workplace jurisdictions. The unpublished 2018 draft now holds 420 of 600 assets. No owner action is required.
+Registered six provisional CDC WONDER exports for January–December 2025. All 37,704 county-month observations retain CDC’s values, including 10,195 suppressed counts and 26,523 explicit zeros. The six staged hashes matched their sidecars. Monthly any-opioid coverage now spans January 2018 through December 2025. Row 9 has originals for 264 of 331 planned jobs; derived tables remain outstanding. Uploaded and verified 48 more 2018 LEHD originals. The unpublished draft holds 420 of 600 assets. No owner action is required.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $75.855124.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $75.542037.
 
 **Next action**
 
-Collect the six provisional 2025 monthly any-opioid exports at the reduced request frequency and continue uploading the 228 remaining 2018 LEHD draft assets.
+Start the D176 monthly heroin series with 2018 and continue uploading the remaining 180 staged 2018 LEHD assets.
 
 <!-- substancenet-supervisor-status:end -->

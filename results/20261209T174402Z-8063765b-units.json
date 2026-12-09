@@ -1382,5 +1382,35 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 48,
+    "completed_utc": "2026-12-09T22:47:35.436445+00:00",
+    "status": "continue",
+    "work_category": "collection",
+    "source_rows": [
+      9,
+      56
+    ],
+    "detail": "Registered six provisional CDC WONDER exports for January\u2013December 2025. All 37,704 county-month observations retain CDC\u2019s values, including 10,195 suppressed counts and 26,523 explicit zeros. The six staged hashes matched their sidecars. Monthly any-opioid coverage now spans January 2018 through December 2025. Row 9 has originals for 264 of 331 planned jobs; derived tables remain outstanding. Uploaded and verified 48 more 2018 LEHD originals. The unpublished draft holds 420 of 600 assets. No owner action is required.",
+    "elapsed_seconds": 404.657,
+    "api_calls": 4,
+    "model_cost_usd": 0.3130872,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 24.4579632,
+      "project_usd": 369.0711778,
+      "remaining_usd": 75.5420368,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
