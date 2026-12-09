@@ -171,3 +171,9 @@ To repeat the documentation check, run `python3 access_test/row_09/probe.py wond
 [form157]: https://wonder.cdc.gov/controller/datarequest/D157
 [form176]: https://wonder.cdc.gov/controller/datarequest/D176
 [expanded-entry]: https://wonder.cdc.gov/mcd-icd10-expanded.html
+
+## Publication ruling during collection
+
+Under Q-039, publish unchanged CDC WONDER originals with explicitly released zero counts. The general agreement says “nine or fewer”; Luke interprets this in light of the May 2023 dataset-specific policy suppressing counts of one through nine. This is an owner interpretation, not a separate CDC clarification or waiver. Preserve source suppression, reliability flags, citations and caveats. Never infer zero from a blank, missing row or suppression marker or reconstruct suppressed values.
+
+Documentation cited in the ruling: [D176](https://wonder.cdc.gov/wonder/help/mcd-provisional.html), [D77](https://wonder.cdc.gov/wonder/help/mcd.html), [FAQ](https://wonder.cdc.gov/wonder/help/faq.html), [general agreement](https://wonder.cdc.gov/datause.html).
