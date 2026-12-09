@@ -68,22 +68,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261209T174402Z-8063765b
-- **Updated (UTC):** 2026-12-09T21:58:52.727107+00:00
-- **Completed work units:** 42
+- **Updated (UTC):** 2026-12-09T22:05:34.500734+00:00
+- **Completed work units:** 43
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 42 includes this checkpoint. Earlier publication operations: 43.
+- **Ordinary work published:** The normal checked publication for unit 43 includes this checkpoint. Earlier publication operations: 44.
 - **Run report path:** results/20261209T174402Z-8063765b.md
-- **Run API estimate:** $21.817576
-- **Project API estimate:** $366.430791
+- **Run API estimate:** $22.164686
+- **Project API estimate:** $366.777901
 
 **Reason**
 
-Registered six CDC WONDER exports covering all 12 months of 2019 for any-opioid overdose deaths. All six hashes matched. The 37,704 county-month rows retain 10,197 suppressed counts and 26,232 explicit zeros. Row 9 has 228 of 331 planned originals; 103 jobs remain. Added 36 verified 2018 LEHD originals to the unpublished draft Release. A Delaware upload returned HTTP 502; the incomplete draft asset was removed and its replacement passed verification. The draft now holds 108 of 600 assets. No action is required from Luke.
+Registered six CDC WONDER originals covering January–December 2020 for any-opioid overdose deaths. All six hashes matched. The 37,704 county-month rows retain 11,816 suppressed counts and 24,210 explicit zeros. Row 9 now has 234 of 331 planned originals; 97 jobs remain. Uploaded and verified 48 LEHD originals for Georgia, Hawaii, Iowa and Idaho. The unpublished 2018 draft now holds 156 of 600 assets. No action is required from Luke.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $78.182424.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $77.835314.
 
 **Next action**
 
-Collect the six 2020 monthly any-opioid windows and continue uploading the remaining 492 staged 2018 LEHD originals.
+Collect the six 2021 monthly any-opioid windows and continue uploading the remaining 444 staged 2018 LEHD originals.
 
 <!-- substancenet-supervisor-status:end -->

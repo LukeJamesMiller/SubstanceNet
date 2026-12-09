@@ -1232,5 +1232,35 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 43,
+    "completed_utc": "2026-12-09T22:05:34.500734+00:00",
+    "status": "continue",
+    "work_category": "collection",
+    "source_rows": [
+      9,
+      56
+    ],
+    "detail": "Registered six CDC WONDER originals covering January\u2013December 2020 for any-opioid overdose deaths. All six hashes matched. The 37,704 county-month rows retain 11,816 suppressed counts and 24,210 explicit zeros. Row 9 now has 234 of 331 planned originals; 97 jobs remain. Uploaded and verified 48 LEHD originals for Georgia, Hawaii, Iowa and Idaho. The unpublished 2018 draft now holds 156 of 600 assets. No action is required from Luke.",
+    "elapsed_seconds": 397.95,
+    "api_calls": 4,
+    "model_cost_usd": 0.3471096,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 22.164686,
+      "project_usd": 366.7779006,
+      "remaining_usd": 77.835314,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
