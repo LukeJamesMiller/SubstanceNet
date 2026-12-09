@@ -66,24 +66,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 <!-- substancenet-supervisor-status:start -->
 ## Supervisor Status
 
-- **State:** running
+- **State:** failed
 - **Run:** 20261209T174402Z-8063765b
-- **Updated (UTC):** 2026-12-09T23:15:46.177005+00:00
+- **Updated (UTC):** 2026-12-09T23:24:23.204444+00:00
 - **Completed work units:** 52
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 52 includes this checkpoint. Earlier publication operations: 54.
+- **Ordinary work published:** 55 project publication operation(s) completed. Unfinished changes, if any, remain local.
 - **Run report path:** results/20261209T174402Z-8063765b.md
-- **Run API estimate:** $26.707236
-- **Project API estimate:** $371.320451
+- **Run API estimate:** $27.312241
+- **Project API estimate:** $371.925455
 
 **Reason**
 
-The corrected push to main succeeded. A conflict-free merge preserved all three local commits and Luke’s new storage instruction at 18e89c06 without rewriting history. After the merge, validation passed for all 577 CDC WONDER files and all 1,201 local LEHD snapshot files. Neither manifest changed. No source files were redownloaded, and no action is required from Luke.
-
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $73.292764.
+Interrupted by the operator. Inspect pending API charges and unfinished files before resuming.
 
 **Next action**
 
-Migrate bulk staging to /mnt/substancenet_data and verify filenames, permissions and hashes before removing old copies. Continue the 2022 monthly heroin exports and the staged 2019 LEHD uploads.
+Inspect --show-spend and reconcile unresolved API charges, then resume unfinished work.
 
 <!-- substancenet-supervisor-status:end -->
