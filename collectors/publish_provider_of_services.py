@@ -20,9 +20,9 @@ def atomic_json(path, content):
     temporary.replace(path)
 
 
-def register(root, sidecar):
+def register(root, sidecar, row=ROW):
     """Extend only the changed row and its entries in the top-level manifest."""
-    directory = root / ROW
+    directory = root / row
     directory.mkdir(exist_ok=True)
     top = json.loads((root / MANIFEST).read_text())
     source_path = directory / MANIFEST
