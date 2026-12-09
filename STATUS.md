@@ -68,22 +68,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261209T174402Z-8063765b
-- **Updated (UTC):** 2026-12-09T19:43:07.352077+00:00
-- **Completed work units:** 24
+- **Updated (UTC):** 2026-12-09T19:49:39.423521+00:00
+- **Completed work units:** 25
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 24 includes this checkpoint. Earlier publication operations: 24.
+- **Ordinary work published:** The normal checked publication for unit 25 includes this checkpoint. Earlier publication operations: 25.
 - **Run report path:** results/20261209T174402Z-8063765b.md
-- **Run API estimate:** $12.103729
-- **Project API estimate:** $356.716944
+- **Run API estimate:** $12.655712
+- **Project API estimate:** $357.268926
 
 **Reason**
 
-Validated six final CDC WONDER exports for January–December 2022. They contain 37,704 rows across 3,142 county codes, with separate rows for overdose and alcohol-induced deaths. File sizes and SHA-256 hashes matched the receipts. Monthly coverage for both outcomes now runs from January 2018 through December 2022. Across all outcomes, 124 of 291 jobs are validated and 167 remain. The originals remain private pending Q-039.
+Validated six CDC WONDER monthly exports for July–December 2022: 37,704 county-month-outcome rows, with overdose and alcohol-induced deaths kept separate. The originals remain private pending Q-039. Of 291 mortality jobs, 124 are validated and 167 remain. Uploaded and verified 24 Hawaii and Iowa LEHD originals; the unpublished 2017 draft Release now holds 144 of 600 assets. Both batches succeeded. Commit: cb3e4dd3.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $87.896271.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $87.344288.
 
 **Next action**
 
-Collect July–December 2022 county overdose and alcohol-induced deaths using one paced request per month.
+Collect January–June 2023 CDC WONDER monthly overdose and alcohol exports at the established pace, and upload the next 24 staged 2017 LEHD assets.
 
 <!-- substancenet-supervisor-status:end -->
