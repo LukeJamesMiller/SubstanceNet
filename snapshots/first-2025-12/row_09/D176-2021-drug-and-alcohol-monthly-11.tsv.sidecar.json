@@ -1,0 +1,50 @@
+{
+  "source_row": 9,
+  "source_name": "CDC WONDER multiple cause of death",
+  "source_address": "https://wonder.cdc.gov/mcd-icd10-provisional.html",
+  "request": {
+    "B_1": "D176.V9-level2",
+    "B_2": "D176.V1-level2",
+    "B_3": "D176.V25-level1",
+    "F_D176.V1": [
+      "2021/11"
+    ],
+    "F_D176.V25": [
+      "A",
+      "D1",
+      "D2",
+      "D3",
+      "D4"
+    ],
+    "O_export-format": "tsv",
+    "O_show_zeros": true,
+    "O_show_suppressed": true,
+    "O_change_action-Send-Export Results": true,
+    "O_show_totals": false,
+    "O_ucd": "D176.V25"
+  },
+  "retrieved_utc": "2026-12-09T18:19:08.279139+00:00",
+  "sha256": "ba6159b83b46b8757e753cb3d8328bd96382b80eda1488aa450806a2043a3d7f",
+  "file_name": "D176-2021-drug-and-alcohol-monthly-11.tsv",
+  "file_bytes": 923662,
+  "release": "Provisional Mortality Statistics, 2018 through Last Week",
+  "status_in_source": "final",
+  "terms_file": {
+    "path": "collection_records/wonder/d176-agreement.txt",
+    "sha256": "6536a889dcc8939a7df1c9181d352fc7b1238bf2b4be58ee7ad55eadb98d7171",
+    "accepted_utc": "2026-12-09T18:18:51.453961+00:00"
+  },
+  "native_geography": "US county of residence excluding Puerto Rico",
+  "native_time_step": "monthly",
+  "coverage_start": "2021-11",
+  "coverage_end": "2021-11",
+  "collector": {
+    "name": "collectors/wonder_browser.py",
+    "commit": "Execution HEAD not logged",
+    "browser_receipt": "collection_records/wonder/D176-2021-drug-and-alcohol-monthly-11.json",
+    "receipt_commit": "13f113626baef1d686a8191e8731f12d5c5aa405"
+  },
+  "snapshot": "first-2025-12",
+  "manual_steps": "None",
+  "notes": "Public browser entry and selected controls recorded. See original footer for query settings, citations and caveats. Q-039 applies."
+}

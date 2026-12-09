@@ -6,6 +6,7 @@ from datetime import UTC, datetime, timedelta
 from hashlib import sha256
 import json
 import re
+import subprocess
 import time
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -169,7 +170,8 @@ def inspect(database, receipt, agree, year, pilot, months=None, outcome="drug-an
     NEXT_START.write_text((datetime.now(UTC) + MIN_INTERVAL).isoformat() + '\n')
     PRIVATE.mkdir(exist_ok=True, mode=0o700)
     address = ENTRY[database]
-    record = dict(address=address, utc=datetime.now(UTC).isoformat(), stage='browser launch')
+    revision = subprocess.check_output(['git','rev-parse','HEAD'], cwd=ROOT, text=True).strip()
+    record = dict(address=address, collector_commit=revision, utc=datetime.now(UTC).isoformat(), stage='browser launch')
     try:
         with sync_playwright() as playwright:
             browser = playwright.chromium.launch()
