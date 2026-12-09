@@ -69,22 +69,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261209T232920Z-5be5a609
-- **Updated (UTC):** 2026-12-09T23:42:20.419309+00:00
-- **Completed work units:** 1
+- **Updated (UTC):** 2026-12-09T23:45:12.747160+00:00
+- **Completed work units:** 2
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 1 includes this checkpoint. Earlier publication operations: 1.
+- **Ordinary work published:** The normal checked publication for unit 2 includes this checkpoint. Earlier publication operations: 2.
 - **Run report path:** results/20261209T232920Z-5be5a609.md
-- **Run API estimate:** $3.268335
-- **Project API estimate:** $377.432970
+- **Run API estimate:** $5.613782
+- **Project API estimate:** $379.778417
 
 **Reason**
 
-The corrected push to main succeeded at 34a62679. The merge preserved both the completed collection work and Luke’s new instructions at 1e8d5e67 without rewriting history. After the merge, all 589 CDC WONDER snapshot files and 28 CMS Provider of Services snapshot files passed local validation. Neither index changed, and no source download was repeated. No action is required from Luke.
+Registered 74 more 2017 BLS QCEW archive members. All 257,604 source records reconstructed, bringing verified coverage to 146 of 4,427 members. The Medicare Part D parser trial reproduced all 84 fields and 44,887 source bytes for the first 100 prescribers in 2017; full-year parsing remains underway. The Drive folder still lists the same 50 files. No action is required from Luke.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $96.233015.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $93.421938.
 
 **Next action**
 
-Review the private WONDER launcher and Medicare Part D parser jobs. Verify single-process pacing and cooldown preservation before resuming the 2023 WONDER exports. Continue the staged 2019 LEHD Release uploads independently.
+Validate and register the next completed private partition. Review the CDC WONDER launcher before starting a single paced collection process, without waiting for unrelated jobs.
 
 <!-- substancenet-supervisor-status:end -->

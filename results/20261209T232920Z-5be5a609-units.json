@@ -35,5 +35,39 @@
       "run_reserved_usd": 0.49865,
       "project_reserved_usd": 0.49865
     }
+  },
+  {
+    "unit": 2,
+    "completed_utc": "2026-12-09T23:45:12.747160+00:00",
+    "status": "continue",
+    "work_category": "parsing",
+    "source_rows": [
+      18,
+      35
+    ],
+    "detail": "Registered 74 more 2017 BLS QCEW archive members. All 257,604 source records reconstructed, bringing verified coverage to 146 of 4,427 members. The Medicare Part D parser trial reproduced all 84 fields and 44,887 source bytes for the first 100 prescribers in 2017; full-year parsing remains underway. The Drive folder still lists the same 50 files. No action is required from Luke.",
+    "elapsed_seconds": 170.281,
+    "api_calls": 74,
+    "model_cost_usd": 2.345447,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 500.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 5.6137819,
+      "project_usd": 379.7784173,
+      "remaining_usd": 93.42193809999999,
+      "run_reserved_usd": 0.96428,
+      "project_reserved_usd": 0.96428
+    }
   }
 ]
