@@ -697,17 +697,17 @@
   },
   {
     "unit": 25,
-    "completed_utc": "2026-12-09T19:49:39.423521+00:00",
+    "completed_utc": "2026-12-09T19:50:39.464663+00:00",
     "status": "continue",
-    "work_category": "collection",
+    "work_category": "integration",
     "source_rows": [
       9,
       56
     ],
-    "detail": "Validated six CDC WONDER monthly exports for July\u2013December 2022: 37,704 county-month-outcome rows, with overdose and alcohol-induced deaths kept separate. The originals remain private pending Q-039. Of 291 mortality jobs, 124 are validated and 167 remain. Uploaded and verified 24 Hawaii and Iowa LEHD originals; the unpublished 2017 draft Release now holds 144 of 600 assets. Both batches succeeded. Commit: cb3e4dd3.",
-    "elapsed_seconds": 389.589,
-    "api_calls": 6,
-    "model_cost_usd": 0.5519824,
+    "detail": "Fixed the failed push by merging Luke\u2019s concurrent Q-039 ruling without rewriting history. Checked publication succeeded at b27a963f. Verified that the published branch contains both the collection commit and the owner ruling. All six July\u2013December 2022 mortality exports still match their recorded sizes and SHA-256 hashes. The unpublished 2017 LEHD draft still contains 144 assets totaling 861,563,164 bytes. No downloads were repeated.",
+    "elapsed_seconds": 449.631,
+    "api_calls": 15,
+    "model_cost_usd": 1.103582,
     "configured_limits": {
       "run_budget_usd": 100.0,
       "project_budget_usd": 450.0,
@@ -718,9 +718,9 @@
       "source_max_calls": 24
     },
     "spending": {
-      "run_usd": 12.6557116,
-      "project_usd": 357.2689262,
-      "remaining_usd": 87.3442884,
+      "run_usd": 13.2073112,
+      "project_usd": 357.8205258,
+      "remaining_usd": 86.79268880000001,
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }

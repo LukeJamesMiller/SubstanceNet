@@ -68,22 +68,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261209T174402Z-8063765b
-- **Updated (UTC):** 2026-12-09T19:49:39.423521+00:00
+- **Updated (UTC):** 2026-12-09T19:50:39.464663+00:00
 - **Completed work units:** 25
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 25 includes this checkpoint. Earlier publication operations: 25.
+- **Ordinary work published:** The normal checked publication for unit 25 includes this checkpoint. Earlier publication operations: 26.
 - **Run report path:** results/20261209T174402Z-8063765b.md
-- **Run API estimate:** $12.655712
-- **Project API estimate:** $357.268926
+- **Run API estimate:** $13.207311
+- **Project API estimate:** $357.820526
 
 **Reason**
 
-Validated six CDC WONDER monthly exports for July–December 2022: 37,704 county-month-outcome rows, with overdose and alcohol-induced deaths kept separate. The originals remain private pending Q-039. Of 291 mortality jobs, 124 are validated and 167 remain. Uploaded and verified 24 Hawaii and Iowa LEHD originals; the unpublished 2017 draft Release now holds 144 of 600 assets. Both batches succeeded. Commit: cb3e4dd3.
+Fixed the failed push by merging Luke’s concurrent Q-039 ruling without rewriting history. Checked publication succeeded at b27a963f. Verified that the published branch contains both the collection commit and the owner ruling. All six July–December 2022 mortality exports still match their recorded sizes and SHA-256 hashes. The unpublished 2017 LEHD draft still contains 144 assets totaling 861,563,164 bytes. No downloads were repeated.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $87.344288.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $86.792689.
 
 **Next action**
 
-Collect January–June 2023 CDC WONDER monthly overdose and alcohol exports at the established pace, and upload the next 24 staged 2017 LEHD assets.
+Register and publish the 124 staged CDC WONDER originals under Q-039, preserving explicit zeros and source suppression. Then resume monthly collection from January 2023 and continue the 2017 LEHD draft uploads.
 
 <!-- substancenet-supervisor-status:end -->
