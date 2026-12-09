@@ -68,22 +68,22 @@ The [Drive listing](collection_records/drive/visible-files.json) contains 50 vis
 
 - **State:** running
 - **Run:** 20261209T174402Z-8063765b
-- **Updated (UTC):** 2026-12-09T18:11:11.369779+00:00
-- **Completed work units:** 4
+- **Updated (UTC):** 2026-12-09T18:15:41.813321+00:00
+- **Completed work units:** 5
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 4 includes this checkpoint. Earlier publication operations: 4.
+- **Ordinary work published:** The normal checked publication for unit 5 includes this checkpoint. Earlier publication operations: 5.
 - **Run report path:** results/20261209T174402Z-8063765b.md
-- **Run API estimate:** $3.404062
-- **Project API estimate:** $348.017276
+- **Run API estimate:** $3.946733
+- **Project API estimate:** $348.559947
 
 **Reason**
 
-Collected and validated all 12 CDC WONDER monthly exports for 2019. They contain 75,408 rows across 3,142 counties, with drug-overdose and alcohol-induced deaths kept separate. Monthly coverage now spans January 2018 through December 2019; annual coverage spans 2018–2025. All 32 validated originals remain privately staged pending Q-039. No job failed in this batch; 219 jobs remain.
+All 12 CDC WONDER monthly exports for 2020 passed validation: 75,408 county-month-outcome rows and 11,060,772 bytes. Each original matched its recorded size and SHA-256. Monthly overdose and alcohol-induced mortality coverage now spans January 2018 through December 2020; annual coverage spans 2018–2025. Of 251 planned jobs, 44 are validated and 207 remain. Originals remain private pending Q-039, which does not block collection.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $96.595938.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $96.053267.
 
 **Next action**
 
-Implement and validate the D176 suicide and drug-specific queries, then continue the combined monthly exports from January 2020.
+Collect the 2021 monthly overdose and alcohol-induced exports, then implement and test the suicide and drug-specific selectors.
 
 <!-- substancenet-supervisor-status:end -->

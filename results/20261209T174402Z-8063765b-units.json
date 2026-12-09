@@ -114,5 +114,34 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 5,
+    "completed_utc": "2026-12-09T18:15:41.813321+00:00",
+    "status": "continue",
+    "work_category": "collection",
+    "source_rows": [
+      9
+    ],
+    "detail": "All 12 CDC WONDER monthly exports for 2020 passed validation: 75,408 county-month-outcome rows and 11,060,772 bytes. Each original matched its recorded size and SHA-256. Monthly overdose and alcohol-induced mortality coverage now spans January 2018 through December 2020; annual coverage spans 2018\u20132025. Of 251 planned jobs, 44 are validated and 207 remain. Originals remain private pending Q-039, which does not block collection.",
+    "elapsed_seconds": 268.137,
+    "api_calls": 6,
+    "model_cost_usd": 0.5426712,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 3.9467328,
+      "project_usd": 348.5599474,
+      "remaining_usd": 96.0532672,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
