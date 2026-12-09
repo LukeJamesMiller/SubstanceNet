@@ -1,0 +1,39 @@
+[
+  {
+    "unit": 1,
+    "completed_utc": "2026-12-09T23:41:33.849526+00:00",
+    "status": "continue",
+    "work_category": "mixed",
+    "source_rows": [
+      9,
+      18,
+      28,
+      29,
+      56
+    ],
+    "detail": "Recovered the interrupted reports and merged origin/main without losing either history or changing owner rulings. Registered six CDC WONDER exports covering all 12 months of 2022 heroin deaths; 294 of 371 planned jobs now have snapshot originals. Staged and verified 36 LEHD originals for New York, Ohio and Oklahoma in 2020; these are not yet published. Reconstructed all 807,093 Q4 2025 CMS Provider of Services address records. HRSA historical site files remain unavailable through the tested routes. The Medicare Part D parser worker produced no artifact. Updated the progress table and run report, scanned 126 changed files, and committed the batch. No action is required from Luke.",
+    "elapsed_seconds": 732.009,
+    "api_calls": 76,
+    "model_cost_usd": 2.7271843000000002,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 500.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 2.7271843000000002,
+      "project_usd": 376.8918197,
+      "remaining_usd": 97.2728157,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
+  }
+]

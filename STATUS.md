@@ -69,20 +69,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261209T232920Z-5be5a609
-- **Updated (UTC):** 2026-12-09T23:29:21.833502+00:00
-- **Completed work units:** 0
+- **Updated (UTC):** 2026-12-09T23:41:33.849526+00:00
+- **Completed work units:** 1
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** No publication has been attempted in this run yet.
+- **Ordinary work published:** The normal checked publication for unit 1 includes this checkpoint. Earlier publication operations: 0.
 - **Run report path:** results/20261209T232920Z-5be5a609.md
-- **Run API estimate:** $0.000000
-- **Project API estimate:** $374.164635
+- **Run API estimate:** $2.727184
+- **Project API estimate:** $376.891820
 
 **Reason**
 
-The manually initiated supervisor run is active.
+Recovered the interrupted reports and merged origin/main without losing either history or changing owner rulings. Registered six CDC WONDER exports covering all 12 months of 2022 heroin deaths; 294 of 371 planned jobs now have snapshot originals. Staged and verified 36 LEHD originals for New York, Ohio and Oklahoma in 2020; these are not yet published. Reconstructed all 807,093 Q4 2025 CMS Provider of Services address records. HRSA historical site files remain unavailable through the tested routes. The Medicare Part D parser worker produced no artifact. Updated the progress table and run report, scanned 126 changed files, and committed the batch. No action is required from Luke.
+
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $97.272816.
 
 **Next action**
 
-See the project progress below and the current run report.
+Collect the 2023 monthly heroin exports at the existing request rate, begin the staged 2019 LEHD Release uploads, and retry the 2017 Medicare Part D parser on one bounded partition.
 
 <!-- substancenet-supervisor-status:end -->
