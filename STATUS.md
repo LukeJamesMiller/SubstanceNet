@@ -68,22 +68,22 @@ The [Drive listing](collection_records/drive/visible-files.json) contains 50 vis
 
 - **State:** running
 - **Run:** 20261209T174402Z-8063765b
-- **Updated (UTC):** 2026-12-09T18:26:50.405103+00:00
-- **Completed work units:** 8
+- **Updated (UTC):** 2026-12-09T18:33:48.209327+00:00
+- **Completed work units:** 9
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 8 includes this checkpoint. Earlier publication operations: 8.
+- **Ordinary work published:** The normal checked publication for unit 9 includes this checkpoint. Earlier publication operations: 9.
 - **Run report path:** results/20261209T174402Z-8063765b.md
-- **Run API estimate:** $4.859251
-- **Project API estimate:** $349.472465
+- **Run API estimate:** $5.557541
+- **Project API estimate:** $350.170755
 
 **Reason**
 
-The nationwide 2018 monthly suicide query returned HTTP 400 and produced no download. Six two-month queries succeeded, covering January–December 2018 with 37,704 county-month rows. All six originals passed coverage and integrity checks and remain private pending Q-039. The revised plan covers all 96 D176 suicide months without overlap. Across row 9, 70 of 291 jobs are validated and 221 remain.
+Validated 11 private CDC WONDER exports containing 69,124 county-month rows. Monthly all-suicide coverage now spans January 2018 through October 2020. The November–December 2020 query returned HTTP 429 and produced no file. The collector now enforces CDC’s 30-minute hold and spaces job starts by at least 65 seconds. Across all mortality outcomes, 81 of 291 jobs are validated; 210 remain. No mortality values were published.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $95.140749.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $94.442459.
 
 **Next action**
 
-Resume monthly suicide collection for 2019 using two-month windows, then implement and validate the drug-specific overdose selectors.
+Stage Nebraska’s 12 inventoried 2020 LEHD files during the cooldown. Resume the November–December 2020 WONDER job no earlier than 19:03:24 UTC on December 9.
 
 <!-- substancenet-supervisor-status:end -->
