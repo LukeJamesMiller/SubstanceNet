@@ -423,12 +423,121 @@
       "group_induced_parent": true,
       "frequency": "monthly",
       "start": "2018-01",
+      "end": "2018-01",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "validated-private-original",
+      "attempts": [
+        {
+          "receipt": "collection_records/wonder/D176-2018-drug-and-alcohol-monthly-01-click-timeout.json",
+          "failure": "30-second click navigation timeout"
+        },
+        {
+          "receipt": "collection_records/wonder/D176-2018-drug-and-alcohol-monthly-01-download-timeout.json",
+          "failure": "180-second download event timeout"
+        },
+        {
+          "receipt": "collection_records/wonder/D176-2018-drug-and-alcohol-monthly-01-quarter-timeout.json",
+          "failure": "180-second download timeout for January\u2013March; no rendered error text"
+        }
+      ],
+      "split_reason": "Six-month and first three-month exports timed out. Query January\u2013March one month at a time.",
+      "receipt": "collection_records/wonder/D176-2018-drug-and-alcohol-monthly-01.json"
+    },
+    {
+      "job_id": "D176-2018-drug-and-alcohol-monthly-02",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2018-02",
+      "end": "2018-02",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "validated-private-original",
+      "split_reason": "Six-month and first three-month exports timed out. Query January\u2013March one month at a time.",
+      "receipt": "collection_records/wonder/D176-2018-drug-and-alcohol-monthly-02.json"
+    },
+    {
+      "job_id": "D176-2018-drug-and-alcohol-monthly-03",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2018-03",
+      "end": "2018-03",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "validated-private-original",
+      "split_reason": "Six-month and first three-month exports timed out. Query January\u2013March one month at a time.",
+      "receipt": "collection_records/wonder/D176-2018-drug-and-alcohol-monthly-03.json"
+    },
+    {
+      "job_id": "D176-2018-drug-and-alcohol-monthly-04",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2018-04",
+      "end": "2018-04",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "validated-private-original",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded.",
+      "failed_window_receipt": "collection_records/wonder/D176-2018-drug-and-alcohol-monthly-04-window-failed.json",
+      "receipt": "collection_records/wonder/D176-2018-drug-and-alcohol-monthly-04.json"
+    },
+    {
+      "job_id": "D176-2018-drug-and-alcohol-monthly-05",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2018-05",
+      "end": "2018-05",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "validated-private-original",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded.",
+      "failed_window_receipt": "collection_records/wonder/D176-2018-drug-and-alcohol-monthly-04-window-failed.json",
+      "receipt": "collection_records/wonder/D176-2018-drug-and-alcohol-monthly-05.json"
+    },
+    {
+      "job_id": "D176-2018-drug-and-alcohol-monthly-06",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2018-06",
       "end": "2018-06",
       "measures": [
         "Deaths"
       ],
       "release_status": "final",
-      "state": "pending"
+      "state": "validated-private-original",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded.",
+      "failed_window_receipt": "collection_records/wonder/D176-2018-drug-and-alcohol-monthly-04-window-failed.json",
+      "receipt": "collection_records/wonder/D176-2018-drug-and-alcohol-monthly-06.json"
     },
     {
       "job_id": "D176-2018-drug-and-alcohol-monthly-07",
@@ -439,12 +548,104 @@
       "group_induced_parent": true,
       "frequency": "monthly",
       "start": "2018-07",
+      "end": "2018-07",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "validated-private-original",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded.",
+      "receipt": "collection_records/wonder/D176-2018-drug-and-alcohol-monthly-07.json"
+    },
+    {
+      "job_id": "D176-2018-drug-and-alcohol-monthly-08",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2018-08",
+      "end": "2018-08",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "validated-private-original",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded.",
+      "receipt": "collection_records/wonder/D176-2018-drug-and-alcohol-monthly-08.json"
+    },
+    {
+      "job_id": "D176-2018-drug-and-alcohol-monthly-09",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2018-09",
+      "end": "2018-09",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "validated-private-original",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded.",
+      "receipt": "collection_records/wonder/D176-2018-drug-and-alcohol-monthly-09.json"
+    },
+    {
+      "job_id": "D176-2018-drug-and-alcohol-monthly-10",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2018-10",
+      "end": "2018-10",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "validated-private-original",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded.",
+      "receipt": "collection_records/wonder/D176-2018-drug-and-alcohol-monthly-10.json"
+    },
+    {
+      "job_id": "D176-2018-drug-and-alcohol-monthly-11",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2018-11",
+      "end": "2018-11",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "validated-private-original",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded.",
+      "receipt": "collection_records/wonder/D176-2018-drug-and-alcohol-monthly-11.json"
+    },
+    {
+      "job_id": "D176-2018-drug-and-alcohol-monthly-12",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2018-12",
       "end": "2018-12",
       "measures": [
         "Deaths"
       ],
       "release_status": "final",
-      "state": "pending"
+      "state": "validated-private-original",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded.",
+      "receipt": "collection_records/wonder/D176-2018-drug-and-alcohol-monthly-12.json"
     },
     {
       "job_id": "D176-2018-suicide-annual-01",
@@ -811,12 +1012,98 @@
       "group_induced_parent": true,
       "frequency": "monthly",
       "start": "2019-01",
+      "end": "2019-01",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2019-drug-and-alcohol-monthly-02",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2019-02",
+      "end": "2019-02",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2019-drug-and-alcohol-monthly-03",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2019-03",
+      "end": "2019-03",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2019-drug-and-alcohol-monthly-04",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2019-04",
+      "end": "2019-04",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2019-drug-and-alcohol-monthly-05",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2019-05",
+      "end": "2019-05",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2019-drug-and-alcohol-monthly-06",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2019-06",
       "end": "2019-06",
       "measures": [
         "Deaths"
       ],
       "release_status": "final",
-      "state": "pending"
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
     },
     {
       "job_id": "D176-2019-drug-and-alcohol-monthly-07",
@@ -827,12 +1114,98 @@
       "group_induced_parent": true,
       "frequency": "monthly",
       "start": "2019-07",
+      "end": "2019-07",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2019-drug-and-alcohol-monthly-08",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2019-08",
+      "end": "2019-08",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2019-drug-and-alcohol-monthly-09",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2019-09",
+      "end": "2019-09",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2019-drug-and-alcohol-monthly-10",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2019-10",
+      "end": "2019-10",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2019-drug-and-alcohol-monthly-11",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2019-11",
+      "end": "2019-11",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2019-drug-and-alcohol-monthly-12",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2019-12",
       "end": "2019-12",
       "measures": [
         "Deaths"
       ],
       "release_status": "final",
-      "state": "pending"
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
     },
     {
       "job_id": "D176-2019-suicide-annual-01",
@@ -1199,12 +1572,98 @@
       "group_induced_parent": true,
       "frequency": "monthly",
       "start": "2020-01",
+      "end": "2020-01",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2020-drug-and-alcohol-monthly-02",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2020-02",
+      "end": "2020-02",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2020-drug-and-alcohol-monthly-03",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2020-03",
+      "end": "2020-03",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2020-drug-and-alcohol-monthly-04",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2020-04",
+      "end": "2020-04",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2020-drug-and-alcohol-monthly-05",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2020-05",
+      "end": "2020-05",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2020-drug-and-alcohol-monthly-06",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2020-06",
       "end": "2020-06",
       "measures": [
         "Deaths"
       ],
       "release_status": "final",
-      "state": "pending"
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
     },
     {
       "job_id": "D176-2020-drug-and-alcohol-monthly-07",
@@ -1215,12 +1674,98 @@
       "group_induced_parent": true,
       "frequency": "monthly",
       "start": "2020-07",
+      "end": "2020-07",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2020-drug-and-alcohol-monthly-08",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2020-08",
+      "end": "2020-08",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2020-drug-and-alcohol-monthly-09",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2020-09",
+      "end": "2020-09",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2020-drug-and-alcohol-monthly-10",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2020-10",
+      "end": "2020-10",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2020-drug-and-alcohol-monthly-11",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2020-11",
+      "end": "2020-11",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2020-drug-and-alcohol-monthly-12",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2020-12",
       "end": "2020-12",
       "measures": [
         "Deaths"
       ],
       "release_status": "final",
-      "state": "pending"
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
     },
     {
       "job_id": "D176-2020-suicide-annual-01",
@@ -1587,12 +2132,98 @@
       "group_induced_parent": true,
       "frequency": "monthly",
       "start": "2021-01",
+      "end": "2021-01",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2021-drug-and-alcohol-monthly-02",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2021-02",
+      "end": "2021-02",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2021-drug-and-alcohol-monthly-03",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2021-03",
+      "end": "2021-03",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2021-drug-and-alcohol-monthly-04",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2021-04",
+      "end": "2021-04",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2021-drug-and-alcohol-monthly-05",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2021-05",
+      "end": "2021-05",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2021-drug-and-alcohol-monthly-06",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2021-06",
       "end": "2021-06",
       "measures": [
         "Deaths"
       ],
       "release_status": "final",
-      "state": "pending"
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
     },
     {
       "job_id": "D176-2021-drug-and-alcohol-monthly-07",
@@ -1603,12 +2234,98 @@
       "group_induced_parent": true,
       "frequency": "monthly",
       "start": "2021-07",
+      "end": "2021-07",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2021-drug-and-alcohol-monthly-08",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2021-08",
+      "end": "2021-08",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2021-drug-and-alcohol-monthly-09",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2021-09",
+      "end": "2021-09",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2021-drug-and-alcohol-monthly-10",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2021-10",
+      "end": "2021-10",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2021-drug-and-alcohol-monthly-11",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2021-11",
+      "end": "2021-11",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2021-drug-and-alcohol-monthly-12",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2021-12",
       "end": "2021-12",
       "measures": [
         "Deaths"
       ],
       "release_status": "final",
-      "state": "pending"
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
     },
     {
       "job_id": "D176-2021-suicide-annual-01",
@@ -1975,12 +2692,98 @@
       "group_induced_parent": true,
       "frequency": "monthly",
       "start": "2022-01",
+      "end": "2022-01",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2022-drug-and-alcohol-monthly-02",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2022-02",
+      "end": "2022-02",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2022-drug-and-alcohol-monthly-03",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2022-03",
+      "end": "2022-03",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2022-drug-and-alcohol-monthly-04",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2022-04",
+      "end": "2022-04",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2022-drug-and-alcohol-monthly-05",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2022-05",
+      "end": "2022-05",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2022-drug-and-alcohol-monthly-06",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2022-06",
       "end": "2022-06",
       "measures": [
         "Deaths"
       ],
       "release_status": "final",
-      "state": "pending"
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
     },
     {
       "job_id": "D176-2022-drug-and-alcohol-monthly-07",
@@ -1991,12 +2794,98 @@
       "group_induced_parent": true,
       "frequency": "monthly",
       "start": "2022-07",
+      "end": "2022-07",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2022-drug-and-alcohol-monthly-08",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2022-08",
+      "end": "2022-08",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2022-drug-and-alcohol-monthly-09",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2022-09",
+      "end": "2022-09",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2022-drug-and-alcohol-monthly-10",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2022-10",
+      "end": "2022-10",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2022-drug-and-alcohol-monthly-11",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2022-11",
+      "end": "2022-11",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2022-drug-and-alcohol-monthly-12",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2022-12",
       "end": "2022-12",
       "measures": [
         "Deaths"
       ],
       "release_status": "final",
-      "state": "pending"
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
     },
     {
       "job_id": "D176-2022-suicide-annual-01",
@@ -2363,12 +3252,98 @@
       "group_induced_parent": true,
       "frequency": "monthly",
       "start": "2023-01",
+      "end": "2023-01",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2023-drug-and-alcohol-monthly-02",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2023-02",
+      "end": "2023-02",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2023-drug-and-alcohol-monthly-03",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2023-03",
+      "end": "2023-03",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2023-drug-and-alcohol-monthly-04",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2023-04",
+      "end": "2023-04",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2023-drug-and-alcohol-monthly-05",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2023-05",
+      "end": "2023-05",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2023-drug-and-alcohol-monthly-06",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2023-06",
       "end": "2023-06",
       "measures": [
         "Deaths"
       ],
       "release_status": "final",
-      "state": "pending"
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
     },
     {
       "job_id": "D176-2023-drug-and-alcohol-monthly-07",
@@ -2379,12 +3354,98 @@
       "group_induced_parent": true,
       "frequency": "monthly",
       "start": "2023-07",
+      "end": "2023-07",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2023-drug-and-alcohol-monthly-08",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2023-08",
+      "end": "2023-08",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2023-drug-and-alcohol-monthly-09",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2023-09",
+      "end": "2023-09",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2023-drug-and-alcohol-monthly-10",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2023-10",
+      "end": "2023-10",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2023-drug-and-alcohol-monthly-11",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2023-11",
+      "end": "2023-11",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2023-drug-and-alcohol-monthly-12",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2023-12",
       "end": "2023-12",
       "measures": [
         "Deaths"
       ],
       "release_status": "final",
-      "state": "pending"
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
     },
     {
       "job_id": "D176-2023-suicide-annual-01",
@@ -2751,12 +3812,98 @@
       "group_induced_parent": true,
       "frequency": "monthly",
       "start": "2024-01",
+      "end": "2024-01",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2024-drug-and-alcohol-monthly-02",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2024-02",
+      "end": "2024-02",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2024-drug-and-alcohol-monthly-03",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2024-03",
+      "end": "2024-03",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2024-drug-and-alcohol-monthly-04",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2024-04",
+      "end": "2024-04",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2024-drug-and-alcohol-monthly-05",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2024-05",
+      "end": "2024-05",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2024-drug-and-alcohol-monthly-06",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2024-06",
       "end": "2024-06",
       "measures": [
         "Deaths"
       ],
       "release_status": "final",
-      "state": "pending"
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
     },
     {
       "job_id": "D176-2024-drug-and-alcohol-monthly-07",
@@ -2767,12 +3914,98 @@
       "group_induced_parent": true,
       "frequency": "monthly",
       "start": "2024-07",
+      "end": "2024-07",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2024-drug-and-alcohol-monthly-08",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2024-08",
+      "end": "2024-08",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2024-drug-and-alcohol-monthly-09",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2024-09",
+      "end": "2024-09",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2024-drug-and-alcohol-monthly-10",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2024-10",
+      "end": "2024-10",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2024-drug-and-alcohol-monthly-11",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2024-11",
+      "end": "2024-11",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "final",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2024-drug-and-alcohol-monthly-12",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2024-12",
       "end": "2024-12",
       "measures": [
         "Deaths"
       ],
       "release_status": "final",
-      "state": "pending"
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
     },
     {
       "job_id": "D176-2024-suicide-annual-01",
@@ -3139,12 +4372,98 @@
       "group_induced_parent": true,
       "frequency": "monthly",
       "start": "2025-01",
+      "end": "2025-01",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "provisional",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2025-drug-and-alcohol-monthly-02",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2025-02",
+      "end": "2025-02",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "provisional",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2025-drug-and-alcohol-monthly-03",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2025-03",
+      "end": "2025-03",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "provisional",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2025-drug-and-alcohol-monthly-04",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2025-04",
+      "end": "2025-04",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "provisional",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2025-drug-and-alcohol-monthly-05",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2025-05",
+      "end": "2025-05",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "provisional",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2025-drug-and-alcohol-monthly-06",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2025-06",
       "end": "2025-06",
       "measures": [
         "Deaths"
       ],
       "release_status": "provisional",
-      "state": "pending"
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
     },
     {
       "job_id": "D176-2025-drug-and-alcohol-monthly-07",
@@ -3155,12 +4474,98 @@
       "group_induced_parent": true,
       "frequency": "monthly",
       "start": "2025-07",
+      "end": "2025-07",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "provisional",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2025-drug-and-alcohol-monthly-08",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2025-08",
+      "end": "2025-08",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "provisional",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2025-drug-and-alcohol-monthly-09",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2025-09",
+      "end": "2025-09",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "provisional",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2025-drug-and-alcohol-monthly-10",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2025-10",
+      "end": "2025-10",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "provisional",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2025-drug-and-alcohol-monthly-11",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2025-11",
+      "end": "2025-11",
+      "measures": [
+        "Deaths"
+      ],
+      "release_status": "provisional",
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
+    },
+    {
+      "job_id": "D176-2025-drug-and-alcohol-monthly-12",
+      "database": "D176",
+      "outcome": "drug-and-alcohol",
+      "underlying": "A,D1,D2,D3,D4",
+      "multiple_cause": [],
+      "group_induced_parent": true,
+      "frequency": "monthly",
+      "start": "2025-12",
       "end": "2025-12",
       "measures": [
         "Deaths"
       ],
       "release_status": "provisional",
-      "state": "pending"
+      "state": "pending",
+      "split_reason": "The January\u2013June and January\u2013March 2018 downloads timed out. The April\u2013June query returned HTTP 400 and no export. One-month national exports succeeded."
     },
     {
       "job_id": "D176-2025-suicide-annual-01",

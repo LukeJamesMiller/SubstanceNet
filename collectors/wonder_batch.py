@@ -17,13 +17,13 @@ def save_plan(manifest):
     temporary.replace(PLAN)
 
 
-def run_batch(limit):
+def run_batch(limit, frequency):
     """Skip completed jobs. Refuse to overwrite or resubmit an unregistered original."""
     manifest = json.loads(PLAN.read_text())
     started = time.monotonic()
     finished = 0
     for job in manifest['jobs']:
-        if (job['database'], job['outcome'], job['frequency']) != ('D176', 'drug-and-alcohol', 'annual'):
+        if (job['database'], job['outcome'], job['frequency']) != ('D176', 'drug-and-alcohol', frequency):
             continue
         if job['state'] == COMPLETED:
             continue
@@ -35,7 +35,8 @@ def run_batch(limit):
         job['receipt'] = 'collection_records/wonder/' + receipt.name
         print(f'{identifier}: starting after {time.monotonic()-started:.1f}s', flush=True)
         try:
-            inspect(job['database'], receipt, True, int(job['start'][:4]), False)
+            months = (int(job['start'][-2:]), int(job['end'][-2:])) if frequency == 'monthly' else None
+            inspect(job['database'], receipt, True, int(job['start'][:4]), False, months)
             evidence = json.loads(receipt.read_text())
             assert evidence['stage'] == 'validated export'
             assert path.stat().st_size == evidence['file_bytes']
@@ -55,7 +56,8 @@ def run_batch(limit):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--limit', type=int, required=True)
+    parser.add_argument('--frequency', choices=['annual','monthly'], default='annual')
     options = parser.parse_args()
     if options.limit < 1:
         parser.error('limit must be positive')
-    run_batch(options.limit)
+    run_batch(options.limit, options.frequency)

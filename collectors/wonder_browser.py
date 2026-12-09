@@ -5,10 +5,11 @@ import io
 from datetime import UTC, datetime
 from hashlib import sha256
 import json
+import re
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import TimeoutError as BrowserTimeout, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 RECORDS = ROOT / 'collection_records' / 'wonder'
@@ -47,18 +48,33 @@ def plan():
                 show_zero=True, show_suppressed=True, optional_totals=False, jobs=jobs)
 
 
-def annual_export(page, database, year, pilot, record):
+def combined_export(page, database, year, pilot, record, months=None):
     """Collect the two parent rows independently in one TSV; reject an unexpected export."""
     fields = {'B_1': database+'.V9-level2', 'B_2': database+'.V1-level1',
               'B_3': database+'.V25-level1', 'F_'+database+'.V1': str(year),
               'F_'+database+'.V25': ['A','D1','D2','D3','D4'], 'O_export-format': 'tsv'}
+    date_name = 'F_'+database+'.V1'
+    if months:
+        record['stage'] = 'expand year in public month finder'
+        page.locator(f'[name="{date_name}"]').select_option(str(year))
+        with page.expect_navigation(wait_until='domcontentloaded', timeout=90000):
+            page.locator(f'[name="finder-action-{database}.V1-Open"]').click()
+        month_codes = page.locator(f'[name="{date_name}"] option').evaluate_all('(items) => items.map(item => item.value)')
+        selected = []
+        for month in range(months[0], months[1]+1):
+            matches = [code for code in month_codes if re.fullmatch(fr'{year}[^0-9]?{month:02}', code)]
+            assert len(matches) == 1, 'Unexpected month finder codes: '+str(month_codes)
+            selected.extend(matches)
+        fields[date_name] = selected
+        fields['B_2'] = database+'.V1-level2'
     if pilot:
         fields['F_'+database+'.V9'] = '11'
-    record['stage'] = 'annual form selections'
+    record['stage'] = 'combined outcome form selections'
     page.locator(f'[name="O_ucd"][value="{database}.V25"]').check()
     for name, value in fields.items():
         page.locator(f'[name="{name}"]').select_option(value)
-    for name in ('M_31','M_32','O_show_zeros','O_show_suppressed','O_change_action-Send-Export Results'):
+    rate_controls = () if months else ('M_31','M_32')
+    for name in rate_controls + ('O_show_zeros','O_show_suppressed','O_change_action-Send-Export Results'):
         page.locator(f'[name="{name}"]').check()
         fields[name] = True
     page.locator('[name="O_show_totals"]').uncheck()
@@ -66,11 +82,33 @@ def annual_export(page, database, year, pilot, record):
     fields['O_ucd'] = database+'.V25'
     record['controls'] = fields
     record['stage'] = 'submit query and download TSV'
-    with page.expect_download(timeout=180000) as pending:
-        page.locator('[name="action-Send"]').first.click()
+    def note_response(response):
+        """Retain status and MIME type only; do not log URLs or session material."""
+        if response.request.is_navigation_request():
+            record['query_http_status'] = response.status
+            record['query_content_type'] = response.headers.get('content-type', 'not stated')
+
+    def note_dialog(dialog):
+        """Do not silently accept additional terms or unknown confirmations."""
+        (PRIVATE / 'last-submit-dialog.txt').write_text(dialog.message)
+        record['dialog_type'] = dialog.type
+        dialog.dismiss()
+
+    page.on('response', note_response)
+    page.on('dialog', note_dialog)
+    try:
+        with page.expect_download(timeout=180000) as pending:
+            page.locator('[name="action-Send"]').first.click(no_wait_after=True)
+    except BrowserTimeout:
+        # Keep any returned error or warning private; a timeout alone does not identify its cause.
+        (PRIVATE / 'latest-submit-page.txt').write_text(page.locator('body').inner_text())
+        record['failure'] = 'Timed out waiting for the TSV download; inspect private submit-page text.'
+        raise
     download = pending.value
     assert not download.failure()
     name = f'{database}-{year}-drug-and-alcohol-annual-' + ('DC-pilot.tsv' if pilot else '01.tsv')
+    if months:
+        name = f'{database}-{year}-drug-and-alcohol-monthly-{months[0]:02}.tsv'
     path = PRIVATE / name
     assert not path.exists(), 'Refusing to replace a saved original'
     download.save_as(path)
@@ -82,16 +120,19 @@ def annual_export(page, database, year, pilot, record):
     reader = csv.DictReader(io.StringIO(text.split('"---"',1)[0]), delimiter='\t')
     rows = list(reader)
     record['columns'] = reader.fieldnames
-    assert all(field in reader.fieldnames for field in ANNUAL), reader.fieldnames
+    assert all(field in reader.fieldnames for field in (['Deaths'] if months else ANNUAL)), reader.fieldnames
     county_field = next(field for field in reader.fieldnames if 'County' in field and field.endswith(' Code'))
     assert rows and all(len(row[county_field]) == 5 and row[county_field].isdigit() and not row[county_field].startswith('72') for row in rows)
-    assert all(row['Year Code'] == str(year) for row in rows)
+    period_field = 'Month Code' if months else 'Year Code'
+    periods = set(selected) if months else {str(year)}
+    assert {row[period_field] for row in rows} == periods
     assert {row['UCD - Drug/Alcohol Induced Code'] for row in rows} == {'A','D'}
     assert all(row['Notes'] != 'Total' for row in rows)
-    keys = {(row[county_field], row['UCD - Drug/Alcohol Induced Code']) for row in rows}
-    assert len(keys) == len(rows) == 2 * len({row[county_field] for row in rows})
+    keys = {(row[county_field], row[period_field], row['UCD - Drug/Alcohol Induced Code']) for row in rows}
+    assert len(keys) == len(rows) == 2 * len(periods) * len({row[county_field] for row in rows})
     assert all(row['Deaths'] == 'Suppressed' or row['Deaths'].isdigit() for row in rows)
-    assert 'Calculate Rates Per: 100,000' in text
+    if not months:
+        assert 'Calculate Rates Per: 100,000' in text
     assert 'Show Totals: Disabled' in text
     if pilot:
         assert len(rows) == 2 and {row[county_field] for row in rows} == {'11001'}
@@ -100,7 +141,7 @@ def annual_export(page, database, year, pilot, record):
     record.update(stage='validated export', rows=len(rows), counties=len({row[county_field] for row in rows}))
 
 
-def inspect(database, receipt, agree, year, pilot):
+def inspect(database, receipt, agree, year, pilot, months=None):
     """Visit the actual request form; keep page source and session material outside Git."""
     PRIVATE.mkdir(exist_ok=True, mode=0o700)
     address = ENTRY[database]
@@ -140,7 +181,7 @@ def inspect(database, receipt, agree, year, pilot):
                 (PRIVATE / f'{database}-request.html').write_text(page.content(), encoding='utf-8')
                 record['request_controls'] = page.locator('input,select,button').count()
             if year:
-                annual_export(page, database, year, pilot, record)
+                combined_export(page, database, year, pilot, record, months)
     finally:
         receipt.write_text(json.dumps(record, indent=2) + '\n')
 
