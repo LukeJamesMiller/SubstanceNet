@@ -48,11 +48,19 @@ def plan():
                 show_zero=True, show_suppressed=True, optional_totals=False, jobs=jobs)
 
 
-def combined_export(page, database, year, pilot, record, months=None):
-    """Collect the two parent rows independently in one TSV; reject an unexpected export."""
+def collect_export(page, database, year, pilot, record, months=None, outcome="drug-and-alcohol"):
+    """Collect a native county export and validate the requested outcome and period."""
     fields = {'B_1': database+'.V9-level2', 'B_2': database+'.V1-level1',
               'B_3': database+'.V25-level1', 'F_'+database+'.V1': str(year),
               'F_'+database+'.V25': ['A','D1','D2','D3','D4'], 'O_export-format': 'tsv'}
+    underlying = database+'.V25'
+    if outcome == 'suicide':
+        underlying = database+'.V4'
+        del fields['F_'+database+'.V25']
+        fields['B_3'] = '*None*'
+        fields['V_'+underlying] = 'GR113-124'
+    else:
+        assert outcome == 'drug-and-alcohol'
     date_name = 'F_'+database+'.V1'
     if months:
         record['stage'] = 'expand year in public month finder'
@@ -69,8 +77,8 @@ def combined_export(page, database, year, pilot, record, months=None):
         fields['B_2'] = database+'.V1-level2'
     if pilot:
         fields['F_'+database+'.V9'] = '11'
-    record['stage'] = 'combined outcome form selections'
-    page.locator(f'[name="O_ucd"][value="{database}.V25"]').check()
+    record['stage'] = 'outcome form selections'
+    page.locator(f'[name="O_ucd"][value="{underlying}"]').check()
     for name, value in fields.items():
         page.locator(f'[name="{name}"]').select_option(value)
     rate_controls = () if months else ('M_31','M_32')
@@ -79,7 +87,7 @@ def combined_export(page, database, year, pilot, record, months=None):
         fields[name] = True
     page.locator('[name="O_show_totals"]').uncheck()
     fields['O_show_totals'] = False
-    fields['O_ucd'] = database+'.V25'
+    fields['O_ucd'] = underlying
     record['controls'] = fields
     record['stage'] = 'submit query and download TSV'
     def note_response(response):
@@ -106,9 +114,9 @@ def combined_export(page, database, year, pilot, record, months=None):
         raise
     download = pending.value
     assert not download.failure()
-    name = f'{database}-{year}-drug-and-alcohol-annual-' + ('DC-pilot.tsv' if pilot else '01.tsv')
+    name = f'{database}-{year}-{outcome}-annual-' + ('DC-pilot.tsv' if pilot else '01.tsv')
     if months:
-        name = f'{database}-{year}-drug-and-alcohol-monthly-{months[0]:02}.tsv'
+        name = f'{database}-{year}-{outcome}-monthly-{months[0]:02}.tsv'
     path = PRIVATE / name
     assert not path.exists(), 'Refusing to replace a saved original'
     download.save_as(path)
@@ -126,10 +134,14 @@ def combined_export(page, database, year, pilot, record, months=None):
     period_field = 'Month Code' if months else 'Year Code'
     periods = set(selected) if months else {str(year)}
     assert {row[period_field] for row in rows} == periods
-    assert {row['UCD - Drug/Alcohol Induced Code'] for row in rows} == {'A','D'}
+    if outcome == 'suicide':
+        assert 'UCD - Drug/Alcohol Induced Code' not in reader.fieldnames
+        assert 'Intentional self-harm (suicide)' in text.split('Query Parameters:', 1)[1]
+    else:
+        assert {row['UCD - Drug/Alcohol Induced Code'] for row in rows} == {'A','D'}
     assert all(row['Notes'] != 'Total' for row in rows)
-    keys = {(row[county_field], row[period_field], row['UCD - Drug/Alcohol Induced Code']) for row in rows}
-    assert len(keys) == len(rows) == 2 * len(periods) * len({row[county_field] for row in rows})
+    keys = {(row[county_field], row[period_field], row.get('UCD - Drug/Alcohol Induced Code', outcome)) for row in rows}
+    assert len(keys) == len(rows) == (1 if outcome == 'suicide' else 2) * len(periods) * len({row[county_field] for row in rows})
     assert all(row['Deaths'] == 'Suppressed' or row['Deaths'].isdigit() for row in rows)
     if not months:
         assert 'Calculate Rates Per: 100,000' in text
@@ -141,7 +153,7 @@ def combined_export(page, database, year, pilot, record, months=None):
     record.update(stage='validated export', rows=len(rows), counties=len({row[county_field] for row in rows}))
 
 
-def inspect(database, receipt, agree, year, pilot, months=None):
+def inspect(database, receipt, agree, year, pilot, months=None, outcome="drug-and-alcohol"):
     """Visit the actual request form; keep page source and session material outside Git."""
     PRIVATE.mkdir(exist_ok=True, mode=0o700)
     address = ENTRY[database]
@@ -181,7 +193,7 @@ def inspect(database, receipt, agree, year, pilot, months=None):
                 (PRIVATE / f'{database}-request.html').write_text(page.content(), encoding='utf-8')
                 record['request_controls'] = page.locator('input,select,button').count()
             if year:
-                combined_export(page, database, year, pilot, record, months)
+                collect_export(page, database, year, pilot, record, months, outcome)
     finally:
         receipt.write_text(json.dumps(record, indent=2) + '\n')
 
