@@ -139,9 +139,14 @@ def partition(directory,archive,names,prefix,release,layout):
     return dict(members=names,source_rows=ordinal,area_counts=counts,quarter_counts=quarters,group_codes=codes,long_cells=sum(flags.values()),cell_flags=flags)
 
 
-def run(label):
+def run(label, private_output=None):
     """Find the next contiguous unread block; advance only after reconstruction and indexing."""
     directory = SNAPSHOTS/label/ROW
+    destination = directory
+    if private_output is not None:
+        destination = private_output.resolve()
+        assert not destination.is_relative_to(SNAPSHOTS.parent.resolve())
+        destination.mkdir(parents=True, exist_ok=False)
     manifest = json.loads((directory/'manifest.json').read_bytes())
     layout,receipt = quantities()
     for release,entry in sorted(manifest['external_originals'].items()):
@@ -165,9 +170,15 @@ def run(label):
                 size+=info.file_size
                 names.append(info.filename)
             prefix = f'{release[:4]}-part-{len(previous):05}'
-            result = partition(directory,archive,names,prefix,release,layout)
+            result = partition(destination,archive,names,prefix,release,layout)
         result.update(source_sha256=entry['sha256'],layout_sha256=receipt['sha256'],archive_csv_members=len(inventory),uncompressed_member_bytes=size)
-        save_json(directory/(prefix+'-checks.json'),result)
+        save_json(destination/(prefix+'-checks.json'),result)
+        if private_output is not None:
+            # The coordinator checks the contiguous source-member interval before import.
+            outputs = {path.name: digest(path) for path in destination.iterdir()}
+            save_json(destination/'partition-hashes.json', outputs)
+            print(prefix,len(names),result['source_rows'],result['long_cells'],flush=True)
+            return
         save_json(directory/'variables.json',dict(fields=layout,layout_receipt='collection_records/drive/transfers/'+receipt['drive_file_id']+'.json',notes='The BLS layout calls establishment counts qtrly_estabs; the By Area CSV adds _count. Location quotients are ratios; pct_chg fields are percentages. Employment fields count jobs, establishment fields count establishments, wage and contribution amounts are dollars. Month-specific fields cover individual calendar months. N is a disclosure marker at group level, not evidence that every numeric cell in that group is suppressed. Dash disclosure codes are not defined in this layout. No published zero is replaced or interpreted as independently observed in a flagged group.'))
         for output in list(directory.glob(prefix+'-*'))+[directory/'variables.json']:
             manifest['files'][output.name]=digest(output)
@@ -181,4 +192,6 @@ def run(label):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('snapshot')
-    run(parser.parse_args().snapshot)
+    parser.add_argument('--private-output',type=Path)
+    arguments = parser.parse_args()
+    run(arguments.snapshot, arguments.private_output)
