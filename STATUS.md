@@ -68,22 +68,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261209T174402Z-8063765b
-- **Updated (UTC):** 2026-12-09T22:27:33.336779+00:00
-- **Completed work units:** 46
+- **Updated (UTC):** 2026-12-09T22:40:46.205534+00:00
+- **Completed work units:** 47
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 46 includes this checkpoint. Earlier publication operations: 47.
+- **Ordinary work published:** The normal checked publication for unit 47 includes this checkpoint. Earlier publication operations: 48.
 - **Run report path:** results/20261209T174402Z-8063765b.md
-- **Run API estimate:** $23.505262
-- **Project API estimate:** $368.118476
+- **Run API estimate:** $24.144876
+- **Project API estimate:** $368.758091
 
 **Reason**
 
-Registered six CDC WONDER exports covering all 12 months of 2023. The 37,704 county-month records retain 13,010 suppressed counts and 22,826 explicit zeros. All six original hashes matched their sidecars. Row 9 now has verified originals for 258 of 331 planned jobs. For LEHD, 48 uploads passed size and digest checks, bringing the unpublished 2018 draft to 372 of 600 assets. No owner action is required.
+Registered six CDC WONDER exports covering all of 2024 for monthly any-opioid overdose deaths. The 37,704 county-month observations retain 11,124 suppressed counts and 25,319 explicit zeros. All six staged hashes matched their sidecars. Row 9 now has 258 of 331 planned jobs registered; derived tables remain outstanding. Uploaded and verified 96 LEHD originals for eight workplace jurisdictions. The unpublished 2018 draft now holds 372 of 600 assets. No owner action is required.
 
-Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $76.494738.
+Configured run cap $100.0; cumulative project cap $450.0; remaining estimated allowance $75.855124.
 
 **Next action**
 
-Collect the six 2024 monthly any-opioid exports at the reduced request frequency and continue uploading staged 2018 LEHD originals.
+Collect the six provisional 2025 monthly any-opioid exports at the reduced request frequency and continue uploading the 228 remaining 2018 LEHD draft assets.
 
 <!-- substancenet-supervisor-status:end -->

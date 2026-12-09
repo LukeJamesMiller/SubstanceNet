@@ -1352,5 +1352,35 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 47,
+    "completed_utc": "2026-12-09T22:40:46.205534+00:00",
+    "status": "continue",
+    "work_category": "collection",
+    "source_rows": [
+      9,
+      56
+    ],
+    "detail": "Registered six CDC WONDER exports covering all of 2024 for monthly any-opioid overdose deaths. The 37,704 county-month observations retain 11,124 suppressed counts and 25,319 explicit zeros. All six staged hashes matched their sidecars. Row 9 now has 258 of 331 planned jobs registered; derived tables remain outstanding. Uploaded and verified 96 LEHD originals for eight workplace jurisdictions. The unpublished 2018 draft now holds 372 of 600 assets. No owner action is required.",
+    "elapsed_seconds": 789.227,
+    "api_calls": 8,
+    "model_cost_usd": 0.6396144,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 450.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 3,
+      "source_minutes": 15.0,
+      "source_max_calls": 24
+    },
+    "spending": {
+      "run_usd": 24.144876,
+      "project_usd": 368.7580906,
+      "remaining_usd": 75.855124,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
