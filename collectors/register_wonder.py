@@ -54,6 +54,11 @@ def register(snapshot, end_month):
         receipt = json.loads(receipt_path.read_text())
         filename = receipt['file_name']
         assert filename == job['job_id']+'.tsv' and receipt['stage'] == 'validated export'
+        # Previously registered jobs keep their checked bytes and execution provenance.
+        if filename in manifest['files']:
+            assert manifest['files'][filename] == receipt['sha256']
+            assert filename+'.sidecar.json' in manifest['files']
+            continue
         content = (PRIVATE / filename).read_bytes()
         assert sha256(content).hexdigest() == receipt['sha256'] and len(content) == receipt['file_bytes']
         assert not TOKEN_PATTERN.search(content) and not any(secret in content for secret in secrets), filename
@@ -89,7 +94,7 @@ def register(snapshot, end_month):
         size += len(content)
     source_path.write_bytes(encode(manifest))
     index(snapshot,ROW)
-    print(f'{files} originals; {size} bytes; {rows} rows; {suppressed} suppressed deaths cells; {zeros} explicit zeros')
+    print(f'{files} newly registered originals; {size} bytes; {rows} rows; {suppressed} suppressed deaths cells; {zeros} explicit zeros')
 
 
 if __name__ == '__main__':
