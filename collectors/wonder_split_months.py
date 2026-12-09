@@ -1,6 +1,7 @@
 """Split remaining D176 combined monthly windows after observed multimonth failures."""
 import argparse
 import json
+from wonder_browser import OUTCOMES
 from wonder_batch import COMPLETED, PLAN, RECORDS, save_plan
 
 REASON = ('The January–June and January–March 2018 downloads timed out. The April–June '
@@ -14,9 +15,11 @@ def split_remaining(outcome):
     width = 1 if outcome == 'drug-and-alcohol' else 2
     reason = ('The nationwide 2018 monthly suicide year returned HTTP 400 and did not '
               'produce a download within 180 seconds.') if outcome == 'suicide' else REASON
-    if outcome == 'any-opioid':
+    if OUTCOMES[outcome][1]:
         reason = ('The nationwide January–December 2018 monthly any-opioid query returned '
-                  'HTTP 400. No TSV was delivered within 180 seconds.')
+                  'HTTP 400. No TSV was delivered within 180 seconds. All single-drug '
+                  'series use the same county-month grouping with zeros and suppression shown. '
+                  'Changing the multiple-cause filter does not reduce the requested dimensions.')
     for job in manifest['jobs']:
         prefix = (job['database'], job['outcome'], job['frequency'])
         if (prefix != ('D176', outcome, 'monthly') or job['state'] == COMPLETED
@@ -45,5 +48,5 @@ def split_remaining(outcome):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--outcome', choices=['drug-and-alcohol','suicide','any-opioid'], default='drug-and-alcohol')
+    parser.add_argument('--outcome', choices=list(OUTCOMES), default='drug-and-alcohol')
     split_remaining(parser.parse_args().outcome)
