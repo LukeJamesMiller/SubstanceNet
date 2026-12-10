@@ -447,5 +447,38 @@
       "run_reserved_usd": 1.176995,
       "project_reserved_usd": 1.176995
     }
+  },
+  {
+    "unit": 14,
+    "completed_utc": "2026-12-10T01:12:32.386217+00:00",
+    "status": "continue",
+    "work_category": "integration",
+    "source_rows": [
+      9
+    ],
+    "detail": "Registered 18 final CDC WONDER exports containing 113,112 county-month records. Monthly natural and semisynthetic opioid mortality coverage now runs continuously from January 2018 through October 2024. Validation preserved 16,623 suppressed death cells and 96,294 explicitly released zeros. The snapshot contains 353 of 411 planned exports; derived tables remain outstanding.",
+    "elapsed_seconds": 117.925,
+    "api_calls": 23,
+    "model_cost_usd": 1.2845659,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 500.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 18.0634654,
+      "project_usd": 429.192781,
+      "remaining_usd": 70.31542399999998,
+      "run_reserved_usd": 0.491795,
+      "project_reserved_usd": 0.491795
+    }
   }
 ]

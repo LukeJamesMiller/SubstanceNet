@@ -98,22 +98,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T004613Z-80482b6d
-- **Updated (UTC):** 2026-12-10T01:10:32.182839+00:00
-- **Completed work units:** 13
+- **Updated (UTC):** 2026-12-10T01:12:32.386217+00:00
+- **Completed work units:** 14
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 13 includes this checkpoint. Earlier publication operations: 17.
+- **Ordinary work published:** The normal checked publication for unit 14 includes this checkpoint. Earlier publication operations: 18.
 - **Run report path:** results/20261210T004613Z-80482b6d.md
-- **Run API estimate:** $16.760633
-- **Project API estimate:** $427.889948
+- **Run API estimate:** $18.063465
+- **Project API estimate:** $429.192781
 
 **Reason**
 
-Verified 24 private QCEW partition files against their published Git objects, sizes and SHA-256 hashes before removing the duplicates. Reclaimed 371,871,744 allocated bytes and retained all eight receipts. Both national Eviction Lab products are parsed through 2018; row 45 remains In progress while a separate investigation checks post-2018 filings. No action is required from Luke. Committed as 1f26d799.
+Registered 18 final CDC WONDER exports containing 113,112 county-month records. Monthly natural and semisynthetic opioid mortality coverage now runs continuously from January 2018 through October 2024. Validation preserved 16,623 suppressed death cells and 96,294 explicitly released zeros. The snapshot contains 353 of 411 planned exports; derived tables remain outstanding.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $70.933057.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $70.315424.
 
 **Next action**
 
-Review completed production batches and register validated outputs. Assess the Eviction Tracking System’s actual geography, periods and reuse conditions before adding any successor data.
+Review the seven queued exports for November 2024 through December 2025 when they finish. Integrate completed results from independent production jobs meanwhile.
 
 <!-- substancenet-supervisor-status:end -->
