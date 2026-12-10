@@ -2,11 +2,11 @@
 
 ## Collection totals
 
-Of 55 selected sources, **15 are Complete, 38 In progress, 2 Blocked and 0 Not started**. The [source progress table](collection_records/PROGRESS.md) identifies remaining work and responsibility for every source. The snapshot covers 50 sources, including nine Drive-hosted originals for row 34 and nine for row 35. Three more sources have private originals or staging records only. GitHub Releases hold two Medicare Part D prescriber originals, three CMS Provider of Services originals and all 1,200 inventoried LEHD originals for 2017 and 2018.
+Of 55 selected sources, **15 are Complete, 39 In progress, 1 Blocked and 0 Not started**. The [source progress table](collection_records/PROGRESS.md) identifies remaining work and responsibility for every source. The snapshot covers 50 sources, including nine Drive-hosted originals for row 34 and nine for row 35. Three more sources have private originals or staging records only. GitHub Releases hold two Medicare Part D prescriber originals, three CMS Provider of Services originals and all 1,200 inventoried LEHD originals for 2017 and 2018.
 
 ## Action required from Luke
 
-**FBI Crime Data Explorer (row 46):** Decide [Q-040](QUESTIONS.md#q-040-open): whether collection may follow the official broker’s temporary signed links in memory. Q-019 covers two access tests only. The [inventory](collection_records/fbi-crime/selector-inventory/FINDINGS.md) lists 437 choices; no original has been registered.
+No decision is pending for row 46. [Q-040](QUESTIONS.md#q-040-ruled) authorizes the official FBI broker for selected whole originals. No embedded API key may be used.
 
 Do not supply another GitHub token under [Q-038](QUESTIONS.md#q-038-ruled) or copy Drive files by hand. No action is due for row 9. Q-039 authorizes publication of unchanged exports with CDC-released zeros and source suppression intact.
 
@@ -48,7 +48,7 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 ## Technical blockers and history
 
-- **FBI Crime Data Explorer (row 46):** Seven release-document requests succeeded. One returned HTTP 503 and two returned HTTP 404. Only two original sizes are known. No unsigned ZIP route or confirmed pre-2017 release date was established. Seek a dated publisher inventory while broker collection awaits a ruling.
+- **FBI Crime Data Explorer (row 46):** Seven release-document requests succeeded. One returned HTTP 503 and two returned HTTP 404. Only two original sizes are known. No unsigned ZIP route or confirmed pre-2017 release date was established. Apply Q-040 to size and retrieve the inventoried originals. Confirm the predecessor before retrieving it.
 
 - **NOAA county climate series (row 61):** The [December mean-temperature original](collection_records/noaa-climate/mean-recovery/README.md) fills all 339,336 requested native county-months. Its 4,960,368 fixed-width monthly fields reconstructed exactly. The November precipitation, maximum and minimum originals remain unchanged. The pre-2017 release remains unverified. Seek a permitted archived predecessor, not older editions for comparison.
 - **HUD Fair Market Rents (row 40):** [Two national workbook leads](collection_records/hud-fair-market-rents/national-workbooks/findings.md) for FY 2025 and FY 2026 returned empty HTTP 202 responses. A distinct FY 2025 documents-host request returned HTTP 403. HUD access is authorized; no national schedule was collected. Seek a confirmed attachment through another authorized route.
