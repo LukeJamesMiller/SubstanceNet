@@ -80,22 +80,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261209T232920Z-5be5a609
-- **Updated (UTC):** 2026-12-10T00:27:57.342147+00:00
-- **Completed work units:** 16
+- **Updated (UTC):** 2026-12-10T00:30:10.006388+00:00
+- **Completed work units:** 17
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 16 includes this checkpoint. Earlier publication operations: 19.
+- **Ordinary work published:** The normal checked publication for unit 17 includes this checkpoint. Earlier publication operations: 20.
 - **Run report path:** results/20261209T232920Z-5be5a609.md
-- **Run API estimate:** $31.005321
-- **Project API estimate:** $405.169956
+- **Run API estimate:** $32.243830
+- **Project API estimate:** $406.408465
 
 **Reason**
 
-Verified and staged four CMS Medicare Part D prescriber originals for 2021–2024: 2,979,275,918 bytes and 5,417,311 provider-year records. All four matched their catalog sizes and recorded hashes. The 84-field checks preserved text identifiers and all eleven suppression fields. The originals are not yet published. The failed 2019 request was not repeated. Committed the receipts and progress update in 71546472.
+Verified 24 additional 2019 LEHD draft assets totaling 63,828,060 bytes. The unpublished draft now holds 204 of 600 verified originals. Updated the QCEW parser to verify each immutable archive once per batch. A local replay rejected out-of-order partitions and reproduced both manifest mappings. No new QCEW observations were registered. Committed as 2e6678ab.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $68.994679.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $67.756170.
 
 **Next action**
 
-Review the queued offline reconstruction of the four annual address tables. Publish the five staged 2020–2024 originals under Q-030 when the shared Release upload slot is available.
+Review the next completed private production receipts. When a command slot opens, resume 2017 QCEW parsing at member offset 1,231.
 
 <!-- substancenet-supervisor-status:end -->
