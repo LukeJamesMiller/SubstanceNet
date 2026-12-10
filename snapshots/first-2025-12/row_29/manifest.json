@@ -288,6 +288,13 @@
       "sha256": "9b0d240f84c864f9a5d9a98802b314b4aa5feb9d9d364286b5fffb84f2b7b078",
       "source_address": "https://data.cms.gov/sites/default/files/2021-10/316748e9-631b-4a66-8768-0b26f26e2a1f/POS_OTHER_SEP21.csv"
     },
+    "POS_OTHER_Sep23.csv": {
+      "asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/untagged-359322d0959e754196c5/POS_OTHER_Sep23.csv",
+      "file_bytes": 113590727,
+      "release_asset_id": 861117824,
+      "sha256": "d72a0d0b5c1f892ae720bcd4af23e658cf1c1b40f878504776f2175989ee2ba5",
+      "source_address": "https://data.cms.gov/sites/default/files/2023-10/d31888c4-2059-4283-9c6c-fd15a72c433a/POS_OTHER_Sep23.csv"
+    },
     "PQWB.POSQ.OTHER.DATA.DEC24.csv": {
       "asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/first-2025-12-pos-qies-2024-10-01/PQWB.POSQ.OTHER.DATA.DEC24.csv",
       "file_bytes": 83978787,
@@ -602,12 +609,14 @@
     "native-originals/POS_OTHER_JUN23.csv.sidecar.json": "4bf6d1d4a6b608878bb0413e2fbeab6fe771db0477ae8125ff935f69f5c0c520",
     "native-originals/POS_OTHER_MAR23.csv.profile.json": "b7f9c3b22c5c3e5948b32d177a5fb470316bf96db9ef190027deb395dd29a112",
     "native-originals/POS_OTHER_MAR23.csv.sidecar.json": "02c6eb83c0cdaeb02407dc33682e59e04c35f875b7b9ddb7d1ebf6055a208fbc",
+    "native-originals/POS_OTHER_Sep23.csv.profile.json": "ac7a0cd89641a762fa7b3cf9ed296fca1c713a0061794ff1cae5d42de7a751ca",
+    "native-originals/POS_OTHER_Sep23.csv.sidecar.json": "c0710bb78f27ee5221696ce48c02b93a7ee6abec7d932202579fc6a09097daa9",
     "pos_other_Dec20.csv.sidecar.json": "3b420befa53a7e3ecfb830d11788ad5dff1289116c5cd25f631056a733fb0bf5",
     "pos_other_dec17.csv.sidecar.json": "0052e4cb7262dfcee2b99feb95803cbb390d702bd372a650698b60e9dd42af0c",
     "pos_other_sep20.csv.sidecar.json": "9c0e7416de78bf69a4efe4bd204185c8860be50f9a2de829c9443fc2da10f826",
     "provider_of_services_file_-_other_-_march_2021-2.csv.sidecar.json": "7c928bfb46b2a36e891ad8910c25be55db33fd12078e3a2afdb21fc29dca5d4a",
     "provider_of_services_file_hospital_non_hospital_facilities_2021_06_30.csv.sidecar.json": "91b8141785ac594aa25d8b1bedf5a614b3092cd4bf00f0d2906b250c4d47fc00",
-    "public-release-verification.json": "5526198859ad3da9ef5ae994e84ddf3710d3527dcb1fd1c27efbd5b1b247a02b"
+    "public-release-verification.json": "092de2abceac754b3bc89daa7bef7d589979b3555bf4932aae5b3eec486eceb8"
   },
   "snapshot": "first-2025-12",
   "snapshot_date": "2026-12-03"
