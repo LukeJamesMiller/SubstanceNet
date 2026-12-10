@@ -106,22 +106,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T013227Z-766e1203
-- **Updated (UTC):** 2026-12-10T02:25:10.110026+00:00
-- **Completed work units:** 28
+- **Updated (UTC):** 2026-12-10T02:26:23.019990+00:00
+- **Completed work units:** 29
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 28 includes this checkpoint. Earlier publication operations: 28.
+- **Ordinary work published:** The normal checked publication for unit 29 includes this checkpoint. Earlier publication operations: 29.
 - **Run report path:** results/20261210T013227Z-766e1203.md
-- **Run API estimate:** $33.754228
-- **Project API estimate:** $469.274450
+- **Run API estimate:** $34.499948
+- **Project API estimate:** $470.020171
 
 **Reason**
 
-Registered 24 final CDC WONDER methadone exports for January 2021 through December 2024. The 150,816 county-month records preserve 8,409 suppressed death cells and 142,337 explicitly released zeros. Monthly methadone coverage is now continuous from January 2018 through December 2024. Across all outcomes, 402 of 451 planned originals are registered; derived tables remain outstanding.
+Registered the 2019 Medicare Part D prescriber address table. Its ten parts reconstruct all 1,240,595 records and 84 fields byte for byte, preserving ZIP codes and disclosure markers. All eight inventoried years now have verified derived tables. Seven original CSVs are public; the 2019 original remains staged. Independent ACS parser development was dispatched, but no ACS table is registered yet.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $29.779195.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $29.979829.
 
 **Next action**
 
-Review the completed 2019 Medicare prescriber reconstruction while the six provisional 2025 methadone exports run under the existing CDC cooldown.
+Review the completed Q2 2025 CMS Provider of Services package. When the shared GitHub Release slot is free, publish the 2019 prescriber CSV under Q-030 and verify its public size and digest before reclaiming staging.
 
 <!-- substancenet-supervisor-status:end -->

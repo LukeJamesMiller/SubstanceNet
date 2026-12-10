@@ -944,5 +944,39 @@
       "run_reserved_usd": 0.9463550000000001,
       "project_reserved_usd": 0.9463550000000001
     }
+  },
+  {
+    "unit": 29,
+    "completed_utc": "2026-12-10T02:26:23.019990+00:00",
+    "status": "continue",
+    "work_category": "integration",
+    "source_rows": [
+      18,
+      47
+    ],
+    "detail": "Registered the 2019 Medicare Part D prescriber address table. Its ten parts reconstruct all 1,240,595 records and 84 fields byte for byte, preserving ZIP codes and disclosure markers. All eight inventoried years now have verified derived tables. Seven original CSVs are public; the 2019 original remains staged. Independent ACS parser development was dispatched, but no ACS table is registered yet.",
+    "elapsed_seconds": 61.685,
+    "api_calls": 9,
+    "model_cost_usd": 0.7206279999999999,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 500.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 34.4999483,
+      "project_usd": 470.0201708,
+      "remaining_usd": 29.979829199999983,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
