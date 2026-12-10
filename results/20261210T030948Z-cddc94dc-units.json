@@ -131,5 +131,38 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 5,
+    "completed_utc": "2026-12-10T03:18:50.591939+00:00",
+    "status": "continue",
+    "work_category": "validation",
+    "source_rows": [
+      15
+    ],
+    "detail": "Closed row 15, CDC buprenorphine and naloxone dispensing rates, as Complete with limitations. Both state products reconstruct all 612 state-year observations for 2019\u20132024. The county search found a 2018 naloxone map image and a buprenorphine study reporting urban-rural comparisons, but no numerical release with identified county rates. No county values were inferred. All three documentation responses passed size and hash checks. Of 55 selected sources, 15 are Complete, 24 Complete with limitations, 15 In progress and one Blocked.",
+    "elapsed_seconds": 125.574,
+    "api_calls": 13,
+    "model_cost_usd": 1.2412444,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 650.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 6.7514072,
+      "project_usd": 495.5007662,
+      "remaining_usd": 93.2485928,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

@@ -119,22 +119,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T030948Z-cddc94dc
-- **Updated (UTC):** 2026-12-10T03:16:42.691827+00:00
-- **Completed work units:** 4
+- **Updated (UTC):** 2026-12-10T03:18:50.591939+00:00
+- **Completed work units:** 5
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 4 includes this checkpoint. Earlier publication operations: 4.
+- **Ordinary work published:** The normal checked publication for unit 5 includes this checkpoint. Earlier publication operations: 5.
 - **Run report path:** results/20261210T030948Z-cddc94dc.md
-- **Run API estimate:** $5.510163
-- **Project API estimate:** $494.259522
+- **Run API estimate:** $6.751407
+- **Project API estimate:** $495.500766
 
 **Reason**
 
-Verified 11 Internet Archive index entries for historical HRSA shortage designation listings: nine PDFs and two workbooks. No archived listing was downloaded, so no observation date or county designation was added to the snapshot. Published Q-043 for Luke’s decision on the archive agreement. No manual transfer is needed.
+Closed row 15, CDC buprenorphine and naloxone dispensing rates, as Complete with limitations. Both state products reconstruct all 612 state-year observations for 2019–2024. The county search found a 2018 naloxone map image and a buprenorphine study reporting urban-rural comparisons, but no numerical release with identified county rates. No county values were inferred. All three documentation responses passed size and hash checks. Of 55 selected sources, 15 are Complete, 24 Complete with limitations, 15 In progress and one Blocked.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $94.489837.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $93.248593.
 
 **Next action**
 
-Continue independent collection and review completed production jobs. For row 27, pursue dated 2025 publisher listings without requesting Wayback files pending Q-043.
+Review and integrate the next finished private production batch. Revisit row 15 when CDC publishes a new state-map year or an identified county data file; no action is required from Luke for this source.
 
 <!-- substancenet-supervisor-status:end -->
