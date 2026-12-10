@@ -1,0 +1,518 @@
+[
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/va/od/va_od_aux_JT00_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-10T01:54:42.066279+00:00",
+    "sha256": "bb62465b53977b0a121609465492e81715f3c61fade104e062acbf1f184d6c91",
+    "file_name": "va_od_aux_JT00_2020.csv.gz",
+    "file_bytes": 2246554,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nVA (Virginia)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "4d7af2b0607c721a9ef7612647319b4eaba8d294"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 08:41:52 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/va/od/va_od_aux_JT00_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-10T01:54:40.685838+00:00",
+    "publisher_checksum_file_sha256": "376d3f61611d1417c6611b505d63bf67636ba4e4b3a8aeb801ad9615753d038a",
+    "publisher_checksum_decompressed_sha256": "0cf24917bc563d661d609caa40c201cd8ca64ec173281c8b2a446f49d86428ec",
+    "block_pair_records": 319062,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/va_od_aux_JT00_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/va/od/va_od_aux_JT01_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-10T01:54:46.068375+00:00",
+    "sha256": "aa1a8681ccee25b472abce0bd8561bc9671d7c9978a825354f7dd919c6f881d0",
+    "file_name": "va_od_aux_JT01_2020.csv.gz",
+    "file_bytes": 2110012,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nVA (Virginia)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "4d7af2b0607c721a9ef7612647319b4eaba8d294"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 08:42:02 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/va/od/va_od_aux_JT01_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-10T01:54:44.971788+00:00",
+    "publisher_checksum_file_sha256": "eefacf5fa3a027cbbba5daa1460afd4ab4ae00d083ae0ea2020dd05510354b38",
+    "publisher_checksum_decompressed_sha256": "2548b6062efa15282944c64466b48bc62d1b67d1a7fcb07d0bd0be27876ea4b9",
+    "block_pair_records": 300115,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/va_od_aux_JT01_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/va/od/va_od_aux_JT02_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-10T01:54:50.068004+00:00",
+    "sha256": "3c98b2846d572af6be503e3843ffe107b2fd68bbd157858a6b11eec40fbd04a0",
+    "file_name": "va_od_aux_JT02_2020.csv.gz",
+    "file_bytes": 2034335,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nVA (Virginia)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "4d7af2b0607c721a9ef7612647319b4eaba8d294"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 08:42:12 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/va/od/va_od_aux_JT02_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-10T01:54:48.966221+00:00",
+    "publisher_checksum_file_sha256": "a6e51e9776b057f24bb53e7e39253a3a27656e0b54e6738aed20b88694c95ea9",
+    "publisher_checksum_decompressed_sha256": "5e5d79318d54e4c5ba4251dac11e0b1ff9f0cb521da2cbbf96a7a1515489be48",
+    "block_pair_records": 285318,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/va_od_aux_JT02_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/va/od/va_od_aux_JT03_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-10T01:54:54.069039+00:00",
+    "sha256": "590fe20c2b548598331b4748d64209e662e6d1bab927114a051dd19e5ffface2",
+    "file_name": "va_od_aux_JT03_2020.csv.gz",
+    "file_bytes": 1905883,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nVA (Virginia)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "4d7af2b0607c721a9ef7612647319b4eaba8d294"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 08:42:21 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/va/od/va_od_aux_JT03_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-10T01:54:53.061212+00:00",
+    "publisher_checksum_file_sha256": "a4f3d75e02eede4bef2de8e76678c03423e3cc67c32923986a98dc82e4d0e066",
+    "publisher_checksum_decompressed_sha256": "c017d873075a5ae550ffca7d660a2c1441ca33d7ae4c3c06681f80ab7ee20f6f",
+    "block_pair_records": 267572,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/va_od_aux_JT03_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/va/od/va_od_aux_JT04_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-10T01:54:58.069706+00:00",
+    "sha256": "cceaf40d86165081dba9a5b77d467cb3fe0f36c0cd85d8e46068e03118d90c9f",
+    "file_name": "va_od_aux_JT04_2020.csv.gz",
+    "file_bytes": 53047,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nVA (Virginia)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "4d7af2b0607c721a9ef7612647319b4eaba8d294"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 08:42:21 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/va/od/va_od_aux_JT04_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-10T01:54:56.822899+00:00",
+    "publisher_checksum_file_sha256": "984e73b8a93b831de1a03f83f015f0325251a4f8fbd46d8042c769cabcb98e35",
+    "publisher_checksum_decompressed_sha256": "635ca6bdb81b681338ff0d49b31ca25d510991a105cea47724421280c555efac",
+    "block_pair_records": 8673,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/va_od_aux_JT04_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/va/od/va_od_aux_JT05_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-10T01:55:02.072540+00:00",
+    "sha256": "a06264a814ab64d843760c21871decbe4eeb79e033abda05ef0427630a406223",
+    "file_name": "va_od_aux_JT05_2020.csv.gz",
+    "file_bytes": 52908,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nVA (Virginia)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "4d7af2b0607c721a9ef7612647319b4eaba8d294"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 08:42:21 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/va/od/va_od_aux_JT05_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-10T01:55:00.101903+00:00",
+    "publisher_checksum_file_sha256": "7513601f29f0afed75fb81b44cba3e73860bfbaf3d1ffda441f672c61ac4df34",
+    "publisher_checksum_decompressed_sha256": "cba5eeb84d869b7208b1b13a9758422432eb4c28830f704db4e4b2aecb7d41e6",
+    "block_pair_records": 8648,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/va_od_aux_JT05_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/va/od/va_od_main_JT00_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-10T01:55:06.069462+00:00",
+    "sha256": "a280d2c8840e74b31437fd69af83fe95e40a9d10dd59230892a3484f14e3a4b1",
+    "file_name": "va_od_main_JT00_2020.csv.gz",
+    "file_bytes": 16836796,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nVA (Virginia)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "4d7af2b0607c721a9ef7612647319b4eaba8d294"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 08:43:55 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/va/od/va_od_main_JT00_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-10T01:55:04.102977+00:00",
+    "publisher_checksum_file_sha256": "83b0b0a3ba5b227d73995aa5b354efe2d7b347d65a0be41b296f9940077b5814",
+    "publisher_checksum_decompressed_sha256": "591853a67aa0fc2ff27d8d93bc2157db8d54934f907142f239f3d0ba6568067c",
+    "block_pair_records": 2825568,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/va_od_main_JT00_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/va/od/va_od_main_JT01_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-10T01:55:15.419190+00:00",
+    "sha256": "ffc9a4b38eb6ff10e8bd53d3161827b09c8299c6f8f956c4f1bd4b8e32047683",
+    "file_name": "va_od_main_JT01_2020.csv.gz",
+    "file_bytes": 15804690,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nVA (Virginia)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "4d7af2b0607c721a9ef7612647319b4eaba8d294"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 08:45:23 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/va/od/va_od_main_JT01_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-10T01:55:15.369563+00:00",
+    "publisher_checksum_file_sha256": "783dfdcd2ac0287678528e8f5ebf26c72822d069287bdac06a340abb028ae432",
+    "publisher_checksum_decompressed_sha256": "daca0200501b15c873656188b620d3963a03a8637762a1cdc6cce281171674a7",
+    "block_pair_records": 2654488,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/va_od_main_JT01_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/va/od/va_od_main_JT02_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-10T01:55:24.339103+00:00",
+    "sha256": "92e18cd1b695ff362dfd9b12da8be564cec186984a4232e48286448800541000",
+    "file_name": "va_od_main_JT02_2020.csv.gz",
+    "file_bytes": 14992412,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nVA (Virginia)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "4d7af2b0607c721a9ef7612647319b4eaba8d294"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 08:46:47 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/va/od/va_od_main_JT02_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-10T01:55:24.228889+00:00",
+    "publisher_checksum_file_sha256": "a6b3ea1a7df636eabb146bb8c7a561546ebaa2c0664e2a043c8ac26f6171c5e1",
+    "publisher_checksum_decompressed_sha256": "8e6bae2e357cd98f25c6ee4ef162fee9899d50d3b616977dbd41aab311bf8dd9",
+    "block_pair_records": 2491587,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/va_od_main_JT02_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/va/od/va_od_main_JT03_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-10T01:55:32.407965+00:00",
+    "sha256": "fb6bb1edf0e852152cdc93d83ec2f0011c13cfaf979d67b3562b8d305a7fd361",
+    "file_name": "va_od_main_JT03_2020.csv.gz",
+    "file_bytes": 14032053,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nVA (Virginia)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "4d7af2b0607c721a9ef7612647319b4eaba8d294"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 08:48:05 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/va/od/va_od_main_JT03_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-10T01:55:32.361647+00:00",
+    "publisher_checksum_file_sha256": "cccded172969b8e5a13bebbc78b53605b97196ea4be0c3ea869f22e5bbd5a52b",
+    "publisher_checksum_decompressed_sha256": "bc0c64c50525148c742a33b896fff518c60291f479949332e4f94c7a4e09094a",
+    "block_pair_records": 2332147,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/va_od_main_JT03_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/va/od/va_od_main_JT04_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-10T01:55:39.989939+00:00",
+    "sha256": "02584430fd832700aa76417569126142046548140d6d77883f822791dbf64fc0",
+    "file_name": "va_od_main_JT04_2020.csv.gz",
+    "file_bytes": 165598,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nVA (Virginia)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "4d7af2b0607c721a9ef7612647319b4eaba8d294"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 08:48:06 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/va/od/va_od_main_JT04_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-10T01:55:39.942731+00:00",
+    "publisher_checksum_file_sha256": "fa6954cd8553127eefff2917e84288eadafa1524a8fa32e62a4b910d3d01f4c4",
+    "publisher_checksum_decompressed_sha256": "4e7ff99d4ec61a1f9ba974a49a5e0740dc54449a0bc070eacdec641b726fedff",
+    "block_pair_records": 29650,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/va_od_main_JT04_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/va/od/va_od_main_JT05_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-10T01:55:43.997711+00:00",
+    "sha256": "ee128ed835ab155a12e17be6dd992ce87c0c532fd155cedd3e1b72dc8f8d2597",
+    "file_name": "va_od_main_JT05_2020.csv.gz",
+    "file_bytes": 164813,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nVA (Virginia)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "4d7af2b0607c721a9ef7612647319b4eaba8d294"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 08:48:07 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/va/od/va_od_main_JT05_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-10T01:55:42.097383+00:00",
+    "publisher_checksum_file_sha256": "c6d186858a47c8cb7de8428f909be0afaaae51cedc1da0cd730c558257a5c7e1",
+    "publisher_checksum_decompressed_sha256": "b49ffe94d2abc4737195c0c80dd3e0c75ec4bf10cb02ae6589bde41e38d38540",
+    "block_pair_records": 29505,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/va_od_main_JT05_2020.csv.gz"
+  }
+]

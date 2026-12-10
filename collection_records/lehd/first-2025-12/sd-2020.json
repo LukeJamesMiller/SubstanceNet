@@ -1,0 +1,518 @@
+[
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/sd/od/sd_od_aux_JT00_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-10T01:49:29.837551+00:00",
+    "sha256": "d2c7291818c4dcc44ef3aaba723d937f6dc1347ba83ca6b2a87fd04ff891f239",
+    "file_name": "sd_od_aux_JT00_2020.csv.gz",
+    "file_bytes": 211027,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nSD (South Dakota)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "ac84fee5d1795017289522e52dc8952f9883e979"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 07:21:15 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/sd/od/sd_od_aux_JT00_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-10T01:49:27.836838+00:00",
+    "publisher_checksum_file_sha256": "c50cedb1b74e240a42f425983d72ca78028b5347ea2f4c652b65397ad2575541",
+    "publisher_checksum_decompressed_sha256": "609cd2f3dca724d95dfdac07ce3ceb281d797c35f33e615dd6ce02e52525feba",
+    "block_pair_records": 26040,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/sd_od_aux_JT00_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/sd/od/sd_od_aux_JT01_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-10T01:49:33.839863+00:00",
+    "sha256": "0a1ef6896cb8d602eddadf11786e89f2178c943d30f705b5da60795781060670",
+    "file_name": "sd_od_aux_JT01_2020.csv.gz",
+    "file_bytes": 194032,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nSD (South Dakota)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "ac84fee5d1795017289522e52dc8952f9883e979"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 07:21:16 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/sd/od/sd_od_aux_JT01_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-10T01:49:31.948610+00:00",
+    "publisher_checksum_file_sha256": "0393690ca41ba38f41155ed5ef0f7ee93cbcff3bd6632a72dd952cdbfa46443b",
+    "publisher_checksum_decompressed_sha256": "398e53fa057212ddfb01263490566408d137aae3353ada0698e83d4c4b3f0af5",
+    "block_pair_records": 23939,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/sd_od_aux_JT01_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/sd/od/sd_od_aux_JT02_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-10T01:49:37.836576+00:00",
+    "sha256": "5a17ff016b19fa603ad96686e32383347ed221736aff37efe4cc517c0beb0443",
+    "file_name": "sd_od_aux_JT02_2020.csv.gz",
+    "file_bytes": 183420,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nSD (South Dakota)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "ac84fee5d1795017289522e52dc8952f9883e979"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 07:21:17 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/sd/od/sd_od_aux_JT02_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-10T01:49:35.930460+00:00",
+    "publisher_checksum_file_sha256": "3c977ad8aae86fff59b1406a4ddb4740c07090d4ccd3ac165ca44e7b3f3a4573",
+    "publisher_checksum_decompressed_sha256": "c2bf0607ab527eaa9a46106a9c31a0192e7393becb24d429ad4164977984c394",
+    "block_pair_records": 22493,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/sd_od_aux_JT02_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/sd/od/sd_od_aux_JT03_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-10T01:49:41.840935+00:00",
+    "sha256": "e59d0369b86b1e5b8d247f4005fb9e94028e9a13b1f94df18a44f723cc5b2582",
+    "file_name": "sd_od_aux_JT03_2020.csv.gz",
+    "file_bytes": 168334,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nSD (South Dakota)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "ac84fee5d1795017289522e52dc8952f9883e979"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 07:21:18 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/sd/od/sd_od_aux_JT03_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-10T01:49:39.918204+00:00",
+    "publisher_checksum_file_sha256": "0efa19df5b088e9fc5e66a85c495c2529ca0177c69a7ef3dc5d8d967b640efa7",
+    "publisher_checksum_decompressed_sha256": "8e964ff8256f5a48ba03aaa6f59d5376bb6706ac3e2b84841f4d288a2b0192a4",
+    "block_pair_records": 20648,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/sd_od_aux_JT03_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/sd/od/sd_od_aux_JT04_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-10T01:49:45.838387+00:00",
+    "sha256": "dca7a53bce1270fba07101082160f2b8f45e1c7086950d42ab21c56b5dee1472",
+    "file_name": "sd_od_aux_JT04_2020.csv.gz",
+    "file_bytes": 4595,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nSD (South Dakota)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "ac84fee5d1795017289522e52dc8952f9883e979"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 07:21:18 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/sd/od/sd_od_aux_JT04_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-10T01:49:43.912511+00:00",
+    "publisher_checksum_file_sha256": "3f0ab801b3fceaa234311d4c60434c8f30224d958b345b8d44d15d2f4c88bb6c",
+    "publisher_checksum_decompressed_sha256": "474c3ddb253db59599fe252dbec499400704e81f42c51a1fbaf5072836219e1e",
+    "block_pair_records": 516,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/sd_od_aux_JT04_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/sd/od/sd_od_aux_JT05_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-10T01:49:49.839262+00:00",
+    "sha256": "ea24ddbc29fea5bb412d3f6d11a36c016e68f5116dc9d74f5a0ef783a41fcd17",
+    "file_name": "sd_od_aux_JT05_2020.csv.gz",
+    "file_bytes": 4560,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nSD (South Dakota)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "ac84fee5d1795017289522e52dc8952f9883e979"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 07:21:18 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/sd/od/sd_od_aux_JT05_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-10T01:49:47.843933+00:00",
+    "publisher_checksum_file_sha256": "42010979ef4b8b2a3757b3cc355b651051e0a9ed5e5cdca0a8d9dc0f681446fd",
+    "publisher_checksum_decompressed_sha256": "68de7fa0e58c09150bb75922a85fcbe50f8378831974eb60e98ee75c2741a7f1",
+    "block_pair_records": 512,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/sd_od_aux_JT05_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/sd/od/sd_od_main_JT00_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-10T01:49:53.837615+00:00",
+    "sha256": "f02ace0383c16cca372449cf766478ae6bbff60cbfece8188611783527e23d45",
+    "file_name": "sd_od_main_JT00_2020.csv.gz",
+    "file_bytes": 1898134,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nSD (South Dakota)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "ac84fee5d1795017289522e52dc8952f9883e979"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 07:21:28 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/sd/od/sd_od_main_JT00_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-10T01:49:51.840729+00:00",
+    "publisher_checksum_file_sha256": "a0909e0683c34c6c34683d4fdc7d309bf954e8cdfb87cc2b284959fc89c98bea",
+    "publisher_checksum_decompressed_sha256": "336cf7ca70b3ab12e4bba2c0e43c179e5e6eb2bce0a6ac01e32ad90a90f87819",
+    "block_pair_records": 326430,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/sd_od_main_JT00_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/sd/od/sd_od_main_JT01_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-10T01:49:57.837383+00:00",
+    "sha256": "ac3e0e49f3327a464a2bdfca8d48a4474f006f32bf267bbfc087a1bbceb41be1",
+    "file_name": "sd_od_main_JT01_2020.csv.gz",
+    "file_bytes": 1763490,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nSD (South Dakota)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "ac84fee5d1795017289522e52dc8952f9883e979"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 07:21:36 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/sd/od/sd_od_main_JT01_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-10T01:49:56.973206+00:00",
+    "publisher_checksum_file_sha256": "021de00959df25c7faae2a88d8ca80475e51a14c90fe6e6ec7f37cd06afc8668",
+    "publisher_checksum_decompressed_sha256": "d658785357755b59c4e2e56083178ff63ada684b7936d5b83f83cc630978b372",
+    "block_pair_records": 303261,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/sd_od_main_JT01_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/sd/od/sd_od_main_JT02_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-10T01:50:01.840658+00:00",
+    "sha256": "4bf1485bc73939136a454aed07f7a0a47c6affb39cb2f29cdbb1c04ca1de8079",
+    "file_name": "sd_od_main_JT02_2020.csv.gz",
+    "file_bytes": 1641174,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nSD (South Dakota)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "ac84fee5d1795017289522e52dc8952f9883e979"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 07:21:45 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/sd/od/sd_od_main_JT02_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-10T01:50:00.632114+00:00",
+    "publisher_checksum_file_sha256": "adc97d6b17bf005f9d1b58e582c33f9e34c94e6c1ca174b89a18a67bf8fe91f3",
+    "publisher_checksum_decompressed_sha256": "76332880bb513848cb38887ecc7ed5a994a4f201b333c9e3b156e9dfa4df4b9f",
+    "block_pair_records": 279941,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/sd_od_main_JT02_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/sd/od/sd_od_main_JT03_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-10T01:50:05.841550+00:00",
+    "sha256": "b9c113deb731f9a622d1e213daa7632bf30c522899bd80b3f930cd9d26b17933",
+    "file_name": "sd_od_main_JT03_2020.csv.gz",
+    "file_bytes": 1519874,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nSD (South Dakota)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "ac84fee5d1795017289522e52dc8952f9883e979"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 07:21:52 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/sd/od/sd_od_main_JT03_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-10T01:50:04.621968+00:00",
+    "publisher_checksum_file_sha256": "0b403c3ac46173e6f7220a9e560e8c13ab6b560cd4f85d66e532a27430030fc2",
+    "publisher_checksum_decompressed_sha256": "3013f38d3eda23a73986a473dad1cb6670e5c3311267e045451220099aa58429",
+    "block_pair_records": 258986,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/sd_od_main_JT03_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/sd/od/sd_od_main_JT04_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-10T01:50:09.838977+00:00",
+    "sha256": "2ee97fc993c94c360d0ee7b45db0a720d5b07acff3cda053d51c4932f14893e3",
+    "file_name": "sd_od_main_JT04_2020.csv.gz",
+    "file_bytes": 28560,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nSD (South Dakota)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "ac84fee5d1795017289522e52dc8952f9883e979"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 07:21:52 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/sd/od/sd_od_main_JT04_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-10T01:50:08.743062+00:00",
+    "publisher_checksum_file_sha256": "b2e018a04c60eac4fb7d97e988ec8056c6c709c9172779abd96025aafcfa6d2d",
+    "publisher_checksum_decompressed_sha256": "a3ffe81625af681c6c5728aea673c25b4adcd6016d6bc6e616565852189c9479",
+    "block_pair_records": 5228,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/sd_od_main_JT04_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/sd/od/sd_od_main_JT05_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-10T01:50:13.840689+00:00",
+    "sha256": "ea6ab8105a93191bc4fbf8f641ca6bf1d8e33aca1429da06745eb7c329d29e26",
+    "file_name": "sd_od_main_JT05_2020.csv.gz",
+    "file_bytes": 28376,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nSD (South Dakota)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "ac84fee5d1795017289522e52dc8952f9883e979"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 07:21:53 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/sd/od/sd_od_main_JT05_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-10T01:50:11.860761+00:00",
+    "publisher_checksum_file_sha256": "2af027f3e4f3e3e70e398bd0bfeca7308db456faba23bd8effbe758a4cbbc49f",
+    "publisher_checksum_decompressed_sha256": "b84cf35bcb2afdcb48835d0d8d1f15cbfbaab4b55f5cc2c440a9086081ea9916",
+    "block_pair_records": 5197,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/sd_od_main_JT05_2020.csv.gz"
+  }
+]

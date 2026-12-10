@@ -1,4 +1,4 @@
-"""Verify row 56 staging offline or transfer one bounded 2019 draft batch."""
+"""Verify row 56 staging offline or transfer one bounded annual draft batch."""
 import argparse
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from contextlib import contextmanager
@@ -25,8 +25,9 @@ from lehd_origin_destination import REPORT, STAGING, transfer
 FIRST_SNAPSHOT = 'first-2025-12'
 END_MONTH = '2025-12'
 YEAR = '2019'
+SUPPORTED_YEARS = (YEAR, '2020')
 SOURCE_ROW = 56
-BATCH_SIZE = 24
+BATCH_SIZE = 144
 MAX_TRANSFERS = 2
 REQUEST_INTERVAL = 1.1
 # At most 450 mutation starts per hour by this uploader. Do not run it alongside
@@ -247,28 +248,28 @@ class PrivateReleaseService(transfer.ReleaseService):
             raise
 
 
-def read_plan(staging):
-    """Match every 2019 manifest entry to the fixed Census inventory and a local path."""
-    inventory = transfer.release_groups(transfer.source_assets(), FIRST_SNAPSHOT)[YEAR]
+def read_plan(staging, year=YEAR):
+    """Match every annual manifest entry to the fixed Census inventory and a local path."""
+    inventory = transfer.release_groups(transfer.source_assets(), FIRST_SNAPSHOT)[year]
     tag = inventory[0]['release_tag']
     expected = {asset['filename']: asset for asset in inventory}
-    require(len(expected) == ASSET_COUNT, 'Unexpected 2019 inventory count')
+    require(len(expected) == ASSET_COUNT, 'Unexpected annual inventory count')
     staged = {}
-    directory, _ = transfer.paths_for(staging / FIRST_SNAPSHOT, YEAR)
+    directory, _ = transfer.paths_for(staging / FIRST_SNAPSHOT, year)
     directory = directory.resolve(strict=True)
     require(directory.is_relative_to(staging) and not directory.is_relative_to(REPOSITORY),
             'Staging must resolve to external original storage')
-    for path in sorted((REPORT / FIRST_SNAPSHOT).glob(f'*-{YEAR}.json')):
+    for path in sorted((REPORT / FIRST_SNAPSHOT).glob(f'*-{year}.json')):
         for record in json.loads(path.read_text()):
             name = record['file_name']
             asset = expected.get(name)
-            require(asset is not None and name not in staged and path.name == f'{asset["workplace"]}-{YEAR}.json',
+            require(asset is not None and name not in staged and path.name == f'{asset["workplace"]}-{year}.json',
                     'Unexpected, duplicate, or misfiled original in staging manifest')
             require(record['snapshot'] == FIRST_SNAPSHOT and record['source_row'] == SOURCE_ROW
                     and record['planned_asset_url'] == asset['asset_url'] and record['source_address'] == asset['url']
                     and record['publisher_checksum_url'] == asset['checksum_url']
                     and record['publication_status'] == 'staged only'
-                    and record['coverage_start'] == YEAR + '-01-01' and record['coverage_end'] == YEAR + '-12-31'
+                    and record['coverage_start'] == year + '-01-01' and record['coverage_end'] == year + '-12-31'
                     and DIGEST.fullmatch(record['sha256']) and COMMIT.fullmatch(record['collector']['commit']),
                     f'Staging metadata conflicts with inventory: {name}')
             size = record['file_bytes']
@@ -354,7 +355,7 @@ def run_transfers(service, release, directory, staged, names, on_success, worker
     require(not service.pacer.stopped.is_set(), 'Request admission stopped unexpectedly')
 
 
-def receipt_path():
+def receipt_path(year=YEAR):
     """Use a fixed output path only in the supervisor's private job workspace."""
     configured = os.environ.get('SUBSTANCENET_JOB_DIR')
     require(configured and Path(configured).is_absolute(), 'Production requires SUBSTANCENET_JOB_DIR')
@@ -362,7 +363,7 @@ def receipt_path():
     require(workspace == Path.cwd().resolve() and not workspace.is_relative_to(REPOSITORY)
             and workspace.stat().st_uid == os.getuid() and not (workspace.stat().st_mode & 0o077),
             'Run in an owner-only private job workspace outside the checkout')
-    return workspace / f'lehd-release-draft-{YEAR}.json'
+    return workspace / f'lehd-release-draft-{year}.json'
 
 
 def upload_batch(tag, revision, directory, staged, receipt, create, limit, workers, service_class=PrivateReleaseService):
@@ -405,20 +406,20 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('snapshot', choices=(FIRST_SNAPSHOT,))
     parser.add_argument('end_month', choices=(END_MONTH,))
-    parser.add_argument('year', choices=(YEAR,))
+    parser.add_argument('year', choices=SUPPORTED_YEARS)
     parser.add_argument('--staging', type=Path, default=STAGING)
     parser.add_argument('--upload', action='store_true')
     parser.add_argument('--create-if-missing', action='store_true')
-    parser.add_argument('--limit', type=int, default=BATCH_SIZE, choices=range(1, BATCH_SIZE + 1), metavar='1–24')
+    parser.add_argument('--limit', type=int, default=BATCH_SIZE, choices=range(1, BATCH_SIZE + 1), metavar=f'1–{BATCH_SIZE}')
     parser.add_argument('--workers', type=int, default=MAX_TRANSFERS, choices=range(1, MAX_TRANSFERS + 1))
     options = parser.parse_args()
     if options.create_if_missing and not options.upload:
         parser.error('--create-if-missing requires --upload')
     try:
         staging = options.staging.resolve(strict=True)
-        tag, revision, directory, staged = read_plan(staging)
+        tag, revision, directory, staged = read_plan(staging, options.year)
         if options.upload:
-            upload_batch(tag, revision, directory, staged, receipt_path(), options.create_if_missing,
+            upload_batch(tag, revision, directory, staged, receipt_path(options.year), options.create_if_missing,
                          options.limit, options.workers)
         else:
             for name, record in sorted(staged.items()):

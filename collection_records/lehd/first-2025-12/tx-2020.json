@@ -1,0 +1,518 @@
+[
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/tx/od/tx_od_aux_JT00_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-10T01:51:25.103830+00:00",
+    "sha256": "0a59d82e8f1948d76be21ac9ae8402d9c6319af89f43ef973fd2008e5f968d7d",
+    "file_name": "tx_od_aux_JT00_2020.csv.gz",
+    "file_bytes": 1597956,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nTX (Texas)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "69c38a2c1910590f5c96e220f2967f7850b7a2e8"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 07:39:08 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/tx/od/tx_od_aux_JT00_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-10T01:51:23.103244+00:00",
+    "publisher_checksum_file_sha256": "084cd238fb79e4774d0726fccd265bc15d2e0cfb9f62e997418d15cc99f91032",
+    "publisher_checksum_decompressed_sha256": "656c0d40c0e2e55cab82f4e97b96778cc91e5bdf2686cae4c004f447700ec4c1",
+    "block_pair_records": 182030,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/tx_od_aux_JT00_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/tx/od/tx_od_aux_JT01_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-10T01:51:29.105451+00:00",
+    "sha256": "2bb23822d61529320f8468b0d12a36503f6c32379721351fa007c1523e0a86d2",
+    "file_name": "tx_od_aux_JT01_2020.csv.gz",
+    "file_bytes": 1493837,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nTX (Texas)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "69c38a2c1910590f5c96e220f2967f7850b7a2e8"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 07:39:14 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/tx/od/tx_od_aux_JT01_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-10T01:51:27.722818+00:00",
+    "publisher_checksum_file_sha256": "961cb976b04a0003746b8a7bacc0e91c3ef9d0aa04412c227b01478307c1d5d4",
+    "publisher_checksum_decompressed_sha256": "c818ffd88e5568f0d416a137ab2839a478a83ed6f3865fda7bbc0fdc39312314",
+    "block_pair_records": 169804,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/tx_od_aux_JT01_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/tx/od/tx_od_aux_JT02_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-10T01:51:33.102792+00:00",
+    "sha256": "a8c07f16b791e04a36db06ffe5cf82d9ecb4e410e2de80d367cba84081a9347e",
+    "file_name": "tx_od_aux_JT02_2020.csv.gz",
+    "file_bytes": 1475882,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nTX (Texas)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "69c38a2c1910590f5c96e220f2967f7850b7a2e8"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 07:39:19 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/tx/od/tx_od_aux_JT02_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-10T01:51:31.671370+00:00",
+    "publisher_checksum_file_sha256": "78426a74c28160e9f3cf697c8125011d3aafe05fd49f7bde7bb07472b2a5c783",
+    "publisher_checksum_decompressed_sha256": "b49df32f2e2f21729e876a13b9444c961d28fbf0c6a839c8908cb66d87757ee2",
+    "block_pair_records": 166957,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/tx_od_aux_JT02_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/tx/od/tx_od_aux_JT03_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-10T01:51:37.104680+00:00",
+    "sha256": "e39e7228bfe19c48a5f1149085029d67d92f242276c55aa332073a081a305e0d",
+    "file_name": "tx_od_aux_JT03_2020.csv.gz",
+    "file_bytes": 1378300,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nTX (Texas)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "69c38a2c1910590f5c96e220f2967f7850b7a2e8"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 07:39:25 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/tx/od/tx_od_aux_JT03_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-10T01:51:35.875930+00:00",
+    "publisher_checksum_file_sha256": "2f9c151034783dff17f389e53b7d69bda04406d930bb498b21cdab7258acf787",
+    "publisher_checksum_decompressed_sha256": "1becb3a9988863110e67f2b3a13829005592c675b10a026407ebb196c47cbd9d",
+    "block_pair_records": 155575,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/tx_od_aux_JT03_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/tx/od/tx_od_aux_JT04_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-10T01:51:41.105189+00:00",
+    "sha256": "6569682d4cb396302b552c69558f29cd832812d76a5c5bcdf342162872147498",
+    "file_name": "tx_od_aux_JT04_2020.csv.gz",
+    "file_bytes": 10254,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nTX (Texas)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "69c38a2c1910590f5c96e220f2967f7850b7a2e8"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 07:39:25 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/tx/od/tx_od_aux_JT04_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-10T01:51:39.735673+00:00",
+    "publisher_checksum_file_sha256": "3497df3434c9d3d61a3cdb0dbfd0bbb7ae92aaa02901712d50c107aea1b8fde8",
+    "publisher_checksum_decompressed_sha256": "8d8bf679de218c57fc1e9e1f4f46572da9a544141ab4434f711c5d85daf4baa8",
+    "block_pair_records": 1044,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/tx_od_aux_JT04_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/tx/od/tx_od_aux_JT05_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-10T01:51:45.104668+00:00",
+    "sha256": "1585318806af20d24004eb010ab3a21535d44728472c9eaaeb70e386b0208756",
+    "file_name": "tx_od_aux_JT05_2020.csv.gz",
+    "file_bytes": 10114,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nTX (Texas)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "69c38a2c1910590f5c96e220f2967f7850b7a2e8"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 07:39:25 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/tx/od/tx_od_aux_JT05_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-10T01:51:43.107531+00:00",
+    "publisher_checksum_file_sha256": "6a6382937aaeee8a683e12046854a462ba7426ecd0f8ad4f6dd97aaac62e487b",
+    "publisher_checksum_decompressed_sha256": "632b626ca015b37f66fc6d2442c37e92b0314f5b1b78fe9eb7e8962ae3b4321f",
+    "block_pair_records": 1029,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/tx_od_aux_JT05_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/tx/od/tx_od_main_JT00_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-10T01:51:49.107351+00:00",
+    "sha256": "fc46e3a70cb975766479d15edcd28fdece1bad578948a515fb5eb3d5f96980cd",
+    "file_name": "tx_od_main_JT00_2020.csv.gz",
+    "file_bytes": 65283588,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nTX (Texas)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "69c38a2c1910590f5c96e220f2967f7850b7a2e8"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 07:44:30 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/tx/od/tx_od_main_JT00_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-10T01:51:47.107491+00:00",
+    "publisher_checksum_file_sha256": "302f7c329cf8008abcb10825efc4b256224b564ce40e6786ee42d648ee370230",
+    "publisher_checksum_decompressed_sha256": "913ae7122f4186f2f660ca62600e29a8597dc6f38b265a21a830eb64dfbaceab",
+    "block_pair_records": 10763640,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/tx_od_main_JT00_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/tx/od/tx_od_main_JT01_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-10T01:52:18.999637+00:00",
+    "sha256": "5b916fbdf1ee6b129a65262d867a37d54eb42e62840b98cb4a481c4be3b20b35",
+    "file_name": "tx_od_main_JT01_2020.csv.gz",
+    "file_bytes": 61576419,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nTX (Texas)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "69c38a2c1910590f5c96e220f2967f7850b7a2e8"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 07:49:11 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/tx/od/tx_od_main_JT01_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-10T01:52:18.954045+00:00",
+    "publisher_checksum_file_sha256": "faaa3431262d2eef6762317bde5bc861b77c6f379bc6f0888979741f49329d5c",
+    "publisher_checksum_decompressed_sha256": "55abce67740a6634fe6505661167caf456cb8c729f1590ee35ef96b8be2266ae",
+    "block_pair_records": 10145628,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/tx_od_main_JT01_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/tx/od/tx_od_main_JT02_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-10T01:52:46.066840+00:00",
+    "sha256": "22455eae9ee4890be37aabdb7c25586e31bf1f9b09f89b2bcb345d7cba4c7050",
+    "file_name": "tx_od_main_JT02_2020.csv.gz",
+    "file_bytes": 58791487,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nTX (Texas)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "69c38a2c1910590f5c96e220f2967f7850b7a2e8"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 07:53:43 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/tx/od/tx_od_main_JT02_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-10T01:52:46.019010+00:00",
+    "publisher_checksum_file_sha256": "3c1b973ac9cd9aebacd53780209dc565b5f389ffad44abe021fde38ff73bb868",
+    "publisher_checksum_decompressed_sha256": "31810c2b5dbd4878fa89781a90f06ce542d153e31bd62b6c52882ebb50fc3e3e",
+    "block_pair_records": 9557308,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/tx_od_main_JT02_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/tx/od/tx_od_main_JT03_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-10T01:53:12.222962+00:00",
+    "sha256": "3525fa2b2bcc03f72343db18684f223fc8eba43f6e9868ddb560223c92109c1f",
+    "file_name": "tx_od_main_JT03_2020.csv.gz",
+    "file_bytes": 55300179,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nTX (Texas)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "69c38a2c1910590f5c96e220f2967f7850b7a2e8"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 07:57:57 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/tx/od/tx_od_main_JT03_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-10T01:53:12.174772+00:00",
+    "publisher_checksum_file_sha256": "c0d074821636556d9699bc08b7368e807b5a719ae1f0063c9b0c0b17f6c62f8a",
+    "publisher_checksum_decompressed_sha256": "11f795ec2bfefbf82a22e4931ccfa85dec3425fc8877d8521e25cb9c1b8ffc3b",
+    "block_pair_records": 8975370,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/tx_od_main_JT03_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/tx/od/tx_od_main_JT04_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-10T01:53:37.079049+00:00",
+    "sha256": "e4be77547fe586140304c86c0d2c8007cd2a2dbef9ab87d1539f23979bbff953",
+    "file_name": "tx_od_main_JT04_2020.csv.gz",
+    "file_bytes": 338426,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nTX (Texas)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "69c38a2c1910590f5c96e220f2967f7850b7a2e8"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 07:57:58 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/tx/od/tx_od_main_JT04_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-10T01:53:37.031496+00:00",
+    "publisher_checksum_file_sha256": "0da8eca047daeb33345f6be7b3412b908dc21f9c349d6619929b7770df50e891",
+    "publisher_checksum_decompressed_sha256": "83b0749c28c557dd37eb79cd0404f4c8e8a559516e6019ce8c34a361f7c687bc",
+    "block_pair_records": 60941,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/tx_od_main_JT04_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/tx/od/tx_od_main_JT05_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-10T01:53:41.081783+00:00",
+    "sha256": "66efbadb73eef9b2fc81952d2a94ef974c83a3f3402b5afbff77d003dd41cd09",
+    "file_name": "tx_od_main_JT05_2020.csv.gz",
+    "file_bytes": 334676,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nTX (Texas)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "69c38a2c1910590f5c96e220f2967f7850b7a2e8"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 07:57:59 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/tx/od/tx_od_main_JT05_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-10T01:53:39.226550+00:00",
+    "publisher_checksum_file_sha256": "06e7a7e36ea2a5ba4f0a30631371fe4246cf971f77297c01ba73c341b4015033",
+    "publisher_checksum_decompressed_sha256": "a893dd44d3224436a5305ef84489d2dcbba3364145ebd281ae277d8c4db80cb8",
+    "block_pair_records": 60275,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/tx_od_main_JT05_2020.csv.gz"
+  }
+]

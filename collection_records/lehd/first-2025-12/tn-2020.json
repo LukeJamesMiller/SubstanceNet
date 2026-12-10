@@ -1,0 +1,518 @@
+[
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/tn/od/tn_od_aux_JT00_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-10T01:50:20.150590+00:00",
+    "sha256": "31574694458a0e507ef669ba442090de655f19dbb542b3c9a634b23fd64b26ee",
+    "file_name": "tn_od_aux_JT00_2020.csv.gz",
+    "file_bytes": 1490232,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nTN (Tennessee)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "f3c29a36c12403a7785e5f4d8f3cdbb61d49ffe5"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 07:24:15 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/tn/od/tn_od_aux_JT00_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-10T01:50:18.148843+00:00",
+    "publisher_checksum_file_sha256": "e5157a721930c21cf49b01b89ecc0fb5c52931fec2538939ebfad5766bf51ee4",
+    "publisher_checksum_decompressed_sha256": "cc2a2876a0da8f5cabe21cd017a31f179a61f4cc73f317dbb00e4a535b904375",
+    "block_pair_records": 201907,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/tn_od_aux_JT00_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/tn/od/tn_od_aux_JT01_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-10T01:50:24.147932+00:00",
+    "sha256": "3aaceed86afb7ea1369043d6678ce7d051a369f02a98786ebe4a7988dabe6e3d",
+    "file_name": "tn_od_aux_JT01_2020.csv.gz",
+    "file_bytes": 1410151,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nTN (Tennessee)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "f3c29a36c12403a7785e5f4d8f3cdbb61d49ffe5"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 07:24:21 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/tn/od/tn_od_aux_JT01_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-10T01:50:22.678060+00:00",
+    "publisher_checksum_file_sha256": "dc5e619f0c567dce71fb19d9c30fa08ef06b07c50f64049d07c5d099bd179163",
+    "publisher_checksum_decompressed_sha256": "931f68a50a7af071b9d4ecaa33b5e5709753956337d37d41a40f9753d3053a6f",
+    "block_pair_records": 191305,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/tn_od_aux_JT01_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/tn/od/tn_od_aux_JT02_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-10T01:50:28.147653+00:00",
+    "sha256": "1f1b7d04dc70d274decb74abb6494f9edbea40a2b8a248ad792d38291c29b06c",
+    "file_name": "tn_od_aux_JT02_2020.csv.gz",
+    "file_bytes": 1394365,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nTN (Tennessee)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "f3c29a36c12403a7785e5f4d8f3cdbb61d49ffe5"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 07:24:27 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/tn/od/tn_od_aux_JT02_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-10T01:50:26.764637+00:00",
+    "publisher_checksum_file_sha256": "0df44d232699b8d33e8a4ea9f1220de575e70750758fecc157480c1364023923",
+    "publisher_checksum_decompressed_sha256": "ba68d68fbc5523734d12132a5598c9d678e1192ecf89d9c83caa8030e3b277d2",
+    "block_pair_records": 187941,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/tn_od_aux_JT02_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/tn/od/tn_od_aux_JT03_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-10T01:50:32.148263+00:00",
+    "sha256": "7a7b6d4f9789cb27195bef792f0f26fb09a557e5f75b5160e065e4ac7f3b9b1e",
+    "file_name": "tn_od_aux_JT03_2020.csv.gz",
+    "file_bytes": 1319071,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nTN (Tennessee)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "f3c29a36c12403a7785e5f4d8f3cdbb61d49ffe5"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 07:24:33 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/tn/od/tn_od_aux_JT03_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-10T01:50:30.687976+00:00",
+    "publisher_checksum_file_sha256": "72262f21c04af14dcba95bc1a62d2065a4e2d838025f4ea177d935adc3204436",
+    "publisher_checksum_decompressed_sha256": "e65bd4c072227f676bdae7c14e1b6a8db581ee7fc583b90b08d8959541f8ac84",
+    "block_pair_records": 177964,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/tn_od_aux_JT03_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/tn/od/tn_od_aux_JT04_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-10T01:50:36.148931+00:00",
+    "sha256": "6d92fd42dc1d65061eecb150134f68f71d1bf767cd2496857b1e1a2223b4544b",
+    "file_name": "tn_od_aux_JT04_2020.csv.gz",
+    "file_bytes": 11873,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nTN (Tennessee)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "f3c29a36c12403a7785e5f4d8f3cdbb61d49ffe5"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 07:24:33 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/tn/od/tn_od_aux_JT04_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-10T01:50:34.636921+00:00",
+    "publisher_checksum_file_sha256": "c7f6297b181b2eb8dc9c0352cd333ac1eb7b9817efe7d346b659db5907cd8989",
+    "publisher_checksum_decompressed_sha256": "6bd8b7bc957e10f3fb37b9a3f4212faf5a6d2d7040104c7260d61e2e7cea0c72",
+    "block_pair_records": 1697,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/tn_od_aux_JT04_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/tn/od/tn_od_aux_JT05_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-10T01:50:40.151837+00:00",
+    "sha256": "ef896bc49874a97134d6b60a0cf4b08709aa5dca46e4ceca3ecffc52b564d288",
+    "file_name": "tn_od_aux_JT05_2020.csv.gz",
+    "file_bytes": 11772,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nTN (Tennessee)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "f3c29a36c12403a7785e5f4d8f3cdbb61d49ffe5"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 07:24:33 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/tn/od/tn_od_aux_JT05_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-10T01:50:38.159576+00:00",
+    "publisher_checksum_file_sha256": "5292fe5d39ca00d16a0da24427e2ab91ed3d02abb87294d64a59364eb46ab334",
+    "publisher_checksum_decompressed_sha256": "6373bdfaf85192f300a504c4949880e5c9aad833f56fa2fceff2318474e0e9a7",
+    "block_pair_records": 1682,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/tn_od_aux_JT05_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/tn/od/tn_od_main_JT00_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-10T01:50:44.152158+00:00",
+    "sha256": "1bc20da8c5076987338050187d1fa408daf917b9f3f53f34ca678e3e0749173e",
+    "file_name": "tn_od_main_JT00_2020.csv.gz",
+    "file_bytes": 13842291,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nTN (Tennessee)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "f3c29a36c12403a7785e5f4d8f3cdbb61d49ffe5"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 07:25:47 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/tn/od/tn_od_main_JT00_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-10T01:50:42.158357+00:00",
+    "publisher_checksum_file_sha256": "cfc7ee2a1857886bb20db6341648642f17b8f03b96d44aac8939450e11d7a892",
+    "publisher_checksum_decompressed_sha256": "e06f5dcfcc7af95479c4f47bff3d2507d5d2299da3a848dc7759d2b6a1d283a4",
+    "block_pair_records": 2350224,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/tn_od_main_JT00_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/tn/od/tn_od_main_JT01_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-10T01:50:52.184320+00:00",
+    "sha256": "13774c28ee56f98b945b4a4cc6b3d4daa7d8d912a11e8920aac96a5e5096130d",
+    "file_name": "tn_od_main_JT01_2020.csv.gz",
+    "file_bytes": 13170285,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nTN (Tennessee)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "f3c29a36c12403a7785e5f4d8f3cdbb61d49ffe5"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 07:26:54 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/tn/od/tn_od_main_JT01_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-10T01:50:52.135595+00:00",
+    "publisher_checksum_file_sha256": "2d7af6ad364158177d8a30db7bf7a4b5627888d10dcf4cd2ad5984f9faf2a9cc",
+    "publisher_checksum_decompressed_sha256": "d3e6d8ed369d6823351c4899f4de614e21cd694a88b7b127fae83e34e645fc01",
+    "block_pair_records": 2235915,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/tn_od_main_JT01_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/tn/od/tn_od_main_JT02_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-10T01:51:00.106118+00:00",
+    "sha256": "7d078f778ba95baf3e8b18fb05498d2103905c922980da31437d355cbc5d5c7a",
+    "file_name": "tn_od_main_JT02_2020.csv.gz",
+    "file_bytes": 12485676,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nTN (Tennessee)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "f3c29a36c12403a7785e5f4d8f3cdbb61d49ffe5"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 07:27:57 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/tn/od/tn_od_main_JT02_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-10T01:51:00.058183+00:00",
+    "publisher_checksum_file_sha256": "13bafbf7a9c17361670f4127cd6e8028fd2b3fd70478b00a5a563287a238bbfa",
+    "publisher_checksum_decompressed_sha256": "31cba04ed79923eb0242d25b6e8e46970ee61946f344f6ba3c67675c3f76e220",
+    "block_pair_records": 2095583,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/tn_od_main_JT02_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/tn/od/tn_od_main_JT03_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-10T01:51:07.856438+00:00",
+    "sha256": "072dc146abf10c0d729c2f95f81181578601f6d5bed635943fb4cc8a70c798c4",
+    "file_name": "tn_od_main_JT03_2020.csv.gz",
+    "file_bytes": 11858935,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nTN (Tennessee)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "f3c29a36c12403a7785e5f4d8f3cdbb61d49ffe5"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 07:28:58 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/tn/od/tn_od_main_JT03_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-10T01:51:07.806707+00:00",
+    "publisher_checksum_file_sha256": "b07fc2cb12d16f0e2397d9a9f593981eddec9ec28c665de37ff780648f9d5ed5",
+    "publisher_checksum_decompressed_sha256": "2a2c3266ea0e80d7145952c27fcc9418e6f0cdf6d4a89cac737925d91e31f3f8",
+    "block_pair_records": 1989090,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/tn_od_main_JT03_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/tn/od/tn_od_main_JT04_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-10T01:51:14.810519+00:00",
+    "sha256": "2f68226c755a581cb15e4ae7df6d5758d1cee3b75d4efb0f0023222500600df6",
+    "file_name": "tn_od_main_JT04_2020.csv.gz",
+    "file_bytes": 80436,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nTN (Tennessee)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "f3c29a36c12403a7785e5f4d8f3cdbb61d49ffe5"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 07:28:58 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/tn/od/tn_od_main_JT04_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-10T01:51:14.761806+00:00",
+    "publisher_checksum_file_sha256": "dba127f77edb25b54314562b230f4ac45c134c9119c641bebdff7d1651012206",
+    "publisher_checksum_decompressed_sha256": "a7b722cf18ec96832a410f3dee34976402de90aa455d9e02487bc26630443b3d",
+    "block_pair_records": 15211,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/tn_od_main_JT04_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/tn/od/tn_od_main_JT05_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-10T01:51:18.812714+00:00",
+    "sha256": "df6c771577d0459d40ad8b3561537b1bed01b4de328a4109c68991ee2521721d",
+    "file_name": "tn_od_main_JT05_2020.csv.gz",
+    "file_bytes": 79512,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nTN (Tennessee)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "f3c29a36c12403a7785e5f4d8f3cdbb61d49ffe5"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 07:28:58 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/tn/od/tn_od_main_JT05_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-10T01:51:16.852763+00:00",
+    "publisher_checksum_file_sha256": "3abc351c4e523abba6b889ac81cbde3af388afba6506aac48021bdc4ab1dbe8f",
+    "publisher_checksum_decompressed_sha256": "c812afc13baedb9dbbe4fce76e566499e3a40302efbc0eb2ea421a55afc47cd6",
+    "block_pair_records": 15035,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/tn_od_main_JT05_2020.csv.gz"
+  }
+]
