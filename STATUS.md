@@ -86,22 +86,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T004613Z-80482b6d
-- **Updated (UTC):** 2026-12-10T00:51:38.170798+00:00
-- **Completed work units:** 2
+- **Updated (UTC):** 2026-12-10T00:53:20.009668+00:00
+- **Completed work units:** 3
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 2 includes this checkpoint. Earlier publication operations: 2.
+- **Ordinary work published:** The normal checked publication for unit 3 includes this checkpoint. Earlier publication operations: 3.
 - **Run report path:** results/20261210T004613Z-80482b6d.md
-- **Run API estimate:** $3.175066
-- **Project API estimate:** $414.304381
+- **Run API estimate:** $4.082802
+- **Project API estimate:** $415.212118
 
 **Reason**
 
-Registered 17 CDC WONDER exports containing 106,828 county-month records for natural and semisynthetic opioid deaths. Monthly coverage now extends through October 2021. All 17,906 suppressed death cells and 88,604 explicit zeros in the batch were preserved. Row 9 has 335 of 411 jobs registered; derived tables remain outstanding. Marked HUD Continuum of Care boundaries Complete with limitations: all 136 originals were parsed and validated, but the first publication date of the 2016 vintage remains unverified. No owner action is required.
+Registered five previously uploaded CMS Medicare Part D prescriber originals for 2020–2024, covering 6,672,486 provider-year records. All seven public originals now match their recorded sizes, GitHub digests and reconstruction hashes. Offline verification passed for all seven without local payloads and rejected a missing verification receipt. No files were deleted. The 2019 original remains absent after HTTP 429; no owner action is required.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $85.695619.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $84.787882.
 
 **Next action**
 
-Integrate the five Medicare Part D release receipts while the paced CDC WONDER batch continues from November 2021. Review independent production results as they finish.
+Confirm checked publication of the provenance, then reclaim the seven redundant Medicare processing copies totaling 4,939,928,835 bytes. Continue reviewing independent production results.
 
 <!-- substancenet-supervisor-status:end -->
