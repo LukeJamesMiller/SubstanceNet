@@ -589,4 +589,4 @@ Blocked: Public registration of the two Wayback copies and further row 28 retrie
 
 Done meanwhile: Verified both original hashes and reconstructed all native fields of the two address tables and the workbook dictionary privately. Other approved sources and independent archive routes can proceed.
 
-Ruling:
+Ruling:(a) Accept the archive access conditions for this research use and publish the HRSA originals and derived tables under the existing HRSA direct-file notice, citing the Internet Archive as the recovery route.
