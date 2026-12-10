@@ -117,22 +117,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T013227Z-766e1203
-- **Updated (UTC):** 2026-12-10T02:56:00.040247+00:00
-- **Completed work units:** 46
+- **Updated (UTC):** 2026-12-10T02:56:55.511787+00:00
+- **Completed work units:** 47
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 46 includes this checkpoint. Earlier publication operations: 47.
+- **Ordinary work published:** The normal checked publication for unit 47 includes this checkpoint. Earlier publication operations: 48.
 - **Run report path:** results/20261210T013227Z-766e1203.md
-- **Run API estimate:** $50.828179
-- **Project API estimate:** $486.348401
+- **Run API estimate:** $51.919058
+- **Project API estimate:** $487.439280
 
 **Reason**
 
-Verified 234 redundant BLS employment and wage partition files against published sizes and hashes before removing them. This freed 980,422,656 allocated bytes. All 117 validation receipts and every original remain. The refreshed Drive listing contained the same 50 file IDs and names; the 2023 archive is still absent, so all four quarters remain missing. A private FBI collection job was queued; no new FBI archive is counted.
+Verified all eight Medicare Part D prescriber release receipts against their published sidecars. For 2019, the staged original matched the recorded reconstruction of 1,240,595 records, and all ten private table parts matched their published hashes. Removing only redundant copies freed 941,858,816 allocated bytes. All receipts remain. Recorded in commit 57ab8314.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $13.651599.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $12.560720.
 
 **Next action**
 
-Review the next completed production batch for registration. For row 35, pursue a verified 2023 attachment without repeating failed publisher requests.
+Review and integrate the next completed ACS county-table or CDC WONDER mortality batch.
 
 <!-- substancenet-supervisor-status:end -->
