@@ -1,0 +1,52 @@
+{
+  "collector": {
+    "commit": "046f0952659e2467ec0ff67a8dc6c7abeda5d398",
+    "execution": "Byte-identical private copy invoked by retrieve.py with 45-second HTTP socket timeout, one GET, no retries or redirects. Prior terms and Wayback robots receipts were checked.",
+    "invocation": "collection_records/hud-chas/archive-recovery/q044-2013thru2017/retrieve.py",
+    "invocation_sha256": "1acc1f756fe65a3a2cc25bd27c143a9a85a24d7b7b4084dabb362fb649a1bf74",
+    "name": "collection_records/hrsa-sites/archive-recovery/hrsa_archive.py",
+    "program_sha256": "ffebba5486a8b4e724231b8a8075218be40b22799dbdd271a256c6884b607de5"
+  },
+  "coverage_end": "2017-12-31",
+  "coverage_start": "2013-01-01",
+  "file_bytes": 19350516,
+  "file_name": "chas-2013thru2017/2013thru2017-050-csv.zip",
+  "manual_steps": "None",
+  "native_geography": "county and county equivalent, Census summary level 050",
+  "native_time_step": "five-year ACS pool",
+  "notes": "Capture 2022-02-19T18:56:15Z is not the publisher release date. The workbook introduction, README and all source cells identify the 2013–2017 ACS pool. A stale workbook source-field description referring to 2009–2013 was preserved and flagged. Nineteen Table 14B workbook descriptions contain native #REF! errors; these were preserved, not used to fill any data. The separate HUD eGIS layer remains undated.",
+  "parser": {
+    "name": "collectors/parse_hud_chas_county_2013_2017.py",
+    "required_dependency": "pyarrow==20.0.0",
+    "sha256": "25f9ee987cf5b9709009719f7664106c83ba2ac0181613a47787b7ae651c778a"
+  },
+  "publisher_address": "https://www.huduser.gov/portal/datasets/cp/2013thru2017-050-csv.zip",
+  "release": "2013thru2017",
+  "request": "HTTP GET; identity replay; no query, form, or credentials",
+  "request_receipt": "collection_records/hud-chas/archive-recovery/q044-2013thru2017/chas-county-2013thru2017-get.json",
+  "request_started_utc": "2026-12-10T05:20:48.989874+00:00",
+  "retrieved_utc": "2026-12-10T05:20:57.887788+00:00",
+  "sha256": "f9dc0beda076f427713ef58e0e6862ad5335460b866d8c425904684c5662066e",
+  "snapshot": "first-2025-12",
+  "source_address": "https://web.archive.org/web/20220219185615id_/https://www.huduser.gov/portal/datasets/cp/2013thru2017-050-csv.zip",
+  "source_name": "HUD Comprehensive Housing Affordability Strategy",
+  "source_row": 43,
+  "status_in_source": "not stated",
+  "terms_file": {
+    "access_test/row_05/evidence/hud-govern.pdf": {
+      "decision": "HUD web-policy scope; no click-through accepted",
+      "evidence_receipt": "access_test/row_05/evidence/hud-govern.pdf.json",
+      "sha256": "27a2d9568da1953bcad8347d1ba7a635474bfd075627f595d7f8efe7cf329a9a"
+    },
+    "access_test/row_05/evidence/hud-pub.pdf": {
+      "decision": "Publisher general public-domain notice; no click-through accepted",
+      "evidence_receipt": "access_test/row_05/evidence/hud-pub.pdf.json",
+      "sha256": "a3c7695daad70e117c64d3522fe4855e1689ccde744e7dbe88258e7cecdf12f8"
+    },
+    "collection_records/hrsa-sites/archive-recovery/ia-terms-metadata-response.json": {
+      "decision": "Internet Archive access agreement accepted by Luke under Q-044, owner decision 9efd0b48; not a license to HUD data",
+      "evidence_receipt": "collection_records/hrsa-sites/archive-recovery/ia-terms-metadata.json",
+      "sha256": "b4bceb2d384b79ca841dbf8a0911ca8afbb8fd90838cc1bd721ba8549d97f1ed"
+    }
+  }
+}

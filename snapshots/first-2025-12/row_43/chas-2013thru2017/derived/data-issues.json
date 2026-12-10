@@ -1,0 +1,235 @@
+{
+  "county_code_validation": "st + cnty equals the final five digits of native geoid",
+  "county_rows_by_state_code": {
+    "01": 67,
+    "02": 29,
+    "04": 15,
+    "05": 75,
+    "06": 58,
+    "08": 64,
+    "09": 8,
+    "10": 3,
+    "11": 1,
+    "12": 67,
+    "13": 159,
+    "15": 5,
+    "16": 44,
+    "17": 102,
+    "18": 92,
+    "19": 99,
+    "20": 105,
+    "21": 120,
+    "22": 64,
+    "23": 16,
+    "24": 24,
+    "25": 14,
+    "26": 83,
+    "27": 87,
+    "28": 82,
+    "29": 115,
+    "30": 56,
+    "31": 93,
+    "32": 17,
+    "33": 10,
+    "34": 21,
+    "35": 33,
+    "36": 62,
+    "37": 100,
+    "38": 53,
+    "39": 88,
+    "40": 77,
+    "41": 36,
+    "42": 67,
+    "44": 5,
+    "45": 46,
+    "46": 66,
+    "47": 95,
+    "48": 254,
+    "49": 29,
+    "50": 14,
+    "51": 133,
+    "53": 39,
+    "54": 55,
+    "55": 72,
+    "56": 23,
+    "72": 78
+  },
+  "county_rows_per_table": 3220,
+  "coverage_end": "2017-12-31",
+  "coverage_start": "2013-01-01",
+  "distinct_counties": 3220,
+  "geographic_boundary_vintage": "not stated in bundled notices; no vintage-specific row 1 join asserted",
+  "native_geo_fields": [
+    "source",
+    "sumlevel",
+    "geoid",
+    "name",
+    "st",
+    "cnty"
+  ],
+  "native_geography": "county or county equivalent",
+  "native_time_step": "pooled ACS five-year estimate, not annual or monthly",
+  "nondigit_or_empty_measure_cells": {},
+  "numeric_zero_cells": {
+    "estimate": 3437436,
+    "margin_of_error": 4457
+  },
+  "separate_egis": "The separate HUD eGIS snapshot remains undated; no edition inference or comparison was made.",
+  "state_equivalent_count": 52,
+  "suppression": "The bundled county CSVs supplied no blank or non-digit measure tokens. Published zeros are retained as source strings and do not prove nonsuppression.",
+  "units": "estimates for households or housing units; accompanying margins of error use the same count unit",
+  "workbook_definition_errors": {
+    "T14B_moe1": {
+      "Description 1": {
+        "cached_value": "#REF!",
+        "cell": "C3961",
+        "cell_type": "e",
+        "formula": "CONCATENATE(\"Margin of error for estimate \",#REF!)"
+      }
+    },
+    "T14B_moe10": {
+      "Description 1": {
+        "cached_value": "#REF!",
+        "cell": "C3970",
+        "cell_type": "e",
+        "formula": "CONCATENATE(\"Margin of error for estimate \",#REF!)"
+      }
+    },
+    "T14B_moe11": {
+      "Description 1": {
+        "cached_value": "#REF!",
+        "cell": "C3971",
+        "cell_type": "e",
+        "formula": "CONCATENATE(\"Margin of error for estimate \",#REF!)"
+      }
+    },
+    "T14B_moe12": {
+      "Description 1": {
+        "cached_value": "#REF!",
+        "cell": "C3972",
+        "cell_type": "e",
+        "formula": "CONCATENATE(\"Margin of error for estimate \",#REF!)"
+      }
+    },
+    "T14B_moe13": {
+      "Description 1": {
+        "cached_value": "#REF!",
+        "cell": "C3973",
+        "cell_type": "e",
+        "formula": "CONCATENATE(\"Margin of error for estimate \",#REF!)"
+      }
+    },
+    "T14B_moe14": {
+      "Description 1": {
+        "cached_value": "#REF!",
+        "cell": "C3974",
+        "cell_type": "e",
+        "formula": "CONCATENATE(\"Margin of error for estimate \",#REF!)"
+      }
+    },
+    "T14B_moe15": {
+      "Description 1": {
+        "cached_value": "#REF!",
+        "cell": "C3975",
+        "cell_type": "e",
+        "formula": "CONCATENATE(\"Margin of error for estimate \",#REF!)"
+      }
+    },
+    "T14B_moe16": {
+      "Description 1": {
+        "cached_value": "#REF!",
+        "cell": "C3976",
+        "cell_type": "e",
+        "formula": "CONCATENATE(\"Margin of error for estimate \",#REF!)"
+      }
+    },
+    "T14B_moe17": {
+      "Description 1": {
+        "cached_value": "#REF!",
+        "cell": "C3977",
+        "cell_type": "e",
+        "formula": "CONCATENATE(\"Margin of error for estimate \",#REF!)"
+      }
+    },
+    "T14B_moe18": {
+      "Description 1": {
+        "cached_value": "#REF!",
+        "cell": "C3978",
+        "cell_type": "e",
+        "formula": "CONCATENATE(\"Margin of error for estimate \",#REF!)"
+      }
+    },
+    "T14B_moe19": {
+      "Description 1": {
+        "cached_value": "#REF!",
+        "cell": "C3979",
+        "cell_type": "e",
+        "formula": "CONCATENATE(\"Margin of error for estimate \",#REF!)"
+      }
+    },
+    "T14B_moe2": {
+      "Description 1": {
+        "cached_value": "#REF!",
+        "cell": "C3962",
+        "cell_type": "e",
+        "formula": "CONCATENATE(\"Margin of error for estimate \",#REF!)"
+      }
+    },
+    "T14B_moe3": {
+      "Description 1": {
+        "cached_value": "#REF!",
+        "cell": "C3963",
+        "cell_type": "e",
+        "formula": "CONCATENATE(\"Margin of error for estimate \",#REF!)"
+      }
+    },
+    "T14B_moe4": {
+      "Description 1": {
+        "cached_value": "#REF!",
+        "cell": "C3964",
+        "cell_type": "e",
+        "formula": "CONCATENATE(\"Margin of error for estimate \",#REF!)"
+      }
+    },
+    "T14B_moe5": {
+      "Description 1": {
+        "cached_value": "#REF!",
+        "cell": "C3965",
+        "cell_type": "e",
+        "formula": "CONCATENATE(\"Margin of error for estimate \",#REF!)"
+      }
+    },
+    "T14B_moe6": {
+      "Description 1": {
+        "cached_value": "#REF!",
+        "cell": "C3966",
+        "cell_type": "e",
+        "formula": "CONCATENATE(\"Margin of error for estimate \",#REF!)"
+      }
+    },
+    "T14B_moe7": {
+      "Description 1": {
+        "cached_value": "#REF!",
+        "cell": "C3967",
+        "cell_type": "e",
+        "formula": "CONCATENATE(\"Margin of error for estimate \",#REF!)"
+      }
+    },
+    "T14B_moe8": {
+      "Description 1": {
+        "cached_value": "#REF!",
+        "cell": "C3968",
+        "cell_type": "e",
+        "formula": "CONCATENATE(\"Margin of error for estimate \",#REF!)"
+      }
+    },
+    "T14B_moe9": {
+      "Description 1": {
+        "cached_value": "#REF!",
+        "cell": "C3969",
+        "cell_type": "e",
+        "formula": "CONCATENATE(\"Margin of error for estimate \",#REF!)"
+      }
+    }
+  }
+}

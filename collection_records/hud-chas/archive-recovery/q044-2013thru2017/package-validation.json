@@ -1,0 +1,46 @@
+{
+  "base_head": "046f0952659e2467ec0ff67a8dc6c7abeda5d398",
+  "duplicate_paths_against_current_row_manifest": 0,
+  "exact_capture_memento_header_verified": true,
+  "inventory_all_parquet_hashes_match_parser": true,
+  "new_snapshot_paths": 29,
+  "publisher_terms_files_verified": 3,
+  "receipts": {
+    "available-2013thru2017.json": {
+      "address": "https://archive.org/wayback/available?url=https%3A%2F%2Fwww.huduser.gov%2Fportal%2Fdatasets%2Fcp%2F2013thru2017-050-csv.zip&timestamp=20241113",
+      "byte_count": 327,
+      "complete": true,
+      "error": null,
+      "requested_utc": "2026-12-10T05:02:37.354529+00:00",
+      "status": 200
+    },
+    "chas-county-2013thru2017-get.json": {
+      "address": "https://web.archive.org/web/20220219185615id_/https://www.huduser.gov/portal/datasets/cp/2013thru2017-050-csv.zip",
+      "byte_count": 19350516,
+      "complete": true,
+      "error": null,
+      "requested_utc": "2026-12-10T05:20:48.989874+00:00",
+      "status": 200
+    },
+    "ia-terms-metadata.json": {
+      "address": "https://archive.org/metadata/ia-page-terms",
+      "byte_count": 21345,
+      "complete": true,
+      "error": null,
+      "requested_utc": "2026-12-10T00:07:51.425513+00:00",
+      "status": 200
+    },
+    "robots-wayback.json": {
+      "address": "https://web.archive.org/robots.txt",
+      "byte_count": 146,
+      "complete": true,
+      "error": null,
+      "requested_utc": "2026-12-10T00:05:51.351332+00:00",
+      "status": 404
+    }
+  },
+  "selector_sha256": "56899fabf143cde7a885597f7c57993bce3c225bd12d43946dd29d8a3315e395",
+  "snapshot_bytes": 42765191,
+  "verified_original_bytes": 19350516,
+  "verified_original_sha256": "f9dc0beda076f427713ef58e0e6862ad5335460b866d8c425904684c5662066e"
+}

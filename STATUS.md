@@ -6,7 +6,7 @@ Of 55 selected sources, **15 are Complete, 27 Complete with limitations, 12 In p
 
 ## Action required from Luke
 
-No decision or manual transfer is due. [Q-044](QUESTIONS.md#q-044-ruled) accepts the Internet Archive access agreement for all SubstanceNet queries. The archived 2014–2018 and 2016–2020 HUD county ZIPs and 48 reconstructed tables are registered. The 3,221 separate eGIS features remain undated.
+No decision or manual transfer is due. [Q-044](QUESTIONS.md#q-044-ruled) accepts the Internet Archive access agreement for all SubstanceNet queries. The archived 2013–2017, 2014–2018 and 2016–2020 HUD county ZIPs and 72 reconstructed tables are registered. The 3,221 separate eGIS features remain undated.
 
 Rows 10 and 27 require no owner action. Luke accepted the source-specific Internet Archive agreements in [Q-042](QUESTIONS.md#q-042-ruled) and [Q-043](QUESTIONS.md#q-043-ruled). The December 2022 CDC capture added no missing ending months. The two September 2024 HRSA PDFs are verified but undated.
 
@@ -34,7 +34,7 @@ Row 56: all 600 published 2017 LEHD originals now have reconstructed tables. The
 
 Row 35: verified 116 redundant 2023 files against published Git objects at `ff46eb66`. Removed only those copies, releasing 511,840,256 allocated bytes. All 58 private receipts remain. The volume used 70,006,505,472 bytes with 132,098,105,344 available. Row 47: the [2020–2024 ACS release](https://github.com/LukeJamesMiller/SubstanceNet/releases/tag/first-2025-12-acs-summary-2024) holds three originals in nine assets (12,467,131,251 bytes). Signed-out range and digest checks passed for all nine. Parse the county tables before reclaiming staging.
 
-Row 43: two dated HUD CHAS county archives are registered. The [2014–2018 archive](collection_records/hud-chas/archive-recovery/q044-2014thru2018/IMPORT.md) adds 24 tables with 3,220 county areas each. The 2016–2020 tables have 3,221 areas each. Neither dates the separate eGIS layer. Under Q-044 the selector-scoped CDX request timed out; the 2015–2019 availability and 2017–2021 TimeMap requests returned HTTP 200 with no indexed capture. Use a changed route for those windows. Test the indexed 2013–2017 county ZIP next. No owner action is needed.
+Row 43: three dated HUD CHAS county archives are registered. The [2013–2017 archive](collection_records/hud-chas/archive-recovery/q044-2013thru2017/IMPORT.md) adds 77,280 pooled-period records across 24 tables. The [2014–2018 archive](collection_records/hud-chas/archive-recovery/q044-2014thru2018/IMPORT.md) adds 24 tables with 3,220 county areas each. The 2016–2020 tables have 3,221 areas each. Neither dates the separate eGIS layer. Under Q-044 the selector-scoped CDX request timed out; the 2015–2019 availability and 2017–2021 TimeMap requests returned HTTP 200 with no indexed capture. Use a changed route for those windows. No verified capture for either missing window was obtained in this batch. No owner action is needed.
 
 Row 47: the three 2012–2016 ACS originals and all 6,344 county sequence pairs are on permanent storage. [Reclamation receipt](collection_records/acs-summary-file/reclaimed-2016.json): nine redundant files released 13,614,206,976 allocated bytes. The processing volume used 70,352,527,360 bytes with 131,752,083,456 available. Continue missing study-period editions. Eleven staged originals from other editions were not removed.
 
