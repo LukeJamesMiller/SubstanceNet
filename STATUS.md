@@ -80,22 +80,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261209T232920Z-5be5a609
-- **Updated (UTC):** 2026-12-10T00:14:01.010217+00:00
-- **Completed work units:** 11
+- **Updated (UTC):** 2026-12-10T00:16:18.915110+00:00
+- **Completed work units:** 12
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 11 includes this checkpoint. Earlier publication operations: 13.
+- **Ordinary work published:** The normal checked publication for unit 12 includes this checkpoint. Earlier publication operations: 14.
 - **Run report path:** results/20261209T232920Z-5be5a609.md
-- **Run API estimate:** $22.446867
-- **Project API estimate:** $396.611503
+- **Run API estimate:** $24.167116
+- **Project API estimate:** $398.331751
 
 **Reason**
 
-Reconciled all 329 registered Census county population originals to 595 derived files. The sidecar and manifest hashes agreed, and every expected joint demographic partition was present. One coverage gap remains: the separate Vintage 2020 national totals file with the April 1, 2020 estimate is not registered. No data were downloaded or compared across releases. Committed in 917eea6c.
+Registered six provisional 2025 CDC WONDER exports covering 37,704 county-month rows. Monthly heroin mortality coverage now spans January 2018 through December 2025, with source suppression and explicit zeros preserved. Verified and staged the 2020 Medicare Part D prescriber original: 675,822,659 bytes and 1,255,175 records; it is not yet published. Verified 132 of 600 originals on the unpublished 2019 LEHD draft. Committed the batch at a27f776d.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $77.553133.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $75.832884.
 
 **Next action**
 
-Collect and validate co-est2020.csv through the approved Census bulk route after the active ACS transfer releases the shared host. No owner action is needed.
+Review the completed 2016 ACS archive transfer against its sidecar. Continue the queued 2018 WONDER natural and semisynthetic opioid exports, 2020 Medicare parsing, and next 24 LEHD draft uploads.
 
 <!-- substancenet-supervisor-status:end -->

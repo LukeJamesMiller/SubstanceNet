@@ -387,5 +387,40 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 12,
+    "completed_utc": "2026-12-10T00:16:18.915110+00:00",
+    "status": "continue",
+    "work_category": "mixed",
+    "source_rows": [
+      9,
+      18,
+      56
+    ],
+    "detail": "Registered six provisional 2025 CDC WONDER exports covering 37,704 county-month rows. Monthly heroin mortality coverage now spans January 2018 through December 2025, with source suppression and explicit zeros preserved. Verified and staged the 2020 Medicare Part D prescriber original: 675,822,659 bytes and 1,255,175 records; it is not yet published. Verified 132 of 600 originals on the unpublished 2019 LEHD draft. Committed the batch at a27f776d.",
+    "elapsed_seconds": 135.45,
+    "api_calls": 41,
+    "model_cost_usd": 1.7202482000000001,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 500.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 24.1671157,
+      "project_usd": 398.3317511,
+      "remaining_usd": 75.8328843,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
