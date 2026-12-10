@@ -1,0 +1,37 @@
+{
+  "original": "ky_od_aux_JT03_2018.csv.gz",
+  "source_sha256": "08bf3f507573928939ea70578356520126dec78ae1c04b7b21e4e2314acc4d7b",
+  "reconstructed_csv_sha256": "bcdd918b9eda8808840c603477daf81d0eb6f89c99bdaaab682a0d58cdd942b8",
+  "records": 142592,
+  "fields": [
+    "w_geocode",
+    "h_geocode",
+    "S000",
+    "SA01",
+    "SA02",
+    "SA03",
+    "SE01",
+    "SE02",
+    "SE03",
+    "SI01",
+    "SI02",
+    "SI03",
+    "createdate"
+  ],
+  "native_geography": "directed census tabulation block pair",
+  "workplace": "ky",
+  "year": "2018",
+  "job_type": "JT03",
+  "state_file_part": "aux",
+  "parts": [
+    {
+      "file": "part-0000.parquet",
+      "records": 142592,
+      "bytes": 1034989,
+      "sha256": "f5dd5acebc3ecc123db6ae0fe3f0b27602919ecc7ff54e0f4997c98547c26895"
+    }
+  ],
+  "suppression_markers": 0,
+  "missing_cells": 0,
+  "parser_sha256": "da46d163d36b3283b27ac5615b895b357aa6de7b6daecc46d069a5a3ee989520"
+}
