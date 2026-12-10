@@ -25,7 +25,7 @@
     },
     {
       "database": "D77",
-      "end": "2017-06",
+      "end": "2017-01",
       "frequency": "monthly",
       "group_induced_parent": true,
       "job_id": "D77-2017-drug-and-alcohol-monthly-01",
@@ -37,11 +37,217 @@
       "release_status": "final",
       "start": "2017-01",
       "state": "pending",
-      "underlying": "A,D1,D2,D3,D4"
+      "underlying": "A,D1,D2,D3,D4",
+      "split_reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined",
+      "split_provenance": {
+        "parent_query": {
+          "job_id": "D77-2017-drug-and-alcohol-monthly-01",
+          "database": "D77",
+          "outcome": "drug-and-alcohol",
+          "underlying": "A,D1,D2,D3,D4",
+          "multiple_cause": [],
+          "group_induced_parent": true,
+          "frequency": "monthly",
+          "start": "2017-01",
+          "end": "2017-06",
+          "measures": [
+            "Deaths"
+          ],
+          "release_status": "final"
+        },
+        "parent_query_sha256": "c107c3e98fd857f5711c8aebfb8578e4f19e28c73c78b0fcc4907857537c0c4d",
+        "maximum_months": 1,
+        "reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined"
+      }
     },
     {
       "database": "D77",
-      "end": "2017-12",
+      "end": "2017-02",
+      "frequency": "monthly",
+      "group_induced_parent": true,
+      "job_id": "D77-2017-drug-and-alcohol-monthly-02",
+      "measures": [
+        "Deaths"
+      ],
+      "multiple_cause": [],
+      "outcome": "drug-and-alcohol",
+      "release_status": "final",
+      "start": "2017-02",
+      "state": "pending",
+      "underlying": "A,D1,D2,D3,D4",
+      "split_reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined",
+      "split_provenance": {
+        "parent_query": {
+          "job_id": "D77-2017-drug-and-alcohol-monthly-01",
+          "database": "D77",
+          "outcome": "drug-and-alcohol",
+          "underlying": "A,D1,D2,D3,D4",
+          "multiple_cause": [],
+          "group_induced_parent": true,
+          "frequency": "monthly",
+          "start": "2017-01",
+          "end": "2017-06",
+          "measures": [
+            "Deaths"
+          ],
+          "release_status": "final"
+        },
+        "parent_query_sha256": "c107c3e98fd857f5711c8aebfb8578e4f19e28c73c78b0fcc4907857537c0c4d",
+        "maximum_months": 1,
+        "reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined"
+      }
+    },
+    {
+      "database": "D77",
+      "end": "2017-03",
+      "frequency": "monthly",
+      "group_induced_parent": true,
+      "job_id": "D77-2017-drug-and-alcohol-monthly-03",
+      "measures": [
+        "Deaths"
+      ],
+      "multiple_cause": [],
+      "outcome": "drug-and-alcohol",
+      "release_status": "final",
+      "start": "2017-03",
+      "state": "pending",
+      "underlying": "A,D1,D2,D3,D4",
+      "split_reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined",
+      "split_provenance": {
+        "parent_query": {
+          "job_id": "D77-2017-drug-and-alcohol-monthly-01",
+          "database": "D77",
+          "outcome": "drug-and-alcohol",
+          "underlying": "A,D1,D2,D3,D4",
+          "multiple_cause": [],
+          "group_induced_parent": true,
+          "frequency": "monthly",
+          "start": "2017-01",
+          "end": "2017-06",
+          "measures": [
+            "Deaths"
+          ],
+          "release_status": "final"
+        },
+        "parent_query_sha256": "c107c3e98fd857f5711c8aebfb8578e4f19e28c73c78b0fcc4907857537c0c4d",
+        "maximum_months": 1,
+        "reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined"
+      }
+    },
+    {
+      "database": "D77",
+      "end": "2017-04",
+      "frequency": "monthly",
+      "group_induced_parent": true,
+      "job_id": "D77-2017-drug-and-alcohol-monthly-04",
+      "measures": [
+        "Deaths"
+      ],
+      "multiple_cause": [],
+      "outcome": "drug-and-alcohol",
+      "release_status": "final",
+      "start": "2017-04",
+      "state": "pending",
+      "underlying": "A,D1,D2,D3,D4",
+      "split_reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined",
+      "split_provenance": {
+        "parent_query": {
+          "job_id": "D77-2017-drug-and-alcohol-monthly-01",
+          "database": "D77",
+          "outcome": "drug-and-alcohol",
+          "underlying": "A,D1,D2,D3,D4",
+          "multiple_cause": [],
+          "group_induced_parent": true,
+          "frequency": "monthly",
+          "start": "2017-01",
+          "end": "2017-06",
+          "measures": [
+            "Deaths"
+          ],
+          "release_status": "final"
+        },
+        "parent_query_sha256": "c107c3e98fd857f5711c8aebfb8578e4f19e28c73c78b0fcc4907857537c0c4d",
+        "maximum_months": 1,
+        "reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined"
+      }
+    },
+    {
+      "database": "D77",
+      "end": "2017-05",
+      "frequency": "monthly",
+      "group_induced_parent": true,
+      "job_id": "D77-2017-drug-and-alcohol-monthly-05",
+      "measures": [
+        "Deaths"
+      ],
+      "multiple_cause": [],
+      "outcome": "drug-and-alcohol",
+      "release_status": "final",
+      "start": "2017-05",
+      "state": "pending",
+      "underlying": "A,D1,D2,D3,D4",
+      "split_reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined",
+      "split_provenance": {
+        "parent_query": {
+          "job_id": "D77-2017-drug-and-alcohol-monthly-01",
+          "database": "D77",
+          "outcome": "drug-and-alcohol",
+          "underlying": "A,D1,D2,D3,D4",
+          "multiple_cause": [],
+          "group_induced_parent": true,
+          "frequency": "monthly",
+          "start": "2017-01",
+          "end": "2017-06",
+          "measures": [
+            "Deaths"
+          ],
+          "release_status": "final"
+        },
+        "parent_query_sha256": "c107c3e98fd857f5711c8aebfb8578e4f19e28c73c78b0fcc4907857537c0c4d",
+        "maximum_months": 1,
+        "reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined"
+      }
+    },
+    {
+      "database": "D77",
+      "end": "2017-06",
+      "frequency": "monthly",
+      "group_induced_parent": true,
+      "job_id": "D77-2017-drug-and-alcohol-monthly-06",
+      "measures": [
+        "Deaths"
+      ],
+      "multiple_cause": [],
+      "outcome": "drug-and-alcohol",
+      "release_status": "final",
+      "start": "2017-06",
+      "state": "pending",
+      "underlying": "A,D1,D2,D3,D4",
+      "split_reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined",
+      "split_provenance": {
+        "parent_query": {
+          "job_id": "D77-2017-drug-and-alcohol-monthly-01",
+          "database": "D77",
+          "outcome": "drug-and-alcohol",
+          "underlying": "A,D1,D2,D3,D4",
+          "multiple_cause": [],
+          "group_induced_parent": true,
+          "frequency": "monthly",
+          "start": "2017-01",
+          "end": "2017-06",
+          "measures": [
+            "Deaths"
+          ],
+          "release_status": "final"
+        },
+        "parent_query_sha256": "c107c3e98fd857f5711c8aebfb8578e4f19e28c73c78b0fcc4907857537c0c4d",
+        "maximum_months": 1,
+        "reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined"
+      }
+    },
+    {
+      "database": "D77",
+      "end": "2017-07",
       "frequency": "monthly",
       "group_induced_parent": true,
       "job_id": "D77-2017-drug-and-alcohol-monthly-07",
@@ -53,7 +259,213 @@
       "release_status": "final",
       "start": "2017-07",
       "state": "pending",
-      "underlying": "A,D1,D2,D3,D4"
+      "underlying": "A,D1,D2,D3,D4",
+      "split_reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined",
+      "split_provenance": {
+        "parent_query": {
+          "job_id": "D77-2017-drug-and-alcohol-monthly-07",
+          "database": "D77",
+          "outcome": "drug-and-alcohol",
+          "underlying": "A,D1,D2,D3,D4",
+          "multiple_cause": [],
+          "group_induced_parent": true,
+          "frequency": "monthly",
+          "start": "2017-07",
+          "end": "2017-12",
+          "measures": [
+            "Deaths"
+          ],
+          "release_status": "final"
+        },
+        "parent_query_sha256": "ef763e17bda35377fd44027d85287180e415d2c18bc6027b9f10fddd2e084698",
+        "maximum_months": 1,
+        "reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined"
+      }
+    },
+    {
+      "database": "D77",
+      "end": "2017-08",
+      "frequency": "monthly",
+      "group_induced_parent": true,
+      "job_id": "D77-2017-drug-and-alcohol-monthly-08",
+      "measures": [
+        "Deaths"
+      ],
+      "multiple_cause": [],
+      "outcome": "drug-and-alcohol",
+      "release_status": "final",
+      "start": "2017-08",
+      "state": "pending",
+      "underlying": "A,D1,D2,D3,D4",
+      "split_reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined",
+      "split_provenance": {
+        "parent_query": {
+          "job_id": "D77-2017-drug-and-alcohol-monthly-07",
+          "database": "D77",
+          "outcome": "drug-and-alcohol",
+          "underlying": "A,D1,D2,D3,D4",
+          "multiple_cause": [],
+          "group_induced_parent": true,
+          "frequency": "monthly",
+          "start": "2017-07",
+          "end": "2017-12",
+          "measures": [
+            "Deaths"
+          ],
+          "release_status": "final"
+        },
+        "parent_query_sha256": "ef763e17bda35377fd44027d85287180e415d2c18bc6027b9f10fddd2e084698",
+        "maximum_months": 1,
+        "reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined"
+      }
+    },
+    {
+      "database": "D77",
+      "end": "2017-09",
+      "frequency": "monthly",
+      "group_induced_parent": true,
+      "job_id": "D77-2017-drug-and-alcohol-monthly-09",
+      "measures": [
+        "Deaths"
+      ],
+      "multiple_cause": [],
+      "outcome": "drug-and-alcohol",
+      "release_status": "final",
+      "start": "2017-09",
+      "state": "pending",
+      "underlying": "A,D1,D2,D3,D4",
+      "split_reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined",
+      "split_provenance": {
+        "parent_query": {
+          "job_id": "D77-2017-drug-and-alcohol-monthly-07",
+          "database": "D77",
+          "outcome": "drug-and-alcohol",
+          "underlying": "A,D1,D2,D3,D4",
+          "multiple_cause": [],
+          "group_induced_parent": true,
+          "frequency": "monthly",
+          "start": "2017-07",
+          "end": "2017-12",
+          "measures": [
+            "Deaths"
+          ],
+          "release_status": "final"
+        },
+        "parent_query_sha256": "ef763e17bda35377fd44027d85287180e415d2c18bc6027b9f10fddd2e084698",
+        "maximum_months": 1,
+        "reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined"
+      }
+    },
+    {
+      "database": "D77",
+      "end": "2017-10",
+      "frequency": "monthly",
+      "group_induced_parent": true,
+      "job_id": "D77-2017-drug-and-alcohol-monthly-10",
+      "measures": [
+        "Deaths"
+      ],
+      "multiple_cause": [],
+      "outcome": "drug-and-alcohol",
+      "release_status": "final",
+      "start": "2017-10",
+      "state": "pending",
+      "underlying": "A,D1,D2,D3,D4",
+      "split_reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined",
+      "split_provenance": {
+        "parent_query": {
+          "job_id": "D77-2017-drug-and-alcohol-monthly-07",
+          "database": "D77",
+          "outcome": "drug-and-alcohol",
+          "underlying": "A,D1,D2,D3,D4",
+          "multiple_cause": [],
+          "group_induced_parent": true,
+          "frequency": "monthly",
+          "start": "2017-07",
+          "end": "2017-12",
+          "measures": [
+            "Deaths"
+          ],
+          "release_status": "final"
+        },
+        "parent_query_sha256": "ef763e17bda35377fd44027d85287180e415d2c18bc6027b9f10fddd2e084698",
+        "maximum_months": 1,
+        "reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined"
+      }
+    },
+    {
+      "database": "D77",
+      "end": "2017-11",
+      "frequency": "monthly",
+      "group_induced_parent": true,
+      "job_id": "D77-2017-drug-and-alcohol-monthly-11",
+      "measures": [
+        "Deaths"
+      ],
+      "multiple_cause": [],
+      "outcome": "drug-and-alcohol",
+      "release_status": "final",
+      "start": "2017-11",
+      "state": "pending",
+      "underlying": "A,D1,D2,D3,D4",
+      "split_reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined",
+      "split_provenance": {
+        "parent_query": {
+          "job_id": "D77-2017-drug-and-alcohol-monthly-07",
+          "database": "D77",
+          "outcome": "drug-and-alcohol",
+          "underlying": "A,D1,D2,D3,D4",
+          "multiple_cause": [],
+          "group_induced_parent": true,
+          "frequency": "monthly",
+          "start": "2017-07",
+          "end": "2017-12",
+          "measures": [
+            "Deaths"
+          ],
+          "release_status": "final"
+        },
+        "parent_query_sha256": "ef763e17bda35377fd44027d85287180e415d2c18bc6027b9f10fddd2e084698",
+        "maximum_months": 1,
+        "reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined"
+      }
+    },
+    {
+      "database": "D77",
+      "end": "2017-12",
+      "frequency": "monthly",
+      "group_induced_parent": true,
+      "job_id": "D77-2017-drug-and-alcohol-monthly-12",
+      "measures": [
+        "Deaths"
+      ],
+      "multiple_cause": [],
+      "outcome": "drug-and-alcohol",
+      "release_status": "final",
+      "start": "2017-12",
+      "state": "pending",
+      "underlying": "A,D1,D2,D3,D4",
+      "split_reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined",
+      "split_provenance": {
+        "parent_query": {
+          "job_id": "D77-2017-drug-and-alcohol-monthly-07",
+          "database": "D77",
+          "outcome": "drug-and-alcohol",
+          "underlying": "A,D1,D2,D3,D4",
+          "multiple_cause": [],
+          "group_induced_parent": true,
+          "frequency": "monthly",
+          "start": "2017-07",
+          "end": "2017-12",
+          "measures": [
+            "Deaths"
+          ],
+          "release_status": "final"
+        },
+        "parent_query_sha256": "ef763e17bda35377fd44027d85287180e415d2c18bc6027b9f10fddd2e084698",
+        "maximum_months": 1,
+        "reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined"
+      }
     },
     {
       "database": "D77",
@@ -78,7 +490,7 @@
     },
     {
       "database": "D77",
-      "end": "2017-12",
+      "end": "2017-02",
       "frequency": "monthly",
       "group_induced_parent": false,
       "job_id": "D77-2017-suicide-monthly-01",
@@ -90,7 +502,213 @@
       "release_status": "final",
       "start": "2017-01",
       "state": "pending",
-      "underlying": "Intentional self-harm (suicide)"
+      "underlying": "Intentional self-harm (suicide)",
+      "split_reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined",
+      "split_provenance": {
+        "parent_query": {
+          "job_id": "D77-2017-suicide-monthly-01",
+          "database": "D77",
+          "outcome": "suicide",
+          "underlying": "Intentional self-harm (suicide)",
+          "multiple_cause": [],
+          "group_induced_parent": false,
+          "frequency": "monthly",
+          "start": "2017-01",
+          "end": "2017-12",
+          "measures": [
+            "Deaths"
+          ],
+          "release_status": "final"
+        },
+        "parent_query_sha256": "ac4ec274c67fc68094429762524991b00c78fa269c21bd89676064b158448e58",
+        "maximum_months": 2,
+        "reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined"
+      }
+    },
+    {
+      "database": "D77",
+      "end": "2017-04",
+      "frequency": "monthly",
+      "group_induced_parent": false,
+      "job_id": "D77-2017-suicide-monthly-03",
+      "measures": [
+        "Deaths"
+      ],
+      "multiple_cause": [],
+      "outcome": "suicide",
+      "release_status": "final",
+      "start": "2017-03",
+      "state": "pending",
+      "underlying": "Intentional self-harm (suicide)",
+      "split_reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined",
+      "split_provenance": {
+        "parent_query": {
+          "job_id": "D77-2017-suicide-monthly-01",
+          "database": "D77",
+          "outcome": "suicide",
+          "underlying": "Intentional self-harm (suicide)",
+          "multiple_cause": [],
+          "group_induced_parent": false,
+          "frequency": "monthly",
+          "start": "2017-01",
+          "end": "2017-12",
+          "measures": [
+            "Deaths"
+          ],
+          "release_status": "final"
+        },
+        "parent_query_sha256": "ac4ec274c67fc68094429762524991b00c78fa269c21bd89676064b158448e58",
+        "maximum_months": 2,
+        "reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined"
+      }
+    },
+    {
+      "database": "D77",
+      "end": "2017-06",
+      "frequency": "monthly",
+      "group_induced_parent": false,
+      "job_id": "D77-2017-suicide-monthly-05",
+      "measures": [
+        "Deaths"
+      ],
+      "multiple_cause": [],
+      "outcome": "suicide",
+      "release_status": "final",
+      "start": "2017-05",
+      "state": "pending",
+      "underlying": "Intentional self-harm (suicide)",
+      "split_reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined",
+      "split_provenance": {
+        "parent_query": {
+          "job_id": "D77-2017-suicide-monthly-01",
+          "database": "D77",
+          "outcome": "suicide",
+          "underlying": "Intentional self-harm (suicide)",
+          "multiple_cause": [],
+          "group_induced_parent": false,
+          "frequency": "monthly",
+          "start": "2017-01",
+          "end": "2017-12",
+          "measures": [
+            "Deaths"
+          ],
+          "release_status": "final"
+        },
+        "parent_query_sha256": "ac4ec274c67fc68094429762524991b00c78fa269c21bd89676064b158448e58",
+        "maximum_months": 2,
+        "reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined"
+      }
+    },
+    {
+      "database": "D77",
+      "end": "2017-08",
+      "frequency": "monthly",
+      "group_induced_parent": false,
+      "job_id": "D77-2017-suicide-monthly-07",
+      "measures": [
+        "Deaths"
+      ],
+      "multiple_cause": [],
+      "outcome": "suicide",
+      "release_status": "final",
+      "start": "2017-07",
+      "state": "pending",
+      "underlying": "Intentional self-harm (suicide)",
+      "split_reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined",
+      "split_provenance": {
+        "parent_query": {
+          "job_id": "D77-2017-suicide-monthly-01",
+          "database": "D77",
+          "outcome": "suicide",
+          "underlying": "Intentional self-harm (suicide)",
+          "multiple_cause": [],
+          "group_induced_parent": false,
+          "frequency": "monthly",
+          "start": "2017-01",
+          "end": "2017-12",
+          "measures": [
+            "Deaths"
+          ],
+          "release_status": "final"
+        },
+        "parent_query_sha256": "ac4ec274c67fc68094429762524991b00c78fa269c21bd89676064b158448e58",
+        "maximum_months": 2,
+        "reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined"
+      }
+    },
+    {
+      "database": "D77",
+      "end": "2017-10",
+      "frequency": "monthly",
+      "group_induced_parent": false,
+      "job_id": "D77-2017-suicide-monthly-09",
+      "measures": [
+        "Deaths"
+      ],
+      "multiple_cause": [],
+      "outcome": "suicide",
+      "release_status": "final",
+      "start": "2017-09",
+      "state": "pending",
+      "underlying": "Intentional self-harm (suicide)",
+      "split_reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined",
+      "split_provenance": {
+        "parent_query": {
+          "job_id": "D77-2017-suicide-monthly-01",
+          "database": "D77",
+          "outcome": "suicide",
+          "underlying": "Intentional self-harm (suicide)",
+          "multiple_cause": [],
+          "group_induced_parent": false,
+          "frequency": "monthly",
+          "start": "2017-01",
+          "end": "2017-12",
+          "measures": [
+            "Deaths"
+          ],
+          "release_status": "final"
+        },
+        "parent_query_sha256": "ac4ec274c67fc68094429762524991b00c78fa269c21bd89676064b158448e58",
+        "maximum_months": 2,
+        "reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined"
+      }
+    },
+    {
+      "database": "D77",
+      "end": "2017-12",
+      "frequency": "monthly",
+      "group_induced_parent": false,
+      "job_id": "D77-2017-suicide-monthly-11",
+      "measures": [
+        "Deaths"
+      ],
+      "multiple_cause": [],
+      "outcome": "suicide",
+      "release_status": "final",
+      "start": "2017-11",
+      "state": "pending",
+      "underlying": "Intentional self-harm (suicide)",
+      "split_reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined",
+      "split_provenance": {
+        "parent_query": {
+          "job_id": "D77-2017-suicide-monthly-01",
+          "database": "D77",
+          "outcome": "suicide",
+          "underlying": "Intentional self-harm (suicide)",
+          "multiple_cause": [],
+          "group_induced_parent": false,
+          "frequency": "monthly",
+          "start": "2017-01",
+          "end": "2017-12",
+          "measures": [
+            "Deaths"
+          ],
+          "release_status": "final"
+        },
+        "parent_query_sha256": "ac4ec274c67fc68094429762524991b00c78fa269c21bd89676064b158448e58",
+        "maximum_months": 2,
+        "reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined"
+      }
     },
     {
       "database": "D77",
@@ -122,7 +740,7 @@
     },
     {
       "database": "D77",
-      "end": "2017-12",
+      "end": "2017-02",
       "frequency": "monthly",
       "group_induced_parent": false,
       "job_id": "D77-2017-any-opioid-monthly-01",
@@ -141,7 +759,290 @@
       "release_status": "final",
       "start": "2017-01",
       "state": "pending",
-      "underlying": "D1,D2,D3,D4"
+      "underlying": "D1,D2,D3,D4",
+      "split_reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined",
+      "split_provenance": {
+        "parent_query": {
+          "job_id": "D77-2017-any-opioid-monthly-01",
+          "database": "D77",
+          "outcome": "any-opioid",
+          "underlying": "D1,D2,D3,D4",
+          "multiple_cause": [
+            "T40.0",
+            "T40.1",
+            "T40.2",
+            "T40.3",
+            "T40.4",
+            "T40.6"
+          ],
+          "group_induced_parent": false,
+          "frequency": "monthly",
+          "start": "2017-01",
+          "end": "2017-12",
+          "measures": [
+            "Deaths"
+          ],
+          "release_status": "final"
+        },
+        "parent_query_sha256": "f138542b0af54290a2bb5c78037e7eee8fbbe75018915e51cfa48cd47b2b8ed9",
+        "maximum_months": 2,
+        "reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined"
+      }
+    },
+    {
+      "database": "D77",
+      "end": "2017-04",
+      "frequency": "monthly",
+      "group_induced_parent": false,
+      "job_id": "D77-2017-any-opioid-monthly-03",
+      "measures": [
+        "Deaths"
+      ],
+      "multiple_cause": [
+        "T40.0",
+        "T40.1",
+        "T40.2",
+        "T40.3",
+        "T40.4",
+        "T40.6"
+      ],
+      "outcome": "any-opioid",
+      "release_status": "final",
+      "start": "2017-03",
+      "state": "pending",
+      "underlying": "D1,D2,D3,D4",
+      "split_reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined",
+      "split_provenance": {
+        "parent_query": {
+          "job_id": "D77-2017-any-opioid-monthly-01",
+          "database": "D77",
+          "outcome": "any-opioid",
+          "underlying": "D1,D2,D3,D4",
+          "multiple_cause": [
+            "T40.0",
+            "T40.1",
+            "T40.2",
+            "T40.3",
+            "T40.4",
+            "T40.6"
+          ],
+          "group_induced_parent": false,
+          "frequency": "monthly",
+          "start": "2017-01",
+          "end": "2017-12",
+          "measures": [
+            "Deaths"
+          ],
+          "release_status": "final"
+        },
+        "parent_query_sha256": "f138542b0af54290a2bb5c78037e7eee8fbbe75018915e51cfa48cd47b2b8ed9",
+        "maximum_months": 2,
+        "reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined"
+      }
+    },
+    {
+      "database": "D77",
+      "end": "2017-06",
+      "frequency": "monthly",
+      "group_induced_parent": false,
+      "job_id": "D77-2017-any-opioid-monthly-05",
+      "measures": [
+        "Deaths"
+      ],
+      "multiple_cause": [
+        "T40.0",
+        "T40.1",
+        "T40.2",
+        "T40.3",
+        "T40.4",
+        "T40.6"
+      ],
+      "outcome": "any-opioid",
+      "release_status": "final",
+      "start": "2017-05",
+      "state": "pending",
+      "underlying": "D1,D2,D3,D4",
+      "split_reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined",
+      "split_provenance": {
+        "parent_query": {
+          "job_id": "D77-2017-any-opioid-monthly-01",
+          "database": "D77",
+          "outcome": "any-opioid",
+          "underlying": "D1,D2,D3,D4",
+          "multiple_cause": [
+            "T40.0",
+            "T40.1",
+            "T40.2",
+            "T40.3",
+            "T40.4",
+            "T40.6"
+          ],
+          "group_induced_parent": false,
+          "frequency": "monthly",
+          "start": "2017-01",
+          "end": "2017-12",
+          "measures": [
+            "Deaths"
+          ],
+          "release_status": "final"
+        },
+        "parent_query_sha256": "f138542b0af54290a2bb5c78037e7eee8fbbe75018915e51cfa48cd47b2b8ed9",
+        "maximum_months": 2,
+        "reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined"
+      }
+    },
+    {
+      "database": "D77",
+      "end": "2017-08",
+      "frequency": "monthly",
+      "group_induced_parent": false,
+      "job_id": "D77-2017-any-opioid-monthly-07",
+      "measures": [
+        "Deaths"
+      ],
+      "multiple_cause": [
+        "T40.0",
+        "T40.1",
+        "T40.2",
+        "T40.3",
+        "T40.4",
+        "T40.6"
+      ],
+      "outcome": "any-opioid",
+      "release_status": "final",
+      "start": "2017-07",
+      "state": "pending",
+      "underlying": "D1,D2,D3,D4",
+      "split_reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined",
+      "split_provenance": {
+        "parent_query": {
+          "job_id": "D77-2017-any-opioid-monthly-01",
+          "database": "D77",
+          "outcome": "any-opioid",
+          "underlying": "D1,D2,D3,D4",
+          "multiple_cause": [
+            "T40.0",
+            "T40.1",
+            "T40.2",
+            "T40.3",
+            "T40.4",
+            "T40.6"
+          ],
+          "group_induced_parent": false,
+          "frequency": "monthly",
+          "start": "2017-01",
+          "end": "2017-12",
+          "measures": [
+            "Deaths"
+          ],
+          "release_status": "final"
+        },
+        "parent_query_sha256": "f138542b0af54290a2bb5c78037e7eee8fbbe75018915e51cfa48cd47b2b8ed9",
+        "maximum_months": 2,
+        "reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined"
+      }
+    },
+    {
+      "database": "D77",
+      "end": "2017-10",
+      "frequency": "monthly",
+      "group_induced_parent": false,
+      "job_id": "D77-2017-any-opioid-monthly-09",
+      "measures": [
+        "Deaths"
+      ],
+      "multiple_cause": [
+        "T40.0",
+        "T40.1",
+        "T40.2",
+        "T40.3",
+        "T40.4",
+        "T40.6"
+      ],
+      "outcome": "any-opioid",
+      "release_status": "final",
+      "start": "2017-09",
+      "state": "pending",
+      "underlying": "D1,D2,D3,D4",
+      "split_reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined",
+      "split_provenance": {
+        "parent_query": {
+          "job_id": "D77-2017-any-opioid-monthly-01",
+          "database": "D77",
+          "outcome": "any-opioid",
+          "underlying": "D1,D2,D3,D4",
+          "multiple_cause": [
+            "T40.0",
+            "T40.1",
+            "T40.2",
+            "T40.3",
+            "T40.4",
+            "T40.6"
+          ],
+          "group_induced_parent": false,
+          "frequency": "monthly",
+          "start": "2017-01",
+          "end": "2017-12",
+          "measures": [
+            "Deaths"
+          ],
+          "release_status": "final"
+        },
+        "parent_query_sha256": "f138542b0af54290a2bb5c78037e7eee8fbbe75018915e51cfa48cd47b2b8ed9",
+        "maximum_months": 2,
+        "reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined"
+      }
+    },
+    {
+      "database": "D77",
+      "end": "2017-12",
+      "frequency": "monthly",
+      "group_induced_parent": false,
+      "job_id": "D77-2017-any-opioid-monthly-11",
+      "measures": [
+        "Deaths"
+      ],
+      "multiple_cause": [
+        "T40.0",
+        "T40.1",
+        "T40.2",
+        "T40.3",
+        "T40.4",
+        "T40.6"
+      ],
+      "outcome": "any-opioid",
+      "release_status": "final",
+      "start": "2017-11",
+      "state": "pending",
+      "underlying": "D1,D2,D3,D4",
+      "split_reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined",
+      "split_provenance": {
+        "parent_query": {
+          "job_id": "D77-2017-any-opioid-monthly-01",
+          "database": "D77",
+          "outcome": "any-opioid",
+          "underlying": "D1,D2,D3,D4",
+          "multiple_cause": [
+            "T40.0",
+            "T40.1",
+            "T40.2",
+            "T40.3",
+            "T40.4",
+            "T40.6"
+          ],
+          "group_induced_parent": false,
+          "frequency": "monthly",
+          "start": "2017-01",
+          "end": "2017-12",
+          "measures": [
+            "Deaths"
+          ],
+          "release_status": "final"
+        },
+        "parent_query_sha256": "f138542b0af54290a2bb5c78037e7eee8fbbe75018915e51cfa48cd47b2b8ed9",
+        "maximum_months": 2,
+        "reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined"
+      }
     },
     {
       "database": "D77",
@@ -168,7 +1069,7 @@
     },
     {
       "database": "D77",
-      "end": "2017-12",
+      "end": "2017-02",
       "frequency": "monthly",
       "group_induced_parent": false,
       "job_id": "D77-2017-heroin-monthly-01",
@@ -182,7 +1083,235 @@
       "release_status": "final",
       "start": "2017-01",
       "state": "pending",
-      "underlying": "D1,D2,D3,D4"
+      "underlying": "D1,D2,D3,D4",
+      "split_reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined",
+      "split_provenance": {
+        "parent_query": {
+          "job_id": "D77-2017-heroin-monthly-01",
+          "database": "D77",
+          "outcome": "heroin",
+          "underlying": "D1,D2,D3,D4",
+          "multiple_cause": [
+            "T40.1"
+          ],
+          "group_induced_parent": false,
+          "frequency": "monthly",
+          "start": "2017-01",
+          "end": "2017-12",
+          "measures": [
+            "Deaths"
+          ],
+          "release_status": "final"
+        },
+        "parent_query_sha256": "21b464f2b673002b9e4ef817989d98604425ff40dea5fdad18b556875727f447",
+        "maximum_months": 2,
+        "reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined"
+      }
+    },
+    {
+      "database": "D77",
+      "end": "2017-04",
+      "frequency": "monthly",
+      "group_induced_parent": false,
+      "job_id": "D77-2017-heroin-monthly-03",
+      "measures": [
+        "Deaths"
+      ],
+      "multiple_cause": [
+        "T40.1"
+      ],
+      "outcome": "heroin",
+      "release_status": "final",
+      "start": "2017-03",
+      "state": "pending",
+      "underlying": "D1,D2,D3,D4",
+      "split_reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined",
+      "split_provenance": {
+        "parent_query": {
+          "job_id": "D77-2017-heroin-monthly-01",
+          "database": "D77",
+          "outcome": "heroin",
+          "underlying": "D1,D2,D3,D4",
+          "multiple_cause": [
+            "T40.1"
+          ],
+          "group_induced_parent": false,
+          "frequency": "monthly",
+          "start": "2017-01",
+          "end": "2017-12",
+          "measures": [
+            "Deaths"
+          ],
+          "release_status": "final"
+        },
+        "parent_query_sha256": "21b464f2b673002b9e4ef817989d98604425ff40dea5fdad18b556875727f447",
+        "maximum_months": 2,
+        "reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined"
+      }
+    },
+    {
+      "database": "D77",
+      "end": "2017-06",
+      "frequency": "monthly",
+      "group_induced_parent": false,
+      "job_id": "D77-2017-heroin-monthly-05",
+      "measures": [
+        "Deaths"
+      ],
+      "multiple_cause": [
+        "T40.1"
+      ],
+      "outcome": "heroin",
+      "release_status": "final",
+      "start": "2017-05",
+      "state": "pending",
+      "underlying": "D1,D2,D3,D4",
+      "split_reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined",
+      "split_provenance": {
+        "parent_query": {
+          "job_id": "D77-2017-heroin-monthly-01",
+          "database": "D77",
+          "outcome": "heroin",
+          "underlying": "D1,D2,D3,D4",
+          "multiple_cause": [
+            "T40.1"
+          ],
+          "group_induced_parent": false,
+          "frequency": "monthly",
+          "start": "2017-01",
+          "end": "2017-12",
+          "measures": [
+            "Deaths"
+          ],
+          "release_status": "final"
+        },
+        "parent_query_sha256": "21b464f2b673002b9e4ef817989d98604425ff40dea5fdad18b556875727f447",
+        "maximum_months": 2,
+        "reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined"
+      }
+    },
+    {
+      "database": "D77",
+      "end": "2017-08",
+      "frequency": "monthly",
+      "group_induced_parent": false,
+      "job_id": "D77-2017-heroin-monthly-07",
+      "measures": [
+        "Deaths"
+      ],
+      "multiple_cause": [
+        "T40.1"
+      ],
+      "outcome": "heroin",
+      "release_status": "final",
+      "start": "2017-07",
+      "state": "pending",
+      "underlying": "D1,D2,D3,D4",
+      "split_reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined",
+      "split_provenance": {
+        "parent_query": {
+          "job_id": "D77-2017-heroin-monthly-01",
+          "database": "D77",
+          "outcome": "heroin",
+          "underlying": "D1,D2,D3,D4",
+          "multiple_cause": [
+            "T40.1"
+          ],
+          "group_induced_parent": false,
+          "frequency": "monthly",
+          "start": "2017-01",
+          "end": "2017-12",
+          "measures": [
+            "Deaths"
+          ],
+          "release_status": "final"
+        },
+        "parent_query_sha256": "21b464f2b673002b9e4ef817989d98604425ff40dea5fdad18b556875727f447",
+        "maximum_months": 2,
+        "reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined"
+      }
+    },
+    {
+      "database": "D77",
+      "end": "2017-10",
+      "frequency": "monthly",
+      "group_induced_parent": false,
+      "job_id": "D77-2017-heroin-monthly-09",
+      "measures": [
+        "Deaths"
+      ],
+      "multiple_cause": [
+        "T40.1"
+      ],
+      "outcome": "heroin",
+      "release_status": "final",
+      "start": "2017-09",
+      "state": "pending",
+      "underlying": "D1,D2,D3,D4",
+      "split_reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined",
+      "split_provenance": {
+        "parent_query": {
+          "job_id": "D77-2017-heroin-monthly-01",
+          "database": "D77",
+          "outcome": "heroin",
+          "underlying": "D1,D2,D3,D4",
+          "multiple_cause": [
+            "T40.1"
+          ],
+          "group_induced_parent": false,
+          "frequency": "monthly",
+          "start": "2017-01",
+          "end": "2017-12",
+          "measures": [
+            "Deaths"
+          ],
+          "release_status": "final"
+        },
+        "parent_query_sha256": "21b464f2b673002b9e4ef817989d98604425ff40dea5fdad18b556875727f447",
+        "maximum_months": 2,
+        "reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined"
+      }
+    },
+    {
+      "database": "D77",
+      "end": "2017-12",
+      "frequency": "monthly",
+      "group_induced_parent": false,
+      "job_id": "D77-2017-heroin-monthly-11",
+      "measures": [
+        "Deaths"
+      ],
+      "multiple_cause": [
+        "T40.1"
+      ],
+      "outcome": "heroin",
+      "release_status": "final",
+      "start": "2017-11",
+      "state": "pending",
+      "underlying": "D1,D2,D3,D4",
+      "split_reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined",
+      "split_provenance": {
+        "parent_query": {
+          "job_id": "D77-2017-heroin-monthly-01",
+          "database": "D77",
+          "outcome": "heroin",
+          "underlying": "D1,D2,D3,D4",
+          "multiple_cause": [
+            "T40.1"
+          ],
+          "group_induced_parent": false,
+          "frequency": "monthly",
+          "start": "2017-01",
+          "end": "2017-12",
+          "measures": [
+            "Deaths"
+          ],
+          "release_status": "final"
+        },
+        "parent_query_sha256": "21b464f2b673002b9e4ef817989d98604425ff40dea5fdad18b556875727f447",
+        "maximum_months": 2,
+        "reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined"
+      }
     },
     {
       "database": "D77",
@@ -209,7 +1338,7 @@
     },
     {
       "database": "D77",
-      "end": "2017-12",
+      "end": "2017-02",
       "frequency": "monthly",
       "group_induced_parent": false,
       "job_id": "D77-2017-natural-semisynthetic-monthly-01",
@@ -223,7 +1352,235 @@
       "release_status": "final",
       "start": "2017-01",
       "state": "pending",
-      "underlying": "D1,D2,D3,D4"
+      "underlying": "D1,D2,D3,D4",
+      "split_reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined",
+      "split_provenance": {
+        "parent_query": {
+          "job_id": "D77-2017-natural-semisynthetic-monthly-01",
+          "database": "D77",
+          "outcome": "natural-semisynthetic",
+          "underlying": "D1,D2,D3,D4",
+          "multiple_cause": [
+            "T40.2"
+          ],
+          "group_induced_parent": false,
+          "frequency": "monthly",
+          "start": "2017-01",
+          "end": "2017-12",
+          "measures": [
+            "Deaths"
+          ],
+          "release_status": "final"
+        },
+        "parent_query_sha256": "cf776d3777d9a38b896ff569ea0c12fd1f9718fc5fc5cac2c14a69424e81425d",
+        "maximum_months": 2,
+        "reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined"
+      }
+    },
+    {
+      "database": "D77",
+      "end": "2017-04",
+      "frequency": "monthly",
+      "group_induced_parent": false,
+      "job_id": "D77-2017-natural-semisynthetic-monthly-03",
+      "measures": [
+        "Deaths"
+      ],
+      "multiple_cause": [
+        "T40.2"
+      ],
+      "outcome": "natural-semisynthetic",
+      "release_status": "final",
+      "start": "2017-03",
+      "state": "pending",
+      "underlying": "D1,D2,D3,D4",
+      "split_reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined",
+      "split_provenance": {
+        "parent_query": {
+          "job_id": "D77-2017-natural-semisynthetic-monthly-01",
+          "database": "D77",
+          "outcome": "natural-semisynthetic",
+          "underlying": "D1,D2,D3,D4",
+          "multiple_cause": [
+            "T40.2"
+          ],
+          "group_induced_parent": false,
+          "frequency": "monthly",
+          "start": "2017-01",
+          "end": "2017-12",
+          "measures": [
+            "Deaths"
+          ],
+          "release_status": "final"
+        },
+        "parent_query_sha256": "cf776d3777d9a38b896ff569ea0c12fd1f9718fc5fc5cac2c14a69424e81425d",
+        "maximum_months": 2,
+        "reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined"
+      }
+    },
+    {
+      "database": "D77",
+      "end": "2017-06",
+      "frequency": "monthly",
+      "group_induced_parent": false,
+      "job_id": "D77-2017-natural-semisynthetic-monthly-05",
+      "measures": [
+        "Deaths"
+      ],
+      "multiple_cause": [
+        "T40.2"
+      ],
+      "outcome": "natural-semisynthetic",
+      "release_status": "final",
+      "start": "2017-05",
+      "state": "pending",
+      "underlying": "D1,D2,D3,D4",
+      "split_reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined",
+      "split_provenance": {
+        "parent_query": {
+          "job_id": "D77-2017-natural-semisynthetic-monthly-01",
+          "database": "D77",
+          "outcome": "natural-semisynthetic",
+          "underlying": "D1,D2,D3,D4",
+          "multiple_cause": [
+            "T40.2"
+          ],
+          "group_induced_parent": false,
+          "frequency": "monthly",
+          "start": "2017-01",
+          "end": "2017-12",
+          "measures": [
+            "Deaths"
+          ],
+          "release_status": "final"
+        },
+        "parent_query_sha256": "cf776d3777d9a38b896ff569ea0c12fd1f9718fc5fc5cac2c14a69424e81425d",
+        "maximum_months": 2,
+        "reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined"
+      }
+    },
+    {
+      "database": "D77",
+      "end": "2017-08",
+      "frequency": "monthly",
+      "group_induced_parent": false,
+      "job_id": "D77-2017-natural-semisynthetic-monthly-07",
+      "measures": [
+        "Deaths"
+      ],
+      "multiple_cause": [
+        "T40.2"
+      ],
+      "outcome": "natural-semisynthetic",
+      "release_status": "final",
+      "start": "2017-07",
+      "state": "pending",
+      "underlying": "D1,D2,D3,D4",
+      "split_reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined",
+      "split_provenance": {
+        "parent_query": {
+          "job_id": "D77-2017-natural-semisynthetic-monthly-01",
+          "database": "D77",
+          "outcome": "natural-semisynthetic",
+          "underlying": "D1,D2,D3,D4",
+          "multiple_cause": [
+            "T40.2"
+          ],
+          "group_induced_parent": false,
+          "frequency": "monthly",
+          "start": "2017-01",
+          "end": "2017-12",
+          "measures": [
+            "Deaths"
+          ],
+          "release_status": "final"
+        },
+        "parent_query_sha256": "cf776d3777d9a38b896ff569ea0c12fd1f9718fc5fc5cac2c14a69424e81425d",
+        "maximum_months": 2,
+        "reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined"
+      }
+    },
+    {
+      "database": "D77",
+      "end": "2017-10",
+      "frequency": "monthly",
+      "group_induced_parent": false,
+      "job_id": "D77-2017-natural-semisynthetic-monthly-09",
+      "measures": [
+        "Deaths"
+      ],
+      "multiple_cause": [
+        "T40.2"
+      ],
+      "outcome": "natural-semisynthetic",
+      "release_status": "final",
+      "start": "2017-09",
+      "state": "pending",
+      "underlying": "D1,D2,D3,D4",
+      "split_reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined",
+      "split_provenance": {
+        "parent_query": {
+          "job_id": "D77-2017-natural-semisynthetic-monthly-01",
+          "database": "D77",
+          "outcome": "natural-semisynthetic",
+          "underlying": "D1,D2,D3,D4",
+          "multiple_cause": [
+            "T40.2"
+          ],
+          "group_induced_parent": false,
+          "frequency": "monthly",
+          "start": "2017-01",
+          "end": "2017-12",
+          "measures": [
+            "Deaths"
+          ],
+          "release_status": "final"
+        },
+        "parent_query_sha256": "cf776d3777d9a38b896ff569ea0c12fd1f9718fc5fc5cac2c14a69424e81425d",
+        "maximum_months": 2,
+        "reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined"
+      }
+    },
+    {
+      "database": "D77",
+      "end": "2017-12",
+      "frequency": "monthly",
+      "group_induced_parent": false,
+      "job_id": "D77-2017-natural-semisynthetic-monthly-11",
+      "measures": [
+        "Deaths"
+      ],
+      "multiple_cause": [
+        "T40.2"
+      ],
+      "outcome": "natural-semisynthetic",
+      "release_status": "final",
+      "start": "2017-11",
+      "state": "pending",
+      "underlying": "D1,D2,D3,D4",
+      "split_reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined",
+      "split_provenance": {
+        "parent_query": {
+          "job_id": "D77-2017-natural-semisynthetic-monthly-01",
+          "database": "D77",
+          "outcome": "natural-semisynthetic",
+          "underlying": "D1,D2,D3,D4",
+          "multiple_cause": [
+            "T40.2"
+          ],
+          "group_induced_parent": false,
+          "frequency": "monthly",
+          "start": "2017-01",
+          "end": "2017-12",
+          "measures": [
+            "Deaths"
+          ],
+          "release_status": "final"
+        },
+        "parent_query_sha256": "cf776d3777d9a38b896ff569ea0c12fd1f9718fc5fc5cac2c14a69424e81425d",
+        "maximum_months": 2,
+        "reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined"
+      }
     },
     {
       "database": "D77",
@@ -250,7 +1607,7 @@
     },
     {
       "database": "D77",
-      "end": "2017-12",
+      "end": "2017-02",
       "frequency": "monthly",
       "group_induced_parent": false,
       "job_id": "D77-2017-methadone-monthly-01",
@@ -264,7 +1621,235 @@
       "release_status": "final",
       "start": "2017-01",
       "state": "pending",
-      "underlying": "D1,D2,D3,D4"
+      "underlying": "D1,D2,D3,D4",
+      "split_reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined",
+      "split_provenance": {
+        "parent_query": {
+          "job_id": "D77-2017-methadone-monthly-01",
+          "database": "D77",
+          "outcome": "methadone",
+          "underlying": "D1,D2,D3,D4",
+          "multiple_cause": [
+            "T40.3"
+          ],
+          "group_induced_parent": false,
+          "frequency": "monthly",
+          "start": "2017-01",
+          "end": "2017-12",
+          "measures": [
+            "Deaths"
+          ],
+          "release_status": "final"
+        },
+        "parent_query_sha256": "f88a94f44f93ad885fb7c9b65b5a1e6428ff7a8513df72e1a50cd15b6c4a04cc",
+        "maximum_months": 2,
+        "reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined"
+      }
+    },
+    {
+      "database": "D77",
+      "end": "2017-04",
+      "frequency": "monthly",
+      "group_induced_parent": false,
+      "job_id": "D77-2017-methadone-monthly-03",
+      "measures": [
+        "Deaths"
+      ],
+      "multiple_cause": [
+        "T40.3"
+      ],
+      "outcome": "methadone",
+      "release_status": "final",
+      "start": "2017-03",
+      "state": "pending",
+      "underlying": "D1,D2,D3,D4",
+      "split_reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined",
+      "split_provenance": {
+        "parent_query": {
+          "job_id": "D77-2017-methadone-monthly-01",
+          "database": "D77",
+          "outcome": "methadone",
+          "underlying": "D1,D2,D3,D4",
+          "multiple_cause": [
+            "T40.3"
+          ],
+          "group_induced_parent": false,
+          "frequency": "monthly",
+          "start": "2017-01",
+          "end": "2017-12",
+          "measures": [
+            "Deaths"
+          ],
+          "release_status": "final"
+        },
+        "parent_query_sha256": "f88a94f44f93ad885fb7c9b65b5a1e6428ff7a8513df72e1a50cd15b6c4a04cc",
+        "maximum_months": 2,
+        "reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined"
+      }
+    },
+    {
+      "database": "D77",
+      "end": "2017-06",
+      "frequency": "monthly",
+      "group_induced_parent": false,
+      "job_id": "D77-2017-methadone-monthly-05",
+      "measures": [
+        "Deaths"
+      ],
+      "multiple_cause": [
+        "T40.3"
+      ],
+      "outcome": "methadone",
+      "release_status": "final",
+      "start": "2017-05",
+      "state": "pending",
+      "underlying": "D1,D2,D3,D4",
+      "split_reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined",
+      "split_provenance": {
+        "parent_query": {
+          "job_id": "D77-2017-methadone-monthly-01",
+          "database": "D77",
+          "outcome": "methadone",
+          "underlying": "D1,D2,D3,D4",
+          "multiple_cause": [
+            "T40.3"
+          ],
+          "group_induced_parent": false,
+          "frequency": "monthly",
+          "start": "2017-01",
+          "end": "2017-12",
+          "measures": [
+            "Deaths"
+          ],
+          "release_status": "final"
+        },
+        "parent_query_sha256": "f88a94f44f93ad885fb7c9b65b5a1e6428ff7a8513df72e1a50cd15b6c4a04cc",
+        "maximum_months": 2,
+        "reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined"
+      }
+    },
+    {
+      "database": "D77",
+      "end": "2017-08",
+      "frequency": "monthly",
+      "group_induced_parent": false,
+      "job_id": "D77-2017-methadone-monthly-07",
+      "measures": [
+        "Deaths"
+      ],
+      "multiple_cause": [
+        "T40.3"
+      ],
+      "outcome": "methadone",
+      "release_status": "final",
+      "start": "2017-07",
+      "state": "pending",
+      "underlying": "D1,D2,D3,D4",
+      "split_reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined",
+      "split_provenance": {
+        "parent_query": {
+          "job_id": "D77-2017-methadone-monthly-01",
+          "database": "D77",
+          "outcome": "methadone",
+          "underlying": "D1,D2,D3,D4",
+          "multiple_cause": [
+            "T40.3"
+          ],
+          "group_induced_parent": false,
+          "frequency": "monthly",
+          "start": "2017-01",
+          "end": "2017-12",
+          "measures": [
+            "Deaths"
+          ],
+          "release_status": "final"
+        },
+        "parent_query_sha256": "f88a94f44f93ad885fb7c9b65b5a1e6428ff7a8513df72e1a50cd15b6c4a04cc",
+        "maximum_months": 2,
+        "reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined"
+      }
+    },
+    {
+      "database": "D77",
+      "end": "2017-10",
+      "frequency": "monthly",
+      "group_induced_parent": false,
+      "job_id": "D77-2017-methadone-monthly-09",
+      "measures": [
+        "Deaths"
+      ],
+      "multiple_cause": [
+        "T40.3"
+      ],
+      "outcome": "methadone",
+      "release_status": "final",
+      "start": "2017-09",
+      "state": "pending",
+      "underlying": "D1,D2,D3,D4",
+      "split_reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined",
+      "split_provenance": {
+        "parent_query": {
+          "job_id": "D77-2017-methadone-monthly-01",
+          "database": "D77",
+          "outcome": "methadone",
+          "underlying": "D1,D2,D3,D4",
+          "multiple_cause": [
+            "T40.3"
+          ],
+          "group_induced_parent": false,
+          "frequency": "monthly",
+          "start": "2017-01",
+          "end": "2017-12",
+          "measures": [
+            "Deaths"
+          ],
+          "release_status": "final"
+        },
+        "parent_query_sha256": "f88a94f44f93ad885fb7c9b65b5a1e6428ff7a8513df72e1a50cd15b6c4a04cc",
+        "maximum_months": 2,
+        "reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined"
+      }
+    },
+    {
+      "database": "D77",
+      "end": "2017-12",
+      "frequency": "monthly",
+      "group_induced_parent": false,
+      "job_id": "D77-2017-methadone-monthly-11",
+      "measures": [
+        "Deaths"
+      ],
+      "multiple_cause": [
+        "T40.3"
+      ],
+      "outcome": "methadone",
+      "release_status": "final",
+      "start": "2017-11",
+      "state": "pending",
+      "underlying": "D1,D2,D3,D4",
+      "split_reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined",
+      "split_provenance": {
+        "parent_query": {
+          "job_id": "D77-2017-methadone-monthly-01",
+          "database": "D77",
+          "outcome": "methadone",
+          "underlying": "D1,D2,D3,D4",
+          "multiple_cause": [
+            "T40.3"
+          ],
+          "group_induced_parent": false,
+          "frequency": "monthly",
+          "start": "2017-01",
+          "end": "2017-12",
+          "measures": [
+            "Deaths"
+          ],
+          "release_status": "final"
+        },
+        "parent_query_sha256": "f88a94f44f93ad885fb7c9b65b5a1e6428ff7a8513df72e1a50cd15b6c4a04cc",
+        "maximum_months": 2,
+        "reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined"
+      }
     },
     {
       "database": "D77",
@@ -291,7 +1876,7 @@
     },
     {
       "database": "D77",
-      "end": "2017-12",
+      "end": "2017-02",
       "frequency": "monthly",
       "group_induced_parent": false,
       "job_id": "D77-2017-synthetic-other-than-methadone-monthly-01",
@@ -305,7 +1890,235 @@
       "release_status": "final",
       "start": "2017-01",
       "state": "pending",
-      "underlying": "D1,D2,D3,D4"
+      "underlying": "D1,D2,D3,D4",
+      "split_reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined",
+      "split_provenance": {
+        "parent_query": {
+          "job_id": "D77-2017-synthetic-other-than-methadone-monthly-01",
+          "database": "D77",
+          "outcome": "synthetic-other-than-methadone",
+          "underlying": "D1,D2,D3,D4",
+          "multiple_cause": [
+            "T40.4"
+          ],
+          "group_induced_parent": false,
+          "frequency": "monthly",
+          "start": "2017-01",
+          "end": "2017-12",
+          "measures": [
+            "Deaths"
+          ],
+          "release_status": "final"
+        },
+        "parent_query_sha256": "afa54e8b25f0289abb8b851d248166b693ab920e93c2983075b3d554453e8e8e",
+        "maximum_months": 2,
+        "reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined"
+      }
+    },
+    {
+      "database": "D77",
+      "end": "2017-04",
+      "frequency": "monthly",
+      "group_induced_parent": false,
+      "job_id": "D77-2017-synthetic-other-than-methadone-monthly-03",
+      "measures": [
+        "Deaths"
+      ],
+      "multiple_cause": [
+        "T40.4"
+      ],
+      "outcome": "synthetic-other-than-methadone",
+      "release_status": "final",
+      "start": "2017-03",
+      "state": "pending",
+      "underlying": "D1,D2,D3,D4",
+      "split_reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined",
+      "split_provenance": {
+        "parent_query": {
+          "job_id": "D77-2017-synthetic-other-than-methadone-monthly-01",
+          "database": "D77",
+          "outcome": "synthetic-other-than-methadone",
+          "underlying": "D1,D2,D3,D4",
+          "multiple_cause": [
+            "T40.4"
+          ],
+          "group_induced_parent": false,
+          "frequency": "monthly",
+          "start": "2017-01",
+          "end": "2017-12",
+          "measures": [
+            "Deaths"
+          ],
+          "release_status": "final"
+        },
+        "parent_query_sha256": "afa54e8b25f0289abb8b851d248166b693ab920e93c2983075b3d554453e8e8e",
+        "maximum_months": 2,
+        "reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined"
+      }
+    },
+    {
+      "database": "D77",
+      "end": "2017-06",
+      "frequency": "monthly",
+      "group_induced_parent": false,
+      "job_id": "D77-2017-synthetic-other-than-methadone-monthly-05",
+      "measures": [
+        "Deaths"
+      ],
+      "multiple_cause": [
+        "T40.4"
+      ],
+      "outcome": "synthetic-other-than-methadone",
+      "release_status": "final",
+      "start": "2017-05",
+      "state": "pending",
+      "underlying": "D1,D2,D3,D4",
+      "split_reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined",
+      "split_provenance": {
+        "parent_query": {
+          "job_id": "D77-2017-synthetic-other-than-methadone-monthly-01",
+          "database": "D77",
+          "outcome": "synthetic-other-than-methadone",
+          "underlying": "D1,D2,D3,D4",
+          "multiple_cause": [
+            "T40.4"
+          ],
+          "group_induced_parent": false,
+          "frequency": "monthly",
+          "start": "2017-01",
+          "end": "2017-12",
+          "measures": [
+            "Deaths"
+          ],
+          "release_status": "final"
+        },
+        "parent_query_sha256": "afa54e8b25f0289abb8b851d248166b693ab920e93c2983075b3d554453e8e8e",
+        "maximum_months": 2,
+        "reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined"
+      }
+    },
+    {
+      "database": "D77",
+      "end": "2017-08",
+      "frequency": "monthly",
+      "group_induced_parent": false,
+      "job_id": "D77-2017-synthetic-other-than-methadone-monthly-07",
+      "measures": [
+        "Deaths"
+      ],
+      "multiple_cause": [
+        "T40.4"
+      ],
+      "outcome": "synthetic-other-than-methadone",
+      "release_status": "final",
+      "start": "2017-07",
+      "state": "pending",
+      "underlying": "D1,D2,D3,D4",
+      "split_reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined",
+      "split_provenance": {
+        "parent_query": {
+          "job_id": "D77-2017-synthetic-other-than-methadone-monthly-01",
+          "database": "D77",
+          "outcome": "synthetic-other-than-methadone",
+          "underlying": "D1,D2,D3,D4",
+          "multiple_cause": [
+            "T40.4"
+          ],
+          "group_induced_parent": false,
+          "frequency": "monthly",
+          "start": "2017-01",
+          "end": "2017-12",
+          "measures": [
+            "Deaths"
+          ],
+          "release_status": "final"
+        },
+        "parent_query_sha256": "afa54e8b25f0289abb8b851d248166b693ab920e93c2983075b3d554453e8e8e",
+        "maximum_months": 2,
+        "reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined"
+      }
+    },
+    {
+      "database": "D77",
+      "end": "2017-10",
+      "frequency": "monthly",
+      "group_induced_parent": false,
+      "job_id": "D77-2017-synthetic-other-than-methadone-monthly-09",
+      "measures": [
+        "Deaths"
+      ],
+      "multiple_cause": [
+        "T40.4"
+      ],
+      "outcome": "synthetic-other-than-methadone",
+      "release_status": "final",
+      "start": "2017-09",
+      "state": "pending",
+      "underlying": "D1,D2,D3,D4",
+      "split_reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined",
+      "split_provenance": {
+        "parent_query": {
+          "job_id": "D77-2017-synthetic-other-than-methadone-monthly-01",
+          "database": "D77",
+          "outcome": "synthetic-other-than-methadone",
+          "underlying": "D1,D2,D3,D4",
+          "multiple_cause": [
+            "T40.4"
+          ],
+          "group_induced_parent": false,
+          "frequency": "monthly",
+          "start": "2017-01",
+          "end": "2017-12",
+          "measures": [
+            "Deaths"
+          ],
+          "release_status": "final"
+        },
+        "parent_query_sha256": "afa54e8b25f0289abb8b851d248166b693ab920e93c2983075b3d554453e8e8e",
+        "maximum_months": 2,
+        "reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined"
+      }
+    },
+    {
+      "database": "D77",
+      "end": "2017-12",
+      "frequency": "monthly",
+      "group_induced_parent": false,
+      "job_id": "D77-2017-synthetic-other-than-methadone-monthly-11",
+      "measures": [
+        "Deaths"
+      ],
+      "multiple_cause": [
+        "T40.4"
+      ],
+      "outcome": "synthetic-other-than-methadone",
+      "release_status": "final",
+      "start": "2017-11",
+      "state": "pending",
+      "underlying": "D1,D2,D3,D4",
+      "split_reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined",
+      "split_provenance": {
+        "parent_query": {
+          "job_id": "D77-2017-synthetic-other-than-methadone-monthly-01",
+          "database": "D77",
+          "outcome": "synthetic-other-than-methadone",
+          "underlying": "D1,D2,D3,D4",
+          "multiple_cause": [
+            "T40.4"
+          ],
+          "group_induced_parent": false,
+          "frequency": "monthly",
+          "start": "2017-01",
+          "end": "2017-12",
+          "measures": [
+            "Deaths"
+          ],
+          "release_status": "final"
+        },
+        "parent_query_sha256": "afa54e8b25f0289abb8b851d248166b693ab920e93c2983075b3d554453e8e8e",
+        "maximum_months": 2,
+        "reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined"
+      }
     },
     {
       "database": "D77",
@@ -332,7 +2145,7 @@
     },
     {
       "database": "D77",
-      "end": "2017-12",
+      "end": "2017-02",
       "frequency": "monthly",
       "group_induced_parent": false,
       "job_id": "D77-2017-cocaine-monthly-01",
@@ -346,7 +2159,235 @@
       "release_status": "final",
       "start": "2017-01",
       "state": "pending",
-      "underlying": "D1,D2,D3,D4"
+      "underlying": "D1,D2,D3,D4",
+      "split_reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined",
+      "split_provenance": {
+        "parent_query": {
+          "job_id": "D77-2017-cocaine-monthly-01",
+          "database": "D77",
+          "outcome": "cocaine",
+          "underlying": "D1,D2,D3,D4",
+          "multiple_cause": [
+            "T40.5"
+          ],
+          "group_induced_parent": false,
+          "frequency": "monthly",
+          "start": "2017-01",
+          "end": "2017-12",
+          "measures": [
+            "Deaths"
+          ],
+          "release_status": "final"
+        },
+        "parent_query_sha256": "0e9c07dfb2cae9137cdd39cdc5d2a196dc59168914eb37759ebc3cb18b75fc96",
+        "maximum_months": 2,
+        "reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined"
+      }
+    },
+    {
+      "database": "D77",
+      "end": "2017-04",
+      "frequency": "monthly",
+      "group_induced_parent": false,
+      "job_id": "D77-2017-cocaine-monthly-03",
+      "measures": [
+        "Deaths"
+      ],
+      "multiple_cause": [
+        "T40.5"
+      ],
+      "outcome": "cocaine",
+      "release_status": "final",
+      "start": "2017-03",
+      "state": "pending",
+      "underlying": "D1,D2,D3,D4",
+      "split_reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined",
+      "split_provenance": {
+        "parent_query": {
+          "job_id": "D77-2017-cocaine-monthly-01",
+          "database": "D77",
+          "outcome": "cocaine",
+          "underlying": "D1,D2,D3,D4",
+          "multiple_cause": [
+            "T40.5"
+          ],
+          "group_induced_parent": false,
+          "frequency": "monthly",
+          "start": "2017-01",
+          "end": "2017-12",
+          "measures": [
+            "Deaths"
+          ],
+          "release_status": "final"
+        },
+        "parent_query_sha256": "0e9c07dfb2cae9137cdd39cdc5d2a196dc59168914eb37759ebc3cb18b75fc96",
+        "maximum_months": 2,
+        "reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined"
+      }
+    },
+    {
+      "database": "D77",
+      "end": "2017-06",
+      "frequency": "monthly",
+      "group_induced_parent": false,
+      "job_id": "D77-2017-cocaine-monthly-05",
+      "measures": [
+        "Deaths"
+      ],
+      "multiple_cause": [
+        "T40.5"
+      ],
+      "outcome": "cocaine",
+      "release_status": "final",
+      "start": "2017-05",
+      "state": "pending",
+      "underlying": "D1,D2,D3,D4",
+      "split_reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined",
+      "split_provenance": {
+        "parent_query": {
+          "job_id": "D77-2017-cocaine-monthly-01",
+          "database": "D77",
+          "outcome": "cocaine",
+          "underlying": "D1,D2,D3,D4",
+          "multiple_cause": [
+            "T40.5"
+          ],
+          "group_induced_parent": false,
+          "frequency": "monthly",
+          "start": "2017-01",
+          "end": "2017-12",
+          "measures": [
+            "Deaths"
+          ],
+          "release_status": "final"
+        },
+        "parent_query_sha256": "0e9c07dfb2cae9137cdd39cdc5d2a196dc59168914eb37759ebc3cb18b75fc96",
+        "maximum_months": 2,
+        "reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined"
+      }
+    },
+    {
+      "database": "D77",
+      "end": "2017-08",
+      "frequency": "monthly",
+      "group_induced_parent": false,
+      "job_id": "D77-2017-cocaine-monthly-07",
+      "measures": [
+        "Deaths"
+      ],
+      "multiple_cause": [
+        "T40.5"
+      ],
+      "outcome": "cocaine",
+      "release_status": "final",
+      "start": "2017-07",
+      "state": "pending",
+      "underlying": "D1,D2,D3,D4",
+      "split_reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined",
+      "split_provenance": {
+        "parent_query": {
+          "job_id": "D77-2017-cocaine-monthly-01",
+          "database": "D77",
+          "outcome": "cocaine",
+          "underlying": "D1,D2,D3,D4",
+          "multiple_cause": [
+            "T40.5"
+          ],
+          "group_induced_parent": false,
+          "frequency": "monthly",
+          "start": "2017-01",
+          "end": "2017-12",
+          "measures": [
+            "Deaths"
+          ],
+          "release_status": "final"
+        },
+        "parent_query_sha256": "0e9c07dfb2cae9137cdd39cdc5d2a196dc59168914eb37759ebc3cb18b75fc96",
+        "maximum_months": 2,
+        "reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined"
+      }
+    },
+    {
+      "database": "D77",
+      "end": "2017-10",
+      "frequency": "monthly",
+      "group_induced_parent": false,
+      "job_id": "D77-2017-cocaine-monthly-09",
+      "measures": [
+        "Deaths"
+      ],
+      "multiple_cause": [
+        "T40.5"
+      ],
+      "outcome": "cocaine",
+      "release_status": "final",
+      "start": "2017-09",
+      "state": "pending",
+      "underlying": "D1,D2,D3,D4",
+      "split_reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined",
+      "split_provenance": {
+        "parent_query": {
+          "job_id": "D77-2017-cocaine-monthly-01",
+          "database": "D77",
+          "outcome": "cocaine",
+          "underlying": "D1,D2,D3,D4",
+          "multiple_cause": [
+            "T40.5"
+          ],
+          "group_induced_parent": false,
+          "frequency": "monthly",
+          "start": "2017-01",
+          "end": "2017-12",
+          "measures": [
+            "Deaths"
+          ],
+          "release_status": "final"
+        },
+        "parent_query_sha256": "0e9c07dfb2cae9137cdd39cdc5d2a196dc59168914eb37759ebc3cb18b75fc96",
+        "maximum_months": 2,
+        "reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined"
+      }
+    },
+    {
+      "database": "D77",
+      "end": "2017-12",
+      "frequency": "monthly",
+      "group_induced_parent": false,
+      "job_id": "D77-2017-cocaine-monthly-11",
+      "measures": [
+        "Deaths"
+      ],
+      "multiple_cause": [
+        "T40.5"
+      ],
+      "outcome": "cocaine",
+      "release_status": "final",
+      "start": "2017-11",
+      "state": "pending",
+      "underlying": "D1,D2,D3,D4",
+      "split_reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined",
+      "split_provenance": {
+        "parent_query": {
+          "job_id": "D77-2017-cocaine-monthly-01",
+          "database": "D77",
+          "outcome": "cocaine",
+          "underlying": "D1,D2,D3,D4",
+          "multiple_cause": [
+            "T40.5"
+          ],
+          "group_induced_parent": false,
+          "frequency": "monthly",
+          "start": "2017-01",
+          "end": "2017-12",
+          "measures": [
+            "Deaths"
+          ],
+          "release_status": "final"
+        },
+        "parent_query_sha256": "0e9c07dfb2cae9137cdd39cdc5d2a196dc59168914eb37759ebc3cb18b75fc96",
+        "maximum_months": 2,
+        "reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined"
+      }
     },
     {
       "database": "D77",
@@ -373,7 +2414,7 @@
     },
     {
       "database": "D77",
-      "end": "2017-12",
+      "end": "2017-02",
       "frequency": "monthly",
       "group_induced_parent": false,
       "job_id": "D77-2017-psychostimulants-monthly-01",
@@ -387,7 +2428,235 @@
       "release_status": "final",
       "start": "2017-01",
       "state": "pending",
-      "underlying": "D1,D2,D3,D4"
+      "underlying": "D1,D2,D3,D4",
+      "split_reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined",
+      "split_provenance": {
+        "parent_query": {
+          "job_id": "D77-2017-psychostimulants-monthly-01",
+          "database": "D77",
+          "outcome": "psychostimulants",
+          "underlying": "D1,D2,D3,D4",
+          "multiple_cause": [
+            "T43.6"
+          ],
+          "group_induced_parent": false,
+          "frequency": "monthly",
+          "start": "2017-01",
+          "end": "2017-12",
+          "measures": [
+            "Deaths"
+          ],
+          "release_status": "final"
+        },
+        "parent_query_sha256": "a4d06ea3c951256b19f3aa4528183400b4afb47a85b74101a1d2d41048f18b5c",
+        "maximum_months": 2,
+        "reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined"
+      }
+    },
+    {
+      "database": "D77",
+      "end": "2017-04",
+      "frequency": "monthly",
+      "group_induced_parent": false,
+      "job_id": "D77-2017-psychostimulants-monthly-03",
+      "measures": [
+        "Deaths"
+      ],
+      "multiple_cause": [
+        "T43.6"
+      ],
+      "outcome": "psychostimulants",
+      "release_status": "final",
+      "start": "2017-03",
+      "state": "pending",
+      "underlying": "D1,D2,D3,D4",
+      "split_reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined",
+      "split_provenance": {
+        "parent_query": {
+          "job_id": "D77-2017-psychostimulants-monthly-01",
+          "database": "D77",
+          "outcome": "psychostimulants",
+          "underlying": "D1,D2,D3,D4",
+          "multiple_cause": [
+            "T43.6"
+          ],
+          "group_induced_parent": false,
+          "frequency": "monthly",
+          "start": "2017-01",
+          "end": "2017-12",
+          "measures": [
+            "Deaths"
+          ],
+          "release_status": "final"
+        },
+        "parent_query_sha256": "a4d06ea3c951256b19f3aa4528183400b4afb47a85b74101a1d2d41048f18b5c",
+        "maximum_months": 2,
+        "reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined"
+      }
+    },
+    {
+      "database": "D77",
+      "end": "2017-06",
+      "frequency": "monthly",
+      "group_induced_parent": false,
+      "job_id": "D77-2017-psychostimulants-monthly-05",
+      "measures": [
+        "Deaths"
+      ],
+      "multiple_cause": [
+        "T43.6"
+      ],
+      "outcome": "psychostimulants",
+      "release_status": "final",
+      "start": "2017-05",
+      "state": "pending",
+      "underlying": "D1,D2,D3,D4",
+      "split_reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined",
+      "split_provenance": {
+        "parent_query": {
+          "job_id": "D77-2017-psychostimulants-monthly-01",
+          "database": "D77",
+          "outcome": "psychostimulants",
+          "underlying": "D1,D2,D3,D4",
+          "multiple_cause": [
+            "T43.6"
+          ],
+          "group_induced_parent": false,
+          "frequency": "monthly",
+          "start": "2017-01",
+          "end": "2017-12",
+          "measures": [
+            "Deaths"
+          ],
+          "release_status": "final"
+        },
+        "parent_query_sha256": "a4d06ea3c951256b19f3aa4528183400b4afb47a85b74101a1d2d41048f18b5c",
+        "maximum_months": 2,
+        "reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined"
+      }
+    },
+    {
+      "database": "D77",
+      "end": "2017-08",
+      "frequency": "monthly",
+      "group_induced_parent": false,
+      "job_id": "D77-2017-psychostimulants-monthly-07",
+      "measures": [
+        "Deaths"
+      ],
+      "multiple_cause": [
+        "T43.6"
+      ],
+      "outcome": "psychostimulants",
+      "release_status": "final",
+      "start": "2017-07",
+      "state": "pending",
+      "underlying": "D1,D2,D3,D4",
+      "split_reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined",
+      "split_provenance": {
+        "parent_query": {
+          "job_id": "D77-2017-psychostimulants-monthly-01",
+          "database": "D77",
+          "outcome": "psychostimulants",
+          "underlying": "D1,D2,D3,D4",
+          "multiple_cause": [
+            "T43.6"
+          ],
+          "group_induced_parent": false,
+          "frequency": "monthly",
+          "start": "2017-01",
+          "end": "2017-12",
+          "measures": [
+            "Deaths"
+          ],
+          "release_status": "final"
+        },
+        "parent_query_sha256": "a4d06ea3c951256b19f3aa4528183400b4afb47a85b74101a1d2d41048f18b5c",
+        "maximum_months": 2,
+        "reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined"
+      }
+    },
+    {
+      "database": "D77",
+      "end": "2017-10",
+      "frequency": "monthly",
+      "group_induced_parent": false,
+      "job_id": "D77-2017-psychostimulants-monthly-09",
+      "measures": [
+        "Deaths"
+      ],
+      "multiple_cause": [
+        "T43.6"
+      ],
+      "outcome": "psychostimulants",
+      "release_status": "final",
+      "start": "2017-09",
+      "state": "pending",
+      "underlying": "D1,D2,D3,D4",
+      "split_reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined",
+      "split_provenance": {
+        "parent_query": {
+          "job_id": "D77-2017-psychostimulants-monthly-01",
+          "database": "D77",
+          "outcome": "psychostimulants",
+          "underlying": "D1,D2,D3,D4",
+          "multiple_cause": [
+            "T43.6"
+          ],
+          "group_induced_parent": false,
+          "frequency": "monthly",
+          "start": "2017-01",
+          "end": "2017-12",
+          "measures": [
+            "Deaths"
+          ],
+          "release_status": "final"
+        },
+        "parent_query_sha256": "a4d06ea3c951256b19f3aa4528183400b4afb47a85b74101a1d2d41048f18b5c",
+        "maximum_months": 2,
+        "reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined"
+      }
+    },
+    {
+      "database": "D77",
+      "end": "2017-12",
+      "frequency": "monthly",
+      "group_induced_parent": false,
+      "job_id": "D77-2017-psychostimulants-monthly-11",
+      "measures": [
+        "Deaths"
+      ],
+      "multiple_cause": [
+        "T43.6"
+      ],
+      "outcome": "psychostimulants",
+      "release_status": "final",
+      "start": "2017-11",
+      "state": "pending",
+      "underlying": "D1,D2,D3,D4",
+      "split_reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined",
+      "split_provenance": {
+        "parent_query": {
+          "job_id": "D77-2017-psychostimulants-monthly-01",
+          "database": "D77",
+          "outcome": "psychostimulants",
+          "underlying": "D1,D2,D3,D4",
+          "multiple_cause": [
+            "T43.6"
+          ],
+          "group_induced_parent": false,
+          "frequency": "monthly",
+          "start": "2017-01",
+          "end": "2017-12",
+          "measures": [
+            "Deaths"
+          ],
+          "release_status": "final"
+        },
+        "parent_query_sha256": "a4d06ea3c951256b19f3aa4528183400b4afb47a85b74101a1d2d41048f18b5c",
+        "maximum_months": 2,
+        "reason": "Smaller approved D77 monthly windows following an observed multi-month timeout; cause undetermined"
+      }
     },
     {
       "database": "D176",
