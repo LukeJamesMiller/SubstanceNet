@@ -1,0 +1,37 @@
+{
+  "original": "mo_od_aux_JT03_2017.csv.gz",
+  "source_sha256": "3fec72768f2b9223abdac80cc4c3a87ab6a57d95caee6bc08fc798bcec815c5a",
+  "reconstructed_csv_sha256": "8f302fc3425820b5d192e523a78256be93399a88f2db889f8648af491834ab5c",
+  "records": 203995,
+  "fields": [
+    "w_geocode",
+    "h_geocode",
+    "S000",
+    "SA01",
+    "SA02",
+    "SA03",
+    "SE01",
+    "SE02",
+    "SE03",
+    "SI01",
+    "SI02",
+    "SI03",
+    "createdate"
+  ],
+  "native_geography": "directed census tabulation block pair",
+  "workplace": "mo",
+  "year": "2017",
+  "job_type": "JT03",
+  "state_file_part": "aux",
+  "parts": [
+    {
+      "file": "part-0000.parquet",
+      "records": 203995,
+      "bytes": 1379627,
+      "sha256": "c03b094fa9b7fb00e115a8552b3b47ecae9d8e76854bda432db2ef119876e2d1"
+    }
+  ],
+  "suppression_markers": 0,
+  "missing_cells": 0,
+  "parser_sha256": "da46d163d36b3283b27ac5615b895b357aa6de7b6daecc46d069a5a3ee989520"
+}

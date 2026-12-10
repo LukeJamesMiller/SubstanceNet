@@ -1,0 +1,49 @@
+{
+  "original": "ky_od_main_JT00_2017.csv.gz",
+  "source_sha256": "fdffe3cb3f3e4b0289b7740faa2970573a4e59843b00191cb11964c3df792027",
+  "reconstructed_csv_sha256": "bc6255e4280dcf37ab37e3513564c1ba593903ca71afe50d0fbcb4ab14c4e889",
+  "records": 1464562,
+  "fields": [
+    "w_geocode",
+    "h_geocode",
+    "S000",
+    "SA01",
+    "SA02",
+    "SA03",
+    "SE01",
+    "SE02",
+    "SE03",
+    "SI01",
+    "SI02",
+    "SI03",
+    "createdate"
+  ],
+  "native_geography": "directed census tabulation block pair",
+  "workplace": "ky",
+  "year": "2017",
+  "job_type": "JT00",
+  "state_file_part": "main",
+  "parts": [
+    {
+      "file": "part-0000.parquet",
+      "records": 550034,
+      "bytes": 3070256,
+      "sha256": "fb334a4492edaae3daa16487b58542e7466278f79c3e625cd4ea54bad4aecc84"
+    },
+    {
+      "file": "part-0001.parquet",
+      "records": 550047,
+      "bytes": 3049407,
+      "sha256": "5ce0b6be82aa2628aa46a68047f70ff73bdda00cd60a82aae7a1599b062c672e"
+    },
+    {
+      "file": "part-0002.parquet",
+      "records": 364481,
+      "bytes": 2055474,
+      "sha256": "4742816c8657837fbebdafb492a547fa34ee75b03f7052b26c58c29f3b5df542"
+    }
+  ],
+  "suppression_markers": 0,
+  "missing_cells": 0,
+  "parser_sha256": "da46d163d36b3283b27ac5615b895b357aa6de7b6daecc46d069a5a3ee989520"
+}

@@ -1,0 +1,37 @@
+{
+  "original": "ma_od_aux_JT05_2017.csv.gz",
+  "source_sha256": "bb850be1ff1589ef3fb26013926a940f22c804261e6f25babd90fcee0e33a630",
+  "reconstructed_csv_sha256": "6e7092ae302bd2d0a563562da46ff83c6487ca9be627e629d2a160bcf3f06bbd",
+  "records": 2024,
+  "fields": [
+    "w_geocode",
+    "h_geocode",
+    "S000",
+    "SA01",
+    "SA02",
+    "SA03",
+    "SE01",
+    "SE02",
+    "SE03",
+    "SI01",
+    "SI02",
+    "SI03",
+    "createdate"
+  ],
+  "native_geography": "directed census tabulation block pair",
+  "workplace": "ma",
+  "year": "2017",
+  "job_type": "JT05",
+  "state_file_part": "aux",
+  "parts": [
+    {
+      "file": "part-0000.parquet",
+      "records": 2024,
+      "bytes": 17978,
+      "sha256": "f446de5709814e92ed98a593ef0aab7ceecd2551dae3c0c08990cc7bf1910d84"
+    }
+  ],
+  "suppression_markers": 0,
+  "missing_cells": 0,
+  "parser_sha256": "da46d163d36b3283b27ac5615b895b357aa6de7b6daecc46d069a5a3ee989520"
+}
