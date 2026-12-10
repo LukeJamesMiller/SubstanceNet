@@ -38,8 +38,8 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def xml_rows(body):
-    """Read the first sheet's published strings, preserving sparse cells."""
+def xml_rows(body, sheet_number=1, interpret_date=True):
+    """Read one worksheet; interpret styled refresh dates only for coverage profiling."""
     with ZipFile(io.BytesIO(body)) as workbook:
         require(workbook.testzip() is None, 'Invalid XLSX CRC')
         sheet_names = XML.fromstring(workbook.read('xl/workbook.xml')).find(MAIN + 'sheets')
@@ -48,7 +48,8 @@ def xml_rows(body):
         if 'xl/sharedStrings.xml' in workbook.namelist():
             for item in XML.fromstring(workbook.read('xl/sharedStrings.xml')):
                 shared_strings.append(''.join(node.text or '' for node in item.iter(MAIN + 't')))
-        sheet = XML.fromstring(workbook.read('xl/worksheets/sheet1.xml'))
+        require(sheet_number in (1, 2), 'Unexpected worksheet number')
+        sheet = XML.fromstring(workbook.read(f'xl/worksheets/sheet{sheet_number}.xml'))
         workbook_properties = XML.fromstring(workbook.read('xl/workbook.xml')).find(MAIN + 'workbookPr')
         epoch = date(1899, 12, 30)
         if workbook_properties is not None and workbook_properties.get('date1904') in ('1', 'true'):
@@ -78,7 +79,8 @@ def xml_rows(body):
                 value = shared_strings[int(value)]
             elif cell.get('t') == 'inlineStr':
                 value = ''.join(node.text or '' for node in cell.iter(MAIN + 't'))
-            if date_column == column and cell.get('s') in date_styles and value.isdecimal():
+            require(cell.find(MAIN + 'f') is None, 'Unexpected formula cell')
+            if interpret_date and date_column == column and cell.get('s') in date_styles and value.isdecimal():
                 value = (epoch + timedelta(days=int(value))).isoformat()
             if row is data[0] and value == COLUMNS['date']:
                 date_column = column
