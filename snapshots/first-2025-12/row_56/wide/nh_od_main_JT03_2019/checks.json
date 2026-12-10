@@ -1,0 +1,37 @@
+{
+  "original": "nh_od_main_JT03_2019.csv.gz",
+  "source_sha256": "34d49f77560b61179a493ab3ce4724dae91c1dae57a67b4696d41d8c9abc87e0",
+  "reconstructed_csv_sha256": "f5ccb7329cd454f16de7e7adaca04e3a78dc01b1f9a69316d9276a6cb55374d4",
+  "records": 400149,
+  "fields": [
+    "w_geocode",
+    "h_geocode",
+    "S000",
+    "SA01",
+    "SA02",
+    "SA03",
+    "SE01",
+    "SE02",
+    "SE03",
+    "SI01",
+    "SI02",
+    "SI03",
+    "createdate"
+  ],
+  "native_geography": "directed census tabulation block pair",
+  "workplace": "nh",
+  "year": "2019",
+  "job_type": "JT03",
+  "state_file_part": "main",
+  "parts": [
+    {
+      "file": "part-0000.parquet",
+      "records": 400149,
+      "bytes": 2029714,
+      "sha256": "872ef36a9e90ea4e8cc6143c2e060af1687a25e3b6b01e446d6a9507761dfb9a"
+    }
+  ],
+  "suppression_markers": 0,
+  "missing_cells": 0,
+  "parser_sha256": "da46d163d36b3283b27ac5615b895b357aa6de7b6daecc46d069a5a3ee989520"
+}

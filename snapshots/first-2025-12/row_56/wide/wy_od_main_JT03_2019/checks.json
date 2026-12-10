@@ -1,0 +1,37 @@
+{
+  "original": "wy_od_main_JT03_2019.csv.gz",
+  "source_sha256": "cb09d365f78b22d5ce91a50bceeb0cee8f07da14733192289cf1d70a7bbe0326",
+  "reconstructed_csv_sha256": "20f67b61f266ebe620259050a691a003c39df562f8897b14e25ee6f9fde4a95d",
+  "records": 154950,
+  "fields": [
+    "w_geocode",
+    "h_geocode",
+    "S000",
+    "SA01",
+    "SA02",
+    "SA03",
+    "SE01",
+    "SE02",
+    "SE03",
+    "SI01",
+    "SI02",
+    "SI03",
+    "createdate"
+  ],
+  "native_geography": "directed census tabulation block pair",
+  "workplace": "wy",
+  "year": "2019",
+  "job_type": "JT03",
+  "state_file_part": "main",
+  "parts": [
+    {
+      "file": "part-0000.parquet",
+      "records": 154950,
+      "bytes": 757812,
+      "sha256": "2e9226a42788941bb715974a19225418e4c93274b2abfebe18e74508efa6c04e"
+    }
+  ],
+  "suppression_markers": 0,
+  "missing_cells": 0,
+  "parser_sha256": "da46d163d36b3283b27ac5615b895b357aa6de7b6daecc46d069a5a3ee989520"
+}

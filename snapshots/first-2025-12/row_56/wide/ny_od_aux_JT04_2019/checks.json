@@ -1,0 +1,37 @@
+{
+  "original": "ny_od_aux_JT04_2019.csv.gz",
+  "source_sha256": "50833b915069f699d7a6996a9c617993301d006df3b08eb84f1b0b8a68055ed4",
+  "reconstructed_csv_sha256": "f4ff1e79f81b927d76bcd9558103512afbaedf1d3a0094899429d069a06969b5",
+  "records": 3488,
+  "fields": [
+    "w_geocode",
+    "h_geocode",
+    "S000",
+    "SA01",
+    "SA02",
+    "SA03",
+    "SE01",
+    "SE02",
+    "SE03",
+    "SI01",
+    "SI02",
+    "SI03",
+    "createdate"
+  ],
+  "native_geography": "directed census tabulation block pair",
+  "workplace": "ny",
+  "year": "2019",
+  "job_type": "JT04",
+  "state_file_part": "aux",
+  "parts": [
+    {
+      "file": "part-0000.parquet",
+      "records": 3488,
+      "bytes": 31064,
+      "sha256": "cc829e987125c1f396c36f40c65241f4cac23c4e1c6ae40c9ba5b2c5720e0096"
+    }
+  ],
+  "suppression_markers": 0,
+  "missing_cells": 0,
+  "parser_sha256": "da46d163d36b3283b27ac5615b895b357aa6de7b6daecc46d069a5a3ee989520"
+}
