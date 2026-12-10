@@ -119,22 +119,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T030948Z-cddc94dc
-- **Updated (UTC):** 2026-12-10T03:15:04.068021+00:00
-- **Completed work units:** 3
+- **Updated (UTC):** 2026-12-10T03:16:42.691827+00:00
+- **Completed work units:** 4
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 3 includes this checkpoint. Earlier publication operations: 2.
+- **Ordinary work published:** The normal checked publication for unit 4 includes this checkpoint. Earlier publication operations: 4.
 - **Run report path:** results/20261210T030948Z-cddc94dc.md
-- **Run API estimate:** $4.216779
-- **Project API estimate:** $492.966138
+- **Run API estimate:** $5.510163
+- **Project API estimate:** $494.259522
 
 **Reason**
 
-Reconstructed all 11,972 Providence monthly eviction records for January 2020–October 2026. The derived table preserves current filings and both baseline measures, including 1,460 blank baseline cells and 82 sealed locations. Rebuilding the original CSV reproduced its SHA-256. Row-level validation verified 20 files. Committed as 72b711d5.
+Verified 11 Internet Archive index entries for historical HRSA shortage designation listings: nine PDFs and two workbooks. No archived listing was downloaded, so no observation date or county designation was added to the snapshot. Published Q-043 for Luke’s decision on the archive agreement. No manual transfer is needed.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $95.783221.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $94.489837.
 
 **Next action**
 
-Review completed private production jobs as they finish. When the shared GitHub host is free, validate the four county-labeled Eviction Lab attachments before reporting any additional county coverage.
+Continue independent collection and review completed production jobs. For row 27, pursue dated 2025 publisher listings without requesting Wayback files pending Q-043.
 
 <!-- substancenet-supervisor-status:end -->

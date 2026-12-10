@@ -98,5 +98,38 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 4,
+    "completed_utc": "2026-12-10T03:16:42.691827+00:00",
+    "status": "continue",
+    "work_category": "validation",
+    "source_rows": [
+      27
+    ],
+    "detail": "Verified 11 Internet Archive index entries for historical HRSA shortage designation listings: nine PDFs and two workbooks. No archived listing was downloaded, so no observation date or county designation was added to the snapshot. Published Q-043 for Luke\u2019s decision on the archive agreement. No manual transfer is needed.",
+    "elapsed_seconds": 94.973,
+    "api_calls": 14,
+    "model_cost_usd": 1.293384,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 650.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 5.5101628,
+      "project_usd": 494.2595218,
+      "remaining_usd": 94.4898372,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
