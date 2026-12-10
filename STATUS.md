@@ -117,22 +117,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T013227Z-766e1203
-- **Updated (UTC):** 2026-12-10T02:56:55.511787+00:00
-- **Completed work units:** 47
+- **Updated (UTC):** 2026-12-10T02:58:14.499494+00:00
+- **Completed work units:** 48
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 47 includes this checkpoint. Earlier publication operations: 48.
+- **Ordinary work published:** The normal checked publication for unit 48 includes this checkpoint. Earlier publication operations: 49.
 - **Run report path:** results/20261210T013227Z-766e1203.md
-- **Run API estimate:** $51.919058
-- **Project API estimate:** $487.439280
+- **Run API estimate:** $53.005946
+- **Project API estimate:** $488.526168
 
 **Reason**
 
-Verified all eight Medicare Part D prescriber release receipts against their published sidecars. For 2019, the staged original matched the recorded reconstruction of 1,240,595 records, and all ten private table parts matched their published hashes. Removing only redundant copies freed 941,858,816 allocated bytes. All receipts remain. Recorded in commit 57ab8314.
+Registered 1,220 estimate and margin-of-error sequence pairs from the 2012–2016 American Community Survey for 481 counties and county equivalents in ten jurisdictions. All 481 identifiers matched the 2016 Census county list. The snapshot now contains 1,586 of 6,344 sequence pairs for this edition. Commit: 49f9919d.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $12.560720.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $11.473832.
 
 **Next action**
 
-Review and integrate the next completed ACS county-table or CDC WONDER mortality batch.
+Review and register the remaining 4,758 sequence pairs after the submitted offline parser finishes. Continue reviewing independent production batches meanwhile.
 
 <!-- substancenet-supervisor-status:end -->
