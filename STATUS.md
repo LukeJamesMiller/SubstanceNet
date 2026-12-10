@@ -115,22 +115,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T013227Z-766e1203
-- **Updated (UTC):** 2026-12-10T02:41:15.908262+00:00
-- **Completed work units:** 39
+- **Updated (UTC):** 2026-12-10T02:43:30.094782+00:00
+- **Completed work units:** 40
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 39 includes this checkpoint. Earlier publication operations: 40.
+- **Ordinary work published:** The normal checked publication for unit 40 includes this checkpoint. Earlier publication operations: 41.
 - **Run report path:** results/20261210T013227Z-766e1203.md
-- **Run API estimate:** $43.796808
-- **Project API estimate:** $479.317031
+- **Run API estimate:** $44.635084
+- **Project API estimate:** $480.155306
 
 **Reason**
 
-Registered all 4,429 members of the 2022 BLS Quarterly Census of Employment and Wages archive in commit 6d2e90c5. The 58 wide Parquet partitions reconstruct 14,477,748 records and 680,454,156 native fields. Archive order, record and flag counts, and file hashes passed registration checks. The 2023 original remains missing.
+Verified 144 additional 2020 LEHD uploads against staging. The draft now holds 288 of 600 originals (1,441,297,279 bytes); none are public yet. Reclaimed 1,003,466,752 allocated bytes from 230 verified QCEW processing copies while retaining all 115 partition receipts. Committed the results in 32334174. Dispatched the 2019 Medicare Part D prescriber upload; its publication is not yet verified.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $20.682969.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $19.844694.
 
 **Next action**
 
-Review and register the dispatched 2024 parsing batch when it finishes. Seek a verified 2023 original without delaying the remaining editions.
+Verify the 2019 prescriber release receipt before registration, resume the remaining 312 LEHD draft uploads, and review the 2024 QCEW partitions when ready.
 
 <!-- substancenet-supervisor-status:end -->

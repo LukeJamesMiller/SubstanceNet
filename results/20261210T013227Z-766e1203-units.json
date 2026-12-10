@@ -1311,5 +1311,40 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 40,
+    "completed_utc": "2026-12-10T02:43:30.094782+00:00",
+    "status": "continue",
+    "work_category": "integration",
+    "source_rows": [
+      18,
+      35,
+      56
+    ],
+    "detail": "Verified 144 additional 2020 LEHD uploads against staging. The draft now holds 288 of 600 originals (1,441,297,279 bytes); none are public yet. Reclaimed 1,003,466,752 allocated bytes from 230 verified QCEW processing copies while retaining all 115 partition receipts. Committed the results in 32334174. Dispatched the 2019 Medicare Part D prescriber upload; its publication is not yet verified.",
+    "elapsed_seconds": 78.243,
+    "api_calls": 11,
+    "model_cost_usd": 0.8260573,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 500.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 44.6350839,
+      "project_usd": 480.15530640000003,
+      "remaining_usd": 19.84469359999997,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
