@@ -1,0 +1,225 @@
+{
+  "format": "fbi-nibrs-suspected-drugs-wide-v1",
+  "pyarrow_version": "20.0.0",
+  "input_sha256": "4fd5fba4cdedce371b1a8dd54df744cf181f2ff6e1481c355b55c653b2c660bb",
+  "state": "RI",
+  "reporting_year": "2018",
+  "reconstructed_fields": [
+    "data_year",
+    "suspected_drug_type_id",
+    "property_id",
+    "est_drug_qty",
+    "drug_measure_type_id",
+    "nibrs_suspected_drug_id"
+  ],
+  "records": 4623,
+  "source_order_preserved": true,
+  "full_row_readback_equal": true,
+  "reporting_agencies": 47,
+  "date_bounds": [
+    "2018-01-01",
+    "2018-12-31"
+  ],
+  "member_paths": {
+    "NIBRS_SUSPECTED_DRUG.csv": "RI/NIBRS_SUSPECTED_DRUG.csv",
+    "NIBRS_PROPERTY.csv": "RI/NIBRS_PROPERTY.csv",
+    "NIBRS_incident.csv": "RI/NIBRS_incident.csv",
+    "agencies.csv": "RI/agencies.csv",
+    "NIBRS_SUSPECTED_DRUG_TYPE.csv": "RI/NIBRS_SUSPECTED_DRUG_TYPE.csv",
+    "NIBRS_DRUG_MEASURE_TYPE.csv": "RI/NIBRS_DRUG_MEASURE_TYPE.csv",
+    "README.md": "RI/README.md"
+  },
+  "csv_headers": {
+    "RI/NIBRS_PROPERTY.csv": [
+      "DATA_YEAR",
+      "PROPERTY_ID",
+      "INCIDENT_ID",
+      "PROP_LOSS_ID",
+      "STOLEN_COUNT",
+      "RECOVERED_COUNT"
+    ],
+    "RI/NIBRS_incident.csv": [
+      "DATA_YEAR",
+      "AGENCY_ID",
+      "INCIDENT_ID",
+      "NIBRS_MONTH_ID",
+      "CARGO_THEFT_FLAG",
+      "SUBMISSION_DATE",
+      "INCIDENT_DATE",
+      "REPORT_DATE_FLAG",
+      "INCIDENT_HOUR",
+      "CLEARED_EXCEPT_ID",
+      "CLEARED_EXCEPT_DATE",
+      "INCIDENT_STATUS",
+      "DATA_HOME",
+      "ORIG_FORMAT",
+      "DID"
+    ],
+    "RI/agencies.csv": [
+      "YEARLY_AGENCY_ID",
+      "AGENCY_ID",
+      "DATA_YEAR",
+      "ORI",
+      "LEGACY_ORI",
+      "COVERED_BY_LEGACY_ORI",
+      "DIRECT_CONTRIBUTOR_FLAG",
+      "DORMANT_FLAG",
+      "DORMANT_YEAR",
+      "REPORTING_TYPE",
+      "UCR_AGENCY_NAME",
+      "NCIC_AGENCY_NAME",
+      "PUB_AGENCY_NAME",
+      "PUB_AGENCY_UNIT",
+      "AGENCY_STATUS",
+      "STATE_ID",
+      "STATE_NAME",
+      "STATE_ABBR",
+      "STATE_POSTAL_ABBR",
+      "DIVISION_CODE",
+      "DIVISION_NAME",
+      "REGION_CODE",
+      "REGION_NAME",
+      "REGION_DESC",
+      "AGENCY_TYPE_NAME",
+      "POPULATION",
+      "SUBMITTING_AGENCY_ID",
+      "SAI",
+      "SUBMITTING_AGENCY_NAME",
+      "SUBURBAN_AREA_FLAG",
+      "POPULATION_GROUP_ID",
+      "POPULATION_GROUP_CODE",
+      "POPULATION_GROUP_DESC",
+      "PARENT_POP_GROUP_CODE",
+      "PARENT_POP_GROUP_DESC",
+      "MIP_FLAG",
+      "POP_SORT_ORDER",
+      "SUMMARY_RAPE_DEF",
+      "PE_REPORTED_FLAG",
+      "MALE_OFFICER",
+      "MALE_CIVILIAN",
+      "PED.MALE_OFFICER+PED.MALE_CIVILIAN",
+      "FEMALE_OFFICER",
+      "FEMALE_CIVILIAN",
+      "PED.FEMALE_CIVILIAN+PED.FEMALE_OFFICER",
+      "0",
+      "0",
+      "NIBRS_CERT_DATE",
+      "NIBRS_START_DATE",
+      "NIBRS_LEOKA_START_DATE",
+      "NIBRS_CT_START_DATE",
+      "NIBRS_MULTI_BIAS_START_DATE",
+      "NIBRS_OFF_ETH_START_DATE",
+      "COVERED_FLAG",
+      "COUNTY_NAME",
+      "MSA_NAME",
+      "PUBLISHABLE_FLAG",
+      "PARTICIPATED",
+      "NIBRS_PARTICIPATED"
+    ],
+    "RI/NIBRS_SUSPECTED_DRUG_TYPE.csv": [
+      "SUSPECTED_DRUG_TYPE_ID",
+      "SUSPECTED_DRUG_CODE",
+      "SUSPECTED_DRUG_NAME"
+    ],
+    "RI/NIBRS_DRUG_MEASURE_TYPE.csv": [
+      "DRUG_MEASURE_TYPE_ID",
+      "DRUG_MEASURE_CODE",
+      "DRUG_MEASURE_NAME"
+    ],
+    "RI/NIBRS_SUSPECTED_DRUG.csv": [
+      "DATA_YEAR",
+      "SUSPECTED_DRUG_TYPE_ID",
+      "PROPERTY_ID",
+      "EST_DRUG_QTY",
+      "DRUG_MEASURE_TYPE_ID",
+      "NIBRS_SUSPECTED_DRUG_ID"
+    ]
+  },
+  "archive_checks": {
+    "members_crc_verified": 47,
+    "uncompressed_bytes": 17735072,
+    "member_credential_pattern_scan": "passed"
+  },
+  "programs": {
+    "collectors/derive_fbi_suspected_drugs.py": "a689ca0e22de9fe2206a5250bb055383a5078dbaed8982926f193aabcb41ed17",
+    "collectors/prepare_fbi_incident_batch.py": "671479ba98086daec38e365774236784e68a5e2e205ee4228844f08f2f4b3653",
+    "collectors/fbi_broker_batch.py": "91a73e9327608b60a8e8a21fc3b00b469456f371e3efb3ce82dc7e8e0ace9d56"
+  },
+  "outputs": {
+    "suspected-drugs-wide-00001.parquet": {
+      "bytes": 122001,
+      "sha256": "1122b6fdd426494e3ddcd37cbe089d34f064b26268f663156c1331557040c42f"
+    },
+    "variable-dictionary.json": {
+      "bytes": 1163,
+      "sha256": "ecb1be832aac29451e013a94877d1ae3e063fdcec770b27f8d981f528db54396"
+    }
+  },
+  "quantity_flags": {
+    "missing_in_source": 132,
+    "observed": 4491
+  },
+  "unit_codes": {
+    "GM": 2867,
+    "OZ": 246,
+    "XX": 246,
+    "DU": 1041,
+    "KG": 13,
+    "NP": 19,
+    "LB": 30,
+    "GL": 8,
+    "FO": 14,
+    "ML": 7
+  },
+  "unit_names": {
+    "Gram": 2867,
+    "Ounce": 246,
+    "Not Reported": 246,
+    "Dosage Unit": 1041,
+    "Kilogram": 13,
+    "Number of Plants": 19,
+    "Pound": 30,
+    "Gallon": 8,
+    "Fluid Ounce": 14,
+    "Milliliter": 7
+  },
+  "drug_codes": {
+    "E": 2144,
+    "D": 271,
+    "B": 578,
+    "L": 153,
+    "U": 137,
+    "H": 366,
+    "A": 457,
+    "O": 70,
+    "K": 20,
+    "P": 280,
+    "X": 70,
+    "M": 37,
+    "N": 6,
+    "G": 16,
+    "I": 11,
+    "F": 2,
+    "C": 5
+  },
+  "report_date_flags": {
+    "": 4553,
+    "R": 70
+  },
+  "date_years": {
+    "2018": 4623
+  },
+  "quantity_storage": {
+    "blank_in_source": 132,
+    "nonzero": 4391,
+    "numeric_zero": 100
+  },
+  "legacy_layout": {
+    "incident_date_as_published": "incident_date_as_published",
+    "nullable_lookup_fields": [
+      "drug_measure_code",
+      "drug_measure_name"
+    ],
+    "missing_unit_lookup": 132
+  }
+}

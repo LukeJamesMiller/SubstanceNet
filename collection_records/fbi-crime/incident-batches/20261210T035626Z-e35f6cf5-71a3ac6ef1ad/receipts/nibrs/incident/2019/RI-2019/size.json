@@ -1,0 +1,16 @@
+{
+  "destination_host": "cde-prd-data.s3.us-gov-east-1.amazonaws.com",
+  "destination_path": "/nibrs/incident/2019/RI-2019.zip",
+  "headers": {
+    "Content-Length": "1",
+    "Content-Range": "bytes 0-0/2668806",
+    "Content-Type": "application/zip",
+    "Last-Modified": "Fri, 14 Aug 2026 19:31:00 GMT"
+  },
+  "http_status": 206,
+  "method": "GET",
+  "object_bytes": 2668806,
+  "request_range": "bytes=0-0",
+  "request_start_utc": "2026-12-10T06:03:24.742000+00:00",
+  "signed_query": "[WITHHELD SIGNED QUERY]"
+}
