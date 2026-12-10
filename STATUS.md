@@ -113,22 +113,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T013227Z-766e1203
-- **Updated (UTC):** 2026-12-10T02:40:15.127846+00:00
-- **Completed work units:** 38
+- **Updated (UTC):** 2026-12-10T02:41:15.908262+00:00
+- **Completed work units:** 39
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 38 includes this checkpoint. Earlier publication operations: 39.
+- **Ordinary work published:** The normal checked publication for unit 39 includes this checkpoint. Earlier publication operations: 40.
 - **Run report path:** results/20261210T013227Z-766e1203.md
-- **Run API estimate:** $42.927896
-- **Project API estimate:** $478.448119
+- **Run API estimate:** $43.796808
+- **Project API estimate:** $479.317031
 
 **Reason**
 
-Verified that the CDC provisional county overdose file contains 72 of 108 requested ending months. All 36 months from January 2017 through December 2019 remain missing. Identified two archive leads, but neither yielded verified observations. The DataLumos project page returned HTTP 403. Published the evidence and opened Q-042 for the Internet Archive access agreement.
+Registered all 4,429 members of the 2022 BLS Quarterly Census of Employment and Wages archive in commit 6d2e90c5. The 58 wide Parquet partitions reconstruct 14,477,748 records and 680,454,156 native fields. Archive order, record and flag counts, and file hashes passed registration checks. The 2023 original remains missing.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $21.551881.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $20.682969.
 
 **Next action**
 
-Review the next completed production batch and check whether the DataLumos project notices are available through its ordinary signed-out browser route. Leave the Wayback CSV untouched pending Q-042.
+Review and register the dispatched 2024 parsing batch when it finishes. Seek a verified 2023 original without delaying the remaining editions.
 
 <!-- substancenet-supervisor-status:end -->

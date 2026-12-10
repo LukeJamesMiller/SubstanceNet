@@ -1278,5 +1278,38 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 39,
+    "completed_utc": "2026-12-10T02:41:15.908262+00:00",
+    "status": "continue",
+    "work_category": "integration",
+    "source_rows": [
+      35
+    ],
+    "detail": "Registered all 4,429 members of the 2022 BLS Quarterly Census of Employment and Wages archive in commit 6d2e90c5. The 58 wide Parquet partitions reconstruct 14,477,748 records and 680,454,156 native fields. Archive order, record and flag counts, and file hashes passed registration checks. The 2023 original remains missing.",
+    "elapsed_seconds": 58.786,
+    "api_calls": 5,
+    "model_cost_usd": 0.8689124,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 500.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 43.7968084,
+      "project_usd": 479.3170309,
+      "remaining_usd": 20.68296909999998,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
