@@ -15,7 +15,11 @@ REPOSITORY = Path(__file__).resolve().parents[1]
 SNAPSHOT = 'first-2025-12'
 ROW = Path('snapshots') / SNAPSHOT / 'row_46'
 RECORDS = Path('collection_records/fbi-crime')
-PROGRAMS = {Path('collectors/recover_asr.py'), Path('collectors/prepare_asr_integration.py')}
+PROGRAMS = {
+    Path('collectors/recover_asr.py'), Path('collectors/prepare_asr_integration.py'),
+    Path('collectors/recover_legacy_asr.py'), Path('collectors/prepare_legacy_asr_integration.py'),
+    Path('collectors/fbi_arrest_legacy_layout.py'),
+}
 CREDENTIAL_PATTERN = re.compile(rb'(?:sk|pk|tk)\.[A-Za-z0-9_-]{12,}\.[A-Za-z0-9_-]{12,}|gh[pousr]_[A-Za-z0-9]{36,}|X-Amz-Signature=[0-9a-fA-F]{64}', re.I)
 
 
@@ -25,7 +29,7 @@ def sha256(path):
         return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 
-def register(workspace, year):
+def register(workspace, year, *, verify_only=False):
     """Validate the file mapping, native checks and inputs before changing either manifest."""
     workspace = workspace.resolve(strict=True)
     plan = json.loads((workspace / f'validated-{year}/integration-plan.json').read_text())
@@ -91,6 +95,9 @@ def register(workspace, year):
     manifest = json.loads(manifest_path.read_text())
     for relative, digest in additions.items():
         assert manifest['files'].get(relative, digest) == digest
+    if verify_only:
+        print(f'{year}: verified {len(sources)} files; {len(additions)} proposed snapshot entries; {rows:,} source lines; no writes')
+        return
     for target, source in sources.items():
         destination = REPOSITORY / target
         if not destination.exists():
@@ -99,13 +106,18 @@ def register(workspace, year):
     manifest['files'].update(additions)
     manifest['files'] = dict(sorted(manifest['files'].items()))
     save_json(manifest_path, manifest)
-    index(SNAPSHOT, ROW.name)
-    print(f'{year}: verified {len(sources)} files; indexed {len(additions)} snapshot entries; {rows:,} source lines')
+    print(f'{year}: verified {len(sources)} files; registered {len(additions)} snapshot entries; {rows:,} source lines')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('workspace', type=Path)
-    parser.add_argument('year', type=int)
+    parser.add_argument('years', nargs='+', type=int)
+    parser.add_argument('--verify-only', action='store_true')
     arguments = parser.parse_args()
-    register(arguments.workspace, arguments.year)
+    assert len(set(arguments.years)) == len(arguments.years)
+    for year in arguments.years:
+        register(arguments.workspace, year, verify_only=arguments.verify_only)
+    # Index once after every year in the batch has been registered.
+    if not arguments.verify_only:
+        index(SNAPSHOT, ROW.name)

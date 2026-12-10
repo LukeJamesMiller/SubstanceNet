@@ -1,0 +1,1565 @@
+{
+  "additional_value_flags": {
+    "layout_padding": "Publisher-designated filler or verbatim trailing inactive monthly slots; not an observation.",
+    "published_with_reporting_qualifier": "Numeric text is intact; an associated record-level reporting indicator qualifies its interpretation. This flag does not identify which individual counts were reported or withheld."
+  },
+  "endorsement": "No FBI endorsement is implied.",
+  "field_offsets": "Inclusive, one-based positions in the record excluding LF.",
+  "fields_by_layout_and_record_type": {
+    "monthly": {
+      "agency_header": [
+        {
+          "blank_is_code": false,
+          "definition": "3 = Identifier code for the ASR Master file.",
+          "end": 1,
+          "role": "text",
+          "source_name": "Identifier code",
+          "start": 1,
+          "unit": "text",
+          "variable": "file_identifier"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Numeric State Code. Do not interpret as state FIPS.",
+          "end": 3,
+          "role": "text",
+          "source_name": "Numeric State Code",
+          "start": 2,
+          "unit": "text",
+          "variable": "ucr_state_code"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Originating Agency Identifier.",
+          "end": 10,
+          "role": "text",
+          "source_name": "ORI Code",
+          "start": 4,
+          "unit": "text",
+          "variable": "ori"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Group 0 is possessions; 1-7 are cities, 8-9 are counties.",
+          "end": 12,
+          "role": "text",
+          "source_name": "Group",
+          "start": 11,
+          "unit": "text",
+          "variable": "population_group"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Geographic division in which the state is located.",
+          "end": 13,
+          "role": "text",
+          "source_name": "Division",
+          "start": 13,
+          "unit": "text",
+          "variable": "division"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "00 identifies an agency header; 01 through 12 identify the month.",
+          "end": 15,
+          "role": "text",
+          "source_name": "Month / Agency Header Designation",
+          "start": 14,
+          "unit": "text",
+          "variable": "report_month_code"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Last two digits of the year the data reflects.",
+          "end": 17,
+          "role": "text",
+          "source_name": "Year",
+          "start": 16,
+          "unit": "text",
+          "variable": "report_year_code"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Metropolitan Statistical Area (MSA) number in which the city is located, if any.",
+          "end": 20,
+          "role": "text",
+          "source_name": "MSA",
+          "start": 18,
+          "unit": "text",
+          "variable": "msa_code"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Three-digit numeric code for the county in which the agency is located.",
+          "end": 23,
+          "role": "text",
+          "source_name": "County",
+          "start": 21,
+          "unit": "text",
+          "variable": "native_county_code"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "A five-digit number which places all cities in alphabetic order, regardless of state.",
+          "end": 28,
+          "role": "text",
+          "source_name": "Sequence Number",
+          "start": 24,
+          "unit": "text",
+          "variable": "sequence_number"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "0 = Non-Suburban; 1 = Suburban.",
+          "end": 29,
+          "role": "text",
+          "source_name": "Suburban",
+          "start": 29,
+          "unit": "text",
+          "variable": "suburban"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Y = agency is core city of an MSA; N = agency is not a core city of an MSA.",
+          "end": 30,
+          "role": "text",
+          "source_name": "Core City",
+          "start": 30,
+          "unit": "text",
+          "variable": "core_city"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "0 = Not Covered By; 1 = Covered by Another Agency.",
+          "end": 31,
+          "role": "text",
+          "source_name": "Covered By",
+          "start": 31,
+          "unit": "text",
+          "variable": "covered_by"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Total population for the agency for the year reported.",
+          "end": 40,
+          "role": "numeric",
+          "source_name": "Population",
+          "start": 32,
+          "unit": "persons",
+          "variable": "agency_population"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Agency Name.",
+          "end": 64,
+          "role": "text",
+          "source_name": "Agency Name",
+          "start": 41,
+          "unit": "text",
+          "variable": "agency_name"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "State Name.",
+          "end": 70,
+          "role": "text",
+          "source_name": "State Name",
+          "start": 65,
+          "unit": "text",
+          "variable": "state_name"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Publisher-reserved or unused bytes; retained exactly.",
+          "end": 471,
+          "role": "padding",
+          "source_name": "Not Used / Filler",
+          "start": 71,
+          "unit": "bytes",
+          "variable": "unused_bytes_71_471"
+        }
+      ],
+      "monthly_header": [
+        {
+          "blank_is_code": false,
+          "definition": "3 = Identifier code for the ASR Master file.",
+          "end": 1,
+          "role": "text",
+          "source_name": "Identifier code",
+          "start": 1,
+          "unit": "text",
+          "variable": "file_identifier"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Numeric State Code. Do not interpret as state FIPS.",
+          "end": 3,
+          "role": "text",
+          "source_name": "Numeric State Code",
+          "start": 2,
+          "unit": "text",
+          "variable": "ucr_state_code"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Originating Agency Identifier.",
+          "end": 10,
+          "role": "text",
+          "source_name": "ORI Code",
+          "start": 4,
+          "unit": "text",
+          "variable": "ori"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Group 0 is possessions; 1-7 are cities, 8-9 are counties.",
+          "end": 12,
+          "role": "text",
+          "source_name": "Group",
+          "start": 11,
+          "unit": "text",
+          "variable": "population_group"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Geographic division in which the state is located.",
+          "end": 13,
+          "role": "text",
+          "source_name": "Division",
+          "start": 13,
+          "unit": "text",
+          "variable": "division"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "00 identifies an agency header; 01 through 12 identify the month.",
+          "end": 15,
+          "role": "text",
+          "source_name": "Month / Agency Header Designation",
+          "start": 14,
+          "unit": "text",
+          "variable": "report_month_code"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Last two digits of the year the data reflects.",
+          "end": 17,
+          "role": "text",
+          "source_name": "Year",
+          "start": 16,
+          "unit": "text",
+          "variable": "report_year_code"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "000 identifies a monthly header.",
+          "end": 20,
+          "role": "text",
+          "source_name": "Monthly Header Designation",
+          "start": 18,
+          "unit": "text",
+          "variable": "offense_code"
+        },
+        {
+          "blank_is_code": true,
+          "definition": "Indicates totals and breakdowns for offenses 18 and 19; blank is a defined code.",
+          "end": 21,
+          "role": "text",
+          "source_name": "Breakdown Indicator",
+          "start": 21,
+          "unit": "text",
+          "variable": "breakdown_indicator"
+        },
+        {
+          "blank_is_code": true,
+          "definition": "Blank = data for age, race, and EO; 2 = No race information; 3 = No EO information; 4 = No race or EO information.",
+          "end": 22,
+          "role": "text",
+          "source_name": "Age, Race, and Ethnic Origin (EO) Indicators",
+          "start": 22,
+          "unit": "text",
+          "variable": "monthly_demographic_indicator"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Publisher-reserved or unused bytes; retained exactly.",
+          "end": 23,
+          "role": "padding",
+          "source_name": "Not Used / Filler",
+          "start": 23,
+          "unit": "bytes",
+          "variable": "unused_bytes_23_23"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "0 = Not used; 1 = Reported no data.",
+          "end": 24,
+          "role": "text",
+          "source_name": "Zero Data Indicator",
+          "start": 24,
+          "unit": "text",
+          "variable": "zero_data_indicator"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Format = 0MMDDYY; preserve raw zeros.",
+          "end": 31,
+          "role": "text",
+          "source_name": "Date of Last Update",
+          "start": 25,
+          "unit": "text",
+          "variable": "date_last_update"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Format = 0MMDDYY; preserve raw zeros.",
+          "end": 38,
+          "role": "text",
+          "source_name": "Date of 1st Previous Update",
+          "start": 32,
+          "unit": "text",
+          "variable": "date_previous_update_1"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Format = 0MMDDYY; preserve raw zeros.",
+          "end": 45,
+          "role": "text",
+          "source_name": "Date of 2nd Previous Update",
+          "start": 39,
+          "unit": "text",
+          "variable": "date_previous_update_2"
+        },
+        {
+          "blank_is_code": true,
+          "definition": "Blank = Update juvenile disposition data; 1 = No juvenile disposition data; 2 = Delete juvenile disposition data; 3 = Adjust juvenile disposition data.",
+          "end": 46,
+          "role": "text",
+          "source_name": "Juvenile Disposition Indicator",
+          "start": 46,
+          "unit": "text",
+          "variable": "juvenile_disposition_indicator"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Handled within department and released.",
+          "end": 51,
+          "role": "numeric",
+          "source_name": "Juvenile Disposition - Handled within department and released",
+          "start": 47,
+          "unit": "dispositions",
+          "variable": "juvenile_disposition_released"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Referred to Juvenile Court.",
+          "end": 56,
+          "role": "numeric",
+          "source_name": "Juvenile Disposition - Referred to Juvenile Court",
+          "start": 52,
+          "unit": "dispositions",
+          "variable": "juvenile_disposition_juvenile_court"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Referred to welfare agency.",
+          "end": 61,
+          "role": "numeric",
+          "source_name": "Juvenile Disposition - Referred to welfare agency",
+          "start": 57,
+          "unit": "dispositions",
+          "variable": "juvenile_disposition_welfare"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Referred to other Police agency.",
+          "end": 66,
+          "role": "numeric",
+          "source_name": "Juvenile Disposition - Referred to other Police agency",
+          "start": 62,
+          "unit": "dispositions",
+          "variable": "juvenile_disposition_police"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Referred to criminal or adult court.",
+          "end": 71,
+          "role": "numeric",
+          "source_name": "Juvenile Disposition - Referred to criminal or adult court",
+          "start": 67,
+          "unit": "dispositions",
+          "variable": "juvenile_disposition_adult_court"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Publisher-reserved or unused bytes; retained exactly.",
+          "end": 471,
+          "role": "padding",
+          "source_name": "Not Used / Filler",
+          "start": 72,
+          "unit": "bytes",
+          "variable": "unused_bytes_72_471"
+        }
+      ],
+      "offense_detail": [
+        {
+          "blank_is_code": false,
+          "definition": "3 = Identifier code for the ASR Master file.",
+          "end": 1,
+          "role": "text",
+          "source_name": "Identifier code",
+          "start": 1,
+          "unit": "text",
+          "variable": "file_identifier"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Numeric State Code. Do not interpret as state FIPS.",
+          "end": 3,
+          "role": "text",
+          "source_name": "Numeric State Code",
+          "start": 2,
+          "unit": "text",
+          "variable": "ucr_state_code"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Originating Agency Identifier.",
+          "end": 10,
+          "role": "text",
+          "source_name": "ORI Code",
+          "start": 4,
+          "unit": "text",
+          "variable": "ori"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Group 0 is possessions; 1-7 are cities, 8-9 are counties.",
+          "end": 12,
+          "role": "text",
+          "source_name": "Group",
+          "start": 11,
+          "unit": "text",
+          "variable": "population_group"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Geographic division in which the state is located.",
+          "end": 13,
+          "role": "text",
+          "source_name": "Division",
+          "start": 13,
+          "unit": "text",
+          "variable": "division"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "00 identifies an agency header; 01 through 12 identify the month.",
+          "end": 15,
+          "role": "text",
+          "source_name": "Month / Agency Header Designation",
+          "start": 14,
+          "unit": "text",
+          "variable": "report_month_code"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Last two digits of the year the data reflects.",
+          "end": 17,
+          "role": "text",
+          "source_name": "Year",
+          "start": 16,
+          "unit": "text",
+          "variable": "report_year_code"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Published three-byte offense code; keep leading zero and trailing space.",
+          "end": 20,
+          "role": "text",
+          "source_name": "Offense Code",
+          "start": 18,
+          "unit": "text",
+          "variable": "offense_code"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Publisher-designated count of non-zero arrest and counter groups. Physical slots are preserved separately. Do not use this number as a loop bound.",
+          "end": 23,
+          "role": "numeric",
+          "source_name": "Occurrences",
+          "start": 21,
+          "unit": "groups",
+          "variable": "occurrences"
+        }
+      ]
+    },
+    "summary": {
+      "agency_header": [
+        {
+          "blank_is_code": false,
+          "definition": "3 = Identifier code for the ASR Master file.",
+          "end": 1,
+          "role": "text",
+          "source_name": "Identifier code",
+          "start": 1,
+          "unit": "text",
+          "variable": "file_identifier"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Numeric State Code. Do not interpret as state FIPS.",
+          "end": 3,
+          "role": "text",
+          "source_name": "Numeric State Code",
+          "start": 2,
+          "unit": "text",
+          "variable": "ucr_state_code"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Originating Agency Identifier.",
+          "end": 10,
+          "role": "text",
+          "source_name": "ORI Code",
+          "start": 4,
+          "unit": "text",
+          "variable": "ori"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Group 0 is possessions; 1-7 are cities, 8-9 are counties.",
+          "end": 12,
+          "role": "text",
+          "source_name": "Group",
+          "start": 11,
+          "unit": "text",
+          "variable": "population_group"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Geographic division in which the state is located.",
+          "end": 13,
+          "role": "text",
+          "source_name": "Division",
+          "start": 13,
+          "unit": "text",
+          "variable": "division"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Last two digits of the year the data reflects.",
+          "end": 15,
+          "role": "text",
+          "source_name": "Year",
+          "start": 14,
+          "unit": "text",
+          "variable": "report_year_code"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Metropolitan Statistical Area (MSA) number in which the city is located, if any.",
+          "end": 18,
+          "role": "text",
+          "source_name": "MSA",
+          "start": 16,
+          "unit": "text",
+          "variable": "msa_code"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "1 = Suburban; 0 = Non-Suburban.",
+          "end": 19,
+          "role": "text",
+          "source_name": "Suburban",
+          "start": 19,
+          "unit": "text",
+          "variable": "suburban"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Publisher-reserved or unused bytes; retained exactly.",
+          "end": 20,
+          "role": "padding",
+          "source_name": "Not Used / Filler",
+          "start": 20,
+          "unit": "bytes",
+          "variable": "unused_bytes_20_20"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "0 = Juvenile and Adult Reported; 1 = Juvenile Only Reported; 2 = Adult Only Reported; 3 = Not Reported.",
+          "end": 21,
+          "role": "text",
+          "source_name": "Report Indication",
+          "start": 21,
+          "unit": "text",
+          "variable": "report_indication"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "0 = Age, Race, and Ethnic Origin Reported; 1 = No Age Reported; 2 = No Race Reported; 3 = No Ethnic Origin Reported; 4 = No Race or Ethnic Origin Reported; 5 = No Age or Ethnic Origin Reported; 6 = No Age or Race Reported.",
+          "end": 22,
+          "role": "text",
+          "source_name": "Adjustment",
+          "start": 22,
+          "unit": "text",
+          "variable": "summary_demographic_adjustment"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "000 identifies an agency header.",
+          "end": 25,
+          "role": "text",
+          "source_name": "Offense",
+          "start": 23,
+          "unit": "text",
+          "variable": "offense_code"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Publisher-reserved or unused bytes; retained exactly.",
+          "end": 27,
+          "role": "padding",
+          "source_name": "Not Used / Filler",
+          "start": 26,
+          "unit": "bytes",
+          "variable": "unused_bytes_26_27"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "A five-digit number which places all cities in alphabetic order, regardless of state.",
+          "end": 32,
+          "role": "text",
+          "source_name": "Sequence Number",
+          "start": 28,
+          "unit": "text",
+          "variable": "sequence_number"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Three-digit numeric code for the county in which the agency is located.",
+          "end": 35,
+          "role": "text",
+          "source_name": "County",
+          "start": 33,
+          "unit": "text",
+          "variable": "native_county_code"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Publisher-reserved or unused bytes; retained exactly.",
+          "end": 39,
+          "role": "padding",
+          "source_name": "Not Used / Filler",
+          "start": 36,
+          "unit": "bytes",
+          "variable": "unused_bytes_36_39"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Y = agency is core city of an MSA; N = agency is not a core city of an MSA.",
+          "end": 40,
+          "role": "text",
+          "source_name": "Core City",
+          "start": 40,
+          "unit": "text",
+          "variable": "core_city"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Total population for the agency for the year reported.",
+          "end": 50,
+          "role": "numeric",
+          "source_name": "Current Population",
+          "start": 41,
+          "unit": "persons",
+          "variable": "agency_population"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Publisher-reserved or unused bytes; retained exactly.",
+          "end": 109,
+          "role": "padding",
+          "source_name": "Not Used / Filler",
+          "start": 51,
+          "unit": "bytes",
+          "variable": "unused_bytes_51_109"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Used to accumulate \"agencies used\" totals in various tabulations.",
+          "end": 110,
+          "role": "text",
+          "source_name": "Agency Count",
+          "start": 110,
+          "unit": "text",
+          "variable": "agency_count_indicator"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Agency Name.",
+          "end": 135,
+          "role": "text",
+          "source_name": "Agency Name",
+          "start": 111,
+          "unit": "text",
+          "variable": "agency_name"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "State Name.",
+          "end": 141,
+          "role": "text",
+          "source_name": "State Name",
+          "start": 136,
+          "unit": "text",
+          "variable": "state_name"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Publisher-reserved or unused bytes; retained exactly.",
+          "end": 564,
+          "role": "padding",
+          "source_name": "Not Used / Filler",
+          "start": 142,
+          "unit": "bytes",
+          "variable": "unused_bytes_142_564"
+        }
+      ],
+      "offense_detail": [
+        {
+          "blank_is_code": false,
+          "definition": "3 = Identifier code for the ASR Master file.",
+          "end": 1,
+          "role": "text",
+          "source_name": "Identifier code",
+          "start": 1,
+          "unit": "text",
+          "variable": "file_identifier"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Numeric State Code. Do not interpret as state FIPS.",
+          "end": 3,
+          "role": "text",
+          "source_name": "Numeric State Code",
+          "start": 2,
+          "unit": "text",
+          "variable": "ucr_state_code"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Originating Agency Identifier.",
+          "end": 10,
+          "role": "text",
+          "source_name": "ORI Code",
+          "start": 4,
+          "unit": "text",
+          "variable": "ori"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Group 0 is possessions; 1-7 are cities, 8-9 are counties.",
+          "end": 12,
+          "role": "text",
+          "source_name": "Group",
+          "start": 11,
+          "unit": "text",
+          "variable": "population_group"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Geographic division in which the state is located.",
+          "end": 13,
+          "role": "text",
+          "source_name": "Division",
+          "start": 13,
+          "unit": "text",
+          "variable": "division"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Last two digits of the year the data reflects.",
+          "end": 15,
+          "role": "text",
+          "source_name": "Year",
+          "start": 14,
+          "unit": "text",
+          "variable": "report_year_code"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Metropolitan Statistical Area (MSA) number in which the city is located, if any.",
+          "end": 18,
+          "role": "text",
+          "source_name": "MSA",
+          "start": 16,
+          "unit": "text",
+          "variable": "msa_code"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "0 = No Adult Male Reported; 1 = Adult Male Reported.",
+          "end": 19,
+          "role": "text",
+          "source_name": "Card 1 Indicator",
+          "start": 19,
+          "unit": "text",
+          "variable": "card_1_adult_male"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "0 = No Adult Female Reported; 1 = Adult Female Reported.",
+          "end": 20,
+          "role": "text",
+          "source_name": "Card 2 Indicator",
+          "start": 20,
+          "unit": "text",
+          "variable": "card_2_adult_female"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "0 = No Juvenile Reported; 1 = Juvenile Reported.",
+          "end": 21,
+          "role": "text",
+          "source_name": "Card 3 Indicator",
+          "start": 21,
+          "unit": "text",
+          "variable": "card_3_juvenile"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "0 = Age, Race, and Ethnic Origin Reported; 1 = No Age Reported; 2 = No Race Reported; 3 = No Ethnic Origin Reported; 4 = No Race or Ethnic Origin Reported; 5 = No Age or Ethnic Origin Reported; 6 = No Age or Race Reported.",
+          "end": 22,
+          "role": "text",
+          "source_name": "Adjustment",
+          "start": 22,
+          "unit": "text",
+          "variable": "summary_demographic_adjustment"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Published three-byte offense code; keep leading zero and trailing space.",
+          "end": 25,
+          "role": "text",
+          "source_name": "Offense Code",
+          "start": 23,
+          "unit": "text",
+          "variable": "offense_code"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Publisher-reserved or unused bytes; retained exactly.",
+          "end": 40,
+          "role": "padding",
+          "source_name": "Not Used / Filler",
+          "start": 26,
+          "unit": "bytes",
+          "variable": "unused_bytes_26_40"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Male Totals by Age: Under 10.",
+          "end": 49,
+          "role": "numeric",
+          "source_name": "Male Totals by Age: Under 10",
+          "start": 41,
+          "unit": "arrests",
+          "variable": "arrests_male_age_under_10"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Male Totals by Age: 10-12.",
+          "end": 58,
+          "role": "numeric",
+          "source_name": "Male Totals by Age: 10-12",
+          "start": 50,
+          "unit": "arrests",
+          "variable": "arrests_male_age_10_12"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Male Totals by Age: 13-14.",
+          "end": 67,
+          "role": "numeric",
+          "source_name": "Male Totals by Age: 13-14",
+          "start": 59,
+          "unit": "arrests",
+          "variable": "arrests_male_age_13_14"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Male Totals by Age: 15.",
+          "end": 76,
+          "role": "numeric",
+          "source_name": "Male Totals by Age: 15",
+          "start": 68,
+          "unit": "arrests",
+          "variable": "arrests_male_age_15"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Male Totals by Age: 16.",
+          "end": 85,
+          "role": "numeric",
+          "source_name": "Male Totals by Age: 16",
+          "start": 77,
+          "unit": "arrests",
+          "variable": "arrests_male_age_16"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Male Totals by Age: 17.",
+          "end": 94,
+          "role": "numeric",
+          "source_name": "Male Totals by Age: 17",
+          "start": 86,
+          "unit": "arrests",
+          "variable": "arrests_male_age_17"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Male Totals by Age: 18.",
+          "end": 103,
+          "role": "numeric",
+          "source_name": "Male Totals by Age: 18",
+          "start": 95,
+          "unit": "arrests",
+          "variable": "arrests_male_age_18"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Male Totals by Age: 19.",
+          "end": 112,
+          "role": "numeric",
+          "source_name": "Male Totals by Age: 19",
+          "start": 104,
+          "unit": "arrests",
+          "variable": "arrests_male_age_19"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Male Totals by Age: 20.",
+          "end": 121,
+          "role": "numeric",
+          "source_name": "Male Totals by Age: 20",
+          "start": 113,
+          "unit": "arrests",
+          "variable": "arrests_male_age_20"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Male Totals by Age: 21.",
+          "end": 130,
+          "role": "numeric",
+          "source_name": "Male Totals by Age: 21",
+          "start": 122,
+          "unit": "arrests",
+          "variable": "arrests_male_age_21"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Male Totals by Age: 22.",
+          "end": 139,
+          "role": "numeric",
+          "source_name": "Male Totals by Age: 22",
+          "start": 131,
+          "unit": "arrests",
+          "variable": "arrests_male_age_22"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Male Totals by Age: 23.",
+          "end": 148,
+          "role": "numeric",
+          "source_name": "Male Totals by Age: 23",
+          "start": 140,
+          "unit": "arrests",
+          "variable": "arrests_male_age_23"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Male Totals by Age: 24.",
+          "end": 157,
+          "role": "numeric",
+          "source_name": "Male Totals by Age: 24",
+          "start": 149,
+          "unit": "arrests",
+          "variable": "arrests_male_age_24"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Male Totals by Age: 25-29.",
+          "end": 166,
+          "role": "numeric",
+          "source_name": "Male Totals by Age: 25-29",
+          "start": 158,
+          "unit": "arrests",
+          "variable": "arrests_male_age_25_29"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Male Totals by Age: 30-34.",
+          "end": 175,
+          "role": "numeric",
+          "source_name": "Male Totals by Age: 30-34",
+          "start": 167,
+          "unit": "arrests",
+          "variable": "arrests_male_age_30_34"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Male Totals by Age: 35-39.",
+          "end": 184,
+          "role": "numeric",
+          "source_name": "Male Totals by Age: 35-39",
+          "start": 176,
+          "unit": "arrests",
+          "variable": "arrests_male_age_35_39"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Male Totals by Age: 40-44.",
+          "end": 193,
+          "role": "numeric",
+          "source_name": "Male Totals by Age: 40-44",
+          "start": 185,
+          "unit": "arrests",
+          "variable": "arrests_male_age_40_44"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Male Totals by Age: 45-49.",
+          "end": 202,
+          "role": "numeric",
+          "source_name": "Male Totals by Age: 45-49",
+          "start": 194,
+          "unit": "arrests",
+          "variable": "arrests_male_age_45_49"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Male Totals by Age: 50-54.",
+          "end": 211,
+          "role": "numeric",
+          "source_name": "Male Totals by Age: 50-54",
+          "start": 203,
+          "unit": "arrests",
+          "variable": "arrests_male_age_50_54"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Male Totals by Age: 55-59.",
+          "end": 220,
+          "role": "numeric",
+          "source_name": "Male Totals by Age: 55-59",
+          "start": 212,
+          "unit": "arrests",
+          "variable": "arrests_male_age_55_59"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Male Totals by Age: 60-64.",
+          "end": 229,
+          "role": "numeric",
+          "source_name": "Male Totals by Age: 60-64",
+          "start": 221,
+          "unit": "arrests",
+          "variable": "arrests_male_age_60_64"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Male Totals by Age: Over 64.",
+          "end": 238,
+          "role": "numeric",
+          "source_name": "Male Totals by Age: Over 64",
+          "start": 230,
+          "unit": "arrests",
+          "variable": "arrests_male_age_over_64"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Female Totals by Age: Under 10.",
+          "end": 247,
+          "role": "numeric",
+          "source_name": "Female Totals by Age: Under 10",
+          "start": 239,
+          "unit": "arrests",
+          "variable": "arrests_female_age_under_10"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Female Totals by Age: 10-12.",
+          "end": 256,
+          "role": "numeric",
+          "source_name": "Female Totals by Age: 10-12",
+          "start": 248,
+          "unit": "arrests",
+          "variable": "arrests_female_age_10_12"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Female Totals by Age: 13-14.",
+          "end": 265,
+          "role": "numeric",
+          "source_name": "Female Totals by Age: 13-14",
+          "start": 257,
+          "unit": "arrests",
+          "variable": "arrests_female_age_13_14"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Female Totals by Age: 15.",
+          "end": 274,
+          "role": "numeric",
+          "source_name": "Female Totals by Age: 15",
+          "start": 266,
+          "unit": "arrests",
+          "variable": "arrests_female_age_15"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Female Totals by Age: 16.",
+          "end": 283,
+          "role": "numeric",
+          "source_name": "Female Totals by Age: 16",
+          "start": 275,
+          "unit": "arrests",
+          "variable": "arrests_female_age_16"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Female Totals by Age: 17.",
+          "end": 292,
+          "role": "numeric",
+          "source_name": "Female Totals by Age: 17",
+          "start": 284,
+          "unit": "arrests",
+          "variable": "arrests_female_age_17"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Female Totals by Age: 18.",
+          "end": 301,
+          "role": "numeric",
+          "source_name": "Female Totals by Age: 18",
+          "start": 293,
+          "unit": "arrests",
+          "variable": "arrests_female_age_18"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Female Totals by Age: 19.",
+          "end": 310,
+          "role": "numeric",
+          "source_name": "Female Totals by Age: 19",
+          "start": 302,
+          "unit": "arrests",
+          "variable": "arrests_female_age_19"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Female Totals by Age: 20.",
+          "end": 319,
+          "role": "numeric",
+          "source_name": "Female Totals by Age: 20",
+          "start": 311,
+          "unit": "arrests",
+          "variable": "arrests_female_age_20"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Female Totals by Age: 21.",
+          "end": 328,
+          "role": "numeric",
+          "source_name": "Female Totals by Age: 21",
+          "start": 320,
+          "unit": "arrests",
+          "variable": "arrests_female_age_21"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Female Totals by Age: 22.",
+          "end": 337,
+          "role": "numeric",
+          "source_name": "Female Totals by Age: 22",
+          "start": 329,
+          "unit": "arrests",
+          "variable": "arrests_female_age_22"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Female Totals by Age: 23.",
+          "end": 346,
+          "role": "numeric",
+          "source_name": "Female Totals by Age: 23",
+          "start": 338,
+          "unit": "arrests",
+          "variable": "arrests_female_age_23"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Female Totals by Age: 24.",
+          "end": 355,
+          "role": "numeric",
+          "source_name": "Female Totals by Age: 24",
+          "start": 347,
+          "unit": "arrests",
+          "variable": "arrests_female_age_24"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Female Totals by Age: 25-29.",
+          "end": 364,
+          "role": "numeric",
+          "source_name": "Female Totals by Age: 25-29",
+          "start": 356,
+          "unit": "arrests",
+          "variable": "arrests_female_age_25_29"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Female Totals by Age: 30-34.",
+          "end": 373,
+          "role": "numeric",
+          "source_name": "Female Totals by Age: 30-34",
+          "start": 365,
+          "unit": "arrests",
+          "variable": "arrests_female_age_30_34"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Female Totals by Age: 35-39.",
+          "end": 382,
+          "role": "numeric",
+          "source_name": "Female Totals by Age: 35-39",
+          "start": 374,
+          "unit": "arrests",
+          "variable": "arrests_female_age_35_39"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Female Totals by Age: 40-44.",
+          "end": 391,
+          "role": "numeric",
+          "source_name": "Female Totals by Age: 40-44",
+          "start": 383,
+          "unit": "arrests",
+          "variable": "arrests_female_age_40_44"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Female Totals by Age: 45-49.",
+          "end": 400,
+          "role": "numeric",
+          "source_name": "Female Totals by Age: 45-49",
+          "start": 392,
+          "unit": "arrests",
+          "variable": "arrests_female_age_45_49"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Female Totals by Age: 50-54.",
+          "end": 409,
+          "role": "numeric",
+          "source_name": "Female Totals by Age: 50-54",
+          "start": 401,
+          "unit": "arrests",
+          "variable": "arrests_female_age_50_54"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Female Totals by Age: 55-59.",
+          "end": 418,
+          "role": "numeric",
+          "source_name": "Female Totals by Age: 55-59",
+          "start": 410,
+          "unit": "arrests",
+          "variable": "arrests_female_age_55_59"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Female Totals by Age: 60-64.",
+          "end": 427,
+          "role": "numeric",
+          "source_name": "Female Totals by Age: 60-64",
+          "start": 419,
+          "unit": "arrests",
+          "variable": "arrests_female_age_60_64"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Female Totals by Age: Over 64.",
+          "end": 436,
+          "role": "numeric",
+          "source_name": "Female Totals by Age: Over 64",
+          "start": 428,
+          "unit": "arrests",
+          "variable": "arrests_female_age_over_64"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Juvenile - White (Totals by Race and Ethnic Origin).",
+          "end": 445,
+          "role": "numeric",
+          "source_name": "Juvenile - White",
+          "start": 437,
+          "unit": "arrests",
+          "variable": "arrests_juvenile_white"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Juvenile - Black (Totals by Race and Ethnic Origin).",
+          "end": 454,
+          "role": "numeric",
+          "source_name": "Juvenile - Black",
+          "start": 446,
+          "unit": "arrests",
+          "variable": "arrests_juvenile_black"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Juvenile - Indian (Totals by Race and Ethnic Origin).",
+          "end": 463,
+          "role": "numeric",
+          "source_name": "Juvenile - Indian",
+          "start": 455,
+          "unit": "arrests",
+          "variable": "arrests_juvenile_indian"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Juvenile - Asian (Totals by Race and Ethnic Origin).",
+          "end": 472,
+          "role": "numeric",
+          "source_name": "Juvenile - Asian",
+          "start": 464,
+          "unit": "arrests",
+          "variable": "arrests_juvenile_asian"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Juvenile - Hispanic (Totals by Race and Ethnic Origin).",
+          "end": 481,
+          "role": "numeric",
+          "source_name": "Juvenile - Hispanic",
+          "start": 473,
+          "unit": "arrests",
+          "variable": "arrests_juvenile_hispanic"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Juvenile - Non-Hispanic (Totals by Race and Ethnic Origin).",
+          "end": 490,
+          "role": "numeric",
+          "source_name": "Juvenile - Non-Hispanic",
+          "start": 482,
+          "unit": "arrests",
+          "variable": "arrests_juvenile_non_hispanic"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Adult - White (Totals by Race and Ethnic Origin).",
+          "end": 499,
+          "role": "numeric",
+          "source_name": "Adult - White",
+          "start": 491,
+          "unit": "arrests",
+          "variable": "arrests_adult_white"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Adult - Black (Totals by Race and Ethnic Origin).",
+          "end": 508,
+          "role": "numeric",
+          "source_name": "Adult - Black",
+          "start": 500,
+          "unit": "arrests",
+          "variable": "arrests_adult_black"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Adult - Indian (Totals by Race and Ethnic Origin).",
+          "end": 517,
+          "role": "numeric",
+          "source_name": "Adult - Indian",
+          "start": 509,
+          "unit": "arrests",
+          "variable": "arrests_adult_indian"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Adult - Asian (Totals by Race and Ethnic Origin).",
+          "end": 526,
+          "role": "numeric",
+          "source_name": "Adult - Asian",
+          "start": 518,
+          "unit": "arrests",
+          "variable": "arrests_adult_asian"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Adult - Hispanic (Totals by Race and Ethnic Origin).",
+          "end": 535,
+          "role": "numeric",
+          "source_name": "Adult - Hispanic",
+          "start": 527,
+          "unit": "arrests",
+          "variable": "arrests_adult_hispanic"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Adult - Non-Hispanic (Totals by Race and Ethnic Origin).",
+          "end": 544,
+          "role": "numeric",
+          "source_name": "Adult - Non-Hispanic",
+          "start": 536,
+          "unit": "arrests",
+          "variable": "arrests_adult_non_hispanic"
+        },
+        {
+          "blank_is_code": false,
+          "definition": "Publisher-reserved or unused bytes; retained exactly.",
+          "end": 564,
+          "role": "padding",
+          "source_name": "Not Used / Filler",
+          "start": 545,
+          "unit": "bytes",
+          "variable": "unused_bytes_545_564"
+        }
+      ]
+    }
+  },
+  "legacy_monthly_extension": {
+    "column": "extended_monthly_geography_bytes",
+    "end": 14,
+    "interpretation": "Unresolved native two-byte span; division is inapplicable for these records. Fields after the span shift one position right. The preceding state, ORI and population group retain their native offsets.",
+    "observed_text": "99",
+    "only_on": [
+      "monthly_header_extended",
+      "offense_detail_extended"
+    ],
+    "start": 13
+  },
+  "member_layouts": {
+    "2018_ASR12MON_NATIONAL_MASTER_FILE.txt": [
+      "twelve_months_summarized",
+      564,
+      "help/ASR 12 month Record Description.doc"
+    ],
+    "2018_ASR1MON_NATIONAL_MASTER_FILE.txt": [
+      "summarized_yearly_master",
+      564,
+      "help/Record Description.pdf"
+    ],
+    "2018_ASR6MON_NATIONAL_MASTER_FILE.txt": [
+      "six_plus_months_summarized",
+      564,
+      "help/ASR 6+months Summarized.doc"
+    ],
+    "2018_ASRMONTHLY_NATIONAL_MASTER_FILE.txt": [
+      "monthly",
+      471,
+      "help/ASR MONTHLY 1980 to Current.pdf"
+    ]
+  },
+  "monthly_slot": {
+    "arrest_code_labels": {
+      "001": "Male age Under 10",
+      "002": "Male age 10-12",
+      "003": "Male age 13-14",
+      "004": "Male age 15",
+      "005": "Male age 16",
+      "006": "Male age 17",
+      "007": "Male age 18",
+      "008": "Male age 19",
+      "009": "Male age 20",
+      "010": "Male age 21",
+      "011": "Male age 22",
+      "012": "Male age 23",
+      "013": "Male age 24",
+      "014": "Male age 25-29",
+      "015": "Male age 30-34",
+      "016": "Male age 35-39",
+      "017": "Male age 40-44",
+      "018": "Male age 45-49",
+      "019": "Male age 50-54",
+      "020": "Male age 55-59",
+      "021": "Male age 60-64",
+      "022": "Male age Over 64",
+      "023": "Female age Under 10",
+      "024": "Female age 10-12",
+      "025": "Female age 13-14",
+      "026": "Female age 15",
+      "027": "Female age 16",
+      "028": "Female age 17",
+      "029": "Female age 18",
+      "030": "Female age 19",
+      "031": "Female age 20",
+      "032": "Female age 21",
+      "033": "Female age 22",
+      "034": "Female age 23",
+      "035": "Female age 24",
+      "036": "Female age 25-29",
+      "037": "Female age 30-34",
+      "038": "Female age 35-39",
+      "039": "Female age 40-44",
+      "040": "Female age 45-49",
+      "041": "Female age 50-54",
+      "042": "Female age 55-59",
+      "043": "Female age 60-64",
+      "044": "Female age Over 64",
+      "045": "Adult-White",
+      "046": "Adult-Black",
+      "047": "Adult-Indian",
+      "048": "Adult-Asian",
+      "049": "Juvenile-White",
+      "050": "Juvenile-Black",
+      "051": "Juvenile-Indian",
+      "052": "Juvenile-Asian",
+      "053": "Adult-Hispanic",
+      "054": "Adult-Non-Hisp.",
+      "055": "Juvenile-Hisp.",
+      "056": "Juv.-Non-Hisp."
+    },
+    "first_slot_fields": [
+      {
+        "blank_is_code": false,
+        "definition": "This field identifies what the arrest counter represents.",
+        "end": 26,
+        "role": "text",
+        "source_name": "Arrest Code",
+        "start": 24,
+        "unit": "text",
+        "variable": "arrest_code"
+      },
+      {
+        "blank_is_code": false,
+        "definition": "Number of arrests for arrest code.",
+        "end": 31,
+        "role": "numeric",
+        "source_name": "Arrest Counter",
+        "start": 27,
+        "unit": "arrests",
+        "variable": "arrest_counter"
+      }
+    ],
+    "repeat_count": 56,
+    "repeat_stride": 8,
+    "trailing_slot_variable": {
+      "definition": "Verbatim trailing groups of 00000000 (unused zero-code and zero-counter pairs); not zero arrests for any category.",
+      "source_name": "Unused arrest and counter groups",
+      "unit": "bytes",
+      "variable": "inactive_arrest_slots_as_published"
+    }
+  },
+  "offense_codes": {
+    "published_text": "Stored unaltered. Native three-byte offense text includes zero padding and trailing spaces. No code crosswalk or recoding is applied.",
+    "references": [
+      "Monthly PDF, Offense Code",
+      "Summarized Record Description PDF, Offense Code"
+    ]
+  },
+  "source": "Federal Bureau of Investigation, Uniform Crime Reporting Program, Crime Data Explorer"
+}

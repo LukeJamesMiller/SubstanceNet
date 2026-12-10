@@ -1,0 +1,13 @@
+{
+  "destination_host": "cde-prd-data.s3.us-gov-east-1.amazonaws.com",
+  "destination_path": "/master_files/asr/asr-2018.zip",
+  "headers": {
+    "Content-Length": "1630",
+    "Content-Type": "application/json"
+  },
+  "http_status": 200,
+  "method": "GET",
+  "request_start_utc": "2026-12-10T04:18:04.619593+00:00",
+  "signed_query": "[WITHHELD SIGNED QUERY]",
+  "unsigned_broker_request": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=master_files%2Fasr%2Fasr-2018.zip"
+}
