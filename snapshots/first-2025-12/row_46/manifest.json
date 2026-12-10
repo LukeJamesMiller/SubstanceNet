@@ -8,6 +8,13 @@
       "sha256": "95de37c26e80d5bf40717c4def0f7aa26a186b3af9d84fc019cd386411184324",
       "source_address": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=nibrs%2Fincident%2F2024%2FCA-2024.zip"
     },
+    "CA-2025.zip": {
+      "asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/untagged-f885372f5fd75b69a733/CA-2025.zip",
+      "file_bytes": 117371209,
+      "release_asset_id": 861913091,
+      "sha256": "d7962df1af9c08025552718387ec43f9221e0d3e409229698cafd90a06f4b9a7",
+      "source_address": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=nibrs%2Fincident%2F2025%2FCA-2025.zip"
+    },
     "TX-2020.zip": {
       "asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/untagged-d9d8eccbf31a40f4b9d7/TX-2020.zip",
       "file_bytes": 103070564,
@@ -188,6 +195,10 @@
     "CA-2024.zip.sidecar.json": "1377cf715816613cb9ff95e2280cb2f0c483ac3817f3ed0b5c8b0748a931b8a3",
     "CA-2024/checks.json": "9ab1749f758ba0c6d86d5b9e7a170fea5d987c299020b4d594e42d9e3290b279",
     "CA-2024/suspected-drugs-wide-00000.parquet": "8b787fe0864290952e05ff97979db3874d704064d359b9ebd6c13f751ef55fa9",
+    "CA-2025.zip.sidecar.json": "010a8718e59dc2c7a3d0cfd38e4e3f737f982ee9bde032ec8d02a18979f6d124",
+    "CA-2025/checks.json": "c795aea378026469030574eb0d2f6ca7c0f17bbaf0399f2f88a1aa6a62fbf706",
+    "CA-2025/suspected-drugs-wide-00000.parquet": "29e012f3fbf0eacc6fd1401602bd4e4753293e08929081822b632dd8ddfc03e5",
+    "CA-2025/suspected-drugs-wide-00001.parquet": "8db40f26745aa4fb1324a67ab2e2339475cb1f27f63c00eb7f14059515263074",
     "CO-2017.zip": "975b4a53fc62a59a5c771ed8cd4bfc4add4d797f29d3e174fb21cf5df02947f4",
     "CO-2017.zip.sidecar.json": "eb93882e32baedd38ff59cb5254e8fcf0162ca4cc878ada4699f42b20d01ab8b",
     "CO-2017/checks.json": "4ee0461524e66390833543a6265556fa2c8370261b87125042d0a979205f174d",
@@ -1738,7 +1749,7 @@
     "asr-2025.zip.sidecar.json": "567bab51c1d97e4d2b91d8febe69a870f102d58ff0fbfea617af913ca8ec2b6f",
     "asr-help.zip": "f66c3ef2e6d70b58509eae83b43ae13351b9b7cccd728babc7b730ddb6ad8a7d",
     "asr-help.zip.sidecar.json": "6e780702d0dc86d1f6fab17fbad8ae2ab434f8224bf41fe5f73c7c22f72bf139",
-    "public-release-verification.json": "536e20dee7db4d36eca1d009095ca27fb1e3b994d9460684fec6c9dfa3cd78d4"
+    "public-release-verification.json": "5ee4025174405e4925517dbba39e07abf39484acb5b979a43fd5830f158a51b1"
   },
   "snapshot": "first-2025-12",
   "snapshot_date": "2026-12-03"
