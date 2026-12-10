@@ -242,7 +242,7 @@ Run these checks before the run report. Report each one with its result.
 | 24 | [CDC AtlasPlus](../access_test/row_24/research_20261203T022819Z-35c5d659_105df0643213/record.md) | Table query and CSV form |
 | 26 | [CMS NPPES provider registry](../access_test/row_26/research_20261203T022819Z-35c5d659_2880855c15ca/record.md) | Public API |
 | 27 | [HRSA shortage area designations](../access_test/row_27/research_20261203T022819Z-35c5d659_5e9d2f028225/record.md) | Dated workbooks |
-| 28 | [HRSA health center sites](../access_test/row_28/research_20261203T022819Z-35c5d659_498793f20be4/record.md) | Direct XLSX or CSV |
+| 28 | [HRSA health center sites](../access_test/row_28/research_20261203T022819Z-35c5d659_498793f20be4/record.md) | Direct XLSX or CSV. Under [Q-041](../QUESTIONS.md#q-041-ruled), publish the two recovered HRSA originals and derived tables under the HRSA direct-file notice. Luke accepted the archive access conditions for this research use. Cite the Internet Archive as the recovery route. |
 | 29 | [CMS Provider of Services file](../access_test/row_29/research_20261203T022819Z-35c5d659_c5757f3d645f/record.md) | Dated API and CSV |
 | 32 | [CDC PLACES](../access_test/row_32/research_20261203T022819Z-35c5d659_61f630071b82/record.md) | Public API and CSV |
 | 33 | [Census Small Area Health Insurance Estimates](../access_test/row_33/research_20261203T022819Z-35c5d659_87ca2ee69467/record.md) | Bulk ZIP |
