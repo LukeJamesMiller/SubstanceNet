@@ -144,22 +144,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T035626Z-e35f6cf5
-- **Updated (UTC):** 2026-12-10T06:06:39.185725+00:00
-- **Completed work units:** 65
+- **Updated (UTC):** 2026-12-10T06:08:29.831586+00:00
+- **Completed work units:** 66
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 65 includes this checkpoint. Earlier publication operations: 65.
+- **Ordinary work published:** The normal checked publication for unit 66 includes this checkpoint. Earlier publication operations: 66.
 - **Run report path:** results/20261210T035626Z-e35f6cf5.md
-- **Run API estimate:** $84.606349
-- **Project API estimate:** $599.754193
+- **Run API estimate:** $85.896134
+- **Project API estimate:** $601.043979
 
 **Reason**
 
-Reclaimed 25,282,134,016 allocated bytes from 1,272 redundant processing files for the 2020–2024 American Community Survey. After removal, all nine public Release assets passed identity and range checks, and all 1,202 published derived files verified without local staging. No snapshot files changed. Queued four CMS quarters for draft staging and six paced CDC WONDER exports; neither batch is counted as registered.
+Registered the final 300 LEHD tables for 2020 in commit a525f0487. All 600 published originals now reconstruct 456,619,386 native block-pair records in 1,281 Parquet parts. No staging was removed. Four CMS facility originals passed signed-out publication checks, and eight FBI incident archives passed private reconstruction checks; neither batch is registered yet. The CDC WONDER selector made no request, so its registered coverage is unchanged.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $15.393651.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $14.103866.
 
 **Next action**
 
-Review and register the final 300 reconstructed 2020 LEHD files, then verify the published edition before reclaiming its processing copies.
+Register the verified CMS and FBI batches against the current snapshot. Review the CDC WONDER ledger before another browser request, and verify permanent storage before reclaiming the 2020 LEHD processing copies.
 
 <!-- substancenet-supervisor-status:end -->
