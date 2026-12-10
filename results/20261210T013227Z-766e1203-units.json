@@ -508,5 +508,41 @@
       "run_reserved_usd": 0.19089,
       "project_reserved_usd": 0.19089
     }
+  },
+  {
+    "unit": 16,
+    "completed_utc": "2026-12-10T02:03:17.149649+00:00",
+    "status": "continue",
+    "work_category": "integration",
+    "source_rows": [
+      4,
+      8,
+      45,
+      56
+    ],
+    "detail": "Row 4 is Complete with limitations. The final 11 HUD quarters added 599,689 ZIP-to-partner relationships. All 36 study quarters now reconstruct 1,947,460 relationships and 9,857,072 long-form cells. A manifest-finalization error was recovered from verified checkpoints without another download or reparse. The source index verified 119 files. HUD\u2019s county geography vintage remains unknown; the Census ZCTA files remain separate. No owner action is required.",
+    "elapsed_seconds": 84.098,
+    "api_calls": 13,
+    "model_cost_usd": 0.9547155,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 500.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 19.2896513,
+      "project_usd": 454.8098738,
+      "remaining_usd": 45.19012620000001,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

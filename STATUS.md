@@ -104,22 +104,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T013227Z-766e1203
-- **Updated (UTC):** 2026-12-10T02:01:49.149553+00:00
-- **Completed work units:** 15
+- **Updated (UTC):** 2026-12-10T02:03:17.149649+00:00
+- **Completed work units:** 16
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 15 includes this checkpoint. Earlier publication operations: 14.
+- **Ordinary work published:** The normal checked publication for unit 16 includes this checkpoint. Earlier publication operations: 15.
 - **Run report path:** results/20261210T013227Z-766e1203.md
-- **Run API estimate:** $18.322167
-- **Project API estimate:** $453.842389
+- **Run API estimate:** $19.289651
+- **Project API estimate:** $454.809874
 
 **Reason**
 
-Registered the final ten Census LEHD workplace groups for 2020: 120 staged originals, 549,372,374 compressed bytes, and 90,536,923 native block-pair records. All 600 inventoried 2020 originals passed the offline size and SHA-256 preflight. None is public yet. Across 2017–2020, 2,400 originals are staged and 1,800 are published. No owner action is required.
+Row 4 is Complete with limitations. The final 11 HUD quarters added 599,689 ZIP-to-partner relationships. All 36 study quarters now reconstruct 1,947,460 relationships and 9,857,072 long-form cells. A manifest-finalization error was recovered from verified checkpoints without another download or reparse. The source index verified 119 files. HUD’s county geography vintage remains unknown; the Census ZCTA files remain separate. No owner action is required.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $45.966721.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $45.190126.
 
 **Next action**
 
-Start the bounded 2020 LEHD draft upload when a command slot opens, then stage 2021 workplace groups. Review the incremental HUD parsing and ACS draft-publication checks as they finish.
+Review the 2024 FBI national arrest parser and its pilot partitions. Continue the paced 2020 LEHD draft upload and review the HIDTA baseline and post-2018 eviction investigations when their evidence is ready.
 
 <!-- substancenet-supervisor-status:end -->
