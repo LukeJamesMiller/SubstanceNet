@@ -1,0 +1,11 @@
+# CDC buprenorphine and naloxone dispensing rates: coverage
+
+**Complete with limitations.** The two [registered state maps](../../snapshots/first-2025-12/row_15/manifest.json) contain 306 rates each: one for every state and the District of Columbia in each year from 2019 through 2024. The [existing reconstruction checks](../../snapshots/first-2025-12/row_15/data-issues.json) found no suppressed or missing rate cells. Neither map supplies a county observation or covers 2017, 2018 or 2025. Attribution follows the prescriber’s location. See the [CDC and IQVIA notice](../../snapshots/first-2025-12/row_15/NOTICE.md) for definitions and exclusions.
+
+The December 10 county search adds three documentation responses, not three datasets:
+
+- The [2018 naloxone study](evidence/study.txt) shows two county maps in a single GIF. One measures prescriptions per 100,000 people; the other measures prescriptions per 100 high-dose opioid prescriptions. Its three tables report national trends, grouped statistics and model results. They do not list a rate for each identified county. Map colors were not converted to rates. Citation: Guy GP Jr., Haegerich TM, Evans ME, Losby JL, Young R, Jones CM. *Vital Signs: Pharmacy-Based Naloxone Dispensing — United States, 2012–2018.* MMWR 2019;68:679–686. DOI: 10.15585/mmwr.mm6831e1.
+- The [CDC buprenorphine search](evidence/buprenorphine.txt) identified a [2019–2025 study](https://www.cdc.gov/mmwr/volumes/75/wr/mm7533a2.htm). The indexed abstract reports trends by urban-rural county classification, not one value per county. A 2025 national urban-rural comparison does not extend the state maps to 2025.
+- The [CDC naloxone search](evidence/naloxone.txt) also identifies a Vital Signs summary with downloadable illustrations. Neither search established a public numerical county file. Each returned the first 25 hits, not an exhaustive inventory. Earlier [catalog searches](../../access_test/row_15/discovery.md#route-search) found no corresponding national datasets.
+
+The [request receipts](requests/) give the exact addresses, times and hashes. Q-012 covers the published state aggregates. No county values were substituted and no new source was selected. Revisit on a publisher release of identified county observations or a new state-map year.
