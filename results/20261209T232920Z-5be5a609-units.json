@@ -597,5 +597,39 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 18,
+    "completed_utc": "2026-12-10T00:32:26.962921+00:00",
+    "status": "continue",
+    "work_category": "integration",
+    "source_rows": [
+      18,
+      56
+    ],
+    "detail": "Registered the 2021 Medicare Part D prescriber address table. Its eleven parts reconstruct all 1,287,454 records and 84 fields, including leading-zero ZIP codes and source suppression flags. The original remains staged for Release publication. Verified 24 additional 2019 LEHD draft assets, bringing the unpublished draft to 228 of 600. Committed as b40f1a05.",
+    "elapsed_seconds": 134.578,
+    "api_calls": 13,
+    "model_cost_usd": 1.2478744,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 500.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 33.4917043,
+      "project_usd": 407.6563397,
+      "remaining_usd": 66.50829569999999,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

@@ -80,22 +80,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261209T232920Z-5be5a609
-- **Updated (UTC):** 2026-12-10T00:30:10.006388+00:00
-- **Completed work units:** 17
+- **Updated (UTC):** 2026-12-10T00:32:26.962921+00:00
+- **Completed work units:** 18
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 17 includes this checkpoint. Earlier publication operations: 20.
+- **Ordinary work published:** The normal checked publication for unit 18 includes this checkpoint. Earlier publication operations: 21.
 - **Run report path:** results/20261209T232920Z-5be5a609.md
-- **Run API estimate:** $32.243830
-- **Project API estimate:** $406.408465
+- **Run API estimate:** $33.491704
+- **Project API estimate:** $407.656340
 
 **Reason**
 
-Verified 24 additional 2019 LEHD draft assets totaling 63,828,060 bytes. The unpublished draft now holds 204 of 600 verified originals. Updated the QCEW parser to verify each immutable archive once per batch. A local replay rejected out-of-order partitions and reproduced both manifest mappings. No new QCEW observations were registered. Committed as 2e6678ab.
+Registered the 2021 Medicare Part D prescriber address table. Its eleven parts reconstruct all 1,287,454 records and 84 fields, including leading-zero ZIP codes and source suppression flags. The original remains staged for Release publication. Verified 24 additional 2019 LEHD draft assets, bringing the unpublished draft to 228 of 600. Committed as b40f1a05.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $67.756170.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $66.508296.
 
 **Next action**
 
-Review the next completed private production receipts. When a command slot opens, resume 2017 QCEW parsing at member offset 1,231.
+Review the 2016 ACS release parts and the remaining 2022–2024 Medicare tables as their receipts finish. Resume 2017 QCEW parsing when a production slot opens.
 
 <!-- substancenet-supervisor-status:end -->
