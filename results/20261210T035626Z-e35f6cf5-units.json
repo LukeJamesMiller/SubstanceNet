@@ -2155,5 +2155,40 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 65,
+    "completed_utc": "2026-12-10T06:06:39.185725+00:00",
+    "status": "continue",
+    "work_category": "validation",
+    "source_rows": [
+      47,
+      29,
+      9
+    ],
+    "detail": "Reclaimed 25,282,134,016 allocated bytes from 1,272 redundant processing files for the 2020\u20132024 American Community Survey. After removal, all nine public Release assets passed identity and range checks, and all 1,202 published derived files verified without local staging. No snapshot files changed. Queued four CMS quarters for draft staging and six paced CDC WONDER exports; neither batch is counted as registered.",
+    "elapsed_seconds": 71.512,
+    "api_calls": 11,
+    "model_cost_usd": 1.3663292,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 650.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 84.6063486,
+      "project_usd": 599.7541932,
+      "remaining_usd": 15.393651399999996,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

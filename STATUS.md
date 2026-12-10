@@ -144,22 +144,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T035626Z-e35f6cf5
-- **Updated (UTC):** 2026-12-10T06:05:20.775718+00:00
-- **Completed work units:** 64
+- **Updated (UTC):** 2026-12-10T06:06:39.185725+00:00
+- **Completed work units:** 65
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 64 includes this checkpoint. Earlier publication operations: 64.
+- **Ordinary work published:** The normal checked publication for unit 65 includes this checkpoint. Earlier publication operations: 65.
 - **Run report path:** results/20261210T035626Z-e35f6cf5.md
-- **Run API estimate:** $83.240019
-- **Project API estimate:** $598.387864
+- **Run API estimate:** $84.606349
+- **Project API estimate:** $599.754193
 
 **Reason**
 
-Registered six FBI incident archives for Delaware, Rhode Island and Vermont in 2018–2019. The derived tables reconstruct all 33,069 suspected-drug records from 19,633,536 original bytes, preserving agency identifiers, quantities and units. All 59 installed file hashes and 30 additions to both snapshot manifests matched. All nine national arrest archives and 20 of 428 incident archives are now registered. No owner action is required.
+Reclaimed 25,282,134,016 allocated bytes from 1,272 redundant processing files for the 2020–2024 American Community Survey. After removal, all nine public Release assets passed identity and range checks, and all 1,202 published derived files verified without local staging. No snapshot files changed. Queued four CMS quarters for draft staging and six paced CDC WONDER exports; neither batch is counted as registered.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $16.759981.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $15.393651.
 
 **Next action**
 
-Parse the next eight queued FBI incident archives after acquisition. Meanwhile, review the completed ACS storage audit and the CMS and LEHD production results as they become available.
+Review and register the final 300 reconstructed 2020 LEHD files, then verify the published edition before reclaiming its processing copies.
 
 <!-- substancenet-supervisor-status:end -->
