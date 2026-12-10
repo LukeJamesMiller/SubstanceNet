@@ -117,22 +117,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T013227Z-766e1203
-- **Updated (UTC):** 2026-12-10T02:54:40.712276+00:00
-- **Completed work units:** 45
+- **Updated (UTC):** 2026-12-10T02:56:00.040247+00:00
+- **Completed work units:** 46
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 45 includes this checkpoint. Earlier publication operations: 46.
+- **Ordinary work published:** The normal checked publication for unit 46 includes this checkpoint. Earlier publication operations: 47.
 - **Run report path:** results/20261210T013227Z-766e1203.md
-- **Run API estimate:** $50.137061
-- **Project API estimate:** $485.657284
+- **Run API estimate:** $50.828179
+- **Project API estimate:** $486.348401
 
 **Reason**
 
-Completed parsing the 2024 FBI national arrest archive. Eight new Parquet partitions and five existing CSV partitions reconstruct all 2,118,950 source lines across four overlapping products. All four national structural profiles matched, and all 17 newly registered files passed size and SHA-256 checks. Row 46 remains in progress: only three of 437 inventoried study-period data archives are registered. No action is required from Luke.
+Verified 234 redundant BLS employment and wage partition files against published sizes and hashes before removing them. This freed 980,422,656 allocated bytes. All 117 validation receipts and every original remain. The refreshed Drive listing contained the same 50 file IDs and names; the 2023 archive is still absent, so all four quarters remain missing. A private FBI collection job was queued; no new FBI archive is counted.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $14.342716.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $13.651599.
 
 **Next action**
 
-Continue collecting missing FBI arrest and incident archives under Q-040 while the independent ACS, LEHD and CDC WONDER batches proceed.
+Review the next completed production batch for registration. For row 35, pursue a verified 2023 attachment without repeating failed publisher requests.
 
 <!-- substancenet-supervisor-status:end -->
