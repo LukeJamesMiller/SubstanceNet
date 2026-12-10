@@ -789,3 +789,41 @@ ACS and LEHD editions over accumulating unfinished staging data.
 
 Do not investigate pre-2017 QCEW releases when the study-period
 archives are sufficient.
+
+
+### FBI and LEHD systematic production
+
+#### Row 46 — FBI Crime Data Explorer
+
+Transition established collection and parsing methods to
+deterministic batch execution.
+
+- Queue all remaining approved study-period archives under Q-040.
+- Collect multiple archives per invocation, respecting publisher
+  rate limits and available storage.
+- Automatically parse completed downloads using the established
+  schemas and lossless Parquet representation.
+- Preserve native agency identifiers, drug categories, quantities,
+  units, reporting indicators, and source definitions.
+- Publish verified batches incrementally and reclaim redundant
+  local processing copies.
+- Reserve model intervention for exceptions, schema changes,
+  and unresolved methodological questions.
+
+#### Row 56 — LEHD origin-destination files
+
+Maintain independent collection, publication, and parsing streams
+where resource dependencies permit.
+
+- Prioritize parsing the 1,800 already published originals.
+- Use the established wide Parquet parser in batches of at least
+  24 files where capacity permits.
+- Increase batch sizes based on observed execution times.
+- Automatically queue subsequent batches after successful processing.
+- Continue collection and publication of remaining study years.
+- Reclaim local originals and derived processing copies after
+  verified publication and reconstruction.
+
+Do not require coordinator reasoning or a new model decision for
+each routine file or batch. Preserve existing recovery mechanisms,
+provenance requirements, and integrity checks.
