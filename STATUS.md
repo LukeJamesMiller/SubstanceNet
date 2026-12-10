@@ -94,22 +94,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T004613Z-80482b6d
-- **Updated (UTC):** 2026-12-10T01:05:59.031887+00:00
+- **Updated (UTC):** 2026-12-10T01:06:37.852287+00:00
 - **Completed work units:** 10
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 10 includes this checkpoint. Earlier publication operations: 12.
+- **Ordinary work published:** The normal checked publication for unit 10 includes this checkpoint. Earlier publication operations: 13.
 - **Run report path:** results/20261210T004613Z-80482b6d.md
-- **Run API estimate:** $12.558227
-- **Project API estimate:** $423.687543
+- **Run API estimate:** $13.023654
+- **Project API estimate:** $424.152970
 
 **Reason**
 
-Closed five sources as Complete with limitations in commit 5ebf9bec. Medicare and Medicaid county opioid prescribing rates and Census county poverty estimates extend through 2024. County building permit files extend through 2025. The latest verified CDC Social Vulnerability Index county edition is 2022. All 255 original-file digest references matched the corresponding sidecars and manifest entries. Existing reconstruction checks were reused; no payloads were redownloaded or rehashed. Of 55 selected sources, 15 are Complete, 13 Complete with limitations, 26 In progress and one Blocked.
+The corrected push succeeded at commit ec26d7b2. The merge preserved both the five-source closure work and Luke’s concurrent Q-041 ruling without rewriting history. Post-merge checks passed for all five inventories, all 255 recorded digest references, and the coverage and collection-state counts. No data files changed. Q-041 authorizes publication of the two recovered HRSA files; they are not yet registered in the snapshot.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $76.312457.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $75.847030.
 
 **Next action**
 
-Review row 1 county geography coverage and the pending production results for rows 14, 22 and 58. Continue the active collection and parsing batches.
+Register the two verified HRSA originals and their derived tables under Q-041, retaining the HRSA notice and citing the Internet Archive as the recovery route.
 
 <!-- substancenet-supervisor-status:end -->

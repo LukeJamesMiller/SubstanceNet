@@ -311,20 +311,21 @@
   },
   {
     "unit": 10,
-    "completed_utc": "2026-12-10T01:05:59.031887+00:00",
+    "completed_utc": "2026-12-10T01:06:37.852287+00:00",
     "status": "continue",
-    "work_category": "validation",
+    "work_category": "integration",
     "source_rows": [
       16,
       17,
+      28,
       37,
       42,
       48
     ],
-    "detail": "Closed five sources as Complete with limitations in commit 5ebf9bec. Medicare and Medicaid county opioid prescribing rates and Census county poverty estimates extend through 2024. County building permit files extend through 2025. The latest verified CDC Social Vulnerability Index county edition is 2022. All 255 original-file digest references matched the corresponding sidecars and manifest entries. Existing reconstruction checks were reused; no payloads were redownloaded or rehashed. Of 55 selected sources, 15 are Complete, 13 Complete with limitations, 26 In progress and one Blocked.",
-    "elapsed_seconds": 68.726,
-    "api_calls": 8,
-    "model_cost_usd": 0.8005164,
+    "detail": "The corrected push succeeded at commit ec26d7b2. The merge preserved both the five-source closure work and Luke\u2019s concurrent Q-041 ruling without rewriting history. Post-merge checks passed for all five inventories, all 255 recorded digest references, and the coverage and collection-state counts. No data files changed. Q-041 authorizes publication of the two recovered HRSA files; they are not yet registered in the snapshot.",
+    "elapsed_seconds": 107.546,
+    "api_calls": 14,
+    "model_cost_usd": 1.2659432,
     "configured_limits": {
       "run_budget_usd": 100.0,
       "project_budget_usd": 500.0,
@@ -339,9 +340,9 @@
       "production_root": "/mnt/substancenet_data"
     },
     "spending": {
-      "run_usd": 12.5582272,
-      "project_usd": 423.6875428,
-      "remaining_usd": 76.31245719999998,
+      "run_usd": 13.023654,
+      "project_usd": 424.1529696,
+      "remaining_usd": 75.8470304,
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
