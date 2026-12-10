@@ -879,5 +879,39 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 27,
+    "completed_utc": "2026-12-10T05:03:27.007911+00:00",
+    "status": "continue",
+    "work_category": "integration",
+    "source_rows": [
+      56,
+      47
+    ],
+    "detail": "Registered 300 of the 600 published 2019 LEHD originals as reconstructed tables in commit fb42fdff. The 680 Parquet parts preserve all 13 native fields across 253,820,468 block-pair records from 25 workplace jurisdictions. Every reconstructed CSV matched its Census checksum, and all 980 imported files matched their recorded digests. No new download or owner action was needed.",
+    "elapsed_seconds": 177.616,
+    "api_calls": 33,
+    "model_cost_usd": 1.4314526,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 650.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 37.0703932,
+      "project_usd": 552.2182378,
+      "remaining_usd": 62.2117718,
+      "run_reserved_usd": 0.717835,
+      "project_reserved_usd": 0.717835
+    }
   }
 ]

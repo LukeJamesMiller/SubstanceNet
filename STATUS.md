@@ -144,22 +144,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T035626Z-e35f6cf5
-- **Updated (UTC):** 2026-12-10T05:00:26.338155+00:00
-- **Completed work units:** 26
+- **Updated (UTC):** 2026-12-10T05:03:27.007911+00:00
+- **Completed work units:** 27
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 26 includes this checkpoint. Earlier publication operations: 26.
+- **Ordinary work published:** The normal checked publication for unit 27 includes this checkpoint. Earlier publication operations: 27.
 - **Run report path:** results/20261210T035626Z-e35f6cf5.md
-- **Run API estimate:** $35.638941
-- **Project API estimate:** $550.786785
+- **Run API estimate:** $37.070393
+- **Project API estimate:** $552.218238
 
 **Reason**
 
-Reclaimed 5,747,957,760 allocated bytes by removing 600 redundant 2018 LEHD originals and 1,308 duplicate Parquet parts after verifying publication. All 600 originals passed remote-only validation after removal, and all 600 reconstruction receipts were retained. No active 2019 input was removed. Commit: a5f78211.
+Registered 300 of the 600 published 2019 LEHD originals as reconstructed tables in commit fb42fdff. The 680 Parquet parts preserve all 13 native fields across 253,820,468 block-pair records from 25 workplace jurisdictions. Every reconstructed CSV matched its Census checksum, and all 980 imported files matched their recorded digests. No new download or owner action was needed.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $64.361059.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $62.211772.
 
 **Next action**
 
-Review the first 300 reconstructed 2019 LEHD originals when the job finishes. Resume ACS parsing when a command slot opens. A separate private job is queued to recover another HUD CHAS county reporting window under Q-044.
+Review the completed 2025 FBI Arrest Master File package. Private jobs are queued for the remaining 300 LEHD originals and the next 64 ACS county tables beginning with B08604.
 
 <!-- substancenet-supervisor-status:end -->
