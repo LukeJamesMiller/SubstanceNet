@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build or verify private, lossless address-table parts from saved 2020–2024 CMS CSVs."""
+"""Build or verify private, lossless address-table parts from saved 2019–2024 CMS CSVs."""
 
 import argparse
 from collections import Counter
@@ -22,7 +22,7 @@ DICTIONARY_RECEIPT = EVIDENCE / 'evidence/dictionary-pdf.json'
 MANIFEST = 'manifest.json'
 VERIFICATION = 'verification.json'
 PART_TEMPLATE = 'part-{number:03d}.jsonl.gz'
-YEARS = ('2020', '2021', '2022', '2023', '2024')
+YEARS = ('2020', '2021', '2022', '2023', '2024', '2019')
 WIDTH = 84
 ROWS_PER_PART = 125_000
 MAX_PART_BYTES = 95_000_000
@@ -380,7 +380,7 @@ def main():
     parser.add_argument('--collection-job', help='Private transfer job ID for the staged original')
     args = parser.parse_args()
     if args.year != YEARS[0] and not args.collection_job:
-        parser.error('A later year requires its transfer job ID')
+        parser.error('A year other than 2020 requires its transfer job ID')
     provenance, expected = load_provenance(args.receipts, args.original, args.year, args.collection_job or ORIGINAL_JOB)
     dictionary = inspect_dictionary(args.repository, expected['fields'], provenance, args.year)
     if args.command == 'build':
