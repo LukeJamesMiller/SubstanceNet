@@ -144,22 +144,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T035626Z-e35f6cf5
-- **Updated (UTC):** 2026-12-10T05:38:43.279851+00:00
-- **Completed work units:** 50
+- **Updated (UTC):** 2026-12-10T05:39:51.952299+00:00
+- **Completed work units:** 51
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 50 includes this checkpoint. Earlier publication operations: 50.
+- **Ordinary work published:** The normal checked publication for unit 51 includes this checkpoint. Earlier publication operations: 51.
 - **Run report path:** results/20261210T035626Z-e35f6cf5.md
-- **Run API estimate:** $65.635542
-- **Project API estimate:** $580.783387
+- **Run API estimate:** $67.056739
+- **Project API estimate:** $582.204584
 
 **Reason**
 
-Registered the FY 2025 HUD Fair Market Rents workbook. All 66,740 worksheet cells reconstructed, including 23,820 rent amounts. Row 40 is Complete with limitations: all ten national base schedules covering the study period are registered, but standard fiscal dates do not establish local implementation dates. Four CMS Provider of Services draft uploads were queued. Six FBI incident archives remain staged and unregistered after the parser rejected an unexpected Delaware property-table schema. No action is required from Luke.
+Registered 64 ACS 2020–2024 tables in commit 781da6f63. They add 199,852 county records, with 2,231,803 estimates and an equal number of margins of error. Reconstruction and hash checks passed. The edition now has 860 of 1,199 tables registered; the next 64 are queued. Four historical CMS Provider of Services originals also passed signed-out release checks. They are public but not yet registered in the snapshot.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $34.106153.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $32.569206.
 
 **Next action**
 
-Register the 24 reviewed CDC WONDER exports for 2022–2025, then integrate the next 64 ACS tables and verify the completed 2020 LEHD draft receipt. Review the FBI parser correction before registering those archives.
+Register the four CMS quarters against the updated snapshot index without overwriting the ACS additions. Then review the completed CDC WONDER exports and the 2020 LEHD draft receipt.
 
 <!-- substancenet-supervisor-status:end -->

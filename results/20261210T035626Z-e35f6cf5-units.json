@@ -1682,5 +1682,39 @@
       "run_reserved_usd": 0.258305,
       "project_reserved_usd": 0.258305
     }
+  },
+  {
+    "unit": 51,
+    "completed_utc": "2026-12-10T05:39:51.952299+00:00",
+    "status": "continue",
+    "work_category": "integration",
+    "source_rows": [
+      29,
+      47
+    ],
+    "detail": "Registered 64 ACS 2020\u20132024 tables in commit 781da6f63. They add 199,852 county records, with 2,231,803 estimates and an equal number of margins of error. Reconstruction and hash checks passed. The edition now has 860 of 1,199 tables registered; the next 64 are queued. Four historical CMS Provider of Services originals also passed signed-out release checks. They are public but not yet registered in the snapshot.",
+    "elapsed_seconds": 63.013,
+    "api_calls": 15,
+    "model_cost_usd": 1.4067,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 650.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 67.0567394,
+      "project_usd": 582.204584,
+      "remaining_usd": 32.569205600000004,
+      "run_reserved_usd": 0.374055,
+      "project_reserved_usd": 0.374055
+    }
   }
 ]
