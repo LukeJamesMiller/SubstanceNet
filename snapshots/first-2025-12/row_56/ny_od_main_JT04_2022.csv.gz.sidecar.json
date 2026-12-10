@@ -1,0 +1,47 @@
+{
+  "asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/untagged-a83fae436cfea9de1ba8/ny_od_main_JT04_2022.csv.gz",
+  "block_pair_records": 32902,
+  "collector": {
+    "commit": "b7bb623f457a29f4a72e45a9586115a6095d20e8",
+    "name": "transfer_draft.py"
+  },
+  "coverage_end": "2022-12-31",
+  "coverage_start": "2022-01-01",
+  "file_bytes": 181146,
+  "file_name": "ny_od_main_JT04_2022.csv.gz",
+  "last_modified": "Thu, 03 Oct 2024 13:40:49 GMT",
+  "manual_steps": "none",
+  "native_geography": "directed census tabulation block pair",
+  "native_time_step": "annual",
+  "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+  "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2022/ny_od_main_JT04_2022.csv.gz",
+  "publication_status": "published Release asset",
+  "publisher_checksum_decompressed_sha256": "d2e780bbd4bcd302bec7247c4f20a313e9c1fcb48d50ad649114dd0516426972",
+  "publisher_checksum_file_sha256": "3afcdecd9f8258d278d1a30a27adb17a0efa932a855080dab89e9dae0d97e352",
+  "publisher_checksum_retrieved_utc": "2026-12-10T16:18:41.678180+00:00",
+  "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/ny/od/ny_od_main_JT04_2022.csv.sha256sum",
+  "release": "LEHD Origin-Destination Employment Statistics (LODES)\nNY (New York)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+  "release_asset_id": 861801247,
+  "release_published_utc": "2026-12-10T19:15:49Z",
+  "request": "GET, Accept-Encoding: identity; no query",
+  "retrieved_utc": "2026-12-10T16:18:41.727104+00:00",
+  "sha256": "d9b66e60f4c3b24d0dc235a03453a439fdf6c58b4eb55d8e0e48076b8ec3d6d4",
+  "snapshot": "first-2025-12",
+  "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/ny/od/ny_od_main_JT04_2022.csv.gz",
+  "source_name": "LEHD origin-destination files",
+  "source_row": 56,
+  "staging_path": "first-2025-12/deterministic/row_56/ny_od_main_JT04_2022.csv.gz",
+  "status_in_source": "not stated",
+  "terms_file": {
+    "https://lehd.ces.census.gov/data/": {
+      "accepted": false,
+      "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+      "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd"
+    },
+    "https://www.census.gov/about/policies/open-gov.html": {
+      "accepted": false,
+      "path": "access_test/row_04/evidence/open-gov.html",
+      "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7"
+    }
+  }
+}

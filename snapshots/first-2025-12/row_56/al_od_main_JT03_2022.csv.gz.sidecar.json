@@ -1,0 +1,47 @@
+{
+  "asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/untagged-a83fae436cfea9de1ba8/al_od_main_JT03_2022.csv.gz",
+  "block_pair_records": 1377491,
+  "collector": {
+    "commit": "acf0a3243872b0b5cbabdb1ef29f7852d04cb0cb",
+    "name": "transfer_draft.py"
+  },
+  "coverage_end": "2022-12-31",
+  "coverage_start": "2022-01-01",
+  "file_bytes": 8437204,
+  "file_name": "al_od_main_JT03_2022.csv.gz",
+  "last_modified": "Thu, 03 Oct 2024 12:59:54 GMT",
+  "manual_steps": "none",
+  "native_geography": "directed census tabulation block pair",
+  "native_time_step": "annual",
+  "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+  "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2022/al_od_main_JT03_2022.csv.gz",
+  "publication_status": "published Release asset",
+  "publisher_checksum_decompressed_sha256": "0fb78ffcf46737eb7bcfe7f2dc1b25194d862d7759e64fa043f08ab39ed5c6af",
+  "publisher_checksum_file_sha256": "1ed7b29be36e075e3b5125a21073a972d992f73c9fc4f09e7343252ddef48e0e",
+  "publisher_checksum_retrieved_utc": "2026-12-10T15:33:51.745132+00:00",
+  "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/al/od/al_od_main_JT03_2022.csv.sha256sum",
+  "release": "LEHD Origin-Destination Employment Statistics (LODES)\nAL (Alabama)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+  "release_asset_id": 861295746,
+  "release_published_utc": "2026-12-10T19:15:49Z",
+  "request": "GET, Accept-Encoding: identity; no query",
+  "retrieved_utc": "2026-12-10T15:33:51.798052+00:00",
+  "sha256": "b7bdf9d39f8c8ffc80d70646fc78914f4637d3c3d22bed5e388e1e522eca486e",
+  "snapshot": "first-2025-12",
+  "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/al/od/al_od_main_JT03_2022.csv.gz",
+  "source_name": "LEHD origin-destination files",
+  "source_row": 56,
+  "staging_path": "first-2025-12/deterministic/row_56/al_od_main_JT03_2022.csv.gz",
+  "status_in_source": "not stated",
+  "terms_file": {
+    "https://lehd.ces.census.gov/data/": {
+      "accepted": false,
+      "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+      "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd"
+    },
+    "https://www.census.gov/about/policies/open-gov.html": {
+      "accepted": false,
+      "path": "access_test/row_04/evidence/open-gov.html",
+      "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/untagged-a83fae436cfea9de1ba8/az_od_main_JT05_2022.csv.gz",
+  "block_pair_records": 19405,
+  "collector": {
+    "commit": "acf0a3243872b0b5cbabdb1ef29f7852d04cb0cb",
+    "name": "transfer_draft.py"
+  },
+  "coverage_end": "2022-12-31",
+  "coverage_start": "2022-01-01",
+  "file_bytes": 103877,
+  "file_name": "az_od_main_JT05_2022.csv.gz",
+  "last_modified": "Thu, 03 Oct 2024 13:01:56 GMT",
+  "manual_steps": "none",
+  "native_geography": "directed census tabulation block pair",
+  "native_time_step": "annual",
+  "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+  "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2022/az_od_main_JT05_2022.csv.gz",
+  "publication_status": "published Release asset",
+  "publisher_checksum_decompressed_sha256": "b04864998278cd92a0b264c1b1780f0a79c6b38b38cd68692157d85b9a254c81",
+  "publisher_checksum_file_sha256": "bdd09bba78285067e6a70e2abe8d3dc6dbc5c5a67faee80ec6ed1080ed89858a",
+  "publisher_checksum_retrieved_utc": "2026-12-10T15:35:54.590049+00:00",
+  "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/az/od/az_od_main_JT05_2022.csv.sha256sum",
+  "release": "LEHD Origin-Destination Employment Statistics (LODES)\nAZ (Arizona)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+  "release_asset_id": 861309455,
+  "release_published_utc": "2026-12-10T19:15:49Z",
+  "request": "GET, Accept-Encoding: identity; no query",
+  "retrieved_utc": "2026-12-10T15:35:56.528108+00:00",
+  "sha256": "459f5a097056a3b380e0c1beba548f908b5bfe6645780146abafacd6011f94bd",
+  "snapshot": "first-2025-12",
+  "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/az/od/az_od_main_JT05_2022.csv.gz",
+  "source_name": "LEHD origin-destination files",
+  "source_row": 56,
+  "staging_path": "first-2025-12/deterministic/row_56/az_od_main_JT05_2022.csv.gz",
+  "status_in_source": "not stated",
+  "terms_file": {
+    "https://lehd.ces.census.gov/data/": {
+      "accepted": false,
+      "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+      "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd"
+    },
+    "https://www.census.gov/about/policies/open-gov.html": {
+      "accepted": false,
+      "path": "access_test/row_04/evidence/open-gov.html",
+      "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7"
+    }
+  }
+}

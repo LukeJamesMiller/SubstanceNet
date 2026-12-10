@@ -1,0 +1,47 @@
+{
+  "asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/untagged-a83fae436cfea9de1ba8/il_od_aux_JT04_2022.csv.gz",
+  "block_pair_records": 1971,
+  "collector": {
+    "commit": "b7bb623f457a29f4a72e45a9586115a6095d20e8",
+    "name": "transfer_draft.py"
+  },
+  "coverage_end": "2022-12-31",
+  "coverage_start": "2022-01-01",
+  "file_bytes": 14610,
+  "file_name": "il_od_aux_JT04_2022.csv.gz",
+  "last_modified": "Thu, 03 Oct 2024 13:19:31 GMT",
+  "manual_steps": "none",
+  "native_geography": "directed census tabulation block pair",
+  "native_time_step": "annual",
+  "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+  "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2022/il_od_aux_JT04_2022.csv.gz",
+  "publication_status": "published Release asset",
+  "publisher_checksum_decompressed_sha256": "01634881c2b75a58c2e73377883886742493f9eec792c1faaef5d6692ed2da75",
+  "publisher_checksum_file_sha256": "4d3b5e3c5464e1c44aacdba23d3ff47edb2446689825dfec75328af88b6e128d",
+  "publisher_checksum_retrieved_utc": "2026-12-10T15:58:58.217148+00:00",
+  "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/il/od/il_od_aux_JT04_2022.csv.sha256sum",
+  "release": "LEHD Origin-Destination Employment Statistics (LODES)\nIL (Illinois)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+  "release_asset_id": 861672550,
+  "release_published_utc": "2026-12-10T19:15:49Z",
+  "request": "GET, Accept-Encoding: identity; no query",
+  "retrieved_utc": "2026-12-10T15:58:59.089368+00:00",
+  "sha256": "e2e32fda5bf7dcdeb860a3ed22cde6ed012d3b0ff3443fc30301432db366fb5e",
+  "snapshot": "first-2025-12",
+  "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/il/od/il_od_aux_JT04_2022.csv.gz",
+  "source_name": "LEHD origin-destination files",
+  "source_row": 56,
+  "staging_path": "first-2025-12/deterministic/row_56/il_od_aux_JT04_2022.csv.gz",
+  "status_in_source": "not stated",
+  "terms_file": {
+    "https://lehd.ces.census.gov/data/": {
+      "accepted": false,
+      "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+      "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd"
+    },
+    "https://www.census.gov/about/policies/open-gov.html": {
+      "accepted": false,
+      "path": "access_test/row_04/evidence/open-gov.html",
+      "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7"
+    }
+  }
+}
