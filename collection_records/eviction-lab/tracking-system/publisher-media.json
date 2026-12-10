@@ -1,0 +1,1553 @@
+{
+  "tree_receipt": {
+    "label": "website-development-tree",
+    "method": "GET",
+    "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/trees/development?recursive=1",
+    "time_utc": "2026-12-03T03:39:20.518912+00:00",
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json; charset=utf-8",
+      "Last-Modified": "Thu, 22 Oct 2026 19:44:56 GMT"
+    },
+    "bytes": 967990,
+    "sha256": "c440ea95c08341ece047174bfe6369a638f6650eba3770bfcf008f40ab4da2c7",
+    "path": "website-development-tree.body"
+  },
+  "downloads": [
+    {
+      "site": "All Cities",
+      "frequency": "weekly",
+      "link": "https://eviction-lab-data-downloads.s3.amazonaws.com/ets/all_sites_weekly_2020_2021.csv",
+      "blob": null
+    },
+    {
+      "site": "All Cities",
+      "frequency": "monthly",
+      "link": "https://eviction-lab-data-downloads.s3.amazonaws.com/ets/all_sites_monthly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/all_sites_monthly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "8e264ba95b90434a68c1f5445db17e3fb8a08add",
+        "size": 70197453,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/8e264ba95b90434a68c1f5445db17e3fb8a08add"
+      }
+    },
+    {
+      "site": "All States",
+      "frequency": "weekly",
+      "link": "https://eviction-lab-data-downloads.s3.amazonaws.com/ets/allstates_weekly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/allstates_weekly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "46a2e9d94d07779292800878a65a35fbcd81c714",
+        "size": 93953711,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/46a2e9d94d07779292800878a65a35fbcd81c714"
+      }
+    },
+    {
+      "site": "All States",
+      "frequency": "monthly",
+      "link": "https://evictionlab.org/uploads/allstates_monthly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/allstates_monthly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "89d52969b33839923a47a27f9ac109e0a4e7b3ea",
+        "size": 41028278,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/89d52969b33839923a47a27f9ac109e0a4e7b3ea"
+      }
+    },
+    {
+      "site": "Albuquerque",
+      "frequency": "weekly",
+      "link": "https://evictionlab.org/uploads/albuquerque_weekly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/albuquerque_weekly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "7a2f4020b1c52de89ff6d120b3669deb24d31cd8",
+        "size": 4141034,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/7a2f4020b1c52de89ff6d120b3669deb24d31cd8"
+      }
+    },
+    {
+      "site": "Albuquerque",
+      "frequency": "monthly",
+      "link": "https://evictionlab.org/uploads/albuquerque_monthly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/albuquerque_monthly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "c97bdd165d4dbd39da2a779d707dac5e629b2e88",
+        "size": 733619,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/c97bdd165d4dbd39da2a779d707dac5e629b2e88"
+      }
+    },
+    {
+      "site": "Atlanta",
+      "frequency": "weekly",
+      "link": "https://evictionlab.org/uploads/atlanta_weekly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/atlanta_weekly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "5fca882d54658ee49796d5294da3998de2aa35af",
+        "size": 20883642,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/5fca882d54658ee49796d5294da3998de2aa35af"
+      }
+    },
+    {
+      "site": "Atlanta",
+      "frequency": "monthly",
+      "link": "https://evictionlab.org/uploads/atlanta_monthly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/atlanta_monthly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "4af895e91c9770097f134594c5255915acf3069b",
+        "size": 3606450,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/4af895e91c9770097f134594c5255915acf3069b"
+      }
+    },
+    {
+      "site": "Arkansas",
+      "frequency": "weekly",
+      "link": "https://evictionlab.org/uploads/arkansas_weekly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/arkansas_weekly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "7e099266fd6b1d6acf2c2a614a62b462078c1f2f",
+        "size": 15590531,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/7e099266fd6b1d6acf2c2a614a62b462078c1f2f"
+      }
+    },
+    {
+      "site": "Arkansas",
+      "frequency": "monthly",
+      "link": "https://evictionlab.org/uploads/arkansas_monthly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/arkansas_monthly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "69bad15536e0fb8ee9f2189181043493f25bbd2b",
+        "size": 2922600,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/69bad15536e0fb8ee9f2189181043493f25bbd2b"
+      }
+    },
+    {
+      "site": "Austin",
+      "frequency": "weekly",
+      "link": "https://evictionlab.org/uploads/austin_weekly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/austin_weekly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "1f44c01fdf31b18f4c1d6680af9d18513bf1d7d0",
+        "size": 1796430,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/1f44c01fdf31b18f4c1d6680af9d18513bf1d7d0"
+      }
+    },
+    {
+      "site": "Austin",
+      "frequency": "monthly",
+      "link": "https://evictionlab.org/uploads/austin_monthly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/austin_monthly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "4d6933cebb7483351b8e71df7f2bee0a68225915",
+        "size": 295533,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/4d6933cebb7483351b8e71df7f2bee0a68225915"
+      }
+    },
+    {
+      "site": "Boston",
+      "frequency": "weekly",
+      "link": "https://evictionlab.org/uploads/boston_weekly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/boston_weekly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "ef93048ba0de49bce0baff05123dfd63339212cc",
+        "size": 8181362,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/ef93048ba0de49bce0baff05123dfd63339212cc"
+      }
+    },
+    {
+      "site": "Boston",
+      "frequency": "monthly",
+      "link": "https://evictionlab.org/uploads/boston_monthly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/boston_monthly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "a03bb4c47531c47d5b3631754314b7d9e283721e",
+        "size": 2548915,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/a03bb4c47531c47d5b3631754314b7d9e283721e"
+      }
+    },
+    {
+      "site": "Bridgeport",
+      "frequency": "weekly",
+      "link": "https://evictionlab.org/uploads/bridgeport_weekly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/bridgeport_weekly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "4cf0d6b062a75f553bc122d5d525c159f9447498",
+        "size": 5212986,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/4cf0d6b062a75f553bc122d5d525c159f9447498"
+      }
+    },
+    {
+      "site": "Bridgeport",
+      "frequency": "monthly",
+      "link": "https://evictionlab.org/uploads/bridgeport_monthly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/bridgeport_monthly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "b6a007700ff6f92a57af30352aa32d1f5bcec81a",
+        "size": 916683,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/b6a007700ff6f92a57af30352aa32d1f5bcec81a"
+      }
+    },
+    {
+      "site": "Charleston",
+      "frequency": "weekly",
+      "link": "https://evictionlab.org/uploads/charleston_weekly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/charleston_weekly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "f575d84ec4dbcba30cb65cb28fd4adf600e52a03",
+        "size": 2295868,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/f575d84ec4dbcba30cb65cb28fd4adf600e52a03"
+      }
+    },
+    {
+      "site": "Charleston",
+      "frequency": "monthly",
+      "link": "https://evictionlab.org/uploads/charleston_monthly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/charleston_monthly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "64caf9081ab107f8a45cab42735a7cfba3472438",
+        "size": 404905,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/64caf9081ab107f8a45cab42735a7cfba3472438"
+      }
+    },
+    {
+      "site": "Cincinnati",
+      "frequency": "weekly",
+      "link": "https://evictionlab.org/uploads/cincinnati_weekly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/cincinnati_weekly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "b020c7a4fb1936a7ceeb5a5b07be12fb83bafe20",
+        "size": 5185967,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/b020c7a4fb1936a7ceeb5a5b07be12fb83bafe20"
+      }
+    },
+    {
+      "site": "Cincinnati",
+      "frequency": "monthly",
+      "link": "https://evictionlab.org/uploads/cincinnati_monthly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/cincinnati_monthly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "d81da36afdafbf24b38e6db8997fa5fc2362cf54",
+        "size": 905139,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/d81da36afdafbf24b38e6db8997fa5fc2362cf54"
+      }
+    },
+    {
+      "site": "Cleveland",
+      "frequency": "weekly",
+      "link": "https://evictionlab.org/uploads/cleveland_weekly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/cleveland_weekly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "e0c2916d061565242bc63e4f262ddff85c6052e3",
+        "size": 3563477,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/e0c2916d061565242bc63e4f262ddff85c6052e3"
+      }
+    },
+    {
+      "site": "Cleveland",
+      "frequency": "monthly",
+      "link": "https://evictionlab.org/uploads/cleveland_monthly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/cleveland_monthly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "3f490c342469ebb0231265b4159672720614d417",
+        "size": 621013,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/3f490c342469ebb0231265b4159672720614d417"
+      }
+    },
+    {
+      "site": "Columbus",
+      "frequency": "weekly",
+      "link": "https://evictionlab.org/uploads/columbus_weekly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/columbus_weekly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "1655ae2db40cdea0aa23f09a0be37c8c7598f711",
+        "size": 7585781,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/1655ae2db40cdea0aa23f09a0be37c8c7598f711"
+      }
+    },
+    {
+      "site": "Columbus",
+      "frequency": "monthly",
+      "link": "https://evictionlab.org/uploads/columbus_monthly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/columbus_monthly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "bf81726e375b69d5c6edd960082757d600f36523",
+        "size": 1336246,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/bf81726e375b69d5c6edd960082757d600f36523"
+      }
+    },
+    {
+      "site": "Connecticut",
+      "frequency": "weekly",
+      "link": "https://evictionlab.org/uploads/connecticut_weekly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/connecticut_weekly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "0da99ac8452d01aae6a5542ed5736f625eb6d452",
+        "size": 17852280,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/0da99ac8452d01aae6a5542ed5736f625eb6d452"
+      }
+    },
+    {
+      "site": "Connecticut",
+      "frequency": "monthly",
+      "link": "https://evictionlab.org/uploads/connecticut_monthly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/connecticut_monthly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "ff9b39e68a2294a2838c7d3d6aeb170449ed9390",
+        "size": 3259716,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/ff9b39e68a2294a2838c7d3d6aeb170449ed9390"
+      }
+    },
+    {
+      "site": "Dallas",
+      "frequency": "weekly",
+      "link": "https://evictionlab.org/uploads/dallas_weekly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/dallas_weekly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "6144c2aeeec2beb3a168719d9edf784b6e963287",
+        "size": 15123173,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/6144c2aeeec2beb3a168719d9edf784b6e963287"
+      }
+    },
+    {
+      "site": "Dallas",
+      "frequency": "monthly",
+      "link": "https://evictionlab.org/uploads/dallas_monthly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/dallas_monthly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "a111c556c00e52b537ec715724889112afda274f",
+        "size": 2681631,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/a111c556c00e52b537ec715724889112afda274f"
+      }
+    },
+    {
+      "site": "Delaware",
+      "frequency": "weekly",
+      "link": "https://evictionlab.org/uploads/delaware_weekly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/delaware_weekly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "fc3733954d7e1eca14717a9c7f3f492af0e9c47f",
+        "size": 5251986,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/fc3733954d7e1eca14717a9c7f3f492af0e9c47f"
+      }
+    },
+    {
+      "site": "Delaware",
+      "frequency": "monthly",
+      "link": "https://evictionlab.org/uploads/delaware_monthly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/delaware_monthly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "71263ce3468dcc84f6331b84fda1c5025cc3f297",
+        "size": 967774,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/71263ce3468dcc84f6331b84fda1c5025cc3f297"
+      }
+    },
+    {
+      "site": "Eugene",
+      "frequency": "weekly",
+      "link": "https://evictionlab.org/uploads/eugene_weekly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/eugene_weekly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "f43be4cef2f054de50c725dc2724cd25ac994419",
+        "size": 2117842,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/f43be4cef2f054de50c725dc2724cd25ac994419"
+      }
+    },
+    {
+      "site": "Eugene",
+      "frequency": "monthly",
+      "link": "https://evictionlab.org/uploads/eugene_monthly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/eugene_monthly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "ff1b24de7085a83875d1976fa9f5d8c53970326b",
+        "size": 372382,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/ff1b24de7085a83875d1976fa9f5d8c53970326b"
+      }
+    },
+    {
+      "site": "Fort Lauderdale",
+      "frequency": "weekly",
+      "link": "https://evictionlab.org/uploads/fortlauderdale_weekly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/fortlauderdale_weekly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "9c4466e9c5fadb6b809ffed9741327b57f52b5ed",
+        "size": 6767496,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/9c4466e9c5fadb6b809ffed9741327b57f52b5ed"
+      }
+    },
+    {
+      "site": "Fort Lauderdale",
+      "frequency": "monthly",
+      "link": "https://evictionlab.org/uploads/fortlauderdale_monthly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/fortlauderdale_monthly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "5788564e36aae10563062701a9a9f03c1fa6e6ef",
+        "size": 1204809,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/5788564e36aae10563062701a9a9f03c1fa6e6ef"
+      }
+    },
+    {
+      "site": "Fort Worth",
+      "frequency": "weekly",
+      "link": "https://evictionlab.org/uploads/fortworth_weekly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/fortworth_weekly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "b472c8a7fa9587e12a5c4c4c2eef30ccdb76165b",
+        "size": 14696983,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/b472c8a7fa9587e12a5c4c4c2eef30ccdb76165b"
+      }
+    },
+    {
+      "site": "Fort Worth",
+      "frequency": "monthly",
+      "link": "https://evictionlab.org/uploads/fortworth_monthly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/fortworth_monthly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "9f2b81005248e9db67130caa678916fc80ae2ed8",
+        "size": 2576720,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/9f2b81005248e9db67130caa678916fc80ae2ed8"
+      }
+    },
+    {
+      "site": "Gainesville",
+      "frequency": "weekly",
+      "link": "https://evictionlab.org/uploads/gainesville_weekly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/gainesville_weekly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "e66b7bb365503a522f2a5fdf933c0710bc57912a",
+        "size": 1307843,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/e66b7bb365503a522f2a5fdf933c0710bc57912a"
+      }
+    },
+    {
+      "site": "Gainesville",
+      "frequency": "monthly",
+      "link": "https://evictionlab.org/uploads/gainesville_monthly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/gainesville_monthly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "a99650807391afd87d952d7b91442a6b64b07fc2",
+        "size": 231130,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/a99650807391afd87d952d7b91442a6b64b07fc2"
+      }
+    },
+    {
+      "site": "Greenville",
+      "frequency": "weekly",
+      "link": "https://evictionlab.org/uploads/greenville_weekly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/greenville_weekly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "33cc73a48b87c5935ca90ae00b155f2d946131ae",
+        "size": 2446771,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/33cc73a48b87c5935ca90ae00b155f2d946131ae"
+      }
+    },
+    {
+      "site": "Greenville",
+      "frequency": "monthly",
+      "link": "https://evictionlab.org/uploads/greenville_monthly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/greenville_monthly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "400659ad987315b987de5c94503831fdda82323e",
+        "size": 433649,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/400659ad987315b987de5c94503831fdda82323e"
+      }
+    },
+    {
+      "site": "Hartford",
+      "frequency": "weekly",
+      "link": "https://evictionlab.org/uploads/hartford_weekly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/hartford_weekly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "5162ea4271e4f1ec66bebf7b1f588558544bf1c1",
+        "size": 5424471,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/5162ea4271e4f1ec66bebf7b1f588558544bf1c1"
+      }
+    },
+    {
+      "site": "Hartford",
+      "frequency": "monthly",
+      "link": "https://evictionlab.org/uploads/hartford_monthly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/hartford_monthly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "74ad19b3529f951d4a3b05e15d25656aee5dda09",
+        "size": 955616,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/74ad19b3529f951d4a3b05e15d25656aee5dda09"
+      }
+    },
+    {
+      "site": "Houston",
+      "frequency": "weekly",
+      "link": "https://evictionlab.org/uploads/houston_weekly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/houston_weekly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "e40d522fbe22d0bb19dcbcbb69d0aa34ee02e396",
+        "size": 28341920,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/e40d522fbe22d0bb19dcbcbb69d0aa34ee02e396"
+      }
+    },
+    {
+      "site": "Houston",
+      "frequency": "monthly",
+      "link": "https://evictionlab.org/uploads/houston_monthly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/houston_monthly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "0e3501a1c768abd39b1f6963f40908e3a80d7501",
+        "size": 4988887,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/0e3501a1c768abd39b1f6963f40908e3a80d7501"
+      }
+    },
+    {
+      "site": "Indiana",
+      "frequency": "weekly",
+      "link": "https://evictionlab.org/uploads/indiana_weekly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/indiana_weekly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "2b454ac7d651fa20c381f5937d78adbeb61ad31e",
+        "size": 34881361,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/2b454ac7d651fa20c381f5937d78adbeb61ad31e"
+      }
+    },
+    {
+      "site": "Indiana",
+      "frequency": "monthly",
+      "link": "https://evictionlab.org/uploads/indiana_monthly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/indiana_monthly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "505b5e535b3cd2ae8e3d1ae9817159bb76c00cda",
+        "size": 6234918,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/505b5e535b3cd2ae8e3d1ae9817159bb76c00cda"
+      }
+    },
+    {
+      "site": "Indianapolis",
+      "frequency": "weekly",
+      "link": "https://evictionlab.org/uploads/indianapolis_weekly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/indianapolis_weekly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "84a142113d96e5aaa6145d0d7e4c703ad602905a",
+        "size": 5861571,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/84a142113d96e5aaa6145d0d7e4c703ad602905a"
+      }
+    },
+    {
+      "site": "Indianapolis",
+      "frequency": "monthly",
+      "link": "https://evictionlab.org/uploads/indianapolis_monthly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/indianapolis_monthly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "a88d3548d5486b5cd9d8c669bab06c960d537204",
+        "size": 1031827,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/a88d3548d5486b5cd9d8c669bab06c960d537204"
+      }
+    },
+    {
+      "site": "Jacksonville",
+      "frequency": "weekly",
+      "link": "https://evictionlab.org/uploads/jacksonville_weekly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/jacksonville_weekly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "e4b55433e8b560a12bdba12549158cfa19749be2",
+        "size": 5030764,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/e4b55433e8b560a12bdba12549158cfa19749be2"
+      }
+    },
+    {
+      "site": "Jacksonville",
+      "frequency": "monthly",
+      "link": "https://evictionlab.org/uploads/jacksonville_monthly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/jacksonville_monthly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "6ace8be963a296032de8a1feeef22ed32e75f663",
+        "size": 878431,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/6ace8be963a296032de8a1feeef22ed32e75f663"
+      }
+    },
+    {
+      "site": "Kansas City",
+      "frequency": "weekly",
+      "link": "https://evictionlab.org/uploads/kansascity_weekly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/kansascity_weekly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "0f85cd1a48f0c81683c7b8d8cba12661c4c3373a",
+        "size": 5236002,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/0f85cd1a48f0c81683c7b8d8cba12661c4c3373a"
+      }
+    },
+    {
+      "site": "Kansas City",
+      "frequency": "monthly",
+      "link": "https://evictionlab.org/uploads/kansascity_monthly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/kansascity_monthly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "9bd2251180f2dfda8b558df4effb558ed2ebff04",
+        "size": 913378,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/9bd2251180f2dfda8b558df4effb558ed2ebff04"
+      }
+    },
+    {
+      "site": "Las Vegas",
+      "frequency": "weekly",
+      "link": "https://evictionlab.org/uploads/lasvegas_weekly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/lasvegas_weekly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "6d724ab1d0f9e7283cfbe4fc60ac3171842823ce",
+        "size": 12425407,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/6d724ab1d0f9e7283cfbe4fc60ac3171842823ce"
+      }
+    },
+    {
+      "site": "Las Vegas",
+      "frequency": "monthly",
+      "link": "https://evictionlab.org/uploads/lasvegas_monthly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/lasvegas_monthly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "fc5259c878db83bc1625129a1ce49212b1d412f5",
+        "size": 2188725,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/fc5259c878db83bc1625129a1ce49212b1d412f5"
+      }
+    },
+    {
+      "site": "Little Rock",
+      "frequency": "weekly",
+      "link": "https://evictionlab.org/uploads/littlerock_weekly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/littlerock_weekly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "f054407e717fe183d17e1b8fcb4407c60ef6bb53",
+        "size": 4320216,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/f054407e717fe183d17e1b8fcb4407c60ef6bb53"
+      }
+    },
+    {
+      "site": "Little Rock",
+      "frequency": "monthly",
+      "link": "https://evictionlab.org/uploads/littlerock_monthly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/littlerock_monthly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "b9b179ceea9ad557c5a561ca494ea8b42362eb33",
+        "size": 750964,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/b9b179ceea9ad557c5a561ca494ea8b42362eb33"
+      }
+    },
+    {
+      "site": "Miami",
+      "frequency": "weekly",
+      "link": "https://evictionlab.org/uploads/miami_weekly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/miami_weekly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "f5a0d810e133e5c54392c077210541fa4d3170e0",
+        "size": 16207449,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/f5a0d810e133e5c54392c077210541fa4d3170e0"
+      }
+    },
+    {
+      "site": "Miami",
+      "frequency": "monthly",
+      "link": "https://evictionlab.org/uploads/miami_monthly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/miami_monthly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "7b5d4c7dd5fb5548336dd7b51d1552fd1adf58e9",
+        "size": 2896140,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/7b5d4c7dd5fb5548336dd7b51d1552fd1adf58e9"
+      }
+    },
+    {
+      "site": "Memphis",
+      "frequency": "weekly",
+      "link": "https://evictionlab.org/uploads/memphis_weekly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/memphis_weekly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "6f5bf9b7b0729d9d152a41056037cabe7efef48c",
+        "size": 5670024,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/6f5bf9b7b0729d9d152a41056037cabe7efef48c"
+      }
+    },
+    {
+      "site": "Memphis",
+      "frequency": "monthly",
+      "link": "https://evictionlab.org/uploads/memphis_monthly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/memphis_monthly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "5ebe8fc23290ace56afa6891047494eff78f3f66",
+        "size": 995605,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/5ebe8fc23290ace56afa6891047494eff78f3f66"
+      }
+    },
+    {
+      "site": "Milwaukee",
+      "frequency": "weekly",
+      "link": "https://evictionlab.org/uploads/milwaukee_weekly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/milwaukee_weekly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "608fdadc4444cae32daffb6b163503df2f92a2ca",
+        "size": 6931139,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/608fdadc4444cae32daffb6b163503df2f92a2ca"
+      }
+    },
+    {
+      "site": "Milwaukee",
+      "frequency": "monthly",
+      "link": "https://evictionlab.org/uploads/milwaukee_monthly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/milwaukee_monthly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "614ff4cbe0dd7a7bbb7b046580afe0195f69ba8b",
+        "size": 1208939,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/614ff4cbe0dd7a7bbb7b046580afe0195f69ba8b"
+      }
+    },
+    {
+      "site": "Minneapolis-Saint Paul",
+      "frequency": "weekly",
+      "link": "https://evictionlab.org/uploads/minneapolis_weekly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/minneapolis_weekly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "0031180ae4e43e9c05a2ba8931d35268aaece5f1",
+        "size": 10918386,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/0031180ae4e43e9c05a2ba8931d35268aaece5f1"
+      }
+    },
+    {
+      "site": "Minneapolis-Saint Paul",
+      "frequency": "monthly",
+      "link": "https://evictionlab.org/uploads/minneapolis_monthly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/minneapolis_monthly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "1ec9b2429118d924b7c4e0d2a9b66d7f55fb0d04",
+        "size": 1917912,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/1ec9b2429118d924b7c4e0d2a9b66d7f55fb0d04"
+      }
+    },
+    {
+      "site": "Minnesota",
+      "frequency": "weekly",
+      "link": "https://evictionlab.org/uploads/minnesota_weekly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/minnesota_weekly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "af74e85c30557c8c16c43aa02011fcabcbf6cce9",
+        "size": 30594559,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/af74e85c30557c8c16c43aa02011fcabcbf6cce9"
+      }
+    },
+    {
+      "site": "Minnesota",
+      "frequency": "monthly",
+      "link": "https://evictionlab.org/uploads/minnesota_monthly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/minnesota_monthly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "9e10379684da04f77002b0f4d7e8292e79fbd463",
+        "size": 5591252,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/9e10379684da04f77002b0f4d7e8292e79fbd463"
+      }
+    },
+    {
+      "site": "Missouri",
+      "frequency": "weekly",
+      "link": "https://evictionlab.org/uploads/missouri_weekly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/missouri_weekly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "bad1ced02efef08581cf19fcb2693ab62a3c801f",
+        "size": 33540563,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/bad1ced02efef08581cf19fcb2693ab62a3c801f"
+      }
+    },
+    {
+      "site": "Missouri",
+      "frequency": "monthly",
+      "link": "https://evictionlab.org/uploads/missouri_monthly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/missouri_monthly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "c83c77b55b2b7e320846b2fffe5e41441654fefe",
+        "size": 6047340,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/c83c77b55b2b7e320846b2fffe5e41441654fefe"
+      }
+    },
+    {
+      "site": "Nashville",
+      "frequency": "weekly",
+      "link": "https://evictionlab.org/uploads/nashville_weekly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/nashville_weekly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "87925e9c73eb410afc296fbd5f0fff8778a146f1",
+        "size": 4041438,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/87925e9c73eb410afc296fbd5f0fff8778a146f1"
+      }
+    },
+    {
+      "site": "Nashville",
+      "frequency": "monthly",
+      "link": "https://evictionlab.org/uploads/nashville_monthly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/nashville_monthly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "6993b5f5903adb32fe9b608e4966a6b03b166e9f",
+        "size": 713525,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/6993b5f5903adb32fe9b608e4966a6b03b166e9f"
+      }
+    },
+    {
+      "site": "New Mexico",
+      "frequency": "weekly",
+      "link": "https://evictionlab.org/uploads/newmexico_weekly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/newmexico_weekly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "baefa450e21861c1c8ddc82bc99e8f5dcc6b224d",
+        "size": 11490588,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/baefa450e21861c1c8ddc82bc99e8f5dcc6b224d"
+      }
+    },
+    {
+      "site": "New Mexico",
+      "frequency": "monthly",
+      "link": "https://evictionlab.org/uploads/newmexico_monthly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/newmexico_monthly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "33b26159c5f90d8db28523668edb35ecefe1f245",
+        "size": 2250503,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/33b26159c5f90d8db28523668edb35ecefe1f245"
+      }
+    },
+    {
+      "site": "New Orleans",
+      "frequency": "weekly",
+      "link": "https://evictionlab.org/uploads/neworleans_weekly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/neworleans_weekly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "7a02f27508cdcb1692975b7e439c45c53bf2ab62",
+        "size": 3994902,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/7a02f27508cdcb1692975b7e439c45c53bf2ab62"
+      }
+    },
+    {
+      "site": "New Orleans",
+      "frequency": "monthly",
+      "link": "https://evictionlab.org/uploads/neworleans_monthly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/neworleans_monthly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "042dc9f567a43550747392588a87f4da74d2d6fd",
+        "size": 690566,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/042dc9f567a43550747392588a87f4da74d2d6fd"
+      }
+    },
+    {
+      "site": "New York",
+      "frequency": "weekly",
+      "link": "https://evictionlab.org/uploads/newyork_weekly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/newyork_weekly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "e35033787ec0218ab79e176be296d261f935432f",
+        "size": 5920796,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/e35033787ec0218ab79e176be296d261f935432f"
+      }
+    },
+    {
+      "site": "New York",
+      "frequency": "monthly",
+      "link": "https://evictionlab.org/uploads/newyork_monthly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/newyork_monthly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "52b066239bcb0c5e9c74de06bd8662fec376dceb",
+        "size": 975936,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/52b066239bcb0c5e9c74de06bd8662fec376dceb"
+      }
+    },
+    {
+      "site": "Oklahoma City",
+      "frequency": "weekly",
+      "link": "https://evictionlab.org/uploads/oklahomacity_weekly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/oklahomacity_weekly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "8ae71c9f8fd7fadbee679cc24e60050d2dddba19",
+        "size": 837295,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/8ae71c9f8fd7fadbee679cc24e60050d2dddba19"
+      }
+    },
+    {
+      "site": "Oklahoma City",
+      "frequency": "monthly",
+      "link": "https://evictionlab.org/uploads/oklahomacity_monthly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/oklahomacity_monthly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "7897a972957a947982f18cace45fbbb1d0cedd9a",
+        "size": 132064,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/7897a972957a947982f18cace45fbbb1d0cedd9a"
+      }
+    },
+    {
+      "site": "Pennsylvania",
+      "frequency": "weekly",
+      "link": "https://evictionlab.org/uploads/pennsylvania_weekly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/pennsylvania_weekly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "1aad96f93bd498d189ede38485e06e291b3dd437",
+        "size": 30543285,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/1aad96f93bd498d189ede38485e06e291b3dd437"
+      }
+    },
+    {
+      "site": "Pennsylvania",
+      "frequency": "monthly",
+      "link": "https://evictionlab.org/uploads/pennsylvania_monthly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/pennsylvania_monthly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "c11c8dcf82b144dd29e295effb5783d42b96fa72",
+        "size": 5042430,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/c11c8dcf82b144dd29e295effb5783d42b96fa72"
+      }
+    },
+    {
+      "site": "Philadelphia",
+      "frequency": "weekly",
+      "link": "https://evictionlab.org/uploads/philadelphia_weekly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/philadelphia_weekly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "a9646f33de6dd9f44ef3247a9d05abd10d8a21ae",
+        "size": 9404498,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/a9646f33de6dd9f44ef3247a9d05abd10d8a21ae"
+      }
+    },
+    {
+      "site": "Philadelphia",
+      "frequency": "monthly",
+      "link": "https://evictionlab.org/uploads/philadelphia_monthly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/philadelphia_monthly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "abf9d2bd6a9b41393d91beb2faaa4d952d4d63dd",
+        "size": 1638971,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/abf9d2bd6a9b41393d91beb2faaa4d952d4d63dd"
+      }
+    },
+    {
+      "site": "Phoenix",
+      "frequency": "weekly",
+      "link": "https://evictionlab.org/uploads/phoenix_weekly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/phoenix_weekly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "40867f824c2cf29f0ebdf4c79a6d57c34463ca7e",
+        "size": 3784774,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/40867f824c2cf29f0ebdf4c79a6d57c34463ca7e"
+      }
+    },
+    {
+      "site": "Phoenix",
+      "frequency": "monthly",
+      "link": "https://evictionlab.org/uploads/phoenix_monthly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/phoenix_monthly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "d5fac72e99403e5ad908d2d6ba010646f0b1f4c1",
+        "size": 630103,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/d5fac72e99403e5ad908d2d6ba010646f0b1f4c1"
+      }
+    },
+    {
+      "site": "Pittsburgh",
+      "frequency": "weekly",
+      "link": "https://evictionlab.org/uploads/pittsburgh_weekly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/pittsburgh_weekly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "92cbfe9d6f26e26781706264932261008275a32b",
+        "size": 2827750,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/92cbfe9d6f26e26781706264932261008275a32b"
+      }
+    },
+    {
+      "site": "Pittsburgh",
+      "frequency": "monthly",
+      "link": "https://evictionlab.org/uploads/pittsburgh_monthly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/pittsburgh_monthly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "d73d5b439b06d1dd7f86fb693182f5d217a93f2f",
+        "size": 471068,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/d73d5b439b06d1dd7f86fb693182f5d217a93f2f"
+      }
+    },
+    {
+      "site": "Portland",
+      "frequency": "weekly",
+      "link": "https://evictionlab.org/uploads/portland_weekly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/portland_weekly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "42968d8070b86fe78c472ed950194dfde0c6e67a",
+        "size": 8008698,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/42968d8070b86fe78c472ed950194dfde0c6e67a"
+      }
+    },
+    {
+      "site": "Portland",
+      "frequency": "monthly",
+      "link": "https://evictionlab.org/uploads/portland_monthly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/portland_monthly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "76f55b7aee2e761d33fb5aa8d9cae8642d03cf71",
+        "size": 1383053,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/76f55b7aee2e761d33fb5aa8d9cae8642d03cf71"
+      }
+    },
+    {
+      "site": "Providence",
+      "frequency": "weekly",
+      "link": "https://evictionlab.org/uploads/providence_weekly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/providence_weekly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "d55827a07075759a66b8e2cad8ed39e248bdb317",
+        "size": 3372413,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/d55827a07075759a66b8e2cad8ed39e248bdb317"
+      }
+    },
+    {
+      "site": "Providence",
+      "frequency": "monthly",
+      "link": "https://evictionlab.org/uploads/providence_monthly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/providence_monthly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "26a14ac4f1b7cbacda8e5137a68d1b43f6e66320",
+        "size": 589313,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/26a14ac4f1b7cbacda8e5137a68d1b43f6e66320"
+      }
+    },
+    {
+      "site": "Rhode Island",
+      "frequency": "weekly",
+      "link": "https://evictionlab.org/uploads/rhode_island_weekly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/rhode_island_weekly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "5979531bacb8379abb75b729e1ce2e93de280f60",
+        "size": 5083569,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/5979531bacb8379abb75b729e1ce2e93de280f60"
+      }
+    },
+    {
+      "site": "Rhode Island",
+      "frequency": "monthly",
+      "link": "https://evictionlab.org/uploads/rhode_island_monthly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/rhode_island_monthly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "e83efda2f9f49f1590e02f7cbb75cb5b5a13ae87",
+        "size": 919052,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/e83efda2f9f49f1590e02f7cbb75cb5b5a13ae87"
+      }
+    },
+    {
+      "site": "Richmond",
+      "frequency": "weekly",
+      "link": "https://evictionlab.org/uploads/richmond_weekly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/richmond_weekly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "faeb97738ef49cfbb72f78e1b391e20b9fd4ae02",
+        "size": 778152,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/faeb97738ef49cfbb72f78e1b391e20b9fd4ae02"
+      }
+    },
+    {
+      "site": "Richmond",
+      "frequency": "monthly",
+      "link": "https://evictionlab.org/uploads/richmond_monthly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/richmond_monthly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "8f83515054d7aa04c0893d224a7362e0029221eb",
+        "size": 128421,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/8f83515054d7aa04c0893d224a7362e0029221eb"
+      }
+    },
+    {
+      "site": "South Bend",
+      "frequency": "weekly",
+      "link": "https://evictionlab.org/uploads/southbend_weekly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/southbend_weekly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "b8fa791a00ef2fc6bef981a492dc74f2493de1b4",
+        "size": 1896611,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/b8fa791a00ef2fc6bef981a492dc74f2493de1b4"
+      }
+    },
+    {
+      "site": "South Bend",
+      "frequency": "monthly",
+      "link": "https://evictionlab.org/uploads/southbend_monthly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/southbend_monthly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "47cf22848c4e594753898be85e6d481c1bb8fc07",
+        "size": 330901,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/47cf22848c4e594753898be85e6d481c1bb8fc07"
+      }
+    },
+    {
+      "site": "Southwest Oregon",
+      "frequency": "weekly",
+      "link": "https://evictionlab.org/uploads/southwest_weekly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/southwest_weekly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "c315d1925c088d42cf1250b88edd1ded8d98e974",
+        "size": 3591613,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/c315d1925c088d42cf1250b88edd1ded8d98e974"
+      }
+    },
+    {
+      "site": "Southwest Oregon",
+      "frequency": "monthly",
+      "link": "https://evictionlab.org/uploads/southwest_monthly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/southwest_monthly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "8a44039583785ef6132955fb91913617b5e858a1",
+        "size": 630049,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/8a44039583785ef6132955fb91913617b5e858a1"
+      }
+    },
+    {
+      "site": "St Louis",
+      "frequency": "weekly",
+      "link": "https://evictionlab.org/uploads/stlouis_weekly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/stlouis_weekly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "90eb727ee9b0d7f02a1a960b5682848cf2fec4bb",
+        "size": 3924511,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/90eb727ee9b0d7f02a1a960b5682848cf2fec4bb"
+      }
+    },
+    {
+      "site": "St Louis",
+      "frequency": "monthly",
+      "link": "https://evictionlab.org/uploads/stlouis_monthly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/stlouis_monthly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "f9873b41608d0bab6408e53c48238dc0ab5c84e1",
+        "size": 1180504,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/f9873b41608d0bab6408e53c48238dc0ab5c84e1"
+      }
+    },
+    {
+      "site": "Tacoma",
+      "frequency": "weekly",
+      "link": "https://evictionlab.org/uploads/tacoma_weekly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/tacoma_weekly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "0d9c0b9f6cc51e836a4da881ebbd02f7a346a409",
+        "size": 4367816,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/0d9c0b9f6cc51e836a4da881ebbd02f7a346a409"
+      }
+    },
+    {
+      "site": "Tacoma",
+      "frequency": "monthly",
+      "link": "https://evictionlab.org/uploads/tacoma_monthly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/tacoma_monthly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "181c6578ed658c2d9cd4ac20cbcf972ac6c6cd84",
+        "size": 773669,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/181c6578ed658c2d9cd4ac20cbcf972ac6c6cd84"
+      }
+    },
+    {
+      "site": "Tampa",
+      "frequency": "weekly",
+      "link": "https://evictionlab.org/uploads/tampa_weekly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/tampa_weekly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "d1929d24e6b59dc0e79add0675f282c6b5f1273f",
+        "size": 13468305,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/d1929d24e6b59dc0e79add0675f282c6b5f1273f"
+      }
+    },
+    {
+      "site": "Tampa",
+      "frequency": "monthly",
+      "link": "https://evictionlab.org/uploads/tampa_monthly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/tampa_monthly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "60a99a97c2ea3461b01f5d3a3b398ef0dd200c8e",
+        "size": 2363421,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/60a99a97c2ea3461b01f5d3a3b398ef0dd200c8e"
+      }
+    },
+    {
+      "site": "Toledo",
+      "frequency": "weekly",
+      "link": "https://evictionlab.org/uploads/toledo_weekly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/toledo_weekly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "e770d31e301a9989b9ddc0dedc886a8c240c1237",
+        "size": 2726828,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/e770d31e301a9989b9ddc0dedc886a8c240c1237"
+      }
+    },
+    {
+      "site": "Toledo",
+      "frequency": "monthly",
+      "link": "https://evictionlab.org/uploads/toledo_monthly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/toledo_monthly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "18070209982bd3e2336cc2d0f3300e3d82966c5a",
+        "size": 469640,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/18070209982bd3e2336cc2d0f3300e3d82966c5a"
+      }
+    },
+    {
+      "site": "Virginia",
+      "frequency": "weekly",
+      "link": "https://evictionlab.org/uploads/virginia_weekly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/virginia_weekly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "e110fca99dd0ba5407f5d6c664429f5c8a9ba76b",
+        "size": 15348826,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/e110fca99dd0ba5407f5d6c664429f5c8a9ba76b"
+      }
+    },
+    {
+      "site": "Virginia",
+      "frequency": "monthly",
+      "link": "https://evictionlab.org/uploads/virginia_monthly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/virginia_monthly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "60c2688aa541990683109b805ac3d6ee1510c3da",
+        "size": 2543281,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/60c2688aa541990683109b805ac3d6ee1510c3da"
+      }
+    },
+    {
+      "site": "West Palm Beach",
+      "frequency": "weekly",
+      "link": "https://evictionlab.org/uploads/palmbeach_weekly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/palmbeach_weekly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "fec28f9cf23ec3e0b502264edb089f95a3eebe3a",
+        "size": 8312647,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/fec28f9cf23ec3e0b502264edb089f95a3eebe3a"
+      }
+    },
+    {
+      "site": "West Palm Beach",
+      "frequency": "monthly",
+      "link": "https://evictionlab.org/uploads/palmbeach_monthly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/palmbeach_monthly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "b4f2a28b81cdc5885d893cf06458dbb29e8e6416",
+        "size": 1471115,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/b4f2a28b81cdc5885d893cf06458dbb29e8e6416"
+      }
+    },
+    {
+      "site": "Wilmington",
+      "frequency": "weekly",
+      "link": "https://evictionlab.org/uploads/wilmington_weekly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/wilmington_weekly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "b8b8555dd974e8716b7dd65282d17713884c23ff",
+        "size": 3339823,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/b8b8555dd974e8716b7dd65282d17713884c23ff"
+      }
+    },
+    {
+      "site": "Wilmington",
+      "frequency": "monthly",
+      "link": "https://evictionlab.org/uploads/wilmington_monthly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/wilmington_monthly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "10e65fba5e766add4506de62c398e73bb4622e91",
+        "size": 586656,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/10e65fba5e766add4506de62c398e73bb4622e91"
+      }
+    },
+    {
+      "site": "Wisconsin",
+      "frequency": "weekly",
+      "link": "https://evictionlab.org/uploads/wisconsin_weekly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/wisconsin_weekly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "386824134e5e2765146fd7ceeb45f56a56e7fc01",
+        "size": 30848674,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/386824134e5e2765146fd7ceeb45f56a56e7fc01"
+      }
+    },
+    {
+      "site": "Wisconsin",
+      "frequency": "monthly",
+      "link": "https://evictionlab.org/uploads/wisconsin_monthly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/wisconsin_monthly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "a9bdf0f8ac54b47295088242605b63dd6e2e70af",
+        "size": 5664302,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/a9bdf0f8ac54b47295088242605b63dd6e2e70af"
+      }
+    },
+    {
+      "site": "Other Oregon Counties",
+      "frequency": "weekly",
+      "link": "https://evictionlab.org/uploads/otheroregon_weekly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/otheroregon_weekly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "42fd00681211faa11d4b168cd2a460965e016fc6",
+        "size": 1836967,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/42fd00681211faa11d4b168cd2a460965e016fc6"
+      }
+    },
+    {
+      "site": "Other Oregon Counties",
+      "frequency": "monthly",
+      "link": "https://evictionlab.org/uploads/otheroregon_monthly_2020_2021.csv",
+      "blob": {
+        "path": "static/uploads/otheroregon_monthly_2020_2021.csv",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "aa23e591d233c1b571c7a50bf57080b981b17185",
+        "size": 372067,
+        "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/aa23e591d233c1b571c7a50bf57080b981b17185"
+      }
+    }
+  ],
+  "additional_county_candidates": [
+    {
+      "path": "static/uploads/all_sites_monthly_county_2020_2021.csv",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "934a552a2088c616fb3cbd8cb1c8580412f3effe",
+      "size": 158571,
+      "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/934a552a2088c616fb3cbd8cb1c8580412f3effe"
+    },
+    {
+      "path": "static/uploads/all_sites_weekly_county_2020_2021.csv",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "8a5ef493369c9f9261d7402f2429caa2138dd2a0",
+      "size": 714603,
+      "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/8a5ef493369c9f9261d7402f2429caa2138dd2a0"
+    },
+    {
+      "path": "static/uploads/allstates_monthly_county_2020_2021.csv",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "2b181d15c48afb46cd6562804ced55b2a2b9f084",
+      "size": 1270437,
+      "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/2b181d15c48afb46cd6562804ced55b2a2b9f084"
+    },
+    {
+      "path": "static/uploads/allstates_weekly_county_2020_2021.csv",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "6ea78bd15b3009913100bfe6a5dea162a074bede",
+      "size": 96040,
+      "url": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/6ea78bd15b3009913100bfe6a5dea162a074bede"
+    }
+  ]
+}
