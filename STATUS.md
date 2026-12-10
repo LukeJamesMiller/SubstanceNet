@@ -122,22 +122,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T030948Z-cddc94dc
-- **Updated (UTC):** 2026-12-10T03:51:23.089768+00:00
-- **Completed work units:** 17
+- **Updated (UTC):** 2026-12-10T03:52:33.744445+00:00
+- **Completed work units:** 18
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 17 includes this checkpoint. Earlier publication operations: 20.
+- **Ordinary work published:** The normal checked publication for unit 18 includes this checkpoint. Earlier publication operations: 21.
 - **Run report path:** results/20261210T030948Z-cddc94dc.md
-- **Run API estimate:** $23.571766
-- **Project API estimate:** $512.321124
+- **Run API estimate:** $24.730520
+- **Project API estimate:** $513.479879
 
 **Reason**
 
-Registered the 2023 FBI national Arrest Master File without redownloading it. All four Parquet tables matched their reconstruction receipts, covering 2,151,758 source lines. The monthly product spans January–December, but not every agency reported every month; missing reports were not treated as zeros. Four of 437 inventoried FBI data archives are now registered. Separately, queued the final 85 uploads to the 2020 LEHD draft; the release is not public.
+Registered 96 additional 2017 LEHD tables containing 66,305,116 native block-pair records. All 96 reconstructed CSV hashes matched Census checksums, and all 192 Parquet parts passed size and hash checks. Commit 405c68d1 brings 2017 parsing to 146 of 600 published originals; 454 remain. The FBI 2019–2021 national arrest batch and the HRSA March 2024 archive test were queued, not counted as completed.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $76.428235.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $75.269480.
 
 **Next action**
 
-Verify and register the completed 96-file batch of 2017 LEHD block-pair tables, then reconcile the 2020 draft against its staged originals before publication.
+Review the September 2024 HRSA evidence without assigning an unverified observation date. Resume 2017 LEHD parsing when the 2020 draft upload releases its row reservation.
 
 <!-- substancenet-supervisor-status:end -->
