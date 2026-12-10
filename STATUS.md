@@ -2,7 +2,7 @@
 
 ## Collection totals
 
-Of 55 selected sources, **15 are Complete, 39 In progress, 1 Blocked and 0 Not started**. The [source progress table](collection_records/PROGRESS.md) identifies remaining work and responsibility for every source. The snapshot covers 50 sources, including nine Drive-hosted originals for row 34 and nine for row 35. Three more sources have private originals or staging records only. GitHub Releases hold two Medicare Part D prescriber originals, three CMS Provider of Services originals and all 1,200 inventoried LEHD originals for 2017 and 2018.
+Of 55 selected sources, **15 are Complete, 0 Complete with limitations, 39 In progress, 1 Blocked and 0 Not started**. The [source progress table](collection_records/PROGRESS.md) identifies remaining work and responsibility for every source. The snapshot covers 50 sources, including nine Drive-hosted originals for row 34 and nine for row 35. Three more sources have private originals or staging records only. GitHub Releases hold two Medicare Part D prescriber originals, three CMS Provider of Services originals and all 1,200 inventoried LEHD originals for 2017 and 2018.
 
 ## Action required from Luke
 
@@ -11,6 +11,8 @@ No decision is pending for row 46. [Q-040](QUESTIONS.md#q-040-ruled) authorizes 
 Do not supply another GitHub token under [Q-038](QUESTIONS.md#q-038-ruled) or copy Drive files by hand. No action is due for row 9. Q-039 authorizes publication of unchanged exports with CDC-released zeros and source suppression intact.
 
 ## Next agent actions
+
+Apply the bounded closure review at `70fdfc65` to rows 2, 5, 11, 14, 22, 33, 34, 41, 45, 57, 58 and 61. Inventory the NBER archives for rows 26 and 29 and verify reuse and storage requirements before bulk collection.
 
 Continue D176 monthly natural and semisynthetic opioid exports, beginning with 2019. The first 2024 launch selected an intermediate revision with receipts but no registered March 2023 original. Local reconciliation raised FileNotFoundError before any CDC request. The replacement launch used the registered revision and all six 2024 exports passed. Use the [private production launcher](collection_records/wonder/private-production.md). Its singleton lock and persistent cooldown were initialized from the legacy state. The first 12 staged 2019 LEHD originals (Alabama, 39,664,237 bytes) have matching GitHub draft asset digests. The next upload stopped locally with TypeError when its file pattern included the draft receipt. The receipt now lives outside the workplace manifests. Offline preflight passed for all 600 originals; the resumed batch succeeded. The reviewed draft now holds 276 verified originals (1,462,095,438 bytes); 324 remain. Continue the paced draft uploads. Draft uploads are not published assets. Release staging now resolves to the mounted volume. Continue the next 2020 LEHD workplace group there. Use the authorized Drive links to inspect recovery files. For QCEW, locate the missing 2023 file and predecessor, and continue parsing the eight registered archives in bounded batches. Continue staged-file parsing and the 2020 LEHD inventory independently. Check free disk space when planning the next bulk download.
 

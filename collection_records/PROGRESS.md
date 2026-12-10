@@ -1,6 +1,6 @@
 # First collection: source progress
 
-States refer to collection, not access tests. Complete means the approved products and their source-level outputs are supported by existing checks. It does not certify the collection-wide checks. Staged originals are not published snapshot assets. [Source-specific checks and limitations](../docs/history/status-20261204.md#current-phase-and-decision) and the [current run report](../results/20261209T232920Z-5be5a609.md) support these entries.
+States refer to collection, not access tests. Complete means the approved products and their source-level outputs are supported by existing checks. Complete with limitations means all reasonably obtainable approved products have been collected, parsed and validated, and the remaining limitations are documented. Neither completion state certifies the collection-wide checks. Staged originals are not published snapshot assets. [Source-specific checks and limitations](../docs/history/status-20261204.md#current-phase-and-decision) and the [current run report](../results/20261209T232920Z-5be5a609.md) support these entries.
 
 | Row | Selected source | State | Files | Remaining task or documented limitation | Responsible |
 |---:|---|---|---|---|---|
