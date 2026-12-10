@@ -144,22 +144,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T035626Z-e35f6cf5
-- **Updated (UTC):** 2026-12-10T05:16:06.107306+00:00
-- **Completed work units:** 34
+- **Updated (UTC):** 2026-12-10T05:18:02.353862+00:00
+- **Completed work units:** 35
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 34 includes this checkpoint. Earlier publication operations: 34.
+- **Ordinary work published:** The normal checked publication for unit 35 includes this checkpoint. Earlier publication operations: 35.
 - **Run report path:** results/20261210T035626Z-e35f6cf5.md
-- **Run API estimate:** $45.361726
-- **Project API estimate:** $560.509571
+- **Run API estimate:** $46.547696
+- **Project API estimate:** $561.695540
 
 **Reason**
 
-Registered 64 Detailed Tables from the 2020–2024 American Community Survey, adding 195,806 county records. Three tables had no published county rows; none were filled. Reconstruction and import checks passed. Commit 68742cd1 brings the edition to 476 of 1,199 tables and 1,226,014 county records.
+Committed the final 300 LEHD originals’ reconstructed tables for 2019 in 0dd595728. All 600 published originals now reconstruct to their Census checksums: 478,823,685 native block-pair records in 1,315 Parquet parts across 50 workplace jurisdictions. No processing copies were removed. Separately queued draft staging for two CMS QIES quarters; neither is counted as published or registered.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $54.200699.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $53.452304.
 
 **Next action**
 
-The next 64-table batch is queued from B17020H. Review the prepared CMS Provider of Services release package while it runs.
+Verify the public 2019 LEHD assets and remote-only validation before reclaiming local copies. Review the two CMS draft receipts before publication and continue the 2020 LEHD release.
 
 <!-- substancenet-supervisor-status:end -->

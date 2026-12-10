@@ -1145,5 +1145,39 @@
       "run_reserved_usd": 0.437575,
       "project_reserved_usd": 0.437575
     }
+  },
+  {
+    "unit": 35,
+    "completed_utc": "2026-12-10T05:18:02.353862+00:00",
+    "status": "continue",
+    "work_category": "integration",
+    "source_rows": [
+      56,
+      29
+    ],
+    "detail": "Committed the final 300 LEHD originals\u2019 reconstructed tables for 2019 in 0dd595728. All 600 published originals now reconstruct to their Census checksums: 478,823,685 native block-pair records in 1,315 Parquet parts across 50 workplace jurisdictions. No processing copies were removed. Separately queued draft staging for two CMS QIES quarters; neither is counted as published or registered.",
+    "elapsed_seconds": 107.816,
+    "api_calls": 9,
+    "model_cost_usd": 1.1625976,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 650.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 46.5476958,
+      "project_usd": 561.6955404,
+      "remaining_usd": 53.4523042,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
