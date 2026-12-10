@@ -144,22 +144,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T035626Z-e35f6cf5
-- **Updated (UTC):** 2026-12-10T06:00:55.470391+00:00
-- **Completed work units:** 61
+- **Updated (UTC):** 2026-12-10T06:02:26.429686+00:00
+- **Completed work units:** 62
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 61 includes this checkpoint. Earlier publication operations: 61.
+- **Ordinary work published:** The normal checked publication for unit 62 includes this checkpoint. Earlier publication operations: 62.
 - **Run report path:** results/20261210T035626Z-e35f6cf5.md
-- **Run API estimate:** $79.416633
-- **Project API estimate:** $594.564477
+- **Run API estimate:** $80.570240
+- **Project API estimate:** $595.718084
 
 **Reason**
 
-Registered four CMS Provider of Services quarters from Q3 2020 through Q2 2021. The four public originals total 435,257,485 bytes. Their 16 derived parts preserve all 609,814 address records and 288,442,022 native cells. All 43 registration paths passed checks before and after copying, and the source and snapshot manifests agree. Row 29 now has 25 registered public originals. No owner action is required.
+Registered six FBI incident archives for Delaware, Rhode Island and Vermont for 2020–2021. All 23,281 agency-reported suspected-drug records reconstructed, including 1,758 records with blank quantities and unit identifiers. All 59 installed files matched their recorded hashes, and both snapshot manifests agreed. Row 46 now has 23 of 437 study-period archives registered. Separately, four CMS facility quarters from Q3 2021 through Q2 2022 finished private collection; they are not yet registered.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $20.307972.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $19.429760.
 
 **Next action**
 
-Review the Q3 2021–Q2 2022 CMS collection receipts when the private batch finishes, then prepare the verified originals for release under Q-032.
+Review the six queued 2018–2019 FBI acquisitions before parsing. Verify the four CMS draft assets before publication and registration. No owner action is required.
 
 <!-- substancenet-supervisor-status:end -->
