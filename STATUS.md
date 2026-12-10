@@ -18,6 +18,8 @@ Do not supply another GitHub token under [Q-038](QUESTIONS.md#q-038-ruled) or co
 
 ## Next agent actions
 
+Row 47: the first 28 of 1,199 Detailed Tables for 2020–2024 are registered. Their 83,671 county records contain 1,623,259 estimates and 1,613,593 margins of error. Two tables publish no county rows. The [parser handoff](collection_records/acs-summary-file/ACS_2024_HANDOFF.md) explains the 3,222-code county roster and literal marker counts. No missing rows were filled. Continue with the next 64 tables; retain the three original processing copies.
+
 Row 28: five point-in-time inventories now cover dates in 2021–2025. No continuous coverage is implied. Check remaining leads for 2017–2020. No processing copy was reclaimed; the volume used 72,073,752,576 bytes with 130,030,858,240 available.
 
 Row 46: the 2021 and 2022 national Arrest Master Files are registered. Eight member tables reconstruct 3,812,209 source lines. Six of 437 study-period data archives are registered. The 2018–2020 national ZIPs were staged under Q-040. Parsing stopped on an undocumented ZIP inventory. Inspect the staged members before resuming; do not redownload.
