@@ -1,6 +1,6 @@
 # Questions
 
-Q-042 is open. The ruled entries below retain Luke’s rulings verbatim. The full records preserve the original alternatives, recommendations, evidence and action dates. Historical file links in rulings identify the handoffs as supplied; see [current handoff locations](docs/history/paths.json).
+Q-042 and Q-043 are open. The ruled entries below retain Luke’s rulings verbatim. The full records preserve the original alternatives, recommendations, evidence and action dates. Historical file links in rulings identify the handoffs as supplied; see [current handoff locations](docs/history/paths.json).
 
 ## Q-001 (ruled)
 
@@ -606,5 +606,21 @@ Recommendation: I have no basis to decide whether you can accept indemnification
 Blocked: Wayback retrieval for row 10 only. Q-009 continues to authorize publication of the released CDC values under CDC’s conditions.
 
 Done meanwhile: Verified 72 of the 108 requested ending months in the saved original. Located an independent DataLumos project; its public project page returned HTTP 403. No archive payload was collected.
+
+Ruling:
+
+## Q-043 (open)
+
+Asked: 2026-12-10
+
+Question: Do you accept the Internet Archive access agreement for recovering historical HRSA primary care and mental health shortage designation listings in row 27?
+
+Options: (a) Accept for this research use. Test the [indexed HRSA listings](collection_records/hrsa-shortage-areas/archive-recovery/replay-candidates.json), starting with the two September 2024 PDF captures, and register only verified publisher observations under Q-016. (b) Do not use Wayback for these listings. Seek permitted independent copies and leave unrecovered dates absent. The [saved agreement](collection_records/hrsa-shortage-areas/archive-recovery/evidence/archive-published-terms-metadata.body) states: “You agree to indemnify and hold harmless the Internet Archive and its parents, subsidiaries, affiliates, agents, officers, directors, and employees from and against any and all liability, loss, claims, damages, costs, and/or actions (including attorneys’ fees) arising from your use of the Archive’s services, the site, or the Collections.”
+
+Recommendation: I have no basis to decide whether you can accept this obligation. Q-041 applies to health center sites, not shortage designations.
+
+Blocked: Wayback payload retrieval for row 27. The existing October 2024 HRSA listings and their publisher license remain unaffected.
+
+Done meanwhile: Verified 11 distinct indexed targets at four HRSA file addresses. Their capture dates do not establish the internal reporting dates. No archive payload was requested.
 
 Ruling:
