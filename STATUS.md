@@ -122,22 +122,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T030948Z-cddc94dc
-- **Updated (UTC):** 2026-12-10T03:45:42.377013+00:00
+- **Updated (UTC):** 2026-12-10T03:48:18.296781+00:00
 - **Completed work units:** 15
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 15 includes this checkpoint. Earlier publication operations: 17.
+- **Ordinary work published:** The normal checked publication for unit 15 includes this checkpoint. Earlier publication operations: 18.
 - **Run report path:** results/20261210T030948Z-cddc94dc.md
-- **Run API estimate:** $19.929765
-- **Project API estimate:** $508.679124
+- **Run API estimate:** $20.781885
+- **Project API estimate:** $509.531244
 
 **Reason**
 
-Registered 48 LEHD tables for 2017. Their 74,942,718 block-pair records reconstructed to the Census CSV checksums. Of 600 published 2017 originals, 50 now have registered tables and 550 remain. Verified 515 of 600 assets on the 2020 draft; none is public. Queued the next 96 LEHD originals for parsing and the two authorized historical HRSA shortage-area PDF checks. Neither queued job is counted as complete.
+Unit 15 was successfully pushed to main. Merge d7340808 preserved both the local work and Luke’s concurrent commit a26deab4 without rewriting history. After the merge, all 221 changed LEHD file hashes matched both manifests, and all 515 assets in the 2020 draft matched their recorded IDs, sizes and digests. The draft remains unpublished, with 85 uploads outstanding.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $80.070235.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $79.218115.
 
 **Next action**
 
-Review and integrate the staged 2023 FBI arrest package while production continues. Upload the remaining 85 LEHD draft assets when the row is available, then verify the public release before registering it.
+Retrieve and verify the newly supplied 2023 QCEW archive before registering it. Continue LEHD processing from the existing receipts.
 
 <!-- substancenet-supervisor-status:end -->

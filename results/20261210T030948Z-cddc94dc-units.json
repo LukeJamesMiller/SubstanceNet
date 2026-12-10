@@ -474,17 +474,17 @@
   },
   {
     "unit": 15,
-    "completed_utc": "2026-12-10T03:45:42.377013+00:00",
+    "completed_utc": "2026-12-10T03:48:18.296781+00:00",
     "status": "continue",
     "work_category": "integration",
     "source_rows": [
       56,
-      27
+      35
     ],
-    "detail": "Registered 48 LEHD tables for 2017. Their 74,942,718 block-pair records reconstructed to the Census CSV checksums. Of 600 published 2017 originals, 50 now have registered tables and 550 remain. Verified 515 of 600 assets on the 2020 draft; none is public. Queued the next 96 LEHD originals for parsing and the two authorized historical HRSA shortage-area PDF checks. Neither queued job is counted as complete.",
-    "elapsed_seconds": 76.192,
-    "api_calls": 13,
-    "model_cost_usd": 1.106736,
+    "detail": "Unit 15 was successfully pushed to main. Merge d7340808 preserved both the local work and Luke\u2019s concurrent commit a26deab4 without rewriting history. After the merge, all 221 changed LEHD file hashes matched both manifests, and all 515 assets in the 2020 draft matched their recorded IDs, sizes and digests. The draft remains unpublished, with 85 uploads outstanding.",
+    "elapsed_seconds": 232.112,
+    "api_calls": 39,
+    "model_cost_usd": 1.9588564,
     "configured_limits": {
       "run_budget_usd": 100.0,
       "project_budget_usd": 650.0,
@@ -499,9 +499,9 @@
       "production_root": "/mnt/substancenet_data"
     },
     "spending": {
-      "run_usd": 19.929765,
-      "project_usd": 508.679124,
-      "remaining_usd": 80.070235,
+      "run_usd": 20.7818854,
+      "project_usd": 509.5312444,
+      "remaining_usd": 79.2181146,
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
