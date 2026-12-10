@@ -1,0 +1,84 @@
+{
+  "attempt_id": "D77-2017-cocaine-monthly-11-3b6adbbc2ee24f8aa46405cbac6b85d4",
+  "job": {
+    "job_id": "D77-2017-cocaine-monthly-11",
+    "database": "D77",
+    "outcome": "cocaine",
+    "underlying": "D1,D2,D3,D4",
+    "multiple_cause": [
+      "T40.5"
+    ],
+    "group_induced_parent": false,
+    "frequency": "monthly",
+    "start": "2017-11",
+    "end": "2017-12",
+    "measures": [
+      "Deaths"
+    ],
+    "release_status": "final"
+  },
+  "collector_commit": "ac243f49b3493cb38ac0d18e85922fb384ab9997",
+  "validation_adapter": {
+    "adapter": "adapters/wonder_d77_pipeline.py",
+    "version": "2026-12-d77-3",
+    "sha256": "c7207746815967f80cd41ea962f48e18c5bb1cce131f3d914d3a767d425111a5"
+  },
+  "address": "https://wonder.cdc.gov/mcd-icd10.html",
+  "utc": "2026-12-10T17:36:01.909534+00:00",
+  "stage": "validated export",
+  "chromium": "141.0.7390.37",
+  "entry_timeout_ms": 180000,
+  "http_status": 200,
+  "destination_path": "/mcd-icd10.html",
+  "title": "Multiple Cause of Death, 1999-2020 Request",
+  "rendered_dom_sha256": "a84101206aacbaddc42b0cc3a16cf5f1823afb59e485d67d1e960b0685044d53",
+  "form_count": 2,
+  "control_count": 19,
+  "agreement_sha256": "0592b929b63bff329e2de36c8babf22b42c7e0754d5cd2da3712342ddfdfe8bb",
+  "clicked_utc": "2026-12-10T17:36:03.573857+00:00",
+  "agreement_reply_status": 200,
+  "agreement_reply_title": "Multiple Cause of Death, 1999-2020 Request Form",
+  "request_controls": 215,
+  "controls": {
+    "B_1": "D77.V9-level2",
+    "B_2": "D77.V1-level2",
+    "B_3": "*None*",
+    "F_D77.V1": [
+      "2017/11",
+      "2017/12"
+    ],
+    "F_D77.V25": [
+      "D1",
+      "D2",
+      "D3",
+      "D4"
+    ],
+    "O_export-format": "tsv",
+    "O_mcd": "D77.V13",
+    "V_D77.V13": "T40.5",
+    "O_show_zeros": true,
+    "O_show_suppressed": true,
+    "O_change_action-Send-Export Results": true,
+    "O_show_totals": false,
+    "O_ucd": "D77.V25"
+  },
+  "query_http_status": 200,
+  "query_content_type": "text/html;charset=ISO-8859-1",
+  "downloaded_utc": "2026-12-10T17:36:12.663046+00:00",
+  "suggested_filename": "Multiple Cause of Death, 1999-2020.tsv",
+  "file_name": "D77-2017-cocaine-monthly-11.tsv",
+  "file_bytes": 546383,
+  "sha256": "b441c91e4dbf373e0bb668f5799515e0d5e879fb8c9a4ebebf16a7dbe8e7c99e",
+  "rows": 6294,
+  "columns": [
+    "Notes",
+    "County",
+    "County Code",
+    "Month",
+    "Month Code",
+    "Deaths",
+    "Population",
+    "Crude Rate"
+  ],
+  "counties": 3147
+}
