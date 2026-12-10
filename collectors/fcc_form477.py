@@ -11,8 +11,8 @@ import json
 from pathlib import Path
 import re
 import shutil
-import signal
 import sys
+import subprocess
 import time
 import urllib.error
 import urllib.request
@@ -22,8 +22,8 @@ WORKSPACE = Path.cwd().resolve()
 CAP_BYTES = 6_000_000_000
 RESERVE_BYTES = 5_000_000_000
 BUFFER_BYTES = 1024 * 1024
-DEFAULT_TRANSFER_SECONDS = 220
-MAX_TRANSFER_SECONDS = 21_600
+ROOT = Path(__file__).resolve().parents[1]
+INVENTORY = ROOT / 'collection_records/fcc-form477/2017-06/inventory.json'
 METADATA_MARGIN_BYTES = 2_000_000
 SOCKET_SECONDS = 55
 USER_AGENT = 'SubstanceNet-collector (research dataset; University of Missouri-Kansas City)'
@@ -63,13 +63,8 @@ def hash_file(path):
         return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 
-def hard_timeout(signum, frame):
-    """Stop a stalled or overlong foreground transfer."""
-    raise TimeoutError('Transfer deadline elapsed')
-
-
-def transfer(release, directory, limit, timeout_seconds):
-    """Save the original HTTP entity with a size cap, deadline, and failure receipt."""
+def transfer(release, directory, limit):
+    """Stream until EOF with a disk reserve, a size cap and a socket idle timeout."""
     identifier = release['id']
     address = release['bulk_csv']
     expected_address = f'{HOST}/api/v3/views/{identifier}/export.csv?accessType=DOWNLOAD'
@@ -83,14 +78,12 @@ def transfer(release, directory, limit, timeout_seconds):
     request = urllib.request.Request(address, headers=headers, method='GET')
     receipt = {'address': address, 'request_headers': headers, 'method': 'GET',
                'started_utc': utc_now(), 'status': 'started', 'bytes': 0,
-               'time_limit_seconds': timeout_seconds, 'payload_limit_bytes': limit,
+               'total_time_limit': 'none in collector', 'socket_idle_seconds': SOCKET_SECONDS, 'payload_limit_bytes': limit,
                'collector_sha256': hash_file(Path(__file__))}
     digest = hashlib.sha256()
     write_json(attempt, receipt)
     started = time.monotonic()
     last_progress = started
-    signal.signal(signal.SIGALRM, hard_timeout)
-    signal.alarm(timeout_seconds)
     try:
         opener = urllib.request.build_opener(NoRedirect())
         with opener.open(request, timeout=SOCKET_SECONDS) as response:
@@ -144,7 +137,6 @@ def transfer(release, directory, limit, timeout_seconds):
         receipt.update(status='failed', error=reason)
         raise RuntimeError(f'FCC export failed: {reason}') from None
     finally:
-        signal.alarm(0)
         receipt['ended_utc'] = utc_now()
         receipt['sha256_of_saved_payload_bytes'] = digest.hexdigest()
         if temporary.exists():
@@ -262,24 +254,30 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--verify-only', action='store_true')
     mode.add_argument('--profile-prefix-records', type=int)
-    parser.add_argument('--transfer-seconds', type=int, default=DEFAULT_TRANSFER_SECONDS)
+    mode.add_argument('--preflight-only', action='store_true')
     parser.add_argument('--download-only', action='store_true')
     args = parser.parse_args()
-    if not 1 <= args.transfer_seconds <= MAX_TRANSFER_SECONDS:
-        parser.error('Transfer deadline must be 1 through 21600 seconds')
     if args.profile_prefix_records is not None and args.profile_prefix_records <= 0:
         parser.error('Prefix record limit must be positive')
     if args.download_only and (args.verify_only or args.profile_prefix_records is not None):
         parser.error('Download-only cannot be combined with local verification')
     if not re.fullmatch(SNAPSHOT_PATTERN, args.snapshot) or not re.fullmatch(MONTH_PATTERN, args.end_month):
         parser.error('Expected a safe snapshot label and an end month YYYY-MM')
-    inventory = json.loads(Path(__file__).with_name('inventory.json').read_text(encoding='utf-8'))
+    inventory = json.loads(INVENTORY.read_text(encoding='utf-8'))
     matches = [release for release in inventory['releases'] if release['id'] == args.release]
     if len(matches) != 1 or not matches[0]['eligible_for_pass']:
         parser.error('Release has not been selected for this bounded collection pass')
     release = matches[0]
     if release['observation_date'][:7] > args.end_month:
         parser.error('Release is later than snapshot end month')
+    for notice in inventory['terms']:
+        if hash_file(ROOT / notice['path']) != notice['sha256']:
+            raise ValueError('Saved FCC notice hash mismatch')
+    if args.preflight_only:
+        print(release['title'], release['cached_rows'], 'catalog rows; saved notices verified; no request')
+        return
+    if WORKSPACE.is_relative_to(ROOT):
+        parser.error('Use a private workspace outside the checkout')
     directory = WORKSPACE / 'originals' / args.snapshot / release['id']
     if any(path.is_symlink() for path in (directory, directory.parent, directory.parent.parent)):
         parser.error('Output directories must not be symlinks')
@@ -292,7 +290,7 @@ def main():
         limit -= METADATA_MARGIN_BYTES
         if limit <= 0:
             raise ValueError('Insufficient remaining workspace capacity or free-space reserve')
-        receipt = transfer(release, directory, limit, args.transfer_seconds)
+        receipt = transfer(release, directory, limit)
         if args.download_only:
             return
     if args.profile_prefix_records is not None:
@@ -332,9 +330,9 @@ def main():
                'native_time_step': 'Semiannual point-in-time reference date',
                'coverage_start': release['observation_date'], 'coverage_end': release['observation_date'],
                'collector': {'name': Path(__file__).name, 'code_sha256': collector_digest,
-                             'repository_evidence_commit': inventory['evidence_commit'], 'collector_commit': None,
+                             'repository_evidence_commit': inventory['evidence_commit'], 'collector_commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
                              'transfer_code_sha256': receipt.get('collector_sha256')},
-               'snapshot': args.snapshot, 'manual_steps': [], 'notes': {
+               'snapshot': args.snapshot, 'manual_steps': 'none', 'notes': {
                    'catalog_issue_date': release['catalog_issue_date'], 'content_encoding': receipt['content_encoding'],
                    'storage': 'Private staged publisher response, not published',
                    'representation': 'HTTP entity as served, before Content-Encoding decoding',
