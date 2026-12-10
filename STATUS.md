@@ -71,22 +71,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261209T232920Z-5be5a609
-- **Updated (UTC):** 2026-12-10T00:03:28.777703+00:00
+- **Updated (UTC):** 2026-12-10T00:05:39.210934+00:00
 - **Completed work units:** 7
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 7 includes this checkpoint. Earlier publication operations: 7.
+- **Ordinary work published:** The normal checked publication for unit 7 includes this checkpoint. Earlier publication operations: 8.
 - **Run report path:** results/20261209T232920Z-5be5a609.md
-- **Run API estimate:** $15.556433
-- **Project API estimate:** $389.721068
+- **Run API estimate:** $16.032852
+- **Project API estimate:** $390.197488
 
 **Reason**
 
-Committed work unit 7 as 7913cc2f. Eight additional 2017 BLS employment partitions reconstructed 2,098,436 records, bringing coverage to 1,231 of 4,427 archive members. Verified and staged the complete 2016 Census template ZIP; the separate estimates archive remains incomplete and unpublished. Verified 60 of 600 LEHD 2019 draft assets against staging receipts; none is public. The first CDC WONDER 2024 launch stopped locally before contacting CDC. Its replacement uses the registered snapshot revision and existing cooldown. No new mortality coverage is claimed.
+Unit 7 was published to main. The first push failed because the remote contained a new owner commit. Merge e1eb4d17 preserved both histories without conflict or force-push. Ancestry checks passed, and OVERRIDES.md matched the owner’s revision f03bcd13 byte for byte. After the merge, all 24 new QCEW files matched their manifest hashes, the Census template ZIP matched its digest and passed all 124 entry checks, and all 60 LEHD draft receipts matched staging. The 2019 LEHD release remains unpublished.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $84.443567.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $83.058813.
 
 **Next action**
 
-Review the private CDC WONDER exports, Census archive transfer and next LEHD draft receipt as they finish. Continue with the next contiguous BLS employment partition.
+Review the historical HRSA health center archive search dispatched under the new owner instruction, then integrate validated CDC WONDER, Census and LEHD results as they become available.
 
 <!-- substancenet-supervisor-status:end -->

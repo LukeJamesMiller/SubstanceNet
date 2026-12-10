@@ -217,19 +217,20 @@
   },
   {
     "unit": 7,
-    "completed_utc": "2026-12-10T00:03:28.777703+00:00",
+    "completed_utc": "2026-12-10T00:05:39.210934+00:00",
     "status": "continue",
-    "work_category": "mixed",
+    "work_category": "integration",
     "source_rows": [
       9,
+      28,
       35,
       47,
       56
     ],
-    "detail": "Committed work unit 7 as 7913cc2f. Eight additional 2017 BLS employment partitions reconstructed 2,098,436 records, bringing coverage to 1,231 of 4,427 archive members. Verified and staged the complete 2016 Census template ZIP; the separate estimates archive remains incomplete and unpublished. Verified 60 of 600 LEHD 2019 draft assets against staging receipts; none is public. The first CDC WONDER 2024 launch stopped locally before contacting CDC. Its replacement uses the registered snapshot revision and existing cooldown. No new mortality coverage is claimed.",
-    "elapsed_seconds": 207.71,
-    "api_calls": 36,
-    "model_cost_usd": 2.069361,
+    "detail": "Unit 7 was published to main. The first push failed because the remote contained a new owner commit. Merge e1eb4d17 preserved both histories without conflict or force-push. Ancestry checks passed, and OVERRIDES.md matched the owner\u2019s revision f03bcd13 byte for byte. After the merge, all 24 new QCEW files matched their manifest hashes, the Census template ZIP matched its digest and passed all 124 entry checks, and all 60 LEHD draft receipts matched staging. The 2019 LEHD release remains unpublished.",
+    "elapsed_seconds": 338.143,
+    "api_calls": 46,
+    "model_cost_usd": 2.5457808,
     "configured_limits": {
       "run_budget_usd": 100.0,
       "project_budget_usd": 500.0,
@@ -244,11 +245,11 @@
       "production_root": "/mnt/substancenet_data"
     },
     "spending": {
-      "run_usd": 15.5564326,
-      "project_usd": 389.721068,
-      "remaining_usd": 84.4435674,
-      "run_reserved_usd": 0.0,
-      "project_reserved_usd": 0.0
+      "run_usd": 16.0328524,
+      "project_usd": 390.1974878,
+      "remaining_usd": 83.05881260000001,
+      "run_reserved_usd": 0.908335,
+      "project_reserved_usd": 0.908335
     }
   }
 ]
