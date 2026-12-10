@@ -10,7 +10,6 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 from census_gazetteer import SNAPSHOTS, digest, save_json
-from compare_arcos_buyers import compare
 from derive_arcos_buyers import ACTIVITY, HEADER, ROW_PATTERN, WRAPPED
 from derive_arcos_later_combined import build_extractor, FOOTER
 from derive_arcos_state_quarters import ROW, TERRITORIES
@@ -110,7 +109,7 @@ def write_table(path, year, records, columns, title, unusual_headings, checksum,
     save_json(dictionary_path, dictionary)
     save_json(issues_path, dict(source=path.name, source_sha256=checksum, records=len(records), cells=3*len(records),
                                 areas=55, activities=6, observed_zeros=zeros, rows_without_drug_name=sum(not record[4] for record in records),
-                                suppression_markers=0, report_7_comparison=compare(path), unusual_headings=unusual_headings,
+                                suppression_markers=0, unusual_headings=unusual_headings,
                                 note='Annual retail purchases by state or territory and business activity. No absent combination was filled. Averages are printed values.'))
     print(year, len(records), zeros, flush=True)
     return table, dictionary_path, issues_path

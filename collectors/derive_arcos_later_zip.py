@@ -67,27 +67,11 @@ def parse(path, year, section, executable):
     return records, unusual
 
 
-def compare(path, totals):
-    """Compare separately printed state quantities without replacing either value."""
-    state_values = {}
-    with gzip.open(path.with_suffix('.rpt2.long.csv.gz'), 'rt', newline='') as stream:
-        for cell in csv.DictReader(stream):
-            if cell['geo_type'] == 'national':
-                continue
-            key = (cell['drug_code'], cell['geo_code'], cell['source_column'])
-            assert key not in state_values
-            state_values[key] = Decimal(cell['value'])
-    common = totals.keys() & state_values.keys()
-    return dict(shared=len(common), unequal=sum(totals[key] != state_values[key] for key in common),
-                only_report_1=len(totals.keys() - common), only_report_2=len(state_values.keys() - common))
-
-
 def write_table(path, year, records, unusual, checksum, release):
     """Write the printed quarters and year totals and read back each source row in order."""
     table = path.with_suffix('.rpt1.long.csv.gz')
     variables = path.with_suffix('.rpt1.variables.json')
     issues = path.with_suffix('.rpt1.issues.json')
-    totals = {}
     dictionary = {}
     zeros = leading = prefixes = 0
     with table.open('wb') as target, gzip.GzipFile(filename='', fileobj=target, mode='wb', mtime=0) as packed:
@@ -105,8 +89,6 @@ def write_table(path, year, records, unusual, checksum, release):
                 for heading, (start, end), raw in zip(COLUMNS, PERIODS, values, strict=True):
                     numeric = raw.replace(',', '')
                     zeros += Decimal(numeric) == 0
-                    if not is_prefix:
-                        totals[(code, state, heading)] = Decimal(numeric)
                     writer.writerow((geography, identifier, 'not stated', f'{year}-{start}', f'{year}-{end}', variable, raw,
                                      numeric, 'observed', release, code, name, page, heading, abbreviation, state, label))
     with gzip.open(table, 'rt', newline='') as stream:
@@ -122,7 +104,7 @@ def write_table(path, year, records, unusual, checksum, release):
     save_json(variables, dictionary)
     save_json(issues, dict(source=path.name, source_sha256=checksum, records=len(records), cells=len(records)*len(COLUMNS),
                            prefix_records=prefixes, leading_zero_records=leading, subtotal_records=len(records)-prefixes,
-                           observed_zeros=zeros, suppression_markers=0, unusual_text=unusual, report_2_comparison=compare(path, totals),
+                           observed_zeros=zeros, suppression_markers=0, unusual_text=unusual,
                            note='Registrant ZIP prefixes are nested within states. They are not counties or complete postal codes. Keep printed area and annual totals distinct from individual quarters and prefixes.'))
     print(year, len(records), prefixes, zeros, flush=True)
     return table, variables, issues

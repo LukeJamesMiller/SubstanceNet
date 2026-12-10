@@ -1,0 +1,756 @@
+{
+  "base_revision": "e6c397d900e87def6a47ab63325e41c2178e1861",
+  "cached_origin_main": "f8b2ebd876eaf91afa1567db57fdd1cbdd2ca842",
+  "row_tree_identical_at_cached_origin_main": true,
+  "manifest_members": 233,
+  "combined_section_coverage": {
+    "report_yr_2016.pdf": {
+      "pages": 723,
+      "preceding_pages": 0
+    },
+    "report_yr_2017.pdf": {
+      "pages": 1053,
+      "preceding_pages": 0
+    },
+    "report_yr_2018.pdf": {
+      "pages": 534,
+      "preceding_pages": 1
+    },
+    "report_yr_2019.pdf": {
+      "pages": 533,
+      "preceding_pages": 1
+    },
+    "report_yr_2020.pdf": {
+      "pages": 356,
+      "preceding_pages": 1
+    },
+    "report_yr_2021.pdf": {
+      "pages": 406,
+      "preceding_pages": 1
+    },
+    "report_yr_2022.pdf": {
+      "pages": 228,
+      "preceding_pages": 1
+    },
+    "report_yr_2023.pdf": {
+      "pages": 179,
+      "preceding_pages": 1
+    },
+    "report_yr_2024.pdf": {
+      "pages": 178,
+      "preceding_pages": 1
+    },
+    "report_yr_2025.pdf": {
+      "pages": 178,
+      "preceding_pages": 1
+    }
+  },
+  "bytes_by_original": {
+    "2015_rpt1.pdf": 4812386,
+    "2015_rpt2.pdf": 461552,
+    "2015_rpt3.pdf": 441036,
+    "2015_rpt4.pdf": 445351,
+    "2015_rpt5.pdf": 1037814,
+    "2015_rpt7.pdf": 132723,
+    "report_yr_2016.pdf": 6509589,
+    "report_yr_2017.pdf": 6991105,
+    "report_yr_2018.pdf": 5889685,
+    "report_yr_2019.pdf": 65983544,
+    "report_yr_2020.pdf": 5577480,
+    "report_yr_2021.pdf": 23846998,
+    "report_yr_2022.pdf": 5352925,
+    "report_yr_2023.pdf": 5220296,
+    "report_yr_2024.pdf": 4905620,
+    "report_yr_2025.pdf": 4907599
+  },
+  "bytes_all_originals": 142515703,
+  "per_year": {
+    "2015": [
+      {
+        "report": 1,
+        "original": "2015_rpt1.pdf",
+        "table": "2015_rpt1.long.csv.gz",
+        "coverage_start": "2015-01-01",
+        "coverage_end": "2015-12-31",
+        "reported_records": 21205,
+        "reported_measure_cells": 106025,
+        "reported_suppression_markers": 0
+      },
+      {
+        "report": 2,
+        "original": "2015_rpt2.pdf",
+        "table": "2015_rpt2.long.csv",
+        "coverage_start": "2015-01-01",
+        "coverage_end": "2015-12-31",
+        "reported_records": 1589,
+        "reported_measure_cells": 7945,
+        "reported_suppression_markers": 0
+      },
+      {
+        "report": 3,
+        "original": "2015_rpt3.pdf",
+        "table": "2015_rpt3.long.csv",
+        "coverage_start": "2015-01-01",
+        "coverage_end": "2015-12-31",
+        "reported_records": 1591,
+        "reported_measure_cells": 7955,
+        "reported_suppression_markers": 0
+      },
+      {
+        "report": 4,
+        "original": "2015_rpt4.pdf",
+        "table": "2015_rpt4.long.csv",
+        "coverage_start": "2015-01-01",
+        "coverage_end": "2015-12-31",
+        "reported_records": 1589,
+        "reported_measure_cells": {
+          "RANK": 1544,
+          "2010 POP": 1589,
+          "TOTAL GRAMS": 1589,
+          "GRAMS/100K POP": 1589
+        },
+        "reported_suppression_markers": 0
+      },
+      {
+        "report": 5,
+        "original": "2015_rpt5.pdf",
+        "table": "2015_rpt5.long.csv",
+        "coverage_start": "2015-01-01",
+        "coverage_end": "2015-12-31",
+        "reported_records": 3939,
+        "reported_measure_cells": 11817,
+        "reported_suppression_markers": 0
+      },
+      {
+        "report": 7,
+        "original": "2015_rpt7.pdf",
+        "table": "2015_rpt7.long.csv",
+        "coverage_start": "2015-01-01",
+        "coverage_end": "2015-12-31",
+        "reported_records": 146,
+        "reported_measure_cells": 438,
+        "reported_suppression_markers": 0
+      }
+    ],
+    "2016": [
+      {
+        "report": 1,
+        "original": "report_yr_2016.pdf",
+        "table": "report_yr_2016.rpt1.long.csv.gz",
+        "coverage_start": "2016-01-01",
+        "coverage_end": "2016-12-31",
+        "reported_records": 21402,
+        "reported_measure_cells": 107010,
+        "reported_suppression_markers": 0
+      },
+      {
+        "report": 2,
+        "original": "report_yr_2016.pdf",
+        "table": "report_yr_2016.rpt2.long.csv",
+        "coverage_start": "2016-01-01",
+        "coverage_end": "2016-12-31",
+        "reported_records": 1570,
+        "reported_measure_cells": 7850,
+        "reported_suppression_markers": 0
+      },
+      {
+        "report": 3,
+        "original": "report_yr_2016.pdf",
+        "table": "report_yr_2016.rpt3.long.csv.gz",
+        "coverage_start": "2016-01-01",
+        "coverage_end": "2016-12-31",
+        "reported_records": 1570,
+        "reported_measure_cells": 7850,
+        "reported_suppression_markers": 0
+      },
+      {
+        "report": 4,
+        "original": "report_yr_2016.pdf",
+        "table": "report_yr_2016.rpt4.long.csv.gz",
+        "coverage_start": "2016-01-01",
+        "coverage_end": "2016-12-31",
+        "reported_records": 1570,
+        "reported_measure_cells": 6247,
+        "reported_suppression_markers": 0
+      },
+      {
+        "report": 5,
+        "original": "report_yr_2016.pdf",
+        "table": "report_yr_2016.rpt5.long.csv.gz",
+        "coverage_start": "2016-01-01",
+        "coverage_end": "2016-12-31",
+        "reported_records": 3867,
+        "reported_measure_cells": 11601,
+        "reported_suppression_markers": 0
+      },
+      {
+        "report": 7,
+        "original": "report_yr_2016.pdf",
+        "table": "report_yr_2016.rpt7.long.csv",
+        "coverage_start": "2016-01-01",
+        "coverage_end": "2016-12-31",
+        "reported_records": 126,
+        "reported_measure_cells": 378,
+        "reported_suppression_markers": 0
+      }
+    ],
+    "2017": [
+      {
+        "report": 1,
+        "original": "report_yr_2017.pdf",
+        "table": "report_yr_2017.rpt1.long.csv.gz",
+        "coverage_start": "2017-01-01",
+        "coverage_end": "2017-12-31",
+        "reported_records": 22601,
+        "reported_measure_cells": 113005,
+        "reported_suppression_markers": 0
+      },
+      {
+        "report": 2,
+        "original": "report_yr_2017.pdf",
+        "table": "report_yr_2017.rpt2.long.csv",
+        "coverage_start": "2017-01-01",
+        "coverage_end": "2017-12-31",
+        "reported_records": 1633,
+        "reported_measure_cells": 8165,
+        "reported_suppression_markers": 0
+      },
+      {
+        "report": 3,
+        "original": "report_yr_2017.pdf",
+        "table": "report_yr_2017.rpt3.long.csv.gz",
+        "coverage_start": "2017-01-01",
+        "coverage_end": "2017-12-31",
+        "reported_records": 1633,
+        "reported_measure_cells": 8165,
+        "reported_suppression_markers": 0
+      },
+      {
+        "report": 4,
+        "original": "report_yr_2017.pdf",
+        "table": "report_yr_2017.rpt4.long.csv.gz",
+        "coverage_start": "2017-01-01",
+        "coverage_end": "2017-12-31",
+        "reported_records": 1618,
+        "reported_measure_cells": 6437,
+        "reported_suppression_markers": 0
+      },
+      {
+        "report": 5,
+        "original": "report_yr_2017.pdf",
+        "table": "report_yr_2017.rpt5.long.csv.gz",
+        "coverage_start": "2017-01-01",
+        "coverage_end": "2017-12-31",
+        "reported_records": 4032,
+        "reported_measure_cells": 12096,
+        "reported_suppression_markers": 0
+      },
+      {
+        "report": 7,
+        "original": "report_yr_2017.pdf",
+        "table": "report_yr_2017.rpt7.long.csv",
+        "coverage_start": "2017-01-01",
+        "coverage_end": "2017-12-31",
+        "reported_records": 137,
+        "reported_measure_cells": 411,
+        "reported_suppression_markers": 0
+      }
+    ],
+    "2018": [
+      {
+        "report": 1,
+        "original": "report_yr_2018.pdf",
+        "table": "report_yr_2018.rpt1.long.csv.gz",
+        "coverage_start": "2018-01-01",
+        "coverage_end": "2018-12-31",
+        "reported_records": 13784,
+        "reported_measure_cells": 68920,
+        "reported_suppression_markers": 0
+      },
+      {
+        "report": 2,
+        "original": "report_yr_2018.pdf",
+        "table": "report_yr_2018.rpt2.long.csv.gz",
+        "coverage_start": "2018-01-01",
+        "coverage_end": "2018-12-31",
+        "reported_records": 827,
+        "reported_measure_cells": 4135,
+        "reported_suppression_markers": 0
+      },
+      {
+        "report": 3,
+        "original": "report_yr_2018.pdf",
+        "table": "report_yr_2018.rpt3.long.csv.gz",
+        "coverage_start": "2018-01-01",
+        "coverage_end": "2018-12-31",
+        "reported_records": 827,
+        "reported_measure_cells": 4135,
+        "reported_suppression_markers": 0
+      },
+      {
+        "report": 4,
+        "original": "report_yr_2018.pdf",
+        "table": "report_yr_2018.rpt4.long.csv.gz",
+        "coverage_start": "2018-01-01",
+        "coverage_end": "2018-12-31",
+        "reported_records": 827,
+        "reported_measure_cells": 3293,
+        "reported_suppression_markers": 0
+      },
+      {
+        "report": 5,
+        "original": "report_yr_2018.pdf",
+        "table": "report_yr_2018.rpt5.long.csv.gz",
+        "coverage_start": "2018-01-01",
+        "coverage_end": "2018-12-31",
+        "reported_records": 2485,
+        "reported_measure_cells": 7455,
+        "reported_suppression_markers": 0
+      },
+      {
+        "report": 7,
+        "original": "report_yr_2018.pdf",
+        "table": "report_yr_2018.rpt7.long.csv",
+        "coverage_start": "2018-01-01",
+        "coverage_end": "2018-12-31",
+        "reported_records": 69,
+        "reported_measure_cells": 207,
+        "reported_suppression_markers": 0
+      }
+    ],
+    "2019": [
+      {
+        "report": 1,
+        "original": "report_yr_2019.pdf",
+        "table": "report_yr_2019.rpt1.long.csv.gz",
+        "coverage_start": "2019-01-01",
+        "coverage_end": "2019-12-31",
+        "reported_records": 13733,
+        "reported_measure_cells": 68665,
+        "reported_suppression_markers": 0
+      },
+      {
+        "report": 2,
+        "original": "report_yr_2019.pdf",
+        "table": "report_yr_2019.rpt2.long.csv.gz",
+        "coverage_start": "2019-01-01",
+        "coverage_end": "2019-12-31",
+        "reported_records": 825,
+        "reported_measure_cells": 4125,
+        "reported_suppression_markers": 0
+      },
+      {
+        "report": 3,
+        "original": "report_yr_2019.pdf",
+        "table": "report_yr_2019.rpt3.long.csv.gz",
+        "coverage_start": "2019-01-01",
+        "coverage_end": "2019-12-31",
+        "reported_records": 825,
+        "reported_measure_cells": 4125,
+        "reported_suppression_markers": 0
+      },
+      {
+        "report": 4,
+        "original": "report_yr_2019.pdf",
+        "table": "report_yr_2019.rpt4.long.csv.gz",
+        "coverage_start": "2019-01-01",
+        "coverage_end": "2019-12-31",
+        "reported_records": 825,
+        "reported_measure_cells": 3285,
+        "reported_suppression_markers": 0
+      },
+      {
+        "report": 5,
+        "original": "report_yr_2019.pdf",
+        "table": "report_yr_2019.rpt5.long.csv.gz",
+        "coverage_start": "2019-01-01",
+        "coverage_end": "2019-12-31",
+        "reported_records": 2461,
+        "reported_measure_cells": 7383,
+        "reported_suppression_markers": 0
+      },
+      {
+        "report": 7,
+        "original": "report_yr_2019.pdf",
+        "table": "report_yr_2019.rpt7.long.csv",
+        "coverage_start": "2019-01-01",
+        "coverage_end": "2019-12-31",
+        "reported_records": 70,
+        "reported_measure_cells": 210,
+        "reported_suppression_markers": 0
+      }
+    ],
+    "2020": [
+      {
+        "report": 1,
+        "original": "report_yr_2020.pdf",
+        "table": "report_yr_2020.rpt1.long.csv.gz",
+        "coverage_start": "2020-01-01",
+        "coverage_end": "2020-12-31",
+        "reported_records": 13686,
+        "reported_measure_cells": 68430,
+        "reported_suppression_markers": 0
+      },
+      {
+        "report": 2,
+        "original": "report_yr_2020.pdf",
+        "table": "report_yr_2020.rpt2.long.csv.gz",
+        "coverage_start": "2020-01-01",
+        "coverage_end": "2020-12-31",
+        "reported_records": 826,
+        "reported_measure_cells": 4130,
+        "reported_suppression_markers": 0
+      },
+      {
+        "report": 3,
+        "original": "report_yr_2020.pdf",
+        "table": "report_yr_2020.rpt3.long.csv.gz",
+        "coverage_start": "2020-01-01",
+        "coverage_end": "2020-12-31",
+        "reported_records": 826,
+        "reported_measure_cells": 4130,
+        "reported_suppression_markers": 0
+      },
+      {
+        "report": 4,
+        "original": "report_yr_2020.pdf",
+        "table": "report_yr_2020.rpt4.long.csv.gz",
+        "coverage_start": "2020-01-01",
+        "coverage_end": "2020-12-31",
+        "reported_records": 826,
+        "reported_measure_cells": 3289,
+        "reported_suppression_markers": 0
+      },
+      {
+        "report": 5,
+        "original": "report_yr_2020.pdf",
+        "table": "report_yr_2020.rpt5.long.csv.gz",
+        "coverage_start": "2020-01-01",
+        "coverage_end": "2020-12-31",
+        "reported_records": 2396,
+        "reported_measure_cells": 7188,
+        "reported_suppression_markers": 0
+      },
+      {
+        "report": 7,
+        "original": "report_yr_2020.pdf",
+        "table": "report_yr_2020.rpt7.long.csv",
+        "coverage_start": "2020-01-01",
+        "coverage_end": "2020-12-31",
+        "reported_records": 67,
+        "reported_measure_cells": 201,
+        "reported_suppression_markers": 0
+      }
+    ],
+    "2021": [
+      {
+        "report": 1,
+        "original": "report_yr_2021.pdf",
+        "table": "report_yr_2021.rpt1.long.csv.gz",
+        "coverage_start": "2021-01-01",
+        "coverage_end": "2021-12-31",
+        "reported_records": 13677,
+        "reported_measure_cells": 68385,
+        "reported_suppression_markers": 0
+      },
+      {
+        "report": 2,
+        "original": "report_yr_2021.pdf",
+        "table": "report_yr_2021.rpt2.long.csv.gz",
+        "coverage_start": "2021-01-01",
+        "coverage_end": "2021-12-31",
+        "reported_records": 825,
+        "reported_measure_cells": 4125,
+        "reported_suppression_markers": 0
+      },
+      {
+        "report": 3,
+        "original": "report_yr_2021.pdf",
+        "table": "report_yr_2021.rpt3.long.csv.gz",
+        "coverage_start": "2021-01-01",
+        "coverage_end": "2021-12-31",
+        "reported_records": 825,
+        "reported_measure_cells": 4125,
+        "reported_suppression_markers": 0
+      },
+      {
+        "report": 4,
+        "original": "report_yr_2021.pdf",
+        "table": "report_yr_2021.rpt4.long.csv.gz",
+        "coverage_start": "2021-01-01",
+        "coverage_end": "2021-12-31",
+        "reported_records": 825,
+        "reported_measure_cells": 3285,
+        "reported_suppression_markers": 0
+      },
+      {
+        "report": 5,
+        "original": "report_yr_2021.pdf",
+        "table": "report_yr_2021.rpt5.long.csv.gz",
+        "coverage_start": "2021-01-01",
+        "coverage_end": "2021-12-31",
+        "reported_records": 2426,
+        "reported_measure_cells": 7278,
+        "reported_suppression_markers": 0
+      },
+      {
+        "report": 7,
+        "original": "report_yr_2021.pdf",
+        "table": "report_yr_2021.rpt7.long.csv",
+        "coverage_start": "2021-01-01",
+        "coverage_end": "2021-12-31",
+        "reported_records": 70,
+        "reported_measure_cells": 210,
+        "reported_suppression_markers": 0
+      }
+    ],
+    "2022": [
+      {
+        "report": 1,
+        "original": "report_yr_2022.pdf",
+        "table": "report_yr_2022.rpt1.long.csv.gz",
+        "coverage_start": "2022-01-01",
+        "coverage_end": "2022-12-31",
+        "reported_records": 13634,
+        "reported_measure_cells": 68170,
+        "reported_suppression_markers": 0
+      },
+      {
+        "report": 2,
+        "original": "report_yr_2022.pdf",
+        "table": "report_yr_2022.rpt2.long.csv.gz",
+        "coverage_start": "2022-01-01",
+        "coverage_end": "2022-12-31",
+        "reported_records": 825,
+        "reported_measure_cells": 4125,
+        "reported_suppression_markers": 0
+      },
+      {
+        "report": 3,
+        "original": "report_yr_2022.pdf",
+        "table": "report_yr_2022.rpt3.long.csv.gz",
+        "coverage_start": "2022-01-01",
+        "coverage_end": "2022-12-31",
+        "reported_records": 825,
+        "reported_measure_cells": 4125,
+        "reported_suppression_markers": 0
+      },
+      {
+        "report": 4,
+        "original": "report_yr_2022.pdf",
+        "table": "report_yr_2022.rpt4.long.csv.gz",
+        "coverage_start": "2022-01-01",
+        "coverage_end": "2022-12-31",
+        "reported_records": 825,
+        "reported_measure_cells": 3285,
+        "reported_suppression_markers": 0
+      },
+      {
+        "report": 5,
+        "original": "report_yr_2022.pdf",
+        "table": "report_yr_2022.rpt5.long.csv.gz",
+        "coverage_start": "2022-01-01",
+        "coverage_end": "2022-12-31",
+        "reported_records": 2428,
+        "reported_measure_cells": 7284,
+        "reported_suppression_markers": 0
+      },
+      {
+        "report": 7,
+        "original": "report_yr_2022.pdf",
+        "table": "report_yr_2022.rpt7.long.csv",
+        "coverage_start": "2022-01-01",
+        "coverage_end": "2022-12-31",
+        "reported_records": 68,
+        "reported_measure_cells": 204,
+        "reported_suppression_markers": 0
+      }
+    ],
+    "2023": [
+      {
+        "report": 1,
+        "original": "report_yr_2023.pdf",
+        "table": "report_yr_2023.rpt1.long.csv.gz",
+        "coverage_start": "2023-01-01",
+        "coverage_end": "2023-12-31",
+        "reported_records": 13237,
+        "reported_measure_cells": 66185,
+        "reported_suppression_markers": 0
+      },
+      {
+        "report": 2,
+        "original": "report_yr_2023.pdf",
+        "table": "report_yr_2023.rpt2.long.csv.gz",
+        "coverage_start": "2023-01-01",
+        "coverage_end": "2023-12-31",
+        "reported_records": 813,
+        "reported_measure_cells": 4065,
+        "reported_suppression_markers": 0
+      },
+      {
+        "report": 3,
+        "original": "report_yr_2023.pdf",
+        "table": "report_yr_2023.rpt3.long.csv.gz",
+        "coverage_start": "2023-01-01",
+        "coverage_end": "2023-12-31",
+        "reported_records": 813,
+        "reported_measure_cells": 4065,
+        "reported_suppression_markers": 0
+      },
+      {
+        "report": 4,
+        "original": "report_yr_2023.pdf",
+        "table": "report_yr_2023.rpt4.long.csv.gz",
+        "coverage_start": "2023-01-01",
+        "coverage_end": "2023-12-31",
+        "reported_records": 813,
+        "reported_measure_cells": 3237,
+        "reported_suppression_markers": 0
+      },
+      {
+        "report": 5,
+        "original": "report_yr_2023.pdf",
+        "table": "report_yr_2023.rpt5.long.csv.gz",
+        "coverage_start": "2023-01-01",
+        "coverage_end": "2023-12-31",
+        "reported_records": 2434,
+        "reported_measure_cells": 7302,
+        "reported_suppression_markers": 0
+      },
+      {
+        "report": 7,
+        "original": "report_yr_2023.pdf",
+        "table": "report_yr_2023.rpt7.long.csv",
+        "coverage_start": "2023-01-01",
+        "coverage_end": "2023-12-31",
+        "reported_records": 70,
+        "reported_measure_cells": 210,
+        "reported_suppression_markers": 0
+      }
+    ],
+    "2024": [
+      {
+        "report": 1,
+        "original": "report_yr_2024.pdf",
+        "table": "report_yr_2024.rpt1.long.csv.gz",
+        "coverage_start": "2024-01-01",
+        "coverage_end": "2024-12-31",
+        "reported_records": 12438,
+        "reported_measure_cells": 62190,
+        "reported_suppression_markers": 0
+      },
+      {
+        "report": 2,
+        "original": "report_yr_2024.pdf",
+        "table": "report_yr_2024.rpt2.long.csv.gz",
+        "coverage_start": "2024-01-01",
+        "coverage_end": "2024-12-31",
+        "reported_records": 770,
+        "reported_measure_cells": 3850,
+        "reported_suppression_markers": 0
+      },
+      {
+        "report": 3,
+        "original": "report_yr_2024.pdf",
+        "table": "report_yr_2024.rpt3.long.csv.gz",
+        "coverage_start": "2024-01-01",
+        "coverage_end": "2024-12-31",
+        "reported_records": 770,
+        "reported_measure_cells": 3850,
+        "reported_suppression_markers": 0
+      },
+      {
+        "report": 4,
+        "original": "report_yr_2024.pdf",
+        "table": "report_yr_2024.rpt4.long.csv.gz",
+        "coverage_start": "2024-01-01",
+        "coverage_end": "2024-12-31",
+        "reported_records": 770,
+        "reported_measure_cells": 3066,
+        "reported_suppression_markers": 0
+      },
+      {
+        "report": 5,
+        "original": "report_yr_2024.pdf",
+        "table": "report_yr_2024.rpt5.long.csv.gz",
+        "coverage_start": "2024-01-01",
+        "coverage_end": "2024-12-31",
+        "reported_records": 2157,
+        "reported_measure_cells": 6471,
+        "reported_suppression_markers": 0
+      },
+      {
+        "report": 7,
+        "original": "report_yr_2024.pdf",
+        "table": "report_yr_2024.rpt7.long.csv",
+        "coverage_start": "2024-01-01",
+        "coverage_end": "2024-12-31",
+        "reported_records": 64,
+        "reported_measure_cells": 192,
+        "reported_suppression_markers": 0
+      }
+    ],
+    "2025": [
+      {
+        "report": 1,
+        "original": "report_yr_2025.pdf",
+        "table": "report_yr_2025.rpt1.long.csv.gz",
+        "coverage_start": "2025-01-01",
+        "coverage_end": "2025-12-31",
+        "reported_records": 12429,
+        "reported_measure_cells": 62145,
+        "reported_suppression_markers": 0
+      },
+      {
+        "report": 2,
+        "original": "report_yr_2025.pdf",
+        "table": "report_yr_2025.rpt2.long.csv.gz",
+        "coverage_start": "2025-01-01",
+        "coverage_end": "2025-12-31",
+        "reported_records": 767,
+        "reported_measure_cells": 3835,
+        "reported_suppression_markers": 0
+      },
+      {
+        "report": 3,
+        "original": "report_yr_2025.pdf",
+        "table": "report_yr_2025.rpt3.long.csv.gz",
+        "coverage_start": "2025-01-01",
+        "coverage_end": "2025-12-31",
+        "reported_records": 767,
+        "reported_measure_cells": 3835,
+        "reported_suppression_markers": 0
+      },
+      {
+        "report": 4,
+        "original": "report_yr_2025.pdf",
+        "table": "report_yr_2025.rpt4.long.csv.gz",
+        "coverage_start": "2025-01-01",
+        "coverage_end": "2025-12-31",
+        "reported_records": 767,
+        "reported_measure_cells": 3054,
+        "reported_suppression_markers": 0
+      },
+      {
+        "report": 5,
+        "original": "report_yr_2025.pdf",
+        "table": "report_yr_2025.rpt5.long.csv.gz",
+        "coverage_start": "2025-01-01",
+        "coverage_end": "2025-12-31",
+        "reported_records": 2139,
+        "reported_measure_cells": 6417,
+        "reported_suppression_markers": 0
+      },
+      {
+        "report": 7,
+        "original": "report_yr_2025.pdf",
+        "table": "report_yr_2025.rpt7.long.csv",
+        "coverage_start": "2025-01-01",
+        "coverage_end": "2025-12-31",
+        "reported_records": 59,
+        "reported_measure_cells": 177,
+        "reported_suppression_markers": 0
+      }
+    ]
+  }
+}

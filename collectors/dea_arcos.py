@@ -10,6 +10,10 @@ import time
 
 from pypdf import PdfReader
 from arcos_predecessor import collect_predecessor
+from derive_arcos_zip_prefixes import derive as derive_predecessor_prefixes
+from derive_arcos_state_quarters import derive as derive_predecessor_quarters
+from derive_arcos_rankings import derive as derive_predecessor_rankings
+from derive_arcos_buyers import REPORTS as PREDECESSOR_BUYER_REPORTS, derive as derive_predecessor_buyers
 from profile_arcos_predecessor import profile as profile_predecessor
 from profile_arcos_sections import profile as profile_sections
 from derive_arcos_early_combined import derive as derive_early_report_two
@@ -89,6 +93,11 @@ def collect(label, end_month):
         time.sleep(1)
     collect_predecessor(label, end_month)
     profile_predecessor(label)
+    derive_predecessor_prefixes(label)
+    derive_predecessor_quarters(label)
+    derive_predecessor_rankings(label)
+    for report_number in PREDECESSOR_BUYER_REPORTS:
+        derive_predecessor_buyers(label, report_number)
     profile_sections(label)
     derive_early_report_two(label)
     derive_later_report_two(label)

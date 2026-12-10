@@ -78,7 +78,6 @@ def write_table(path, year, records, release, checksum, unusual):
     dictionary = {}
     widths = Counter()
     zeros = 0
-    subtotals = {}
     with table.open('wb') as target, gzip.GzipFile(filename='', fileobj=target, mode='wb', mtime=0) as packed:
         with io.TextIOWrapper(packed, encoding='utf-8', newline='') as stream:
             writer = csv.writer(stream, lineterminator='\n')
@@ -95,8 +94,6 @@ def write_table(path, year, records, release, checksum, unusual):
                 for heading, (start, end), raw in zip(COLUMNS, PERIODS, values, strict=True):
                     numeric = raw.replace(',', '')
                     zeros += Decimal(numeric) == 0
-                    if label == TOTAL:
-                        subtotals[(code, state, heading)] = Decimal(numeric)
                     writer.writerow((geography, identifier, 'not stated', f'{year}-{start}', f'{year}-{end}', variable,
                                      raw, numeric, 'observed', release, code, name, page, heading, state, label))
     with gzip.open(table, 'rt', newline='') as stream:
@@ -109,20 +106,9 @@ def write_table(path, year, records, release, checksum, unusual):
                 assert cell['geo_code'] == (state if label == TOTAL else label)
                 assert cell['variable'] in dictionary and cell['value_flag'] == 'observed'
         assert next(reader, None) is None
-    # Both reports publish these state-level cells. Compare them without reconciling differences.
-    state_values = {}
-    with path.with_suffix('.rpt2.long.csv').open(newline='') as stream:
-        for cell in csv.DictReader(stream):
-            if cell['geo_type'] != 'national':
-                key = (cell['drug_code'], cell['geo_code'], cell['source_column'])
-                assert key not in state_values
-                state_values[key] = Decimal(cell['value'])
-    common = subtotals.keys() & state_values.keys()
     save_json(variables, dictionary)
     save_json(issues, dict(source=path.name, source_sha256=checksum, records=len(records), cells=len(records)*len(COLUMNS),
                            subtotal_without_prefix=sorted(SUBTOTAL_ONLY[year]), prefix_width_counts=dict(widths), printed_zeros=zeros, suppression_markers=0, unusual_text=unusual,
-                           shared_subtotal_cells=len(common), unequal=sum(subtotals[key] != state_values[key] for key in common),
-                           only_report_1=len(subtotals.keys()-common), only_report_2=len(state_values.keys()-common),
                            notes='Printed prefix strings are not padded. These are not county codes. Printed subtotals and annual values are retained without recomputation.'))
     return table, variables, issues
 
