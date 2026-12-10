@@ -71,22 +71,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261209T232920Z-5be5a609
-- **Updated (UTC):** 2026-12-09T23:59:22.941911+00:00
-- **Completed work units:** 6
+- **Updated (UTC):** 2026-12-10T00:03:28.777703+00:00
+- **Completed work units:** 7
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 6 includes this checkpoint. Earlier publication operations: 6.
+- **Ordinary work published:** The normal checked publication for unit 7 includes this checkpoint. Earlier publication operations: 7.
 - **Run report path:** results/20261209T232920Z-5be5a609.md
-- **Run API estimate:** $13.437537
-- **Project API estimate:** $387.602172
+- **Run API estimate:** $15.556433
+- **Project API estimate:** $389.721068
 
 **Reason**
 
-Registered five CDC WONDER exports covering March–December 2023. Monthly heroin mortality coverage now spans January 2018 through December 2023, with 300 of 371 planned exports registered. The 2018 Medicare Part D address table reconstructed all 1,204,935 records and matched the original CSV’s SHA-256. Verified 36 of 600 originals on the unpublished 2019 LEHD draft. Historical NPPES files and a resumable FCC archive remain unverified. No action is required from Luke.
+Committed work unit 7 as 7913cc2f. Eight additional 2017 BLS employment partitions reconstructed 2,098,436 records, bringing coverage to 1,231 of 4,427 archive members. Verified and staged the complete 2016 Census template ZIP; the separate estimates archive remains incomplete and unpublished. Verified 60 of 600 LEHD 2019 draft assets against staging receipts; none is public. The first CDC WONDER 2024 launch stopped locally before contacting CDC. Its replacement uses the registered snapshot revision and existing cooldown. No new mortality coverage is claimed.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $86.266268.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $84.443567.
 
 **Next action**
 
-Review the 2024 CDC WONDER exports, the next 24 LEHD draft uploads, and completed QCEW and ACS batches as their receipts become available. Continue the FBI inventory and NOAA temperature recovery independently.
+Review the private CDC WONDER exports, Census archive transfer and next LEHD draft receipt as they finish. Continue with the next contiguous BLS employment partition.
 
 <!-- substancenet-supervisor-status:end -->

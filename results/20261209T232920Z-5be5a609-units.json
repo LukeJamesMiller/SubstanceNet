@@ -214,5 +214,41 @@
       "run_reserved_usd": 0.296195,
       "project_reserved_usd": 0.296195
     }
+  },
+  {
+    "unit": 7,
+    "completed_utc": "2026-12-10T00:03:28.777703+00:00",
+    "status": "continue",
+    "work_category": "mixed",
+    "source_rows": [
+      9,
+      35,
+      47,
+      56
+    ],
+    "detail": "Committed work unit 7 as 7913cc2f. Eight additional 2017 BLS employment partitions reconstructed 2,098,436 records, bringing coverage to 1,231 of 4,427 archive members. Verified and staged the complete 2016 Census template ZIP; the separate estimates archive remains incomplete and unpublished. Verified 60 of 600 LEHD 2019 draft assets against staging receipts; none is public. The first CDC WONDER 2024 launch stopped locally before contacting CDC. Its replacement uses the registered snapshot revision and existing cooldown. No new mortality coverage is claimed.",
+    "elapsed_seconds": 207.71,
+    "api_calls": 36,
+    "model_cost_usd": 2.069361,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 500.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 15.5564326,
+      "project_usd": 389.721068,
+      "remaining_usd": 84.4435674,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
