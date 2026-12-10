@@ -541,5 +541,38 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 17,
+    "completed_utc": "2026-12-10T02:05:16.760221+00:00",
+    "status": "continue",
+    "work_category": "integration",
+    "source_rows": [
+      46
+    ],
+    "detail": "Registered five partitions of the 2024 FBI Arrest Master File in commit 75c8e528. All 1,252 source records reconstructed byte for byte from 50,569 derived rows. Agency identifiers matched, and no suppression markers were present. Row 46 remains In progress; no action is required from Luke.",
+    "elapsed_seconds": 61.523,
+    "api_calls": 7,
+    "model_cost_usd": 1.0899012,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 500.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 20.8558169,
+      "project_usd": 456.3760394,
+      "remaining_usd": 43.623960599999975,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

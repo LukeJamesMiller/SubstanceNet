@@ -106,22 +106,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T013227Z-766e1203
-- **Updated (UTC):** 2026-12-10T02:04:13.092354+00:00
-- **Completed work units:** 16
+- **Updated (UTC):** 2026-12-10T02:05:16.760221+00:00
+- **Completed work units:** 17
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 16 includes this checkpoint. Earlier publication operations: 16.
+- **Ordinary work published:** The normal checked publication for unit 17 includes this checkpoint. Earlier publication operations: 17.
 - **Run report path:** results/20261210T013227Z-766e1203.md
-- **Run API estimate:** $19.765916
-- **Project API estimate:** $455.286138
+- **Run API estimate:** $20.855817
+- **Project API estimate:** $456.376039
 
 **Reason**
 
-The corrected unit was published to main. The first push failed because the remote branch contained a new owner commit. An ordinary merge preserved that commit and both local commits without rewriting history. Post-merge checks verified all 119 row 4 files, all 36 HUD quarters, the 11 new receipt hashes, and the coverage and suppression totals. Reindexing left the snapshot manifest unchanged. Row 4 remains Complete with limitations.
+Registered five partitions of the 2024 FBI Arrest Master File in commit 75c8e528. All 1,252 source records reconstructed byte for byte from 50,569 derived rows. Agency identifiers matched, and no suppression markers were present. Row 46 remains In progress; no action is required from Luke.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $44.713862.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $43.623961.
 
 **Next action**
 
-Review the staged ACS 2016 release and the ongoing LEHD 2020 upload, prioritizing verification and publication of those editions before staging more data.
+Resume the monthly arrest file at line 902 and each of the three summarized files at line 118. Schedule the authorized 2019 Medicare Part D prescriber retry when a production slot opens.
 
 <!-- substancenet-supervisor-status:end -->
