@@ -1,0 +1,43 @@
+{
+  "original": "ks_od_main_JT00_2019.csv.gz",
+  "source_sha256": "6e0c8465f865a4761c3905465356459c41b8a2ebd921fae021deae4c17bb43f6",
+  "reconstructed_csv_sha256": "f08a8d660e13d8b085977dd68c04b326be3471874f7dc81bd17d7126025bbd1c",
+  "records": 1080963,
+  "fields": [
+    "w_geocode",
+    "h_geocode",
+    "S000",
+    "SA01",
+    "SA02",
+    "SA03",
+    "SE01",
+    "SE02",
+    "SE03",
+    "SI01",
+    "SI02",
+    "SI03",
+    "createdate"
+  ],
+  "native_geography": "directed census tabulation block pair",
+  "workplace": "ks",
+  "year": "2019",
+  "job_type": "JT00",
+  "state_file_part": "main",
+  "parts": [
+    {
+      "file": "part-0000.parquet",
+      "records": 550048,
+      "bytes": 3054458,
+      "sha256": "4ed07ab18560ed66fc6232b46571b9beb8a727932012e7c1237ef2a732907a0d"
+    },
+    {
+      "file": "part-0001.parquet",
+      "records": 530915,
+      "bytes": 2961201,
+      "sha256": "7d7c796d6ee29317ee752da011ec26bb784ef88d3d22c03eb0ae84b75bf4c8cd"
+    }
+  ],
+  "suppression_markers": 0,
+  "missing_cells": 0,
+  "parser_sha256": "da46d163d36b3283b27ac5615b895b357aa6de7b6daecc46d069a5a3ee989520"
+}

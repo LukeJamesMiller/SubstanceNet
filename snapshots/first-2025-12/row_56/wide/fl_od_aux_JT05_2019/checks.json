@@ -1,0 +1,37 @@
+{
+  "original": "fl_od_aux_JT05_2019.csv.gz",
+  "source_sha256": "cad68d5462f63e77e841a2cf217bec40a32f8dd6e39956830573748e607a12e8",
+  "reconstructed_csv_sha256": "65facb098b48e31691907c05dae8b60aff64a2d18e73e4b209379605e33296aa",
+  "records": 683,
+  "fields": [
+    "w_geocode",
+    "h_geocode",
+    "S000",
+    "SA01",
+    "SA02",
+    "SA03",
+    "SE01",
+    "SE02",
+    "SE03",
+    "SI01",
+    "SI02",
+    "SI03",
+    "createdate"
+  ],
+  "native_geography": "directed census tabulation block pair",
+  "workplace": "fl",
+  "year": "2019",
+  "job_type": "JT05",
+  "state_file_part": "aux",
+  "parts": [
+    {
+      "file": "part-0000.parquet",
+      "records": 683,
+      "bytes": 11087,
+      "sha256": "853bf7805753ae332264a72e75f6f243b5afd12e8b23225d3be9aaa8d6ff60a5"
+    }
+  ],
+  "suppression_markers": 0,
+  "missing_cells": 0,
+  "parser_sha256": "da46d163d36b3283b27ac5615b895b357aa6de7b6daecc46d069a5a3ee989520"
+}

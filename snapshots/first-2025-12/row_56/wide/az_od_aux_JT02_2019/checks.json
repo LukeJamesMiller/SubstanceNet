@@ -1,0 +1,37 @@
+{
+  "original": "az_od_aux_JT02_2019.csv.gz",
+  "source_sha256": "88fdf893c2ae26eb6b97bcb54a1266bc93f3c6366e73998de5a2c80ca76c7283",
+  "reconstructed_csv_sha256": "a022673368e7f7539d77913893932c03f26754cf5c1612bae90c58cfcd35af39",
+  "records": 39773,
+  "fields": [
+    "w_geocode",
+    "h_geocode",
+    "S000",
+    "SA01",
+    "SA02",
+    "SA03",
+    "SE01",
+    "SE02",
+    "SE03",
+    "SI01",
+    "SI02",
+    "SI03",
+    "createdate"
+  ],
+  "native_geography": "directed census tabulation block pair",
+  "workplace": "az",
+  "year": "2019",
+  "job_type": "JT02",
+  "state_file_part": "aux",
+  "parts": [
+    {
+      "file": "part-0000.parquet",
+      "records": 39773,
+      "bytes": 380466,
+      "sha256": "f1be0db2f12cbc7a8005d487592255006b555dd9eb8ddde5df3a4a35bd02d35c"
+    }
+  ],
+  "suppression_markers": 0,
+  "missing_cells": 0,
+  "parser_sha256": "da46d163d36b3283b27ac5615b895b357aa6de7b6daecc46d069a5a3ee989520"
+}

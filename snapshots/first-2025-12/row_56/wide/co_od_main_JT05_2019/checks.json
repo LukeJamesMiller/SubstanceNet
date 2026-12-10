@@ -1,0 +1,37 @@
+{
+  "original": "co_od_main_JT05_2019.csv.gz",
+  "source_sha256": "03cab72cc5d8eac4a691723b96763b71f27882db4399760dc566f874a4de2c6f",
+  "reconstructed_csv_sha256": "dff8bd1878f82ecb71358617215f91935b761a7e8e8b26795a6ba6026d9a78d6",
+  "records": 21442,
+  "fields": [
+    "w_geocode",
+    "h_geocode",
+    "S000",
+    "SA01",
+    "SA02",
+    "SA03",
+    "SE01",
+    "SE02",
+    "SE03",
+    "SI01",
+    "SI02",
+    "SI03",
+    "createdate"
+  ],
+  "native_geography": "directed census tabulation block pair",
+  "workplace": "co",
+  "year": "2019",
+  "job_type": "JT05",
+  "state_file_part": "main",
+  "parts": [
+    {
+      "file": "part-0000.parquet",
+      "records": 21442,
+      "bytes": 129405,
+      "sha256": "b3b9357e4c23448cbdb4ac378e2ff8e46dade1f9a9ab0d036681f7218ec16e10"
+    }
+  ],
+  "suppression_markers": 0,
+  "missing_cells": 0,
+  "parser_sha256": "da46d163d36b3283b27ac5615b895b357aa6de7b6daecc46d069a5a3ee989520"
+}

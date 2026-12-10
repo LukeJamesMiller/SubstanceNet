@@ -1,0 +1,79 @@
+{
+  "original": "mi_od_main_JT00_2019.csv.gz",
+  "source_sha256": "4b5824e93183b4718ec25b507bfcdeadf7ecf6c8773fd00d6ec7398d04c50ac0",
+  "reconstructed_csv_sha256": "9db24af9ce5aff3b6d06e4ebf7d389ff4b33ad98dc9d764a1408847efdd8dfbf",
+  "records": 3892981,
+  "fields": [
+    "w_geocode",
+    "h_geocode",
+    "S000",
+    "SA01",
+    "SA02",
+    "SA03",
+    "SE01",
+    "SE02",
+    "SE03",
+    "SI01",
+    "SI02",
+    "SI03",
+    "createdate"
+  ],
+  "native_geography": "directed census tabulation block pair",
+  "workplace": "mi",
+  "year": "2019",
+  "job_type": "JT00",
+  "state_file_part": "main",
+  "parts": [
+    {
+      "file": "part-0000.parquet",
+      "records": 550058,
+      "bytes": 3154461,
+      "sha256": "4461c00e4915869f2623dc3ad2daa31208f60e62dd2d26df6d9c8aa0cf1dd850"
+    },
+    {
+      "file": "part-0001.parquet",
+      "records": 550048,
+      "bytes": 3181364,
+      "sha256": "dc44691de0a8314bd2bd2d75ea3072dbbafd6e2c78b171179355dedc2de63773"
+    },
+    {
+      "file": "part-0002.parquet",
+      "records": 550070,
+      "bytes": 3299530,
+      "sha256": "7ad728b6c5de7124042f2a40b0467a1c4ee71cf5ccd14b60a0d40f4f6c17072d"
+    },
+    {
+      "file": "part-0003.parquet",
+      "records": 550065,
+      "bytes": 3290704,
+      "sha256": "57231d736ff3d614ccb0dab4f7af3a1f534c906ca88e7b1bec8b5f9c6145a23e"
+    },
+    {
+      "file": "part-0004.parquet",
+      "records": 550069,
+      "bytes": 3403581,
+      "sha256": "78d274cbc74db77f8503c2b29ddf6dc6480a8dafa84e1ceea26b7dc6a2fc708c"
+    },
+    {
+      "file": "part-0005.parquet",
+      "records": 550024,
+      "bytes": 3259115,
+      "sha256": "d9253def4a6547a25a73a90217860c9d29051f3a56472d0fe5fbbc9cbd6df37d"
+    },
+    {
+      "file": "part-0006.parquet",
+      "records": 550072,
+      "bytes": 3393934,
+      "sha256": "dcb9c46024b176f505672e3edf8eff518a6318cc919a1d12278f6d31d5b54533"
+    },
+    {
+      "file": "part-0007.parquet",
+      "records": 42575,
+      "bytes": 258635,
+      "sha256": "1e23e762795205e9601f188e36266f0d2fee1a022e3d05a04b6d3aa8b1aa7e7e"
+    }
+  ],
+  "suppression_markers": 0,
+  "missing_cells": 0,
+  "parser_sha256": "da46d163d36b3283b27ac5615b895b357aa6de7b6daecc46d069a5a3ee989520"
+}
