@@ -110,22 +110,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T013227Z-766e1203
-- **Updated (UTC):** 2026-12-10T02:36:12.827078+00:00
-- **Completed work units:** 35
+- **Updated (UTC):** 2026-12-10T02:37:12.973921+00:00
+- **Completed work units:** 36
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 35 includes this checkpoint. Earlier publication operations: 35.
+- **Ordinary work published:** The normal checked publication for unit 36 includes this checkpoint. Earlier publication operations: 36.
 - **Run report path:** results/20261210T013227Z-766e1203.md
-- **Run API estimate:** $39.891595
-- **Project API estimate:** $475.411818
+- **Run API estimate:** $41.005394
+- **Project API estimate:** $476.525617
 
 **Reason**
 
-Reclaimed 1,255,948,288 allocated bytes from 286 redundant private copies of published 2018–2020 QCEW partition files. Each file matched its published size, Git object and SHA-256 hash before removal. All 143 verification receipts remain. No original or active input was removed.
+Verified 116 Eviction Tracking System download links for 56 named sites or groups and two pooled entries. The Providence monthly CSV request returned HTTP 403, so no post-2018 filing observations were added. The 2021 BLS parser finished, and the 2022 batch was queued. No action is required from Luke.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $24.588182.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $23.474383.
 
 **Next action**
 
-Review and register the 2021 QCEW partitions when parsing finishes. The independent search for dated HUD housing affordability releases is queued; no new observations have been counted.
+Verify and register the completed 2021 BLS partitions. Check the Eviction Lab publisher’s public repository for a posted CSV and applicable notices without repeating the denied request.
 
 <!-- substancenet-supervisor-status:end -->

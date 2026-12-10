@@ -1178,5 +1178,39 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 36,
+    "completed_utc": "2026-12-10T02:37:12.973921+00:00",
+    "status": "continue",
+    "work_category": "mixed",
+    "source_rows": [
+      35,
+      45
+    ],
+    "detail": "Verified 116 Eviction Tracking System download links for 56 named sites or groups and two pooled entries. The Providence monthly CSV request returned HTTP 403, so no post-2018 filing observations were added. The 2021 BLS parser finished, and the 2022 batch was queued. No action is required from Luke.",
+    "elapsed_seconds": 57.753,
+    "api_calls": 10,
+    "model_cost_usd": 1.1137989,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 500.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 41.0053941,
+      "project_usd": 476.5256166,
+      "remaining_usd": 23.474383400000022,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
