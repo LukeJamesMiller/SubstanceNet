@@ -1,0 +1,9 @@
+# CDC WONDER monthly county mortality tables
+
+The [monthly tables](../../snapshots/first-2025-12/row_09/monthly-tables/) represent independently requested monthly deaths, not disaggregated annual counts. Use the source TSV footer and sidecar for the CDC citation, caveats, query and release. The annual [measure dictionary](annual-tables.md) describes the outcomes and units. Do not sum overlapping drug-specific outcomes.
+
+The Parquet columns preserve all source fields as text. `Month Code` identifies the calendar month. `Deaths` is a count. `Deaths flag` distinguishes numeric observed or provisional counts from literal `Suppressed` cells. Only CDC-released zeros are zeros. The population and three rate columns contain `Not Applicable` rather than monthly denominators or rates. The combined export keeps both outcome labels and codes. Geography is residence county without Puerto Rico. Receipt exceptions compare codes to the observation-year Census list, not to an assumed CDC vintage.
+
+The first 48 tables cover all 12 months of 2018 for broad overdose, alcohol, suicide, any opioid, heroin, natural and semisynthetic opioids, methadone and synthetic opioids other than methadone. No monthly cocaine or psychostimulant table is in this batch. The 301,632 county-month-outcome rows include 70,395 suppressed and 225,670 explicit zero death counts. Each original is linked by filename and SHA-256, both in its table metadata and its receipt.
+
+For subsequent years, run `collectors/parse_wonder_monthly.py first-2025-12 "$SUBSTANCENET_JOB_DIR/tables" 2019 2020 2021 2022 2023 2024 2025` with the pinned PyArrow 20.0.0 interpreter. This program reads only registered exports. It does not open a browser. The coordinator reviews and registers the private result using `collectors/import_wonder_monthly_tables.py first-2025-12 PRIVATE_TABLE_DIRECTORY` with the same interpreter.
