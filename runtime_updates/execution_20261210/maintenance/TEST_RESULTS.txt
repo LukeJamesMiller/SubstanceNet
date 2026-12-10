@@ -1,0 +1,14 @@
+test_active_git_process_stops_cleanup (test_cleanup_old_research_worktrees.OldResearchWorktreeCleanupTests.test_active_git_process_stops_cleanup) ... ok
+test_assume_unchanged_hidden_edit_holds_the_target (test_cleanup_old_research_worktrees.OldResearchWorktreeCleanupTests.test_assume_unchanged_hidden_edit_holds_the_target) ... ok
+test_backup_space_reserve_holds_worktree_without_removal (test_cleanup_old_research_worktrees.OldResearchWorktreeCleanupTests.test_backup_space_reserve_holds_worktree_without_removal) ... ok
+test_existing_supervisor_lock_stops_cleanup_before_any_target_change (test_cleanup_old_research_worktrees.OldResearchWorktreeCleanupTests.test_existing_supervisor_lock_stops_cleanup_before_any_target_change) ... ok
+test_only_exact_reported_garbage_file_is_removed (test_cleanup_old_research_worktrees.OldResearchWorktreeCleanupTests.test_only_exact_reported_garbage_file_is_removed) ... ok
+test_private_ref_retains_a_detached_commit_after_its_worktree_is_removed (test_cleanup_old_research_worktrees.OldResearchWorktreeCleanupTests.test_private_ref_retains_a_detached_commit_after_its_worktree_is_removed) ... ok
+test_rerun_preserves_completed_backup_and_other_worktree (test_cleanup_old_research_worktrees.OldResearchWorktreeCleanupTests.test_rerun_preserves_completed_backup_and_other_worktree) ... ok
+test_unexpected_detached_head_holds_the_target (test_cleanup_old_research_worktrees.OldResearchWorktreeCleanupTests.test_unexpected_detached_head_holds_the_target) ... ok
+test_unique_work_and_both_patch_layers_survive_only_named_tree_removal (test_cleanup_old_research_worktrees.OldResearchWorktreeCleanupTests.test_unique_work_and_both_patch_layers_survive_only_named_tree_removal) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.867s
+
+OK
