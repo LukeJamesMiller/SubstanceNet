@@ -102,22 +102,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T013227Z-766e1203
-- **Updated (UTC):** 2026-12-10T01:37:45.807732+00:00
-- **Completed work units:** 3
+- **Updated (UTC):** 2026-12-10T01:40:22.845235+00:00
+- **Completed work units:** 4
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 3 includes this checkpoint. Earlier publication operations: 2.
+- **Ordinary work published:** The normal checked publication for unit 4 includes this checkpoint. Earlier publication operations: 3.
 - **Run report path:** results/20261210T013227Z-766e1203.md
-- **Run API estimate:** $3.465020
-- **Project API estimate:** $438.985243
+- **Run API estimate:** $5.071230
+- **Project API estimate:** $440.591453
 
 **Reason**
 
-Verified 31 retained responses from the NBER NPPES investigation. The archive index lists directories for 2017–2025, but no individual study-period monthly file, size, or redistribution grant was verified. Archived NBER terms limit site use to personal, non-commercial purposes. No provider data was downloaded or added to the snapshot. The restriction does not change authorization for the independent CMS routes.
+Registered the 2024 national FBI Arrest Master File, the 2024 Rhode Island incident archive and the arrest layout companion: 42,624,511 bytes. All three originals matched their transfer sizes and SHA-256 hashes. Two of 437 study-period data archives are now in the snapshot. Native parsing remains unfinished. No action is required from Luke.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $61.014757.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $59.408547.
 
 **Next action**
 
-Use dated captures of the CMS dissemination index to identify historical NPPES originals. Continue the independent production batches and integrate validated outputs as they finish.
+Use the registered layout to parse the national arrest file, validate Rhode Island’s drug-to-agency joins, and register the retained Vermont archive without downloading it again. Integrate independent production results as they finish.
 
 <!-- substancenet-supervisor-status:end -->
