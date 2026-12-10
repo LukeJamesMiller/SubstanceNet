@@ -6,7 +6,7 @@ Of 55 selected sources, **15 are Complete, 37 In progress, 3 Blocked and 0 Not s
 
 ## Action required from Luke
 
-**FBI Crime Data Explorer (row 46):** Decide whether collection may follow the official broker’s temporary signed links in memory. Q-019 covers two access tests only. The [inventory](collection_records/fbi-crime/selector-inventory/FINDINGS.md) lists 437 choices; no original has been registered.
+**FBI Crime Data Explorer (row 46):** Decide [Q-040](QUESTIONS.md#q-040-open): whether collection may follow the official broker’s temporary signed links in memory. Q-019 covers two access tests only. The [inventory](collection_records/fbi-crime/selector-inventory/FINDINGS.md) lists 437 choices; no original has been registered.
 
 Do not supply another GitHub token under [Q-038](QUESTIONS.md#q-038-ruled) or copy Drive files by hand. No action is due for row 9. Q-039 authorizes publication of unchanged exports with CDC-released zeros and source suppression intact.
 

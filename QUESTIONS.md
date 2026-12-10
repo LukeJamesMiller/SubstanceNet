@@ -1,6 +1,6 @@
 # Questions
 
-No question is open. The ruled entries below retain Luke’s rulings verbatim. The full records preserve the original alternatives, recommendations, evidence and action dates. Historical file links in rulings identify the handoffs as supplied; see [current handoff locations](docs/history/paths.json).
+[Q-040](#q-040-open) is open. The ruled entries below retain Luke’s rulings verbatim. The full records preserve the original alternatives, recommendations, evidence and action dates. Historical file links in rulings identify the handoffs as supplied; see [current handoff locations](docs/history/paths.json).
 
 ## Q-001 (ruled)
 
@@ -556,3 +556,19 @@ ruling. Do not reopen Q-039 on the same evidence. Bring materially new
 CDC guidance that contradicts this interpretation back to me.
 
 Acted on: 2026-12-09, b0ab0f3e.
+
+## Q-040 (open)
+
+Asked: 2026-12-10
+
+Question: May row 46, FBI Crime Data Explorer, extend Q-019’s in-memory handling of temporary signed download links from the two access tests to collection of the selected Arrest Master Files and incident archives?
+
+Options: (a) Use the official FBI broker to size and retrieve selected whole originals, including a predecessor once verified. Check destination access rules. Keep signed queries in memory only. Record the unsigned broker request, destination host and path, withheld-query label, retrieval time, byte count and digest. Do not use the embedded API key. (b) Keep Q-019 limited to its named tests. Seek unsigned originals or authorized archival copies; unverified or inaccessible files stay absent.
+
+Recommendation: Choose (a). The [inventory](collection_records/fbi-crime/selector-inventory/FINDINGS.md) identifies nine national arrest and 428 state/DC incident choices for 2017–2025, but only the broker has demonstrated access to these ZIPs.
+
+Blocked: Sizing and collecting originals through the signed route. This decision does not select a predecessor or authorize a new storage location.
+
+Done meanwhile: Verified the two known lengths (41,427,661 bytes combined) and reproduced the inventory. The other 435 sizes are unknown. No broker collection request was made. Other sources continue.
+
+Ruling:
