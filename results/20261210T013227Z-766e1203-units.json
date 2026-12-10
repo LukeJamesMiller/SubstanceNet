@@ -299,5 +299,42 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 10,
+    "completed_utc": "2026-12-10T01:50:51.444461+00:00",
+    "status": "continue",
+    "work_category": "mixed",
+    "source_rows": [
+      11,
+      21,
+      39,
+      47,
+      56
+    ],
+    "detail": "Row 11 is Complete with limitations. The CDC supplement adds 9,423 county-year overdose records for 2022\u20132024. Its intent coverage and rate methods differ from the historical NCHS series, so the products remain separate. The supplement has no calendar-year 2025 estimate. All 1,583,208 cells in the whole export reconstructed exactly. For row 47, the corrected ACS preflight matched all six staged assets; the draft transfer is running, not yet verified or published. No owner action is required.",
+    "elapsed_seconds": 96.928,
+    "api_calls": 29,
+    "model_cost_usd": 1.1779836,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 500.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 12.7026234,
+      "project_usd": 448.2228459,
+      "remaining_usd": 51.77715410000002,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

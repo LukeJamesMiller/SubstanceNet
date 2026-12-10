@@ -102,22 +102,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T013227Z-766e1203
-- **Updated (UTC):** 2026-12-10T01:49:11.534758+00:00
-- **Completed work units:** 9
+- **Updated (UTC):** 2026-12-10T01:50:51.444461+00:00
+- **Completed work units:** 10
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 9 includes this checkpoint. Earlier publication operations: 8.
+- **Ordinary work published:** The normal checked publication for unit 10 includes this checkpoint. Earlier publication operations: 9.
 - **Run report path:** results/20261210T013227Z-766e1203.md
-- **Run API estimate:** $11.524640
-- **Project API estimate:** $447.044862
+- **Run API estimate:** $12.702623
+- **Project API estimate:** $448.222846
 
 **Reason**
 
-Staged and verified 48 Census LEHD originals for Oregon, Pennsylvania, Rhode Island and South Carolina in 2020: 200,563,324 compressed bytes and 33,152,083 native block-pair records. Row 56 now has 480 of 600 inventoried 2020 files staged; none are published for that year. The row 47 ACS draft-transfer job was admitted, but its uploads have not yet been verified. No action is required from Luke.
+Row 11 is Complete with limitations. The CDC supplement adds 9,423 county-year overdose records for 2022–2024. Its intent coverage and rate methods differ from the historical NCHS series, so the products remain separate. The supplement has no calendar-year 2025 estimate. All 1,583,208 cells in the whole export reconstructed exactly. For row 47, the corrected ACS preflight matched all six staged assets; the draft transfer is running, not yet verified or published. No owner action is required.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $52.955138.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $51.777154.
 
 **Next action**
 
-Review the ACS draft-transfer receipt when available, integrate finished private jobs, and stage the next 2020 LEHD workplace groups as a production slot opens.
+Integrate the completed HUD crosswalk and BLS employment partitions, then review the ACS draft-transfer receipt and independent collection jobs.
 
 <!-- substancenet-supervisor-status:end -->
