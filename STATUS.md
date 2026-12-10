@@ -2,7 +2,7 @@
 
 ## Collection totals
 
-Of 55 selected sources, **15 are Complete, 27 Complete with limitations, 12 In progress, 1 Blocked and 0 Not started**. The [source progress table](collection_records/PROGRESS.md) identifies remaining work and responsibility for every source. The snapshot covers 53 sources, including nine Drive-hosted originals for row 34 and ten for row 35 (nine annual archives and one field layout). Other staged or partial acquisitions are not snapshot files. GitHub Releases hold six ACS originals for 2012–2016 and 2020–2024 in 15 assets, eight Medicare Part D prescriber originals, eight registered CMS Provider of Services originals and all 1,800 inventoried LEHD originals for 2017–2019.
+Of 55 selected sources, **15 are Complete, 27 Complete with limitations, 12 In progress, 1 Blocked and 0 Not started**. The [source progress table](collection_records/PROGRESS.md) identifies remaining work and responsibility for every source. The snapshot covers 53 sources, including nine Drive-hosted originals for row 34 and ten for row 35 (nine annual archives and one field layout). Other staged or partial acquisitions are not snapshot files. GitHub Releases hold six ACS originals for 2012–2016 and 2020–2024 in 15 assets, eight Medicare Part D prescriber originals, eleven registered CMS Provider of Services originals and all 1,800 inventoried LEHD originals for 2017–2019.
 
 ## Action required from Luke
 
@@ -28,7 +28,7 @@ Row 28: five point-in-time inventories now cover dates in 2021–2025. No contin
 
 Row 46: the 2021 and 2022 national Arrest Master Files are registered. Eight member tables reconstruct 3,812,209 source lines. Six of 437 study-period data archives are registered. The 2018–2020 national ZIPs were staged under Q-040. Parsing stopped on an undocumented ZIP inventory. Inspect the staged members before resuming; do not redownload.
 
-Row 29: Four iQIES originals for Q1 2024 and Q1–Q3 2025 are now public and registered (182,925,521 bytes). Eight derived parts reconstruct 176,766 native address records and 19,765,452 cells. Together with Q4 2023 and the three Q4 2025 products, row 29 now has eight registered originals. The Q2 2024 draft upload stopped at the asset identity check. A read-only check matched its 14,070,843 bytes, digest, tag and revision: GitHub replaced spaces in the asset filename with periods. It is not public. Preserve the original filename separately from the remote asset name and resume the existing draft. Q3 and Q4 2024 remain staged locally. No new CMS download or owner action is required.
+Row 29: Eleven CMS originals are public and registered. The three newly registered iQIES quarters (Q2–Q4 2024) account for 70,384,288 original bytes. Four derived parts reconstruct 117,988 native address records and 12,152,764 fields. The manifest retains each publisher filename separately from the period-separated GitHub asset name. The existing Q2 draft was reused without uploading again. The iQIES series now covers nine quarters from Q4 2023 through Q4 2025. Continue the separate hospital and non-hospital QIES products. No action is due from Luke.
 
 Row 56: all 600 published 2017 LEHD originals now have reconstructed tables. The 1,295 Parquet parts retain 468,073,719 native block-pair records. Parsing is queued for the first 300 published 2018 originals. Before reclaiming the 2017 compressed originals, check that validators support their remote-only use. No action is due from Luke.
 

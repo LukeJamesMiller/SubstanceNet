@@ -3,6 +3,7 @@ import argparse
 from pathlib import Path
 
 from iqies_q032 import ROOT, ROW, ROW_REL, MANIFEST, FILES, INTEGRATION, digest, git, read_json
+from release_original import verify_release_original
 
 
 def verify(bundle, applied):
@@ -39,6 +40,13 @@ def verify(bundle, applied):
         if not path.is_file():
             path = ROOT / ROW_REL / name
         assert digest(path) == checksum, name
+    # Recheck Release identities for sidecars changed by this bundle.
+    for name in plan['files']:
+        path = Path(name)
+        if path.parent == ROW_REL and path.name.endswith('.sidecar.json'):
+            record = read_json(directory / path)
+            if 'release_asset_id' in record:
+                verify_release_original(record, row, directory / ROW_REL)
     print(len(plan['files']), 'bundle paths verified; row 29 and parent index agree;',
           'post-copy check' if applied else 'pre-copy check')
 

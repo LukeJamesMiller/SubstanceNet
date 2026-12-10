@@ -19,7 +19,9 @@ from urllib.request import Request, build_opener
 from cms_iqies_batch import ROOT, SNAPSHOT, plan, write
 from parse_row29 import digest, read_json, screen, verify_family
 from publish_provider_of_services import ROW, REPORTS, STAGING, transfer
-from release_original import EXTERNAL_KEYS, PUBLIC_ROOT, REMOTE_CHECK, verify_release_original
+import release_original
+from release_original import (ASSET_NAME_FIELD, PUBLIC_ROOT, REMOTE_CHECK, expected_release_asset_name,
+                              release_external_entry, verify_release_original)
 
 WORK = Path.cwd().resolve()
 JOBS = WORK.parent.parent
@@ -29,8 +31,10 @@ BASE = '7d003bcea47fcf059cc64a25917d9585059284e0'
 Q032_EVIDENCE = ('QUESTIONS.md', 'docs/history/questions-001-037.md')
 DEPENDENCIES = ('collectors/cms_iqies_batch.py', 'collectors/cms_provider_of_services.py',
                 'collectors/cms_geographic_rates.py', 'collectors/parse_row29.py',
-                'collectors/publish_provider_of_services.py', 'collectors/release_original.py',
+                'collectors/publish_provider_of_services.py',
                 str(Path(transfer.__file__).relative_to(ROOT)))
+# The verifier is intentionally updated without rebasing the immutable collection inputs.
+VERIFIER_SHA256 = '345436a9b40681bc62e481f1f351f67214b7a81bb32a42da68d14a98f2cca1d1'
 BATCH_REPORT = 'iqies-batch-2026-12-10'
 PLAN = 'plan.json'
 PREPARED = 'prepared'
@@ -40,6 +44,8 @@ FILES = 'files'
 QUARTERS = ('2023-10-01', '2024-01-01', '2024-04-01', '2024-07-01', '2024-10-01',
             '2025-01-01', '2025-04-01', '2025-07-01')
 Q2 = '2025-04-01'
+# The 2024 Q2 upload already exists. Missing or changed identity is never a retry signal.
+REUSE_ONLY = {'2024-04-01': 476169739}
 ROW_REL = Path('snapshots') / SNAPSHOT / ROW
 SOURCE_REL = REPORTS.relative_to(ROOT)
 DERIVED = Path('address-tables/iqies')
@@ -221,25 +227,27 @@ def identity(release, item):
     assert release['tag_name'] == item['tag'] and release['target_commitish'] == item['revision']
     assert type(release['draft']) is bool
     assert type(release['id']) is int and release['id'] > 0
+    assert release['id'] == REUSE_ONLY.get(item['quarter'], release['id']), 'Unexpected existing draft ID'
 
 
 def verified_asset(asset, item, public):
-    """Require exact asset name, size and digest; allow only conventional URL escaping."""
+    """Check the exact allowed remote spelling without editing the publisher record."""
     record = item['record']
-    transfer.check_remote(asset, record)
+    name = expected_release_asset_name(item['tag'], record['file_name'])
+    transfer.check_remote(asset, dict(record, file_name=name))
     assert type(asset['id']) is int and asset['id'] > 0
     assert type(asset['size']) is int
     if public:
-        expected = record['planned_asset_url']
-        encoded = expected.rsplit('/', 1)[0] + '/' + quote(record['file_name'], safe='')
+        expected = PUBLIC_ROOT + item['tag'] + '/' + name
+        encoded = PUBLIC_ROOT + item['tag'] + '/' + quote(name, safe='')
         assert asset['browser_download_url'] in (expected, encoded), 'Unexpected GitHub download URL'
     return {field: asset[field] for field in ASSET_FIELDS}
 
 
 def asset_on_release(service, release, item):
-    """Refuse foreign assets, including failed uploads and server-renamed files."""
+    """Refuse foreign assets and any name other than the exact expected spelling."""
     assets = service.list_assets(release)
-    filename = item['record']['file_name']
+    filename = expected_release_asset_name(item['tag'], item['record']['file_name'])
     assert set(assets) <= {filename}, 'Unexpected asset roster; review without auto-deletion'
     return assets.get(filename)
 
@@ -252,6 +260,16 @@ def checkpoint(path, entry):
         write(path, entry)
 
 
+def asset_checkpoint(item, release_id, asset):
+    """Bind the same exact asset across draft, publication and overlay checks."""
+    assert release_id == REUSE_ONLY.get(item['quarter'], release_id), 'Unexpected existing draft ID'
+    result = dict(tag=item['tag'], target=item['revision'], release_id=release_id,
+                  asset_id=asset['id'], digest=asset['digest'], size=asset['size'])
+    if asset['name'] != item['record']['file_name']:
+        result[ASSET_NAME_FIELD] = asset['name']
+    return result
+
+
 def draft(item, service, release):
     """Create or resume one draft; never publish from this path."""
     state = WORK / REMOTE / item['quarter']
@@ -260,6 +278,7 @@ def draft(item, service, release):
     record = item['record']
     assert original.name == record['file_name']
     if release is None:
+        assert item['quarter'] not in REUSE_ONLY, 'Existing verified draft is missing; no creation attempted'
         service.verify_tag(item['tag'], item['revision'], may_be_absent=True)
         attempt = state / 'create-attempt.json'
         assert not attempt.exists(), 'Draft creation attempted previously; review GitHub before retry'
@@ -272,6 +291,7 @@ def draft(item, service, release):
     service.verify_tag(item['tag'], item['revision'], may_be_absent=release['draft'])
     asset = asset_on_release(service, release, item)
     if asset is None:
+        assert item['quarter'] not in REUSE_ONLY, 'Existing verified asset is missing; no upload attempted'
         assert release['draft'] is True
         assert original.stat().st_size == record['file_bytes'] and digest(original) == record['sha256']
         attempt = state / 'upload-attempt.json'
@@ -279,8 +299,7 @@ def draft(item, service, release):
         write(attempt, dict(tag=item['tag'], release_id=release['id'], started_utc=datetime.now(UTC).isoformat()))
         asset = service.upload(release, original)
     observed = verified_asset(asset, item, not release['draft'])
-    checkpoint(state / 'asset-identity.json', dict(tag=item['tag'], target=item['revision'],
-               release_id=release['id'], asset_id=observed['id'], digest=observed['digest'], size=observed['size']))
+    checkpoint(state / 'asset-identity.json', asset_checkpoint(item, release['id'], observed))
     print(item['quarter'], 'draft asset verified' if release['draft'] else 'previously public asset matched', flush=True)
 
 
@@ -294,8 +313,7 @@ def publish(item, service, release):
     candidate = asset_on_release(service, release, item)
     assert candidate is not None, 'Verified asset is missing; no publication attempted'
     asset = verified_asset(candidate, item, not release['draft'])
-    assert prior == dict(tag=item['tag'], target=item['revision'], release_id=release['id'],
-                         asset_id=asset['id'], digest=asset['digest'], size=asset['size'])
+    assert prior == asset_checkpoint(item, release['id'], asset)
     service.publish(release)
     service.verify_tag(item['tag'], item['revision'], may_be_absent=False)
     endpoint = API + item['tag']
@@ -343,13 +361,15 @@ def prepare_overlay(items):
         assert datetime.fromisoformat(public['published_at']).tzinfo is not None
         assert datetime.fromisoformat(public['checked_utc']).tzinfo is not None
         checkpoint_path = WORK / REMOTE / item['quarter'] / 'asset-identity.json'
-        assert read_json(checkpoint_path) == dict(tag=item['tag'], target=item['revision'],
-               release_id=public['release_id'], asset_id=asset['id'], digest=asset['digest'], size=asset['size'])
+        assert read_json(checkpoint_path) == asset_checkpoint(item, public['release_id'], asset)
         record = dict(item['record'])
         name = record['file_name']
         sidecar = name + '.sidecar.json'
-        raw_url = record['planned_asset_url']
-        record.update(publication_status='published Release asset', asset_url=raw_url,
+        mapped = asset['name'] != name
+        public_url = asset['browser_download_url'] if mapped else record['planned_asset_url']
+        if mapped:
+            record[ASSET_NAME_FIELD] = asset['name']
+        record.update(publication_status='published Release asset', asset_url=public_url,
                       release_asset_id=asset['id'], release_published_utc=public['published_at'],
                       staging_path=item['staging_path'])
         if item['quarter'] == Q2:
@@ -363,14 +383,14 @@ def prepare_overlay(items):
         catalog_path = record['catalog_evidence']
         if isinstance(catalog_path, str):
             assert (ROOT / catalog_path).is_file(), catalog_path
-        external = {key: record[key] for key in EXTERNAL_KEYS}
+        external = release_external_entry(record)
         assert source['external_originals'].get(name, external) == external
         source['external_originals'][name] = external
         release_receipt = {key: public[key] for key in ('endpoint', 'checked_utc', 'release_id', 'target')}
-        if asset['browser_download_url'] != raw_url:
+        if asset['browser_download_url'] != public_url:
             release_receipt['observed_browser_download_url'] = asset['browser_download_url']
         release_receipt['published_at'] = public['published_at']
-        normalized_asset = dict(asset, browser_download_url=raw_url)
+        normalized_asset = dict(asset, browser_download_url=public_url)
         assert receipts['assets'].get(name, normalized_asset) == normalized_asset
         assert receipts['releases'].get(item['tag'], release_receipt) == release_receipt
         receipts['assets'][name] = normalized_asset
@@ -432,6 +452,7 @@ def main():
     if options.execute_remote != (options.mode in ('draft', 'public')):
         parser.error('--execute-remote is required for draft/public and forbidden for local modes')
     assert __debug__ and Path.cwd().resolve() == WORK and not WORK.is_relative_to(ROOT)
+    assert digest(Path(release_original.__file__)) == VERIFIER_SHA256, 'Review changed Release verifier'
     with (WORK / '.publication.lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         if options.mode == 'preflight':
