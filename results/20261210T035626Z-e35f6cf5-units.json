@@ -510,5 +510,38 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 16,
+    "completed_utc": "2026-12-10T04:33:47.606861+00:00",
+    "status": "continue",
+    "work_category": "mixed",
+    "source_rows": [
+      56
+    ],
+    "detail": "Registered the first 300 of 600 LEHD originals for 2018 as 678 Parquet parts. Their 252,238,447 block-pair records reconstruct the Census CSV checksums. Separately, all 600 public 2017 assets matched their recorded IDs, URLs, sizes and SHA-256 digests, and validation passed without local originals. No files were deleted and no owner action is required.",
+    "elapsed_seconds": 170.698,
+    "api_calls": 15,
+    "model_cost_usd": 1.1731912,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 650.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 22.376352100000002,
+      "project_usd": 537.5241967,
+      "remaining_usd": 77.6236479,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

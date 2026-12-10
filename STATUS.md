@@ -144,22 +144,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T035626Z-e35f6cf5
-- **Updated (UTC):** 2026-12-10T04:30:54.024869+00:00
-- **Completed work units:** 15
+- **Updated (UTC):** 2026-12-10T04:33:47.606861+00:00
+- **Completed work units:** 16
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 15 includes this checkpoint. Earlier publication operations: 15.
+- **Ordinary work published:** The normal checked publication for unit 16 includes this checkpoint. Earlier publication operations: 16.
 - **Run report path:** results/20261210T035626Z-e35f6cf5.md
-- **Run API estimate:** $21.203161
-- **Project API estimate:** $536.351006
+- **Run API estimate:** $22.376352
+- **Project API estimate:** $537.524197
 
 **Reason**
 
-Reclaimed 2,813,448,192 allocated bytes by removing 1,293 duplicate 2017 LEHD Parquet parts from four finished jobs. Each part matched its published size, SHA-256 hash and Git blob identity. All 598 private reconstruction receipts were retained. No original or active job input was removed. Recorded the checks in commit 46f94cc2.
+Registered the first 300 of 600 LEHD originals for 2018 as 678 Parquet parts. Their 252,238,447 block-pair records reconstruct the Census CSV checksums. Separately, all 600 public 2017 assets matched their recorded IDs, URLs, sizes and SHA-256 digests, and validation passed without local originals. No files were deleted and no owner action is required.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $78.796839.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $77.623648.
 
 **Next action**
 
-Review and register the first 300 reconstructed 2018 LEHD tables when the active parser finishes, then queue the remaining 300.
+Review the final 300 LEHD tables for 2018 when the queued batch finishes. After confirming publication of the 2017 verification receipt, reclaim the redundant 2017 processing copies.
 
 <!-- substancenet-supervisor-status:end -->
