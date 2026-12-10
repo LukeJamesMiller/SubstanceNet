@@ -831,3 +831,59 @@ provenance requirements, and integrity checks.
 
 #### Missing 2023 QCEW archive.
 It is available here: https://drive.google.com/file/d/1PvBh24KKUFxm-kT5tgtwtVDcroOOYLy0/view?usp=drive_link
+
+
+
+### Final collection and transition to construction
+
+The objective is a usable county-level research dataset, not an exhaustive archival or data-integrity study.
+
+This instruction supersedes conflicting collection, representation, validation, and phase-transition requirements in the dataset specification.
+
+#### Collection
+
+- Finish collecting the identified, accessible study-period data using established routes.
+- Stop open-ended investigations of unavailable historical products.
+- Document unresolved coverage limitations and close those collections.
+- Integrate completed private production outputs.
+- Do not repeat previously completed work.
+
+#### Representation
+
+- Use existing machine-readable originals directly where practical.
+- Do not require a redundant derived table when an original can be read directly.
+- Permit aggregation to the geographic resolution needed by SubstanceNet.
+- For LEHD, construct county-to-county flow tables rather than duplicating block-level originals.
+- For FBI data, extract scientifically relevant drug-related observations rather than reconstructing every source field.
+
+#### Validation
+
+Eliminate the following requirements:
+
+- Byte-for-byte reconstruction of source files from derived tables.
+- Exhaustive cell-by-cell reconstruction checks.
+- Repeated hashing of previously verified, unchanged files.
+- Repeated validation of entire sources after incremental additions.
+- Comparisons between equivalent formats or historical revisions.
+- Exhaustive verification of publisher inventories.
+- Repeated verification of previously confirmed remote assets.
+
+Perform ordinary data engineering checks: readable files, expected schemas, record counts, appropriate identifiers, units, missing values, suppression handling, and provenance.
+
+Reuse existing validation results. Preserve collected originals and published outputs.
+
+#### Execution
+
+Execute established collection, parsing, registration, and publication procedures deterministically. Do not require a model call between successful batches.
+
+Reserve model intervention for material exceptions and decisions affecting the scientific usefulness of the dataset.
+
+#### Phase transition
+
+Close the first collection as soon as the remaining accessible data are usable.
+
+Document genuine limitations without treating them as barriers to construction. Sources that remain inaccessible may be excluded from the first usable dataset.
+
+Do not enforce superseded reconstruction or exhaustive validation requirements as phase gates.
+
+Proceed immediately to implementing the SubstanceNet dataset class. Prioritize functional county-level tabular and graph construction over exhaustive parameter exploration.
