@@ -101,23 +101,21 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 ## Supervisor Status
 
 - **State:** running
-- **Run:** 20261210T004613Z-80482b6d
-- **Updated (UTC):** 2026-12-10T01:18:48.683268+00:00
-- **Completed work units:** 17
+- **Run:** 20261210T012602Z-f23e1ba6
+- **Updated (UTC):** 2026-12-10T01:26:04.320841+00:00
+- **Completed work units:** 0
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 17 includes this checkpoint. Earlier publication operations: 21.
-- **Run report path:** results/20261210T004613Z-80482b6d.md
-- **Run API estimate:** $21.775306
-- **Project API estimate:** $432.904622
+- **Ordinary work published:** No publication has been attempted in this run yet.
+- **Run report path:** results/20261210T012602Z-f23e1ba6.md
+- **Run API estimate:** $0.000000
+- **Project API estimate:** $433.414005
 
 **Reason**
 
-Registered 16 validated 2017 QCEW partitions covering 4,126,656 records. The snapshot now covers 3,188 of 4,427 archive members. Closed ACS county-to-county migration with limitations: all 21 workbooks are reconstructed, and the last county-pair window is 2016–2020. Dispatched a search for the January 2017 HIDTA designation baseline. No owner action is required.
-
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $67.095378.
+The manually initiated supervisor run is active.
 
 **Next action**
 
-Review completed private production receipts and resume QCEW parsing at member offset 3,188 when a command slot opens.
+See the project progress below and the current run report.
 
 <!-- substancenet-supervisor-status:end -->
