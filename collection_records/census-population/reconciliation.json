@@ -1,9 +1,10 @@
 {
-  "originals": 329,
-  "original_bytes": 2012246010,
-  "registered_derived_files": 595,
+  "originals": 330,
+  "original_bytes": 2012642315,
+  "registered_derived_files": 596,
   "originals_by_collector": {
     "collectors/census_population.py": 11,
+    "collectors/census_population_april_2020.py": 1,
     "collectors/census_population_grouped_age.py": 108,
     "collectors/census_population_intercensal_ages.py": 2,
     "collectors/census_population_joint.py": 5,
@@ -20,5 +21,5 @@
     "municipio-and-intercensal.json": 28
   },
   "separate_april_2020_estimates_address": "https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/counties/totals/co-est2020.csv",
-  "separate_april_2020_estimates_registered": false
+  "separate_april_2020_estimates_registered": true
 }

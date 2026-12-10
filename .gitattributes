@@ -8,3 +8,6 @@ snapshots/**/row_09/*.tsv -text -diff
 
 # The archive returned this HTTP error document with CRLF endings.
 collection_records/hrsa-sites/archive-recovery/robots-wayback-response.txt -text whitespace=cr-at-eol
+
+# Preserve the native July 2021 Census update CSV.
+snapshots/first-2025-12/row_02/co-est2020.csv -text -diff

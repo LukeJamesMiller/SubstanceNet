@@ -1,0 +1,16 @@
+{
+  "attribution": "Source: U.S. Census Bureau, Population Division",
+  "release": "Vintage 2020 (July 2021 update)",
+  "source_sha256": "480b0e957ec35b07c0335189559da3f11dc1f26990642eb4b50126c31e42f4fa",
+  "geography": "51 state/statistical-equivalent rows and 3,143 county/statistical-equivalent rows. No Puerto Rico rows. Boundaries are dated January 1, 2020. No attribution or aggregation was applied.",
+  "timing": "All 14 population measures are point-in-time stocks. No monthly series. POPESTIMATE042020 is dated April 1, 2020, not July 1. ESTIMATESBASE2010 and CENSUS2010POP both have April 1, 2010 dates and are different measures.",
+  "marker": {
+    "flag": "area_not_yet_formed",
+    "source_text": "X",
+    "field": "CENSUS2010POP",
+    "count": 2,
+    "measure_cell_denominator": 44716,
+    "meaning": "The Alaska county equivalents formed after the 2010 Census. This is not suppression. Raw X is retained with an empty numeric value."
+  },
+  "source_geography_note": "The publisher also notes that former Bedford city, Virginia, is not an independent county-equivalent in this vintage. Its population is part of Bedford County for the estimates base and July estimates."
+}

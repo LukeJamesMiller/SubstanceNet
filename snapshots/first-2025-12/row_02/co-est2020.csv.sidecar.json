@@ -1,0 +1,47 @@
+{
+  "source_row": 2,
+  "source_name": "Census county population estimates",
+  "source_address": "https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/counties/totals/co-est2020.csv",
+  "request": "GET; no query; no Range header",
+  "retrieved_utc": "2026-12-10T00:15:23.615219+00:00",
+  "sha256": "480b0e957ec35b07c0335189559da3f11dc1f26990642eb4b50126c31e42f4fa",
+  "file_name": "co-est2020.csv",
+  "file_bytes": 396305,
+  "release": "Vintage 2020 (July 2021 update)",
+  "status_in_source": "not stated",
+  "terms_file": [
+    {
+      "path": "access_test/row_01/evidence/open-gov.html",
+      "sha256": "d852565863684ce5a7f9f9d97d620cd40499889b16cd4e9e49f5d307173c0f71",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_01/evidence/citation.html",
+      "sha256": "57fc505296550fa204f2aef22e9c1fc0e54553f9b8e3e6fb2f3d7223c8199137",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_01/evidence/open-data.html",
+      "sha256": "93d00da45a86668b8aa8a101f3c934e2bc90a4c89826eb858f59429da626812a",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_01/evidence/files-robots.txt",
+      "sha256": "556079bfdc70dd9a582e93f15d6ce906c00338960ece05ef6126e29ada018627",
+      "accepted": false
+    }
+  ],
+  "native_geography": "state and county or statistical equivalent (January 1, 2020 boundaries)",
+  "native_time_step": "dated population stocks: April 1, 2010; July 1, 2010–2020; April 1, 2020",
+  "coverage_start": "2010-04-01",
+  "coverage_end": "2020-07-01",
+  "collector": {
+    "path": "collectors/census_population_april_2020.py",
+    "commit": "bb265b67fbedd3ea439d542d4d0cf3b0813ae043",
+    "revision_scope": "read-only repository at packaging; worker script not committed",
+    "script_sha256": "00b30598d4b668973d99e8c4098cadb9ea7f1d2f22c075f7b1d64ab9b2f4633c"
+  },
+  "snapshot": "first-2025-12",
+  "manual_steps": "none",
+  "notes": "Source: U.S. Census Bureau, Population Division. POPESTIMATE042020 is a 2010 Census-based estimate, not a 2020 Census count or the July 1 estimate."
+}
