@@ -172,5 +172,41 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 6,
+    "completed_utc": "2026-12-10T00:59:06.684745+00:00",
+    "status": "continue",
+    "work_category": "mixed",
+    "source_rows": [
+      33,
+      35,
+      41,
+      57
+    ],
+    "detail": "Registered eight 2017 QCEW partitions containing 2,047,348 reconstructed records. The snapshot now covers 2,056 of 4,427 members in that archive. Census health insurance estimates, FHFA house prices and IRS county migration are Complete with limitations: their inventoried study-period products reconstruct, but predecessor publication dates remain unverified. Of 55 selected sources, 15 are Complete, 7 Complete with limitations, 32 In progress and 1 Blocked. No new owner action is required.",
+    "elapsed_seconds": 131.138,
+    "api_calls": 39,
+    "model_cost_usd": 2.0380818,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 500.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 8.115419,
+      "project_usd": 419.2447346,
+      "remaining_usd": 80.75526539999998,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

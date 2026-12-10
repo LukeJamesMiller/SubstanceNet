@@ -88,22 +88,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T004613Z-80482b6d
-- **Updated (UTC):** 2026-12-10T00:56:53.366513+00:00
-- **Completed work units:** 5
+- **Updated (UTC):** 2026-12-10T00:59:06.684745+00:00
+- **Completed work units:** 6
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 5 includes this checkpoint. Earlier publication operations: 5.
+- **Ordinary work published:** The normal checked publication for unit 6 includes this checkpoint. Earlier publication operations: 6.
 - **Run report path:** results/20261210T004613Z-80482b6d.md
-- **Run API estimate:** $6.077337
-- **Project API estimate:** $417.206653
+- **Run API estimate:** $8.115419
+- **Project API estimate:** $419.244735
 
 **Reason**
 
-Marked three collections Complete with limitations after checking their manifests against existing reconstruction records. NCHS numerical overdose rates end in 2021. BLS reconstructed all 6,154,704 county observations, but the county boundary vintage and pre-2017 release remain unverified. Each of NOAA’s four climate tables covers 339,336 study-period county-months; no pre-2017 release was verified. No data were redownloaded or imputed. Of 55 selected sources, 15 are Complete, 7 Complete with limitations, 32 In progress, and 1 Blocked.
+Registered eight 2017 QCEW partitions containing 2,047,348 reconstructed records. The snapshot now covers 2,056 of 4,427 members in that archive. Census health insurance estimates, FHFA house prices and IRS county migration are Complete with limitations: their inventoried study-period products reconstruct, but predecessor publication dates remain unverified. Of 55 selected sources, 15 are Complete, 7 Complete with limitations, 32 In progress and 1 Blocked. No new owner action is required.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $82.793347.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $80.755265.
 
 **Next action**
 
-Review and integrate the next completed production results. Retain the row 29 Provider of Services originals until their public asset verification is indexed.
+Review completed private jobs as they finish. The next 16 QCEW partitions are queued from member offset 2,056.
 
 <!-- substancenet-supervisor-status:end -->
