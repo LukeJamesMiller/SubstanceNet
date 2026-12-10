@@ -144,22 +144,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T035626Z-e35f6cf5
-- **Updated (UTC):** 2026-12-10T05:25:52.761145+00:00
-- **Completed work units:** 39
+- **Updated (UTC):** 2026-12-10T05:26:32.364201+00:00
+- **Completed work units:** 40
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 39 includes this checkpoint. Earlier publication operations: 39.
+- **Ordinary work published:** The normal checked publication for unit 40 includes this checkpoint. Earlier publication operations: 40.
 - **Run report path:** results/20261210T035626Z-e35f6cf5.md
-- **Run API estimate:** $51.475684
-- **Project API estimate:** $566.623529
+- **Run API estimate:** $52.547488
+- **Project API estimate:** $567.695333
 
 **Reason**
 
-Registered 64 more 2020–2024 ACS Detailed Tables, adding 202,898 county records. All 132 import paths passed verification, and the row 47 snapshot index reconciled. The edition now has 604 of 1,199 tables registered; 595 remain. No owner action is required.
+Registered five national HUD Fair Market Rent schedules for FY 2019–2023. All 419,474 worksheet cells reconstructed, including 119,140 rent values across 23,828 native listings. Both snapshot indexes agree. Eight national schedules are now registered; FY 2018 and FY 2025 remain missing. No action is required from Luke.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $48.524316.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $47.136727.
 
 **Next action**
 
-The next 64-table ACS batch is queued, beginning at B19202E. While it runs, review the completed FY 2019–2023 HUD Fair Market Rent package for integration.
+Review and integrate the validated 2017 FBI Arrest Master File while FY 2018 rent-schedule recovery runs. Pursue FY 2025 rents only through a distinct verified route.
 
 <!-- substancenet-supervisor-status:end -->
