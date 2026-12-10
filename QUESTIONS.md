@@ -1,6 +1,6 @@
 # Questions
 
-No questions are open. The ruled entries below retain Luke’s rulings verbatim. The full records preserve the original alternatives, recommendations, evidence and action dates. Historical file links in rulings identify the handoffs as supplied; see [current handoff locations](docs/history/paths.json).
+Q-044 is open. The ruled entries below retain Luke’s rulings verbatim. The full records preserve the original alternatives, recommendations, evidence and action dates. Historical file links in rulings identify the handoffs as supplied; see [current handoff locations](docs/history/paths.json).
 
 ## Q-001 (ruled)
 
@@ -628,3 +628,19 @@ Done meanwhile: Verified 11 distinct indexed targets at four HRSA file addresses
 Ruling: (a) Accept for this research use. Test the [indexed HRSA listings](collection_records/hrsa-shortage-areas/archive-recovery/replay-candidates.json), starting with the two September 2024 PDF captures, and register only verified publisher observations under Q-016. 
 
 Acted on: 2026-12-10, 2d1fed8c.
+
+## Q-044 (open)
+
+Asked: 2026-12-10
+
+Question: Do you accept the Internet Archive access agreement for recovering dated HUD Comprehensive Housing Affordability Strategy county files for row 43?
+
+Options: (a) Accept for this research use and test the [2016–2020 county ZIP capture](https://web.archive.org/web/20241113044921id_/https://www.huduser.gov/portal/datasets/cp/2016thru2020-050-csv.zip), checking its internal notices and coverage before publication. (b) Do not use Wayback for row 43; seek a permitted publisher copy and leave unverified periods absent. The [saved agreement](collection_records/hrsa-sites/archive-recovery/ia-terms-metadata-response.json) says: “You agree to indemnify and hold harmless the Internet Archive and its parents, subsidiaries, affiliates, agents, officers, directors, and employees from and against any and all liability, loss, claims, damages, costs, and/or actions (including attorneys’ fees) arising from your use of the Archive’s services, the site, or the Collections.” This is an archive access condition, not a license to HUD data.
+
+Recommendation: I have no basis to decide whether you can accept this obligation. The header advertises a 16,737,383-byte ZIP but does not establish which observations it contains.
+
+Blocked: Retrieving dated row 43 county files through Wayback. No manual transfer is requested.
+
+Done meanwhile: Verified the [HUD selector and header evidence](collection_records/hud-chas/archive-recovery/HANDOFF.md). The 3,221 previously collected county features remain undated.
+
+Ruling:
