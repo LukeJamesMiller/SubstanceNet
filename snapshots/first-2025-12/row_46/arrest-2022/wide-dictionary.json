@@ -1,0 +1,25 @@
+{
+  "agency_geography": "Native ORI and UCR state code. Native county text on header is not FIPS. No county attribution.",
+  "count_reporting_qualified": "True projects the existing published_with_reporting_qualifier flag for active monthly arrest counters, monthly juvenile disposition counts, or summarized offense counts, according to record type. It never implies suppression or identifies individual missing cells.",
+  "links": "Header links are source line numbers in the same member, not ORI-only joins.",
+  "native_field_dictionary": "variable-dictionary.json",
+  "native_field_types": "Exact ASCII strings, except the explicitly binary physical_monthly_slots array.",
+  "nulls": "Only columns inapplicable to the record type and absent monthly-header links are null. Native whitespace is retained.",
+  "numeric_units": "See variable-dictionary.json. Numeric text is exact, including leading zeros. No recognized suppression markers were present; unknown numeric encodings fail the batch.",
+  "period_basis": "Monthly record labels or reporting-year labels only. The summarized products overlap and are not interchangeable.",
+  "physical_monthly_slots": {
+    "byte_start": 24,
+    "code_width": 3,
+    "counter_width": 5,
+    "long_projection": "Parse successive 3-byte code/5-byte counter pairs. Preserve the trailing all-zero slots as one verbatim inactive_arrest_slots_as_published padding span as in the existing parser. Never use Occurrences to bound physical slots.",
+    "record_type": "monthly offense_detail",
+    "slot_count": 56,
+    "slot_width": 8
+  },
+  "record_key": [
+    "source_member (Parquet metadata)",
+    "source_line"
+  ],
+  "representation": "fbi-asr-wide-parquet-v1",
+  "source": "Federal Bureau of Investigation, Uniform Crime Reporting Program, Crime Data Explorer. No FBI endorsement is implied."
+}

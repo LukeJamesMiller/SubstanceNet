@@ -1,0 +1,32 @@
+{
+  "collector": "collectors/fbi_broker_batch.py",
+  "coverage_end": "2022",
+  "coverage_start": "2022",
+  "file_bytes": 38642927,
+  "file_name": "asr-2022.zip",
+  "manual_steps": "None",
+  "native_geography": "reporting agency",
+  "native_time_step": "monthly and summarized",
+  "notes": "Federal Bureau of Investigation, Uniform Crime Reporting Program, Crime Data Explorer. No FBI endorsement is implied. Reporting labels are not publication dates. Storage Last-Modified is not a release date.",
+  "provenance": "collection_records/fbi-crime/asr-2022-staging/receipts/master_files/asr/asr-2022",
+  "release": "2022",
+  "request": {
+    "destination_host": "cde-prd-data.s3.us-gov-east-1.amazonaws.com",
+    "destination_path": "/master_files/asr/asr-2022.zip",
+    "key": "master_files/asr/asr-2022.zip",
+    "method": "GET",
+    "query": "[WITHHELD SIGNED QUERY]"
+  },
+  "retrieved_utc": "2026-12-10T04:02:58.286597+00:00",
+  "sha256": "b5e337f424325e91e908ecc30bf6f194d3dcad7ea9387b1677261cbb7a2a6be3",
+  "snapshot": "first-2025-12",
+  "source_address": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=master_files%2Fasr%2Fasr-2022.zip",
+  "source_name": "FBI Crime Data Explorer",
+  "source_row": 46,
+  "status_in_source": "not stated",
+  "terms_acceptance": "No agreement accepted; Q-040",
+  "terms_file": {
+    "access_test/row_22/research_20261203T022819Z-35c5d659_13c714513598/evidence/justice-policy.body": "6e0bdc474461049772e6d824980b967d91fd28e5c83f95ff45177b4544322d79",
+    "access_test/row_46/research_20261203T022819Z-35c5d659_26c5d9302160/fbi-terms.body": "68e19cf5c405e7cfe8330907ee07cba90e8da57c925fc10d80151ac76192074f"
+  }
+}
