@@ -110,22 +110,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T013227Z-766e1203
-- **Updated (UTC):** 2026-12-10T02:34:09.217271+00:00
-- **Completed work units:** 34
+- **Updated (UTC):** 2026-12-10T02:36:12.827078+00:00
+- **Completed work units:** 35
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 34 includes this checkpoint. Earlier publication operations: 34.
+- **Ordinary work published:** The normal checked publication for unit 35 includes this checkpoint. Earlier publication operations: 35.
 - **Run report path:** results/20261210T013227Z-766e1203.md
-- **Run API estimate:** $39.168851
-- **Project API estimate:** $474.689073
+- **Run API estimate:** $39.891595
+- **Project API estimate:** $475.411818
 
 **Reason**
 
-Registered all 4,429 members of the 2020 BLS Quarterly Census of Employment and Wages archive in 57 Parquet partitions. All 14,411,040 records and 677,318,880 native fields reconstructed. Partition hashes, member order, quarter and area counts, and disclosure-flag counts passed registration checks. Commit: 83297776.
+Reclaimed 1,255,948,288 allocated bytes from 286 redundant private copies of published 2018–2020 QCEW partition files. Each file matched its published size, Git object and SHA-256 hash before removal. All 143 verification receipts remain. No original or active input was removed.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $25.027417.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $24.588182.
 
 **Next action**
 
-Review and register the 2021 parsing batch when it finishes. The 2023 archive remains missing; other registered editions can proceed without it.
+Review and register the 2021 QCEW partitions when parsing finishes. The independent search for dated HUD housing affordability releases is queued; no new observations have been counted.
 
 <!-- substancenet-supervisor-status:end -->
