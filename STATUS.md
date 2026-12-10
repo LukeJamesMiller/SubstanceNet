@@ -124,22 +124,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T035626Z-e35f6cf5
-- **Updated (UTC):** 2026-12-10T03:58:02.456740+00:00
-- **Completed work units:** 1
+- **Updated (UTC):** 2026-12-10T03:59:55.494113+00:00
+- **Completed work units:** 2
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 1 includes this checkpoint. Earlier publication operations: 1.
+- **Ordinary work published:** The normal checked publication for unit 2 includes this checkpoint. Earlier publication operations: 2.
 - **Run report path:** results/20261210T035626Z-e35f6cf5.md
-- **Run API estimate:** $1.873700
-- **Project API estimate:** $517.021544
+- **Run API estimate:** $3.595763
+- **Project API estimate:** $518.743608
 
 **Reason**
 
-Merged the interrupted work with origin/main without rewriting history. Applied and published Q-044: Luke accepts the Internet Archive access agreement for SubstanceNet queries; publisher reuse conditions still apply. Verified and published four Eviction Tracking System originals totaling 2,239,651 bytes. Their derived tables reconstruct all 37,292 records. Geographic conflicts remain flagged, and the files are not treated as a national county panel. Offline review also identified 12 surviving CDC WONDER exports for registration. No action is required from Luke.
+Registered 12 recovered CDC WONDER monthly cocaine exports covering January 2018–December 2019. Their hashes matched, and all 9,379 suppressed death counts and 65,391 explicit zeros were preserved. Row 9 now has 468 of 531 planned originals. Registered the owner-supplied 2023 QCEW archive and its first reconstructed partition: 253,536 records from 67 of 4,429 area files. Neither source required a repeat download or owner action.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $97.694500.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $96.404237.
 
 **Next action**
 
-Verify and register the staged 2023 QCEW archive and the 12 WONDER exports without redownloading them. Review the HUD archive test, CMS release preparation and LEHD parsing results as they finish.
+Continue paced WONDER collection from January 2020 and reconstruct the remaining 4,362 QCEW area files. Review private production receipts as they finish and integrate verified outputs.
 
 <!-- substancenet-supervisor-status:end -->
