@@ -8,6 +8,7 @@ from urllib.request import Request, urlopen
 from cms_part_d_prescribers import REPORTS, ROOT, STAGING
 from lehd_release_batch_2019 import (MAX_TRANSFERS, PrivateReleaseService, RequestPacer,
                                      require, run_transfers, throttle_response, transfer)
+from release_original import verify_release_original
 from publish_part_d_prescribers import PRODUCT, PUBLIC_ROOT, ROW
 
 LABEL = 'first-2025-12'
@@ -30,6 +31,8 @@ def metadata(address, pacer):
 
 def plan():
     """Resolve only cataloged annual originals and verify the planned tag and target names."""
+    directory = ROOT / 'snapshots' / LABEL / ROW
+    manifest = json.loads((directory / 'manifest.json').read_bytes())
     records = {}
     for path in sorted((REPORTS/LABEL).glob('*.json')):
         record = json.loads(path.read_bytes())
@@ -38,8 +41,15 @@ def plan():
         require(Path(name).name == name and name not in records and record['source_row'] == 18, 'Invalid original')
         require(record['snapshot'] == LABEL and record['planned_asset_url'] == PUBLIC_ROOT+TAG+'/'+name,
                 'Unexpected destination')
-        require((STAGING/LABEL/PRODUCT/name).stat().st_size == record['file_bytes'] < transfer.ASSET_LIMIT,
-                'Unexpected staged size')
+        original = STAGING / LABEL / PRODUCT / name
+        require(0 < record['file_bytes'] < transfer.ASSET_LIMIT, 'Invalid recorded size')
+        if original.exists():
+            require(original.stat().st_size == record['file_bytes'], 'Unexpected staged size')
+        else:
+            published = json.loads((directory / (name+'.sidecar.json')).read_bytes())
+            require((record['file_bytes'], record['sha256']) == (published['file_bytes'], published['sha256']),
+                    'Published and staging records differ')
+            verify_release_original(published, manifest, directory)
         records[name] = record
     return records
 

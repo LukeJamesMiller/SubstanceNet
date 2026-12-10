@@ -1,0 +1,790 @@
+{
+  "collector": {
+    "commit": "c1e57364323f81eb14db30dedd88f666f404dc26",
+    "path": "collectors/stage_part_d_years.py",
+    "path_scope": "committed repository program",
+    "sha256": "e43789b174a1f54f4363e6a38a52af9d57da78ebc5f02345740a0a3240a38ae9"
+  },
+  "coverage_end": "2021-12-31",
+  "coverage_start": "2021-01-01",
+  "csv_profile": {
+    "blanks_by_field": {
+      "Antbtc_Tot_Benes": 506337,
+      "Antbtc_Tot_Clms": 377130,
+      "Antbtc_Tot_Drug_Cst": 377130,
+      "Antpsyct_GE65_Bene_Suprsn_Flag": 469162,
+      "Antpsyct_GE65_Sprsn_Flag": 810279,
+      "Antpsyct_GE65_Tot_Benes": 818292,
+      "Antpsyct_GE65_Tot_Clms": 477175,
+      "Antpsyct_GE65_Tot_Drug_Cst": 477175,
+      "Bene_Age_65_74_Cnt": 650263,
+      "Bene_Age_75_84_Cnt": 905513,
+      "Bene_Age_GT_84_Cnt": 907779,
+      "Bene_Age_LT_65_Cnt": 606371,
+      "Bene_Avg_Age": 0,
+      "Bene_Avg_Risk_Scre": 15,
+      "Bene_Dual_Cnt": 537036,
+      "Bene_Feml_Cnt": 369935,
+      "Bene_Male_Cnt": 369935,
+      "Bene_Ndual_Cnt": 537036,
+      "Bene_Race_Api_Cnt": 785868,
+      "Bene_Race_Black_Cnt": 752350,
+      "Bene_Race_Hspnc_Cnt": 768088,
+      "Bene_Race_Natind_Cnt": 370862,
+      "Bene_Race_Othr_Cnt": 892339,
+      "Bene_Race_Wht_Cnt": 265580,
+      "Brnd_Sprsn_Flag": 725602,
+      "Brnd_Tot_Clms": 561852,
+      "Brnd_Tot_Drug_Cst": 561852,
+      "GE65_Bene_Sprsn_Flag": 681083,
+      "GE65_Sprsn_Flag": 984828,
+      "GE65_Tot_30day_Fills": 302626,
+      "GE65_Tot_Benes": 606371,
+      "GE65_Tot_Clms": 302626,
+      "GE65_Tot_Day_Suply": 302626,
+      "GE65_Tot_Drug_Cst": 302626,
+      "Gnrc_Sprsn_Flag": 1256439,
+      "Gnrc_Tot_Clms": 31015,
+      "Gnrc_Tot_Drug_Cst": 31015,
+      "LIS_Drug_Cst": 270887,
+      "LIS_Sprsn_Flag": 1016567,
+      "LIS_Tot_Clms": 270887,
+      "MAPD_Sprsn_Flag": 1059914,
+      "MAPD_Tot_Clms": 227540,
+      "MAPD_Tot_Drug_Cst": 227540,
+      "NonLIS_Drug_Cst": 270887,
+      "NonLIS_Sprsn_Flag": 1016567,
+      "NonLIS_Tot_Clms": 270887,
+      "Opioid_LA_Prscrbr_Rate": 930233,
+      "Opioid_LA_Tot_Benes": 644259,
+      "Opioid_LA_Tot_Clms": 428121,
+      "Opioid_LA_Tot_Drug_Cst": 428121,
+      "Opioid_LA_Tot_Suply": 428121,
+      "Opioid_Prscrbr_Rate": 342933,
+      "Opioid_Tot_Benes": 519578,
+      "Opioid_Tot_Clms": 342933,
+      "Opioid_Tot_Drug_Cst": 342933,
+      "Opioid_Tot_Suply": 342933,
+      "Othr_Sprsn_Flag": 729618,
+      "Othr_Tot_Clms": 557836,
+      "Othr_Tot_Drug_Cst": 557836,
+      "PDP_Sprsn_Flag": 1059914,
+      "PDP_Tot_Clms": 227540,
+      "PDP_Tot_Drug_Cst": 227540,
+      "Prscrbr_City": 0,
+      "Prscrbr_Cntry": 0,
+      "Prscrbr_Crdntls": 109703,
+      "Prscrbr_Ent_Cd": 0,
+      "Prscrbr_First_Name": 3,
+      "Prscrbr_Last_Org_Name": 0,
+      "Prscrbr_MI": 434870,
+      "Prscrbr_NPI": 0,
+      "Prscrbr_RUCA": 1118,
+      "Prscrbr_RUCA_Desc": 1118,
+      "Prscrbr_St1": 0,
+      "Prscrbr_St2": 968170,
+      "Prscrbr_State_Abrvtn": 0,
+      "Prscrbr_State_FIPS": 1118,
+      "Prscrbr_Type": 11,
+      "Prscrbr_Type_Src": 0,
+      "Prscrbr_Zip5": 51,
+      "Tot_30day_Fills": 0,
+      "Tot_Benes": 140711,
+      "Tot_Clms": 0,
+      "Tot_Day_Suply": 0,
+      "Tot_Drug_Cst": 0
+    },
+    "fields": [
+      "Prscrbr_NPI",
+      "Prscrbr_Last_Org_Name",
+      "Prscrbr_First_Name",
+      "Prscrbr_MI",
+      "Prscrbr_Crdntls",
+      "Prscrbr_Ent_Cd",
+      "Prscrbr_St1",
+      "Prscrbr_St2",
+      "Prscrbr_City",
+      "Prscrbr_State_Abrvtn",
+      "Prscrbr_State_FIPS",
+      "Prscrbr_Zip5",
+      "Prscrbr_RUCA",
+      "Prscrbr_RUCA_Desc",
+      "Prscrbr_Cntry",
+      "Prscrbr_Type",
+      "Prscrbr_Type_Src",
+      "Tot_Clms",
+      "Tot_30day_Fills",
+      "Tot_Drug_Cst",
+      "Tot_Day_Suply",
+      "Tot_Benes",
+      "GE65_Sprsn_Flag",
+      "GE65_Tot_Clms",
+      "GE65_Tot_30day_Fills",
+      "GE65_Tot_Drug_Cst",
+      "GE65_Tot_Day_Suply",
+      "GE65_Bene_Sprsn_Flag",
+      "GE65_Tot_Benes",
+      "Brnd_Sprsn_Flag",
+      "Brnd_Tot_Clms",
+      "Brnd_Tot_Drug_Cst",
+      "Gnrc_Sprsn_Flag",
+      "Gnrc_Tot_Clms",
+      "Gnrc_Tot_Drug_Cst",
+      "Othr_Sprsn_Flag",
+      "Othr_Tot_Clms",
+      "Othr_Tot_Drug_Cst",
+      "MAPD_Sprsn_Flag",
+      "MAPD_Tot_Clms",
+      "MAPD_Tot_Drug_Cst",
+      "PDP_Sprsn_Flag",
+      "PDP_Tot_Clms",
+      "PDP_Tot_Drug_Cst",
+      "LIS_Sprsn_Flag",
+      "LIS_Tot_Clms",
+      "LIS_Drug_Cst",
+      "NonLIS_Sprsn_Flag",
+      "NonLIS_Tot_Clms",
+      "NonLIS_Drug_Cst",
+      "Opioid_Tot_Clms",
+      "Opioid_Tot_Drug_Cst",
+      "Opioid_Tot_Suply",
+      "Opioid_Tot_Benes",
+      "Opioid_Prscrbr_Rate",
+      "Opioid_LA_Tot_Clms",
+      "Opioid_LA_Tot_Drug_Cst",
+      "Opioid_LA_Tot_Suply",
+      "Opioid_LA_Tot_Benes",
+      "Opioid_LA_Prscrbr_Rate",
+      "Antbtc_Tot_Clms",
+      "Antbtc_Tot_Drug_Cst",
+      "Antbtc_Tot_Benes",
+      "Antpsyct_GE65_Sprsn_Flag",
+      "Antpsyct_GE65_Tot_Clms",
+      "Antpsyct_GE65_Tot_Drug_Cst",
+      "Antpsyct_GE65_Bene_Suprsn_Flag",
+      "Antpsyct_GE65_Tot_Benes",
+      "Bene_Avg_Age",
+      "Bene_Age_LT_65_Cnt",
+      "Bene_Age_65_74_Cnt",
+      "Bene_Age_75_84_Cnt",
+      "Bene_Age_GT_84_Cnt",
+      "Bene_Feml_Cnt",
+      "Bene_Male_Cnt",
+      "Bene_Race_Wht_Cnt",
+      "Bene_Race_Black_Cnt",
+      "Bene_Race_Api_Cnt",
+      "Bene_Race_Hspnc_Cnt",
+      "Bene_Race_Natind_Cnt",
+      "Bene_Race_Othr_Cnt",
+      "Bene_Dual_Cnt",
+      "Bene_Ndual_Cnt",
+      "Bene_Avg_Risk_Scre"
+    ],
+    "identifier_shapes": {
+      "Prscrbr_NPI": {
+        "blank": 0,
+        "distinct_nonblank": 1287454,
+        "expected_ascii_digit_width": 10,
+        "leading_zero": 0,
+        "nonblank_wrong_shape": 0
+      },
+      "Prscrbr_State_FIPS": {
+        "blank": 1118,
+        "distinct_nonblank": 56,
+        "expected_ascii_digit_width": 2,
+        "leading_zero": 228698,
+        "nonblank_wrong_shape": 0
+      },
+      "Prscrbr_Zip5": {
+        "blank": 51,
+        "distinct_nonblank": 20265,
+        "expected_ascii_digit_width": 5,
+        "leading_zero": 122727,
+        "nonblank_wrong_shape": 0
+      }
+    },
+    "opioid_claim_blank_and_zero": {
+      "": 342933,
+      "0.0": 502112
+    },
+    "opioid_claim_blank_and_zero_by_field": {
+      "Opioid_LA_Tot_Clms": {
+        "": 428121,
+        "0.0": 781286
+      },
+      "Opioid_Tot_Clms": {
+        "": 342933,
+        "0.0": 502112
+      }
+    },
+    "records": 1287454,
+    "records_by_country_label": {
+      "AE": 2,
+      "AR": 2,
+      "BH": 1,
+      "BM": 1,
+      "CA": 34,
+      "CN": 1,
+      "CY": 1,
+      "DE": 24,
+      "DO": 1,
+      "EG": 1,
+      "ES": 3,
+      "GB": 7,
+      "HN": 1,
+      "IL": 2,
+      "IN": 2,
+      "IT": 4,
+      "JO": 1,
+      "JP": 13,
+      "KP": 1,
+      "KR": 5,
+      "LB": 5,
+      "MX": 5,
+      "NL": 1,
+      "NZ": 1,
+      "OM": 1,
+      "PK": 7,
+      "SA": 2,
+      "SG": 1,
+      "TH": 1,
+      "TR": 5,
+      "TT": 2,
+      "TW": 1,
+      "US": 1287314,
+      "UY": 1
+    },
+    "records_by_state_label": {
+      "AA": 35,
+      "AE": 104,
+      "AK": 2893,
+      "AL": 16385,
+      "AP": 67,
+      "AR": 10304,
+      "AS": 3,
+      "AZ": 27124,
+      "CA": 131581,
+      "CO": 22195,
+      "CT": 18390,
+      "DC": 4972,
+      "DE": 3915,
+      "FL": 84542,
+      "GA": 33817,
+      "GU": 171,
+      "HI": 4753,
+      "IA": 12252,
+      "ID": 6683,
+      "IL": 50172,
+      "IN": 24686,
+      "KS": 10693,
+      "KY": 17710,
+      "LA": 19072,
+      "MA": 37587,
+      "MD": 25146,
+      "ME": 6640,
+      "MI": 44232,
+      "MN": 23819,
+      "MO": 23565,
+      "MP": 34,
+      "MS": 10075,
+      "MT": 4594,
+      "NC": 40332,
+      "ND": 3203,
+      "NE": 7820,
+      "NH": 6667,
+      "NJ": 33873,
+      "NM": 7987,
+      "NV": 9333,
+      "NY": 98829,
+      "OH": 49828,
+      "OK": 13065,
+      "OR": 18357,
+      "PA": 61409,
+      "PR": 11089,
+      "RI": 5372,
+      "SC": 19454,
+      "SD": 3724,
+      "TN": 26971,
+      "TX": 84548,
+      "UT": 10081,
+      "VA": 29505,
+      "VI": 189,
+      "VT": 2778,
+      "WA": 30630,
+      "WI": 24013,
+      "WV": 7935,
+      "WY": 2077,
+      "XX": 34,
+      "ZZ": 140
+    },
+    "suppression_flag_patterns": {
+      "Antpsyct_GE65_Bene_Suprsn_Flag": {
+        "dependent_fields": [
+          "Antpsyct_GE65_Tot_Benes"
+        ],
+        "flag_text_counts": {
+          "": 469162,
+          "*": 818292
+        },
+        "patterns": [
+          {
+            "blank_dependent_fields": [],
+            "flag_text": "",
+            "records": 469162
+          },
+          {
+            "blank_dependent_fields": [
+              "Antpsyct_GE65_Tot_Benes"
+            ],
+            "flag_text": "*",
+            "records": 818292
+          }
+        ]
+      },
+      "Antpsyct_GE65_Sprsn_Flag": {
+        "dependent_fields": [
+          "Antpsyct_GE65_Tot_Clms",
+          "Antpsyct_GE65_Tot_Drug_Cst"
+        ],
+        "flag_text_counts": {
+          "": 810279,
+          "*": 477175
+        },
+        "patterns": [
+          {
+            "blank_dependent_fields": [],
+            "flag_text": "",
+            "records": 810279
+          },
+          {
+            "blank_dependent_fields": [
+              "Antpsyct_GE65_Tot_Clms",
+              "Antpsyct_GE65_Tot_Drug_Cst"
+            ],
+            "flag_text": "*",
+            "records": 477175
+          }
+        ]
+      },
+      "Brnd_Sprsn_Flag": {
+        "dependent_fields": [
+          "Brnd_Tot_Clms",
+          "Brnd_Tot_Drug_Cst"
+        ],
+        "flag_text_counts": {
+          "": 725602,
+          "#": 214199,
+          "*": 347653
+        },
+        "patterns": [
+          {
+            "blank_dependent_fields": [],
+            "flag_text": "",
+            "records": 725602
+          },
+          {
+            "blank_dependent_fields": [
+              "Brnd_Tot_Clms",
+              "Brnd_Tot_Drug_Cst"
+            ],
+            "flag_text": "#",
+            "records": 214199
+          },
+          {
+            "blank_dependent_fields": [
+              "Brnd_Tot_Clms",
+              "Brnd_Tot_Drug_Cst"
+            ],
+            "flag_text": "*",
+            "records": 347653
+          }
+        ]
+      },
+      "GE65_Bene_Sprsn_Flag": {
+        "dependent_fields": [
+          "GE65_Tot_Benes"
+        ],
+        "flag_text_counts": {
+          "": 681083,
+          "#": 403671,
+          "*": 202700
+        },
+        "patterns": [
+          {
+            "blank_dependent_fields": [],
+            "flag_text": "",
+            "records": 681083
+          },
+          {
+            "blank_dependent_fields": [
+              "GE65_Tot_Benes"
+            ],
+            "flag_text": "#",
+            "records": 403671
+          },
+          {
+            "blank_dependent_fields": [
+              "GE65_Tot_Benes"
+            ],
+            "flag_text": "*",
+            "records": 202700
+          }
+        ]
+      },
+      "GE65_Sprsn_Flag": {
+        "dependent_fields": [
+          "GE65_Tot_Clms",
+          "GE65_Tot_30day_Fills",
+          "GE65_Tot_Drug_Cst",
+          "GE65_Tot_Day_Suply"
+        ],
+        "flag_text_counts": {
+          "": 984828,
+          "#": 258753,
+          "*": 43873
+        },
+        "patterns": [
+          {
+            "blank_dependent_fields": [],
+            "flag_text": "",
+            "records": 984828
+          },
+          {
+            "blank_dependent_fields": [
+              "GE65_Tot_Clms",
+              "GE65_Tot_30day_Fills",
+              "GE65_Tot_Drug_Cst",
+              "GE65_Tot_Day_Suply"
+            ],
+            "flag_text": "#",
+            "records": 258753
+          },
+          {
+            "blank_dependent_fields": [
+              "GE65_Tot_Clms",
+              "GE65_Tot_30day_Fills",
+              "GE65_Tot_Drug_Cst",
+              "GE65_Tot_Day_Suply"
+            ],
+            "flag_text": "*",
+            "records": 43873
+          }
+        ]
+      },
+      "Gnrc_Sprsn_Flag": {
+        "dependent_fields": [
+          "Gnrc_Tot_Clms",
+          "Gnrc_Tot_Drug_Cst"
+        ],
+        "flag_text_counts": {
+          "": 1256439,
+          "#": 3575,
+          "*": 27440
+        },
+        "patterns": [
+          {
+            "blank_dependent_fields": [],
+            "flag_text": "",
+            "records": 1256439
+          },
+          {
+            "blank_dependent_fields": [
+              "Gnrc_Tot_Clms",
+              "Gnrc_Tot_Drug_Cst"
+            ],
+            "flag_text": "#",
+            "records": 3575
+          },
+          {
+            "blank_dependent_fields": [
+              "Gnrc_Tot_Clms",
+              "Gnrc_Tot_Drug_Cst"
+            ],
+            "flag_text": "*",
+            "records": 27440
+          }
+        ]
+      },
+      "LIS_Sprsn_Flag": {
+        "dependent_fields": [
+          "LIS_Tot_Clms",
+          "LIS_Drug_Cst"
+        ],
+        "flag_text_counts": {
+          "": 1016567,
+          "#": 62201,
+          "*": 208686
+        },
+        "patterns": [
+          {
+            "blank_dependent_fields": [],
+            "flag_text": "",
+            "records": 1016567
+          },
+          {
+            "blank_dependent_fields": [
+              "LIS_Tot_Clms",
+              "LIS_Drug_Cst"
+            ],
+            "flag_text": "#",
+            "records": 62201
+          },
+          {
+            "blank_dependent_fields": [
+              "LIS_Tot_Clms",
+              "LIS_Drug_Cst"
+            ],
+            "flag_text": "*",
+            "records": 208686
+          }
+        ]
+      },
+      "MAPD_Sprsn_Flag": {
+        "dependent_fields": [
+          "MAPD_Tot_Clms",
+          "MAPD_Tot_Drug_Cst"
+        ],
+        "flag_text_counts": {
+          "": 1059914,
+          "#": 83371,
+          "*": 144169
+        },
+        "patterns": [
+          {
+            "blank_dependent_fields": [],
+            "flag_text": "",
+            "records": 1059914
+          },
+          {
+            "blank_dependent_fields": [
+              "MAPD_Tot_Clms",
+              "MAPD_Tot_Drug_Cst"
+            ],
+            "flag_text": "#",
+            "records": 83371
+          },
+          {
+            "blank_dependent_fields": [
+              "MAPD_Tot_Clms",
+              "MAPD_Tot_Drug_Cst"
+            ],
+            "flag_text": "*",
+            "records": 144169
+          }
+        ]
+      },
+      "NonLIS_Sprsn_Flag": {
+        "dependent_fields": [
+          "NonLIS_Tot_Clms",
+          "NonLIS_Drug_Cst"
+        ],
+        "flag_text_counts": {
+          "": 1016567,
+          "#": 175856,
+          "*": 95031
+        },
+        "patterns": [
+          {
+            "blank_dependent_fields": [],
+            "flag_text": "",
+            "records": 1016567
+          },
+          {
+            "blank_dependent_fields": [
+              "NonLIS_Tot_Clms",
+              "NonLIS_Drug_Cst"
+            ],
+            "flag_text": "#",
+            "records": 175856
+          },
+          {
+            "blank_dependent_fields": [
+              "NonLIS_Tot_Clms",
+              "NonLIS_Drug_Cst"
+            ],
+            "flag_text": "*",
+            "records": 95031
+          }
+        ]
+      },
+      "Othr_Sprsn_Flag": {
+        "dependent_fields": [
+          "Othr_Tot_Clms",
+          "Othr_Tot_Drug_Cst"
+        ],
+        "flag_text_counts": {
+          "": 729618,
+          "#": 297065,
+          "*": 260771
+        },
+        "patterns": [
+          {
+            "blank_dependent_fields": [],
+            "flag_text": "",
+            "records": 729618
+          },
+          {
+            "blank_dependent_fields": [
+              "Othr_Tot_Clms",
+              "Othr_Tot_Drug_Cst"
+            ],
+            "flag_text": "#",
+            "records": 297065
+          },
+          {
+            "blank_dependent_fields": [
+              "Othr_Tot_Clms",
+              "Othr_Tot_Drug_Cst"
+            ],
+            "flag_text": "*",
+            "records": 260771
+          }
+        ]
+      },
+      "PDP_Sprsn_Flag": {
+        "dependent_fields": [
+          "PDP_Tot_Clms",
+          "PDP_Tot_Drug_Cst"
+        ],
+        "flag_text_counts": {
+          "": 1059914,
+          "#": 100047,
+          "*": 127493
+        },
+        "patterns": [
+          {
+            "blank_dependent_fields": [],
+            "flag_text": "",
+            "records": 1059914
+          },
+          {
+            "blank_dependent_fields": [
+              "PDP_Tot_Clms",
+              "PDP_Tot_Drug_Cst"
+            ],
+            "flag_text": "#",
+            "records": 100047
+          },
+          {
+            "blank_dependent_fields": [
+              "PDP_Tot_Clms",
+              "PDP_Tot_Drug_Cst"
+            ],
+            "flag_text": "*",
+            "records": 127493
+          }
+        ]
+      }
+    },
+    "suppression_flag_values": {
+      "Antpsyct_GE65_Bene_Suprsn_Flag": {
+        "": 469162,
+        "*": 818292
+      },
+      "Antpsyct_GE65_Sprsn_Flag": {
+        "": 810279,
+        "*": 477175
+      },
+      "Brnd_Sprsn_Flag": {
+        "": 725602,
+        "#": 214199,
+        "*": 347653
+      },
+      "GE65_Bene_Sprsn_Flag": {
+        "": 681083,
+        "#": 403671,
+        "*": 202700
+      },
+      "GE65_Sprsn_Flag": {
+        "": 984828,
+        "#": 258753,
+        "*": 43873
+      },
+      "Gnrc_Sprsn_Flag": {
+        "": 1256439,
+        "#": 3575,
+        "*": 27440
+      },
+      "LIS_Sprsn_Flag": {
+        "": 1016567,
+        "#": 62201,
+        "*": 208686
+      },
+      "MAPD_Sprsn_Flag": {
+        "": 1059914,
+        "#": 83371,
+        "*": 144169
+      },
+      "NonLIS_Sprsn_Flag": {
+        "": 1016567,
+        "#": 175856,
+        "*": 95031
+      },
+      "Othr_Sprsn_Flag": {
+        "": 729618,
+        "#": 297065,
+        "*": 260771
+      },
+      "PDP_Sprsn_Flag": {
+        "": 1059914,
+        "#": 100047,
+        "*": 127493
+      }
+    },
+    "zip_field_lengths": {
+      "0": 51,
+      "5": 1287403
+    }
+  },
+  "dated_metadata": {
+    "address": "https://data.cms.gov/data-api/v1/dataset-resources/838f7a4c-0423-4370-8227-588ce9b94b93",
+    "catalog_modified": "2026-08-03",
+    "receipt_path": "access_test/row_18/research_20261203T022819Z-35c5d659_70da8b8920f1/evidence/resources-2021.json",
+    "retrieved_utc": "2026-12-03T02:41:33.424495+00:00",
+    "sha256": "2f0c0b9a2569a40140c443389d2e00659df166a2ffdf5cccca1b0167bc4c8d0c"
+  },
+  "file_bytes": 694392872,
+  "file_name": "mup_dpr_ry23_p04_v20_dy21_npi.csv",
+  "manual_steps": "none",
+  "native_geography": "prescriber address",
+  "native_time_step": "annual",
+  "notes": "Source: Centers for Medicare & Medicaid Services. No endorsement implied. Data year is not publication year. Coverage follows the dated CMS distribution; the CSV has no independent row-level time field. Native address, blanks, flags and zeros are unchanged.",
+  "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/first-2025-12-part-d-prescribers/mup_dpr_ry23_p04_v20_dy21_npi.csv",
+  "publication_status": "published Release asset",
+  "release": "Medicare Part D Prescribers - by Provider 2021",
+  "request": "GET; no query; identity encoding",
+  "retrieved_utc": "2026-12-10T00:23:08.317996+00:00",
+  "sha256": "9ccbfd11051d8223a3b8273295a4f7f9df7371313c45f79b3ec024d32236ca2c",
+  "snapshot": "first-2025-12",
+  "source_address": "https://data.cms.gov/sites/default/files/2026-08/a8cb773f-4a79-42de-b7ad-83da254416bf/mup_dpr_ry23_p04_v20_dy21_npi.csv",
+  "source_name": "CMS Medicare Part D prescribers",
+  "source_row": 18,
+  "status_in_source": "not stated",
+  "terms_file": [
+    {
+      "accepted": false,
+      "path": "access_test/row_16/evidence/legacy-catalog.txt",
+      "sha256": "65f01ebf4e634d2b81b8f4f178d4d2716a6442a8eacec013efbad22bfdedad78"
+    },
+    {
+      "accepted": false,
+      "path": "access_test/row_16/evidence/api-faq.txt",
+      "sha256": "e252f0c5f8b62d73b3c0929a0264e8c5a4a3cdef0c0ced0be42d70b3d5298153"
+    },
+    {
+      "accepted": false,
+      "path": "access_test/row_16/evidence/works-current.txt",
+      "sha256": "b70ac3de52031e945744df6d12fa064043584fc3d2e74877dec9bdaa992bfa38"
+    },
+    {
+      "accepted": false,
+      "path": "access_test/row_16/evidence/data-robots-final.txt",
+      "sha256": "89c4d30482ff249f0b0ac36f58a58d99059c615da6d4b840d13bca109daf2b5d"
+    }
+  ],
+  "validation": "CMS advertised byte count, streaming and readback SHA-256 equality, distinct original, full strict CSV parse, unique ten-digit NPIs, text geography and suppression profiles, credential screening during GET",
+  "asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/first-2025-12-part-d-prescribers/mup_dpr_ry23_p04_v20_dy21_npi.csv",
+  "release_asset_id": 857962486,
+  "release_published_utc": "2026-12-09T18:41:39Z",
+  "staging_path": "first-2025-12/part-d-prescribers/mup_dpr_ry23_p04_v20_dy21_npi.csv"
+}

@@ -39,7 +39,7 @@ def index_snapshot(label):
                 if 'drive_file_id' in sidecar:
                     verify_drive_original(sidecar, metadata)
                 elif 'release_asset_id' in sidecar:
-                    verify_release_original(sidecar, metadata)
+                    verify_release_original(sidecar, metadata, entry)
                 elif 'packed_original' in sidecar:
                     verify_member(sidecar, metadata)
                 elif 'ordered_parts' in sidecar:

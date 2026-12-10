@@ -95,7 +95,13 @@
     "address-2024/part-009.jsonl.gz": "4574ffb54d2aa08d0d37d2c2d19d1b1540aaac599a13110af8011537c7020fe1",
     "address-2024/part-010.jsonl.gz": "36bab3284d6b4ab0f22fe0417f3683881eaf2a45631e94a194ffa854aabf99dd",
     "address-2024/part-011.jsonl.gz": "c2988d0a658dfbe9c5960474969b50c2d68fff5e8dc5ec67a6d92c8fc68d8146",
-    "address-2024/part-012.jsonl.gz": "1d07ea46153f85df4003069b851f04daf40c8c27e70a9edfd605509c9753a946"
+    "address-2024/part-012.jsonl.gz": "1d07ea46153f85df4003069b851f04daf40c8c27e70a9edfd605509c9753a946",
+    "mup_dpr_ry22_p04_v20_dy20_npi.csv.sidecar.json": "f9ba69f85acea99b9943532d81a9eba45161ef447996fefac623cba0081b4ba6",
+    "mup_dpr_ry23_p04_v20_dy21_npi.csv.sidecar.json": "c3607c2ef05585c64722f3a8b12aa1148f90b0e70516231a42ddef1d86c75a9b",
+    "mup_dpr_ry24_p04_v20_dy22_npi.csv.sidecar.json": "ffb67eae3c23d66b418b489cba9ffc4e5aec50fbbef11454251ff532991f34bc",
+    "mup_dpr_ry25_p04_v20_dy23_npi.csv.sidecar.json": "99eb6f4f0e5bbe51008c262fe76570c947720176dcecc6bbc81034cbc60db812",
+    "mup_dpr_ry26_p04_v20_dy24_npi.csv.sidecar.json": "be215522e04d917607530c8a7b5a95cf378184a9e20ebc8879b89433a68c9e60",
+    "public-release-verification.json": "e27b018feead57b8a82143889185ae429ff1fd5c982b029c0a4361c7f9210239"
   },
   "external_originals": {
     "mup_dpr_ry21_p04_v20_dy17_npi.csv": {
@@ -111,6 +117,41 @@
       "file_bytes": 652962830,
       "sha256": "45df94324257e77b3b6e3f68a6b3d5dfe3110af09b21bd1e1dbb59716dfb974a",
       "source_address": "https://data.cms.gov/sites/default/files/2026-08/a4b0ff0a-f869-4a51-9dce-59a5b018a609/mup_dpr_ry21_p04_v20_dy18_npi.csv"
+    },
+    "mup_dpr_ry22_p04_v20_dy20_npi.csv": {
+      "release_asset_id": 857962059,
+      "asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/first-2025-12-part-d-prescribers/mup_dpr_ry22_p04_v20_dy20_npi.csv",
+      "file_bytes": 675822659,
+      "sha256": "46cee933e33cd5b2503f2c8a47bd28b5ca11318f6de1d1d59134bbbd39dc9198",
+      "source_address": "https://data.cms.gov/sites/default/files/2026-08/0df99eb3-9bfe-46ac-8dd0-c5e700781aae/mup_dpr_ry22_p04_v20_dy20_npi.csv"
+    },
+    "mup_dpr_ry23_p04_v20_dy21_npi.csv": {
+      "release_asset_id": 857962486,
+      "asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/first-2025-12-part-d-prescribers/mup_dpr_ry23_p04_v20_dy21_npi.csv",
+      "file_bytes": 694392872,
+      "sha256": "9ccbfd11051d8223a3b8273295a4f7f9df7371313c45f79b3ec024d32236ca2c",
+      "source_address": "https://data.cms.gov/sites/default/files/2026-08/a8cb773f-4a79-42de-b7ad-83da254416bf/mup_dpr_ry23_p04_v20_dy21_npi.csv"
+    },
+    "mup_dpr_ry24_p04_v20_dy22_npi.csv": {
+      "release_asset_id": 857963269,
+      "asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/first-2025-12-part-d-prescribers/mup_dpr_ry24_p04_v20_dy22_npi.csv",
+      "file_bytes": 737566989,
+      "sha256": "e2d46a8edcd402216aa7542d1e2ef949381a1a453d8afe52e23589185209c336",
+      "source_address": "https://data.cms.gov/sites/default/files/2026-08/0cdbfc0d-257d-4eb0-bcc8-71e5462ec320/mup_dpr_ry24_p04_v20_dy22_npi.csv"
+    },
+    "mup_dpr_ry25_p04_v20_dy23_npi.csv": {
+      "release_asset_id": 857963660,
+      "asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/first-2025-12-part-d-prescribers/mup_dpr_ry25_p04_v20_dy23_npi.csv",
+      "file_bytes": 761185821,
+      "sha256": "77131e6d82b4c6ed913d9f1eb2c030e196b68dfc4478629c3675386b2f5c4b37",
+      "source_address": "https://data.cms.gov/sites/default/files/2026-08/7f74c86e-ca81-4255-8951-3275c4361241/mup_dpr_ry25_p04_v20_dy23_npi.csv"
+    },
+    "mup_dpr_ry26_p04_v20_dy24_npi.csv": {
+      "release_asset_id": 857964428,
+      "asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/first-2025-12-part-d-prescribers/mup_dpr_ry26_p04_v20_dy24_npi.csv",
+      "file_bytes": 786130236,
+      "sha256": "5fbaf1a24f5c54bfd61719f7910fe6cc31cefc388ba9e3159d611f1810e30166",
+      "source_address": "https://data.cms.gov/sites/default/files/2026-08/373e45e5-33ec-452c-9302-a4bdbc203459/mup_dpr_ry26_p04_v20_dy24_npi.csv"
     }
   }
 }

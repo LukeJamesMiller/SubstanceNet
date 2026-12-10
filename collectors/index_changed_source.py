@@ -39,7 +39,7 @@ def index(label, row):
             if 'drive_file_id' in receipt:
                 verify_drive_original(receipt, source)
             elif 'release_asset_id' in receipt:
-                verify_release_original(receipt, source)
+                verify_release_original(receipt, source, destination)
             elif 'packed_original' in receipt:
                 verify_member(receipt, source)
             elif 'ordered_parts' in receipt:
