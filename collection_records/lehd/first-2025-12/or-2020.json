@@ -1,0 +1,518 @@
+[
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/or/od/or_od_aux_JT00_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-10T01:44:07.724834+00:00",
+    "sha256": "23d6c491954709aebfdfd56d6b98d80a33bdbd1dc2680eef6d90c4df25f457a4",
+    "file_name": "or_od_aux_JT00_2020.csv.gz",
+    "file_bytes": 894249,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nOR (Oregon)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "493ea90d9e9e61ddecfaa661c18b96f5313e0920"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 06:21:27 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/or/od/or_od_aux_JT00_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-10T01:44:05.725135+00:00",
+    "publisher_checksum_file_sha256": "1532d6ca1d3151fbc5a639a08be4262f70c02648e8d1b1d2e7ae2cc1568962a8",
+    "publisher_checksum_decompressed_sha256": "0e001fc8911c5377609dbec1e3f7ac0afaedda33c75144073317e3fb835195ae",
+    "block_pair_records": 124973,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/or_od_aux_JT00_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/or/od/or_od_aux_JT01_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-10T01:44:11.725106+00:00",
+    "sha256": "7d1f918f60ed09a4d6c8447e762aa96428b1da2f46c94afb1881f3746b39e4e6",
+    "file_name": "or_od_aux_JT01_2020.csv.gz",
+    "file_bytes": 839409,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nOR (Oregon)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "493ea90d9e9e61ddecfaa661c18b96f5313e0920"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 06:21:31 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/or/od/or_od_aux_JT01_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-10T01:44:10.322436+00:00",
+    "publisher_checksum_file_sha256": "5babc6aa0d538f9a364468d5f5e5e3b8c5d4fb803fad17f4d1fffec05924b11e",
+    "publisher_checksum_decompressed_sha256": "45f4120cc5da4f6db32e50d0a7ad85290c254c2c48812bbe4980275a31aa18aa",
+    "block_pair_records": 117437,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/or_od_aux_JT01_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/or/od/or_od_aux_JT02_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-10T01:44:15.725680+00:00",
+    "sha256": "1db0e43ac038524806105704fe672e9e9120987d044b7c77a24fa714b473b3e2",
+    "file_name": "or_od_aux_JT02_2020.csv.gz",
+    "file_bytes": 805859,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nOR (Oregon)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "493ea90d9e9e61ddecfaa661c18b96f5313e0920"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 06:21:35 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/or/od/or_od_aux_JT02_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-10T01:44:14.122257+00:00",
+    "publisher_checksum_file_sha256": "04bec83acbc04fd2e996bbb1f2f8062e9ab502c5ec0395b6bc979cfbfb747264",
+    "publisher_checksum_decompressed_sha256": "4d81a873ccb7e54aae4122074b1f3ecc9a77ec122d757ee8b62a8a1d27b6ef37",
+    "block_pair_records": 111739,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/or_od_aux_JT02_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/or/od/or_od_aux_JT03_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-10T01:44:19.724165+00:00",
+    "sha256": "6c5588993e02c6d2d136ac60540d285ddd05ca205afc8153e349852a58351c71",
+    "file_name": "or_od_aux_JT03_2020.csv.gz",
+    "file_bytes": 754468,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nOR (Oregon)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "493ea90d9e9e61ddecfaa661c18b96f5313e0920"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 06:21:39 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/or/od/or_od_aux_JT03_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-10T01:44:18.196180+00:00",
+    "publisher_checksum_file_sha256": "7c651d54b463a95f4f53132b7741a3cc679efca2f230ad47316f21c5663bf00a",
+    "publisher_checksum_decompressed_sha256": "c4498097f22a41d06831241068a1cfc37eb3c403be20406172f7d13e6ea2ec99",
+    "block_pair_records": 104711,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/or_od_aux_JT03_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/or/od/or_od_aux_JT04_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-10T01:44:23.725729+00:00",
+    "sha256": "a4ff07b149044303a76f3271ec3f0b9e5ed6707e745338c7f32a7010477b0f60",
+    "file_name": "or_od_aux_JT04_2020.csv.gz",
+    "file_bytes": 10487,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nOR (Oregon)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "493ea90d9e9e61ddecfaa661c18b96f5313e0920"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 06:21:39 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/or/od/or_od_aux_JT04_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-10T01:44:22.033128+00:00",
+    "publisher_checksum_file_sha256": "c1a40528f918f07b3ebef91558a18ae54ff5bb11d7d27c7b8ff9f2465acbeb2d",
+    "publisher_checksum_decompressed_sha256": "a14a4d3c2442ea449e8477d5d458c8dc337a838891f0e730caf5b66b8bad8415",
+    "block_pair_records": 1427,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/or_od_aux_JT04_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/or/od/or_od_aux_JT05_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-10T01:44:27.725013+00:00",
+    "sha256": "5d2d9a5a37fd09cd4628ea04d6df84592e69aa1cbca3effd58dc8d02134dca99",
+    "file_name": "or_od_aux_JT05_2020.csv.gz",
+    "file_bytes": 10399,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nOR (Oregon)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "493ea90d9e9e61ddecfaa661c18b96f5313e0920"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 06:21:39 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/or/od/or_od_aux_JT05_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-10T01:44:25.733555+00:00",
+    "publisher_checksum_file_sha256": "5e97ccb5921276be7a2d74ace73268b37c435e27670aa9cdef4a4a898771e84c",
+    "publisher_checksum_decompressed_sha256": "cfe5eb6a99d9c95195c5344ff5681c4f1af6224748fa0844035a3bc1a2b2e77d",
+    "block_pair_records": 1413,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/or_od_aux_JT05_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/or/od/or_od_main_JT00_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-10T01:44:31.900234+00:00",
+    "sha256": "abd973c56aaf665ed39d1d8bd6c2667618ceecb9fb487caec0466acbf1ccd800",
+    "file_name": "or_od_main_JT00_2020.csv.gz",
+    "file_bytes": 9214943,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nOR (Oregon)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "493ea90d9e9e61ddecfaa661c18b96f5313e0920"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 06:22:34 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/or/od/or_od_main_JT00_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-10T01:44:29.731574+00:00",
+    "publisher_checksum_file_sha256": "86ddde59e3a2e9f434c7e666aa54b6713b419c848f2eb93465f5a27884e77f7b",
+    "publisher_checksum_decompressed_sha256": "f944ed7d9f978feb381b948c56f020c28e5abda1b201f6b60869eb18b177e944",
+    "block_pair_records": 1568051,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/or_od_main_JT00_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/or/od/or_od_main_JT01_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-10T01:44:37.583332+00:00",
+    "sha256": "4e5456fee2c10fdee4690239218d590877af36bc6c4ec634626d65f7b8995901",
+    "file_name": "or_od_main_JT01_2020.csv.gz",
+    "file_bytes": 8699680,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nOR (Oregon)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "493ea90d9e9e61ddecfaa661c18b96f5313e0920"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 06:23:25 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/or/od/or_od_main_JT01_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-10T01:44:37.537391+00:00",
+    "publisher_checksum_file_sha256": "0575dd4168f8445e68dcc0dc4aed287d09d49876587da4ee7d350d0c817c18a4",
+    "publisher_checksum_decompressed_sha256": "6a8fecae9cb20660a84cd74e172d14d504e473bfaf3fcfeb37d8f1faaba5dd39",
+    "block_pair_records": 1480563,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/or_od_main_JT01_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/or/od/or_od_main_JT02_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-10T01:44:43.066807+00:00",
+    "sha256": "dec40a05a972e329c30a9a795bc282d8701ac4480131b760c704c5173929e753",
+    "file_name": "or_od_main_JT02_2020.csv.gz",
+    "file_bytes": 8096200,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nOR (Oregon)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "493ea90d9e9e61ddecfaa661c18b96f5313e0920"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 06:24:12 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/or/od/or_od_main_JT02_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-10T01:44:43.017311+00:00",
+    "publisher_checksum_file_sha256": "a58d55cc7b8ba42731023f3f12e497cd076e60b7d2102e7c4a5b3c41ee7ef701",
+    "publisher_checksum_decompressed_sha256": "d2249b9a6fda2732874d31cec8ea5ed01226ce1edfaf4d2a8841253d7397a1f8",
+    "block_pair_records": 1360537,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/or_od_main_JT02_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/or/od/or_od_main_JT03_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-10T01:44:48.230811+00:00",
+    "sha256": "afcffaab31ff0aa10ca7a914d40916a14721648358e8579d06a9f12bfcec191a",
+    "file_name": "or_od_main_JT03_2020.csv.gz",
+    "file_bytes": 7619861,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nOR (Oregon)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "493ea90d9e9e61ddecfaa661c18b96f5313e0920"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 06:24:57 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/or/od/or_od_main_JT03_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-10T01:44:48.184151+00:00",
+    "publisher_checksum_file_sha256": "7a001cd25269ce012a4b418bd43255c2920df3deaaaf6d9f348c8019ad93d622",
+    "publisher_checksum_decompressed_sha256": "77fb3354452bca1d949d8184b2b747e167ac9ca2438deac915ef7873bbc5ee36",
+    "block_pair_records": 1279408,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/or_od_main_JT03_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/or/od/or_od_main_JT04_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-10T01:44:53.604994+00:00",
+    "sha256": "41b95f2a9fb7e26f1efa0266817e44d0f27768eeeb3045f34532abdc1fae8415",
+    "file_name": "or_od_main_JT04_2020.csv.gz",
+    "file_bytes": 70108,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nOR (Oregon)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "493ea90d9e9e61ddecfaa661c18b96f5313e0920"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 06:24:57 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/or/od/or_od_main_JT04_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-10T01:44:53.553184+00:00",
+    "publisher_checksum_file_sha256": "f70014d011f444034edba7d63faeca481dcb39285d687d3afe359454f52fb2cd",
+    "publisher_checksum_decompressed_sha256": "5b35b8fef40524caa1bd850e9dbc277ce56d2a9c3efb933ce7f3703b07f78ac2",
+    "block_pair_records": 12458,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/or_od_main_JT04_2020.csv.gz"
+  },
+  {
+    "source_row": 56,
+    "source_name": "LEHD origin-destination files",
+    "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/or/od/or_od_main_JT05_2020.csv.gz",
+    "request": "GET, Accept-Encoding: identity; no query",
+    "retrieved_utc": "2026-12-10T01:44:57.601366+00:00",
+    "sha256": "281a24edb68394f6577326282dac9b153221c4aef8ea37b3de58505660a6c830",
+    "file_name": "or_od_main_JT05_2020.csv.gz",
+    "file_bytes": 69551,
+    "release": "LEHD Origin-Destination Employment Statistics (LODES)\nOR (Oregon)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+    "status_in_source": "not stated",
+    "terms_file": {
+      "https://lehd.ces.census.gov/data/": {
+        "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+        "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+        "accepted": false
+      },
+      "https://www.census.gov/about/policies/open-gov.html": {
+        "path": "access_test/row_04/evidence/open-gov.html",
+        "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+        "accepted": false
+      }
+    },
+    "native_geography": "directed census tabulation block pair",
+    "native_time_step": "annual",
+    "coverage_start": "2020-01-01",
+    "coverage_end": "2020-12-31",
+    "collector": {
+      "name": "transfer_draft.py",
+      "commit": "493ea90d9e9e61ddecfaa661c18b96f5313e0920"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+    "last_modified": "Fri, 31 Mar 2023 06:24:57 GMT",
+    "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/or/od/or_od_main_JT05_2020.csv.sha256sum",
+    "publisher_checksum_retrieved_utc": "2026-12-10T01:44:55.647986+00:00",
+    "publisher_checksum_file_sha256": "2429a6133800469c20a1abd624627fc9649c898599a3c1593c87e652f1d621b1",
+    "publisher_checksum_decompressed_sha256": "6dcff4ea65626ed6993ff995d7bb530568d14cfa5cfacb64700c057b6ce5b1d8",
+    "block_pair_records": 12351,
+    "publication_status": "staged only",
+    "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/or_od_main_JT05_2020.csv.gz"
+  }
+]
