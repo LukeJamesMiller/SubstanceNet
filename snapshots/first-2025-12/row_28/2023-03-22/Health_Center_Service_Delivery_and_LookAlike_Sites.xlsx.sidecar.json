@@ -1,0 +1,27 @@
+{
+  "source_row": 28,
+  "source_name": "HRSA health center sites",
+  "source_address": "https://web.archive.org/web/20230322140549id_/https://data.hrsa.gov/DataDownload/DD_Files/Health_Center_Service_Delivery_and_LookAlike_Sites.xlsx",
+  "request": "GET; no form values",
+  "retrieved_utc": "2026-12-10T04:14:18.652846+00:00",
+  "sha256": "bb3ae2f32747a2444c8a23dd8a339c2483f9d99e5e693049ed782ffb4411f9c7",
+  "file_name": "2023-03-22/Health_Center_Service_Delivery_and_LookAlike_Sites.xlsx",
+  "file_bytes": 5569928,
+  "release": "Warehouse refresh 2023-03-22",
+  "status_in_source": "not stated",
+  "terms_file": {
+    "access_test/row_27/research_20261203T022819Z-35c5d659_5e9d2f028225/evidence/download-index.sanitized.body": "3d0ff1e91d58a0da0cebe626413dda113f62593e153334fb357623f423cc454e",
+    "collection_records/hrsa-sites/archive-recovery/ia-terms-metadata-response.json": "b4bceb2d384b79ca841dbf8a0911ca8afbb8fd90838cc1bd721ba8549d97f1ed"
+  },
+  "terms_acceptance": "Q-041; owner accepted archive access conditions",
+  "native_geography": "site address",
+  "native_time_step": "as of warehouse refresh",
+  "coverage_start": "2023-03-22",
+  "coverage_end": "2023-03-22",
+  "collector": "recover_batch.py and build_registration.py; reuses collectors/recover_hrsa_site_years.py",
+  "snapshot": "first-2025-12",
+  "manual_steps": "None",
+  "notes": "HRSA Bureau of Primary Health Care. Recovered through Internet Archive.",
+  "capture_utc": "Wed, 22 Mar 2023 14:05:49 GMT",
+  "publisher_address": "https://data.hrsa.gov/DataDownload/DD_Files/Health_Center_Service_Delivery_and_LookAlike_Sites.xlsx"
+}
