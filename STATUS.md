@@ -140,22 +140,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T035626Z-e35f6cf5
-- **Updated (UTC):** 2026-12-10T04:20:05.741924+00:00
-- **Completed work units:** 9
+- **Updated (UTC):** 2026-12-10T04:23:34.601661+00:00
+- **Completed work units:** 10
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 9 includes this checkpoint. Earlier publication operations: 9.
+- **Ordinary work published:** The normal checked publication for unit 10 includes this checkpoint. Earlier publication operations: 10.
 - **Run report path:** results/20261210T035626Z-e35f6cf5.md
-- **Run API estimate:** $13.484062
-- **Project API estimate:** $528.631906
+- **Run API estimate:** $14.759032
+- **Project API estimate:** $529.906876
 
 **Reason**
 
-All 600 published 2017 LEHD originals now have verified derived tables. The final batch added 202,447,564 native block-pair records from 262 originals, bringing the edition to 468,073,719 records in 1,295 Parquet parts. All reconstructed CSV hashes matched Census checksums, and the derived-table roster matched all 600 source sidecars. Committed as 82e7e102. No owner action is required.
+Registered two HRSA health center site inventories: 16,773 sites on March 22, 2023, and 17,798 on May 31, 2024. All 61 native site fields and both data dictionaries reconstructed without value changes. All 24 files in the updated row 28 index passed verification. Commit: 37bf59eb. Five inventory dates are now verified across 2021–2025; they do not establish continuous coverage. No action is required from Luke.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $85.841028.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $85.240968.
 
 **Next action**
 
-Verify permanent publication before reclaiming 2017 processing copies. The first 300 published 2018 LEHD originals are queued for parsing; review independent production results as they finish.
+Screen the remaining historical leads for 2017–2020 HRSA site inventories. Review the finished HIDTA search and incoming production results, including the FBI parser repair and CMS release checks.
 
 <!-- substancenet-supervisor-status:end -->
