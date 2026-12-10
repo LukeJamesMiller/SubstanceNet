@@ -1,10 +1,28 @@
 # SubstanceNet execution update
 
-Version: `2026-12-execution-3`
+Version: `2026-12-execution-4`
 
 This update replaces the paid coordinator loop for routine work with a deterministic queue. It targets the existing `first-2025-12` snapshot and Droplet layout.
 
-## API and source recovery update
+## Timeout and transport recovery update
+
+This version addresses the reported D77 monthly timeout and its shared recovery hold. Offline preparation resolves a recorded terminal timeout against the original query before replacing unfinished monthly requests with smaller windows. The combined drug/alcohol series uses one month per request; the other approved drug and suicide series use at most two months. Years, outcomes, fields, suppression settings and successful originals are preserved. The completed annual 2017 collection is reused.
+
+The preparation command makes one local commit containing only `collection_records/wonder/job-plan.json`. It performs no CDC request, data download, model call or Git push. It refuses to run while the supervisor or WONDER collector holds its lock. A private journal allows preparation to resume if interrupted between saving and committing the plan.
+
+Each exact query has at most two eligible timeout attempts across restarts. A terminal timeout is recorded before its active claim is cleared; saved receipts and partial bytes remain. An exhausted or rejected query stays incomplete while later independent queries can proceed. Access denials, conflicting completed evidence and unrecognized attempts retain a diagnostic hold. Publisher pacing and 429 cooldowns remain in effect. Query fingerprints prevent a queued task from silently using a changed date window.
+
+More monthly tasks mean smaller requests covering the same observations. The pending D77 plan changes from 10 monthly requests to 60 when all original monthly windows are still unfinished; already completed queries are protected.
+
+GitHub metadata reads retry transient failures with 5-, 15- and 30-second backoff. A failed Release creation, upload or publication is reconciled against GitHub before another mutation. An accepted upload is reused even when its response was lost. A zero-byte `starter` asset in the intended draft can be recorded, removed and replaced once; completed or nonempty assets are preserved. GitHub documents this specific empty-asset condition after an upload HTTP 502. Repeated service failure leaves a publication error with the completed local work intact.
+
+The FBI adapter now distinguishes accepted robots responses, a denial at the shared broker, and a denial for one object. It reclassifies an old global hold from its saved receipts. One failed signed object link can be refreshed through the existing official broker within the original acquisition attempt limit. A persistent object denial holds that object; an actual shared broker denial retains its shared hold. The posted Tennessee error alone does not identify which case occurred.
+
+The California encoding failure is handled during ordinary CSV parsing. Valid UTF-8 cells are unchanged. An invalid projected cell uses a strict reversible CP1252 fallback, recorded as a fallback rather than a declared source encoding. Undecodable bytes in unused columns do not abort the useful records. Undefined fallback bytes produce a specific member/row/field diagnostic. No additional archive scan is required and original ZIP bytes remain unchanged.
+
+FCC now permits five lifetime transfer attempts, counting the three already saved. Its socket idle timeout is 180 seconds. Transport failures receive persistent cooldowns of 5, 10, 20 and 30 minutes, measured from the failed attempt, with a progress message every 30 seconds. The reported file therefore has two additional attempts. Completed transfers are reused; partial gzip responses are retained and are never joined or resumed with a byte range. Access denials and size/schema failures are not transport retries. The final error includes the underlying failure and saved byte count.
+
+## Earlier API and source recovery fixes
 
 This version fixes the observed API 400 on `input[2].async_` and the D77 2017 export rejected for a literal `Missing` death value.
 
@@ -16,7 +34,7 @@ This version fixes the observed API 400 on `input[2].async_` and the D77 2017 ex
 - New GitHub Releases target a commit read from GitHub's `main` reference. They no longer target a local checkpoint that may still be queued for publication. Existing drafts and uploaded assets are reused. An `already_exists` response triggers one targeted reconciliation; other validation errors retain their field/code details in the task error and `release-api-last-error.json` without exposing credentials.
 - FBI archives no longer require a README or one fixed container name. Native drug observations survive missing or ambiguous reference context, with explicit flags and nullable derived fields. No candidate join is guessed and no observation is multiplied. The original native cells and ZIP remain unchanged. Existing complete derivatives are reused.
 - ACS 2017–2020 sequence readers open the state ZIPs inside the national TAR/ZIP. They retain separate estimate and margin members and nested member provenance. Stored state ZIPs are accessed through bounded byte views; directory profiling does not rescan their full payloads.
-- An interrupted FCC gzip transfer is preserved with its receipt, then retried with a fresh full GET. Three total attempts, including saved failures, are allowed per source across restarts. Completed transfers are reused; publisher cooldowns and free-space reserves remain in effect.
+- An interrupted FCC gzip transfer is preserved with its receipt, then retried with a fresh full GET. The current five-attempt limit includes saved failures across restarts. Completed transfers are reused; publisher cooldowns and free-space reserves remain in effect.
 
 The reported GitHub 422 messages did not retain their response bodies, so they do not establish the exact cause of every rejected request. The unpublished-local-commit defect is corrected and subsequent API failures report the actual validation field/code. No live Release operation was performed to test the update.
 
@@ -27,7 +45,7 @@ No blanket `--retry-development`, `--retry-failed`, control-file deletion or spe
 This version fixes the WONDER monthly parser and starts bounded repairs during execution instead of waiting for the entire queue to finish.
 
 - Monthly population, rate and confidence-interval fields preserve both `Not Applicable` and `Not Available`. Death counts, zero counts and suppression markers remain unchanged.
-- The earlier execution-2 update changed the WONDER monthly parser revision. This execution-3 update also changes corrected source preparation revisions. Registered outputs remain excluded from collection, and completed private parsing/transfer receipts are reused. A blanket `--retry-failed` is not required.
+- The earlier execution-2 update changed the WONDER monthly parser revision. This update also changes corrected source preparation revisions. Registered outputs remain excluded from collection, and completed private parsing/transfer receipts are reused. A blanket `--retry-failed` is not required.
 - New failures and saved failures are considered before further queued work launches. A repair starts when no repository-writing command is active. Already-running private downloads/processes continue; new dispatch and repository registration wait for the bounded repair callback.
 - Shared failures are grouped. At most three repair packets run per launch, with at most twelve model calls each, within the existing total call and spending limits. Unchanged failure causes are recorded across launches and are not repeatedly billed. Access denials and publisher cooldowns remain recorded holds.
 - A successful repair must yield a tested, committed change to an executable command definition. Only corrected failed or unstarted tasks are rescheduled. Active and successful task definitions remain unchanged.
@@ -64,20 +82,30 @@ The package is on the update branch. Merging that branch is not necessary to ins
 ```bash
 python3 -m zipfile -e \
   ~/SubstanceNet_Execution_Update.zip \
-  ~/substancenet-execution-update-v3
+  ~/substancenet-execution-update-v4
 ```
 
 ### 3. Install alongside the current runtime
 
 ```bash
-python3 ~/substancenet-execution-update-v3/install_execution_update.py \
+python3 ~/substancenet-execution-update-v4/install_execution_update.py \
   --runtime ~/substancenet-runtime \
   --repo ~/SubstanceNet
 ```
 
 The installer validates and compiles the package. It preserves the old supervisor, its local patches, the environment, the repository, and the spending ledger. Replacements of the new execution modules receive local backups. It does not require an exact hash of the old supervisor.
 
-### 4. Start the new entry point
+### 4. Prepare the smaller D77 monthly requests
+
+```bash
+~/wonder-browser/bin/python -B \
+  ~/substancenet-runtime/adapters/wonder_d77_pipeline.py prepare \
+  --repo ~/SubstanceNet
+```
+
+Run this after stopping the agent and installing the update. It preserves completed annual and monthly work and resolves eligible saved terminal timeouts locally. A repeat preparation is a no-op. If it reports a specific held receipt, retain that diagnostic; do not remove the control file.
+
+### 5. Start the new entry point
 
 ```bash
 cd ~/substancenet-runtime
@@ -148,7 +176,7 @@ cd ~/substancenet-runtime
 .venv/bin/python substancenet_run.py --repo ~/SubstanceNet --stop
 ```
 
-Ctrl+C in its running terminal also stops it. The stop command does not signal the legacy supervisor. Resume using installation step 4. Successful tasks are skipped. `--retry-failed` explicitly retries failed deterministic commands; it does not remove publisher cooldowns or pending WONDER claims.
+Ctrl+C in its running terminal also stops it. The stop command does not signal the legacy supervisor. Resume using installation step 5. Successful tasks are skipped. `--retry-failed` explicitly retries failed deterministic commands; it does not remove publisher cooldowns or pending WONDER claims.
 
 `STATUS.md` becomes a compact current report. Previous contents are archived once under `docs/history/`. Source coverage remains in `collection_records/PROGRESS.md`; full details remain in `results/` and private runtime records. Default `--status` is a short live report; `--console-format json` returns machine-readable details.
 
@@ -174,7 +202,9 @@ The standalone offline check is:
 
 ```bash
 ~/substancenet-parquet/bin/python -m unittest discover \
-  -s ~/substancenet-execution-update/tests -v
+  -s ~/substancenet-execution-update-v4/tests -v
 ```
 
 This check requires no API credentials. The bundled budget fixture is for isolated tests and is never installed over the live budget module.
+
+GitHub behavior references: [Release asset uploads and empty starter assets](https://docs.github.com/en/rest/releases/assets#upload-a-release-asset), [REST API retry and pacing practices](https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api).

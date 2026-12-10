@@ -299,6 +299,66 @@ class FBIContextTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "quantity marker"):
             self.derive()
 
+    def test_projected_non_utf8_label_has_strict_reversible_fallback(self):
+        member = "NIBRS_SUSPECTED_DRUG_TYPE.csv"
+        label = "Native\u00a0label \u2013 source"
+        self.tables[member][0]["suspected_drug_name"] = label
+        raw = self.csv_bytes(member).decode("utf-8").encode("cp1252")
+        self.archive(omitted=(member,), extras=(("KY/" + member, raw),))
+        before = self.original.read_bytes()
+        checks, rows = self.derive()
+        self.assert_native_preserved(rows)
+        self.assertEqual(rows[0]["suspected_drug_name"], label)
+        self.assertEqual(self.original.read_bytes(), before)
+        decoding = checks["csv_decoding"]["KY/" + member]
+        self.assertEqual(decoding["invalid_utf8_cells"], 1)
+        self.assertEqual(decoding["projected_fallback_cells"], 1)
+        self.assertEqual(decoding["projected_fallback_columns"], ["suspected_drug_name"])
+
+    def test_native_fallback_survives_header_read_ahead_and_counts_cells_once(self):
+        member = self.parser.MEMBER
+        self.tables[member][0]["nibrs_suspected_drug_id"] = "d\u00a01"
+        raw = self.csv_bytes(member).decode("utf-8").encode("cp1252")
+        self.archive(omitted=(member,), extras=(("KY/" + member, raw),))
+        checks, rows = self.derive()
+        self.assert_native_preserved(rows)
+        self.assertEqual(checks["csv_decoding"]["KY/" + member]["projected_fallback_cells"], 1)
+
+    def test_invalid_unprojected_cell_does_not_modify_projected_fields(self):
+        member = "agencies.csv"
+        raw = (b"data_year,agency_id,ori,state_postal_abbr,source_agency_label\r\n"
+               b"2018,a1,KY0010000,KY,Example\xa0agency\r\n")
+        self.archive(omitted=(member,), extras=(("KY/" + member, raw),))
+        checks, rows = self.derive()
+        self.assert_native_preserved(rows)
+        self.assertEqual(rows[0]["geo_code"], "KY0010000")
+        decoding = checks["csv_decoding"]["KY/" + member]
+        self.assertEqual(decoding["invalid_utf8_cells"], 1)
+        self.assertEqual(decoding["projected_fallback_cells"], 0)
+
+    def test_valid_utf8_cells_keep_unicode_without_fallback(self):
+        member = "NIBRS_SUSPECTED_DRUG_TYPE.csv"
+        label = "Source \u03b1 \u00e9"
+        self.tables[member][0]["suspected_drug_name"] = label
+        self.archive()
+        checks, rows = self.derive()
+        self.assertEqual(rows[0]["suspected_drug_name"], label)
+        self.assertEqual(checks["csv_decoding"]["KY/" + member]["invalid_utf8_cells"], 0)
+
+    def test_undefined_fallback_byte_is_not_dropped_or_replaced(self):
+        member = "NIBRS_SUSPECTED_DRUG_TYPE.csv"
+        raw = self.csv_bytes(member).replace(b"Native substance label", b"Source\x81label")
+        self.archive(omitted=(member,), extras=(("KY/" + member, raw),))
+        with self.assertRaisesRegex(ValueError, "encoding is unresolved: KY/NIBRS_SUSPECTED_DRUG_TYPE.csv:2:suspected_drug_name"):
+            self.derive()
+
+    def test_invalid_header_byte_has_member_diagnostic(self):
+        member = "NIBRS_PROPERTY.csv"
+        raw = self.csv_bytes(member).replace(b"property_id", b"property\xa0id", 1)
+        self.archive(omitted=(member,), extras=(("KY/" + member, raw),))
+        with self.assertRaisesRegex(ValueError, "Invalid UTF-8 in FBI CSV header: KY/NIBRS_PROPERTY.csv"):
+            self.derive()
+
 
 if __name__ == "__main__":
     unittest.main()

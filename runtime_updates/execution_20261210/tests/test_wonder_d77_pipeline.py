@@ -105,14 +105,22 @@ class D77Tests(unittest.TestCase):
         browser.close.assert_called_once()
 
     def test_finite_plan_requires_terms_before_each_query(self):
-        jobs = [{"job_id": f"D77-2017-test-annual-{i:02}"} for i in (1, 2)]
+        jobs = [dict(job_id=f"D77-2017-{outcome}-annual-01", database="D77", outcome=outcome,
+                     underlying=underlying, multiple_cause=[], group_induced_parent=outcome == "drug-and-alcohol",
+                     frequency="annual", start="2017-01", end="2017-12", measures=ANNUAL_COLUMNS,
+                     release_status="final", state="pending")
+                for outcome, underlying in (("drug-and-alcohol", "A,D1,D2,D3,D4"),
+                                            ("suicide", "Intentional self-harm (suicide)"))]
         plan = adapter.build_tasks(self.base / "repo", "snapshot", self.base / "work", ROOT, jobs)
         self.assertEqual(len(plan["tasks"]), 6)
         queries = [task for task in plan["tasks"] if task["id"] != "wonder-d77-agreement" and not task.get("writes_checkout", False)]
         self.assertEqual(len(queries), 2)
         self.assertTrue(all(task["dependencies"] == ["wonder-d77-agreement-register"] for task in queries))
         self.assertTrue(all(task["resources"] == ["host:wonder"] for task in queries))
-        self.assertTrue(all(task["revision"] == adapter.VERSION for task in queries))
+        for task, job in zip(queries, jobs):
+            fingerprint = adapter.planned_query_fingerprint(job)
+            self.assertEqual(task["revision"], adapter.VERSION + ":" + fingerprint[:16])
+            self.assertEqual(task["argv"][task["argv"].index("--query-fingerprint") + 1], fingerprint)
         self.assertTrue(all(task["revision"] == adapter.AGREEMENT_VERSION for task in plan["tasks"] if task not in queries))
 
     def test_confirmed_missing_marker_is_unavailable_and_original_is_unchanged(self):
@@ -176,31 +184,36 @@ def reference_collectors():
                  for name in ("wonder_batch.py", "wonder_browser.py"))), None)
 
 
+def load_reference_engine(test_case, base):
+    """Load isolated bundled engine modules with every live browser start disabled."""
+    modules = patch.dict(sys.modules)
+    modules.start()
+    test_case.addCleanup(modules.stop)
+    playwright = ModuleType("playwright.sync_api")
+    playwright.TimeoutError = TimeoutError
+    playwright.sync_playwright = Mock(side_effect=AssertionError("Offline test cannot use the browser"))
+    sys.modules["playwright.sync_api"] = playwright
+    directory = reference_collectors()
+    for name in ("wonder_browser", "wonder_batch"):
+        spec = importlib.util.spec_from_file_location(name, directory / (name + ".py"))
+        module = importlib.util.module_from_spec(spec)
+        sys.modules[name] = module
+        spec.loader.exec_module(module)
+    engine = sys.modules["wonder_batch"]
+    engine.WORKSPACES = base / "production-jobs"
+    engine.WORKSPACES.mkdir(mode=0o700)
+    engine.CONTROL = base / "wonder-control"
+    engine.CONTROL.mkdir(mode=0o700)
+    return engine, sys.modules["wonder_browser"]
+
+
 @unittest.skipUnless(reference_collectors(), "Set SUBSTANCENET_REPO to test against the installed WONDER engine")
 class D77RecoveryTests(unittest.TestCase):
     def setUp(self):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         self.base = Path(temporary.name)
-        modules = patch.dict(sys.modules)
-        modules.start()
-        self.addCleanup(modules.stop)
-        playwright = ModuleType("playwright.sync_api")
-        playwright.TimeoutError = TimeoutError
-        playwright.sync_playwright = Mock(side_effect=AssertionError("Offline test cannot use the browser"))
-        sys.modules["playwright.sync_api"] = playwright
-        directory = reference_collectors()
-        for name in ("wonder_browser", "wonder_batch"):
-            spec = importlib.util.spec_from_file_location(name, directory / (name + ".py"))
-            module = importlib.util.module_from_spec(spec)
-            sys.modules[name] = module
-            spec.loader.exec_module(module)
-        self.engine = sys.modules["wonder_batch"]
-        self.browser = sys.modules["wonder_browser"]
-        self.engine.WORKSPACES = self.base / "production-jobs"
-        self.engine.WORKSPACES.mkdir(mode=0o700)
-        self.engine.CONTROL = self.base / "wonder-control"
-        self.engine.CONTROL.mkdir(mode=0o700)
+        self.engine, self.browser = load_reference_engine(self, self.base)
         self.workspace = self.base / "task-workspace"
         self.workspace.mkdir(mode=0o700)
         self.repo = self.base / "repo"

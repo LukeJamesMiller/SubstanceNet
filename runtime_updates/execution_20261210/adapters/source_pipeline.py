@@ -367,12 +367,161 @@ def remember_release(workspace, api_path, release):
     save(path, cache)
 
 
+def create_release_with_recovery(service, transfer, workspace, tag, revision, description):
+    """Reconcile an uncertain create before making one further create attempt."""
+    try:
+        from .release_api import ReleaseAPIError, MUTATION_ATTEMPTS, wait_before_retry
+    except ImportError:
+        from release_api import ReleaseAPIError, MUTATION_ATTEMPTS, wait_before_retry
+    for attempt in range(MUTATION_ATTEMPTS):
+        try:
+            return service.request("POST", transfer.API_PATH + "/releases", {201}, body={
+                "tag_name": tag, "target_commitish": revision, "name": tag, "draft": True,
+                "body": description})
+        except ReleaseAPIError as error:
+            duplicate = error.status == 422 and "already_exists" in error.codes
+            if not duplicate and not error.retryable:
+                raise
+            if error.retryable:
+                wait_before_retry(error, attempt)
+            found = find_release_for_upload(service, transfer.API_PATH, workspace, tag, refresh=True)
+            if found is not None:
+                if found.get("tag_name") != tag or found.get("target_commitish") != revision:
+                    raise RuntimeError("Reconciled Release differs from the intended tag or target; preserve it")
+                return found
+            if duplicate or attempt + 1 == MUTATION_ATTEMPTS:
+                raise
+
+
+def recover_empty_release_asset(service, transfer, workspace, release, tag, path, record, asset, remote):
+    """Remove only a confirmed empty failed upload belonging to this exact job."""
+    try:
+        from .release_api import ReleaseAPIError, MUTATION_ATTEMPTS, wait_before_retry
+    except ImportError:
+        from release_api import ReleaseAPIError, MUTATION_ATTEMPTS, wait_before_retry
+    if (type(release.get("id")) is not int or release["id"] <= 0
+            or release.get("tag_name") != tag or release.get("draft") is not True
+            or path.name != record.get("file_name") or path.stat().st_size != record.get("file_bytes")
+            or record.get("file_bytes", 0) <= 0):
+        raise RuntimeError("Empty Release asset recovery does not match the intended draft and local original")
+    identity = dict(release_id=release["id"], tag=tag, name=path.name,
+                    expected_bytes=record["file_bytes"], expected_sha256=record["sha256"])
+    journal_path = Path(workspace) / "release-recovery" / (
+        str(release["id"]) + "-" + hashlib.sha256(path.name.encode()).hexdigest()[:24] + ".json")
+    journal = read(journal_path) if journal_path.exists() else dict(identity, delete_attempts=0)
+    if any(journal.get(key) != value for key, value in identity.items()):
+        raise RuntimeError("Saved empty-upload recovery belongs to a different original")
+    asset_id = asset.get("id")
+    if (type(asset_id) is not int or asset_id <= 0 or asset.get("name") != path.name
+            or asset.get("state") != "starter" or asset.get("size") != 0):
+        raise RuntimeError("Release asset is not an empty failed upload; existing asset is preserved")
+    if journal.get("empty_asset_id", asset_id) != asset_id:
+        raise RuntimeError("The one empty-upload recovery was already used; transport receipts and the new failed asset are retained")
+    journal.update(empty_asset_id=asset_id, empty_asset_state="starter", empty_asset_bytes=0)
+    # A previous DELETE may have succeeded despite a lost response. Check the
+    # release membership before sending any mutation, including on restart.
+    while True:
+        refreshed = service.list_assets(release)
+        remote.clear()
+        remote.update(refreshed)
+        observed = refreshed.get(path.name)
+        if observed is None:
+            journal["deletion_confirmed"] = True
+            save(journal_path, journal)
+            return None
+        if observed.get("state") == "uploaded":
+            transfer.check_remote(observed, record)
+            journal["completed_asset_reused"] = observed["id"]
+            save(journal_path, journal)
+            return observed
+        if (observed.get("id") != asset_id or observed.get("name") != path.name
+                or observed.get("state") != "starter" or observed.get("size") != 0):
+            raise RuntimeError("Release asset changed during empty-upload recovery; existing asset is preserved")
+        if journal["delete_attempts"] >= MUTATION_ATTEMPTS:
+            raise RuntimeError("Empty-upload deletion attempt limit reached; transport receipts and source original are retained")
+        journal["delete_attempts"] += 1
+        save(journal_path, journal)
+        try:
+            service.request("DELETE", f"{transfer.API_PATH}/releases/assets/{asset_id}", {204, 404})
+        except ReleaseAPIError as error:
+            if not error.retryable:
+                raise
+            wait_before_retry(error, journal["delete_attempts"] - 1)
+        # A successful response also requires a confirming membership read.
+
+
+def upload_asset_with_recovery(service, transfer, workspace, release, tag, path, record, remote):
+    """Reconcile failed uploads and permit one retransmission without clobbering."""
+    try:
+        from .release_api import ReleaseAPIError, MUTATION_ATTEMPTS, wait_before_retry
+    except ImportError:
+        from release_api import ReleaseAPIError, MUTATION_ATTEMPTS, wait_before_retry
+    attempts = MUTATION_ATTEMPTS
+    if path.name in remote:
+        asset = recover_empty_release_asset(service, transfer, workspace, release, tag, path, record,
+                                            remote[path.name], remote)
+        if asset is not None:
+            return asset
+        attempts = 1  # One replacement for this already failed upload.
+    for attempt in range(attempts):
+        try:
+            return service.upload(release, path)
+        except ReleaseAPIError as error:
+            duplicate = error.status == 422 and "already_exists" in error.codes
+            if not duplicate and not error.retryable:
+                raise
+            if error.retryable:
+                wait_before_retry(error, attempt)
+            refreshed = service.list_assets(release)
+            remote.clear()
+            remote.update(refreshed)
+            if path.name in refreshed:
+                asset = refreshed[path.name]
+                if asset.get("state") == "uploaded":
+                    return asset
+                if attempt + 1 == attempts:
+                    raise
+                completed = recover_empty_release_asset(service, transfer, workspace, release, tag, path,
+                                                        record, asset, remote)
+                if completed is not None:
+                    return completed
+            elif duplicate or attempt + 1 == attempts:
+                raise
+
+
+def publish_release_with_recovery(service, transfer, release):
+    """Confirm an uncertain publication before repeating the same draft update."""
+    try:
+        from .release_api import ReleaseAPIError, MUTATION_ATTEMPTS, wait_before_retry
+    except ImportError:
+        from release_api import ReleaseAPIError, MUTATION_ATTEMPTS, wait_before_retry
+    route = f"{transfer.API_PATH}/releases/{int(release['id'])}"
+    for attempt in range(MUTATION_ATTEMPTS):
+        try:
+            service.publish(release)
+        except ReleaseAPIError as error:
+            # Reads already used their bounded retries in the transport. Only
+            # an uncertain PATCH requires a publication-state reconciliation.
+            if error.details.get("method") != "PATCH" or not error.retryable:
+                raise
+            wait_before_retry(error, attempt)
+            observed = service.request("GET", route, {200})
+            if observed.get("id") != release["id"] or observed.get("tag_name") != release["tag_name"]:
+                raise RuntimeError("Release publication lookup changed identity; existing uploads are retained")
+            if observed.get("draft") is False and observed.get("published_at"):
+                return observed
+            if observed.get("draft") is not True or attempt + 1 == MUTATION_ATTEMPTS:
+                raise
+        else:
+            return service.request("GET", route, {200})
+
+
 def publish_originals(args, records, originals, tag, release_description):
     """Resume named uploads. Never overwrite an asset or rewrite its release tag."""
     try:
-        from .release_api import ReleaseAPIError, make_release_service
+        from .release_api import make_release_service
     except ImportError:
-        from release_api import ReleaseAPIError, make_release_service
+        from release_api import make_release_service
     repository_modules(args.repo)
     transfer = importlib.import_module("lehd_origin_destination").transfer
     release_credential()
@@ -392,36 +541,19 @@ def publish_originals(args, records, originals, tag, release_description):
         if release is None:
             revision = release_target_revision(service, transfer.API_PATH)
             service.verify_tag(tag, revision, may_be_absent=True)
-            try:
-                release = service.request("POST", transfer.API_PATH + "/releases", {201}, body={
-                    "tag_name": tag, "target_commitish": revision, "name": tag, "draft": True,
-                    "body": release_description})
-            except ReleaseAPIError as error:
-                if error.status != 422 or "already_exists" not in error.codes:
-                    raise
-                # A previous request can succeed even when its response was lost.
-                # Reconcile this tag once; never overwrite or recreate its assets.
-                release = find_release_for_upload(service, transfer.API_PATH, args.workspace, tag, refresh=True)
-                if release is None:
-                    raise error
+            release = create_release_with_recovery(service, transfer, args.workspace, tag, revision,
+                                                   release_description)
             remember_release(args.workspace, transfer.API_PATH, release)
         save(receipt_path, dict(tag=tag, release_id=release["id"], draft=release["draft"],
                                release_target_commitish=release.get("target_commitish"),
                                assets=receipt.get("assets", {}) if receipt else {}))
         remote = service.list_assets(release)
         for name, record in records.items():
-            if name not in remote:
+            if name not in remote or remote[name].get("state") == "starter":
                 if not release["draft"]:
                     raise RuntimeError("Published release is missing an expected original; do not change its membership automatically")
-                try:
-                    remote[name] = service.upload(release, originals[name])
-                except ReleaseAPIError as error:
-                    if error.status != 422 or "already_exists" not in error.codes:
-                        raise
-                    refreshed = service.list_assets(release)
-                    if name not in refreshed:
-                        raise error
-                    remote.update(refreshed)
+                remote[name] = upload_asset_with_recovery(service, transfer, args.workspace, release, tag,
+                                                         originals[name], record, remote)
             transfer.check_remote(remote[name], record)
             save(receipt_path, dict(tag=tag, release_id=release["id"], draft=release["draft"],
                                    release_target_commitish=release.get("target_commitish"),
@@ -429,8 +561,7 @@ def publish_originals(args, records, originals, tag, release_description):
             print(f"Release {tag}: {name}", flush=True)
         if set(remote) != set(records):
             raise RuntimeError("Release contains an unexpected inventory; preserve it for targeted review")
-        service.publish(release)
-        published = service.request("GET", f"{transfer.API_PATH}/releases/{int(release['id'])}", {200})
+        published = publish_release_with_recovery(service, transfer, release)
         if published.get("draft") is not False or published.get("tag_name") != tag or not published.get("published_at"):
             raise RuntimeError("Release publication was not confirmed; existing uploads are retained")
         remember_release(args.workspace, transfer.API_PATH, published)
@@ -582,14 +713,95 @@ def reclaim_package(repository, candidate, allowed_work_root, logger=None):
     return result
 
 
+def fbi_transport_events(receipt_directory):
+    """Read the broker's safe receipts without exposing signed query strings."""
+    events = []
+    for receipt in Path(receipt_directory).rglob("*.json"):
+        try:
+            event = read(receipt)
+        except (OSError, ValueError):
+            continue
+        if isinstance(event, dict):
+            events.append((receipt.name, event))
+    return events
+
+
+def fbi_accepted_robots_event(event):
+    return (event.get("public_address") in (
+        "https://cde.ucr.cjis.gov/robots.txt",
+        "https://cde-prd-data.s3.us-gov-east-1.amazonaws.com/robots.txt")
+        and event.get("result") == "no_robots_rule_for_checked_paths"
+        and not event.get("error"))
+
+
+def fbi_access_scope(events, key):
+    """Separate an actual broker denial from one object or accepted robots response."""
+    from urllib.parse import parse_qs, urlsplit
+    def broker_event(event):
+        address = urlsplit(event.get("unsigned_broker_request", ""))
+        return (address.scheme == "https" and address.netloc == "cde.ucr.cjis.gov"
+                and address.path == "/LATEST/s3/signedurl" and not address.fragment
+                and parse_qs(address.query) == {"key": [key]})
+    def object_event(event):
+        return (event.get("destination_host") == "cde-prd-data.s3.us-gov-east-1.amazonaws.com"
+                and event.get("destination_path") == "/" + key)
+    denied = [(name, event) for name, event in events
+              if event.get("http_status") in (401, 403) and not fbi_accepted_robots_event(event)]
+    ignored = sum(event.get("http_status") in (401, 403) and fbi_accepted_robots_event(event)
+                  for _, event in events)
+    result = dict(scope="none", denied_responses=len(denied), accepted_robots_denials=ignored,
+                  official_broker_refresh_allowed=False)
+    if not denied:
+        return result
+    result["status"] = max(event["http_status"] for _, event in denied)
+    if any(broker_event(event) for _, event in denied):
+        result["scope"] = "broker"
+    elif all(name in ("size.json", "transfer.json") and object_event(event) for name, event in denied):
+        result["scope"] = "object"
+        result["official_broker_refresh_allowed"] = all(event["http_status"] == 403 for _, event in denied) and any(
+            name == "broker.json" and event.get("http_status") == 200 and not event.get("error")
+            and broker_event(event) and object_event(event) for name, event in events)
+    else:
+        result["scope"] = "unknown"
+    return result
+
+
+def fbi_current_host_hold(workspace):
+    """Migrate only a legacy hold whose saved receipts establish its actual scope."""
+    host_hold = workspace.parent / "fbi-access-hold.json"
+    with (workspace.parent / ".fbi-access-hold.lock").open("a+b") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        hold = read(host_hold) if host_hold.exists() else {}
+        if hold.get("status") in (401, 403) and not hold.get("scope"):
+            receipt_directory = hold.get("receipt_directory")
+            evidence = fbi_transport_events(receipt_directory) if isinstance(receipt_directory, str) and Path(receipt_directory).is_absolute() else []
+            classification = fbi_access_scope(evidence, hold.get("object_key", ""))
+            migrated = dict(hold, scope=classification["scope"], scope_evidence=classification,
+                            prior_hold=dict(hold))
+            if classification["scope"] == "none":
+                if classification["accepted_robots_denials"]:
+                    migrated.update(status=None, resolution="The recorded robots denial was accepted by the source collector; it was not a data access denial.")
+                else:
+                    migrated.update(scope="unknown", resolution="Saved receipts do not identify the denied request.")
+            save(host_hold, migrated)
+            hold = migrated
+        return hold
+
+
 def collect_fbi_original(args, key, acquisition):
-    """Retry only recorded transient transport failures, at most twice total."""
+    """Bound transport retries; one signed-link refresh never becomes an access bypass."""
+    original = acquisition / "originals" / key
+    original_receipt = original.with_suffix(".json")
+    if original_receipt.exists() and original.exists():
+        entry = read(original_receipt)
+        if entry.get("object_key") == key and original.stat().st_size == entry.get("size_bytes"):
+            return acquisition, entry
     retry_path = args.workspace / "fbi-retry.json"
     retry = read(retry_path) if retry_path.exists() else {"retries": 0}
     host_hold = args.workspace.parent / "fbi-access-hold.json"
-    hold = read(host_hold) if host_hold.exists() else {}
-    if hold.get("status") == 403:
-        raise RuntimeError("A prior FBI HTTP 403 needs a changed access route; repeated identical requests are paused")
+    hold = fbi_current_host_hold(args.workspace)
+    if hold.get("status") in (401, 403) and hold.get("scope") != "object":
+        raise RuntimeError(f"FBI shared broker or unidentified access hold HTTP {hold['status']}; inspect the saved fbi-access-hold.json receipt_directory before retrying")
     if hold.get("until", 0) > time.time():
         print(f"FBI publisher cooldown: {hold['until'] - time.time():.0f} seconds", flush=True)
         while hold["until"] > time.time():
@@ -612,27 +824,39 @@ def collect_fbi_original(args, key, acquisition):
         entries = [entry for entry in batch.get("staged_not_published", []) if entry.get("object_key") == key]
         if len(entries) == 1:
             return acquisition, entries[0]
-        events = []
-        for receipt in (acquisition / "receipts").rglob("*.json"):
-            try:
-                events.append(read(receipt))
-            except (OSError, ValueError):
-                continue
+        receipt_events = fbi_transport_events(acquisition / "receipts")
+        events = [event for _, event in receipt_events if not fbi_accepted_robots_event(event)]
         statuses = {event["http_status"] for event in events if "http_status" in event}
         errors = {item.get("error") for item in batch.get("failures", [])}
-        if 403 in statuses:
-            save(host_hold, {"status": 403, "object_key": key, "receipt_directory": str(acquisition / "receipts")})
-            raise RuntimeError("FBI HTTP 403 preserved; pause repeated requests until an access fix")
+        access = fbi_access_scope(receipt_events, key)
+        refresh_link = (access["scope"] == "object" and access["official_broker_refresh_allowed"]
+                        and retry.get("signed_link_refreshes", 0) == 0 and retry["retries"] < 2)
+        if access["scope"] in ("broker", "unknown"):
+            record = dict(access, object_key=key, receipt_directory=str(acquisition / "receipts"))
+            with (args.workspace.parent / ".fbi-access-hold.lock").open("a+b") as lock:
+                fcntl.flock(lock, fcntl.LOCK_EX)
+                save(host_hold, record)
+            raise RuntimeError(f"FBI shared broker or unidentified HTTP {access['status']} access denial preserved; inspect fbi-access-hold.json")
+        if access["scope"] == "object" and not refresh_link:
+            save(args.workspace / "fbi-object-access-hold.json", dict(access, object_key=key,
+                 receipt_directory=str(acquisition / "receipts"), signed_link_refreshes=retry.get("signed_link_refreshes", 0)))
+            raise RuntimeError("FBI object access denied; saved transport receipts retained. Other object keys may continue.")
         transient = interrupted_partial or bool(statuses & {408, 429, 500, 502, 503, 504}) or bool(errors & {
             "TimeoutError", "URLError", "ConnectionResetError", "ConnectionAbortedError"})
-        if not transient or retry["retries"] >= 2:
+        if not (transient or refresh_link) or retry["retries"] >= 2:
             raise RuntimeError("FBI acquisition has no complete original; inspect saved transport receipts for this task")
         delay = 30 * (retry["retries"] + 1)
         if 429 in statuses:
             values = [event.get("headers", {}).get("Retry-After", "") for event in events]
             delay = max([300] + [int(value) for value in values if value.isdecimal()])
-            save(host_hold, {"status": 429, "until": time.time() + delay, "object_key": key})
+            with (args.workspace.parent / ".fbi-access-hold.lock").open("a+b") as lock:
+                fcntl.flock(lock, fcntl.LOCK_EX)
+                existing = read(host_hold) if host_hold.exists() else {}
+                if existing.get("status") not in (401, 403) or existing.get("scope") == "object":
+                    save(host_hold, {"status": 429, "until": time.time() + delay, "object_key": key})
         retry["retries"] += 1
+        if refresh_link:
+            retry["signed_link_refreshes"] = retry.get("signed_link_refreshes", 0) + 1
         retry["next_attempt_utc_epoch"] = time.time() + delay
         save(retry_path, retry)
         backup = acquisition.with_name(acquisition.name + f"-failed-{retry['retries']}")
@@ -640,7 +864,8 @@ def collect_fbi_original(args, key, acquisition):
             raise RuntimeError("FBI retry evidence already exists; preserve it before another attempt")
         acquisition.rename(backup)
         acquisition.mkdir(mode=0o700)
-        print(f"FBI {key}: transient transport failure; retry {retry['retries']}/2 after {delay}s", flush=True)
+        reason = "refreshing the official signed link once" if refresh_link else "transient transport failure"
+        print(f"FBI {key}: {reason}; retry {retry['retries']}/2 after {delay}s", flush=True)
         while retry["next_attempt_utc_epoch"] > time.time():
             time.sleep(min(1.0, max(0, retry["next_attempt_utc_epoch"] - time.time())))
 
@@ -747,11 +972,29 @@ def resolve_fbi_members(parser, archive):
                          member_candidates=candidates, member_flags=flags)
 
 
-def read_fbi_table(parser, archive, member, required, headers, *, exact=False, legacy=False):
+def fbi_legacy_layout(parser, archive, members):
+    """Read only the ASCII schema; a decoder's read-ahead must not reject later cells."""
+    with archive.open(members[parser.MEMBER]) as stream, io.TextIOWrapper(
+            stream, encoding="utf-8-sig", errors="surrogateescape", newline="") as text:
+        fields = tuple(next(csv.reader(text, strict=True), ()))
+    if fields not in (parser.NATIVE, parser.LEGACY_HEADERS[parser.MEMBER]):
+        raise ValueError(f"Unexpected FBI native CSV header: {members[parser.MEMBER]}")
+    return fields == parser.LEGACY_HEADERS[parser.MEMBER]
+
+
+def read_fbi_table(parser, archive, member, required, headers, *, exact=False, legacy=False, decoding=None):
     """Keep published cells and headers; filename case does not change a CSV schema."""
-    with archive.open(member) as stream, io.TextIOWrapper(stream, encoding="utf-8-sig", newline="") as text:
+    invalid_utf8 = re.compile(r"[\udc80-\udcff]")
+    decoding_record = dict(primary_encoding="utf-8-sig", invalid_utf8_cells=0,
+                           projected_fallback_cells=0, projected_fallback_columns=[],
+                           fallback_encoding="cp1252", fallback_basis="Strict reversible fallback for invalid UTF-8 projected cells; not a publisher encoding declaration.")
+    fallback_columns = set()
+    with archive.open(member) as stream, io.TextIOWrapper(
+            stream, encoding="utf-8-sig", errors="surrogateescape", newline="") as text:
         reader = csv.reader(text, strict=True)
         fields = tuple(next(reader, ()))
+        if any(invalid_utf8.search(field) for field in fields):
+            raise ValueError(f"Invalid UTF-8 in FBI CSV header: {member}")
         if legacy:
             canonical = next(name for name in parser.LEGACY_HEADERS
                              if name.casefold() == Path(member).name.casefold())
@@ -768,7 +1011,27 @@ def read_fbi_table(parser, archive, member, required, headers, *, exact=False, l
         for line in reader:
             if len(line) != len(fields):
                 raise ValueError(f"Invalid FBI CSV row width: {member}:{reader.line_num}")
-            yield {field: line[position] for field, position in zip(required, positions, strict=True)}
+            invalid_positions = {index for index, cell in enumerate(line)
+                                 if not cell.isascii() and invalid_utf8.search(cell)}
+            decoding_record["invalid_utf8_cells"] += len(invalid_positions)
+            projected = {}
+            for field, position in zip(required, positions, strict=True):
+                cell = line[position]
+                if position in invalid_positions:
+                    raw = cell.encode("utf-8", errors="surrogateescape")
+                    try:
+                        cell = raw.decode("cp1252", errors="strict")
+                    except UnicodeDecodeError as error:
+                        raise ValueError(f"FBI CSV encoding is unresolved: {member}:{reader.line_num}:{field}; original bytes retained") from error
+                    if cell.encode("cp1252", errors="strict") != raw:
+                        raise ValueError(f"FBI CSV decoding was not reversible: {member}:{reader.line_num}:{field}")
+                    decoding_record["projected_fallback_cells"] += 1
+                    fallback_columns.add(field)
+                projected[field] = cell
+            yield projected
+    decoding_record["projected_fallback_columns"] = sorted(fallback_columns)
+    if decoding is not None and decoding.setdefault(member, decoding_record) != decoding_record:
+        raise ValueError(f"FBI CSV decoding changed between ordinary parsing passes: {member}")
 
 
 def derive_fbi(parser, original, sidecar, state, year, output, arrow, parquet):
@@ -780,10 +1043,10 @@ def derive_fbi(parser, original, sidecar, state, year, output, arrow, parquet):
         if members[parser.MEMBER] is None:
             save(output / "member-diagnostic.json", diagnostics)
             raise ValueError("FBI native drug table is missing or ambiguous; inspect derived/member-diagnostic.json")
-        legacy = parser.legacy_layout(archive, members)
-        headers = {}
+        legacy = fbi_legacy_layout(parser, archive, members)
+        headers, decoding = {}, {}
         def read_table(*args, **kwargs):
-            return read_fbi_table(parser, *args, **kwargs)
+            return read_fbi_table(parser, *args, **kwargs, decoding=decoding)
         indexes = relevant_fbi_context(parser, archive, members, headers, legacy=legacy,
                                       read_table=read_table, diagnostics=diagnostics)
         fields = (*parser.NATIVE, *parser.EXTRA, parser.PUBLISHED_DATE,
@@ -816,10 +1079,10 @@ def derive_fbi(parser, original, sidecar, state, year, output, arrow, parquet):
             write_batch(batch)
         if records != diagnostics["native_records"]:
             raise ValueError("FBI output does not retain every native drug row")
-    return dict(format="fbi-suspected-drugs-ordinary-v2", parser_version="source-context-flags-v2",
+    return dict(format="fbi-suspected-drugs-ordinary-v2", parser_version="source-context-flags-v3",
                 input_sha256=sidecar["sha256"], records=records, source_order_preserved=True,
                 quantity_flags=dict(counts), context_flags={field: dict(values) for field, values in context_counts.items()},
-                csv_headers=headers, member_paths=members, legacy_layout=legacy,
+                csv_headers=headers, csv_decoding=decoding, member_paths=members, legacy_layout=legacy,
                 selected_package=diagnostics["selected_package"], member_candidates=diagnostics["member_candidates"],
                 member_flags=diagnostics["member_flags"], context_index_counts=diagnostics["context_index_counts"],
                 outputs=outputs, fields=list(fields), nullable_context_fields=sorted(nullable),

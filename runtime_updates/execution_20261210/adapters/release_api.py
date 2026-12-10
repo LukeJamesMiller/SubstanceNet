@@ -6,7 +6,14 @@ import json
 import os
 from pathlib import Path
 import re
+from email.utils import parsedate_to_datetime
+import socket
+import ssl
 import time
+
+TRANSIENT_HTTP_STATUSES = frozenset((408, 500, 502, 503, 504))
+READ_RETRY_DELAYS = (5.0, 15.0, 30.0)
+MUTATION_ATTEMPTS = 2
 
 
 class ReleaseAPIError(RuntimeError):
@@ -14,9 +21,14 @@ class ReleaseAPIError(RuntimeError):
         self.details = details
         self.status = details["status"]
         self.codes = {item.get("code") for item in details.get("errors", [])}
+        self.retryable = self.status in TRANSIENT_HTTP_STATUSES or (
+            bool(details.get("transport_error")) and
+            (self.status is None or 200 <= self.status < 300))
         fields = ", ".join("/".join(item.get(key, "") for key in ("resource", "field", "code"))
                            for item in details.get("errors", []))
-        super().__init__(f"GitHub {details['method']} {details['route']} returned HTTP {self.status}: "
+        outcome = (f"returned HTTP {self.status}" if self.status is not None
+                   else "transport failure " + details.get("transport_error", "unknown"))
+        super().__init__(f"GitHub {details['method']} {details['route']} {outcome}: "
                          + details.get("message", "API request rejected")
                          + (" [" + fields + "]" if fields else ""))
 
@@ -45,10 +57,41 @@ def _save_error(directory, details):
     temporary.replace(target)
 
 
+def wait_before_retry(error, attempt=0):
+    """Bound local retries while honoring a server-provided retry time."""
+    delay = READ_RETRY_DELAYS[min(attempt, len(READ_RETRY_DELAYS) - 1)]
+    value = error.details.get("retry_after")
+    if value:
+        try:
+            specified = float(value)
+        except ValueError:
+            try:
+                specified = parsedate_to_datetime(value).timestamp() - time.time()
+            except (ValueError, TypeError, OverflowError):
+                specified = 0
+        if 0 <= specified < float("inf"):
+            delay = max(delay, specified)
+    print(f"GitHub recovery: waiting {delay:g}s before checking {error.details['route']}", flush=True)
+    while delay > 0:
+        interval = min(delay, 30.0)
+        time.sleep(interval)
+        delay -= interval
+
+
 def make_release_service(transfer, diagnostic_directory):
-    """Retain existing upload/publish methods; improve their HTTP error reporting."""
+    """Retry reads; leave uncertain writes to operation-specific reconciliation."""
     class ReleaseService(transfer.ReleaseService):
         def request(self, method, route, expected, body=None, asset=None):
+            attempts = len(READ_RETRY_DELAYS) + 1 if method in ("GET", "HEAD") and asset is None else 1
+            for attempt in range(attempts):
+                try:
+                    return self._request_once(method, route, expected, body=body, asset=asset)
+                except ReleaseAPIError as error:
+                    if not error.retryable or attempt + 1 == attempts:
+                        raise
+                    wait_before_retry(error, attempt)
+
+        def _request_once(self, method, route, expected, body=None, asset=None):
             host = transfer.API_HOST if asset is None else transfer.UPLOAD_HOST
             transfer.require(route.startswith(transfer.API_PATH + "/") or route == transfer.API_PATH,
                              "GitHub request outside SubstanceNet")
@@ -64,6 +107,7 @@ def make_release_service(transfer, diagnostic_directory):
             if asset is not None:
                 headers.update({"Content-Type": "application/octet-stream", "Content-Length": str(asset.stat().st_size)})
             connection = http.client.HTTPSConnection(host, timeout=transfer.TIMEOUT)
+            response = None
             try:
                 if asset is None:
                     connection.request(method, route, body=body, headers=headers)
@@ -104,7 +148,24 @@ def make_release_service(transfer, diagnostic_directory):
                     return {"status": 204}
                 if response.status == 404:
                     return {"status": 404}
-                return json.loads(payload)
+                try:
+                    return json.loads(payload)
+                except (ValueError, UnicodeError):
+                    details = dict(status=response.status, method=method, host=host,
+                                   route=route.split("?", 1)[0], errors=[],
+                                   transport_error="InvalidJSONResponse",
+                                   message="Incomplete or invalid GitHub metadata; transport receipts and existing uploads are retained")
+                    _save_error(diagnostic_directory, details)
+                    raise ReleaseAPIError(details) from None
+            except (TimeoutError, ConnectionError, http.client.HTTPException, socket.gaierror, ssl.SSLEOFError) as error:
+                # A write may already have committed remotely. Never resend it
+                # here; the caller first reconciles its release/tag/asset.
+                details = dict(status=getattr(response, "status", None), method=method, host=host,
+                               route=route.split("?", 1)[0], errors=[],
+                               transport_error=type(error).__name__,
+                               message="Connection interrupted; transport receipts and existing uploads are retained")
+                _save_error(diagnostic_directory, details)
+                raise ReleaseAPIError(details) from None
             finally:
                 connection.close()
 

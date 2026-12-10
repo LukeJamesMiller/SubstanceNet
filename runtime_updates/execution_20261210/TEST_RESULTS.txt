@@ -1,20 +1,3 @@
-ACS 2021: transient TimeoutError; retry 1/2 in 2s
-ACS 2021: transient TimeoutError; retry 2/2 in 4s
-Registered row_29: 0 prepared files
-Registered row_56: 2 prepared files
-FBI nibrs/incident/2024/RI-2024.zip: transient transport failure; retry 1/2 after 30s
-FBI nibrs/incident/2024/RI-2024.zip: transient transport failure; retry 2/2 after 60s
-Registered row_50: 1 prepared files
-Registered row_50: 1 prepared files
-WONDER D176-2022-any-opioid-monthly-07.tsv: 2 rows
-WONDER D176-2022-any-opioid-monthly-07.tsv: 2 rows
-Release data: original.zip
-Release data: original.zip
-Release data: original.zip
-Release data: original.zip
-D77 D77-2017-drug-and-alcohol-annual-01: 4 validated county records
-D77 D77-2017-drug-and-alcohol-annual-01: 4 validated county records
-Registered row_09: 0 prepared files
 test_archive_profile_does_not_run_full_crc_audit (test_acs_pipeline.ACSChecks.test_archive_profile_does_not_run_full_crc_audit) ... ok
 test_complete_native_preparation_publishes_metadata_without_reconstruction (test_acs_pipeline.ACSChecks.test_complete_native_preparation_publishes_metadata_without_reconstruction) ... ok
 test_completed_transfer_is_not_downloaded_or_rehashed (test_acs_pipeline.ACSChecks.test_completed_transfer_is_not_downloaded_or_rehashed) ... ok
@@ -31,18 +14,354 @@ test_registered_reader_source_is_standalone_and_usable (test_acs_pipeline.ACSChe
 test_sequence_inventory_uses_exact_listed_extension_and_companions (test_acs_pipeline.ACSChecks.test_sequence_inventory_uses_exact_listed_extension_and_companions) ... ok
 test_summary_closes_from_registered_metadata_without_data_reads (test_acs_pipeline.ACSChecks.test_summary_closes_from_registered_metadata_without_data_reads) ... ok
 test_table_inventory_never_substitutes_one_year_companions (test_acs_pipeline.ACSChecks.test_table_inventory_never_substitutes_one_year_companions) ... ok
-test_transient_attempts_are_bounded_and_leave_partial (test_acs_pipeline.ACSChecks.test_transient_attempts_are_bounded_and_leave_partial) ... ok
+test_transient_attempts_are_bounded_and_leave_partial (test_acs_pipeline.ACSChecks.test_transient_attempts_are_bounded_and_leave_partial) ... ACS 2021: transient TimeoutError; retry 1/2 in 2s
+ACS 2021: transient TimeoutError; retry 2/2 in 4s
+ok
 test_validated_206_resumes_existing_bytes (test_acs_pipeline.ACSChecks.test_validated_206_resumes_existing_bytes) ... ok
 test_pydantic_fallback_uses_aliases_and_preserves_false (test_api_serialization.SDKSerializationTests.test_pydantic_fallback_uses_aliases_and_preserves_false) ... ok
 test_sdk_default_dump_reproduces_alias_bug_and_public_serialization_fixes_it (test_api_serialization.SDKSerializationTests.test_sdk_default_dump_reproduces_alias_bug_and_public_serialization_fixes_it) ... ok
 test_second_http_request_replays_sdk_items_with_valid_aliases_and_reasoning (test_api_serialization.SDKSerializationTests.test_second_http_request_replays_sdk_items_with_valid_aliases_and_reasoning) ... ok
 test_access_denial_is_preserved_without_an_automatic_retry (test_cms_fcc_pipeline.FccTransferRecoveryChecks.test_access_denial_is_preserved_without_an_automatic_retry) ... ok
 test_completed_response_is_reused_without_new_network_or_disk_reservation (test_cms_fcc_pipeline.FccTransferRecoveryChecks.test_completed_response_is_reused_without_new_network_or_disk_reservation) ... ok
-test_existing_failure_counts_toward_three_attempt_limit_across_restarts (test_cms_fcc_pipeline.FccTransferRecoveryChecks.test_existing_failure_counts_toward_three_attempt_limit_across_restarts) ... ok
-test_interrupted_gzip_is_archived_once_then_recovered_with_a_full_get (test_cms_fcc_pipeline.FccTransferRecoveryChecks.test_interrupted_gzip_is_archived_once_then_recovered_with_a_full_get) ... ok
-test_low_disk_preserves_existing_failure_without_consuming_another_attempt (test_cms_fcc_pipeline.FccTransferRecoveryChecks.test_low_disk_preserves_existing_failure_without_consuming_another_attempt) ... ok
-test_restart_after_archiving_does_not_reset_attempt_count (test_cms_fcc_pipeline.FccTransferRecoveryChecks.test_restart_after_archiving_does_not_reset_attempt_count) ... ok
-test_retry_after_is_persisted_once_and_allows_recovery_after_expiry (test_cms_fcc_pipeline.FccTransferRecoveryChecks.test_retry_after_is_persisted_once_and_allows_recovery_after_expiry) ... ok
+test_existing_failure_counts_toward_five_attempt_limit_across_restarts (test_cms_fcc_pipeline.FccTransferRecoveryChecks.test_existing_failure_counts_toward_five_attempt_limit_across_restarts) ... FCC publisher/transport cooldown: 300 seconds before attempt 2/5
+FCC publisher/transport cooldown: 270 seconds before attempt 2/5
+FCC publisher/transport cooldown: 240 seconds before attempt 2/5
+FCC publisher/transport cooldown: 210 seconds before attempt 2/5
+FCC publisher/transport cooldown: 180 seconds before attempt 2/5
+FCC publisher/transport cooldown: 150 seconds before attempt 2/5
+FCC publisher/transport cooldown: 120 seconds before attempt 2/5
+FCC publisher/transport cooldown: 90 seconds before attempt 2/5
+FCC publisher/transport cooldown: 60 seconds before attempt 2/5
+FCC publisher/transport cooldown: 30 seconds before attempt 2/5
+FCC publisher/transport cooldown: 600 seconds before attempt 3/5
+FCC publisher/transport cooldown: 570 seconds before attempt 3/5
+FCC publisher/transport cooldown: 540 seconds before attempt 3/5
+FCC publisher/transport cooldown: 510 seconds before attempt 3/5
+FCC publisher/transport cooldown: 480 seconds before attempt 3/5
+FCC publisher/transport cooldown: 450 seconds before attempt 3/5
+FCC publisher/transport cooldown: 420 seconds before attempt 3/5
+FCC publisher/transport cooldown: 390 seconds before attempt 3/5
+FCC publisher/transport cooldown: 360 seconds before attempt 3/5
+FCC publisher/transport cooldown: 330 seconds before attempt 3/5
+FCC publisher/transport cooldown: 300 seconds before attempt 3/5
+FCC publisher/transport cooldown: 270 seconds before attempt 3/5
+FCC publisher/transport cooldown: 240 seconds before attempt 3/5
+FCC publisher/transport cooldown: 210 seconds before attempt 3/5
+FCC publisher/transport cooldown: 180 seconds before attempt 3/5
+FCC publisher/transport cooldown: 150 seconds before attempt 3/5
+FCC publisher/transport cooldown: 120 seconds before attempt 3/5
+FCC publisher/transport cooldown: 90 seconds before attempt 3/5
+FCC publisher/transport cooldown: 60 seconds before attempt 3/5
+FCC publisher/transport cooldown: 30 seconds before attempt 3/5
+FCC publisher/transport cooldown: 1200 seconds before attempt 4/5
+FCC publisher/transport cooldown: 1170 seconds before attempt 4/5
+FCC publisher/transport cooldown: 1140 seconds before attempt 4/5
+FCC publisher/transport cooldown: 1110 seconds before attempt 4/5
+FCC publisher/transport cooldown: 1080 seconds before attempt 4/5
+FCC publisher/transport cooldown: 1050 seconds before attempt 4/5
+FCC publisher/transport cooldown: 1020 seconds before attempt 4/5
+FCC publisher/transport cooldown: 990 seconds before attempt 4/5
+FCC publisher/transport cooldown: 960 seconds before attempt 4/5
+FCC publisher/transport cooldown: 930 seconds before attempt 4/5
+FCC publisher/transport cooldown: 900 seconds before attempt 4/5
+FCC publisher/transport cooldown: 870 seconds before attempt 4/5
+FCC publisher/transport cooldown: 840 seconds before attempt 4/5
+FCC publisher/transport cooldown: 810 seconds before attempt 4/5
+FCC publisher/transport cooldown: 780 seconds before attempt 4/5
+FCC publisher/transport cooldown: 750 seconds before attempt 4/5
+FCC publisher/transport cooldown: 720 seconds before attempt 4/5
+FCC publisher/transport cooldown: 690 seconds before attempt 4/5
+FCC publisher/transport cooldown: 660 seconds before attempt 4/5
+FCC publisher/transport cooldown: 630 seconds before attempt 4/5
+FCC publisher/transport cooldown: 600 seconds before attempt 4/5
+FCC publisher/transport cooldown: 570 seconds before attempt 4/5
+FCC publisher/transport cooldown: 540 seconds before attempt 4/5
+FCC publisher/transport cooldown: 510 seconds before attempt 4/5
+FCC publisher/transport cooldown: 480 seconds before attempt 4/5
+FCC publisher/transport cooldown: 450 seconds before attempt 4/5
+FCC publisher/transport cooldown: 420 seconds before attempt 4/5
+FCC publisher/transport cooldown: 390 seconds before attempt 4/5
+FCC publisher/transport cooldown: 360 seconds before attempt 4/5
+FCC publisher/transport cooldown: 330 seconds before attempt 4/5
+FCC publisher/transport cooldown: 300 seconds before attempt 4/5
+FCC publisher/transport cooldown: 270 seconds before attempt 4/5
+FCC publisher/transport cooldown: 240 seconds before attempt 4/5
+FCC publisher/transport cooldown: 210 seconds before attempt 4/5
+FCC publisher/transport cooldown: 180 seconds before attempt 4/5
+FCC publisher/transport cooldown: 150 seconds before attempt 4/5
+FCC publisher/transport cooldown: 120 seconds before attempt 4/5
+FCC publisher/transport cooldown: 90 seconds before attempt 4/5
+FCC publisher/transport cooldown: 60 seconds before attempt 4/5
+FCC publisher/transport cooldown: 30 seconds before attempt 4/5
+FCC publisher/transport cooldown: 1800 seconds before attempt 5/5
+FCC publisher/transport cooldown: 1770 seconds before attempt 5/5
+FCC publisher/transport cooldown: 1740 seconds before attempt 5/5
+FCC publisher/transport cooldown: 1710 seconds before attempt 5/5
+FCC publisher/transport cooldown: 1680 seconds before attempt 5/5
+FCC publisher/transport cooldown: 1650 seconds before attempt 5/5
+FCC publisher/transport cooldown: 1620 seconds before attempt 5/5
+FCC publisher/transport cooldown: 1590 seconds before attempt 5/5
+FCC publisher/transport cooldown: 1560 seconds before attempt 5/5
+FCC publisher/transport cooldown: 1530 seconds before attempt 5/5
+FCC publisher/transport cooldown: 1500 seconds before attempt 5/5
+FCC publisher/transport cooldown: 1470 seconds before attempt 5/5
+FCC publisher/transport cooldown: 1440 seconds before attempt 5/5
+FCC publisher/transport cooldown: 1410 seconds before attempt 5/5
+FCC publisher/transport cooldown: 1380 seconds before attempt 5/5
+FCC publisher/transport cooldown: 1350 seconds before attempt 5/5
+FCC publisher/transport cooldown: 1320 seconds before attempt 5/5
+FCC publisher/transport cooldown: 1290 seconds before attempt 5/5
+FCC publisher/transport cooldown: 1260 seconds before attempt 5/5
+FCC publisher/transport cooldown: 1230 seconds before attempt 5/5
+FCC publisher/transport cooldown: 1200 seconds before attempt 5/5
+FCC publisher/transport cooldown: 1170 seconds before attempt 5/5
+FCC publisher/transport cooldown: 1140 seconds before attempt 5/5
+FCC publisher/transport cooldown: 1110 seconds before attempt 5/5
+FCC publisher/transport cooldown: 1080 seconds before attempt 5/5
+FCC publisher/transport cooldown: 1050 seconds before attempt 5/5
+FCC publisher/transport cooldown: 1020 seconds before attempt 5/5
+FCC publisher/transport cooldown: 990 seconds before attempt 5/5
+FCC publisher/transport cooldown: 960 seconds before attempt 5/5
+FCC publisher/transport cooldown: 930 seconds before attempt 5/5
+FCC publisher/transport cooldown: 900 seconds before attempt 5/5
+FCC publisher/transport cooldown: 870 seconds before attempt 5/5
+FCC publisher/transport cooldown: 840 seconds before attempt 5/5
+FCC publisher/transport cooldown: 810 seconds before attempt 5/5
+FCC publisher/transport cooldown: 780 seconds before attempt 5/5
+FCC publisher/transport cooldown: 750 seconds before attempt 5/5
+FCC publisher/transport cooldown: 720 seconds before attempt 5/5
+FCC publisher/transport cooldown: 690 seconds before attempt 5/5
+FCC publisher/transport cooldown: 660 seconds before attempt 5/5
+FCC publisher/transport cooldown: 630 seconds before attempt 5/5
+FCC publisher/transport cooldown: 600 seconds before attempt 5/5
+FCC publisher/transport cooldown: 570 seconds before attempt 5/5
+FCC publisher/transport cooldown: 540 seconds before attempt 5/5
+FCC publisher/transport cooldown: 510 seconds before attempt 5/5
+FCC publisher/transport cooldown: 480 seconds before attempt 5/5
+FCC publisher/transport cooldown: 450 seconds before attempt 5/5
+FCC publisher/transport cooldown: 420 seconds before attempt 5/5
+FCC publisher/transport cooldown: 390 seconds before attempt 5/5
+FCC publisher/transport cooldown: 360 seconds before attempt 5/5
+FCC publisher/transport cooldown: 330 seconds before attempt 5/5
+FCC publisher/transport cooldown: 300 seconds before attempt 5/5
+FCC publisher/transport cooldown: 270 seconds before attempt 5/5
+FCC publisher/transport cooldown: 240 seconds before attempt 5/5
+FCC publisher/transport cooldown: 210 seconds before attempt 5/5
+FCC publisher/transport cooldown: 180 seconds before attempt 5/5
+FCC publisher/transport cooldown: 150 seconds before attempt 5/5
+FCC publisher/transport cooldown: 120 seconds before attempt 5/5
+FCC publisher/transport cooldown: 90 seconds before attempt 5/5
+FCC publisher/transport cooldown: 60 seconds before attempt 5/5
+FCC publisher/transport cooldown: 30 seconds before attempt 5/5
+ok
+test_interrupted_gzip_is_archived_once_then_recovered_with_a_full_get (test_cms_fcc_pipeline.FccTransferRecoveryChecks.test_interrupted_gzip_is_archived_once_then_recovered_with_a_full_get) ... FCC publisher/transport cooldown: 300 seconds before attempt 2/5
+FCC publisher/transport cooldown: 270 seconds before attempt 2/5
+FCC publisher/transport cooldown: 240 seconds before attempt 2/5
+FCC publisher/transport cooldown: 210 seconds before attempt 2/5
+FCC publisher/transport cooldown: 180 seconds before attempt 2/5
+FCC publisher/transport cooldown: 150 seconds before attempt 2/5
+FCC publisher/transport cooldown: 120 seconds before attempt 2/5
+FCC publisher/transport cooldown: 90 seconds before attempt 2/5
+FCC publisher/transport cooldown: 60 seconds before attempt 2/5
+FCC publisher/transport cooldown: 30 seconds before attempt 2/5
+ok
+test_interrupted_wait_does_not_move_the_transport_cooldown_forward (test_cms_fcc_pipeline.FccTransferRecoveryChecks.test_interrupted_wait_does_not_move_the_transport_cooldown_forward) ... FCC publisher/transport cooldown: 300 seconds before attempt 2/5
+FCC publisher/transport cooldown: 210 seconds before attempt 2/5
+FCC publisher/transport cooldown: 210 seconds before attempt 2/5
+FCC publisher/transport cooldown: 180 seconds before attempt 2/5
+FCC publisher/transport cooldown: 150 seconds before attempt 2/5
+FCC publisher/transport cooldown: 120 seconds before attempt 2/5
+FCC publisher/transport cooldown: 90 seconds before attempt 2/5
+FCC publisher/transport cooldown: 60 seconds before attempt 2/5
+FCC publisher/transport cooldown: 30 seconds before attempt 2/5
+ok
+test_low_disk_preserves_existing_failure_without_consuming_another_attempt (test_cms_fcc_pipeline.FccTransferRecoveryChecks.test_low_disk_preserves_existing_failure_without_consuming_another_attempt) ... FCC publisher/transport cooldown: 300 seconds before attempt 2/5
+FCC publisher/transport cooldown: 270 seconds before attempt 2/5
+FCC publisher/transport cooldown: 240 seconds before attempt 2/5
+FCC publisher/transport cooldown: 210 seconds before attempt 2/5
+FCC publisher/transport cooldown: 180 seconds before attempt 2/5
+FCC publisher/transport cooldown: 150 seconds before attempt 2/5
+FCC publisher/transport cooldown: 120 seconds before attempt 2/5
+FCC publisher/transport cooldown: 90 seconds before attempt 2/5
+FCC publisher/transport cooldown: 60 seconds before attempt 2/5
+FCC publisher/transport cooldown: 30 seconds before attempt 2/5
+ok
+test_publisher_cooldown_expires_in_the_running_task_without_manual_restart (test_cms_fcc_pipeline.FccTransferRecoveryChecks.test_publisher_cooldown_expires_in_the_running_task_without_manual_restart) ... FCC publisher/transport cooldown: 600 seconds before attempt 2/5
+FCC publisher/transport cooldown: 570 seconds before attempt 2/5
+FCC publisher/transport cooldown: 540 seconds before attempt 2/5
+FCC publisher/transport cooldown: 510 seconds before attempt 2/5
+FCC publisher/transport cooldown: 480 seconds before attempt 2/5
+FCC publisher/transport cooldown: 450 seconds before attempt 2/5
+FCC publisher/transport cooldown: 420 seconds before attempt 2/5
+FCC publisher/transport cooldown: 390 seconds before attempt 2/5
+FCC publisher/transport cooldown: 360 seconds before attempt 2/5
+FCC publisher/transport cooldown: 330 seconds before attempt 2/5
+FCC publisher/transport cooldown: 300 seconds before attempt 2/5
+FCC publisher/transport cooldown: 270 seconds before attempt 2/5
+FCC publisher/transport cooldown: 240 seconds before attempt 2/5
+FCC publisher/transport cooldown: 210 seconds before attempt 2/5
+FCC publisher/transport cooldown: 180 seconds before attempt 2/5
+FCC publisher/transport cooldown: 150 seconds before attempt 2/5
+FCC publisher/transport cooldown: 120 seconds before attempt 2/5
+FCC publisher/transport cooldown: 90 seconds before attempt 2/5
+FCC publisher/transport cooldown: 60 seconds before attempt 2/5
+FCC publisher/transport cooldown: 30 seconds before attempt 2/5
+ok
+test_restart_after_archiving_does_not_reset_attempt_count (test_cms_fcc_pipeline.FccTransferRecoveryChecks.test_restart_after_archiving_does_not_reset_attempt_count) ... FCC publisher/transport cooldown: 300 seconds before attempt 2/5
+FCC publisher/transport cooldown: 270 seconds before attempt 2/5
+FCC publisher/transport cooldown: 240 seconds before attempt 2/5
+FCC publisher/transport cooldown: 210 seconds before attempt 2/5
+FCC publisher/transport cooldown: 180 seconds before attempt 2/5
+FCC publisher/transport cooldown: 150 seconds before attempt 2/5
+FCC publisher/transport cooldown: 120 seconds before attempt 2/5
+FCC publisher/transport cooldown: 90 seconds before attempt 2/5
+FCC publisher/transport cooldown: 60 seconds before attempt 2/5
+FCC publisher/transport cooldown: 30 seconds before attempt 2/5
+FCC publisher/transport cooldown: 600 seconds before attempt 3/5
+FCC publisher/transport cooldown: 570 seconds before attempt 3/5
+FCC publisher/transport cooldown: 540 seconds before attempt 3/5
+FCC publisher/transport cooldown: 510 seconds before attempt 3/5
+FCC publisher/transport cooldown: 480 seconds before attempt 3/5
+FCC publisher/transport cooldown: 450 seconds before attempt 3/5
+FCC publisher/transport cooldown: 420 seconds before attempt 3/5
+FCC publisher/transport cooldown: 390 seconds before attempt 3/5
+FCC publisher/transport cooldown: 360 seconds before attempt 3/5
+FCC publisher/transport cooldown: 330 seconds before attempt 3/5
+FCC publisher/transport cooldown: 300 seconds before attempt 3/5
+FCC publisher/transport cooldown: 270 seconds before attempt 3/5
+FCC publisher/transport cooldown: 240 seconds before attempt 3/5
+FCC publisher/transport cooldown: 210 seconds before attempt 3/5
+FCC publisher/transport cooldown: 180 seconds before attempt 3/5
+FCC publisher/transport cooldown: 150 seconds before attempt 3/5
+FCC publisher/transport cooldown: 120 seconds before attempt 3/5
+FCC publisher/transport cooldown: 90 seconds before attempt 3/5
+FCC publisher/transport cooldown: 60 seconds before attempt 3/5
+FCC publisher/transport cooldown: 30 seconds before attempt 3/5
+FCC publisher/transport cooldown: 1200 seconds before attempt 4/5
+FCC publisher/transport cooldown: 1170 seconds before attempt 4/5
+FCC publisher/transport cooldown: 1140 seconds before attempt 4/5
+FCC publisher/transport cooldown: 1110 seconds before attempt 4/5
+FCC publisher/transport cooldown: 1080 seconds before attempt 4/5
+FCC publisher/transport cooldown: 1050 seconds before attempt 4/5
+FCC publisher/transport cooldown: 1020 seconds before attempt 4/5
+FCC publisher/transport cooldown: 990 seconds before attempt 4/5
+FCC publisher/transport cooldown: 960 seconds before attempt 4/5
+FCC publisher/transport cooldown: 930 seconds before attempt 4/5
+FCC publisher/transport cooldown: 900 seconds before attempt 4/5
+FCC publisher/transport cooldown: 870 seconds before attempt 4/5
+FCC publisher/transport cooldown: 840 seconds before attempt 4/5
+FCC publisher/transport cooldown: 810 seconds before attempt 4/5
+FCC publisher/transport cooldown: 780 seconds before attempt 4/5
+FCC publisher/transport cooldown: 750 seconds before attempt 4/5
+FCC publisher/transport cooldown: 720 seconds before attempt 4/5
+FCC publisher/transport cooldown: 690 seconds before attempt 4/5
+FCC publisher/transport cooldown: 660 seconds before attempt 4/5
+FCC publisher/transport cooldown: 630 seconds before attempt 4/5
+FCC publisher/transport cooldown: 600 seconds before attempt 4/5
+FCC publisher/transport cooldown: 570 seconds before attempt 4/5
+FCC publisher/transport cooldown: 540 seconds before attempt 4/5
+FCC publisher/transport cooldown: 510 seconds before attempt 4/5
+FCC publisher/transport cooldown: 480 seconds before attempt 4/5
+FCC publisher/transport cooldown: 450 seconds before attempt 4/5
+FCC publisher/transport cooldown: 420 seconds before attempt 4/5
+FCC publisher/transport cooldown: 390 seconds before attempt 4/5
+FCC publisher/transport cooldown: 360 seconds before attempt 4/5
+FCC publisher/transport cooldown: 330 seconds before attempt 4/5
+FCC publisher/transport cooldown: 300 seconds before attempt 4/5
+FCC publisher/transport cooldown: 270 seconds before attempt 4/5
+FCC publisher/transport cooldown: 240 seconds before attempt 4/5
+FCC publisher/transport cooldown: 210 seconds before attempt 4/5
+FCC publisher/transport cooldown: 180 seconds before attempt 4/5
+FCC publisher/transport cooldown: 150 seconds before attempt 4/5
+FCC publisher/transport cooldown: 120 seconds before attempt 4/5
+FCC publisher/transport cooldown: 90 seconds before attempt 4/5
+FCC publisher/transport cooldown: 60 seconds before attempt 4/5
+FCC publisher/transport cooldown: 30 seconds before attempt 4/5
+FCC publisher/transport cooldown: 1800 seconds before attempt 5/5
+FCC publisher/transport cooldown: 1770 seconds before attempt 5/5
+FCC publisher/transport cooldown: 1740 seconds before attempt 5/5
+FCC publisher/transport cooldown: 1710 seconds before attempt 5/5
+FCC publisher/transport cooldown: 1680 seconds before attempt 5/5
+FCC publisher/transport cooldown: 1650 seconds before attempt 5/5
+FCC publisher/transport cooldown: 1620 seconds before attempt 5/5
+FCC publisher/transport cooldown: 1590 seconds before attempt 5/5
+FCC publisher/transport cooldown: 1560 seconds before attempt 5/5
+FCC publisher/transport cooldown: 1530 seconds before attempt 5/5
+FCC publisher/transport cooldown: 1500 seconds before attempt 5/5
+FCC publisher/transport cooldown: 1470 seconds before attempt 5/5
+FCC publisher/transport cooldown: 1440 seconds before attempt 5/5
+FCC publisher/transport cooldown: 1410 seconds before attempt 5/5
+FCC publisher/transport cooldown: 1380 seconds before attempt 5/5
+FCC publisher/transport cooldown: 1350 seconds before attempt 5/5
+FCC publisher/transport cooldown: 1320 seconds before attempt 5/5
+FCC publisher/transport cooldown: 1290 seconds before attempt 5/5
+FCC publisher/transport cooldown: 1260 seconds before attempt 5/5
+FCC publisher/transport cooldown: 1230 seconds before attempt 5/5
+FCC publisher/transport cooldown: 1200 seconds before attempt 5/5
+FCC publisher/transport cooldown: 1170 seconds before attempt 5/5
+FCC publisher/transport cooldown: 1140 seconds before attempt 5/5
+FCC publisher/transport cooldown: 1110 seconds before attempt 5/5
+FCC publisher/transport cooldown: 1080 seconds before attempt 5/5
+FCC publisher/transport cooldown: 1050 seconds before attempt 5/5
+FCC publisher/transport cooldown: 1020 seconds before attempt 5/5
+FCC publisher/transport cooldown: 990 seconds before attempt 5/5
+FCC publisher/transport cooldown: 960 seconds before attempt 5/5
+FCC publisher/transport cooldown: 930 seconds before attempt 5/5
+FCC publisher/transport cooldown: 900 seconds before attempt 5/5
+FCC publisher/transport cooldown: 870 seconds before attempt 5/5
+FCC publisher/transport cooldown: 840 seconds before attempt 5/5
+FCC publisher/transport cooldown: 810 seconds before attempt 5/5
+FCC publisher/transport cooldown: 780 seconds before attempt 5/5
+FCC publisher/transport cooldown: 750 seconds before attempt 5/5
+FCC publisher/transport cooldown: 720 seconds before attempt 5/5
+FCC publisher/transport cooldown: 690 seconds before attempt 5/5
+FCC publisher/transport cooldown: 660 seconds before attempt 5/5
+FCC publisher/transport cooldown: 630 seconds before attempt 5/5
+FCC publisher/transport cooldown: 600 seconds before attempt 5/5
+FCC publisher/transport cooldown: 570 seconds before attempt 5/5
+FCC publisher/transport cooldown: 540 seconds before attempt 5/5
+FCC publisher/transport cooldown: 510 seconds before attempt 5/5
+FCC publisher/transport cooldown: 480 seconds before attempt 5/5
+FCC publisher/transport cooldown: 450 seconds before attempt 5/5
+FCC publisher/transport cooldown: 420 seconds before attempt 5/5
+FCC publisher/transport cooldown: 390 seconds before attempt 5/5
+FCC publisher/transport cooldown: 360 seconds before attempt 5/5
+FCC publisher/transport cooldown: 330 seconds before attempt 5/5
+FCC publisher/transport cooldown: 300 seconds before attempt 5/5
+FCC publisher/transport cooldown: 270 seconds before attempt 5/5
+FCC publisher/transport cooldown: 240 seconds before attempt 5/5
+FCC publisher/transport cooldown: 210 seconds before attempt 5/5
+FCC publisher/transport cooldown: 180 seconds before attempt 5/5
+FCC publisher/transport cooldown: 150 seconds before attempt 5/5
+FCC publisher/transport cooldown: 120 seconds before attempt 5/5
+FCC publisher/transport cooldown: 90 seconds before attempt 5/5
+FCC publisher/transport cooldown: 60 seconds before attempt 5/5
+FCC publisher/transport cooldown: 30 seconds before attempt 5/5
+ok
+test_retry_after_is_persisted_once_and_allows_recovery_after_expiry (test_cms_fcc_pipeline.FccTransferRecoveryChecks.test_retry_after_is_persisted_once_and_allows_recovery_after_expiry) ... FCC publisher/transport cooldown: 600 seconds before attempt 2/5
+FCC publisher/transport cooldown: 480 seconds before attempt 2/5
+ok
+test_upgrade_recovers_after_three_saved_transport_failures_with_remaining_cooldown (test_cms_fcc_pipeline.FccTransferRecoveryChecks.test_upgrade_recovers_after_three_saved_transport_failures_with_remaining_cooldown) ... FCC publisher/transport cooldown: 600 seconds before attempt 4/5
+FCC publisher/transport cooldown: 570 seconds before attempt 4/5
+FCC publisher/transport cooldown: 540 seconds before attempt 4/5
+FCC publisher/transport cooldown: 510 seconds before attempt 4/5
+FCC publisher/transport cooldown: 480 seconds before attempt 4/5
+FCC publisher/transport cooldown: 450 seconds before attempt 4/5
+FCC publisher/transport cooldown: 420 seconds before attempt 4/5
+FCC publisher/transport cooldown: 390 seconds before attempt 4/5
+FCC publisher/transport cooldown: 360 seconds before attempt 4/5
+FCC publisher/transport cooldown: 330 seconds before attempt 4/5
+FCC publisher/transport cooldown: 300 seconds before attempt 4/5
+FCC publisher/transport cooldown: 270 seconds before attempt 4/5
+FCC publisher/transport cooldown: 240 seconds before attempt 4/5
+FCC publisher/transport cooldown: 210 seconds before attempt 4/5
+FCC publisher/transport cooldown: 180 seconds before attempt 4/5
+FCC publisher/transport cooldown: 150 seconds before attempt 4/5
+FCC publisher/transport cooldown: 120 seconds before attempt 4/5
+FCC publisher/transport cooldown: 90 seconds before attempt 4/5
+FCC publisher/transport cooldown: 60 seconds before attempt 4/5
+FCC publisher/transport cooldown: 30 seconds before attempt 4/5
+ok
 test_builder_creates_prepare_then_serialized_registration (test_cms_fcc_pipeline.NativeOriginalChecks.test_builder_creates_prepare_then_serialized_registration) ... ok
 test_cms_inventory_skips_registered_and_retains_actual_label_holds (test_cms_fcc_pipeline.NativeOriginalChecks.test_cms_inventory_skips_registered_and_retains_actual_label_holds) ... ok
 test_completed_transfer_is_reused_without_network (test_cms_fcc_pipeline.NativeOriginalChecks.test_completed_transfer_is_reused_without_network) ... ok
@@ -128,12 +447,30 @@ test_duplicate_and_blank_native_ids_retain_each_source_record (test_fbi_pipeline
 test_duplicate_context_keys_never_choose_a_row_or_multiply_drug_rows (test_fbi_pipeline.FBIContextTests.test_duplicate_context_keys_never_choose_a_row_or_multiply_drug_rows) ... ok
 test_empty_native_table_means_zero_records_only_when_header_is_present (test_fbi_pipeline.FBIContextTests.test_empty_native_table_means_zero_records_only_when_header_is_present) ... ok
 test_filename_case_does_not_change_legacy_header_validation (test_fbi_pipeline.FBIContextTests.test_filename_case_does_not_change_legacy_header_validation) ... ok
+test_invalid_header_byte_has_member_diagnostic (test_fbi_pipeline.FBIContextTests.test_invalid_header_byte_has_member_diagnostic) ... ok
+test_invalid_unprojected_cell_does_not_modify_projected_fields (test_fbi_pipeline.FBIContextTests.test_invalid_unprojected_cell_does_not_modify_projected_fields) ... ok
 test_missing_agency_keeps_incident_date_and_agency_reference (test_fbi_pipeline.FBIContextTests.test_missing_agency_keeps_incident_date_and_agency_reference) ... ok
 test_missing_and_unparsed_dates_remain_distinct_from_resolved_dates (test_fbi_pipeline.FBIContextTests.test_missing_and_unparsed_dates_remain_distinct_from_resolved_dates) ... ok
 test_missing_incident_table_keeps_the_published_incident_reference (test_fbi_pipeline.FBIContextTests.test_missing_incident_table_keeps_the_published_incident_reference) ... ok
 test_missing_or_ambiguous_native_table_produces_targeted_diagnostic (test_fbi_pipeline.FBIContextTests.test_missing_or_ambiguous_native_table_produces_targeted_diagnostic) ... ok
 test_missing_property_preserves_observation_and_independent_lookups (test_fbi_pipeline.FBIContextTests.test_missing_property_preserves_observation_and_independent_lookups) ... ok
+test_native_fallback_survives_header_read_ahead_and_counts_cells_once (test_fbi_pipeline.FBIContextTests.test_native_fallback_survives_header_read_ahead_and_counts_cells_once) ... ok
+test_projected_non_utf8_label_has_strict_reversible_fallback (test_fbi_pipeline.FBIContextTests.test_projected_non_utf8_label_has_strict_reversible_fallback) ... ok
+test_undefined_fallback_byte_is_not_dropped_or_replaced (test_fbi_pipeline.FBIContextTests.test_undefined_fallback_byte_is_not_dropped_or_replaced) ... ok
 test_unrecognized_quantity_is_not_recoded_as_missing (test_fbi_pipeline.FBIContextTests.test_unrecognized_quantity_is_not_recoded_as_missing) ... ok
+test_valid_utf8_cells_keep_unicode_without_fallback (test_fbi_pipeline.FBIContextTests.test_valid_utf8_cells_keep_unicode_without_fallback) ... ok
+test_accepted_robots_403_does_not_turn_503_into_global_access_hold (test_fbi_transport.FBITransportTests.test_accepted_robots_403_does_not_turn_503_into_global_access_hold) ... FBI nibrs/incident/2023/TN-2023.zip: transient transport failure; retry 1/2 after 30s
+ok
+test_legacy_object_hold_does_not_block_another_object (test_fbi_transport.FBITransportTests.test_legacy_object_hold_does_not_block_another_object) ... ok
+test_legacy_robots_only_hold_is_reclassified_from_saved_receipts (test_fbi_transport.FBITransportTests.test_legacy_robots_only_hold_is_reclassified_from_saved_receipts) ... ok
+test_object_401_or_unverified_broker_does_not_refresh (test_fbi_transport.FBITransportTests.test_object_401_or_unverified_broker_does_not_refresh) ... ok
+test_object_403_refreshes_official_broker_once_then_succeeds (test_fbi_transport.FBITransportTests.test_object_403_refreshes_official_broker_once_then_succeeds) ... FBI nibrs/incident/2023/TN-2023.zip: refreshing the official signed link once; retry 1/2 after 30s
+ok
+test_persistent_object_denial_retains_bounded_hold_across_restart (test_fbi_transport.FBITransportTests.test_persistent_object_denial_retains_bounded_hold_across_restart) ... FBI nibrs/incident/2023/TN-2023.zip: refreshing the official signed link once; retry 1/2 after 30s
+ok
+test_saved_complete_original_does_not_need_network_access (test_fbi_transport.FBITransportTests.test_saved_complete_original_does_not_need_network_access) ... ok
+test_shared_broker_403_still_holds_other_jobs (test_fbi_transport.FBITransportTests.test_shared_broker_403_still_holds_other_jobs) ... ok
+test_unidentified_403_cannot_be_reclassified_without_receipts (test_fbi_transport.FBITransportTests.test_unidentified_403_cannot_be_reclassified_without_receipts) ... ok
 test_checksum_mismatch_does_not_install (test_installer.InstallerTests.test_checksum_mismatch_does_not_install) ... ok
 test_destination_parent_symlink_is_rejected (test_installer.InstallerTests.test_destination_parent_symlink_is_rejected) ... ok
 test_destination_symlink_is_rejected (test_installer.InstallerTests.test_destination_symlink_is_rejected) ... ok
@@ -157,14 +494,20 @@ test_scoped_checkpoint_does_not_commit_unrelated_changes (test_publication.Publi
 test_stopped_or_expired_run_does_not_start_git (test_publication.PublicationTests.test_stopped_or_expired_run_does_not_start_git) ... ok
 test_timeout_after_remote_acceptance_does_not_repeat_push (test_publication.PublicationTests.test_timeout_after_remote_acceptance_does_not_repeat_push) ... ok
 test_cleanup_does_not_remove_changed_or_unregistered_original (test_recipes.RecipeTests.test_cleanup_does_not_remove_changed_or_unregistered_original) ... ok
-test_cleanup_reclaims_both_owned_hardlinks (test_recipes.RecipeTests.test_cleanup_reclaims_both_owned_hardlinks) ... ok
-test_cleanup_requires_registered_copy_and_preserves_receipts (test_recipes.RecipeTests.test_cleanup_requires_registered_copy_and_preserves_receipts) ... ok
+test_cleanup_reclaims_both_owned_hardlinks (test_recipes.RecipeTests.test_cleanup_reclaims_both_owned_hardlinks) ... Registered row_29: 0 prepared files
+ok
+test_cleanup_requires_registered_copy_and_preserves_receipts (test_recipes.RecipeTests.test_cleanup_requires_registered_copy_and_preserves_receipts) ... Registered row_56: 2 prepared files
+ok
 test_collection_revisions_reopen_corrected_preparations_without_global_revision_change (test_recipes.RecipeTests.test_collection_revisions_reopen_corrected_preparations_without_global_revision_change) ... ok
 test_county_aggregation_preserves_counts_and_main_aux (test_recipes.RecipeTests.test_county_aggregation_preserves_counts_and_main_aux) ... ok
 test_draft_catalog_is_cached_across_independent_jobs (test_recipes.RecipeTests.test_draft_catalog_is_cached_across_independent_jobs) ... ok
 test_fbi_403_holds_other_tasks_without_repeating_requests (test_recipes.RecipeTests.test_fbi_403_holds_other_tasks_without_repeating_requests) ... ok
-test_fbi_transient_retry_is_bounded_and_preserves_failed_receipts (test_recipes.RecipeTests.test_fbi_transient_retry_is_bounded_and_preserves_failed_receipts) ... ok
-test_incremental_registration_does_not_audit_other_sources (test_recipes.RecipeTests.test_incremental_registration_does_not_audit_other_sources) ... ok
+test_fbi_transient_retry_is_bounded_and_preserves_failed_receipts (test_recipes.RecipeTests.test_fbi_transient_retry_is_bounded_and_preserves_failed_receipts) ... FBI nibrs/incident/2024/RI-2024.zip: transient transport failure; retry 1/2 after 30s
+FBI nibrs/incident/2024/RI-2024.zip: transient transport failure; retry 2/2 after 60s
+ok
+test_incremental_registration_does_not_audit_other_sources (test_recipes.RecipeTests.test_incremental_registration_does_not_audit_other_sources) ... Registered row_50: 1 prepared files
+Registered row_50: 1 prepared files
+ok
 test_plan_excludes_already_registered_wonder_derivatives (test_recipes.RecipeTests.test_plan_excludes_already_registered_wonder_derivatives) ... ok
 test_plan_preserves_all_lehd_job_types (test_recipes.RecipeTests.test_plan_preserves_all_lehd_job_types) ... ok
 test_published_release_lookup_never_lists_all_releases (test_recipes.RecipeTests.test_published_release_lookup_never_lists_all_releases) ... ok
@@ -172,16 +515,83 @@ test_registration_detects_changed_candidate (test_recipes.RecipeTests.test_regis
 test_relevant_fbi_context_does_not_store_unrelated_incidents (test_recipes.RecipeTests.test_relevant_fbi_context_does_not_store_unrelated_incidents) ... ok
 test_uncertain_upload_uses_saved_release_id (test_recipes.RecipeTests.test_uncertain_upload_uses_saved_release_id) ... ok
 test_wonder_monthly_markers_preserve_source_values_and_death_flags (test_recipes.RecipeTests.test_wonder_monthly_markers_preserve_source_values_and_death_flags) ... ok
-test_wonder_parquet_completion_reuses_receipt (test_recipes.RecipeTests.test_wonder_parquet_completion_reuses_receipt) ... ok
+test_wonder_parquet_completion_reuses_receipt (test_recipes.RecipeTests.test_wonder_parquet_completion_reuses_receipt) ... WONDER D176-2022-any-opioid-monthly-07.tsv: 2 rows
+WONDER D176-2022-any-opioid-monthly-07.tsv: 2 rows
+ok
 test_wonder_unexpected_monthly_values_identify_the_source_cell (test_recipes.RecipeTests.test_wonder_unexpected_monthly_values_identify_the_source_cell) ... ok
 test_wonder_zero_and_suppression_are_distinct (test_recipes.RecipeTests.test_wonder_zero_and_suppression_are_distinct) ... ok
+test_502_upload_reuses_matching_completed_asset (test_release_api.ReleaseApiTests.test_502_upload_reuses_matching_completed_asset) ... GitHub recovery: waiting 5s before checking /repos/owner/project/releases
+Release data: original.zip
+ok
+test_access_denials_and_validation_errors_are_not_retried (test_release_api.ReleaseApiTests.test_access_denials_and_validation_errors_are_not_retried) ... ok
 test_api_error_preserves_status_and_field_codes_without_credentials_or_raw_body (test_release_api.ReleaseApiTests.test_api_error_preserves_status_and_field_codes_without_credentials_or_raw_body) ... ok
-test_duplicate_asset_response_reuses_only_matching_remote_asset (test_release_api.ReleaseApiTests.test_duplicate_asset_response_reuses_only_matching_remote_asset) ... ok
-test_existing_draft_and_uploaded_asset_are_reused_without_new_target_lookup (test_release_api.ReleaseApiTests.test_existing_draft_and_uploaded_asset_are_reused_without_new_target_lookup) ... ok
+test_cleanup_rejects_other_release_or_local_original_before_any_api_mutation (test_release_api.ReleaseApiTests.test_cleanup_rejects_other_release_or_local_original_before_any_api_mutation) ... ok
+test_create_504_retries_once_only_after_fresh_absent_tag_and_draft_inventory (test_release_api.ReleaseApiTests.test_create_504_retries_once_only_after_fresh_absent_tag_and_draft_inventory) ... GitHub recovery: waiting 5s before checking /repos/owner/project/releases
+Release data: original.zip
+ok
+test_create_504_that_committed_is_reconciled_without_another_post (test_release_api.ReleaseApiTests.test_create_504_that_committed_is_reconciled_without_another_post) ... GitHub recovery: waiting 5s before checking /repos/owner/project/releases
+Release data: original.zip
+ok
+test_create_retries_are_bounded_and_do_not_upload_without_confirmed_release (test_release_api.ReleaseApiTests.test_create_retries_are_bounded_and_do_not_upload_without_confirmed_release) ... GitHub recovery: waiting 5s before checking /repos/owner/project/releases
+GitHub recovery: waiting 15s before checking /repos/owner/project/releases
+ok
+test_duplicate_asset_response_reuses_only_matching_remote_asset (test_release_api.ReleaseApiTests.test_duplicate_asset_response_reuses_only_matching_remote_asset) ... Release data: original.zip
+ok
+test_empty_asset_delete_cap_survives_restart (test_release_api.ReleaseApiTests.test_empty_asset_delete_cap_survives_restart) ... GitHub recovery: waiting 5s before checking /repos/owner/project/releases
+GitHub recovery: waiting 15s before checking /repos/owner/project/releases
+ok
+test_existing_draft_and_uploaded_asset_are_reused_without_new_target_lookup (test_release_api.ReleaseApiTests.test_existing_draft_and_uploaded_asset_are_reused_without_new_target_lookup) ... Release data: original.zip
+ok
+test_failed_delete_retries_only_for_same_confirmed_empty_asset (test_release_api.ReleaseApiTests.test_failed_delete_retries_only_for_same_confirmed_empty_asset) ... GitHub recovery: waiting 5s before checking /repos/owner/project/releases
+Release data: original.zip
+ok
+test_get_503_and_504_retry_without_changing_endpoint_or_credentials (test_release_api.ReleaseApiTests.test_get_503_and_504_retry_without_changing_endpoint_or_credentials) ... GitHub recovery: waiting 5s before checking /repos/owner/project/releases/10
+GitHub recovery: waiting 15s before checking /repos/owner/project/releases/10
+ok
+test_get_retries_stop_after_four_attempts_and_keep_diagnostic (test_release_api.ReleaseApiTests.test_get_retries_stop_after_four_attempts_and_keep_diagnostic) ... GitHub recovery: waiting 5s before checking /repos/owner/project
+GitHub recovery: waiting 15s before checking /repos/owner/project
+GitHub recovery: waiting 30s before checking /repos/owner/project
+ok
+test_get_retry_obeys_retry_after_instead_of_shorter_local_backoff (test_release_api.ReleaseApiTests.test_get_retry_obeys_retry_after_instead_of_shorter_local_backoff) ... GitHub recovery: waiting 61s before checking /repos/owner/project
+ok
 test_invalid_published_reference_stops_before_release_creation (test_release_api.ReleaseApiTests.test_invalid_published_reference_stops_before_release_creation) ... ok
-test_lost_create_response_is_reconciled_once_without_duplicate_creation (test_release_api.ReleaseApiTests.test_lost_create_response_is_reconciled_once_without_duplicate_creation) ... ok
-test_new_release_targets_published_commit_while_local_commits_are_queued (test_release_api.ReleaseApiTests.test_new_release_targets_published_commit_while_local_commits_are_queued) ... ok
+test_lost_create_response_is_reconciled_once_without_duplicate_creation (test_release_api.ReleaseApiTests.test_lost_create_response_is_reconciled_once_without_duplicate_creation) ... Release data: original.zip
+ok
+test_lost_delete_response_is_reconciled_without_repeating_delete (test_release_api.ReleaseApiTests.test_lost_delete_response_is_reconciled_without_repeating_delete) ... GitHub recovery: waiting 5s before checking /repos/owner/project/releases
+Release data: original.zip
+ok
+test_lost_success_metadata_does_not_repeat_mutation_in_transport (test_release_api.ReleaseApiTests.test_lost_success_metadata_does_not_repeat_mutation_in_transport) ... ok
+test_new_502_starter_is_cleaned_and_only_one_replacement_is_uploaded (test_release_api.ReleaseApiTests.test_new_502_starter_is_cleaned_and_only_one_replacement_is_uploaded) ... GitHub recovery: waiting 5s before checking /repos/owner/project/releases
+Release data: original.zip
+ok
+test_new_release_targets_published_commit_while_local_commits_are_queued (test_release_api.ReleaseApiTests.test_new_release_targets_published_commit_while_local_commits_are_queued) ... Release data: original.zip
+ok
+test_nonempty_or_wrong_name_starter_is_never_deleted (test_release_api.ReleaseApiTests.test_nonempty_or_wrong_name_starter_is_never_deleted) ... ok
+test_preexisting_empty_starter_is_deleted_after_confirmation_and_uploaded_once (test_release_api.ReleaseApiTests.test_preexisting_empty_starter_is_deleted_after_confirmation_and_uploaded_once) ... Release data: original.zip
+ok
+test_read_transport_timeout_retries_but_write_remote_disconnect_does_not (test_release_api.ReleaseApiTests.test_read_transport_timeout_retries_but_write_remote_disconnect_does_not) ... GitHub recovery: waiting 5s before checking /repos/owner/project
+ok
+test_reconciled_upload_with_wrong_digest_is_preserved_and_rejected (test_release_api.ReleaseApiTests.test_reconciled_upload_with_wrong_digest_is_preserved_and_rejected) ... GitHub recovery: waiting 5s before checking /repos/owner/project/releases
+ok
+test_replacement_that_also_fails_does_not_delete_a_second_failed_asset (test_release_api.ReleaseApiTests.test_replacement_that_also_fails_does_not_delete_a_second_failed_asset) ... GitHub recovery: waiting 5s before checking /repos/owner/project/releases
+ok
+test_saved_cleanup_rejects_another_starter_for_the_same_original (test_release_api.ReleaseApiTests.test_saved_cleanup_rejects_another_starter_for_the_same_original) ... Release data: original.zip
+ok
+test_starter_finishing_during_reconciliation_is_reused_without_deletion (test_release_api.ReleaseApiTests.test_starter_finishing_during_reconciliation_is_reused_without_deletion) ... Release data: original.zip
+ok
+test_starter_that_changes_to_nonempty_or_different_id_is_never_deleted (test_release_api.ReleaseApiTests.test_starter_that_changes_to_nonempty_or_different_id_is_never_deleted) ... ok
+test_uncertain_publish_patch_retries_once_when_release_is_still_a_draft (test_release_api.ReleaseApiTests.test_uncertain_publish_patch_retries_once_when_release_is_still_a_draft) ... Release data: original.zip
+GitHub recovery: waiting 5s before checking /repos/owner/project/releases
+ok
+test_uncertain_publish_patch_that_committed_is_not_repeated (test_release_api.ReleaseApiTests.test_uncertain_publish_patch_that_committed_is_not_repeated) ... Release data: original.zip
+GitHub recovery: waiting 5s before checking /repos/owner/project/releases
+ok
+test_uncertain_upload_does_not_retry_when_reconciliation_is_unavailable (test_release_api.ReleaseApiTests.test_uncertain_upload_does_not_retry_when_reconciliation_is_unavailable) ... GitHub recovery: waiting 5s before checking /repos/owner/project/releases
+ok
 test_unclassified_validation_error_is_not_blindly_retried (test_release_api.ReleaseApiTests.test_unclassified_validation_error_is_not_blindly_retried) ... ok
+test_upload_connection_loss_retransmits_only_after_successful_absent_inventory (test_release_api.ReleaseApiTests.test_upload_connection_loss_retransmits_only_after_successful_absent_inventory) ... GitHub recovery: waiting 5s before checking /repos/owner/project/releases
+Release data: original.zip
+ok
 test_committed_override_retries_only_changed_failure (test_repair_cli.RepairCliTests.test_committed_override_retries_only_changed_failure) ... ok
 test_committed_sibling_correction_applies_without_another_model_call (test_repair_cli.RepairCliTests.test_committed_sibling_correction_applies_without_another_model_call) ... ok
 test_complete_with_uncommitted_override_does_not_retry (test_repair_cli.RepairCliTests.test_complete_with_uncommitted_override_does_not_retry) ... ok
@@ -194,7 +604,9 @@ test_only_eligible_command_fields_change_and_inputs_are_preserved (test_repair_c
 test_structural_changes_or_unknown_execution_state_do_not_trigger_retry (test_repair_cli.RepairedPlanTests.test_structural_changes_or_unknown_execution_state_do_not_trigger_retry) ... ok
 test_source_corrections_do_not_bump_base_or_registration_revisions (test_repair_cli.WonderRecipeRevisionTests.test_source_corrections_do_not_bump_base_or_registration_revisions) ... ok
 test_changed_original_hash_or_controls_cannot_be_promoted (test_wonder_d77_pipeline.D77RecoveryTests.test_changed_original_hash_or_controls_cannot_be_promoted) ... ok
-test_collect_packages_recovered_original_and_reuses_success_on_rerun (test_wonder_d77_pipeline.D77RecoveryTests.test_collect_packages_recovered_original_and_reuses_success_on_rerun) ... ok
+test_collect_packages_recovered_original_and_reuses_success_on_rerun (test_wonder_d77_pipeline.D77RecoveryTests.test_collect_packages_recovered_original_and_reuses_success_on_rerun) ... D77 D77-2017-drug-and-alcohol-annual-01: 4 validated county records
+D77 D77-2017-drug-and-alcohol-annual-01: 4 validated county records
+ok
 test_d176_validator_is_unchanged_and_runtime_hooks_are_restored (test_wonder_d77_pipeline.D77RecoveryTests.test_d176_validator_is_unchanged_and_runtime_hooks_are_restored) ... ok
 test_existing_control_recovers_missing_without_request_or_cooldown_change (test_wonder_d77_pipeline.D77RecoveryTests.test_existing_control_recovers_missing_without_request_or_cooldown_change) ... ok
 test_fresh_run_one_uses_same_missing_rule_and_records_adapter_provenance (test_wonder_d77_pipeline.D77RecoveryTests.test_fresh_run_one_uses_same_missing_rule_and_records_adapter_provenance) ... ok
@@ -209,7 +621,51 @@ test_finite_plan_requires_terms_before_each_query (test_wonder_d77_pipeline.D77T
 test_only_literal_missing_is_added_to_the_existing_death_rule (test_wonder_d77_pipeline.D77Tests.test_only_literal_missing_is_added_to_the_existing_death_rule) ... ok
 test_other_existing_validation_predicates_remain_enforced (test_wonder_d77_pipeline.D77Tests.test_other_existing_validation_predicates_remain_enforced) ... ok
 test_public_capture_records_terms_without_acceptance (test_wonder_d77_pipeline.D77Tests.test_public_capture_records_terms_without_acceptance) ... ok
-test_registration_updates_only_the_completed_job (test_wonder_d77_pipeline.D77Tests.test_registration_updates_only_the_completed_job) ... ok
+test_registration_updates_only_the_completed_job (test_wonder_d77_pipeline.D77Tests.test_registration_updates_only_the_completed_job) ... Registered row_09: 0 prepared files
+ok
+test_401_403_and_other_nontransient_errors_keep_the_claim (test_wonder_timeout_recovery.WonderTimeoutRecoveryTests.test_401_403_and_other_nontransient_errors_keep_the_claim) ... ok
+test_all_outcome_controls_accept_the_real_collector_field_map (test_wonder_timeout_recovery.WonderTimeoutRecoveryTests.test_all_outcome_controls_accept_the_real_collector_field_map) ... ok
+test_attempt_count_deduplicates_the_same_durable_attempt (test_wonder_timeout_recovery.WonderTimeoutRecoveryTests.test_attempt_count_deduplicates_the_same_durable_attempt) ... ok
+test_empty_timeout_resolution_preserves_evidence_successes_and_pacing (test_wonder_timeout_recovery.WonderTimeoutRecoveryTests.test_empty_timeout_resolution_preserves_evidence_successes_and_pacing) ... ok
+test_fingerprint_ignores_execution_state_but_tracks_exact_query (test_wonder_timeout_recovery.WonderTimeoutRecoveryTests.test_fingerprint_ignores_execution_state_but_tracks_exact_query) ... ok
+test_http400_retires_only_its_claim_and_requires_no_retry_after_restart (test_wonder_timeout_recovery.WonderTimeoutRecoveryTests.test_http400_retires_only_its_claim_and_requires_no_retry_after_restart) ... ok
+test_http400_split_path_requires_a_wider_approved_monthly_window (test_wonder_timeout_recovery.WonderTimeoutRecoveryTests.test_http400_split_path_requires_a_wider_approved_monthly_window) ... ok
+test_mismatched_query_agreement_controls_or_form_failure_keeps_claim (test_wonder_timeout_recovery.WonderTimeoutRecoveryTests.test_mismatched_query_agreement_controls_or_form_failure_keeps_claim) ... ok
+test_missing_or_malformed_receipt_does_not_clear_claim (test_wonder_timeout_recovery.WonderTimeoutRecoveryTests.test_missing_or_malformed_receipt_does_not_clear_claim) ... ok
+test_missing_throttle_deadline_is_recorded_once_across_interruption (test_wonder_timeout_recovery.WonderTimeoutRecoveryTests.test_missing_throttle_deadline_is_recorded_once_across_interruption) ... ok
+test_monthly_split_is_pure_complete_and_idempotent (test_wonder_timeout_recovery.WonderTimeoutRecoveryTests.test_monthly_split_is_pure_complete_and_idempotent) ... ok
+test_partial_responses_are_preserved_without_hashing_or_promotion (test_wonder_timeout_recovery.WonderTimeoutRecoveryTests.test_partial_responses_are_preserved_without_hashing_or_promotion) ... ok
+test_recorded_throttle_retains_the_longest_publisher_deadline (test_wonder_timeout_recovery.WonderTimeoutRecoveryTests.test_recorded_throttle_retains_the_longest_publisher_deadline) ... ok
+test_saved_original_or_download_provenance_requires_original_recovery (test_wonder_timeout_recovery.WonderTimeoutRecoveryTests.test_saved_original_or_download_provenance_requires_original_recovery) ... ok
+test_split_preserves_completed_protected_annual_and_d176_jobs (test_wonder_timeout_recovery.WonderTimeoutRecoveryTests.test_split_preserves_completed_protected_annual_and_d176_jobs) ... ok
+test_split_rejects_duplicate_identifiers_and_pending_saved_receipts (test_wonder_timeout_recovery.WonderTimeoutRecoveryTests.test_split_rejects_duplicate_identifiers_and_pending_saved_receipts) ... ok
+test_two_attempts_remain_exhausted_in_another_control_instance (test_wonder_timeout_recovery.WonderTimeoutRecoveryTests.test_two_attempts_remain_exhausted_in_another_control_instance) ... ok
+test_collect_checks_queued_query_against_current_plan_while_holding_wonder_lock (test_wonder_v4_integration.WonderV4IntegrationTests.test_collect_checks_queued_query_against_current_plan_while_holding_wonder_lock) ... Prepared D77 monthly windows in local commit a78984456c784f62c017948f2eab753fb9f60a47; same months and outcomes, annual queries and completed exports retained
+ok
+test_http_400_query_is_not_retried_after_resolution_or_restart (test_wonder_v4_integration.WonderV4IntegrationTests.test_http_400_query_is_not_retried_after_resolution_or_restart) ... WONDER D77-2017-drug-and-alcohol-monthly-01: timed-out request recorded; its files and publisher pacing are retained
+ok
+test_prepare_commits_exact_scope_and_preserves_saved_and_unrelated_work (test_wonder_v4_integration.WonderV4IntegrationTests.test_prepare_commits_exact_scope_and_preserves_saved_and_unrelated_work) ... Prepared D77 monthly windows in local commit 5a326cfa23d915a41498aa1e0f701d215449cc5d; same months and outcomes, annual queries and completed exports retained
+ok
+test_prepare_preserves_existing_index_and_unrelated_plan_edits (test_wonder_v4_integration.WonderV4IntegrationTests.test_prepare_preserves_existing_index_and_unrelated_plan_edits) ... ok
+test_prepare_recovers_a_crash_after_plan_write_before_commit (test_wonder_v4_integration.WonderV4IntegrationTests.test_prepare_recovers_a_crash_after_plan_write_before_commit) ... WONDER monthly windows are already prepared; no plan commit was needed
+WONDER monthly windows are already prepared; no plan commit was needed
+ok
+test_prepare_recovers_download_validation_before_protecting_its_query (test_wonder_v4_integration.WonderV4IntegrationTests.test_prepare_recovers_download_validation_before_protecting_its_query) ... Prepared D77 monthly windows in local commit acd4f011fbc17ac06160a808adecd579441b9897; same months and outcomes, annual queries and completed exports retained
+ok
+test_prepare_refuses_an_active_wonder_worker (test_wonder_v4_integration.WonderV4IntegrationTests.test_prepare_refuses_an_active_wonder_worker) ... ok
+test_prepare_refuses_running_supervisor_before_plan_or_control_changes (test_wonder_v4_integration.WonderV4IntegrationTests.test_prepare_refuses_running_supervisor_before_plan_or_control_changes) ... ok
+test_prepare_rerun_is_idempotent (test_wonder_v4_integration.WonderV4IntegrationTests.test_prepare_rerun_is_idempotent) ... Prepared D77 monthly windows in local commit dfe711fcc2117d49aa37ca5bf7f5857db4cc8551; same months and outcomes, annual queries and completed exports retained
+WONDER monthly windows are already prepared; no plan commit was needed
+ok
+test_prepare_resolves_old_query_before_splitting_and_retains_timeout_evidence (test_wonder_v4_integration.WonderV4IntegrationTests.test_prepare_resolves_old_query_before_splitting_and_retains_timeout_evidence) ... WONDER D77-2017-drug-and-alcohol-monthly-01: timed-out request recorded; its files and publisher pacing are retained
+Prepared D77 monthly windows in local commit dfe711fcc2117d49aa37ca5bf7f5857db4cc8551; same months and outcomes, annual queries and completed exports retained
+ok
+test_queue_query_identity_changes_with_end_date_but_not_collection_state (test_wonder_v4_integration.WonderV4IntegrationTests.test_queue_query_identity_changes_with_end_date_but_not_collection_state) ... ok
+test_timeout_retries_once_then_restart_stays_exhausted_and_next_job_collects (test_wonder_v4_integration.WonderV4IntegrationTests.test_timeout_retries_once_then_restart_stays_exhausted_and_next_job_collects) ... WONDER D77-2017-drug-and-alcohol-monthly-01: timed-out request recorded; its files and publisher pacing are retained
+WONDER D77-2017-drug-and-alcohol-monthly-01: scheduling bounded retry after the publisher interval
+WONDER D77-2017-drug-and-alcohol-monthly-01: timed-out request recorded; its files and publisher pacing are retained
+D77 D77-2017-drug-and-alcohol-annual-01: 4 validated county records
+ok
 test_acknowledged_existing_correction_leaves_other_failure_eligible (test_workflows.WorkflowChecks.test_acknowledged_existing_correction_leaves_other_failure_eligible) ... ok
 test_acknowledged_unsuccessful_repair_leaves_other_failure_eligible (test_workflows.WorkflowChecks.test_acknowledged_unsuccessful_repair_leaves_other_failure_eligible) ... ok
 test_active_failure_receipt_is_frozen_until_completion_event (test_workflows.WorkflowChecks.test_active_failure_receipt_is_frozen_until_completion_event) ... ok
@@ -233,6 +689,6 @@ test_successful_resume_and_dependency_invalidation (test_workflows.WorkflowCheck
 test_timeout_is_failed_and_bounded (test_workflows.WorkflowChecks.test_timeout_is_failed_and_bounded) ... ok
 
 ----------------------------------------------------------------------
-Ran 216 tests in 6.581s
+Ran 289 tests in 9.422s
 
 OK

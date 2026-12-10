@@ -1,14 +1,25 @@
 # Execution update validation
 
-Date: December 10, 2026. Version: `2026-12-execution-3`.
+Date: December 10, 2026. Version: `2026-12-execution-4`.
 
 ## Result
 
-**216 offline tests passed, with zero skipped tests.** The complete output is in `TEST_RESULTS.txt` at the package root. Tests ran with Python 3.12, PyArrow 20.0.0, OpenAI SDK 3.62.2 and Pydantic 2.14.4.
+**289 offline tests passed, with zero skipped tests.**
+
+The complete offline test output is in `TEST_RESULTS.txt` at the package root. Tests use Python 3.12, PyArrow 20.0.0, OpenAI SDK 3.62.2 and Pydantic 2.14.4.
 
 The tests use temporary repositories, temporary copies of the existing budget ledger implementation, fixture files, virtual browser pages and mocked API responses. No paid model requests, live CDC queries, bulk publisher transfers or GitHub Release writes were made during testing.
 
-## API and D77 recovery regression checks
+## D77 timeout and preparation regression checks
+
+- The user reported a completed annual D77 recovery followed by a terminal timeout in the January–June monthly export. The old recovery helper only accepted validation-stage originals, so subsequent queries repeated a shared hold. The timeout does not establish the publisher's underlying cause.
+- The helper accepts only a terminal matching D77 attempt with the expected query controls, agreement provenance and collector revision. It preserves existing receipts, errors and partial downloads, records resolution, and releases only the matching active claim.
+- Exact-query history permits at most two eligible attempts across restarts. HTTP 400 query rejection is not retried unchanged; HTTP 401/403 and conflicting completed evidence remain held. Exhaustion clears the matched claim so another query can run.
+- A saved 429 timeout reconstructs its cooldown once. Pacing, unrelated successes, query scope and suppressed data remain unchanged.
+- Offline preparation uses the actual collector validator and real temporary Git repositories. Tests cover both locks, a commit containing only the plan, protection of completed/staged/failed queries and annual/D176 jobs, unrelated work preservation, idempotence, and journal recovery after an interrupted commit.
+- The original timeout is reconciled before the old date window changes. Pending monthly windows preserve exact month coverage and use unique identifiers. Task fingerprints reject a changed query under the WONDER lock before any publisher request.
+
+## Earlier API and D77 recovery regression checks
 
 - Real SDK objects reproduce the original `async_` serialization defect. Public API-name serialization produces `async` or omits it when null/unset, preserving explicit false and true.
 - A local HTTP test transport verifies the actual second request after a tool call, including reasoning content, encrypted reasoning, tool IDs and assistant phase. No live API request is made.
@@ -21,11 +32,15 @@ The tests use temporary repositories, temporary copies of the existing budget le
 
 ## Source recovery regression checks
 
+- The new GitHub fixtures exercise transient GET failures, exhausted read retries, lost create/upload/publication responses, absent versus accepted mutations, and recovery of only an empty matching starter asset. An uncertain DELETE is reconciled before another mutation; completed, nonempty or changed assets remain intact. Local processing receipts are reused.
+- New FBI transport fixtures distinguish accepted robots HTTP 403 responses from real broker and object denials. Existing holds are migrated from saved safe receipts. An official signed-link refresh is bounded across restarts, preserves the failed attempt, and cannot bypass a shared broker denial. Completed private originals need no network permission check.
+- New FBI encoding fixtures exercise byte 0xA0 in selected and unselected cells, UTF-8 read-ahead during header detection, valid UTF-8 preservation, reversible fallback provenance, undefined CP1252 bytes, and stable per-member counts across ordinary parsing passes. The actual California ZIP was not downloaded here; the user supplied the exact decode exception.
+- The FCC receipts supplied by the user show two HTTP 200 IncompleteRead failures (512,753,664 and 12,582,912 bytes) followed by a 55-second URLError with zero response bytes. They do not show a size-cap failure. The updated retry policy counts all three saved attempts, permits two more, increases socket idle time, and persists transport cooldowns. A failed publisher response remains incomplete data.
 - Release creation targets the verified remote `main` commit even while local checkpoints are queued. Existing drafts and assets are reused. Lost create responses and duplicate-asset responses reconcile once; other HTTP 422 errors are not blindly repeated. Error receipts preserve status, route, field, code and request ID while omitting raw payloads and credentials.
 - The old Release transport discarded error bodies. Its 40 observed HTTP 422 failures therefore do not prove one cause for every request. The local-unpublished-target defect is confirmed in code and corrected; live recovery remains to be observed.
 - FBI fixtures reproduce the user-supplied KY/, ND/ and NE-2018/ member layouts without a README. Tests retain every native observation through missing or ambiguous property/incident/agency/type/unit context, including literal zero, empty quantity, unknown units, duplicate native IDs and unparsed dates. Context is nullable and flagged, not guessed. Missing or ambiguous native drug tables remain explicit errors.
 - The observed ACS 2017 TAR contains state ZIPs; 2018–2020 ZIPs store state ZIP members. Four 4-KiB publisher header reads confirmed those layouts; no whole archive was downloaded. Regression fixtures exercise all four editions, separate E/M matching, nested provenance and standalone readers. Directory-only access reads under 100 KB from a fixture containing over 2 MB of data.
-- FCC tests exercise the existing collector with offline interrupted HTTP streams. They cover full-GET recovery without Range, preserved failed bytes/receipts, the durable three-attempt cap, completed-file reuse, permanent denial, cooldown expiration and disk reserve. A stale profile cannot be reused for a replacement response.
+- FCC tests exercise the existing collector with offline interrupted HTTP streams. They cover full-GET recovery without Range, preserved failed bytes/receipts, the durable five-attempt cap, completed-file reuse, permanent denial, cooldown expiration and disk reserve. A stale profile cannot be reused for a replacement response.
 - Source preparation revisions change only for corrected adapters; unrelated WONDER parsing and registration revisions remain stable. Dependent registrations become eligible through their changed prerequisites. Registered sources and valid completed private receipts are reused.
 
 ## Earlier repair regression checks

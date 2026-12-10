@@ -15,7 +15,7 @@ import sys
 import tempfile
 import unittest
 from unittest.mock import patch
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "adapters"))
 import cms_fcc_pipeline as adapter
@@ -219,7 +219,7 @@ class FccTransferRecoveryChecks(unittest.TestCase):
         spec.loader.exec_module(self.collector)
         self.collector.BUFFER_BYTES = 8
         self.payload = gzip.compress(b"blockcode,stateabbr,frn\n010010000001001,AL,0000000001\n")
-        self.responses, self.requests, self.sleeps = [], [], []
+        self.responses, self.requests, self.sleeps, self.timeouts = [], [], [], []
         self.clock = 1_800_000_000.0
         for mocked in (
             patch.object(self.collector.urllib.request, "build_opener", return_value=SimpleNamespace(open=self.open_response)),
@@ -233,6 +233,7 @@ class FccTransferRecoveryChecks(unittest.TestCase):
 
     def open_response(self, request, timeout):
         self.requests.append(request)
+        self.timeouts.append(timeout)
         if not self.responses:
             raise AssertionError("Unexpected publisher request")
         response = self.responses.pop(0)
@@ -269,6 +270,9 @@ class FccTransferRecoveryChecks(unittest.TestCase):
         self.assertFalse(profile.exists())
         self.assertTrue((archived / profile.name).exists())
         self.assertEqual(len(self.requests), 2)
+        self.assertEqual(self.timeouts, [adapter.FCC_SOCKET_IDLE_SECONDS] * 2)
+        self.assertEqual(receipt["socket_idle_seconds"], adapter.FCC_SOCKET_IDLE_SECONDS)
+        self.assertLessEqual(max(self.sleeps), 30)
         for request in self.requests:
             self.assertEqual(request.get_method(), "GET")
             self.assertEqual(request.get_header("Accept-encoding"), "gzip")
@@ -279,19 +283,19 @@ class FccTransferRecoveryChecks(unittest.TestCase):
         self.assertEqual(partial.stat().st_mtime_ns, archived_mtime)
         self.assertGreaterEqual(self.sleeps[1], adapter.FCC_REQUEST_INTERVAL_SECONDS)
 
-    def test_existing_failure_counts_toward_three_attempt_limit_across_restarts(self):
+    def test_existing_failure_counts_toward_five_attempt_limit_across_restarts(self):
         self.interrupted_original()
-        self.responses.extend(FccResponse(self.payload, interrupted=True) for _ in range(2))
-        with self.assertRaisesRegex(RuntimeError, "attempt limit"):
+        self.responses.extend(FccResponse(self.payload, interrupted=True) for _ in range(4))
+        with self.assertRaisesRegex(RuntimeError, r"attempt limit \(5 total\).*IncompleteRead.*8 bytes saved"):
             self.transfer()
-        self.assertEqual(len(self.requests), 3)
+        self.assertEqual(len(self.requests), 5)
         archived = sorted((self.workspace / "fcc-failed-attempts").glob("attempt-*"))
-        self.assertEqual(len(archived), 2)
+        self.assertEqual(len(archived), 4)
         self.assertTrue(all((path / "transfer.json").is_file() and (path / "aaaa-1111.part").is_file() for path in archived))
         final_receipt = (self.directory / "transfer.json").read_bytes()
         with self.assertRaisesRegex(RuntimeError, "attempt limit"):
             self.transfer()
-        self.assertEqual(len(self.requests), 3)
+        self.assertEqual(len(self.requests), 5)
         self.assertEqual((self.directory / "transfer.json").read_bytes(), final_receipt)
 
     def test_restart_after_archiving_does_not_reset_attempt_count(self):
@@ -302,11 +306,11 @@ class FccTransferRecoveryChecks(unittest.TestCase):
         archive_root.mkdir()
         self.directory.rename(archive_root / "attempt-01")
         self.directory.mkdir()
-        self.responses.extend(FccResponse(self.payload, interrupted=True) for _ in range(2))
+        self.responses.extend(FccResponse(self.payload, interrupted=True) for _ in range(4))
         with self.assertRaisesRegex(RuntimeError, "attempt limit"):
             self.transfer()
-        self.assertEqual(len(self.requests), 3)
-        self.assertEqual(len(list(archive_root.iterdir())), 2)
+        self.assertEqual(len(self.requests), 5)
+        self.assertEqual(len(list(archive_root.iterdir())), 4)
         self.assertFalse(profile_path.exists())
         self.assertTrue((archive_root / "attempt-01/native-profile.json").exists())
 
@@ -335,19 +339,84 @@ class FccTransferRecoveryChecks(unittest.TestCase):
         headers = Message()
         headers["Retry-After"] = "600"
         self.responses.append(HTTPError(self.release["bulk_csv"], 429, "Too Many Requests", headers, io.BytesIO(b"wait")))
-        with self.assertRaisesRegex(RuntimeError, "publisher cooldown"):
-            self.transfer()
+        def pause_cooldown(seconds):
+            if seconds:
+                raise InterruptedError("stop during cooldown")
+            self.sleep(seconds)
+
+        with patch.object(adapter.time, "sleep", side_effect=pause_cooldown):
+            with self.assertRaisesRegex(InterruptedError, "stop during cooldown"):
+                self.transfer()
         cooldown_path = self.root / "fcc-cooldown.json"
         until = json.loads(cooldown_path.read_text())["until"]
         self.assertEqual(until, self.clock + 600)
         self.clock += 120
-        with self.assertRaisesRegex(RuntimeError, "publisher cooldown"):
-            self.transfer()
+        with patch.object(adapter.time, "sleep", side_effect=pause_cooldown):
+            with self.assertRaisesRegex(InterruptedError, "stop during cooldown"):
+                self.transfer()
         self.assertEqual(len(self.requests), 1)
         self.assertEqual(json.loads(cooldown_path.read_text())["until"], until)
         self.clock = until + 1
         self.responses.append(FccResponse(self.payload))
         self.transfer()
+        self.assertEqual(len(self.requests), 2)
+
+    def test_publisher_cooldown_expires_in_the_running_task_without_manual_restart(self):
+        headers = Message()
+        headers["Retry-After"] = "600"
+        self.responses.extend([
+            HTTPError(self.release["bulk_csv"], 429, "Too Many Requests", headers, io.BytesIO(b"wait")),
+            FccResponse(self.payload)])
+        started = self.clock
+        original, receipt = self.transfer()
+        self.assertEqual(original.read_bytes(), self.payload)
+        self.assertEqual(receipt["status"], "downloaded_unverified")
+        self.assertEqual(self.clock - started, 600)
+        self.assertLessEqual(max(self.sleeps), 30)
+        self.assertEqual(len(self.requests), 2)
+
+    def test_upgrade_recovers_after_three_saved_transport_failures_with_remaining_cooldown(self):
+        archive_root = self.workspace / "fcc-failed-attempts"
+        archive_root.mkdir()
+        for number in (1, 2):
+            self.interrupted_original()
+            self.directory.rename(archive_root / f"attempt-{number:02}")
+            self.directory.mkdir()
+        self.responses.append(URLError("connection timed out"))
+        with self.assertRaisesRegex(RuntimeError, "URLError"):
+            self.collector.transfer(self.release, self.directory, self.collector.CAP_BYTES)
+        failed_receipt = (self.directory / "transfer.json").read_bytes()
+        self.clock += 600
+        started = self.clock
+        self.responses.append(FccResponse(self.payload))
+        original, receipt = self.transfer()
+        self.assertEqual(self.clock - started, 600)
+        self.assertEqual(len(self.requests), 4)
+        self.assertEqual(self.timeouts[-1], 180)
+        self.assertEqual(receipt["socket_idle_seconds"], 180)
+        self.assertEqual(original.read_bytes(), self.payload)
+        self.assertEqual((archive_root / "attempt-03/transfer.json").read_bytes(), failed_receipt)
+        self.assertEqual(len(list(archive_root.glob("attempt-*"))), 3)
+
+    def test_interrupted_wait_does_not_move_the_transport_cooldown_forward(self):
+        self.interrupted_original()
+        def pause_cooldown(seconds):
+            raise InterruptedError("stop during transport cooldown")
+        with patch.object(adapter.time, "sleep", side_effect=pause_cooldown):
+            with self.assertRaises(InterruptedError):
+                self.transfer()
+        cooldown_path = self.root / "fcc-cooldown.json"
+        until = json.loads(cooldown_path.read_text())["until"]
+        self.assertEqual(until, self.clock + 300)
+        self.clock += 90
+        with patch.object(adapter.time, "sleep", side_effect=pause_cooldown):
+            with self.assertRaises(InterruptedError):
+                self.transfer()
+        self.assertEqual(json.loads(cooldown_path.read_text())["until"], until)
+        self.assertEqual(len(self.requests), 1)
+        self.responses.append(FccResponse(self.payload))
+        self.transfer()
+        self.assertEqual(self.clock, until)
         self.assertEqual(len(self.requests), 2)
 
     def test_low_disk_preserves_existing_failure_without_consuming_another_attempt(self):

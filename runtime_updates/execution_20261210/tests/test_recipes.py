@@ -67,10 +67,10 @@ class RecipeTests(unittest.TestCase):
                  dict(id="register", argv=["python", "/runtime/adapters/source_pipeline.py", "integrate"], revision="old")]
         apply_collection_revisions(tasks)
         revised = {task["id"]: task["revision"] for task in tasks}
-        self.assertEqual(revised["fbi"], "old+release-api-2+fbi-context-2")
-        self.assertEqual(revised["acs2018"], "old+release-api-2+acs-nested-2")
-        self.assertEqual(revised["acs2023"], "old+release-api-2")
-        self.assertEqual(revised["cms"], "old+release-api-2")
+        self.assertEqual(revised["fbi"], "old+release-api-3+fbi-context-3")
+        self.assertEqual(revised["acs2018"], "old+release-api-3+acs-nested-2")
+        self.assertEqual(revised["acs2023"], "old+release-api-3")
+        self.assertEqual(revised["cms"], "old+release-api-3")
         self.assertEqual(revised["wonder"], "old")
         self.assertEqual(revised["register"], "old")
         apply_collection_revisions(tasks)

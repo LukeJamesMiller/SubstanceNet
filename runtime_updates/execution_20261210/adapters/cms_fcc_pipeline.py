@@ -25,8 +25,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import source_pipeline as common
 
 VERSION = "2026-12-native-originals-1"
-FCC_TRANSFER_VERSION = "2026-12-fcc-transfer-2"
-FCC_TRANSFER_ATTEMPTS = 3
+FCC_TRANSFER_VERSION = "2026-12-fcc-transfer-3"
+FCC_TRANSFER_ATTEMPTS = 5
+FCC_SOCKET_IDLE_SECONDS = 180
+FCC_RETRY_BACKOFF_SECONDS = 300
+FCC_MAX_RETRY_BACKOFF_SECONDS = 1800
 FCC_WORKSPACE_BYTES = 12_000_000_000
 FCC_REQUEST_INTERVAL_SECONDS = 5
 CMS_HOLDS = {
@@ -359,26 +362,51 @@ def retryable_fcc_transfer(receipt):
                       "Empty or truncated response"} or "timed out" in reason.lower()
 
 
-def save_fcc_cooldown(path, receipt):
+def save_fcc_cooldown(path, receipt, attempts=None):
+    """Anchor publisher and transport cooldowns to saved failure times once."""
     headers = receipt.get("headers", {})
     raw = headers.get("Retry-After")
-    if receipt.get("http_status") != 429 and raw is None:
+    publisher_wait = receipt.get("http_status") == 429 or raw is not None
+    transport_wait = attempts is not None and attempts > 0 and retryable_fcc_transfer(receipt)
+    if not publisher_wait and not transport_wait:
         return
     cooldown = _json(path, {})
     identity = [receipt.get("address"), receipt.get("started_utc"), receipt.get("ended_utc"), raw]
-    if cooldown.get("retry_after_receipt") == identity:
-        return
     try:
         failed_at = datetime.fromisoformat(receipt.get("ended_utc") or receipt.get("started_utc")).timestamp()
     except (TypeError, ValueError):
         failed_at = time.time()
-    try:
-        until = failed_at + int(raw) if str(raw).isdigit() else parsedate_to_datetime(raw).timestamp()
-    except (TypeError, ValueError, AttributeError, OverflowError):
-        until = failed_at + 300
-    cooldown["until"] = max(cooldown.get("until", 0), until, failed_at + (300 if receipt.get("http_status") == 429 else 0))
-    cooldown["retry_after_receipt"] = identity
-    common.save(path, cooldown)
+    changed = False
+    if publisher_wait and cooldown.get("retry_after_receipt") != identity:
+        try:
+            until = failed_at + int(raw) if str(raw).isdigit() else parsedate_to_datetime(raw).timestamp()
+        except (TypeError, ValueError, AttributeError, OverflowError):
+            until = failed_at + 300
+        cooldown["until"] = max(cooldown.get("until", 0), until,
+                                failed_at + (300 if receipt.get("http_status") == 429 else 0))
+        cooldown["retry_after_receipt"] = identity
+        changed = True
+    transport_identity = [FCC_TRANSFER_VERSION, *identity, receipt.get("http_status"),
+                          receipt.get("error"), receipt.get("bytes"), attempts]
+    if transport_wait and cooldown.get("transport_failure_receipt") != transport_identity:
+        delay = min(FCC_MAX_RETRY_BACKOFF_SECONDS, FCC_RETRY_BACKOFF_SECONDS * 2 ** (attempts - 1))
+        cooldown["until"] = max(cooldown.get("until", 0), failed_at + delay)
+        cooldown["transport_failure_receipt"] = transport_identity
+        changed = True
+    if changed:
+        common.save(path, cooldown)
+
+
+def wait_fcc_cooldown(path, attempts):
+    """Wait locally with visible progress; other source workers can continue."""
+    cooldown = _json(path, {})
+    while cooldown.get("until", 0) > time.time():
+        remaining = cooldown["until"] - time.time()
+        print(f"FCC publisher/transport cooldown: {remaining:.0f} seconds before attempt "
+              f"{attempts + 1}/{FCC_TRANSFER_ATTEMPTS}", flush=True)
+        time.sleep(min(30, remaining))
+        cooldown = _json(path, {})
+    return cooldown
 
 
 def download_fcc(args, module, release, directory):
@@ -398,16 +426,17 @@ def download_fcc(args, module, release, directory):
         archived = sorted(archive_root.glob("attempt-*"))
         if any(not (path / "transfer.json").is_file() for path in archived):
             raise ValueError("FCC failed-attempt archive has no receipt; preserve it for targeted review.")
+        prior_receipts = [_json(path / "transfer.json") for path in archived]
         attempts = len(archived) + (receipt is not None)
         if attempts >= FCC_TRANSFER_ATTEMPTS:
-            raise RuntimeError(f"FCC full-transfer attempt limit ({FCC_TRANSFER_ATTEMPTS} total) reached; failed responses remain preserved.")
-        if receipt and not retryable_fcc_transfer(receipt):
+            last = receipt or _json(archived[-1] / "transfer.json", {})
+            detail = f"last HTTP {last.get('http_status')}, {last.get('error', last.get('status', 'unknown'))}, {last.get('bytes', 0):,} bytes saved"
+            raise RuntimeError(f"FCC full-transfer attempt limit ({FCC_TRANSFER_ATTEMPTS} total) reached; {detail}; failed responses remain preserved in {args.workspace}.")
+        if any(not retryable_fcc_transfer(item) for item in prior_receipts + ([receipt] if receipt else [])):
             raise RuntimeError("Prior FCC failure is not a transient transfer error; preserve it for targeted repair.")
-        if receipt:
-            save_fcc_cooldown(cooldown_path, receipt)
-        cooldown = _json(cooldown_path, {})
-        if cooldown.get("until", 0) > time.time():
-            raise RuntimeError("FCC publisher cooldown is still active; other sources can continue.")
+        last_failure = receipt or (prior_receipts[-1] if prior_receipts else None)
+        if last_failure:
+            save_fcc_cooldown(cooldown_path, last_failure, attempts)
         # Failed payloads remain on disk. Reserve another copy of the next
         # complete original for Release byte parts within the same task budget.
         used = sum(path.stat().st_size for path in args.workspace.rglob("*") if path.is_file())
@@ -416,9 +445,8 @@ def download_fcc(args, module, release, directory):
                     (shutil.disk_usage(directory).free - max(MIN_FREE, module.RESERVE_BYTES) - margin) // 2)
         if limit <= 0:
             raise RuntimeError("Insufficient processing space for a fresh complete FCC response and its Release parts.")
+        cooldown = wait_fcc_cooldown(cooldown_path, attempts)
         delay = max(0, FCC_REQUEST_INTERVAL_SECONDS - (time.time() - cooldown.get("last_request", 0)))
-        if attempts:
-            delay = max(delay, FCC_REQUEST_INTERVAL_SECONDS * 2 ** (attempts - 1))
         time.sleep(delay)
         if receipt:
             archive_root.mkdir(exist_ok=True)
@@ -437,15 +465,19 @@ def download_fcc(args, module, release, directory):
                     raise ValueError("FCC failed-attempt profile already exists; preserve both profiles for review.")
                 profile_path.rename(archive / profile_path.name)
         common.save(cooldown_path, dict(last_request=time.time(), until=0))
+        original_socket_timeout = module.SOCKET_SECONDS
+        module.SOCKET_SECONDS = max(original_socket_timeout, FCC_SOCKET_IDLE_SECONDS)
         try:
             module.transfer(release, directory, limit)
         except RuntimeError:
             failed = _json(receipt_path)
             if not failed:
                 raise
-            save_fcc_cooldown(cooldown_path, failed)
+            save_fcc_cooldown(cooldown_path, failed, attempts + 1)
             if not retryable_fcc_transfer(failed):
                 raise
+        finally:
+            module.SOCKET_SECONDS = original_socket_timeout
         if not receipt_path.exists():
             raise RuntimeError("FCC transfer did not leave a receipt; preserve the workspace for targeted review.")
 
