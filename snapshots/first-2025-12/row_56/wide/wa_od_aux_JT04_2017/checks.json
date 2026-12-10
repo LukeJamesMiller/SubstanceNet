@@ -1,0 +1,37 @@
+{
+  "original": "wa_od_aux_JT04_2017.csv.gz",
+  "source_sha256": "f5d04373447876bf5c6bf2227287b174b638074c48427edc41b276e9ce94ba96",
+  "reconstructed_csv_sha256": "20e1c6a889291d20e5881adb28fcc71d5e301e11b0a9799cd68b7985692499cb",
+  "records": 1355,
+  "fields": [
+    "w_geocode",
+    "h_geocode",
+    "S000",
+    "SA01",
+    "SA02",
+    "SA03",
+    "SE01",
+    "SE02",
+    "SE03",
+    "SI01",
+    "SI02",
+    "SI03",
+    "createdate"
+  ],
+  "native_geography": "directed census tabulation block pair",
+  "workplace": "wa",
+  "year": "2017",
+  "job_type": "JT04",
+  "state_file_part": "aux",
+  "parts": [
+    {
+      "file": "part-0000.parquet",
+      "records": 1355,
+      "bytes": 14197,
+      "sha256": "c90551bb42ccb0b2e042b990282c55c958ae577c88f0f615fffaa7eff74c7207"
+    }
+  ],
+  "suppression_markers": 0,
+  "missing_cells": 0,
+  "parser_sha256": "da46d163d36b3283b27ac5615b895b357aa6de7b6daecc46d069a5a3ee989520"
+}

@@ -1,0 +1,37 @@
+{
+  "original": "ne_od_main_JT04_2017.csv.gz",
+  "source_sha256": "f3c7cb0ef5675f0a137927cb421a5d3bf4cb210cc651d7dc02763fbd09bc9fc3",
+  "reconstructed_csv_sha256": "ac11c5caed9dd64300cd6a53e0e683b4558db012ee490e6653febfa1ed22c987",
+  "records": 4955,
+  "fields": [
+    "w_geocode",
+    "h_geocode",
+    "S000",
+    "SA01",
+    "SA02",
+    "SA03",
+    "SE01",
+    "SE02",
+    "SE03",
+    "SI01",
+    "SI02",
+    "SI03",
+    "createdate"
+  ],
+  "native_geography": "directed census tabulation block pair",
+  "workplace": "ne",
+  "year": "2017",
+  "job_type": "JT04",
+  "state_file_part": "main",
+  "parts": [
+    {
+      "file": "part-0000.parquet",
+      "records": 4955,
+      "bytes": 35767,
+      "sha256": "3ca2c13f6ffef765521404377f81bfef739cfab61325211834b88a10119b6bd4"
+    }
+  ],
+  "suppression_markers": 0,
+  "missing_cells": 0,
+  "parser_sha256": "da46d163d36b3283b27ac5615b895b357aa6de7b6daecc46d069a5a3ee989520"
+}

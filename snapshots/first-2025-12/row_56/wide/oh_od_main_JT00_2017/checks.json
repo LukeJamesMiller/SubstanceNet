@@ -1,0 +1,85 @@
+{
+  "original": "oh_od_main_JT00_2017.csv.gz",
+  "source_sha256": "b3f1adf0bd48846729634b265309953d49e625ea62742c4ac9b4292d366c6b61",
+  "reconstructed_csv_sha256": "3ac9783679d5d994b807ae42eabe89468e0256dc0dace36e52c00db0e5e4cd4e",
+  "records": 4667611,
+  "fields": [
+    "w_geocode",
+    "h_geocode",
+    "S000",
+    "SA01",
+    "SA02",
+    "SA03",
+    "SE01",
+    "SE02",
+    "SE03",
+    "SI01",
+    "SI02",
+    "SI03",
+    "createdate"
+  ],
+  "native_geography": "directed census tabulation block pair",
+  "workplace": "oh",
+  "year": "2017",
+  "job_type": "JT00",
+  "state_file_part": "main",
+  "parts": [
+    {
+      "file": "part-0000.parquet",
+      "records": 550064,
+      "bytes": 3167897,
+      "sha256": "ea1d03aba78f141a823cfa47488c2d9093cb6cccec9621b0a113eec4969a2f4d"
+    },
+    {
+      "file": "part-0001.parquet",
+      "records": 550056,
+      "bytes": 3286260,
+      "sha256": "a3b5c6df9d474a0d692a98459da87fbeb48540ef795e69c00dacfa3446f5dcff"
+    },
+    {
+      "file": "part-0002.parquet",
+      "records": 550066,
+      "bytes": 3285509,
+      "sha256": "b24be23089cae0fb56eb1da1e9a85ca80abecf9aaf4619ad61ea69679e855561"
+    },
+    {
+      "file": "part-0003.parquet",
+      "records": 550065,
+      "bytes": 3296003,
+      "sha256": "7945f4a9177b24d6063fbab0f16229c2359ffe1d6062b9bacb33b5b0740adfc9"
+    },
+    {
+      "file": "part-0004.parquet",
+      "records": 550070,
+      "bytes": 3120514,
+      "sha256": "df64018bb7bf97e6af6bc4d0a56c93bed14c825e9f477ebfb8d9e4fe955fe7bc"
+    },
+    {
+      "file": "part-0005.parquet",
+      "records": 550069,
+      "bytes": 3146756,
+      "sha256": "de30389c681e60e9968120d1aff526dccae8efb92212d4049281c50f0d8e901c"
+    },
+    {
+      "file": "part-0006.parquet",
+      "records": 550068,
+      "bytes": 3220097,
+      "sha256": "5cb2a5762064e19aa3b47d8aa598d15a88987a4dd0ed48f78e40989613542cfc"
+    },
+    {
+      "file": "part-0007.parquet",
+      "records": 550070,
+      "bytes": 3212403,
+      "sha256": "5eafd9910b7fd0b2d2207d649bcae57dec2899ce2830c3086301d9ce84b5c134"
+    },
+    {
+      "file": "part-0008.parquet",
+      "records": 267083,
+      "bytes": 1560602,
+      "sha256": "0abdaffcf09cf94445163fc34fa7d872c00e4cd3cee16d3618eff2bf005e87f7"
+    }
+  ],
+  "suppression_markers": 0,
+  "missing_cells": 0,
+  "parser_sha256": "da46d163d36b3283b27ac5615b895b357aa6de7b6daecc46d069a5a3ee989520"
+}

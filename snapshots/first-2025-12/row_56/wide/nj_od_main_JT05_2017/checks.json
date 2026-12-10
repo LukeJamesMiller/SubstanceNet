@@ -1,0 +1,37 @@
+{
+  "original": "nj_od_main_JT05_2017.csv.gz",
+  "source_sha256": "74b00971a49fec5e6521d94e2525c034fac00594b540e371851563e795e0d0d8",
+  "reconstructed_csv_sha256": "2be630e5539ccab40ab21c2fcd4962fb794b6fe069854586cdf1b8d3e86a04e5",
+  "records": 8641,
+  "fields": [
+    "w_geocode",
+    "h_geocode",
+    "S000",
+    "SA01",
+    "SA02",
+    "SA03",
+    "SE01",
+    "SE02",
+    "SE03",
+    "SI01",
+    "SI02",
+    "SI03",
+    "createdate"
+  ],
+  "native_geography": "directed census tabulation block pair",
+  "workplace": "nj",
+  "year": "2017",
+  "job_type": "JT05",
+  "state_file_part": "main",
+  "parts": [
+    {
+      "file": "part-0000.parquet",
+      "records": 8641,
+      "bytes": 62726,
+      "sha256": "4a231754ea3896580e6ecde1fc2ffc6df0e4cb671ac0037489c6f341839bf6a6"
+    }
+  ],
+  "suppression_markers": 0,
+  "missing_cells": 0,
+  "parser_sha256": "da46d163d36b3283b27ac5615b895b357aa6de7b6daecc46d069a5a3ee989520"
+}

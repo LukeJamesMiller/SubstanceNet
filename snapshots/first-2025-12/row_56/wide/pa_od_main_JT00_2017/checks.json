@@ -1,0 +1,91 @@
+{
+  "original": "pa_od_main_JT00_2017.csv.gz",
+  "source_sha256": "59efe332650b73eeffaf555b95bdb8876356528acdb1b47bac13758ff500c87b",
+  "reconstructed_csv_sha256": "d0fcdc68b568a22daae78eb6102f5d5bf5e0814a29d09282fd8b28ee2e251743",
+  "records": 5066302,
+  "fields": [
+    "w_geocode",
+    "h_geocode",
+    "S000",
+    "SA01",
+    "SA02",
+    "SA03",
+    "SE01",
+    "SE02",
+    "SE03",
+    "SI01",
+    "SI02",
+    "SI03",
+    "createdate"
+  ],
+  "native_geography": "directed census tabulation block pair",
+  "workplace": "pa",
+  "year": "2017",
+  "job_type": "JT00",
+  "state_file_part": "main",
+  "parts": [
+    {
+      "file": "part-0000.parquet",
+      "records": 550064,
+      "bytes": 3245999,
+      "sha256": "dde524d8a99dab10b715bdae89870ac2b2514eb31d2618ffd0d227546f353f61"
+    },
+    {
+      "file": "part-0001.parquet",
+      "records": 550064,
+      "bytes": 3251786,
+      "sha256": "24468acb56652f66611381492e2f21c62af5ca626d1d7bb18e820dab5594bd8e"
+    },
+    {
+      "file": "part-0002.parquet",
+      "records": 550055,
+      "bytes": 3276944,
+      "sha256": "ed6fd2a2dab69f4c43aa5fdb463dfa386b711b692b5bb0c64c5703e8b0ec0777"
+    },
+    {
+      "file": "part-0003.parquet",
+      "records": 550069,
+      "bytes": 3285754,
+      "sha256": "6f3f491213b342d4221a3cc53553f15fd5d204f6ca5cccfe2925a9a183693774"
+    },
+    {
+      "file": "part-0004.parquet",
+      "records": 550069,
+      "bytes": 3083026,
+      "sha256": "cd92b558e3f1706acece57e1b6bd8c7ee952d158a312ba8c61079412c4657d69"
+    },
+    {
+      "file": "part-0005.parquet",
+      "records": 550071,
+      "bytes": 3211606,
+      "sha256": "cf8e4587a9b4b3dd06b3a26eea3e79343f0d555991a81cfb1851c8ca9f426ad7"
+    },
+    {
+      "file": "part-0006.parquet",
+      "records": 550070,
+      "bytes": 3345098,
+      "sha256": "6965852bf827a646d4d55d711d69794723c21eea1060042a0da7a30ed2cd94b7"
+    },
+    {
+      "file": "part-0007.parquet",
+      "records": 550071,
+      "bytes": 3282056,
+      "sha256": "22bb13ee9e10e608f2ea87fd06c17da2abb2e999068dc5d19cdf595a67620811"
+    },
+    {
+      "file": "part-0008.parquet",
+      "records": 550060,
+      "bytes": 3254446,
+      "sha256": "da4176c682f74c66c2e2c4e7ac9dd5bf354a065d762efd579fd47b9b7c240369"
+    },
+    {
+      "file": "part-0009.parquet",
+      "records": 115709,
+      "bytes": 677028,
+      "sha256": "3b887a8fd72f81fb26e0988c21b5f485081ecb91f96c693795d2fa36175b9a14"
+    }
+  ],
+  "suppression_markers": 0,
+  "missing_cells": 0,
+  "parser_sha256": "da46d163d36b3283b27ac5615b895b357aa6de7b6daecc46d069a5a3ee989520"
+}
