@@ -1,0 +1,348 @@
+{
+  "cms_dictionary_check": {
+    "catalog": {
+      "bytes": 1418,
+      "publisher_url": "https://data.cms.gov/data-api/v1/dataset-resources/838f7a4c-0423-4370-8227-588ce9b94b93",
+      "receipt_path": "access_test/row_18/research_20261203T022819Z-35c5d659_70da8b8920f1/evidence/resources-2021.json",
+      "receipt_sha256": "817132e258bdad343f5e12c5b18fb6fbcbde88d270566644af62b458d3230236",
+      "retrieved_utc": "2026-12-03T02:41:33.424495+00:00",
+      "saved_path": "access_test/row_18/research_20261203T022819Z-35c5d659_70da8b8920f1/evidence/resources-2021.body",
+      "sha256": "2f0c0b9a2569a40140c443389d2e00659df166a2ffdf5cccca1b0167bc4c8d0c"
+    },
+    "checked_field_names": 84,
+    "dictionary": {
+      "bytes": 173192,
+      "publisher_url": "https://data.cms.gov/sites/default/files/2025-04/MUP_DPR_RY25_20250401_DD_PRV_508.pdf",
+      "receipt_path": "access_test/row_18/research_20261203T022819Z-35c5d659_70da8b8920f1/evidence/dictionary-pdf.json",
+      "receipt_sha256": "78dbf0fe47583131b0501a0f0da32b6851da27d7e4b2b86dfd74bc39e5f40d24",
+      "retrieved_utc": "2026-12-03T02:43:03.193666+00:00",
+      "saved_path": "access_test/row_18/research_20261203T022819Z-35c5d659_70da8b8920f1/evidence/dictionary-pdf.body",
+      "sha256": "a44ce0fce92324b3eae3a0b0aacb89d2c5be22f2b3d397dd7c512895b8b6038f"
+    },
+    "field_names_not_found": [],
+    "methodology": {
+      "bytes": 411887,
+      "publisher_url": "https://data.cms.gov/sites/default/files/2026-05/MUP_DPR_RY26_20260421_Methodology_508.pdf",
+      "receipt_path": "access_test/row_18/research_20261203T022819Z-35c5d659_70da8b8920f1/evidence/methodology.json",
+      "receipt_sha256": "b31508ed01ca7af39b3e6915a2b3eaebb71a631138a53e87988b2f778b006d90",
+      "retrieved_utc": "2026-12-03T02:40:20.117946+00:00",
+      "saved_path": "access_test/row_18/research_20261203T022819Z-35c5d659_70da8b8920f1/evidence/methodology.body",
+      "sha256": "1688e7f39399ddef9cac599d0c38d77728c22c4f7c5aa5117641436293eb68bc"
+    },
+    "saved_dictionary_text_path": "access_test/row_18/research_20261203T022819Z-35c5d659_70da8b8920f1/dictionary-pdf-derived.txt",
+    "saved_dictionary_text_sha256": "1ad5400ab5c339e57a6609a19f971a3f3c57bf130cb33b91ab67278fcc5149a3",
+    "saved_methodology_text_path": "access_test/row_18/research_20261203T022819Z-35c5d659_70da8b8920f1/methodology-derived.txt",
+    "saved_methodology_text_sha256": "8be3938cad7c751803145bce4f5c95d07b50d71975c4fa50ed3687080596ad84",
+    "scope_note": "The saved 2021 CMS catalog links the April 2025 RY25 dictionary and April 2026 RY26 current methodology. No contemporaneous 2021 dictionary was verified.",
+    "status": "saved CMS catalog, dictionary and methodology hashes checked; all field names checked"
+  },
+  "compression": {
+    "embedded_filename": "",
+    "level": 3,
+    "mtime": 0,
+    "python": "3.12.3",
+    "zlib": "1.3"
+  },
+  "fields": [
+    "Prscrbr_NPI",
+    "Prscrbr_Last_Org_Name",
+    "Prscrbr_First_Name",
+    "Prscrbr_MI",
+    "Prscrbr_Crdntls",
+    "Prscrbr_Ent_Cd",
+    "Prscrbr_St1",
+    "Prscrbr_St2",
+    "Prscrbr_City",
+    "Prscrbr_State_Abrvtn",
+    "Prscrbr_State_FIPS",
+    "Prscrbr_Zip5",
+    "Prscrbr_RUCA",
+    "Prscrbr_RUCA_Desc",
+    "Prscrbr_Cntry",
+    "Prscrbr_Type",
+    "Prscrbr_Type_Src",
+    "Tot_Clms",
+    "Tot_30day_Fills",
+    "Tot_Drug_Cst",
+    "Tot_Day_Suply",
+    "Tot_Benes",
+    "GE65_Sprsn_Flag",
+    "GE65_Tot_Clms",
+    "GE65_Tot_30day_Fills",
+    "GE65_Tot_Drug_Cst",
+    "GE65_Tot_Day_Suply",
+    "GE65_Bene_Sprsn_Flag",
+    "GE65_Tot_Benes",
+    "Brnd_Sprsn_Flag",
+    "Brnd_Tot_Clms",
+    "Brnd_Tot_Drug_Cst",
+    "Gnrc_Sprsn_Flag",
+    "Gnrc_Tot_Clms",
+    "Gnrc_Tot_Drug_Cst",
+    "Othr_Sprsn_Flag",
+    "Othr_Tot_Clms",
+    "Othr_Tot_Drug_Cst",
+    "MAPD_Sprsn_Flag",
+    "MAPD_Tot_Clms",
+    "MAPD_Tot_Drug_Cst",
+    "PDP_Sprsn_Flag",
+    "PDP_Tot_Clms",
+    "PDP_Tot_Drug_Cst",
+    "LIS_Sprsn_Flag",
+    "LIS_Tot_Clms",
+    "LIS_Drug_Cst",
+    "NonLIS_Sprsn_Flag",
+    "NonLIS_Tot_Clms",
+    "NonLIS_Drug_Cst",
+    "Opioid_Tot_Clms",
+    "Opioid_Tot_Drug_Cst",
+    "Opioid_Tot_Suply",
+    "Opioid_Tot_Benes",
+    "Opioid_Prscrbr_Rate",
+    "Opioid_LA_Tot_Clms",
+    "Opioid_LA_Tot_Drug_Cst",
+    "Opioid_LA_Tot_Suply",
+    "Opioid_LA_Tot_Benes",
+    "Opioid_LA_Prscrbr_Rate",
+    "Antbtc_Tot_Clms",
+    "Antbtc_Tot_Drug_Cst",
+    "Antbtc_Tot_Benes",
+    "Antpsyct_GE65_Sprsn_Flag",
+    "Antpsyct_GE65_Tot_Clms",
+    "Antpsyct_GE65_Tot_Drug_Cst",
+    "Antpsyct_GE65_Bene_Suprsn_Flag",
+    "Antpsyct_GE65_Tot_Benes",
+    "Bene_Avg_Age",
+    "Bene_Age_LT_65_Cnt",
+    "Bene_Age_65_74_Cnt",
+    "Bene_Age_75_84_Cnt",
+    "Bene_Age_GT_84_Cnt",
+    "Bene_Feml_Cnt",
+    "Bene_Male_Cnt",
+    "Bene_Race_Wht_Cnt",
+    "Bene_Race_Black_Cnt",
+    "Bene_Race_Api_Cnt",
+    "Bene_Race_Hspnc_Cnt",
+    "Bene_Race_Natind_Cnt",
+    "Bene_Race_Othr_Cnt",
+    "Bene_Dual_Cnt",
+    "Bene_Ndual_Cnt",
+    "Bene_Avg_Risk_Scre"
+  ],
+  "flag_to_dependent_fields": {
+    "Antpsyct_GE65_Bene_Suprsn_Flag": [
+      "Antpsyct_GE65_Tot_Benes"
+    ],
+    "Antpsyct_GE65_Sprsn_Flag": [
+      "Antpsyct_GE65_Tot_Clms",
+      "Antpsyct_GE65_Tot_Drug_Cst"
+    ],
+    "Brnd_Sprsn_Flag": [
+      "Brnd_Tot_Clms",
+      "Brnd_Tot_Drug_Cst"
+    ],
+    "GE65_Bene_Sprsn_Flag": [
+      "GE65_Tot_Benes"
+    ],
+    "GE65_Sprsn_Flag": [
+      "GE65_Tot_Clms",
+      "GE65_Tot_30day_Fills",
+      "GE65_Tot_Drug_Cst",
+      "GE65_Tot_Day_Suply"
+    ],
+    "Gnrc_Sprsn_Flag": [
+      "Gnrc_Tot_Clms",
+      "Gnrc_Tot_Drug_Cst"
+    ],
+    "LIS_Sprsn_Flag": [
+      "LIS_Tot_Clms",
+      "LIS_Drug_Cst"
+    ],
+    "MAPD_Sprsn_Flag": [
+      "MAPD_Tot_Clms",
+      "MAPD_Tot_Drug_Cst"
+    ],
+    "NonLIS_Sprsn_Flag": [
+      "NonLIS_Tot_Clms",
+      "NonLIS_Drug_Cst"
+    ],
+    "Othr_Sprsn_Flag": [
+      "Othr_Tot_Clms",
+      "Othr_Tot_Drug_Cst"
+    ],
+    "PDP_Sprsn_Flag": [
+      "PDP_Tot_Clms",
+      "PDP_Tot_Drug_Cst"
+    ]
+  },
+  "format": "UTF-8 JSON Lines; ordered string header array in each gzip part, then ordered string record arrays",
+  "maximum_compressed_part_bytes": 95000000,
+  "parser_basis": "collectors/parse_cms_part_d_2018.py at be8caef80f9b5574e597c8c313394b575a161a58",
+  "parts": [
+    {
+      "bytes": 27140530,
+      "first_data_record": 1,
+      "last_data_record": 125000,
+      "path": "part-001.jsonl.gz",
+      "records": 125000,
+      "sha256": "8f9d8169965e2bc107980a5caa1a5ee88352e022920daed5db20eb4cb6249949"
+    },
+    {
+      "bytes": 27071354,
+      "first_data_record": 125001,
+      "last_data_record": 250000,
+      "path": "part-002.jsonl.gz",
+      "records": 125000,
+      "sha256": "26a934b34ef5b5013e5696ee04a43f8d664bfcb7dc7428aa7a49d569a867a1f4"
+    },
+    {
+      "bytes": 27101130,
+      "first_data_record": 250001,
+      "last_data_record": 375000,
+      "path": "part-003.jsonl.gz",
+      "records": 125000,
+      "sha256": "4286559a41ec07e13a01de0ae64192fc6ceb73e4eda69be0ca4527c520b9eb93"
+    },
+    {
+      "bytes": 26930572,
+      "first_data_record": 375001,
+      "last_data_record": 500000,
+      "path": "part-004.jsonl.gz",
+      "records": 125000,
+      "sha256": "bf6e1f263e1d70379a83170aefb1a612b680eb0792f6fb37a6df6c34adc04613"
+    },
+    {
+      "bytes": 27034891,
+      "first_data_record": 500001,
+      "last_data_record": 625000,
+      "path": "part-005.jsonl.gz",
+      "records": 125000,
+      "sha256": "ebb6d349ef8a365fcf07516a3c92e835d5df9721664d25aed6017da61b1a8e7a"
+    },
+    {
+      "bytes": 26911074,
+      "first_data_record": 625001,
+      "last_data_record": 750000,
+      "path": "part-006.jsonl.gz",
+      "records": 125000,
+      "sha256": "a8c5bc642c7fc8b9b599442be20ed94c077bc79ffbf31339bb9e48bba8904512"
+    },
+    {
+      "bytes": 26923655,
+      "first_data_record": 750001,
+      "last_data_record": 875000,
+      "path": "part-007.jsonl.gz",
+      "records": 125000,
+      "sha256": "a857fa71325968018c82be75eab3e76f9aa3c8bd2212855c5900f4344be9133c"
+    },
+    {
+      "bytes": 26919820,
+      "first_data_record": 875001,
+      "last_data_record": 1000000,
+      "path": "part-008.jsonl.gz",
+      "records": 125000,
+      "sha256": "17dd64776de8657bcbee9f7f73fbcb91c27c75b70c2fc5786ca8cb661e6842d9"
+    },
+    {
+      "bytes": 26964292,
+      "first_data_record": 1000001,
+      "last_data_record": 1125000,
+      "path": "part-009.jsonl.gz",
+      "records": 125000,
+      "sha256": "f22d4d7b7737fb878384b12d4dc1e6da3942ad58c7015b9e68f4818f1533a5d3"
+    },
+    {
+      "bytes": 26981978,
+      "first_data_record": 1125001,
+      "last_data_record": 1250000,
+      "path": "part-010.jsonl.gz",
+      "records": 125000,
+      "sha256": "e99911ce13aeefd41edf653a4bd73e88c5e4ee4a98c2e7ec59c2a2daf9dd433d"
+    },
+    {
+      "bytes": 8091153,
+      "first_data_record": 1250001,
+      "last_data_record": 1287454,
+      "path": "part-011.jsonl.gz",
+      "records": 37454,
+      "sha256": "4678f86e9cc9415941d67850aff634e8f05793b9725ce0a6cf422a75744dbc91"
+    }
+  ],
+  "program_sha256": "3e3b0a329d62f1d0d675a43f98bc2137eb3740551f73312a377ddf518f92db65",
+  "records": 1287454,
+  "source": {
+    "collection_job": "20261209T232920Z-5be5a609-c0bdfaa704a5",
+    "collection_receipt": {
+      "filename": "2021.json",
+      "sha256": "4708a68142842f1df5a90122521ff555b6492c070a592280415b8a3da56619e7"
+    },
+    "original_at_collection": {
+      "collector": {
+        "commit": "c1e57364323f81eb14db30dedd88f666f404dc26",
+        "path": "collectors/stage_part_d_years.py",
+        "path_scope": "committed repository program",
+        "sha256": "e43789b174a1f54f4363e6a38a52af9d57da78ebc5f02345740a0a3240a38ae9"
+      },
+      "coverage_end": "2021-12-31",
+      "coverage_start": "2021-01-01",
+      "dated_metadata": {
+        "address": "https://data.cms.gov/data-api/v1/dataset-resources/838f7a4c-0423-4370-8227-588ce9b94b93",
+        "catalog_modified": "2026-08-03",
+        "receipt_path": "access_test/row_18/research_20261203T022819Z-35c5d659_70da8b8920f1/evidence/resources-2021.json",
+        "retrieved_utc": "2026-12-03T02:41:33.424495+00:00",
+        "sha256": "2f0c0b9a2569a40140c443389d2e00659df166a2ffdf5cccca1b0167bc4c8d0c"
+      },
+      "file_bytes": 694392872,
+      "file_name": "mup_dpr_ry23_p04_v20_dy21_npi.csv",
+      "manual_steps": "none",
+      "native_geography": "prescriber address",
+      "native_time_step": "annual",
+      "notes": "Source: Centers for Medicare & Medicaid Services. No endorsement implied. Data year is not publication year. Coverage follows the dated CMS distribution; the CSV has no independent row-level time field. Native address, blanks, flags and zeros are unchanged.",
+      "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/first-2025-12-part-d-prescribers/mup_dpr_ry23_p04_v20_dy21_npi.csv",
+      "publication_status": "staged only",
+      "release": "Medicare Part D Prescribers - by Provider 2021",
+      "request": "GET; no query; identity encoding",
+      "retrieved_utc": "2026-12-10T00:23:08.317996+00:00",
+      "sha256": "9ccbfd11051d8223a3b8273295a4f7f9df7371313c45f79b3ec024d32236ca2c",
+      "snapshot": "first-2025-12",
+      "source_address": "https://data.cms.gov/sites/default/files/2026-08/a8cb773f-4a79-42de-b7ad-83da254416bf/mup_dpr_ry23_p04_v20_dy21_npi.csv",
+      "source_name": "CMS Medicare Part D prescribers",
+      "source_row": 18,
+      "status_in_source": "not stated",
+      "terms_file": [
+        {
+          "accepted": false,
+          "path": "access_test/row_16/evidence/legacy-catalog.txt",
+          "sha256": "65f01ebf4e634d2b81b8f4f178d4d2716a6442a8eacec013efbad22bfdedad78"
+        },
+        {
+          "accepted": false,
+          "path": "access_test/row_16/evidence/api-faq.txt",
+          "sha256": "e252f0c5f8b62d73b3c0929a0264e8c5a4a3cdef0c0ced0be42d70b3d5298153"
+        },
+        {
+          "accepted": false,
+          "path": "access_test/row_16/evidence/works-current.txt",
+          "sha256": "b70ac3de52031e945744df6d12fa064043584fc3d2e74877dec9bdaa992bfa38"
+        },
+        {
+          "accepted": false,
+          "path": "access_test/row_16/evidence/data-robots-final.txt",
+          "sha256": "89c4d30482ff249f0b0ac36f58a58d99059c615da6d4b840d13bca109daf2b5d"
+        }
+      ],
+      "validation": "CMS advertised byte count, streaming and readback SHA-256 equality, distinct original, full strict CSV parse, unique ten-digit NPIs, text geography and suppression profiles, credential screening during GET"
+    },
+    "original_sidecar": {
+      "filename": "mup_dpr_ry23_p04_v20_dy21_npi.csv.sidecar.json",
+      "sha256": "7a63de5b27ddffe57069946cccfde9cad809b61f889e53bf6ec999d475a72930"
+    },
+    "snapshot": "first-2025-12",
+    "transfer_receipt": {
+      "filename": "2021-transfer.json",
+      "sha256": "0c0931cb188b44cecb6632ecbc8be275096e146660d3611d47a65c2bf12530c4"
+    }
+  },
+  "source_credit": "Centers for Medicare & Medicaid Services (CMS). No endorsement implied.",
+  "table_note": "SubstanceNet-derived address table. Blank strings and literal flag markers are preserved. No numeric conversion, reconstruction of withheld values, or county attribution."
+}
