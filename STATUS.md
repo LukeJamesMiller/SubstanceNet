@@ -2,7 +2,7 @@
 
 ## Collection totals
 
-Of 55 selected sources, **15 are Complete, 8 Complete with limitations, 31 In progress, 1 Blocked and 0 Not started**. The [source progress table](collection_records/PROGRESS.md) identifies remaining work and responsibility for every source. The snapshot covers 50 sources, including nine Drive-hosted originals for row 34 and nine for row 35. Three more sources have private originals or staging records only. GitHub Releases hold seven Medicare Part D prescriber originals, three CMS Provider of Services originals and all 1,200 inventoried LEHD originals for 2017 and 2018.
+Of 55 selected sources, **15 are Complete, 13 Complete with limitations, 26 In progress, 1 Blocked and 0 Not started**. The [source progress table](collection_records/PROGRESS.md) identifies remaining work and responsibility for every source. The snapshot covers 50 sources, including nine Drive-hosted originals for row 34 and nine for row 35. Three more sources have private originals or staging records only. GitHub Releases hold seven Medicare Part D prescriber originals, three CMS Provider of Services originals and all 1,200 inventoried LEHD originals for 2017 and 2018.
 
 ## Action required from Luke
 
@@ -14,7 +14,7 @@ Do not supply another GitHub token under [Q-038](QUESTIONS.md#q-038-ruled) or co
 
 ## Next agent actions
 
-Owner revision `03936258` prioritizes closure of rows 1, 2, 14, 16, 17, 22, 37, 42, 48 and 58. Row 2 is closed with limitations. Prioritize missing observations and unfinished processing over predecessor dates or duplicate formats. Seek relevant successor products without assuming their methods or coverage are interchangeable.
+Owner revision `03936258` prioritizes closure of rows 1, 2, 14, 16, 17, 22, 37, 42, 48 and 58. Rows 2, 16, 17, 37, 42 and 48 are closed with limitations. Prioritize missing observations and unfinished processing over predecessor dates or duplicate formats. Seek relevant successor products without assuming their methods or coverage are interchangeable.
 
 Row 18 Medicare Part D prescriber staging was reclaimed after publication of the originals, reconstructed tables and provenance. Twelve pathnames identified eight redundant files: 5,615,751,494 logical bytes (5,615,800,320 allocated bytes). All seven public originals pass remote-only receipt validation. The mounted volume then used 76,953,280,512 bytes and had 125,151,330,304 bytes available. The remaining staging includes unfinished ACS and LEHD work; retain it. Row 29 subsequently reclaimed three Q4 2025 CSV processing copies (352,767,462 logical bytes; 352,772,096 allocated). Its [signed-out public asset receipts](snapshots/first-2025-12/row_29/public-release-verification.json) support remote-only validation. The volume then used 76,723,433,472 bytes and had 125,381,177,344 bytes available.
 
@@ -25,6 +25,8 @@ All 17 surviving D176 monthly natural and semisynthetic opioid exports are now r
 Census Small Area Health Insurance Estimates (row 33), FHFA House Price Index (row 41) and IRS county-to-county migration (row 57) are Complete with limitations. All inventoried study-period products reconstruct. No pre-2017 publication date was inferred from an observation year, a research paper date or a copied file timestamp. The insurance estimates stop at 2024; the IRS filing-year pairs stop at 2023–2024.
 
 ## Collection in progress
+
+**Closure review:** Medicare Part D and Medicaid opioid prescribing rates contain county observations through 2024, by prescriber and beneficiary location respectively. Census Small Area Income and Poverty Estimates end in 2024. Census Building Permits Survey county files extend through 2025. The latest verified CDC Social Vulnerability Index county edition is 2022. The [source progress table](collection_records/PROGRESS.md) links the coverage and limitations for each. No missing year was filled.
 
 **Census county population estimates (row 2):** The [bulk inventory reconciliation](collection_records/census-population/README.md) matched 330 originals to 596 derived files. The registered Vintage 2020 national file adds the April 1, 2020 estimate for 51 state and 3,143 county records. [Complete with limitations](collection_records/census-population/closure.md). Vintage 2015 is the documented predecessor for county totals and joint demographic estimates. Standalone domestic grouped-age files start at Vintage 2019 and single-year age files at Vintage 2023. No owner action is due.
 
