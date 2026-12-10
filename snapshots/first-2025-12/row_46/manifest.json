@@ -35,6 +35,13 @@
       "release_asset_id": 861262180,
       "sha256": "895e708876005299e0e376c599e8f74971f17b5447fcf8776443c62d709d0b70",
       "source_address": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=nibrs%2Fincident%2F2023%2FTX-2023.zip"
+    },
+    "TX-2024.zip": {
+      "asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/untagged-262cdca9821606078d24/TX-2024.zip",
+      "file_bytes": 122331744,
+      "release_asset_id": 861619586,
+      "sha256": "7ff27bddd371d03efbb9c9877bb42926fd828b639b8b28fefd3767c296a62d4f",
+      "source_address": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=nibrs%2Fincident%2F2024%2FTX-2024.zip"
     }
   },
   "files": {
@@ -1346,6 +1353,10 @@
     "TX-2023/checks.json": "5185248ecc854b9ad79e5d11082e6dd1e29530b9e958b8bd55a9f2fb894139ee",
     "TX-2023/suspected-drugs-wide-00000.parquet": "1578cfd7ade005bbe492026501a7add53671f10b6768801bcc1b2478ccee109f",
     "TX-2023/suspected-drugs-wide-00001.parquet": "a390d277bb65d578d19b18034bec125aee53c5dd26cfddc3344d547f70a408c6",
+    "TX-2024.zip.sidecar.json": "8929fb25e65b0fd6345fdb3a54e54b2a38bfb80eb6a7b3b8cb18869baa3342d8",
+    "TX-2024/checks.json": "8f16ee61ddb3f14f551636aeb39e9314415f51ba4a4c0771062724491a7c9b7e",
+    "TX-2024/suspected-drugs-wide-00000.parquet": "23569f45a05b4e415d4e54cc8061acedadbde05ff29a59cf3ec106361122573a",
+    "TX-2024/suspected-drugs-wide-00001.parquet": "a7c34325c90450a4acbcd954b59834d7ad8447457f3c3cbe13be32cb2cadb310",
     "UT-2017.zip": "c44da54912792f85723c588c67565edaed005431017f667af718a9a33550f1e1",
     "UT-2017.zip.sidecar.json": "80af2aa14816fb91f8de1a28c1ad79f0d275c3c193be25e91d37460861b978b0",
     "UT-2017/checks.json": "f0e13e696b90f362117a72fb5d24075869afd707640726ea5949923da199fe23",
@@ -1687,7 +1698,7 @@
     "asr-2025.zip.sidecar.json": "567bab51c1d97e4d2b91d8febe69a870f102d58ff0fbfea617af913ca8ec2b6f",
     "asr-help.zip": "f66c3ef2e6d70b58509eae83b43ae13351b9b7cccd728babc7b730ddb6ad8a7d",
     "asr-help.zip.sidecar.json": "6e780702d0dc86d1f6fab17fbad8ae2ab434f8224bf41fe5f73c7c22f72bf139",
-    "public-release-verification.json": "84a509b7fab5da4496c1175d3a1b6e5d11dedf263524690e8740b499bf867c52"
+    "public-release-verification.json": "536e20dee7db4d36eca1d009095ca27fb1e3b994d9460684fec6c9dfa3cd78d4"
   },
   "snapshot": "first-2025-12",
   "snapshot_date": "2026-12-03"
