@@ -80,22 +80,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261209T232920Z-5be5a609
-- **Updated (UTC):** 2026-12-10T00:18:26.074235+00:00
+- **Updated (UTC):** 2026-12-10T00:19:35.068164+00:00
 - **Completed work units:** 13
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 13 includes this checkpoint. Earlier publication operations: 15.
+- **Ordinary work published:** The normal checked publication for unit 13 includes this checkpoint. Earlier publication operations: 16.
 - **Run report path:** results/20261209T232920Z-5be5a609.md
-- **Run API estimate:** $25.675226
-- **Project API estimate:** $399.839861
+- **Run API estimate:** $26.388828
+- **Project API estimate:** $400.553463
 
 **Reason**
 
-Verified two archived HRSA health center originals against their recorded lengths and digests: 15,022 distinct sites refreshed March 17, 2021, and 18,640 refreshed November 16, 2025. Both files cover all 50 states and DC. They remain private pending snapshot registration and address-table reconstruction. Row 28 moved from Blocked to In progress. The 6,769,619,378-byte 2016 ACS estimates transfer also finished; offline structural validation is underway. Neither source was marked Complete. Evidence and status updates were committed in bb265b67.
+The push to main succeeded. The merge preserved the local HRSA work and both incoming owner commits without rewriting history. Git whitespace and ancestry checks passed, and the archived HTTP response still matches its recorded SHA-256. Q-040 is marked ruled: FBI broker collection is authorized, but no FBI originals were downloaded in this unit. The two verified HRSA originals remain private, and the 2016 ACS archive still awaits validation.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $73.680419.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $73.611172.
 
 **Next action**
 
-Finish the HRSA archive-terms and provenance review, then register and reconstruct both site tables. Review the ACS archive and release-part checks when the private job returns.
+Review the ACS validation result, finish registration of the two HRSA originals, and begin sizing selected FBI archives under Q-040.
 
 <!-- substancenet-supervisor-status:end -->
