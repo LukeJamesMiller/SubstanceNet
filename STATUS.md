@@ -16,6 +16,8 @@ Continue D176 monthly heroin exports for provisional 2025. The first 2024 launch
 
 ## Collection in progress
 
+**Census county population estimates (row 2):** The [bulk inventory reconciliation](collection_records/census-population/README.md) matched 329 originals to 595 derived files. The separate national file with the April 1, 2020 estimate is absent. Collect it under Q-001 when the Census file-host slot is available. No owner action is due.
+
 [Q-034](QUESTIONS.md#q-034-ruled) selected 52 sources. The owner recovery instruction at `66a696c5` adds row 15, followed by rows 34 and 35 under `424286ed`, bringing the list to 55. The [first snapshot](snapshots/first-2025-12/manifest.json) covers 50 sources. Five selected sources have no snapshot files yet: 26, 28, 46, 47 and 50. File presence is not proof of complete coverage. The phase checks have not passed. No class parameters or defaults have been designated.
 
 - **Collected for the inventoried products:** rows 3, 6, 7, 12, 13, 49, 51–55. The [detailed collection record](docs/history/status-20261204.md#current-phase-and-decision) gives the source-specific periods, checks and caveats. Rows 32, 38 and 58 also have reconstructed tables for all inventoried releases; this does not establish all predecessor dates.

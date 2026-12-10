@@ -1,0 +1,7 @@
+# Census county population estimates: first snapshot reconciliation
+
+The [offline inventory](reconciliation.json) links the 329 registered originals to 595 derived files by checking their sidecars, the source manifest and the expected table paths. For the partitioned joint demographic series it also checks all expected partition starts against the recorded row counts. All addresses in the saved grouped-age, single-age and municipio/intercensal inventories are registered. This checks inventory coverage, not cell values. The previous [source-to-table checks](../../docs/history/status-20261204.md) still apply.
+
+**Missing original:** the [Census Vintage 2020 county totals directory](https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/counties/totals/) lists `co-est2020.csv` separately from `co-est2020-alldata.csv`. Only the latter is registered. The [Census layout](../../access_test/row_02/evidence/co-est2020.pdf) identifies the additional April 1, 2020 estimate in the July 2021 update. This is neither a new census count nor a July estimate. Collect the whole [national file](https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/counties/totals/co-est2020.csv) through the approved bulk route. Verify its native fields, dates, geography and markers; do not compare releases or reconstruct it from demographic subtotals.
+
+Run `python3 collectors/reconcile_population_inventory.py` from the checkout to regenerate the inventory. It makes no network requests. The three saved URL lists are not an exhaustive publisher catalog.

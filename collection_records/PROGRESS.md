@@ -5,7 +5,7 @@ States refer to collection, not access tests. Complete means the approved produc
 | Row | Selected source | State | Files | Remaining task or documented limitation | Responsible |
 |---:|---|---|---|---|---|
 | 1 | Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk | In progress | [Snapshot manifest](../snapshots/first-2025-12/row_01/manifest.json) | Verify change-note predecessor and remaining county-list geography products. | Agent |
-| 2 | Census county population estimates | In progress | [Snapshot manifest](../snapshots/first-2025-12/row_02/manifest.json) | Reconcile the bulk demographic and components inventory with the parsed county and municipio tables. | Agent |
+| 2 | Census county population estimates | In progress | [Snapshot manifest](../snapshots/first-2025-12/row_02/manifest.json) | [Reconciled](census-population/README.md) 329 originals to 595 derived files. Collect the separately listed Vintage 2020 national totals file with the April 1 estimate. | Agent |
 | 3 | OMB metropolitan and micropolitan delineation files | Complete | [Snapshot manifest](../snapshots/first-2025-12/row_03/manifest.json) | Six delineations and their six bulletins verified, including July 2015. | None for collection |
 | 4 | HUD-USPS ZIP Code Crosswalk and Census ZCTA relationship files | In progress | [Snapshot manifest](../snapshots/first-2025-12/row_04/manifest.json) | Enumerate the national quarterly ZIP ratios; both Census relationship files are in Git. | Agent |
 | 5 | HUD Continuum of Care boundary files | In progress | [Snapshot manifest](../snapshots/first-2025-12/row_05/manifest.json) | Verify that the 2016 historical service group is the required predecessor. | Agent |

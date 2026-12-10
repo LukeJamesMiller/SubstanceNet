@@ -1,0 +1,24 @@
+{
+  "originals": 329,
+  "original_bytes": 2012246010,
+  "registered_derived_files": 595,
+  "originals_by_collector": {
+    "collectors/census_population.py": 11,
+    "collectors/census_population_grouped_age.py": 108,
+    "collectors/census_population_intercensal_ages.py": 2,
+    "collectors/census_population_joint.py": 5,
+    "collectors/census_population_joint_historical.py": 8,
+    "collectors/census_population_municipio_2020.py": 1,
+    "collectors/census_population_municipio_ages.py": 8,
+    "collectors/census_population_municipio_historical.py": 5,
+    "collectors/census_population_single_age.py": 153,
+    "collectors/census_population_supplement.py": 28
+  },
+  "verified_addresses_by_saved_list": {
+    "grouped-age.json": 108,
+    "single-age.json": 153,
+    "municipio-and-intercensal.json": 28
+  },
+  "separate_april_2020_estimates_address": "https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/counties/totals/co-est2020.csv",
+  "separate_april_2020_estimates_registered": false
+}
