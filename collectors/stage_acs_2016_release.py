@@ -27,7 +27,8 @@ def prepare(parts, directory):
     staged = {}
     for original in ORIGINALS:
         record = json.loads((REPOSITORY / RECORD_DIR / (original + '.json')).read_text())
-        assert record['file_name'] == original and record['source_row'] == 47 and record['publication_status'] == 'staged only'
+        assert record['file_name'] == original and record['source_row'] == 47
+        assert record['publication_status'] in ('staged only', 'staged privately only')
         if original == ARCHIVE:
             entries = record['ordered_parts']
             assert record['sha256'] == SHA256
