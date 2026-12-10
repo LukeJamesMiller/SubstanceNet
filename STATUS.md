@@ -84,20 +84,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T004613Z-80482b6d
-- **Updated (UTC):** 2026-12-10T00:46:15.208488+00:00
-- **Completed work units:** 0
+- **Updated (UTC):** 2026-12-10T00:50:05.619252+00:00
+- **Completed work units:** 1
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** No publication has been attempted in this run yet.
+- **Ordinary work published:** The normal checked publication for unit 1 includes this checkpoint. Earlier publication operations: 1.
 - **Run report path:** results/20261210T004613Z-80482b6d.md
-- **Run API estimate:** $0.000000
-- **Project API estimate:** $411.129316
+- **Run API estimate:** $2.075237
+- **Project API estimate:** $413.204553
 
 **Reason**
 
-The manually initiated supervisor run is active.
+Published the recovery merge without changing owner controls or rulings. Registered four recovered 2017 BLS quarterly employment partitions covering 253 area files and 1,016,160 native records. Hashes, member order, record counts and manifest checks passed. The snapshot now covers 1,484 of 4,427 files in the 2017 archive. An incomplete fifth partition was not registered. Offline review also validated 17 CDC WONDER exports; they remain private pending registration. No owner action is required.
+
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $86.383012.
 
 **Next action**
 
-See the project progress below and the current run report.
+Register the 17 CDC WONDER exports and reconcile five published Medicare prescriber assets with the snapshot manifest. Continue the next quarterly employment parsing batch and paced LEHD draft uploads while the source reviews run.
 
 <!-- substancenet-supervisor-status:end -->
