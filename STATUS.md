@@ -113,22 +113,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T013227Z-766e1203
-- **Updated (UTC):** 2026-12-10T02:38:07.443755+00:00
-- **Completed work units:** 37
+- **Updated (UTC):** 2026-12-10T02:40:15.127846+00:00
+- **Completed work units:** 38
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 37 includes this checkpoint. Earlier publication operations: 37.
+- **Ordinary work published:** The normal checked publication for unit 38 includes this checkpoint. Earlier publication operations: 39.
 - **Run report path:** results/20261210T013227Z-766e1203.md
-- **Run API estimate:** $41.507376
-- **Project API estimate:** $477.027599
+- **Run API estimate:** $42.927896
+- **Project API estimate:** $478.448119
 
 **Reason**
 
-Registered all 4,429 CSV members of the 2021 BLS Quarterly Census of Employment and Wages archive in 57 Parquet partitions. Reconstruction verified 14,527,228 records and 682,779,716 native fields. File hashes and manifest checks passed. The 2023 original remains missing.
+Verified that the CDC provisional county overdose file contains 72 of 108 requested ending months. All 36 months from January 2017 through December 2019 remain missing. Identified two archive leads, but neither yielded verified observations. The DataLumos project page returned HTTP 403. Published the evidence and opened Q-042 for the Internet Archive access agreement.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $22.972401.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $21.551881.
 
 **Next action**
 
-Review and register the 2022 partitions when the active parser finishes. Reclaim redundant 2021 staging copies after verifying publication.
+Review the next completed production batch and check whether the DataLumos project notices are available through its ordinary signed-out browser route. Leave the Wayback CSV untouched pending Q-042.
 
 <!-- substancenet-supervisor-status:end -->
