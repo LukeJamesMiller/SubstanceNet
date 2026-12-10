@@ -119,22 +119,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T030948Z-cddc94dc
-- **Updated (UTC):** 2026-12-10T03:30:23.330917+00:00
+- **Updated (UTC):** 2026-12-10T03:40:11.254639+00:00
 - **Completed work units:** 11
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 11 includes this checkpoint. Earlier publication operations: 11.
+- **Ordinary work published:** The normal checked publication for unit 11 includes this checkpoint. Earlier publication operations: 12.
 - **Run report path:** results/20261210T030948Z-cddc94dc.md
-- **Run API estimate:** $13.382672
-- **Project API estimate:** $502.132031
+- **Run API estimate:** $14.824468
+- **Project API estimate:** $503.573827
 
 **Reason**
 
-Registered the final 4,758 ACS estimate and margin-of-error pairs for 2012–2016. All 6,344 pairs now reconstruct across 52 jurisdictions, and all 3,220 county identifiers match the 2016 Census list. Other ACS editions remain unfinished. Started the seven-quarter CMS Provider of Services transfer; no quarter was counted as collected.
+Fixed the rejected push by merging both incoming owner commits without rewriting history. The checked push succeeded. Local main and origin/main match at 29041046, and the working tree is clean. The ACS snapshot is unchanged from its validated commit. Verification also confirmed that every owner ruling was preserved verbatim. Q-042 and Q-043 are now recorded as ruled.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $86.617328.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $85.175532.
 
 **Next action**
 
-Verify publication of the ACS tables before reclaiming staging. Review completed production receipts and register only validated outputs.
+Test the authorized CDC and HRSA archive captures, review the CMS transfer receipts, and continue FBI and LEHD production under the updated batch instructions.
 
 <!-- substancenet-supervisor-status:end -->

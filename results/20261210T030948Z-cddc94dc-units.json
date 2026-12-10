@@ -332,17 +332,21 @@
   },
   {
     "unit": 11,
-    "completed_utc": "2026-12-10T03:30:23.330917+00:00",
+    "completed_utc": "2026-12-10T03:40:11.254639+00:00",
     "status": "continue",
     "work_category": "integration",
     "source_rows": [
+      10,
+      27,
+      29,
+      46,
       47,
-      29
+      56
     ],
-    "detail": "Registered the final 4,758 ACS estimate and margin-of-error pairs for 2012\u20132016. All 6,344 pairs now reconstruct across 52 jurisdictions, and all 3,220 county identifiers match the 2016 Census list. Other ACS editions remain unfinished. Started the seven-quarter CMS Provider of Services transfer; no quarter was counted as collected.",
-    "elapsed_seconds": 90.147,
-    "api_calls": 12,
-    "model_cost_usd": 1.0895241,
+    "detail": "Fixed the rejected push by merging both incoming owner commits without rewriting history. The checked push succeeded. Local main and origin/main match at 29041046, and the working tree is clean. The ACS snapshot is unchanged from its validated commit. Verification also confirmed that every owner ruling was preserved verbatim. Q-042 and Q-043 are now recorded as ruled.",
+    "elapsed_seconds": 678.07,
+    "api_calls": 42,
+    "model_cost_usd": 2.53132,
     "configured_limits": {
       "run_budget_usd": 100.0,
       "project_budget_usd": 650.0,
@@ -357,9 +361,9 @@
       "production_root": "/mnt/substancenet_data"
     },
     "spending": {
-      "run_usd": 13.3826722,
-      "project_usd": 502.13203120000003,
-      "remaining_usd": 86.6173278,
+      "run_usd": 14.8244681,
+      "project_usd": 503.5738271,
+      "remaining_usd": 85.1755319,
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
