@@ -230,5 +230,38 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 8,
+    "completed_utc": "2026-12-10T03:24:10.590393+00:00",
+    "status": "continue",
+    "work_category": "parsing",
+    "source_rows": [
+      9
+    ],
+    "detail": "All 48 registered CDC WONDER monthly exports for 2018 now have verified Parquet tables. Read-back checks reproduced all 301,632 county-month-outcome records, including 70,395 suppressed death counts and 225,670 explicit zeros. No new CDC request was made. Of 432 registered originals, 120 are now parsed and 312 remain.",
+    "elapsed_seconds": 85.636,
+    "api_calls": 7,
+    "model_cost_usd": 0.7103784,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 650.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 9.5724996,
+      "project_usd": 498.3218586,
+      "remaining_usd": 90.4275004,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

@@ -121,22 +121,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T030948Z-cddc94dc
-- **Updated (UTC):** 2026-12-10T03:22:40.005687+00:00
-- **Completed work units:** 7
+- **Updated (UTC):** 2026-12-10T03:24:10.590393+00:00
+- **Completed work units:** 8
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 7 includes this checkpoint. Earlier publication operations: 7.
+- **Ordinary work published:** The normal checked publication for unit 8 includes this checkpoint. Earlier publication operations: 8.
 - **Run report path:** results/20261210T030948Z-cddc94dc.md
-- **Run API estimate:** $8.862121
-- **Project API estimate:** $497.611480
+- **Run API estimate:** $9.572500
+- **Project API estimate:** $498.321859
 
 **Reason**
 
-All 72 CDC WONDER annual exports for 2018–2025 now have verified Parquet tables. Read-back checks reproduced every native field across 251,360 county-outcome records, preserving 542,200 suppressed measure cells, 1,324 unavailable cells and 94,447 explicit zero death counts. County-code exceptions were recorded without remapping. No new CDC request was needed. Row 9 remains in progress.
+All 48 registered CDC WONDER monthly exports for 2018 now have verified Parquet tables. Read-back checks reproduced all 301,632 county-month-outcome records, including 70,395 suppressed death counts and 225,670 explicit zeros. No new CDC request was made. Of 432 registered originals, 120 are now parsed and 312 remain.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $91.137879.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $90.427500.
 
 **Next action**
 
-Parse the registered monthly exports offline and integrate completed private production batches without interrupting the paced CDC collector.
+Review independent production results as they finish. When the row 9 reservation is free, run the monthly parser on the remaining registered 2019–2025 exports.
 
 <!-- substancenet-supervisor-status:end -->
