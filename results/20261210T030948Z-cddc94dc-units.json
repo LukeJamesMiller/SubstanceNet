@@ -263,5 +263,38 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 9,
+    "completed_utc": "2026-12-10T03:26:27.363528+00:00",
+    "status": "continue",
+    "work_category": "collection",
+    "source_rows": [
+      29
+    ],
+    "detail": "Prepared a private collector for seven missing CMS iQIES extracts: Q4 2023, all four quarters of 2024, and Q1 and Q3 2025. Offline preflight verified the publisher URLs, reporting intervals and advertised sizes for all seven files (223,624,584 bytes total). No files were downloaded or parsed in this unit. The separate throttled QIES hospital file was not requested. Committed as 3fc5ee68.",
+    "elapsed_seconds": 132.174,
+    "api_calls": 14,
+    "model_cost_usd": 1.3750732,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 650.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 10.9475728,
+      "project_usd": 499.6969318,
+      "remaining_usd": 89.0524272,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

@@ -121,22 +121,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T030948Z-cddc94dc
-- **Updated (UTC):** 2026-12-10T03:24:10.590393+00:00
-- **Completed work units:** 8
+- **Updated (UTC):** 2026-12-10T03:26:27.363528+00:00
+- **Completed work units:** 9
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 8 includes this checkpoint. Earlier publication operations: 8.
+- **Ordinary work published:** The normal checked publication for unit 9 includes this checkpoint. Earlier publication operations: 9.
 - **Run report path:** results/20261210T030948Z-cddc94dc.md
-- **Run API estimate:** $9.572500
-- **Project API estimate:** $498.321859
+- **Run API estimate:** $10.947573
+- **Project API estimate:** $499.696932
 
 **Reason**
 
-All 48 registered CDC WONDER monthly exports for 2018 now have verified Parquet tables. Read-back checks reproduced all 301,632 county-month-outcome records, including 70,395 suppressed death counts and 225,670 explicit zeros. No new CDC request was made. Of 432 registered originals, 120 are now parsed and 312 remain.
+Prepared a private collector for seven missing CMS iQIES extracts: Q4 2023, all four quarters of 2024, and Q1 and Q3 2025. Offline preflight verified the publisher URLs, reporting intervals and advertised sizes for all seven files (223,624,584 bytes total). No files were downloaded or parsed in this unit. The separate throttled QIES hospital file was not requested. Committed as 3fc5ee68.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $90.427500.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $89.052427.
 
 **Next action**
 
-Review independent production results as they finish. When the row 9 reservation is free, run the monthly parser on the remaining registered 2019–2025 exports.
+Review completed private jobs and dispatch the seven-quarter iQIES batch when a production command slot becomes available. No action is required from Luke.
 
 <!-- substancenet-supervisor-status:end -->
