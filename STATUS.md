@@ -130,22 +130,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T035626Z-e35f6cf5
-- **Updated (UTC):** 2026-12-10T04:05:49.577721+00:00
-- **Completed work units:** 4
+- **Updated (UTC):** 2026-12-10T04:08:22.491918+00:00
+- **Completed work units:** 5
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 4 includes this checkpoint. Earlier publication operations: 4.
+- **Ordinary work published:** The normal checked publication for unit 5 includes this checkpoint. Earlier publication operations: 5.
 - **Run report path:** results/20261210T035626Z-e35f6cf5.md
-- **Run API estimate:** $6.352644
-- **Project API estimate:** $521.500488
+- **Run API estimate:** $7.370460
+- **Project API estimate:** $522.518305
 
 **Reason**
 
-Row 35, BLS Quarterly Census of Employment and Wages, is Complete with limitations. The final 58 partitions added 14,349,068 records. All 39,901 area CSVs across the 36 quarters of 2017–2025 now reconstruct. Unmatched county codes and disclosure markers remain as published. For row 47, the nine-asset ACS draft transfer started; no new asset is claimed as public. No owner action is required.
+Registered 192 reconstructed 2017 LEHD tables covering 124,230,520 block-pair records. Every reconstructed CSV matched its Census checksum. This brings 2017 coverage to 338 of 600 published originals; the remaining 262 are queued for parsing. For 2023 QCEW, verified 116 redundant processing files against published Git objects before removing them, reclaiming 511,840,256 allocated bytes. All private receipts and the original archive were retained. Committed as aaab1e66. No owner action is required.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $93.647356.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $92.629540.
 
 **Next action**
 
-Review and register the completed 2017 LEHD parsing batch. Verify publication of the QCEW tables before reclaiming their private processing copies.
+Review and integrate the next finished private production batch. Verify publication of the 192 LEHD tables before reclaiming their processing copies.
 
 <!-- substancenet-supervisor-status:end -->

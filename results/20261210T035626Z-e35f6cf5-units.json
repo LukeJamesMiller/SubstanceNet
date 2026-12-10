@@ -138,5 +138,39 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 5,
+    "completed_utc": "2026-12-10T04:08:22.491918+00:00",
+    "status": "continue",
+    "work_category": "integration",
+    "source_rows": [
+      35,
+      56
+    ],
+    "detail": "Registered 192 reconstructed 2017 LEHD tables covering 124,230,520 block-pair records. Every reconstructed CSV matched its Census checksum. This brings 2017 coverage to 338 of 600 published originals; the remaining 262 are queued for parsing. For 2023 QCEW, verified 116 redundant processing files against published Git objects before removing them, reclaiming 511,840,256 allocated bytes. All private receipts and the original archive were retained. Committed as aaab1e66. No owner action is required.",
+    "elapsed_seconds": 86.817,
+    "api_calls": 11,
+    "model_cost_usd": 1.0178166,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 650.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 7.3704603,
+      "project_usd": 522.5183049,
+      "remaining_usd": 92.6295397,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
