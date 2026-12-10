@@ -153,6 +153,54 @@
       "release_asset_name": "All_Geographies_Not_Tracts_Block_Groups.tar.part0004",
       "sha256": "29e7090535ef8c9c45bfe43bce1aa45cb6c3a79d69c69e5b735b2fe8420f58f2",
       "source_address": "https://www2.census.gov/programs-surveys/acs/summary_file/2017/data/5_year_entire_sf/All_Geographies_Not_Tracts_Block_Groups.tar"
+    },
+    "native-2018/2018_5yr_Summary_FileTemplates.zip": {
+      "asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/untagged-367279cac032a3837cee/2018_5yr_Summary_FileTemplates.zip",
+      "file_bytes": 1710529,
+      "release_asset_id": 862503457,
+      "release_asset_name": "2018_5yr_Summary_FileTemplates.zip",
+      "sha256": "338853ee8c5a1ea39b04cfa3a150274de44e9e8680d295c7d2f0dd8093eff218",
+      "source_address": "https://www2.census.gov/programs-surveys/acs/summary_file/2018/data/2018_5yr_Summary_FileTemplates.zip"
+    },
+    "native-2018/2018_ACS_Geography_Files.zip": {
+      "asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/untagged-367279cac032a3837cee/2018_ACS_Geography_Files.zip",
+      "file_bytes": 37351797,
+      "release_asset_id": 862503084,
+      "release_asset_name": "2018_ACS_Geography_Files.zip",
+      "sha256": "55bbfe34f4685bfbd63e87e6371b6c0181f5556fc5ca476be4b27e6751ea635e",
+      "source_address": "https://www2.census.gov/programs-surveys/acs/summary_file/2018/data/5_year_entire_sf/2018_ACS_Geography_Files.zip"
+    },
+    "native-2018/All_Geographies_Not_Tracts_Block_Groups.zip.part0001": {
+      "asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/untagged-367279cac032a3837cee/All_Geographies_Not_Tracts_Block_Groups.zip.part0001",
+      "file_bytes": 1900000000,
+      "release_asset_id": 862490910,
+      "release_asset_name": "All_Geographies_Not_Tracts_Block_Groups.zip.part0001",
+      "sha256": "8963ff5086925c08489759c0f8e7dc0bd37d15224e28632d34fe1460d6adb45f",
+      "source_address": "https://www2.census.gov/programs-surveys/acs/summary_file/2018/data/5_year_entire_sf/All_Geographies_Not_Tracts_Block_Groups.zip"
+    },
+    "native-2018/All_Geographies_Not_Tracts_Block_Groups.zip.part0002": {
+      "asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/untagged-367279cac032a3837cee/All_Geographies_Not_Tracts_Block_Groups.zip.part0002",
+      "file_bytes": 1900000000,
+      "release_asset_id": 862493616,
+      "release_asset_name": "All_Geographies_Not_Tracts_Block_Groups.zip.part0002",
+      "sha256": "5b5b861eb6ca351514d6b3d7b716a464c1bac787aa275734304f2652388a6daf",
+      "source_address": "https://www2.census.gov/programs-surveys/acs/summary_file/2018/data/5_year_entire_sf/All_Geographies_Not_Tracts_Block_Groups.zip"
+    },
+    "native-2018/All_Geographies_Not_Tracts_Block_Groups.zip.part0003": {
+      "asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/untagged-367279cac032a3837cee/All_Geographies_Not_Tracts_Block_Groups.zip.part0003",
+      "file_bytes": 1900000000,
+      "release_asset_id": 862497211,
+      "release_asset_name": "All_Geographies_Not_Tracts_Block_Groups.zip.part0003",
+      "sha256": "179fdaf84c6f9aecc7813ad87be7044a944e3b170f0a8962825402ca432f1e9c",
+      "source_address": "https://www2.census.gov/programs-surveys/acs/summary_file/2018/data/5_year_entire_sf/All_Geographies_Not_Tracts_Block_Groups.zip"
+    },
+    "native-2018/All_Geographies_Not_Tracts_Block_Groups.zip.part0004": {
+      "asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/untagged-367279cac032a3837cee/All_Geographies_Not_Tracts_Block_Groups.zip.part0004",
+      "file_bytes": 1247554778,
+      "release_asset_id": 862500952,
+      "release_asset_name": "All_Geographies_Not_Tracts_Block_Groups.zip.part0004",
+      "sha256": "3d62ecf3b949b6b72b22a6901f4512f6053aeb1529398293b2d36d5adf92d093",
+      "source_address": "https://www2.census.gov/programs-surveys/acs/summary_file/2018/data/5_year_entire_sf/All_Geographies_Not_Tracts_Block_Groups.zip"
     }
   },
   "files": {
@@ -21721,9 +21769,14 @@
     "native-originals/2017/All_Geographies_Not_Tracts_Block_Groups.tar.sidecar.json": "02d3c575ce3a622627ff946ca5deb86fb2183fe72aaf5582b9dada7618dde9cf",
     "native-originals/2017/reading.json": "1c1e716bba795341159feed797b51605cb9202f3519cf0411e0d5c212bc102fb",
     "native-originals/2017/sequence-dictionary.json.gz": "5ec583654806fa9c1aaee384b0fda401ecd594e1e42a175807e7bc42d6e21fbe",
+    "native-originals/2018/2018_5yr_Summary_FileTemplates.zip.sidecar.json": "354556541e30e7247e2b1a148adda8e4e9ce66e0254513ca7b736a1f4986c62e",
+    "native-originals/2018/2018_ACS_Geography_Files.zip.sidecar.json": "3483a90c0d14da226c62dc0b4fd1ae1b20dac1807b132ed1d39ef1d8e5eb4eda",
+    "native-originals/2018/All_Geographies_Not_Tracts_Block_Groups.zip.sidecar.json": "565ea30a0ddd24cfadec34ef55e0a594ba10c84fb0b5651fb42186d83d466888",
+    "native-originals/2018/reading.json": "9b6c8c831da7809793fc529cc70608e31c61dad6f24f2c9c3dcc53e202f9a086",
+    "native-originals/2018/sequence-dictionary.json.gz": "f394a8015678fdf0617e0744d5688238576576e56b62c51dd273803df7557fe5",
     "native-readers/acs_native_readers.py": "845c5f90508b57371409b9575440b3f44997559f69f36abf3e175d022c98ba5d",
     "public-release-verification-2024.json": "7143319b893f9d1d08056f9c81cfe3953142be1a04c8315582de4de268c472ec",
-    "public-release-verification.json": "795640f5aebe8e8275a9dab827273c2d61739696a87e5618e95df4fe8f4345d7"
+    "public-release-verification.json": "3cb12d70f2f9c0aa916b644af5ec85762448747410c4a8a3bfe94dd967280e99"
   },
   "snapshot": "first-2025-12",
   "snapshot_date": "2026-12-03",
