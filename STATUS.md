@@ -144,22 +144,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T035626Z-e35f6cf5
-- **Updated (UTC):** 2026-12-10T05:32:01.369209+00:00
-- **Completed work units:** 45
+- **Updated (UTC):** 2026-12-10T05:32:50.138077+00:00
+- **Completed work units:** 46
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 45 includes this checkpoint. Earlier publication operations: 45.
+- **Ordinary work published:** The normal checked publication for unit 46 includes this checkpoint. Earlier publication operations: 46.
 - **Run report path:** results/20261210T035626Z-e35f6cf5.md
-- **Run API estimate:** $58.126621
-- **Project API estimate:** $573.274466
+- **Run API estimate:** $59.268451
+- **Project API estimate:** $574.416295
 
 **Reason**
 
-Registered 64 more 2020–2024 American Community Survey county tables in commit e572098db. The batch adds 167,542 county records and preserves 3,734,292 estimates and their margins of error. Reconstruction and literal marker checks passed. Both snapshot indexes agree. The edition now has 732 of 1,199 tables registered; no owner action is required.
+Committed the FY 2018 HUD Fair Market Rent schedule at 60884221d. The reconstructed table preserves all 95,398 worksheet cells, including 23,845 rent amounts across 4,769 native listings. Package hashes and both snapshot indexes passed verification. Nine national schedules are now registered; FY 2025 is the only gap. No action is required from Luke.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $41.546514.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $40.731549.
 
 **Next action**
 
-The next 64-table batch, beginning at B25006, is queued. Review the staged CMS Provider of Services quarters for Release publication while it runs.
+Review the queued FY 2025 recovery job for a distinct verified route without repeating the timed-out request. Continue integrating completed production batches meanwhile.
 
 <!-- substancenet-supervisor-status:end -->

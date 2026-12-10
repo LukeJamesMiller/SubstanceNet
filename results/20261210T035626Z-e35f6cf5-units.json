@@ -1512,5 +1512,38 @@
       "run_reserved_usd": 0.326865,
       "project_reserved_usd": 0.326865
     }
+  },
+  {
+    "unit": 46,
+    "completed_utc": "2026-12-10T05:32:50.138077+00:00",
+    "status": "continue",
+    "work_category": "integration",
+    "source_rows": [
+      40
+    ],
+    "detail": "Committed the FY 2018 HUD Fair Market Rent schedule at 60884221d. The reconstructed table preserves all 95,398 worksheet cells, including 23,845 rent amounts across 4,769 native listings. Package hashes and both snapshot indexes passed verification. Nine national schedules are now registered; FY 2025 is the only gap. No action is required from Luke.",
+    "elapsed_seconds": 38.507,
+    "api_calls": 9,
+    "model_cost_usd": 1.1418294,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 650.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 59.2684505,
+      "project_usd": 574.4162951,
+      "remaining_usd": 40.7315495,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
