@@ -121,22 +121,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T030948Z-cddc94dc
-- **Updated (UTC):** 2026-12-10T03:18:50.591939+00:00
-- **Completed work units:** 5
+- **Updated (UTC):** 2026-12-10T03:20:55.527083+00:00
+- **Completed work units:** 6
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 5 includes this checkpoint. Earlier publication operations: 5.
+- **Ordinary work published:** The normal checked publication for unit 6 includes this checkpoint. Earlier publication operations: 6.
 - **Run report path:** results/20261210T030948Z-cddc94dc.md
-- **Run API estimate:** $6.751407
-- **Project API estimate:** $495.500766
+- **Run API estimate:** $7.881838
+- **Project API estimate:** $496.631197
 
 **Reason**
 
-Closed row 15, CDC buprenorphine and naloxone dispensing rates, as Complete with limitations. Both state products reconstruct all 612 state-year observations for 2019–2024. The county search found a 2018 naloxone map image and a buprenorphine study reporting urban-rural comparisons, but no numerical release with identified county rates. No county values were inferred. All three documentation responses passed size and hash checks. Of 55 selected sources, 15 are Complete, 24 Complete with limitations, 15 In progress and one Blocked.
+Verified 47 archived responses totaling 7,883,714 bytes against their recorded sizes and SHA-256 hashes. The official HIDTA map is dated October 2016, despite “2017” in its filename. Neither the map nor the two accompanying federal reports provides a January 2017 county roster. Preserved the evidence without assigning county membership. Row 8 remains In progress; no action is required from Luke.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $93.248593.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $92.118162.
 
 **Next action**
 
-Review and integrate the next finished private production batch. Revisit row 15 when CDC publishes a new state-map year or an identified county data file; no action is required from Luke for this source.
+Review completed private production jobs as they finish. For row 8, check federal geospatial catalogs for a dated ONDCP county list or geographic layer rather than repeating the failed archive searches.
 
 <!-- substancenet-supervisor-status:end -->

@@ -164,5 +164,38 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 6,
+    "completed_utc": "2026-12-10T03:20:55.527083+00:00",
+    "status": "continue",
+    "work_category": "validation",
+    "source_rows": [
+      8
+    ],
+    "detail": "Verified 47 archived responses totaling 7,883,714 bytes against their recorded sizes and SHA-256 hashes. The official HIDTA map is dated October 2016, despite \u201c2017\u201d in its filename. Neither the map nor the two accompanying federal reports provides a January 2017 county roster. Preserved the evidence without assigning county membership. Row 8 remains In progress; no action is required from Luke.",
+    "elapsed_seconds": 121.942,
+    "api_calls": 13,
+    "model_cost_usd": 1.1304312,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 650.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 7.8818384,
+      "project_usd": 496.6311974,
+      "remaining_usd": 92.1181616,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
