@@ -1,0 +1,7 @@
+# National FBI arrest records for 2024
+
+The four members of `asr-2024.zip` contain 2,118,950 source lines. Each line now has a registered representation. These are agency headers, month headers and offense details, not a count of arrests. The monthly and three summary products overlap. No records were assigned to counties.
+
+Five CSV partitions contain the first 901 monthly lines and first 117 lines of each summary member. Eight wide Parquet partitions preserve the remaining 2,117,698 lines. See the [native dictionary](../../../snapshots/first-2025-12/row_46/arrest-2024/variable-dictionary.json), [wide layout](../../../snapshots/first-2025-12/row_46/arrest-2024/wide-dictionary.json) and [data issues](../../../snapshots/first-2025-12/row_46/arrest-2024/ISSUES.md). Null columns that do not apply to a record type are distinct from native blank fields.
+
+To reproduce the wide partitions, use `collectors/derive_fbi_arrest_wide.py` with PyArrow pinned in `collectors/requirements-fbi-arrest-wide.txt`. Point `--source` to the registered row directory at the five-CSV baseline (commit `fa9e44e56`). Use a fresh private `--out` directory. Run once with `--agency-blocks 3000 --partitions-per-member 1`, then with `--agency-blocks 18000 --partitions-per-member 1` in the same directory. The parser verifies persisted fields against each original line. The registration preflight checks partition continuity and national structural counts. Neither program requires an FBI request.

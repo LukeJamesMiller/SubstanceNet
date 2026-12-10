@@ -1,0 +1,128 @@
+{
+  "attribution": "Federal Bureau of Investigation, Uniform Crime Reporting Program, Crime Data Explorer. No FBI endorsement is implied.",
+  "inputs": {
+    "asr-2024.zip": {
+      "bytes": 39597251,
+      "registered_release": "2024",
+      "retrieved_utc": "2026-12-10T00:23:28.250634+00:00",
+      "sha256": "e7585718064c7a89336d78ea84169e8d949ba8dc54808a31015c89bf33433a76",
+      "sidecar_sha256": "58e3cc568478fa95e62c1d3e97fb5d66dc3c928a58d26ad3fc4ba1549f8b31a9",
+      "source_address": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=master_files%2Fasr%2Fasr-2024.zip"
+    },
+    "asr-help.zip": {
+      "bytes": 196063,
+      "registered_release": "Arrest Master File layout companion",
+      "retrieved_utc": "2026-12-10T00:40:49.927513+00:00",
+      "sha256": "f66c3ef2e6d70b58509eae83b43ae13351b9b7cccd728babc7b730ddb6ad8a7d",
+      "sidecar_sha256": "6e780702d0dc86d1f6fab17fbad8ae2ab434f8224bf41fe5f73c7c22f72bf139",
+      "source_address": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=master_files%2Fasr%2Fasr-help.zip"
+    }
+  },
+  "layout_member": "help/Record Description.pdf",
+  "member": "asr-2024.txt",
+  "native_product": "summarized_yearly_master",
+  "outputs": {
+    "arrest-native-wide.parquet": {
+      "bytes": 1351148,
+      "sha256": "8b2575448dbb6f2a2dcb1a71d91018997fbccda90db952497a1eae16aa4fc015"
+    }
+  },
+  "partition": {
+    "block_count": 3000,
+    "declared_minus_populated": {},
+    "distinct_state_ori": 2897,
+    "end_line": 45041,
+    "monthly_header_months": {},
+    "next_start_line": 45042,
+    "observed_state_codes": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06",
+      "07",
+      "08",
+      "09",
+      "10",
+      "50",
+      "98"
+    ],
+    "offense_codes": {
+      "011": 553,
+      "012": 157,
+      "020": 831,
+      "030": 940,
+      "040": 1779,
+      "050": 1448,
+      "060": 1801,
+      "070": 1235,
+      "080": 2034,
+      "090": 654,
+      "100": 994,
+      "110": 1288,
+      "120": 374,
+      "130": 1148,
+      "140": 1633,
+      "150": 1471,
+      "160": 246,
+      "161": 173,
+      "162": 128,
+      "163": 47,
+      "170": 832,
+      "18 ": 1958,
+      "180": 1186,
+      "181": 631,
+      "182": 667,
+      "183": 376,
+      "184": 939,
+      "185": 1923,
+      "186": 1349,
+      "187": 1391,
+      "188": 1079,
+      "189": 1726,
+      "19 ": 61,
+      "193": 2,
+      "200": 975,
+      "210": 1962,
+      "220": 1083,
+      "230": 4,
+      "240": 1750,
+      "250": 513,
+      "260": 2255,
+      "270": 1,
+      "280": 202,
+      "290": 7,
+      "301": 88,
+      "302": 30
+    },
+    "qualified_numeric_families": {
+      "offense_detail": 30500
+    },
+    "record_types": {
+      "agency_header": 3000,
+      "offense_detail": 41924
+    },
+    "source_lines": 44924,
+    "source_numeric_suppression_markers": 0,
+    "source_partition_sha256": "af03c8a955420385ff4441fb75dc254f00bddae062d53e637608f4b73979d8e0",
+    "start_line": 118
+  },
+  "programs": {
+    "derive_fbi_arrest.py": "237797539e5096c7fd337cb4904474a7a13f07c06184542c485ffa90340b57ff",
+    "derive_fbi_arrest_wide.py": "aeaee8ca6f53b757e27f980cefc05b1e7cbea5153b17f0b89e0bca50e033c0f3",
+    "fbi_arrest_layout.py": "71c471b4ac6a60807cc923105fa772cf0f3e94fcbee5e9c8c9bc5d9a7c0553a6"
+  },
+  "pyarrow": "20.0.0",
+  "reporting_year": 2024,
+  "representation": "fbi-asr-wide-parquet-v1",
+  "source_release": "2024",
+  "verification": {
+    "byte_equal": true,
+    "reconstructed_sha256": "af03c8a955420385ff4441fb75dc254f00bddae062d53e637608f4b73979d8e0",
+    "saved_context_matches": true,
+    "saved_text_identifiers_match": true,
+    "saved_wide_rows": 44924,
+    "suppressed_by_source_flags": 0
+  }
+}
