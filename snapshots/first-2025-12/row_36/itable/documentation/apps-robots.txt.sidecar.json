@@ -1,0 +1,39 @@
+{
+  "address": "https://apps.bea.gov/robots.txt",
+  "utc": "2026-12-10T02:21:40+00:00",
+  "method": "GET",
+  "user_agent": "SubstanceNet-collector (research dataset; University of Missouri-Kansas City)",
+  "status": 200,
+  "content-length": "335",
+  "content-type": "text/plain",
+  "last-modified": "Thu, 15 Oct 2026 15:38:36 GMT",
+  "saved": "apps-robots.txt",
+  "bytes": 335,
+  "sha256": "02df0b86cbee06e43308c468cd4f6a609da2aa841a5beba255ca8d0ed63dd8f6",
+  "file_name": "itable/documentation/apps-robots.txt",
+  "source_row": 36,
+  "source_name": "BEA county personal income",
+  "source_address": "https://apps.bea.gov/robots.txt",
+  "retrieved_utc": "2026-12-10T02:21:40+00:00",
+  "request": "GET",
+  "file_bytes": 335,
+  "release": "Documentation retrieved with the December 2026 iTable queries",
+  "status_in_source": "Not applicable to documentation",
+  "snapshot": "first-2025-12",
+  "native_geography": "Not applicable to documentation",
+  "native_time_step": "Not applicable",
+  "coverage_start": "Not applicable",
+  "coverage_end": "Not applicable",
+  "manual_steps": "None",
+  "collector": {
+    "path": "collectors/bea_county/bea_capture.py",
+    "commit": "Uncommitted private production execution",
+    "sha256": "4cd7d1b8c18f4328dd15b8cd45df021c898755a8181f1a5cf81b49d7c20d64f9"
+  },
+  "notes": "Original documentation response. Transport fields retained.",
+  "terms_file": {
+    "path": "snapshots/first-2025-12/row_36/itable/documentation/reproduction.html",
+    "sha256": "6cd6be1da73ac2594f4606cd470539c3584af37792bbbd87ea00d4d3346abdec",
+    "accepted": false
+  }
+}

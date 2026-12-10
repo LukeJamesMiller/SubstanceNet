@@ -1,0 +1,31 @@
+{
+  "source_row": 36,
+  "source_name": "BEA county personal income",
+  "source_address": "https://apps.bea.gov/iTable/core/data/app/GetSteps",
+  "request": "{\"appid\":70,\"steps\":[1,29,25,31,26,27,30,30],\"data\":[[\"TableId\",\"533\"],[\"Major_Area\",\"4\"],[\"State\",\"XX\"],[\"Area\",\"XX\"],[\"Statistic\",\"1\"],[\"Unit_of_measure\",\"Levels\"],[\"Year\",\"2025,2024,2023,2022,2021,2020,2019,2018,2017\"],[\"YearBegin\",\"-1\"],[\"Year_End\",\"-1\"]]}",
+  "retrieved_utc": "2026-12-10T02:22:13+00:00",
+  "sha256": "25d9369fe24c9e22f5485ef4745ed355ee364aa8ee452894d271809b0765f03d",
+  "file_name": "itable/cagdp1-real-gdp.json",
+  "file_bytes": 2880724,
+  "release": "December 2, 2026",
+  "status_in_source": "2025 new; no provisional or final label stated.",
+  "terms_file": {
+    "path": "snapshots/first-2025-12/row_36/itable/documentation/reproduction.html",
+    "sha256": "6cd6be1da73ac2594f4606cd470539c3584af37792bbbd87ea00d4d3346abdec",
+    "accepted": false
+  },
+  "native_geography": "BEA county, county equivalent, or combination area",
+  "native_time_step": "annual",
+  "coverage_start": "2017",
+  "coverage_end": "2025",
+  "collector": {
+    "path": "collectors/bea_county/bea_county_jobs.py",
+    "commit": "Uncommitted private production execution",
+    "base_repository_commit": "d1db3f7ec34940baad1c7e9d8958a92805aba7b2",
+    "script_sha256": "bc45a94b41b599b40ea33d05003a0fb2c68b53320fff80778d72203944f21484",
+    "transport_sha256": "4cd7d1b8c18f4328dd15b8cd45df021c898755a8181f1a5cf81b49d7c20d64f9"
+  },
+  "snapshot": "first-2025-12",
+  "manual_steps": "None. Public signed-out iTable form.",
+  "notes": "Source: U.S. Bureau of Economic Analysis. Original JSON web form response. See table-specific layout for footnotes."
+}

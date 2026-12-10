@@ -2,7 +2,7 @@
 
 ## Collection totals
 
-Of 55 selected sources, **15 are Complete, 21 Complete with limitations, 18 In progress, 1 Blocked and 0 Not started**. The [source progress table](collection_records/PROGRESS.md) identifies remaining work and responsibility for every source. The snapshot covers 53 sources, including nine Drive-hosted originals for row 34 and nine for row 35. Other staged or partial acquisitions are not snapshot files. GitHub Releases hold three ACS 2012–2016 originals in six assets, seven Medicare Part D prescriber originals, three CMS Provider of Services originals and all 1,800 inventoried LEHD originals for 2017–2019.
+Of 55 selected sources, **15 are Complete, 22 Complete with limitations, 17 In progress, 1 Blocked and 0 Not started**. The [source progress table](collection_records/PROGRESS.md) identifies remaining work and responsibility for every source. The snapshot covers 53 sources, including nine Drive-hosted originals for row 34 and nine for row 35. Other staged or partial acquisitions are not snapshot files. GitHub Releases hold three ACS 2012–2016 originals in six assets, seven Medicare Part D prescriber originals, three CMS Provider of Services originals and all 1,800 inventoried LEHD originals for 2017–2019.
 
 ## Action required from Luke
 
@@ -29,6 +29,8 @@ All 17 surviving D176 monthly natural and semisynthetic opioid exports are now r
 Census Small Area Health Insurance Estimates (row 33), FHFA House Price Index (row 41) and IRS county-to-county migration (row 57) are Complete with limitations. All inventoried study-period products reconstruct. No pre-2017 publication date was inferred from an observation year, a research paper date or a copied file timestamp. The insurance estimates stop at 2024; the IRS filing-year pairs stop at 2023–2024.
 
 ## Collection in progress
+
+**BEA county personal income (row 36):** [Complete with limitations](collection_records/bea-county/coverage.md). Six annual series cover 2017–2025, with 3,115 numeric area values per series in 2025. Detailed transfer receipts by program end in 2022; the three broader Economic profile categories remain distinct. BEA switches from Connecticut counties to planning regions in 2024. No action is due from Luke.
 
 **DEA NFLIS-Drug (row 21) and Census SNAP recipients (row 39):** Both are Complete with limitations. The [DEA catalog](collection_records/dea-nflis/ROW_21_RECOVERY.md) lists no approved annual data ZIP after observation year 2022. The [Census county layout](collection_records/census-snap/closure.md) ends in July 2023. The July 2024 and 2025 treemap header requests returned HTTP 404. The existing routes remain authorized. Revisit on a new eligible publication, not by repeating the failed requests. No owner action. Two preliminary Census evidence checks expected the wrong receipt count; verification against the explicit 13-request inventory passed.
 
