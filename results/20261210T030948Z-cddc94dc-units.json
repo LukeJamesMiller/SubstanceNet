@@ -65,5 +65,38 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 3,
+    "completed_utc": "2026-12-10T03:15:04.068021+00:00",
+    "status": "continue",
+    "work_category": "parsing",
+    "source_rows": [
+      45
+    ],
+    "detail": "Reconstructed all 11,972 Providence monthly eviction records for January 2020\u2013October 2026. The derived table preserves current filings and both baseline measures, including 1,460 blank baseline cells and 82 sealed locations. Rebuilding the original CSV reproduced its SHA-256. Row-level validation verified 20 files. Committed as 72b711d5.",
+    "elapsed_seconds": 74.246,
+    "api_calls": 10,
+    "model_cost_usd": 0.940642,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 650.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 4.2167788,
+      "project_usd": 492.9661378,
+      "remaining_usd": 95.7832212,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

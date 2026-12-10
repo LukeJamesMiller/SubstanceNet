@@ -117,22 +117,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T030948Z-cddc94dc
-- **Updated (UTC):** 2026-12-10T03:13:46.486790+00:00
-- **Completed work units:** 2
+- **Updated (UTC):** 2026-12-10T03:15:04.068021+00:00
+- **Completed work units:** 3
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 2 includes this checkpoint. Earlier publication operations: 1.
+- **Ordinary work published:** The normal checked publication for unit 3 includes this checkpoint. Earlier publication operations: 2.
 - **Run report path:** results/20261210T030948Z-cddc94dc.md
-- **Run API estimate:** $3.276137
-- **Project API estimate:** $492.025496
+- **Run API estimate:** $4.216779
+- **Project API estimate:** $492.966138
 
 **Reason**
 
-Registered the publisher’s Providence monthly eviction filings CSV. Its byte count, Git blob identity, SHA-256 and 11,972 unique geography-month records passed validation. Of those records, 10,512 fall within January 2020–December 2025. The original retains all later months and all 82 `sealed` location labels. These are local observations, not national county estimates. No action is required from Luke.
+Reconstructed all 11,972 Providence monthly eviction records for January 2020–October 2026. The derived table preserves current filings and both baseline measures, including 1,460 blank baseline cells and 82 sealed locations. Rebuilding the original CSV reproduced its SHA-256. Row-level validation verified 20 files. Committed as 72b711d5.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $96.723863.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $95.783221.
 
 **Next action**
 
-Build and verify the Providence derived table. Inspect the four additional county-labeled publisher files for actual geography, periods and overlap before registering them.
+Review completed private production jobs as they finish. When the shared GitHub host is free, validate the four county-labeled Eviction Lab attachments before reporting any additional county coverage.
 
 <!-- substancenet-supervisor-status:end -->
