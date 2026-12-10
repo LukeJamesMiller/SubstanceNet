@@ -106,22 +106,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T013227Z-766e1203
-- **Updated (UTC):** 2026-12-10T02:21:27.266288+00:00
-- **Completed work units:** 25
+- **Updated (UTC):** 2026-12-10T02:23:31.177850+00:00
+- **Completed work units:** 26
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 25 includes this checkpoint. Earlier publication operations: 25.
+- **Ordinary work published:** The normal checked publication for unit 26 includes this checkpoint. Earlier publication operations: 26.
 - **Run report path:** results/20261210T013227Z-766e1203.md
-- **Run API estimate:** $30.487819
-- **Project API estimate:** $466.008042
+- **Run API estimate:** $31.764343
+- **Project API estimate:** $467.284566
 
 **Reason**
 
-Completed the 2018 BLS Quarterly Census of Employment and Wages archive. All 4,428 area CSV members now reconstruct, covering 14,302,748 records. The final 31 Parquet partitions preserve all 47 native fields and disclosure markers. Commit 54718e23 also fixes an empty-directory error at the end of an edition. The 2019 Medicare prescriber reconstruction was dispatched but has not yet been verified.
+Verified and registered receipts for 144 of 600 staged 2020 LEHD originals on the private GitHub draft. All 144 asset sizes and SHA-256 digests matched staging, totaling 844,762,693 bytes. No 2020 LEHD asset is public yet. The separate ACS 2012–2016 publication job started; public verification is pending.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $33.991958.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $31.697674.
 
 **Next action**
 
-Resume the 2019 BLS archive at member offset 71. Review the Medicare reconstruction receipt when available.
+Review the ACS signed-out verification before registering its release. Resume bounded uploads of the remaining 456 LEHD draft assets when the shared GitHub publication slot is free.
 
 <!-- substancenet-supervisor-status:end -->

@@ -842,5 +842,39 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 26,
+    "completed_utc": "2026-12-10T02:23:31.177850+00:00",
+    "status": "continue",
+    "work_category": "integration",
+    "source_rows": [
+      47,
+      56
+    ],
+    "detail": "Verified and registered receipts for 144 of 600 staged 2020 LEHD originals on the private GitHub draft. All 144 asset sizes and SHA-256 digests matched staging, totaling 844,762,693 bytes. No 2020 LEHD asset is public yet. The separate ACS 2012\u20132016 publication job started; public verification is pending.",
+    "elapsed_seconds": 49.43,
+    "api_calls": 17,
+    "model_cost_usd": 1.1528068,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 500.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 31.7643433,
+      "project_usd": 467.2845658,
+      "remaining_usd": 31.697674200000005,
+      "run_reserved_usd": 1.01776,
+      "project_reserved_usd": 1.01776
+    }
   }
 ]
