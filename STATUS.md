@@ -144,22 +144,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T035626Z-e35f6cf5
-- **Updated (UTC):** 2026-12-10T05:55:53.806605+00:00
-- **Completed work units:** 59
+- **Updated (UTC):** 2026-12-10T06:00:02.744120+00:00
+- **Completed work units:** 60
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 59 includes this checkpoint. Earlier publication operations: 59.
+- **Ordinary work published:** The normal checked publication for unit 60 includes this checkpoint. Earlier publication operations: 60.
 - **Run report path:** results/20261210T035626Z-e35f6cf5.md
-- **Run API estimate:** $77.110326
-- **Project API estimate:** $592.258171
+- **Run API estimate:** $78.370858
+- **Project API estimate:** $593.518703
 
 **Reason**
 
-Commit 055f0bf19 registers reconstructed tables for 300 of the 600 published 2020 LEHD originals. All 241,876,499 native block-pair records reconstructed to the Census checksums across 664 Parquet parts. The remaining 300 originals are queued for parsing. Four CMS QIES originals for Q3 2020 through Q2 2021 passed signed-out release checks but are not yet registered. The final 22 ACS tables for 2020–2024 are parsed but not yet registered.
+Registered the final 22 ACS Detailed Tables for 2020–2024 in commit 4c1f383f8. All 1,199 table IDs now match the Census catalog, and their derived tables reconstruct 3,294,440 native county records. Other ACS editions remain unfinished. No processing copies were deleted. Queued the ACS storage audit and four CMS quarterly facility files for Q3 2021 through Q2 2022.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $22.889674.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $21.629142.
 
 **Next action**
 
-Register the 22 ACS tables, then rebuild the CMS registration bundle against the updated snapshot manifest and verify it before import. No owner action is required.
+Integrate the four verified CMS facility files for Q3 2020 through Q2 2021, then review the repaired FBI incident parser and its six staged archives.
 
 <!-- substancenet-supervisor-status:end -->

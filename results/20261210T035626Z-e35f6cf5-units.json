@@ -1987,5 +1987,39 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 60,
+    "completed_utc": "2026-12-10T06:00:02.744120+00:00",
+    "status": "continue",
+    "work_category": "integration",
+    "source_rows": [
+      47,
+      29
+    ],
+    "detail": "Registered the final 22 ACS Detailed Tables for 2020\u20132024 in commit 4c1f383f8. All 1,199 table IDs now match the Census catalog, and their derived tables reconstruct 3,294,440 native county records. Other ACS editions remain unfinished. No processing copies were deleted. Queued the ACS storage audit and four CMS quarterly facility files for Q3 2021 through Q2 2022.",
+    "elapsed_seconds": 107.642,
+    "api_calls": 16,
+    "model_cost_usd": 1.2605315,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 650.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 78.3708579,
+      "project_usd": 593.5187025,
+      "remaining_usd": 21.629142099999996,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
