@@ -102,22 +102,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T013227Z-766e1203
-- **Updated (UTC):** 2026-12-10T01:54:56.692005+00:00
-- **Completed work units:** 12
+- **Updated (UTC):** 2026-12-10T01:58:39.413495+00:00
+- **Completed work units:** 13
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 12 includes this checkpoint. Earlier publication operations: 11.
+- **Ordinary work published:** The normal checked publication for unit 13 includes this checkpoint. Earlier publication operations: 12.
 - **Run report path:** results/20261210T013227Z-766e1203.md
-- **Run API estimate:** $14.840299
-- **Project API estimate:** $450.360522
+- **Run API estimate:** $15.903615
+- **Project API estimate:** $451.423838
 
 **Reason**
 
-Registered 16 BLS employment and wages partitions containing 3,908,408 source records. All 4,427 members of the 2017 archive now reconstruct, and 580 of 4,428 members of 2018 are registered. Member order, record counts, flag totals and file hashes passed verification. Separately dispatched the offline review of 18 CDC WONDER exports and retrieval of 11 missing HUD quarters; neither batch is counted as registered.
+Registered 18 CDC WONDER methadone exports covering January 2018 through December 2020. The 113,112 county-month records retain all 6,127 suppressed cells and 106,955 explicitly released zeros. Row 9 now has 378 of 451 planned exports registered; derived tables remain outstanding. Queued the next paced WONDER batch and the independent 2018 BLS employment parser. No action is required from Luke.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $49.639478.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $48.576162.
 
 **Next action**
 
-Review and register the CDC WONDER and HUD results as they finish. Resume BLS parsing at 2018 member offset 580 and reconcile the six ACS draft assets before publication.
+Review and register the 11 staged HUD ZIP-to-county quarters for 2023 Q1–2025 Q3 while the WONDER and BLS jobs run.
 
 <!-- substancenet-supervisor-status:end -->
