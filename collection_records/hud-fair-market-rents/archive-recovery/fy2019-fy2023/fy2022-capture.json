@@ -1,0 +1,47 @@
+{
+  "archive_access_ruling": "Q-044",
+  "bytes": 425899,
+  "complete": true,
+  "credential_pattern_hits": 0,
+  "finished_utc": "2026-12-10T05:10:16.659511+00:00",
+  "headers": {
+    "Content-Length": "425899",
+    "Content-Type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "Memento-Datetime": "Wed, 23 Mar 2022 18:35:29 GMT",
+    "X-Archive-Orig-Content-Length": "425899"
+  },
+  "method": "GET",
+  "policies": [
+    {
+      "body": "collection_records/hrsa-sites/archive-recovery/robots-wayback-response.txt",
+      "receipt": "collection_records/hrsa-sites/archive-recovery/robots-wayback.json",
+      "sha256": "55f7d9e99b8e2d4e0e193b2f0275501e6d9c1ebd29cadbea6a0da48a8587e3e0"
+    },
+    {
+      "body": "collection_records/hrsa-sites/archive-recovery/ia-terms-metadata-response.json",
+      "receipt": "collection_records/hrsa-sites/archive-recovery/ia-terms-metadata.json",
+      "sha256": "b4bceb2d384b79ca841dbf8a0911ca8afbb8fd90838cc1bd721ba8549d97f1ed"
+    },
+    {
+      "body": "access_test/row_05/evidence/hud-pub.pdf",
+      "receipt": "access_test/row_05/evidence/hud-pub.pdf.json",
+      "sha256": "a3c7695daad70e117c64d3522fe4855e1689ccde744e7dbe88258e7cecdf12f8"
+    },
+    {
+      "body": "access_test/row_05/evidence/hud-govern.pdf",
+      "receipt": "access_test/row_05/evidence/hud-govern.pdf.json",
+      "sha256": "27a2d9568da1953bcad8347d1ba7a635474bfd075627f595d7f8efe7cf329a9a"
+    },
+    {
+      "body": "access_test/row_04/evidence/q002-hud-robots.txt",
+      "receipt": "access_test/row_04/evidence/q002-hud-robots.txt.json",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "private_receipt_sha256": "2617715475f24f048945eba42a4b295ea5b7f133952c44fc4ea6b411c587ca13",
+  "requested_utc": "2026-12-10T05:10:12.833108+00:00",
+  "robots_decision": "Q-002: saved Wayback 404 sets no rule",
+  "sha256": "f22a6e5b299244d4dc434d78d49ada0e64fbee9e9f8501783f4dd95418627f01",
+  "status": 200,
+  "url": "https://web.archive.org/web/20220323183529id_/http://www.huduser.gov/portal/datasets/fmr/fmr2022/FY22_FMRs.xlsx"
+}

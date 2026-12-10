@@ -1,0 +1,81 @@
+{
+  "capture_memento_datetime": "Fri, 11 Jan 2019 15:57:01 GMT",
+  "citation": "U.S. Department of Housing and Urban Development, FY 2019 base county-level Fair Market Rents workbook",
+  "collector": {
+    "assigned_base_commit": "218280dc2713ddc1eb5671277678511c86156ba5",
+    "commit": "Not committed at execution; private worker 20261210T035626Z-e35f6cf5-ffb87bbfc469",
+    "delivery_script_sha256": {
+      "attempt_batch.py": "108b8d78abcb32caa09b2b11239cb4ec5e69e769c662f0ee4708a91f6034d69b",
+      "notice_delivery.py": "49a563f3bd31a08d0dbb1d208225ffd686c2c5d24bdd7966e438419cfbad3d3d",
+      "recover_fmr.py": "ab177ca027ec7ade3d7bdc28fe49e43f71b4ca9909bb4bfb7f94e552b07f420d",
+      "replay_fy2022.py": "592c0f6ac122665fbf820bb1cd00a35b8a1c7b7e7c36476abf9c99e42deb4aa8"
+    },
+    "name": "recover_fmr.py with attempt_batch.py; FY 2022 used reviewed one-off replay"
+  },
+  "coverage_end": "2019-09-30",
+  "coverage_start": "2018-10-01",
+  "delivery_receipt": "collection_records/hud-fair-market-rents/archive-recovery/fy2019-fy2023/fy2019-capture.json",
+  "effective_date_evidence": "https://www.govinfo.gov/content/pkg/FR-2018-08-31/html/2018-19090.htm",
+  "file_bytes": 505849,
+  "file_name": "FY19_4050_FMRs.xlsx",
+  "fiscal_label_validation": "Workbook sheet and defined name: fmr19_info",
+  "lookup_receipt": "collection_records/hud-fair-market-rents/archive-recovery/fy2019-fy2023/fy2019-lookup.json",
+  "manual_steps": "None",
+  "native_geography": "HUD FMR areas and native county, county subdivision or territorial listings",
+  "native_time_step": "Federal fiscal year schedule",
+  "notes": "Standard nationwide fiscal schedule dates, not per-area implementation dates. Capture time does not establish schedule effective date or first publication.",
+  "publisher_address": "https://www.huduser.gov/portal/datasets/fmr/fmr2019/FY19_4050_FMRs.xlsx",
+  "publisher_capture_key": "https://www.huduser.gov/portal/datasets/fmr/fmr2019/FY19_4050_FMRs.xlsx",
+  "release": "FY 2019 base county-level workbook",
+  "request": "GET raw Wayback id_ replay; no query, API key or form",
+  "retrieval_method": "Internet Archive Wayback Machine raw replay under Q-044; not direct publisher retrieval",
+  "retrieved_utc": "2026-12-10T05:09:24.403252+00:00",
+  "selector_capture": "https://web.archive.org/web/20251001223922id_/https://www.huduser.gov/portal/datasets/fmr.html",
+  "selector_sha256": "f0669ec315e84b5c492a97ab7399ec7c60460e639a5b503eca061a586dadde83",
+  "sha256": "7abc8d21dcf527eb663aa3b4dec41d2378b7fe9fde6d2cbbcba5c201ea3f655a",
+  "snapshot": "first-2025-12",
+  "source_address": "https://web.archive.org/web/20190111155701id_/https://www.huduser.gov/portal/datasets/fmr/fmr2019/FY19_4050_FMRs.xlsx",
+  "source_name": "HUD Fair Market Rents",
+  "source_notice": "https://www.govinfo.gov/content/pkg/FR-2018-08-31/html/2018-19090.htm",
+  "source_notice_record": {
+    "effective_date_passage": "The Fair Market Rents are effective October 1, 2018",
+    "file_bytes": 52890,
+    "path": "collection_records/hud-fair-market-rents/archive-recovery/fy2019-fy2023/notices/2018-19090.htm",
+    "publication_date": "2018-08-31",
+    "publisher_address": "https://www.govinfo.gov/content/pkg/FR-2018-08-31/html/2018-19090.htm",
+    "receipt": "collection_records/hud-fair-market-rents/archive-recovery/fy2019-fy2023/notices/2018-19090.htm.json",
+    "retrieval_utc": "2026-12-10T05:10:55.973130+00:00",
+    "reused": false,
+    "sha256": "96edaabe04ac7e237610a1c2c27ce794eabe331b7f97df6f2068bdf16b57c9ab",
+    "unit_passage": "gross rent (shelter rent plus utilities)"
+  },
+  "source_row": 40,
+  "status_in_source": "Base national attachment selected by HUD. Local reevaluation or other effective-date exceptions may apply.",
+  "terms_file": [
+    {
+      "body": "collection_records/hrsa-sites/archive-recovery/robots-wayback-response.txt",
+      "receipt": "collection_records/hrsa-sites/archive-recovery/robots-wayback.json",
+      "sha256": "55f7d9e99b8e2d4e0e193b2f0275501e6d9c1ebd29cadbea6a0da48a8587e3e0"
+    },
+    {
+      "body": "collection_records/hrsa-sites/archive-recovery/ia-terms-metadata-response.json",
+      "receipt": "collection_records/hrsa-sites/archive-recovery/ia-terms-metadata.json",
+      "sha256": "b4bceb2d384b79ca841dbf8a0911ca8afbb8fd90838cc1bd721ba8549d97f1ed"
+    },
+    {
+      "body": "access_test/row_05/evidence/hud-pub.pdf",
+      "receipt": "access_test/row_05/evidence/hud-pub.pdf.json",
+      "sha256": "a3c7695daad70e117c64d3522fe4855e1689ccde744e7dbe88258e7cecdf12f8"
+    },
+    {
+      "body": "access_test/row_05/evidence/hud-govern.pdf",
+      "receipt": "access_test/row_05/evidence/hud-govern.pdf.json",
+      "sha256": "27a2d9568da1953bcad8347d1ba7a635474bfd075627f595d7f8efe7cf329a9a"
+    },
+    {
+      "body": "access_test/row_04/evidence/q002-hud-robots.txt",
+      "receipt": "access_test/row_04/evidence/q002-hud-robots.txt.json",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-"""Reconstruct the three recovered HUD Fair Market Rent workbooks, offline."""
+"""Reconstruct recovered HUD Fair Market Rent workbooks offline."""
 import argparse
 from collections import Counter
 import csv
@@ -72,11 +72,22 @@ def stages(archive):
 EDITIONS = {
     2017: ('FY2017_4050_FMR.xlsx', 'EXCEL_DATA', 4769, 2598, 100164,
            'fips2010', 'Metro_code', 'state_alpha'),
+    2019: ('FY19_4050_FMRs.xlsx', 'fmr19_info', 4767, 2597, 95360,
+           'fips2010', 'metro_code', 'state_alpha'),
+    2020: ('FY20_4050_FMRs.xlsx', 'FMR20_INFO', 4766, 2597, 95340,
+           'fips2010', 'metro_code', 'state_alpha'),
+    2021: ('FY21_FMRs_cbo.xlsx', 'FMR21_INFO', 4766, 2597, 95340,
+           'fips2010', 'metro_code', 'state_alpha'),
+    2022: ('FY22_FMRs.xlsx', 'FY22_FMRs', 4765, 2601, 66724,
+           'fips2010', 'metro_code', 'state_alpha'),
+    2023: ('FY23_FMRs.xlsx', 'FY23_FMRs', 4764, 2602, 66710,
+           'fips', 'hud_area_code', 'state_alpha'),
     2024: ('FY24_FMRs.xlsx', 'FY24_FMRs', 4764, 2602, 66742,
            'fips', 'hud_area_code', 'stusps'),
     2026: ('FY26_FMRs.xlsx', 'FY26_FMRs', 4764, 2622, 66740,
            'fips', 'hud_area_code', 'stusps'),
 }
+SPECIAL_AREA_CODES = {2023: frozenset(('NCTNY02063N02063', 'NCTNY02066N02066'))}
 STATE_CODES = set(('AK AL AR AS AZ CA CO CT DC DE FL GA GU HI IA ID IL IN KS KY LA MA MD ME MI MN '
                    'MO MP MS MT NC ND NE NH NJ NM NV NY OH OK OR PA PR RI SC SD TN TX UT VA VI VT WA WI WV WY').split())
 FIELDS = ('geo_type', 'geo_code', 'geo_vintage', 'period_start', 'period_end', 'variable',
@@ -93,6 +104,11 @@ TOKEN_PATTERNS = (
 SECRET_NAME = re.compile(r'(TOKEN|API_?KEY|PASSWORD|SECRET)', re.I)
 GEOGRAPHY = {
     2017: 'fips2010 is the workbook listing field; 2010 is its labeled identifier vintage, not the HUD rent-area vintage.',
+    2019: 'fips2010 is the workbook listing field. Its label does not date the HUD metro definitions.',
+    2020: 'fips2010 is the workbook listing field. Its label does not date the HUD metro definitions.',
+    2021: 'fips2010 is the workbook listing field. Its label does not date the HUD metro definitions.',
+    2022: 'fips2010 is the workbook listing field. Its label does not date the HUD metro definitions.',
+    2023: 'The composite fips field has no stated vintage in the workbook; it is not the HUD rent-area code.',
     2024: 'Composite listing uses state, county and county subdivision. No single definition year is specified by its field description.',
     2026: 'Composite listing uses state, county and county subdivision. The notice discusses revised metro definitions and Connecticut planning regions. A single year is not assigned to both identifiers.',
 }
@@ -173,7 +189,7 @@ def make_table(year, originals, output):
                                 area = cells[header_columns[area_field] + str(row_number)][0]
                                 if not TEXT_ID.fullmatch(listing) or listing_record[1] not in ('s', 'inlineStr'):
                                     raise ValueError(f'Invalid listing identifier: {sheet}:{row_number}')
-                                if not re.fullmatch(r'(?:METRO|NCNTY)[A-Z0-9]+', area):
+                                if not re.fullmatch(r'(?:METRO|NCNTY)[A-Z0-9]+', area) and area not in SPECIAL_AREA_CODES.get(year, ()):
                                     raise ValueError(f'Invalid rent-area identifier: {sheet}:{row_number}')
                                 listing_codes.add(listing)
                                 rent_areas.add(area)
@@ -267,7 +283,7 @@ def make_dictionary(year, schedule, headers_by_sheet, descriptions, rent_fields)
             note += f' HUD Fair Market Rent for {bedrooms} bedrooms.'
         elif label.startswith('pop'):
             unit = 'Persons'
-        elif label in {'fips', 'fips2010', 'fips2000', 'hud_area_code', 'Metro_code', 'state', 'State', 'county', 'CouSub'}:
+        elif label in {'fips', 'fips2010', 'fips2000', 'hud_area_code', 'Metro_code', 'metro_code', 'state', 'State', 'county', 'CouSub'}:
             unit = 'Identifier; use literal value_as_published'
         variables[label] = {'source_name': label, 'source_definition': definition, 'unit': unit, 'note': note}
     for label in headers_by_sheet.get('Field_Descriptions', []):
@@ -285,9 +301,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--originals', required=True, type=Path)
     parser.add_argument('--output', required=True, type=Path)
+    parser.add_argument('--year', action='append', type=int, choices=sorted(EDITIONS), help='Select an edition. Repeat for multiple editions.')
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
-    for year in EDITIONS:
+    for year in args.year or EDITIONS:
         issues = make_table(year, args.originals, args.output)
         print(year, issues['all_physical_cells_reconstructed'], issues['listing_rows'], sum(issues['rent_cells_per_field'].values()))
 
