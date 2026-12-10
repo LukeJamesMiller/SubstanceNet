@@ -1,0 +1,21 @@
+{
+  "url": "https://www.ncei.noaa.gov/monitoring-content/data/us/climdiv/monthly/current/climdiv-tmpccy-v1.0.0-20261207",
+  "method": "GET",
+  "request_headers": {
+    "User-Agent": "SubstanceNet-collector (research dataset; University of Missouri-Kansas City)",
+    "Cache-Control": "no-cache",
+    "Accept-Encoding": "identity"
+  },
+  "reason": "The NOAA release calendar advertised a December 8 release after the old listing was saved. Request revalidation of the current listing to discover a changed dated input; never retry the failed November filename.",
+  "started_utc": "2026-12-09T23:58:58.900738+00:00",
+  "status": 200,
+  "response_headers": {
+    "Content-Length": "40923036",
+    "Last-Modified": "Mon, 07 Dec 2026 14:14:20 GMT",
+    "ETag": "\"2706f9c-6620bd78a234d\"",
+    "Date": "Wed, 09 Dec 2026 23:58:59 GMT"
+  },
+  "response_bytes": 40923036,
+  "sha256": "69183a4493a51af39f9b977c21ac4fa550ecba38c9f8ac3d0ec37c2eab8958ca",
+  "finished_utc": "2026-12-09T23:58:59.810975+00:00"
+}

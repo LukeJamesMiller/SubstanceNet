@@ -2,6 +2,7 @@
 import argparse
 from collections import Counter
 import json
+from pathlib import Path
 import re
 
 from noaa_county_climate import ELEMENTS, ROW, SNAPSHOTS, digest, save_json, screen
@@ -13,20 +14,25 @@ DECIMAL = re.compile(rb' *-?[0-9]+\.[0-9]{2}')
 PROFILE = 'bulk-coverage.json'
 
 
-def profile(label):
+def profile(label, destination=None, product_filter=None):
     """Check every key and month field. Count source missing markers separately from suppression."""
-    dest = SNAPSHOTS / label / ROW
+    dest = destination if destination is not None else SNAPSHOTS / label / ROW
     manifest = dest/'manifest.json'
     metadata = json.loads(manifest.read_text())
     first_year = 2017
     end_year = int(metadata['end_month'][:4])
     crosswalk = (dest/'county-to-climdivs.txt').read_text().split('POSTAL_FIPS_ID NCDC_FIPS_ID CLIMDIV_ID')[1]
     mapped = {line.split()[1] for line in crosswalk.splitlines() if line.strip()}
-    results = {}
+    output = dest/PROFILE
+    results = json.loads(output.read_text()) if product_filter and output.exists() else {}
+    processed = set()
     for path in sorted(dest.glob('climdiv-*')):
         if path.name.endswith('.json'):
             continue
         product = path.name.split('-')[1]
+        if product_filter and product != product_filter:
+            continue
+        processed.add(product)
         marker = b'-9.99' if product == 'pcpncy' else b'-99.99'
         seen = set()
         counties = set()
@@ -69,8 +75,7 @@ def profile(label):
             native_codes_without_crosswalk=sorted(counties-mapped),crosswalk_codes_absent=sorted(mapped-counties))
         results[path.name] = result
         print(product,len(seen),len(counties),first,last,result['in_scope_county_months'],result['in_scope_missing'],len(counties-mapped),flush=True)
-    assert results
-    output = dest/PROFILE
+    assert processed and (not product_filter or processed == {product_filter})
     save_json(output,results)
     screen(output.read_bytes())
     metadata['files'][PROFILE] = digest(output.read_bytes())
@@ -80,4 +85,7 @@ def profile(label):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('snapshot')
-    profile(parser.parse_args().snapshot)
+    parser.add_argument('--destination', type=Path, help='Use a prepared output directory instead of the checkout snapshot.')
+    parser.add_argument('--product', choices=ELEMENTS, help='Update only this product in the coverage profile.')
+    arguments = parser.parse_args()
+    profile(arguments.snapshot, arguments.destination, arguments.product)

@@ -35,6 +35,17 @@
       },
       "citation": "Vose, Russell S.; Applequist, Scott; Squires, Mike; Durre, Imke; Menne, Matthew J.; Williams, Claude N., Jr.; Fenimore, Chris; Gleason, Karin; Arndt, Derek (2014): NOAA Monthly U.S. Climate Divisional Database (NClimDiv). County temperature and precipitation. NOAA National Climatic Data Center. doi:10.7289/V5M32STR. Accessed 2026-12-04. Coverage years include missing-value fields.",
       "in_scope_county_months": 339336
+    },
+    "tmpccy.tsv.gz": {
+      "source": "climdiv-tmpccy-v1.0.0-20261207",
+      "source_sha256": "69183a4493a51af39f9b977c21ac4fa550ecba38c9f8ac3d0ec37c2eab8958ca",
+      "table_sha256": "6f8ea5f9a745ea1040c74416323397287f8b4f68914b4f508c93399ec88cee5d",
+      "flags": {
+        "modeled_by_source": 4957226,
+        "undocumented_temperature_marker": 3142
+      },
+      "citation": "Vose, Russell S.; Applequist, Scott; Squires, Mike; Durre, Imke; Menne, Matthew J.; Williams, Claude N., Jr.; Fenimore, Chris; Gleason, Karin; Arndt, Derek (2014): NOAA Monthly U.S. Climate Divisional Database (NClimDiv). County temperature and precipitation. NOAA National Climatic Data Center. doi:10.7289/V5M32STR. Accessed 2026-12-09. Coverage boundaries include missing-value fields. The separately dated mean-temperature original fills the missing product; existing precipitation, maximum and minimum originals are unchanged.",
+      "in_scope_county_months": 339336
     }
   }
 }

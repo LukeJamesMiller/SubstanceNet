@@ -1,0 +1,10 @@
+3,142 identical native county IDs in all nine study years
+tmpccy 413364 3142 189501 202611 339336 0 38
+tmpccy 100000 county-years written; 3 seconds
+tmpccy 200000 county-years written; 7 seconds
+tmpccy 300000 county-years written; 10 seconds
+tmpccy 400000 county-years written; 15 seconds
+tmpccy.tsv.gz 49263480 Counter({'modeled_by_source': 4957226, 'undocumented_temperature_marker': 3142})
+19 merged manifest entries; all staged digests and size match; credential screen passed
+{"first_nonmarker_month": 189501, "last_nonmarker_month": 202611, "in_scope_county_months": 339336, "in_scope_missing": 0, "undocumented_temperature_minus_99_90_by_year": {"2026": 3142}, "explicit_suppression_markers": 0, "native_codes_without_crosswalk": ["16087", "44735", "45029", "49001", "49003", "49005", "49007", "49009", "50013", "50016", "50020", "50050", "50060", "50063", "50066", "50068", "50070", "50090", "50100", "50105", "50110", "50122", "50130", "50150", "50158", "50164", "50170", "50180", "50185", "50188", "50195", "50198", "50220", "50230", "50240", "50275", "50282", "50290"], "crosswalk_codes_absent": ["44515", "44560", "44678"]}
+Additional handoff checks passed: 7-file overlay; unchanged metadata entries preserved; 4 collector files compiled; exact executed fetch-script bytes retained; saved listing hash and evidence credential screens verified.

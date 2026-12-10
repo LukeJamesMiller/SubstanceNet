@@ -1,0 +1,33 @@
+{
+  "content_type": "application/xml",
+  "file_bytes": 111,
+  "fiscal_year": 2025,
+  "notice_address": "https://www.govinfo.gov/content/pkg/FR-2024-08-14/html/2024-18002.htm",
+  "notice_publication_date": "2024-08-14",
+  "request": "GET; no query or authorization; no redirect followed",
+  "response_sha256": "a824bc7739e226e1b40ea0f8c4e4f4c6f796fc3b4abfa6e9abe3bd119a30d938",
+  "retrieved_utc": "2026-12-10T00:05:53.727545+00:00",
+  "source_address": "https://docs.huduser.gov/portal/datasets/fmr/fmr2025/FY25_FMRs.xlsx",
+  "standard_effective_date": "2024-10-01",
+  "status": 403,
+  "terms_file": [
+    {
+      "accepted": false,
+      "path": "access_test/row_05/evidence/hud-pub.pdf",
+      "sha256": "a3c7695daad70e117c64d3522fe4855e1689ccde744e7dbe88258e7cecdf12f8",
+      "source_address": "https://www.hud.gov/sites/documents/webpubstandards.pdf"
+    },
+    {
+      "accepted": false,
+      "path": "access_test/row_05/evidence/hud-govern.pdf",
+      "sha256": "27a2d9568da1953bcad8347d1ba7a635474bfd075627f595d7f8efe7cf329a9a",
+      "source_address": "https://www.hud.gov/sites/documents/webpoliciesmgmtstructure.pdf"
+    },
+    {
+      "accepted": false,
+      "path": "access_test/row_40/research_20261203T022819Z-35c5d659_592b2e656b75/evidence/docs-huduser-robots.txt",
+      "sha256": "a824bc7739e226e1b40ea0f8c4e4f4c6f796fc3b4abfa6e9abe3bd119a30d938",
+      "source_address": "https://docs.huduser.gov/robots.txt"
+    }
+  ]
+}

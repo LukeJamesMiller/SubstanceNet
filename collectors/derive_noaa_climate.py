@@ -6,6 +6,7 @@ from functools import cache
 import gzip
 import hashlib
 import json
+from pathlib import Path
 from time import monotonic
 
 from noaa_county_climate import ELEMENTS, ROW, SNAPSHOTS, digest, save_json, screen
@@ -85,9 +86,9 @@ def reconstruct(table, product, release, expected):
     return flags
 
 
-def derive(label):
+def derive(label, destination=None, product_filter=None):
     """Register checked tables, dictionary, flags and input checksums in the source manifest."""
-    dest = SNAPSHOTS/label/ROW
+    dest = destination if destination is not None else SNAPSHOTS/label/ROW
     manifest = json.loads((dest/MANIFEST).read_text())
     files = manifest['files']
     profile = json.loads((dest/PROFILE).read_text())
@@ -95,12 +96,21 @@ def derive(label):
     issues = {'geography':'NOAA identifiers are not Census county GEOIDs. See bulk-coverage.json for crosswalk exceptions.',
               'undocumented_temperature_marker':'Literal -99.90. Not documented as missing. No numeric temperature assigned.',
               'modeled_by_source': METHOD, 'tables':{}}
+    if product_filter:
+        if (dest/DICTIONARY).exists():
+            dictionary = json.loads((dest/DICTIONARY).read_text())
+        if (dest/ISSUES).exists():
+            issues = json.loads((dest/ISSUES).read_text())
+    processed = set()
     for name, evidence in profile.items():
+        product = name.split('-')[1]
+        if product_filter and product != product_filter:
+            continue
+        processed.add(product)
         original = dest/name
         sidecar = json.loads((dest/(name+'.sidecar.json')).read_text())
         expected = files[name]
         assert digest(original.read_bytes()) == expected == sidecar['sha256'] == evidence['sha256']
-        product = name.split('-')[1]
         table = dest/(product+'.tsv.gz')
         release = sidecar['release'].encode()
         write_months(original,table,product,release)
@@ -116,6 +126,7 @@ def derive(label):
         issues['tables'][table.name] = dict(source=name, source_sha256=expected, table_sha256=files[table.name], flags=counts,
                                             citation=sidecar['notes'],in_scope_county_months=evidence['in_scope_county_months'])
         print(table.name,table.stat().st_size,counts,flush=True)
+    assert processed and (not product_filter or processed == {product_filter})
     for name,content in ((DICTIONARY,dictionary),(ISSUES,issues)):
         save_json(dest/name,content)
         screen((dest/name).read_bytes())
@@ -126,4 +137,7 @@ def derive(label):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('snapshot')
-    derive(parser.parse_args().snapshot)
+    parser.add_argument('--destination', type=Path, help='Use a prepared output directory instead of the checkout snapshot.')
+    parser.add_argument('--product', choices=ELEMENTS, help='Build only this product and retain other dictionary entries.')
+    arguments = parser.parse_args()
+    derive(arguments.snapshot, arguments.destination, arguments.product)
