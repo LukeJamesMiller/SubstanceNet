@@ -480,5 +480,39 @@
       "run_reserved_usd": 0.491795,
       "project_reserved_usd": 0.491795
     }
+  },
+  {
+    "unit": 15,
+    "completed_utc": "2026-12-10T01:14:50.988255+00:00",
+    "status": "continue",
+    "work_category": "mixed",
+    "source_rows": [
+      11,
+      22
+    ],
+    "detail": "Closed row 22, DEA ARCOS, as Complete with limitations. All nine 2017\u20132025 annual volumes are present. Across the snapshot, 16 original PDFs support 66 reconstructed report tables. DEA omitted buprenorphine from the 2024 and 2025 reports; those quantities remain absent, not zero. Row 11 remains In progress while a worker investigates successor modeled county overdose estimates for 2022\u20132025. No owner action is required.",
+    "elapsed_seconds": 131.783,
+    "api_calls": 13,
+    "model_cost_usd": 1.0413488,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 500.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 19.1048142,
+      "project_usd": 430.2341298,
+      "remaining_usd": 69.7658702,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

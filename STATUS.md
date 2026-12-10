@@ -100,22 +100,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T004613Z-80482b6d
-- **Updated (UTC):** 2026-12-10T01:12:32.386217+00:00
-- **Completed work units:** 14
+- **Updated (UTC):** 2026-12-10T01:14:50.988255+00:00
+- **Completed work units:** 15
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 14 includes this checkpoint. Earlier publication operations: 18.
+- **Ordinary work published:** The normal checked publication for unit 15 includes this checkpoint. Earlier publication operations: 19.
 - **Run report path:** results/20261210T004613Z-80482b6d.md
-- **Run API estimate:** $18.063465
-- **Project API estimate:** $429.192781
+- **Run API estimate:** $19.104814
+- **Project API estimate:** $430.234130
 
 **Reason**
 
-Registered 18 final CDC WONDER exports containing 113,112 county-month records. Monthly natural and semisynthetic opioid mortality coverage now runs continuously from January 2018 through October 2024. Validation preserved 16,623 suppressed death cells and 96,294 explicitly released zeros. The snapshot contains 353 of 411 planned exports; derived tables remain outstanding.
+Closed row 22, DEA ARCOS, as Complete with limitations. All nine 2017–2025 annual volumes are present. Across the snapshot, 16 original PDFs support 66 reconstructed report tables. DEA omitted buprenorphine from the 2024 and 2025 reports; those quantities remain absent, not zero. Row 11 remains In progress while a worker investigates successor modeled county overdose estimates for 2022–2025. No owner action is required.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $70.315424.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $69.765870.
 
 **Next action**
 
-Review the seven queued exports for November 2024 through December 2025 when they finish. Integrate completed results from independent production jobs meanwhile.
+Review completed production batches and priority-source investigations. For row 11, verify any successor’s methodology, geography and period before counting it toward coverage.
 
 <!-- substancenet-supervisor-status:end -->
