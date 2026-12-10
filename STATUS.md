@@ -144,22 +144,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T035626Z-e35f6cf5
-- **Updated (UTC):** 2026-12-10T05:51:36.350575+00:00
-- **Completed work units:** 57
+- **Updated (UTC):** 2026-12-10T05:53:52.273908+00:00
+- **Completed work units:** 58
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 57 includes this checkpoint. Earlier publication operations: 57.
+- **Ordinary work published:** The normal checked publication for unit 58 includes this checkpoint. Earlier publication operations: 58.
 - **Run report path:** results/20261210T035626Z-e35f6cf5.md
-- **Run API estimate:** $74.623774
-- **Project API estimate:** $589.771618
+- **Run API estimate:** $75.927924
+- **Project API estimate:** $591.075769
 
 **Reason**
 
-Registered four CMS Provider of Services quarterly originals for Q3 2019 through Q2 2020. Their 15 derived parts reconstruct 588,700 facility records and all 278,455,100 native cells. Registered 64 more ACS Detailed Tables for 2020–2024, adding 206,208 county records. The edition now has 1,177 of 1,199 tables registered; 86 remain. Both batches passed their manifest checks and were committed. No action is required from Luke.
+Registered 64 American Community Survey tables for 2020–2024, adding 206,208 reconstructed county records. The edition now has 1,177 of 1,199 tables and 3,223,556 county records. Four CMS Provider of Services quarterly originals for Q3 2020 through Q2 2021 passed offline release checks; draft staging was queued, but the files are not yet registered in the snapshot.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $25.376226.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $24.072076.
 
 **Next action**
 
-Review the running Q3 2020–Q2 2021 CMS facility batch and the next 64 ACS tables. Register verified outputs and finish the remaining ACS tables before reclaiming staging.
+Review the final 22 American Community Survey tables and reconcile the complete edition against its catalog. Verify the four CMS draft assets before publication and registration. No action is required from Luke.
 
 <!-- substancenet-supervisor-status:end -->
