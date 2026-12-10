@@ -1,0 +1,47 @@
+{
+  "asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/untagged-2de847d32181038e2f9b/wa_od_main_JT03_2021.csv.gz",
+  "block_pair_records": 2223757,
+  "collector": {
+    "commit": "a5a488a15426adccc1d0d43459c1d2b92f903d96",
+    "name": "transfer_draft.py"
+  },
+  "coverage_end": "2021-12-31",
+  "coverage_start": "2021-01-01",
+  "file_bytes": 13203770,
+  "file_name": "wa_od_main_JT03_2021.csv.gz",
+  "last_modified": "Wed, 01 Nov 2023 16:41:41 GMT",
+  "manual_steps": "none",
+  "native_geography": "directed census tabulation block pair",
+  "native_time_step": "annual",
+  "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+  "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2021/wa_od_main_JT03_2021.csv.gz",
+  "publication_status": "published Release asset",
+  "publisher_checksum_decompressed_sha256": "f5c0fd0cb1b87807204e3143bd1ab73fdb2fa8b7748c9b1dd54fe7afb5112781",
+  "publisher_checksum_file_sha256": "b4b9eed3cb9c81b86f02b0f903a817b9a18ecf51e194e2573d435f33455b838d",
+  "publisher_checksum_retrieved_utc": "2026-12-10T15:30:07.538081+00:00",
+  "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/wa/od/wa_od_main_JT03_2021.csv.sha256sum",
+  "release": "LEHD Origin-Destination Employment Statistics (LODES)\nWA (Washington)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+  "release_asset_id": 861598232,
+  "release_published_utc": "2026-12-10T18:05:51Z",
+  "request": "GET, Accept-Encoding: identity; no query",
+  "retrieved_utc": "2026-12-10T15:30:07.587762+00:00",
+  "sha256": "5e51c17a5487167cbce3c860e04c27094c0e0ee5f5511fc7ece2bfd8aecbfcaf",
+  "snapshot": "first-2025-12",
+  "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/wa/od/wa_od_main_JT03_2021.csv.gz",
+  "source_name": "LEHD origin-destination files",
+  "source_row": 56,
+  "staging_path": "first-2025-12/deterministic/row_56/wa_od_main_JT03_2021.csv.gz",
+  "status_in_source": "not stated",
+  "terms_file": {
+    "https://lehd.ces.census.gov/data/": {
+      "accepted": false,
+      "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+      "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd"
+    },
+    "https://www.census.gov/about/policies/open-gov.html": {
+      "accepted": false,
+      "path": "access_test/row_04/evidence/open-gov.html",
+      "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7"
+    }
+  }
+}

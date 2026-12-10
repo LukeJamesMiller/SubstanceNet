@@ -1,0 +1,47 @@
+{
+  "asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/untagged-2de847d32181038e2f9b/ct_od_main_JT02_2021.csv.gz",
+  "block_pair_records": 1120470,
+  "collector": {
+    "commit": "088ca96443c28a0a843e26974d585afc286f226c",
+    "name": "transfer_draft.py"
+  },
+  "coverage_end": "2021-12-31",
+  "coverage_start": "2021-01-01",
+  "file_bytes": 6515592,
+  "file_name": "ct_od_main_JT02_2021.csv.gz",
+  "last_modified": "Wed, 01 Nov 2023 16:04:13 GMT",
+  "manual_steps": "none",
+  "native_geography": "directed census tabulation block pair",
+  "native_time_step": "annual",
+  "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+  "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2021/ct_od_main_JT02_2021.csv.gz",
+  "publication_status": "published Release asset",
+  "publisher_checksum_decompressed_sha256": "13656325e840362448b0262f9d953245b0f126741d164e93c6feaf74e19ab5ce",
+  "publisher_checksum_file_sha256": "2967de03ac7e03d2bfa284d02e8376f4dac28ffb81b8068c2c516773cfd573bc",
+  "publisher_checksum_retrieved_utc": "2026-12-10T14:45:30.736924+00:00",
+  "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/ct/od/ct_od_main_JT02_2021.csv.sha256sum",
+  "release": "LEHD Origin-Destination Employment Statistics (LODES)\nCT (Connecticut)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+  "release_asset_id": 861353062,
+  "release_published_utc": "2026-12-10T18:05:51Z",
+  "request": "GET, Accept-Encoding: identity; no query",
+  "retrieved_utc": "2026-12-10T14:45:30.786946+00:00",
+  "sha256": "f3c594bbf35cd51516bb05aa4d330145f8a27ee969fa7f00db409cbef971a940",
+  "snapshot": "first-2025-12",
+  "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/ct/od/ct_od_main_JT02_2021.csv.gz",
+  "source_name": "LEHD origin-destination files",
+  "source_row": 56,
+  "staging_path": "first-2025-12/deterministic/row_56/ct_od_main_JT02_2021.csv.gz",
+  "status_in_source": "not stated",
+  "terms_file": {
+    "https://lehd.ces.census.gov/data/": {
+      "accepted": false,
+      "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+      "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd"
+    },
+    "https://www.census.gov/about/policies/open-gov.html": {
+      "accepted": false,
+      "path": "access_test/row_04/evidence/open-gov.html",
+      "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7"
+    }
+  }
+}

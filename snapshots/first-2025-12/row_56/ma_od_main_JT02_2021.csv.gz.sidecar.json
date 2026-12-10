@@ -1,0 +1,47 @@
+{
+  "asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/untagged-2de847d32181038e2f9b/ma_od_main_JT02_2021.csv.gz",
+  "block_pair_records": 2504378,
+  "collector": {
+    "commit": "a5a488a15426adccc1d0d43459c1d2b92f903d96",
+    "name": "transfer_draft.py"
+  },
+  "coverage_end": "2021-12-31",
+  "coverage_start": "2021-01-01",
+  "file_bytes": 14600880,
+  "file_name": "ma_od_main_JT02_2021.csv.gz",
+  "last_modified": "Wed, 01 Nov 2023 16:15:44 GMT",
+  "manual_steps": "none",
+  "native_geography": "directed census tabulation block pair",
+  "native_time_step": "annual",
+  "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+  "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2021/ma_od_main_JT02_2021.csv.gz",
+  "publication_status": "published Release asset",
+  "publisher_checksum_decompressed_sha256": "5e3b667efb9024db3738a0997e8e62e3066a4b6adefe68b7bf49ba0313526f8d",
+  "publisher_checksum_file_sha256": "f1b9456726993def41d937f96a76342e70e2c88585881fb5e1dd4b086cafde59",
+  "publisher_checksum_retrieved_utc": "2026-12-10T15:00:43.523102+00:00",
+  "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/ma/od/ma_od_main_JT02_2021.csv.sha256sum",
+  "release": "LEHD Origin-Destination Employment Statistics (LODES)\nMA (Massachusetts)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+  "release_asset_id": 861410599,
+  "release_published_utc": "2026-12-10T18:05:51Z",
+  "request": "GET, Accept-Encoding: identity; no query",
+  "retrieved_utc": "2026-12-10T15:00:43.574749+00:00",
+  "sha256": "60df217b46972c6dc8196bcd1abcefaaa0cd3593b49da14c528bafe4a2ba9aa3",
+  "snapshot": "first-2025-12",
+  "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/ma/od/ma_od_main_JT02_2021.csv.gz",
+  "source_name": "LEHD origin-destination files",
+  "source_row": 56,
+  "staging_path": "first-2025-12/deterministic/row_56/ma_od_main_JT02_2021.csv.gz",
+  "status_in_source": "not stated",
+  "terms_file": {
+    "https://lehd.ces.census.gov/data/": {
+      "accepted": false,
+      "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+      "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd"
+    },
+    "https://www.census.gov/about/policies/open-gov.html": {
+      "accepted": false,
+      "path": "access_test/row_04/evidence/open-gov.html",
+      "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7"
+    }
+  }
+}

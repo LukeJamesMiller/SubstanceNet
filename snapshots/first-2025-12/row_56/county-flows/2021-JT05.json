@@ -1,0 +1,525 @@
+{
+  "fields": [
+    "S000",
+    "SA01",
+    "SA02",
+    "SA03",
+    "SE01",
+    "SE02",
+    "SE03",
+    "SI01",
+    "SI02",
+    "SI03"
+  ],
+  "file_bytes": 277321,
+  "geography": "County prefixes of source block identifiers. No observation-year boundary crosswalk or county reassignment.",
+  "input_records": 944719,
+  "interpretation": "Counts are jobs. Job types overlap and must not be added together. Main and aux parts combined within the same job type.",
+  "job_type": "JT05",
+  "records": 46416,
+  "sha256": "329f1f8291101576335effbb06c3b9151878c1d7cfcfc6e684ce292b1b0611d0",
+  "source_files": [
+    {
+      "original": "al_od_aux_JT05_2021.csv.gz",
+      "records": 544,
+      "sha256": "4a4d0a9f2a3eb7e9038b7028dacba41a41ac85438aa91f53a30b3ce32ed8e524"
+    },
+    {
+      "original": "al_od_main_JT05_2021.csv.gz",
+      "records": 11883,
+      "sha256": "b9f302fe9e2c20cd4ab2223d614a6b3c256d17f3847f86d962641a8f2b69d4f7"
+    },
+    {
+      "original": "ar_od_aux_JT05_2021.csv.gz",
+      "records": 420,
+      "sha256": "e77873f44ae7544166a1b1ea39bc68d9a4769f5e0b778031c2717389e5d39d19"
+    },
+    {
+      "original": "ar_od_main_JT05_2021.csv.gz",
+      "records": 7410,
+      "sha256": "cbddfe611dec6bdda8a45c2e32980dc900e9561c24a9db45935534bd4cb3ddbf"
+    },
+    {
+      "original": "az_od_aux_JT05_2021.csv.gz",
+      "records": 688,
+      "sha256": "3a56495a9ea419567a7b9ba6a29e4d5e2af51a9b9ff9eb328e8a51dd970bfa5c"
+    },
+    {
+      "original": "az_od_main_JT05_2021.csv.gz",
+      "records": 19874,
+      "sha256": "7b8f99b466940b81e1157591e7b857f70d1e6d5bf6ed7909727cb394ffd313b7"
+    },
+    {
+      "original": "ca_od_aux_JT05_2021.csv.gz",
+      "records": 1337,
+      "sha256": "33ea3e6c11082b77b2d568679579ed56e0dca40050bd9f4317e74848f824a111"
+    },
+    {
+      "original": "ca_od_main_JT05_2021.csv.gz",
+      "records": 72708,
+      "sha256": "595bd452c847898f02af17f2be5dcac7c62d05b0f55e52e2db9040daf8232540"
+    },
+    {
+      "original": "co_od_aux_JT05_2021.csv.gz",
+      "records": 387,
+      "sha256": "1c4e426deffea3880b014d4f302e2c2b5743073d95f197526999e3756d3f5fab"
+    },
+    {
+      "original": "co_od_main_JT05_2021.csv.gz",
+      "records": 22735,
+      "sha256": "3499ae8bef0af875eab1855478c59b10e446395045a7892164ef621534e80d27"
+    },
+    {
+      "original": "ct_od_aux_JT05_2021.csv.gz",
+      "records": 371,
+      "sha256": "307c28c1a89186a24c7d990c1b74713cc12352f8e2ab91871013b2f1f6c14b76"
+    },
+    {
+      "original": "ct_od_main_JT05_2021.csv.gz",
+      "records": 4410,
+      "sha256": "5eec0e46b5f9ce608ad05ee9456eca8e763fd464d9a1825545bb913269281e8e"
+    },
+    {
+      "original": "dc_od_aux_JT05_2021.csv.gz",
+      "records": 85304,
+      "sha256": "06ed155f16483df3a45097fbb8dd60ecaf28a7fdddca510eb03c170b6c4b0554"
+    },
+    {
+      "original": "dc_od_main_JT05_2021.csv.gz",
+      "records": 16234,
+      "sha256": "f89c7d026aab5985b363982e140fd26141ed1c73d1ec177bb7174903d499057f"
+    },
+    {
+      "original": "de_od_aux_JT05_2021.csv.gz",
+      "records": 520,
+      "sha256": "68dfe76e3913538989de4cb001fa98888c7c22a1a2b866a26dfaa9910b02e2a8"
+    },
+    {
+      "original": "de_od_main_JT05_2021.csv.gz",
+      "records": 1188,
+      "sha256": "eaad30374a8d43c724d0291d2e9e49535e61e4fc74bce886c93eac28b02d1e02"
+    },
+    {
+      "original": "fl_od_aux_JT05_2021.csv.gz",
+      "records": 617,
+      "sha256": "ce8eaa3cb82e4f523b7bd8a119e60b1f8066331f9b26c3e6f62662df6eec8f7a"
+    },
+    {
+      "original": "fl_od_main_JT05_2021.csv.gz",
+      "records": 42564,
+      "sha256": "39866f606b5ca0f176e4d48f72a7a6f458037a24f68f2e345cf7cfdf9fe22da3"
+    },
+    {
+      "original": "ga_od_aux_JT05_2021.csv.gz",
+      "records": 1531,
+      "sha256": "c8450d56e834ffdae15d1922beabc49972bd5277c0436e32dc9f0b9c5467ed51"
+    },
+    {
+      "original": "ga_od_main_JT05_2021.csv.gz",
+      "records": 34082,
+      "sha256": "42648de7c33cf0436a320a73bf7348f20ca40b824cc8dfa870dfbae63f5b30b6"
+    },
+    {
+      "original": "hi_od_aux_JT05_2021.csv.gz",
+      "records": 140,
+      "sha256": "57fd60e0aeb20779dbc5f44adc445ed18b71e90f8f4dd59a8df75568b216a3b5"
+    },
+    {
+      "original": "hi_od_main_JT05_2021.csv.gz",
+      "records": 3498,
+      "sha256": "cb3afc73ae6d921b8d40a99d3829dfdab243ff289da11edf51824fe25a1e1492"
+    },
+    {
+      "original": "ia_od_aux_JT05_2021.csv.gz",
+      "records": 355,
+      "sha256": "8eefe97e5b7a78a6b51b63241a45dadad9b78a1a32bfb60cc05c3a9f4bf5e0ec"
+    },
+    {
+      "original": "ia_od_main_JT05_2021.csv.gz",
+      "records": 6099,
+      "sha256": "9b7f5d3d729fe2f5623698160e98fe9fef4eec240538776ead62d3a677b61064"
+    },
+    {
+      "original": "id_od_aux_JT05_2021.csv.gz",
+      "records": 353,
+      "sha256": "149981735afa7a4945af13bc3dd31c0558222a83f2babef13396ddf1084a1612"
+    },
+    {
+      "original": "id_od_main_JT05_2021.csv.gz",
+      "records": 6272,
+      "sha256": "1035d1fdee3ea324f85d1230fe4261002447a4d69263ebc6c5a9a0fb8e63ca9e"
+    },
+    {
+      "original": "il_od_aux_JT05_2021.csv.gz",
+      "records": 2013,
+      "sha256": "1b06e87ced9c88adc3bc0f0461f14602305851f49dd6d13645cdec4c5bbc38ad"
+    },
+    {
+      "original": "il_od_main_JT05_2021.csv.gz",
+      "records": 24794,
+      "sha256": "ad3ac030f11ae34852646e3e9c758004f424c9d142d16aed66491370c3b8536f"
+    },
+    {
+      "original": "in_od_aux_JT05_2021.csv.gz",
+      "records": 1221,
+      "sha256": "c8f0834a4ae662f925988af61d6e3d2cfe5bffbb2f2b89a56addb2c63fb5850b"
+    },
+    {
+      "original": "in_od_main_JT05_2021.csv.gz",
+      "records": 10260,
+      "sha256": "75f43a3bf22739882d6e5be86236e30887eeb6401611fae2ffafcb56c5894067"
+    },
+    {
+      "original": "ks_od_aux_JT05_2021.csv.gz",
+      "records": 1054,
+      "sha256": "ea30904370d0a3ef10be25fc9316e77abc94e33b5a99b34e5d23b503c1917423"
+    },
+    {
+      "original": "ks_od_main_JT05_2021.csv.gz",
+      "records": 7017,
+      "sha256": "2268cbb14237257275c3072cb3da3f3baaa3ec15cd4bd69523afa8cf1e6198c4"
+    },
+    {
+      "original": "ky_od_aux_JT05_2021.csv.gz",
+      "records": 2196,
+      "sha256": "84693ab1575d5e8f29cabbaab8cbac5d4e1fb6c7ecec699924c842a69c18482d"
+    },
+    {
+      "original": "ky_od_main_JT05_2021.csv.gz",
+      "records": 8317,
+      "sha256": "2cd5b2dcd0db5a63748a7c600a891e4aca00a7ee81dc3865cfbcb6b02c8002a2"
+    },
+    {
+      "original": "la_od_aux_JT05_2021.csv.gz",
+      "records": 510,
+      "sha256": "51294e853a14548a42d0a8f170d888d7bd824660c2b0c047cfa2050e46bb5959"
+    },
+    {
+      "original": "la_od_main_JT05_2021.csv.gz",
+      "records": 10755,
+      "sha256": "9be6141f19f364a2994406c9a8196d753ede0eaab9cd2e8834a2964978c76036"
+    },
+    {
+      "original": "ma_od_aux_JT05_2021.csv.gz",
+      "records": 2043,
+      "sha256": "7b2ab3e259ab40e5ad7ddceefcf2f557e06fa445326f46ffef1bd709da2d429d"
+    },
+    {
+      "original": "ma_od_main_JT05_2021.csv.gz",
+      "records": 14759,
+      "sha256": "bcf6036d21f54076357910a45bc21d046c1c434686f1f10871b574323ee22bc9"
+    },
+    {
+      "original": "md_od_aux_JT05_2021.csv.gz",
+      "records": 15429,
+      "sha256": "34e530ec89dbc5ed993a879c333f369edac3e3a93e48fc1360701c511fd95ac4"
+    },
+    {
+      "original": "md_od_main_JT05_2021.csv.gz",
+      "records": 51431,
+      "sha256": "18bdf27e55829aedcf68a0b9d9c942fc0a99b0a6a4591848cf55710e2e0e6f9c"
+    },
+    {
+      "original": "me_od_aux_JT05_2021.csv.gz",
+      "records": 62,
+      "sha256": "3f7fe512b2f52c4cd21280178618b06cea325c88f0b4ed7b7c0d3a23c6a7627c"
+    },
+    {
+      "original": "me_od_main_JT05_2021.csv.gz",
+      "records": 2634,
+      "sha256": "67b05f7b84aa2d2af4e3321d72670318d32eaa0a111241983cfe1137fedf2008"
+    },
+    {
+      "original": "mi_od_aux_JT05_2021.csv.gz",
+      "records": 563,
+      "sha256": "dbb09a3402b7f335e2c08a91d0cccdf9d695527f666257b85e820a93c9ca1672"
+    },
+    {
+      "original": "mi_od_main_JT05_2021.csv.gz",
+      "records": 14609,
+      "sha256": "d99647f493ff0a88de0ee81ee24b67395539528581ba5786f104f8a97378ee36"
+    },
+    {
+      "original": "mn_od_aux_JT05_2021.csv.gz",
+      "records": 562,
+      "sha256": "34adecf240d2145c223aa55a2c5d978c827403f8f3ffaedf27f6cf0350f9cc82"
+    },
+    {
+      "original": "mn_od_main_JT05_2021.csv.gz",
+      "records": 12345,
+      "sha256": "8f508193defcc7ef96dae31f668d6c33fd6f35e66377f869d31a9dd3203da435"
+    },
+    {
+      "original": "mo_od_aux_JT05_2021.csv.gz",
+      "records": 5783,
+      "sha256": "3560f685f633db1f0bce25dd999edf1d25a325aad4ceb5502966767946f959ef"
+    },
+    {
+      "original": "mo_od_main_JT05_2021.csv.gz",
+      "records": 20431,
+      "sha256": "b98cebd9278ccff02682f9ebcbf1a60c61a76a99e7d3f7125714071307107b47"
+    },
+    {
+      "original": "ms_od_aux_JT05_2021.csv.gz",
+      "records": 589,
+      "sha256": "cc3b07e9d581479cac7f1d52c4eb6acdee6ae18a57ad1db175590dba5b67ec30"
+    },
+    {
+      "original": "ms_od_main_JT05_2021.csv.gz",
+      "records": 6706,
+      "sha256": "181e32195256ec7cf3baedd955aef4f344c387b0e74b26ce9260377add163bfc"
+    },
+    {
+      "original": "mt_od_aux_JT05_2021.csv.gz",
+      "records": 264,
+      "sha256": "2a1964242483e516286a3dc373e99c7d88ec2149c4e7391b7487a61a7786caaf"
+    },
+    {
+      "original": "mt_od_main_JT05_2021.csv.gz",
+      "records": 6636,
+      "sha256": "827221db1a49f28b40d14d913740557bf0e422ac95d230040f42cea4db949c79"
+    },
+    {
+      "original": "nc_od_aux_JT05_2021.csv.gz",
+      "records": 931,
+      "sha256": "0c1e997ccc247631af592955e21cf79c627889430293d9efc73848ddcf313b8c"
+    },
+    {
+      "original": "nc_od_main_JT05_2021.csv.gz",
+      "records": 18691,
+      "sha256": "32201694d935c017c2cfd6fd8d645ef1f83bc8576768135d2f894df6ea04cab5"
+    },
+    {
+      "original": "nd_od_aux_JT05_2021.csv.gz",
+      "records": 570,
+      "sha256": "9ed9a2a420899aa56682f3ca13b191bbfc5798c276376877288f10258fd51889"
+    },
+    {
+      "original": "nd_od_main_JT05_2021.csv.gz",
+      "records": 2730,
+      "sha256": "9f514fe2ade092e7267697104ebd91e9b3f276f6f1b11f8c796b27afbfaac330"
+    },
+    {
+      "original": "ne_od_aux_JT05_2021.csv.gz",
+      "records": 444,
+      "sha256": "d59075771a40a6f1f55ba43c5fea2f5823b53c7260599aecb2e8ab1c52185f66"
+    },
+    {
+      "original": "ne_od_main_JT05_2021.csv.gz",
+      "records": 4945,
+      "sha256": "a2eae393d5db147d6e1b8b7e9d4d5054363186a27fab95bccb3cac1680642a21"
+    },
+    {
+      "original": "nh_od_aux_JT05_2021.csv.gz",
+      "records": 427,
+      "sha256": "150c0bf1e166dc6ecff32659f448e005946f20a805076fb247be17960fcb5bbd"
+    },
+    {
+      "original": "nh_od_main_JT05_2021.csv.gz",
+      "records": 2689,
+      "sha256": "8088d853ab6fe30866a953e8ee3bc91816e441fac1aa26b2a0b9f1183bda33d7"
+    },
+    {
+      "original": "nj_od_aux_JT05_2021.csv.gz",
+      "records": 1164,
+      "sha256": "3b3f7b8af3000af84c83b83627ff2b0012880808e8d01cd68e8cecf74e45e4cd"
+    },
+    {
+      "original": "nj_od_main_JT05_2021.csv.gz",
+      "records": 8816,
+      "sha256": "cc0950b549e3cfcd98525b4f36d8e69dc2d49536eace96bc9dcddbca4cb2373a"
+    },
+    {
+      "original": "nm_od_aux_JT05_2021.csv.gz",
+      "records": 882,
+      "sha256": "2c37bbd7575e661327ea369e602c4b478db1e3c8c41fcc3416245ee0d2027e72"
+    },
+    {
+      "original": "nm_od_main_JT05_2021.csv.gz",
+      "records": 11780,
+      "sha256": "276e52fa6c89d37b32a79018798a3ba6dd8761e7a9808076100af52c8c44b082"
+    },
+    {
+      "original": "nv_od_aux_JT05_2021.csv.gz",
+      "records": 345,
+      "sha256": "8bb6ddd3335769a894e3615d16baa0bb6402b70db79ff19f7117e5667ecc57ca"
+    },
+    {
+      "original": "nv_od_main_JT05_2021.csv.gz",
+      "records": 7353,
+      "sha256": "40d756e15183cc7afb8b903a0d71b39e3ba93030218254a44e8e73224a5d2026"
+    },
+    {
+      "original": "ny_od_aux_JT05_2021.csv.gz",
+      "records": 3690,
+      "sha256": "e9d66157d715f802f6860fad1d1ceb0660f929d289e10bb9fe2800907beedaa8"
+    },
+    {
+      "original": "ny_od_main_JT05_2021.csv.gz",
+      "records": 33108,
+      "sha256": "563c94ab2fb9b89a28f19da8f44abb6a414f08fda05f8918e8a49bea32e80500"
+    },
+    {
+      "original": "oh_od_aux_JT05_2021.csv.gz",
+      "records": 1337,
+      "sha256": "7a6d9db09e27bdee8b5f5fb0009aa8be3809301d341160d2d00abe07ae78b2f4"
+    },
+    {
+      "original": "oh_od_main_JT05_2021.csv.gz",
+      "records": 20282,
+      "sha256": "0e756de2f23923a4dd94726b324f57647302e8b698ecc829a3fa5dcb0971a4c7"
+    },
+    {
+      "original": "ok_od_aux_JT05_2021.csv.gz",
+      "records": 239,
+      "sha256": "a4ae752d5e0918cbaf5b8ac9e0e2e2b1127a17cd7b35318bfb33f8ba99a4080e"
+    },
+    {
+      "original": "ok_od_main_JT05_2021.csv.gz",
+      "records": 11992,
+      "sha256": "60898cd3f419ac527eb01813019fbfd19ab40652ef79ac830569f3236d376e15"
+    },
+    {
+      "original": "or_od_aux_JT05_2021.csv.gz",
+      "records": 1521,
+      "sha256": "ac7d6e7b2010d6f8f5a8e261a5aef8dfb132901602eea27dd47dc8d2c46e52f1"
+    },
+    {
+      "original": "or_od_main_JT05_2021.csv.gz",
+      "records": 12722,
+      "sha256": "e8f255d63b36f47a3da0345b4d46d4ea03502280862fa1aad9d80f54a5be641b"
+    },
+    {
+      "original": "pa_od_aux_JT05_2021.csv.gz",
+      "records": 4208,
+      "sha256": "40b44bbb4adecb558f893274b1e6afa1eca2f043241f310bfb76287693fb7962"
+    },
+    {
+      "original": "pa_od_main_JT05_2021.csv.gz",
+      "records": 29213,
+      "sha256": "f40dc2e8b5c56126e37a0e024d7ec0a935603b68abb50422e35b5d7cca9ffc64"
+    },
+    {
+      "original": "ri_od_aux_JT05_2021.csv.gz",
+      "records": 533,
+      "sha256": "dff9e8b1b989b6a3d4534d291062198764b4ebb150b9033ada9b9643f9b8c6b7"
+    },
+    {
+      "original": "ri_od_main_JT05_2021.csv.gz",
+      "records": 2032,
+      "sha256": "6c5f6d1ebecdabdd8a1a07c431e8e797b5ad64b3324593e17efcd895a43fb6ce"
+    },
+    {
+      "original": "sc_od_aux_JT05_2021.csv.gz",
+      "records": 735,
+      "sha256": "8e25b3f70bb031b793a783e8d455eda20f5a47f2e16c5a343e2d7cf7e0d402e7"
+    },
+    {
+      "original": "sc_od_main_JT05_2021.csv.gz",
+      "records": 9022,
+      "sha256": "cda687f8ae8b4066718eee33310c32e4dfb6dd86ff776ce11e20e72556d810d5"
+    },
+    {
+      "original": "sd_od_aux_JT05_2021.csv.gz",
+      "records": 511,
+      "sha256": "30d828d1f7591c014564ebb722dbab009c482c2ed91270e5a5b03a6591ee507d"
+    },
+    {
+      "original": "sd_od_main_JT05_2021.csv.gz",
+      "records": 5305,
+      "sha256": "15d2cc09aaeeb42441dd4be5a9657839ec1c68ec1d4b46343d46601149b5d8bb"
+    },
+    {
+      "original": "tn_od_aux_JT05_2021.csv.gz",
+      "records": 1771,
+      "sha256": "778893c2eecd1147cad0e3ba5a494863dacead476bceba663f15ee62df604442"
+    },
+    {
+      "original": "tn_od_main_JT05_2021.csv.gz",
+      "records": 15582,
+      "sha256": "4cee76ba20bfa25c52ae01dcee15d8aea7a24db50258a0d1589ce1e3630c216d"
+    },
+    {
+      "original": "tx_od_aux_JT05_2021.csv.gz",
+      "records": 971,
+      "sha256": "2cc13392f5b35495b20e29a81febc48edea412210795143ae79ae9bf86769777"
+    },
+    {
+      "original": "tx_od_main_JT05_2021.csv.gz",
+      "records": 62146,
+      "sha256": "ae0b5515fbc9756f39344df5daab1577dc36856699c362159cbbd8e241b66a91"
+    },
+    {
+      "original": "ut_od_aux_JT05_2021.csv.gz",
+      "records": 349,
+      "sha256": "fec54a66e4f2c11dabc03366d0c300bc2e13ba124de5be5ef662027cb7519532"
+    },
+    {
+      "original": "ut_od_main_JT05_2021.csv.gz",
+      "records": 10833,
+      "sha256": "3346fe49bd7dfcdf7125cd47af8e91153fab482913ae2cfbf751f4d4ab2a75ca"
+    },
+    {
+      "original": "va_od_aux_JT05_2021.csv.gz",
+      "records": 8840,
+      "sha256": "627e178b0287a52c6efd9f466bb69c3d68843a27c8651dcbaee0a5378710bef1"
+    },
+    {
+      "original": "va_od_main_JT05_2021.csv.gz",
+      "records": 29427,
+      "sha256": "26d19e2e43bf803b3b6f719bf4f165a48588c3f7fde3d061fc7b79bd9f0b5366"
+    },
+    {
+      "original": "vt_od_aux_JT05_2021.csv.gz",
+      "records": 552,
+      "sha256": "4cdcf84618e0706579433578432ce4d5babcbfb8bed845758c3a22d25b745857"
+    },
+    {
+      "original": "vt_od_main_JT05_2021.csv.gz",
+      "records": 1933,
+      "sha256": "b32340cbdcb9c95192b647e206d511fb237d5f01e82425afa38a1790bc5aedfd"
+    },
+    {
+      "original": "wa_od_aux_JT05_2021.csv.gz",
+      "records": 1410,
+      "sha256": "46185a20ed56a9c2ffc2c2f27b308c655e9aa3c47fe72588c27e57f7ce136ee7"
+    },
+    {
+      "original": "wa_od_main_JT05_2021.csv.gz",
+      "records": 20893,
+      "sha256": "a48464bab6c8d9cd1e53a2b47cdfa880be7b9e0dbc151d8dc28778b5874a2bd3"
+    },
+    {
+      "original": "wi_od_aux_JT05_2021.csv.gz",
+      "records": 424,
+      "sha256": "219c81e6ed4c9964a8ad9a9f32dd88660a536364cd1b08d70e5ec7de4f5d4835"
+    },
+    {
+      "original": "wi_od_main_JT05_2021.csv.gz",
+      "records": 11383,
+      "sha256": "c8b1d738ac7abace621100478cf853ea0876d42133bd32e6ea7fbd30039b90d4"
+    },
+    {
+      "original": "wv_od_aux_JT05_2021.csv.gz",
+      "records": 3047,
+      "sha256": "4816bf9b2b3092115b5027fdaeac872cdb8907a7fd347b70b59117a839acd324"
+    },
+    {
+      "original": "wv_od_main_JT05_2021.csv.gz",
+      "records": 8466,
+      "sha256": "cc81c3e49945b2918afbd96d17cb0533e9814c2a5e1518a8cb17303a6d3b484f"
+    },
+    {
+      "original": "wy_od_aux_JT05_2021.csv.gz",
+      "records": 601,
+      "sha256": "fef31df3a6088e008661a12bf6cb97b335ec3df5b6667bb4cd7a01868addcc70"
+    },
+    {
+      "original": "wy_od_main_JT05_2021.csv.gz",
+      "records": 3367,
+      "sha256": "b08cde0b07390aa5def42ecdcdad1c4918a3e3098c3de56bfe26093da93cb1f9"
+    }
+  ],
+  "validation": "source schemas, block IDs, main/aux relationship, nonnegative counts, source record counts and Parquet metadata",
+  "year": "2021"
+}
