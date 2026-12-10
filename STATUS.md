@@ -142,22 +142,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T035626Z-e35f6cf5
-- **Updated (UTC):** 2026-12-10T04:29:41.343312+00:00
-- **Completed work units:** 14
+- **Updated (UTC):** 2026-12-10T04:30:54.024869+00:00
+- **Completed work units:** 15
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 14 includes this checkpoint. Earlier publication operations: 14.
+- **Ordinary work published:** The normal checked publication for unit 15 includes this checkpoint. Earlier publication operations: 15.
 - **Run report path:** results/20261210T035626Z-e35f6cf5.md
-- **Run API estimate:** $20.070927
-- **Project API estimate:** $535.218772
+- **Run API estimate:** $21.203161
+- **Project API estimate:** $536.351006
 
 **Reason**
 
-Row 8 is Complete with limitations. The federal catalog search did not establish a January 2017 HIDTA county roster; no membership was inferred from later notices or maps. For row 27, both March 2024 HRSA captures matched their archived publisher lengths and digests, but neither PDF states an observation date. Both were retained as evidence, not registered as December 2023 observations. Collection now stands at 15 Complete, 27 Complete with limitations, 12 In progress and 1 Blocked. No action is required from Luke.
+Reclaimed 2,813,448,192 allocated bytes by removing 1,293 duplicate 2017 LEHD Parquet parts from four finished jobs. Each part matched its published size, SHA-256 hash and Git blob identity. All 598 private reconstruction receipts were retained. No original or active job input was removed. Recorded the checks in commit 46f94cc2.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $79.929073.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $78.796839.
 
 **Next action**
 
-Review finished private production batches and integrate validated outputs. For row 27, investigate distinct remaining archive targets rather than repeating the four verified replays. A private row 40 search for dated national rent schedules is queued.
+Review and register the first 300 reconstructed 2018 LEHD tables when the active parser finishes, then queue the remaining 300.
 
 <!-- substancenet-supervisor-status:end -->
