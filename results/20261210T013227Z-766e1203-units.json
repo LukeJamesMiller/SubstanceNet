@@ -1011,5 +1011,38 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 31,
+    "completed_utc": "2026-12-10T02:29:45.694832+00:00",
+    "status": "continue",
+    "work_category": "integration",
+    "source_rows": [
+      35
+    ],
+    "detail": "Completed the 2019 BLS Quarterly Census of Employment and Wages edition. The final 55 partitions added 14,092,984 records. All 4,428 CSV members now reconstruct across 56 partitions, preserving 14,353,496 records and all 47 native fields. File hashes, member order, quarter and area counts, and flag totals passed registration checks.",
+    "elapsed_seconds": 58.682,
+    "api_calls": 9,
+    "model_cost_usd": 0.6579804,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 500.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 36.0811555,
+      "project_usd": 471.601378,
+      "remaining_usd": 28.39862199999999,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
