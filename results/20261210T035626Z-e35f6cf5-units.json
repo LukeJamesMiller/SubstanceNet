@@ -2021,5 +2021,38 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 61,
+    "completed_utc": "2026-12-10T06:00:55.470391+00:00",
+    "status": "continue",
+    "work_category": "integration",
+    "source_rows": [
+      29
+    ],
+    "detail": "Registered four CMS Provider of Services quarters from Q3 2020 through Q2 2021. The four public originals total 435,257,485 bytes. Their 16 derived parts preserve all 609,814 address records and 288,442,022 native cells. All 43 registration paths passed checks before and after copying, and the source and snapshot manifests agree. Row 29 now has 25 registered public originals. No owner action is required.",
+    "elapsed_seconds": 45.299,
+    "api_calls": 8,
+    "model_cost_usd": 1.0343255,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 650.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 79.4166327,
+      "project_usd": 594.5644773,
+      "remaining_usd": 20.307972300000007,
+      "run_reserved_usd": 0.275395,
+      "project_reserved_usd": 0.275395
+    }
   }
 ]
