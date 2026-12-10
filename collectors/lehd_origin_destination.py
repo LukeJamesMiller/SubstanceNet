@@ -2,6 +2,7 @@
 import argparse
 import gzip
 import json
+import os
 import re
 import shutil
 import sys
@@ -56,15 +57,23 @@ def run(snapshot, end_month):
     for address, path in [(transfer.LEHD_TERMS, SOURCE_DOC), (transfer.CENSUS_TERMS, OPEN_DOC)]:
         terms[address] = {'path': str(path.relative_to(ROOT)), 'sha256': transfer.file_digest(path), 'accepted': False}
     approved = {'snapshot': snapshot, 'terms': terms, 'collector_commit': transfer.read_git(['rev-parse', 'HEAD']).decode().strip()}
+    private_root = os.environ.get('SUBSTANCENET_JOB_DIR')
+    staging_root = STAGING
+    report_root = REPORT
+    if private_root:
+        workspace = Path(private_root).resolve(strict=True)
+        assert not workspace.is_relative_to(ROOT) and not workspace.is_relative_to(STAGING.resolve())
+        staging_root = workspace / 'staging'
+        report_root = workspace / 'reports'
     groups = transfer.release_groups(transfer.source_assets(), snapshot)
     for year, assets in groups.items():
         for workplace in sorted({asset['workplace'] for asset in assets}):
-            report = REPORT / snapshot / f'{workplace}-{year}.json'
-            if report.exists():
+            report = report_root / snapshot / f'{workplace}-{year}.json'
+            if report.exists() or (REPORT / snapshot / report.name).exists():
                 continue
             group = [asset for asset in assets if asset['workplace'] == workplace]
             assert len(group) == 12
-            data_root, control_root = transfer.paths_for(STAGING / snapshot, year)
+            data_root, control_root = transfer.paths_for(staging_root / snapshot, year)
             for directory in (data_root, control_root, report.parent):
                 directory.mkdir(parents=True, exist_ok=True)
             check_capacity(group, data_root)
