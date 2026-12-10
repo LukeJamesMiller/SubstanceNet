@@ -277,17 +277,17 @@
   },
   {
     "unit": 9,
-    "completed_utc": "2026-12-10T01:04:13.269558+00:00",
+    "completed_utc": "2026-12-10T01:04:48.242898+00:00",
     "status": "continue",
-    "work_category": "validation",
+    "work_category": "integration",
     "source_rows": [
       2,
       47
     ],
-    "detail": "Closed row 2, Census county population estimates, as Complete with limitations in commit 2ae14e63. The inventory accounts for 330 originals and 596 derived files. County totals and joint demographic estimates cover July of every year from 2017 through 2025. Publisher release notes establish Vintage 2015 as the pre-2017 release for both series. Earlier standalone age detail and Puerto Rico joint race and Hispanic-origin detail remain unverified. The progress table reconciles to 55 selected sources: 15 Complete, 8 Complete with limitations, 31 In progress and 1 Blocked. No new owner action is required.",
-    "elapsed_seconds": 51.599,
-    "api_calls": 8,
-    "model_cost_usd": 0.8984333000000001,
+    "detail": "Publication succeeded at commit 2f00f994. The push had failed because the owner updated main during the unit. A non-rewriting merge preserved the owner\u2019s commit, the row 2 closure, and the supervisor\u2019s progress record. Post-merge checks confirmed that OVERRIDES.md matched the owner\u2019s version exactly, all six closure evidence links resolved, and the row 2 inventory still accounted for 330 originals and 596 derived files. The collection states reconciled to all 55 selected sources. No data files changed.",
+    "elapsed_seconds": 86.571,
+    "api_calls": 14,
+    "model_cost_usd": 1.2248813,
     "configured_limits": {
       "run_budget_usd": 100.0,
       "project_budget_usd": 500.0,
@@ -302,9 +302,9 @@
       "production_root": "/mnt/substancenet_data"
     },
     "spending": {
-      "run_usd": 11.4312628,
-      "project_usd": 422.5605784,
-      "remaining_usd": 77.4394216,
+      "run_usd": 11.7577108,
+      "project_usd": 422.8870264,
+      "remaining_usd": 77.11297359999998,
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }

@@ -92,22 +92,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T004613Z-80482b6d
-- **Updated (UTC):** 2026-12-10T01:04:13.269558+00:00
+- **Updated (UTC):** 2026-12-10T01:04:48.242898+00:00
 - **Completed work units:** 9
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 9 includes this checkpoint. Earlier publication operations: 10.
+- **Ordinary work published:** The normal checked publication for unit 9 includes this checkpoint. Earlier publication operations: 11.
 - **Run report path:** results/20261210T004613Z-80482b6d.md
-- **Run API estimate:** $11.431263
-- **Project API estimate:** $422.560578
+- **Run API estimate:** $11.757711
+- **Project API estimate:** $422.887026
 
 **Reason**
 
-Closed row 2, Census county population estimates, as Complete with limitations in commit 2ae14e63. The inventory accounts for 330 originals and 596 derived files. County totals and joint demographic estimates cover July of every year from 2017 through 2025. Publisher release notes establish Vintage 2015 as the pre-2017 release for both series. Earlier standalone age detail and Puerto Rico joint race and Hispanic-origin detail remain unverified. The progress table reconciles to 55 selected sources: 15 Complete, 8 Complete with limitations, 31 In progress and 1 Blocked. No new owner action is required.
+Publication succeeded at commit 2f00f994. The push had failed because the owner updated main during the unit. A non-rewriting merge preserved the owner’s commit, the row 2 closure, and the supervisor’s progress record. Post-merge checks confirmed that OVERRIDES.md matched the owner’s version exactly, all six closure evidence links resolved, and the row 2 inventory still accounted for 330 originals and 596 derived files. The collection states reconciled to all 55 selected sources. No data files changed.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $77.439422.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $77.112974.
 
 **Next action**
 
-Review completed private production batches as they finish. A row 47 worker has been dispatched to inspect the rejected 2016 ACS archive member without redownloading the original.
+Review the pending production results, including the row 47 archive inspection, and continue closure reviews under the owner’s updated priorities.
 
 <!-- substancenet-supervisor-status:end -->
