@@ -1,0 +1,29 @@
+{
+  "asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/untagged-a2adde3fc300e3255016/TX-2023.zip",
+  "collector": "substancenet deterministic source adapter",
+  "coverage_end": "2023",
+  "coverage_start": "2023",
+  "file_bytes": 128089362,
+  "file_name": "TX-2023.zip",
+  "manual_steps": "none",
+  "native_geography": "reporting agency",
+  "native_time_step": "incident and reporting month",
+  "notes": "Federal Bureau of Investigation, Uniform Crime Reporting Program, Crime Data Explorer. No FBI endorsement. Reporting labels are not publication dates.",
+  "publication_status": "published Release asset",
+  "release": "2023",
+  "release_asset_id": 861262180,
+  "request": {
+    "key": "nibrs/incident/2023/TX-2023.zip",
+    "method": "GET"
+  },
+  "retrieved_utc": "2026-12-10T16:32:03.941297+00:00",
+  "sha256": "895e708876005299e0e376c599e8f74971f17b5447fcf8776443c62d709d0b70",
+  "snapshot": "first-2025-12",
+  "source_address": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=nibrs%2Fincident%2F2023%2FTX-2023.zip",
+  "source_name": "FBI Crime Data Explorer",
+  "source_row": 46,
+  "source_terms_record": "collection_records/fbi-crime/selector-inventory/FINDINGS.md",
+  "staging_path": "first-2025-12/deterministic/row_46/TX-2023.zip",
+  "status_in_source": "not stated",
+  "terms_acceptance": "No agreement accepted; Q-040"
+}
