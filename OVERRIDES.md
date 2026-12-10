@@ -642,3 +642,42 @@ solely for comparison.
 - Prioritize missing study-period observations over historical
   predecessor documentation.
 - Report actual collection throughput alongside API expenditure.
+
+
+
+
+
+### Historical recovery and collection closure
+
+Recover row 26 through the NBER NPPES archive:
+
+https://www.nber.org/research/data/national-plan-and-provider-enumeration-system-nppesnpi
+https://data.nber.org/npi/
+https://doi.org/10.60592/bjwk-8n62
+
+Investigate the NBER Provider of Services archive for row 29:
+
+https://www.nber.org/research/data/provider-services-files
+
+Inventory original publisher archives, verify applicable reuse
+conditions, and determine storage requirements before bulk collection.
+
+Prioritize closing nearly completed collections. Review rows
+2, 5, 11, 14, 22, 33, 34, 41, 45, 57, 58, and 61 first.
+
+Do not require exhaustive proof that additional historical releases
+do not exist. Perform a bounded investigation of credible outstanding
+leads.
+
+Introduce a "Complete with limitations" collection state. Use it
+when all reasonably obtainable approved products have been collected,
+parsed, and validated, and remaining limitations are documented.
+
+Unverified predecessor availability, unavailable publication dates,
+and documented publisher coverage limitations need not indefinitely
+prevent closure.
+
+Do not use this state to excuse known, accessible, uncollected files
+or unfinished parsing.
+
+Report Complete and Complete with limitations separately in STATUS.md.
