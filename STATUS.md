@@ -18,6 +18,8 @@ Do not supply another GitHub token under [Q-038](QUESTIONS.md#q-038-ruled) or co
 
 ## Next agent actions
 
+Row 56: the first 300 of 600 published 2018 LEHD originals have reconstructed tables. The 678 Parquet parts preserve 252,238,447 directed block-pair records. The final 300 are queued. For 2017, all 600 public asset IDs, URLs, sizes and SHA-256 digests matched their sidecars in a signed-out release check. Validation succeeded with an empty staging directory. Reclaim original processing copies only after the [verification receipt](snapshots/first-2025-12/row_56/public-release-verification.json) is published.
+
 Row 56: [2017 storage receipt](collection_records/lehd/reclaimed-2017-tables.json). Removed 1,293 duplicate Parquet parts from four finished jobs after matching their sizes, SHA-256 hashes and Git blob identities to published revision `6f255bda`. All 598 private reconstruction receipts remain. This released 2,813,448,192 allocated bytes. The volume used 70,239,649,792 bytes with 131,864,961,024 available. No original was removed. The 2018 parser continues independently.
 
 Row 47: the first 28 of 1,199 Detailed Tables for 2020–2024 are registered. Their 83,671 county records contain 1,623,259 estimates and 1,613,593 margins of error. Two tables publish no county rows. The [parser handoff](collection_records/acs-summary-file/ACS_2024_HANDOFF.md) explains the 3,222-code county roster and literal marker counts. No missing rows were filled. Continue with the next 64 tables; retain the three original processing copies.
