@@ -1,0 +1,37 @@
+{
+  "original": "ga_od_aux_JT02_2017.csv.gz",
+  "source_sha256": "59727ee45ceac8146fb4d1d4666aa6bd1ab3d885c135932fdf69f1f322436758",
+  "reconstructed_csv_sha256": "f09f9056b75ec87d7b069f55c80580bc16b48eafd1900ae576b6ad6c44f4925b",
+  "records": 146289,
+  "fields": [
+    "w_geocode",
+    "h_geocode",
+    "S000",
+    "SA01",
+    "SA02",
+    "SA03",
+    "SE01",
+    "SE02",
+    "SE03",
+    "SI01",
+    "SI02",
+    "SI03",
+    "createdate"
+  ],
+  "native_geography": "directed census tabulation block pair",
+  "workplace": "ga",
+  "year": "2017",
+  "job_type": "JT02",
+  "state_file_part": "aux",
+  "parts": [
+    {
+      "file": "part-0000.parquet",
+      "records": 146289,
+      "bytes": 1229011,
+      "sha256": "793b308d03452ad4d34d2dc1abf9377d2d08da689cc23dfba171dc1c3387d29f"
+    }
+  ],
+  "suppression_markers": 0,
+  "missing_cells": 0,
+  "parser_sha256": "da46d163d36b3283b27ac5615b895b357aa6de7b6daecc46d069a5a3ee989520"
+}

@@ -1,0 +1,37 @@
+{
+  "original": "hi_od_main_JT05_2017.csv.gz",
+  "source_sha256": "5e0ae20b93a1d0418b17701322d2a2edecc52ab69d1ae508a74f346adabe0aa2",
+  "reconstructed_csv_sha256": "2bac85749b244b27fa980357b89b5609c8e7c22fef39518bce5bb893a5938bb8",
+  "records": 3543,
+  "fields": [
+    "w_geocode",
+    "h_geocode",
+    "S000",
+    "SA01",
+    "SA02",
+    "SA03",
+    "SE01",
+    "SE02",
+    "SE03",
+    "SI01",
+    "SI02",
+    "SI03",
+    "createdate"
+  ],
+  "native_geography": "directed census tabulation block pair",
+  "workplace": "hi",
+  "year": "2017",
+  "job_type": "JT05",
+  "state_file_part": "main",
+  "parts": [
+    {
+      "file": "part-0000.parquet",
+      "records": 3543,
+      "bytes": 21899,
+      "sha256": "1d7ec2e27128f6cfb321e1d0d3c1f866a3a484ca2b106d0b7f013a4645c4eb1e"
+    }
+  ],
+  "suppression_markers": 0,
+  "missing_cells": 0,
+  "parser_sha256": "da46d163d36b3283b27ac5615b895b357aa6de7b6daecc46d069a5a3ee989520"
+}
