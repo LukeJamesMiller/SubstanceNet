@@ -102,22 +102,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T013227Z-766e1203
-- **Updated (UTC):** 2026-12-10T01:35:49.173245+00:00
-- **Completed work units:** 2
+- **Updated (UTC):** 2026-12-10T01:37:45.807732+00:00
+- **Completed work units:** 3
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 2 includes this checkpoint. Earlier publication operations: 1.
+- **Ordinary work published:** The normal checked publication for unit 3 includes this checkpoint. Earlier publication operations: 2.
 - **Run report path:** results/20261210T013227Z-766e1203.md
-- **Run API estimate:** $2.600722
-- **Project API estimate:** $438.120944
+- **Run API estimate:** $3.465020
+- **Project API estimate:** $438.985243
 
 **Reason**
 
-Registered four recovered 2017 BLS Quarterly Census of Employment and Wages partitions in commit b7894298. They cover 397 area files and 1,030,748 native records. File hashes, archive order, record counts and disclosure-flag totals matched the reconstruction receipts. The snapshot now covers 3,585 of 4,427 files in the 2017 archive; 842 remain. The unfinished fifth partition was not registered.
+Verified 31 retained responses from the NBER NPPES investigation. The archive index lists directories for 2017–2025, but no individual study-period monthly file, size, or redistribution grant was verified. Archived NBER terms limit site use to personal, non-commercial purposes. No provider data was downloaded or added to the snapshot. The restriction does not change authorization for the independent CMS routes.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $61.879056.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $61.014757.
 
 **Next action**
 
-Review the next queued parsing batch from member offset 3,585 and integrate validated outputs as independent production jobs finish. No action is required from Luke.
+Use dated captures of the CMS dissemination index to identify historical NPPES originals. Continue the independent production batches and integrate validated outputs as they finish.
 
 <!-- substancenet-supervisor-status:end -->
