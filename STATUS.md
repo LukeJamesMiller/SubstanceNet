@@ -144,22 +144,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T035626Z-e35f6cf5
-- **Updated (UTC):** 2026-12-10T05:03:27.007911+00:00
-- **Completed work units:** 27
+- **Updated (UTC):** 2026-12-10T05:07:59.041247+00:00
+- **Completed work units:** 28
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 27 includes this checkpoint. Earlier publication operations: 27.
+- **Ordinary work published:** The normal checked publication for unit 28 includes this checkpoint. Earlier publication operations: 28.
 - **Run report path:** results/20261210T035626Z-e35f6cf5.md
-- **Run API estimate:** $37.070393
-- **Project API estimate:** $552.218238
+- **Run API estimate:** $38.477708
+- **Project API estimate:** $553.625553
 
 **Reason**
 
-Registered 300 of the 600 published 2019 LEHD originals as reconstructed tables in commit fb42fdff. The 680 Parquet parts preserve all 13 native fields across 253,820,468 block-pair records from 25 workplace jurisdictions. Every reconstructed CSV matched its Census checksum, and all 980 imported files matched their recorded digests. No new download or owner action was needed.
+Registered 64 more 2020–2024 American Community Survey Detailed Tables, adding 202,986 county records. The edition now has 348 of 1,199 tables registered. Source reconstruction, import hashes and the row-specific snapshot index passed. Commit: 54379d77.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $62.211772.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $61.522292.
 
 **Next action**
 
-Review the completed 2025 FBI Arrest Master File package. Private jobs are queued for the remaining 300 LEHD originals and the next 64 ACS county tables beginning with B08604.
+Review the three recovered HUD Fair Market Rent schedules for registration while the next 64 American Community Survey tables, beginning with B11017, are queued.
 
 <!-- substancenet-supervisor-status:end -->
