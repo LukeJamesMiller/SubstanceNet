@@ -108,22 +108,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T013227Z-766e1203
-- **Updated (UTC):** 2026-12-10T02:33:14.866754+00:00
-- **Completed work units:** 33
+- **Updated (UTC):** 2026-12-10T02:34:09.217271+00:00
+- **Completed work units:** 34
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 33 includes this checkpoint. Earlier publication operations: 33.
+- **Ordinary work published:** The normal checked publication for unit 34 includes this checkpoint. Earlier publication operations: 34.
 - **Run report path:** results/20261210T013227Z-766e1203.md
-- **Run API estimate:** $38.252278
-- **Project API estimate:** $473.772501
+- **Run API estimate:** $39.168851
+- **Project API estimate:** $474.689073
 
 **Reason**
 
-Row 36 is Complete with limitations. Six BEA series now cover 2017–2025: personal income, real GDP, current-dollar GDP and three broad transfer categories. All 169,650 derived records reconstructed to the publisher tables, including 1,500 unavailable cells. Detailed CAINC35 transfers end in 2022; the broad categories were not substituted for the missing detail. No owner action is required.
+Registered all 4,429 members of the 2020 BLS Quarterly Census of Employment and Wages archive in 57 Parquet partitions. All 14,411,040 records and 677,318,880 native fields reconstructed. Partition hashes, member order, quarter and area counts, and disclosure-flag counts passed registration checks. Commit: 83297776.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $25.597879.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $25.027417.
 
 **Next action**
 
-Review the completed 2020 BLS employment and wages partitions when available. Independent parsing of the 2024 FBI arrest archive has been dispatched.
+Review and register the 2021 parsing batch when it finishes. The 2023 archive remains missing; other registered editions can proceed without it.
 
 <!-- substancenet-supervisor-status:end -->

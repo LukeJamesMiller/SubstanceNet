@@ -1111,5 +1111,38 @@
       "run_reserved_usd": 0.62962,
       "project_reserved_usd": 0.62962
     }
+  },
+  {
+    "unit": 34,
+    "completed_utc": "2026-12-10T02:34:09.217271+00:00",
+    "status": "continue",
+    "work_category": "integration",
+    "source_rows": [
+      35
+    ],
+    "detail": "Registered all 4,429 members of the 2020 BLS Quarterly Census of Employment and Wages archive in 57 Parquet partitions. All 14,411,040 records and 677,318,880 native fields reconstructed. Partition hashes, member order, quarter and area counts, and disclosure-flag counts passed registration checks. Commit: 83297776.",
+    "elapsed_seconds": 49.359,
+    "api_calls": 6,
+    "model_cost_usd": 0.9165725,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 500.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 39.1688506,
+      "project_usd": 474.6890731,
+      "remaining_usd": 25.027416900000027,
+      "run_reserved_usd": 0.28351,
+      "project_reserved_usd": 0.28351
+    }
   }
 ]
