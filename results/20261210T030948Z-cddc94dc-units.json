@@ -438,5 +438,38 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 14,
+    "completed_utc": "2026-12-10T03:44:21.336340+00:00",
+    "status": "continue",
+    "work_category": "integration",
+    "source_rows": [
+      24
+    ],
+    "detail": "Row 24, CDC AtlasPlus, is Complete with limitations. Registered two CDC originals and verified that the derived table reconstructs all 61,427 county HIV records, including 29,097 county-years for 2017\u20132025. All 41,491 suppressed measure cells were preserved. The preliminary 2025 data contain 2,043 numeric case counts but no numeric rates or denominators. County geography vintage remains unverified. The separate state acute hepatitis C series ends in 2023. No action is required from Luke for this source.",
+    "elapsed_seconds": 92.659,
+    "api_calls": 24,
+    "model_cost_usd": 1.1650179,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 650.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 18.823029000000002,
+      "project_usd": 507.572388,
+      "remaining_usd": 80.73578599999999,
+      "run_reserved_usd": 0.441185,
+      "project_reserved_usd": 0.441185
+    }
   }
 ]
