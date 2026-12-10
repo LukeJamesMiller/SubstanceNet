@@ -142,24 +142,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 <!-- substancenet-supervisor-status:start -->
 ## Supervisor Status
 
-- **State:** running
+- **State:** stopped
 - **Run:** 20261210T035626Z-e35f6cf5
-- **Updated (UTC):** 2026-12-10T06:11:31.673213+00:00
+- **Updated (UTC):** 2026-12-10T06:11:41.141215+00:00
 - **Completed work units:** 67
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 67 includes this checkpoint. Earlier publication operations: 67.
+- **Ordinary work published:** 68 project publication operation(s) completed. Unfinished changes, if any, remain local.
 - **Run report path:** results/20261210T035626Z-e35f6cf5.md
 - **Run API estimate:** $87.174011
 - **Project API estimate:** $602.321856
 
 **Reason**
 
-Registered 24 previously collected CDC WONDER psychostimulant exports for January 2022 through December 2025 without another CDC request. The exports preserve 150,816 county-month rows, including 39,662 suppressed death counts and 109,065 explicit zeros. All 552 D176 originals are now registered. The 19 planned D77 jobs for 2017 and reconstruction of 432 D176 monthly tables remain.
-
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $12.825989.
+BudgetExceeded: Request reservation $13.684840 exceeds the remaining allowance $12.825989.
 
 **Next action**
 
-Integrate the eight verified FBI incident archives and four published CMS originals against the current manifests. Review the queued CDC WONDER monthly reconstruction and the next four-quarter CMS collection batch.
+Start another manual run when ready; use --resume-incomplete if unfinished changes remain.
 
 <!-- substancenet-supervisor-status:end -->
