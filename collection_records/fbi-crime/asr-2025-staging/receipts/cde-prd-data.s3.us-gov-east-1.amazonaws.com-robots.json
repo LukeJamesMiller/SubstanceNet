@@ -1,0 +1,18 @@
+{
+  "checked_paths": [
+    "/master_files/asr/asr-2017.zip",
+    "/master_files/asr/asr-2025.zip"
+  ],
+  "headers": {
+    "Content-Type": "application/xml"
+  },
+  "http_status": 403,
+  "method": "GET",
+  "public_address": "https://cde-prd-data.s3.us-gov-east-1.amazonaws.com/robots.txt",
+  "request_start_utc": "2026-12-10T04:51:20.726568+00:00",
+  "response_bytes": 275,
+  "response_sha256": "3855c4d8815a80a79a893b17be44654551de27df9ecce9e0a656cb1160bddf2c",
+  "result": "no_robots_rule_for_checked_paths",
+  "rules_authority": "Q-002",
+  "user_agent": "SubstanceNet-collector (research dataset; University of Missouri-Kansas City)"
+}

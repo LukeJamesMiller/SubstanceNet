@@ -1,0 +1,16 @@
+{
+  "destination_host": "cde-prd-data.s3.us-gov-east-1.amazonaws.com",
+  "destination_path": "/master_files/asr/asr-2025.zip",
+  "headers": {
+    "Content-Length": "1",
+    "Content-Range": "bytes 0-0/38670240",
+    "Content-Type": "application/zip",
+    "Last-Modified": "Fri, 14 Aug 2026 19:28:38 GMT"
+  },
+  "http_status": 206,
+  "method": "GET",
+  "object_bytes": 38670240,
+  "request_range": "bytes=0-0",
+  "request_start_utc": "2026-12-10T04:52:16.199012+00:00",
+  "signed_query": "[WITHHELD SIGNED QUERY]"
+}
