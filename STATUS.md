@@ -144,22 +144,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T035626Z-e35f6cf5
-- **Updated (UTC):** 2026-12-10T04:40:06.748724+00:00
-- **Completed work units:** 18
+- **Updated (UTC):** 2026-12-10T04:41:23.155588+00:00
+- **Completed work units:** 19
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 18 includes this checkpoint. Earlier publication operations: 18.
+- **Ordinary work published:** The normal checked publication for unit 19 includes this checkpoint. Earlier publication operations: 19.
 - **Run report path:** results/20261210T035626Z-e35f6cf5.md
-- **Run API estimate:** $24.861078
-- **Project API estimate:** $540.008923
+- **Run API estimate:** $26.130402
+- **Project API estimate:** $541.278246
 
 **Reason**
 
-Reclaimed all 600 redundant local copies of the 2017 LEHD originals, freeing 2,845,319,168 allocated bytes. Each matched its published asset and reconstruction receipts, and all 600 passed remote-only validation after removal. The 2018–2020 staging was untouched. Committed as 062744ac. No owner action is required.
+Registered 13 CDC WONDER exports covering November 2023 through December 2025. Monthly cocaine coverage now spans January 2018 through December 2025; 2025 is provisional. The new exports contain 81,692 county-month records and preserve 12,443 source-suppressed death cells and 68,219 explicit zeros. All 1,178 row 9 snapshot files passed the source index check. Overall, 504 of 571 planned exports are registered, and 384 registered monthly exports still await parsing. No owner action is needed.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $75.138922.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $73.450723.
 
 **Next action**
 
-Review and register the final 300 reconstructed 2018 LEHD tables when the active parser finishes. Retain the 2018 originals until publication and remote-only checks pass.
+The next paced batch is queued for up to 24 monthly psychostimulant exports covering 2018–2021. Review its receipts before registration and integrate independent production results as they finish.
 
 <!-- substancenet-supervisor-status:end -->

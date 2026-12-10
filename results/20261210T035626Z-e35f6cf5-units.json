@@ -609,5 +609,38 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 19,
+    "completed_utc": "2026-12-10T04:41:23.155588+00:00",
+    "status": "continue",
+    "work_category": "integration",
+    "source_rows": [
+      9
+    ],
+    "detail": "Registered 13 CDC WONDER exports covering November 2023 through December 2025. Monthly cocaine coverage now spans January 2018 through December 2025; 2025 is provisional. The new exports contain 81,692 county-month records and preserve 12,443 source-suppressed death cells and 68,219 explicit zeros. All 1,178 row 9 snapshot files passed the source index check. Overall, 504 of 571 planned exports are registered, and 384 registered monthly exports still await parsing. No owner action is needed.",
+    "elapsed_seconds": 73.513,
+    "api_calls": 13,
+    "model_cost_usd": 1.2693234,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 650.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 26.1304015,
+      "project_usd": 541.2782461,
+      "remaining_usd": 73.4507235,
+      "run_reserved_usd": 0.418875,
+      "project_reserved_usd": 0.418875
+    }
   }
 ]
