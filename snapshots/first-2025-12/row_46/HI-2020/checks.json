@@ -1,0 +1,276 @@
+{
+  "context_flags": {
+    "agency_context_flag": {
+      "resolved": 2225
+    },
+    "drug_measure_context_flag": {
+      "blank_key_in_source": 14,
+      "resolved": 2211
+    },
+    "drug_record_key_flag": {
+      "resolved": 2225
+    },
+    "drug_type_context_flag": {
+      "resolved": 2225
+    },
+    "incident_context_flag": {
+      "resolved": 2225
+    },
+    "incident_date_flag": {
+      "resolved": 2225
+    },
+    "property_context_flag": {
+      "resolved": 2225
+    }
+  },
+  "context_index_counts": {
+    "NIBRS_DRUG_MEASURE_TYPE.csv": {
+      "additional_duplicate_rows": 0,
+      "ambiguous_keys": 0,
+      "missing_keys": 0,
+      "referenced_keys": 10,
+      "resolved_keys": 10
+    },
+    "NIBRS_PROPERTY.csv": {
+      "additional_duplicate_rows": 0,
+      "ambiguous_keys": 0,
+      "missing_keys": 0,
+      "referenced_keys": 2126,
+      "resolved_keys": 2126
+    },
+    "NIBRS_SUSPECTED_DRUG_TYPE.csv": {
+      "additional_duplicate_rows": 0,
+      "ambiguous_keys": 0,
+      "missing_keys": 0,
+      "referenced_keys": 15,
+      "resolved_keys": 15
+    },
+    "NIBRS_incident.csv": {
+      "additional_duplicate_rows": 0,
+      "ambiguous_keys": 0,
+      "missing_keys": 0,
+      "referenced_keys": 2124,
+      "resolved_keys": 2124
+    },
+    "agencies.csv": {
+      "additional_duplicate_rows": 0,
+      "ambiguous_keys": 0,
+      "missing_keys": 0,
+      "referenced_keys": 1,
+      "resolved_keys": 1
+    }
+  },
+  "context_policy": "Missing or ambiguous links are null and explicitly flagged. No candidate is chosen; all source context remains in the unchanged original ZIP.",
+  "csv_headers": {
+    "HI/NIBRS_DRUG_MEASURE_TYPE.csv": [
+      "DRUG_MEASURE_TYPE_ID",
+      "DRUG_MEASURE_CODE",
+      "DRUG_MEASURE_NAME"
+    ],
+    "HI/NIBRS_PROPERTY.csv": [
+      "DATA_YEAR",
+      "PROPERTY_ID",
+      "INCIDENT_ID",
+      "PROP_LOSS_ID",
+      "STOLEN_COUNT",
+      "RECOVERED_COUNT"
+    ],
+    "HI/NIBRS_SUSPECTED_DRUG.csv": [
+      "DATA_YEAR",
+      "SUSPECTED_DRUG_TYPE_ID",
+      "PROPERTY_ID",
+      "EST_DRUG_QTY",
+      "DRUG_MEASURE_TYPE_ID",
+      "NIBRS_SUSPECTED_DRUG_ID"
+    ],
+    "HI/NIBRS_SUSPECTED_DRUG_TYPE.csv": [
+      "SUSPECTED_DRUG_TYPE_ID",
+      "SUSPECTED_DRUG_CODE",
+      "SUSPECTED_DRUG_NAME"
+    ],
+    "HI/NIBRS_incident.csv": [
+      "DATA_YEAR",
+      "AGENCY_ID",
+      "INCIDENT_ID",
+      "NIBRS_MONTH_ID",
+      "CARGO_THEFT_FLAG",
+      "SUBMISSION_DATE",
+      "INCIDENT_DATE",
+      "REPORT_DATE_FLAG",
+      "INCIDENT_HOUR",
+      "CLEARED_EXCEPT_ID",
+      "CLEARED_EXCEPT_DATE",
+      "INCIDENT_STATUS",
+      "DATA_HOME",
+      "ORIG_FORMAT",
+      "DID"
+    ],
+    "HI/agencies.csv": [
+      "YEARLY_AGENCY_ID",
+      "AGENCY_ID",
+      "DATA_YEAR",
+      "ORI",
+      "LEGACY_ORI",
+      "COVERED_BY_LEGACY_ORI",
+      "DIRECT_CONTRIBUTOR_FLAG",
+      "DORMANT_FLAG",
+      "DORMANT_YEAR",
+      "REPORTING_TYPE",
+      "UCR_AGENCY_NAME",
+      "NCIC_AGENCY_NAME",
+      "PUB_AGENCY_NAME",
+      "PUB_AGENCY_UNIT",
+      "AGENCY_STATUS",
+      "STATE_ID",
+      "STATE_NAME",
+      "STATE_ABBR",
+      "STATE_POSTAL_ABBR",
+      "DIVISION_CODE",
+      "DIVISION_NAME",
+      "REGION_CODE",
+      "REGION_NAME",
+      "REGION_DESC",
+      "AGENCY_TYPE_NAME",
+      "POPULATION",
+      "SUBMITTING_AGENCY_ID",
+      "SAI",
+      "SUBMITTING_AGENCY_NAME",
+      "SUBURBAN_AREA_FLAG",
+      "POPULATION_GROUP_ID",
+      "POPULATION_GROUP_CODE",
+      "POPULATION_GROUP_DESC",
+      "PARENT_POP_GROUP_CODE",
+      "PARENT_POP_GROUP_DESC",
+      "MIP_FLAG",
+      "POP_SORT_ORDER",
+      "SUMMARY_RAPE_DEF",
+      "PE_REPORTED_FLAG",
+      "MALE_OFFICER",
+      "MALE_CIVILIAN",
+      "PED.MALE_OFFICER+PED.MALE_CIVILIAN",
+      "FEMALE_OFFICER",
+      "FEMALE_CIVILIAN",
+      "PED.FEMALE_CIVILIAN+PED.FEMALE_OFFICER",
+      "0",
+      "0",
+      "NIBRS_CERT_DATE",
+      "NIBRS_START_DATE",
+      "NIBRS_LEOKA_START_DATE",
+      "NIBRS_CT_START_DATE",
+      "NIBRS_MULTI_BIAS_START_DATE",
+      "NIBRS_OFF_ETH_START_DATE",
+      "COVERED_FLAG",
+      "COUNTY_NAME",
+      "MSA_NAME",
+      "PUBLISHABLE_FLAG",
+      "PARTICIPATED",
+      "NIBRS_PARTICIPATED"
+    ]
+  },
+  "fields": [
+    "data_year",
+    "suspected_drug_type_id",
+    "property_id",
+    "est_drug_qty",
+    "drug_measure_type_id",
+    "nibrs_suspected_drug_id",
+    "geo_type",
+    "geo_code",
+    "geo_vintage",
+    "period_start",
+    "period_end",
+    "variable",
+    "value_as_published",
+    "value",
+    "value_flag",
+    "source_release",
+    "suspected_drug_code",
+    "suspected_drug_name",
+    "drug_measure_code",
+    "drug_measure_name",
+    "incident_id",
+    "agency_id",
+    "report_date_flag",
+    "incident_date_as_published",
+    "source_record_number",
+    "drug_record_key_flag",
+    "property_context_flag",
+    "incident_context_flag",
+    "agency_context_flag",
+    "drug_type_context_flag",
+    "drug_measure_context_flag",
+    "incident_date_flag"
+  ],
+  "format": "fbi-suspected-drugs-ordinary-v2",
+  "geography": "Native reporting agency. County attribution is a separate construction decision.",
+  "input_sha256": "9a440d93de1ef5e7224e65287bb26a06e4b6482080e66f0b41373482845cdbac",
+  "legacy_layout": true,
+  "member_candidates": {
+    "NIBRS_DRUG_MEASURE_TYPE.csv": [
+      "HI/NIBRS_DRUG_MEASURE_TYPE.csv"
+    ],
+    "NIBRS_PROPERTY.csv": [
+      "HI/NIBRS_PROPERTY.csv"
+    ],
+    "NIBRS_SUSPECTED_DRUG.csv": [
+      "HI/NIBRS_SUSPECTED_DRUG.csv"
+    ],
+    "NIBRS_SUSPECTED_DRUG_TYPE.csv": [
+      "HI/NIBRS_SUSPECTED_DRUG_TYPE.csv"
+    ],
+    "NIBRS_incident.csv": [
+      "HI/NIBRS_incident.csv"
+    ],
+    "README.md": [],
+    "agencies.csv": [
+      "HI/agencies.csv"
+    ]
+  },
+  "member_flags": {
+    "NIBRS_DRUG_MEASURE_TYPE.csv": "resolved",
+    "NIBRS_PROPERTY.csv": "resolved",
+    "NIBRS_SUSPECTED_DRUG.csv": "resolved",
+    "NIBRS_SUSPECTED_DRUG_TYPE.csv": "resolved",
+    "NIBRS_incident.csv": "resolved",
+    "README.md": "missing_member_in_package",
+    "agencies.csv": "resolved"
+  },
+  "member_paths": {
+    "NIBRS_DRUG_MEASURE_TYPE.csv": "HI/NIBRS_DRUG_MEASURE_TYPE.csv",
+    "NIBRS_PROPERTY.csv": "HI/NIBRS_PROPERTY.csv",
+    "NIBRS_SUSPECTED_DRUG.csv": "HI/NIBRS_SUSPECTED_DRUG.csv",
+    "NIBRS_SUSPECTED_DRUG_TYPE.csv": "HI/NIBRS_SUSPECTED_DRUG_TYPE.csv",
+    "NIBRS_incident.csv": "HI/NIBRS_incident.csv",
+    "README.md": null,
+    "agencies.csv": "HI/agencies.csv"
+  },
+  "nullable_context_fields": [
+    "agency_id",
+    "drug_measure_code",
+    "drug_measure_name",
+    "geo_code",
+    "incident_date_as_published",
+    "incident_id",
+    "period_end",
+    "period_start",
+    "report_date_flag",
+    "suspected_drug_code",
+    "suspected_drug_name"
+  ],
+  "outputs": {
+    "suspected-drugs-wide-00000.parquet": {
+      "bytes": 66187,
+      "sha256": "e8972d4794d5c4060a5f433d1e4c773a3ed8db52887b7890155b0c0495fb307f"
+    }
+  },
+  "parser_version": "source-context-flags-v2",
+  "quantity_flags": {
+    "missing_in_source": 14,
+    "observed": 2211
+  },
+  "records": 2225,
+  "selected_package": "HI",
+  "source_order_preserved": true,
+  "unit": "Native code and label retained; no conversion or addition of incompatible units",
+  "validation": "source schemas, source-order row counts, explicit context and date flags, numeric and missing quantities, Parquet row counts"
+}
