@@ -138,22 +138,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T035626Z-e35f6cf5
-- **Updated (UTC):** 2026-12-10T04:17:01.899196+00:00
-- **Completed work units:** 7
+- **Updated (UTC):** 2026-12-10T04:18:27.928681+00:00
+- **Completed work units:** 8
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 7 includes this checkpoint. Earlier publication operations: 7.
+- **Ordinary work published:** The normal checked publication for unit 8 includes this checkpoint. Earlier publication operations: 8.
 - **Run report path:** results/20261210T035626Z-e35f6cf5.md
-- **Run API estimate:** $11.190879
-- **Project API estimate:** $526.338723
+- **Run API estimate:** $12.367159
+- **Project API estimate:** $527.515004
 
 **Reason**
 
-Registered the 2021 and 2022 FBI national Arrest Master Files. Eight derived tables reconstruct all 3,812,209 source lines. The row 46 index passed with 84 files. Five CMS iQIES draft assets matched their source hashes; Q4 2023 passed signed-out verification but awaits registration. The Q1 2024 post-publication tag check failed, so its public status remains unverified. No owner action is required.
+Registered the public Q4 2023 CMS Provider of Services iQIES original and its reconstructed address table: 38,415 records, 102 native fields and 3,918,330 cells. All ten integration paths passed checks before and after import. A read-only check confirmed that the Q1 2024 public asset and tag match the saved identities; signed-out verification is still required before registration. No reupload or owner action is needed.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $88.809121.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $86.746801.
 
 **Next action**
 
-Inspect the existing Q1 2024 CMS release and tag without reuploading, then register verified quarters. Continue the queued 2018–2020 FBI archive batch and 2020–2024 ACS county parsing.
+Review completed private jobs. When a production slot opens, obtain the Q1 2024 signed-out receipt and publish the three verified 2025 iQIES drafts.
 
 <!-- substancenet-supervisor-status:end -->
