@@ -144,22 +144,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T035626Z-e35f6cf5
-- **Updated (UTC):** 2026-12-10T06:02:26.429686+00:00
-- **Completed work units:** 62
+- **Updated (UTC):** 2026-12-10T06:04:29.154009+00:00
+- **Completed work units:** 63
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 62 includes this checkpoint. Earlier publication operations: 62.
+- **Ordinary work published:** The normal checked publication for unit 63 includes this checkpoint. Earlier publication operations: 63.
 - **Run report path:** results/20261210T035626Z-e35f6cf5.md
-- **Run API estimate:** $80.570240
-- **Project API estimate:** $595.718084
+- **Run API estimate:** $82.127435
+- **Project API estimate:** $597.275280
 
 **Reason**
 
-Registered six FBI incident archives for Delaware, Rhode Island and Vermont for 2020–2021. All 23,281 agency-reported suspected-drug records reconstructed, including 1,758 records with blank quantities and unit identifiers. All 59 installed files matched their recorded hashes, and both snapshot manifests agreed. Row 46 now has 23 of 437 study-period archives registered. Separately, four CMS facility quarters from Q3 2021 through Q2 2022 finished private collection; they are not yet registered.
+Registered four CMS Provider of Services quarterly originals for Q3 2021 through Q2 2022. Signed-out checks verified all four public assets. Sixteen derived parts reconstruct 621,838 facility records and all 294,129,374 native cells. All 43 registration paths passed checks before and after copying. Separately, six 2018–2019 FBI incident archives passed private parser checks for 33,069 suspected-drug records; they are not yet registered. No action is required from Luke.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $19.429760.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $17.550760.
 
 **Next action**
 
-Review the six queued 2018–2019 FBI acquisitions before parsing. Verify the four CMS draft assets before publication and registration. No owner action is required.
+Register the six verified FBI archives and their derived tables. Review the queued CMS Q3 2022–Q2 2023 batch when it finishes.
 
 <!-- substancenet-supervisor-status:end -->

@@ -2088,5 +2088,39 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 63,
+    "completed_utc": "2026-12-10T06:04:29.154009+00:00",
+    "status": "continue",
+    "work_category": "integration",
+    "source_rows": [
+      29,
+      46
+    ],
+    "detail": "Registered four CMS Provider of Services quarterly originals for Q3 2021 through Q2 2022. Signed-out checks verified all four public assets. Sixteen derived parts reconstruct 621,838 facility records and all 294,129,374 native cells. All 43 registration paths passed checks before and after copying. Separately, six 2018\u20132019 FBI incident archives passed private parser checks for 33,069 suspected-drug records; they are not yet registered. No action is required from Luke.",
+    "elapsed_seconds": 115.539,
+    "api_calls": 20,
+    "model_cost_usd": 1.5571954000000001,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 650.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 82.1274352,
+      "project_usd": 597.2752798,
+      "remaining_usd": 17.550759800000005,
+      "run_reserved_usd": 0.321805,
+      "project_reserved_usd": 0.321805
+    }
   }
 ]
