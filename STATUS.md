@@ -90,22 +90,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T004613Z-80482b6d
-- **Updated (UTC):** 2026-12-10T01:01:35.633343+00:00
-- **Completed work units:** 7
+- **Updated (UTC):** 2026-12-10T01:03:19.467279+00:00
+- **Completed work units:** 8
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 7 includes this checkpoint. Earlier publication operations: 7.
+- **Ordinary work published:** The normal checked publication for unit 8 includes this checkpoint. Earlier publication operations: 9.
 - **Run report path:** results/20261210T004613Z-80482b6d.md
-- **Run API estimate:** $9.141842
-- **Project API estimate:** $420.271158
+- **Run API estimate:** $10.532830
+- **Project API estimate:** $421.662145
 
 **Reason**
 
-Verified the public GitHub Release URLs, sizes and SHA-256 digests for all three Q4 2025 CMS Provider of Services originals. Their published derived tables reconstruct 807,093 records. Removed three redundant local CSV copies, reclaiming 352,772,096 allocated bytes. All three remote-only checks passed after removal. Row 29 remains in progress for earlier quarters; no action is required from Luke. Committed as 1d69e745.
+Verified both historical HRSA originals and reconstructed every native field for 15,022 March 2021 site records and 18,640 November 2025 site records, plus all 67 workbook dictionary entries. The files remain private pending Luke’s ruling on the Internet Archive indemnification condition in Q-041. No manual transfer is needed.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $79.728842.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $78.337855.
 
 **Next action**
 
-Review the next finished private production batch. Inventory the NBER Provider of Services archive when the shared host reservation clears.
+Review completed private production jobs and continue independent collection. Other authorized historical recovery routes remain available while Q-041 is open.
 
 <!-- substancenet-supervisor-status:end -->

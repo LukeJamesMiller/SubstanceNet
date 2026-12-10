@@ -241,5 +241,38 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 8,
+    "completed_utc": "2026-12-10T01:03:19.467279+00:00",
+    "status": "continue",
+    "work_category": "parsing",
+    "source_rows": [
+      28
+    ],
+    "detail": "Verified both historical HRSA originals and reconstructed every native field for 15,022 March 2021 site records and 18,640 November 2025 site records, plus all 67 workbook dictionary entries. The files remain private pending Luke\u2019s ruling on the Internet Archive indemnification condition in Q-041. No manual transfer is needed.",
+    "elapsed_seconds": 101.002,
+    "api_calls": 20,
+    "model_cost_usd": 1.3909873,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 500.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 10.5328295,
+      "project_usd": 421.6621451,
+      "remaining_usd": 78.33785490000002,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
