@@ -1,0 +1,47 @@
+{
+  "source_row": 56,
+  "source_name": "LEHD origin-destination files",
+  "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/ri/od/ri_od_aux_JT02_2019.csv.gz",
+  "request": "GET, Accept-Encoding: identity; no query",
+  "retrieved_utc": "2026-12-04T19:06:18.169085+00:00",
+  "sha256": "b6740c834bf456a6e0a0f33a5c104411c5d2e5a125ce4de0afffc841e46c3978",
+  "file_name": "ri_od_aux_JT02_2019.csv.gz",
+  "file_bytes": 463592,
+  "release": "LEHD Origin-Destination Employment Statistics (LODES)\nRI (Rhode Island)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+  "status_in_source": "not stated",
+  "terms_file": {
+    "https://lehd.ces.census.gov/data/": {
+      "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+      "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+      "accepted": false
+    },
+    "https://www.census.gov/about/policies/open-gov.html": {
+      "path": "access_test/row_04/evidence/open-gov.html",
+      "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+      "accepted": false
+    }
+  },
+  "native_geography": "directed census tabulation block pair",
+  "native_time_step": "annual",
+  "coverage_start": "2019-01-01",
+  "coverage_end": "2019-12-31",
+  "collector": {
+    "name": "transfer_draft.py",
+    "commit": "cb3a30a79988f947e4d173dcbdea37b32e6b9fb2"
+  },
+  "snapshot": "first-2025-12",
+  "manual_steps": "none",
+  "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+  "last_modified": "Fri, 31 Mar 2023 07:06:44 GMT",
+  "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/ri/od/ri_od_aux_JT02_2019.csv.sha256sum",
+  "publisher_checksum_retrieved_utc": "2026-12-04T19:06:16.337004+00:00",
+  "publisher_checksum_file_sha256": "34726dd12409aea83e040dc41ac519dd083c70d42f07c943f09d33fc21e72653",
+  "publisher_checksum_decompressed_sha256": "ace50d778f9348336e10867ea30475295e5063ce533a4a4d98b0b2229937e05a",
+  "block_pair_records": 64709,
+  "publication_status": "published Release asset",
+  "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/ri_od_aux_JT02_2019.csv.gz",
+  "asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2019/ri_od_aux_JT02_2019.csv.gz",
+  "release_asset_id": 858069215,
+  "release_published_utc": "2026-12-10T01:43:38Z",
+  "staging_path": "first-2025-12/originals/2019/ri_od_aux_JT02_2019.csv.gz"
+}
