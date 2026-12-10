@@ -422,5 +422,39 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 13,
+    "completed_utc": "2026-12-10T00:18:26.074235+00:00",
+    "status": "continue",
+    "work_category": "validation",
+    "source_rows": [
+      28,
+      47
+    ],
+    "detail": "Verified two archived HRSA health center originals against their recorded lengths and digests: 15,022 distinct sites refreshed March 17, 2021, and 18,640 refreshed November 16, 2025. Both files cover all 50 states and DC. They remain private pending snapshot registration and address-table reconstruction. Row 28 moved from Blocked to In progress. The 6,769,619,378-byte 2016 ACS estimates transfer also finished; offline structural validation is underway. Neither source was marked Complete. Evidence and status updates were committed in bb265b67.",
+    "elapsed_seconds": 123.03,
+    "api_calls": 16,
+    "model_cost_usd": 1.50811,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 500.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 25.6752257,
+      "project_usd": 399.8398611,
+      "remaining_usd": 73.6804193,
+      "run_reserved_usd": 0.644355,
+      "project_reserved_usd": 0.644355
+    }
   }
 ]

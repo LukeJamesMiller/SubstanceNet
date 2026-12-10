@@ -80,22 +80,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261209T232920Z-5be5a609
-- **Updated (UTC):** 2026-12-10T00:16:18.915110+00:00
-- **Completed work units:** 12
+- **Updated (UTC):** 2026-12-10T00:18:26.074235+00:00
+- **Completed work units:** 13
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 12 includes this checkpoint. Earlier publication operations: 14.
+- **Ordinary work published:** The normal checked publication for unit 13 includes this checkpoint. Earlier publication operations: 15.
 - **Run report path:** results/20261209T232920Z-5be5a609.md
-- **Run API estimate:** $24.167116
-- **Project API estimate:** $398.331751
+- **Run API estimate:** $25.675226
+- **Project API estimate:** $399.839861
 
 **Reason**
 
-Registered six provisional 2025 CDC WONDER exports covering 37,704 county-month rows. Monthly heroin mortality coverage now spans January 2018 through December 2025, with source suppression and explicit zeros preserved. Verified and staged the 2020 Medicare Part D prescriber original: 675,822,659 bytes and 1,255,175 records; it is not yet published. Verified 132 of 600 originals on the unpublished 2019 LEHD draft. Committed the batch at a27f776d.
+Verified two archived HRSA health center originals against their recorded lengths and digests: 15,022 distinct sites refreshed March 17, 2021, and 18,640 refreshed November 16, 2025. Both files cover all 50 states and DC. They remain private pending snapshot registration and address-table reconstruction. Row 28 moved from Blocked to In progress. The 6,769,619,378-byte 2016 ACS estimates transfer also finished; offline structural validation is underway. Neither source was marked Complete. Evidence and status updates were committed in bb265b67.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $75.832884.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $73.680419.
 
 **Next action**
 
-Review the completed 2016 ACS archive transfer against its sidecar. Continue the queued 2018 WONDER natural and semisynthetic opioid exports, 2020 Medicare parsing, and next 24 LEHD draft uploads.
+Finish the HRSA archive-terms and provenance review, then register and reconstruct both site tables. Review the ACS archive and release-part checks when the private job returns.
 
 <!-- substancenet-supervisor-status:end -->
