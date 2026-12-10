@@ -102,22 +102,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T013227Z-766e1203
-- **Updated (UTC):** 2026-12-10T01:40:22.845235+00:00
-- **Completed work units:** 4
+- **Updated (UTC):** 2026-12-10T01:42:06.992975+00:00
+- **Completed work units:** 5
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 4 includes this checkpoint. Earlier publication operations: 3.
+- **Ordinary work published:** The normal checked publication for unit 5 includes this checkpoint. Earlier publication operations: 4.
 - **Run report path:** results/20261210T013227Z-766e1203.md
-- **Run API estimate:** $5.071230
-- **Project API estimate:** $440.591453
+- **Run API estimate:** $6.367805
+- **Project API estimate:** $441.888028
 
 **Reason**
 
-Registered the 2024 national FBI Arrest Master File, the 2024 Rhode Island incident archive and the arrest layout companion: 42,624,511 bytes. All three originals matched their transfer sizes and SHA-256 hashes. Two of 437 study-period data archives are now in the snapshot. Native parsing remains unfinished. No action is required from Luke.
+Committed Rhode Island’s 2024 FBI suspected-drug table in 0bb93cd4. All six source fields reconstructed exactly for 2,140 records from 1,657 incidents at 44 reporting agencies. The table preserves five explicit zeros, 55 quantities with units marked “Not Reported,” and 23 report-date flags. No quantities were converted or attributed to counties. Row 46 remains in progress; no action is required from Luke.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $59.408547.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $57.688157.
 
 **Next action**
 
-Use the registered layout to parse the national arrest file, validate Rhode Island’s drug-to-agency joins, and register the retained Vermont archive without downloading it again. Integrate independent production results as they finish.
+Parse the registered 2024 national Arrest Master File using its layout companion and integrate independent production batches as they finish.
 
 <!-- substancenet-supervisor-status:end -->
