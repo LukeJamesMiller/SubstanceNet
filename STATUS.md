@@ -80,22 +80,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261209T232920Z-5be5a609
-- **Updated (UTC):** 2026-12-10T00:24:42.655180+00:00
-- **Completed work units:** 15
+- **Updated (UTC):** 2026-12-10T00:27:57.342147+00:00
+- **Completed work units:** 16
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 15 includes this checkpoint. Earlier publication operations: 18.
+- **Ordinary work published:** The normal checked publication for unit 16 includes this checkpoint. Earlier publication operations: 19.
 - **Run report path:** results/20261209T232920Z-5be5a609.md
-- **Run API estimate:** $29.644876
-- **Project API estimate:** $403.809512
+- **Run API estimate:** $31.005321
+- **Project API estimate:** $405.169956
 
 **Reason**
 
-Registered the 2020 Medicare Part D prescriber address table. All 1,255,175 records and 84 fields reconstructed byte-for-byte; the publisher original remains staged for Release publication. Registered six final CDC WONDER exports covering all 37,704 county-months of 2018 for natural and semisynthetic opioids. The mortality snapshot now contains 318 of 411 planned exports. Verified 180 of 600 originals on the unpublished 2019 LEHD draft. The interrupted HRSA shortage-area investigation produced dated leads but no verified historical original. No owner action is required.
+Verified and staged four CMS Medicare Part D prescriber originals for 2021–2024: 2,979,275,918 bytes and 5,417,311 provider-year records. All four matched their catalog sizes and recorded hashes. The 84-field checks preserved text identifiers and all eleven suppression fields. The originals are not yet published. The failed 2019 request was not repeated. Committed the receipts and progress update in 71546472.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $70.355124.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $68.994679.
 
 **Next action**
 
-Review the 2021–2024 Medicare acquisition receipts and the pending HRSA and ACS handoffs. Continue the paced CDC WONDER and LEHD batches without duplicating active jobs.
+Review the queued offline reconstruction of the four annual address tables. Publish the five staged 2020–2024 originals under Q-030 when the shared Release upload slot is available.
 
 <!-- substancenet-supervisor-status:end -->

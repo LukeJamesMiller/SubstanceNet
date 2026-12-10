@@ -530,5 +530,38 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 16,
+    "completed_utc": "2026-12-10T00:27:57.342147+00:00",
+    "status": "continue",
+    "work_category": "mixed",
+    "source_rows": [
+      18
+    ],
+    "detail": "Verified and staged four CMS Medicare Part D prescriber originals for 2021\u20132024: 2,979,275,918 bytes and 5,417,311 provider-year records. All four matched their catalog sizes and recorded hashes. The 84-field checks preserved text identifiers and all eleven suppression fields. The originals are not yet published. The failed 2019 request was not repeated. Committed the receipts and progress update in 71546472.",
+    "elapsed_seconds": 162.957,
+    "api_calls": 13,
+    "model_cost_usd": 1.3604444,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 500.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 31.0053207,
+      "project_usd": 405.1699561,
+      "remaining_usd": 68.9946793,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
