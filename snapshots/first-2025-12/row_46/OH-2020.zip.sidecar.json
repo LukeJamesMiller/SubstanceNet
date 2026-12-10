@@ -1,0 +1,25 @@
+{
+  "collector": "substancenet deterministic source adapter",
+  "coverage_end": "2020",
+  "coverage_start": "2020",
+  "file_bytes": 33690762,
+  "file_name": "OH-2020.zip",
+  "manual_steps": "none",
+  "native_geography": "reporting agency",
+  "native_time_step": "incident and reporting month",
+  "notes": "Federal Bureau of Investigation, Uniform Crime Reporting Program, Crime Data Explorer. No FBI endorsement. Reporting labels are not publication dates.",
+  "release": "2020",
+  "request": {
+    "key": "nibrs/incident/2020/OH-2020.zip",
+    "method": "GET"
+  },
+  "retrieved_utc": "2026-12-10T14:44:46.296156+00:00",
+  "sha256": "c010ffa9e45414392147eee0631c06d8a625d6dc63301f71e552139f0267acdf",
+  "snapshot": "first-2025-12",
+  "source_address": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=nibrs%2Fincident%2F2020%2FOH-2020.zip",
+  "source_name": "FBI Crime Data Explorer",
+  "source_row": 46,
+  "source_terms_record": "collection_records/fbi-crime/selector-inventory/FINDINGS.md",
+  "status_in_source": "not stated",
+  "terms_acceptance": "No agreement accepted; Q-040"
+}
