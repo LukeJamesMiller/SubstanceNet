@@ -1079,5 +1079,38 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 33,
+    "completed_utc": "2026-12-10T05:14:13.475085+00:00",
+    "status": "continue",
+    "work_category": "integration",
+    "source_rows": [
+      46
+    ],
+    "detail": "Registered the 2025 national FBI Arrest Master File. Four Parquet tables reconstruct all 2,068,408 source lines byte for byte. The row index verified 136 files after the collector provenance was corrected. Ten of 437 study-period data archives are now registered.",
+    "elapsed_seconds": 63.785,
+    "api_calls": 10,
+    "model_cost_usd": 0.9601875,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 650.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 44.0586068,
+      "project_usd": 559.2064514,
+      "remaining_usd": 55.9413932,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
