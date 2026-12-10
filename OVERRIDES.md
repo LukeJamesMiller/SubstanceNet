@@ -601,3 +601,26 @@ solely to publish incremental results.
 
 The coordinator should coordinate production, not perform its
 repetitive operations.
+
+
+### Historical source recovery through public archives
+
+Authorize recovery of historical publisher files through the Wayback
+Machine, DataLumos, Data Rescue Project, and institutional data
+repositories.
+
+Prioritize row 28 using these new leads:
+
+https://doi.org/10.7910/DVN/RT7CIO
+https://doi.org/10.3886/E227006V1
+
+Search the Wayback capture index for both original HRSA download
+URLs and historical URL variants.
+
+Verify actual archived payloads, internal observation dates,
+publisher provenance, completeness, and applicable reuse conditions.
+Distinguish archive capture dates from observation dates.
+
+Apply this recovery approach to other sources with missing historical
+releases. Do not collect duplicate captures of equivalent editions
+solely for comparison.
