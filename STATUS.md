@@ -102,22 +102,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T013227Z-766e1203
-- **Updated (UTC):** 2026-12-10T01:47:49.766803+00:00
-- **Completed work units:** 8
+- **Updated (UTC):** 2026-12-10T01:49:11.534758+00:00
+- **Completed work units:** 9
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 8 includes this checkpoint. Earlier publication operations: 7.
+- **Ordinary work published:** The normal checked publication for unit 9 includes this checkpoint. Earlier publication operations: 8.
 - **Run report path:** results/20261210T013227Z-766e1203.md
-- **Run API estimate:** $10.407876
-- **Project API estimate:** $445.928099
+- **Run API estimate:** $11.524640
+- **Project API estimate:** $447.044862
 
 **Reason**
 
-Closed HUD Point-in-Time counts as Complete with limitations in commit bcb3996c. All 3,486 available reports for 2017–2025 have reconstructed tables covering 669,020 measure cells. The other 14 roster-derived addresses returned HTTP 404; no missing count was treated as zero. The 2016 local predecessor remains unavailable through the tested routes. No owner action is required.
+Staged and verified 48 Census LEHD originals for Oregon, Pennsylvania, Rhode Island and South Carolina in 2020: 200,563,324 compressed bytes and 33,152,083 native block-pair records. Row 56 now has 480 of 600 inventoried 2020 files staged; none are published for that year. The row 47 ACS draft-transfer job was admitted, but its uploads have not yet been verified. No action is required from Luke.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $54.071901.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $52.955138.
 
 **Next action**
 
-Review and integrate finished private production batches. Start the prepared 2016 ACS Summary File draft transfer when a command slot opens.
+Review the ACS draft-transfer receipt when available, integrate finished private jobs, and stage the next 2020 LEHD workplace groups as a production slot opens.
 
 <!-- substancenet-supervisor-status:end -->
