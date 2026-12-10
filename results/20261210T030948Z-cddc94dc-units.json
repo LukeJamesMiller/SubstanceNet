@@ -329,5 +329,39 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 11,
+    "completed_utc": "2026-12-10T03:30:23.330917+00:00",
+    "status": "continue",
+    "work_category": "integration",
+    "source_rows": [
+      47,
+      29
+    ],
+    "detail": "Registered the final 4,758 ACS estimate and margin-of-error pairs for 2012\u20132016. All 6,344 pairs now reconstruct across 52 jurisdictions, and all 3,220 county identifiers match the 2016 Census list. Other ACS editions remain unfinished. Started the seven-quarter CMS Provider of Services transfer; no quarter was counted as collected.",
+    "elapsed_seconds": 90.147,
+    "api_calls": 12,
+    "model_cost_usd": 1.0895241,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 650.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 13.3826722,
+      "project_usd": 502.13203120000003,
+      "remaining_usd": 86.6173278,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

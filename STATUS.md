@@ -121,22 +121,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T030948Z-cddc94dc
-- **Updated (UTC):** 2026-12-10T03:28:49.053684+00:00
-- **Completed work units:** 10
+- **Updated (UTC):** 2026-12-10T03:30:23.330917+00:00
+- **Completed work units:** 11
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 10 includes this checkpoint. Earlier publication operations: 10.
+- **Ordinary work published:** The normal checked publication for unit 11 includes this checkpoint. Earlier publication operations: 11.
 - **Run report path:** results/20261210T030948Z-cddc94dc.md
-- **Run API estimate:** $12.293148
-- **Project API estimate:** $501.042507
+- **Run API estimate:** $13.382672
+- **Project API estimate:** $502.132031
 
 **Reason**
 
-Registered the January 21, 2022 HRSA health center workbook and reconstructed all 66 fields for 15,767 sites, plus its 67-row dictionary. The April 2022 CSV ended early despite HTTP 200; no April observations were registered. Row 28 now has three verified site inventories. No action is required from Luke.
+Registered the final 4,758 ACS estimate and margin-of-error pairs for 2012–2016. All 6,344 pairs now reconstruct across 52 jurisdictions, and all 3,220 county identifiers match the 2016 Census list. Other ACS editions remain unfinished. Started the seven-quarter CMS Provider of Services transfer; no quarter was counted as collected.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $87.706852.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $86.617328.
 
 **Next action**
 
-Review finished production jobs and test the indexed 2023 and 2024 HRSA captures. Verify each file’s internal warehouse date before registering it.
+Verify publication of the ACS tables before reclaiming staging. Review completed production receipts and register only validated outputs.
 
 <!-- substancenet-supervisor-status:end -->
