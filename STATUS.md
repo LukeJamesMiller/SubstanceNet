@@ -144,22 +144,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T035626Z-e35f6cf5
-- **Updated (UTC):** 2026-12-10T05:53:52.273908+00:00
-- **Completed work units:** 58
+- **Updated (UTC):** 2026-12-10T05:55:53.806605+00:00
+- **Completed work units:** 59
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 58 includes this checkpoint. Earlier publication operations: 58.
+- **Ordinary work published:** The normal checked publication for unit 59 includes this checkpoint. Earlier publication operations: 59.
 - **Run report path:** results/20261210T035626Z-e35f6cf5.md
-- **Run API estimate:** $75.927924
-- **Project API estimate:** $591.075769
+- **Run API estimate:** $77.110326
+- **Project API estimate:** $592.258171
 
 **Reason**
 
-Registered 64 American Community Survey tables for 2020–2024, adding 206,208 reconstructed county records. The edition now has 1,177 of 1,199 tables and 3,223,556 county records. Four CMS Provider of Services quarterly originals for Q3 2020 through Q2 2021 passed offline release checks; draft staging was queued, but the files are not yet registered in the snapshot.
+Commit 055f0bf19 registers reconstructed tables for 300 of the 600 published 2020 LEHD originals. All 241,876,499 native block-pair records reconstructed to the Census checksums across 664 Parquet parts. The remaining 300 originals are queued for parsing. Four CMS QIES originals for Q3 2020 through Q2 2021 passed signed-out release checks but are not yet registered. The final 22 ACS tables for 2020–2024 are parsed but not yet registered.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $24.072076.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $22.889674.
 
 **Next action**
 
-Review the final 22 American Community Survey tables and reconcile the complete edition against its catalog. Verify the four CMS draft assets before publication and registration. No action is required from Luke.
+Register the 22 ACS tables, then rebuild the CMS registration bundle against the updated snapshot manifest and verify it before import. No owner action is required.
 
 <!-- substancenet-supervisor-status:end -->

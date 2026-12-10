@@ -1952,5 +1952,40 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 59,
+    "completed_utc": "2026-12-10T05:55:53.806605+00:00",
+    "status": "continue",
+    "work_category": "integration",
+    "source_rows": [
+      29,
+      47,
+      56
+    ],
+    "detail": "Commit 055f0bf19 registers reconstructed tables for 300 of the 600 published 2020 LEHD originals. All 241,876,499 native block-pair records reconstructed to the Census checksums across 664 Parquet parts. The remaining 300 originals are queued for parsing. Four CMS QIES originals for Q3 2020 through Q2 2021 passed signed-out release checks but are not yet registered. The final 22 ACS tables for 2020\u20132024 are parsed but not yet registered.",
+    "elapsed_seconds": 113.451,
+    "api_calls": 10,
+    "model_cost_usd": 1.1824024,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 650.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 77.1103264,
+      "project_usd": 592.258171,
+      "remaining_usd": 22.889673599999995,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
