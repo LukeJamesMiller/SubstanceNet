@@ -763,3 +763,29 @@ Report remaining tasks in terms of missing observations, missing
 products, unfinished processing, or actual access barriers.
 Do not treat inconsequential documentation gaps as unfinished
 collection work.
+
+### Remaining production and representation issues
+
+For large, already-tabular sources, authorize lossless wide-format
+Parquet derived tables rather than mandatory physical expansion
+into long-form records.
+
+Preserve all native fields, values, identifiers, suppression
+markers and provenance. Support long-form output through the
+dataset class. Do not rebuild existing published tables solely
+to change their representation.
+
+Authorize one paced retry of the 2019 Medicare Part D prescriber
+download after the elapsed cooldown. Honor any new throttling.
+
+Continue available CMS Provider of Services collection independently
+of NBER archive recovery.
+
+Remove artificial short transfer deadlines for large deterministic
+downloads. Preserve resumable progress where supported.
+
+Prioritize completing, publishing and reclaiming individual
+ACS and LEHD editions over accumulating unfinished staging data.
+
+Do not investigate pre-2017 QCEW releases when the study-period
+archives are sufficient.
