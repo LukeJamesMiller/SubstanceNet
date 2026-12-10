@@ -1,0 +1,40 @@
+[
+  {
+    "unit": 1,
+    "completed_utc": "2026-12-10T03:58:02.456740+00:00",
+    "status": "continue",
+    "work_category": "mixed",
+    "source_rows": [
+      9,
+      29,
+      35,
+      43,
+      45,
+      56
+    ],
+    "detail": "Merged the interrupted work with origin/main without rewriting history. Applied and published Q-044: Luke accepts the Internet Archive access agreement for SubstanceNet queries; publisher reuse conditions still apply. Verified and published four Eviction Tracking System originals totaling 2,239,651 bytes. Their derived tables reconstruct all 37,292 records. Geographic conflicts remain flagged, and the files are not treated as a national county panel. Offline review also identified 12 surviving CDC WONDER exports for registration. No action is required from Luke.",
+    "elapsed_seconds": 93.995,
+    "api_calls": 28,
+    "model_cost_usd": 1.8736996,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 650.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 1.8736996,
+      "project_usd": 517.0215442,
+      "remaining_usd": 97.69450040000001,
+      "run_reserved_usd": 0.4318,
+      "project_reserved_usd": 0.4318
+    }
+  }
+]

@@ -124,20 +124,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T035626Z-e35f6cf5
-- **Updated (UTC):** 2026-12-10T03:56:28.453148+00:00
-- **Completed work units:** 0
+- **Updated (UTC):** 2026-12-10T03:58:02.456740+00:00
+- **Completed work units:** 1
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** No publication has been attempted in this run yet.
+- **Ordinary work published:** The normal checked publication for unit 1 includes this checkpoint. Earlier publication operations: 1.
 - **Run report path:** results/20261210T035626Z-e35f6cf5.md
-- **Run API estimate:** $0.000000
-- **Project API estimate:** $515.147845
+- **Run API estimate:** $1.873700
+- **Project API estimate:** $517.021544
 
 **Reason**
 
-The manually initiated supervisor run is active.
+Merged the interrupted work with origin/main without rewriting history. Applied and published Q-044: Luke accepts the Internet Archive access agreement for SubstanceNet queries; publisher reuse conditions still apply. Verified and published four Eviction Tracking System originals totaling 2,239,651 bytes. Their derived tables reconstruct all 37,292 records. Geographic conflicts remain flagged, and the files are not treated as a national county panel. Offline review also identified 12 surviving CDC WONDER exports for registration. No action is required from Luke.
+
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $97.694500.
 
 **Next action**
 
-See the project progress below and the current run report.
+Verify and register the staged 2023 QCEW archive and the 12 WONDER exports without redownloading them. Review the HUD archive test, CMS release preparation and LEHD parsing results as they finish.
 
 <!-- substancenet-supervisor-status:end -->
