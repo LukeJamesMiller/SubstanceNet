@@ -243,8 +243,10 @@ def parse_wonder_records(content, sidecar, filename):
             flag = "provisional" if status == "provisional" else "observed"
         else:
             raise ValueError("Unexpected WONDER death marker or small released count")
-        if any(record[field] != "Not Applicable" for field in measures[1:]):
-            raise ValueError("Unexpected monthly rate or denominator")
+        for field in measures[1:]:
+            if record[field] not in ("Not Applicable", "Not Available"):
+                raise ValueError(f"Unexpected monthly rate or denominator in {Path(filename).name}: "
+                                 f"field={field}, county={county}, month={month}")
         counts[flag] += 1
         counts["zero_deaths"] += deaths == "0"
         record["Deaths flag"] = flag

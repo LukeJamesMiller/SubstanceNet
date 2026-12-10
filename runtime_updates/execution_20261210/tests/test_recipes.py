@@ -23,17 +23,23 @@ except ImportError:
     arrow = compute = parquet = None
 
 
-def wonder_export(deaths=("0", "Suppressed")):
+WONDER_MONTHLY_RATE_AND_POPULATION_FIELDS = [
+    "Population", "Crude Rate", "Crude Rate Lower 95% Confidence Interval",
+    "Crude Rate Upper 95% Confidence Interval"]
+
+
+def wonder_export(deaths=("0", "Suppressed"), *, monthly_values=None, year=2018, first_month=1,
+                  county_name="Autauga County, AL", county_code="01001"):
     fields = ["Notes", "Residence County (without Puerto Rico)",
               "Residence County (without Puerto Rico) Code", "Month", "Month Code",
-              "Deaths", "Population", "Crude Rate", "Crude Rate Lower 95% Confidence Interval",
-              "Crude Rate Upper 95% Confidence Interval"]
+              "Deaths"] + WONDER_MONTHLY_RATE_AND_POPULATION_FIELDS
     text = io.StringIO()
     writer = csv.writer(text, delimiter="\t", lineterminator="\n")
     writer.writerow(fields)
-    for month, death in enumerate(deaths, 1):
-        writer.writerow(["", "Autauga County, AL", "01001", f"2018/{month:02}", f"2018/{month:02}",
-                         death, "Not Applicable", "Not Applicable", "Not Applicable", "Not Applicable"])
+    for month, death in enumerate(deaths, first_month):
+        values = monthly_values[month - first_month] if monthly_values is not None else ["Not Applicable"] * 4
+        writer.writerow(["", county_name, county_code, f"{year}/{month:02}", f"{year}/{month:02}",
+                         death, *values])
     text.write('"---"\nSuggested Citation:\nCaveats:\nQuery Parameters:\n')
     return text.getvalue().encode()
 
@@ -60,6 +66,45 @@ class RecipeTests(unittest.TestCase):
         self.assertEqual(counts["zero_deaths"], 1)
         with self.assertRaises(ValueError):
             pipeline.parse_wonder_records(wonder_export(("3",)), metadata, "D176-2018-heroin-monthly-01.tsv")
+
+    def test_wonder_monthly_markers_preserve_source_values_and_death_flags(self):
+        monthly_values = [
+            ["Not Available"] * 4,
+            ["Not Applicable"] * 4,
+            ["Not Available", "Not Applicable", "Not Available", "Not Applicable"]]
+        content = wonder_export(("0", "Suppressed", "Not Available"), monthly_values=monthly_values,
+                                year=2022, first_month=8, county_name="Middlesex County, CT", county_code="09007")
+        for status in ("final", "provisional"):
+            with self.subTest(status=status):
+                metadata = dict(coverage_start="2022-08", coverage_end="2022-10",
+                                native_time_step="monthly", status_in_source=status)
+                rows, counts = pipeline.parse_wonder_records(content, metadata, "D176-2022-any-opioid-monthly-07.tsv")
+                self.assertEqual([r["Deaths"] for r in rows], ["0", "Suppressed", "Not Available"])
+                observed_flag = "observed" if status == "final" else "provisional"
+                self.assertEqual([r["Deaths flag"] for r in rows],
+                                 [observed_flag, "suppressed_by_source", "unavailable_in_source"])
+                self.assertEqual(counts, {observed_flag: 1, "suppressed_by_source": 1,
+                                         "unavailable_in_source": 1, "zero_deaths": 1})
+                self.assertEqual([[r[field] for field in WONDER_MONTHLY_RATE_AND_POPULATION_FIELDS]
+                                  for r in rows], monthly_values)
+
+    def test_wonder_unexpected_monthly_values_identify_the_source_cell(self):
+        metadata = dict(coverage_start="2022-08", coverage_end="2022-08",
+                        native_time_step="monthly", status_in_source="final")
+        filename = "D176-2022-any-opioid-monthly-07.tsv"
+        for index, field in enumerate(WONDER_MONTHLY_RATE_AND_POPULATION_FIELDS):
+            for unexpected in ("0", "12.5", "Suppressed", "Unavailable", "not available", "Not Available ",
+                               "", "https://user:secret@example.invalid"):
+                with self.subTest(field=field, value=unexpected):
+                    monthly_values = ["Not Applicable"] * 4
+                    monthly_values[index] = unexpected
+                    content = wonder_export(("0",), monthly_values=[monthly_values], year=2022, first_month=8,
+                                            county_name="Middlesex County, CT", county_code="09007")
+                    with self.assertRaises(ValueError) as raised:
+                        pipeline.parse_wonder_records(content, metadata, filename)
+                    self.assertEqual(str(raised.exception),
+                                     f"Unexpected monthly rate or denominator in {filename}: "
+                                     f"field={field}, county=09007, month=2022-08")
 
     def test_incremental_registration_does_not_audit_other_sources(self):
         work = self.base / "work"
@@ -293,22 +338,40 @@ class RecipeTests(unittest.TestCase):
     def test_wonder_parquet_completion_reuses_receipt(self):
         row = self.snap / "row_09"
         row.mkdir()
-        name = "D176-2018-heroin-monthly-01.tsv"
+        name = "D176-2022-any-opioid-monthly-07.tsv"
         source = row / name
-        source.write_bytes(wonder_export())
+        monthly_values = [["Not Applicable"] * 4, ["Not Available"] * 4]
+        source.write_bytes(wonder_export(("Suppressed", "0"), monthly_values=monthly_values,
+                                        year=2022, first_month=7, county_name="Middlesex County, CT", county_code="09007"))
         sidecar = dict(sha256=pipeline.digest(source), file_bytes=source.stat().st_size,
-                       coverage_start="2018-01", coverage_end="2018-02", native_time_step="monthly",
+                       coverage_start="2022-07", coverage_end="2022-08", native_time_step="monthly",
                        status_in_source="final", release="D176 final")
         pipeline.save(source.with_suffix(".tsv.sidecar.json"), sidecar)
         pipeline.save(row / "manifest.json", {"files": {name: sidecar["sha256"]}})
         work = self.base / "wonder"
         work.mkdir()
-        args = SimpleNamespace(repo=self.repo, snapshot=self.snapshot, workspace=work, year="2018")
+        args = SimpleNamespace(repo=self.repo, snapshot=self.snapshot, workspace=work, year="2022")
         pipeline.wonder(args)
-        with patch.object(pipeline, "parse_wonder_records", side_effect=AssertionError("should reuse")):
+        target = work / "tables" / (source.stem + ".parquet")
+        receipt_path = target.with_suffix(".json")
+        original_table = parquet.read_table(target)
+        original_receipt = receipt_path.read_bytes()
+        original_table_identity = pipeline.stat_identity(target)
+        self.assertEqual(original_table["Deaths"].to_pylist(), ["Suppressed", "0"])
+        self.assertEqual(original_table["Deaths flag"].to_pylist(), ["suppressed_by_source", "observed"])
+        self.assertEqual(original_table["Residence County (without Puerto Rico) Code"].to_pylist(), ["09007"] * 2)
+        self.assertEqual(original_table["Month Code"].to_pylist(), ["2022/07", "2022/08"])
+        for field in WONDER_MONTHLY_RATE_AND_POPULATION_FIELDS:
+            self.assertEqual(original_table[field].type, arrow.string())
+            self.assertEqual(original_table[field].to_pylist(), ["Not Applicable", "Not Available"])
+        self.assertEqual(pipeline.read(receipt_path)["death_flags"],
+                         {"observed": 1, "suppressed_by_source": 1, "zero_deaths": 1})
+        with patch.object(pipeline, "parse_wonder_records", side_effect=AssertionError("should reuse")), \
+             patch.object(parquet, "write_table", side_effect=AssertionError("should reuse")):
             pipeline.wonder(args)
-        table = parquet.read_table(work / "tables" / (source.stem + ".parquet"))
-        self.assertEqual(table["Deaths"].to_pylist(), ["0", "Suppressed"])
+        self.assertTrue(parquet.read_table(target).equals(original_table, check_metadata=True))
+        self.assertEqual(pipeline.stat_identity(target), original_table_identity)
+        self.assertEqual(receipt_path.read_bytes(), original_receipt)
 
 
 if __name__ == "__main__":

@@ -1,12 +1,22 @@
 # Execution update validation
 
-Date: December 10, 2026.
+Date: December 10, 2026. Version: `2026-12-execution-2`.
 
 ## Result
 
-**110 offline tests passed.** The complete output is in `TEST_RESULTS.txt` at the package root. Tests ran with Python 3.12 and PyArrow 20.0.0.
+**151 offline tests passed.** The complete output is in `TEST_RESULTS.txt` at the package root. Tests ran with Python 3.12 and PyArrow 20.0.0.
 
 The tests use temporary repositories, temporary copies of the existing budget ledger implementation, fixture files, virtual browser pages and mocked API responses. No paid model requests, live CDC queries, bulk publisher transfers or GitHub Release writes were made during testing.
+
+## Repair regression checks
+
+- Both real failing WONDER exports (2022 July–August and 2023 September–October) parsed all 6,284 rows each and preserved their source fields through Parquet write/read. Middlesex County, CT (August 2022), and Tolland County, CT (October 2023), use `Not Available` for population, rate and confidence intervals.
+- The source fixture preserves `Not Applicable`, `Not Available`, zero counts and suppression separately. Unexpected contents still raise a contextual error.
+- Repairs start while an independent private task is active and queued work remains. Checkout mutation and publication are excluded during repair.
+- Restart preserves 98 successful task receipts. Only the WONDER parsing recipe revision changes in this update.
+- Unchanged failures, unsuccessful repairs, uncommitted corrections and false completion claims do not trigger command retries.
+- Shared causes are deduplicated across batches and launches; the three-packet limit, disabled-model gates, transport holds and changed-revision eligibility are covered.
+- Unselected failure causes remain eligible after another packet, including when no private commands are active.
 
 ## Covered behavior
 
@@ -28,7 +38,7 @@ The tests use temporary repositories, temporary copies of the existing budget le
 
 ## Queue verification
 
-The source plan was built against the fetched current SubstanceNet inventories and manifests. It validated **998 executable tasks**, counting preparation and registration separately. This is a queue count, not a count of completed sources or actual publisher requests. Source counts remain based on manifests and approved inventories.
+The original execution source plan was built against the fetched SubstanceNet inventories and manifests. It validated **998 executable tasks**, counting preparation and registration separately. This is a queue count, not a count of completed sources or actual publisher requests. Source counts remain based on manifests and approved inventories.
 
 The remaining static limitations are the CMS January 2025 catalog/filename conflict, saved FCC coverage ending June 2021, and the lack of a 2025 ACS edition in the saved inventory. The unneeded 2015 ACS staging is retained.
 

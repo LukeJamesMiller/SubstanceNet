@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Execute SubstanceNet work without a paid coordinator.
 
-Only missing implementation and one bounded repair session can call Sol.
+Only missing implementation and bounded event-driven repairs can call Sol.
 Collection, waiting, checkpoints, publication and status are deterministic.
 """
 from __future__ import annotations
@@ -23,6 +23,7 @@ import uuid
 
 from substancenet_execution_publication import GitPublication
 from substancenet_execution_progress import counts as collection_counts, outstanding_followup, refresh_progress
+from substancenet_execution_repairs import RepairPolicy
 from substancenet_execution_state import VERSION, EventLog, atomic_json, canonical_repository_identity, read_spending, redact, state_path, utc_now
 from substancenet_workflows import WorkflowExecutor, validate_plan
 
@@ -190,6 +191,31 @@ def load_plans(arguments, repository, work_root):
     return combined
 
 
+def merge_repaired_plan(current, reloaded):
+    """Adopt committed corrections without replacing active or finished work."""
+    if current.get("id") != reloaded.get("id"):
+        raise ValueError("A repair cannot replace the execution plan identity.")
+    candidates = {task["id"]: task for task in reloaded["tasks"]}
+    states = current.get("execution_states", {})
+    repaired, changed = [], []
+    for task in current["tasks"]:
+        updated = dict(task)
+        candidate = candidates.get(task["id"])
+        if candidate and states.get(task["id"]) in {"failed", "pending", "blocked"}:
+            for key in ("argv", "revision", "timeout_seconds"):
+                if key in candidate:
+                    updated[key] = candidate[key]
+            if updated != task:
+                changed.append(task["id"])
+        repaired.append(updated)
+    if not changed:
+        return None
+    result = {key: value for key, value in current.items() if key != "execution_states"}
+    result["tasks"] = repaired
+    validate_plan(result)
+    return result
+
+
 def owner_instructions(repository):
     path = repository / "OVERRIDES.md"
     return path.read_text() if path.exists() else "No local OVERRIDES.md found. Follow the explicitly provided owner task."
@@ -352,6 +378,11 @@ def print_execution_status(value, json_console=False):
              "Publication: " + str(value.get("publication", {}).get("state", "no checkpoint recorded")),
              "Updated (UTC): " + str(activity.get("time") or summary.get("updated_utc") or value.get("updated_utc") or active.get("started_utc", "unknown")),
              "Log: " + str(active.get("log_path", "execution run reports are in the runtime state directory"))]
+    repair = active.get("repair", value.get("repair", {}))
+    if repair:
+        lines.insert(6, "Repairs: " + str(repair.get("state", "available")) +
+                     f"; packets {repair.get('packets_started', 0)}/{repair.get('max_packets', 3)}" +
+                     ("; " + str(repair["message"])[:220] if repair.get("message") else ""))
     interesting = [record for record in summary.get("tasks", []) if record.get("state") in {"running", "failed", "blocked", "interrupted"}]
     interesting.sort(key=lambda item: 0 if item.get("state") == "running" else 1)
     for item in interesting[:5]:
@@ -394,6 +425,7 @@ def main(argv=None):
     deadline = time.monotonic() + arguments.minutes * 60
     publisher = GitPublication(repository, state_directory, logger, deadline, stop_event, enabled=not arguments.no_publish, publish_every=arguments.publish_every)
     worker = None
+    repair_policy = None
     results = []
     summary = {"state": "not_started", "counts": {}, "tasks": []}
     plan = {"tasks": [], "gaps": []}
@@ -436,6 +468,11 @@ def main(argv=None):
                                    budget_usd=0 if arguments.no_development else arguments.budget_usd,
                                    project_budget_usd=arguments.project_budget_usd, max_calls=arguments.max_model_calls,
                                    effort=arguments.reasoning_effort)
+        repair_policy = RepairPolicy(state_directory, run_id, logger,
+                                     retry_development=arguments.retry_development)
+        active_record["repair"] = {**repair_policy.summary(),
+                                  "state": "disabled" if arguments.no_development or arguments.budget_usd == 0 or arguments.max_model_calls == 0 else "available"}
+        atomic_json(active_path, active_record)
         instructions = owner_instructions(repository)
 
         def develop(identifier, task, context, calls):
@@ -444,7 +481,7 @@ def main(argv=None):
             result = worker.develop(identifier, instructions + "\n\nCURRENT TASK:\n" + task, context,
                                     max_calls=calls, force=arguments.retry_development)
             results.append(result)
-            if result.get("state") == "complete" and result.get("changed_paths"):
+            if result.get("state") == "complete" and result.get("changed_paths") and not result.get("reused"):
                 try:
                     publisher.checkpoint(result["changed_paths"], "implement " + identifier, force=True)
                 except Exception as publication_error:
@@ -506,22 +543,114 @@ def main(argv=None):
             reclaim_completed_packages(publication)
             return publication
 
+        def repair_failed_tasks(failures, current_plan):
+            """One event-triggered packet while private tasks continue running."""
+            nonlocal plan
+
+            def report_repair(state=None, message=None):
+                detail = repair_policy.summary()
+                if state is not None:
+                    detail["state"] = state
+                if message is not None:
+                    detail["message"] = message
+                active_record["repair"] = detail
+                atomic_json(active_path, active_record)
+
+            def adopt(candidate):
+                nonlocal plan
+                revised = merge_repaired_plan(current_plan, candidate)
+                if revised is not None:
+                    plan = revised
+                    atomic_json(control / "plan.json", plan)
+                return revised
+
+            def acknowledge(revised, handled_ids):
+                # A packet can cover fewer causes than the current failure
+                # cohort. Explicit acknowledgement leaves the other causes
+                # eligible for the next bounded packet without a fresh error.
+                return {**(revised if revised is not None else current_plan),
+                        "repair_handled_task_ids": sorted(set(handled_ids))}
+
+            # A correction committed during an earlier packet may also apply
+            # to a task which was already running then and has since failed.
+            # Loading that small control file is deterministic, not another
+            # development request or a repeat inventory scan.
+            overrides_path = repository / "execution/task_overrides.json"
+            if overrides_path.exists():
+                overrides, reason = committed_document(repository, overrides_path)
+                if not reason:
+                    try:
+                        revised = adopt(apply_task_overrides(current_plan, overrides))
+                    except (ValueError, TypeError, KeyError) as invalid_override:
+                        logger("repair_override_held", message=redact(invalid_override))
+                    else:
+                        if revised is not None:
+                            report_repair("applied", "Applied an existing committed correction without a model call.")
+                            original = {task["id"]: task for task in current_plan["tasks"]}
+                            changed = {task["id"] for task in revised["tasks"] if task != original[task["id"]]}
+                            return acknowledge(revised, [item["id"] for item in failures if item["id"] in changed])
+            if arguments.no_development or arguments.budget_usd == 0 or arguments.max_model_calls == 0:
+                report_repair("disabled", "Model repairs disabled; independent executable work continues.")
+                return None
+            if stop_event.is_set() or time.monotonic() >= deadline:
+                report_repair("stopped", "No repair started after the stop request or run deadline.")
+                return None
+            allowance = worker.totals()
+            if allowance.get("model_calls", 0) >= arguments.max_model_calls or allowance.get("remaining_usd", arguments.budget_usd) <= 0:
+                report_repair("exhausted", "The shared model allowance is exhausted; independent work continues.")
+                return None
+            if not os.environ.get("OPENAI_API_KEY"):
+                report_repair("unavailable", "OPENAI_API_KEY is unavailable; independent executable work continues.")
+                return None
+            packet = repair_policy.select(failures, current_plan)
+            report_repair()
+            if packet is None:
+                return None
+            active_record["phase"] = "repair"
+            report_repair("repairing", "Repairing a grouped failure while private tasks continue.")
+            logger("repair_started", description=packet["identifier"],
+                   message="Bounded repair started; independent private commands continue; repository registration is paused.")
+            try:
+                context = {**packet["context"], "plan_path": str(control / "plan.json"),
+                           "schema": development_context(repository, current_plan, work_root)["plan_schema"]}
+                repair = develop(packet["identifier"],
+                    "Repair the identified executable failure family using the local logs and relevant code. "
+                    "Private source commands are running concurrently. Write NEW repository-local collector or wrapper files; "
+                    "do not edit any existing entrypoint or helper that an active command can read. "
+                    "Do not run production downloads, uploads or polling inside the model loop. Run a focused offline test. "
+                    "Add or merge execution/task_overrides.json using {version:1,tasks:{FULL_NAMESPACED_TASK_ID:"
+                    "{argv:[corrected command arguments],revision:new explicit revision,timeout_seconds:optional limit}}}. "
+                    "Apply the tested correction to matching failed and unstarted sibling tasks when the same cause applies. "
+                    "An override may also be recorded for an active sibling, but the runtime will defer its use until that "
+                    "command finishes; never stop or replace active work. Preserve IDs, dependencies, outputs, resources, "
+                    "scientific scope and all successful receipts. Do not create unrelated plans or cleanup work. "
+                    "Only committed changed command definitions are eligible for retry. Unchanged failures remain held.",
+                    context, 12)
+                revised = None
+                if repair and repair.get("state") == "complete":
+                    revised = adopt(load_plans(arguments, repository, work_root))
+                state = "repaired" if revised is not None else "unchanged" if repair and repair.get("state") == "complete" else (repair or {}).get("state", "unavailable")
+                repair_policy.finish(packet, state, (repair or {}).get("summary", "No changed executable correction was accepted."))
+                report_repair()
+                logger("repair_finished", description=packet["identifier"],
+                       message="Tested committed corrections queued; successful work is retained." if revised is not None else
+                       "No executable correction accepted; unchanged failures remain held and independent work continues.")
+                return acknowledge(revised, packet["handled_failure_ids"])
+            except Exception as repair_error:
+                repair_policy.finish(packet, "failed", redact(repair_error))
+                report_repair()
+                logger("repair_failed", message=redact(f"{type(repair_error).__name__}: {repair_error}"))
+                return acknowledge(None, packet["handled_failure_ids"])
+            finally:
+                active_record["phase"] = "execution"
+                atomic_json(active_path, active_record)
+
         if plan["tasks"]:
             executor = WorkflowExecutor(repository, state_directory, work_root, logger, deadline, stop_event,
                                         workers=arguments.workers, reserve_bytes=int(arguments.reserve_gb * 1_000_000_000),
-                                        retry_failed=arguments.retry_failed, on_success=successful_task)
+                                        retry_failed=arguments.retry_failed, on_success=successful_task,
+                                        on_failure=repair_failed_tasks)
             summary = executor.run(plan)
-            failed = [item for item in summary["tasks"] if item["state"] == "failed"]
-            if failed and not stop_event.is_set() and time.monotonic() < deadline:
-                fingerprint = hashlib.sha256(json.dumps([(item["id"], item.get("fingerprint"), item.get("message")) for item in failed], sort_keys=True).encode()).hexdigest()[:12]
-                repair = develop("repair-" + fingerprint, "Repair the specific failed executable workflows using their local logs and code. Do not retry downloads or execute production in the model loop. Change code or plan only for a concrete cause. Run a small offline test. Builtin runtime adapters are read-only: write a corrected repository-local script under collectors, preserving the existing input/output contract. Add or update execution/task_overrides.json using {version:1,tasks:{FULL_NAMESPACED_FAILED_TASK_ID:{argv:[corrected command arguments],revision:new explicit revision,timeout_seconds:optional limit}}}. Only argv, revision and timeout_seconds may change in an override; preserve task ids, dependencies, resource locks, checkout declaration and outputs. Merge existing override entries. The completed tested edits will be committed before the repaired plan is reloaded. For repository-local plans, increment the affected revision. No other cleanup or investigation.",
-                                 {"failed_tasks": failed, "plan_path": str(control / "plan.json"), "schema": development_context(repository, plan, work_root)["plan_schema"]}, 12)
-                if repair and repair.get("state") == "complete":
-                    plan = load_plans(arguments, repository, work_root)
-                    executor = WorkflowExecutor(repository, state_directory, work_root, logger, deadline, stop_event,
-                                                workers=arguments.workers, reserve_bytes=int(arguments.reserve_gb * 1_000_000_000),
-                                                retry_failed=True, on_success=successful_task)
-                    summary = executor.run(plan)
             # A crash between computation and its callback can leave a success
             # receipt without a checkpoint. Retry publication, never processing.
             by_id = {task["id"]: task for task in plan["tasks"]}
@@ -546,7 +675,8 @@ def main(argv=None):
             model_totals = worker.totals() if worker else {"run_usd": 0.0, **read_spending(state_directory)}
             report = {"version": VERSION, "run_id": run_id, "updated_utc": utc_now(), "summary": summary,
                       "model": model_totals, "development": results, "gaps": plan.get("gaps", []),
-                      "routine_model_calls": 0, "error": error}
+                      "routine_model_calls": 0, "error": error,
+                      "repair": active_record.get("repair", {})}
             atomic_json(control / "latest.json", report)
             atomic_json(control / (run_id + ".json"), report)
             if started:

@@ -14,6 +14,7 @@ import re
 import sys
 
 RECIPE_REVISION = "2026-12-deterministic-1"
+WONDER_MONTHLY_REVISION = "2026-12-wonder-monthly-markers-2"
 SNAPSHOT = "first-2025-12"
 LEHD_NAME = re.compile(r"([a-z]{2})_od_(aux|main)_(JT0[0-5])_([0-9]{4})\.csv\.gz")
 
@@ -138,7 +139,7 @@ def build_plan(repository, work_root, runtime_directory, snapshot=SNAPSHOT,
     tasks, gaps, publications = [], [], {}
 
     def task(identifier, description, action, extra=(), *, dependencies=(), resources=(),
-             writes=False, timeout=7200, reserve=100_000_000):
+             writes=False, timeout=7200, reserve=100_000_000, revision=RECIPE_REVISION):
         directory = workspace / identifier
         directory.mkdir(parents=True, exist_ok=True)
         item = dict(id=identifier, description=description,
@@ -146,7 +147,7 @@ def build_plan(repository, work_root, runtime_directory, snapshot=SNAPSHOT,
                           "--snapshot", snapshot, "--workspace", str(directory), *map(str, extra)],
                     cwd=str(directory), dependencies=list(dependencies), resources=list(resources),
                     writes_checkout=writes, timeout_seconds=timeout, resumable=True,
-                    reserve_bytes=reserve, revision=RECIPE_REVISION,
+                    reserve_bytes=reserve, revision=revision,
                     outputs=["complete.json"])
         tasks.append(item)
         return directory
@@ -169,7 +170,7 @@ def build_plan(repository, work_root, runtime_directory, snapshot=SNAPSHOT,
         identifier = f"wonder-monthly-{year}"
         directory = task(identifier, f"Parse {len(names)} remaining WONDER monthly exports for {year}",
                          "wonder", ["--year", year], resources=[f"wonder-parser-{year}"],
-                         timeout=7200, reserve=500_000_000)
+                         timeout=7200, reserve=500_000_000, revision=WONDER_MONTHLY_REVISION)
         integrate(identifier + "-register", "row_09", directory / "package", [identifier])
     wonder_plan = _read(repository / "collection_records/wonder/job-plan.json", {})
     jobs = wonder_plan.get("jobs", []) if isinstance(wonder_plan, dict) else []

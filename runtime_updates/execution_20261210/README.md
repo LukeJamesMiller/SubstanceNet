@@ -1,8 +1,29 @@
 # SubstanceNet execution update
 
-Version: `2026-12-execution-1`
+Version: `2026-12-execution-2`
 
 This update replaces the paid coordinator loop for routine work with a deterministic queue. It targets the existing `first-2025-12` snapshot and Droplet layout.
+
+## Repair update
+
+This version fixes the WONDER monthly parser and starts bounded repairs during execution instead of waiting for the entire queue to finish.
+
+- Monthly population, rate and confidence-interval fields preserve both `Not Applicable` and `Not Available`. Death counts, zero counts and suppression markers remain unchanged.
+- Only the WONDER monthly parser recipe revision changes. Existing successful task receipts remain usable; the corrected failed monthly batches and their dependent registrations become eligible automatically. A blanket `--retry-failed` is not required for this fix.
+- New failures and saved failures are considered before further queued work launches. A repair starts when no repository-writing command is active. Already-running private downloads/processes continue; new dispatch and repository registration wait for the bounded repair callback.
+- Shared failures are grouped. At most three repair packets run per launch, with at most twelve model calls each, within the existing total call and spending limits. Unchanged failure causes are recorded across launches and are not repeatedly billed. Access denials and publisher cooldowns remain recorded holds.
+- A successful repair must yield a tested, committed change to an executable command definition. Only corrected failed or unstarted tasks are rescheduled. Active and successful task definitions remain unchanged.
+
+To update an already-running execution runtime, request a stop from another Droplet terminal:
+
+```bash
+~/substancenet-runtime/.venv/bin/python \
+  ~/substancenet-runtime/substancenet_run.py \
+  --repo ~/SubstanceNet \
+  --stop
+```
+
+Wait for the running terminal to return to its prompt, then use the installation commands below. The installer checks the shared run lock. This update does not change the running process until it is stopped, installed and restarted.
 
 ## Install on the Droplet
 
@@ -68,7 +89,7 @@ Use the existing environment. The update reuses `SUBSTANCENET_RELEASE_TOKEN`, `G
 | Validation | Schema, identifiers, counts, units, flags and provenance. No byte reconstruction or exhaustive cell comparisons. |
 | Models | Bounded direct Sol implementation/debugging; no Astra coordinator. |
 | Publication | Scoped commits, pushes after ten integration checkpoints, and a final flush. |
-| Failure | Independent work continues; push failure does not repeat processing. |
+| Failure | Bounded repair is triggered during execution; existing private work continues and unchanged failures stay held. Push failure does not repeat processing. |
 | Restart | Durable receipts skip successful work. |
 | Storage | Recorded redundant copies are removed after confirmed publication. |
 
@@ -89,7 +110,7 @@ The final-collection override closes exhausted historical investigations with li
 
 ## Model work and construction
 
-The default is at most 40 model calls per manually launched run, also bounded by spending. Individual work packets have smaller limits. Sol must produce code or a plan and pass a focused offline test. Incomplete edits are preserved privately and pre-attempt source is restored. Unchanged failed packets are not repeatedly billed on every launch.
+The default is at most 40 model calls per manually launched run, also bounded by spending. All implementation and repair packets share that allowance and the original run deadline. Individual work packets have smaller limits. Sol must produce code or a plan and pass a focused offline test. Incomplete edits are preserved privately and pre-attempt source is restored. Unchanged failed packets are not repeatedly billed on every launch. The terminal and `--status` report whether repairs are available, active, disabled, held or exhausted.
 
 Construction begins against the available snapshot. Its handoff must name tested files containing the `SubstanceNet` class; a note alone does not count. Scientific choices remain explicit parameters. This package does not claim the full dataset class is already complete.
 
@@ -127,7 +148,7 @@ That invocation then executes the queue. Owner rulings remain in `OVERRIDES.md` 
 
 ## Repairs and validation
 
-Built-in task repairs use repository-local scripts and a committed `execution/task_overrides.json`. It can replace a task's argument list, revision and timeout while retaining its stable ID, dependencies, locks and outputs. Additional workflows belong in committed `execution/plans/*.json`. An explicit `--plan PATH` can supply an operator-selected local plan.
+Built-in task repairs use new repository-local scripts and a committed `execution/task_overrides.json`. Existing code used by active commands must not be edited during repair. An override can replace a failed or unstarted task's argument list, revision and timeout while retaining its stable ID, dependencies, locks and outputs. An override recorded for an active sibling is deferred until that command ends; a successful command is retained. A pending Git push does not prevent use of a locally committed correction. Additional workflows belong in committed `execution/plans/*.json`. An explicit `--plan PATH` can supply an operator-selected local plan.
 
 Tests use temporary Git repositories and ledgers, fixture data, mocked API responses and virtual browser pages. The source tests use PyArrow 20. No paid API probe, live CDC query, bulk publisher transfer or Droplet installation was performed. Live source changes can still cause a schema or access failure; the runtime records it and continues independent work.
 

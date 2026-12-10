@@ -22,7 +22,7 @@ import tempfile
 from urllib.parse import urlsplit
 import uuid
 
-VERSION = "2026-12-execution-1"
+VERSION = "2026-12-execution-2"
 MANIFEST_NAME = "EXECUTION_UPDATE_MANIFEST.json"
 PRESERVED_MODULES = {
     "substancenet_supervisor.py", "substancenet_production.py",

@@ -10,6 +10,7 @@ from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from datetime import datetime, timezone
 from pathlib import Path
 import codecs
+import copy
 import hashlib
 import json
 import math
@@ -136,9 +137,20 @@ def validate_plan(plan):
 
 
 class WorkflowExecutor:
+    """Run reviewed tasks, optionally offering failure events to a repair callback.
+
+    ``on_failure(failures, plan)`` may return a revised full plan or ``None``.
+    The plan includes an ``execution_states`` snapshot. Repairs are synchronous
+    in the coordinator; private commands continue while checkout writes pause.
+    Returned plans may acknowledge selected failures with a top-level
+    ``repair_handled_task_ids`` list; other failure events remain eligible.
+    The caller owns repair/model budgets and repeated-cause policy.
+    """
+
     def __init__(self, repository, state_directory, work_root, logger=None,
                  deadline=None, stop_event=None, workers=3,
-                 reserve_bytes=5_000_000_000, retry_failed=False, on_success=None):
+                 reserve_bytes=5_000_000_000, retry_failed=False, on_success=None,
+                 on_failure=None):
         if type(workers) is not int or not 1 <= workers <= 16:
             raise ValueError("workers must be 1–16.")
         self.repository = Path(repository).resolve()
@@ -154,7 +166,9 @@ class WorkflowExecutor:
         self.stop_event = stop_event or threading.Event()
         self.workers, self.reserve_bytes, self.retry_failed = workers, reserve_bytes, retry_failed
         self.on_success = on_success
+        self.on_failure = on_failure
         self.lock = threading.RLock()
+        self.checkout_lock = threading.RLock()
         self.secrets = sorted({value for name, value in os.environ.items()
                                if len(value) >= 8 and any(word in name.upper() for word in ("TOKEN", "SECRET", "PASSWORD", "API_KEY"))}, key=len, reverse=True)
         self.records = {}
@@ -362,6 +376,12 @@ class WorkflowExecutor:
                 "interrupted": interrupted, "log_file": str(log_path)}
 
     def _execute(self, task):
+        if "repository-checkout" in task["resources"]:
+            with self.checkout_lock:
+                return self._execute_task(task)
+        return self._execute_task(task)
+
+    def _execute_task(self, task):
         identifier = task["id"]
         record = self.records[identifier]
         record.update(state="running", started_utc=_utc(), message="")
@@ -399,8 +419,9 @@ class WorkflowExecutor:
                     record["publication_pending"] = True
                     self._save(identifier)
                     try:
-                        publication = self.on_success(task, dict(record))
-                        self.record_publication(identifier, publication)
+                        with self.checkout_lock:
+                            publication = self.on_success(task, dict(record))
+                            self.record_publication(identifier, publication)
                     except Exception as error:
                         record["publication_error"] = self.redact(f"{type(error).__name__}: {error}")
                         self._log("workflow_publication_pending", task_id=identifier, message=record["publication_error"])
@@ -414,8 +435,111 @@ class WorkflowExecutor:
             self._log("workflow_finished", task_id=identifier, state=record["state"], message=record.get("message", "")[-500:])
         return record
 
+    def _adopt_repair(self, tasks, revised_plan, active_ids):
+        """Revise queued/failed commands without disturbing active or finished work."""
+        revised_tasks = validate_plan(copy.deepcopy(revised_plan))
+        previous = {task["id"]: task for task in tasks}
+        revised = {task["id"]: task for task in revised_tasks}
+        if revised_plan["id"] != self.plan_id or revised.keys() != previous.keys():
+            raise ValueError("Repair must preserve the plan and all task ids.")
+        allowed = {"argv", "revision", "timeout_seconds"}
+        changed = set()
+        for identifier, task in previous.items():
+            candidate = revised[identifier]
+            differences = {key for key in task if task[key] != candidate[key]}
+            if differences and (identifier in active_ids or self.records[identifier]["state"] not in {"failed", "pending", "blocked"} or differences - allowed):
+                raise ValueError(f"{identifier}: repair may change only argv, revision and timeout_seconds of failed or queued tasks.")
+            if differences:
+                changed.add(identifier)
+        if not changed:
+            return tasks, []
+        # Preserve dispatch order and keep active workers' task objects intact.
+        updated = [revised[task["id"]] if task["id"] in changed else task for task in tasks]
+        fingerprints = {}
+        for task in updated:
+            identifier = task["id"]
+            fingerprint = _digest({"task": task, "dependencies": {key: fingerprints[key] for key in task["dependencies"]}})
+            fingerprints[identifier] = fingerprint
+            record = self.records[identifier]
+            if identifier in changed:
+                record["fingerprint"] = fingerprint
+                if record["state"] != "blocked" or all(self.records[parent]["state"] not in {"failed", "blocked", "interrupted"}
+                                                      for parent in task["dependencies"]):
+                    record.update(state="pending", message="Repaired task definition changed; retry scheduled.")
+                record.pop("repair_error", None)
+                self._save(identifier)
+            elif record["fingerprint"] != fingerprint:
+                record["fingerprint"] = fingerprint
+                if record["state"] == "blocked" and all(self.records[parent]["state"] not in {"failed", "blocked", "interrupted"}
+                                                       for parent in task["dependencies"]):
+                    record.update(state="pending", message="Repaired prerequisite queued; waiting for completion.")
+                self._save(identifier)
+        return updated, sorted(changed)
+
+    def _repair_failures(self, tasks, plan, active_ids, notified_failures):
+        """Notify once per failure event while private commands continue running."""
+        if self.on_failure is None or self.stop_event.is_set() or time.monotonic() >= self.deadline:
+            return tasks, plan, False
+        by_id = {task["id"]: task for task in tasks}
+        if any("repository-checkout" in by_id[identifier]["resources"] for identifier in active_ids):
+            return tasks, plan, False
+        # A worker may already have saved a failure before its future completes.
+        # Wait for that event before replacing its task/receipt.
+        failures = [dict(record) for identifier, record in self.records.items()
+                    if record["state"] == "failed" and identifier not in active_ids]
+        signatures = {record["id"]: _digest({key: record.get(key) for key in ("id", "attempts", "exit_code", "message")})
+                      for record in failures}
+        new_signatures = {identifier: signature for identifier, signature in signatures.items() if signature not in notified_failures}
+        if not new_signatures:
+            return tasks, plan, False
+        remaining_failures = False
+        # Publications can originate from private workers, so the scheduler's
+        # checkout resource alone is insufficient to exclude repository edits.
+        with self.checkout_lock:
+            if self.stop_event.is_set() or time.monotonic() >= self.deadline:
+                return tasks, plan, False
+            notified_failures.update(signatures.values())
+            self._report()
+            self._log("workflow_repair_started", task_ids=[record["id"] for record in failures])
+            try:
+                callback_plan = copy.deepcopy(plan)
+                callback_plan["execution_states"] = {identifier: "running" if identifier in active_ids else record["state"]
+                                                     for identifier, record in self.records.items()}
+                revised_plan = self.on_failure(copy.deepcopy(failures), callback_plan)
+                changed = []
+                if revised_plan is not None:
+                    if not isinstance(revised_plan, dict):
+                        raise ValueError("Repair callback must return a full plan or None.")
+                    revised_plan = dict(revised_plan)
+                    handled = revised_plan.pop("repair_handled_task_ids", list(signatures))
+                    if not isinstance(handled, list) or any(not isinstance(identifier, str) or identifier not in signatures for identifier in handled):
+                        raise ValueError("repair_handled_task_ids must list current failed task ids.")
+                    tasks, changed = self._adopt_repair(tasks, revised_plan, active_ids)
+                    if not handled and not changed:
+                        raise ValueError("An empty repair acknowledgement requires a changed task definition.")
+                    if not changed and not any(identifier in new_signatures for identifier in handled):
+                        raise ValueError("Repair acknowledgement did not handle a new failure event.")
+                    plan = dict(plan, tasks=tasks)
+                    unhandled = {signature for identifier, signature in new_signatures.items()
+                                 if identifier not in handled and self.records[identifier]["state"] == "failed"}
+                    notified_failures.difference_update(unhandled)
+                    remaining_failures = bool(unhandled)
+                self._log("workflow_repair_finished", task_ids=changed)
+            except Exception as error:
+                notified_failures.update(signatures.values())
+                remaining_failures = False
+                message = self.redact(f"{type(error).__name__}: {error}")
+                for failure in failures:
+                    record = self.records[failure["id"]]
+                    record["repair_error"] = message
+                    self._save(record["id"])
+                self._log("workflow_repair_error", message=message)
+            self._report()
+        return tasks, plan, remaining_failures
+
     def run(self, plan):
-        tasks = validate_plan(plan)
+        tasks = validate_plan(copy.deepcopy(plan))
+        plan = dict(plan, tasks=tasks)
         self.plan_id = plan["id"]
         self.control = self.state_directory / "workflows" / self.plan_id
         self.plan_work = self.work_root / "workflows" / self.plan_id
@@ -459,6 +583,7 @@ class WorkflowExecutor:
             self._save(identifier)
         futures = {}
         by_id = {task["id"]: task for task in tasks}
+        notified_failures = set()
         self._report()
         executor = ThreadPoolExecutor(max_workers=self.workers, thread_name_prefix="sn-workflow")
         last_heartbeat = time.monotonic()
@@ -471,6 +596,8 @@ class WorkflowExecutor:
                             record.update(state="interrupted", message="Run ended before launch.")
                             self._save(record["id"])
                 active_ids = set(futures.values())
+                tasks, plan, remaining_failures = self._repair_failures(tasks, plan, active_ids, notified_failures)
+                by_id = {task["id"]: task for task in tasks}
                 resources = {resource for identifier in active_ids for resource in by_id[identifier]["resources"]}
                 reserved = sum(by_id[identifier]["reserve_bytes"] for identifier in active_ids)
                 for task in tasks:
@@ -498,6 +625,8 @@ class WorkflowExecutor:
                     resources.update(task["resources"])
                     reserved += task["reserve_bytes"]
                 if not futures:
+                    if remaining_failures:
+                        continue
                     break
                 completed, _ = wait(futures, timeout=1, return_when=FIRST_COMPLETED)
                 for future in completed:
