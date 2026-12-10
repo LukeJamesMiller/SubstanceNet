@@ -1,0 +1,84 @@
+{
+  "attempt_id": "D77-2017-heroin-monthly-05-873e1e97790f424d8d6d10ac6c6c1b97",
+  "job": {
+    "job_id": "D77-2017-heroin-monthly-05",
+    "database": "D77",
+    "outcome": "heroin",
+    "underlying": "D1,D2,D3,D4",
+    "multiple_cause": [
+      "T40.1"
+    ],
+    "group_induced_parent": false,
+    "frequency": "monthly",
+    "start": "2017-05",
+    "end": "2017-06",
+    "measures": [
+      "Deaths"
+    ],
+    "release_status": "final"
+  },
+  "collector_commit": "ac0de70f88509b249a1258864ce4630934bcf9fc",
+  "validation_adapter": {
+    "adapter": "adapters/wonder_d77_pipeline.py",
+    "version": "2026-12-d77-3",
+    "sha256": "c7207746815967f80cd41ea962f48e18c5bb1cce131f3d914d3a767d425111a5"
+  },
+  "address": "https://wonder.cdc.gov/mcd-icd10.html",
+  "utc": "2026-12-10T17:02:11.374026+00:00",
+  "stage": "validated export",
+  "chromium": "141.0.7390.37",
+  "entry_timeout_ms": 180000,
+  "http_status": 200,
+  "destination_path": "/mcd-icd10.html",
+  "title": "Multiple Cause of Death, 1999-2020 Request",
+  "rendered_dom_sha256": "bd7f235f13741583268c887bcf89de2e3fe8f604ce31b5a74e17fa5d3c4d0166",
+  "form_count": 2,
+  "control_count": 19,
+  "agreement_sha256": "0592b929b63bff329e2de36c8babf22b42c7e0754d5cd2da3712342ddfdfe8bb",
+  "clicked_utc": "2026-12-10T17:02:13.582355+00:00",
+  "agreement_reply_status": 200,
+  "agreement_reply_title": "Multiple Cause of Death, 1999-2020 Request Form",
+  "request_controls": 215,
+  "controls": {
+    "B_1": "D77.V9-level2",
+    "B_2": "D77.V1-level2",
+    "B_3": "*None*",
+    "F_D77.V1": [
+      "2017/05",
+      "2017/06"
+    ],
+    "F_D77.V25": [
+      "D1",
+      "D2",
+      "D3",
+      "D4"
+    ],
+    "O_export-format": "tsv",
+    "O_mcd": "D77.V13",
+    "V_D77.V13": "T40.1",
+    "O_show_zeros": true,
+    "O_show_suppressed": true,
+    "O_change_action-Send-Export Results": true,
+    "O_show_totals": false,
+    "O_ucd": "D77.V25"
+  },
+  "query_http_status": 200,
+  "query_content_type": "text/html;charset=ISO-8859-1",
+  "downloaded_utc": "2026-12-10T17:02:22.998768+00:00",
+  "suggested_filename": "Multiple Cause of Death, 1999-2020.tsv",
+  "file_name": "D77-2017-heroin-monthly-05.tsv",
+  "file_bytes": 544052,
+  "sha256": "a82e5674f650817b904d20d13be0bd0b690e42fefd819ec5eb7a3357182e7a23",
+  "rows": 6294,
+  "columns": [
+    "Notes",
+    "County",
+    "County Code",
+    "Month",
+    "Month Code",
+    "Deaths",
+    "Population",
+    "Crude Rate"
+  ],
+  "counties": 3147
+}
