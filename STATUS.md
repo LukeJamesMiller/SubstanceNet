@@ -144,22 +144,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T035626Z-e35f6cf5
-- **Updated (UTC):** 2026-12-10T04:52:21.941588+00:00
-- **Completed work units:** 24
+- **Updated (UTC):** 2026-12-10T04:59:00.406978+00:00
+- **Completed work units:** 25
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 24 includes this checkpoint. Earlier publication operations: 24.
+- **Ordinary work published:** The normal checked publication for unit 25 includes this checkpoint. Earlier publication operations: 25.
 - **Run report path:** results/20261210T035626Z-e35f6cf5.md
-- **Run API estimate:** $33.340574
-- **Project API estimate:** $548.488419
+- **Run API estimate:** $34.571593
+- **Project API estimate:** $549.719438
 
 **Reason**
 
-All 600 published 2018 LEHD originals now have verified derived tables. The final 300 added 222,983,718 records, bringing the edition to 475,222,165 directed block-pair records in 1,308 Parquet parts. Reconstructed CSV hashes matched Census checksums. Signed-out metadata and remote-only validation passed for all 600 original assets. No processing copies were deleted. The 2017 and 2025 national FBI arrest archives were queued, not registered.
+Registered 64 ACS Detailed Tables for 2020–2024, adding 187,535 county records. The edition now has 284 of 1,199 tables registered, with 669,344 county records. The row 47 index verified all 19,733 files. Two CMS QIES quarters remain staged, not published; a private worker was queued to prepare their release adapter. No action is required from Luke.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $66.659426.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $65.428407.
 
 **Next action**
 
-After publication, reclaim verified redundant 2018 LEHD copies. Review the next ACS county-table batch while 2019 LEHD parsing and FBI collection proceed.
+Review finished production jobs and submit the next 64 ACS tables, beginning with B08604, when a command slot opens. The attempted submission was not admitted and did not start.
 
 <!-- substancenet-supervisor-status:end -->
