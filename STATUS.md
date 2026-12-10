@@ -96,22 +96,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T004613Z-80482b6d
-- **Updated (UTC):** 2026-12-10T01:08:28.813795+00:00
-- **Completed work units:** 11
+- **Updated (UTC):** 2026-12-10T01:09:26.511667+00:00
+- **Completed work units:** 12
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 11 includes this checkpoint. Earlier publication operations: 15.
+- **Ordinary work published:** The normal checked publication for unit 12 includes this checkpoint. Earlier publication operations: 16.
 - **Run report path:** results/20261210T004613Z-80482b6d.md
-- **Run API estimate:** $14.684164
-- **Project API estimate:** $425.813480
+- **Run API estimate:** $15.738330
+- **Project API estimate:** $426.867646
 
 **Reason**
 
-Published two HRSA health center site inventories recovered through the Internet Archive under Q-041: 15,022 sites as of March 17, 2021, and 18,640 as of November 16, 2025. Both originals and all three derived tables matched their recorded sizes and SHA-256 hashes. The snapshot now contains files for 51 of 55 selected sources. Q-041 is closed; other historical site inventories remain agent work.
+Closed Census county geography as Complete with limitations. All 22 originals have reconstruction evidence, and the annual lists cover every 2017–2025 vintage. Registered 144 additional LEHD originals on the unpublished 2019 draft. Its receipt now verifies 420 of 600 assets, totaling 2,094,721,782 bytes. Committed as 43cb5b0c. No action is required from Luke.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $74.186520.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $72.095134.
 
 **Next action**
 
-Review and integrate completed production batches. For row 28, verify the published files before reclaiming redundant staging copies, then pursue archive leads for missing observation dates.
+Review completed production outputs while the paced uploader handles the remaining 180 LEHD assets. Verify the full draft roster before publishing the 2019 release.
 
 <!-- substancenet-supervisor-status:end -->

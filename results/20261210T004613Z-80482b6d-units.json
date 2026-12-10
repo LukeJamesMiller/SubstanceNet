@@ -379,5 +379,39 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 12,
+    "completed_utc": "2026-12-10T01:09:26.511667+00:00",
+    "status": "continue",
+    "work_category": "integration",
+    "source_rows": [
+      1,
+      56
+    ],
+    "detail": "Closed Census county geography as Complete with limitations. All 22 originals have reconstruction evidence, and the annual lists cover every 2017\u20132025 vintage. Registered 144 additional LEHD originals on the unpublished 2019 draft. Its receipt now verifies 420 of 600 assets, totaling 2,094,721,782 bytes. Committed as 43cb5b0c. No action is required from Luke.",
+    "elapsed_seconds": 55.636,
+    "api_calls": 18,
+    "model_cost_usd": 1.0541661,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 500.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 15.7383301,
+      "project_usd": 426.8676457,
+      "remaining_usd": 72.09513429999997,
+      "run_reserved_usd": 1.03722,
+      "project_reserved_usd": 1.03722
+    }
   }
 ]
