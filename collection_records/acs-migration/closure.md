@@ -1,0 +1,7 @@
+# ACS county-to-county migration flows
+
+Complete with limitations under Q-025 and owner revision `03936258`. The [inventory](row-58-closure-inventory.json) accounts for 21 workbooks totaling 833,992,856 bytes. Seven previous-residence workbooks, seven migration balance workbooks and seven characteristic workbooks yielded 6,025,089 reconstructed records. This is a worksheet record count, not the number of movers. The seven pooled five-year windows run from 2010–2014 through 2016–2020. The 2010–2014 copy is dated November 15, 2016; its first publication date is unverified. Later Census releases identify the previous **state**, not the previous county. No county origin was inferred.
+
+The 2014 county reference roster was unavailable. Noncounty origins remain as published. Household and person flows have different universes. Margins of error are separate measures. The age workbook's 15,900 `*****` cells are controlled-estimate margin markers, not suppressed counts. Two Puerto Rico sheets contain 6,990 and 7,124 unlabeled numeric cells; their meanings were not inferred. Blank or omitted observations do not establish zero.
+
+See the [source inventory and break notice](../../access_test/row_58/research_20261203T022819Z-35c5d659_9d41da024169/record.md), [snapshot](../../snapshots/first-2025-12/row_58/manifest.json) and [recorded reconstruction checks](../../results/archive/2026-12/20261204T004405Z-4a021f56.md). No new download or reparse was required.

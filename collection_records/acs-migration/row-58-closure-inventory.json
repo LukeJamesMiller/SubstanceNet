@@ -1,0 +1,176 @@
+{
+  "evidence_base": "e6c397d900e87def6a47ab63325e41c2178e1861",
+  "basis": "Recorded edition listings, Git tree path membership, saved sidecars, parser metadata and prior reconstruction report. No source or derived data payload was opened, rehashed, compared or downloaded.",
+  "manifest_entries_excluding_manifest": 843,
+  "tree_entries_including_manifest": 844,
+  "row58_build_commit_on_local_origin_main_ref": true,
+  "workbook_counts_by_family": {
+    "balance": 7,
+    "previous-residence": 7,
+    "characteristic": 7
+  },
+  "recorded_original_bytes_by_family": {
+    "balance": 241012930,
+    "previous-residence": 379661887,
+    "characteristic": 213318039
+  },
+  "recorded_source_records_by_family": {
+    "balance": 3092711,
+    "previous-residence": 1900335,
+    "characteristic": 1032043
+  },
+  "derived_table_files_by_family": {
+    "balance": 7,
+    "previous-residence": 364,
+    "characteristic": 364
+  },
+  "workbooks": {
+    "county-to-county-2010-2014-ins-outs-nets-gross.xlsx": {
+      "family": "balance",
+      "period": "2010-2014",
+      "records": 445777,
+      "original_bytes": 37441343,
+      "issue_record": "balance-2010-2014-issues.json"
+    },
+    "county-to-county-2010-2014-previous-residence-sort.xlsx": {
+      "family": "previous-residence",
+      "period": "2010-2014",
+      "records": 273847,
+      "original_bytes": 55911832,
+      "issue_record": "previous-residence-2010-2014-issues.json"
+    },
+    "county-to-county-by-household-type-2010-2014-previous-residence-sort.xlsx": {
+      "family": "characteristic",
+      "period": "2010-2014",
+      "records": 72393,
+      "original_bytes": 15262499,
+      "issue_record": "household-type-2010-2014-issues.json"
+    },
+    "county-to-county-by-housing-tenure-2010-2014-previous-residence-sort.xlsx": {
+      "family": "characteristic",
+      "period": "2010-2014",
+      "records": 43563,
+      "original_bytes": 9216725,
+      "issue_record": "housing-tenure-2010-2014-issues.json"
+    },
+    "county-to-county-by-relationship-to-householder-2010-2014-previous-residence-sort.xlsx": {
+      "family": "characteristic",
+      "period": "2010-2014",
+      "records": 148216,
+      "original_bytes": 31731607,
+      "issue_record": "relationship-to-householder-2010-2014-issues.json"
+    },
+    "county-to-county-2011-2015-ins-outs-nets-gross.xlsx": {
+      "family": "balance",
+      "period": "2011-2015",
+      "records": 453309,
+      "original_bytes": 38033006,
+      "issue_record": "balance-2011-2015-issues.json"
+    },
+    "county-to-county-2011-2015-previous-residence-sort.xlsx": {
+      "family": "previous-residence",
+      "period": "2011-2015",
+      "records": 278519,
+      "original_bytes": 55408563,
+      "issue_record": "previous-residence-2011-2015-issues.json"
+    },
+    "county-to-county-by-age-2011-2015-previous-residence-sort.xlsx": {
+      "family": "characteristic",
+      "period": "2011-2015",
+      "records": 361008,
+      "original_bytes": 74105969,
+      "issue_record": "age-2011-2015-issues.json"
+    },
+    "county-to-county-by-hispanic-origin-2011-2015-previous-residence-sort.xlsx": {
+      "family": "characteristic",
+      "period": "2011-2015",
+      "records": 136559,
+      "original_bytes": 27744098,
+      "issue_record": "hispanic-origin-2011-2015-issues.json"
+    },
+    "county-to-county-by-race-2011-2015-previous-residence-sort.xlsx": {
+      "family": "characteristic",
+      "period": "2011-2015",
+      "records": 137593,
+      "original_bytes": 28030060,
+      "issue_record": "race-2011-2015-issues.json"
+    },
+    "county-to-county-by-sex-2011-2015-previous-residence-sort.xlsx": {
+      "family": "characteristic",
+      "period": "2011-2015",
+      "records": 132711,
+      "original_bytes": 27227081,
+      "issue_record": "sex-2011-2015-issues.json"
+    },
+    "county-to-county-2012-2016-ins-outs-nets-gross.xlsx": {
+      "family": "balance",
+      "period": "2012-2016",
+      "records": 451670,
+      "original_bytes": 34320934,
+      "issue_record": "balance-2012-2016-issues.json"
+    },
+    "county-to-county-2012-2016-previous-residence-sort.xlsx": {
+      "family": "previous-residence",
+      "period": "2012-2016",
+      "records": 277906,
+      "original_bytes": 55326459,
+      "issue_record": "previous-residence-2012-2016-issues.json"
+    },
+    "county-to-county-2013-2017-ins-outs-nets-gross.xlsx": {
+      "family": "balance",
+      "period": "2013-2017",
+      "records": 445919,
+      "original_bytes": 33902162,
+      "issue_record": "balance-2013-2017-issues.json"
+    },
+    "county-to-county-2013-2017-previous-residence-sort.xlsx": {
+      "family": "previous-residence",
+      "period": "2013-2017",
+      "records": 274270,
+      "original_bytes": 54601375,
+      "issue_record": "previous-residence-2013-2017-issues.json"
+    },
+    "county-to-county-2014-2018-ins-outs-nets-gross.xlsx": {
+      "family": "balance",
+      "period": "2014-2018",
+      "records": 442889,
+      "original_bytes": 33673374,
+      "issue_record": "balance-2014-2018-issues.json"
+    },
+    "county-to-county-2014-2018-previous-residence-sort.xlsx": {
+      "family": "previous-residence",
+      "period": "2014-2018",
+      "records": 273432,
+      "original_bytes": 54425733,
+      "issue_record": "previous-residence-2014-2018-issues.json"
+    },
+    "county-to-county-2015-2019-ins-outs-nets-gross.xlsx": {
+      "family": "balance",
+      "period": "2015-2019",
+      "records": 436944,
+      "original_bytes": 33255232,
+      "issue_record": "balance-2015-2019-issues.json"
+    },
+    "county-to-county-2015-2019-previous-residence-sort.xlsx": {
+      "family": "previous-residence",
+      "period": "2015-2019",
+      "records": 268013,
+      "original_bytes": 53328415,
+      "issue_record": "previous-residence-2015-2019-issues.json"
+    },
+    "county-to-county-2016-2020-ins-outs-nets-gross.xlsx": {
+      "family": "balance",
+      "period": "2016-2020",
+      "records": 416203,
+      "original_bytes": 30386879,
+      "issue_record": "balance-2016-2020-issues.json"
+    },
+    "county-to-county-2016-2020-previous-residence-sort.xlsx": {
+      "family": "previous-residence",
+      "period": "2016-2020",
+      "records": 254348,
+      "original_bytes": 50659510,
+      "issue_record": "previous-residence-2016-2020-issues.json"
+    }
+  }
+}
