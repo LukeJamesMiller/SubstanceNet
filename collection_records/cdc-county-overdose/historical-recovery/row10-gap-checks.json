@@ -1,0 +1,230 @@
+{
+  "current_snapshot_local_validation": {
+    "original_bytes": 45582698,
+    "original_sha256": "db92f29aa89ddbbe43956c441285717092a02de5249b1ee083d38c7e2d64e898",
+    "original_rows": 235800,
+    "available_ending_months": 75,
+    "in_scope_ending_months": 72,
+    "first_window_start": "2019-02-01",
+    "first_ending_month": "2020-01-31",
+    "last_ending_month": "2026-03-31",
+    "data_as_of_verbatim": "10/04/2026",
+    "observed_zeros": 35752,
+    "source_suppression_footnotes": {
+      "One or more data cells have counts between 1-9 and have been suppressed in accordance with NCHS confidentiality standards.": 111138,
+      "Suppressed due to data quality.": 6
+    },
+    "missing_windows_not_observations": [
+      {
+        "window_start": "2016-02-01",
+        "window_end": "2017-01-31"
+      },
+      {
+        "window_start": "2016-03-01",
+        "window_end": "2017-02-28"
+      },
+      {
+        "window_start": "2016-04-01",
+        "window_end": "2017-03-31"
+      },
+      {
+        "window_start": "2016-05-01",
+        "window_end": "2017-04-30"
+      },
+      {
+        "window_start": "2016-06-01",
+        "window_end": "2017-05-31"
+      },
+      {
+        "window_start": "2016-07-01",
+        "window_end": "2017-06-30"
+      },
+      {
+        "window_start": "2016-08-01",
+        "window_end": "2017-07-31"
+      },
+      {
+        "window_start": "2016-09-01",
+        "window_end": "2017-08-31"
+      },
+      {
+        "window_start": "2016-10-01",
+        "window_end": "2017-09-30"
+      },
+      {
+        "window_start": "2016-11-01",
+        "window_end": "2017-10-31"
+      },
+      {
+        "window_start": "2016-12-01",
+        "window_end": "2017-11-30"
+      },
+      {
+        "window_start": "2017-01-01",
+        "window_end": "2017-12-31"
+      },
+      {
+        "window_start": "2017-02-01",
+        "window_end": "2018-01-31"
+      },
+      {
+        "window_start": "2017-03-01",
+        "window_end": "2018-02-28"
+      },
+      {
+        "window_start": "2017-04-01",
+        "window_end": "2018-03-31"
+      },
+      {
+        "window_start": "2017-05-01",
+        "window_end": "2018-04-30"
+      },
+      {
+        "window_start": "2017-06-01",
+        "window_end": "2018-05-31"
+      },
+      {
+        "window_start": "2017-07-01",
+        "window_end": "2018-06-30"
+      },
+      {
+        "window_start": "2017-08-01",
+        "window_end": "2018-07-31"
+      },
+      {
+        "window_start": "2017-09-01",
+        "window_end": "2018-08-31"
+      },
+      {
+        "window_start": "2017-10-01",
+        "window_end": "2018-09-30"
+      },
+      {
+        "window_start": "2017-11-01",
+        "window_end": "2018-10-31"
+      },
+      {
+        "window_start": "2017-12-01",
+        "window_end": "2018-11-30"
+      },
+      {
+        "window_start": "2018-01-01",
+        "window_end": "2018-12-31"
+      },
+      {
+        "window_start": "2018-02-01",
+        "window_end": "2019-01-31"
+      },
+      {
+        "window_start": "2018-03-01",
+        "window_end": "2019-02-28"
+      },
+      {
+        "window_start": "2018-04-01",
+        "window_end": "2019-03-31"
+      },
+      {
+        "window_start": "2018-05-01",
+        "window_end": "2019-04-30"
+      },
+      {
+        "window_start": "2018-06-01",
+        "window_end": "2019-05-31"
+      },
+      {
+        "window_start": "2018-07-01",
+        "window_end": "2019-06-30"
+      },
+      {
+        "window_start": "2018-08-01",
+        "window_end": "2019-07-31"
+      },
+      {
+        "window_start": "2018-09-01",
+        "window_end": "2019-08-31"
+      },
+      {
+        "window_start": "2018-10-01",
+        "window_end": "2019-09-30"
+      },
+      {
+        "window_start": "2018-11-01",
+        "window_end": "2019-10-31"
+      },
+      {
+        "window_start": "2018-12-01",
+        "window_end": "2019-11-30"
+      },
+      {
+        "window_start": "2019-01-01",
+        "window_end": "2019-12-31"
+      }
+    ]
+  },
+  "bounded_recovery_evidence": {
+    "response_receipt_counts": {
+      "200": 25,
+      "302": 1,
+      "403": 3,
+      "500": 1,
+      "308": 2,
+      "not sent": 2,
+      "404": 2,
+      "301": 1
+    },
+    "drp_index_records": 11884,
+    "drp_exact_index_record": {
+      "title": "VSRR Provisional County-Level Drug Overdose Death Counts",
+      "organization": "Centers for Disease Control and Prevention (CDC)",
+      "agency": "Department of Health and Human Services",
+      "description": null,
+      "dataset_source_status": null,
+      "category": [
+        "Health & Healthcare"
+      ],
+      "url": "/datasets/vsrr-provisional-county-level-drug-overdose-death-counts/"
+    },
+    "datalumos_project": "https://www.datalumos.org/datalumos/project/242784/version/V1/view",
+    "datalumos_project_http_status": 403,
+    "wayback_candidate_cdx_entries_not_validated_payloads": [
+      {
+        "urlkey": "gov,cdc,data)/api/views/gb4e-yj24/rows.csv",
+        "timestamp": "20231117101558",
+        "original": "https://data.cdc.gov/api/views/gb4e-yj24/rows.csv",
+        "mimetype": "text/csv",
+        "statuscode": "200",
+        "digest": "S33KMTXDCUJTHDYJMWVZ24Y6LBEI6QHB",
+        "length": "726389"
+      },
+      {
+        "urlkey": "gov,cdc,data)/api/views/gb4e-yj24/rows.csv?accesstype=download",
+        "timestamp": "20221207211649",
+        "original": "https://data.cdc.gov/api/views/gb4e-yj24/rows.csv?accessType=DOWNLOAD",
+        "mimetype": "text/csv",
+        "statuscode": "200",
+        "digest": "BU45IXVGSXBHUTCG4JRHQ2DRTYS5TW36",
+        "length": "569802"
+      },
+      {
+        "urlkey": "gov,cdc,data)/api/views/gb4e-yj24/rows.csv?accesstype=download&bom=true&delimiter=;&format=true",
+        "timestamp": "20250122014555",
+        "original": "https://data.cdc.gov/api/views/gb4e-yj24/rows.csv?accessType=DOWNLOAD&bom=true&delimiter=%3B&format=true",
+        "mimetype": "text/csv",
+        "statuscode": "200",
+        "digest": "DNTQUR2MZ2RM73JILE5RKOE4YK3CCBFG",
+        "length": "1128122"
+      },
+      {
+        "urlkey": "gov,cdc,data)/api/views/gb4e-yj24/rows.csv?accesstype=download&bom=true&format=true",
+        "timestamp": "20241009211754",
+        "original": "https://data.cdc.gov/api/views/gb4e-yj24/rows.csv?accessType=DOWNLOAD&bom=true&format=true",
+        "mimetype": "text/csv",
+        "statuscode": "200",
+        "digest": "V7YOBB7B4EVDBY4E7FGLWJRKCRD4OIE7",
+        "length": "999482"
+      }
+    ],
+    "recovered_observation_files": 0,
+    "recovered_observations": 0
+  }
+}

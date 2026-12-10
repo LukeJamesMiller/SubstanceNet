@@ -32,6 +32,8 @@ Census Small Area Health Insurance Estimates (row 33), FHFA House Price Index (r
 
 ## Collection in progress
 
+**CDC provisional county overdose counts (row 10):** The [historical search](collection_records/cdc-county-overdose/historical-recovery/ROW10_RECOVERY.md) identified a December 2022 Wayback capture of the CDC CSV and a DataLumos deposit. Neither is a verified data file. The DataLumos project page returned HTTP 403. Q-009 covers the CDC table, not archive access agreements. The original still lacks 36 ending months, January 2017–December 2019. Check project notices through an ordinary signed-out browser; do not bypass its challenge.
+
 **BEA county personal income (row 36):** [Complete with limitations](collection_records/bea-county/coverage.md). Six annual series cover 2017–2025, with 3,115 numeric area values per series in 2025. Detailed transfer receipts by program end in 2022; the three broader Economic profile categories remain distinct. BEA switches from Connecticut counties to planning regions in 2024. No action is due from Luke.
 
 **DEA NFLIS-Drug (row 21) and Census SNAP recipients (row 39):** Both are Complete with limitations. The [DEA catalog](collection_records/dea-nflis/ROW_21_RECOVERY.md) lists no approved annual data ZIP after observation year 2022. The [Census county layout](collection_records/census-snap/closure.md) ends in July 2023. The July 2024 and 2025 treemap header requests returned HTTP 404. The existing routes remain authorized. Revisit on a new eligible publication, not by repeating the failed requests. No owner action. Two preliminary Census evidence checks expected the wrong receipt count; verification against the explicit 13-request inventory passed.
