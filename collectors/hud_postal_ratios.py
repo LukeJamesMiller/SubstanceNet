@@ -56,17 +56,28 @@ def inspect_quarter(year, quarter, destination):
     print(receipt['status'], len(body), 'bytes')
     if receipt['status'] != 200:
         raise ValueError('No HTTP 200 data response; stop without retry')
+    notices = receipt['notices']
+    if 'Retry-After' in notices or int(notices.get('X-RateLimit-Remaining', '0')) <= 3:
+        raise RuntimeError('Pause for HUD rate limit; review the saved receipt before resuming')
+    return validate_quarter(body, year, quarter)
+
+
+def validate_quarter(body, year, quarter):
+    """Validate national query identity without padding noncounty identifiers."""
     data = json.loads(body)['data']
     assert (data['year'], data['quarter'], data['crosswalk_type']) == (str(year), str(quarter), 'zip-county')
     assert data['input'].casefold() == SELECTOR.casefold()
     zip_codes = set()
     for record in data['results']:
-        for field in ('zip', 'geoid'):
-            assert isinstance(record[field], str) and len(record[field]) == 5 and record[field].isdigit()
+        assert isinstance(record['zip'], str) and len(record['zip']) == 5 and record['zip'].isdigit()
+        geoid = record['geoid']
+        assert isinstance(geoid, str) and geoid.isdigit()
+        assert len(geoid) == 5 or geoid in {'60', '64', '68', '70'}, 'Inspect unexpected native geoid'
         assert set(RATIO_COLUMNS).issubset(record)
         zip_codes.add(record['zip'])
     assert len(zip_codes) > 1, 'No multi-ZIP result'
     print(len(data['results']), 'relationships;', len(zip_codes), 'distinct ZIP codes')
+    return data
 
 
 if __name__ == '__main__':
