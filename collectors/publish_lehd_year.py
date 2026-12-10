@@ -21,8 +21,8 @@ def publish_year(snapshot, end_month, year):
     inventory = transfer.release_groups(transfer.source_assets(), snapshot)[year]
     expected = {entry['filename']: entry for entry in inventory}
     receipt_path = REPORT / 'release-drafts' / snapshot / (year + '.json')
-    if year == '2019':
-        receipt_path = REPORT / 'drafts' / 'release-draft-2019.json'
+    if year in ('2019', '2020'):
+        receipt_path = REPORT / 'drafts' / f'release-draft-{year}.json'
     receipt = json.loads(receipt_path.read_text())
     assert receipt['tag'] == inventory[0]['release_tag']
     records = {}

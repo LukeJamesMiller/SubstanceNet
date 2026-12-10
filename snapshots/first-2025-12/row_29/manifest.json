@@ -36,6 +36,27 @@
       "sha256": "8bae9ae47f4f9095b0befcbf675873ca70929079314e0727027de0a56c1d2bc2",
       "source_address": "https://data.cms.gov/sites/default/files/2026-01/ae2f97b6-19d8-4d61-9f46-60c383369d64/POS_File_iQIES_Q4_2025.csv"
     },
+    "POS_OTHER_DEC18.csv": {
+      "asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/first-2025-12-pos-qies-2018-10-01/POS_OTHER_DEC18.csv",
+      "file_bytes": 105755126,
+      "release_asset_id": 858862799,
+      "sha256": "7a921601bf33278923ff470a883bd7ab8f1be8277ca6cb9f0bb168a74f63831d",
+      "source_address": "https://data.cms.gov/sites/default/files/2019-12/POS_OTHER_DEC18.csv"
+    },
+    "POS_OTHER_JUN19.csv": {
+      "asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/first-2025-12-pos-qies-2019-04-01/POS_OTHER_JUN19.csv",
+      "file_bytes": 106081743,
+      "release_asset_id": 858863139,
+      "sha256": "1eb7f06763eafa3738c803552fd3e1b579c5358fc174f7d2f380ba673ca17f68",
+      "source_address": "https://data.cms.gov/sites/default/files/2019-12/POS_OTHER_JUN19.csv"
+    },
+    "POS_OTHER_MAR19.csv": {
+      "asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/first-2025-12-pos-qies-2019-01-01/POS_OTHER_MAR19.csv",
+      "file_bytes": 105895876,
+      "release_asset_id": 858862976,
+      "sha256": "5f85671160dcb71f88a8ebb73ab574ed46beba99def456ec9c80aca6f7ed4883",
+      "source_address": "https://data.cms.gov/sites/default/files/2019-12/POS_OTHER_MAR19.csv"
+    },
     "PQWB.POSQ.OTHER.DATA.DEC24.csv": {
       "asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/first-2025-12-pos-qies-2024-10-01/PQWB.POSQ.OTHER.DATA.DEC24.csv",
       "file_bytes": 83978787,
@@ -94,6 +115,13 @@
       "release_asset_name": "iQIES.HHA_HOSPICE_ASC_data.Q4.2024.csv",
       "sha256": "afe8794b01fbfde913bfca9b3c71fd4853ea105f34bc87311ae14be0cb4dd04b",
       "source_address": "https://data.cms.gov/sites/default/files/2025-01/bb6fa48f-a739-4655-b956-62c20d24cc34/iQIES%20HHA_HOSPICE_ASC_data%20Q4%202024.csv"
+    },
+    "pos_other_dec17.csv": {
+      "asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/first-2025-12-pos-qies-2017-10-01/pos_other_dec17.csv",
+      "file_bytes": 104560738,
+      "release_asset_id": 858862590,
+      "sha256": "2a43fa976b3ba24cc704cd0c728301d713e194f061af5fbbda249f5224a69bad",
+      "source_address": "https://data.cms.gov/sites/default/files/2019-12/pos_other_dec17.csv"
     }
   },
   "files": {
@@ -102,6 +130,9 @@
     "POS_CLIA_Q4_2025.csv.sidecar.json": "ab9946e0f590cb13b746b2c1c2b8a5ad8db15d23ad3f1e6f8e88bf6f7a52a0c1",
     "POS_File_iQIES_HHA_ASC_and_Hospice_Providers_Q2_2025.csv.sidecar.json": "0d48c59110eb9458759c955c02281fe755f64861f5160e38ec4c0d14c435d971",
     "POS_File_iQIES_Q4_2025.csv.sidecar.json": "213f947b769d2c6dee1167844dc774321d4b07a170c0715b5996b927edd1b885",
+    "POS_OTHER_DEC18.csv.sidecar.json": "ea331088a52e70bec2d3138a6eae1fbb4199bd4f633461663d72c120f08cdf53",
+    "POS_OTHER_JUN19.csv.sidecar.json": "0604375001005e56d22eee093a1f536860093c9aa45d95caa62e5e3064ae7fd3",
+    "POS_OTHER_MAR19.csv.sidecar.json": "141e2fe2527d00706ca1e50809d97aca00453fa146e395f1f3589e2f42e9b6e9",
     "PQWB.POSQ.OTHER.DATA.DEC24.csv.sidecar.json": "9d42fc5bc1479bd551836f5346a8b6a5ed9fc7672b2bbf4fc65d199918c2b029",
     "ProviderOfService_iQIES_Mar24.csv.sidecar.json": "de782cd472de42105a24127474e10702a1091ceaadfca2688d43d9365a7993ab",
     "ProviderOfService_iQIES_May2025.csv.sidecar.json": "2f715c43c1db53eef16eab73d91b9b75095eea7f9787b3e3044527eee8c5e0b9",
@@ -150,6 +181,26 @@
     "address-tables/iqies/variable_dictionary.json": "90d92170bf78af16bc1f78f1fada75b2a06340a9c4d990f7333163a1d6df4a4a",
     "address-tables/iqies/verification.json": "ddf28c4c5752b0b93de53768c3c40f9341196e7f75df0243a7f6f2555ffd9e10",
     "address-tables/location_code_audit.json": "a412c40aaa73c08b598e3109763d02db012338aeb66a126f0f81bb95028e2e92",
+    "address-tables/qies/2017-10-01/manifest.json": "d32a8810fefea77120bf84fc0f58fb943271884e36fbe44b6abf148108021a5b",
+    "address-tables/qies/2017-10-01/part-001.csv.gz": "2bc1c63abbd5de9317d3f00646da7d997d0a71dae51ac96a47209cc5ff3c68e5",
+    "address-tables/qies/2017-10-01/part-002.csv.gz": "144cef77915d571343095c86ecf6ea096791357b3ea2121a516596ec7182af10",
+    "address-tables/qies/2017-10-01/part-003.csv.gz": "c4a608da80640e44343bdb6a9cf3da6c2fc25b9b2d2074b71f47d8301cdd61b4",
+    "address-tables/qies/2017-10-01/part-004.csv.gz": "014c54b57961599c1f059b27f7d7435bf832483b8e10aa53ec96de1c59a73f81",
+    "address-tables/qies/2018-10-01/manifest.json": "88191a693f7be7de7a21fb128b6dc3583dfc024562b4e75c46e1a66bdc8e133c",
+    "address-tables/qies/2018-10-01/part-001.csv.gz": "068f2dfdcad297120f5ad38d17467be9a25443a25b99c1c88b874b48857c68c9",
+    "address-tables/qies/2018-10-01/part-002.csv.gz": "d6cbefbfa54ef7fbbd9cc5eff41f9882661b459204f98b0c42972f0818870bef",
+    "address-tables/qies/2018-10-01/part-003.csv.gz": "a9ece98396d8b08479fc2ff185d44e9ad33854acd90a1e65d097271d41a24ba1",
+    "address-tables/qies/2018-10-01/part-004.csv.gz": "fee887c5053d1f3f6aa287968d02c2dfcd5860fb3af719225461e1e479711665",
+    "address-tables/qies/2019-01-01/manifest.json": "96e83aee5c2aed835a6205384328dc557a77f210d5e99cee34a1b1ba3865176a",
+    "address-tables/qies/2019-01-01/part-001.csv.gz": "7f3ae2481067c61283d9f4c0711b7aff5c6a85110c4b5058489c9c8d63670fd0",
+    "address-tables/qies/2019-01-01/part-002.csv.gz": "6e4a040452dc079c103c61169418016fb1c2f9c7f5e30e2053d27f558c65c12f",
+    "address-tables/qies/2019-01-01/part-003.csv.gz": "f9b25bdce16575368cb5b3c5cccf08a018a0ad34f8d0fce3d67d3d06023184fb",
+    "address-tables/qies/2019-01-01/part-004.csv.gz": "4bebb11eb4e19c40309f05d660ca346175677affb3e7f4f4fc57b3499fcb3e81",
+    "address-tables/qies/2019-04-01/manifest.json": "abef55411f6ce81a3a3ecf147ae5c84d016e7720a3e05f3b3e44f558ecd68d6c",
+    "address-tables/qies/2019-04-01/part-001.csv.gz": "edbcd809d475abd816c5babc532812f7886ec06146f7f4dd233bbedc78276a53",
+    "address-tables/qies/2019-04-01/part-002.csv.gz": "2bf613d269b6532488203e8a9dafbabcbc033b6c851f4d3bda3e62002c358fb3",
+    "address-tables/qies/2019-04-01/part-003.csv.gz": "d0eb4ef747f831644d0e8e53ad7077512f2228bdd2f6311957c3899417f95c1b",
+    "address-tables/qies/2019-04-01/part-004.csv.gz": "d97037c067ca1a4829fe7c740893b2bb72620fb4cacc5cf7e3518cff88469134",
     "address-tables/qies/2024-10-01/manifest.json": "484e816fa7f880c84fc1823ed5325aeeccc068028d5c57ae27930dcbe829c49c",
     "address-tables/qies/2024-10-01/part-001.csv.gz": "2f1f91619b1f53740ee718f508cae3bc909184d9f80503129ece04f117713a2a",
     "address-tables/qies/2024-10-01/part-002.csv.gz": "790a27e6ea4a79eb883cabc0862c9545ddba3141eb07473dcd8531d6d9688c69",
@@ -166,7 +217,8 @@
     "iQIES HHA_HOSPICE_ASC_data Q2 2024.csv.sidecar.json": "c3bd7777813b5e93bfb404e4ecdfb961da117565e7c3967bb74836780cc757a2",
     "iQIES HHA_HOSPICE_ASC_data Q3 2024.csv.sidecar.json": "79741a552e517bfe38d1a9b7c6c2c9566ae252dc06a59144b0dd674961b65103",
     "iQIES HHA_HOSPICE_ASC_data Q4 2024.csv.sidecar.json": "85c82eb2c3124e5468a843d75ab8bb5c512f2813d657e5265522e731e1b0fd24",
-    "public-release-verification.json": "c12e82d9cafb6d2af0361e042e21aae0c92957c60010cd06ebe5e79e27f845b9"
+    "pos_other_dec17.csv.sidecar.json": "0052e4cb7262dfcee2b99feb95803cbb390d702bd372a650698b60e9dd42af0c",
+    "public-release-verification.json": "4b3ab1fca4b407456b58f85b3de0c5b00829a2ccb1ed4bf345b78086956f313e"
   },
   "snapshot": "first-2025-12",
   "snapshot_date": "2026-12-03"
