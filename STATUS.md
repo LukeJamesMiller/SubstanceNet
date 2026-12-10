@@ -144,22 +144,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T035626Z-e35f6cf5
-- **Updated (UTC):** 2026-12-10T05:14:13.475085+00:00
-- **Completed work units:** 33
+- **Updated (UTC):** 2026-12-10T05:16:06.107306+00:00
+- **Completed work units:** 34
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 33 includes this checkpoint. Earlier publication operations: 33.
+- **Ordinary work published:** The normal checked publication for unit 34 includes this checkpoint. Earlier publication operations: 34.
 - **Run report path:** results/20261210T035626Z-e35f6cf5.md
-- **Run API estimate:** $44.058607
-- **Project API estimate:** $559.206451
+- **Run API estimate:** $45.361726
+- **Project API estimate:** $560.509571
 
 **Reason**
 
-Registered the 2025 national FBI Arrest Master File. Four Parquet tables reconstruct all 2,068,408 source lines byte for byte. The row index verified 136 files after the collector provenance was corrected. Ten of 437 study-period data archives are now registered.
+Registered 64 Detailed Tables from the 2020–2024 American Community Survey, adding 195,806 county records. Three tables had no published county rows; none were filled. Reconstruction and import checks passed. Commit 68742cd1 brings the edition to 476 of 1,199 tables and 1,226,014 county records.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $55.941393.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $54.200699.
 
 **Next action**
 
-Review the next completed ACS or LEHD batch while the staged 2017 FBI archive undergoes offline layout and reconstruction checks. No action is required from Luke.
+The next 64-table batch is queued from B17020H. Review the prepared CMS Provider of Services release package while it runs.
 
 <!-- substancenet-supervisor-status:end -->
