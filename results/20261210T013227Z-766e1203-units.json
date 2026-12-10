@@ -742,5 +742,38 @@
       "run_reserved_usd": 0.388955,
       "project_reserved_usd": 0.388955
     }
+  },
+  {
+    "unit": 23,
+    "completed_utc": "2026-12-10T02:19:12.566279+00:00",
+    "status": "continue",
+    "work_category": "collection",
+    "source_rows": [
+      18
+    ],
+    "detail": "The authorized retry recovered the 2019 Medicare Part D prescriber file. Its 671,751,347 bytes matched the recorded SHA-256, and validation confirmed 1,240,595 distinct provider identifiers, 84 fields and 11 disclosure flag columns. All eight inventoried 2017\u20132024 originals have now been obtained. Seven are public; 2019 is staged only. No further CMS download or owner action is needed for 2019.",
+    "elapsed_seconds": 61.203,
+    "api_calls": 11,
+    "model_cost_usd": 0.9444224,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 500.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 28.2110464,
+      "project_usd": 463.7312689,
+      "remaining_usd": 36.268731100000025,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

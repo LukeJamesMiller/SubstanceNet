@@ -106,22 +106,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T013227Z-766e1203
-- **Updated (UTC):** 2026-12-10T02:14:34.302725+00:00
-- **Completed work units:** 22
+- **Updated (UTC):** 2026-12-10T02:19:12.566279+00:00
+- **Completed work units:** 23
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 22 includes this checkpoint. Earlier publication operations: 22.
+- **Ordinary work published:** The normal checked publication for unit 23 includes this checkpoint. Earlier publication operations: 23.
 - **Run report path:** results/20261210T013227Z-766e1203.md
-- **Run API estimate:** $26.823733
-- **Project API estimate:** $462.343955
+- **Run API estimate:** $28.211046
+- **Project API estimate:** $463.731269
 
 **Reason**
 
-Registered 16 verified 2018 BLS Quarterly Census of Employment and Wages partitions. They add 4,159,724 records from 1,253 consecutive archive members, with 1,039,931 records in each quarter. Member order, counts, disclosure flags and file hashes passed the batch checks. The 2018 snapshot now covers 1,833 of 4,428 members. No owner action is required.
+The authorized retry recovered the 2019 Medicare Part D prescriber file. Its 671,751,347 bytes matched the recorded SHA-256, and validation confirmed 1,240,595 distinct provider identifiers, 84 fields and 11 disclosure flag columns. All eight inventoried 2017–2024 originals have now been obtained. Seven are public; 2019 is staged only. No further CMS download or owner action is needed for 2019.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $37.267090.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $36.268731.
 
 **Next action**
 
-Resume 2018 at member offset 1,833 using lossless wide Parquet when a production slot opens. Verify publication before reclaiming the duplicate private partition files.
+Build and verify the 2019 address table from the staged original, publish the original under Q-030, and confirm its public size and digest before registering it in the snapshot.
 
 <!-- substancenet-supervisor-status:end -->
