@@ -94,22 +94,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T004613Z-80482b6d
-- **Updated (UTC):** 2026-12-10T01:04:48.242898+00:00
-- **Completed work units:** 9
+- **Updated (UTC):** 2026-12-10T01:05:59.031887+00:00
+- **Completed work units:** 10
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 9 includes this checkpoint. Earlier publication operations: 11.
+- **Ordinary work published:** The normal checked publication for unit 10 includes this checkpoint. Earlier publication operations: 12.
 - **Run report path:** results/20261210T004613Z-80482b6d.md
-- **Run API estimate:** $11.757711
-- **Project API estimate:** $422.887026
+- **Run API estimate:** $12.558227
+- **Project API estimate:** $423.687543
 
 **Reason**
 
-Publication succeeded at commit 2f00f994. The push had failed because the owner updated main during the unit. A non-rewriting merge preserved the owner’s commit, the row 2 closure, and the supervisor’s progress record. Post-merge checks confirmed that OVERRIDES.md matched the owner’s version exactly, all six closure evidence links resolved, and the row 2 inventory still accounted for 330 originals and 596 derived files. The collection states reconciled to all 55 selected sources. No data files changed.
+Closed five sources as Complete with limitations in commit 5ebf9bec. Medicare and Medicaid county opioid prescribing rates and Census county poverty estimates extend through 2024. County building permit files extend through 2025. The latest verified CDC Social Vulnerability Index county edition is 2022. All 255 original-file digest references matched the corresponding sidecars and manifest entries. Existing reconstruction checks were reused; no payloads were redownloaded or rehashed. Of 55 selected sources, 15 are Complete, 13 Complete with limitations, 26 In progress and one Blocked.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $77.112974.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $76.312457.
 
 **Next action**
 
-Review the pending production results, including the row 47 archive inspection, and continue closure reviews under the owner’s updated priorities.
+Review row 1 county geography coverage and the pending production results for rows 14, 22 and 58. Continue the active collection and parsing batches.
 
 <!-- substancenet-supervisor-status:end -->
