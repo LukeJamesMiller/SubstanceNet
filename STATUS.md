@@ -78,22 +78,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261209T232920Z-5be5a609
-- **Updated (UTC):** 2026-12-10T00:08:27.390164+00:00
-- **Completed work units:** 8
+- **Updated (UTC):** 2026-12-10T00:09:53.274020+00:00
+- **Completed work units:** 9
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 8 includes this checkpoint. Earlier publication operations: 9.
+- **Ordinary work published:** The normal checked publication for unit 9 includes this checkpoint. Earlier publication operations: 11.
 - **Run report path:** results/20261209T232920Z-5be5a609.md
-- **Run API estimate:** $18.209127
-- **Project API estimate:** $392.373762
+- **Run API estimate:** $19.499685
+- **Project API estimate:** $393.664320
 
 **Reason**
 
-Committed work unit 8 at 0bcbc7fe. NOAA mean temperature now covers all 339,336 study-period county-months; the derived table reconstructed the original exactly. Six final 2024 CDC WONDER heroin exports were registered with all source suppression and explicit zeros preserved, bringing mortality collection to 306 of 371 jobs. All 84 assets on the 2019 LEHD draft matched their staging digests; none is public. Three HUD workbook requests produced no national rent schedule: two returned empty HTTP 202 responses and one returned HTTP 403.
+Published a reproducible FBI Crime Data Explorer inventory for 2017–2025: 9 national arrest file choices and 428 state or District of Columbia incident archive choices. Only two file sizes are verified; 435 remain unknown. No FBI archive was added to the snapshot. Q-040 asks Luke whether collection may use the temporary signed links previously authorized only for two access tests. Historical recovery for HRSA shortage designations was queued independently.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $81.790873.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $79.578065.
 
 **Next action**
 
-Review the provisional 2025 WONDER exports and next LEHD draft receipt as they finish. Integrate the FBI inventory, assess whether collection requires broader signed-link authorization, and continue the Census archive transfer. No owner action is required for this batch.
+Verify the next 2019 LEHD draft receipt against staged originals and review the provisional 2025 CDC WONDER exports as they finish. Continue authorized collection without waiting for Q-040.
 
 <!-- substancenet-supervisor-status:end -->

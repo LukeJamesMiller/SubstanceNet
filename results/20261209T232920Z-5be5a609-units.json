@@ -287,5 +287,39 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 9,
+    "completed_utc": "2026-12-10T00:09:53.274020+00:00",
+    "status": "continue",
+    "work_category": "mixed",
+    "source_rows": [
+      27,
+      46
+    ],
+    "detail": "Published a reproducible FBI Crime Data Explorer inventory for 2017\u20132025: 9 national arrest file choices and 428 state or District of Columbia incident archive choices. Only two file sizes are verified; 435 remain unknown. No FBI archive was added to the snapshot. Q-040 asks Luke whether collection may use the temporary signed links previously authorized only for two access tests. Historical recovery for HRSA shortage designations was queued independently.",
+    "elapsed_seconds": 71.695,
+    "api_calls": 16,
+    "model_cost_usd": 1.290558,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 500.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 19.4996848,
+      "project_usd": 393.6643202,
+      "remaining_usd": 79.5780652,
+      "run_reserved_usd": 0.92225,
+      "project_reserved_usd": 0.92225
+    }
   }
 ]
