@@ -1,0 +1,36 @@
+# Row 29 — NBER Provider of Services recovery screen
+
+**Result:** Technical deferral for the NBER route. No NBER file was identified or downloaded. The existing CMS source and Q-032 storage ruling are unchanged. No new owner action is required on this evidence.
+
+## NBER access and conditions
+
+Checked both NBER hosts' robots files before the research page. Checked a site terms candidate before any data request. No dataset requests (including `HEAD`) were made. All requests were for policies or site documentation. Raw metadata receipts in `evidence/` record addresses, request UTC times, response headers, and errors.
+
+| UTC on 2026-12-10 | Request | Result |
+|---|---|---|
+| 01:26:44 | `https://www.nber.org/robots.txt` | HTTP 302, empty response; redirected to `/maintenance.html`. No current robots text. |
+| 01:26:44 | `https://data.nber.org/robots.txt` | Curl exit 28 after 20,002 ms, no HTTP headers or status. No current robots text. |
+| 01:27:17 | `https://www.nber.org/maintenance.html` | HTTP 200, 7,155 bytes. States: “The NBER website and some associated back-office functions are currently unavailable. Our IT team is working to restore normal operations as quickly as possible, but the timetable is somewhat unpredictable.” |
+| 01:27:17 | `https://www.nber.org/terms-of-use` (candidate URL) | HTTP 302 to `/maintenance.html`; no terms or file-specific license received. Exact NBER terms URL/content not established. |
+| 01:27:17 | `https://www.nber.org/research/data/provider-services-files` (owner-specified) | HTTP 302 to `/maintenance.html`; no file links, format labels, dictionaries, dates, availability, or price text received. |
+| 01:27:17 | `http://data.nber.org/robots.txt` (alternate scheme) | Curl exit 28 connecting on port 80 after 5,002 ms, no HTTP response. |
+| 01:27:44 | `https://www.nber.org/` (site status control) | HTTP 302 to `/maintenance.html`. |
+| 01:27:44 | `https://nber.org/robots.txt` (alternate official hostname) | HTTP 301 to the already checked `https://www.nber.org/robots.txt`. |
+
+The prior row 25 receipt at `access_test/row_25/research_20261203T022819Z-35c5d659_30864b2f0829/requests.jsonl` records a successful December 3 robots retrieval for `www.nber.org`. The hash was verified locally. It does not disallow the research path and does not establish present policy for `data.nber.org` or any NBER dataset reuse terms. Do not apply it to the data host.
+
+**Access and reuse:** No paywall, fee, quota, or agreement was observed; neither free access nor NBER redistribution terms were verified. CMS's retained catalog records the exact QIES, iQIES and CLIA titles as public-domain government works. Its API FAQ states, “Works of the U.S. Government are in the public domain, and you don’t need permission to reuse them, but an attribution to the agency as the source is appreciated.” Credit CMS and the exact release and family, and record NBER as the archive if used; do not imply endorsement. A publisher's public-domain finding does not resolve any additional NBER terms on an NBER conversion or on archive access. Q-032(a) authorizes publishing unchanged CMS originals as public GitHub Release assets with manifests, addresses, sizes and hashes in Git and lossless splitting if necessary. See `QUESTIONS.md#q-032-ruled` and `docs/history/questions-001-037.md#q-032-ruled` in the repository. Neither Q-032 nor this task authorizes treating a conversion as a CMS original.
+
+## Coverage and size evidence available now
+
+`recovery-queue.csv` is a **CMS baseline and NBER search queue**, not an NBER file list. It contains 12 QIES and CLIA family-quarters (Q1–Q3 of 2017 and 2018) missing from the retained CMS catalog, and 69 cataloged in-period CMS file routes. The first listed iQIES quarter is Q4 2023. Do not infer missing iQIES years or assume a legacy POS file includes CLIA. The CMS baseline has facility/provider or laboratory location records, not county aggregates. CMS samples support provider identifiers, address, state, ZIP and separate county identifiers; geographic vintage, jurisdiction coverage and availability of these fields in any NBER file remain unverified. Keep identifiers as text. Distinguish the observation quarter from catalog modification, original publication, archive capture and HTTP timestamps. No NBER date, size, geography or native/conversion classification is verified.
+
+CMS advertised 3,203,754,769 bytes for 29 of the 69 routes as of the retained inventory. There are three published Q4 2025 originals at 352,767,462 bytes. Known advertised bytes for the other routes total 2,850,987,307, with 40 routes still unsized in this inventory. The existing about 8.92 GB CMS planning estimate is not an NBER estimate or a measured total. NBER network and archive storage costs cannot be estimated without file sizes and terms. `df -h .` reported 117 GiB available on the mounted workspace volume at inspection, before reserves or concurrent work. No NBER staging requirement was reserved. The prior CMS Q3 2025 QIES throttling and the Q1 2025 QIES/CLIA labeling conflict remain distinct technical issues.
+
+## Next executable step
+
+1. Wait for a changed NBER condition (website restored and archive host reachable), or consult a permitted archived copy of the **index** as a new route. Check the exact serving hosts' robots and applicable policies first. Do not immediately repeat the maintenance or connection failures. No specific historical NBER download URL was established. Continue already-authorized CMS collection separately; use the exact dated CMS `dataset-resources` URLs in the queue for unsized files and check current staging before requesting existing originals.
+2. From a readable index, first resolve linked original CMS distributions for the 12 underserved early family-quarters. Record each exact URL and filename, family, format, observed/reported quarter, date basis, size if advertised by a permitted `HEAD` or archive index, policy notice, direct/redirect host, and access charges or authentication if stated. Record native CMS archives separately from NBER CSV/Stata/SAS conversions or replicas of uncertain origin. A familiar extension, matching year in a filename, directory mtime or `Last-Modified` alone does not establish publisher origin, observation quarter or byte identity. Leave unavailable values blank and label the evidence gap. Do not include equivalent editions solely for comparison.
+3. Before recommending any bulk batch, seek an NBER file-specific notice and match the purported original to a CMS release note, archive member layout, original publisher checksum if available, or similarly strong provenance. Establish family scope and native geography from the contemporary dictionary before mapping covers or overlaps. Treat any release-date or geography inference as unverified until supported. Use `HEAD` or index metadata for the planning pass, and report total advertised bytes and unsized files separately. This worker has not authorized or performed a bulk retrieval.
+
+The retained probe used `SubstanceNet research metadata inventory`, not the Q-002 User-Agent. These replies document what that probe received; they are not a fresh policy verification. Use the Q-002 User-Agent for any future request.

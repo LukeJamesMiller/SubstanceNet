@@ -1,0 +1,14 @@
+HTTP/2 301 
+retry-after: 0
+server: Pantheon
+location: https://www.nber.org/robots.txt
+x-pantheon-redirect: primary-domain-policy-doc
+accept-ranges: bytes
+date: Thu, 10 Dec 2026 01:27:44 GMT
+via: 1.1 varnish
+x-served-by: cache-ewr-kewr1740022-EWR
+x-cache: HIT
+x-cache-hits: 0
+x-timer: S1796866065.756777,VS0,VE13
+content-length: 0
+

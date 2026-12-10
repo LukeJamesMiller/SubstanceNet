@@ -1,0 +1,18 @@
+HTTP/2 302 
+content-type: text/html; charset=UTF-8
+location: https://www.nber.org/maintenance.html
+server: nginx
+strict-transport-security: max-age=31622400
+x-pantheon-styx-hostname: styx-us-a-cd74d5b85-nn497
+x-styx-req-id: 96e149b2-f438-11f1-8294-6ae1c7ae2b4f
+age: 0
+accept-ranges: bytes
+via: 1.1 varnish, 1.1 varnish, 1.1 varnish, 1.1 varnish
+date: Thu, 10 Dec 2026 01:26:44 GMT
+x-served-by: cache-chi-klot8100168-CHI, cache-lga-kjfk8660065-LGA, cache-lga-kjfk8660067-LGA, cache-lga-kjfk8660067-LGA
+x-cache: HIT, MISS, MISS, MISS
+x-cache-hits: 7, 0, 0, 0
+x-timer: S1796866004.401945,VS0,VE29
+vary: Cookie, Cookie
+content-length: 0
+
