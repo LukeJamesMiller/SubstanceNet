@@ -121,22 +121,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T030948Z-cddc94dc
-- **Updated (UTC):** 2026-12-10T03:20:55.527083+00:00
-- **Completed work units:** 6
+- **Updated (UTC):** 2026-12-10T03:22:40.005687+00:00
+- **Completed work units:** 7
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 6 includes this checkpoint. Earlier publication operations: 6.
+- **Ordinary work published:** The normal checked publication for unit 7 includes this checkpoint. Earlier publication operations: 7.
 - **Run report path:** results/20261210T030948Z-cddc94dc.md
-- **Run API estimate:** $7.881838
-- **Project API estimate:** $496.631197
+- **Run API estimate:** $8.862121
+- **Project API estimate:** $497.611480
 
 **Reason**
 
-Verified 47 archived responses totaling 7,883,714 bytes against their recorded sizes and SHA-256 hashes. The official HIDTA map is dated October 2016, despite “2017” in its filename. Neither the map nor the two accompanying federal reports provides a January 2017 county roster. Preserved the evidence without assigning county membership. Row 8 remains In progress; no action is required from Luke.
+All 72 CDC WONDER annual exports for 2018–2025 now have verified Parquet tables. Read-back checks reproduced every native field across 251,360 county-outcome records, preserving 542,200 suppressed measure cells, 1,324 unavailable cells and 94,447 explicit zero death counts. County-code exceptions were recorded without remapping. No new CDC request was needed. Row 9 remains in progress.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $92.118162.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $91.137879.
 
 **Next action**
 
-Review completed private production jobs as they finish. For row 8, check federal geospatial catalogs for a dated ONDCP county list or geographic layer rather than repeating the failed archive searches.
+Parse the registered monthly exports offline and integrate completed private production batches without interrupting the paced CDC collector.
 
 <!-- substancenet-supervisor-status:end -->
