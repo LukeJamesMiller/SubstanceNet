@@ -166,5 +166,38 @@
       "run_reserved_usd": 0.423815,
       "project_reserved_usd": 0.423815
     }
+  },
+  {
+    "unit": 6,
+    "completed_utc": "2026-12-10T01:44:21.389338+00:00",
+    "status": "continue",
+    "work_category": "integration",
+    "source_rows": [
+      56
+    ],
+    "detail": "Published and registered all 600 inventoried 2019 LEHD originals: 2,908,984,390 compressed bytes covering 50 workplace jurisdictions. The published asset URLs, sizes and SHA-256 digests matched staging. The snapshot now contains 1,800 public LEHD originals for 2017\u20132019. Native block-pair parsing remains unfinished.",
+    "elapsed_seconds": 131.5,
+    "api_calls": 27,
+    "model_cost_usd": 1.5479338999999999,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 500.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 7.9157392,
+      "project_usd": 443.4359617,
+      "remaining_usd": 56.56403829999999,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

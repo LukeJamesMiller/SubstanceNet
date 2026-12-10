@@ -102,22 +102,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T013227Z-766e1203
-- **Updated (UTC):** 2026-12-10T01:42:06.992975+00:00
-- **Completed work units:** 5
+- **Updated (UTC):** 2026-12-10T01:44:21.389338+00:00
+- **Completed work units:** 6
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 5 includes this checkpoint. Earlier publication operations: 4.
+- **Ordinary work published:** The normal checked publication for unit 6 includes this checkpoint. Earlier publication operations: 5.
 - **Run report path:** results/20261210T013227Z-766e1203.md
-- **Run API estimate:** $6.367805
-- **Project API estimate:** $441.888028
+- **Run API estimate:** $7.915739
+- **Project API estimate:** $443.435962
 
 **Reason**
 
-Committed Rhode Island’s 2024 FBI suspected-drug table in 0bb93cd4. All six source fields reconstructed exactly for 2,140 records from 1,657 incidents at 44 reporting agencies. The table preserves five explicit zeros, 55 quantities with units marked “Not Reported,” and 23 report-date flags. No quantities were converted or attributed to counties. Row 46 remains in progress; no action is required from Luke.
+Published and registered all 600 inventoried 2019 LEHD originals: 2,908,984,390 compressed bytes covering 50 workplace jurisdictions. The published asset URLs, sizes and SHA-256 digests matched staging. The snapshot now contains 1,800 public LEHD originals for 2017–2019. Native block-pair parsing remains unfinished.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $57.688157.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $56.564038.
 
 **Next action**
 
-Parse the registered 2024 national Arrest Master File using its layout companion and integrate independent production batches as they finish.
+Review and integrate completed private production results. The next four 2020 LEHD workplace groups have been queued for staging and checksum verification.
 
 <!-- substancenet-supervisor-status:end -->
