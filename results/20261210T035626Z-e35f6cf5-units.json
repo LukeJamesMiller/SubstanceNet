@@ -1579,5 +1579,39 @@
       "run_reserved_usd": 0.313155,
       "project_reserved_usd": 0.313155
     }
+  },
+  {
+    "unit": 48,
+    "completed_utc": "2026-12-10T05:35:40.601308+00:00",
+    "status": "continue",
+    "work_category": "validation",
+    "source_rows": [
+      29,
+      47
+    ],
+    "detail": "Verified four CMS Provider of Services QIES extracts: Q4 2017, Q4 2018, Q1 2019 and Q2 2019. The original sizes and SHA-256 hashes matched the release plan, and all 37 prepared files passed digest checks. The 16 derived parts preserve 586,163 native address records and 277,255,099 cells. These four quarters are staged, not public; the registered total remains 13 originals. Committed the preflight receipt in 914a7698a. Independently queued 64 ACS county tables beginning at B25039.",
+    "elapsed_seconds": 65.35,
+    "api_calls": 23,
+    "model_cost_usd": 1.5216809,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 650.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 62.5827126,
+      "project_usd": 577.7305572,
+      "remaining_usd": 37.0040974,
+      "run_reserved_usd": 0.41319,
+      "project_reserved_usd": 0.41319
+    }
   }
 ]

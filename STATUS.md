@@ -144,22 +144,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T035626Z-e35f6cf5
-- **Updated (UTC):** 2026-12-10T05:34:27.727681+00:00
-- **Completed work units:** 47
+- **Updated (UTC):** 2026-12-10T05:35:40.601308+00:00
+- **Completed work units:** 48
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 47 includes this checkpoint. Earlier publication operations: 47.
+- **Ordinary work published:** The normal checked publication for unit 48 includes this checkpoint. Earlier publication operations: 48.
 - **Run report path:** results/20261210T035626Z-e35f6cf5.md
-- **Run API estimate:** $61.035273
-- **Project API estimate:** $576.183117
+- **Run API estimate:** $62.582713
+- **Project API estimate:** $577.730557
 
 **Reason**
 
-Registered 64 ACS 2020–2024 Detailed Tables, adding 206,207 county records. Source-to-Parquet reconstruction passed, all 132 candidate paths were verified, and both snapshot indexes agree. Table B25022 contained 3,221 of the 3,222 native county identifiers; no missing row was filled. The edition now has 796 of 1,199 tables registered. Separately queued an offline release check for four staged CMS Provider of Services quarters; they are not counted as published.
+Verified four CMS Provider of Services QIES extracts: Q4 2017, Q4 2018, Q1 2019 and Q2 2019. The original sizes and SHA-256 hashes matched the release plan, and all 37 prepared files passed digest checks. The 16 derived parts preserve 586,163 native address records and 277,255,099 cells. These four quarters are staged, not public; the registered total remains 13 originals. Committed the preflight receipt in 914a7698a. Independently queued 64 ACS county tables beginning at B25039.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $38.651572.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $37.004097.
 
 **Next action**
 
-Parse the next ACS batch beginning at B25039. Review the four-quarter CMS release check and the 2020 LEHD draft receipt before publication.
+Stage the four CMS drafts when the LEHD upload releases the shared GitHub hosts. Verify server sizes and digests before publication. Review the ACS batch when it finishes.
 
 <!-- substancenet-supervisor-status:end -->
