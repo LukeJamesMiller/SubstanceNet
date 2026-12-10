@@ -144,22 +144,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T035626Z-e35f6cf5
-- **Updated (UTC):** 2026-12-10T05:10:08.699824+00:00
-- **Completed work units:** 30
+- **Updated (UTC):** 2026-12-10T05:12:04.398165+00:00
+- **Completed work units:** 31
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 30 includes this checkpoint. Earlier publication operations: 30.
+- **Ordinary work published:** The normal checked publication for unit 31 includes this checkpoint. Earlier publication operations: 31.
 - **Run report path:** results/20261210T035626Z-e35f6cf5.md
-- **Run API estimate:** $40.805885
-- **Project API estimate:** $555.953730
+- **Run API estimate:** $42.019690
+- **Project API estimate:** $557.167534
 
 **Reason**
 
-Registered 24 CDC WONDER exports covering monthly psychostimulant overdose deaths from January 2018 through December 2021. The 150,816 county-month records retain all 32,494 suppressed counts and 117,071 explicitly reported zeros. Hash, query-window, row-count and source-index checks passed. Row 9 now has 528 of 571 planned originals registered; no action is required from Luke.
+Registered 64 American Community Survey Detailed Tables for 2020–2024 in commit 6ea9fad1. They add 157,878 county records. Fifteen tables had no published county rows; none were filled. All 132 import paths passed verification. The edition now has 412 of 1,199 tables registered, containing 1,030,208 county records.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $58.912780.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $57.585075.
 
 **Next action**
 
-Review the recovered 2014–2018 HUD CHAS county tables while the queued CDC WONDER batch collects the remaining 24 psychostimulant exports for 2022–2025. The 19 CDC WONDER jobs for 2017 remain outstanding.
+Review the recovered 2014–2018 HUD Comprehensive Housing Affordability Strategy county archive while the next 64 American Community Survey tables, beginning at B15013, run privately.
 
 <!-- substancenet-supervisor-status:end -->
