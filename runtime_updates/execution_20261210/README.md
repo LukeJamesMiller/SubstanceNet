@@ -1,15 +1,33 @@
 # SubstanceNet execution update
 
-Version: `2026-12-execution-2`
+Version: `2026-12-execution-3`
 
 This update replaces the paid coordinator loop for routine work with a deterministic queue. It targets the existing `first-2025-12` snapshot and Droplet layout.
 
-## Repair update
+## API and source recovery update
+
+This version fixes the observed API 400 on `input[2].async_` and the D77 2017 export rejected for a literal `Missing` death value.
+
+- Tool-call response items use the SDK's public API-name serialization. `async_` becomes `async`; null/unset fields are omitted and reasoning/tool-call identifiers are preserved. Offline regression tests exercise the actual SDK and second HTTP request through a local test transport.
+- A request-format HTTP 400 pauses further model calls for that run. Independent deterministic work continues without consuming another repair packet for the same runtime fault.
+- Prior development and repair attempts blocked specifically by the old `async_` serialization failure receive one automatic upgrade retry. Their earlier records and spending history are preserved. Unrelated failures are not reopened by this migration.
+- D77 accepts and preserves the source marker `Missing` as unavailable, separately from `Suppressed` and released zero. The saved failed export is revalidated locally; successful recovery retains its original bytes, original receipt/error evidence and publisher pacing, then registers the recovered success.
+- An unresolved WONDER attempt is reported as a shared recovery hold, not a fresh paid repair cause for each dependent query. A primary validation failure remains eligible for a bounded repair.
+- New GitHub Releases target a commit read from GitHub's `main` reference. They no longer target a local checkpoint that may still be queued for publication. Existing drafts and uploaded assets are reused. An `already_exists` response triggers one targeted reconciliation; other validation errors retain their field/code details in the task error and `release-api-last-error.json` without exposing credentials.
+- FBI archives no longer require a README or one fixed container name. Native drug observations survive missing or ambiguous reference context, with explicit flags and nullable derived fields. No candidate join is guessed and no observation is multiplied. The original native cells and ZIP remain unchanged. Existing complete derivatives are reused.
+- ACS 2017–2020 sequence readers open the state ZIPs inside the national TAR/ZIP. They retain separate estimate and margin members and nested member provenance. Stored state ZIPs are accessed through bounded byte views; directory profiling does not rescan their full payloads.
+- An interrupted FCC gzip transfer is preserved with its receipt, then retried with a fresh full GET. Three total attempts, including saved failures, are allowed per source across restarts. Completed transfers are reused; publisher cooldowns and free-space reserves remain in effect.
+
+The reported GitHub 422 messages did not retain their response bodies, so they do not establish the exact cause of every rejected request. The unpublished-local-commit defect is corrected and subsequent API failures report the actual validation field/code. No live Release operation was performed to test the update.
+
+No blanket `--retry-development`, `--retry-failed`, control-file deletion or spending reset is needed for these corrections. Use the normal stop, install and restart sequence below.
+
+## Earlier execution and parser fixes
 
 This version fixes the WONDER monthly parser and starts bounded repairs during execution instead of waiting for the entire queue to finish.
 
 - Monthly population, rate and confidence-interval fields preserve both `Not Applicable` and `Not Available`. Death counts, zero counts and suppression markers remain unchanged.
-- Only the WONDER monthly parser recipe revision changes. Existing successful task receipts remain usable; the corrected failed monthly batches and their dependent registrations become eligible automatically. A blanket `--retry-failed` is not required for this fix.
+- The earlier execution-2 update changed the WONDER monthly parser revision. This execution-3 update also changes corrected source preparation revisions. Registered outputs remain excluded from collection, and completed private parsing/transfer receipts are reused. A blanket `--retry-failed` is not required.
 - New failures and saved failures are considered before further queued work launches. A repair starts when no repository-writing command is active. Already-running private downloads/processes continue; new dispatch and repository registration wait for the bounded repair callback.
 - Shared failures are grouped. At most three repair packets run per launch, with at most twelve model calls each, within the existing total call and spending limits. Unchanged failure causes are recorded across launches and are not repeatedly billed. Access denials and publisher cooldowns remain recorded holds.
 - A successful repair must yield a tested, committed change to an executable command definition. Only corrected failed or unstarted tasks are rescheduled. Active and successful task definitions remain unchanged.
@@ -46,13 +64,13 @@ The package is on the update branch. Merging that branch is not necessary to ins
 ```bash
 python3 -m zipfile -e \
   ~/SubstanceNet_Execution_Update.zip \
-  ~/substancenet-execution-update
+  ~/substancenet-execution-update-v3
 ```
 
 ### 3. Install alongside the current runtime
 
 ```bash
-python3 ~/substancenet-execution-update/install_execution_update.py \
+python3 ~/substancenet-execution-update-v3/install_execution_update.py \
   --runtime ~/substancenet-runtime \
   --repo ~/SubstanceNet
 ```

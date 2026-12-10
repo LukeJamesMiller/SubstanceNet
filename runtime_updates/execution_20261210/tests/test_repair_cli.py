@@ -299,9 +299,72 @@ class RepairCliTests(unittest.TestCase):
         self.assertEqual(report["repair"]["state"], "applied")
         self.api.assert_called_once()
 
+    def test_request_400_blocks_later_distinct_repair_while_independent_work_finishes(self):
+        import substancenet_execution_agent as development
+
+        self.tasks("broken", "later-source", "independent")
+        self.plan["tasks"][1]["argv"][1] = "{repo}/collectors/later_source.py"
+        later_started, independent_started, repair_finished = threading.Event(), threading.Event(), threading.Event()
+        rejection = "BadRequestError: Error code: 400 - Unknown parameter: 'input[2].async_'. Did you mean 'async'?"
+        blocked_reason = "The API rejected a request with HTTP 400; further model calls are paused for this run. " + rejection
+        original_totals = development.DevelopmentWorker.totals
+        original_select = cli.RepairPolicy.select
+        selected_failures = []
+
+        def totals(worker):
+            return {**original_totals(worker), "api_blocked": blocked_reason if worker.calls else None}
+
+        def select(policy, failures, current_plan):
+            selected_failures.append([failure["id"] for failure in failures])
+            return original_select(policy, failures, current_plan)
+
+        def command(task):
+            if task["id"] == "fixture--later-source":
+                later_started.set()
+                self.assertTrue(repair_finished.wait(3))
+                return self.result(1, "KeyError: missing source geography column")
+            if task["id"] == "fixture--independent":
+                independent_started.set()
+                self.assertTrue(repair_finished.wait(3))
+                return self.result()
+            self.assertTrue(later_started.wait(3))
+            self.assertTrue(independent_started.wait(3))
+            return self.default_command(task)
+
+        def repair(identifier, context):
+            try:
+                self.assertEqual([task["id"] for task in context["failed_tasks"]], ["fixture--broken"])
+                records = self.executor_passes[0].records
+                self.assertEqual(records["fixture--later-source"]["state"], "running")
+                self.assertEqual(records["fixture--independent"]["state"], "running")
+                return {"state": "blocked", "summary": rejection, "changed_paths": [], "model_calls": 1}
+            finally:
+                repair_finished.set()
+
+        self.command_action, self.api.side_effect = command, repair
+        with mock.patch.object(development.DevelopmentWorker, "totals", totals), \
+                mock.patch.object(cli.RepairPolicy, "select", select):
+            code, report = self.run_cli()
+
+        self.assertEqual(code, 1)
+        self.api.assert_called_once()
+        self.assertEqual(report["model"]["model_calls"], 1)
+        self.assertEqual(report["repair"]["packets_started"], 1)
+        self.assertEqual(report["repair"]["state"], "blocked")
+        self.assertEqual(report["repair"]["message"], blocked_reason)
+        self.assertEqual(selected_failures, [["fixture--broken"]])
+        attempts = json.loads((self.state / "execution/repair_attempts.json").read_text())["attempts"]
+        self.assertEqual(len(attempts), 1)
+        records = {record["id"]: record for record in report["summary"]["tasks"]}
+        self.assertEqual(records["fixture--broken"]["state"], "failed")
+        self.assertEqual(records["fixture--later-source"]["state"], "failed")
+        self.assertEqual(records["fixture--independent"]["state"], "succeeded")
+        self.assertEqual(Counter(identifier for identifier, _ in self.command_calls),
+                         {"fixture--broken": 1, "fixture--later-source": 1, "fixture--independent": 1})
+
 
 class WonderRecipeRevisionTests(unittest.TestCase):
-    def test_only_wonder_parsing_uses_the_new_revision(self):
+    def test_source_corrections_do_not_bump_base_or_registration_revisions(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             repository = root / "repo"
@@ -323,6 +386,8 @@ class WonderRecipeRevisionTests(unittest.TestCase):
         self.assertEqual(set(tasks), {"wonder-monthly-2022", "wonder-monthly-2022-register", "fbi-al-2024", "fbi-al-2024-register"})
         for identifier, task in tasks.items():
             expected = recipes.WONDER_MONTHLY_REVISION if identifier == "wonder-monthly-2022" else recipes.RECIPE_REVISION
+            if identifier == "fbi-al-2024":
+                expected += "+release-api-2+fbi-context-2"
             self.assertEqual(task["revision"], expected)
 
 

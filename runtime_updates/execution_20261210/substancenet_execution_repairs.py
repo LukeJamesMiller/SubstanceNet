@@ -6,10 +6,12 @@ import json
 from pathlib import Path
 import re
 
+from substancenet_execution_agent import REQUEST_PROTOCOL_VERSION, is_legacy_async_serialization_failure
 from substancenet_execution_state import atomic_json, redact
 
 
 MAX_CONTEXT_BYTES = 30_000
+MAX_SUPERSEDED_ATTEMPTS = 4
 EXCEPTION_LINE = re.compile(r"^(?:[\w.]*?(?:Error|Exception)|SystemExit):\s*")
 NETWORK_HOLD = re.compile(
     r"\bHTTP(?:Error|/[\d.]+)?(?:\s+(?:error|status|response))?\s*[:=]?\s*(?:401|403|408|429|500|502|503|504)\b"
@@ -23,6 +25,13 @@ NETWORK_HOLD = re.compile(
 )
 PARSER_EXCEPTION = re.compile(r"^(?:[\w.]*\.)?(?:ValueError|TypeError|KeyError|IndexError|ParserError|JSONDecodeError|Unicode\w*Error|AssertionError|PermissionError):")
 HTTP_HOLD = re.compile(r"\bHTTP(?:Error|/[\d.]+)?(?:\s+(?:error|status|response))?\s*[:=]?\s*(?:401|403|408|429|500|502|503|504)\b", re.I)
+WONDER_RECOVERY_HOLD = re.compile(
+    r"\b(?:prior WONDER attempt remains unresolved|unresolved (?:prior )?WONDER attempt)\b"
+    r"|\bWONDER recovery hold\s*:", re.I,
+)
+D77_JOB_IDENTIFIER = re.compile(r"\bD77-\d{4}-[a-z0-9-]+-(?:annual|monthly)-\d{2}\b", re.I)
+D77_DIAGNOSTIC_JOB = "D77-<job>"
+D77_VALIDATION = re.compile(r"\bD77 validation \[[^\]\r\n]{1,80}\]:", re.I)
 
 
 def _digest(value):
@@ -61,7 +70,7 @@ def _command_family(task):
     return ((identity, action), revision), (reference + (" " + action if action else ""))[:1000]
 
 
-def _stable_diagnostic(failure):
+def _stable_diagnostic(failure, normalize_job_identifiers=True):
     message = re.sub(r"\x1b\[[0-9;]*[A-Za-z]", "", redact(failure.get("message", ""))[-8000:])
     lines = [line.strip() for line in message.splitlines() if line.strip()]
     exceptions = [line for line in lines if EXCEPTION_LINE.match(line)]
@@ -78,6 +87,8 @@ def _stable_diagnostic(failure):
     diagnostic = re.sub(r"\b\d{2}:\d{2}:\d{2}(?:\.\d+)?\b", "<time>", diagnostic)
     diagnostic = re.sub(r"\b(attempts?|line|row|record|offset|batch|job)[- _:=#]*\d+\b", r"\1 <number>", diagnostic, flags=re.I)
     diagnostic = re.sub(r"\b0x[0-9a-fA-F]+\b", "<address>", diagnostic)
+    if normalize_job_identifiers:
+        diagnostic = D77_JOB_IDENTIFIER.sub(D77_DIAGNOSTIC_JOB, diagnostic)
     return re.sub(r"\s+", " ", diagnostic).strip()[:1200]
 
 
@@ -99,6 +110,12 @@ class RepairPolicy:
             if document.get("version") != 1 or not isinstance(attempts, dict) or any(
                 not re.fullmatch(r"[0-9a-f]{64}", key) or not isinstance(record, dict)
                 or not all(isinstance(record.get(field), str) for field in ("identifier", "run_id", "state"))
+                or ("request_protocol" in record and not isinstance(record["request_protocol"], str))
+                or not isinstance(record.get("superseded_attempts", []), list)
+                or len(record.get("superseded_attempts", [])) > MAX_SUPERSEDED_ATTEMPTS
+                or any(not isinstance(previous, dict) or not all(isinstance(previous.get(field), str)
+                       for field in ("identifier", "run_id", "state"))
+                       for previous in record.get("superseded_attempts", []))
                 for key, record in attempts.items()
             ):
                 raise ValueError("Invalid repair attempt cache.")
@@ -108,7 +125,9 @@ class RepairPolicy:
         except (OSError, ValueError, KeyError, TypeError):
             self.cache_error = "Repair attempt history is unreadable; automatic repair is held to avoid duplicate model calls."
             self.state, self.message = "held", self.cache_error
-        self.packets_started = len({record["identifier"] for record in self.attempts.values() if record["run_id"] == self.run_id})
+        self.packets_started = len({previous["identifier"] for record in self.attempts.values()
+                                    for previous in [record, *record.get("superseded_attempts", [])]
+                                    if previous["run_id"] == self.run_id})
 
     def _save(self, attempts):
         try:
@@ -136,6 +155,11 @@ class RepairPolicy:
         self.held_failures = self.unchanged_failures = 0
         tasks = {task["id"]: task for task in plan.get("tasks", [])}
         families = {identifier: _command_family(task) for identifier, task in tasks.items()}
+        family_job_identifiers = {}
+        for identifier, task in tasks.items():
+            job_identifiers = family_job_identifiers.setdefault(families[identifier][0], set())
+            for value in [identifier, *task.get("argv", [])]:
+                job_identifiers.update(D77_JOB_IDENTIFIER.findall(str(value)))
         execution_states = plan.get("execution_states", {})
         states = {identifier: value.get("state", "pending") if isinstance(value, dict) else value
                   for identifier, value in execution_states.items()}
@@ -147,20 +171,38 @@ class RepairPolicy:
             states[identifier] = "failed"
             family, command = families[identifier]
             diagnostic = _stable_diagnostic(failure)
-            if (HTTP_HOLD if PARSER_EXCEPTION.match(diagnostic) else NETWORK_HOLD).search(diagnostic):
+            source_validation = PARSER_EXCEPTION.match(diagnostic) or D77_VALIDATION.search(diagnostic)
+            if ((not source_validation and WONDER_RECOVERY_HOLD.search(diagnostic))
+                    or (HTTP_HOLD if source_validation else NETWORK_HOLD).search(diagnostic)):
                 self.held_failures += 1
                 continue
             cause_key = _digest([family, diagnostic])
-            previous = self.attempts.get(cause_key)
-            if previous and (not self.retry_development or previous["run_id"] == self.run_id):
-                self.unchanged_failures += 1
-                continue
             group = groups.setdefault(cause_key, {"family": family, "command": command,
-                                                  "diagnostic": diagnostic, "failures": []})
+                                                  "diagnostic": diagnostic, "failures": [],
+                                                  "previous_cause_keys": {cause_key}})
             group["failures"].append(identifier)
+            if D77_DIAGNOSTIC_JOB in diagnostic:
+                legacy_diagnostic = _stable_diagnostic(failure, normalize_job_identifiers=False)
+                group["previous_cause_keys"].add(_digest([family, legacy_diagnostic]))
+                family_job_identifiers[family].update(D77_JOB_IDENTIFIER.findall(legacy_diagnostic))
+        for cause_key, group in list(groups.items()):
+            if D77_DIAGNOSTIC_JOB in group["diagnostic"]:
+                # Older keys included the per-job D77 identifier. Check known
+                # siblings too, so normalization cannot reopen an unrelated
+                # failed/partial repair when the next sibling reaches it.
+                for job_identifier in family_job_identifiers[group["family"]]:
+                    legacy_diagnostic = group["diagnostic"].replace(D77_DIAGNOSTIC_JOB, job_identifier)
+                    group["previous_cause_keys"].add(_digest([group["family"], legacy_diagnostic]))
+            group["previous_cause_keys"].intersection_update(self.attempts)
+            previous_records = [self.attempts[key] for key in group["previous_cause_keys"]]
+            if any(previous["run_id"] == self.run_id or
+                   (not self.retry_development and not is_legacy_async_serialization_failure(previous))
+                   for previous in previous_records):
+                self.unchanged_failures += len(group["failures"])
+                del groups[cause_key]
         if not groups:
             self._status("held" if self.held_failures else "unchanged" if self.unchanged_failures else "ready",
-                         f"No new repair cause: {self.held_failures} access/transport holds; {self.unchanged_failures} unchanged failures already attempted.")
+                         f"No new repair cause: {self.held_failures} access/transport/recovery holds; {self.unchanged_failures} unchanged failures already attempted.")
             return None
         context = {"plan_id": plan.get("id", ""), "plan_path": str(self.path.parent / "plan.json"),
                    "task_overrides_path": "execution/task_overrides.json", "failed_tasks": [], "failure_families": [],
@@ -191,11 +233,23 @@ class RepairPolicy:
         identifier = "repair-" + _digest(cause_keys)[:20]
         attempts = dict(self.attempts)
         for cause_key in cause_keys:
-            attempts[cause_key] = {"identifier": identifier, "run_id": self.run_id, "state": "selected"}
+            previous = attempts.get(cause_key)
+            record = {"identifier": identifier, "run_id": self.run_id, "state": "selected",
+                      "request_protocol": REQUEST_PROTOCOL_VERSION}
+            if previous:
+                superseded = {key: value for key, value in previous.items() if key != "superseded_attempts"}
+                record["superseded_attempts"] = [*previous.get("superseded_attempts", []), superseded][-MAX_SUPERSEDED_ATTEMPTS:]
+            # Preserve legacy per-job entries verbatim. The canonical entry's
+            # protocol marker prevents another automatic upgrade retry.
+            legacy_keys = sorted(groups[cause_key]["previous_cause_keys"] - {cause_key})
+            if legacy_keys:
+                record["superseded_cause_keys"] = legacy_keys[:8]
+                record["superseded_cause_count"] = len(legacy_keys)
+            attempts[cause_key] = record
         if not self._save(attempts):
             return None
         self.packets_started += 1
-        self._status("repairing", f"Selected repair packet {self.packets_started}/{self.max_packets} for {len(cause_keys)} new shared causes.")
+        self._status("repairing", f"Selected repair packet {self.packets_started}/{self.max_packets} for {len(cause_keys)} shared causes.")
         return {"identifier": identifier, "context": context, "cause_keys": cause_keys,
                 "handled_failure_ids": sorted({failure_id for cause_key in cause_keys for failure_id in groups[cause_key]["failures"]})}
 

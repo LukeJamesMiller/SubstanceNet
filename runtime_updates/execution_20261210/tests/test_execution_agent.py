@@ -33,7 +33,7 @@ class FakeCall:
     def __init__(self, name, arguments, identifier):
         self.name, self.arguments, self.call_id = name, json.dumps(arguments), identifier
 
-    def model_dump(self, mode="json"):
+    def model_dump(self, mode="json", *, by_alias=False, exclude_unset=False, exclude_none=False):
         return {"type": self.type, "name": self.name, "arguments": self.arguments, "call_id": self.call_id}
 
 
@@ -63,6 +63,17 @@ class FakeClient:
 
     def close(self):
         pass
+
+
+class BadRequestError(Exception):
+    status_code = 400
+
+
+ASYNC_SERIALIZATION_ERROR = (
+    "Error code: 400 - {'error': {'message': \"Unknown parameter: 'input[2].async_'. "
+    "Did you mean 'async'?\", 'type': 'invalid_request_error', "
+    "'param': 'input[2].async_', 'code': 'unknown_parameter'}}"
+)
 
 
 class WorkerTests(unittest.TestCase):
@@ -141,6 +152,107 @@ class WorkerTests(unittest.TestCase):
         self.assertEqual(first["state"], "blocked")
         self.assertTrue(second["reused"])
         self.assertEqual(len(self.client.requests), 1)
+
+    def test_legacy_async_failure_retries_once_preserving_spend_receipt_and_edits(self):
+        self.client.queue = [
+            FakeResponse("r1", [FakeCall("write_file", {"path": "feature.py", "content": "VALUE = 3\n"}, "c1")]),
+            BadRequestError(ASYNC_SERIALIZATION_ERROR),
+        ]
+        first = self.worker.develop("protocol-upgrade", "", "Implement the feature.")
+        self.assertEqual(first["state"], "blocked")
+        receipt_path = Path(first["receipt_path"])
+        legacy_receipt = json.loads(receipt_path.read_text())
+        # Represent an unchanged task recorded by the deployment before this fix.
+        legacy_receipt.pop("request_protocol")
+        development._atomic_json(receipt_path, legacy_receipt)
+        with sqlite3.connect(self.state / "spending.sqlite3") as connection:
+            original_spend_rows = connection.execute("SELECT * FROM requests ORDER BY request_id").fetchall()
+        paid_before = self.worker.totals()["project_usd"]
+        self.assertGreater(paid_before, 0)
+        recovery_file = Path(first["recovery_path"]) / "feature.py"
+        self.assertEqual(recovery_file.read_text(), "VALUE = 3\n")
+
+        self.worker.close()
+        upgraded_worker = self.make_worker()
+        self.addCleanup(upgraded_worker.close)
+        self.client.queue = [FakeResponse("r3", final={"state": "blocked", "summary": "A separate schema gap remains."})]
+        retried = upgraded_worker.develop("protocol-upgrade", "", "Implement the feature.")
+        self.assertFalse(retried.get("reused", False))
+        self.assertEqual(retried["model_calls"], 1)
+        current_receipt = json.loads(receipt_path.read_text())
+        self.assertEqual(current_receipt["request_protocol"], development.REQUEST_PROTOCOL_VERSION)
+        archived = Path(current_receipt["superseded_receipt_path"])
+        self.assertEqual(json.loads(archived.read_text()), legacy_receipt)
+        self.assertEqual(recovery_file.read_text(), "VALUE = 3\n")
+        self.assertGreater(upgraded_worker.totals()["project_usd"], paid_before)
+        with sqlite3.connect(self.state / "spending.sqlite3") as connection:
+            retained_spend_rows = connection.execute("SELECT * FROM requests ORDER BY request_id").fetchall()
+        self.assertEqual(len(retained_spend_rows), len(original_spend_rows) + 1)
+        self.assertTrue(all(row in retained_spend_rows for row in original_spend_rows))
+
+        cached = upgraded_worker.develop("protocol-upgrade", "", "Implement the feature.")
+        self.assertTrue(cached["reused"])
+        self.assertEqual(len(self.client.requests), 3)
+        self.assertEqual(len(list(receipt_path.parent.glob("attempt-before-protocol-upgrade-*.json"))), 1)
+
+    def test_current_protocol_failure_is_not_retried(self):
+        self.client.queue = [BadRequestError(ASYNC_SERIALIZATION_ERROR)]
+        self.worker.develop("current-failure", "", "Implement the feature.")
+        result = self.worker.develop("current-failure", "", "Implement the feature.")
+        self.assertTrue(result["reused"])
+        self.assertEqual(len(self.client.requests), 1)
+
+    def test_request_400_pauses_new_tasks_without_charging_or_caching_them(self):
+        self.client.queue = [
+            FakeResponse("r1", [FakeCall("run_shell", {"command": "true", "description": "Read fixture state"}, "c1")]),
+            BadRequestError(ASYNC_SERIALIZATION_ERROR),
+        ]
+        first = self.worker.develop("incompatible-request", "", "Inspect fixture.")
+        paid_before = self.worker.totals()["project_usd"]
+        self.assertEqual(first["state"], "blocked")
+        self.assertIn("BadRequestError: " + ASYNC_SERIALIZATION_ERROR, first["summary"])
+        self.assertIn("HTTP 400", self.worker.totals()["api_blocked"])
+        self.assertEqual(self.worker._ledger.pending_requests(), [])
+        second = self.worker.develop("another-task", "", "Implement another fixture.")
+        self.assertEqual(second["state"], "blocked")
+        self.assertEqual(second["model_calls"], 0)
+        self.assertEqual(len(self.client.requests), 2)
+        self.assertEqual(self.worker.totals()["project_usd"], paid_before)
+        self.assertEqual(len(list((self.state / "development_attempts").glob("*/attempt.json"))), 1)
+        self.assertFalse(self.worker.stop_event.is_set())
+
+    def test_upgrade_retry_remains_subject_to_budget(self):
+        self.client.queue = [BadRequestError(ASYNC_SERIALIZATION_ERROR)]
+        first = self.worker.develop("upgrade-budget", "", "Implement the feature.")
+        receipt_path = Path(first["receipt_path"])
+        legacy_receipt = json.loads(receipt_path.read_text())
+        legacy_receipt.pop("request_protocol")
+        development._atomic_json(receipt_path, legacy_receipt)
+        worker = self.make_worker(budget_usd=0)
+        self.addCleanup(worker.close)
+        result = worker.develop("upgrade-budget", "", "Implement the feature.")
+        self.assertEqual(result["state"], "blocked")
+        self.assertEqual(len(self.client.requests), 1)
+        self.assertEqual(json.loads(receipt_path.read_text()), legacy_receipt)
+
+    def test_legacy_retry_signature_is_specific_to_the_confirmed_400(self):
+        known = "BadRequestError: " + ASYNC_SERIALIZATION_ERROR
+        self.assertTrue(development.is_legacy_async_serialization_failure({"state": "blocked", "summary": known}))
+        self.assertTrue(development.is_legacy_async_serialization_failure({"state": "failed", "message": ASYNC_SERIALIZATION_ERROR}))
+        for record in (
+            {"state": "complete", "summary": known},
+            {"state": "partial", "summary": known},
+            {"state": "blocked", "summary": known, "request_protocol": development.REQUEST_PROTOCOL_VERSION},
+            {"state": "blocked", "summary": known, "request_protocol": "other-protocol"},
+            {"state": "blocked", "summary": known.replace("400", "401")},
+            {"state": "blocked", "summary": known.replace("async_", "unrelated")},
+            {"state": "blocked", "summary": "TimeoutError: connection timed out"},
+            {"state": "blocked", "summary": "Unknown parameter: 'input[2].async_'"},
+            {"state": "blocked", "summary": "BadRequestError: Error code: 400 - Invalid schema"},
+            {"state": "blocked", "summary": known.replace("async_'", "async_typo'")},
+        ):
+            with self.subTest(record=record):
+                self.assertFalse(development.is_legacy_async_serialization_failure(record))
 
     def test_changed_context_permits_new_attempt(self):
         self.client.queue = [FakeResponse("r1", final={"state": "blocked", "summary": "Missing schema"}),

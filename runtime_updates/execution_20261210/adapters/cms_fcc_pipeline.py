@@ -25,6 +25,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import source_pipeline as common
 
 VERSION = "2026-12-native-originals-1"
+FCC_TRANSFER_VERSION = "2026-12-fcc-transfer-2"
+FCC_TRANSFER_ATTEMPTS = 3
+FCC_WORKSPACE_BYTES = 12_000_000_000
+FCC_REQUEST_INTERVAL_SECONDS = 5
 CMS_HOLDS = {
     ("qies", "2025-01-01"): "CMS catalog label conflicts with the CLIA filename; retain the existing hold.",
 }
@@ -125,11 +129,11 @@ def build_tasks(repository, snapshot, work_root, runtime_path):
             argument = f"{item['family']}:{item['quarter_start']}" if mode == "cms" else item["id"]
             argv = ["{python}", str(adapter), mode, "--repo", str(repository), "--snapshot", snapshot,
                     "--workspace", str(workspace), "--work-root", str(work_root), "--item", argument]
-            reserve = max(512_000_000, int(item.get("advertised_bytes") or 0) * 2) if mode == "cms" else 12_000_000_000
+            reserve = max(512_000_000, int(item.get("advertised_bytes") or 0) * 2) if mode == "cms" else FCC_WORKSPACE_BYTES
             tasks.append(dict(id=prepare_id, description=f"Collect, check and publish native {key}", argv=argv,
                               cwd=str(workspace), resources=["host:cms" if mode == "cms" else "host:fcc"],
                               timeout_seconds=14400, resumable=True, reserve_bytes=reserve,
-                              outputs=[str(workspace / "complete.json")], revision=VERSION))
+                              outputs=[str(workspace / "complete.json")], revision=FCC_TRANSFER_VERSION if mode == "fcc" else VERSION))
             tasks.append(dict(id=import_id, description=f"Register native {key}",
                               argv=["{python}", str(integrate), "integrate", "--repo", str(repository),
                                     "--snapshot", snapshot, "--workspace", str(workspace / "integration"),
@@ -338,6 +342,114 @@ def split_original(path, receipt, directory, limit=PART_LIMIT):
     return records, {name: directory / name for name in records}
 
 
+def retryable_fcc_transfer(receipt):
+    """Retry transport interruptions, not access denials or invalid exports."""
+    if receipt.get("status") == "started":
+        return True
+    if receipt.get("status") != "failed":
+        return False
+    status = receipt.get("http_status")
+    if status in (408, 429, 500, 502, 503, 504):
+        return True
+    if status not in (None, 200):
+        return False
+    reason = receipt.get("error", "")
+    return reason in {"IncompleteRead", "RemoteDisconnected", "ConnectionResetError", "ConnectionAbortedError",
+                      "ConnectionRefusedError", "BrokenPipeError", "URLError", "TimeoutError", "BadStatusLine",
+                      "Empty or truncated response"} or "timed out" in reason.lower()
+
+
+def save_fcc_cooldown(path, receipt):
+    headers = receipt.get("headers", {})
+    raw = headers.get("Retry-After")
+    if receipt.get("http_status") != 429 and raw is None:
+        return
+    cooldown = _json(path, {})
+    identity = [receipt.get("address"), receipt.get("started_utc"), receipt.get("ended_utc"), raw]
+    if cooldown.get("retry_after_receipt") == identity:
+        return
+    try:
+        failed_at = datetime.fromisoformat(receipt.get("ended_utc") or receipt.get("started_utc")).timestamp()
+    except (TypeError, ValueError):
+        failed_at = time.time()
+    try:
+        until = failed_at + int(raw) if str(raw).isdigit() else parsedate_to_datetime(raw).timestamp()
+    except (TypeError, ValueError, AttributeError, OverflowError):
+        until = failed_at + 300
+    cooldown["until"] = max(cooldown.get("until", 0), until, failed_at + (300 if receipt.get("http_status") == 429 else 0))
+    cooldown["retry_after_receipt"] = identity
+    common.save(path, cooldown)
+
+
+def download_fcc(args, module, release, directory):
+    """Reuse complete responses; bound fresh full GETs across process restarts."""
+    receipt_path = directory / "transfer.json"
+    archive_root = args.workspace / "fcc-failed-attempts"
+    cooldown_path = args.workspace.parent / "fcc-cooldown.json"
+    while True:
+        receipt = _json(receipt_path)
+        if receipt and receipt.get("address", release["bulk_csv"]) != release["bulk_csv"]:
+            raise ValueError("FCC transfer receipt belongs to a different export.")
+        if receipt and receipt.get("status") == "downloaded_unverified":
+            original = directory / receipt["file_name"]
+            if not original.is_file() or original.stat().st_size != receipt["bytes"]:
+                raise ValueError("FCC original size differs from its completed transfer receipt.")
+            return original, receipt
+        archived = sorted(archive_root.glob("attempt-*"))
+        if any(not (path / "transfer.json").is_file() for path in archived):
+            raise ValueError("FCC failed-attempt archive has no receipt; preserve it for targeted review.")
+        attempts = len(archived) + (receipt is not None)
+        if attempts >= FCC_TRANSFER_ATTEMPTS:
+            raise RuntimeError(f"FCC full-transfer attempt limit ({FCC_TRANSFER_ATTEMPTS} total) reached; failed responses remain preserved.")
+        if receipt and not retryable_fcc_transfer(receipt):
+            raise RuntimeError("Prior FCC failure is not a transient transfer error; preserve it for targeted repair.")
+        if receipt:
+            save_fcc_cooldown(cooldown_path, receipt)
+        cooldown = _json(cooldown_path, {})
+        if cooldown.get("until", 0) > time.time():
+            raise RuntimeError("FCC publisher cooldown is still active; other sources can continue.")
+        # Failed payloads remain on disk. Reserve another copy of the next
+        # complete original for Release byte parts within the same task budget.
+        used = sum(path.stat().st_size for path in args.workspace.rglob("*") if path.is_file())
+        margin = module.METADATA_MARGIN_BYTES
+        limit = min(module.CAP_BYTES, (FCC_WORKSPACE_BYTES - used - margin) // 2,
+                    (shutil.disk_usage(directory).free - max(MIN_FREE, module.RESERVE_BYTES) - margin) // 2)
+        if limit <= 0:
+            raise RuntimeError("Insufficient processing space for a fresh complete FCC response and its Release parts.")
+        delay = max(0, FCC_REQUEST_INTERVAL_SECONDS - (time.time() - cooldown.get("last_request", 0)))
+        if attempts:
+            delay = max(delay, FCC_REQUEST_INTERVAL_SECONDS * 2 ** (attempts - 1))
+        time.sleep(delay)
+        if receipt:
+            archive_root.mkdir(exist_ok=True)
+            archive = archive_root / f"attempt-{len(archived) + 1:02d}"
+            if archive.exists():
+                raise ValueError("FCC failed-attempt archive already exists; preserve both attempts for review.")
+            directory.rename(archive)
+            directory.mkdir()
+        elif any(directory.iterdir()):
+            raise ValueError("FCC original directory has files without a transfer receipt; preserve them for targeted review.")
+        if attempts:
+            archive = archive if receipt else archived[-1]
+            profile_path = args.workspace / "native-profile.json"
+            if profile_path.exists():
+                if (archive / profile_path.name).exists():
+                    raise ValueError("FCC failed-attempt profile already exists; preserve both profiles for review.")
+                profile_path.rename(archive / profile_path.name)
+        common.save(cooldown_path, dict(last_request=time.time(), until=0))
+        try:
+            module.transfer(release, directory, limit)
+        except RuntimeError:
+            failed = _json(receipt_path)
+            if not failed:
+                raise
+            save_fcc_cooldown(cooldown_path, failed)
+            if not retryable_fcc_transfer(failed):
+                raise
+        if not receipt_path.exists():
+            raise RuntimeError("FCC transfer did not leave a receipt; preserve the workspace for targeted review.")
+
+
 def package_original(args, row, path, record, profile, tag, coverage, source_name, terms, source_notes):
     records, files = split_original(path, record, args.workspace / "release-assets")
     publication = common.publish_originals(args, records, files, tag,
@@ -351,7 +463,7 @@ def package_original(args, row, path, record, profile, tag, coverage, source_nam
                   native_time_step="quarterly extract" if row == "row_29" else "semiannual reference date",
                   terms_file=terms, notes=source_notes, csv_profile=profile,
                   representation="unchanged native original; read directly, with no redundant reconstructed table",
-                  collector=dict(path="adapters/cms_fcc_pipeline.py", version=VERSION),
+                  collector=dict(path="adapters/cms_fcc_pipeline.py", version=FCC_TRANSFER_VERSION if row == "row_50" else VERSION),
                   publication_status="published Release asset" if len(assets) == 1 else "published Release byte parts")
     for name, asset in assets.items():
         logical = logical_name if len(assets) == 1 else name
@@ -415,15 +527,7 @@ def fcc(args):
     spec.loader.exec_module(module)
     directory = args.workspace / "original"
     directory.mkdir(exist_ok=True)
-    receipt_path = directory / "transfer.json"
-    receipt = _json(receipt_path)
-    if receipt is None:
-        receipt = module.transfer(release, directory, min(module.CAP_BYTES, shutil.disk_usage(directory).free - MIN_FREE))
-    if receipt.get("status") != "downloaded_unverified":
-        raise RuntimeError("Incomplete FCC response preserved. Do not append a byte range to its gzip stream; this failed task needs a fresh complete attempt.")
-    original = directory / receipt["file_name"]
-    if original.stat().st_size != receipt["bytes"]:
-        raise ValueError("FCC original size differs from its completed transfer receipt.")
+    original, receipt = download_fcc(args, module, release, directory)
     profile_path = args.workspace / "native-profile.json"
     saved = _json(profile_path)
     checksum = receipt["sha256_of_saved_payload_bytes"]

@@ -8,9 +8,12 @@ ledger. The actual public D77 agreement is captured once before approved queries
 from __future__ import annotations
 
 import argparse
+from contextlib import contextmanager
+import csv
 from datetime import datetime, timezone
 import hashlib
 import importlib
+import io
 import os
 from pathlib import Path
 import re
@@ -21,7 +24,261 @@ import time
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import source_pipeline as common
 
-VERSION = "2026-12-d77-1"
+VERSION = "2026-12-d77-2"
+AGREEMENT_VERSION = "2026-12-d77-1"
+DIAGNOSTIC_NAME = "d77-recovery-diagnostic.json"
+SOURCE_DEATH_MARKERS = {"Missing": "unavailable_in_source", "Suppressed": "suppressed_by_source",
+                        "0": "released_zero"}
+
+
+class D77ValidationError(ValueError):
+    def __init__(self, check, detail):
+        self.check, self.detail = check, detail
+        super().__init__(f"D77 validation [{check}]: {detail}")
+
+
+class D77RecoveryHold(RuntimeError):
+    pass
+
+
+def validation_provenance():
+    return dict(adapter="adapters/wonder_d77_pipeline.py", version=VERSION,
+                sha256=common.digest(Path(__file__)))
+
+
+def validate_d77_export(body, year, months, outcome, selected, annual_columns, outcomes):
+    """Retain the collector predicates; D77 also publishes literal Missing deaths.
+
+    Missing is unavailable in the source. It is neither a suppressed count nor a
+    released zero. This check reads the native TSV without replacing any bytes,
+    headers, markers, values, or footer text.
+    """
+    def require(condition, check, detail):
+        if not condition:
+            raise D77ValidationError(check, detail)
+
+    try:
+        text = body.decode("utf-8-sig")
+        reader = csv.DictReader(io.StringIO(text.split('"---"', 1)[0]), delimiter="\t")
+        rows = list(reader)
+        columns = reader.fieldnames or []
+        required = ["Deaths"] if months else annual_columns
+        require(all(field in columns for field in required), "required-measures",
+                f"Missing required columns: {[field for field in required if field not in columns]}")
+        county_field = next((field for field in columns if "County" in field and field.endswith(" Code")), None)
+        require(county_field is not None, "county-code-column", "No native County Code column is present")
+        require(rows and all(len(row[county_field]) == 5 and row[county_field].isdigit() and
+                            not row[county_field].startswith("72") for row in rows),
+                "county-identifiers", "County codes must be five digits and exclude Puerto Rico")
+        period_field = "Month Code" if months else "Year Code"
+        periods = set(selected) if months else {str(year)}
+        require({row[period_field] for row in rows} == periods, "requested-periods",
+                "Native period codes differ from the approved request")
+        group_field = "UCD - Drug/Alcohol Induced Code"
+        if outcome == "suicide":
+            require(group_field not in columns, "suicide-grouping", "Unexpected drug/alcohol grouping")
+            require("Intentional self-harm (suicide)" in text.split("Query Parameters:", 1)[1],
+                    "suicide-footer", "The query footer does not identify intentional self-harm (suicide)")
+        elif outcomes[outcome][1]:
+            require(group_field not in columns, "drug-grouping", "Unexpected drug/alcohol grouping")
+            settings = text.split("Query Parameters:", 1)[1].split("Group By:", 1)[0]
+            require("MCD - ICD-10 Codes:" in settings, "multiple-cause-footer", "Missing MCD ICD-10 query footer")
+            require(set(re.findall(r"\bT\d{2}\.\d\b", settings)) == set(outcomes[outcome][1]),
+                    "multiple-cause-codes", "The query footer differs from the approved multiple-cause codes")
+            for category in ("X40-X44", "X60-X64", "X85", "Y10-Y14"):
+                require(category in settings, "underlying-cause-codes", f"Missing approved category {category}")
+            require("Alcohol-induced causes" not in settings, "underlying-cause-scope",
+                    "Unexpected alcohol-induced causes in a drug-specific query")
+        else:
+            require({row[group_field] for row in rows} == {"A", "D"}, "induced-groups",
+                    "Native induced groups must be exactly A and D")
+        require(all(row["Notes"] != "Total" for row in rows), "totals", "Unexpected total record")
+        keys = {(row[county_field], row[period_field], row.get(group_field, outcome)) for row in rows}
+        require(len(keys) == len(rows) == (2 if outcome == "drug-and-alcohol" else 1) * len(periods) *
+                len({row[county_field] for row in rows}), "record-coverage",
+                "Duplicate or incomplete county, period, and outcome combinations")
+        require(all(row["Deaths"] in ("Missing", "Suppressed", "0") or
+                    (row["Deaths"].isdecimal() and int(row["Deaths"]) >= 10) for row in rows),
+                "death-markers", "Deaths must be literal Missing, Suppressed, 0, or a decimal count of at least 10")
+        if not months:
+            require("Calculate Rates Per: 100,000" in text, "rate-units", "Missing rate units of 100,000")
+        require("Show Totals: Disabled" in text, "totals-footer", "Missing disabled-totals query footer")
+        for required in ("Suggested Citation:", "Caveats:", "Query Parameters:",
+                         "Show Suppressed: True", "Show Zero Values: True"):
+            require(required in text, "required-footer", f"Missing source footer field: {required}")
+    except KeyError as error:
+        raise D77ValidationError("native-schema", f"Required native column or query field is absent: {str(error.args[0])[:120]}") from None
+    except (UnicodeError, csv.Error, IndexError, TypeError) as error:
+        raise D77ValidationError("native-schema", f"Native export cannot satisfy the existing schema: {type(error).__name__}") from None
+    return dict(stage="validated export", rows=len(rows), columns=columns,
+                counties=len({row[county_field] for row in rows}))
+
+
+def write_diagnostic(engine, control, workspace, status, job, attempt=None, record=None, error=None, body=None):
+    """Export safe validation facts, never browser HTML, session text, or row values."""
+    record = record or {}
+    report = dict(schema=1, status=status, database="D77", job_id=job.get("job_id"),
+                  attempt_id=Path(attempt).name if attempt else None,
+                  checked_utc=datetime.now(timezone.utc).isoformat(),
+                  validation_adapter=validation_provenance(), next_start_utc=control.data.get("next_start_utc"),
+                  receipt_stage=record.get("stage"), original_failure_type=record.get("failure_type"),
+                  source_death_markers=SOURCE_DEATH_MARKERS)
+    if error is not None:
+        report.update(failure_type=type(error).__name__, validation_check=getattr(error, "check", "recovery-evidence"),
+                      detail=getattr(error, "detail", str(error))[:1500])
+    if body is not None:
+        report["original"] = dict(file_name=job.get("job_id", "") + ".tsv", file_bytes=len(body),
+                                  sha256=hashlib.sha256(body).hexdigest())
+        try:
+            reader = csv.DictReader(io.StringIO(body.decode("utf-8-sig").split('"---"', 1)[0]), delimiter="\t")
+            rows = list(reader)
+            report.update(columns=reader.fieldnames, rows=len(rows),
+                          source_death_marker_counts={marker: sum(row.get("Deaths") == marker for row in rows)
+                                                      for marker in SOURCE_DEATH_MARKERS})
+        except (UnicodeError, csv.Error, TypeError):
+            pass
+    elif record:
+        report["recorded_original"] = {key: record.get(key) for key in ("file_name", "file_bytes", "sha256")}
+    path = workspace / DIAGNOSTIC_NAME
+    engine.atomic_json(path, report)
+    return path
+
+
+@contextmanager
+def d77_validation(engine, control, workspace):
+    """Apply the confirmed D77 marker rule only in this D77 adapter process."""
+    browser = importlib.import_module("wonder_browser")
+    original_export, original_browser_export, original_inspect = engine.validate_export, browser.validate_export, engine.inspect
+    inspection_record = None
+
+    def validate(body, year, months, outcome, selected):
+        if year != 2017:
+            return original_export(body, year, months, outcome, selected)
+        try:
+            return validate_d77_export(body, year, months, outcome, selected, browser.ANNUAL, browser.OUTCOMES)
+        except D77ValidationError as error:
+            active = control.data.get("active") or {}
+            write_diagnostic(engine, control, workspace, "validation-failed", active.get("job", {}),
+                             active.get("attempt"), inspection_record, error=error, body=body)
+            raise
+
+    def inspect(job, attempt, terms, record, *callbacks):
+        nonlocal inspection_record
+        inspection_record = record
+        if job["database"] == "D77":
+            record["validation_adapter"] = validation_provenance()
+        return original_inspect(job, attempt, terms, record, *callbacks)
+
+    engine.validate_export = browser.validate_export = validate
+    engine.inspect = inspect
+    try:
+        yield
+    finally:
+        engine.validate_export, browser.validate_export, engine.inspect = original_export, original_browser_export, original_inspect
+
+
+def recover_active_attempt(engine, control, manifest, terms, workspace, revision):
+    """Recover one proven local original under the existing lock, without CDC access.
+
+    An absent, partial, altered, differently scoped, or throttled attempt remains
+    claimed. Original receipt bytes and error evidence survive promotion.
+    """
+    active = control.data["active"]
+    if active is None:
+        return None
+    job = active.get("job", {})
+    attempt, record, body = None, None, None
+
+    def require(condition, detail):
+        if not condition:
+            raise D77RecoveryHold(detail)
+
+    try:
+        matches = [item for item in manifest["jobs"] if item["job_id"] == job.get("job_id")]
+        require(len(matches) == 1 and job.get("database") == "D77", "Active attempt is not an approved D77 job")
+        approved = matches[0]
+        require(engine.query(approved) == job, "Active query differs from the approved D77 plan")
+        attempt = engine.get_attempt(active)
+        record = engine.read_json(attempt / "receipt.json")
+        require(record.get("stage") in ("validate original", "validated export"),
+                "A complete downloaded original with validation-stage provenance is required")
+        require(not record.get("throttled"), "Throttled attempt requires targeted review; publisher cooldown is retained")
+        require(record.get("job") == job and record.get("attempt_id") == attempt.name and
+                record.get("agreement_sha256") == hashlib.sha256(terms).hexdigest() and
+                record.get("address") == engine.ENTRY["D77"], "Saved receipt query, attempt, or agreement differs")
+        require(all(field in record for field in ("collector_commit", "clicked_utc", "downloaded_utc")),
+                "Saved receipt lacks original collection or agreement-acceptance provenance")
+        candidate = dict(record, stage="validated export")
+        body = engine.verify_bytes(attempt / (job["job_id"] + ".tsv"), candidate)
+        controls = record["controls"]
+        date_control = controls["F_D77.V1"]
+        year, months = int(job["start"][:4]), job["frequency"] == "monthly"
+        require(controls["B_1"] == "D77.V9-level2" and controls["O_show_zeros"] is True and
+                controls["O_show_suppressed"] is True and controls["O_show_totals"] is False,
+                "Saved geography, zero, suppression, or totals controls differ")
+        if months:
+            expected = range(int(job["start"][-2:]), int(job["end"][-2:]) + 1)
+            require(isinstance(date_control, list) and len(date_control) == len(expected) and
+                    all(re.fullmatch(fr"{year}[^0-9]?{month:02}", code) for month, code in zip(expected, date_control)),
+                    "Saved month controls differ from the approved job")
+        else:
+            require(date_control == str(year), "Saved year control differs from the approved job")
+        parsed = engine.validate_export(body, year, months, job["outcome"], date_control if months else None)
+        if record["stage"] == "validated export":
+            require(all(record.get(key) == value for key, value in parsed.items()), "Saved parsed metrics differ")
+        candidate.update(parsed)
+        existing = control.data["successes"].get(job["job_id"])
+        if existing is not None:
+            require(existing["job"] == job and Path(existing["attempt"]) == attempt and
+                    existing["receipt_sha256"] == common.digest(attempt / "receipt.json"),
+                    "Existing success differs from the active attempt; preserve both for review")
+            engine.validate_artifact(attempt, approved, terms)
+            entry = existing
+        else:
+            require(approved["state"] != engine.COMPLETED,
+                    "Registered job has no matching success entry; preserve its published receipt")
+            receipt_path = attempt / "receipt.json"
+            backup = attempt / "receipt.before-d77-recovery.json"
+            require(not backup.is_symlink(), "Recovery receipt evidence must not be a symbolic link")
+            previous = record.get("d77_validation_recovery")
+            if previous:
+                require(backup.is_file() and common.digest(backup) == previous["original_receipt_sha256"],
+                        "Original recovery receipt evidence is missing or changed")
+                original_receipt_sha256 = previous["original_receipt_sha256"]
+            else:
+                prior_bytes = receipt_path.read_bytes()
+                if backup.exists():
+                    require(backup.read_bytes() == prior_bytes, "Conflicting prior recovery receipt evidence")
+                else:
+                    descriptor = os.open(backup, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+                    with os.fdopen(descriptor, "wb") as stream:
+                        stream.write(prior_bytes)
+                        stream.flush()
+                        os.fsync(stream.fileno())
+                    engine.sync_directory(attempt)
+                original_receipt_sha256 = hashlib.sha256(prior_bytes).hexdigest()
+            candidate["validation_adapter"] = validation_provenance()
+            candidate["d77_validation_recovery"] = dict(
+                original_receipt_file=backup.name, original_receipt_sha256=original_receipt_sha256,
+                validated_utc=datetime.now(timezone.utc).isoformat(), validation_commit=revision,
+                publisher_request_made=False, source_death_markers=SOURCE_DEATH_MARKERS)
+            engine.atomic_json(receipt_path, candidate)
+            engine.validate_artifact(attempt, approved, terms)
+            entry = engine.staged_entry(attempt, approved)
+        control.data["successes"][job["job_id"]] = entry
+        control.data["resolved"].append(dict(active, action="recover",
+            reason="Saved D77 original revalidated locally; literal Missing retained as unavailable in source",
+            reviewed_utc=datetime.now(timezone.utc).isoformat(), validation_adapter=validation_provenance()))
+        control.data["active"] = None
+        control.save()
+        write_diagnostic(engine, control, workspace, "recovered", job, attempt, candidate, body=body)
+        return entry
+    except D77ValidationError as error:
+        write_diagnostic(engine, control, workspace, "validation-failed", job, attempt, record, error, body)
+        raise
+    except (RuntimeError, ValueError, KeyError, TypeError, OSError) as error:
+        path = write_diagnostic(engine, control, workspace, "held", job, attempt, record, error, body)
+        raise D77RecoveryHold(f"WONDER recovery hold: {error}; active claim retained; see {path}") from None
 
 
 def build_tasks(repository, snapshot, work_root, runtime_path, pending):
@@ -37,7 +294,7 @@ def build_tasks(repository, snapshot, work_root, runtime_path, pending):
             argv=[browser_python, "-B", str(adapter), action, "--repo", str(repository),
                   "--snapshot", snapshot, "--workspace", str(workspace), *extra], cwd=str(workspace),
             dependencies=list(dependencies), resources=["host:wonder"], timeout_seconds=7200,
-            resumable=True, reserve_bytes=500_000_000, revision=VERSION,
+            resumable=True, reserve_bytes=500_000_000, revision=AGREEMENT_VERSION if action == "agreement" else VERSION,
             outputs=[str(workspace / "complete.json")]))
         registration = identifier + "-register"
         tasks.append(dict(id=registration, description=f"Register {label}",
@@ -45,7 +302,7 @@ def build_tasks(repository, snapshot, work_root, runtime_path, pending):
                   "--snapshot", snapshot, "--workspace", str(workspace / "integration"),
                   "--candidate", str(workspace / "package")], cwd=str(workspace),
             dependencies=[identifier], writes_checkout=True, timeout_seconds=600, resumable=True,
-            revision=VERSION, outputs=[str(workspace / "integration/complete.json")]))
+            revision=AGREEMENT_VERSION, outputs=[str(workspace / "integration/complete.json")]))
         publication_paths[registration] = [f"snapshots/{snapshot}/row_09", f"snapshots/{snapshot}/manifest.json",
                                            "collection_records/wonder"]
         return registration
@@ -149,24 +406,30 @@ def collect(args):
     os.environ["TMPDIR"] = str(root)
     with engine.control_lock(engine.CONTROL):
         control = engine.Control(engine.CONTROL)
-        if control.data["active"] is not None:
-            raise RuntimeError("A prior WONDER attempt remains unresolved; it is preserved for targeted recovery")
-        entry = control.data["successes"].get(job["job_id"])
-        if entry is None:
-            if job["state"] != "pending":
-                raise RuntimeError("The current WONDER job state does not authorize a new request")
-            wait_for_pacing(control)
-            engine.check_space(root)
-            entry = engine.run_one(control, root, job, terms, revision)
-        elif entry["job"] != engine.query(job):
-            raise ValueError("Saved D77 query differs from the approved task")
-        attempt = engine.get_attempt(entry)
-        record = common.read(attempt / "receipt.json")
-        if common.digest(attempt / "receipt.json") != entry["receipt_sha256"]:
-            raise ValueError("Private D77 receipt changed")
-        original = attempt / record["file_name"]
-        if original.stat().st_size != record["file_bytes"] or record["agreement_sha256"] != hashlib.sha256(terms).hexdigest():
-            raise ValueError("Saved D77 original or agreement differs")
+        with d77_validation(engine, control, args.workspace):
+            recover_active_attempt(engine, control, manifest, terms, args.workspace, revision)
+            entry = control.data["successes"].get(job["job_id"])
+            if entry is None:
+                if job["state"] != "pending":
+                    raise RuntimeError("The current WONDER job state does not authorize a new request")
+                wait_for_pacing(control)
+                engine.check_space(root)
+                try:
+                    entry = engine.run_one(control, root, job, terms, revision)
+                except RuntimeError:
+                    diagnostic = args.workspace / DIAGNOSTIC_NAME
+                    active = control.data["active"] or {}
+                    report = common.read(diagnostic) if diagnostic.exists() else {}
+                    if report.get("status") == "validation-failed" and report.get("attempt_id") == Path(active.get("attempt", "")).name:
+                        raise D77ValidationError(report["validation_check"], report["detail"]) from None
+                    raise
+            elif entry["job"] != engine.query(job):
+                raise ValueError("Saved D77 query differs from the approved task")
+            attempt = engine.get_attempt(entry)
+            if common.digest(attempt / "receipt.json") != entry["receipt_sha256"]:
+                raise ValueError("Private D77 receipt changed")
+            record = engine.validate_artifact(attempt, job, terms)
+            original = attempt / record["file_name"]
     package = common.new_package(args.snapshot, "row_09")
     common.add_file(package, original, original.name, record["sha256"])
     receipt_target = f"collection_records/wonder/{job['job_id']}.json"
@@ -179,7 +442,9 @@ def collect(args):
         native_geography="US county of residence excluding Puerto Rico", native_time_step=job["frequency"],
         coverage_start=job["start"], coverage_end=job["end"], snapshot=args.snapshot,
         collector=dict(repository_commit=record["collector_commit"], adapter_version=VERSION), manual_steps="none",
-        notes="Unchanged original TSV. Retain source suppression, released zeros, citation, caveats and query footer.")
+        source_death_markers=SOURCE_DEATH_MARKERS,
+        validation_adapter=record.get("validation_adapter"),
+        notes="Unchanged original TSV. Retain source Missing as unavailable, suppression, released zeros, citation, caveats and query footer.")
     sidecar_path = args.workspace / (original.name + ".sidecar.json")
     common.save(sidecar_path, sidecar)
     common.add_file(package, sidecar_path, sidecar_path.name)

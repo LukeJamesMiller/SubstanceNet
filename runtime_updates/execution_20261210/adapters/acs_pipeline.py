@@ -9,7 +9,7 @@ distinct; none is converted to a point estimate for an individual year.
 from __future__ import annotations
 
 import argparse
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 import csv
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
@@ -25,6 +25,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import struct
 import sys
 import tarfile
 import tempfile
@@ -33,7 +34,7 @@ from urllib.parse import unquote, urlsplit
 from urllib.error import HTTPError, URLError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 import xml.etree.ElementTree as ET
-from zipfile import ZipFile
+from zipfile import ZIP_STORED, ZipFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import source_pipeline as common
@@ -318,25 +319,139 @@ def acquire(args, item):
             time.sleep(delay)
 
 
+class ArchiveMemberSlice(io.RawIOBase):
+    """Seek within a stored ZIP member without scanning its compressed children."""
+    def __init__(self, path, offset, size):
+        super().__init__()
+        self.source = Path(path).open("rb")
+        self.offset, self.size, self.position = offset, size, 0
+
+    def readable(self):
+        return True
+
+    def seekable(self):
+        return True
+
+    def tell(self):
+        return self.position
+
+    def seek(self, offset, whence=io.SEEK_SET):
+        if whence not in (io.SEEK_SET, io.SEEK_CUR, io.SEEK_END):
+            raise ValueError("Invalid seek origin for an ACS archive member.")
+        position = offset + (0 if whence == io.SEEK_SET else self.position if whence == io.SEEK_CUR else self.size)
+        if position < 0:
+            raise ValueError("Negative seek position for an ACS archive member.")
+        self.position = position
+        return position
+
+    def read(self, size=-1):
+        remaining = max(0, self.size - self.position)
+        size = remaining if size is None or size < 0 else min(size, remaining)
+        self.source.seek(self.offset + self.position)
+        data = self.source.read(size)
+        self.position += len(data)
+        return data
+
+    def close(self):
+        self.source.close()
+        super().close()
+
+
+def stored_zip_member(path, archive, name):
+    """Open the publisher's uncompressed outer member as a bounded byte view."""
+    entry = archive.getinfo(name)
+    if entry.compress_type != ZIP_STORED or entry.compress_size != entry.file_size:
+        raise ValueError(f"ACS nested sequence ZIP is not a stored outer member: {name}")
+    # Let ZipFile validate the local header, name, encryption and overlaps. Do not
+    # seek through ZipExtFile: even stored members would be reread to reach EOF.
+    with archive.open(name):
+        pass
+    with Path(path).open("rb") as stream:
+        stream.seek(entry.header_offset)
+        header = stream.read(30)
+    if len(header) != 30 or header[:4] != b"PK\x03\x04":
+        raise ValueError(f"ACS nested sequence ZIP has an invalid local header: {name}")
+    name_bytes, extra_bytes = struct.unpack_from("<HH", header, 26)
+    return ArchiveMemberSlice(path, entry.header_offset + 30 + name_bytes + extra_bytes, entry.file_size)
+
+
 @contextmanager
-def archive_members(path):
-    """Read directories and selected members without extracting an archive."""
+def archive_members(path, nested_sequences=False):
+    """Read directories and selected members without extracting an archive.
+
+    2017 uses a TAR of state ZIPs; 2018–2020 store those ZIPs in an outer ZIP.
+    Nested source names use ``outer.zip!inner.txt`` to retain both member names.
+    """
     path = Path(path)
-    if path.suffix.lower() == ".zip":
-        with ZipFile(path) as archive:
+    with ExitStack() as stack:
+        if path.suffix.lower() == ".zip":
+            archive = stack.enter_context(ZipFile(path))
             names = [entry.filename for entry in archive.infolist() if not entry.is_dir()]
             if len(names) != len(set(names)):
                 raise ValueError("ACS ZIP repeats a member name.")
-            yield names, archive.open
-    else:
-        with tarfile.open(path, "r:*") as archive:
+            opener = archive.open
+            nested_opener = lambda name: stored_zip_member(path, archive, name)
+        else:
+            archive = stack.enter_context(tarfile.open(path, "r:*"))
             members = {}
             for member in archive:
                 if member.isfile():
                     if member.name in members:
                         raise ValueError("ACS TAR repeats a member name.")
                     members[member.name] = member
-            yield list(members), lambda name: archive.extractfile(members[name])
+            names = list(members)
+            opener = lambda name: archive.extractfile(members[name])
+            nested_opener = opener
+        if not names or any(Path(name).is_absolute() or ".." in Path(name).parts for name in names):
+            raise ValueError("ACS archive has an empty or unsafe member directory.")
+        nested_members = {}
+        if nested_sequences:
+            for name in names:
+                if not re.search(r"(?:^|/)[^/]+_All_Geographies_Not_Tracts_Block_Groups\.zip$", name, re.I):
+                    continue
+                raw = stack.enter_context(nested_opener(name))
+                nested = stack.enter_context(ZipFile(raw))
+                entries = [entry.filename for entry in nested.infolist() if not entry.is_dir()]
+                if not entries or len(entries) != len(set(entries)) or any(
+                        Path(entry).is_absolute() or ".." in Path(entry).parts for entry in entries):
+                    raise ValueError(f"ACS nested ZIP has an empty, repeated or unsafe member directory: {name}")
+                for entry in entries:
+                    nested_members[f"{name}!{entry}"] = (nested, entry)
+
+        def open_member(name):
+            if name in nested_members:
+                nested, member = nested_members[name]
+                return nested.open(member)
+            return opener(name)
+
+        yield names + list(nested_members), open_member
+
+
+def sequence_member_index(names, year):
+    """Require one native E/M pair per jurisdiction/sequence in the same archive."""
+    result, pairs, scopes = {}, {}, {}
+    for name in names:
+        scope, _, member = name.rpartition("!")
+        match = re.search(rf"(?:^|/)([em]){year}5([a-z]{{2}})([0-9]{{4}})000\.txt$", member, re.I)
+        if not match:
+            continue
+        kind, state, sequence = match.groups()
+        kind, state = kind.lower(), state.lower()
+        key = state, sequence
+        kinds = pairs.setdefault(key, set())
+        if kind in kinds:
+            raise ValueError(f"ACS sequence archive repeats a native {kind} member for {state}/{sequence}: {name}")
+        if key in scopes and scopes[key] != scope:
+            raise ValueError(f"ACS sequence estimate/margin members occur in different nested archives: {state}/{sequence}")
+        scopes[key] = scope
+        kinds.add(kind)
+        result[name] = kind, state, sequence
+    missing = [f"{state}/{sequence}: missing {''.join(sorted({'e', 'm'} - kinds))}"
+               for (state, sequence), kinds in pairs.items() if kinds != {"e", "m"}]
+    if not pairs or missing:
+        detail = "; ".join(missing[:5]) if missing else f"no {year} five-year sequence text members; sample members: {names[:5]!r}"
+        raise ValueError(f"ACS sequence archive lacks paired estimate/margin members: {detail}")
+    return result
 
 
 def archive_profile(path, year, role):
@@ -348,7 +463,7 @@ def archive_profile(path, year, role):
         if not records or len(header) < 2:
             raise ValueError("ACS native text companion has no readable schema or records.")
         return dict(fields=header, following_records=records, native_format="pipe-delimited text")
-    with archive_members(path) as (names, opener):
+    with archive_members(path, nested_sequences=role == "data" and year <= 2020) as (names, opener):
         if not names or any(Path(name).is_absolute() or ".." in Path(name).parts for name in names):
             raise ValueError("ACS archive has an empty or unsafe member directory.")
         profile = dict(members=len(names), member_names=names, native_format="archive", validation="archive directory and representative schema; member data are checked when read")
@@ -362,15 +477,10 @@ def archive_profile(path, year, role):
                 raise ValueError("ACS table has an unexpected geography or duplicate field header.")
             profile.update(sample_member=choices[0], sample_fields=fields)
         elif role == "data":
-            pairs = {}
-            for name in names:
-                match = re.search(rf"(?:^|/)([em]){year}5([a-z]{{2}})([0-9]{{4}})000\.txt$", name, re.I)
-                if match:
-                    kind, state, sequence = match.groups()
-                    pairs.setdefault((state.lower(), sequence), set()).add(kind.lower())
-            if not pairs or any(kinds != {"e", "m"} for kinds in pairs.values()):
-                raise ValueError("ACS sequence archive lacks paired estimate/margin members.")
-            profile.update(sequence_pairs=len(pairs), jurisdictions=sorted({state for state, _ in pairs}))
+            index = sequence_member_index(names, year)
+            containers = sorted({name.rpartition("!")[0] for name in index if "!" in name})
+            profile.update(sequence_pairs=len(index) // 2, jurisdictions=sorted({state for _, state, _ in index.values()}),
+                           sequence_containers=containers)
         return profile
 
 
@@ -492,13 +602,8 @@ def iter_sequence_counties(data_path, geography_path, year, dictionary, sequence
     """Yield native county rows with labeled source variables; no NA/type coercion."""
     counties = sequence_county_keys(geography_path, year, dictionary)
     selected = {f"{int(sequence):04d}" for sequence in sequences} if sequences is not None else None
-    with archive_members(data_path) as (names, opener):
-        for name in names:
-            match = re.search(rf"(?:^|/)([em]){year}5([a-z]{{2}})([0-9]{{4}})000\.txt$", name, re.I)
-            if not match:
-                continue
-            kind, state, sequence = match.groups()
-            kind, state = kind.lower(), state.lower()
+    with archive_members(data_path, nested_sequences=True) as (names, opener):
+        for name, (kind, state, sequence) in sequence_member_index(names, year).items():
             if selected is not None and sequence not in selected:
                 continue
             fields = dictionary["sequences"][sequence][kind]["fields"]
@@ -553,10 +658,11 @@ def iter_table_counties(archive_path, year, table_ids=None):
 def reader_source_code():
     """Return reusable standalone readers, without acquisition/runtime imports."""
     imports = ('"""Native ACS county readers. Values retain publisher spellings; no NA/type inference."""\n'
-               "from contextlib import contextmanager\nfrom pathlib import Path\nimport csv\nimport io\n"
-               "import re\nimport tarfile\nfrom zipfile import ZipFile\n\n")
+               "from contextlib import ExitStack, contextmanager\nfrom pathlib import Path\nimport csv\nimport io\n"
+               "import re\nimport struct\nimport tarfile\nfrom zipfile import ZIP_STORED, ZipFile\n\n")
     code = imports + "\n\n".join(inspect.getsource(function) for function in
-                                (archive_members, sequence_county_keys, iter_sequence_counties, iter_table_counties))
+                                (ArchiveMemberSlice, stored_zip_member, archive_members, sequence_member_index,
+                                 sequence_county_keys, iter_sequence_counties, iter_table_counties))
     compile(code, "acs_native_readers.py", "exec")
     return code
 

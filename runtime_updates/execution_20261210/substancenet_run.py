@@ -596,6 +596,9 @@ def main(argv=None):
                 report_repair("stopped", "No repair started after the stop request or run deadline.")
                 return None
             allowance = worker.totals()
+            if allowance.get("api_blocked"):
+                report_repair("blocked", str(allowance["api_blocked"]))
+                return None
             if allowance.get("model_calls", 0) >= arguments.max_model_calls or allowance.get("remaining_usd", arguments.budget_usd) <= 0:
                 report_repair("exhausted", "The shared model allowance is exhausted; independent work continues.")
                 return None

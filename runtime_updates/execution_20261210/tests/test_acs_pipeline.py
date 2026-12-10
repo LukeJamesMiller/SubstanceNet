@@ -6,10 +6,11 @@ import hashlib
 import io
 import json
 import sys
+import tarfile
 import tempfile
 import unittest
 from unittest.mock import patch
-from zipfile import ZipFile
+from zipfile import ZIP_DEFLATED, ZipFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "adapters"))
 import acs_pipeline as adapter
@@ -37,7 +38,7 @@ class ACSChecks(unittest.TestCase):
                 archive.writestr(member, data)
         return path
 
-    def sequence_fixture(self):
+    def sequence_fixture(self, year=2018):
         prefix = ["FILEID", "FILETYPE", "STUSAB", "CHARITER", "SEQUENCE", "LOGRECNO"]
         geo = ["STUSAB", "SUMLEVEL", "COMPONENT", "LOGRECNO", "STATE", "COUNTY", "GEOID"]
         fields = prefix + ["B01001_001", "B01001_002"]
@@ -47,14 +48,14 @@ class ACSChecks(unittest.TestCase):
                 ["AL", "050", "00", "0000003", "01", "003", "05000US01003"]]
         out = io.StringIO()
         csv.writer(out).writerows(rows)
-        geography = self.make_zip("geo.zip", {"geo/g20185al.csv": out.getvalue()})
+        geography = self.make_zip("geo.zip", {f"geo/g{year}5al.csv": out.getvalue()})
         members = {}
         for kind in ("e", "m"):
             out = io.StringIO()
-            csv.writer(out).writerows([["ACSSF", f"2018{kind}5", "al", "000", "0001", "0000001", "99", "99"],
-                                      ["ACSSF", f"2018{kind}5", "al", "000", "0001", "0000002", "123", "."],
-                                      ["ACSSF", f"2018{kind}5", "al", "000", "0001", "0000003", "-666666666", ""]])
-            members[f"all/{kind}20185al0001000.txt"] = out.getvalue()
+            csv.writer(out).writerows([["ACSSF", f"{year}{kind}5", "al", "000", "0001", "0000001", "99", "99"],
+                                      ["ACSSF", f"{year}{kind}5", "al", "000", "0001", "0000002", "123", "."],
+                                      ["ACSSF", f"{year}{kind}5", "al", "000", "0001", "0000003", "-666666666", ""]])
+            members[f"all/{kind}{year}5al0001000.txt"] = out.getvalue()
         data = self.make_zip("data.zip", members)
         return data, geography, dictionary
 
@@ -101,11 +102,94 @@ class ACSChecks(unittest.TestCase):
         self.assertEqual(profile["sequence_pairs"], 1)
         self.assertEqual(profile["jurisdictions"], ["al"])
 
+    def nested_sequence_fixture(self, year, extra_members=None):
+        data, geography, dictionary = self.sequence_fixture(year)
+        with ZipFile(data) as archive:
+            members = {Path(name).name: archive.read(name) for name in archive.namelist()}
+        state_zip = self.root / "state.zip"
+        with ZipFile(state_zip, "w") as archive:
+            for member, payload in members.items():
+                archive.writestr(member, payload, compress_type=ZIP_DEFLATED)
+            for member, payload in (extra_members or {}).items():
+                archive.writestr(member, payload)
+        container = "Alabama_All_Geographies_Not_Tracts_Block_Groups.zip"
+        # Confirmed publisher headers: 2017 TAR wraps state ZIPs; 2018–2020
+        # outer ZIPs store the same state ZIP names, containing eYYYY5al0001000.txt.
+        # https://www2.census.gov/programs-surveys/acs/summary_file/{year}/data/5_year_entire_sf/
+        if year == 2017:
+            data = self.root / "All_Geographies_Not_Tracts_Block_Groups.tar"
+            with tarfile.open(data, "w") as archive:
+                archive.add(state_zip, arcname=container)
+        else:
+            data = self.make_zip("All_Geographies_Not_Tracts_Block_Groups.zip", {container: state_zip.read_bytes()})
+        return data, geography, dictionary, container
+
+    def test_publisher_nested_layouts_profile_and_read_both_native_kinds(self):
+        for year in range(2017, 2021):
+            with self.subTest(year=year):
+                data, geography, dictionary, container = self.nested_sequence_fixture(year)
+                original = hashlib.sha256(data.read_bytes()).hexdigest()
+                profile = adapter.archive_profile(data, year, "data")
+                self.assertEqual(profile["sequence_pairs"], 1)
+                self.assertEqual(profile["sequence_containers"], [container])
+                self.assertEqual(profile["jurisdictions"], ["al"])
+                rows = list(adapter.iter_sequence_counties(data, geography, year, dictionary, sequences=[1]))
+                self.assertEqual(len(rows), 4)
+                self.assertEqual({row["measure_kind"] for row in rows}, {"estimate", "margin_of_error"})
+                self.assertEqual({row["geo_code"] for row in rows}, {"01001", "01003"})
+                self.assertEqual({row["coverage_start"] for row in rows}, {f"{year-4}-01-01"})
+                self.assertEqual(rows[0]["values"]["B01001_002"], ".")
+                self.assertEqual(rows[1]["values"]["B01001_001"], "-666666666")
+                self.assertEqual(rows[1]["values"]["B01001_002"], "")
+                self.assertTrue(all(row["source_member"].startswith(container + "!") for row in rows))
+                self.assertEqual(hashlib.sha256(data.read_bytes()).hexdigest(), original)
+
+    def test_nested_profile_reads_directories_without_scanning_state_payloads(self):
+        data, _, _, _ = self.nested_sequence_fixture(2018, {"unselected-padding.bin": b"x" * 2_000_000})
+        read = adapter.ArchiveMemberSlice.read
+        consumed = []
+
+        def measured_read(stream, size=-1):
+            payload = read(stream, size)
+            consumed.append(len(payload))
+            return payload
+
+        with patch.object(adapter.ArchiveMemberSlice, "read", measured_read), patch.object(ZipFile, "testzip", side_effect=AssertionError("No exhaustive re-read")):
+            profile = adapter.archive_profile(data, 2018, "data")
+        self.assertEqual(profile["sequence_pairs"], 1)
+        self.assertLess(sum(consumed), 100_000)
+
+    def test_nested_missing_margin_and_cross_container_pairing_remain_failures(self):
+        inner = self.make_zip("estimate.zip", {"e20185al0001000.txt": "unused"})
+        members = {"Alabama_All_Geographies_Not_Tracts_Block_Groups.zip": inner.read_bytes()}
+        data = self.make_zip("unpaired.zip", members)
+        with self.assertRaisesRegex(ValueError, "al/0001: missing m"):
+            adapter.archive_profile(data, 2018, "data")
+        margin = self.make_zip("margin.zip", {"m20185al0001000.txt": "unused"})
+        members["Alaska_All_Geographies_Not_Tracts_Block_Groups.zip"] = margin.read_bytes()
+        data = self.make_zip("cross-container.zip", members)
+        with self.assertRaisesRegex(ValueError, "different nested archives"):
+            adapter.archive_profile(data, 2018, "data")
+
+    def test_duplicate_native_kind_and_unrecognized_archive_are_diagnostic_failures(self):
+        data, _, _ = self.sequence_fixture()
+        with ZipFile(data, "a") as archive:
+            archive.writestr("other/e20185al0001000.txt", "unused")
+        with self.assertRaisesRegex(ValueError, "repeats a native e member"):
+            adapter.archive_profile(data, 2018, "data")
+        unexpected = self.make_zip("unexpected.zip", {"unexpected-layout.zip": "unused"})
+        with self.assertRaisesRegex(ValueError, "sample members.*unexpected-layout.zip"):
+            adapter.archive_profile(unexpected, 2018, "data")
+
     def test_invalid_county_width_and_missing_pair_are_material_failures(self):
         _, geo, dictionary = self.sequence_fixture()
         data = self.make_zip("bad.zip", {"e20185al0001000.txt": "ACSSF,2018e5,al,000,0001,0000002\n"})
         with self.assertRaisesRegex(ValueError, "paired"):
             adapter.archive_profile(data, 2018, "data")
+        with self.assertRaisesRegex(ValueError, "paired"):
+            list(adapter.iter_sequence_counties(data, geo, 2018, dictionary))
+        with ZipFile(data, "a") as archive:
+            archive.writestr("m20185al0001000.txt", "ACSSF,2018m5,al,000,0001,0000002\n")
         with self.assertRaisesRegex(ValueError, "schema"):
             list(adapter.iter_sequence_counties(data, geo, 2018, dictionary))
 
@@ -248,6 +332,9 @@ class ACSChecks(unittest.TestCase):
         data, geography, dictionary = self.sequence_fixture()
         rows = list(namespace["iter_sequence_counties"](data, geography, 2018, dictionary))
         self.assertEqual(len(rows), 4)
+        for year in (2017, 2018):
+            data, geography, dictionary, _ = self.nested_sequence_fixture(year)
+            self.assertEqual(len(list(namespace["iter_sequence_counties"](data, geography, year, dictionary))), 4)
         self.assertNotIn("common", namespace)
 
     def test_plan_skips_registered_source_and_does_not_touch_2016_2024(self):

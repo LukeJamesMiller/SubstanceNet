@@ -15,12 +15,38 @@ import sys
 
 RECIPE_REVISION = "2026-12-deterministic-1"
 WONDER_MONTHLY_REVISION = "2026-12-wonder-monthly-markers-2"
+RELEASE_PUBLICATION_REVISION = "release-api-2"
+FBI_CONTEXT_REVISION = "fbi-context-2"
+ACS_NESTED_ARCHIVE_REVISION = "acs-nested-2"
 SNAPSHOT = "first-2025-12"
 LEHD_NAME = re.compile(r"([a-z]{2})_od_(aux|main)_(JT0[0-5])_([0-9]{4})\.csv\.gz")
 
 
 def _read(path, fallback=None):
     return json.loads(path.read_text()) if path.exists() else fallback
+
+
+def apply_collection_revisions(tasks):
+    """Reopen corrected preparation tasks; registration follows its dependencies."""
+    publication_actions = {"source_pipeline.py": {"fbi", "lehd"},
+                           "acs_pipeline.py": {"prepare"}, "cms_fcc_pipeline.py": {"cms", "fcc"}}
+    for task in tasks:
+        arguments = task.get("argv", [])
+        for index, argument in enumerate(arguments[:-1]):
+            script, action = Path(argument).name, arguments[index + 1]
+            if action not in publication_actions.get(script, set()):
+                continue
+            revisions = task["revision"].split("+")
+            if RELEASE_PUBLICATION_REVISION not in revisions:
+                revisions.append(RELEASE_PUBLICATION_REVISION)
+            if script == "source_pipeline.py" and action == "fbi" and FBI_CONTEXT_REVISION not in revisions:
+                revisions.append(FBI_CONTEXT_REVISION)
+            if script == "acs_pipeline.py" and "--year" in arguments:
+                year = arguments[arguments.index("--year") + 1]
+                if year in {"2017", "2018", "2019", "2020"} and ACS_NESTED_ARCHIVE_REVISION not in revisions:
+                    revisions.append(ACS_NESTED_ARCHIVE_REVISION)
+            task["revision"] = "+".join(revisions)
+            break
 
 
 def recovery_index(repository, work_root):
@@ -252,6 +278,7 @@ def build_plan(repository, work_root, runtime_directory, snapshot=SNAPSHOT,
                                  row=29 if gap.startswith("CMS") else 50,
                                  task=gap, reason="Recorded coverage or access limitation; no repeated broad investigation",
                                  kind="limitation"))
+    apply_collection_revisions(tasks)
     return dict(version=1, id=f"collection-{snapshot}", description="Finite approved source collection and processing",
                 tasks=tasks, publication_paths=publications, gaps=gaps,
                 metadata=dict(recipe_revision=RECIPE_REVISION, snapshot=snapshot,

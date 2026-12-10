@@ -32,6 +32,14 @@ RUNTIME_MODULES = {"substancenet_supervisor.py", "substancenet_production.py", "
                    "substancenet_context.py", "substancenet_gates.py", "substancenet_reporting.py",
                    "substancenet_run.py", "substancenet_workflows.py", "substancenet_recipes.py"}
 ROLE = "development_worker"
+REQUEST_PROTOCOL_VERSION = "responses-function-call-v2"
+# These are the replayable fields of the public Responses input item schemas.
+# Keep reasoning state and assistant phase, without copying output-only metadata.
+RESPONSE_INPUT_FIELDS = {
+    "function_call": {"type", "id", "call_id", "name", "arguments", "async", "caller", "namespace", "status"},
+    "reasoning": {"type", "id", "summary", "content", "encrypted_content", "status"},
+    "message": {"type", "id", "content", "role", "status", "phase"},
+}
 
 WORKER_RULES = """You implement one bounded SubstanceNet task directly. No coordinator or delegation.
 The owner instructions below remain authoritative. Existing approvals persist.
@@ -70,6 +78,38 @@ TOOLS = [
 
 def _digest(data):
     return hashlib.sha256(data).hexdigest()
+
+
+def _response_item_as_input(item):
+    """Use public SDK aliases and omit unset/null output fields on replay."""
+    if callable(getattr(item, "to_dict", None)):
+        payload = item.to_dict(mode="json", use_api_names=True, exclude_unset=True, exclude_none=True)
+    elif callable(getattr(item, "model_dump", None)):
+        payload = item.model_dump(mode="json", by_alias=True, exclude_unset=True, exclude_none=True)
+    elif getattr(item, "type", None) == "function_call":
+        payload = {"type": "function_call", "call_id": item.call_id,
+                   "name": item.name, "arguments": item.arguments}
+    else:
+        raise TypeError("The development response item has no supported JSON serializer.")
+    item_type = payload.get("type")
+    if item_type not in RESPONSE_INPUT_FIELDS:
+        raise ValueError(f"Unsupported development response item type: {item_type!r}.")
+    return {name: value for name, value in payload.items()
+            if name in RESPONSE_INPUT_FIELDS[item_type] and value is not None}
+
+
+def is_legacy_async_serialization_failure(record):
+    """Allow one upgrade retry only for the confirmed old async_ request bug."""
+    if not isinstance(record, dict) or "request_protocol" in record:
+        return False
+    result = record.get("result", record)
+    if not isinstance(result, dict) or result.get("state") not in {"blocked", "failed"}:
+        return False
+    message = result.get("summary") or result.get("message") or ""
+    if not isinstance(message, str):
+        return False
+    return bool(re.search(r"(?:\A|\bBadRequestError:\s*)Error code:\s*400\b", message)
+                and re.search(r"\bUnknown parameter:\s*['\"]?input\[\d+\]\.async_\b", message))
 
 
 def _atomic_json(path, value):
@@ -123,7 +163,7 @@ class DevelopmentWorker:
 
     def totals(self):
         if self._ledger is not None:
-            return {**self._ledger.totals(), "model_calls": self._calls}
+            return {**self._ledger.totals(), "model_calls": self._calls, "api_blocked": self._api_blocked}
         project = run = 0.0
         ledger_path = self.state_directory / "spending.sqlite3"
         if ledger_path.exists():
@@ -137,7 +177,8 @@ class DevelopmentWorker:
                 pass
         return {"run_usd": float(run), "project_usd": float(project),
                 "remaining_usd": max(0.0, min(self.budget_usd - run, self.project_budget_usd - project)),
-                "run_reserved_usd": 0.0, "project_reserved_usd": 0.0, "model_calls": self._calls}
+                "run_reserved_usd": 0.0, "project_reserved_usd": 0.0, "model_calls": self._calls,
+                "api_blocked": self._api_blocked}
 
     def _initialize(self):
         if self._client is not None and self._ledger is not None:
@@ -183,6 +224,9 @@ class DevelopmentWorker:
         except BaseException as error:
             if getattr(error, "status_code", None) in {400, 401, 403, 404, 422, 429}:
                 self._ledger.reject_request(request_id)
+                if getattr(error, "status_code", None) == 400:
+                    self._api_blocked = ("The API rejected a request with HTTP 400; further model calls are paused for this run. "
+                                         + self.redact(f"{type(error).__name__}: {error}")[:3000])
             else:
                 self._ledger.mark_request_uncertain(request_id)
                 self._api_blocked = "An API charge is unresolved; further model calls are paused."
@@ -409,15 +453,19 @@ class DevelopmentWorker:
         fingerprint = _digest(json.dumps([task_id, instructions, context_text], ensure_ascii=False).encode())
         directory = self.state_directory / "development_attempts" / _digest(task_id.encode())[:20]
         receipt_path = directory / "attempt.json"
+        legacy_receipt = None
         if receipt_path.exists() and not force:
             receipt = json.loads(receipt_path.read_text())
             if receipt.get("fingerprint") == fingerprint:
-                previous = dict(receipt.get("result") or {})
-                previous.setdefault("changed_paths", [])
-                if previous.get("state") != "complete":
-                    previous.update(state="blocked", summary="This unchanged development task was already attempted; no new API call was made. Previous result: " + previous.get("summary", "Interrupted before a result was recorded."))
-                previous.update(reused=True, receipt_path=str(receipt_path))
-                return previous
+                if is_legacy_async_serialization_failure(receipt):
+                    legacy_receipt = receipt
+                else:
+                    previous = dict(receipt.get("result") or {})
+                    previous.setdefault("changed_paths", [])
+                    if previous.get("state") != "complete":
+                        previous.update(state="blocked", summary="This unchanged development task was already attempted; no new API call was made. Previous result: " + previous.get("summary", "Interrupted before a result was recorded."))
+                    previous.update(reused=True, receipt_path=str(receipt_path))
+                    return previous
         base = [{"role": "developer", "content": self.redact(WORKER_RULES + "\n\nOWNER INSTRUCTIONS:\n" + instructions)},
                 {"role": "user", "content": self.redact("Task ID: " + task_id + "\nRepository: " + str(self.repository) + "\n" + context_text)}]
         if len(json.dumps(base, ensure_ascii=False).encode()) > MAX_INPUT_BYTES - 20_000:
@@ -426,10 +474,19 @@ class DevelopmentWorker:
             return {"state": "stopped", "summary": "Development was not started because the run is stopping.", "changed_paths": []}
         if self._calls >= self.max_calls or self.budget_usd <= 0:
             return {"state": "blocked", "summary": "Development allowance is exhausted; deterministic jobs can continue.", "changed_paths": []}
+        if self._api_blocked:
+            return {"state": "blocked", "summary": self._api_blocked, "changed_paths": [], "model_calls": 0}
         directory.mkdir(parents=True, exist_ok=True, mode=0o700)
         before = self._snapshot_changes()
         previous_files = self._capture_development_files()
-        receipt = {"task_id": task_id, "fingerprint": fingerprint, "run_id": self.run_id, "started": time.time(), "state": "running"}
+        receipt = {"task_id": task_id, "fingerprint": fingerprint, "run_id": self.run_id,
+                   "started": time.time(), "state": "running", "request_protocol": REQUEST_PROTOCOL_VERSION}
+        if legacy_receipt is not None:
+            archived_path = directory / ("attempt-before-protocol-upgrade-" + uuid.uuid4().hex[:12] + ".json")
+            _atomic_json(archived_path, legacy_receipt)
+            receipt["superseded_receipt_path"] = str(archived_path)
+            self._log("development_protocol_retry", task_id=task_id,
+                      request_protocol=REQUEST_PROTOCOL_VERSION, previous_receipt_path=str(archived_path))
         _atomic_json(receipt_path, receipt)
         result = {"state": "partial", "summary": "The bounded development call limit was reached.", "changed_paths": []}
         initial_calls = self._calls
@@ -459,13 +516,7 @@ class DevelopmentWorker:
                             raise ValueError("The claimed plan has no executable tasks.")
                         result["plan_path"] = plan_path
                     break
-                group = []
-                for item in response.output:
-                    if hasattr(item, "model_dump"):
-                        group.append(item.model_dump(mode="json"))
-                    elif getattr(item, "type", None) == "function_call":
-                        group.append({"type": "function_call", "call_id": item.call_id,
-                                      "name": item.name, "arguments": item.arguments})
+                group = [_response_item_as_input(item) for item in response.output]
                 for call in calls:
                     if self.stop_event.is_set() or time.monotonic() >= self.deadline:
                         raise RuntimeError("Development stopped at the run deadline or stop request.")

@@ -319,7 +319,7 @@ def release_lock(workspace):
         yield
 
 
-def find_release_for_upload(service, api_path, workspace, tag, prior_receipt=None):
+def find_release_for_upload(service, api_path, workspace, tag, prior_receipt=None, refresh=False):
     """Use targeted reads; cache the private draft catalog for five minutes."""
     if prior_receipt and prior_receipt.get("release_id"):
         release = service.request("GET", f"{api_path}/releases/{int(prior_receipt['release_id'])}", {200, 404})
@@ -335,7 +335,7 @@ def find_release_for_upload(service, api_path, workspace, tag, prior_receipt=Non
     path = Path(workspace).parent / ".release-draft-catalog.json"
     cache = read(path) if path.exists() else {}
     age = time.time() - cache.get("checked_epoch", 0)
-    if not (cache.get("api_path") == api_path and 0 <= age < 300):
+    if refresh or not (cache.get("api_path") == api_path and 0 <= age < 300):
         drafts = {}
         for item in service.pages(api_path + "/releases"):
             if item.get("draft"):
@@ -345,6 +345,15 @@ def find_release_for_upload(service, api_path, workspace, tag, prior_receipt=Non
         cache = dict(api_path=api_path, checked_epoch=time.time(), drafts=drafts)
         save(path, cache)
     return cache.get("drafts", {}).get(tag)
+
+
+def release_target_revision(service, api_path):
+    """Use a commit GitHub already knows; local checkpoints may await a push."""
+    reference = service.request("GET", api_path + "/git/ref/heads/main", {200})
+    target = reference.get("object", {})
+    if target.get("type") != "commit" or not re.fullmatch(r"[0-9a-f]{40}", str(target.get("sha", ""))):
+        raise RuntimeError("GitHub main did not identify a valid published commit for the new Release")
+    return target["sha"]
 
 
 def remember_release(workspace, api_path, release):
@@ -360,6 +369,10 @@ def remember_release(workspace, api_path, release):
 
 def publish_originals(args, records, originals, tag, release_description):
     """Resume named uploads. Never overwrite an asset or rewrite its release tag."""
+    try:
+        from .release_api import ReleaseAPIError, make_release_service
+    except ImportError:
+        from release_api import ReleaseAPIError, make_release_service
     repository_modules(args.repo)
     transfer = importlib.import_module("lehd_origin_destination").transfer
     release_credential()
@@ -374,23 +387,44 @@ def publish_originals(args, records, originals, tag, release_description):
                         for name, record in records.items())):
             return receipt
     with release_lock(args.workspace):
-        service = transfer.ReleaseService()
+        service = make_release_service(transfer, args.workspace)
         release = find_release_for_upload(service, transfer.API_PATH, args.workspace, tag, receipt)
         if release is None:
-            revision = subprocess.check_output(["git", "-C", str(args.repo), "rev-parse", "HEAD"], text=True).strip()
+            revision = release_target_revision(service, transfer.API_PATH)
             service.verify_tag(tag, revision, may_be_absent=True)
-            release = service.request("POST", transfer.API_PATH + "/releases", {201}, body={
-                "tag_name": tag, "target_commitish": revision, "name": tag, "draft": True,
-                "body": release_description})
+            try:
+                release = service.request("POST", transfer.API_PATH + "/releases", {201}, body={
+                    "tag_name": tag, "target_commitish": revision, "name": tag, "draft": True,
+                    "body": release_description})
+            except ReleaseAPIError as error:
+                if error.status != 422 or "already_exists" not in error.codes:
+                    raise
+                # A previous request can succeed even when its response was lost.
+                # Reconcile this tag once; never overwrite or recreate its assets.
+                release = find_release_for_upload(service, transfer.API_PATH, args.workspace, tag, refresh=True)
+                if release is None:
+                    raise error
             remember_release(args.workspace, transfer.API_PATH, release)
+        save(receipt_path, dict(tag=tag, release_id=release["id"], draft=release["draft"],
+                               release_target_commitish=release.get("target_commitish"),
+                               assets=receipt.get("assets", {}) if receipt else {}))
         remote = service.list_assets(release)
         for name, record in records.items():
             if name not in remote:
                 if not release["draft"]:
                     raise RuntimeError("Published release is missing an expected original; do not change its membership automatically")
-                remote[name] = service.upload(release, originals[name])
+                try:
+                    remote[name] = service.upload(release, originals[name])
+                except ReleaseAPIError as error:
+                    if error.status != 422 or "already_exists" not in error.codes:
+                        raise
+                    refreshed = service.list_assets(release)
+                    if name not in refreshed:
+                        raise error
+                    remote.update(refreshed)
             transfer.check_remote(remote[name], record)
             save(receipt_path, dict(tag=tag, release_id=release["id"], draft=release["draft"],
+                                   release_target_commitish=release.get("target_commitish"),
                                    assets={k: remote[k] for k in records if k in remote}))
             print(f"Release {tag}: {name}", flush=True)
         if set(remote) != set(records):
@@ -401,6 +435,7 @@ def publish_originals(args, records, originals, tag, release_description):
             raise RuntimeError("Release publication was not confirmed; existing uploads are retained")
         remember_release(args.workspace, transfer.API_PATH, published)
         result = dict(tag=tag, release_id=release["id"], draft=False, assets={k: remote[k] for k in records},
+                      release_target_commitish=published.get("target_commitish", release.get("target_commitish")),
                       published_utc=published["published_at"],
                       validation="server-reported size, SHA-256 and uploaded state; checked once per new asset")
         save(receipt_path, result)
@@ -689,17 +724,74 @@ def fbi(args):
     finish(args.workspace, package)
 
 
+FBI_CONTEXT_FLAGS = ("drug_record_key_flag", "property_context_flag", "incident_context_flag",
+                     "agency_context_flag", "drug_type_context_flag", "drug_measure_context_flag",
+                     "incident_date_flag")
+
+
+def resolve_fbi_members(parser, archive):
+    """Find one native drug table; resolve context only within its package directory."""
+    names = [member.filename for member in archive.infolist() if not member.is_dir()]
+    expected = (parser.MEMBER, *parser.REQUIRED_CONTEXT, parser.README)
+    candidates = {name: [path for path in names if Path(path).name.casefold() == name.casefold()]
+                  for name in expected}
+    drug_members = candidates[parser.MEMBER]
+    package = Path(drug_members[0]).parent if len(drug_members) == 1 else None
+    selected = {name: [path for path in matches if package is None or Path(path).parent == package]
+                for name, matches in candidates.items()}
+    members = {name: matches[0] if len(matches) == 1 else None for name, matches in selected.items()}
+    flags = {name: "resolved" if len(matches) == 1 else
+             "ambiguous_member_in_package" if matches else "missing_member_in_package"
+             for name, matches in selected.items()}
+    return members, dict(selected_package=str(package) if package is not None else None,
+                         member_candidates=candidates, member_flags=flags)
+
+
+def read_fbi_table(parser, archive, member, required, headers, *, exact=False, legacy=False):
+    """Keep published cells and headers; filename case does not change a CSV schema."""
+    with archive.open(member) as stream, io.TextIOWrapper(stream, encoding="utf-8-sig", newline="") as text:
+        reader = csv.reader(text, strict=True)
+        fields = tuple(next(reader, ()))
+        if legacy:
+            canonical = next(name for name in parser.LEGACY_HEADERS
+                             if name.casefold() == Path(member).name.casefold())
+            if fields != parser.LEGACY_HEADERS[canonical]:
+                raise ValueError(f"Unexpected legacy FBI CSV schema: {member}")
+        elif not fields or not all(fields) or len(set(fields)) != len(fields):
+            raise ValueError(f"Invalid FBI CSV header: {member}")
+        source_fields = tuple(field.upper() for field in required) if legacy else required
+        if not (fields == source_fields if exact else all(fields.count(field) == 1 for field in source_fields)):
+            raise ValueError(f"Unexpected FBI CSV schema: {member}")
+        if headers.setdefault(member, fields) != fields:
+            raise ValueError(f"Changed FBI CSV header: {member}")
+        positions = [fields.index(field) for field in source_fields]
+        for line in reader:
+            if len(line) != len(fields):
+                raise ValueError(f"Invalid FBI CSV row width: {member}:{reader.line_num}")
+            yield {field: line[position] for field, position in zip(required, positions, strict=True)}
+
+
 def derive_fbi(parser, original, sidecar, state, year, output, arrow, parquet):
-    """Extract each relevant source row once; retain agency, quantity and unit context."""
+    """Retain every native drug row, including rows without uniquely linked context."""
     counts, records, outputs = Counter(), 0, {}
+    context_counts = {field: Counter() for field in FBI_CONTEXT_FLAGS}
     with zipfile.ZipFile(original) as archive:
-        members = parser.resolve_members(archive, state, year)
+        members, diagnostics = resolve_fbi_members(parser, archive)
+        if members[parser.MEMBER] is None:
+            save(output / "member-diagnostic.json", diagnostics)
+            raise ValueError("FBI native drug table is missing or ambiguous; inspect derived/member-diagnostic.json")
         legacy = parser.legacy_layout(archive, members)
         headers = {}
-        indexes = relevant_fbi_context(parser, archive, members, headers, legacy=legacy)
-        fields = (*parser.NATIVE, *parser.EXTRA, *((parser.PUBLISHED_DATE,) if legacy else ()))
-        schema = arrow.schema([arrow.field(field, arrow.string(), nullable=field in parser.UNIT_CONTEXT)
-                               for field in fields])
+        def read_table(*args, **kwargs):
+            return read_fbi_table(parser, *args, **kwargs)
+        indexes = relevant_fbi_context(parser, archive, members, headers, legacy=legacy,
+                                      read_table=read_table, diagnostics=diagnostics)
+        fields = (*parser.NATIVE, *parser.EXTRA, parser.PUBLISHED_DATE,
+                  "source_record_number", *FBI_CONTEXT_FLAGS)
+        nullable = {"geo_code", "period_start", "period_end", "suspected_drug_code", "suspected_drug_name",
+                    "drug_measure_code", "drug_measure_name", "incident_id", "agency_id", "report_date_flag",
+                    parser.PUBLISHED_DATE}
+        schema = arrow.schema([arrow.field(field, arrow.string(), nullable=field in nullable) for field in fields])
         batch, number = [], 0
         def write_batch(rows):
             nonlocal number
@@ -710,50 +802,148 @@ def derive_fbi(parser, original, sidecar, state, year, output, arrow, parquet):
                 raise ValueError("FBI Parquet row count mismatch")
             outputs[filename] = dict(bytes=target.stat().st_size, sha256=digest(target))
             number += 1
-        for record in parser.resolved_rows(archive, members[parser.MEMBER], indexes, state, year, headers, legacy=legacy):
+        for record in resolved_fbi_rows(parser, archive, members, indexes, state, year, headers,
+                                        diagnostics, read_table=read_table, legacy=legacy):
             records += 1
             counts[record["value_flag"]] += 1
+            for field in FBI_CONTEXT_FLAGS:
+                context_counts[field][record[field]] += 1
             batch.append(record)
             if len(batch) == 100_000:
                 write_batch(batch)
                 batch = []
         if batch or not records:
             write_batch(batch)
-    return dict(format="fbi-suspected-drugs-ordinary-v1", input_sha256=sidecar["sha256"], records=records,
-                quantity_flags=dict(counts), csv_headers=headers, member_paths=members, legacy_layout=legacy,
-                outputs=outputs, fields=list(fields),
+        if records != diagnostics["native_records"]:
+            raise ValueError("FBI output does not retain every native drug row")
+    return dict(format="fbi-suspected-drugs-ordinary-v2", parser_version="source-context-flags-v2",
+                input_sha256=sidecar["sha256"], records=records, source_order_preserved=True,
+                quantity_flags=dict(counts), context_flags={field: dict(values) for field, values in context_counts.items()},
+                csv_headers=headers, member_paths=members, legacy_layout=legacy,
+                selected_package=diagnostics["selected_package"], member_candidates=diagnostics["member_candidates"],
+                member_flags=diagnostics["member_flags"], context_index_counts=diagnostics["context_index_counts"],
+                outputs=outputs, fields=list(fields), nullable_context_fields=sorted(nullable),
+                context_policy="Missing or ambiguous links are null and explicitly flagged. No candidate is chosen; "
+                               "all source context remains in the unchanged original ZIP.",
                 unit="Native code and label retained; no conversion or addition of incompatible units",
                 geography="Native reporting agency. County attribution is a separate construction decision.",
-                validation="required source schemas, unique join keys, parsed dates, numeric and missing flags, Parquet row counts")
+                validation="source schemas, source-order row counts, explicit context and date flags, numeric and missing quantities, Parquet row counts")
 
 
-def relevant_fbi_context(parser, archive, members, headers, *, legacy):
-    """Keep lookup records referenced by drug observations, not whole state tables."""
-    wanted_properties = {record["property_id"] for record in parser.read_table(
-        archive, members[parser.MEMBER], parser.NATIVE, headers, exact=True, legacy=legacy)}
+def relevant_fbi_context(parser, archive, members, headers, *, legacy, read_table=None, diagnostics=None):
+    """Keep only referenced lookup rows; a duplicate key never selects a winner."""
+    read_table = read_table or parser.read_table
+    diagnostics = diagnostics if diagnostics is not None else {}
+    wanted_properties, wanted_types, wanted_units = set(), set(), set()
+    drug_key_counts, native_records = Counter(), 0
+    for record in read_table(archive, members[parser.MEMBER], parser.NATIVE, headers, exact=True, legacy=legacy):
+        wanted_properties.add(record["property_id"])
+        wanted_types.add(record.get("suspected_drug_type_id"))
+        wanted_units.add(record.get("drug_measure_type_id"))
+        drug_key_counts[record[parser.NATIVE[-1]]] += 1
+        native_records += 1
+    diagnostics.update(native_records=native_records, drug_key_counts=drug_key_counts, context_index_counts={})
 
     def selected_index(member, field, wanted):
-        result = {}
-        for record in parser.read_table(archive, members[member], parser.REQUIRED_CONTEXT[member], headers, legacy=legacy):
-            key = record[field]
-            if key not in wanted:
-                continue
-            if not key or key in result:
-                raise ValueError("Ambiguous referenced FBI join key")
-            result[key] = record
-        if set(result) != wanted:
-            raise ValueError("FBI drug records reference missing source context")
+        wanted = {key for key in wanted if key}
+        result, duplicate_rows = {}, 0
+        if wanted and members.get(member) is not None:
+            for record in read_table(archive, members[member], parser.REQUIRED_CONTEXT[member], headers, legacy=legacy):
+                key = record[field]
+                if key not in wanted:
+                    continue
+                if key in result:
+                    result[key] = None
+                    duplicate_rows += 1
+                else:
+                    result[key] = record
+        diagnostics["context_index_counts"][member] = dict(
+            referenced_keys=len(wanted), resolved_keys=sum(row is not None for row in result.values()),
+            ambiguous_keys=sum(row is None for row in result.values()), missing_keys=len(wanted - result.keys()),
+            additional_duplicate_rows=duplicate_rows)
         return result
 
     properties = selected_index("NIBRS_PROPERTY.csv", "property_id", wanted_properties)
-    incidents = selected_index("NIBRS_incident.csv", "incident_id", {row["incident_id"] for row in properties.values()})
-    agencies = selected_index("agencies.csv", "agency_id", {row["agency_id"] for row in incidents.values()})
-    # Category lookup files are small and the original resolver defines their meaning.
-    types = parser.unique_index(archive, members["NIBRS_SUSPECTED_DRUG_TYPE.csv"], "suspected_drug_type_id",
-                                parser.REQUIRED_CONTEXT["NIBRS_SUSPECTED_DRUG_TYPE.csv"], headers, legacy=legacy)
-    units = parser.unique_index(archive, members["NIBRS_DRUG_MEASURE_TYPE.csv"], "drug_measure_type_id",
-                                parser.REQUIRED_CONTEXT["NIBRS_DRUG_MEASURE_TYPE.csv"], headers, legacy=legacy)
+    incidents = selected_index("NIBRS_incident.csv", "incident_id",
+                               {row["incident_id"] for row in properties.values() if row is not None})
+    agencies = selected_index("agencies.csv", "agency_id",
+                              {row["agency_id"] for row in incidents.values() if row is not None})
+    types = selected_index("NIBRS_SUSPECTED_DRUG_TYPE.csv", "suspected_drug_type_id", wanted_types)
+    units = selected_index("NIBRS_DRUG_MEASURE_TYPE.csv", "drug_measure_type_id", wanted_units)
     return properties, incidents, agencies, types, units
+
+
+def resolved_fbi_rows(parser, archive, members, indexes, state, release, headers, diagnostics, *, read_table, legacy):
+    """Emit one row per published observation with no guessed or multiplied joins."""
+    from decimal import Decimal, InvalidOperation
+    properties, incidents, agencies, types, units = indexes
+
+    def lookup(index, key, member):
+        if key is None:
+            return None, "unresolved_upstream_context"
+        if not key:
+            return None, "blank_key_in_source"
+        if members.get(member) is None:
+            return None, diagnostics["member_flags"][member]
+        if key not in index:
+            return None, "missing_in_source"
+        if index[key] is None:
+            return None, "ambiguous_in_source"
+        row = index[key]
+        if "data_year" in row and row["data_year"] != release:
+            return None, "data_year_mismatch"
+        return row, "resolved"
+
+    for number, drug in enumerate(read_table(archive, members[parser.MEMBER], parser.NATIVE, headers,
+                                            exact=True, legacy=legacy), 1):
+        if drug["data_year"] != release:
+            raise ValueError("FBI native drug reporting year differs from the selected archive")
+        property_row, property_flag = lookup(properties, drug["property_id"], "NIBRS_PROPERTY.csv")
+        incident_id = property_row["incident_id"] if property_row is not None else None
+        incident, incident_flag = lookup(incidents, incident_id, "NIBRS_incident.csv")
+        agency_id = incident["agency_id"] if incident is not None else None
+        agency, agency_flag = lookup(agencies, agency_id, "agencies.csv")
+        if agency is not None and agency["state_postal_abbr"] != state:
+            agency, agency_flag = None, "state_mismatch"
+        elif agency is not None and not agency["ori"]:
+            agency_flag = "missing_geography_in_source"
+        drug_type, type_flag = lookup(types, drug["suspected_drug_type_id"], "NIBRS_SUSPECTED_DRUG_TYPE.csv")
+        unit, unit_flag = lookup(units, drug["drug_measure_type_id"], "NIBRS_DRUG_MEASURE_TYPE.csv")
+        published_date = incident["incident_date"] if incident is not None else None
+        period, date_flag = None, "unresolved_incident_context"
+        if published_date == "":
+            date_flag = "missing_in_source"
+        elif published_date is not None:
+            try:
+                period = parser.incident_period(published_date, incident["data_year"], legacy=legacy)
+                date_flag = "resolved"
+            except (AssertionError, ValueError):
+                date_flag = "unparsed_in_source"
+        value = drug[parser.VARIABLE]
+        if value:
+            try:
+                valid_quantity = Decimal(value).is_finite()
+            except InvalidOperation:
+                valid_quantity = False
+            if not valid_quantity:
+                raise ValueError("Unexpected FBI quantity marker; review without recoding")
+        drug_key = drug[parser.NATIVE[-1]]
+        key_flag = "blank_key_in_source" if not drug_key else (
+            "ambiguous_in_source" if diagnostics["drug_key_counts"][drug_key] > 1 else "resolved")
+        yield dict(drug, geo_type="agency", geo_code=agency["ori"] if agency is not None else None,
+                   geo_vintage="not stated", period_start=period, period_end=period, variable=parser.VARIABLE,
+                   value_as_published=value, value=value, value_flag="observed" if value else "missing_in_source",
+                   source_release=release,
+                   suspected_drug_code=drug_type["suspected_drug_code"] if drug_type is not None else None,
+                   suspected_drug_name=drug_type["suspected_drug_name"] if drug_type is not None else None,
+                   drug_measure_code=unit["drug_measure_code"] if unit is not None else None,
+                   drug_measure_name=unit["drug_measure_name"] if unit is not None else None,
+                   incident_id=incident_id, agency_id=agency_id,
+                   report_date_flag=incident["report_date_flag"] if incident is not None else None,
+                   **{parser.PUBLISHED_DATE: published_date}, source_record_number=str(number),
+                   drug_record_key_flag=key_flag, property_context_flag=property_flag,
+                   incident_context_flag=incident_flag, agency_context_flag=agency_flag,
+                   drug_type_context_flag=type_flag, drug_measure_context_flag=unit_flag, incident_date_flag=date_flag)
 
 
 def aggregate_lehd_batches(batches, kind, arrow, compute):

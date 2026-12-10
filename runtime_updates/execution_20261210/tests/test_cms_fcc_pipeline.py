@@ -2,12 +2,20 @@
 from pathlib import Path
 from types import SimpleNamespace
 import csv
+from datetime import datetime, timezone
+from email.message import Message
+import gzip
 import hashlib
+from http.client import IncompleteRead
+import importlib.util
+import io
 import json
+import os
 import sys
 import tempfile
 import unittest
 from unittest.mock import patch
+from urllib.error import HTTPError
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "adapters"))
 import cms_fcc_pipeline as adapter
@@ -155,6 +163,205 @@ class NativeOriginalChecks(unittest.TestCase):
             self.assertTrue(integrate["writes_checkout"])
             self.assertEqual(prepare["timeout_seconds"], 14400)
             self.assertEqual(len(plan["publication_paths"][integrate["id"]]), 2)
+            self.assertEqual(prepare["revision"], adapter.FCC_TRANSFER_VERSION if prepare["id"].startswith("fcc-") else adapter.VERSION)
+            self.assertEqual(integrate["revision"], adapter.VERSION)
+
+
+def fcc_reference_collector():
+    root = Path(__file__).resolve().parents[1]
+    candidates = [Path(os.environ.get("SUBSTANCENET_REPO", "/not-configured")), root, root.parent,
+                  root.parent / "current_reference", root.parent / "repo_reference", root / "tests/fixtures/fcc_reference"]
+    return next((path / "collectors/fcc_form477.py" for path in candidates
+                 if (path / "collectors/fcc_form477.py").is_file()), None)
+
+
+class FccResponse:
+    status = 200
+
+    def __init__(self, payload, interrupted=False):
+        self.payload = io.BytesIO(payload)
+        self.interrupted = interrupted
+        self.reads = 0
+        self.headers = Message()
+        self.headers["Content-Type"] = "text/csv"
+        self.headers["Content-Encoding"] = "gzip"
+        self.headers["Content-Length"] = str(len(payload))
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *args):
+        return False
+
+    def read(self, size):
+        if self.interrupted and self.reads:
+            raise IncompleteRead(b"", len(self.payload.getvalue()) - self.payload.tell())
+        self.reads += 1
+        return self.payload.read(size)
+
+
+class FccTransferRecoveryChecks(unittest.TestCase):
+    """Exercise the real collector with offline interrupted HTTP streams."""
+
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        self.workspace = self.root / "fcc-aaaa-1111"
+        self.directory = self.workspace / "original"
+        self.directory.mkdir(parents=True)
+        self.args = SimpleNamespace(workspace=self.workspace)
+        self.release = dict(id="aaaa-1111", bulk_csv="https://opendata.fcc.gov/api/v3/views/aaaa-1111/export.csv?accessType=DOWNLOAD")
+        collector_path = fcc_reference_collector()
+        self.assertIsNotNone(collector_path, "FCC reference collector must be installed or bundled with the tests")
+        spec = importlib.util.spec_from_file_location("fcc_transfer_test_collector", collector_path)
+        self.collector = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(self.collector)
+        self.collector.BUFFER_BYTES = 8
+        self.payload = gzip.compress(b"blockcode,stateabbr,frn\n010010000001001,AL,0000000001\n")
+        self.responses, self.requests, self.sleeps = [], [], []
+        self.clock = 1_800_000_000.0
+        for mocked in (
+            patch.object(self.collector.urllib.request, "build_opener", return_value=SimpleNamespace(open=self.open_response)),
+            patch.object(adapter.shutil, "disk_usage", return_value=SimpleNamespace(free=20_000_000_000)),
+            patch.object(adapter.time, "time", side_effect=lambda: self.clock),
+            patch.object(adapter.time, "sleep", side_effect=self.sleep),
+            patch.object(self.collector, "utc_now", side_effect=lambda: datetime.fromtimestamp(self.clock, timezone.utc).isoformat()),
+        ):
+            mocked.start()
+            self.addCleanup(mocked.stop)
+
+    def open_response(self, request, timeout):
+        self.requests.append(request)
+        if not self.responses:
+            raise AssertionError("Unexpected publisher request")
+        response = self.responses.pop(0)
+        if isinstance(response, Exception):
+            raise response
+        return response
+
+    def sleep(self, seconds):
+        self.sleeps.append(seconds)
+        self.clock += seconds
+
+    def transfer(self):
+        return adapter.download_fcc(self.args, self.collector, self.release, self.directory)
+
+    def interrupted_original(self):
+        self.responses.append(FccResponse(self.payload, interrupted=True))
+        with self.assertRaisesRegex(RuntimeError, "IncompleteRead"):
+            self.collector.transfer(self.release, self.directory, self.collector.CAP_BYTES)
+
+    def test_interrupted_gzip_is_archived_once_then_recovered_with_a_full_get(self):
+        self.responses.extend([FccResponse(self.payload, interrupted=True), FccResponse(self.payload)])
+        profile = self.workspace / "native-profile.json"
+        profile.write_text('{"source_sha256": "stale"}')
+        original, receipt = self.transfer()
+        archived = self.workspace / "fcc-failed-attempts/attempt-01"
+        failed = json.loads((archived / "transfer.json").read_text())
+        partial = archived / "aaaa-1111.part"
+        self.assertEqual(partial.read_bytes(), self.payload[:8])
+        self.assertEqual(failed["error"], "IncompleteRead")
+        self.assertEqual(failed["sha256_of_saved_payload_bytes"], hashlib.sha256(partial.read_bytes()).hexdigest())
+        self.assertEqual(original.read_bytes(), self.payload)
+        self.assertEqual(gzip.decompress(original.read_bytes()), gzip.decompress(self.payload))
+        self.assertEqual(receipt["status"], "downloaded_unverified")
+        self.assertFalse(profile.exists())
+        self.assertTrue((archived / profile.name).exists())
+        self.assertEqual(len(self.requests), 2)
+        for request in self.requests:
+            self.assertEqual(request.get_method(), "GET")
+            self.assertEqual(request.get_header("Accept-encoding"), "gzip")
+            self.assertNotIn("range", {name.lower() for name, _ in request.header_items()})
+        archived_mtime = partial.stat().st_mtime_ns
+        self.assertEqual(self.transfer(), (original, receipt))
+        self.assertEqual(len(self.requests), 2)
+        self.assertEqual(partial.stat().st_mtime_ns, archived_mtime)
+        self.assertGreaterEqual(self.sleeps[1], adapter.FCC_REQUEST_INTERVAL_SECONDS)
+
+    def test_existing_failure_counts_toward_three_attempt_limit_across_restarts(self):
+        self.interrupted_original()
+        self.responses.extend(FccResponse(self.payload, interrupted=True) for _ in range(2))
+        with self.assertRaisesRegex(RuntimeError, "attempt limit"):
+            self.transfer()
+        self.assertEqual(len(self.requests), 3)
+        archived = sorted((self.workspace / "fcc-failed-attempts").glob("attempt-*"))
+        self.assertEqual(len(archived), 2)
+        self.assertTrue(all((path / "transfer.json").is_file() and (path / "aaaa-1111.part").is_file() for path in archived))
+        final_receipt = (self.directory / "transfer.json").read_bytes()
+        with self.assertRaisesRegex(RuntimeError, "attempt limit"):
+            self.transfer()
+        self.assertEqual(len(self.requests), 3)
+        self.assertEqual((self.directory / "transfer.json").read_bytes(), final_receipt)
+
+    def test_restart_after_archiving_does_not_reset_attempt_count(self):
+        self.interrupted_original()
+        profile_path = self.workspace / "native-profile.json"
+        profile_path.write_text('{"source_sha256": "stale"}')
+        archive_root = self.workspace / "fcc-failed-attempts"
+        archive_root.mkdir()
+        self.directory.rename(archive_root / "attempt-01")
+        self.directory.mkdir()
+        self.responses.extend(FccResponse(self.payload, interrupted=True) for _ in range(2))
+        with self.assertRaisesRegex(RuntimeError, "attempt limit"):
+            self.transfer()
+        self.assertEqual(len(self.requests), 3)
+        self.assertEqual(len(list(archive_root.iterdir())), 2)
+        self.assertFalse(profile_path.exists())
+        self.assertTrue((archive_root / "attempt-01/native-profile.json").exists())
+
+    def test_access_denial_is_preserved_without_an_automatic_retry(self):
+        headers = Message()
+        self.responses.append(HTTPError(self.release["bulk_csv"], 403, "Forbidden", headers, io.BytesIO(b"denied")))
+        with self.assertRaisesRegex(RuntimeError, "HTTP 403"):
+            self.transfer()
+        with self.assertRaisesRegex(RuntimeError, "not a transient"):
+            self.transfer()
+        self.assertEqual(len(self.requests), 1)
+        self.assertEqual((self.directory / "http-error.body.private").read_bytes(), b"denied")
+        self.assertFalse((self.workspace / "fcc-failed-attempts").exists())
+
+    def test_completed_response_is_reused_without_new_network_or_disk_reservation(self):
+        self.responses.append(FccResponse(self.payload))
+        receipt = self.collector.transfer(self.release, self.directory, self.collector.CAP_BYTES)
+        original = self.directory / receipt["file_name"]
+        original_mtime = original.stat().st_mtime_ns
+        with patch.object(adapter.shutil, "disk_usage", side_effect=AssertionError("completed transfer needs no fresh reservation")):
+            self.assertEqual(self.transfer(), (original, receipt))
+        self.assertEqual(len(self.requests), 1)
+        self.assertEqual(original.stat().st_mtime_ns, original_mtime)
+
+    def test_retry_after_is_persisted_once_and_allows_recovery_after_expiry(self):
+        headers = Message()
+        headers["Retry-After"] = "600"
+        self.responses.append(HTTPError(self.release["bulk_csv"], 429, "Too Many Requests", headers, io.BytesIO(b"wait")))
+        with self.assertRaisesRegex(RuntimeError, "publisher cooldown"):
+            self.transfer()
+        cooldown_path = self.root / "fcc-cooldown.json"
+        until = json.loads(cooldown_path.read_text())["until"]
+        self.assertEqual(until, self.clock + 600)
+        self.clock += 120
+        with self.assertRaisesRegex(RuntimeError, "publisher cooldown"):
+            self.transfer()
+        self.assertEqual(len(self.requests), 1)
+        self.assertEqual(json.loads(cooldown_path.read_text())["until"], until)
+        self.clock = until + 1
+        self.responses.append(FccResponse(self.payload))
+        self.transfer()
+        self.assertEqual(len(self.requests), 2)
+
+    def test_low_disk_preserves_existing_failure_without_consuming_another_attempt(self):
+        self.interrupted_original()
+        failed = (self.directory / "transfer.json").read_bytes()
+        with patch.object(adapter.shutil, "disk_usage", return_value=SimpleNamespace(free=adapter.MIN_FREE)):
+            with self.assertRaisesRegex(RuntimeError, "Insufficient processing space"):
+                self.transfer()
+        self.assertEqual(len(self.requests), 1)
+        self.assertEqual((self.directory / "transfer.json").read_bytes(), failed)
+        self.assertFalse((self.workspace / "fcc-failed-attempts").exists())
+        self.responses.append(FccResponse(self.payload))
+        self.transfer()
+        self.assertEqual(len(self.requests), 2)
 
 
 if __name__ == "__main__":

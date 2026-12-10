@@ -1,0 +1,17 @@
+{
+  "files": {
+    "collectors/wonder_batch.py": {
+      "bytes": 28430,
+      "git_blob_sha1": "7a34986ae1483a9eecd16ee6bad031923f9c2a10",
+      "sha256": "2dd5acdf58e325443ad0ec4af68a3fb40322c289cdad5659f4b845820f40e87b"
+    },
+    "collectors/wonder_browser.py": {
+      "bytes": 14487,
+      "git_blob_sha1": "fa63a4b4426fc3c4dbbf0bedfe58b852c5f6b15b",
+      "sha256": "262b1727cd8ded7c10f8cb2c30f889bdbac83c0f7ca6035302f5d8b7798d435b"
+    }
+  },
+  "purpose": "Exact reference collectors for offline D77 recovery regression tests only. Not runtime installation files.",
+  "schema": 1,
+  "source": "current_reference/collectors"
+}

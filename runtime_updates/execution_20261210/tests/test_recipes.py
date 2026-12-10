@@ -12,7 +12,7 @@ from unittest.mock import Mock, patch
 UPDATE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(UPDATE))
 sys.path.insert(0, str(UPDATE / "adapters"))
-from substancenet_recipes import build_plan
+from substancenet_recipes import build_plan, apply_collection_revisions
 import source_pipeline as pipeline
 
 try:
@@ -57,6 +57,24 @@ class RecipeTests(unittest.TestCase):
 
     def tearDown(self):
         self.temp.cleanup()
+
+    def test_collection_revisions_reopen_corrected_preparations_without_global_revision_change(self):
+        tasks = [dict(id="fbi", argv=["python", "/runtime/adapters/source_pipeline.py", "fbi"], revision="old"),
+                 dict(id="acs2018", argv=["python", "/runtime/adapters/acs_pipeline.py", "prepare", "--year", "2018"], revision="old"),
+                 dict(id="acs2023", argv=["python", "/runtime/adapters/acs_pipeline.py", "prepare", "--year", "2023"], revision="old"),
+                 dict(id="cms", argv=["python", "/runtime/adapters/cms_fcc_pipeline.py", "cms"], revision="old"),
+                 dict(id="wonder", argv=["python", "/runtime/adapters/source_pipeline.py", "wonder"], revision="old"),
+                 dict(id="register", argv=["python", "/runtime/adapters/source_pipeline.py", "integrate"], revision="old")]
+        apply_collection_revisions(tasks)
+        revised = {task["id"]: task["revision"] for task in tasks}
+        self.assertEqual(revised["fbi"], "old+release-api-2+fbi-context-2")
+        self.assertEqual(revised["acs2018"], "old+release-api-2+acs-nested-2")
+        self.assertEqual(revised["acs2023"], "old+release-api-2")
+        self.assertEqual(revised["cms"], "old+release-api-2")
+        self.assertEqual(revised["wonder"], "old")
+        self.assertEqual(revised["register"], "old")
+        apply_collection_revisions(tasks)
+        self.assertEqual({task["id"]: task["revision"] for task in tasks}, revised)
 
     def test_wonder_zero_and_suppression_are_distinct(self):
         metadata = dict(coverage_start="2018-01", coverage_end="2018-02", native_time_step="monthly", status_in_source="final")
