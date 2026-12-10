@@ -39,6 +39,8 @@ Census Small Area Health Insurance Estimates (row 33), FHFA House Price Index (r
 
 ## Collection in progress
 
+**HIDTA county designations (row 8):** The [archived federal map](collection_records/hidta-designations/baseline/README.md) depicts October 2016, not January 2017. Two archive search requests returned empty HTTP 202 responses. The federal publication route remains authorized. Seek a dated county list or geographic layer. No baseline membership was inferred and no owner action is needed.
+
 **CDC provisional county overdose counts (row 10):** The [historical search](collection_records/cdc-county-overdose/historical-recovery/ROW10_RECOVERY.md) identified a December 2022 Wayback capture of the CDC CSV and a DataLumos deposit. Neither is a verified data file. The DataLumos project page returned HTTP 403. Q-009 covers the CDC table, not archive access agreements. The original still lacks 36 ending months, January 2017–December 2019. Check project notices through an ordinary signed-out browser; do not bypass its challenge.
 
 **BEA county personal income (row 36):** [Complete with limitations](collection_records/bea-county/coverage.md). Six annual series cover 2017–2025, with 3,115 numeric area values per series in 2025. Detailed transfer receipts by program end in 2022; the three broader Economic profile categories remain distinct. BEA switches from Connecticut counties to planning regions in 2024. No action is due from Luke.

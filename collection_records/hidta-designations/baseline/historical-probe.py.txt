@@ -1,0 +1,61 @@
+"""Save bounded, anonymous row 8 archive and publisher requests in the job workspace."""
+import argparse
+from datetime import UTC, datetime
+from hashlib import sha256
+import json
+from pathlib import Path
+from urllib.error import HTTPError, URLError
+from urllib.parse import urlsplit
+from urllib.request import HTTPRedirectHandler, Request, build_opener
+
+AGENT = 'SubstanceNet/1.0 (public research dataset)'
+LIMIT = 15_000_000
+DIRECTORY = Path(__file__).resolve().parent / 'probe'
+HOSTS = {'obamawhitehouse.archives.gov', 'trumpwhitehouse.archives.gov', 'www.ojp.gov', 'www.whitehouse.gov', 'archive.org', 'web.archive.org', 'www.govinfo.gov', 'www.hidta.org', 'www.archives.gov', 'www.justice.gov', 'search.archives.gov'}
+
+
+class NoRedirect(HTTPRedirectHandler):
+    """Save a redirect for review before making a separate request."""
+
+    def redirect_request(self, request, response, code, message, headers, address):
+        """Do not follow redirects implicitly."""
+        return None
+
+
+def fetch(label, address):
+    """Save original response bytes and a checksum receipt or record the error."""
+    assert label == Path(label).name and label not in ('.', '..')
+    target = DIRECTORY / label
+    receipt = DIRECTORY / (label + '.json')
+    assert not (target.exists() or receipt.exists()), label
+    parts = urlsplit(address)
+    assert parts.scheme == 'https' and parts.netloc in HOSTS
+    facts = dict(url=address, utc=datetime.now(UTC).isoformat(), method='GET')
+    opener = build_opener(NoRedirect())
+    try:
+        try:
+            response = opener.open(Request(address, headers={'User-Agent': AGENT, 'Accept-Encoding': 'identity'}), timeout=12)
+        except HTTPError as error:
+            response = error
+        with response:
+            facts['status'] = response.status if hasattr(response, 'status') else response.code
+            facts['headers'] = {key: response.headers[key] for key in ('Content-Type', 'Content-Length', 'Location', 'Last-Modified', 'Content-Encoding', 'X-Archive-Orig-Content-Type', 'Memento-Datetime', 'Retry-After') if key in response.headers}
+            body = response.read(LIMIT + 1)
+            if len(body) > LIMIT:
+                facts['error'] = 'Response exceeds bounded investigation cap; body not saved.'
+            else:
+                target.write_bytes(body)
+                facts.update(bytes=len(body), sha256=sha256(body).hexdigest())
+    except (URLError, TimeoutError, OSError) as error:
+        facts.update(error=type(error).__name__ + ': ' + str(error))
+    receipt.write_text(json.dumps(facts, indent=2) + '\n')
+    print(label, json.dumps(facts), flush=True)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('label_address_pairs', nargs='+')
+    arguments = parser.parse_args().label_address_pairs
+    assert len(arguments) % 2 == 0
+    for index in range(0, len(arguments), 2):
+        fetch(arguments[index], arguments[index + 1])
