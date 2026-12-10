@@ -115,24 +115,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 <!-- substancenet-supervisor-status:start -->
 ## Supervisor Status
 
-- **State:** running
+- **State:** failed
 - **Run:** 20261210T013227Z-766e1203
-- **Updated (UTC):** 2026-12-10T02:58:14.499494+00:00
+- **Updated (UTC):** 2026-12-10T02:59:29.786271+00:00
 - **Completed work units:** 48
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 48 includes this checkpoint. Earlier publication operations: 49.
+- **Ordinary work published:** 50 project publication operation(s) completed. Unfinished changes, if any, remain local.
 - **Run report path:** results/20261210T013227Z-766e1203.md
-- **Run API estimate:** $53.005946
-- **Project API estimate:** $488.526168
+- **Run API estimate:** $53.229137
+- **Project API estimate:** $488.749359
 
 **Reason**
 
-Registered 1,220 estimate and margin-of-error sequence pairs from the 2012–2016 American Community Survey for 481 counties and county equivalents in ten jurisdictions. All 481 identifiers matched the 2016 Census county list. The snapshot now contains 1,586 of 6,344 sequence pairs for this edition. Commit: 49f9919d.
-
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $11.473832.
+BudgetExceeded: Request reservation $12.845680 exceeds the remaining allowance $10.206983.
 
 **Next action**
 
-Review and register the remaining 4,758 sequence pairs after the submitted offline parser finishes. Continue reviewing independent production batches meanwhile.
+Resolve or explicitly override the reported blocker, then rerun with --resume-incomplete.
 
 <!-- substancenet-supervisor-status:end -->
