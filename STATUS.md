@@ -14,6 +14,8 @@ Do not supply another GitHub token under [Q-038](QUESTIONS.md#q-038-ruled) or co
 
 ## Next agent actions
 
+Row 35 reclaimed 286 redundant 2018–2020 partition files after verifying their published Git identities and hashes. All 143 private receipts remain. This released 1,255,948,288 allocated bytes; the processing volume then used 81,491,349,504 bytes with 120,613,261,312 available.
+
 Owner revision `3fccf4ef` permits lossless wide Parquet for large tabular products. Retain published tables; long-form output remains a class requirement. Finish and verify individual ACS and LEHD editions before reclaiming staging. Use resumable transfers where supported without artificial short deadlines. The authorized 2019 Medicare Part D retry returned HTTP 200. All eight inventoried 2017–2024 originals have now been obtained. Publish the staged 2019 original under Q-030; the other seven are already public. Continue dated CMS Provider of Services collection independently of NBER. Do not pursue pre-2017 QCEW files for documentation.
 
 Owner revision `03936258` prioritizes closure of rows 1, 2, 14, 16, 17, 22, 37, 42, 48 and 58. Rows 1, 2, 14, 16, 17, 22, 37, 42, 48 and 58 are closed with limitations. Prioritize missing observations and unfinished processing over predecessor dates or duplicate formats. Seek relevant successor products without assuming their methods or coverage are interchangeable.

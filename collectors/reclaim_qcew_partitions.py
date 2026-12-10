@@ -11,7 +11,10 @@ PRODUCTION = Path('/mnt/substancenet_data/production-jobs')
 SOURCE = Path('snapshots/first-2025-12/row_35')
 PUBLISHED = 'origin/main'
 RECEIPT = 'partition-hashes.json'
-NAME = re.compile(r'\d{4}-part-\d{5}-(?:checks\.json|(?:values|context)\.csv\.gz)')
+PREFIX = re.compile(r'\d{4}-part-\d{5}')
+CHECK_SUFFIX = '-checks.json'
+LONG_SUFFIXES = (CHECK_SUFFIX, '-values.csv.gz', '-context.csv.gz')
+WIDE_SUFFIXES = (CHECK_SUFFIX, '-wide.parquet')
 
 
 def git(*arguments):
@@ -32,9 +35,14 @@ def reclaim(batch, apply):
     for receipt in sorted(batch.glob(f'partition-*/{RECEIPT}')):
         assert receipt == receipt.resolve(strict=True)
         hashes = json.loads(receipt.read_bytes())
-        assert len(hashes) == 3
+        check_name, = [name for name in hashes if name.endswith(CHECK_SUFFIX)]
+        prefix = check_name.removesuffix(CHECK_SUFFIX)
+        assert PREFIX.fullmatch(prefix)
+        valid_rosters = [{prefix + suffix for suffix in suffixes}
+                         for suffixes in (LONG_SUFFIXES, WIDE_SUFFIXES)]
+        assert set(hashes) in valid_rosters
         for name, checksum in hashes.items():
-            assert NAME.fullmatch(name) and manifest[name] == checksum
+            assert manifest[name] == checksum
             private = receipt.parent / name
             assert private == private.resolve(strict=True) and private.is_file()
             reference = f'{revision}:{SOURCE / name}'
