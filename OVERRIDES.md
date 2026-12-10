@@ -827,3 +827,7 @@ where resource dependencies permit.
 Do not require coordinator reasoning or a new model decision for
 each routine file or batch. Preserve existing recovery mechanisms,
 provenance requirements, and integrity checks.
+
+
+#### Missing 2023 QCEW archive.
+It is available here: https://drive.google.com/file/d/1PvBh24KKUFxm-kT5tgtwtVDcroOOYLy0/view?usp=drive_link
