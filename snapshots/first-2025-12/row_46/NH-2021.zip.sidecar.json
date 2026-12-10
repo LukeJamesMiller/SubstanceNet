@@ -1,0 +1,25 @@
+{
+  "collector": "substancenet deterministic source adapter",
+  "coverage_end": "2021",
+  "coverage_start": "2021",
+  "file_bytes": 4193368,
+  "file_name": "NH-2021.zip",
+  "manual_steps": "none",
+  "native_geography": "reporting agency",
+  "native_time_step": "incident and reporting month",
+  "notes": "Federal Bureau of Investigation, Uniform Crime Reporting Program, Crime Data Explorer. No FBI endorsement. Reporting labels are not publication dates.",
+  "release": "2021",
+  "request": {
+    "key": "nibrs/incident/2021/NH-2021.zip",
+    "method": "GET"
+  },
+  "retrieved_utc": "2026-12-10T15:00:51.303165+00:00",
+  "sha256": "4c13df64bce5a8f1923a1044cc515be4107a09b2af0186bfa32082971afe9393",
+  "snapshot": "first-2025-12",
+  "source_address": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=nibrs%2Fincident%2F2021%2FNH-2021.zip",
+  "source_name": "FBI Crime Data Explorer",
+  "source_row": 46,
+  "source_terms_record": "collection_records/fbi-crime/selector-inventory/FINDINGS.md",
+  "status_in_source": "not stated",
+  "terms_acceptance": "No agreement accepted; Q-040"
+}
