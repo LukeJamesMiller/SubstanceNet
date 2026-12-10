@@ -1,0 +1,47 @@
+{
+  "asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/untagged-7b6a299e11d7c03a1c71/la_od_main_JT00_2023.csv.gz",
+  "block_pair_records": 1631945,
+  "collector": {
+    "commit": "df326f339348ec5fe6003a13632a4566796a249a",
+    "name": "transfer_draft.py"
+  },
+  "coverage_end": "2023-12-31",
+  "coverage_start": "2023-01-01",
+  "file_bytes": 9786737,
+  "file_name": "la_od_main_JT00_2023.csv.gz",
+  "last_modified": "Wed, 03 Dec 2025 12:31:17 GMT",
+  "manual_steps": "none",
+  "native_geography": "directed census tabulation block pair",
+  "native_time_step": "annual",
+  "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+  "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2023/la_od_main_JT00_2023.csv.gz",
+  "publication_status": "published Release asset",
+  "publisher_checksum_decompressed_sha256": "94083ee0d6b47a4a1853449c9885e3538eb9b7ed825a21bf5f5d0ed4e2dd4cd1",
+  "publisher_checksum_file_sha256": "32e6a7e04da532ef63d813c6758475ec7b10481083ad537e7227715288b41dd8",
+  "publisher_checksum_retrieved_utc": "2026-12-10T19:36:37.470233+00:00",
+  "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/la/od/la_od_main_JT00_2023.csv.sha256sum",
+  "release": "LEHD Origin-Destination Employment Statistics (LODES)\nLA (Louisiana)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+  "release_asset_id": 862229450,
+  "release_published_utc": "2026-12-10T21:28:03Z",
+  "request": "GET, Accept-Encoding: identity; no query",
+  "retrieved_utc": "2026-12-10T19:36:39.456059+00:00",
+  "sha256": "fcf7d3bf5210a4507b1d4633aee8891f44d181c7eb18c6ac67634a5a9711a4b4",
+  "snapshot": "first-2025-12",
+  "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/la/od/la_od_main_JT00_2023.csv.gz",
+  "source_name": "LEHD origin-destination files",
+  "source_row": 56,
+  "staging_path": "first-2025-12/deterministic/row_56/la_od_main_JT00_2023.csv.gz",
+  "status_in_source": "not stated",
+  "terms_file": {
+    "https://lehd.ces.census.gov/data/": {
+      "accepted": false,
+      "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+      "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd"
+    },
+    "https://www.census.gov/about/policies/open-gov.html": {
+      "accepted": false,
+      "path": "access_test/row_04/evidence/open-gov.html",
+      "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7"
+    }
+  }
+}
