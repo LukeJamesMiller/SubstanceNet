@@ -139,7 +139,20 @@ def partition(directory,archive,names,prefix,release,layout):
     return dict(members=names,source_rows=ordinal,area_counts=counts,quarter_counts=quarters,group_codes=codes,long_cells=sum(flags.values()),cell_flags=flags)
 
 
-def run(label, private_output=None, prior_parts=()):
+def verified_identity(path, expected, verified):
+    """Hash an immutable staging file once; reject observed stat changes within the batch."""
+    before = path.stat()
+    identity = (before.st_dev, before.st_ino, before.st_size, before.st_mtime_ns, before.st_ctime_ns, expected)
+    if path in verified:
+        assert verified[path] == identity, path
+    else:
+        assert digest(path) == expected, path
+        after = path.stat()
+        assert before.st_ino == after.st_ino and before.st_ctime_ns == after.st_ctime_ns
+        verified[path] = identity
+
+
+def run(label, private_output=None, prior_parts=(), verified=None):
     """Find the next contiguous unread block; advance only after reconstruction and indexing."""
     directory = SNAPSHOTS/label/ROW
     destination = directory
@@ -166,7 +179,7 @@ def run(label, private_output=None, prior_parts=()):
             pending = inventory[len(previous):]
             if not pending:
                 continue
-            assert digest(path)==entry['sha256']
+            verified_identity(path, entry['sha256'], verified if verified is not None else {})
             names,size = [],0
             for info in pending:
                 if names and size+info.file_size>LIMIT:
@@ -204,8 +217,9 @@ if __name__=='__main__':
     else:
         assert arguments.private_output is not None
         prior_parts = []
+        verified = {}
         for number in range(arguments.parts):
             output = arguments.private_output / f'partition-{number:02}'
-            if not run(arguments.snapshot, output, prior_parts):
+            if not run(arguments.snapshot, output, prior_parts, verified):
                 break
             prior_parts.append(output)

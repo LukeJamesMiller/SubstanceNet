@@ -1,58 +1,83 @@
-"""Register an independently reconstructed QCEW partition after checking its source interval."""
+"""Register contiguous reconstructed QCEW partitions in one incremental index update."""
 import argparse
 import json
 from pathlib import Path
 import shutil
 import zipfile
 
-from parse_qcew_area import PRIVATE, ROW, SNAPSHOTS, digest, index, quantities, save_json
+from parse_qcew_area import PRIVATE, ROW, SNAPSHOTS, digest, quantities, save_json
 
 HASH_LIST = 'partition-hashes.json'
 MANIFEST = 'manifest.json'
 CHECK_SUFFIX = '-checks.json'
 PART_SUFFIXES = (CHECK_SUFFIX, '-context.csv.gz', '-values.csv.gz')
+SIZE_LIMIT = 100_000_000
 
 
-def register(label, work):
-    """Reject skipped or overlapping members, changed input, oversized parts and partial output."""
-    destination = SNAPSHOTS / label / ROW
+def register(label, partitions):
+    """Preflight all additions against the two manifests and the native member order."""
+    root = SNAPSHOTS / label
+    destination = root / ROW
     manifest = json.loads((destination / MANIFEST).read_bytes())
-    hashes = json.loads((work / HASH_LIST).read_bytes())
-    check_file, = work.glob('*'+CHECK_SUFFIX)
-    checks = json.loads(check_file.read_bytes())
-    prefix = check_file.name.removesuffix(CHECK_SUFFIX)
-    expected = {prefix+suffix for suffix in PART_SUFFIXES}
-    assert set(hashes) == expected
-    for name in sorted(expected):
-        part = work / name
-        assert not part.is_symlink() and part.stat().st_size < 100_000_000
-        assert digest(part) == hashes[name] and not (destination / name).exists()
-    release, = [name for name, source in manifest['external_originals'].items()
-                if source['sha256'] == checks['source_sha256'] and name.endswith('.zip')]
+    snapshot = json.loads((root / MANIFEST).read_bytes())
+    assert manifest['snapshot'] == snapshot['snapshot'] == label
+    assert manifest['end_month'] == snapshot['end_month']
+    indexed = {name.removeprefix(ROW+'/'): checksum for name, checksum in snapshot['files'].items() if name.startswith(ROW+'/')}
+    assert indexed.pop(MANIFEST) == digest(destination / MANIFEST)
+    assert indexed == manifest['files']
+    assert set(indexed) | {MANIFEST} == {path.name for path in destination.iterdir() if path.is_file()}
     _, layout = quantities()
-    assert layout['sha256'] == checks['layout_sha256']
-    source = manifest['external_originals'][release]
-    with zipfile.ZipFile(PRIVATE / source['drive_file_id'] / release) as archive:
-        inventory = [name for name in archive.namelist() if name.endswith('.csv')]
-    assert len(inventory) == checks['archive_csv_members']
-    registered = []
-    for record in sorted(destination.glob(release[:4]+'-part-*'+CHECK_SUFFIX)):
-        registered.extend(json.loads(record.read_bytes())['members'])
-    assert prefix == f'{release[:4]}-part-{len(registered):05}'
-    assert checks['members'] and (registered + checks['members']) == inventory[:len(registered)+len(checks['members'])]
-    assert checks['source_rows'] == sum(checks['quarter_counts'].values()) == sum(checks['area_counts'].values())
-    assert sum(checks['cell_flags'].values()) == checks['long_cells']
-    for name in sorted(expected):
-        shutil.copyfile(work / name, destination / name)
-    manifest['files'].update(hashes)
+    additions = {}
+    intervals = {}
+    for work in partitions:
+        hashes = json.loads((work / HASH_LIST).read_bytes())
+        check_file, = work.glob('*' + CHECK_SUFFIX)
+        checks = json.loads(check_file.read_bytes())
+        prefix = check_file.name.removesuffix(CHECK_SUFFIX)
+        expected = {prefix + suffix for suffix in PART_SUFFIXES}
+        assert set(hashes) == expected and checks['layout_sha256'] == layout['sha256']
+        release, = [name for name, source in manifest['external_originals'].items()
+                    if source['sha256'] == checks['source_sha256'] and name.endswith('.zip')]
+        if release not in intervals:
+            source = manifest['external_originals'][release]
+            with zipfile.ZipFile(PRIVATE / source['drive_file_id'] / release) as archive:
+                inventory = [name for name in archive.namelist() if name.endswith('.csv')]
+            registered = []
+            for record in sorted(destination.glob(release[:4]+'-part-*'+CHECK_SUFFIX)):
+                registered.extend(json.loads(record.read_bytes())['members'])
+            assert registered == inventory[:len(registered)]
+            intervals[release] = inventory, len(registered)
+        inventory, start = intervals[release]
+        end = start + len(checks['members'])
+        assert len(inventory) == checks['archive_csv_members']
+        assert prefix == f'{release[:4]}-part-{start:05}'
+        assert start < end and checks['members'] == inventory[start:end]
+        assert checks['source_rows'] == sum(checks['quarter_counts'].values()) == sum(checks['area_counts'].values())
+        assert checks['long_cells'] == sum(checks['cell_flags'].values())
+        intervals[release] = inventory, end
+        for name in sorted(expected):
+            part = work / name
+            assert name not in additions and not (destination / name).exists()
+            assert not part.is_symlink() and part.stat().st_size < SIZE_LIMIT
+            assert digest(part) == hashes[name]
+            additions[name] = part, hashes[name]
+    # Unchanged entries retain the hashes from their earlier verified registration.
+    assert additions
+    for name, (part, checksum) in additions.items():
+        shutil.copyfile(part, destination / name)
+        assert digest(destination / name) == checksum
+        manifest['files'][name] = checksum
+        snapshot['files'][ROW+'/'+name] = checksum
     save_json(destination / MANIFEST, manifest)
-    index(label, ROW)
-    print(prefix, len(registered)+len(checks['members']), 'of',len(inventory),'members registered')
+    snapshot['files'][ROW+'/'+MANIFEST] = digest(destination / MANIFEST)
+    save_json(root / MANIFEST, snapshot)
+    for release, (inventory, end) in intervals.items():
+        print(release, end, 'of', len(inventory), 'members registered')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('snapshot')
-    parser.add_argument('partition', type=Path)
+    parser.add_argument('partitions', type=Path, nargs='+')
     arguments = parser.parse_args()
-    register(arguments.snapshot, arguments.partition)
+    register(arguments.snapshot, arguments.partitions)
