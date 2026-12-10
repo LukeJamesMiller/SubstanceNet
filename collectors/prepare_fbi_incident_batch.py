@@ -16,7 +16,8 @@ import pyarrow.parquet as parquet
 
 from census_gazetteer import save_json
 from derive_fbi_suspected_drugs import (
-    EXTRA, MEMBER, NATIVE, README, VARIABLE, context_indexes, resolve_members, resolved_rows,
+    EXTRA, LEGACY_HEADERS, MEMBER, NATIVE, PUBLISHED_DATE, README, UNIT_CONTEXT, VARIABLE,
+    context_indexes, legacy_layout, resolve_members, resolved_rows,
 )
 from fbi_broker_batch import (
     BROKER_HOST, BROKER_PATH, CITE, DESTINATION_HOST, DISK_RESERVE, FINDINGS, INVENTORY,
@@ -40,6 +41,8 @@ ARCHIVE_CHECKS = ('members_crc_verified', 'uncompressed_bytes', 'member_credenti
 GIT_TOKEN = re.compile(rb'gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{50,}')
 FIELDS = NATIVE + EXTRA
 SCHEMA = arrow.schema([arrow.field(name, arrow.string(), nullable=False) for name in FIELDS])
+LEGACY_SCHEMA = arrow.schema([arrow.field(name, arrow.string(), nullable=name in UNIT_CONTEXT)
+                              for name in (*FIELDS, PUBLISHED_DATE)])
 ROWS_PER_PART = 100_000
 READ_BATCH = 16_384
 TABLE = 'suspected-drugs-wide'
@@ -169,7 +172,7 @@ def check_archive(original, entry, secrets):
     return identity
 
 
-def write_parquet(directory, rows):
+def write_parquet(directory, rows, schema):
     """Write bounded all-string parts, preserving row order and empty strings."""
     parts = []
     for number in range(1, 1_000_000):
@@ -177,15 +180,15 @@ def write_parquet(directory, rows):
         if not records and parts:
             return parts
         part = directory / f'{TABLE}-{number:05d}.parquet'
-        parquet.write_table(arrow.Table.from_pylist(records, schema=SCHEMA), part, compression=COMPRESSION)
+        parquet.write_table(arrow.Table.from_pylist(records, schema=schema), part, compression=COMPRESSION)
         parts.append(part)
     raise ValueError('Parquet partition limit reached')
 
 
-def parquet_rows(path):
+def parquet_rows(path, schema):
     """Read back the saved schema and records in bounded batches."""
     source = parquet.ParquetFile(path)
-    require(source.schema_arrow.equals(SCHEMA), f'Parquet schema mismatch: {path.name}')
+    require(source.schema_arrow.equals(schema), f'Parquet schema mismatch: {path.name}')
     for batch in source.iter_batches(batch_size=READ_BATCH):
         yield from batch.to_pylist()
 
@@ -200,20 +203,29 @@ def derive_archive(original, entry, directory, programs, secrets):
     counts = {name: Counter() for name in ('quantity_flags', 'unit_codes', 'unit_names', 'drug_codes',
                                            'report_date_flags', 'date_years', 'quantity_storage')}
     earliest, latest, records = '', '', 0
+    missing_unit_lookup = 0
     with ZipFile(original) as archive:
         members = resolve_members(archive, state, release)
-        indexes = context_indexes(archive, members, headers)
+        legacy = legacy_layout(archive, members)
+        schema = LEGACY_SCHEMA if legacy else SCHEMA
+        indexes = context_indexes(archive, members, headers, legacy=legacy)
         drug_member = members[MEMBER]
-        parts = write_parquet(directory, resolved_rows(archive, drug_member, indexes, state, release, headers))
-        native = resolved_rows(archive, drug_member, indexes, state, release, headers)
-        saved = chain.from_iterable(parquet_rows(part) for part in parts)
+        rows = resolved_rows(archive, drug_member, indexes, state, release, headers, legacy=legacy)
+        parts = write_parquet(directory, rows, schema)
+        native = resolved_rows(archive, drug_member, indexes, state, release, headers, legacy=legacy)
+        saved = chain.from_iterable(parquet_rows(part, schema) for part in parts)
         for source_row, saved_row in zip(native, saved, strict=True):
             require(source_row == saved_row, f'Parquet readback differs from native cells or context: {original.name}')
             records += 1
             agencies.add(saved_row['geo_code'])
             counts['quantity_flags'][saved_row['value_flag']] += 1
-            counts['unit_codes'][saved_row['drug_measure_code']] += 1
-            counts['unit_names'][saved_row['drug_measure_name']] += 1
+            if saved_row['drug_measure_code'] is None:
+                require(legacy and saved_row['drug_measure_name'] is None and saved_row['drug_measure_type_id'] == '',
+                        f'Unexpected missing unit lookup: {original.name}')
+                missing_unit_lookup += 1
+            else:
+                counts['unit_codes'][saved_row['drug_measure_code']] += 1
+                counts['unit_names'][saved_row['drug_measure_name']] += 1
             counts['drug_codes'][saved_row['suspected_drug_code']] += 1
             counts['report_date_flags'][saved_row['report_date_flag']] += 1
             date_text = saved_row['period_start']
@@ -224,18 +236,27 @@ def derive_archive(original, entry, directory, programs, secrets):
             kind = 'blank_in_source' if quantity == '' else ('numeric_zero' if Decimal(quantity) == 0 else 'nonzero')
             counts['quantity_storage'][kind] += 1
     dictionary = directory / DICTIONARY
-    save_json(dictionary, {VARIABLE: {'source_name': VARIABLE, 'definition': 'No separate field definition in archive README.',
+    definitions = {VARIABLE: {'source_name': VARIABLE, 'definition': 'No separate field definition in archive README.',
               'source_context': 'Up to three types of suspected drugs can be recorded for an incident.',
               'native_fields': NATIVE, 'source_drug_member': drug_member, 'source_readme_member': members[README],
               'unit': 'Native code and label from NIBRS_DRUG_MEASURE_TYPE.csv; not standardized.',
               'notes': 'Agency-reported estimate, not a county total. report_date_flag identifies report dates used as incident dates. '
-                       'Blank, zero, and native unit codes remain distinct. No missing values were inferred.'}})
+                       'Blank, zero, and native unit codes remain distinct. No missing values were inferred.'}}
+    if legacy:
+        definitions[VARIABLE]['notes'] += (' Blank native unit IDs have no lookup; the two derived unit fields are null.')
+        definitions[PUBLISHED_DATE] = dict(source_name='INCIDENT_DATE', source_member=members['NIBRS_incident.csv'],
+                                          definition='Unchanged DD-MON-YY text. ISO period fields use the native DATA_YEAR '
+                                                     'after checking that its last two digits match the date suffix.')
+    save_json(dictionary, definitions)
     outputs = {part.name: fingerprint(part, secrets) for part in (*parts, dictionary)}
     receipt = dict(format=FORMAT, pyarrow_version=PYARROW_VERSION, input_sha256=entry['sha256'],
                    state=state, reporting_year=release, reconstructed_fields=NATIVE, records=records,
                    source_order_preserved=True, full_row_readback_equal=True, reporting_agencies=len(agencies),
                    date_bounds=[earliest, latest] if records else [], member_paths=members, csv_headers=headers,
                    archive_checks={name: entry[name] for name in ARCHIVE_CHECKS}, programs=programs, outputs=outputs, **counts)
+    if legacy:
+        receipt['legacy_layout'] = dict(incident_date_as_published=PUBLISHED_DATE,
+                                        nullable_lookup_fields=list(UNIT_CONTEXT), missing_unit_lookup=missing_unit_lookup)
     save_json(directory / CHECKS, receipt)
     return receipt
 
@@ -375,6 +396,12 @@ def verify_plan(repository, acquisition, output, plan, secrets, *, verified=None
                 check['full_row_readback_equal'] and check['records'] == summary['records'] and
                 check['input_sha256'] == sidecar['sha256'] == additions[name] and
                 sidecar['release'] == check['reporting_year'], f'Invalid native validation receipt: {name}')
+        if tuple(check['csv_headers'][check['member_paths'][MEMBER]]) == LEGACY_HEADERS[MEMBER]:
+            legacy = check['legacy_layout']
+            require(legacy['incident_date_as_published'] == PUBLISHED_DATE and
+                    legacy['nullable_lookup_fields'] == list(UNIT_CONTEXT) and
+                    sum(check['unit_codes'].values()) == sum(check['unit_names'].values()) ==
+                    check['records'] - legacy['missing_unit_lookup'], f'Legacy context checks do not reconcile: {name}')
         require(all(digest(repository / path) == checksum for path, checksum in sidecar['terms_file'].items()),
                 f'Underlying terms evidence changed: {name}')
         require(sidecar['file_bytes'] == plan['files'][str(row_target / name)]['bytes'], f'Archive size mismatch: {name}')

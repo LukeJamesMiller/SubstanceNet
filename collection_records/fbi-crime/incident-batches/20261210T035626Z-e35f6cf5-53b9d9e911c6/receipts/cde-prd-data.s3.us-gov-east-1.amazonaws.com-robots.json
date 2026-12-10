@@ -1,0 +1,22 @@
+{
+  "checked_paths": [
+    "/nibrs/incident/2020/DE-2020.zip",
+    "/nibrs/incident/2020/RI-2020.zip",
+    "/nibrs/incident/2020/VT-2020.zip",
+    "/nibrs/incident/2021/DE-2021.zip",
+    "/nibrs/incident/2021/RI-2021.zip",
+    "/nibrs/incident/2021/VT-2021.zip"
+  ],
+  "headers": {
+    "Content-Type": "application/xml"
+  },
+  "http_status": 403,
+  "method": "GET",
+  "public_address": "https://cde-prd-data.s3.us-gov-east-1.amazonaws.com/robots.txt",
+  "request_start_utc": "2026-12-10T05:36:31.224884+00:00",
+  "response_bytes": 275,
+  "response_sha256": "a0e0303af795fdcff7fef3a5d3714ee9d8d70f273a668e7f6ae503bf302ed806",
+  "result": "no_robots_rule_for_checked_paths",
+  "rules_authority": "Q-002",
+  "user_agent": "SubstanceNet-collector (research dataset; University of Missouri-Kansas City)"
+}
