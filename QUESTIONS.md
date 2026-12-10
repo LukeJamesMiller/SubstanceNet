@@ -1,6 +1,6 @@
 # Questions
 
-No questions are open. The ruled entries below retain Luke’s rulings verbatim. The full records preserve the original alternatives, recommendations, evidence and action dates. Historical file links in rulings identify the handoffs as supplied; see [current handoff locations](docs/history/paths.json).
+[Q-041](#q-041-open) is open. The ruled entries below retain Luke’s rulings verbatim. The full records preserve the original alternatives, recommendations, evidence and action dates. Historical file links in rulings identify the handoffs as supplied; see [current handoff locations](docs/history/paths.json).
 
 ## Q-001 (ruled)
 
@@ -574,3 +574,19 @@ Done meanwhile: Verified the two known lengths (41,427,661 bytes combined) and r
 Ruling: (a) Use the official FBI broker to size and retrieve selected whole originals, including a predecessor once verified. Check destination access rules. Keep signed queries in memory only. Record the unsigned broker request, destination host and path, withheld-query label, retrieval time, byte count and digest. Do not use the embedded API key.
 
 Acted on: 2026-12-10, 15f8434a.
+
+## Q-041 (open)
+
+Asked: 2026-12-10
+
+Question: Do you accept the Internet Archive access agreement, including its indemnification condition, for using Wayback-recovered HRSA health center site files in the public row 28 snapshot?
+
+Options: (a) Accept the archive access conditions for this research use and publish the HRSA originals and derived tables under the existing HRSA direct-file notice, citing the Internet Archive as the recovery route. (b) Do not proceed under these conditions; keep the two files out of the public snapshot and seek copies through another authorized route. The [saved agreement](collection_records/hrsa-sites/archive-recovery/ia-terms-metadata-response.json) states: “Access to the Archive’s Collections is provided at no cost to you and is granted for scholarship and research purposes only.” It also states: “You agree to indemnify and hold harmless the Internet Archive and its parents, subsidiaries, affiliates, agents, officers, directors, and employees from and against any and all liability, loss, claims, damages, costs, and/or actions (including attorneys’ fees) arising from your use of the Archive’s services, the site, or the Collections.” These are archive access conditions, not an Internet Archive license to HRSA data.
+
+Recommendation: I have no basis to decide whether you can accept the indemnity. The decision affects 15,022 March 2021 and 18,640 November 2025 site records; no manual transfer is requested.
+
+Blocked: Public registration of the two Wayback copies and further row 28 retrievals under these archive terms. The general authorization to seek historical publisher files at archives remains in force.
+
+Done meanwhile: Verified both original hashes and reconstructed all native fields of the two address tables and the workbook dictionary privately. Other approved sources and independent archive routes can proceed.
+
+Ruling:
