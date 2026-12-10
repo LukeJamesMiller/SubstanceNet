@@ -1,0 +1,37 @@
+[
+  {
+    "unit": 1,
+    "completed_utc": "2026-12-10T01:34:50.917190+00:00",
+    "status": "continue",
+    "work_category": "mixed",
+    "source_rows": [
+      9,
+      29,
+      56
+    ],
+    "detail": "Merged the interrupted local work with origin/main without rewriting history. Questions, rulings and operator controls match the fetched remote. Registered seven CDC WONDER exports containing 43,988 county-month records, completing monthly natural and semisynthetic opioid coverage for 2018\u20132025. Recovered 28 LEHD receipts: 542 of 600 verified 2019 originals are on the draft Release, not yet public. The NBER Provider of Services site redirected to maintenance and its data host timed out; no historical file was retrieved. No owner action is required.",
+    "elapsed_seconds": 142.484,
+    "api_calls": 38,
+    "model_cost_usd": 1.6207111,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 500.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 1.6207111,
+      "project_usd": 437.1409336,
+      "remaining_usd": 62.457621400000015,
+      "run_reserved_usd": 0.401445,
+      "project_reserved_usd": 0.401445
+    }
+  }
+]

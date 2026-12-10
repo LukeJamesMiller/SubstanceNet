@@ -102,20 +102,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T013227Z-766e1203
-- **Updated (UTC):** 2026-12-10T01:32:28.424146+00:00
-- **Completed work units:** 0
+- **Updated (UTC):** 2026-12-10T01:34:50.917190+00:00
+- **Completed work units:** 1
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** No publication has been attempted in this run yet.
+- **Ordinary work published:** The normal checked publication for unit 1 includes this checkpoint. Earlier publication operations: 0.
 - **Run report path:** results/20261210T013227Z-766e1203.md
-- **Run API estimate:** $0.000000
-- **Project API estimate:** $435.520222
+- **Run API estimate:** $1.620711
+- **Project API estimate:** $437.140934
 
 **Reason**
 
-The manually initiated supervisor run is active.
+Merged the interrupted local work with origin/main without rewriting history. Questions, rulings and operator controls match the fetched remote. Registered seven CDC WONDER exports containing 43,988 county-month records, completing monthly natural and semisynthetic opioid coverage for 2018–2025. Recovered 28 LEHD receipts: 542 of 600 verified 2019 originals are on the draft Release, not yet public. The NBER Provider of Services site redirected to maintenance and its data host timed out; no historical file was retrieved. No owner action is required.
+
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $62.457621.
 
 **Next action**
 
-See the project progress below and the current run report.
+Register the four completed 2017 BLS QCEW partitions from the interrupted workspace, then resume at the first unregistered member. Review the independent production jobs as they finish.
 
 <!-- substancenet-supervisor-status:end -->
