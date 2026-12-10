@@ -1,0 +1,39 @@
+[
+  {
+    "unit": 1,
+    "completed_utc": "2026-12-10T01:27:39.339295+00:00",
+    "status": "continue",
+    "work_category": "mixed",
+    "source_rows": [
+      9,
+      14,
+      35,
+      56,
+      58
+    ],
+    "detail": "Merged both Git histories without rewriting either. The questions, rulings and operator controls match the fetched remote. Row 14 is Complete with limitations: county opioid dispensing observations are verified for 2017\u20132024; no 2025 release was verified. Collection totals are 15 Complete, 16 Complete with limitations, 23 In progress and 1 Blocked. Recovered receipts for 94 additional row 56 originals bring the verified 2019 LEHD draft to 514 of 600 assets (2,661,297,640 bytes). The draft is not public. Seven row 9 exports passed offline review and await registration. No owner action is required for this batch.",
+    "elapsed_seconds": 95.008,
+    "api_calls": 37,
+    "model_cost_usd": 1.6624462,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 500.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 1.6624462,
+      "project_usd": 435.0764516,
+      "remaining_usd": 64.92354840000002,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
+  }
+]

@@ -102,20 +102,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T012602Z-f23e1ba6
-- **Updated (UTC):** 2026-12-10T01:26:04.320841+00:00
-- **Completed work units:** 0
+- **Updated (UTC):** 2026-12-10T01:27:39.339295+00:00
+- **Completed work units:** 1
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** No publication has been attempted in this run yet.
+- **Ordinary work published:** The normal checked publication for unit 1 includes this checkpoint. Earlier publication operations: 0.
 - **Run report path:** results/20261210T012602Z-f23e1ba6.md
-- **Run API estimate:** $0.000000
-- **Project API estimate:** $433.414005
+- **Run API estimate:** $1.662446
+- **Project API estimate:** $435.076452
 
 **Reason**
 
-The manually initiated supervisor run is active.
+Merged both Git histories without rewriting either. The questions, rulings and operator controls match the fetched remote. Row 14 is Complete with limitations: county opioid dispensing observations are verified for 2017–2024; no 2025 release was verified. Collection totals are 15 Complete, 16 Complete with limitations, 23 In progress and 1 Blocked. Recovered receipts for 94 additional row 56 originals bring the verified 2019 LEHD draft to 514 of 600 assets (2,661,297,640 bytes). The draft is not public. Seven row 9 exports passed offline review and await registration. No owner action is required for this batch.
+
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $64.923548.
 
 **Next action**
 
-See the project progress below and the current run report.
+Register the seven reviewed CDC WONDER exports without redownloading them. Continue the private QCEW reconstruction and paced LEHD uploads, and integrate the staged HUD crosswalks as their checks finish.
 
 <!-- substancenet-supervisor-status:end -->
