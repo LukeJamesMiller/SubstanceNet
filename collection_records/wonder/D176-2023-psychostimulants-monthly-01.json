@@ -1,0 +1,81 @@
+{
+  "attempt_id": "D176-2023-psychostimulants-monthly-01-4075193544f246eba5b02359d3ff36d8",
+  "job": {
+    "job_id": "D176-2023-psychostimulants-monthly-01",
+    "database": "D176",
+    "outcome": "psychostimulants",
+    "underlying": "D1,D2,D3,D4",
+    "multiple_cause": [
+      "T43.6"
+    ],
+    "group_induced_parent": false,
+    "frequency": "monthly",
+    "start": "2023-01",
+    "end": "2023-02",
+    "measures": [
+      "Deaths"
+    ],
+    "release_status": "final"
+  },
+  "collector_commit": "484ad2526763849caa4166737c899c3ea657713f",
+  "address": "https://wonder.cdc.gov/mcd-icd10-provisional.html",
+  "utc": "2026-12-10T05:16:32.899885+00:00",
+  "stage": "validated export",
+  "chromium": "141.0.7390.37",
+  "entry_timeout_ms": 180000,
+  "http_status": 200,
+  "destination_path": "/mcd-icd10-provisional.html",
+  "title": "Provisional Mortality Statistics, 2018 through Last Week Request",
+  "rendered_dom_sha256": "68e6afc6d3e29fdf1274e833466eaeb447f49d6639d9f1e04990131015f83a3a",
+  "form_count": 2,
+  "control_count": 20,
+  "agreement_sha256": "6536a889dcc8939a7df1c9181d352fc7b1238bf2b4be58ee7ad55eadb98d7171",
+  "clicked_utc": "2026-12-10T05:16:34.556482+00:00",
+  "agreement_reply_status": 200,
+  "agreement_reply_title": "Provisional Mortality Statistics, 2018 through Last Week Request Form",
+  "request_controls": 304,
+  "controls": {
+    "B_1": "D176.V9-level2",
+    "B_2": "D176.V1-level2",
+    "B_3": "*None*",
+    "F_D176.V1": [
+      "2023/01",
+      "2023/02"
+    ],
+    "F_D176.V25": [
+      "D1",
+      "D2",
+      "D3",
+      "D4"
+    ],
+    "O_export-format": "tsv",
+    "O_mcd": "D176.V13",
+    "V_D176.V13": "T43.6",
+    "O_show_zeros": true,
+    "O_show_suppressed": true,
+    "O_change_action-Send-Export Results": true,
+    "O_show_totals": false,
+    "O_ucd": "D176.V25"
+  },
+  "query_http_status": 200,
+  "query_content_type": "text/html;charset=ISO-8859-1",
+  "downloaded_utc": "2026-12-10T05:16:45.277691+00:00",
+  "suggested_filename": "Provisional Mortality Statistics, 2018 through Last Week.tsv",
+  "file_name": "D176-2023-psychostimulants-monthly-01.tsv",
+  "file_bytes": 744052,
+  "sha256": "12457d5f858e222d2ce66c311848db9fe36db0343a24c23811807df97868faf7",
+  "rows": 6284,
+  "columns": [
+    "Notes",
+    "Residence County (without Puerto Rico)",
+    "Residence County (without Puerto Rico) Code",
+    "Month",
+    "Month Code",
+    "Deaths",
+    "Population",
+    "Crude Rate",
+    "Crude Rate Lower 95% Confidence Interval",
+    "Crude Rate Upper 95% Confidence Interval"
+  ],
+  "counties": 3142
+}
