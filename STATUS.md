@@ -6,7 +6,7 @@ Of 55 selected sources, **15 are Complete, 13 Complete with limitations, 26 In p
 
 ## Action required from Luke
 
-**Row 28, HRSA health center sites:** No action required. Luke accepted the archive access conditions in [Q-041](QUESTIONS.md#q-041-open). Both verified originals and three derived tables are registered. The sidecars cite the Internet Archive as the recovery route.
+**Row 28, HRSA health center sites:** No action required. Luke accepted the archive access conditions in [Q-041](QUESTIONS.md#q-041-ruled). Both verified originals and three derived tables are registered. The sidecars cite the Internet Archive as the recovery route.
 
 No decision is pending for row 46. [Q-040](QUESTIONS.md#q-040-ruled) authorizes the official FBI broker for selected whole originals. No embedded API key may be used.
 

@@ -1,6 +1,6 @@
 # Questions
 
-[Q-041](#q-041-open) is open. The ruled entries below retain Luke’s rulings verbatim. The full records preserve the original alternatives, recommendations, evidence and action dates. Historical file links in rulings identify the handoffs as supplied; see [current handoff locations](docs/history/paths.json).
+No questions are open. The ruled entries below retain Luke’s rulings verbatim. The full records preserve the original alternatives, recommendations, evidence and action dates. Historical file links in rulings identify the handoffs as supplied; see [current handoff locations](docs/history/paths.json).
 
 ## Q-001 (ruled)
 
@@ -575,7 +575,7 @@ Ruling: (a) Use the official FBI broker to size and retrieve selected whole orig
 
 Acted on: 2026-12-10, 15f8434a.
 
-## Q-041 (open)
+## Q-041 (ruled)
 
 Asked: 2026-12-10
 
@@ -590,3 +590,5 @@ Blocked: Public registration of the two Wayback copies and further row 28 retrie
 Done meanwhile: Verified both original hashes and reconstructed all native fields of the two address tables and the workbook dictionary privately. Other approved sources and independent archive routes can proceed.
 
 Ruling:(a) Accept the archive access conditions for this research use and publish the HRSA originals and derived tables under the existing HRSA direct-file notice, citing the Internet Archive as the recovery route.
+
+Acted on: 2026-12-10, 78ee794e.
