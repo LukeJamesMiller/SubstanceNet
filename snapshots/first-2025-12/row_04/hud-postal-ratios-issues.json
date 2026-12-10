@@ -1,0 +1,2899 @@
+{
+  "publisher": "HUD User, U.S. Department of Housing and Urban Development, HUD-USPS ZIP Code Crosswalk",
+  "geography": "geo_code is a postal ZIP, not a Census ZCTA. source_geoid is the unmodified HUD partner identifier.",
+  "geo_vintage": "Unknown. The same-year Census county roster check is diagnostic only; no vintage or county mapping is inferred.",
+  "periods": "The calendar quarter bounds label the API observation period, not a publication date.",
+  "ratios": "Fractions are retained exactly. Diagnostic ZIP sums (including zero and departures from one) do not enter the tables. No normalization or allocation was performed.",
+  "missingness": "Absent JSON fields emit no cells; explicit JSON null and empty text retain their identities.",
+  "suppression": "No threshold is inferred. Unrecognized nonnumeric ratio text stops parsing for review.",
+  "recognized_ratio_suppression_markers": [],
+  "periods_processed": {
+    "2017q1": {
+      "relationships": 52887,
+      "distinct_zip_codes": 39462,
+      "distinct_geoids": 3224,
+      "non_five_character_geoids": {},
+      "duplicate_pair_rows": 0,
+      "schemas": {
+        "zip,geoid,res_ratio,bus_ratio,oth_ratio,tot_ratio": 52887
+      },
+      "flags": {
+        "observed": 211548
+      },
+      "zero_ratio_counts": {
+        "res_ratio": 5129,
+        "oth_ratio": 14101,
+        "bus_ratio": 10225
+      },
+      "one_ratio_counts": {
+        "bus_ratio": 29438,
+        "tot_ratio": 29114,
+        "res_ratio": 24286,
+        "oth_ratio": 32459
+      },
+      "numeric_ratio_counts": {
+        "res_ratio": 52887,
+        "bus_ratio": 52887,
+        "oth_ratio": 52887,
+        "tot_ratio": 52887
+      },
+      "exponent_ratio_counts": {
+        "tot_ratio": 107,
+        "res_ratio": 82
+      },
+      "observed_ratio_min": {
+        "res_ratio": "0",
+        "bus_ratio": "0",
+        "oth_ratio": "0",
+        "tot_ratio": "0.000027975158059643037"
+      },
+      "observed_ratio_max": {
+        "res_ratio": "1",
+        "bus_ratio": "1",
+        "oth_ratio": "1",
+        "tot_ratio": "1"
+      },
+      "ratio_sum_diagnostics": {
+        "res_ratio": {
+          "all_zero": 4961,
+          "positive_lt_one": 4527,
+          "exactly_one": 25433,
+          "above_one": 4541,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "bus_ratio": {
+          "all_zero": 3948,
+          "positive_lt_one": 2447,
+          "exactly_one": 30692,
+          "above_one": 2375,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "oth_ratio": {
+          "all_zero": 3989,
+          "positive_lt_one": 1221,
+          "exactly_one": 33233,
+          "above_one": 1019,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "tot_ratio": {
+          "all_zero": 0,
+          "positive_lt_one": 4551,
+          "exactly_one": 30222,
+          "above_one": 4689,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        }
+      },
+      "leading_zero_zip_codes": 3073,
+      "five_character_geoids_outside_same_year_census_roster": {
+        "02270": 12,
+        "66010": 4,
+        "78010": 3,
+        "78020": 1,
+        "78030": 1
+      },
+      "reused_prepared_table": true,
+      "input_sha256": {
+        "hud-zip-county-2017q1.json": "75133c6d5e7d461d17afc8db11cd4b275d90e50edce63f4c781591e2f0e05db7"
+      },
+      "byte_count": 5788965,
+      "source_api_metadata": {
+        "year": "2017",
+        "quarter": "1",
+        "input": "All",
+        "crosswalk_type": "zip-county"
+      },
+      "table": "hud-postal-ratios-2017q1.csv.gz",
+      "table_sha256": "6bd7596776d91a02013f62713cd9b3664753111ad5bb599f7265277941d6d030",
+      "census_roster_diagnostic_sha256": {
+        "annual-geographies-2017.csv.gz": "ce5f908a2f9ecdb97e6d2a3422f56908cf242f1f096b4db3934652e133012029"
+      },
+      "source_suppression_markers": 0,
+      "output_suppressed_flags": 0,
+      "reconstructed_long_cells": 211548
+    },
+    "2017q2": {
+      "relationships": 52896,
+      "distinct_zip_codes": 39462,
+      "distinct_geoids": 3224,
+      "non_five_character_geoids": {},
+      "duplicate_pair_rows": 0,
+      "schemas": {
+        "zip,geoid,res_ratio,bus_ratio,oth_ratio,tot_ratio": 52896
+      },
+      "flags": {
+        "observed": 211584
+      },
+      "zero_ratio_counts": {
+        "res_ratio": 5112,
+        "oth_ratio": 14081,
+        "bus_ratio": 10215
+      },
+      "one_ratio_counts": {
+        "bus_ratio": 29455,
+        "tot_ratio": 29107,
+        "res_ratio": 24308,
+        "oth_ratio": 32449
+      },
+      "numeric_ratio_counts": {
+        "res_ratio": 52896,
+        "bus_ratio": 52896,
+        "oth_ratio": 52896,
+        "tot_ratio": 52896
+      },
+      "exponent_ratio_counts": {
+        "tot_ratio": 106,
+        "res_ratio": 84
+      },
+      "observed_ratio_min": {
+        "res_ratio": "0",
+        "bus_ratio": "0",
+        "oth_ratio": "0",
+        "tot_ratio": "0.000027974375472067585"
+      },
+      "observed_ratio_max": {
+        "res_ratio": "1",
+        "bus_ratio": "1",
+        "oth_ratio": "1",
+        "tot_ratio": "1"
+      },
+      "ratio_sum_diagnostics": {
+        "res_ratio": {
+          "all_zero": 4938,
+          "positive_lt_one": 4421,
+          "exactly_one": 25417,
+          "above_one": 4686,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "bus_ratio": {
+          "all_zero": 3932,
+          "positive_lt_one": 2437,
+          "exactly_one": 30728,
+          "above_one": 2365,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "oth_ratio": {
+          "all_zero": 3981,
+          "positive_lt_one": 1223,
+          "exactly_one": 33225,
+          "above_one": 1033,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "tot_ratio": {
+          "all_zero": 0,
+          "positive_lt_one": 4633,
+          "exactly_one": 30268,
+          "above_one": 4561,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        }
+      },
+      "leading_zero_zip_codes": 3073,
+      "five_character_geoids_outside_same_year_census_roster": {
+        "02270": 12,
+        "66010": 4,
+        "78010": 3,
+        "78020": 1,
+        "78030": 1
+      },
+      "reused_prepared_table": true,
+      "input_sha256": {
+        "hud-zip-county-2017q2.json": "42819f99b4c6099cf905042f31f76a82c6cce053d28652b71f7fab9e925de02e"
+      },
+      "byte_count": 5790877,
+      "source_api_metadata": {
+        "year": "2017",
+        "quarter": "2",
+        "input": "All",
+        "crosswalk_type": "zip-county"
+      },
+      "table": "hud-postal-ratios-2017q2.csv.gz",
+      "table_sha256": "0d3731ecfff14877a0ec8bcb255ad0a7be892bc945fad65fdfc38b25c8b911da",
+      "census_roster_diagnostic_sha256": {
+        "annual-geographies-2017.csv.gz": "ce5f908a2f9ecdb97e6d2a3422f56908cf242f1f096b4db3934652e133012029"
+      },
+      "source_suppression_markers": 0,
+      "output_suppressed_flags": 0,
+      "reconstructed_long_cells": 211584
+    },
+    "2017q3": {
+      "relationships": 52894,
+      "distinct_zip_codes": 39454,
+      "distinct_geoids": 3225,
+      "non_five_character_geoids": {},
+      "duplicate_pair_rows": 0,
+      "schemas": {
+        "zip,geoid,res_ratio,bus_ratio,oth_ratio,tot_ratio": 52894
+      },
+      "flags": {
+        "observed": 211576
+      },
+      "zero_ratio_counts": {
+        "res_ratio": 5053,
+        "oth_ratio": 14062,
+        "bus_ratio": 10183
+      },
+      "one_ratio_counts": {
+        "bus_ratio": 29462,
+        "tot_ratio": 29095,
+        "res_ratio": 24345,
+        "oth_ratio": 32430
+      },
+      "numeric_ratio_counts": {
+        "res_ratio": 52894,
+        "bus_ratio": 52894,
+        "oth_ratio": 52894,
+        "tot_ratio": 52894
+      },
+      "exponent_ratio_counts": {
+        "tot_ratio": 105,
+        "res_ratio": 85
+      },
+      "observed_ratio_min": {
+        "res_ratio": "0",
+        "bus_ratio": "0",
+        "oth_ratio": "0",
+        "tot_ratio": "0.000027972027972027973"
+      },
+      "observed_ratio_max": {
+        "res_ratio": "1",
+        "bus_ratio": "1",
+        "oth_ratio": "1",
+        "tot_ratio": "1"
+      },
+      "ratio_sum_diagnostics": {
+        "res_ratio": {
+          "all_zero": 4884,
+          "positive_lt_one": 4616,
+          "exactly_one": 25462,
+          "above_one": 4492,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "bus_ratio": {
+          "all_zero": 3908,
+          "positive_lt_one": 2434,
+          "exactly_one": 30718,
+          "above_one": 2394,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "oth_ratio": {
+          "all_zero": 3975,
+          "positive_lt_one": 1271,
+          "exactly_one": 33205,
+          "above_one": 1003,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "tot_ratio": {
+          "all_zero": 0,
+          "positive_lt_one": 4664,
+          "exactly_one": 30125,
+          "above_one": 4665,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        }
+      },
+      "leading_zero_zip_codes": 3072,
+      "five_character_geoids_outside_same_year_census_roster": {
+        "02270": 12,
+        "66010": 4,
+        "78010": 3,
+        "78020": 1,
+        "78030": 1
+      },
+      "reused_prepared_table": true,
+      "input_sha256": {
+        "hud-zip-county-2017q3.json": "ba11ab9bfdebd5fbcb8b1983c921a3f8b13157ef5252def7794ea0df3fb2dc33"
+      },
+      "byte_count": 5791812,
+      "source_api_metadata": {
+        "year": "2017",
+        "quarter": "3",
+        "input": "All",
+        "crosswalk_type": "zip-county"
+      },
+      "table": "hud-postal-ratios-2017q3.csv.gz",
+      "table_sha256": "3eedcca69fb6a68ce9b55555e1c340e8712e1a1f0eba61cdf98362f63b27fc61",
+      "census_roster_diagnostic_sha256": {
+        "annual-geographies-2017.csv.gz": "ce5f908a2f9ecdb97e6d2a3422f56908cf242f1f096b4db3934652e133012029"
+      },
+      "source_suppression_markers": 0,
+      "output_suppressed_flags": 0,
+      "reconstructed_long_cells": 211576
+    },
+    "2017q4": {
+      "relationships": 52901,
+      "distinct_zip_codes": 39455,
+      "distinct_geoids": 3225,
+      "non_five_character_geoids": {},
+      "duplicate_pair_rows": 0,
+      "schemas": {
+        "zip,geoid,res_ratio,bus_ratio,oth_ratio,tot_ratio": 52901
+      },
+      "flags": {
+        "observed": 211604
+      },
+      "zero_ratio_counts": {
+        "res_ratio": 5033,
+        "oth_ratio": 14035,
+        "bus_ratio": 10163
+      },
+      "one_ratio_counts": {
+        "bus_ratio": 29459,
+        "tot_ratio": 29090,
+        "res_ratio": 24356,
+        "oth_ratio": 32437
+      },
+      "numeric_ratio_counts": {
+        "res_ratio": 52901,
+        "bus_ratio": 52901,
+        "oth_ratio": 52901,
+        "tot_ratio": 52901
+      },
+      "exponent_ratio_counts": {
+        "tot_ratio": 106,
+        "res_ratio": 86
+      },
+      "observed_ratio_min": {
+        "res_ratio": "0",
+        "bus_ratio": "0",
+        "oth_ratio": "0",
+        "tot_ratio": "0.00002795951462282615"
+      },
+      "observed_ratio_max": {
+        "res_ratio": "1",
+        "bus_ratio": "1",
+        "oth_ratio": "1",
+        "tot_ratio": "1"
+      },
+      "ratio_sum_diagnostics": {
+        "res_ratio": {
+          "all_zero": 4866,
+          "positive_lt_one": 4545,
+          "exactly_one": 25567,
+          "above_one": 4477,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "bus_ratio": {
+          "all_zero": 3898,
+          "positive_lt_one": 2435,
+          "exactly_one": 30734,
+          "above_one": 2388,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "oth_ratio": {
+          "all_zero": 3956,
+          "positive_lt_one": 1253,
+          "exactly_one": 33202,
+          "above_one": 1044,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "tot_ratio": {
+          "all_zero": 0,
+          "positive_lt_one": 4655,
+          "exactly_one": 30219,
+          "above_one": 4581,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        }
+      },
+      "leading_zero_zip_codes": 3073,
+      "five_character_geoids_outside_same_year_census_roster": {
+        "02270": 12,
+        "66010": 4,
+        "78010": 3,
+        "78020": 1,
+        "78030": 1
+      },
+      "reused_prepared_table": true,
+      "input_sha256": {
+        "hud-zip-county-2017q4.json": "1188fe9a2c5abd2f3f7d7fa073dab6d32a903cb395ca12076069f16c2c6ab7c4"
+      },
+      "byte_count": 5793962,
+      "source_api_metadata": {
+        "year": "2017",
+        "quarter": "4",
+        "input": "All",
+        "crosswalk_type": "zip-county"
+      },
+      "table": "hud-postal-ratios-2017q4.csv.gz",
+      "table_sha256": "f6f7b7b7fba438ff1bbebc84a2c094ea83521c2dddfcacb1ca641c7f9c8edbe3",
+      "census_roster_diagnostic_sha256": {
+        "annual-geographies-2017.csv.gz": "ce5f908a2f9ecdb97e6d2a3422f56908cf242f1f096b4db3934652e133012029"
+      },
+      "source_suppression_markers": 0,
+      "output_suppressed_flags": 0,
+      "reconstructed_long_cells": 211604
+    },
+    "2018q1": {
+      "relationships": 53981,
+      "distinct_zip_codes": 39456,
+      "distinct_geoids": 3224,
+      "non_five_character_geoids": {},
+      "duplicate_pair_rows": 0,
+      "schemas": {
+        "zip,geoid,res_ratio,bus_ratio,oth_ratio,tot_ratio": 53981
+      },
+      "flags": {
+        "observed": 215924
+      },
+      "zero_ratio_counts": {
+        "res_ratio": 5037,
+        "oth_ratio": 15017,
+        "bus_ratio": 10825
+      },
+      "one_ratio_counts": {
+        "bus_ratio": 29146,
+        "tot_ratio": 28459,
+        "res_ratio": 23775,
+        "oth_ratio": 32379
+      },
+      "numeric_ratio_counts": {
+        "res_ratio": 53981,
+        "bus_ratio": 53981,
+        "oth_ratio": 53981,
+        "tot_ratio": 53981
+      },
+      "exponent_ratio_counts": {
+        "tot_ratio": 129,
+        "res_ratio": 88
+      },
+      "observed_ratio_min": {
+        "res_ratio": "0",
+        "bus_ratio": "0",
+        "oth_ratio": "0",
+        "tot_ratio": "0.000025760581158710942"
+      },
+      "observed_ratio_max": {
+        "res_ratio": "1",
+        "bus_ratio": "1",
+        "oth_ratio": "1",
+        "tot_ratio": "1"
+      },
+      "ratio_sum_diagnostics": {
+        "res_ratio": {
+          "all_zero": 4839,
+          "positive_lt_one": 4824,
+          "exactly_one": 24994,
+          "above_one": 4799,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "bus_ratio": {
+          "all_zero": 3893,
+          "positive_lt_one": 2575,
+          "exactly_one": 30505,
+          "above_one": 2483,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "oth_ratio": {
+          "all_zero": 3944,
+          "positive_lt_one": 1263,
+          "exactly_one": 33165,
+          "above_one": 1084,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "tot_ratio": {
+          "all_zero": 0,
+          "positive_lt_one": 4960,
+          "exactly_one": 29586,
+          "above_one": 4910,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        }
+      },
+      "leading_zero_zip_codes": 3074,
+      "five_character_geoids_outside_same_year_census_roster": {
+        "66010": 4,
+        "78010": 3,
+        "78020": 1,
+        "78030": 1
+      },
+      "reused_prepared_table": true,
+      "input_sha256": {
+        "hud-zip-county-2018q1.json": "61d2a55720e50c68978659b077f121c85912c1fac21e497566170a516731da52"
+      },
+      "byte_count": 5963014,
+      "source_api_metadata": {
+        "year": "2018",
+        "quarter": "1",
+        "input": "All",
+        "crosswalk_type": "zip-county"
+      },
+      "table": "hud-postal-ratios-2018q1.csv.gz",
+      "table_sha256": "7da36d407b14577dad749350a8c8b97cf195f1954b862f16346e1fd8f9e6cc7c",
+      "census_roster_diagnostic_sha256": {
+        "annual-geographies-2018.csv.gz": "213243d264e144720ba311a96cce1f5437f56634afe3390165396b4a91d2b712"
+      },
+      "source_suppression_markers": 0,
+      "output_suppressed_flags": 0,
+      "reconstructed_long_cells": 215924
+    },
+    "2018q2": {
+      "relationships": 53988,
+      "distinct_zip_codes": 39454,
+      "distinct_geoids": 3224,
+      "non_five_character_geoids": {},
+      "duplicate_pair_rows": 0,
+      "schemas": {
+        "zip,geoid,res_ratio,bus_ratio,oth_ratio,tot_ratio": 53988
+      },
+      "flags": {
+        "observed": 215952
+      },
+      "zero_ratio_counts": {
+        "res_ratio": 5022,
+        "oth_ratio": 15033,
+        "bus_ratio": 10804
+      },
+      "one_ratio_counts": {
+        "bus_ratio": 29152,
+        "tot_ratio": 28450,
+        "res_ratio": 23784,
+        "oth_ratio": 32387
+      },
+      "numeric_ratio_counts": {
+        "res_ratio": 53988,
+        "bus_ratio": 53988,
+        "oth_ratio": 53988,
+        "tot_ratio": 53988
+      },
+      "exponent_ratio_counts": {
+        "tot_ratio": 132,
+        "res_ratio": 87
+      },
+      "observed_ratio_min": {
+        "res_ratio": "0",
+        "bus_ratio": "0",
+        "oth_ratio": "0",
+        "tot_ratio": "0.000025735388733046814"
+      },
+      "observed_ratio_max": {
+        "res_ratio": "1",
+        "bus_ratio": "1",
+        "oth_ratio": "1",
+        "tot_ratio": "1"
+      },
+      "ratio_sum_diagnostics": {
+        "res_ratio": {
+          "all_zero": 4822,
+          "positive_lt_one": 4867,
+          "exactly_one": 24948,
+          "above_one": 4817,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "bus_ratio": {
+          "all_zero": 3874,
+          "positive_lt_one": 2558,
+          "exactly_one": 30540,
+          "above_one": 2482,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "oth_ratio": {
+          "all_zero": 3941,
+          "positive_lt_one": 1253,
+          "exactly_one": 33149,
+          "above_one": 1111,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "tot_ratio": {
+          "all_zero": 0,
+          "positive_lt_one": 4960,
+          "exactly_one": 29585,
+          "above_one": 4909,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        }
+      },
+      "leading_zero_zip_codes": 3075,
+      "five_character_geoids_outside_same_year_census_roster": {
+        "66010": 4,
+        "78010": 3,
+        "78020": 1,
+        "78030": 1
+      },
+      "reused_prepared_table": true,
+      "input_sha256": {
+        "hud-zip-county-2018q2.json": "4062f4d2c7255b098481e7988114ebeceffda37759b45120e40391f629c12a36"
+      },
+      "byte_count": 5963888,
+      "source_api_metadata": {
+        "year": "2018",
+        "quarter": "2",
+        "input": "All",
+        "crosswalk_type": "zip-county"
+      },
+      "table": "hud-postal-ratios-2018q2.csv.gz",
+      "table_sha256": "5ab751f684ff83dcc658573dbac506106e0333962296e9b1c307c384ffebe54e",
+      "census_roster_diagnostic_sha256": {
+        "annual-geographies-2018.csv.gz": "213243d264e144720ba311a96cce1f5437f56634afe3390165396b4a91d2b712"
+      },
+      "source_suppression_markers": 0,
+      "output_suppressed_flags": 0,
+      "reconstructed_long_cells": 215952
+    },
+    "2018q3": {
+      "relationships": 53993,
+      "distinct_zip_codes": 39453,
+      "distinct_geoids": 3225,
+      "non_five_character_geoids": {},
+      "duplicate_pair_rows": 0,
+      "schemas": {
+        "zip,geoid,res_ratio,bus_ratio,oth_ratio,tot_ratio": 53993
+      },
+      "flags": {
+        "observed": 215972
+      },
+      "zero_ratio_counts": {
+        "res_ratio": 4882,
+        "oth_ratio": 14968,
+        "bus_ratio": 10754
+      },
+      "one_ratio_counts": {
+        "bus_ratio": 29185,
+        "tot_ratio": 28444,
+        "res_ratio": 23914,
+        "oth_ratio": 32401
+      },
+      "numeric_ratio_counts": {
+        "res_ratio": 53993,
+        "bus_ratio": 53993,
+        "oth_ratio": 53993,
+        "tot_ratio": 53993
+      },
+      "exponent_ratio_counts": {
+        "tot_ratio": 136,
+        "res_ratio": 88
+      },
+      "observed_ratio_min": {
+        "res_ratio": "0",
+        "bus_ratio": "0",
+        "oth_ratio": "0",
+        "tot_ratio": "0.00002567657782570739"
+      },
+      "observed_ratio_max": {
+        "res_ratio": "1",
+        "bus_ratio": "1",
+        "oth_ratio": "1",
+        "tot_ratio": "1"
+      },
+      "ratio_sum_diagnostics": {
+        "res_ratio": {
+          "all_zero": 4684,
+          "positive_lt_one": 5002,
+          "exactly_one": 25094,
+          "above_one": 4673,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "bus_ratio": {
+          "all_zero": 3830,
+          "positive_lt_one": 2629,
+          "exactly_one": 30581,
+          "above_one": 2413,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "oth_ratio": {
+          "all_zero": 3897,
+          "positive_lt_one": 1261,
+          "exactly_one": 33173,
+          "above_one": 1122,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "tot_ratio": {
+          "all_zero": 0,
+          "positive_lt_one": 5020,
+          "exactly_one": 29576,
+          "above_one": 4857,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        }
+      },
+      "leading_zero_zip_codes": 3075,
+      "five_character_geoids_outside_same_year_census_roster": {
+        "46113": 7,
+        "66010": 4,
+        "78010": 3,
+        "78020": 1,
+        "78030": 1
+      },
+      "reused_prepared_table": true,
+      "input_sha256": {
+        "hud-zip-county-2018q3.json": "5175225194bc525dc5ce9e9e75cb27797a0b85b2588ef7a00120255d0fdda673"
+      },
+      "byte_count": 5965973,
+      "source_api_metadata": {
+        "year": "2018",
+        "quarter": "3",
+        "input": "All",
+        "crosswalk_type": "zip-county"
+      },
+      "table": "hud-postal-ratios-2018q3.csv.gz",
+      "table_sha256": "6b3c02e1492c9c063a7defd7c4b3b38049154ccd0036732dc8cf2137a9dacde7",
+      "census_roster_diagnostic_sha256": {
+        "annual-geographies-2018.csv.gz": "213243d264e144720ba311a96cce1f5437f56634afe3390165396b4a91d2b712"
+      },
+      "source_suppression_markers": 0,
+      "output_suppressed_flags": 0,
+      "reconstructed_long_cells": 215972
+    },
+    "2018q4": {
+      "relationships": 54007,
+      "distinct_zip_codes": 39452,
+      "distinct_geoids": 3225,
+      "non_five_character_geoids": {},
+      "duplicate_pair_rows": 0,
+      "schemas": {
+        "zip,geoid,res_ratio,bus_ratio,oth_ratio,tot_ratio": 54007
+      },
+      "flags": {
+        "observed": 216028
+      },
+      "zero_ratio_counts": {
+        "res_ratio": 4806,
+        "oth_ratio": 14907,
+        "bus_ratio": 10734
+      },
+      "one_ratio_counts": {
+        "bus_ratio": 29210,
+        "tot_ratio": 28431,
+        "res_ratio": 23983,
+        "oth_ratio": 32413
+      },
+      "numeric_ratio_counts": {
+        "res_ratio": 54007,
+        "bus_ratio": 54007,
+        "oth_ratio": 54007,
+        "tot_ratio": 54007
+      },
+      "exponent_ratio_counts": {
+        "tot_ratio": 136,
+        "res_ratio": 87
+      },
+      "observed_ratio_min": {
+        "res_ratio": "0",
+        "bus_ratio": "0",
+        "oth_ratio": "0",
+        "tot_ratio": "0.000025612129904722878"
+      },
+      "observed_ratio_max": {
+        "res_ratio": "1",
+        "bus_ratio": "1",
+        "oth_ratio": "1",
+        "tot_ratio": "1"
+      },
+      "ratio_sum_diagnostics": {
+        "res_ratio": {
+          "all_zero": 4605,
+          "positive_lt_one": 4892,
+          "exactly_one": 25143,
+          "above_one": 4812,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "bus_ratio": {
+          "all_zero": 3800,
+          "positive_lt_one": 2600,
+          "exactly_one": 30624,
+          "above_one": 2428,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "oth_ratio": {
+          "all_zero": 3855,
+          "positive_lt_one": 1282,
+          "exactly_one": 33201,
+          "above_one": 1114,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "tot_ratio": {
+          "all_zero": 0,
+          "positive_lt_one": 4905,
+          "exactly_one": 29585,
+          "above_one": 4962,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        }
+      },
+      "leading_zero_zip_codes": 3074,
+      "five_character_geoids_outside_same_year_census_roster": {
+        "46113": 7,
+        "66010": 4,
+        "78010": 3,
+        "78020": 1,
+        "78030": 1
+      },
+      "reused_prepared_table": true,
+      "input_sha256": {
+        "hud-zip-county-2018q4.json": "ee07239e4b46ded3e986b54c34cbde9b53446fb315d721bd391bc4adcba91910"
+      },
+      "byte_count": 5969289,
+      "source_api_metadata": {
+        "year": "2018",
+        "quarter": "4",
+        "input": "All",
+        "crosswalk_type": "zip-county"
+      },
+      "table": "hud-postal-ratios-2018q4.csv.gz",
+      "table_sha256": "d1e806028acf7e4d53a996920d94fca1034577b73b458f711834a47093008705",
+      "census_roster_diagnostic_sha256": {
+        "annual-geographies-2018.csv.gz": "213243d264e144720ba311a96cce1f5437f56634afe3390165396b4a91d2b712"
+      },
+      "source_suppression_markers": 0,
+      "output_suppressed_flags": 0,
+      "reconstructed_long_cells": 216028
+    },
+    "2019q1": {
+      "relationships": 53818,
+      "distinct_zip_codes": 39461,
+      "distinct_geoids": 3227,
+      "non_five_character_geoids": {},
+      "duplicate_pair_rows": 0,
+      "schemas": {
+        "zip,geoid,res_ratio,bus_ratio,oth_ratio,tot_ratio": 53818
+      },
+      "flags": {
+        "observed": 215272
+      },
+      "zero_ratio_counts": {
+        "res_ratio": 4746,
+        "oth_ratio": 14706,
+        "bus_ratio": 10543
+      },
+      "one_ratio_counts": {
+        "bus_ratio": 29204,
+        "tot_ratio": 28538,
+        "res_ratio": 24120,
+        "oth_ratio": 32443
+      },
+      "numeric_ratio_counts": {
+        "res_ratio": 53818,
+        "bus_ratio": 53818,
+        "oth_ratio": 53818,
+        "tot_ratio": 53818
+      },
+      "exponent_ratio_counts": {
+        "tot_ratio": 118,
+        "res_ratio": 69
+      },
+      "observed_ratio_min": {
+        "res_ratio": "0",
+        "bus_ratio": "0",
+        "oth_ratio": "0",
+        "tot_ratio": "0.0000226218753534668"
+      },
+      "observed_ratio_max": {
+        "res_ratio": "1",
+        "bus_ratio": "1",
+        "oth_ratio": "1",
+        "tot_ratio": "1"
+      },
+      "ratio_sum_diagnostics": {
+        "res_ratio": {
+          "all_zero": 4564,
+          "positive_lt_one": 10588,
+          "exactly_one": 24309,
+          "above_one": 0,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "bus_ratio": {
+          "all_zero": 3793,
+          "positive_lt_one": 5533,
+          "exactly_one": 30135,
+          "above_one": 0,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "oth_ratio": {
+          "all_zero": 3844,
+          "positive_lt_one": 2674,
+          "exactly_one": 32943,
+          "above_one": 0,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "tot_ratio": {
+          "all_zero": 0,
+          "positive_lt_one": 10784,
+          "exactly_one": 28677,
+          "above_one": 0,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        }
+      },
+      "leading_zero_zip_codes": 3074,
+      "five_character_geoids_outside_same_year_census_roster": {
+        "02270": 12,
+        "46113": 7,
+        "66010": 4,
+        "69100": 1,
+        "69110": 1,
+        "69120": 1,
+        "78010": 3,
+        "78020": 1,
+        "78030": 1
+      },
+      "reused_prepared_table": true,
+      "input_sha256": {
+        "hud-zip-county-2019q1.json": "f7df677178917f6057df7550374299452ad94b7ec388ae25ee463e0ee059d840"
+      },
+      "byte_count": 5854874,
+      "source_api_metadata": {
+        "year": "2019",
+        "quarter": "1",
+        "input": "All",
+        "crosswalk_type": "zip-county"
+      },
+      "table": "hud-postal-ratios-2019q1.csv.gz",
+      "table_sha256": "2a1e40c78f0fe200a6c113a10b7db74a7728dee0f9c904883205ba819868f267",
+      "census_roster_diagnostic_sha256": {
+        "annual-geographies-2019.csv.gz": "5f6b6b600af8c97f7093b270fbbf9ea7c87934dd33e5b876e2cd6d7b516ffc5f"
+      },
+      "source_suppression_markers": 0,
+      "output_suppressed_flags": 0,
+      "reconstructed_long_cells": 215272
+    },
+    "2019q2": {
+      "relationships": 53817,
+      "distinct_zip_codes": 39460,
+      "distinct_geoids": 3227,
+      "non_five_character_geoids": {},
+      "duplicate_pair_rows": 0,
+      "schemas": {
+        "zip,geoid,res_ratio,bus_ratio,oth_ratio,tot_ratio": 53817
+      },
+      "flags": {
+        "observed": 215268
+      },
+      "zero_ratio_counts": {
+        "res_ratio": 4705,
+        "oth_ratio": 14689,
+        "bus_ratio": 10508
+      },
+      "one_ratio_counts": {
+        "bus_ratio": 29226,
+        "tot_ratio": 28537,
+        "res_ratio": 24156,
+        "oth_ratio": 32455
+      },
+      "numeric_ratio_counts": {
+        "res_ratio": 53817,
+        "bus_ratio": 53817,
+        "oth_ratio": 53817,
+        "tot_ratio": 53817
+      },
+      "exponent_ratio_counts": {
+        "tot_ratio": 119,
+        "res_ratio": 69
+      },
+      "observed_ratio_min": {
+        "res_ratio": "0",
+        "bus_ratio": "0",
+        "oth_ratio": "0",
+        "tot_ratio": "0.0000225281038095023"
+      },
+      "observed_ratio_max": {
+        "res_ratio": "1",
+        "bus_ratio": "1",
+        "oth_ratio": "1",
+        "tot_ratio": "1"
+      },
+      "ratio_sum_diagnostics": {
+        "res_ratio": {
+          "all_zero": 4525,
+          "positive_lt_one": 10606,
+          "exactly_one": 24329,
+          "above_one": 0,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "bus_ratio": {
+          "all_zero": 3764,
+          "positive_lt_one": 5540,
+          "exactly_one": 30156,
+          "above_one": 0,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "oth_ratio": {
+          "all_zero": 3830,
+          "positive_lt_one": 2666,
+          "exactly_one": 32964,
+          "above_one": 0,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "tot_ratio": {
+          "all_zero": 0,
+          "positive_lt_one": 10773,
+          "exactly_one": 28687,
+          "above_one": 0,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        }
+      },
+      "leading_zero_zip_codes": 3074,
+      "five_character_geoids_outside_same_year_census_roster": {
+        "02270": 12,
+        "46113": 7,
+        "66010": 4,
+        "69100": 1,
+        "69110": 1,
+        "69120": 1,
+        "78010": 3,
+        "78020": 1,
+        "78030": 1
+      },
+      "reused_prepared_table": true,
+      "input_sha256": {
+        "hud-zip-county-2019q2.json": "4a915d65393fb339f08f1b3fc6b26f542f7f5c9b19c479e83e9bc0a45caf7335"
+      },
+      "byte_count": 5855302,
+      "source_api_metadata": {
+        "year": "2019",
+        "quarter": "2",
+        "input": "All",
+        "crosswalk_type": "zip-county"
+      },
+      "table": "hud-postal-ratios-2019q2.csv.gz",
+      "table_sha256": "0a3b1423edd2e84ba85c43e3b8630fe2328b7899ee2a601b0c36e404367af845",
+      "census_roster_diagnostic_sha256": {
+        "annual-geographies-2019.csv.gz": "5f6b6b600af8c97f7093b270fbbf9ea7c87934dd33e5b876e2cd6d7b516ffc5f"
+      },
+      "source_suppression_markers": 0,
+      "output_suppressed_flags": 0,
+      "reconstructed_long_cells": 215268
+    },
+    "2019q3": {
+      "relationships": 53818,
+      "distinct_zip_codes": 39460,
+      "distinct_geoids": 3228,
+      "non_five_character_geoids": {},
+      "duplicate_pair_rows": 0,
+      "schemas": {
+        "zip,geoid,res_ratio,bus_ratio,oth_ratio,tot_ratio": 53818
+      },
+      "flags": {
+        "observed": 215272
+      },
+      "zero_ratio_counts": {
+        "res_ratio": 4655,
+        "oth_ratio": 14662,
+        "bus_ratio": 10470
+      },
+      "one_ratio_counts": {
+        "bus_ratio": 29242,
+        "tot_ratio": 28535,
+        "res_ratio": 24206,
+        "oth_ratio": 32448
+      },
+      "numeric_ratio_counts": {
+        "res_ratio": 53818,
+        "bus_ratio": 53818,
+        "oth_ratio": 53818,
+        "tot_ratio": 53818
+      },
+      "exponent_ratio_counts": {
+        "tot_ratio": 120,
+        "res_ratio": 71
+      },
+      "observed_ratio_min": {
+        "res_ratio": "0",
+        "bus_ratio": "0",
+        "oth_ratio": "0",
+        "tot_ratio": "0.0000224638332285021"
+      },
+      "observed_ratio_max": {
+        "res_ratio": "1",
+        "bus_ratio": "1",
+        "oth_ratio": "1",
+        "tot_ratio": "1"
+      },
+      "ratio_sum_diagnostics": {
+        "res_ratio": {
+          "all_zero": 4474,
+          "positive_lt_one": 10619,
+          "exactly_one": 24367,
+          "above_one": 0,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "bus_ratio": {
+          "all_zero": 3737,
+          "positive_lt_one": 5562,
+          "exactly_one": 30161,
+          "above_one": 0,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "oth_ratio": {
+          "all_zero": 3820,
+          "positive_lt_one": 2692,
+          "exactly_one": 32948,
+          "above_one": 0,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "tot_ratio": {
+          "all_zero": 0,
+          "positive_lt_one": 10782,
+          "exactly_one": 28678,
+          "above_one": 0,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        }
+      },
+      "leading_zero_zip_codes": 3074,
+      "five_character_geoids_outside_same_year_census_roster": {
+        "02270": 12,
+        "46113": 7,
+        "60010": 5,
+        "66010": 4,
+        "69100": 1,
+        "69110": 1,
+        "69120": 1,
+        "78010": 3,
+        "78020": 1,
+        "78030": 1
+      },
+      "reused_prepared_table": true,
+      "input_sha256": {
+        "hud-zip-county-2019q3.json": "48af7bbcc6e5a4030a800f022545032444a9fdd01ecddf7934055af4e01a93ec"
+      },
+      "byte_count": 5857250,
+      "source_api_metadata": {
+        "year": "2019",
+        "quarter": "3",
+        "input": "All",
+        "crosswalk_type": "zip-county"
+      },
+      "table": "hud-postal-ratios-2019q3.csv.gz",
+      "table_sha256": "b0c6ba43a0f67260a7ee828225ed53e19ea6b7b701cd15241847fb5985e37fa1",
+      "census_roster_diagnostic_sha256": {
+        "annual-geographies-2019.csv.gz": "5f6b6b600af8c97f7093b270fbbf9ea7c87934dd33e5b876e2cd6d7b516ffc5f"
+      },
+      "source_suppression_markers": 0,
+      "output_suppressed_flags": 0,
+      "reconstructed_long_cells": 215272
+    },
+    "2019q4": {
+      "relationships": 53820,
+      "distinct_zip_codes": 39461,
+      "distinct_geoids": 3228,
+      "non_five_character_geoids": {},
+      "duplicate_pair_rows": 0,
+      "schemas": {
+        "zip,geoid,res_ratio,bus_ratio,oth_ratio,tot_ratio": 53820
+      },
+      "flags": {
+        "observed": 215280
+      },
+      "zero_ratio_counts": {
+        "res_ratio": 4612,
+        "oth_ratio": 14645,
+        "bus_ratio": 10437
+      },
+      "one_ratio_counts": {
+        "bus_ratio": 29271,
+        "tot_ratio": 28535,
+        "res_ratio": 24243,
+        "oth_ratio": 32455
+      },
+      "numeric_ratio_counts": {
+        "res_ratio": 53820,
+        "bus_ratio": 53820,
+        "oth_ratio": 53820,
+        "tot_ratio": 53820
+      },
+      "exponent_ratio_counts": {
+        "tot_ratio": 119,
+        "res_ratio": 72
+      },
+      "observed_ratio_min": {
+        "res_ratio": "0",
+        "bus_ratio": "0",
+        "oth_ratio": "0",
+        "tot_ratio": "0.000022353361945636624"
+      },
+      "observed_ratio_max": {
+        "res_ratio": "1",
+        "bus_ratio": "1",
+        "oth_ratio": "1",
+        "tot_ratio": "1"
+      },
+      "ratio_sum_diagnostics": {
+        "res_ratio": {
+          "all_zero": 4434,
+          "positive_lt_one": 4844,
+          "exactly_one": 25390,
+          "above_one": 4793,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "bus_ratio": {
+          "all_zero": 3707,
+          "positive_lt_one": 2569,
+          "exactly_one": 30693,
+          "above_one": 2492,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "oth_ratio": {
+          "all_zero": 3808,
+          "positive_lt_one": 1321,
+          "exactly_one": 33263,
+          "above_one": 1069,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "tot_ratio": {
+          "all_zero": 0,
+          "positive_lt_one": 4841,
+          "exactly_one": 29696,
+          "above_one": 4924,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        }
+      },
+      "leading_zero_zip_codes": 3073,
+      "five_character_geoids_outside_same_year_census_roster": {
+        "02270": 12,
+        "46113": 7,
+        "60010": 5,
+        "66010": 4,
+        "69100": 1,
+        "69110": 1,
+        "69120": 1,
+        "78010": 3,
+        "78020": 1,
+        "78030": 1
+      },
+      "reused_prepared_table": true,
+      "input_sha256": {
+        "hud-zip-county-2019q4.json": "9c78cf9e7cc2803064769370212792f0511e8ed079482e5c67feef012cb93147"
+      },
+      "byte_count": 5943733,
+      "source_api_metadata": {
+        "year": "2019",
+        "quarter": "4",
+        "input": "All",
+        "crosswalk_type": "zip-county"
+      },
+      "table": "hud-postal-ratios-2019q4.csv.gz",
+      "table_sha256": "c2e1f75e14444a4031015a75d275b00b7bf23097fde4b880de4d4b51dee32807",
+      "census_roster_diagnostic_sha256": {
+        "annual-geographies-2019.csv.gz": "5f6b6b600af8c97f7093b270fbbf9ea7c87934dd33e5b876e2cd6d7b516ffc5f"
+      },
+      "source_suppression_markers": 0,
+      "output_suppressed_flags": 0,
+      "reconstructed_long_cells": 215280
+    },
+    "2020q1": {
+      "relationships": 54181,
+      "distinct_zip_codes": 39461,
+      "distinct_geoids": 3227,
+      "non_five_character_geoids": {},
+      "duplicate_pair_rows": 0,
+      "schemas": {
+        "zip,geoid,res_ratio,bus_ratio,oth_ratio,tot_ratio": 54181
+      },
+      "flags": {
+        "observed": 216724
+      },
+      "zero_ratio_counts": {
+        "res_ratio": 4606,
+        "oth_ratio": 14934,
+        "bus_ratio": 10645
+      },
+      "one_ratio_counts": {
+        "bus_ratio": 29203,
+        "tot_ratio": 28338,
+        "res_ratio": 24091,
+        "oth_ratio": 32423
+      },
+      "numeric_ratio_counts": {
+        "res_ratio": 54181,
+        "bus_ratio": 54181,
+        "oth_ratio": 54181,
+        "tot_ratio": 54181
+      },
+      "exponent_ratio_counts": {
+        "tot_ratio": 137,
+        "res_ratio": 87
+      },
+      "observed_ratio_min": {
+        "res_ratio": "0",
+        "bus_ratio": "0",
+        "oth_ratio": "0",
+        "tot_ratio": "0.00002222123461179503"
+      },
+      "observed_ratio_max": {
+        "res_ratio": "1",
+        "bus_ratio": "1",
+        "oth_ratio": "1",
+        "tot_ratio": "1"
+      },
+      "ratio_sum_diagnostics": {
+        "res_ratio": {
+          "all_zero": 4405,
+          "positive_lt_one": 4783,
+          "exactly_one": 25255,
+          "above_one": 5018,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "bus_ratio": {
+          "all_zero": 3685,
+          "positive_lt_one": 2602,
+          "exactly_one": 30618,
+          "above_one": 2556,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "oth_ratio": {
+          "all_zero": 3792,
+          "positive_lt_one": 1320,
+          "exactly_one": 33214,
+          "above_one": 1135,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "tot_ratio": {
+          "all_zero": 0,
+          "positive_lt_one": 4959,
+          "exactly_one": 29516,
+          "above_one": 4986,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        }
+      },
+      "leading_zero_zip_codes": 3072,
+      "five_character_geoids_outside_same_year_census_roster": {
+        "02261": 8,
+        "02270": 12,
+        "46113": 7,
+        "60010": 5,
+        "69100": 1,
+        "69110": 1,
+        "69120": 1,
+        "78010": 3,
+        "78020": 1,
+        "78030": 1
+      },
+      "reused_prepared_table": true,
+      "input_sha256": {
+        "hud-zip-county-2020q1.json": "cb732baa54a2464e232648dbfe6f4914b2c53e086f96b218eb0bf7bad46f72c1"
+      },
+      "byte_count": 6000079,
+      "source_api_metadata": {
+        "year": "2020",
+        "quarter": "1",
+        "input": "All",
+        "crosswalk_type": "zip-county"
+      },
+      "table": "hud-postal-ratios-2020q1.csv.gz",
+      "table_sha256": "ec907398f9d16ce7ec12a0e3b6a15f447b77050c9278ba1b69fc75cc10595959",
+      "census_roster_diagnostic_sha256": {
+        "annual-geographies-2020.csv.gz": "45a006f9caa80c00d50cfa97c2a8208ea80a3b02079e9876f8cc26b8e14a42ae"
+      },
+      "source_suppression_markers": 0,
+      "output_suppressed_flags": 0,
+      "reconstructed_long_cells": 216724
+    },
+    "2020q2": {
+      "relationships": 54197,
+      "distinct_zip_codes": 39457,
+      "distinct_geoids": 3227,
+      "non_five_character_geoids": {},
+      "duplicate_pair_rows": 0,
+      "schemas": {
+        "zip,geoid,res_ratio,bus_ratio,oth_ratio,tot_ratio": 54197
+      },
+      "flags": {
+        "observed": 216788
+      },
+      "zero_ratio_counts": {
+        "res_ratio": 4561,
+        "oth_ratio": 14890,
+        "bus_ratio": 10623
+      },
+      "one_ratio_counts": {
+        "bus_ratio": 29220,
+        "tot_ratio": 28318,
+        "res_ratio": 24119,
+        "oth_ratio": 32450
+      },
+      "numeric_ratio_counts": {
+        "res_ratio": 54197,
+        "bus_ratio": 54197,
+        "oth_ratio": 54197,
+        "tot_ratio": 54197
+      },
+      "exponent_ratio_counts": {
+        "tot_ratio": 137,
+        "res_ratio": 86
+      },
+      "observed_ratio_min": {
+        "res_ratio": "0",
+        "bus_ratio": "0",
+        "oth_ratio": "0",
+        "tot_ratio": "0.000027381506530489306"
+      },
+      "observed_ratio_max": {
+        "res_ratio": "1",
+        "bus_ratio": "1",
+        "oth_ratio": "1",
+        "tot_ratio": "1"
+      },
+      "ratio_sum_diagnostics": {
+        "res_ratio": {
+          "all_zero": 4359,
+          "positive_lt_one": 4910,
+          "exactly_one": 25256,
+          "above_one": 4932,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "bus_ratio": {
+          "all_zero": 3657,
+          "positive_lt_one": 2629,
+          "exactly_one": 30612,
+          "above_one": 2559,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "oth_ratio": {
+          "all_zero": 3745,
+          "positive_lt_one": 1291,
+          "exactly_one": 33252,
+          "above_one": 1169,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "tot_ratio": {
+          "all_zero": 0,
+          "positive_lt_one": 5048,
+          "exactly_one": 29421,
+          "above_one": 4988,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        }
+      },
+      "leading_zero_zip_codes": 3072,
+      "five_character_geoids_outside_same_year_census_roster": {
+        "02261": 8,
+        "02270": 12,
+        "46113": 7,
+        "60010": 5,
+        "69100": 1,
+        "69110": 1,
+        "69120": 1,
+        "78010": 3,
+        "78020": 1,
+        "78030": 1
+      },
+      "reused_prepared_table": true,
+      "input_sha256": {
+        "hud-zip-county-2020q2.json": "57f13bcfa13465fba11f80e23070b170ac4201a24240b8c7ac92e445d140981f"
+      },
+      "byte_count": 6005323,
+      "source_api_metadata": {
+        "year": "2020",
+        "quarter": "2",
+        "input": "All",
+        "crosswalk_type": "zip-county"
+      },
+      "table": "hud-postal-ratios-2020q2.csv.gz",
+      "table_sha256": "090c83aa857ea6e51d40fc5405b25644545a70857b990f2c44ab79057d2a01b0",
+      "census_roster_diagnostic_sha256": {
+        "annual-geographies-2020.csv.gz": "45a006f9caa80c00d50cfa97c2a8208ea80a3b02079e9876f8cc26b8e14a42ae"
+      },
+      "source_suppression_markers": 0,
+      "output_suppressed_flags": 0,
+      "reconstructed_long_cells": 216788
+    },
+    "2020q3": {
+      "relationships": 54193,
+      "distinct_zip_codes": 39455,
+      "distinct_geoids": 3227,
+      "non_five_character_geoids": {},
+      "duplicate_pair_rows": 0,
+      "schemas": {
+        "zip,geoid,res_ratio,bus_ratio,oth_ratio,tot_ratio": 54193
+      },
+      "flags": {
+        "observed": 216772
+      },
+      "zero_ratio_counts": {
+        "res_ratio": 4534,
+        "oth_ratio": 14862,
+        "bus_ratio": 10614
+      },
+      "one_ratio_counts": {
+        "bus_ratio": 29224,
+        "tot_ratio": 28318,
+        "res_ratio": 24146,
+        "oth_ratio": 32445
+      },
+      "numeric_ratio_counts": {
+        "res_ratio": 54193,
+        "bus_ratio": 54193,
+        "oth_ratio": 54193,
+        "tot_ratio": 54193
+      },
+      "exponent_ratio_counts": {
+        "tot_ratio": 139,
+        "res_ratio": 85
+      },
+      "observed_ratio_min": {
+        "res_ratio": "0",
+        "bus_ratio": "0",
+        "oth_ratio": "0",
+        "tot_ratio": "0.000027196083763937994"
+      },
+      "observed_ratio_max": {
+        "res_ratio": "1",
+        "bus_ratio": "1",
+        "oth_ratio": "1",
+        "tot_ratio": "1"
+      },
+      "ratio_sum_diagnostics": {
+        "res_ratio": {
+          "all_zero": 4332,
+          "positive_lt_one": 4879,
+          "exactly_one": 25346,
+          "above_one": 4898,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "bus_ratio": {
+          "all_zero": 3650,
+          "positive_lt_one": 2624,
+          "exactly_one": 30618,
+          "above_one": 2563,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "oth_ratio": {
+          "all_zero": 3734,
+          "positive_lt_one": 1328,
+          "exactly_one": 33226,
+          "above_one": 1167,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "tot_ratio": {
+          "all_zero": 0,
+          "positive_lt_one": 5009,
+          "exactly_one": 29473,
+          "above_one": 4973,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        }
+      },
+      "leading_zero_zip_codes": 3072,
+      "five_character_geoids_outside_same_year_census_roster": {
+        "02261": 8,
+        "02270": 12,
+        "46113": 7,
+        "60010": 5,
+        "69100": 1,
+        "69110": 1,
+        "69120": 1,
+        "78010": 3,
+        "78020": 1,
+        "78030": 1
+      },
+      "reused_prepared_table": true,
+      "input_sha256": {
+        "hud-zip-county-2020q3.json": "a038ecaf64a37d744c80eeb55808cebc0a08487d985e3d3f98faead61bcf0724"
+      },
+      "byte_count": 6004686,
+      "source_api_metadata": {
+        "year": "2020",
+        "quarter": "3",
+        "input": "All",
+        "crosswalk_type": "zip-county"
+      },
+      "table": "hud-postal-ratios-2020q3.csv.gz",
+      "table_sha256": "1cbff3d9ade89e2fa0e1fcb11baf600b19b9a0e6a71a1f64f84ba653b7c56490",
+      "census_roster_diagnostic_sha256": {
+        "annual-geographies-2020.csv.gz": "45a006f9caa80c00d50cfa97c2a8208ea80a3b02079e9876f8cc26b8e14a42ae"
+      },
+      "source_suppression_markers": 0,
+      "output_suppressed_flags": 0,
+      "reconstructed_long_cells": 216772
+    },
+    "2020q4": {
+      "relationships": 54194,
+      "distinct_zip_codes": 39455,
+      "distinct_geoids": 3227,
+      "non_five_character_geoids": {},
+      "duplicate_pair_rows": 0,
+      "schemas": {
+        "zip,geoid,res_ratio,bus_ratio,oth_ratio,tot_ratio": 54194
+      },
+      "flags": {
+        "observed": 216776
+      },
+      "zero_ratio_counts": {
+        "res_ratio": 4512,
+        "oth_ratio": 14830,
+        "bus_ratio": 10586
+      },
+      "one_ratio_counts": {
+        "bus_ratio": 29236,
+        "tot_ratio": 28318,
+        "res_ratio": 24172,
+        "oth_ratio": 32462
+      },
+      "numeric_ratio_counts": {
+        "res_ratio": 54194,
+        "bus_ratio": 54194,
+        "oth_ratio": 54194,
+        "tot_ratio": 54194
+      },
+      "exponent_ratio_counts": {
+        "tot_ratio": 139,
+        "res_ratio": 85
+      },
+      "observed_ratio_min": {
+        "res_ratio": "0",
+        "bus_ratio": "0",
+        "oth_ratio": "0",
+        "tot_ratio": "0.000027042"
+      },
+      "observed_ratio_max": {
+        "res_ratio": "1",
+        "bus_ratio": "1",
+        "oth_ratio": "1",
+        "tot_ratio": "1"
+      },
+      "ratio_sum_diagnostics": {
+        "res_ratio": {
+          "all_zero": 4307,
+          "positive_lt_one": 3116,
+          "exactly_one": 28866,
+          "above_one": 3166,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "bus_ratio": {
+          "all_zero": 3630,
+          "positive_lt_one": 1600,
+          "exactly_one": 32691,
+          "above_one": 1534,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "oth_ratio": {
+          "all_zero": 3711,
+          "positive_lt_one": 742,
+          "exactly_one": 34332,
+          "above_one": 670,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "tot_ratio": {
+          "all_zero": 0,
+          "positive_lt_one": 3246,
+          "exactly_one": 33037,
+          "above_one": 3172,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        }
+      },
+      "leading_zero_zip_codes": 3072,
+      "five_character_geoids_outside_same_year_census_roster": {
+        "02261": 8,
+        "02270": 12,
+        "46113": 7,
+        "60010": 5,
+        "69100": 1,
+        "69110": 1,
+        "69120": 1,
+        "78010": 3,
+        "78020": 1,
+        "78030": 1
+      },
+      "reused_prepared_table": true,
+      "input_sha256": {
+        "hud-zip-county-2020q4.json": "f2ef57ca546ff46452463cd42c839a41d836eefd50d0cad652216180e50f5cd5"
+      },
+      "byte_count": 5430337,
+      "source_api_metadata": {
+        "year": "2020",
+        "quarter": "4",
+        "input": "All",
+        "crosswalk_type": "zip-county"
+      },
+      "table": "hud-postal-ratios-2020q4.csv.gz",
+      "table_sha256": "4a59192502b346217404c1d7a75d3bebb5a60bb73e8457df0b887b325413e026",
+      "census_roster_diagnostic_sha256": {
+        "annual-geographies-2020.csv.gz": "45a006f9caa80c00d50cfa97c2a8208ea80a3b02079e9876f8cc26b8e14a42ae"
+      },
+      "source_suppression_markers": 0,
+      "output_suppressed_flags": 0,
+      "reconstructed_long_cells": 216776
+    },
+    "2021q1": {
+      "relationships": 54206,
+      "distinct_zip_codes": 39448,
+      "distinct_geoids": 3227,
+      "non_five_character_geoids": {},
+      "duplicate_pair_rows": 0,
+      "schemas": {
+        "zip,geoid,city,state,res_ratio,bus_ratio,oth_ratio,tot_ratio": 54206
+      },
+      "flags": {
+        "observed": 325236
+      },
+      "zero_ratio_counts": {
+        "res_ratio": 4462,
+        "oth_ratio": 14830,
+        "bus_ratio": 10583
+      },
+      "one_ratio_counts": {
+        "bus_ratio": 29240,
+        "tot_ratio": 28287,
+        "res_ratio": 24185,
+        "oth_ratio": 32460
+      },
+      "numeric_ratio_counts": {
+        "res_ratio": 54206,
+        "bus_ratio": 54206,
+        "oth_ratio": 54206,
+        "tot_ratio": 54206
+      },
+      "exponent_ratio_counts": {
+        "tot_ratio": 139,
+        "res_ratio": 82
+      },
+      "observed_ratio_min": {
+        "res_ratio": "0",
+        "bus_ratio": "0",
+        "oth_ratio": "0",
+        "tot_ratio": "0.000026862"
+      },
+      "observed_ratio_max": {
+        "res_ratio": "1",
+        "bus_ratio": "1",
+        "oth_ratio": "1",
+        "tot_ratio": "1"
+      },
+      "ratio_sum_diagnostics": {
+        "res_ratio": {
+          "all_zero": 4262,
+          "positive_lt_one": 3143,
+          "exactly_one": 28917,
+          "above_one": 3126,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "bus_ratio": {
+          "all_zero": 3612,
+          "positive_lt_one": 1624,
+          "exactly_one": 32696,
+          "above_one": 1516,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "oth_ratio": {
+          "all_zero": 3697,
+          "positive_lt_one": 749,
+          "exactly_one": 34323,
+          "above_one": 679,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "tot_ratio": {
+          "all_zero": 0,
+          "positive_lt_one": 3275,
+          "exactly_one": 33076,
+          "above_one": 3097,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        }
+      },
+      "leading_zero_zip_codes": 3072,
+      "five_character_geoids_outside_same_year_census_roster": {
+        "02261": 8,
+        "02270": 12,
+        "46113": 7,
+        "60010": 5,
+        "69100": 1,
+        "69110": 1,
+        "69120": 1,
+        "78010": 3,
+        "78020": 1,
+        "78030": 1
+      },
+      "reused_prepared_table": true,
+      "input_sha256": {
+        "hud-zip-county-2021q1.json": "f960b36b41ee36fab474ea8b52408bccf9152cda0e0b341d66b4f92c008dbd7b"
+      },
+      "byte_count": 7140667,
+      "source_api_metadata": {
+        "year": "2021",
+        "quarter": "1",
+        "input": "All",
+        "crosswalk_type": "zip-county"
+      },
+      "table": "hud-postal-ratios-2021q1.csv.gz",
+      "table_sha256": "0f56be02078d55d91cbecb2b42ba11d617481e982f26da810b80ebfb596364e9",
+      "census_roster_diagnostic_sha256": {
+        "annual-geographies-2021.csv.gz": "e61584fd3e15c7120b25a92fe237000bf66e253b82e7a51820655825bd09a6a7"
+      },
+      "source_suppression_markers": 0,
+      "output_suppressed_flags": 0,
+      "reconstructed_long_cells": 325236
+    },
+    "2021q2": {
+      "relationships": 54212,
+      "distinct_zip_codes": 39448,
+      "distinct_geoids": 3228,
+      "non_five_character_geoids": {},
+      "duplicate_pair_rows": 0,
+      "schemas": {
+        "zip,geoid,city,state,res_ratio,bus_ratio,oth_ratio,tot_ratio": 54212
+      },
+      "flags": {
+        "observed": 325272
+      },
+      "zero_ratio_counts": {
+        "res_ratio": 4425,
+        "oth_ratio": 14844,
+        "bus_ratio": 10562
+      },
+      "one_ratio_counts": {
+        "bus_ratio": 29248,
+        "tot_ratio": 28283,
+        "res_ratio": 24220,
+        "oth_ratio": 32458
+      },
+      "numeric_ratio_counts": {
+        "res_ratio": 54212,
+        "bus_ratio": 54212,
+        "oth_ratio": 54212,
+        "tot_ratio": 54212
+      },
+      "exponent_ratio_counts": {
+        "tot_ratio": 139,
+        "res_ratio": 81
+      },
+      "observed_ratio_min": {
+        "res_ratio": "0",
+        "bus_ratio": "0",
+        "oth_ratio": "0",
+        "tot_ratio": "0.0000268391529563326"
+      },
+      "observed_ratio_max": {
+        "res_ratio": "1",
+        "bus_ratio": "1",
+        "oth_ratio": "1",
+        "tot_ratio": "1"
+      },
+      "ratio_sum_diagnostics": {
+        "res_ratio": {
+          "all_zero": 4224,
+          "positive_lt_one": 10828,
+          "exactly_one": 24396,
+          "above_one": 0,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "bus_ratio": {
+          "all_zero": 3595,
+          "positive_lt_one": 5680,
+          "exactly_one": 30173,
+          "above_one": 0,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "oth_ratio": {
+          "all_zero": 3703,
+          "positive_lt_one": 2795,
+          "exactly_one": 32950,
+          "above_one": 0,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "tot_ratio": {
+          "all_zero": 0,
+          "positive_lt_one": 10991,
+          "exactly_one": 28457,
+          "above_one": 0,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        }
+      },
+      "leading_zero_zip_codes": 3072,
+      "five_character_geoids_outside_same_year_census_roster": {
+        "02261": 8,
+        "02270": 12,
+        "46113": 7,
+        "60010": 1,
+        "66010": 4,
+        "69100": 1,
+        "69110": 1,
+        "69120": 1,
+        "78010": 3,
+        "78020": 1,
+        "78030": 1
+      },
+      "reused_prepared_table": true,
+      "input_sha256": {
+        "hud-zip-county-2021q2.json": "1d7719d52aa7eacf744c5ddb7543e5db8c816f51495b01b2b25b1cdea2237746"
+      },
+      "byte_count": 7628948,
+      "source_api_metadata": {
+        "year": "2021",
+        "quarter": "2",
+        "input": "All",
+        "crosswalk_type": "zip-county"
+      },
+      "table": "hud-postal-ratios-2021q2.csv.gz",
+      "table_sha256": "70f6a0cf84be3e9a1d03bacbe19be2d03209ef5064c8bfc04f960d035860fafb",
+      "census_roster_diagnostic_sha256": {
+        "annual-geographies-2021.csv.gz": "e61584fd3e15c7120b25a92fe237000bf66e253b82e7a51820655825bd09a6a7"
+      },
+      "source_suppression_markers": 0,
+      "output_suppressed_flags": 0,
+      "reconstructed_long_cells": 325272
+    },
+    "2021q3": {
+      "relationships": 54262,
+      "distinct_zip_codes": 39488,
+      "distinct_geoids": 3228,
+      "non_five_character_geoids": {},
+      "duplicate_pair_rows": 0,
+      "schemas": {
+        "zip,geoid,city,state,res_ratio,bus_ratio,oth_ratio,tot_ratio": 54262
+      },
+      "flags": {
+        "observed": 325572
+      },
+      "zero_ratio_counts": {
+        "res_ratio": 4370,
+        "oth_ratio": 14838,
+        "bus_ratio": 10521
+      },
+      "one_ratio_counts": {
+        "bus_ratio": 29310,
+        "tot_ratio": 28316,
+        "res_ratio": 24309,
+        "oth_ratio": 32496
+      },
+      "numeric_ratio_counts": {
+        "res_ratio": 54262,
+        "bus_ratio": 54262,
+        "oth_ratio": 54262,
+        "tot_ratio": 54262
+      },
+      "exponent_ratio_counts": {
+        "tot_ratio": 139,
+        "res_ratio": 80
+      },
+      "observed_ratio_min": {
+        "res_ratio": "0",
+        "bus_ratio": "0",
+        "oth_ratio": "0",
+        "tot_ratio": "0.000026495681203963754"
+      },
+      "observed_ratio_max": {
+        "res_ratio": "1",
+        "bus_ratio": "1",
+        "oth_ratio": "1",
+        "tot_ratio": "1"
+      },
+      "ratio_sum_diagnostics": {
+        "res_ratio": {
+          "all_zero": 4169,
+          "positive_lt_one": 4947,
+          "exactly_one": 25451,
+          "above_one": 4921,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "bus_ratio": {
+          "all_zero": 3559,
+          "positive_lt_one": 2658,
+          "exactly_one": 30713,
+          "above_one": 2558,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "oth_ratio": {
+          "all_zero": 3698,
+          "positive_lt_one": 1308,
+          "exactly_one": 33267,
+          "above_one": 1215,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "tot_ratio": {
+          "all_zero": 0,
+          "positive_lt_one": 5059,
+          "exactly_one": 29470,
+          "above_one": 4959,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        }
+      },
+      "leading_zero_zip_codes": 3076,
+      "five_character_geoids_outside_same_year_census_roster": {
+        "02261": 8,
+        "02270": 12,
+        "46113": 7,
+        "60010": 1,
+        "66010": 7,
+        "69100": 1,
+        "69110": 1,
+        "69120": 1,
+        "78010": 3,
+        "78020": 2,
+        "78030": 4
+      },
+      "reused_prepared_table": true,
+      "input_sha256": {
+        "hud-zip-county-2021q3.json": "2bc62795cca7a4f1fe9a73c90b6bdf7a2e68b5bb14800bc4e651a49334bf980c"
+      },
+      "byte_count": 7726653,
+      "source_api_metadata": {
+        "year": "2021",
+        "quarter": "3",
+        "input": "All",
+        "crosswalk_type": "zip-county"
+      },
+      "table": "hud-postal-ratios-2021q3.csv.gz",
+      "table_sha256": "7ffb4bd90f2ae0c161066824b76d857c280ddee8619d6f12f3964a5af6109c2b",
+      "census_roster_diagnostic_sha256": {
+        "annual-geographies-2021.csv.gz": "e61584fd3e15c7120b25a92fe237000bf66e253b82e7a51820655825bd09a6a7"
+      },
+      "source_suppression_markers": 0,
+      "output_suppressed_flags": 0,
+      "reconstructed_long_cells": 325572
+    },
+    "2021q4": {
+      "relationships": 54260,
+      "distinct_zip_codes": 39488,
+      "distinct_geoids": 3228,
+      "non_five_character_geoids": {},
+      "duplicate_pair_rows": 0,
+      "schemas": {
+        "zip,geoid,city,state,res_ratio,bus_ratio,oth_ratio,tot_ratio": 54260
+      },
+      "flags": {
+        "observed": 325560
+      },
+      "zero_ratio_counts": {
+        "res_ratio": 4339,
+        "oth_ratio": 14824,
+        "bus_ratio": 10498
+      },
+      "one_ratio_counts": {
+        "bus_ratio": 29317,
+        "tot_ratio": 28317,
+        "res_ratio": 24345,
+        "oth_ratio": 32491
+      },
+      "numeric_ratio_counts": {
+        "res_ratio": 54260,
+        "bus_ratio": 54260,
+        "oth_ratio": 54260,
+        "tot_ratio": 54260
+      },
+      "exponent_ratio_counts": {
+        "tot_ratio": 138,
+        "res_ratio": 80
+      },
+      "observed_ratio_min": {
+        "res_ratio": "0",
+        "bus_ratio": "0",
+        "oth_ratio": "0",
+        "tot_ratio": "0.0000261697895948916"
+      },
+      "observed_ratio_max": {
+        "res_ratio": "1",
+        "bus_ratio": "1",
+        "oth_ratio": "1",
+        "tot_ratio": "1"
+      },
+      "ratio_sum_diagnostics": {
+        "res_ratio": {
+          "all_zero": 4136,
+          "positive_lt_one": 10849,
+          "exactly_one": 24503,
+          "above_one": 0,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "bus_ratio": {
+          "all_zero": 3546,
+          "positive_lt_one": 5691,
+          "exactly_one": 30251,
+          "above_one": 0,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "oth_ratio": {
+          "all_zero": 3695,
+          "positive_lt_one": 2828,
+          "exactly_one": 32965,
+          "above_one": 0,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "tot_ratio": {
+          "all_zero": 0,
+          "positive_lt_one": 10984,
+          "exactly_one": 28504,
+          "above_one": 0,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        }
+      },
+      "leading_zero_zip_codes": 3076,
+      "five_character_geoids_outside_same_year_census_roster": {
+        "02261": 8,
+        "02270": 12,
+        "46113": 7,
+        "60010": 1,
+        "66010": 7,
+        "69100": 1,
+        "69110": 1,
+        "69120": 1,
+        "78010": 3,
+        "78020": 2,
+        "78030": 4
+      },
+      "reused_prepared_table": true,
+      "input_sha256": {
+        "hud-zip-county-2021q4.json": "16481bfa3c41aea899f41d13ca05db3ca01cd515b35315a355720d5ae1cd7d74"
+      },
+      "byte_count": 7637155,
+      "source_api_metadata": {
+        "year": "2021",
+        "quarter": "4",
+        "input": "All",
+        "crosswalk_type": "zip-county"
+      },
+      "table": "hud-postal-ratios-2021q4.csv.gz",
+      "table_sha256": "08b42ff4eaf2865e527cf8b7ded884a0b0befb252b77be289c551eca8af32b04",
+      "census_roster_diagnostic_sha256": {
+        "annual-geographies-2021.csv.gz": "e61584fd3e15c7120b25a92fe237000bf66e253b82e7a51820655825bd09a6a7"
+      },
+      "source_suppression_markers": 0,
+      "output_suppressed_flags": 0,
+      "reconstructed_long_cells": 325560
+    },
+    "2022q1": {
+      "relationships": 54259,
+      "distinct_zip_codes": 39488,
+      "distinct_geoids": 3228,
+      "non_five_character_geoids": {},
+      "duplicate_pair_rows": 0,
+      "schemas": {
+        "zip,geoid,res_ratio,bus_ratio,oth_ratio,tot_ratio": 54259
+      },
+      "flags": {
+        "observed": 217036
+      },
+      "zero_ratio_counts": {
+        "res_ratio": 4318,
+        "oth_ratio": 14825,
+        "bus_ratio": 10470
+      },
+      "one_ratio_counts": {
+        "bus_ratio": 29332,
+        "tot_ratio": 28318,
+        "res_ratio": 24367,
+        "oth_ratio": 32481
+      },
+      "numeric_ratio_counts": {
+        "res_ratio": 54259,
+        "bus_ratio": 54259,
+        "oth_ratio": 54259,
+        "tot_ratio": 54259
+      },
+      "exponent_ratio_counts": {
+        "tot_ratio": 138,
+        "res_ratio": 82
+      },
+      "observed_ratio_min": {
+        "res_ratio": "0",
+        "bus_ratio": "0",
+        "oth_ratio": "0",
+        "tot_ratio": "0.000026066103638828067"
+      },
+      "observed_ratio_max": {
+        "res_ratio": "1",
+        "bus_ratio": "1",
+        "oth_ratio": "1",
+        "tot_ratio": "1"
+      },
+      "ratio_sum_diagnostics": {
+        "res_ratio": {
+          "all_zero": 4115,
+          "positive_lt_one": 4878,
+          "exactly_one": 25522,
+          "above_one": 4973,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "bus_ratio": {
+          "all_zero": 3526,
+          "positive_lt_one": 2623,
+          "exactly_one": 30711,
+          "above_one": 2628,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "oth_ratio": {
+          "all_zero": 3702,
+          "positive_lt_one": 1342,
+          "exactly_one": 33242,
+          "above_one": 1202,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "tot_ratio": {
+          "all_zero": 0,
+          "positive_lt_one": 4997,
+          "exactly_one": 29476,
+          "above_one": 5015,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        }
+      },
+      "leading_zero_zip_codes": 3076,
+      "five_character_geoids_outside_same_year_census_roster": {
+        "02261": 8,
+        "02270": 12,
+        "09001": 71,
+        "09003": 109,
+        "09005": 48,
+        "09007": 27,
+        "09009": 81,
+        "09011": 39,
+        "09013": 27,
+        "09015": 39,
+        "46113": 7,
+        "60010": 1,
+        "66010": 7,
+        "69100": 1,
+        "69110": 1,
+        "69120": 1,
+        "78010": 3,
+        "78020": 2,
+        "78030": 4
+      },
+      "reused_prepared_table": false,
+      "input_sha256": {
+        "hud-zip-county-2022q1.json": "d9f07c1e7725736592c5d3d135e675bf8ebee4b3bd08381d8c90ab7c0e4f705e"
+      },
+      "byte_count": 6017616,
+      "source_api_metadata": {
+        "year": "2022",
+        "quarter": "1",
+        "input": "All",
+        "crosswalk_type": "zip-county"
+      },
+      "table": "hud-postal-ratios-2022q1.csv.gz",
+      "table_sha256": "777e7a11a05ae7916d82fc043d936a7d2f987ff02b615d8add57420fa06ebb5a",
+      "census_roster_diagnostic_sha256": {
+        "annual-geographies-2022.csv.gz": "b460179ea1ba1ce9dfafc832e1b7a72c09ab4d73417d9b96e59743aad7737ee9"
+      },
+      "source_suppression_markers": 0,
+      "output_suppressed_flags": 0,
+      "reconstructed_long_cells": 217036
+    },
+    "2022q2": {
+      "relationships": 54085,
+      "distinct_zip_codes": 39318,
+      "distinct_geoids": 3223,
+      "non_five_character_geoids": {},
+      "duplicate_pair_rows": 0,
+      "schemas": {
+        "zip,geoid,city,state,res_ratio,bus_ratio,oth_ratio,tot_ratio": 54085
+      },
+      "flags": {
+        "observed": 324510
+      },
+      "zero_ratio_counts": {
+        "res_ratio": 4304,
+        "oth_ratio": 15463,
+        "bus_ratio": 10428
+      },
+      "one_ratio_counts": {
+        "bus_ratio": 29209,
+        "tot_ratio": 28152,
+        "res_ratio": 24213,
+        "oth_ratio": 31786
+      },
+      "numeric_ratio_counts": {
+        "res_ratio": 54085,
+        "bus_ratio": 54085,
+        "oth_ratio": 54085,
+        "tot_ratio": 54085
+      },
+      "exponent_ratio_counts": {
+        "tot_ratio": 135,
+        "res_ratio": 78
+      },
+      "observed_ratio_min": {
+        "res_ratio": "0",
+        "bus_ratio": "0",
+        "oth_ratio": "0",
+        "tot_ratio": "0.00002709439687872548"
+      },
+      "observed_ratio_max": {
+        "res_ratio": "1",
+        "bus_ratio": "1",
+        "oth_ratio": "1",
+        "tot_ratio": "1"
+      },
+      "ratio_sum_diagnostics": {
+        "res_ratio": {
+          "all_zero": 4102,
+          "positive_lt_one": 4863,
+          "exactly_one": 25375,
+          "above_one": 4978,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "bus_ratio": {
+          "all_zero": 3482,
+          "positive_lt_one": 2732,
+          "exactly_one": 30607,
+          "above_one": 2497,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "oth_ratio": {
+          "all_zero": 4283,
+          "positive_lt_one": 1312,
+          "exactly_one": 32563,
+          "above_one": 1160,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "tot_ratio": {
+          "all_zero": 0,
+          "positive_lt_one": 5042,
+          "exactly_one": 29334,
+          "above_one": 4942,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        }
+      },
+      "leading_zero_zip_codes": 3070,
+      "five_character_geoids_outside_same_year_census_roster": {
+        "02261": 8,
+        "02270": 12,
+        "09001": 71,
+        "09003": 109,
+        "09005": 48,
+        "09007": 27,
+        "09009": 81,
+        "09011": 39,
+        "09013": 27,
+        "09015": 39,
+        "46113": 7,
+        "78010": 3,
+        "78020": 1,
+        "78030": 1
+      },
+      "reused_prepared_table": false,
+      "input_sha256": {
+        "hud-zip-county-2022q2.json": "71e453cfd88b2df1554af6653272b1893b26ba30cc8a9c554178ec3734b455fe"
+      },
+      "byte_count": 7703166,
+      "source_api_metadata": {
+        "year": "2022",
+        "quarter": "2",
+        "input": "All",
+        "crosswalk_type": "zip-county"
+      },
+      "table": "hud-postal-ratios-2022q2.csv.gz",
+      "table_sha256": "d7880415d1221f92deed93bd37309fda32ea975f5f816b96ef18fdeb512b2463",
+      "census_roster_diagnostic_sha256": {
+        "annual-geographies-2022.csv.gz": "b460179ea1ba1ce9dfafc832e1b7a72c09ab4d73417d9b96e59743aad7737ee9"
+      },
+      "source_suppression_markers": 0,
+      "output_suppressed_flags": 0,
+      "reconstructed_long_cells": 324510
+    },
+    "2022q3": {
+      "relationships": 54080,
+      "distinct_zip_codes": 39314,
+      "distinct_geoids": 3223,
+      "non_five_character_geoids": {},
+      "duplicate_pair_rows": 0,
+      "schemas": {
+        "zip,geoid,city,state,res_ratio,bus_ratio,oth_ratio,tot_ratio": 54080
+      },
+      "flags": {
+        "observed": 324480
+      },
+      "zero_ratio_counts": {
+        "res_ratio": 4296,
+        "oth_ratio": 15425,
+        "bus_ratio": 10421
+      },
+      "one_ratio_counts": {
+        "bus_ratio": 29209,
+        "tot_ratio": 28149,
+        "res_ratio": 24218,
+        "oth_ratio": 31789
+      },
+      "numeric_ratio_counts": {
+        "res_ratio": 54080,
+        "bus_ratio": 54080,
+        "oth_ratio": 54080,
+        "tot_ratio": 54080
+      },
+      "exponent_ratio_counts": {
+        "tot_ratio": 135,
+        "res_ratio": 79
+      },
+      "observed_ratio_min": {
+        "res_ratio": "0",
+        "bus_ratio": "0",
+        "oth_ratio": "0",
+        "tot_ratio": "0.000027095131004958408"
+      },
+      "observed_ratio_max": {
+        "res_ratio": "1",
+        "bus_ratio": "1",
+        "oth_ratio": "1",
+        "tot_ratio": "1"
+      },
+      "ratio_sum_diagnostics": {
+        "res_ratio": {
+          "all_zero": 4094,
+          "positive_lt_one": 4867,
+          "exactly_one": 25385,
+          "above_one": 4968,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "bus_ratio": {
+          "all_zero": 3478,
+          "positive_lt_one": 2667,
+          "exactly_one": 30604,
+          "above_one": 2565,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "oth_ratio": {
+          "all_zero": 4261,
+          "positive_lt_one": 1330,
+          "exactly_one": 32572,
+          "above_one": 1151,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "tot_ratio": {
+          "all_zero": 0,
+          "positive_lt_one": 4971,
+          "exactly_one": 29322,
+          "above_one": 5021,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        }
+      },
+      "leading_zero_zip_codes": 3070,
+      "five_character_geoids_outside_same_year_census_roster": {
+        "02261": 8,
+        "02270": 12,
+        "09001": 71,
+        "09003": 109,
+        "09005": 48,
+        "09007": 27,
+        "09009": 81,
+        "09011": 39,
+        "09013": 27,
+        "09015": 39,
+        "46113": 7,
+        "78010": 3,
+        "78020": 1,
+        "78030": 1
+      },
+      "reused_prepared_table": false,
+      "input_sha256": {
+        "hud-zip-county-2022q3.json": "02ad298ab1e0eb0cc5a2e402f64e86496f14c33cba4158abc37590fd78c03036"
+      },
+      "byte_count": 7703297,
+      "source_api_metadata": {
+        "year": "2022",
+        "quarter": "3",
+        "input": "All",
+        "crosswalk_type": "zip-county"
+      },
+      "table": "hud-postal-ratios-2022q3.csv.gz",
+      "table_sha256": "7cafcb80cf0bd1af7a0615145d007e823f78212b089242f00a4f7a7849d6cca3",
+      "census_roster_diagnostic_sha256": {
+        "annual-geographies-2022.csv.gz": "b460179ea1ba1ce9dfafc832e1b7a72c09ab4d73417d9b96e59743aad7737ee9"
+      },
+      "source_suppression_markers": 0,
+      "output_suppressed_flags": 0,
+      "reconstructed_long_cells": 324480
+    },
+    "2022q4": {
+      "relationships": 54251,
+      "distinct_zip_codes": 39482,
+      "distinct_geoids": 3228,
+      "non_five_character_geoids": {},
+      "duplicate_pair_rows": 0,
+      "schemas": {
+        "zip,geoid,city,state,res_ratio,bus_ratio,oth_ratio,tot_ratio": 54251
+      },
+      "flags": {
+        "observed": 325506
+      },
+      "zero_ratio_counts": {
+        "res_ratio": 4245,
+        "oth_ratio": 14790,
+        "bus_ratio": 10429
+      },
+      "one_ratio_counts": {
+        "bus_ratio": 29356,
+        "tot_ratio": 28314,
+        "res_ratio": 24436,
+        "oth_ratio": 32486
+      },
+      "numeric_ratio_counts": {
+        "res_ratio": 54251,
+        "bus_ratio": 54251,
+        "oth_ratio": 54251,
+        "tot_ratio": 54251
+      },
+      "exponent_ratio_counts": {
+        "tot_ratio": 140,
+        "res_ratio": 86
+      },
+      "observed_ratio_min": {
+        "res_ratio": "0",
+        "bus_ratio": "0",
+        "oth_ratio": "0",
+        "tot_ratio": "0.000025362686415745155"
+      },
+      "observed_ratio_max": {
+        "res_ratio": "1",
+        "bus_ratio": "1",
+        "oth_ratio": "1",
+        "tot_ratio": "1"
+      },
+      "ratio_sum_diagnostics": {
+        "res_ratio": {
+          "all_zero": 4042,
+          "positive_lt_one": 4822,
+          "exactly_one": 25612,
+          "above_one": 5006,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "bus_ratio": {
+          "all_zero": 3491,
+          "positive_lt_one": 2701,
+          "exactly_one": 30733,
+          "above_one": 2557,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "oth_ratio": {
+          "all_zero": 3679,
+          "positive_lt_one": 1318,
+          "exactly_one": 33268,
+          "above_one": 1217,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "tot_ratio": {
+          "all_zero": 0,
+          "positive_lt_one": 4979,
+          "exactly_one": 29488,
+          "above_one": 5015,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        }
+      },
+      "leading_zero_zip_codes": 3076,
+      "five_character_geoids_outside_same_year_census_roster": {
+        "02261": 8,
+        "02270": 12,
+        "09001": 71,
+        "09003": 109,
+        "09005": 48,
+        "09007": 27,
+        "09009": 81,
+        "09011": 39,
+        "09013": 27,
+        "09015": 39,
+        "46113": 7,
+        "60010": 1,
+        "66010": 7,
+        "69100": 1,
+        "69110": 1,
+        "69120": 1,
+        "78010": 3,
+        "78020": 2,
+        "78030": 4
+      },
+      "reused_prepared_table": false,
+      "input_sha256": {
+        "hud-zip-county-2022q4.json": "9063cefafe0f09f475aaea890147bdfb92bccce98099463c82a54604b726c11f"
+      },
+      "byte_count": 7727395,
+      "source_api_metadata": {
+        "year": "2022",
+        "quarter": 4,
+        "input": "All",
+        "crosswalk_type": "zip-county"
+      },
+      "table": "hud-postal-ratios-2022q4.csv.gz",
+      "table_sha256": "8e15e2a6b00718ae402ba7dc229e50273a20cc8a468f7eb53f47f09cdd924a7d",
+      "census_roster_diagnostic_sha256": {
+        "annual-geographies-2022.csv.gz": "b460179ea1ba1ce9dfafc832e1b7a72c09ab4d73417d9b96e59743aad7737ee9"
+      },
+      "source_suppression_markers": 0,
+      "output_suppressed_flags": 0,
+      "reconstructed_long_cells": 325506
+    },
+    "2025q4": {
+      "relationships": 54571,
+      "distinct_zip_codes": 39494,
+      "distinct_geoids": 3233,
+      "non_five_character_geoids": {
+        "60": 1,
+        "64": 4,
+        "68": 2,
+        "70": 1
+      },
+      "duplicate_pair_rows": 0,
+      "schemas": {
+        "zip,geoid,city,state,res_ratio,bus_ratio,oth_ratio,tot_ratio": 54571
+      },
+      "flags": {
+        "observed": 327426
+      },
+      "zero_ratio_counts": {
+        "res_ratio": 3821,
+        "oth_ratio": 14769,
+        "bus_ratio": 10313
+      },
+      "one_ratio_counts": {
+        "bus_ratio": 29314,
+        "tot_ratio": 28125,
+        "oth_ratio": 32335,
+        "res_ratio": 24698
+      },
+      "numeric_ratio_counts": {
+        "res_ratio": 54571,
+        "bus_ratio": 54571,
+        "oth_ratio": 54571,
+        "tot_ratio": 54571
+      },
+      "exponent_ratio_counts": {
+        "tot_ratio": 138,
+        "res_ratio": 97
+      },
+      "observed_ratio_min": {
+        "res_ratio": "0",
+        "bus_ratio": "0",
+        "oth_ratio": "0",
+        "tot_ratio": "0.000027074590496818735"
+      },
+      "observed_ratio_max": {
+        "res_ratio": "1",
+        "bus_ratio": "1",
+        "oth_ratio": "1",
+        "tot_ratio": "1"
+      },
+      "ratio_sum_diagnostics": {
+        "res_ratio": {
+          "all_zero": 3601,
+          "positive_lt_one": 5001,
+          "exactly_one": 25901,
+          "above_one": 4991,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "bus_ratio": {
+          "all_zero": 3337,
+          "positive_lt_one": 2738,
+          "exactly_one": 30709,
+          "above_one": 2710,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "oth_ratio": {
+          "all_zero": 3611,
+          "positive_lt_one": 1431,
+          "exactly_one": 33141,
+          "above_one": 1311,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        },
+        "tot_ratio": {
+          "all_zero": 0,
+          "positive_lt_one": 5019,
+          "exactly_one": 29301,
+          "above_one": 5174,
+          "below_point_99": 0,
+          "above_1_point_01": 0,
+          "incomplete": 0
+        }
+      },
+      "leading_zero_zip_codes": 3073,
+      "five_character_geoids_outside_same_year_census_roster": {
+        "66010": 8,
+        "69100": 1,
+        "69110": 1,
+        "69120": 1,
+        "78010": 3,
+        "78020": 2,
+        "78030": 4
+      },
+      "reused_prepared_table": false,
+      "input_sha256": {
+        "hud-zip-county-2025q4.json": "72f7c78d1439b6b38c0ebc5a163765c6c0e90caae1bc921e59a0a4a03b99cda4"
+      },
+      "byte_count": 7800489,
+      "source_api_metadata": {
+        "year": "2025",
+        "quarter": "4",
+        "input": "All",
+        "crosswalk_type": "zip-county"
+      },
+      "table": "hud-postal-ratios-2025q4.csv.gz",
+      "table_sha256": "e682fa25c002aa2c0d722e6040b7a57b830389b8851f9a6a532b2bc883b9a745",
+      "census_roster_diagnostic_sha256": {
+        "annual-geographies-2025.csv.gz": "13f26f24d140210cfef602ebdf3f27e9f05d0e17c26eadfea3f0c4de3876effd"
+      },
+      "source_suppression_markers": 0,
+      "output_suppressed_flags": 0,
+      "reconstructed_long_cells": 327426
+    }
+  }
+}

@@ -65,7 +65,9 @@ def inspect_quarter(year, quarter, destination):
 def validate_quarter(body, year, quarter):
     """Validate national query identity without padding noncounty identifiers."""
     data = json.loads(body)['data']
-    assert (data['year'], data['quarter'], data['crosswalk_type']) == (str(year), str(quarter), 'zip-county')
+    # HUD returns quarter as a JSON integer or a decimal string. Leave the body unchanged.
+    assert str(data['quarter']) == str(quarter)
+    assert (data['year'], data['crosswalk_type']) == (str(year), 'zip-county')
     assert data['input'].casefold() == SELECTOR.casefold()
     zip_codes = set()
     for record in data['results']:

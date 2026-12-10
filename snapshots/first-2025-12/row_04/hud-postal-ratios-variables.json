@@ -1,0 +1,38 @@
+{
+  "city": {
+    "source_name": "city",
+    "units": "text",
+    "description": "City label in the API record, not an allocation target.",
+    "definition_note": "SubstanceNet description of the source field; exact HUD definition not verified."
+  },
+  "state": {
+    "source_name": "state",
+    "units": "text",
+    "description": "State label in the API record, not a substitute for geoid.",
+    "definition_note": "SubstanceNet description of the source field; exact HUD definition not verified."
+  },
+  "res_ratio": {
+    "source_name": "res_ratio",
+    "units": "fraction",
+    "description": "Residential address ratio for the ZIP-to-geoid relationship.",
+    "definition_note": "SubstanceNet description of the source field; exact HUD definition not verified."
+  },
+  "bus_ratio": {
+    "source_name": "bus_ratio",
+    "units": "fraction",
+    "description": "Business address ratio for the ZIP-to-geoid relationship.",
+    "definition_note": "SubstanceNet description of the source field; exact HUD definition not verified."
+  },
+  "oth_ratio": {
+    "source_name": "oth_ratio",
+    "units": "fraction",
+    "description": "Other address ratio for the ZIP-to-geoid relationship.",
+    "definition_note": "SubstanceNet description of the source field; exact HUD definition not verified."
+  },
+  "tot_ratio": {
+    "source_name": "tot_ratio",
+    "units": "fraction",
+    "description": "Total address ratio for the ZIP-to-geoid relationship.",
+    "definition_note": "SubstanceNet description of the source field; exact HUD definition not verified."
+  }
+}
