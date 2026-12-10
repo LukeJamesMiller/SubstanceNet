@@ -138,22 +138,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T035626Z-e35f6cf5
-- **Updated (UTC):** 2026-12-10T04:15:14.438244+00:00
-- **Completed work units:** 6
+- **Updated (UTC):** 2026-12-10T04:17:01.899196+00:00
+- **Completed work units:** 7
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 6 includes this checkpoint. Earlier publication operations: 6.
+- **Ordinary work published:** The normal checked publication for unit 7 includes this checkpoint. Earlier publication operations: 7.
 - **Run report path:** results/20261210T035626Z-e35f6cf5.md
-- **Run API estimate:** $9.683253
-- **Project API estimate:** $524.831097
+- **Run API estimate:** $11.190879
+- **Project API estimate:** $526.338723
 
 **Reason**
 
-Published the three 2020–2024 ACS originals in nine assets totaling 12,467,131,251 bytes. All nine matched their recorded digests and passed signed-out download checks. County parsing remains. Registered the recovered 2016–2020 HUD CHAS archive: all 24 tables reconstruct, covering 77,304 records across 3,221 county areas. The separate HUD eGIS layer remains undated. Queued five CMS iQIES draft transfers; none is counted as public. Committed as b483bc66. No owner action is required.
+Registered the 2021 and 2022 FBI national Arrest Master Files. Eight derived tables reconstruct all 3,812,209 source lines. The row 46 index passed with 84 files. Five CMS iQIES draft assets matched their source hashes; Q4 2023 passed signed-out verification but awaits registration. The Q1 2024 post-publication tag check failed, so its public status remains unverified. No owner action is required.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $90.316747.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $88.809121.
 
 **Next action**
 
-Start county parsing for the published 2020–2024 ACS edition as capacity opens. Review the CMS draft receipts and the next completed FBI, LEHD, CDC WONDER and historical recovery batches before registering them.
+Inspect the existing Q1 2024 CMS release and tag without reuploading, then register verified quarters. Continue the queued 2018–2020 FBI archive batch and 2020–2024 ACS county parsing.
 
 <!-- substancenet-supervisor-status:end -->
