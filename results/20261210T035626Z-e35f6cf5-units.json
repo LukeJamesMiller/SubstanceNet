@@ -442,5 +442,40 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 14,
+    "completed_utc": "2026-12-10T04:29:41.343312+00:00",
+    "status": "continue",
+    "work_category": "validation",
+    "source_rows": [
+      8,
+      27,
+      40
+    ],
+    "detail": "Row 8 is Complete with limitations. The federal catalog search did not establish a January 2017 HIDTA county roster; no membership was inferred from later notices or maps. For row 27, both March 2024 HRSA captures matched their archived publisher lengths and digests, but neither PDF states an observation date. Both were retained as evidence, not registered as December 2023 observations. Collection now stands at 15 Complete, 27 Complete with limitations, 12 In progress and 1 Blocked. No action is required from Luke.",
+    "elapsed_seconds": 74.773,
+    "api_calls": 10,
+    "model_cost_usd": 1.2639346,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 650.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 20.0709273,
+      "project_usd": 535.2187719,
+      "remaining_usd": 79.9290727,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

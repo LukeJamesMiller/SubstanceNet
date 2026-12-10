@@ -140,22 +140,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T035626Z-e35f6cf5
-- **Updated (UTC):** 2026-12-10T04:28:19.850866+00:00
-- **Completed work units:** 13
+- **Updated (UTC):** 2026-12-10T04:29:41.343312+00:00
+- **Completed work units:** 14
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 13 includes this checkpoint. Earlier publication operations: 13.
+- **Ordinary work published:** The normal checked publication for unit 14 includes this checkpoint. Earlier publication operations: 14.
 - **Run report path:** results/20261210T035626Z-e35f6cf5.md
-- **Run API estimate:** $18.806993
-- **Project API estimate:** $533.954837
+- **Run API estimate:** $20.070927
+- **Project API estimate:** $535.218772
 
 **Reason**
 
-Registered 28 of 1,199 ACS Detailed Tables for 2020–2024. They reconstruct 83,671 native county records with 1,623,259 estimates and 1,613,593 margins of error. Two tables contained no county rows; none were inferred. All 60 candidate files matched their recorded hashes before and after copying, and the row 47 index check passed. No action is required from Luke.
+Row 8 is Complete with limitations. The federal catalog search did not establish a January 2017 HIDTA county roster; no membership was inferred from later notices or maps. For row 27, both March 2024 HRSA captures matched their archived publisher lengths and digests, but neither PDF states an observation date. Both were retained as evidence, not registered as December 2023 observations. Collection now stands at 15 Complete, 27 Complete with limitations, 12 In progress and 1 Blocked. No action is required from Luke.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $81.193007.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $79.929073.
 
 **Next action**
 
-The next 64 ACS tables are queued for offline parsing. Review completed HRSA and HIDTA recovery evidence while that batch runs. Retain the ACS originals until the edition is fully parsed and its permanent outputs are verified.
+Review finished private production batches and integrate validated outputs. For row 27, investigate distinct remaining archive targets rather than repeating the four verified replays. A private row 40 search for dated national rent schedules is queued.
 
 <!-- substancenet-supervisor-status:end -->
