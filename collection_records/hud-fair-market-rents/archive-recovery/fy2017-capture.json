@@ -1,0 +1,48 @@
+{
+  "archive_access_ruling": "Q-044",
+  "bytes": 615031,
+  "complete": true,
+  "credential_pattern_hits": 0,
+  "finished_utc": "2026-12-10T04:42:20.596622+00:00",
+  "headers": {
+    "Content-Length": "615031",
+    "Content-Type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "Memento-Datetime": "Thu, 15 Dec 2016 18:05:05 GMT",
+    "X-Archive-Orig-Content-Length": "615031"
+  },
+  "method": "GET",
+  "policies": [
+    {
+      "body": "collection_records/hrsa-sites/archive-recovery/robots-wayback-response.txt",
+      "receipt": "collection_records/hrsa-sites/archive-recovery/robots-wayback.json",
+      "sha256": "55f7d9e99b8e2d4e0e193b2f0275501e6d9c1ebd29cadbea6a0da48a8587e3e0"
+    },
+    {
+      "body": "collection_records/hrsa-sites/archive-recovery/ia-terms-metadata-response.json",
+      "receipt": "collection_records/hrsa-sites/archive-recovery/ia-terms-metadata.json",
+      "sha256": "b4bceb2d384b79ca841dbf8a0911ca8afbb8fd90838cc1bd721ba8549d97f1ed"
+    },
+    {
+      "body": "access_test/row_05/evidence/hud-pub.pdf",
+      "receipt": "access_test/row_05/evidence/hud-pub.pdf.json",
+      "sha256": "a3c7695daad70e117c64d3522fe4855e1689ccde744e7dbe88258e7cecdf12f8"
+    },
+    {
+      "body": "access_test/row_05/evidence/hud-govern.pdf",
+      "receipt": "access_test/row_05/evidence/hud-govern.pdf.json",
+      "sha256": "27a2d9568da1953bcad8347d1ba7a635474bfd075627f595d7f8efe7cf329a9a"
+    },
+    {
+      "body": "access_test/row_04/evidence/q002-hud-robots.txt",
+      "receipt": "access_test/row_04/evidence/q002-hud-robots.txt.json",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "prior_receipt_sha256": "dc3a09f0a5f1e43000b9fe03e10b93df88c3190afa067c3f462a7de072a1a9f5",
+  "published_workbook": "snapshots/first-2025-12/row_40/FY2017_4050_FMR.xlsx",
+  "requested_utc": "2026-12-10T04:42:16.835000+00:00",
+  "robots_decision": "Q-002: saved Wayback 404 sets no rule",
+  "sha256": "67d2b7c39124c29e7b7e8772545a0d937878ab2f70155b6e8c9ad07edd015454",
+  "status": 200,
+  "url": "https://web.archive.org/web/20161215180505id_/https://www.huduser.gov/portal/datasets/fmr/fmr2017/FY2017_4050_FMR.xlsx"
+}

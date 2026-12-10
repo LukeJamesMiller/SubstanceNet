@@ -1,0 +1,125 @@
+{
+  "data_worksheet": "FY24_FMRs",
+  "dictionary_entries_without_data_columns": {
+    "median2023": "2023 HUD Area Median Family Income"
+  },
+  "fiscal_year": 2024,
+  "geography_fields": "Rent geo_code is the native HUD rent area. Listing attributes use the native listing identifier. Both identifiers remain on all schedule data cells. Blank vintage means not established.",
+  "period_fields": "Rent only: standard schedule period, not local implementation. Ancillary and metadata cells do not inherit rent observation dates.",
+  "representation": "Each physical cell appears once. Missing coordinates are not manufactured. Header and dictionary rows are metadata.",
+  "variables": {
+    "county_town_name": {
+      "note": "Source header retained verbatim.",
+      "source_definition": "Town Name for areas in New England (Connecticut, Maine, Massachusetts, New Hampshire, Rhode Island, Vermont)- Otherwise, County Name",
+      "source_name": "county_town_name",
+      "unit": "Not specified"
+    },
+    "countyname": {
+      "note": "Source header retained verbatim. Field_Descriptions uses County_Name.",
+      "source_definition": "County Name",
+      "source_name": "countyname",
+      "unit": "Not specified"
+    },
+    "field_descriptions_Description": {
+      "note": "Literal cell from the publisher Field_Descriptions sheet.",
+      "source_definition": null,
+      "source_name": "Description",
+      "unit": "Text"
+    },
+    "field_descriptions_Field_Name": {
+      "note": "Literal cell from the publisher Field_Descriptions sheet.",
+      "source_definition": null,
+      "source_name": "Field_Name",
+      "unit": "Text"
+    },
+    "fips": {
+      "note": "Source header retained verbatim.",
+      "source_definition": "Concatenated 2 Digit State FIPS Code, 3 Digit County FIPS Code, and 5 Digit County Subdivision FIPS Code",
+      "source_name": "fips",
+      "unit": "Identifier; use literal value_as_published"
+    },
+    "fmr_0": {
+      "note": "Source header retained verbatim. HUD Fair Market Rent for 0 bedrooms.",
+      "source_definition": "FY 2024 0-Bedroom Fair Market Rent",
+      "source_name": "fmr_0",
+      "unit": "Gross US dollars per month"
+    },
+    "fmr_1": {
+      "note": "Source header retained verbatim. HUD Fair Market Rent for 1 bedrooms.",
+      "source_definition": "FY 2024 1-Bedroom Fair Market Rent",
+      "source_name": "fmr_1",
+      "unit": "Gross US dollars per month"
+    },
+    "fmr_2": {
+      "note": "Source header retained verbatim. HUD Fair Market Rent for 2 bedrooms.",
+      "source_definition": "FY 2024 2-Bedroom Fair Market Rent",
+      "source_name": "fmr_2",
+      "unit": "Gross US dollars per month"
+    },
+    "fmr_3": {
+      "note": "Source header retained verbatim. HUD Fair Market Rent for 3 bedrooms.",
+      "source_definition": "FY 2024 3-Bedroom Fair Market Rent",
+      "source_name": "fmr_3",
+      "unit": "Gross US dollars per month"
+    },
+    "fmr_4": {
+      "note": "Source header retained verbatim. HUD Fair Market Rent for 4 bedrooms.",
+      "source_definition": "FY 2024 4-Bedroom Fair Market Rent",
+      "source_name": "fmr_4",
+      "unit": "Gross US dollars per month"
+    },
+    "hud_area_code": {
+      "note": "Source header retained verbatim.",
+      "source_definition": "HUD Specific Area Code",
+      "source_name": "hud_area_code",
+      "unit": "Identifier; use literal value_as_published"
+    },
+    "hud_area_name": {
+      "note": "Source header retained verbatim. Field_Descriptions uses HUD_Area_Name.",
+      "source_definition": "HUD Area Name",
+      "source_name": "hud_area_name",
+      "unit": "Not specified"
+    },
+    "metro": {
+      "note": "Source header retained verbatim.",
+      "source_definition": "1 if area is in a Metropolitan Statistical Area- 0 if not",
+      "source_name": "metro",
+      "unit": "Not specified"
+    },
+    "pop2020": {
+      "note": "Source header retained verbatim.",
+      "source_definition": "Population in 2020",
+      "source_name": "pop2020",
+      "unit": "Persons"
+    },
+    "state": {
+      "note": "Source header retained verbatim.",
+      "source_definition": "2 Digit State FIPS Code",
+      "source_name": "state",
+      "unit": "Identifier; use literal value_as_published"
+    },
+    "stusps": {
+      "note": "Source header retained verbatim.",
+      "source_definition": "State Postal Code",
+      "source_name": "stusps",
+      "unit": "Not specified"
+    }
+  },
+  "verbatim_workbook_descriptions": {
+    "County_Name": "County Name",
+    "HUD_Area_Name": "HUD Area Name",
+    "county_town_name": "Town Name for areas in New England (Connecticut, Maine, Massachusetts, New Hampshire, Rhode Island, Vermont)- Otherwise, County Name",
+    "fips": "Concatenated 2 Digit State FIPS Code, 3 Digit County FIPS Code, and 5 Digit County Subdivision FIPS Code",
+    "fmr_0": "FY 2024 0-Bedroom Fair Market Rent",
+    "fmr_1": "FY 2024 1-Bedroom Fair Market Rent",
+    "fmr_2": "FY 2024 2-Bedroom Fair Market Rent",
+    "fmr_3": "FY 2024 3-Bedroom Fair Market Rent",
+    "fmr_4": "FY 2024 4-Bedroom Fair Market Rent",
+    "hud_area_code": "HUD Specific Area Code",
+    "median2023": "2023 HUD Area Median Family Income",
+    "metro": "1 if area is in a Metropolitan Statistical Area- 0 if not",
+    "pop2020": "Population in 2020",
+    "state": "2 Digit State FIPS Code",
+    "stusps": "State Postal Code"
+  }
+}

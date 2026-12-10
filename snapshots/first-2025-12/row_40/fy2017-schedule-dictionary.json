@@ -1,0 +1,137 @@
+{
+  "data_worksheet": "EXCEL_DATA",
+  "dictionary_entries_without_data_columns": {},
+  "fiscal_year": 2017,
+  "geography_fields": "Rent geo_code is the native HUD rent area. Listing attributes use the native listing identifier. Both identifiers remain on all schedule data cells. Blank vintage means not established.",
+  "period_fields": "Rent only: standard schedule period, not local implementation. Ancillary and metadata cells do not inherit rent observation dates.",
+  "representation": "Each physical cell appears once. Missing coordinates are not manufactured. Header and dictionary rows are metadata.",
+  "variables": {
+    "CouSub": {
+      "note": "Source header retained verbatim. No workbook field description is present.",
+      "source_definition": null,
+      "source_name": "CouSub",
+      "unit": "Identifier; use literal value_as_published"
+    },
+    "FMR_Dollar_Change": {
+      "note": "Source header retained verbatim. No workbook field description is present.",
+      "source_definition": null,
+      "source_name": "FMR_Dollar_Change",
+      "unit": "Not specified"
+    },
+    "FMR_PCT_Change": {
+      "note": "Source header retained verbatim. No workbook field description is present.",
+      "source_definition": null,
+      "source_name": "FMR_PCT_Change",
+      "unit": "Not specified"
+    },
+    "Metro_code": {
+      "note": "Source header retained verbatim. No workbook field description is present.",
+      "source_definition": null,
+      "source_name": "Metro_code",
+      "unit": "Identifier; use literal value_as_published"
+    },
+    "State": {
+      "note": "Source header retained verbatim. No workbook field description is present.",
+      "source_definition": null,
+      "source_name": "State",
+      "unit": "Identifier; use literal value_as_published"
+    },
+    "acs_2016_2": {
+      "note": "Source header retained verbatim. No workbook field description is present.",
+      "source_definition": null,
+      "source_name": "acs_2016_2",
+      "unit": "Not specified"
+    },
+    "areaname": {
+      "note": "Source header retained verbatim. No workbook field description is present.",
+      "source_definition": null,
+      "source_name": "areaname",
+      "unit": "Not specified"
+    },
+    "county": {
+      "note": "Source header retained verbatim. No workbook field description is present.",
+      "source_definition": null,
+      "source_name": "county",
+      "unit": "Identifier; use literal value_as_published"
+    },
+    "county_town_name": {
+      "note": "Source header retained verbatim. No workbook field description is present.",
+      "source_definition": null,
+      "source_name": "county_town_name",
+      "unit": "Not specified"
+    },
+    "countyname": {
+      "note": "Source header retained verbatim. No workbook field description is present.",
+      "source_definition": null,
+      "source_name": "countyname",
+      "unit": "Not specified"
+    },
+    "fips2000": {
+      "note": "Source header retained verbatim. No workbook field description is present.",
+      "source_definition": null,
+      "source_name": "fips2000",
+      "unit": "Identifier; use literal value_as_published"
+    },
+    "fips2010": {
+      "note": "Source header retained verbatim. No workbook field description is present.",
+      "source_definition": null,
+      "source_name": "fips2010",
+      "unit": "Identifier; use literal value_as_published"
+    },
+    "fmr0": {
+      "note": "Source header retained verbatim. No workbook field description is present. HUD Fair Market Rent for 0 bedrooms.",
+      "source_definition": null,
+      "source_name": "fmr0",
+      "unit": "Gross US dollars per month"
+    },
+    "fmr1": {
+      "note": "Source header retained verbatim. No workbook field description is present. HUD Fair Market Rent for 1 bedrooms.",
+      "source_definition": null,
+      "source_name": "fmr1",
+      "unit": "Gross US dollars per month"
+    },
+    "fmr2": {
+      "note": "Source header retained verbatim. No workbook field description is present. HUD Fair Market Rent for 2 bedrooms.",
+      "source_definition": null,
+      "source_name": "fmr2",
+      "unit": "Gross US dollars per month"
+    },
+    "fmr3": {
+      "note": "Source header retained verbatim. No workbook field description is present. HUD Fair Market Rent for 3 bedrooms.",
+      "source_definition": null,
+      "source_name": "fmr3",
+      "unit": "Gross US dollars per month"
+    },
+    "fmr4": {
+      "note": "Source header retained verbatim. No workbook field description is present. HUD Fair Market Rent for 4 bedrooms.",
+      "source_definition": null,
+      "source_name": "fmr4",
+      "unit": "Gross US dollars per month"
+    },
+    "fmr_type": {
+      "note": "Source header retained verbatim. No workbook field description is present.",
+      "source_definition": null,
+      "source_name": "fmr_type",
+      "unit": "Not specified"
+    },
+    "metro": {
+      "note": "Source header retained verbatim. No workbook field description is present.",
+      "source_definition": null,
+      "source_name": "metro",
+      "unit": "Not specified"
+    },
+    "pop2010": {
+      "note": "Source header retained verbatim. No workbook field description is present.",
+      "source_definition": null,
+      "source_name": "pop2010",
+      "unit": "Persons"
+    },
+    "state_alpha": {
+      "note": "Source header retained verbatim. No workbook field description is present.",
+      "source_definition": null,
+      "source_name": "state_alpha",
+      "unit": "Not specified"
+    }
+  },
+  "verbatim_workbook_descriptions": {}
+}

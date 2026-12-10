@@ -1,0 +1,66 @@
+{
+  "capture_memento_datetime": "Thu, 15 Dec 2016 18:05:05 GMT",
+  "citation": "U.S. Department of Housing and Urban Development, FY 2017 base county-level workbook",
+  "collector": {
+    "attempt_batch_sha256": "a60b9252208e3e958ace5f3ba96027a4433e3e5af63a4a97b94b95236b7dadaa",
+    "commit": "Not committed at execution; private worker 582c7266e064",
+    "name": "recover_fmr.py and attempt_batch.py",
+    "repository_evidence_commit": "ab7772d959a1cd0321183cfa45e8b5fd753d6196"
+  },
+  "collector_sha256": "ab177ca027ec7ade3d7bdc28fe49e43f71b4ca9909bb4bfb7f94e552b07f420d",
+  "coverage_end": "2017-09-30",
+  "coverage_start": "2016-10-01",
+  "delivery_receipt": "collection_records/hud-fair-market-rents/archive-recovery/fy2017-capture.json",
+  "effective_date_evidence": "https://www.govinfo.gov/content/pkg/FR-2016-08-26/html/2016-20552.htm",
+  "file_bytes": 615031,
+  "file_name": "FY2017_4050_FMR.xlsx",
+  "manual_steps": "None",
+  "native_geography": "HUD FMR areas; source rows represent HUD county, county subdivision or territorial listings.",
+  "native_time_step": "Federal fiscal year schedule",
+  "notes": "Coverage dates are the standard FY schedule, not verified date assignments to individual areas. Not explicitly labeled inside; HUD selector, published attachment and HUD User metadata identify the edition.",
+  "publisher_address": "https://www.huduser.gov/portal/datasets/fmr/fmr2017/FY2017_4050_FMR.xlsx",
+  "release": "FY 2017 base county-level workbook",
+  "request": "GET raw Wayback id_ replay; no query, API key or form",
+  "retrieval_method": "Internet Archive Wayback Machine raw replay of the HUD attachment under Q-044; not a direct publisher retrieval",
+  "retrieved_utc": "2026-12-10T04:42:20.596622+00:00",
+  "selector_capture": "https://web.archive.org/web/20251001223922id_/https://www.huduser.gov/portal/datasets/fmr.html",
+  "sha256": "67d2b7c39124c29e7b7e8772545a0d937878ab2f70155b6e8c9ad07edd015454",
+  "snapshot": "first-2025-12",
+  "source_address": "https://web.archive.org/web/20161215180505id_/https://www.huduser.gov/portal/datasets/fmr/fmr2017/FY2017_4050_FMR.xlsx",
+  "source_name": "HUD Fair Market Rents",
+  "source_notice": "https://www.govinfo.gov/content/pkg/FR-2016-08-26/html/2016-20552.htm",
+  "source_row": 40,
+  "status_in_source": "Base workbook; individual areas may have later effective dates or revisions.",
+  "terms_file": [
+    {
+      "accepted": false,
+      "body": "collection_records/hrsa-sites/archive-recovery/robots-wayback-response.txt",
+      "receipt": "collection_records/hrsa-sites/archive-recovery/robots-wayback.json",
+      "sha256": "55f7d9e99b8e2d4e0e193b2f0275501e6d9c1ebd29cadbea6a0da48a8587e3e0"
+    },
+    {
+      "accepted": true,
+      "body": "collection_records/hrsa-sites/archive-recovery/ia-terms-metadata-response.json",
+      "receipt": "collection_records/hrsa-sites/archive-recovery/ia-terms-metadata.json",
+      "sha256": "b4bceb2d384b79ca841dbf8a0911ca8afbb8fd90838cc1bd721ba8549d97f1ed"
+    },
+    {
+      "accepted": false,
+      "body": "access_test/row_05/evidence/hud-pub.pdf",
+      "receipt": "access_test/row_05/evidence/hud-pub.pdf.json",
+      "sha256": "a3c7695daad70e117c64d3522fe4855e1689ccde744e7dbe88258e7cecdf12f8"
+    },
+    {
+      "accepted": false,
+      "body": "access_test/row_05/evidence/hud-govern.pdf",
+      "receipt": "access_test/row_05/evidence/hud-govern.pdf.json",
+      "sha256": "27a2d9568da1953bcad8347d1ba7a635474bfd075627f595d7f8efe7cf329a9a"
+    },
+    {
+      "accepted": false,
+      "body": "access_test/row_04/evidence/q002-hud-robots.txt",
+      "receipt": "access_test/row_04/evidence/q002-hud-robots.txt.json",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}
