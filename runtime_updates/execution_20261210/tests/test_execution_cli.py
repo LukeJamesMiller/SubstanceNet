@@ -197,6 +197,121 @@ class ExecutionCliTests(unittest.TestCase):
         self.assertNotIn("old-run", output)
         self.assertLessEqual(len(output.splitlines()), 15)
 
+    def test_failed_status_retains_terminal_diagnostic_exit_code_and_task_log(self):
+        control = self.state / "execution"
+        control.mkdir(parents=True)
+        secret = "fixture-release-secret-0123456789"
+        terminal_error = "Source task failed: RuntimeError: nonzero starter asset upload failed; token=" + secret
+        message = ("Release upload progress: existing asset checked\n" * 60 + terminal_error + "\n\n")[-2000:]
+        latest = {"run_id": "failed-run", "summary": {"state": "partial", "counts": {"failed": 1, "interrupted": 1},
+            "tasks": [
+                {"id": "release", "description": "Prepare Release assets " * 30, "state": "failed",
+                 "message": message, "exit_code": 7, "log_file": "/runtime/logs/release-attempt-1.log"},
+                {"id": "stopped", "state": "interrupted", "message": "Earlier output\nRun stopped; partial output preserved.\n \n",
+                 "exit_code": -15, "log_file": "/runtime/logs/stopped-attempt-1.log"},
+            ]}}
+        (control / "latest.json").write_text(json.dumps(latest))
+        with mock.patch.dict(os.environ, {"GITHUB_TOKEN": secret}):
+            code, output = self.run_cli("--status")
+        self.assertEqual(code, 0)
+        self.assertIn(terminal_error.replace(secret, "[REDACTED]"), output)
+        self.assertIn("exit code: 7; log: /runtime/logs/release-attempt-1.log", output)
+        self.assertIn("Run stopped; partial output preserved.; exit code: -15; log: /runtime/logs/stopped-attempt-1.log", output)
+        self.assertNotIn("Release upload progress", output)
+        self.assertNotIn(secret, output)
+        self.assertLessEqual(len(output.splitlines()), 10)
+        self.assertEqual(json.loads((control / "latest.json").read_text()), latest)
+
+    def test_json_status_keeps_full_receipts_and_existing_redaction(self):
+        secret = "fixture-release-secret-0123456789"
+        value = {"summary": {"tasks": [{"id": "release", "state": "failed", "exit_code": 7,
+            "message": "Release upload progress\n" * 80 + "RuntimeError: " + secret,
+            "log_file": "/runtime/logs/release-attempt-1.log"}]}, "other_field": {"retained": True}}
+        before = json.dumps(value)
+        with mock.patch.dict(os.environ, {"GITHUB_TOKEN": secret}), redirect_stdout(io.StringIO()) as output:
+            cli.print_execution_status(value, json_console=True)
+            expected = cli.redact(json.dumps(value, indent=2)) + "\n"
+        self.assertEqual(output.getvalue(), expected)
+        self.assertEqual(json.dumps(value), before)
+        self.assertEqual(json.loads(output.getvalue())["summary"]["tasks"][0]["message"].count("Release upload progress"), 80)
+        self.assertNotIn(secret, output.getvalue())
+
+    def test_failure_details_handle_plain_blank_and_long_diagnostics(self):
+        for state in ("failed", "interrupted"):
+            with self.subTest(state=state):
+                self.assertEqual(cli.task_status_detail({"state": state, "message": "Expected output is missing: result.json"}),
+                                 "Expected output is missing: result.json")
+                for message in ("", " \n\t", None):
+                    with self.subTest(message=message):
+                        detail = cli.task_status_detail({"state": state, "message": message, "exit_code": 0})
+                        self.assertEqual(detail, "No diagnostic recorded.; exit code: 0")
+                detail = cli.task_status_detail({"state": state,
+                    "message": "RuntimeError: " + "large response body " * 100 + "; missing Release starter asset"})
+                self.assertTrue(detail.startswith("RuntimeError: "))
+                self.assertTrue(detail.endswith("; missing Release starter asset"))
+                self.assertLessEqual(len(detail), 400)
+        self.assertEqual(cli.task_status_detail({"state": "blocked", "message": "A prerequisite\ndid not succeed."}),
+                         "A prerequisite did not succeed.")
+
+    def test_public_status_uses_terminal_diagnostic_without_changing_receipts(self):
+        secret = "fixture-release-secret-0123456789"
+        terminal_error = "Source task failed: RuntimeError: starter asset upload failed; token=" + secret
+        summary = {"state": "partial", "counts": {"failed": 1}, "tasks": [{"id": "release", "state": "failed",
+            "message": ("Release upload progress\n" * 100 + terminal_error)[-2000:],
+            "exit_code": 7, "log_file": "/runtime/logs/release-attempt-1.log"}]}
+        before = json.dumps(summary)
+        with mock.patch.dict(os.environ, {"GITHUB_TOKEN": secret}):
+            cli.write_public_status(self.repo, summary, {}, [], [], "local_only")
+        output = (self.repo / "STATUS.md").read_text()
+        self.assertIn(terminal_error.replace(secret, "[REDACTED]"), output)
+        self.assertIn("exit code: 7; log: /runtime/logs/release-attempt-1.log", output)
+        self.assertNotIn("Release upload progress", output)
+        self.assertNotIn(secret, output)
+        self.assertEqual(json.dumps(summary), before)
+
+    def test_workflow_markdown_keeps_terminal_diagnostic_and_full_json_tail(self):
+        terminal_error = "Source task failed: RuntimeError: nonzero starter asset upload failed"
+        code = "print('Release upload progress\\n' * 100); print(" + repr(terminal_error) + "); raise SystemExit(7)"
+        plan = {"version": 1, "id": "failure-status", "tasks": [{"id": "release", "argv": [sys.executable, "-c", code]}]}
+        executor = cli.WorkflowExecutor(self.repo, self.state, self.storage, reserve_bytes=0)
+        with mock.patch.dict(sys.modules, {"openai": None}):
+            summary = executor.run(plan)
+        output = Path(summary["status_markdown"]).read_text()
+        self.assertIn(terminal_error, output)
+        self.assertIn("exit code: 7; log: " + summary["tasks"][0]["log_file"], output)
+        self.assertNotIn("Release upload progress", output)
+        receipt = json.loads(Path(summary["status_json"]).read_text())["tasks"][0]
+        self.assertEqual(len(receipt["message"]), 2000)
+        self.assertIn("Release upload progress", receipt["message"])
+        self.assertTrue(receipt["message"].endswith(terminal_error))
+        self.assertEqual(summary["model_calls"], 0)
+
+    def test_markdown_status_prioritizes_failures_before_large_pending_queue(self):
+        terminal_error = "Source task failed: RuntimeError: LEHD starter asset upload failed"
+        records = [{"id": f"pending-{number:02d}", "description": "Pending fixture", "state": "pending", "message": "Waiting."}
+                   for number in range(45)]
+        for state, suffix in (("interrupted", "first"), ("blocked", "first"), ("failed", "first"), ("running", "first"),
+                              ("failed", "second"), ("blocked", "second"), ("interrupted", "second"), ("running", "second")):
+            records.append({"id": state + "-" + suffix, "description": "Fixture task", "state": state,
+                            "message": "Release upload progress\n" + terminal_error if state == "failed" else "Fixture status."})
+        executor = cli.WorkflowExecutor(self.repo, self.state, self.storage, reserve_bytes=0)
+        executor.plan_id = "failure-priority"
+        executor.control = self.state / "workflows" / executor.plan_id
+        executor.records = {record["id"]: record for record in records}
+        summary = executor._report()
+        cli.write_public_status(self.repo, summary, {}, [], [], "local_only")
+        expected_order = [state + "-" + suffix for state in ("failed", "blocked", "interrupted", "running")
+                          for suffix in ("first", "second")] + ["pending-00", "pending-01"]
+        for path in (self.repo / "STATUS.md", Path(summary["status_markdown"])):
+            with self.subTest(path=path.name):
+                output = path.read_text()
+                self.assertIn(terminal_error, output)
+                positions = [output.index(identifier) for identifier in expected_order]
+                self.assertEqual(positions, sorted(positions))
+                self.assertIn("additional tasks", output)
+        receipt_records = json.loads(Path(summary["status_json"]).read_text())["tasks"]
+        self.assertEqual([record["id"] for record in receipt_records], [record["id"] for record in records])
+
     def commit_fixture(self, *names):
         for key, value in (("user.name", "Offline Test"), ("user.email", "offline@example.invalid")):
             subprocess.run(["git", "-C", str(self.repo), "config", key, value], check=True)

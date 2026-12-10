@@ -311,7 +311,7 @@ class ReleaseApiTests(unittest.TestCase):
         self.assertEqual(service.publish.call_count, 2)
 
     def starter(self, **updates):
-        return dict(self.asset, state="starter", size=0, digest=None, **updates)
+        return dict(self.asset, **dict(state="starter", size=0, digest=None) | updates)
 
     def service_with_delete(self, service, errors=None):
         base_request = service.request.side_effect
@@ -343,6 +343,36 @@ class ReleaseApiTests(unittest.TestCase):
         journal = json.loads(next((self.workspace / "release-recovery").glob("*.json")).read_text())
         self.assertTrue(journal["deletion_confirmed"])
 
+    def test_nonzero_size_starter_is_recovered_without_treating_reported_size_as_complete(self):
+        # Reproduce GitHub's observed 2021 LEHD metadata without allocating a
+        # 90 MB fixture. The replacement payload is a small verified original.
+        service = self.service_with_delete(self.service(existing=True))
+        starter = self.starter(size=90_408_519)
+        service.list_assets.side_effect = [{"original.zip": starter}, {"original.zip": starter}, {}]
+        result = self.run_publish(service)
+        self.assertFalse(result["draft"])
+        service.upload.assert_called_once_with(self.release, self.paths["original.zip"])
+        self.assertEqual(sum(call.args[0] == "DELETE" for call in service.request.call_args_list), 1)
+        journal = json.loads(next((self.workspace / "release-recovery").glob("*.json")).read_text())
+        self.assertEqual(journal["reported_asset_bytes"], 90_408_519)
+        self.assertIsNone(journal["asset_digest"])
+        self.assertTrue(journal["deletion_confirmed"])
+
+    def test_nonzero_starter_lost_delete_response_reuses_absence_and_uploads_once(self):
+        service = self.service_with_delete(self.service(existing=True), [self.error(None, "DELETE", transport_error="TimeoutError")])
+        starter = self.starter(size=90_408_519)
+        service.list_assets.side_effect = [{"original.zip": starter}, {"original.zip": starter}, {}]
+        self.run_publish(service)
+        self.assertEqual(sum(call.args[0] == "DELETE" for call in service.request.call_args_list), 1)
+        self.assertEqual(service.upload.call_count, 1)
+
+    def test_nonzero_starter_finishing_before_delete_is_reused(self):
+        service = self.service(existing=True)
+        service.list_assets.side_effect = [{"original.zip": self.starter(size=90_408_519)}, {"original.zip": self.asset}]
+        self.run_publish(service)
+        service.upload.assert_not_called()
+        self.assertFalse(any(call.args[0] == "DELETE" for call in service.request.call_args_list))
+
     def test_new_502_starter_is_cleaned_and_only_one_replacement_is_uploaded(self):
         service = self.service_with_delete(self.service(existing=True))
         service.upload.side_effect = [self.error(502), self.asset]
@@ -368,19 +398,20 @@ class ReleaseApiTests(unittest.TestCase):
         self.assertEqual(sum(call.args[0] == "DELETE" for call in service.request.call_args_list), 2)
         self.assertEqual(service.upload.call_count, 1)
 
-    def test_nonempty_or_wrong_name_starter_is_never_deleted(self):
-        for changed in (dict(size=3), dict(name="unrelated.zip"), dict(id="12")):
+    def test_unrelated_or_invalid_starter_and_digest_bearing_assets_are_never_deleted(self):
+        for changed in (dict(digest="sha256:abc"), dict(name="unrelated.zip"), dict(id="12"),
+                        dict(size=-1), dict(size=True), dict(size=None)):
             with self.subTest(changed=changed):
                 (self.workspace / "data-release.json").unlink(missing_ok=True)
                 service = self.service(existing=True)
                 service.list_assets.return_value = {"original.zip": dict(self.starter(), **changed)}
-                with self.assertRaisesRegex(RuntimeError, "not an empty failed upload"):
+                with self.assertRaisesRegex(RuntimeError, "not a recoverable incomplete upload"):
                     self.run_publish(service)
                 self.assertFalse(any(call.args[0] == "DELETE" for call in service.request.call_args_list))
                 service.upload.assert_not_called()
 
-    def test_starter_that_changes_to_nonempty_or_different_id_is_never_deleted(self):
-        for changed in (dict(size=1), dict(id=44), dict(name="unrelated.zip")):
+    def test_starter_with_changing_metadata_is_never_deleted(self):
+        for changed in (dict(size=1), dict(id=44), dict(name="unrelated.zip"), dict(digest="sha256:abc")):
             with self.subTest(changed=changed):
                 (self.workspace / "data-release.json").unlink(missing_ok=True)
                 service = self.service(existing=True)

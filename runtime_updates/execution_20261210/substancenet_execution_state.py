@@ -14,7 +14,7 @@ from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
 
-VERSION = "2026-12-execution-4"
+VERSION = "2026-12-execution-5"
 
 
 def utc_now():

@@ -387,7 +387,7 @@ class WonderRecipeRevisionTests(unittest.TestCase):
         for identifier, task in tasks.items():
             expected = recipes.WONDER_MONTHLY_REVISION if identifier == "wonder-monthly-2022" else recipes.RECIPE_REVISION
             if identifier == "fbi-al-2024":
-                expected += "+release-api-3+fbi-context-3"
+                expected += "+release-api-4+fbi-context-3"
             self.assertEqual(task["revision"], expected)
 
 

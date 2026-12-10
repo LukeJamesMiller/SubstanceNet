@@ -34,6 +34,7 @@ TASK_FIELDS = {
     "resumable", "outputs", "reserve_bytes", "revision",
 }
 TERMINAL = {"succeeded", "failed", "blocked", "interrupted"}
+STATUS_STATE_PRIORITY = {"failed": 0, "blocked": 1, "interrupted": 2, "running": 3, "pending": 4}
 
 
 def _utc():
@@ -55,6 +56,25 @@ def _write_json(path, value):
         stream.flush()
         os.fsync(stream.fileno())
     os.replace(temporary, path)
+
+
+def task_status_detail(record, redact_text=str, message_limit=400):
+    """Summarize receipt text without hiding a terminal diagnostic or log path."""
+    message = redact_text(record.get("message") or "")
+    if record.get("state") not in {"failed", "interrupted"}:
+        return " ".join(message.split())[:message_limit]
+    diagnostic_lines = [line.strip() for line in message.splitlines() if line.strip()]
+    message = diagnostic_lines[-1] if diagnostic_lines else "No diagnostic recorded."
+    if len(message) > message_limit:
+        # Keep the exception type and the final detail even for a long line.
+        leading_length = message_limit // 2
+        message = message[:leading_length] + " ... " + message[-(message_limit - leading_length - 5):]
+    details = [message]
+    if record.get("exit_code") is not None:
+        details.append("exit code: " + redact_text(record["exit_code"]))
+    if record.get("log_file"):
+        details.append("log: " + redact_text(record["log_file"]))
+    return "; ".join(details)
 
 
 def validate_plan(plan):
@@ -252,8 +272,9 @@ class WorkflowExecutor:
             if summary["publication_pending"]:
                 lines.extend([f"Git publication remains pending for **{summary['publication_pending']}** successful task(s). Data work will not repeat for this reason.", ""])
             interesting = [record for record in self.records.values() if record["state"] != "succeeded"]
+            interesting.sort(key=lambda record: STATUS_STATE_PRIORITY.get(record.get("state"), 5))
             for record in interesting[:40]:
-                message = record.get("message", "").replace("\n", " ")[:300]
+                message = task_status_detail(record, self.redact, message_limit=300)
                 lines.append(f"- **{record['state']}** `{record['id']}`: {self.redact(record['description'])}. {message}")
             if len(interesting) > 40:
                 lines.append(f"- {len(interesting) - 40} additional tasks in status.json.")

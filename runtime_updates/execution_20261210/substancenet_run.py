@@ -25,7 +25,7 @@ from substancenet_execution_publication import GitPublication
 from substancenet_execution_progress import counts as collection_counts, outstanding_followup, refresh_progress
 from substancenet_execution_repairs import RepairPolicy
 from substancenet_execution_state import VERSION, EventLog, atomic_json, canonical_repository_identity, read_spending, redact, state_path, utc_now
-from substancenet_workflows import WorkflowExecutor, validate_plan
+from substancenet_workflows import STATUS_STATE_PRIORITY, WorkflowExecutor, task_status_detail, validate_plan
 
 
 ROOT = Path(__file__).resolve().parent
@@ -285,10 +285,11 @@ def write_public_status(repository, summary, model_totals, development_results, 
              f"Git publication: **{publication_state}**, observed before this report checkpoint.", "",
              "Task completion describes executable work, not whole-source coverage. See [collection progress](collection_records/PROGRESS.md) for source coverage.", ""]
     pending = [record for record in summary.get("tasks", []) if record.get("state") != "succeeded"]
+    pending.sort(key=lambda record: STATUS_STATE_PRIORITY.get(record.get("state"), 5))
     if pending:
         lines += ["### Remaining executable work", ""]
         for record in pending[:20]:
-            lines.append(f"- **{record['id']}** ({record['state']}): {redact(record.get('message', ''))[:400]}")
+            lines.append(f"- **{record['id']}** ({record['state']}): {task_status_detail(record, redact)}")
         if len(pending) > 20:
             lines.append(f"- {len(pending) - 20} additional tasks are listed in the execution report.")
     if gaps:
@@ -386,7 +387,9 @@ def print_execution_status(value, json_console=False):
     interesting = [record for record in summary.get("tasks", []) if record.get("state") in {"running", "failed", "blocked", "interrupted"}]
     interesting.sort(key=lambda item: 0 if item.get("state") == "running" else 1)
     for item in interesting[:5]:
-        lines.append(f"- {item['state']}: {item.get('description') or item['id']} — {item.get('message', '')}"[:400])
+        description = redact(item.get("description") or item["id"])[:160]
+        message_limit = 400 if item.get("state") in {"failed", "interrupted"} else 200
+        lines.append(f"- {item['state']}: {description} — {task_status_detail(item, redact, message_limit)}")
     print(redact("\n".join(line.replace("\n", " ") for line in lines)))
 
 

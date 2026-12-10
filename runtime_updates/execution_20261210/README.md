@@ -1,10 +1,20 @@
 # SubstanceNet execution update
 
-Version: `2026-12-execution-4`
+Version: `2026-12-execution-5`
 
 This update replaces the paid coordinator loop for routine work with a deterministic queue. It targets the existing `first-2025-12` snapshot and Droplet layout.
 
-## Timeout and transport recovery update
+## Failed upload and status display correction
+
+This version fixes the confirmed 2021 LEHD publication failure. GitHub retained `ca_od_main_JT00_2021.csv.gz` in `starter` state with a reported size of 90,408,519 bytes and no digest. The prior recovery condition incorrectly required a zero size. The adapter now identifies the incomplete upload by its state, absent digest and exact draft/release/member identity. It records the reported size, confirms that the same asset remains incomplete, then removes that failed upload and retries the saved local original. Completed assets are reused. An asset that finishes while being checked is reused rather than removed. Existing recovery journals and retry limits remain valid.
+
+The human-readable terminal status, public `STATUS.md` and local workflow status now retain the final error instead of the first lines of a long progress tail. Failed task summaries include the exit code and the task log path. JSON status retains its full existing fields.
+
+Only the Release preparation revision advances. The failed 2021 preparation and its dependent registration become eligible after installation and restart; existing data, parse receipts and successful uploads are reused. No blanket retry flag, new credential or spending reset is needed.
+
+An execution-4 installation needs only the stop, download, extract, install and normal restart steps below. The WONDER preparation step does not need repeating if it succeeded for execution-4. The current run may finish before this update is installed; the installer requires the run lock to be released.
+
+## Earlier timeout and transport recovery update
 
 This version addresses the reported D77 monthly timeout and its shared recovery hold. Offline preparation resolves a recorded terminal timeout against the original query before replacing unfinished monthly requests with smaller windows. The combined drug/alcohol series uses one month per request; the other approved drug and suicide series use at most two months. Years, outcomes, fields, suppression settings and successful originals are preserved. The completed annual 2017 collection is reused.
 
@@ -14,7 +24,7 @@ Each exact query has at most two eligible timeout attempts across restarts. A te
 
 More monthly tasks mean smaller requests covering the same observations. The pending D77 plan changes from 10 monthly requests to 60 when all original monthly windows are still unfinished; already completed queries are protected.
 
-GitHub metadata reads retry transient failures with 5-, 15- and 30-second backoff. A failed Release creation, upload or publication is reconciled against GitHub before another mutation. An accepted upload is reused even when its response was lost. A zero-byte `starter` asset in the intended draft can be recorded, removed and replaced once; completed or nonempty assets are preserved. GitHub documents this specific empty-asset condition after an upload HTTP 502. Repeated service failure leaves a publication error with the completed local work intact.
+GitHub metadata reads retry transient failures with 5-, 15- and 30-second backoff. A failed Release creation, upload or publication is reconciled against GitHub before another mutation. An accepted upload is reused even when its response was lost. An incomplete `starter` asset without a digest in the intended draft can be recorded, removed and replaced once, including when GitHub reports a nonzero size. Completed assets and assets whose identity or metadata changes are preserved. GitHub documents failed `starter` artifacts after upload HTTP 502 responses. Repeated service failure leaves a publication error with the completed local work intact.
 
 The FBI adapter now distinguishes accepted robots responses, a denial at the shared broker, and a denial for one object. It reclassifies an old global hold from its saved receipts. One failed signed object link can be refreshed through the existing official broker within the original acquisition attempt limit. A persistent object denial holds that object; an actual shared broker denial retains its shared hold. The posted Tennessee error alone does not identify which case occurred.
 
@@ -82,20 +92,22 @@ The package is on the update branch. Merging that branch is not necessary to ins
 ```bash
 python3 -m zipfile -e \
   ~/SubstanceNet_Execution_Update.zip \
-  ~/substancenet-execution-update-v4
+  ~/substancenet-execution-update-v5
 ```
 
 ### 3. Install alongside the current runtime
 
 ```bash
-python3 ~/substancenet-execution-update-v4/install_execution_update.py \
+python3 ~/substancenet-execution-update-v5/install_execution_update.py \
   --runtime ~/substancenet-runtime \
   --repo ~/SubstanceNet
 ```
 
 The installer validates and compiles the package. It preserves the old supervisor, its local patches, the environment, the repository, and the spending ledger. Replacements of the new execution modules receive local backups. It does not require an exact hash of the old supervisor.
 
-### 4. Prepare the smaller D77 monthly requests
+### 4. Prepare the smaller D77 monthly requests only if not already prepared
+
+Skip this step when upgrading from execution-4 if its preparation command succeeded.
 
 ```bash
 ~/wonder-browser/bin/python -B \
@@ -202,7 +214,7 @@ The standalone offline check is:
 
 ```bash
 ~/substancenet-parquet/bin/python -m unittest discover \
-  -s ~/substancenet-execution-update-v4/tests -v
+  -s ~/substancenet-execution-update-v5/tests -v
 ```
 
 This check requires no API credentials. The bundled budget fixture is for isolated tests and is never installed over the live budget module.

@@ -394,7 +394,7 @@ def create_release_with_recovery(service, transfer, workspace, tag, revision, de
 
 
 def recover_empty_release_asset(service, transfer, workspace, release, tag, path, record, asset, remote):
-    """Remove only a confirmed empty failed upload belonging to this exact job."""
+    """Recover a confirmed starter upload; reported size is not completion evidence."""
     try:
         from .release_api import ReleaseAPIError, MUTATION_ATTEMPTS, wait_before_retry
     except ImportError:
@@ -403,21 +403,27 @@ def recover_empty_release_asset(service, transfer, workspace, release, tag, path
             or release.get("tag_name") != tag or release.get("draft") is not True
             or path.name != record.get("file_name") or path.stat().st_size != record.get("file_bytes")
             or record.get("file_bytes", 0) <= 0):
-        raise RuntimeError("Empty Release asset recovery does not match the intended draft and local original")
+        raise RuntimeError("Release upload recovery does not match the intended draft and local original")
     identity = dict(release_id=release["id"], tag=tag, name=path.name,
                     expected_bytes=record["file_bytes"], expected_sha256=record["sha256"])
     journal_path = Path(workspace) / "release-recovery" / (
         str(release["id"]) + "-" + hashlib.sha256(path.name.encode()).hexdigest()[:24] + ".json")
     journal = read(journal_path) if journal_path.exists() else dict(identity, delete_attempts=0)
     if any(journal.get(key) != value for key, value in identity.items()):
-        raise RuntimeError("Saved empty-upload recovery belongs to a different original")
+        raise RuntimeError("Saved upload recovery belongs to a different original")
     asset_id = asset.get("id")
+    reported_size = asset.get("size")
     if (type(asset_id) is not int or asset_id <= 0 or asset.get("name") != path.name
-            or asset.get("state") != "starter" or asset.get("size") != 0):
-        raise RuntimeError("Release asset is not an empty failed upload; existing asset is preserved")
+            or asset.get("state") != "starter" or asset.get("digest") not in (None, "")
+            or type(reported_size) is not int or reported_size < 0):
+        raise RuntimeError("Release asset is not a recoverable incomplete upload; existing asset is preserved")
     if journal.get("empty_asset_id", asset_id) != asset_id:
-        raise RuntimeError("The one empty-upload recovery was already used; transport receipts and the new failed asset are retained")
-    journal.update(empty_asset_id=asset_id, empty_asset_state="starter", empty_asset_bytes=0)
+        raise RuntimeError("The one incomplete-upload recovery was already used; transport receipts and the new failed asset are retained")
+    # Keep the historical ID field so existing recovery journals retain their
+    # identity and retry limit. GitHub can report the expected nonzero size for
+    # a failed starter, so record that value without treating it as saved data.
+    journal.update(empty_asset_id=asset_id, asset_state="starter", reported_asset_bytes=reported_size,
+                   asset_digest=asset.get("digest"))
     # A previous DELETE may have succeeded despite a lost response. Check the
     # release membership before sending any mutation, including on restart.
     while True:
@@ -435,10 +441,11 @@ def recover_empty_release_asset(service, transfer, workspace, release, tag, path
             save(journal_path, journal)
             return observed
         if (observed.get("id") != asset_id or observed.get("name") != path.name
-                or observed.get("state") != "starter" or observed.get("size") != 0):
-            raise RuntimeError("Release asset changed during empty-upload recovery; existing asset is preserved")
+                or observed.get("state") != "starter" or observed.get("digest") not in (None, "")
+                or type(observed.get("size")) is not int or observed.get("size") != reported_size):
+            raise RuntimeError("Release asset changed during incomplete-upload recovery; existing asset is preserved")
         if journal["delete_attempts"] >= MUTATION_ATTEMPTS:
-            raise RuntimeError("Empty-upload deletion attempt limit reached; transport receipts and source original are retained")
+            raise RuntimeError("Incomplete-upload deletion attempt limit reached; transport receipts and source original are retained")
         journal["delete_attempts"] += 1
         save(journal_path, journal)
         try:

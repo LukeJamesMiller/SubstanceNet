@@ -1,16 +1,24 @@
 # Execution update validation
 
-Date: December 10, 2026. Version: `2026-12-execution-4`.
+Date: December 10, 2026. Version: `2026-12-execution-5`.
 
 ## Result
 
-**289 offline tests passed, with zero skipped tests.**
+**298 offline tests passed, with zero skipped tests.**
 
 The complete offline test output is in `TEST_RESULTS.txt` at the package root. Tests use Python 3.12, PyArrow 20.0.0, OpenAI SDK 3.62.2 and Pydantic 2.14.4.
 
 The tests use temporary repositories, temporary copies of the existing budget ledger implementation, fixture files, virtual browser pages and mocked API responses. No paid model requests, live CDC queries, bulk publisher transfers or GitHub Release writes were made during testing.
 
-## D77 timeout and preparation regression checks
+## Nonzero starter asset and status regression checks
+
+- The user supplied the full terminal failure: `Release asset is not an empty failed upload; existing asset is preserved`, exit 1 after 20.654 seconds. Read-only GitHub metadata confirmed asset 861081964, `ca_od_main_JT00_2021.csv.gz`, state `starter`, size 90,408,519, digest null, in draft Release 476909708. The other 42 listed assets were uploaded. The zero-size recovery guard was the exact cause.
+- A regression fixture reproduces the reported nonzero size and absent digest without allocating or downloading the 90 MB source file. Recovery confirms the same incomplete asset, journals its reported size, deletes it once and uploads the saved local fixture once. A lost DELETE response is reconciled through the asset inventory.
+- Completed assets, digest-bearing starters, invalid identities, and changing metadata are preserved. An asset that finishes during reconciliation is reused. Existing journal identities and bounded deletion counts survive restart.
+- Status regressions use long progress tails ending with an exception. The terminal display, public status and workflow status retain the error; exit codes and full-log locations are available. Markdown summaries prioritize failures and blocked tasks before applying display limits, including a regression with 45 earlier pending tasks. JSON status remains unchanged and credentials remain redacted.
+- The Release preparation revision advances while the FBI parsing revision, base collection revision and registration revisions remain unchanged. Saved processing and registered data retain their reuse paths.
+
+## Earlier D77 timeout and preparation regression checks
 
 - The user reported a completed annual D77 recovery followed by a terminal timeout in the January–June monthly export. The old recovery helper only accepted validation-stage originals, so subsequent queries repeated a shared hold. The timeout does not establish the publisher's underlying cause.
 - The helper accepts only a terminal matching D77 attempt with the expected query controls, agreement provenance and collector revision. It preserves existing receipts, errors and partial downloads, records resolution, and releases only the matching active claim.
@@ -32,7 +40,7 @@ The tests use temporary repositories, temporary copies of the existing budget le
 
 ## Source recovery regression checks
 
-- The new GitHub fixtures exercise transient GET failures, exhausted read retries, lost create/upload/publication responses, absent versus accepted mutations, and recovery of only an empty matching starter asset. An uncertain DELETE is reconciled before another mutation; completed, nonempty or changed assets remain intact. Local processing receipts are reused.
+- The GitHub fixtures exercise transient GET failures, exhausted read retries, lost create/upload/publication responses, absent versus accepted mutations, and recovery of a matching incomplete starter asset. An uncertain DELETE is reconciled before another mutation; completed, digest-bearing or changed assets remain intact. Local processing receipts are reused.
 - New FBI transport fixtures distinguish accepted robots HTTP 403 responses from real broker and object denials. Existing holds are migrated from saved safe receipts. An official signed-link refresh is bounded across restarts, preserves the failed attempt, and cannot bypass a shared broker denial. Completed private originals need no network permission check.
 - New FBI encoding fixtures exercise byte 0xA0 in selected and unselected cells, UTF-8 read-ahead during header detection, valid UTF-8 preservation, reversible fallback provenance, undefined CP1252 bytes, and stable per-member counts across ordinary parsing passes. The actual California ZIP was not downloaded here; the user supplied the exact decode exception.
 - The FCC receipts supplied by the user show two HTTP 200 IncompleteRead failures (512,753,664 and 12,582,912 bytes) followed by a 55-second URLError with zero response bytes. They do not show a size-cap failure. The updated retry policy counts all three saved attempts, permits two more, increases socket idle time, and persists transport cooldowns. A failed publisher response remains incomplete data.

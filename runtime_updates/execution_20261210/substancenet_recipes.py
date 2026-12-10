@@ -15,7 +15,7 @@ import sys
 
 RECIPE_REVISION = "2026-12-deterministic-1"
 WONDER_MONTHLY_REVISION = "2026-12-wonder-monthly-markers-2"
-RELEASE_PUBLICATION_REVISION = "release-api-3"
+RELEASE_PUBLICATION_REVISION = "release-api-4"
 FBI_CONTEXT_REVISION = "fbi-context-3"
 ACS_NESTED_ARCHIVE_REVISION = "acs-nested-2"
 SNAPSHOT = "first-2025-12"
