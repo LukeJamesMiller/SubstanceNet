@@ -716,3 +716,50 @@ STATUS.md.
 
 Keep large datasets outside ordinary Git history where authorized.
 Perform repository maintenance only at safe checkpoints.
+
+
+### Source-specific completion and collection priorities
+
+The purpose of collection is to maximize useful information for
+SubstanceNet, not to construct exhaustive publisher release histories.
+
+Waive the requirement to recover or verify pre-2017 releases when
+existing observations and geographic definitions are sufficient.
+Retain older files already collected. Do not pursue exact original
+publication dates solely to satisfy documentation requirements.
+
+Prioritize closure of rows 1, 2, 14, 16, 17, 22, 37, 42, 48 and 58.
+Perform only necessary checks of existing coverage and outputs.
+Do not investigate redundant geographic distributions or file formats.
+
+Prioritize recovery of missing useful observations:
+
+- Row 8: January 2017 designation baseline.
+- Row 10: 2017-2019 rolling overdose counts.
+- Row 11: successor modeled overdose estimates for 2022-2025.
+- Row 15: county-level dispensing data.
+- Row 18: missing 2019 prescriber file.
+- Row 21: 2023-2025 NFLIS data.
+- Row 24: county HIV observations.
+- Rows 26-29: historical provider, facility and designation inventories.
+- Row 36: county income, transfers and GDP through 2025.
+- Row 39: newer SNAP observations.
+- Row 40: missing national rent schedules.
+- Row 43: dated CHAS releases.
+- Row 45: post-2018 eviction observations.
+
+Do not require successor products to have the same publication
+title or URL. Identify scientifically relevant alternatives and
+preserve differences in methodology, geography and coverage.
+
+Continue deterministic production for rows 4, 9, 35, 44, 46,
+47, 50 and 56.
+
+For discontinued or delayed products, document the latest available
+observation period and close the collection with limitations.
+Record future updates separately.
+
+Report remaining tasks in terms of missing observations, missing
+products, unfinished processing, or actual access barriers.
+Do not treat inconsequential documentation gaps as unfinished
+collection work.
