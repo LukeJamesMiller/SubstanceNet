@@ -106,22 +106,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T013227Z-766e1203
-- **Updated (UTC):** 2026-12-10T02:19:12.566279+00:00
-- **Completed work units:** 23
+- **Updated (UTC):** 2026-12-10T02:20:08.520220+00:00
+- **Completed work units:** 24
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 23 includes this checkpoint. Earlier publication operations: 23.
+- **Ordinary work published:** The normal checked publication for unit 24 includes this checkpoint. Earlier publication operations: 24.
 - **Run report path:** results/20261210T013227Z-766e1203.md
-- **Run API estimate:** $28.211046
-- **Project API estimate:** $463.731269
+- **Run API estimate:** $29.391752
+- **Project API estimate:** $464.911974
 
 **Reason**
 
-The authorized retry recovered the 2019 Medicare Part D prescriber file. Its 671,751,347 bytes matched the recorded SHA-256, and validation confirmed 1,240,595 distinct provider identifiers, 84 fields and 11 disclosure flag columns. All eight inventoried 2017–2024 originals have now been obtained. Seven are public; 2019 is staged only. No further CMS download or owner action is needed for 2019.
+The 2012–2016 ACS draft passed offline verification: six assets totaling 6,807,083,394 bytes matched receipts for three Census originals. Commit 398f171b adds the guarded publisher. The draft is still private; no public access or county estimates were verified in this unit.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $36.268731.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $34.045211.
 
 **Next action**
 
-Build and verify the 2019 address table from the staged original, publish the original under Q-030, and confirm its public size and digest before registering it in the snapshot.
+Continue independent production while LEHD uses the shared GitHub mutation slot. Once it is free, publish the ACS draft under Q-031 and verify all six assets signed out before registering the three originals.
 
 <!-- substancenet-supervisor-status:end -->

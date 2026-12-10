@@ -775,5 +775,38 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 24,
+    "completed_utc": "2026-12-10T02:20:08.520220+00:00",
+    "status": "continue",
+    "work_category": "validation",
+    "source_rows": [
+      47
+    ],
+    "detail": "The 2012\u20132016 ACS draft passed offline verification: six assets totaling 6,807,083,394 bytes matched receipts for three Census originals. Commit 398f171b adds the guarded publisher. The draft is still private; no public access or county estimates were verified in this unit.",
+    "elapsed_seconds": 53.64,
+    "api_calls": 15,
+    "model_cost_usd": 1.1807056,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 500.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 29.391752,
+      "project_usd": 464.9119745,
+      "remaining_usd": 34.04521050000002,
+      "run_reserved_usd": 1.042815,
+      "project_reserved_usd": 1.042815
+    }
   }
 ]
