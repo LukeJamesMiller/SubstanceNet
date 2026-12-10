@@ -1,0 +1,82 @@
+{
+  "attempt_id": "D77-2017-drug-and-alcohol-monthly-09-6ae1d67cf14843d1990b909456d9ceba",
+  "job": {
+    "job_id": "D77-2017-drug-and-alcohol-monthly-09",
+    "database": "D77",
+    "outcome": "drug-and-alcohol",
+    "underlying": "A,D1,D2,D3,D4",
+    "multiple_cause": [],
+    "group_induced_parent": true,
+    "frequency": "monthly",
+    "start": "2017-09",
+    "end": "2017-09",
+    "measures": [
+      "Deaths"
+    ],
+    "release_status": "final"
+  },
+  "collector_commit": "220c6ba3a2769e5cccc6cb59257f87b1cc26421a",
+  "validation_adapter": {
+    "adapter": "adapters/wonder_d77_pipeline.py",
+    "version": "2026-12-d77-3",
+    "sha256": "c7207746815967f80cd41ea962f48e18c5bb1cce131f3d914d3a767d425111a5"
+  },
+  "address": "https://wonder.cdc.gov/mcd-icd10.html",
+  "utc": "2026-12-10T16:38:00.285120+00:00",
+  "stage": "validated export",
+  "chromium": "141.0.7390.37",
+  "entry_timeout_ms": 180000,
+  "http_status": 200,
+  "destination_path": "/mcd-icd10.html",
+  "title": "Multiple Cause of Death, 1999-2020 Request",
+  "rendered_dom_sha256": "15ca1d0408f7a7435e10a8442a3d2489ee818cb154a2bfaf37420c51c12ee7f6",
+  "form_count": 2,
+  "control_count": 19,
+  "agreement_sha256": "0592b929b63bff329e2de36c8babf22b42c7e0754d5cd2da3712342ddfdfe8bb",
+  "clicked_utc": "2026-12-10T16:38:01.818045+00:00",
+  "agreement_reply_status": 200,
+  "agreement_reply_title": "Multiple Cause of Death, 1999-2020 Request Form",
+  "request_controls": 215,
+  "controls": {
+    "B_1": "D77.V9-level2",
+    "B_2": "D77.V1-level2",
+    "B_3": "D77.V25-level1",
+    "F_D77.V1": [
+      "2017/09"
+    ],
+    "F_D77.V25": [
+      "A",
+      "D1",
+      "D2",
+      "D3",
+      "D4"
+    ],
+    "O_export-format": "tsv",
+    "O_show_zeros": true,
+    "O_show_suppressed": true,
+    "O_change_action-Send-Export Results": true,
+    "O_show_totals": false,
+    "O_ucd": "D77.V25"
+  },
+  "query_http_status": 200,
+  "query_content_type": "text/html;charset=ISO-8859-1",
+  "downloaded_utc": "2026-12-10T16:38:16.519479+00:00",
+  "suggested_filename": "Multiple Cause of Death, 1999-2020.tsv",
+  "file_name": "D77-2017-drug-and-alcohol-monthly-09.tsv",
+  "file_bytes": 731112,
+  "sha256": "88586bcc8f066ddb6aea7aaf7bbe05a43767b6d046b4a4ba0e35785bf38ce73e",
+  "rows": 6294,
+  "columns": [
+    "Notes",
+    "County",
+    "County Code",
+    "Month",
+    "Month Code",
+    "UCD - Drug/Alcohol Induced",
+    "UCD - Drug/Alcohol Induced Code",
+    "Deaths",
+    "Population",
+    "Crude Rate"
+  ],
+  "counties": 3147
+}
