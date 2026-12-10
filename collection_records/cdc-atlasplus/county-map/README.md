@@ -1,0 +1,15 @@
+# CDC AtlasPlus county HIV diagnoses
+
+The CDC Maps application loads one multi-year response. The [map receipt](map-request-receipt.json) records the GET address, Maps referrer and retrieval time. The [selector receipt](selector-request-receipt.json) identifies the original used to resolve the map's year, geography and flag IDs. The request used the 2017 selector. The response header named 2024. The observation records themselves cover 2008–2026. Use their year IDs, not the header, to date them.
+
+The [snapshot](../../../snapshots/first-2025-12/row_24/manifest.json) preserves both complete JSON originals. The county series is HIV diagnoses by residence at diagnosis among people aged 13 or older. In 2017–2025 the response has 29,097 county-year records for 3,233 jurisdictions. It has 18,432 numeric counts and 16,369 numeric rates in that period. CDC describes the observations through 2024 as provisional. For preliminary 2025 the map supplies 2,043 numeric counts, 1,179 suppressed counts and 11 unavailable counts. It supplies no numeric rates or denominators that year. The count and rate need not share the same availability flag. Nothing was inferred from a suppressed or absent value.
+
+The [issues and code lists](../../../snapshots/first-2025-12/row_24/county-hiv-issues.json) identify eight selector jurisdictions without observations and differences from the observation-year Census lists. A uniform county vintage is not verified. The separate state acute hepatitis C table selector ends in 2023. Its seven study-period exports contain 406 jurisdiction-years. Do not use state observations to fill county gaps.
+
+## Reproduction
+
+`acquisition_probe.py` is the program used in the earlier private job, archived after execution. It was not run from a Git commit. For an authorized future collection after the terms check, its arguments are an unused local response label, the receipt's `url` and, only when present, its `referer`. The program saves the original bytes and a timestamped receipt. Its bounded request is not a reason to truncate a future larger edition. The [client receipt](map-client-receipt.json) and `map-client.body` document CDC's map request and display logic. Three previous table POST attempts timed out. The Maps GET did not require those attempts to be repeated.
+
+Run `python3 -B collectors/derive_atlasplus_county_map.py NEW_DIRECTORY` from the repository, naming a new directory outside Git. This reads only saved files. It writes four outputs and rebuilds every source measure, checks source flags, and compares county identifiers with CDC selectors and Census observation-year references. [Derived inputs and checks](../../../snapshots/first-2025-12/row_24/county-hiv-derived-inputs.json) record the hashes. It does not compare releases.
+
+Centers for Disease Control and Prevention. NCHHSTP AtlasPlus. https://www.cdc.gov/nchhstp/about/atlasplus.html. Accessed December 10, 2026. The originals are available free from CDC. CDC does not endorse SubstanceNet. Derived outputs are SubstanceNet calculations.

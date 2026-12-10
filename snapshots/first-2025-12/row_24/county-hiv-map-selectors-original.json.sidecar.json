@@ -1,0 +1,53 @@
+{
+  "source_row": 24,
+  "source_name": "CDC AtlasPlus",
+  "source_address": "https://gis.cdc.gov/api/AtlasPlus/getInitData/01",
+  "request": {
+    "method": "GET",
+    "query": {},
+    "referer": "not sent"
+  },
+  "retrieved_utc": "2026-12-10T02:58:41.283932+00:00",
+  "sha256": "446dc110f1d77ed3d1567ab9c3797eb65023c96306e2c696f40d34c800159f4e",
+  "file_name": "county-hiv-map-selectors-original.json",
+  "file_bytes": 1066811,
+  "release": "CDC AtlasPlus live map selectors",
+  "status_in_source": "Not applicable to selector metadata.",
+  "terms_file": [
+    {
+      "path": "access_test/row_14/evidence/notice-rights.txt",
+      "sha256": "9ab54e21b000d2252dc59d44299ccd092d2ea277e17378bd9ab291dc8102ee96",
+      "address": "https://search.cdc.gov/srch/internet/browse2?wt=json&q=%22copyright%22+AND+%22CDC%22+AND+%28%22public+domain%22+OR+%22permission%22%29&fq=title%3A%28%22CDC+Materials%22+OR+%22Use+of+Agency+Materials%22+OR+%22Use+of+CDC+Materials%22+OR+%22Use+of+Materials%22+OR+%22Use+of+Content%22+OR+%22Copyright%22+OR+%22Website%22+OR+%22Policies%22%29&rows=10&fl=title%2Curl%2Cdescription",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_24/research_20261203T022819Z-35c5d659_105df0643213/evidence/gis-robots.body",
+      "sha256": "90b2d35cd5e08370ed20db81197dd9da1a4dbb421f71293fd5733ea49eb7b3e1",
+      "address": "https://gis.cdc.gov/robots.txt",
+      "accepted": false
+    }
+  ],
+  "native_geography": "map geography lookup including counties and county equivalents",
+  "native_time_step": "selector metadata, not observations",
+  "coverage_start": "not applicable to selector metadata",
+  "coverage_end": "not applicable to selector metadata",
+  "snapshot": "first-2025-12",
+  "collector": {
+    "path": "prior private workspace probe.py (not a committed program)",
+    "commit": "not applicable; private runtime",
+    "repository_base_for_handoff": "ff62436d481ee140d4af6571e0f42747888de944",
+    "prior_run": "20261210T013227Z-766e1203",
+    "receipt": "collection_records/cdc-atlasplus/county-map/selector-request-receipt.json",
+    "archived_program": "collection_records/cdc-atlasplus/county-map/acquisition_probe.py"
+  },
+  "manual_steps": "none",
+  "notes": "Centers for Disease Control and Prevention. NCHHSTP AtlasPlus. https://www.cdc.gov/nchhstp/about/atlasplus.html. Accessed December 10, 2026. The originals are available free from CDC. CDC does not endorse SubstanceNet. Derived outputs are SubstanceNet calculations.",
+  "documentation": [
+    {
+      "path": "access_test/row_24/research_20261203T022819Z-35c5d659_105df0643213/evidence/gis-footnotes.body",
+      "sha256": "59862e1e53283959f47887b9082ebd575b5a929e82734f334e0b0c34f16a748b",
+      "address": "https://gis.cdc.gov/api/AtlasPlus/getFootnotes",
+      "accepted": false
+    }
+  ]
+}

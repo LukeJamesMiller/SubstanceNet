@@ -1,0 +1,645 @@
+{
+  "map_selection_criteria": [
+    {
+      "label": "HIV diagnoses",
+      "vid": 1,
+      "id": 203,
+      "name": "HIV diagnoses"
+    },
+    {
+      "label": "HIV",
+      "vid": 30,
+      "id": 300,
+      "name": "HIV"
+    },
+    {
+      "label": "2024",
+      "vid": 2,
+      "id": 546,
+      "name": "2024"
+    },
+    {
+      "label": "All races/ethnicities",
+      "vid": 5,
+      "id": 551,
+      "name": "All races/ethnicities"
+    },
+    {
+      "label": "Both sexes",
+      "vid": 6,
+      "id": 601,
+      "name": "Both sexes"
+    },
+    {
+      "label": "Ages 13 years and older",
+      "vid": 7,
+      "id": 650,
+      "name": "Ages 13 years and older"
+    },
+    {
+      "label": "All transmission categories",
+      "vid": 8,
+      "id": 801,
+      "name": "All transmission categories"
+    },
+    {
+      "label": "US Map-County Level",
+      "vid": 50,
+      "id": 1003,
+      "name": "US Map-County Level"
+    },
+    {
+      "label": "Cases",
+      "vid": 100,
+      "id": 1101,
+      "name": "Cases"
+    },
+    {
+      "label": "Quantile",
+      "vid": 101,
+      "id": 1110,
+      "name": "Quantile"
+    },
+    {
+      "label": "Single Year",
+      "vid": 102,
+      "id": 1116,
+      "name": "Single Year"
+    },
+    {
+      "label": "5",
+      "vid": 103,
+      "id": 1132,
+      "name": "5"
+    }
+  ],
+  "map_selection_id": 15,
+  "raw_years": "2008–2026; 2017–2025 study window",
+  "rows": 61427,
+  "study_period_rows": 29097,
+  "counts_by_year": {
+    "2008": {
+      "county_year_rows": 3233,
+      "in_study_period": false,
+      "source_flag_counts": {
+        "400": 2086,
+        "405": 1126,
+        "408": 11,
+        "402": 8,
+        "407": 2
+      },
+      "numeric_measure_counts": {
+        "v": 2086,
+        "num": 2094,
+        "den": 3211
+      }
+    },
+    "2009": {
+      "county_year_rows": 3233,
+      "in_study_period": false,
+      "source_flag_counts": {
+        "400": 2087,
+        "405": 1124,
+        "408": 12,
+        "407": 3,
+        "402": 7
+      },
+      "numeric_measure_counts": {
+        "v": 2087,
+        "num": 2094,
+        "den": 3211
+      }
+    },
+    "2010": {
+      "county_year_rows": 3233,
+      "in_study_period": false,
+      "source_flag_counts": {
+        "405": 1149,
+        "400": 2064,
+        "408": 11,
+        "402": 7,
+        "407": 2
+      },
+      "numeric_measure_counts": {
+        "den": 3213,
+        "v": 2064,
+        "num": 2071
+      }
+    },
+    "2011": {
+      "county_year_rows": 3233,
+      "in_study_period": false,
+      "source_flag_counts": {
+        "400": 2103,
+        "405": 1111,
+        "408": 10,
+        "402": 7,
+        "407": 2
+      },
+      "numeric_measure_counts": {
+        "v": 2103,
+        "num": 2110,
+        "den": 3213
+      }
+    },
+    "2012": {
+      "county_year_rows": 3233,
+      "in_study_period": false,
+      "source_flag_counts": {
+        "400": 2057,
+        "405": 1156,
+        "408": 11,
+        "402": 7,
+        "407": 2
+      },
+      "numeric_measure_counts": {
+        "v": 2057,
+        "num": 2064,
+        "den": 3213
+      }
+    },
+    "2013": {
+      "county_year_rows": 3233,
+      "in_study_period": false,
+      "source_flag_counts": {
+        "405": 1114,
+        "400": 2100,
+        "408": 10,
+        "402": 7,
+        "407": 2
+      },
+      "numeric_measure_counts": {
+        "den": 3213,
+        "v": 2100,
+        "num": 2107
+      }
+    },
+    "2014": {
+      "county_year_rows": 3233,
+      "in_study_period": false,
+      "source_flag_counts": {
+        "400": 2110,
+        "405": 1103,
+        "408": 11,
+        "402": 7,
+        "407": 2
+      },
+      "numeric_measure_counts": {
+        "v": 2110,
+        "num": 2117,
+        "den": 3213
+      }
+    },
+    "2015": {
+      "county_year_rows": 3233,
+      "in_study_period": false,
+      "source_flag_counts": {
+        "405": 1160,
+        "400": 2053,
+        "408": 11,
+        "402": 7,
+        "407": 2
+      },
+      "numeric_measure_counts": {
+        "den": 3213,
+        "v": 2053,
+        "num": 2060
+      }
+    },
+    "2016": {
+      "county_year_rows": 3233,
+      "in_study_period": false,
+      "source_flag_counts": {
+        "405": 1173,
+        "400": 2040,
+        "408": 11,
+        "402": 7,
+        "407": 2
+      },
+      "numeric_measure_counts": {
+        "den": 3213,
+        "v": 2040,
+        "num": 2047
+      }
+    },
+    "2017": {
+      "county_year_rows": 3233,
+      "in_study_period": true,
+      "source_flag_counts": {
+        "400": 2031,
+        "405": 1182,
+        "408": 11,
+        "402": 7,
+        "407": 2
+      },
+      "numeric_measure_counts": {
+        "v": 2031,
+        "num": 2038,
+        "den": 3213
+      }
+    },
+    "2018": {
+      "county_year_rows": 3233,
+      "in_study_period": true,
+      "source_flag_counts": {
+        "405": 1167,
+        "400": 2046,
+        "408": 11,
+        "402": 6,
+        "407": 3
+      },
+      "numeric_measure_counts": {
+        "den": 3213,
+        "v": 2046,
+        "num": 2052
+      }
+    },
+    "2019": {
+      "county_year_rows": 3233,
+      "in_study_period": true,
+      "source_flag_counts": {
+        "400": 2100,
+        "405": 1113,
+        "408": 11,
+        "402": 7,
+        "407": 2
+      },
+      "numeric_measure_counts": {
+        "v": 2100,
+        "num": 2107,
+        "den": 3213
+      }
+    },
+    "2020": {
+      "county_year_rows": 3233,
+      "in_study_period": true,
+      "source_flag_counts": {
+        "400": 2069,
+        "405": 1153,
+        "408": 11
+      },
+      "numeric_measure_counts": {
+        "v": 2069,
+        "num": 2069,
+        "den": 3222
+      }
+    },
+    "2021": {
+      "county_year_rows": 3233,
+      "in_study_period": true,
+      "source_flag_counts": {
+        "405": 1199,
+        "400": 2023,
+        "408": 11
+      },
+      "numeric_measure_counts": {
+        "den": 3222,
+        "v": 2023,
+        "num": 2023
+      }
+    },
+    "2022": {
+      "county_year_rows": 3233,
+      "in_study_period": true,
+      "source_flag_counts": {
+        "405": 1170,
+        "400": 2052,
+        "408": 11
+      },
+      "numeric_measure_counts": {
+        "den": 3222,
+        "v": 2052,
+        "num": 2052
+      }
+    },
+    "2023": {
+      "county_year_rows": 3233,
+      "in_study_period": true,
+      "source_flag_counts": {
+        "405": 1190,
+        "400": 2032,
+        "408": 11
+      },
+      "numeric_measure_counts": {
+        "den": 3222,
+        "v": 2032,
+        "num": 2032
+      }
+    },
+    "2024": {
+      "county_year_rows": 3233,
+      "in_study_period": true,
+      "source_flag_counts": {
+        "405": 1206,
+        "400": 2016,
+        "408": 11
+      },
+      "numeric_measure_counts": {
+        "den": 3222,
+        "v": 2016,
+        "num": 2016
+      }
+    },
+    "2025": {
+      "county_year_rows": 3233,
+      "in_study_period": true,
+      "source_flag_counts": {
+        "407": 1149,
+        "402": 2043,
+        "405": 30,
+        "408": 11
+      },
+      "numeric_measure_counts": {
+        "num": 2043
+      }
+    },
+    "2026": {
+      "county_year_rows": 3233,
+      "in_study_period": false,
+      "source_flag_counts": {
+        "407": 1004,
+        "402": 2188,
+        "405": 30,
+        "408": 11
+      },
+      "numeric_measure_counts": {
+        "num": 2188
+      }
+    }
+  },
+  "flags_all_years": {
+    "provisional": 124884,
+    "missing_in_source": 307198,
+    "suppressed_by_source": 41491,
+    "unavailable_by_source": 13612,
+    "preliminary_by_source": 4231
+  },
+  "flags": {
+    "preliminary_by_source": "Numerical value published in a CDC preliminary period (2025 or 2026).",
+    "unavailable_by_source": "Null where the source marks the measure unavailable. Raw row code retained.",
+    "suppressed_by_source": "Null count or rate suppressed in the map; source code retained; no numerical fill.",
+    "missing_in_source": "Source JSON null with no field-specific suppression or unavailable status assigned."
+  },
+  "selector_geographies_absent_all_years": [
+    {
+      "id": 5147,
+      "name": "Prince of Wales - Outer Ketchikan, AK",
+      "sortid": 2201,
+      "vtid": 3,
+      "parentid": 5002,
+      "fips": "02201",
+      "geoLevel": 1003,
+      "ehe": 0
+    },
+    {
+      "id": 5150,
+      "name": "Skagway-Hoonah-Angoon, AK",
+      "sortid": 2232,
+      "vtid": 3,
+      "parentid": 5002,
+      "fips": "02232",
+      "geoLevel": 1003,
+      "ehe": 0
+    },
+    {
+      "id": 5155,
+      "name": "Wrangell-Petersburg Census Area, AK",
+      "sortid": 2280,
+      "vtid": 3,
+      "parentid": 5002,
+      "fips": "02280",
+      "geoLevel": 1003,
+      "ehe": 0
+    },
+    {
+      "id": 7979,
+      "name": "Bedford City, VA",
+      "sortid": 51515,
+      "vtid": 3,
+      "parentid": 5047,
+      "fips": "51515",
+      "geoLevel": 1003,
+      "ehe": 0
+    },
+    {
+      "id": 8206,
+      "name": "American Samoa",
+      "sortid": 60000,
+      "vtid": 3,
+      "parentid": 5052,
+      "fips": "60000",
+      "geoLevel": 1003,
+      "ehe": 0
+    },
+    {
+      "id": 8207,
+      "name": "Guam",
+      "sortid": 66000,
+      "vtid": 3,
+      "parentid": 5053,
+      "fips": "66000",
+      "geoLevel": 1003,
+      "ehe": 0
+    },
+    {
+      "id": 8208,
+      "name": "Northern Mariana Islands",
+      "sortid": 69000,
+      "vtid": 3,
+      "parentid": 5054,
+      "fips": "69000",
+      "geoLevel": 1003,
+      "ehe": 0
+    },
+    {
+      "id": 8288,
+      "name": "U.S. Virgin Islands",
+      "sortid": 78000,
+      "vtid": 3,
+      "parentid": 5056,
+      "fips": "78000",
+      "geoLevel": 1003,
+      "ehe": 0
+    }
+  ],
+  "geography_vintage": "Not verified; no vintage assigned. The following comparison is diagnostic only.",
+  "census_observation_year_comparison": {
+    "2017": {
+      "row_1_sha256": "ce5f908a2f9ecdb97e6d2a3422f56908cf242f1f096b4db3934652e133012029",
+      "census_codes": 3220,
+      "map_codes_absent_from_observation_year_reference": [
+        "02063",
+        "02066",
+        "02270",
+        "09110",
+        "09120",
+        "09130",
+        "09140",
+        "09150",
+        "09160",
+        "09170",
+        "09180",
+        "09190",
+        "46113"
+      ],
+      "reference_codes_absent_from_map": []
+    },
+    "2018": {
+      "row_1_sha256": "213243d264e144720ba311a96cce1f5437f56634afe3390165396b4a91d2b712",
+      "census_codes": 3220,
+      "map_codes_absent_from_observation_year_reference": [
+        "02063",
+        "02066",
+        "02270",
+        "09110",
+        "09120",
+        "09130",
+        "09140",
+        "09150",
+        "09160",
+        "09170",
+        "09180",
+        "09190",
+        "46113"
+      ],
+      "reference_codes_absent_from_map": []
+    },
+    "2019": {
+      "row_1_sha256": "5f6b6b600af8c97f7093b270fbbf9ea7c87934dd33e5b876e2cd6d7b516ffc5f",
+      "census_codes": 3220,
+      "map_codes_absent_from_observation_year_reference": [
+        "02063",
+        "02066",
+        "02270",
+        "09110",
+        "09120",
+        "09130",
+        "09140",
+        "09150",
+        "09160",
+        "09170",
+        "09180",
+        "09190",
+        "46113"
+      ],
+      "reference_codes_absent_from_map": []
+    },
+    "2020": {
+      "row_1_sha256": "45a006f9caa80c00d50cfa97c2a8208ea80a3b02079e9876f8cc26b8e14a42ae",
+      "census_codes": 3221,
+      "map_codes_absent_from_observation_year_reference": [
+        "02261",
+        "02270",
+        "09110",
+        "09120",
+        "09130",
+        "09140",
+        "09150",
+        "09160",
+        "09170",
+        "09180",
+        "09190",
+        "46113"
+      ],
+      "reference_codes_absent_from_map": []
+    },
+    "2021": {
+      "row_1_sha256": "e61584fd3e15c7120b25a92fe237000bf66e253b82e7a51820655825bd09a6a7",
+      "census_codes": 3221,
+      "map_codes_absent_from_observation_year_reference": [
+        "02261",
+        "02270",
+        "09110",
+        "09120",
+        "09130",
+        "09140",
+        "09150",
+        "09160",
+        "09170",
+        "09180",
+        "09190",
+        "46113"
+      ],
+      "reference_codes_absent_from_map": []
+    },
+    "2022": {
+      "row_1_sha256": "b460179ea1ba1ce9dfafc832e1b7a72c09ab4d73417d9b96e59743aad7737ee9",
+      "census_codes": 3222,
+      "map_codes_absent_from_observation_year_reference": [
+        "02261",
+        "02270",
+        "09001",
+        "09003",
+        "09005",
+        "09007",
+        "09009",
+        "09011",
+        "09013",
+        "09015",
+        "46113"
+      ],
+      "reference_codes_absent_from_map": []
+    },
+    "2023": {
+      "row_1_sha256": "752a364b72c39f78bb87337a21ca81406267b21ada4c3a78bed1463af8554ffd",
+      "census_codes": 3222,
+      "map_codes_absent_from_observation_year_reference": [
+        "02261",
+        "02270",
+        "09001",
+        "09003",
+        "09005",
+        "09007",
+        "09009",
+        "09011",
+        "09013",
+        "09015",
+        "46113"
+      ],
+      "reference_codes_absent_from_map": []
+    },
+    "2024": {
+      "row_1_sha256": "0b4488beb3916a446aa9a0b5f541875664e1937e7b1264feefe861245bb03175",
+      "census_codes": 3222,
+      "map_codes_absent_from_observation_year_reference": [
+        "02261",
+        "02270",
+        "09001",
+        "09003",
+        "09005",
+        "09007",
+        "09009",
+        "09011",
+        "09013",
+        "09015",
+        "46113"
+      ],
+      "reference_codes_absent_from_map": []
+    },
+    "2025": {
+      "row_1_sha256": "13f26f24d140210cfef602ebdf3f27e9f05d0e17c26eadfea3f0c4de3876effd",
+      "census_codes": 3222,
+      "map_codes_absent_from_observation_year_reference": [
+        "02261",
+        "02270",
+        "09001",
+        "09003",
+        "09005",
+        "09007",
+        "09009",
+        "09011",
+        "09013",
+        "09015",
+        "46113"
+      ],
+      "reference_codes_absent_from_map": []
+    }
+  },
+  "notes": [
+    "Study years do not establish separate publication dates or archived releases.",
+    "The 2025 source publishes preliminary counts only. It has no numeric rates or populations.",
+    "Do not backfill from state HIV or hepatitis; do not infer suppressed data or crosswalk geographies.",
+    "Response selection metadata says 2024 despite the 2017 request ID; row year IDs determine coverage."
+  ],
+  "credit": "Centers for Disease Control and Prevention. NCHHSTP AtlasPlus. https://www.cdc.gov/nchhstp/about/atlasplus.html. Accessed December 10, 2026. The originals are available free from CDC. CDC does not endorse SubstanceNet. Derived outputs are SubstanceNet calculations."
+}

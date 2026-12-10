@@ -1,0 +1,53 @@
+{
+  "product": "HIV diagnoses (residence at diagnosis), ages 13 years and older; all races/ethnicities; both sexes; all transmission categories.",
+  "credit": "Centers for Disease Control and Prevention. NCHHSTP AtlasPlus. https://www.cdc.gov/nchhstp/about/atlasplus.html. Accessed December 10, 2026. The originals are available free from CDC. CDC does not endorse SubstanceNet. Derived outputs are SubstanceNet calculations.",
+  "variables": {
+    "v": {
+      "source_json_field": "v",
+      "published_display_name": "Rate",
+      "unit": "diagnoses per 100,000 population"
+    },
+    "lci": {
+      "source_json_field": "lci",
+      "published_display_name": "Rate 95% CI, lower",
+      "unit": "diagnoses per 100,000 population"
+    },
+    "uci": {
+      "source_json_field": "uci",
+      "published_display_name": "Rate 95% CI, upper",
+      "unit": "diagnoses per 100,000 population"
+    },
+    "case_lci": {
+      "source_json_field": "case_lci",
+      "published_display_name": "Cases 95% CI, lower",
+      "unit": "diagnoses"
+    },
+    "case_uci": {
+      "source_json_field": "case_uci",
+      "published_display_name": "Cases 95% CI, upper",
+      "unit": "diagnoses"
+    },
+    "rse": {
+      "source_json_field": "rse",
+      "published_display_name": "RSE",
+      "unit": "percent"
+    },
+    "num": {
+      "source_json_field": "num",
+      "published_display_name": "Cases",
+      "unit": "diagnoses"
+    },
+    "den": {
+      "source_json_field": "den",
+      "published_display_name": "Population",
+      "unit": "persons"
+    }
+  },
+  "technical_notes": {
+    "path": "access_test/row_24/research_20261203T022819Z-35c5d659_105df0643213/evidence/gis-footnotes.body",
+    "sha256": "59862e1e53283959f47887b9082ebd575b5a929e82734f334e0b0c34f16a748b",
+    "address": "https://gis.cdc.gov/api/AtlasPlus/getFootnotes",
+    "accepted": false
+  },
+  "identifier_notes": "FIPS is text from the CDC map selectors. The row-level source flag is not a universal per-measure status."
+}

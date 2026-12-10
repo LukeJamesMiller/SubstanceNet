@@ -1,0 +1,17 @@
+{
+  "derived": "county-hiv-diagnoses.csv.gz",
+  "derived_sha256": "c2bc492af5bfdd9537e6db462cab5b19deaf7cb66b62e4fdfc634ebd32c723fd",
+  "rows": 491416,
+  "credit": "Centers for Disease Control and Prevention. NCHHSTP AtlasPlus. https://www.cdc.gov/nchhstp/about/atlasplus.html. Accessed December 10, 2026. The originals are available free from CDC. CDC does not endorse SubstanceNet. Derived outputs are SubstanceNet calculations.",
+  "inputs": {
+    "county-hiv-map-original.json": "7ef3b83d568c0954bf746226820044839af126e332e68093b8d5c90d89416a11",
+    "county-hiv-map-selectors-original.json": "446dc110f1d77ed3d1567ab9c3797eb65023c96306e2c696f40d34c800159f4e"
+  },
+  "round_trip": "All 61,427 map records, all fields reassembled and equal. Header metadata retained in original and issue record.",
+  "county_check": "All geography code strings match CDC selectors; Census observation-year diagnostic recorded; vintage-specific check unresolved.",
+  "suppression_check": {
+    "raw_suppressed_measure_cells": 41491,
+    "derived_suppressed_flags": 41491
+  },
+  "sample_check": "Saved Los Angeles 06037, 2023 independent access test agrees for count, rate, population and source flag."
+}
