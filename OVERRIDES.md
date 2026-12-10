@@ -681,3 +681,38 @@ Do not use this state to excuse known, accessible, uncollected files
 or unfinished parsing.
 
 Report Complete and Complete with limitations separately in STATUS.md.
+
+
+
+### Storage lifecycle and reclamation
+
+Treat Droplet storage as temporary processing storage, not the
+permanent dataset repository.
+
+For each release or independently processed batch:
+
+1. Collect and validate the original.
+2. Construct and validate the required derived tables.
+3. Publish originals and derived outputs to approved permanent
+   storage.
+4. Verify remote availability, sizes, hashes, and committed
+   provenance.
+5. Remove redundant local processing copies.
+
+Adapt validators to support verified remotely stored originals
+without requiring permanent local copies. Retrieve remote files
+again only when necessary for substantive processing or integrity
+investigation.
+
+Do not delete unpublished originals, active worker inputs,
+unintegrated outputs, required recovery files, or unique evidence.
+
+Reclaim completed production workspaces and temporary extraction
+directories after successful integration and publication.
+
+Audit existing staging directories for reclaimable files.
+Report disk usage, available capacity, and reclaimed bytes in
+STATUS.md.
+
+Keep large datasets outside ordinary Git history where authorized.
+Perform repository maintenance only at safe checkpoints.
