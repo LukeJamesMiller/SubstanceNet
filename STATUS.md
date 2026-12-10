@@ -144,22 +144,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T035626Z-e35f6cf5
-- **Updated (UTC):** 2026-12-10T05:46:44.933546+00:00
-- **Completed work units:** 55
+- **Updated (UTC):** 2026-12-10T05:48:54.425238+00:00
+- **Completed work units:** 56
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 55 includes this checkpoint. Earlier publication operations: 55.
+- **Ordinary work published:** The normal checked publication for unit 56 includes this checkpoint. Earlier publication operations: 56.
 - **Run report path:** results/20261210T035626Z-e35f6cf5.md
-- **Run API estimate:** $72.101174
-- **Project API estimate:** $587.249018
+- **Run API estimate:** $73.341040
+- **Project API estimate:** $588.488884
 
 **Reason**
 
-Registered 63 new ACS Detailed Tables for 2020–2024, adding 57,991 county records. One table in the batch was already registered and was not counted twice. The edition now has 987 of 1,199 tables and 2,630,802 county records. The row index check passed. Four staged CMS quarters failed offline release preparation because the verifier could not locate the executed collector. Its hash matches the tracked program; the lookup was corrected and a retry queued. No CMS upload occurred.
+Registered 62 new ACS Detailed Tables containing 180,338 county records. The 2020–2024 edition now has 1,049 of 1,199 tables registered; reconstruction, marker and manifest checks passed. Four CMS Provider of Services drafts for Q3 2019 through Q2 2020 passed asset identity checks but are not yet registered in the snapshot.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $27.898826.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $26.658960.
 
 **Next action**
 
-Review the CMS preflight retry before uploading any draft assets. Integrate the next ACS batch after validation and review the staged FBI parser repair.
+Review the CMS public release receipts and register the four originals after signed-out verification. Continue ACS parsing from B99162.
 
 <!-- substancenet-supervisor-status:end -->
