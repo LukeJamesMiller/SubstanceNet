@@ -1481,5 +1481,38 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 45,
+    "completed_utc": "2026-12-10T02:54:40.712276+00:00",
+    "status": "continue",
+    "work_category": "integration",
+    "source_rows": [
+      46
+    ],
+    "detail": "Completed parsing the 2024 FBI national arrest archive. Eight new Parquet partitions and five existing CSV partitions reconstruct all 2,118,950 source lines across four overlapping products. All four national structural profiles matched, and all 17 newly registered files passed size and SHA-256 checks. Row 46 remains in progress: only three of 437 inventoried study-period data archives are registered. No action is required from Luke.",
+    "elapsed_seconds": 61.327,
+    "api_calls": 6,
+    "model_cost_usd": 0.9830192000000001,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 500.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 50.1370612,
+      "project_usd": 485.6572837,
+      "remaining_usd": 14.342716300000006,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

@@ -115,22 +115,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T013227Z-766e1203
-- **Updated (UTC):** 2026-12-10T02:53:22.885363+00:00
-- **Completed work units:** 44
+- **Updated (UTC):** 2026-12-10T02:54:40.712276+00:00
+- **Completed work units:** 45
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 44 includes this checkpoint. Earlier publication operations: 45.
+- **Ordinary work published:** The normal checked publication for unit 45 includes this checkpoint. Earlier publication operations: 46.
 - **Run report path:** results/20261210T013227Z-766e1203.md
-- **Run API estimate:** $49.154042
-- **Project API estimate:** $484.674264
+- **Run API estimate:** $50.137061
+- **Project API estimate:** $485.657284
 
 **Reason**
 
-Registered the 2012–2016 ACS estimates and margins of error for all 148 counties and municipios in Alabama, Delaware and Puerto Rico. All 366 sequence pairs reconstructed, and every geographic identifier matched the 2016 Census county list. Commit d3eb624f preserves the tables, dictionary, parsers and verification receipts. Another ten jurisdictions are queued; their results are not counted.
+Completed parsing the 2024 FBI national arrest archive. Eight new Parquet partitions and five existing CSV partitions reconstruct all 2,118,950 source lines across four overlapping products. All four national structural profiles matched, and all 17 newly registered files passed size and SHA-256 checks. Row 46 remains in progress: only three of 437 inventoried study-period data archives are registered. No action is required from Luke.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $15.325736.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $14.342716.
 
 **Next action**
 
-Review completed production outputs as they arrive. For ACS, verify and register the ten-jurisdiction batch before counting it toward the 5,978 remaining sequence pairs.
+Continue collecting missing FBI arrest and incident archives under Q-040 while the independent ACS, LEHD and CDC WONDER batches proceed.
 
 <!-- substancenet-supervisor-status:end -->
