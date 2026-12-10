@@ -115,22 +115,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T013227Z-766e1203
-- **Updated (UTC):** 2026-12-10T02:48:31.963250+00:00
-- **Completed work units:** 42
+- **Updated (UTC):** 2026-12-10T02:50:04.844166+00:00
+- **Completed work units:** 43
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 42 includes this checkpoint. Earlier publication operations: 43.
+- **Ordinary work published:** The normal checked publication for unit 43 includes this checkpoint. Earlier publication operations: 44.
 - **Run report path:** results/20261210T013227Z-766e1203.md
-- **Run API estimate:** $46.777998
-- **Project API estimate:** $482.298220
+- **Run API estimate:** $47.975068
+- **Project API estimate:** $483.495290
 
 **Reason**
 
-Row 18 is Complete with limitations. The initial post-upload check failed, but a later signed-out check verified the 2019 Medicare Part D prescriber file without uploading it again. All eight public originals for 2017–2024 match their recorded sizes and digests. Their derived tables reconstruct 10,280,914 provider-year records. No 2025 edition was verified.
+Registered all four quarters of the 2025 BLS Quarterly Census of Employment and Wages in commit 020cc1ea. The 58 verified Parquet partitions reconstruct all 14,639,988 records and 688,079,436 native fields from 4,451 source CSVs. All eight registered annual archives are now parsed; the 2023 original remains missing. Dispatched the 2012–2016 ACS county parser for Delaware and Puerto Rico. Its outputs are not yet counted.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $17.701780.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $16.504710.
 
 **Next action**
 
-Reclaim the redundant 2019 processing copies after confirming publication of the registration commit. Review the completed Alabama ACS partition while the county HIV investigation and 2020 LEHD draft upload proceed.
+Review and register the completed Alabama ACS county tables, then check the Delaware and Puerto Rico pilot against its source receipts.
 
 <!-- substancenet-supervisor-status:end -->
