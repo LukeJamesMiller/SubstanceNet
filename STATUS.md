@@ -128,22 +128,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T035626Z-e35f6cf5
-- **Updated (UTC):** 2026-12-10T04:03:42.845217+00:00
-- **Completed work units:** 3
+- **Updated (UTC):** 2026-12-10T04:05:49.577721+00:00
+- **Completed work units:** 4
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 3 includes this checkpoint. Earlier publication operations: 3.
+- **Ordinary work published:** The normal checked publication for unit 4 includes this checkpoint. Earlier publication operations: 4.
 - **Run report path:** results/20261210T035626Z-e35f6cf5.md
-- **Run API estimate:** $5.059713
-- **Project API estimate:** $520.207558
+- **Run API estimate:** $6.352644
+- **Project API estimate:** $521.500488
 
 **Reason**
 
-Verified the three published 2012–2016 ACS originals against six public asset receipts and confirmed all 6,344 county estimate/margin pairs are in the published Git inventory. Reclaimed 13,614,206,976 allocated bytes from nine redundant processing files. Offline validation passed after removal. Queued the 2022 and 2021 FBI arrest archive batch; no new FBI observations are claimed. No action is required from Luke.
+Row 35, BLS Quarterly Census of Employment and Wages, is Complete with limitations. The final 58 partitions added 14,349,068 records. All 39,901 area CSVs across the 36 quarters of 2017–2025 now reconstruct. Unmatched county codes and disclosure markers remain as published. For row 47, the nine-asset ACS draft transfer started; no new asset is claimed as public. No owner action is required.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $94.940287.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $93.647356.
 
 **Next action**
 
-Review and integrate completed private production results, then continue the missing study-period ACS editions.
+Review and register the completed 2017 LEHD parsing batch. Verify publication of the QCEW tables before reclaiming their private processing copies.
 
 <!-- substancenet-supervisor-status:end -->

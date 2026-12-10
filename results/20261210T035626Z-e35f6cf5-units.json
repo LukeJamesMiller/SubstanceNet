@@ -104,5 +104,39 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 4,
+    "completed_utc": "2026-12-10T04:05:49.577721+00:00",
+    "status": "continue",
+    "work_category": "mixed",
+    "source_rows": [
+      35,
+      47
+    ],
+    "detail": "Row 35, BLS Quarterly Census of Employment and Wages, is Complete with limitations. The final 58 partitions added 14,349,068 records. All 39,901 area CSVs across the 36 quarters of 2017\u20132025 now reconstruct. Unmatched county codes and disclosure markers remain as published. For row 47, the nine-asset ACS draft transfer started; no new asset is claimed as public. No owner action is required.",
+    "elapsed_seconds": 123.747,
+    "api_calls": 18,
+    "model_cost_usd": 1.2929306,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 650.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 6.3526437,
+      "project_usd": 521.5004883,
+      "remaining_usd": 93.6473563,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
