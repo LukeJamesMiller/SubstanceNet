@@ -144,22 +144,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T035626Z-e35f6cf5
-- **Updated (UTC):** 2026-12-10T04:47:31.855135+00:00
-- **Completed work units:** 22
+- **Updated (UTC):** 2026-12-10T04:49:45.568098+00:00
+- **Completed work units:** 23
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 22 includes this checkpoint. Earlier publication operations: 22.
+- **Ordinary work published:** The normal checked publication for unit 23 includes this checkpoint. Earlier publication operations: 23.
 - **Run report path:** results/20261210T035626Z-e35f6cf5.md
-- **Run API estimate:** $30.402752
-- **Project API estimate:** $545.550597
+- **Run API estimate:** $32.026096
+- **Project API estimate:** $547.173941
 
 **Reason**
 
-Registered 64 additional 2020–2024 ACS Detailed Tables in commit d9474fb0. They add 101,714 county records containing 2,050,163 estimates and 2,050,163 margins of error. Source reconstruction and candidate hash checks passed. The edition now has 220 of 1,199 tables registered; 979 remain. No owner action is required.
+Registered the 2018–2020 national FBI Arrest Master Files. All 12 members reconstructed byte for byte from Parquet, preserving 6,793,213 source lines. Nonstandard count encodings remain as published. Nine of 437 study-period FBI archives are now registered. The next FBI download was not admitted because production slots were full; no request ran. For ACS, both committed manifest pairs passed after a live-index read failed, and a replacement batch was queued. The three recovered HUD rent workbooks remain staged, not registered.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $69.597248.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $67.973904.
 
 **Next action**
 
-Review and register the final 300 reconstructed 2018 LEHD originals, then the repaired 2018–2020 FBI arrest tables. The next 64 ACS tables and first 300 published 2019 LEHD originals are queued for private parsing.
+Review and register the final 300 reconstructed 2018 LEHD files. When a production slot opens, stage the remaining 2017 and 2025 national FBI arrest archives under Q-040.
 
 <!-- substancenet-supervisor-status:end -->
