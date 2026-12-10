@@ -80,22 +80,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261209T232920Z-5be5a609
-- **Updated (UTC):** 2026-12-10T00:34:58.475096+00:00
-- **Completed work units:** 19
+- **Updated (UTC):** 2026-12-10T00:39:15.686175+00:00
+- **Completed work units:** 20
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 19 includes this checkpoint. Earlier publication operations: 22.
+- **Ordinary work published:** The normal checked publication for unit 20 includes this checkpoint. Earlier publication operations: 23.
 - **Run report path:** results/20261209T232920Z-5be5a609.md
-- **Run API estimate:** $34.453224
-- **Project API estimate:** $408.617859
+- **Run API estimate:** $35.750905
+- **Project API estimate:** $409.915540
 
 **Reason**
 
-Registered the 2022 Medicare Part D prescriber address table. All 1,332,309 records and 84 fields reconstructed to the original CSV digest, with leading-zero ZIP codes and suppression flags preserved. The original remains staged, not published. Verified 24 more 2019 LEHD draft assets, bringing the draft to 252 of 600 originals; 348 remain. No checks failed and no owner action is needed.
+Registered the 2023 and 2024 Medicare Part D prescriber tables. All 2,797,548 provider records reconstructed to the original CSV digests, preserving text ZIP codes and suppression fields. Seven annual tables are now registered; 2019 remains missing. Verified 24 more 2019 LEHD draft assets, bringing the unpublished draft to 276 of 600. Queued publication of the five staged 2020–2024 Medicare originals and parsing of eight 2017 quarterly employment partitions. Neither queued job is counted as complete.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $65.546776.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $64.249095.
 
 **Next action**
 
-Register the 2023 and 2024 Medicare tables as their reconstruction checks finish, reconcile the next LEHD draft receipt, and review the corrected 2016 ACS archive validation.
+Review the Medicare public Release receipt before registering its assets, verify completed quarterly employment partitions, and integrate the 2016 ACS archive once its release parts pass reassembly.
 
 <!-- substancenet-supervisor-status:end -->

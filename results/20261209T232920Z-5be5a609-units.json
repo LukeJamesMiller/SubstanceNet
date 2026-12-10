@@ -665,5 +665,40 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 20,
+    "completed_utc": "2026-12-10T00:39:15.686175+00:00",
+    "status": "continue",
+    "work_category": "integration",
+    "source_rows": [
+      18,
+      35,
+      56
+    ],
+    "detail": "Registered the 2023 and 2024 Medicare Part D prescriber tables. All 2,797,548 provider records reconstructed to the original CSV digests, preserving text ZIP codes and suppression fields. Seven annual tables are now registered; 2019 remains missing. Verified 24 more 2019 LEHD draft assets, bringing the unpublished draft to 276 of 600. Queued publication of the five staged 2020\u20132024 Medicare originals and parsing of eight 2017 quarterly employment partitions. Neither queued job is counted as complete.",
+    "elapsed_seconds": 200.178,
+    "api_calls": 18,
+    "model_cost_usd": 1.2976812,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 500.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 35.7509047,
+      "project_usd": 409.9155401,
+      "remaining_usd": 64.2490953,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
