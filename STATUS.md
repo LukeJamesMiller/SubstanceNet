@@ -80,22 +80,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261209T232920Z-5be5a609
-- **Updated (UTC):** 2026-12-10T00:19:35.068164+00:00
-- **Completed work units:** 13
+- **Updated (UTC):** 2026-12-10T00:21:23.573855+00:00
+- **Completed work units:** 14
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 13 includes this checkpoint. Earlier publication operations: 16.
+- **Ordinary work published:** The normal checked publication for unit 14 includes this checkpoint. Earlier publication operations: 17.
 - **Run report path:** results/20261209T232920Z-5be5a609.md
-- **Run API estimate:** $26.388828
-- **Project API estimate:** $400.553463
+- **Run API estimate:** $27.792360
+- **Project API estimate:** $401.956996
 
 **Reason**
 
-The push to main succeeded. The merge preserved the local HRSA work and both incoming owner commits without rewriting history. Git whitespace and ancestry checks passed, and the archived HTTP response still matches its recorded SHA-256. Q-040 is marked ruled: FBI broker collection is authorized, but no FBI originals were downloaded in this unit. The two verified HRSA originals remain private, and the 2016 ACS archive still awaits validation.
+Registered the Census Bureau’s April 1, 2020 population estimate for 51 state-level and 3,143 county-level records. All 44,716 derived cells reconstructed, including two native X markers. Verified seven payload hashes against both manifests. The 2019 LEHD draft now holds 156 of 600 verified originals totaling 899,536,359 bytes; none are public yet. The 2016 ACS validator rejected an unexpected archive member, so release-part preparation remains pending. Committed as dc253d35.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $73.611172.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $72.207640.
 
 **Next action**
 
-Review the ACS validation result, finish registration of the two HRSA originals, and begin sizing selected FBI archives under Q-040.
+Integrate the completed 2020 Medicare Part D prescriber derivation. Continue CDC WONDER collection and LEHD draft uploads while the FBI broker collection and ACS archive diagnosis run privately.
 
 <!-- substancenet-supervisor-status:end -->

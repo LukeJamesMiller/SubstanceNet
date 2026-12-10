@@ -457,5 +457,41 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 14,
+    "completed_utc": "2026-12-10T00:21:23.573855+00:00",
+    "status": "continue",
+    "work_category": "mixed",
+    "source_rows": [
+      2,
+      46,
+      47,
+      56
+    ],
+    "detail": "Registered the Census Bureau\u2019s April 1, 2020 population estimate for 51 state-level and 3,143 county-level records. All 44,716 derived cells reconstructed, including two native X markers. Verified seven payload hashes against both manifests. The 2019 LEHD draft now holds 156 of 600 verified originals totaling 899,536,359 bytes; none are public yet. The 2016 ACS validator rejected an unexpected archive member, so release-part preparation remains pending. Committed as dc253d35.",
+    "elapsed_seconds": 106.507,
+    "api_calls": 24,
+    "model_cost_usd": 1.4035326000000001,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 500.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 27.7923602,
+      "project_usd": 401.9569956,
+      "remaining_usd": 72.2076398,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
