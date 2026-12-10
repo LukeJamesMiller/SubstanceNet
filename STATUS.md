@@ -144,22 +144,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T035626Z-e35f6cf5
-- **Updated (UTC):** 2026-12-10T04:45:44.115507+00:00
-- **Completed work units:** 21
+- **Updated (UTC):** 2026-12-10T04:47:31.855135+00:00
+- **Completed work units:** 22
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 21 includes this checkpoint. Earlier publication operations: 21.
+- **Ordinary work published:** The normal checked publication for unit 22 includes this checkpoint. Earlier publication operations: 22.
 - **Run report path:** results/20261210T035626Z-e35f6cf5.md
-- **Run API estimate:** $29.110944
-- **Project API estimate:** $544.258789
+- **Run API estimate:** $30.402752
+- **Project API estimate:** $545.550597
 
 **Reason**
 
-Registered the Q2–Q4 2024 CMS iQIES originals in commit 54fa0e10. Signed-out GitHub metadata matched all three asset identities, sizes and hashes. Four derived tables preserve 117,988 native address records. Row 29 now has nine consecutive iQIES quarters from Q4 2023 through Q4 2025; the separate QIES products remain in progress. No owner action is required.
+Registered 64 additional 2020–2024 ACS Detailed Tables in commit d9474fb0. They add 101,714 county records containing 2,050,163 estimates and 2,050,163 margins of error. Source reconstruction and candidate hash checks passed. The edition now has 220 of 1,199 tables registered; 979 remain. No owner action is required.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $70.163601.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $69.597248.
 
 **Next action**
 
-Review the finished batch of 64 ACS county tables for registration while the private CMS job prepares missing QIES quarters.
+Review and register the final 300 reconstructed 2018 LEHD originals, then the repaired 2018–2020 FBI arrest tables. The next 64 ACS tables and first 300 published 2019 LEHD originals are queued for private parsing.
 
 <!-- substancenet-supervisor-status:end -->
