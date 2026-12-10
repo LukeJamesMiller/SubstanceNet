@@ -1446,5 +1446,38 @@
       "run_reserved_usd": 0.738275,
       "project_reserved_usd": 0.738275
     }
+  },
+  {
+    "unit": 44,
+    "completed_utc": "2026-12-10T05:31:10.328528+00:00",
+    "status": "continue",
+    "work_category": "validation",
+    "source_rows": [
+      56
+    ],
+    "detail": "Reclaimed 5,786,804,224 allocated bytes by removing 600 redundant 2019 LEHD originals and 1,315 duplicate Parquet parts after verifying their published copies. All 600 private reconstruction receipts remain. Remote-only validation passed after removal. Committed the receipts and progress update in 0a9352ed4.",
+    "elapsed_seconds": 74.743,
+    "api_calls": 11,
+    "model_cost_usd": 1.1554653000000001,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 650.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 56.9868574,
+      "project_usd": 572.134702,
+      "remaining_usd": 43.0131426,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

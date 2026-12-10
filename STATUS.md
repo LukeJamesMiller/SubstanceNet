@@ -144,22 +144,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T035626Z-e35f6cf5
-- **Updated (UTC):** 2026-12-10T05:29:50.689990+00:00
-- **Completed work units:** 43
+- **Updated (UTC):** 2026-12-10T05:31:10.328528+00:00
+- **Completed work units:** 44
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 43 includes this checkpoint. Earlier publication operations: 43.
+- **Ordinary work published:** The normal checked publication for unit 44 includes this checkpoint. Earlier publication operations: 44.
 - **Run report path:** results/20261210T035626Z-e35f6cf5.md
-- **Run API estimate:** $55.831392
-- **Project API estimate:** $570.979237
+- **Run API estimate:** $56.986857
+- **Project API estimate:** $572.134702
 
 **Reason**
 
-Verified all 600 public 2019 LEHD originals (2,908,984,390 bytes) against their recorded asset IDs, URLs, sizes and SHA-256 digests. All 600 passed validation with empty local staging. The verification receipt matches both snapshot indexes and was committed in 7e03582d4. No files were deleted. Separately queued offline parsing and registration checks for six staged 2022–2023 FBI incident archives.
+Reclaimed 5,786,804,224 allocated bytes by removing 600 redundant 2019 LEHD originals and 1,315 duplicate Parquet parts after verifying their published copies. All 600 private reconstruction receipts remain. Remote-only validation passed after removal. Committed the receipts and progress update in 0a9352ed4.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $43.430333.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $43.013143.
 
 **Next action**
 
-After confirming the verification receipt is published, reclaim redundant 2019 LEHD processing copies. Review the next completed ACS or FBI batch independently.
+Review the queued upload of the remaining 85 assets for the 2020 LEHD draft. Verify all 600 assets before publication. Integrate completed independent batches in the meantime.
 
 <!-- substancenet-supervisor-status:end -->
