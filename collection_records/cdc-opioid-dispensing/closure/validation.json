@@ -1,0 +1,106 @@
+{
+  "manifest_files": 18,
+  "snapshot_sidecars": 5,
+  "archives": {
+    "2017": {
+      "observations": 2955,
+      "states_including_dc": 51,
+      "identifier_lengths": {
+        "5": 2670,
+        "4": 285
+      },
+      "nonnumeric_markers": {},
+      "caption": "",
+      "page_metadata": {
+        "cdc:last_updated": "December 7, 2020",
+        "cdc:last_reviewed": "December 7, 2020",
+        "DC.date": "2022-10-19T01:04:56Z",
+        "cdc:last_published": "2024-04-23T19:14:33Z"
+      }
+    },
+    "2018": {
+      "observations": 2881,
+      "states_including_dc": 51,
+      "identifier_lengths": {
+        "5": 2601,
+        "4": 280
+      },
+      "nonnumeric_markers": {},
+      "caption": "U.S. County Prescribing Rates, 2018",
+      "page_metadata": {
+        "cdc:last_updated": "December 7, 2020",
+        "cdc:last_reviewed": "December 7, 2020",
+        "DC.date": "2022-10-19T01:04:59Z",
+        "cdc:last_published": "2024-04-23T19:13:51Z"
+      }
+    }
+  },
+  "predecessor_candidates": {
+    "2014": {
+      "observations": 3143,
+      "states_including_dc": 51,
+      "identifier_lengths": {
+        "5": 3143
+      },
+      "nonnumeric_markers": {
+        "\u2013": 183
+      },
+      "caption": "",
+      "page_metadata": {
+        "cdc:last_updated": "December 7, 2020",
+        "cdc:last_reviewed": "December 7, 2020",
+        "DC.date": "2022-10-19T01:05:03Z",
+        "cdc:last_published": "2024-04-23T19:16:11Z"
+      }
+    },
+    "2015": {
+      "observations": 3143,
+      "states_including_dc": 51,
+      "identifier_lengths": {
+        "5": 3143
+      },
+      "nonnumeric_markers": {
+        "\u2013": 180
+      },
+      "caption": "",
+      "page_metadata": {
+        "cdc:last_updated": "December 7, 2020",
+        "cdc:last_reviewed": "December 7, 2020",
+        "DC.date": "2022-10-19T01:05:38Z",
+        "cdc:last_published": "2024-04-23T19:15:44Z"
+      }
+    },
+    "2016": {
+      "observations": 3143,
+      "states_including_dc": 51,
+      "identifier_lengths": {
+        "5": 3143
+      },
+      "nonnumeric_markers": {
+        "\u2013": 181
+      },
+      "caption": "",
+      "page_metadata": {
+        "cdc:last_updated": "December 7, 2020",
+        "cdc:last_reviewed": "December 7, 2020",
+        "DC.date": "2022-10-19T01:05:03Z",
+        "cdc:last_published": "2024-04-23T19:15:17Z"
+      }
+    }
+  },
+  "current": {
+    "county_years": {
+      "2019": 3144,
+      "2020": 3144,
+      "2021": 3144,
+      "2022": 3144,
+      "2023": 3144,
+      "2024": 3144
+    },
+    "unavailable": {
+      "opioid_dispensing_rate": 356,
+      "Opioid Dispensing Rate (per 100 persons)": 356
+    },
+    "derived_cells": 37728
+  }
+}
