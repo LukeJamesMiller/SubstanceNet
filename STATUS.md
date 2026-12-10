@@ -138,22 +138,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T035626Z-e35f6cf5
-- **Updated (UTC):** 2026-12-10T04:24:49.052948+00:00
-- **Completed work units:** 11
+- **Updated (UTC):** 2026-12-10T04:25:52.917813+00:00
+- **Completed work units:** 12
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 11 includes this checkpoint. Earlier publication operations: 11.
+- **Ordinary work published:** The normal checked publication for unit 12 includes this checkpoint. Earlier publication operations: 12.
 - **Run report path:** results/20261210T035626Z-e35f6cf5.md
-- **Run API estimate:** $16.154872
-- **Project API estimate:** $531.302717
+- **Run API estimate:** $17.523093
+- **Project API estimate:** $532.670937
 
 **Reason**
 
-Registered four public CMS iQIES originals for Q1 2024 and Q1–Q3 2025: 182,925,521 bytes and 176,766 native address records in eight derived parts. All 28 integration paths passed pre-copy and post-copy checks. Q2 2024 remains on a private draft: its size and digest match the original, but GitHub replaced spaces in the asset name with periods. Q3 and Q4 2024 remain staged locally. No owner action is required.
+Registered 23 CDC WONDER exports containing 144,532 county-month records. Monthly cocaine mortality coverage now runs from January 2018 through October 2023. The checks preserved all 22,902 suppressed death cells and 119,336 CDC-released zeros in this batch. The row index verified 1,152 files. Overall, 491 of 531 planned exports are registered; 371 registered monthly exports still need derived tables. No owner action is required.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $83.845128.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $81.751812.
 
 **Next action**
 
-Review the filename-mapping fix, resume the existing Q2 2024 draft without reuploading, and publish the two remaining staged quarters after verification. Continue independent production meanwhile.
+The paced collector is queued for the remaining 13 cocaine exports, covering November 2023 through December 2025. Review the completed row 8 January 2017 baseline investigation while it runs.
 
 <!-- substancenet-supervisor-status:end -->
