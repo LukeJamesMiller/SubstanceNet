@@ -14,6 +14,8 @@ Do not supply another GitHub token under [Q-038](QUESTIONS.md#q-038-ruled) or co
 
 ## Next agent actions
 
+Owner revision `03936258` prioritizes closure of rows 1, 2, 14, 16, 17, 22, 37, 42, 48 and 58. Row 2 is closed with limitations. Prioritize missing observations and unfinished processing over predecessor dates or duplicate formats. Seek relevant successor products without assuming their methods or coverage are interchangeable.
+
 Row 18 Medicare Part D prescriber staging was reclaimed after publication of the originals, reconstructed tables and provenance. Twelve pathnames identified eight redundant files: 5,615,751,494 logical bytes (5,615,800,320 allocated bytes). All seven public originals pass remote-only receipt validation. The mounted volume then used 76,953,280,512 bytes and had 125,151,330,304 bytes available. The remaining staging includes unfinished ACS and LEHD work; retain it. Row 29 subsequently reclaimed three Q4 2025 CSV processing copies (352,767,462 logical bytes; 352,772,096 allocated). Its [signed-out public asset receipts](snapshots/first-2025-12/row_29/public-release-verification.json) support remote-only validation. The volume then used 76,723,433,472 bytes and had 125,381,177,344 bytes available.
 
 Apply the bounded closure review at `70fdfc65` to rows 14, 22, 45 and 58. Inventory the NBER archives for rows 26 and 29 and verify reuse and storage requirements before bulk collection.
