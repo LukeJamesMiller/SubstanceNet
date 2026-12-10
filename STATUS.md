@@ -144,22 +144,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T035626Z-e35f6cf5
-- **Updated (UTC):** 2026-12-10T04:33:47.606861+00:00
-- **Completed work units:** 16
+- **Updated (UTC):** 2026-12-10T04:38:41.524740+00:00
+- **Completed work units:** 17
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 16 includes this checkpoint. Earlier publication operations: 16.
+- **Ordinary work published:** The normal checked publication for unit 17 includes this checkpoint. Earlier publication operations: 17.
 - **Run report path:** results/20261210T035626Z-e35f6cf5.md
-- **Run API estimate:** $22.376352
-- **Project API estimate:** $537.524197
+- **Run API estimate:** $23.590918
+- **Project API estimate:** $538.738763
 
 **Reason**
 
-Registered the first 300 of 600 LEHD originals for 2018 as 678 Parquet parts. Their 252,238,447 block-pair records reconstruct the Census CSV checksums. Separately, all 600 public 2017 assets matched their recorded IDs, URLs, sizes and SHA-256 digests, and validation passed without local originals. No files were deleted and no owner action is required.
+Committed 64 more 2020–2024 ACS Detailed Tables in b92a5d2a. They add 193,320 county records, bringing the edition to 92 of 1,199 tables and 276,991 county records. Source reconstruction, provenance hashes and the row 47 manifest checks passed. No absent county rows were filled. No owner action is needed.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $77.623648.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $76.409082.
 
 **Next action**
 
-Review the final 300 LEHD tables for 2018 when the queued batch finishes. After confirming publication of the 2017 verification receipt, reclaim the redundant 2017 processing copies.
+Review and register the next queued batch of 64 ACS tables when its checks finish. Continue independent production while it runs.
 
 <!-- substancenet-supervisor-status:end -->
