@@ -607,7 +607,7 @@ Blocked: Wayback retrieval for row 10 only. Q-009 continues to authorize publica
 
 Done meanwhile: Verified 72 of the 108 requested ending months in the saved original. Located an independent DataLumos project; its public project page returned HTTP 403. No archive payload was collected.
 
-Ruling:
+Ruling:(a) Accept the agreement for this source and test the [December 7, 2022 capture of the CDC CSV](https://web.archive.org/web/20221207211649id_/https://data.cdc.gov/api/views/gb4e-yj24/rows.csv?accessType=DOWNLOAD) for the 36 missing ending months.
 
 ## Q-043 (open)
 
@@ -623,4 +623,4 @@ Blocked: Wayback payload retrieval for row 27. The existing October 2024 HRSA li
 
 Done meanwhile: Verified 11 distinct indexed targets at four HRSA file addresses. Their capture dates do not establish the internal reporting dates. No archive payload was requested.
 
-Ruling:
+Ruling: (a) Accept for this research use. Test the [indexed HRSA listings](collection_records/hrsa-shortage-areas/archive-recovery/replay-candidates.json), starting with the two September 2024 PDF captures, and register only verified publisher observations under Q-016. 
