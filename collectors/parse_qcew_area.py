@@ -160,7 +160,6 @@ def run(label, private_output=None, prior_parts=(), verified=None, wide=False, r
     if private_output is not None:
         destination = private_output.resolve()
         assert not destination.is_relative_to(SNAPSHOTS.parent.resolve())
-        destination.mkdir(parents=True, exist_ok=False)
     manifest = json.loads((directory/'manifest.json').read_bytes())
     layout,receipt = quantities()
     for release,entry in sorted(manifest['external_originals'].items()):
@@ -182,6 +181,9 @@ def run(label, private_output=None, prior_parts=(), verified=None, wide=False, r
             pending = inventory[len(previous):]
             if not pending:
                 continue
+            # Create a partition only when the archive has pending members.
+            if private_output is not None:
+                destination.mkdir(parents=True, exist_ok=False)
             verified_identity(path, entry['sha256'], verified if verified is not None else {})
             names,size = [],0
             for info in pending:
