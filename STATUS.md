@@ -104,22 +104,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T013227Z-766e1203
-- **Updated (UTC):** 2026-12-10T02:00:27.997484+00:00
-- **Completed work units:** 14
+- **Updated (UTC):** 2026-12-10T02:01:49.149553+00:00
+- **Completed work units:** 15
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 14 includes this checkpoint. Earlier publication operations: 13.
+- **Ordinary work published:** The normal checked publication for unit 15 includes this checkpoint. Earlier publication operations: 14.
 - **Run report path:** results/20261210T013227Z-766e1203.md
-- **Run API estimate:** $17.100716
-- **Project API estimate:** $452.620939
+- **Run API estimate:** $18.322167
+- **Project API estimate:** $453.842389
 
 **Reason**
 
-Closed rows 21 and 39 as Complete with limitations. DEA lists no approved annual NFLIS-Drug ZIP after observation year 2022. Census county SNAP recipient counts end in July 2023; July 2024 and July 2025 remain absent. No substitute values were used. Of 55 selected sources, 15 are Complete, 20 Complete with limitations, 19 In progress and 1 Blocked. For row 4, 25 registered HUD quarter profiles passed the reuse check; 11 additional quarters are staged but not yet parsed or registered. No action is required from Luke for this batch.
+Registered the final ten Census LEHD workplace groups for 2020: 120 staged originals, 549,372,374 compressed bytes, and 90,536,923 native block-pair records. All 600 inventoried 2020 originals passed the offline size and SHA-256 preflight. None is public yet. Across 2017–2020, 2,400 originals are staged and 1,800 are published. No owner action is required.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $47.379061.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $45.966721.
 
 **Next action**
 
-Parse and verify the 11 staged HUD quarters from 2023 Q1 through 2025 Q3 when a production slot opens. Meanwhile, review the completed 2024 FBI arrest parser and its reconstruction receipts.
+Start the bounded 2020 LEHD draft upload when a command slot opens, then stage 2021 workplace groups. Review the incremental HUD parsing and ACS draft-publication checks as they finish.
 
 <!-- substancenet-supervisor-status:end -->

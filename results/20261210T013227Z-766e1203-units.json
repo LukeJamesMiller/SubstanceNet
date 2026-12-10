@@ -473,5 +473,40 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 15,
+    "completed_utc": "2026-12-10T02:01:49.149553+00:00",
+    "status": "continue",
+    "work_category": "integration",
+    "source_rows": [
+      4,
+      47,
+      56
+    ],
+    "detail": "Registered the final ten Census LEHD workplace groups for 2020: 120 staged originals, 549,372,374 compressed bytes, and 90,536,923 native block-pair records. All 600 inventoried 2020 originals passed the offline size and SHA-256 preflight. None is public yet. Across 2017\u20132020, 2,400 originals are staged and 1,800 are published. No owner action is required.",
+    "elapsed_seconds": 78.051,
+    "api_calls": 13,
+    "model_cost_usd": 1.2214507000000001,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 500.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 18.3221667,
+      "project_usd": 453.8423892,
+      "remaining_usd": 45.96672079999998,
+      "run_reserved_usd": 0.19089,
+      "project_reserved_usd": 0.19089
+    }
   }
 ]
