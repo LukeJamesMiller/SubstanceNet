@@ -80,22 +80,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261209T232920Z-5be5a609
-- **Updated (UTC):** 2026-12-10T00:10:58.138446+00:00
-- **Completed work units:** 10
+- **Updated (UTC):** 2026-12-10T00:14:01.010217+00:00
+- **Completed work units:** 11
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 10 includes this checkpoint. Earlier publication operations: 12.
+- **Ordinary work published:** The normal checked publication for unit 11 includes this checkpoint. Earlier publication operations: 13.
 - **Run report path:** results/20261209T232920Z-5be5a609.md
-- **Run API estimate:** $20.601338
-- **Project API estimate:** $394.765973
+- **Run API estimate:** $22.446867
+- **Project API estimate:** $396.611503
 
 **Reason**
 
-Verified 24 additional LEHD originals on the 2019 GitHub draft. The draft now holds 108 of 600 staged originals (756,166,094 bytes). Every size and SHA-256 digest matched its staging record, and all 84 prior asset entries were unchanged. None of the 108 draft assets is published. The receipt and progress updates were committed in 00eb5e99.
+Reconciled all 329 registered Census county population originals to 595 derived files. The sidecar and manifest hashes agreed, and every expected joint demographic partition was present. One coverage gap remains: the separate Vintage 2020 national totals file with the April 1, 2020 estimate is not registered. No data were downloaded or compared across releases. Committed in 917eea6c.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $79.398662.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $77.553133.
 
 **Next action**
 
-Review the next 24-asset transfer when its receipt is available. Continue independent collection while the 2019 draft is incomplete.
+Collect and validate co-est2020.csv through the approved Census bulk route after the active ACS transfer releases the shared host. No owner action is needed.
 
 <!-- substancenet-supervisor-status:end -->
