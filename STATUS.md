@@ -18,6 +18,8 @@ Do not supply another GitHub token under [Q-038](QUESTIONS.md#q-038-ruled) or co
 
 ## Next agent actions
 
+Row 56: [2017 storage receipt](collection_records/lehd/reclaimed-2017-tables.json). Removed 1,293 duplicate Parquet parts from four finished jobs after matching their sizes, SHA-256 hashes and Git blob identities to published revision `6f255bda`. All 598 private reconstruction receipts remain. This released 2,813,448,192 allocated bytes. The volume used 70,239,649,792 bytes with 131,864,961,024 available. No original was removed. The 2018 parser continues independently.
+
 Row 47: the first 28 of 1,199 Detailed Tables for 2020–2024 are registered. Their 83,671 county records contain 1,623,259 estimates and 1,613,593 margins of error. Two tables publish no county rows. The [parser handoff](collection_records/acs-summary-file/ACS_2024_HANDOFF.md) explains the 3,222-code county roster and literal marker counts. No missing rows were filled. Continue with the next 64 tables; retain the three original processing copies.
 
 Row 28: five point-in-time inventories now cover dates in 2021–2025. No continuous coverage is implied. Check remaining leads for 2017–2020. No processing copy was reclaimed; the volume used 72,073,752,576 bytes with 130,030,858,240 available.
@@ -26,7 +28,7 @@ Row 46: the 2021 and 2022 national Arrest Master Files are registered. Eight mem
 
 Row 29: Four iQIES originals for Q1 2024 and Q1–Q3 2025 are now public and registered (182,925,521 bytes). Eight derived parts reconstruct 176,766 native address records and 19,765,452 cells. Together with Q4 2023 and the three Q4 2025 products, row 29 now has eight registered originals. The Q2 2024 draft upload stopped at the asset identity check. A read-only check matched its 14,070,843 bytes, digest, tag and revision: GitHub replaced spaces in the asset filename with periods. It is not public. Preserve the original filename separately from the remote asset name and resume the existing draft. Q3 and Q4 2024 remain staged locally. No new CMS download or owner action is required.
 
-Row 56: all 600 published 2017 LEHD originals now have reconstructed tables. The 1,295 Parquet parts retain 468,073,719 native block-pair records. Parsing is queued for the first 300 published 2018 originals. Verify permanent storage of the 2017 tables before reclaiming processing copies. No action is due from Luke.
+Row 56: all 600 published 2017 LEHD originals now have reconstructed tables. The 1,295 Parquet parts retain 468,073,719 native block-pair records. Parsing is queued for the first 300 published 2018 originals. Before reclaiming the 2017 compressed originals, check that validators support their remote-only use. No action is due from Luke.
 
 Row 35: verified 116 redundant 2023 files against published Git objects at `ff46eb66`. Removed only those copies, releasing 511,840,256 allocated bytes. All 58 private receipts remain. The volume used 70,006,505,472 bytes with 132,098,105,344 available. Row 47: the [2020–2024 ACS release](https://github.com/LukeJamesMiller/SubstanceNet/releases/tag/first-2025-12-acs-summary-2024) holds three originals in nine assets (12,467,131,251 bytes). Signed-out range and digest checks passed for all nine. Parse the county tables before reclaiming staging.
 
