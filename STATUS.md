@@ -102,22 +102,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T013227Z-766e1203
-- **Updated (UTC):** 2026-12-10T01:44:21.389338+00:00
-- **Completed work units:** 6
+- **Updated (UTC):** 2026-12-10T01:46:05.547290+00:00
+- **Completed work units:** 7
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 6 includes this checkpoint. Earlier publication operations: 5.
+- **Ordinary work published:** The normal checked publication for unit 7 includes this checkpoint. Earlier publication operations: 6.
 - **Run report path:** results/20261210T013227Z-766e1203.md
-- **Run API estimate:** $7.915739
-- **Project API estimate:** $443.435962
+- **Run API estimate:** $9.025002
+- **Project API estimate:** $444.545224
 
 **Reason**
 
-Published and registered all 600 inventoried 2019 LEHD originals: 2,908,984,390 compressed bytes covering 50 workplace jurisdictions. The published asset URLs, sizes and SHA-256 digests matched staging. The snapshot now contains 1,800 public LEHD originals for 2017–2019. Native block-pair parsing remains unfinished.
+Registered the 6,769,619,378-byte 2012–2016 ACS national non-tract archive in staging. Structural checks identified 12,932 canonical files and confirmed that the auxiliary chip9.acs member matches the Wyoming sequence 0001 margin-of-error file. All four release parts rejoin to the original SHA-256. The upload did not start because production slots were full; no row 47 asset is public yet. No owner action is required.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $56.564038.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $55.454776.
 
 **Next action**
 
-Review and integrate completed private production results. The next four 2020 LEHD workplace groups have been queued for staging and checksum verification.
+Submit the prepared six-asset ACS draft transfer when a slot opens. Verify the remote sizes and digests before publication and snapshot registration. National county-table parsing remains outstanding.
 
 <!-- substancenet-supervisor-status:end -->
