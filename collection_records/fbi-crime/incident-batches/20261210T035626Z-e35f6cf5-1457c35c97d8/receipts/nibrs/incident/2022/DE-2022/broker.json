@@ -1,0 +1,13 @@
+{
+  "destination_host": "cde-prd-data.s3.us-gov-east-1.amazonaws.com",
+  "destination_path": "/nibrs/incident/2022/DE-2022.zip",
+  "headers": {
+    "Content-Length": "1626",
+    "Content-Type": "application/json"
+  },
+  "http_status": 200,
+  "method": "GET",
+  "request_start_utc": "2026-12-10T05:27:39.483781+00:00",
+  "signed_query": "[WITHHELD SIGNED QUERY]",
+  "unsigned_broker_request": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=nibrs%2Fincident%2F2022%2FDE-2022.zip"
+}

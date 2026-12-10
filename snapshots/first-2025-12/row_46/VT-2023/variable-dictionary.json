@@ -1,0 +1,19 @@
+{
+  "est_drug_qty": {
+    "source_name": "est_drug_qty",
+    "definition": "No separate field definition in archive README.",
+    "source_context": "Up to three types of suspected drugs can be recorded for an incident.",
+    "native_fields": [
+      "data_year",
+      "suspected_drug_type_id",
+      "property_id",
+      "est_drug_qty",
+      "drug_measure_type_id",
+      "nibrs_suspected_drug_id"
+    ],
+    "source_drug_member": "VT/NIBRS_SUSPECTED_DRUG.csv",
+    "source_readme_member": "VT/README.md",
+    "unit": "Native code and label from NIBRS_DRUG_MEASURE_TYPE.csv; not standardized.",
+    "notes": "Agency-reported estimate, not a county total. report_date_flag identifies report dates used as incident dates. Blank, zero, and native unit codes remain distinct. No missing values were inferred."
+  }
+}

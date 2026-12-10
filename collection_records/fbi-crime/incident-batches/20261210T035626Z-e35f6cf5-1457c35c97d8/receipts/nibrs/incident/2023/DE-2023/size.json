@@ -1,0 +1,16 @@
+{
+  "destination_host": "cde-prd-data.s3.us-gov-east-1.amazonaws.com",
+  "destination_path": "/nibrs/incident/2023/DE-2023.zip",
+  "headers": {
+    "Content-Length": "1",
+    "Content-Range": "bytes 0-0/4663531",
+    "Content-Type": "application/zip",
+    "Last-Modified": "Fri, 14 Aug 2026 19:31:13 GMT"
+  },
+  "http_status": 206,
+  "method": "GET",
+  "object_bytes": 4663531,
+  "request_range": "bytes=0-0",
+  "request_start_utc": "2026-12-10T05:28:09.750315+00:00",
+  "signed_query": "[WITHHELD SIGNED QUERY]"
+}

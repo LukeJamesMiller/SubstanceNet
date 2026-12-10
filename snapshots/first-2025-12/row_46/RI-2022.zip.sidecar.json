@@ -1,0 +1,33 @@
+{
+  "source_row": 46,
+  "source_name": "FBI Crime Data Explorer",
+  "source_address": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=nibrs%2Fincident%2F2022%2FRI-2022.zip",
+  "request": {
+    "method": "GET",
+    "key": "nibrs/incident/2022/RI-2022.zip",
+    "destination_host": "cde-prd-data.s3.us-gov-east-1.amazonaws.com",
+    "destination_path": "/nibrs/incident/2022/RI-2022.zip",
+    "query": "[WITHHELD SIGNED QUERY]"
+  },
+  "retrieved_utc": "2026-12-10T05:27:55.071949+00:00",
+  "file_name": "RI-2022.zip",
+  "file_bytes": 2999969,
+  "sha256": "c48b01d08b03564a8216a56e2b87fae0ad8f8948e68612135d741a2fab1d51cc",
+  "release": "2022",
+  "status_in_source": "not stated",
+  "terms_file": {
+    "access_test/row_46/research_20261203T022819Z-35c5d659_26c5d9302160/fbi-terms.body": "68e19cf5c405e7cfe8330907ee07cba90e8da57c925fc10d80151ac76192074f",
+    "access_test/row_22/research_20261203T022819Z-35c5d659_13c714513598/evidence/justice-policy.body": "6e0bdc474461049772e6d824980b967d91fd28e5c83f95ff45177b4544322d79",
+    "collection_records/fbi-crime/selector-inventory/FINDINGS.md": "6f82bbbcb008c18e03a81e5bccb31895bb65ceaca9b16575e7804750cf593e9d"
+  },
+  "terms_acceptance": "No agreement accepted; Q-040",
+  "native_geography": "reporting agency",
+  "native_time_step": "incident and reporting month",
+  "coverage_start": "2022",
+  "coverage_end": "2022",
+  "snapshot": "first-2025-12",
+  "collector": "collectors/fbi_broker_batch.py; acquisition job 20261210T035626Z-e35f6cf5-1457c35c97d8",
+  "manual_steps": "None",
+  "notes": "Federal Bureau of Investigation, Uniform Crime Reporting Program, Crime Data Explorer. No FBI endorsement. Reporting labels are not publication dates.",
+  "provenance": "collection_records/fbi-crime/incident-batches/20261210T035626Z-e35f6cf5-1457c35c97d8/receipts/nibrs/incident/2022/RI-2022"
+}
