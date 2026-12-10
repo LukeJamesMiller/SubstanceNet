@@ -887,3 +887,25 @@ Document genuine limitations without treating them as barriers to construction. 
 Do not enforce superseded reconstruction or exhaustive validation requirements as phase gates.
 
 Proceed immediately to implementing the SubstanceNet dataset class. Prioritize functional county-level tabular and graph construction over exhaustive parameter exploration.
+
+
+### Model-free production execution
+
+The coordinator's purpose is to develop and maintain executable workflows, not manually supervise their routine execution.
+
+For each established collection or processing workflow, implement a deterministic program that:
+
+1. Identifies outstanding tasks.
+2. Executes them in bounded concurrent batches.
+3. Performs ordinary validation.
+4. Registers successful results.
+5. Publishes completed work.
+6. Records failures and continues independent tasks.
+
+A successful batch must not require another model decision before subsequent batches execute.
+
+Generate progress reports directly from execution records. Do not use model calls to produce repetitive descriptions, reconcile unchanged inventories, or review successful deterministic checks.
+
+Delegate implementation and debugging to Sol workers. Reserve coordinator reasoning for unresolved exceptions and substantive research decisions.
+
+Prioritize finishing collection and transitioning to construction. Do not undertake a general infrastructure redesign or additional validation framework development.
