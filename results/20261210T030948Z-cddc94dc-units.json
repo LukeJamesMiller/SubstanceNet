@@ -1,0 +1,36 @@
+[
+  {
+    "unit": 1,
+    "completed_utc": "2026-12-10T03:11:28.084480+00:00",
+    "status": "continue",
+    "work_category": "integration",
+    "source_rows": [
+      9,
+      56
+    ],
+    "detail": "Resolved the startup merge without changing owner controls or rulings. Registered 24 CDC WONDER exports covering monthly synthetic opioid deaths other than methadone from January 2018 through December 2021. All 150,816 county-month rows retain CDC\u2019s released values, including 37,323 suppressed cells and 108,657 explicit zeros. Row 9 now has 432 of 491 jobs registered. Recovered receipts for 83 additional 2020 LEHD draft assets, bringing the verified draft to 371 of 600; none is counted as public. Committed the batch at 54262ab3.",
+    "elapsed_seconds": 98.224,
+    "api_calls": 40,
+    "model_cost_usd": 1.7996816,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 650.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 1.7996816,
+      "project_usd": 490.5490406,
+      "remaining_usd": 97.5058584,
+      "run_reserved_usd": 0.6944600000000001,
+      "project_reserved_usd": 0.6944600000000001
+    }
+  }
+]

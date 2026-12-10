@@ -117,20 +117,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T030948Z-cddc94dc
-- **Updated (UTC):** 2026-12-10T03:09:49.851361+00:00
-- **Completed work units:** 0
+- **Updated (UTC):** 2026-12-10T03:11:28.084480+00:00
+- **Completed work units:** 1
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** No publication has been attempted in this run yet.
+- **Ordinary work published:** The normal checked publication for unit 1 includes this checkpoint. Earlier publication operations: 0.
 - **Run report path:** results/20261210T030948Z-cddc94dc.md
-- **Run API estimate:** $0.000000
-- **Project API estimate:** $488.749359
+- **Run API estimate:** $1.799682
+- **Project API estimate:** $490.549041
 
 **Reason**
 
-The manually initiated supervisor run is active.
+Resolved the startup merge without changing owner controls or rulings. Registered 24 CDC WONDER exports covering monthly synthetic opioid deaths other than methadone from January 2018 through December 2021. All 150,816 county-month rows retain CDC’s released values, including 37,323 suppressed cells and 108,657 explicit zeros. Row 9 now has 432 of 491 jobs registered. Recovered receipts for 83 additional 2020 LEHD draft assets, bringing the verified draft to 371 of 600; none is counted as public. Committed the batch at 54262ab3.
+
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $97.505858.
 
 **Next action**
 
-See the project progress below and the current run report.
+Review the resumed 2022–2025 WONDER collection, 2020 LEHD uploads and 2012–2016 ACS parsing. Integrate each verified batch without waiting for unrelated jobs.
 
 <!-- substancenet-supervisor-status:end -->
