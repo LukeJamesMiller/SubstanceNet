@@ -78,24 +78,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 <!-- substancenet-supervisor-status:start -->
 ## Supervisor Status
 
-- **State:** running
+- **State:** failed
 - **Run:** 20261209T232920Z-5be5a609
-- **Updated (UTC):** 2026-12-10T00:34:58.475096+00:00
+- **Updated (UTC):** 2026-12-10T00:42:37.519457+00:00
 - **Completed work units:** 19
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 19 includes this checkpoint. Earlier publication operations: 22.
+- **Ordinary work published:** 23 project publication operation(s) completed. Unfinished changes, if any, remain local.
 - **Run report path:** results/20261209T232920Z-5be5a609.md
-- **Run API estimate:** $34.453224
-- **Project API estimate:** $408.617859
+- **Run API estimate:** $36.964680
+- **Project API estimate:** $411.129316
 
 **Reason**
 
-Registered the 2022 Medicare Part D prescriber address table. All 1,332,309 records and 84 fields reconstructed to the original CSV digest, with leading-zero ZIP codes and suppression flags preserved. The original remains staged, not published. Verified 24 more 2019 LEHD draft assets, bringing the draft to 252 of 600 originals; 348 remain. No checks failed and no owner action is needed.
-
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $65.546776.
+OverrideIntegrityFailure: An unpublished commit edits OVERRIDES.md. Only owner changes fetched from GitHub are accepted.
 
 **Next action**
 
-Register the 2023 and 2024 Medicare tables as their reconstruction checks finish, reconcile the next LEHD draft receipt, and review the corrected 2016 ACS archive validation.
+Resolve or explicitly override the reported blocker, then rerun with --resume-incomplete.
 
 <!-- substancenet-supervisor-status:end -->
