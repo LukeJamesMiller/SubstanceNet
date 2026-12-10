@@ -1,0 +1,5 @@
+# D77 2017 monthly combined export: HTTP 504
+
+The January–June nationwide county drug/alcohol query reached submission in the existing browser collector. Its private receipt records HTTP 504 and `text/html`; `submit-page.txt` contains the gateway error. No TSV arrived before Playwright's 180-second download wait expired. This is not evidence that increasing the browser timeout would fix the export. The existing D77 recovery path requires a complete original with validation-stage provenance and cannot recover this response as a TSV. The successful combined annual receipt remains unchanged.
+
+Q-005 and Q-010 still authorize collection. The next technical step is to support shorter D77 month windows with individual original TSVs and receipt registration under the existing parent task, and to resolve the failed private claim without discarding its evidence or bypassing publisher pacing. The existing month-split helper edits the D176 plan and cannot be used for this D77 repair. Do not retry the unchanged six-month command or assume the same gateway failure occurred on annual siblings. No publisher request or production retry was made in this review.
