@@ -74,22 +74,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261209T232920Z-5be5a609
-- **Updated (UTC):** 2026-12-10T00:05:39.210934+00:00
-- **Completed work units:** 7
+- **Updated (UTC):** 2026-12-10T00:08:27.390164+00:00
+- **Completed work units:** 8
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 7 includes this checkpoint. Earlier publication operations: 8.
+- **Ordinary work published:** The normal checked publication for unit 8 includes this checkpoint. Earlier publication operations: 9.
 - **Run report path:** results/20261209T232920Z-5be5a609.md
-- **Run API estimate:** $16.032852
-- **Project API estimate:** $390.197488
+- **Run API estimate:** $18.209127
+- **Project API estimate:** $392.373762
 
 **Reason**
 
-Unit 7 was published to main. The first push failed because the remote contained a new owner commit. Merge e1eb4d17 preserved both histories without conflict or force-push. Ancestry checks passed, and OVERRIDES.md matched the owner’s revision f03bcd13 byte for byte. After the merge, all 24 new QCEW files matched their manifest hashes, the Census template ZIP matched its digest and passed all 124 entry checks, and all 60 LEHD draft receipts matched staging. The 2019 LEHD release remains unpublished.
+Committed work unit 8 at 0bcbc7fe. NOAA mean temperature now covers all 339,336 study-period county-months; the derived table reconstructed the original exactly. Six final 2024 CDC WONDER heroin exports were registered with all source suppression and explicit zeros preserved, bringing mortality collection to 306 of 371 jobs. All 84 assets on the 2019 LEHD draft matched their staging digests; none is public. Three HUD workbook requests produced no national rent schedule: two returned empty HTTP 202 responses and one returned HTTP 403.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $83.058813.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $81.790873.
 
 **Next action**
 
-Review the historical HRSA health center archive search dispatched under the new owner instruction, then integrate validated CDC WONDER, Census and LEHD results as they become available.
+Review the provisional 2025 WONDER exports and next LEHD draft receipt as they finish. Integrate the FBI inventory, assess whether collection requires broader signed-link authorization, and continue the Census archive transfer. No owner action is required for this batch.
 
 <!-- substancenet-supervisor-status:end -->

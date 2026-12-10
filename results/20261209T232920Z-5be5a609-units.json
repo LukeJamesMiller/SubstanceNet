@@ -251,5 +251,41 @@
       "run_reserved_usd": 0.908335,
       "project_reserved_usd": 0.908335
     }
+  },
+  {
+    "unit": 8,
+    "completed_utc": "2026-12-10T00:08:27.390164+00:00",
+    "status": "continue",
+    "work_category": "mixed",
+    "source_rows": [
+      9,
+      40,
+      56,
+      61
+    ],
+    "detail": "Committed work unit 8 at 0bcbc7fe. NOAA mean temperature now covers all 339,336 study-period county-months; the derived table reconstructed the original exactly. Six final 2024 CDC WONDER heroin exports were registered with all source suppression and explicit zeros preserved, bringing mortality collection to 306 of 371 jobs. All 84 assets on the 2019 LEHD draft matched their staging digests; none is public. Three HUD workbook requests produced no national rent schedule: two returned empty HTTP 202 responses and one returned HTTP 403.",
+    "elapsed_seconds": 166.111,
+    "api_calls": 48,
+    "model_cost_usd": 2.1625963,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 500.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 18.2091268,
+      "project_usd": 392.3737622,
+      "remaining_usd": 81.7908732,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
