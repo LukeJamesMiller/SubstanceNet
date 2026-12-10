@@ -232,5 +232,38 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 8,
+    "completed_utc": "2026-12-10T01:47:49.766803+00:00",
+    "status": "continue",
+    "work_category": "validation",
+    "source_rows": [
+      44
+    ],
+    "detail": "Closed HUD Point-in-Time counts as Complete with limitations in commit bcb3996c. All 3,486 available reports for 2017\u20132025 have reconstructed tables covering 669,020 measure cells. The other 14 roster-derived addresses returned HTTP 404; no missing count was treated as zero. The 2016 local predecessor remains unavailable through the tested routes. No owner action is required.",
+    "elapsed_seconds": 101.576,
+    "api_calls": 12,
+    "model_cost_usd": 1.3828744,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 500.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 10.4078761,
+      "project_usd": 445.9280986,
+      "remaining_usd": 54.0719014,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

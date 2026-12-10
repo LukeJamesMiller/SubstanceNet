@@ -102,22 +102,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T013227Z-766e1203
-- **Updated (UTC):** 2026-12-10T01:46:05.547290+00:00
-- **Completed work units:** 7
+- **Updated (UTC):** 2026-12-10T01:47:49.766803+00:00
+- **Completed work units:** 8
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 7 includes this checkpoint. Earlier publication operations: 6.
+- **Ordinary work published:** The normal checked publication for unit 8 includes this checkpoint. Earlier publication operations: 7.
 - **Run report path:** results/20261210T013227Z-766e1203.md
-- **Run API estimate:** $9.025002
-- **Project API estimate:** $444.545224
+- **Run API estimate:** $10.407876
+- **Project API estimate:** $445.928099
 
 **Reason**
 
-Registered the 6,769,619,378-byte 2012–2016 ACS national non-tract archive in staging. Structural checks identified 12,932 canonical files and confirmed that the auxiliary chip9.acs member matches the Wyoming sequence 0001 margin-of-error file. All four release parts rejoin to the original SHA-256. The upload did not start because production slots were full; no row 47 asset is public yet. No owner action is required.
+Closed HUD Point-in-Time counts as Complete with limitations in commit bcb3996c. All 3,486 available reports for 2017–2025 have reconstructed tables covering 669,020 measure cells. The other 14 roster-derived addresses returned HTTP 404; no missing count was treated as zero. The 2016 local predecessor remains unavailable through the tested routes. No owner action is required.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $55.454776.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $54.071901.
 
 **Next action**
 
-Submit the prepared six-asset ACS draft transfer when a slot opens. Verify the remote sizes and digests before publication and snapshot registration. National county-table parsing remains outstanding.
+Review and integrate finished private production batches. Start the prepared 2016 ACS Summary File draft transfer when a command slot opens.
 
 <!-- substancenet-supervisor-status:end -->
