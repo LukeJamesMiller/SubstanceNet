@@ -144,22 +144,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T035626Z-e35f6cf5
-- **Updated (UTC):** 2026-12-10T05:35:40.601308+00:00
-- **Completed work units:** 48
+- **Updated (UTC):** 2026-12-10T05:37:12.679008+00:00
+- **Completed work units:** 49
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 48 includes this checkpoint. Earlier publication operations: 48.
+- **Ordinary work published:** The normal checked publication for unit 49 includes this checkpoint. Earlier publication operations: 49.
 - **Run report path:** results/20261210T035626Z-e35f6cf5.md
-- **Run API estimate:** $62.582713
-- **Project API estimate:** $577.730557
+- **Run API estimate:** $64.066959
+- **Project API estimate:** $579.214804
 
 **Reason**
 
-Verified four CMS Provider of Services QIES extracts: Q4 2017, Q4 2018, Q1 2019 and Q2 2019. The original sizes and SHA-256 hashes matched the release plan, and all 37 prepared files passed digest checks. The 16 derived parts preserve 586,163 native address records and 277,255,099 cells. These four quarters are staged, not public; the registered total remains 13 originals. Committed the preflight receipt in 914a7698a. Independently queued 64 ACS county tables beginning at B25039.
+Registered six FBI incident archives for Delaware, Rhode Island and Vermont covering 2022–2023. The derived tables reconstruct all 19,120 suspected-drug records in source order, preserving native units and reporting flags. All 59 installed file hashes matched the integration plan, and both snapshot indexes agreed. Commit: 998c0356c. Row 46 now has 17 of 437 study-period archives registered; 420 incident archives remain.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $37.004097.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $35.478641.
 
 **Next action**
 
-Stage the four CMS drafts when the LEHD upload releases the shared GitHub hosts. Verify server sizes and digests before publication. Review the ACS batch when it finishes.
+Review and register the 24 staged CDC WONDER psychostimulant exports for 2022–2025. Parse the six queued FBI archives for 2020–2021 after their acquisition receipts pass verification.
 
 <!-- substancenet-supervisor-status:end -->
