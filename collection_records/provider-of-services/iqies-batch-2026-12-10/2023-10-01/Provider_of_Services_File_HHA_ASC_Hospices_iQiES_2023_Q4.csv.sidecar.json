@@ -1,0 +1,49 @@
+{
+  "catalog_evidence": "access_test/row_29/research_20261203T022819Z-35c5d659_c5757f3d645f/evidence/iqies-first-resources.json",
+  "cms_resource_title": "POS File - iQIES -  HHA, ASC, and Hospice Providers Q4 2023",
+  "collector": {
+    "commit": "21c4c6464b7ba30fc8c07c41b3118444f9569ff7",
+    "path": "collectors/cms_iqies_batch.py"
+  },
+  "coverage_end": "2023-12-31",
+  "coverage_start": "2023-10-01",
+  "file_bytes": 13212378,
+  "file_name": "Provider_of_Services_File_HHA_ASC_Hospices_iQiES_2023_Q4.csv",
+  "manual_steps": "none",
+  "native_geography": "provider address",
+  "native_time_step": "quarterly extract",
+  "notes": "Source: Centers for Medicare & Medicaid Services. No endorsement implied. Catalog intervals label extracts.",
+  "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/first-2025-12-pos-iqies-2023-10-01/Provider_of_Services_File_HHA_ASC_Hospices_iQiES_2023_Q4.csv",
+  "publication_status": "staged only",
+  "release": "iqies 2023-10-01",
+  "request": "GET; no query",
+  "retrieved_utc": "2026-12-10T03:31:02.710048+00:00",
+  "sha256": "c4b309e66c31c8e59bd7064e0e836240423b1025fc0c35d5aa803c10c018feda",
+  "snapshot": "first-2025-12",
+  "source_address": "https://data.cms.gov/sites/default/files/2024-03/dd671b87-e70b-47f2-86e1-efd5c372848f/Provider_of_Services_File_HHA_ASC_Hospices_iQiES_2023_Q4.csv",
+  "source_name": "CMS Provider of Services file",
+  "source_row": 29,
+  "status_in_source": "not stated",
+  "terms_file": [
+    {
+      "accepted": false,
+      "path": "access_test/row_16/evidence/legacy-catalog.txt",
+      "sha256": "65f01ebf4e634d2b81b8f4f178d4d2716a6442a8eacec013efbad22bfdedad78"
+    },
+    {
+      "accepted": false,
+      "path": "access_test/row_16/evidence/api-faq.txt",
+      "sha256": "e252f0c5f8b62d73b3c0929a0264e8c5a4a3cdef0c0ced0be42d70b3d5298153"
+    },
+    {
+      "accepted": false,
+      "path": "access_test/row_16/evidence/works-current.txt",
+      "sha256": "b70ac3de52031e945744df6d12fa064043584fc3d2e74877dec9bdaa992bfa38"
+    },
+    {
+      "accepted": false,
+      "path": "access_test/row_16/evidence/data-robots-final.txt",
+      "sha256": "89c4d30482ff249f0b0ac36f58a58d99059c615da6d4b840d13bca109daf2b5d"
+    }
+  ]
+}

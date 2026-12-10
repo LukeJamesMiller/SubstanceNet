@@ -2,7 +2,7 @@
 
 ## Collection totals
 
-Of 55 selected sources, **15 are Complete, 26 Complete with limitations, 13 In progress, 1 Blocked and 0 Not started**. The [source progress table](collection_records/PROGRESS.md) identifies remaining work and responsibility for every source. The snapshot covers 53 sources, including nine Drive-hosted originals for row 34 and ten for row 35 (nine annual archives and one field layout). Other staged or partial acquisitions are not snapshot files. GitHub Releases hold six ACS originals for 2012–2016 and 2020–2024 in 15 assets, eight Medicare Part D prescriber originals, three registered CMS Provider of Services originals, one newly public iQIES original awaiting registration and all 1,800 inventoried LEHD originals for 2017–2019.
+Of 55 selected sources, **15 are Complete, 26 Complete with limitations, 13 In progress, 1 Blocked and 0 Not started**. The [source progress table](collection_records/PROGRESS.md) identifies remaining work and responsibility for every source. The snapshot covers 53 sources, including nine Drive-hosted originals for row 34 and ten for row 35 (nine annual archives and one field layout). Other staged or partial acquisitions are not snapshot files. GitHub Releases hold six ACS originals for 2012–2016 and 2020–2024 in 15 assets, eight Medicare Part D prescriber originals, four registered CMS Provider of Services originals and one additional public iQIES original awaiting signed-out verification and all 1,800 inventoried LEHD originals for 2017–2019.
 
 ## Action required from Luke
 
@@ -20,7 +20,7 @@ Do not supply another GitHub token under [Q-038](QUESTIONS.md#q-038-ruled) or co
 
 Row 46: the 2021 and 2022 national Arrest Master Files are registered. Eight member tables reconstruct 3,812,209 source lines. Six of 437 study-period data archives are registered. Continue the paced 2018–2020 national batch under Q-040; reporting gaps are not zeros.
 
-Row 29: five iQIES drafts matched their source hashes. The Q4 2023 release passed signed-out verification but is not yet registered. Q1 2024 publication reached the post-publication tag check, which reported “Release tag is missing or inaccessible.” Inspect the existing release and tag before any further action; do not reupload. The three 2025 drafts were not reached. Q-032 applies; no owner action. The row 47 county parser is queued for the published 2020–2024 edition. The processing volume used 71,192,154,112 bytes with 130,912,456,704 available. No storage was reclaimed in this batch.
+Row 29: the Q4 2023 iQIES original and its 38,415 reconstructed address records are registered. The immediate Q1 2024 tag check failed. A later read-only check matched its now-public release, asset digest and pinned tag. Obtain the signed-out receipt before registration. Three 2025 quarters remain on verified drafts. The resumption job was not admitted because production slots were full. No reupload or owner action is needed. The row 47 county parser is queued for the published 2020–2024 edition. The processing volume used 71,192,154,112 bytes with 130,912,456,704 available. No storage was reclaimed in this batch.
 
 Row 56: 338 of 600 published 2017 originals now have reconstructed tables. The additions cover 124,230,520 native block-pair records in 192 originals. The remaining 262 are queued for parsing. No new original was downloaded.
 
@@ -28,7 +28,7 @@ Row 35: verified 116 redundant 2023 files against published Git objects at `ff46
 
 Row 43: the [2016–2020 HUD CHAS archive](collection_records/hud-chas/archive-recovery/q044/IMPORT.md) adds 24 county tables, each covering 3,221 areas. The first parser stopped on cached formula strings; preserving the cached labels fixed the workbook read. A private validation fixture initially lacked the end month. The corrected fixture and production row index passed. The undated eGIS layer was not changed. Seek the remaining selector-listed county windows through new permitted routes only.
 
-Row 29: eight iQIES originals are staged, not registered as public. Five draft uploads are queued under Q-032. No duplicate download or owner action is needed. Row 8 has an independent federal GIS baseline search; row 28 has a recovery batch for indexed 2023 and 2024 site files. No new coverage claimed for these jobs. This unit reclaimed no storage. The processing volume used 70,969,954,304 bytes with 131,134,656,512 available.
+Row 29: of eight staged iQIES originals, one is registered, one is public awaiting signed-out verification, three are on verified drafts and three await draft transfer under Q-032. No duplicate download or owner action is needed. Row 8 has an independent federal GIS baseline search; row 28 has a recovery batch for indexed 2023 and 2024 site files. No new coverage claimed for these jobs. This unit reclaimed no storage. The processing volume used 70,969,954,304 bytes with 131,134,656,512 available.
 
 Row 47: the three 2012–2016 ACS originals and all 6,344 county sequence pairs are on permanent storage. [Reclamation receipt](collection_records/acs-summary-file/reclaimed-2016.json): nine redundant files released 13,614,206,976 allocated bytes. The processing volume used 70,352,527,360 bytes with 131,752,083,456 available. Continue missing study-period editions. Eleven staged originals from other editions were not removed.
 
