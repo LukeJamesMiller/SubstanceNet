@@ -1,6 +1,6 @@
 # Questions
 
-[Q-040](#q-040-open) is open. The ruled entries below retain Luke’s rulings verbatim. The full records preserve the original alternatives, recommendations, evidence and action dates. Historical file links in rulings identify the handoffs as supplied; see [current handoff locations](docs/history/paths.json).
+No questions are open. The ruled entries below retain Luke’s rulings verbatim. The full records preserve the original alternatives, recommendations, evidence and action dates. Historical file links in rulings identify the handoffs as supplied; see [current handoff locations](docs/history/paths.json).
 
 ## Q-001 (ruled)
 
@@ -557,7 +557,7 @@ CDC guidance that contradicts this interpretation back to me.
 
 Acted on: 2026-12-09, b0ab0f3e.
 
-## Q-040 (open)
+## Q-040 (ruled)
 
 Asked: 2026-12-10
 
@@ -572,3 +572,5 @@ Blocked: Sizing and collecting originals through the signed route. This decision
 Done meanwhile: Verified the two known lengths (41,427,661 bytes combined) and reproduced the inventory. The other 435 sizes are unknown. No broker collection request was made. Other sources continue.
 
 Ruling: (a) Use the official FBI broker to size and retrieve selected whole originals, including a predecessor once verified. Check destination access rules. Keep signed queries in memory only. Record the unsigned broker request, destination host and path, withheld-query label, retrieval time, byte count and digest. Do not use the embedded API key.
+
+Acted on: 2026-12-10, 15f8434a.
