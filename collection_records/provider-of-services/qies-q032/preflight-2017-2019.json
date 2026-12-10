@@ -1,0 +1,148 @@
+{
+  "status": "Staged and reconstructed; not registered or public.",
+  "plan_sha256": "b7631f9d01e0d17cddc71a88e95ca130abd6da15bed0f497e0d80195f6d8496c",
+  "prepared_files_checked": 37,
+  "quarters": [
+    {
+      "file_name": "pos_other_dec17.csv",
+      "source_address": "https://data.cms.gov/sites/default/files/2019-12/pos_other_dec17.csv",
+      "retrieved_utc": "2026-12-10T05:23:22.891027+00:00",
+      "coverage_start": "2017-10-01",
+      "coverage_end": "2017-12-31",
+      "file_bytes": 104560738,
+      "sha256": "2a43fa976b3ba24cc704cd0c728301d713e194f061af5fbbda249f5224a69bad",
+      "cms_catalog_title": "Provider of Services File - Hospital & Non-Hospital Facilities : 2017-12-31",
+      "reconstruction": {
+        "canonical_csv_sha256": "2a43fa976b3ba24cc704cd0c728301d713e194f061af5fbbda249f5224a69bad",
+        "cells": 68164030,
+        "coverage_end": "2017-12-31",
+        "coverage_start": "2017-10-01",
+        "derived_manifest_sha256": "d32a8810fefea77120bf84fc0f58fb943271884e36fbe44b6abf148108021a5b",
+        "encoding": {
+          "contains_utf8_bom": false,
+          "source_decoder": "utf-8-sig",
+          "utf8_invalid_bytes_hex": {},
+          "utf8_valid_non_ascii_characters": 0
+        },
+        "fields": 473,
+        "max_part_bytes": 4859741,
+        "original_bytes": 104560738,
+        "part_bytes": 14927654,
+        "parts": 4,
+        "records": 144110,
+        "source_sha256": "2a43fa976b3ba24cc704cd0c728301d713e194f061af5fbbda249f5224a69bad"
+      }
+    },
+    {
+      "file_name": "POS_OTHER_DEC18.csv",
+      "source_address": "https://data.cms.gov/sites/default/files/2019-12/POS_OTHER_DEC18.csv",
+      "retrieved_utc": "2026-12-10T05:23:43.730566+00:00",
+      "coverage_start": "2018-10-01",
+      "coverage_end": "2018-12-31",
+      "file_bytes": 105755126,
+      "sha256": "7a921601bf33278923ff470a883bd7ab8f1be8277ca6cb9f0bb168a74f63831d",
+      "cms_catalog_title": "Provider of Services File - Hospital & Non-Hospital Facilities : 2018-12-31",
+      "reconstruction": {
+        "canonical_csv_sha256": "2187a3c74622568d06bfdb63365d89602ddacb314cd873354ef92468f883736d",
+        "cells": 69387208,
+        "coverage_end": "2018-12-31",
+        "coverage_start": "2018-10-01",
+        "derived_manifest_sha256": "88191a693f7be7de7a21fb128b6dc3583dfc024562b4e75c46e1a66bdc8e133c",
+        "encoding": {
+          "contains_utf8_bom": false,
+          "interpretation": "ISO-8859-1 reversible byte-to-codepoint mapping; publisher encoding unverified",
+          "source_decoder": "latin-1",
+          "utf8_invalid_bytes_hex": {
+            "83": 2,
+            "86": 7,
+            "98": 14,
+            "a0": 1,
+            "b5": 2
+          },
+          "utf8_valid_non_ascii_characters": 0
+        },
+        "fields": 473,
+        "max_part_bytes": 4678101,
+        "original_bytes": 105755126,
+        "part_bytes": 14595325,
+        "parts": 4,
+        "records": 146696,
+        "source_sha256": "7a921601bf33278923ff470a883bd7ab8f1be8277ca6cb9f0bb168a74f63831d"
+      }
+    },
+    {
+      "file_name": "POS_OTHER_MAR19.csv",
+      "source_address": "https://data.cms.gov/sites/default/files/2019-12/POS_OTHER_MAR19.csv",
+      "retrieved_utc": "2026-12-10T05:24:04.910566+00:00",
+      "coverage_start": "2019-01-01",
+      "coverage_end": "2019-03-31",
+      "file_bytes": 105895876,
+      "sha256": "5f85671160dcb71f88a8ebb73ab574ed46beba99def456ec9c80aca6f7ed4883",
+      "cms_catalog_title": "Provider of Services File - Hospital & Non-Hospital Facilities : 2019-03-31",
+      "reconstruction": {
+        "canonical_csv_sha256": "abbba7a0bb7d1e159f136fc8df76950e1aa635e9a9ea308244d291d95d7f250c",
+        "cells": 69688982,
+        "coverage_end": "2019-03-31",
+        "coverage_start": "2019-01-01",
+        "derived_manifest_sha256": "96e83aee5c2aed835a6205384328dc557a77f210d5e99cee34a1b1ba3865176a",
+        "encoding": {
+          "contains_utf8_bom": false,
+          "interpretation": "ISO-8859-1 reversible byte-to-codepoint mapping; publisher encoding unverified",
+          "source_decoder": "latin-1",
+          "utf8_invalid_bytes_hex": {
+            "83": 2,
+            "86": 6,
+            "98": 13,
+            "a0": 1,
+            "b5": 2
+          },
+          "utf8_valid_non_ascii_characters": 0
+        },
+        "fields": 473,
+        "max_part_bytes": 4593780,
+        "original_bytes": 105895876,
+        "part_bytes": 14327394,
+        "parts": 4,
+        "records": 147334,
+        "source_sha256": "5f85671160dcb71f88a8ebb73ab574ed46beba99def456ec9c80aca6f7ed4883"
+      }
+    },
+    {
+      "file_name": "POS_OTHER_JUN19.csv",
+      "source_address": "https://data.cms.gov/sites/default/files/2019-12/POS_OTHER_JUN19.csv",
+      "retrieved_utc": "2026-12-10T05:24:26.446932+00:00",
+      "coverage_start": "2019-04-01",
+      "coverage_end": "2019-06-30",
+      "file_bytes": 106081743,
+      "sha256": "1eb7f06763eafa3738c803552fd3e1b579c5358fc174f7d2f380ba673ca17f68",
+      "cms_catalog_title": "Provider of Services File - Hospital & Non-Hospital Facilities : 2019-06-30",
+      "reconstruction": {
+        "canonical_csv_sha256": "5e66ef0da9fbfeacc08560ad05d5d4d34800fc5764cbae915999e7672963cc45",
+        "cells": 70014879,
+        "coverage_end": "2019-06-30",
+        "coverage_start": "2019-04-01",
+        "derived_manifest_sha256": "abef55411f6ce81a3a3ecf147ae5c84d016e7720a3e05f3b3e44f558ecd68d6c",
+        "encoding": {
+          "contains_utf8_bom": false,
+          "interpretation": "ISO-8859-1 reversible byte-to-codepoint mapping; publisher encoding unverified",
+          "source_decoder": "latin-1",
+          "utf8_invalid_bytes_hex": {
+            "83": 2,
+            "86": 6,
+            "98": 13,
+            "a0": 1,
+            "b5": 2
+          },
+          "utf8_valid_non_ascii_characters": 0
+        },
+        "fields": 473,
+        "max_part_bytes": 4515942,
+        "original_bytes": 106081743,
+        "part_bytes": 14062391,
+        "parts": 4,
+        "records": 148023,
+        "source_sha256": "1eb7f06763eafa3738c803552fd3e1b579c5358fc174f7d2f380ba673ca17f68"
+      }
+    }
+  ]
+}
