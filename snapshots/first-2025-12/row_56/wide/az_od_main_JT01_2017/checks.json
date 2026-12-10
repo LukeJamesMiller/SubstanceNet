@@ -1,0 +1,61 @@
+{
+  "original": "az_od_main_JT01_2017.csv.gz",
+  "source_sha256": "632d05cc3d81980776e9e725a8f1ee9d2b364c4c062e7bbfa71f8b563da11cc0",
+  "reconstructed_csv_sha256": "3cf35e0351fd8267a3ca10c76bcca4e11f96d293ec4d67ae673f800a01a5e11d",
+  "records": 2282181,
+  "fields": [
+    "w_geocode",
+    "h_geocode",
+    "S000",
+    "SA01",
+    "SA02",
+    "SA03",
+    "SE01",
+    "SE02",
+    "SE03",
+    "SI01",
+    "SI02",
+    "SI03",
+    "createdate"
+  ],
+  "native_geography": "directed census tabulation block pair",
+  "workplace": "az",
+  "year": "2017",
+  "job_type": "JT01",
+  "state_file_part": "main",
+  "parts": [
+    {
+      "file": "part-0000.parquet",
+      "records": 550056,
+      "bytes": 3322955,
+      "sha256": "e8135cfc930c7136f980598b40d3010959eb94466765a91cfba60e6b5e4cbbb8"
+    },
+    {
+      "file": "part-0001.parquet",
+      "records": 550071,
+      "bytes": 3330521,
+      "sha256": "7c67fb5d4427344dee4e52ae894ae528789fe02154b78afbccce7e52ab941620"
+    },
+    {
+      "file": "part-0002.parquet",
+      "records": 550065,
+      "bytes": 3329911,
+      "sha256": "85c2c4b821933fb4fac7b745c1c670b9d9dd55143bdfea441709d81c0ea1d10b"
+    },
+    {
+      "file": "part-0003.parquet",
+      "records": 550043,
+      "bytes": 3130735,
+      "sha256": "61789a1ee0f4986784ac3258e0a8e76198b58527090c84324625713d85f4c716"
+    },
+    {
+      "file": "part-0004.parquet",
+      "records": 81946,
+      "bytes": 413521,
+      "sha256": "97bb644a92fa6412445deba2d940546571374237185c507b7fe21c6aca4e55fc"
+    }
+  ],
+  "suppression_markers": 0,
+  "missing_cells": 0,
+  "parser_sha256": "da46d163d36b3283b27ac5615b895b357aa6de7b6daecc46d069a5a3ee989520"
+}

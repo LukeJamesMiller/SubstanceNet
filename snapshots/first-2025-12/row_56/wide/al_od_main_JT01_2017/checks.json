@@ -1,0 +1,49 @@
+{
+  "original": "al_od_main_JT01_2017.csv.gz",
+  "source_sha256": "4b88ed34620a79bc35745fad8c608f30451e12032b7c70deaafa27eb051dd07d",
+  "reconstructed_csv_sha256": "0cad409b255f5621cfe5e383cc2016b1aaa4d0a021ac51499d74f2948dc56747",
+  "records": 1565042,
+  "fields": [
+    "w_geocode",
+    "h_geocode",
+    "S000",
+    "SA01",
+    "SA02",
+    "SA03",
+    "SE01",
+    "SE02",
+    "SE03",
+    "SI01",
+    "SI02",
+    "SI03",
+    "createdate"
+  ],
+  "native_geography": "directed census tabulation block pair",
+  "workplace": "al",
+  "year": "2017",
+  "job_type": "JT01",
+  "state_file_part": "main",
+  "parts": [
+    {
+      "file": "part-0000.parquet",
+      "records": 550063,
+      "bytes": 3109918,
+      "sha256": "460402786fdea1e8ae862cbf16b332dbc3d9e0c50f793868da9c54410a3677c9"
+    },
+    {
+      "file": "part-0001.parquet",
+      "records": 550065,
+      "bytes": 3096876,
+      "sha256": "fcac7601a628efc5ad0c4603b1303084feccba2f0c55652bebdb4e469d01b0cb"
+    },
+    {
+      "file": "part-0002.parquet",
+      "records": 464914,
+      "bytes": 2656826,
+      "sha256": "edee0816a4aba7d28b15d7892d184bc95cc685b6ffd5c40aa1cb3f3cfea0dd17"
+    }
+  ],
+  "suppression_markers": 0,
+  "missing_cells": 0,
+  "parser_sha256": "da46d163d36b3283b27ac5615b895b357aa6de7b6daecc46d069a5a3ee989520"
+}
