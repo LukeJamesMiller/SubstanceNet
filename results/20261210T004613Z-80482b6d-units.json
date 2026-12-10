@@ -413,5 +413,39 @@
       "run_reserved_usd": 1.03722,
       "project_reserved_usd": 1.03722
     }
+  },
+  {
+    "unit": 13,
+    "completed_utc": "2026-12-10T01:10:32.182839+00:00",
+    "status": "continue",
+    "work_category": "mixed",
+    "source_rows": [
+      35,
+      45
+    ],
+    "detail": "Verified 24 private QCEW partition files against their published Git objects, sizes and SHA-256 hashes before removing the duplicates. Reclaimed 371,871,744 allocated bytes and retained all eight receipts. Both national Eviction Lab products are parsed through 2018; row 45 remains In progress while a separate investigation checks post-2018 filings. No action is required from Luke. Committed as 1f26d799.",
+    "elapsed_seconds": 63.482,
+    "api_calls": 25,
+    "model_cost_usd": 0.9756858,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 500.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 16.7606326,
+      "project_usd": 427.8899482,
+      "remaining_usd": 70.9330568,
+      "run_reserved_usd": 1.176995,
+      "project_reserved_usd": 1.176995
+    }
   }
 ]

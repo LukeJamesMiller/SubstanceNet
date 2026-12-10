@@ -98,22 +98,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T004613Z-80482b6d
-- **Updated (UTC):** 2026-12-10T01:09:26.511667+00:00
-- **Completed work units:** 12
+- **Updated (UTC):** 2026-12-10T01:10:32.182839+00:00
+- **Completed work units:** 13
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 12 includes this checkpoint. Earlier publication operations: 16.
+- **Ordinary work published:** The normal checked publication for unit 13 includes this checkpoint. Earlier publication operations: 17.
 - **Run report path:** results/20261210T004613Z-80482b6d.md
-- **Run API estimate:** $15.738330
-- **Project API estimate:** $426.867646
+- **Run API estimate:** $16.760633
+- **Project API estimate:** $427.889948
 
 **Reason**
 
-Closed Census county geography as Complete with limitations. All 22 originals have reconstruction evidence, and the annual lists cover every 2017–2025 vintage. Registered 144 additional LEHD originals on the unpublished 2019 draft. Its receipt now verifies 420 of 600 assets, totaling 2,094,721,782 bytes. Committed as 43cb5b0c. No action is required from Luke.
+Verified 24 private QCEW partition files against their published Git objects, sizes and SHA-256 hashes before removing the duplicates. Reclaimed 371,871,744 allocated bytes and retained all eight receipts. Both national Eviction Lab products are parsed through 2018; row 45 remains In progress while a separate investigation checks post-2018 filings. No action is required from Luke. Committed as 1f26d799.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $72.095134.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $70.933057.
 
 **Next action**
 
-Review completed production outputs while the paced uploader handles the remaining 180 LEHD assets. Verify the full draft roster before publishing the 2019 release.
+Review completed production batches and register validated outputs. Assess the Eviction Tracking System’s actual geography, periods and reuse conditions before adding any successor data.
 
 <!-- substancenet-supervisor-status:end -->
