@@ -144,22 +144,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T035626Z-e35f6cf5
-- **Updated (UTC):** 2026-12-10T06:04:29.154009+00:00
-- **Completed work units:** 63
+- **Updated (UTC):** 2026-12-10T06:05:20.775718+00:00
+- **Completed work units:** 64
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 63 includes this checkpoint. Earlier publication operations: 63.
+- **Ordinary work published:** The normal checked publication for unit 64 includes this checkpoint. Earlier publication operations: 64.
 - **Run report path:** results/20261210T035626Z-e35f6cf5.md
-- **Run API estimate:** $82.127435
-- **Project API estimate:** $597.275280
+- **Run API estimate:** $83.240019
+- **Project API estimate:** $598.387864
 
 **Reason**
 
-Registered four CMS Provider of Services quarterly originals for Q3 2021 through Q2 2022. Signed-out checks verified all four public assets. Sixteen derived parts reconstruct 621,838 facility records and all 294,129,374 native cells. All 43 registration paths passed checks before and after copying. Separately, six 2018–2019 FBI incident archives passed private parser checks for 33,069 suspected-drug records; they are not yet registered. No action is required from Luke.
+Registered six FBI incident archives for Delaware, Rhode Island and Vermont in 2018–2019. The derived tables reconstruct all 33,069 suspected-drug records from 19,633,536 original bytes, preserving agency identifiers, quantities and units. All 59 installed file hashes and 30 additions to both snapshot manifests matched. All nine national arrest archives and 20 of 428 incident archives are now registered. No owner action is required.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $17.550760.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $16.759981.
 
 **Next action**
 
-Register the six verified FBI archives and their derived tables. Review the queued CMS Q3 2022–Q2 2023 batch when it finishes.
+Parse the next eight queued FBI incident archives after acquisition. Meanwhile, review the completed ACS storage audit and the CMS and LEHD production results as they become available.
 
 <!-- substancenet-supervisor-status:end -->

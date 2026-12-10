@@ -2122,5 +2122,38 @@
       "run_reserved_usd": 0.321805,
       "project_reserved_usd": 0.321805
     }
+  },
+  {
+    "unit": 64,
+    "completed_utc": "2026-12-10T06:05:20.775718+00:00",
+    "status": "continue",
+    "work_category": "integration",
+    "source_rows": [
+      46
+    ],
+    "detail": "Registered six FBI incident archives for Delaware, Rhode Island and Vermont in 2018\u20132019. The derived tables reconstruct all 33,069 suspected-drug records from 19,633,536 original bytes, preserving agency identifiers, quantities and units. All 59 installed file hashes and 30 additions to both snapshot manifests matched. All nine national arrest archives and 20 of 428 incident archives are now registered. No owner action is required.",
+    "elapsed_seconds": 40.317,
+    "api_calls": 7,
+    "model_cost_usd": 1.0774452,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 650.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 83.2400194,
+      "project_usd": 598.387864,
+      "remaining_usd": 16.759980600000006,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
