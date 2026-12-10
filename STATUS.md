@@ -126,22 +126,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T035626Z-e35f6cf5
-- **Updated (UTC):** 2026-12-10T03:59:55.494113+00:00
-- **Completed work units:** 2
+- **Updated (UTC):** 2026-12-10T04:03:42.845217+00:00
+- **Completed work units:** 3
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 2 includes this checkpoint. Earlier publication operations: 2.
+- **Ordinary work published:** The normal checked publication for unit 3 includes this checkpoint. Earlier publication operations: 3.
 - **Run report path:** results/20261210T035626Z-e35f6cf5.md
-- **Run API estimate:** $3.595763
-- **Project API estimate:** $518.743608
+- **Run API estimate:** $5.059713
+- **Project API estimate:** $520.207558
 
 **Reason**
 
-Registered 12 recovered CDC WONDER monthly cocaine exports covering January 2018–December 2019. Their hashes matched, and all 9,379 suppressed death counts and 65,391 explicit zeros were preserved. Row 9 now has 468 of 531 planned originals. Registered the owner-supplied 2023 QCEW archive and its first reconstructed partition: 253,536 records from 67 of 4,429 area files. Neither source required a repeat download or owner action.
+Verified the three published 2012–2016 ACS originals against six public asset receipts and confirmed all 6,344 county estimate/margin pairs are in the published Git inventory. Reclaimed 13,614,206,976 allocated bytes from nine redundant processing files. Offline validation passed after removal. Queued the 2022 and 2021 FBI arrest archive batch; no new FBI observations are claimed. No action is required from Luke.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $96.404237.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $94.940287.
 
 **Next action**
 
-Continue paced WONDER collection from January 2020 and reconstruct the remaining 4,362 QCEW area files. Review private production receipts as they finish and integrate verified outputs.
+Review and integrate completed private production results, then continue the missing study-period ACS editions.
 
 <!-- substancenet-supervisor-status:end -->
