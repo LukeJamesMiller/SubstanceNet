@@ -558,6 +558,9 @@ def prepare(arguments):
             write_json(checkpoint_path, dict(profile=profile, snapshot_hashes=snapshot_hashes, receipt_hashes=receipt_hashes))
         if arguments.period:
             return
+    # Rebuild both indexes from the verified checkpoints, including those written in this invocation.
+    context['overlay_hashes'].clear()
+    context['receipt_hashes'].clear()
     profiles = {}
     require({path.stem for path in profile_directory.glob('*.json')} == all_periods, 'Quarter checks incomplete')
     for period in sorted(all_periods):
