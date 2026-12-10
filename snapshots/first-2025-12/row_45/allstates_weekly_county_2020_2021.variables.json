@@ -1,0 +1,18 @@
+{
+  "citation": "Peter Hepburn, Adam Chapnik, Danny Grubbs-Donovan, Jacob Haas, Grace Hartley, Olivia Jin, Sarah Johnson, Renee Louis, Jasmine Rangel, Salar Safarkhani, and Matthew Desmond. Eviction Tracking System: Version 4.0. Princeton: Princeton University, 2026. [www.evictionlab.org](http://www.evictionlab.org)",
+  "input_sha256": "146de283a886165dc6f72aaec36eee6a90a29c6f92819e9d7fcfce9b7a02eecd",
+  "variables": {
+    "filings_avg": {
+      "definition": "Exact file-level dictionary wording not verified.",
+      "notes": "Publisher baseline average, not a current-period count. Baseline reference years for this attachment are unverified.",
+      "source_name": "filings_avg",
+      "unit": "filings"
+    },
+    "week_filings": {
+      "definition": "Exact file-level dictionary wording not verified.",
+      "notes": "Current filings reported for the printed period, not completed evictions.",
+      "source_name": "week_filings",
+      "unit": "filings"
+    }
+  }
+}

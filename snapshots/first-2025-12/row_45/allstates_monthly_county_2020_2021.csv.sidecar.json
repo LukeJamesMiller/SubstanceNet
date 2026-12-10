@@ -1,0 +1,42 @@
+{
+  "citation": "Peter Hepburn, Adam Chapnik, Danny Grubbs-Donovan, Jacob Haas, Grace Hartley, Olivia Jin, Sarah Johnson, Renee Louis, Jasmine Rangel, Salar Safarkhani, and Matthew Desmond. Eviction Tracking System: Version 4.0. Princeton: Princeton University, 2026. [www.evictionlab.org](http://www.evictionlab.org)",
+  "collector": {
+    "assignment_base": "d0e1f3303ee3d297164705cd3af886ad8363939d",
+    "commit": "not committed; private candidate worker script",
+    "path": "fetch_ets_media.py",
+    "sha256": "f7543cc503de18d4f25c63fe839fc49458b3ad86692e957906579371180d1947"
+  },
+  "coverage_date_convention": "Earliest/latest printed period starts; nominal last period end is not verified completeness.",
+  "coverage_end": "2023-04-01",
+  "coverage_start": "2020-01-01",
+  "file_bytes": 1270437,
+  "file_name": "allstates_monthly_county_2020_2021.csv",
+  "git_blob": "2b181d15c48afb46cd6562804ced55b2a2b9f084",
+  "manual_steps": "none",
+  "native_geography": "Publisher labels County; see identifier and scope exceptions in issues file.",
+  "native_time_step": "month",
+  "notes": "Publisher county-labeled historical media, not a national panel. Treat as a separate product from site-level/tract-level downloads, modeled estimates, proprietary county estimates and the other pooled files. No authorized pooling, padding or geographic reassignment performed.",
+  "product_id": "allstates_monthly_county",
+  "publisher_repository_path": "static/uploads/allstates_monthly_county_2020_2021.csv",
+  "release": "Eviction Tracking System publisher media: allstates_monthly_county_2020_2021.csv; exact release/version unverified",
+  "request": {
+    "headers": {
+      "Accept": "application/vnd.github.raw+json",
+      "User-Agent": "SubstanceNet-collector (research dataset; University of Missouri-Kansas City)"
+    },
+    "method": "GET"
+  },
+  "retrieved_utc": "2026-12-10T03:44:09.221815+00:00",
+  "sha256": "ab209c723a2a76ff61bdc29c57774e91fb1e005d5eef478e6a2e097fde05c739",
+  "snapshot": "first-2025-12",
+  "source_address": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/2b181d15c48afb46cd6562804ced55b2a2b9f084",
+  "source_name": "Eviction Lab",
+  "source_row": 45,
+  "status_in_source": "not stated",
+  "terms_file": {
+    "accepted": false,
+    "notice": "Publisher ETS download page requests citation; no separate license or file-specific restriction was found in reviewed material. Exact applicability to these unlisted attachments is not independently established.",
+    "path": "collection_records/eviction-lab/tracking-system/evidence/registered-tracking-downloads.body",
+    "sha256": "67d5921b64b65509f714ff518edc5e8fab3f8a514b8b91573ede533eb6a2ea2a"
+  }
+}

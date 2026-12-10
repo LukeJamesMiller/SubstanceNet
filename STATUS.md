@@ -121,23 +121,21 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 ## Supervisor Status
 
 - **State:** running
-- **Run:** 20261210T030948Z-cddc94dc
-- **Updated (UTC):** 2026-12-10T03:54:39.404915+00:00
-- **Completed work units:** 19
+- **Run:** 20261210T035626Z-e35f6cf5
+- **Updated (UTC):** 2026-12-10T03:56:28.453148+00:00
+- **Completed work units:** 0
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 19 includes this checkpoint. Earlier publication operations: 22.
-- **Run report path:** results/20261210T030948Z-cddc94dc.md
-- **Run API estimate:** $25.413848
-- **Project API estimate:** $514.163207
+- **Ordinary work published:** No publication has been attempted in this run yet.
+- **Run report path:** results/20261210T035626Z-e35f6cf5.md
+- **Run API estimate:** $0.000000
+- **Project API estimate:** $515.147845
 
 **Reason**
 
-Verified both September 2024 HRSA shortage designation PDFs against their archive digests and byte counts. The offline audit covered all 561 pages and found 60 jurisdiction headings in each file. Neither PDF states an observation date, and the Federal Register notice does not identify these exact files. Commit 40872bc4 preserves the originals and receipts as evidence without adding dated observations to the snapshot. No owner action is required.
-
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $74.586152.
+The manually initiated supervisor run is active.
 
 **Next action**
 
-Review the four Eviction Tracking System files while the March 2024 HRSA archive test runs. Register HRSA observations only if publisher evidence establishes their reporting date.
+See the project progress below and the current run report.
 
 <!-- substancenet-supervisor-status:end -->

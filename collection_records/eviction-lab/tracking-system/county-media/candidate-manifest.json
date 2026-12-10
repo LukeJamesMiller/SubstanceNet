@@ -1,0 +1,244 @@
+{
+  "diagnostics_reference_files": {
+    "2019": {
+      "county_equivalents": 3220,
+      "path": "snapshots/first-2025-12/row_01/all-geocodes-v2019.xlsx",
+      "sha256": "dc746c906bf1aa27d010ad9eb505cad565d8c9f98a1827fcb326d8ec1657d652"
+    },
+    "2020": {
+      "county_equivalents": 3221,
+      "path": "snapshots/first-2025-12/row_01/all-geocodes-v2020.xlsx",
+      "sha256": "714f352022cc82a94d8025c79c6fb70e08e9303f72801448a3a67f9a6747f7e3"
+    },
+    "2021": {
+      "county_equivalents": 3221,
+      "path": "snapshots/first-2025-12/row_01/all-geocodes-v2021.xlsx",
+      "sha256": "781aef354f0f66456f3807fc2536ab0285a67e0400279319767fc4b01b8034ac"
+    },
+    "2022": {
+      "county_equivalents": 3222,
+      "path": "snapshots/first-2025-12/row_01/all-geocodes-v2022.xlsx",
+      "sha256": "48ccd9dca4ef80cc4a462651ee5e4694235f41a07126397aeeabe42e520ffaf9"
+    },
+    "2023": {
+      "county_equivalents": 3222,
+      "path": "snapshots/first-2025-12/row_01/all-geocodes-v2023.xlsx",
+      "sha256": "b6d1cbdfd93a5536f7f210cb959b2286b8594a715e49f8d51e14aabb4027c25d"
+    }
+  },
+  "end_month": "2025-12",
+  "files": {
+    "all_sites_monthly_county_2020_2021.csv": "0c8fa1b9b59d15631475ce05531c3e3e37f2788168d9f4b9a243bb6a00db10ef",
+    "all_sites_monthly_county_2020_2021.csv.sidecar.json": "7c21753e9683d02c4defac4b82be7a26a825a04a2221899f9e2f5c1ac44b598a",
+    "all_sites_monthly_county_2020_2021.issues.json": "b4d6df55d266bb8a8826f0ad9f3c23b0485bdfbd261061691ad8763620ea1748",
+    "all_sites_monthly_county_2020_2021.long.csv.gz": "3f8addf5c7cecbab8018a3f8184c8c04166bd059088f0384455a9dc7d0dd45c3",
+    "all_sites_monthly_county_2020_2021.variables.json": "130329530f707f9f29a86903887586078f67123ba9a3db7d896b6f605c574d0e",
+    "all_sites_weekly_county_2020_2021.csv": "1d2ed440d37290a2f4131e4242cb60ad879623469edfbe8bc2ff087fe6bf015f",
+    "all_sites_weekly_county_2020_2021.csv.sidecar.json": "9ff6e30f3d93dc716bd5ef67a87e5c940b94d75c7315f4982062ee5ba1d7a9e2",
+    "all_sites_weekly_county_2020_2021.issues.json": "dd34228e3c692d89988f3f392c7a3890ceda3cb7a7ba5510df686a6a9f1d4a05",
+    "all_sites_weekly_county_2020_2021.long.csv.gz": "777c63de340d73aaa66beb5e11f3057c54b3e9b84a8be2e937c4ae69c77630ed",
+    "all_sites_weekly_county_2020_2021.variables.json": "a5d5e612f141d40812283b00de63aabc5dcb504c51efbe997db34dbc52e4bea7",
+    "allstates_monthly_county_2020_2021.csv": "ab209c723a2a76ff61bdc29c57774e91fb1e005d5eef478e6a2e097fde05c739",
+    "allstates_monthly_county_2020_2021.csv.sidecar.json": "a890f4008911c620001df2ebaa425ef067abd017777e09021b952b0ff348e8e8",
+    "allstates_monthly_county_2020_2021.issues.json": "726a6ef9167acb0346e87b25282818e7ca53bcd162e7ec1915ad4406aaebc588",
+    "allstates_monthly_county_2020_2021.long.csv.gz": "3db00c243aeeb5a736bb9e59d19921a526f205eb93d6753bcf1abc3cf444480b",
+    "allstates_monthly_county_2020_2021.variables.json": "cf7d16af2c144d7819f6e5a304fee6bf7e51aa0a530db2abe59a26ef5e279712",
+    "allstates_weekly_county_2020_2021.csv": "146de283a886165dc6f72aaec36eee6a90a29c6f92819e9d7fcfce9b7a02eecd",
+    "allstates_weekly_county_2020_2021.csv.sidecar.json": "4faaf02876c70aa1b6ba1be301db1e6fd0becfcb79434b4525038428b1bed0d6",
+    "allstates_weekly_county_2020_2021.issues.json": "05a11c018f157065d9c981bf871814deb481a63a753abccfa356173243ebfc1d",
+    "allstates_weekly_county_2020_2021.long.csv.gz": "ae1fdc4b314b238915074f4974338b8970ddcdd79ea27d8881b3f19289021672",
+    "allstates_weekly_county_2020_2021.variables.json": "d2ff45ec0918a055687e0444c19763c99c723a432c17684a2b6a0a70e66f824a"
+  },
+  "products": [
+    {
+      "derived": "all_sites_monthly_county_2020_2021.long.csv.gz",
+      "issues": "all_sites_monthly_county_2020_2021.issues.json",
+      "original": "all_sites_monthly_county_2020_2021.csv",
+      "records": 2488,
+      "sidecar": "all_sites_monthly_county_2020_2021.csv.sidecar.json",
+      "source_bytes": 158571,
+      "source_sha256": "0c8fa1b9b59d15631475ce05531c3e3e37f2788168d9f4b9a243bb6a00db10ef",
+      "variables": "all_sites_monthly_county_2020_2021.variables.json"
+    },
+    {
+      "derived": "all_sites_weekly_county_2020_2021.long.csv.gz",
+      "issues": "all_sites_weekly_county_2020_2021.issues.json",
+      "original": "all_sites_weekly_county_2020_2021.csv",
+      "records": 10438,
+      "sidecar": "all_sites_weekly_county_2020_2021.csv.sidecar.json",
+      "source_bytes": 714603,
+      "source_sha256": "1d2ed440d37290a2f4131e4242cb60ad879623469edfbe8bc2ff087fe6bf015f",
+      "variables": "all_sites_weekly_county_2020_2021.variables.json"
+    },
+    {
+      "derived": "allstates_monthly_county_2020_2021.long.csv.gz",
+      "issues": "allstates_monthly_county_2020_2021.issues.json",
+      "original": "allstates_monthly_county_2020_2021.csv",
+      "records": 22998,
+      "sidecar": "allstates_monthly_county_2020_2021.csv.sidecar.json",
+      "source_bytes": 1270437,
+      "source_sha256": "ab209c723a2a76ff61bdc29c57774e91fb1e005d5eef478e6a2e097fde05c739",
+      "variables": "allstates_monthly_county_2020_2021.variables.json"
+    },
+    {
+      "derived": "allstates_weekly_county_2020_2021.long.csv.gz",
+      "issues": "allstates_weekly_county_2020_2021.issues.json",
+      "original": "allstates_weekly_county_2020_2021.csv",
+      "records": 1368,
+      "sidecar": "allstates_weekly_county_2020_2021.csv.sidecar.json",
+      "source_bytes": 96040,
+      "source_sha256": "146de283a886165dc6f72aaec36eee6a90a29c6f92819e9d7fcfce9b7a02eecd",
+      "variables": "allstates_weekly_county_2020_2021.variables.json"
+    }
+  ],
+  "programs": {
+    "fetch_ets_media.py": "f7543cc503de18d4f25c63fe839fc49458b3ad86692e957906579371180d1947",
+    "prepare_ets_import.py": "6fb8d7072126a60f8b69402bbc244f4644ceeafb509813d679c0383f278d2139"
+  },
+  "providence_existing": {
+    "check": "Existing file hashes, original blob ID, source address, sidecar, terms and recorded issues checked locally. Prior reconstruction re-used; not rerun.",
+    "hashes": {
+      "providence-filings.csv.gz": "8e0d7209d17aa49dd3889713517d1268be1097c3558b2507f38060b8d415ab9a",
+      "providence-issues.json": "e8b9a36638e542b489b7a10fccecc08eafc155b286dfb5a0b31198da88daf054",
+      "providence-variables.json": "e418d5018187c815d4502ae3012f8ce5463157c818bb70f366e4f95623526fa2",
+      "providence_monthly_2020_2021.csv": "e0f2cafd43c4c325a563b207dfa56856a01a787b732488daf61d43fdf77cfb86",
+      "providence_monthly_2020_2021.csv.sidecar.json": "5f7ace6782ca50f1bb894f37f79d2a5a0e4e3c16a2a4c4c72799e5ce610e9a79"
+    },
+    "prior_issues": {
+      "cells": 35916,
+      "citation": "Peter Hepburn, Adam Chapnik, Danny Grubbs-Donovan, Jacob Haas, Grace Hartley, Olivia Jin, Sarah Johnson, Renee Louis, Jasmine Rangel, Salar Safarkhani, and Matthew Desmond. Eviction Tracking System: Version 4.0. Princeton: Princeton University, 2026. www.evictionlab.org. Keep distinct from both national county products. Baseline columns are not current counts.",
+      "flags": {
+        "missing_in_source": 1460,
+        "observed": 34456
+      },
+      "input_sha256": "e0f2cafd43c4c325a563b207dfa56856a01a787b732488daf61d43fdf77cfb86",
+      "months": {
+        "2020-01-01": 146,
+        "2020-02-01": 146,
+        "2020-03-01": 146,
+        "2020-04-01": 146,
+        "2020-05-01": 146,
+        "2020-06-01": 146,
+        "2020-07-01": 146,
+        "2020-08-01": 146,
+        "2020-09-01": 146,
+        "2020-10-01": 146,
+        "2020-11-01": 146,
+        "2020-12-01": 146,
+        "2021-01-01": 146,
+        "2021-02-01": 146,
+        "2021-03-01": 146,
+        "2021-04-01": 146,
+        "2021-05-01": 146,
+        "2021-06-01": 146,
+        "2021-07-01": 146,
+        "2021-08-01": 146,
+        "2021-09-01": 146,
+        "2021-10-01": 146,
+        "2021-11-01": 146,
+        "2021-12-01": 146,
+        "2022-01-01": 146,
+        "2022-02-01": 146,
+        "2022-03-01": 146,
+        "2022-04-01": 146,
+        "2022-05-01": 146,
+        "2022-06-01": 146,
+        "2022-07-01": 146,
+        "2022-08-01": 146,
+        "2022-09-01": 146,
+        "2022-10-01": 146,
+        "2022-11-01": 146,
+        "2022-12-01": 146,
+        "2023-01-01": 146,
+        "2023-02-01": 146,
+        "2023-03-01": 146,
+        "2023-04-01": 146,
+        "2023-05-01": 146,
+        "2023-06-01": 146,
+        "2023-07-01": 146,
+        "2023-08-01": 146,
+        "2023-09-01": 146,
+        "2023-10-01": 146,
+        "2023-11-01": 146,
+        "2023-12-01": 146,
+        "2024-01-01": 146,
+        "2024-02-01": 146,
+        "2024-03-01": 146,
+        "2024-04-01": 146,
+        "2024-05-01": 146,
+        "2024-06-01": 146,
+        "2024-07-01": 146,
+        "2024-08-01": 146,
+        "2024-09-01": 146,
+        "2024-10-01": 146,
+        "2024-11-01": 146,
+        "2024-12-01": 146,
+        "2025-01-01": 146,
+        "2025-02-01": 146,
+        "2025-03-01": 146,
+        "2025-04-01": 146,
+        "2025-05-01": 146,
+        "2025-06-01": 146,
+        "2025-07-01": 146,
+        "2025-08-01": 146,
+        "2025-09-01": 146,
+        "2025-10-01": 146,
+        "2025-11-01": 146,
+        "2025-12-01": 146,
+        "2026-01-01": 146,
+        "2026-02-01": 146,
+        "2026-03-01": 146,
+        "2026-04-01": 146,
+        "2026-05-01": 146,
+        "2026-06-01": 146,
+        "2026-07-01": 146,
+        "2026-08-01": 146,
+        "2026-09-01": 146,
+        "2026-10-01": 146
+      },
+      "note": "Sealed is a location label. No county assignment, baseline substitution or suppression reconstruction. Geography vintage not specified per record.",
+      "sealed_location_records": 82,
+      "source_records": 11972,
+      "suppressed_numeric_cells": 0
+    },
+    "sidecar": {
+      "collector": {
+        "commit": "2fe854553359ff0891b36ea786b794e70525b776",
+        "notes": "Identical script used before committing.",
+        "path": "collection_records/eviction-lab/tracking-system/verify_publisher_media.py"
+      },
+      "coverage_end": "2026-10",
+      "coverage_start": "2020-01",
+      "file_bytes": 589313,
+      "file_name": "providence_monthly_2020_2021.csv",
+      "manual_steps": "none",
+      "native_geography": "Census Tract; includes sealed location label",
+      "native_time_step": "month",
+      "notes": "Peter Hepburn, Adam Chapnik, Danny Grubbs-Donovan, Jacob Haas, Grace Hartley, Olivia Jin, Sarah Johnson, Renee Louis, Jasmine Rangel, Salar Safarkhani, and Matthew Desmond. Eviction Tracking System: Version 4.0. Princeton: Princeton University, 2026. www.evictionlab.org. Keep distinct from both national county products. Baseline columns are not current counts.",
+      "release": "Eviction Tracking System, Providence monthly download; last_updated 2026-10-10 where supplied",
+      "request": {
+        "headers": {
+          "Accept": "application/vnd.github.raw+json",
+          "User-Agent": "SubstanceNet-collector (research dataset; University of Missouri-Kansas City)"
+        },
+        "method": "GET"
+      },
+      "retrieved_utc": "2026-12-10T03:12:42.394120+00:00",
+      "sha256": "e0f2cafd43c4c325a563b207dfa56856a01a787b732488daf61d43fdf77cfb86",
+      "snapshot": "first-2025-12",
+      "source_address": "https://api.github.com/repos/EvictionLab/eviction-lab-website/git/blobs/26a14ac4f1b7cbacda8e5137a68d1b43f6e66320",
+      "source_name": "Eviction Lab",
+      "source_row": 45,
+      "status_in_source": "not stated",
+      "terms_file": {
+        "accepted": false,
+        "notice": "Publisher requests citation. No separate product license established.",
+        "path": "collection_records/eviction-lab/tracking-system/evidence/registered-tracking-downloads.body",
+        "sha256": "67d5921b64b65509f714ff518edc5e8fab3f8a514b8b91573ede533eb6a2ea2a"
+      }
+    }
+  },
+  "snapshot": "first-2025-12",
+  "source_row": 45,
+  "status": "private candidate; no shared snapshot edits or release mutations"
+}

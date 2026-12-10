@@ -1,0 +1,429 @@
+{
+  "citation": "Peter Hepburn, Adam Chapnik, Danny Grubbs-Donovan, Jacob Haas, Grace Hartley, Olivia Jin, Sarah Johnson, Renee Louis, Jasmine Rangel, Salar Safarkhani, and Matthew Desmond. Eviction Tracking System: Version 4.0. Princeton: Princeton University, 2026. [www.evictionlab.org](http://www.evictionlab.org)",
+  "derived_cells": 4976,
+  "diagnostics": {
+    "blanks": {
+      "filings_avg": 133,
+      "racial_majority": 1249
+    },
+    "code_tokens": {
+      "09001": 40,
+      "09003": 40,
+      "10003": 40,
+      "12011": 30,
+      "12031": 40,
+      "12057": 40,
+      "12086": 33,
+      "12099": 33,
+      "12103": 40,
+      "18097": 40,
+      "18141": 40,
+      "22071": 80,
+      "25017": 40,
+      "25021": 40,
+      "25025": 40,
+      "29095": 40,
+      "29189": 40,
+      "29510": 40,
+      "32003": 39,
+      "35001": 40,
+      "39035": 40,
+      "39049": 40,
+      "39061": 40,
+      "42101": 37,
+      "44007": 40,
+      "45019": 40,
+      "45045": 40,
+      "47157": 40,
+      "48113": 40,
+      "48121": 79,
+      "48167": 40,
+      "48201": 40,
+      "48439": 79,
+      "55079": 40,
+      "sealed": 1038
+    },
+    "geographies": {
+      "county": 1450,
+      "undisclosed location": 1038
+    },
+    "last_updated": {
+      "2022-12-31": 213,
+      "2023-03-04": 78,
+      "2023-04-01": 520,
+      "2023-04-08": 1677
+    },
+    "nominal_period_ends_after_last_updated": 66,
+    "periods": {
+      "2020-01-01": 63,
+      "2020-02-01": 63,
+      "2020-03-01": 63,
+      "2020-04-01": 62,
+      "2020-05-01": 62,
+      "2020-06-01": 62,
+      "2020-07-01": 63,
+      "2020-08-01": 63,
+      "2020-09-01": 63,
+      "2020-10-01": 63,
+      "2020-11-01": 63,
+      "2020-12-01": 63,
+      "2021-01-01": 63,
+      "2021-02-01": 63,
+      "2021-03-01": 63,
+      "2021-04-01": 63,
+      "2021-05-01": 63,
+      "2021-06-01": 63,
+      "2021-07-01": 63,
+      "2021-08-01": 63,
+      "2021-09-01": 63,
+      "2021-10-01": 63,
+      "2021-11-01": 63,
+      "2021-12-01": 63,
+      "2022-01-01": 63,
+      "2022-02-01": 63,
+      "2022-03-01": 63,
+      "2022-04-01": 62,
+      "2022-05-01": 62,
+      "2022-06-01": 62,
+      "2022-07-01": 63,
+      "2022-08-01": 63,
+      "2022-09-01": 63,
+      "2022-10-01": 60,
+      "2022-11-01": 60,
+      "2022-12-01": 60,
+      "2023-01-01": 60,
+      "2023-02-01": 60,
+      "2023-03-01": 60,
+      "2023-04-01": 55
+    },
+    "row_01_misses_by_vintage": {
+      "2019": {},
+      "2020": {},
+      "2021": {},
+      "2022": {
+        "09001": 40,
+        "09003": 40
+      },
+      "2023": {
+        "09001": 40,
+        "09003": 40
+      }
+    },
+    "scope_prefix_conflicts": {
+      "Miami-Ft. Lauderdale": {
+        "48121": 39,
+        "48439": 39
+      },
+      "Philadelphia, PA": {
+        "22071": 40
+      }
+    },
+    "unpadded_codes": {}
+  },
+  "distinct_periods": 40,
+  "duplicate_scope_code_period_keys": 0,
+  "fields": [
+    "city",
+    "type",
+    "GEOID",
+    "racial_majority",
+    "month",
+    "filings_2020",
+    "filings_avg",
+    "last_updated"
+  ],
+  "first_printed_period_start": "2020-01-01",
+  "input_sha256": "0c8fa1b9b59d15631475ce05531c3e3e37f2788168d9f4b9a243bb6a00db10ef",
+  "last_printed_period_start": "2023-04-01",
+  "limitations": "Publisher county-labeled historical media, not a national panel. Treat as a separate product from site-level/tract-level downloads, modeled estimates, proprietary county estimates and the other pooled files. No authorized pooling, padding or geographic reassignment performed.",
+  "measures": {
+    "filings_2020": {
+      "explicit_zero": 314,
+      "observed": 2488
+    },
+    "filings_avg": {
+      "explicit_zero": 56,
+      "missing_in_source": 133,
+      "observed": 2355
+    }
+  },
+  "native_vintage": "not stated; row 1 vintages test identifiers only. A matching code does not establish correct attribution.",
+  "nominal_last_period_end": "2023-04-30",
+  "quoted_empty_racial_majority_cells": 1036,
+  "reconstruction": "Exact original byte SHA-256 reproduced from long CSV.",
+  "records": 2488,
+  "scopes": {
+    "Albuquerque, NM": {
+      "codes": {
+        "35001": 40,
+        "sealed": 40
+      },
+      "distinct_periods": 40,
+      "first_period": "2020-01-01",
+      "last_period": "2023-04-01",
+      "records": 80
+    },
+    "Boston, MA": {
+      "codes": {
+        "25017": 40,
+        "25021": 40,
+        "25025": 40,
+        "sealed": 40
+      },
+      "distinct_periods": 40,
+      "first_period": "2020-01-01",
+      "last_period": "2023-04-01",
+      "records": 160
+    },
+    "Bridgeport, CT": {
+      "codes": {
+        "09001": 40,
+        "sealed": 40
+      },
+      "distinct_periods": 40,
+      "first_period": "2020-01-01",
+      "last_period": "2023-04-01",
+      "records": 80
+    },
+    "Charleston, SC": {
+      "codes": {
+        "45019": 40,
+        "sealed": 40
+      },
+      "distinct_periods": 40,
+      "first_period": "2020-01-01",
+      "last_period": "2023-04-01",
+      "records": 80
+    },
+    "Cincinnati, OH": {
+      "codes": {
+        "39061": 40,
+        "sealed": 40
+      },
+      "distinct_periods": 40,
+      "first_period": "2020-01-01",
+      "last_period": "2023-04-01",
+      "records": 80
+    },
+    "Cleveland, OH": {
+      "codes": {
+        "39035": 40,
+        "sealed": 40
+      },
+      "distinct_periods": 40,
+      "first_period": "2020-01-01",
+      "last_period": "2023-04-01",
+      "records": 80
+    },
+    "Columbus, OH": {
+      "codes": {
+        "39049": 40,
+        "sealed": 40
+      },
+      "distinct_periods": 40,
+      "first_period": "2020-01-01",
+      "last_period": "2023-04-01",
+      "records": 80
+    },
+    "Dallas, TX": {
+      "codes": {
+        "48113": 40,
+        "sealed": 40
+      },
+      "distinct_periods": 40,
+      "first_period": "2020-01-01",
+      "last_period": "2023-04-01",
+      "records": 80
+    },
+    "Fort Worth, TX": {
+      "codes": {
+        "48121": 40,
+        "48439": 40,
+        "sealed": 40
+      },
+      "distinct_periods": 40,
+      "first_period": "2020-01-01",
+      "last_period": "2023-04-01",
+      "records": 120
+    },
+    "Greenville, SC": {
+      "codes": {
+        "45045": 40,
+        "sealed": 40
+      },
+      "distinct_periods": 40,
+      "first_period": "2020-01-01",
+      "last_period": "2023-04-01",
+      "records": 80
+    },
+    "Hartford, CT": {
+      "codes": {
+        "09003": 40,
+        "sealed": 40
+      },
+      "distinct_periods": 40,
+      "first_period": "2020-01-01",
+      "last_period": "2023-04-01",
+      "records": 80
+    },
+    "Houston, TX": {
+      "codes": {
+        "48167": 40,
+        "48201": 40,
+        "sealed": 40
+      },
+      "distinct_periods": 40,
+      "first_period": "2020-01-01",
+      "last_period": "2023-04-01",
+      "records": 120
+    },
+    "Indianapolis, IN": {
+      "codes": {
+        "18097": 40,
+        "sealed": 40
+      },
+      "distinct_periods": 40,
+      "first_period": "2020-01-01",
+      "last_period": "2023-04-01",
+      "records": 80
+    },
+    "Jacksonville, FL": {
+      "codes": {
+        "12031": 40,
+        "sealed": 40
+      },
+      "distinct_periods": 40,
+      "first_period": "2020-01-01",
+      "last_period": "2023-04-01",
+      "records": 80
+    },
+    "Kansas City, MO": {
+      "codes": {
+        "29095": 40,
+        "sealed": 40
+      },
+      "distinct_periods": 40,
+      "first_period": "2020-01-01",
+      "last_period": "2023-04-01",
+      "records": 80
+    },
+    "Las Vegas, NV": {
+      "codes": {
+        "32003": 39,
+        "sealed": 39
+      },
+      "distinct_periods": 39,
+      "first_period": "2020-01-01",
+      "last_period": "2023-03-01",
+      "records": 78
+    },
+    "Memphis, TN": {
+      "codes": {
+        "47157": 40,
+        "sealed": 40
+      },
+      "distinct_periods": 40,
+      "first_period": "2020-01-01",
+      "last_period": "2023-04-01",
+      "records": 80
+    },
+    "Miami-Ft. Lauderdale": {
+      "codes": {
+        "12011": 30,
+        "12086": 33,
+        "12099": 33,
+        "48121": 39,
+        "48439": 39,
+        "sealed": 39
+      },
+      "distinct_periods": 39,
+      "first_period": "2020-01-01",
+      "last_period": "2023-03-01",
+      "records": 213
+    },
+    "Milwaukee, WI": {
+      "codes": {
+        "55079": 40,
+        "sealed": 40
+      },
+      "distinct_periods": 40,
+      "first_period": "2020-01-01",
+      "last_period": "2023-04-01",
+      "records": 80
+    },
+    "New Orleans, LA": {
+      "codes": {
+        "22071": 40,
+        "sealed": 40
+      },
+      "distinct_periods": 40,
+      "first_period": "2020-01-01",
+      "last_period": "2023-04-01",
+      "records": 80
+    },
+    "Philadelphia, PA": {
+      "codes": {
+        "22071": 40,
+        "42101": 37,
+        "sealed": 40
+      },
+      "distinct_periods": 40,
+      "first_period": "2020-01-01",
+      "last_period": "2023-04-01",
+      "records": 117
+    },
+    "Providence, RI": {
+      "codes": {
+        "44007": 40,
+        "sealed": 40
+      },
+      "distinct_periods": 40,
+      "first_period": "2020-01-01",
+      "last_period": "2023-04-01",
+      "records": 80
+    },
+    "South Bend, IN": {
+      "codes": {
+        "18141": 40,
+        "sealed": 40
+      },
+      "distinct_periods": 40,
+      "first_period": "2020-01-01",
+      "last_period": "2023-04-01",
+      "records": 80
+    },
+    "St Louis, MO": {
+      "codes": {
+        "29189": 40,
+        "29510": 40,
+        "sealed": 40
+      },
+      "distinct_periods": 40,
+      "first_period": "2020-01-01",
+      "last_period": "2023-04-01",
+      "records": 120
+    },
+    "Tampa, FL": {
+      "codes": {
+        "12057": 40,
+        "12103": 40,
+        "sealed": 40
+      },
+      "distinct_periods": 40,
+      "first_period": "2020-01-01",
+      "last_period": "2023-04-01",
+      "records": 120
+    },
+    "Wilmington, DE": {
+      "codes": {
+        "10003": 40,
+        "sealed": 40
+      },
+      "distinct_periods": 40,
+      "first_period": "2020-01-01",
+      "last_period": "2023-04-01",
+      "records": 80
+    }
+  },
+  "suppression_markers_found": 0
+}
