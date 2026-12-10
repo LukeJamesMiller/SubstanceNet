@@ -84,22 +84,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T004613Z-80482b6d
-- **Updated (UTC):** 2026-12-10T00:53:20.009668+00:00
-- **Completed work units:** 3
+- **Updated (UTC):** 2026-12-10T00:55:15.886978+00:00
+- **Completed work units:** 4
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 3 includes this checkpoint. Earlier publication operations: 3.
+- **Ordinary work published:** The normal checked publication for unit 4 includes this checkpoint. Earlier publication operations: 4.
 - **Run report path:** results/20261210T004613Z-80482b6d.md
-- **Run API estimate:** $4.082802
-- **Project API estimate:** $415.212118
+- **Run API estimate:** $5.125762
+- **Project API estimate:** $416.255078
 
 **Reason**
 
-Registered five previously uploaded CMS Medicare Part D prescriber originals for 2020–2024, covering 6,672,486 provider-year records. All seven public originals now match their recorded sizes, GitHub digests and reconstruction hashes. Offline verification passed for all seven without local payloads and rejected a missing verification receipt. No files were deleted. The 2019 original remains absent after HTTP 429; no owner action is required.
+Reclaimed 5,615,800,320 allocated bytes from redundant Medicare Part D prescriber files. All seven public originals matched their committed provenance and reconstruction hashes, and all seven passed receipt validation after local removal. No new download or owner action was needed. Recorded in commit dbd2aa8f.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $84.787882.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $83.744922.
 
 **Next action**
 
-Confirm checked publication of the provenance, then reclaim the seven redundant Medicare processing copies totaling 4,939,928,835 bytes. Continue reviewing independent production results.
+Review the next completed production batch. Apply the same publication and reconstruction checks to the three row 29 CMS Provider of Services originals before reclaiming their staging copies.
 
 <!-- substancenet-supervisor-status:end -->
