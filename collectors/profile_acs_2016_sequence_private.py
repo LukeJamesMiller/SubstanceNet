@@ -4,6 +4,7 @@ from collections import Counter
 import csv
 import fcntl
 import gzip
+import hashlib
 import io
 import json
 import os
@@ -27,12 +28,20 @@ GEO_TEMPLATE = 'templates/2016_SFGeoFileTemplate.xls'
 XLS_MAGIC = bytes.fromhex('d0cf11e0a1b11ae1')
 TEMPLATE_PATTERN = re.compile(r'templates/Seq([1-9][0-9]*)\.xls')
 TAR_ROOT = 'data/tab4/sumfile/prod/2012thru2016/group1'
+AUXILIARY_MEMBER = TAR_ROOT + '/chip9.acs'
+AUXILIARY_BYTES = 46_543
+AUXILIARY_COMPARISON_MEMBER = TAR_ROOT + '/m20165wy0001000.txt'
 NAME_PATTERN = re.compile(TAR_ROOT + r'/([em])20165([a-z]{2})([0-9]{4})000\.txt')
 NUMBER = re.compile(r'-?[0-9]+(?:\.[0-9]+)?')
 GEO_MEMBER = 'geo/g20165al.csv'
 SAMPLE_STATE = 'al'
 COUNTY_ROWS = 67
-TOTAL_JURISDICTIONS = 53  # States, DC, Puerto Rico, and the national US files.
+# Match all states, DC, Puerto Rico, and the published US national files.
+JURISDICTIONS = frozenset((
+    'ak al ar az ca co ct dc de fl ga hi ia id il in ks ky la ma md me mi mn '
+    'mo ms mt nc nd ne nh nj nm nv ny oh ok or pa pr ri sc sd tn tx us ut va '
+    'vt wa wi wv wy'
+).split())
 OVERLAP = 4096
 SAMPLE_SEQUENCE = '0107'
 MAPBOX_INDICATORS = (b'pk.eyJ', b'sk.eyJ')
@@ -148,6 +157,8 @@ def sample_records(payload, counties, kind, sequence):
 def profile_estimates(path, counties, geo_provenance, prefix_only):
     """Stream the archive and read a matching native estimate/MOE pair; never extract to disk."""
     members = {}
+    auxiliary = {}
+    comparison_digest = None
     matched = {}
     needles = secret_needles()
     jurisdictions = Counter()
@@ -162,6 +173,16 @@ def profile_estimates(path, counties, geo_provenance, prefix_only):
             if member.isdir():
                 assert member.name == TAR_ROOT and member.name not in seen_directories
                 seen_directories.add(member.name)
+                continue
+            # The publisher archive includes one non-sequence regular file.
+            # Screen its contents but do not count it as an estimate or MOE file.
+            if member.name == AUXILIARY_MEMBER:
+                assert member.isfile() and member.size == AUXILIARY_BYTES and member.name not in auxiliary, member.name
+                with archive.extractfile(member) as stream:
+                    payload = stream.read()
+                assert len(payload) == member.size, member.name
+                screen(payload, needles)
+                auxiliary[member.name] = dict(file_bytes=member.size, sha256=hashlib.sha256(payload).hexdigest())
                 continue
             match = NAME_PATTERN.fullmatch(member.name)
             assert member.isfile() and match and member.size > 0 and member.name not in members, member.name
@@ -188,9 +209,13 @@ def profile_estimates(path, counties, geo_provenance, prefix_only):
             else:
                 overlap = b''
                 read_bytes = 0
+                if member.name == AUXILIARY_COMPARISON_MEMBER:
+                    comparison_digest = hashlib.sha256()
                 while block := stream.read(transfer.CHUNK):
                     screen(overlap + block, needles)
                     read_bytes += len(block)
+                    if member.name == AUXILIARY_COMPARISON_MEMBER:
+                        comparison_digest.update(block)
                     overlap = block[-OVERLAP:]
                 assert read_bytes == member.size, member.name
             if time.monotonic() - last_log >= transfer.PROGRESS_SECONDS:
@@ -206,20 +231,33 @@ def profile_estimates(path, counties, geo_provenance, prefix_only):
     assert direct == companion and estimate['measure_columns'] == margin['measure_columns']
     assert estimate['sample_county_numeric_cells'] and margin['sample_county_numeric_cells']
     if not prefix_only:
-        assert len(jurisdictions) == TOTAL_JURISDICTIONS and {'al', 'pr', 'dc', 'us'} <= jurisdictions.keys()
+        assert seen_directories == {TAR_ROOT}
+        assert auxiliary.keys() == {AUXILIARY_MEMBER} and comparison_digest is not None
+        assert jurisdictions.keys() == JURISDICTIONS
         for jurisdiction in jurisdictions:
             for sequence in range(1, 123):
                 for kind in ('e', 'm'):
                     assert f'{TAR_ROOT}/{kind}20165{jurisdiction}{sequence:04}000.txt' in members
-        assert len(members) == TOTAL_JURISDICTIONS * 122 * 2
+        assert len(members) == len(JURISDICTIONS) * 122 * 2
     sample = dict(sequence=sample_sequence, geography=geo_provenance, county_count=COUNTY_ROWS,
                   linkage='Alabama LOGRECNO; validate published summary level 050, component 00 and five-character county codes',
                   estimates=estimate, margins_of_error=margin, estimate_moe_logical_record_keys_equal=True,
                   prior_county_pairs_without_numeric_cells=nonnumeric_pairs,
                   units='Sequence-dependent estimates and their margins of error; no conversion or imputation')
-    result = dict(members_screened=len(members), native_county_sample=sample, whole_gzip_footer_checked=not prefix_only)
+    result = dict(members_screened=len(members) + len(auxiliary), native_county_sample=sample, whole_gzip_footer_checked=not prefix_only)
     if not prefix_only:
-        result.update(member_bytes=members, files_by_jurisdiction=jurisdictions)
+        # Compare the single observed ambiguity without comparing source editions.
+        auxiliary_profile = auxiliary[AUXILIARY_MEMBER]
+        comparison_sha256 = comparison_digest.hexdigest()
+        comparison = dict(canonical_member=AUXILIARY_COMPARISON_MEMBER,
+                          canonical_sha256=comparison_sha256,
+                          canonical_bytes=members[AUXILIARY_COMPARISON_MEMBER],
+                          identical=(auxiliary_profile['file_bytes'] == members[AUXILIARY_COMPARISON_MEMBER]
+                                     and auxiliary_profile['sha256'] == comparison_sha256))
+        result.update(member_bytes=members, auxiliary_member_bytes={AUXILIARY_MEMBER: AUXILIARY_BYTES},
+                      auxiliary_member_sha256={AUXILIARY_MEMBER: auxiliary_profile['sha256']},
+                      auxiliary_comparison=comparison, directories=sorted(seen_directories),
+                      files_by_jurisdiction=jurisdictions)
     return result
 
 

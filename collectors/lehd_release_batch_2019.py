@@ -123,6 +123,10 @@ def throttle_response(response):
 class PrivateReleaseService(transfer.ReleaseService):
     """Reuse pinned release discovery and digest checks with draft-only transport."""
 
+    tag_prefix = 'lodes8-od-'
+    release_body = ('Original U.S. Census Bureau LEHD Origin-Destination Employment Statistics Gzip CSVs. '
+                    'The SubstanceNet snapshot manifest and per-file provenance are in the Git repository.')
+
     def __init__(self, pacer):
         """Load the existing Release credential without passing it to child processes."""
         super().__init__()
@@ -144,7 +148,7 @@ class PrivateReleaseService(transfer.ReleaseService):
             host = transfer.UPLOAD_HOST
         else:
             release_path = transfer.API_PATH + '/releases'
-            tag_prefix = transfer.API_PATH + '/git/ref/tags/lodes8-od-'
+            tag_prefix = transfer.API_PATH + '/git/ref/tags/' + self.tag_prefix
             allowed_read = path == release_path or RELEASE_ROUTE.fullmatch(path) or path.startswith(tag_prefix)
             allowed_draft = method == 'POST' and route == release_path and body and body.get('draft') is True
             require((method == 'GET' and allowed_read) or allowed_draft, 'Refusing a non-draft operation')
@@ -221,8 +225,7 @@ class PrivateReleaseService(transfer.ReleaseService):
             require(create, 'Draft does not exist; run with --create-if-missing to open it')
             release = self.request_metadata('POST', transfer.API_PATH + '/releases', {201}, body={
                 'tag_name': tag, 'target_commitish': revision, 'name': tag, 'draft': True,
-                'body': 'Original U.S. Census Bureau LEHD Origin-Destination Employment Statistics Gzip CSVs. '
-                        'The SubstanceNet snapshot manifest and per-file provenance are in the Git repository.'})
+                'body': self.release_body})
         require(release.get('tag_name') == tag and release.get('draft') is True
                 and release.get('target_commitish') == revision and type(release.get('id')) is int
                 and release['id'] > 0, 'Response does not identify the expected draft')
@@ -362,7 +365,7 @@ def receipt_path():
     return workspace / f'lehd-release-draft-{YEAR}.json'
 
 
-def upload_batch(tag, revision, directory, staged, receipt, create, limit, workers):
+def upload_batch(tag, revision, directory, staged, receipt, create, limit, workers, service_class=PrivateReleaseService):
     """Reconcile the draft and transfer only the first bounded set of missing assets."""
     ancestry = subprocess.run(
         ['git', '-C', str(REPOSITORY), 'merge-base', '--is-ancestor', revision, transfer.CONTROL_REF],
@@ -370,7 +373,7 @@ def upload_batch(tag, revision, directory, staged, receipt, create, limit, worke
         stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False,
     )
     require(ancestry.returncode == 0, 'Draft revision is not an ancestor of the fetched origin/main')
-    service = PrivateReleaseService(RequestPacer())
+    service = service_class(RequestPacer())
     release = service.get_draft(tag, revision, create)
     remote = service.list_assets(release)
     require(remote.keys() <= staged.keys(), 'Draft contains assets outside the authorized inventory')
