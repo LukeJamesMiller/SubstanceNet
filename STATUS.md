@@ -144,22 +144,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T035626Z-e35f6cf5
-- **Updated (UTC):** 2026-12-10T04:59:00.406978+00:00
-- **Completed work units:** 25
+- **Updated (UTC):** 2026-12-10T05:00:26.338155+00:00
+- **Completed work units:** 26
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 25 includes this checkpoint. Earlier publication operations: 25.
+- **Ordinary work published:** The normal checked publication for unit 26 includes this checkpoint. Earlier publication operations: 26.
 - **Run report path:** results/20261210T035626Z-e35f6cf5.md
-- **Run API estimate:** $34.571593
-- **Project API estimate:** $549.719438
+- **Run API estimate:** $35.638941
+- **Project API estimate:** $550.786785
 
 **Reason**
 
-Registered 64 ACS Detailed Tables for 2020–2024, adding 187,535 county records. The edition now has 284 of 1,199 tables registered, with 669,344 county records. The row 47 index verified all 19,733 files. Two CMS QIES quarters remain staged, not published; a private worker was queued to prepare their release adapter. No action is required from Luke.
+Reclaimed 5,747,957,760 allocated bytes by removing 600 redundant 2018 LEHD originals and 1,308 duplicate Parquet parts after verifying publication. All 600 originals passed remote-only validation after removal, and all 600 reconstruction receipts were retained. No active 2019 input was removed. Commit: a5f78211.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $65.428407.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $64.361059.
 
 **Next action**
 
-Review finished production jobs and submit the next 64 ACS tables, beginning with B08604, when a command slot opens. The attempted submission was not admitted and did not start.
+Review the first 300 reconstructed 2019 LEHD originals when the job finishes. Resume ACS parsing when a command slot opens. A separate private job is queued to recover another HUD CHAS county reporting window under Q-044.
 
 <!-- substancenet-supervisor-status:end -->
