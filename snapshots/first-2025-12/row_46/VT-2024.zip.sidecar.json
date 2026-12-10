@@ -1,0 +1,34 @@
+{
+  "source_row": 46,
+  "source_name": "FBI Crime Data Explorer",
+  "source_address": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=nibrs%2Fincident%2F2024%2FVT-2024.zip",
+  "request": {
+    "method": "GET",
+    "destination": "https://cde-prd-data.s3.us-gov-east-1.amazonaws.com/nibrs/incident/2024/VT-2024.zip",
+    "query": "[WITHHELD SIGNED QUERY]"
+  },
+  "retrieved_utc": "2026-12-03T19:42:33.645134+00:00",
+  "file_name": "VT-2024.zip",
+  "sha256": "403e801fb92517d23f426a1e082d692787a8145f0c8371c1dd93c75cc2646e8e",
+  "file_bytes": 1830410,
+  "release": "2024",
+  "status_in_source": "not stated",
+  "terms_file": {
+    "access_test/row_46/research_20261203T022819Z-35c5d659_26c5d9302160/fbi-terms.body": "68e19cf5c405e7cfe8330907ee07cba90e8da57c925fc10d80151ac76192074f",
+    "access_test/row_22/research_20261203T022819Z-35c5d659_13c714513598/evidence/justice-policy.body": "6e0bdc474461049772e6d824980b967d91fd28e5c83f95ff45177b4544322d79"
+  },
+  "terms_acceptance": "No agreement accepted; Q-019 and Q-040",
+  "native_geography": "reporting agency",
+  "native_time_step": "incident and reporting month",
+  "coverage_start": "2024",
+  "coverage_end": "2024",
+  "snapshot": "first-2025-12",
+  "manual_steps": "None",
+  "collector": {
+    "path": "access_test/row_46/research_20261203T193537Z-9fe6a610_dedc04fa9170/test_signed_links.py",
+    "evidence_commit": "c8c95db8",
+    "execution_commit": "not recorded",
+    "provenance": "access_test/row_46/research_20261203T193537Z-9fe6a610_dedc04fa9170/receipts.jsonl"
+  },
+  "notes": "Source: Federal Bureau of Investigation, Uniform Crime Reporting Program. No endorsement implied. Whole access-test original reused without another request."
+}

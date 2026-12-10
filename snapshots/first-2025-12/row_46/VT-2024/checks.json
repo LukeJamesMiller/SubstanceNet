@@ -1,0 +1,30 @@
+{
+  "input_sha256": "403e801fb92517d23f426a1e082d692787a8145f0c8371c1dd93c75cc2646e8e",
+  "records": 1504,
+  "reconstructed_fields": [
+    "data_year",
+    "suspected_drug_type_id",
+    "property_id",
+    "est_drug_qty",
+    "drug_measure_type_id",
+    "nibrs_suspected_drug_id"
+  ],
+  "reporting_agencies": 66,
+  "unit_counts": {
+    "Dosage Unit": 101,
+    "Gram": 1033,
+    "Not Reported": 340,
+    "Ounce": 22,
+    "Gallon": 1,
+    "Milliliter": 5,
+    "Fluid Ounce": 1,
+    "Pound": 1
+  },
+  "report_date_flags": {
+    "f": 1504
+  },
+  "quantity_flags": {
+    "observed": 1504
+  },
+  "derived_sha256": "3dca87fb80b345b4f44f9260d6eab76c234dbb6592e84d2f3870f8954a413b8b"
+}
