@@ -88,22 +88,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T004613Z-80482b6d
-- **Updated (UTC):** 2026-12-10T00:59:06.684745+00:00
-- **Completed work units:** 6
+- **Updated (UTC):** 2026-12-10T01:01:35.633343+00:00
+- **Completed work units:** 7
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 6 includes this checkpoint. Earlier publication operations: 6.
+- **Ordinary work published:** The normal checked publication for unit 7 includes this checkpoint. Earlier publication operations: 7.
 - **Run report path:** results/20261210T004613Z-80482b6d.md
-- **Run API estimate:** $8.115419
-- **Project API estimate:** $419.244735
+- **Run API estimate:** $9.141842
+- **Project API estimate:** $420.271158
 
 **Reason**
 
-Registered eight 2017 QCEW partitions containing 2,047,348 reconstructed records. The snapshot now covers 2,056 of 4,427 members in that archive. Census health insurance estimates, FHFA house prices and IRS county migration are Complete with limitations: their inventoried study-period products reconstruct, but predecessor publication dates remain unverified. Of 55 selected sources, 15 are Complete, 7 Complete with limitations, 32 In progress and 1 Blocked. No new owner action is required.
+Verified the public GitHub Release URLs, sizes and SHA-256 digests for all three Q4 2025 CMS Provider of Services originals. Their published derived tables reconstruct 807,093 records. Removed three redundant local CSV copies, reclaiming 352,772,096 allocated bytes. All three remote-only checks passed after removal. Row 29 remains in progress for earlier quarters; no action is required from Luke. Committed as 1d69e745.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $80.755265.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $79.728842.
 
 **Next action**
 
-Review completed private jobs as they finish. The next 16 QCEW partitions are queued from member offset 2,056.
+Review the next finished private production batch. Inventory the NBER Provider of Services archive when the shared host reservation clears.
 
 <!-- substancenet-supervisor-status:end -->
