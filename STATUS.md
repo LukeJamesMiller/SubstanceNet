@@ -115,22 +115,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T013227Z-766e1203
-- **Updated (UTC):** 2026-12-10T02:46:17.020089+00:00
-- **Completed work units:** 41
+- **Updated (UTC):** 2026-12-10T02:48:31.963250+00:00
+- **Completed work units:** 42
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 41 includes this checkpoint. Earlier publication operations: 42.
+- **Ordinary work published:** The normal checked publication for unit 42 includes this checkpoint. Earlier publication operations: 43.
 - **Run report path:** results/20261210T013227Z-766e1203.md
-- **Run API estimate:** $45.811443
-- **Project API estimate:** $481.331665
+- **Run API estimate:** $46.777998
+- **Project API estimate:** $482.298220
 
 **Reason**
 
-Registered all 4,451 members of the 2024 BLS Quarterly Census of Employment and Wages archive. The 59 verified Parquet partitions reconstruct 14,659,636 records and all 689,002,892 native fields. Both manifests were updated, and the batch was committed. No owner action is required.
+Row 18 is Complete with limitations. The initial post-upload check failed, but a later signed-out check verified the 2019 Medicare Part D prescriber file without uploading it again. All eight public originals for 2017–2024 match their recorded sizes and digests. Their derived tables reconstruct 10,280,914 provider-year records. No 2025 edition was verified.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $18.267175.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $17.701780.
 
 **Next action**
 
-Review the queued 2025 archive parse and register its verified partitions. The 2023 original remains missing.
+Reclaim the redundant 2019 processing copies after confirming publication of the registration commit. Review the completed Alabama ACS partition while the county HIV investigation and 2020 LEHD draft upload proceed.
 
 <!-- substancenet-supervisor-status:end -->
