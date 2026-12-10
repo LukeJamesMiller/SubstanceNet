@@ -1,0 +1,91 @@
+{
+  "attempt_id": "D77-2017-natural-semisynthetic-annual-01-fb0aa3a80af24cfa81317f8ab18aedfa",
+  "job": {
+    "job_id": "D77-2017-natural-semisynthetic-annual-01",
+    "database": "D77",
+    "outcome": "natural-semisynthetic",
+    "underlying": "D1,D2,D3,D4",
+    "multiple_cause": [
+      "T40.2"
+    ],
+    "group_induced_parent": false,
+    "frequency": "annual",
+    "start": "2017-01",
+    "end": "2017-12",
+    "measures": [
+      "Deaths",
+      "Population",
+      "Crude Rate",
+      "Crude Rate Lower 95% Confidence Interval",
+      "Crude Rate Upper 95% Confidence Interval",
+      "Crude Rate Standard Error"
+    ],
+    "release_status": "final"
+  },
+  "collector_commit": "4533a2be9d4dec0a43358899fb1fd1c61a3e0087",
+  "validation_adapter": {
+    "adapter": "adapters/wonder_d77_pipeline.py",
+    "version": "2026-12-d77-3",
+    "sha256": "c7207746815967f80cd41ea962f48e18c5bb1cce131f3d914d3a767d425111a5"
+  },
+  "address": "https://wonder.cdc.gov/mcd-icd10.html",
+  "utc": "2026-12-10T17:06:33.385047+00:00",
+  "stage": "validated export",
+  "chromium": "141.0.7390.37",
+  "entry_timeout_ms": 180000,
+  "http_status": 200,
+  "destination_path": "/mcd-icd10.html",
+  "title": "Multiple Cause of Death, 1999-2020 Request",
+  "rendered_dom_sha256": "e5951e8d7addefac8d04f2012f837fd0f21c12eabb95c43c686c2ddd8cec8325",
+  "form_count": 2,
+  "control_count": 19,
+  "agreement_sha256": "0592b929b63bff329e2de36c8babf22b42c7e0754d5cd2da3712342ddfdfe8bb",
+  "clicked_utc": "2026-12-10T17:06:35.140157+00:00",
+  "agreement_reply_status": 200,
+  "agreement_reply_title": "Multiple Cause of Death, 1999-2020 Request Form",
+  "request_controls": 215,
+  "controls": {
+    "B_1": "D77.V9-level2",
+    "B_2": "D77.V1-level1",
+    "B_3": "*None*",
+    "F_D77.V1": "2017",
+    "F_D77.V25": [
+      "D1",
+      "D2",
+      "D3",
+      "D4"
+    ],
+    "O_export-format": "tsv",
+    "O_mcd": "D77.V13",
+    "V_D77.V13": "T40.2",
+    "M_31": true,
+    "M_32": true,
+    "O_show_zeros": true,
+    "O_show_suppressed": true,
+    "O_change_action-Send-Export Results": true,
+    "O_show_totals": false,
+    "O_ucd": "D77.V25"
+  },
+  "query_http_status": 200,
+  "query_content_type": "text/html;charset=ISO-8859-1",
+  "downloaded_utc": "2026-12-10T17:06:41.995713+00:00",
+  "suggested_filename": "Multiple Cause of Death, 1999-2020.tsv",
+  "file_name": "D77-2017-natural-semisynthetic-annual-01.tsv",
+  "file_bytes": 286430,
+  "sha256": "48eee46d877703ec5c84724c6db4d487e7aaa57c605791ff57de1fd063b78431",
+  "rows": 3147,
+  "columns": [
+    "Notes",
+    "County",
+    "County Code",
+    "Year",
+    "Year Code",
+    "Deaths",
+    "Population",
+    "Crude Rate",
+    "Crude Rate Lower 95% Confidence Interval",
+    "Crude Rate Upper 95% Confidence Interval",
+    "Crude Rate Standard Error"
+  ],
+  "counties": 3147
+}
