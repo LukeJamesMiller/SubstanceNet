@@ -1,0 +1,37 @@
+{
+  "original": "va_od_main_JT05_2020.csv.gz",
+  "source_sha256": "ee128ed835ab155a12e17be6dd992ce87c0c532fd155cedd3e1b72dc8f8d2597",
+  "reconstructed_csv_sha256": "b49ffe94d2abc4737195c0c80dd3e0c75ec4bf10cb02ae6589bde41e38d38540",
+  "records": 29505,
+  "fields": [
+    "w_geocode",
+    "h_geocode",
+    "S000",
+    "SA01",
+    "SA02",
+    "SA03",
+    "SE01",
+    "SE02",
+    "SE03",
+    "SI01",
+    "SI02",
+    "SI03",
+    "createdate"
+  ],
+  "native_geography": "directed census tabulation block pair",
+  "workplace": "va",
+  "year": "2020",
+  "job_type": "JT05",
+  "state_file_part": "main",
+  "parts": [
+    {
+      "file": "part-0000.parquet",
+      "records": 29505,
+      "bytes": 183315,
+      "sha256": "553f19d657e62955c2d4cd47b2f73cc0637c963bd87b6c8cbdd70c9b5be4502a"
+    }
+  ],
+  "suppression_markers": 0,
+  "missing_cells": 0,
+  "parser_sha256": "da46d163d36b3283b27ac5615b895b357aa6de7b6daecc46d069a5a3ee989520"
+}

@@ -1,0 +1,61 @@
+{
+  "original": "va_od_main_JT03_2020.csv.gz",
+  "source_sha256": "fb6bb1edf0e852152cdc93d83ec2f0011c13cfaf979d67b3562b8d305a7fd361",
+  "reconstructed_csv_sha256": "bc0c64c50525148c742a33b896fff518c60291f479949332e4f94c7a4e09094a",
+  "records": 2332147,
+  "fields": [
+    "w_geocode",
+    "h_geocode",
+    "S000",
+    "SA01",
+    "SA02",
+    "SA03",
+    "SE01",
+    "SE02",
+    "SE03",
+    "SI01",
+    "SI02",
+    "SI03",
+    "createdate"
+  ],
+  "native_geography": "directed census tabulation block pair",
+  "workplace": "va",
+  "year": "2020",
+  "job_type": "JT03",
+  "state_file_part": "main",
+  "parts": [
+    {
+      "file": "part-0000.parquet",
+      "records": 550063,
+      "bytes": 3181092,
+      "sha256": "180a4053003398ae42ad82198f5aaa0e3bd5f4312e6ed1096397883b8b848b90"
+    },
+    {
+      "file": "part-0001.parquet",
+      "records": 550065,
+      "bytes": 3198333,
+      "sha256": "9c8ad5f80e4ba47c83233a54df81f52b09041894abd9018fa087358c208deb6c"
+    },
+    {
+      "file": "part-0002.parquet",
+      "records": 550066,
+      "bytes": 3231507,
+      "sha256": "fe1047c6597689a70c4bfaf8f2d13bd334acfded884240ec1b61b7188be5ec0d"
+    },
+    {
+      "file": "part-0003.parquet",
+      "records": 550038,
+      "bytes": 3163335,
+      "sha256": "aaf6f74a3974fcca4e179dae79f2243b6abc7c44d05638f93167561f5f87ee76"
+    },
+    {
+      "file": "part-0004.parquet",
+      "records": 131915,
+      "bytes": 733068,
+      "sha256": "0979c1cc78d1a9e5464d2f9f35d0f644c0976b90b02d4c384bfdcd03b009eea3"
+    }
+  ],
+  "suppression_markers": 0,
+  "missing_cells": 0,
+  "parser_sha256": "da46d163d36b3283b27ac5615b895b357aa6de7b6daecc46d069a5a3ee989520"
+}

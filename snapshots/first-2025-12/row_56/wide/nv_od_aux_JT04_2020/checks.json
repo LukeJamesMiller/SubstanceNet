@@ -1,0 +1,37 @@
+{
+  "original": "nv_od_aux_JT04_2020.csv.gz",
+  "source_sha256": "b398270e9b6459d9c0b56543394a44fc2a9dc4e9e737b05f97beaf75b0fa6bae",
+  "reconstructed_csv_sha256": "353e07eb878be9c3cae56a6878a632e0cd9ba133dba92b25e18b8cc63071e460",
+  "records": 333,
+  "fields": [
+    "w_geocode",
+    "h_geocode",
+    "S000",
+    "SA01",
+    "SA02",
+    "SA03",
+    "SE01",
+    "SE02",
+    "SE03",
+    "SI01",
+    "SI02",
+    "SI03",
+    "createdate"
+  ],
+  "native_geography": "directed census tabulation block pair",
+  "workplace": "nv",
+  "year": "2020",
+  "job_type": "JT04",
+  "state_file_part": "aux",
+  "parts": [
+    {
+      "file": "part-0000.parquet",
+      "records": 333,
+      "bytes": 6626,
+      "sha256": "72bba3d114233c01f1da9ae07652cd8361923efd2c29bb9e425c01cdf390d4d9"
+    }
+  ],
+  "suppression_markers": 0,
+  "missing_cells": 0,
+  "parser_sha256": "da46d163d36b3283b27ac5615b895b357aa6de7b6daecc46d069a5a3ee989520"
+}

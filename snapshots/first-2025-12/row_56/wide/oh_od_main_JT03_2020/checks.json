@@ -1,0 +1,73 @@
+{
+  "original": "oh_od_main_JT03_2020.csv.gz",
+  "source_sha256": "8476b196bfeada4b1514a32cd6498500f71da83bd248082b93f4dd28b37682b5",
+  "reconstructed_csv_sha256": "bd55a6e01e8f14ca751e56a8a8a20b593d9413aa904134f12f8210d5c679be4a",
+  "records": 3739552,
+  "fields": [
+    "w_geocode",
+    "h_geocode",
+    "S000",
+    "SA01",
+    "SA02",
+    "SA03",
+    "SE01",
+    "SE02",
+    "SE03",
+    "SI01",
+    "SI02",
+    "SI03",
+    "createdate"
+  ],
+  "native_geography": "directed census tabulation block pair",
+  "workplace": "oh",
+  "year": "2020",
+  "job_type": "JT03",
+  "state_file_part": "main",
+  "parts": [
+    {
+      "file": "part-0000.parquet",
+      "records": 550068,
+      "bytes": 3269467,
+      "sha256": "c646465179c8c8860550709fb8ea9482a7e33332549e986112613e4464cde470"
+    },
+    {
+      "file": "part-0001.parquet",
+      "records": 550064,
+      "bytes": 3349595,
+      "sha256": "63fc7df06886de57b525ce69ed53c41acf5c99d1bce54b6644015e4815ac6936"
+    },
+    {
+      "file": "part-0002.parquet",
+      "records": 550070,
+      "bytes": 3370131,
+      "sha256": "1ef8094fbeba78c075c51ad09c4ed62f6beab5bdadd82e6896c91df8dde6dcaf"
+    },
+    {
+      "file": "part-0003.parquet",
+      "records": 550067,
+      "bytes": 3190716,
+      "sha256": "a8959c70dde834fac8964c3f4d040d67699525c9cf6434143ab4dbefa677b5c4"
+    },
+    {
+      "file": "part-0004.parquet",
+      "records": 550068,
+      "bytes": 3225419,
+      "sha256": "0a2292a2fe1cc3ac4c92f6a3e94d2ab1a35866d555211603060e08b03a48b5e7"
+    },
+    {
+      "file": "part-0005.parquet",
+      "records": 550069,
+      "bytes": 3312993,
+      "sha256": "0b3f2bb30e0739306f2af5bdd30e5afd9260855945e84dd221cbbb5570d859a1"
+    },
+    {
+      "file": "part-0006.parquet",
+      "records": 439146,
+      "bytes": 2638252,
+      "sha256": "a529fe3911cc1d53ba25b468c4a877d8683dbac03e9438929925155bca54a40a"
+    }
+  ],
+  "suppression_markers": 0,
+  "missing_cells": 0,
+  "parser_sha256": "da46d163d36b3283b27ac5615b895b357aa6de7b6daecc46d069a5a3ee989520"
+}

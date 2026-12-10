@@ -1,0 +1,37 @@
+{
+  "original": "wi_od_main_JT04_2020.csv.gz",
+  "source_sha256": "6c53681974a69571c2145b152f479dcf6b076f0585484634766a50b8a3bd30b9",
+  "reconstructed_csv_sha256": "efb6180992a590528ba4ce9582269b657b0b270b3e3bc74a6da48ac6eb45434b",
+  "records": 11443,
+  "fields": [
+    "w_geocode",
+    "h_geocode",
+    "S000",
+    "SA01",
+    "SA02",
+    "SA03",
+    "SE01",
+    "SE02",
+    "SE03",
+    "SI01",
+    "SI02",
+    "SI03",
+    "createdate"
+  ],
+  "native_geography": "directed census tabulation block pair",
+  "workplace": "wi",
+  "year": "2020",
+  "job_type": "JT04",
+  "state_file_part": "main",
+  "parts": [
+    {
+      "file": "part-0000.parquet",
+      "records": 11443,
+      "bytes": 74933,
+      "sha256": "ad81dc835ff7d41493537ef076c2649cd83e04414db7448894280e12c315cd62"
+    }
+  ],
+  "suppression_markers": 0,
+  "missing_cells": 0,
+  "parser_sha256": "da46d163d36b3283b27ac5615b895b357aa6de7b6daecc46d069a5a3ee989520"
+}

@@ -1,0 +1,37 @@
+{
+  "original": "ri_od_main_JT05_2020.csv.gz",
+  "source_sha256": "12f05ea769b2b90b86954420427cce346930bcd51be66e3c98b831b1abc6b089",
+  "reconstructed_csv_sha256": "3c58e5161d8b7a0f1758d7620abff6c70dd9a3dc4ae37fa010a5ef6d9e0dfc3c",
+  "records": 1977,
+  "fields": [
+    "w_geocode",
+    "h_geocode",
+    "S000",
+    "SA01",
+    "SA02",
+    "SA03",
+    "SE01",
+    "SE02",
+    "SE03",
+    "SI01",
+    "SI02",
+    "SI03",
+    "createdate"
+  ],
+  "native_geography": "directed census tabulation block pair",
+  "workplace": "ri",
+  "year": "2020",
+  "job_type": "JT05",
+  "state_file_part": "main",
+  "parts": [
+    {
+      "file": "part-0000.parquet",
+      "records": 1977,
+      "bytes": 15113,
+      "sha256": "4510854811367b4e2d23142bf89e9c6ca64b313586b586e160b657b549583610"
+    }
+  ],
+  "suppression_markers": 0,
+  "missing_cells": 0,
+  "parser_sha256": "da46d163d36b3283b27ac5615b895b357aa6de7b6daecc46d069a5a3ee989520"
+}

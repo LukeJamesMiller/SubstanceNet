@@ -1,0 +1,37 @@
+{
+  "original": "tn_od_aux_JT03_2020.csv.gz",
+  "source_sha256": "7a7b6d4f9789cb27195bef792f0f26fb09a557e5f75b5160e065e4ac7f3b9b1e",
+  "reconstructed_csv_sha256": "e65bd4c072227f676bdae7c14e1b6a8db581ee7fc583b90b08d8959541f8ac84",
+  "records": 177964,
+  "fields": [
+    "w_geocode",
+    "h_geocode",
+    "S000",
+    "SA01",
+    "SA02",
+    "SA03",
+    "SE01",
+    "SE02",
+    "SE03",
+    "SI01",
+    "SI02",
+    "SI03",
+    "createdate"
+  ],
+  "native_geography": "directed census tabulation block pair",
+  "workplace": "tn",
+  "year": "2020",
+  "job_type": "JT03",
+  "state_file_part": "aux",
+  "parts": [
+    {
+      "file": "part-0000.parquet",
+      "records": 177964,
+      "bytes": 1303987,
+      "sha256": "ea524ae9e364e33a6be55be68d5b5bb492054ec11a32daf7a6779e20feb02582"
+    }
+  ],
+  "suppression_markers": 0,
+  "missing_cells": 0,
+  "parser_sha256": "da46d163d36b3283b27ac5615b895b357aa6de7b6daecc46d069a5a3ee989520"
+}

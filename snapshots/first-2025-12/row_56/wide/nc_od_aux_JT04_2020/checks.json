@@ -1,0 +1,37 @@
+{
+  "original": "nc_od_aux_JT04_2020.csv.gz",
+  "source_sha256": "3c646f38d311357ddf8381b46454a6097aaafaa0559304361464d5d2bf585591",
+  "reconstructed_csv_sha256": "9a083e90e1ab193480aa6a5909e11ea2c12a710dc5a25aaa0a2d1420077217b2",
+  "records": 950,
+  "fields": [
+    "w_geocode",
+    "h_geocode",
+    "S000",
+    "SA01",
+    "SA02",
+    "SA03",
+    "SE01",
+    "SE02",
+    "SE03",
+    "SI01",
+    "SI02",
+    "SI03",
+    "createdate"
+  ],
+  "native_geography": "directed census tabulation block pair",
+  "workplace": "nc",
+  "year": "2020",
+  "job_type": "JT04",
+  "state_file_part": "aux",
+  "parts": [
+    {
+      "file": "part-0000.parquet",
+      "records": 950,
+      "bytes": 12107,
+      "sha256": "3c0b3e3fd99ff4e76932d6e6ab355c93701fd9ef2ed75508e432b8209970552b"
+    }
+  ],
+  "suppression_markers": 0,
+  "missing_cells": 0,
+  "parser_sha256": "da46d163d36b3283b27ac5615b895b357aa6de7b6daecc46d069a5a3ee989520"
+}

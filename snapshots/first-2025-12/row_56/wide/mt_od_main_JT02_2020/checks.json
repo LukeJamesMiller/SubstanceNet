@@ -1,0 +1,37 @@
+{
+  "original": "mt_od_main_JT02_2020.csv.gz",
+  "source_sha256": "1d2fc34cf5dc758099933f5e452f6eb585c9fcec0ad5cfa2875939d44c86d825",
+  "reconstructed_csv_sha256": "64695a4edc1da5e58f6f44bc7cadde1fdb62a6ce22f77a0ecae7edf54cb7c527",
+  "records": 331782,
+  "fields": [
+    "w_geocode",
+    "h_geocode",
+    "S000",
+    "SA01",
+    "SA02",
+    "SA03",
+    "SE01",
+    "SE02",
+    "SE03",
+    "SI01",
+    "SI02",
+    "SI03",
+    "createdate"
+  ],
+  "native_geography": "directed census tabulation block pair",
+  "workplace": "mt",
+  "year": "2020",
+  "job_type": "JT02",
+  "state_file_part": "main",
+  "parts": [
+    {
+      "file": "part-0000.parquet",
+      "records": 331782,
+      "bytes": 1686643,
+      "sha256": "11fa748c4e9c586d2399ab25a37a9361b87c187972d5d6a61b9798ac77c75f22"
+    }
+  ],
+  "suppression_markers": 0,
+  "missing_cells": 0,
+  "parser_sha256": "da46d163d36b3283b27ac5615b895b357aa6de7b6daecc46d069a5a3ee989520"
+}
