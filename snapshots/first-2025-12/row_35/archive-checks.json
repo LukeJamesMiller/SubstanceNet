@@ -126,5 +126,72 @@
       "-": 78
     },
     "sample_industries": 914
+  },
+  "2023": {
+    "crc_members": 4429,
+    "csv_members": 4429,
+    "zip_directory_entries": 1,
+    "native_fields": 47,
+    "uncompressed_member_bytes": 4625616571,
+    "source_rows": 14602604,
+    "quarter_counts": {
+      "1": 3650651,
+      "2": 3650651,
+      "3": 3650651,
+      "4": 3650651
+    },
+    "area_class_counts": {
+      "state": 53,
+      "county": 3223,
+      "bls_area": 1153
+    },
+    "industry_code_width_rows": {
+      "2": 462356,
+      "3": 1332588,
+      "4": 2997184,
+      "5": 4471156,
+      "6": 5339320
+    },
+    "group_codes": {
+      "disclosure_code:": 6307971,
+      "disclosure_code:-": 229531,
+      "disclosure_code:N": 8065102,
+      "lq_disclosure_code:": 6263949,
+      "lq_disclosure_code:N": 8338655,
+      "oty_disclosure_code:": 5789424,
+      "oty_disclosure_code:N": 8813180
+    },
+    "area_classes_note": "Counts use existing parser code rules, not an independent county completeness crosswalk.",
+    "observed_year": "2023",
+    "sample": "2023.q1-q4.by_area/2023.q1-q4 01001 Autauga County, Alabama.csv",
+    "sample_quarter_counts": {
+      "1": 965,
+      "2": 965,
+      "3": 965,
+      "4": 965
+    },
+    "sample_disclosure_codes": {
+      "": 1363,
+      "-": 79,
+      "N": 2418
+    },
+    "sample_industries": 872,
+    "sample_industry_codes": [
+      "10",
+      "101",
+      "1011",
+      "1012",
+      "1013",
+      "102",
+      "1021",
+      "1022",
+      "1023",
+      "1024",
+      "1025",
+      "1026"
+    ],
+    "source_sha256": "0df015331d1e34ea282f164ee0a62e7175633d3f9798011bc6a992d4dd47a28e",
+    "layout_sha256": "d7a0feec5409a81e3064f716b79559af59f9c3e2e3873218776c48229c27cd82",
+    "checked_utc": "2026-12-10T03:51:38.101589+00:00"
   }
 }

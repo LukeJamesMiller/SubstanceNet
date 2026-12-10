@@ -1,0 +1,38 @@
+{
+  "source_row": 35,
+  "source_name": "BLS Quarterly Census of Employment and Wages",
+  "source_address": "https://drive.usercontent.google.com/download?export=download&id=1PvBh24KKUFxm-kT5tgtwtVDcroOOYLy0&confirm=t",
+  "drive_file_id": "1PvBh24KKUFxm-kT5tgtwtVDcroOOYLy0",
+  "publisher_address": "https://data.bls.gov/cew/data/files/2023/csv/2023_qtrly_by_area.zip",
+  "publisher_filename": "2023_qtrly_by_area.zip",
+  "publisher_address_note": "Expected BLS archive URL from owner recovery guide and existing edition URL pattern. Not requested or independently byte-matched in this job.",
+  "request": "Drive attachment GET",
+  "retrieved_utc": "2026-12-10T03:50:17.926283+00:00",
+  "publisher_retrieved_utc": "unknown; owner downloaded moments before upload; upload time unknown",
+  "file_name": "2023_qtrly_by_area (1).zip",
+  "file_bytes": 436584340,
+  "sha256": "0df015331d1e34ea282f164ee0a62e7175633d3f9798011bc6a992d4dd47a28e",
+  "release": "2023_qtrly_by_area (1).zip",
+  "status_in_source": "not stated",
+  "terms_file": {
+    "path": "access_test/row_35/research_20261203T022819Z-35c5d659_1089209081ad/evidence/catalog-bls.sanitized.body",
+    "sha256": "7d18ff24277257cc8a9fb99d5c9be8850ed001f381c16531c21900c574647d32",
+    "accepted": false
+  },
+  "publisher_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "native_geography": "BLS areas. Includes counties, state areas and other published aggregates.",
+  "native_time_step": "quarter",
+  "coverage_start": "2023-01-01",
+  "coverage_end": "2023-12-31",
+  "collector": {
+    "program": "collectors/drive_handoff_transfer.py",
+    "commit": "1c0b93a4e85fc76b0c77fa5b715e91d508e497ba",
+    "sha256": "75b8e39f77dc9f0ab1f2f03c8bff66de5a1de51c876797e31351944fd47aacbb",
+    "private_wrapper": "fetch_qcew_2023.py",
+    "private_wrapper_sha256": "4ace83935335b235b3d8607eda3158a05db96042e38c73515701785bc9d50911"
+  },
+  "snapshot": "first-2025-12",
+  "owner_override_revision": "a26deab4be511406346a90eb4bbb4d6be5e04c6c",
+  "manual_steps": "Owner supplied the publisher copy through the linked Google Drive file.",
+  "notes": "Drive serves the file with a (1) suffix. The external manifest and local path retain the observed filename. CRC and 2023 Q1\u2013Q4 labels verified in every CSV. No direct publisher checksum was obtained."
+}
