@@ -1,0 +1,37 @@
+{
+  "original": "oh_od_main_JT04_2018.csv.gz",
+  "source_sha256": "a690e0687ab2f46d84bc2c812f2faa2541089140e1cf74857f22d118da30d208",
+  "reconstructed_csv_sha256": "aa291d25751f28a131b1441ed602e8bc8174f8e373264fdbfab0f73f940198b1",
+  "records": 20744,
+  "fields": [
+    "w_geocode",
+    "h_geocode",
+    "S000",
+    "SA01",
+    "SA02",
+    "SA03",
+    "SE01",
+    "SE02",
+    "SE03",
+    "SI01",
+    "SI02",
+    "SI03",
+    "createdate"
+  ],
+  "native_geography": "directed census tabulation block pair",
+  "workplace": "oh",
+  "year": "2018",
+  "job_type": "JT04",
+  "state_file_part": "main",
+  "parts": [
+    {
+      "file": "part-0000.parquet",
+      "records": 20744,
+      "bytes": 135674,
+      "sha256": "41fc7880e024196ced23bde4cb412a2b89dc54e8d81acba13a30167a110c83a3"
+    }
+  ],
+  "suppression_markers": 0,
+  "missing_cells": 0,
+  "parser_sha256": "da46d163d36b3283b27ac5615b895b357aa6de7b6daecc46d069a5a3ee989520"
+}

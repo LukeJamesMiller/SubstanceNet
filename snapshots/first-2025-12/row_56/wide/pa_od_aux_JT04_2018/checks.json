@@ -1,0 +1,37 @@
+{
+  "original": "pa_od_aux_JT04_2018.csv.gz",
+  "source_sha256": "c46ded76e0f4de317a1638d3bd24599a2874b3fdfe613687eb2ec5b0070b8de4",
+  "reconstructed_csv_sha256": "9f560c6be9372b36d392d75542a3de83cb9426d1f4c1e04d493af585c5ace5f1",
+  "records": 4045,
+  "fields": [
+    "w_geocode",
+    "h_geocode",
+    "S000",
+    "SA01",
+    "SA02",
+    "SA03",
+    "SE01",
+    "SE02",
+    "SE03",
+    "SI01",
+    "SI02",
+    "SI03",
+    "createdate"
+  ],
+  "native_geography": "directed census tabulation block pair",
+  "workplace": "pa",
+  "year": "2018",
+  "job_type": "JT04",
+  "state_file_part": "aux",
+  "parts": [
+    {
+      "file": "part-0000.parquet",
+      "records": 4045,
+      "bytes": 32094,
+      "sha256": "c371d3f394207aacf49d1eafbffaeb2f587da98b4e559a4ba416554de901beb9"
+    }
+  ],
+  "suppression_markers": 0,
+  "missing_cells": 0,
+  "parser_sha256": "da46d163d36b3283b27ac5615b895b357aa6de7b6daecc46d069a5a3ee989520"
+}

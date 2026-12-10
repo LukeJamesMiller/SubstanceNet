@@ -1,0 +1,37 @@
+{
+  "original": "tx_od_main_JT04_2018.csv.gz",
+  "source_sha256": "68e0dd54b106698abc29d3fd863883f94d4e68e57d1f6916b878140cbc463a8b",
+  "reconstructed_csv_sha256": "ca7f711b50033a0746e69d0066778720dbdf4beb68db3f2999fe335d99aac1dc",
+  "records": 59637,
+  "fields": [
+    "w_geocode",
+    "h_geocode",
+    "S000",
+    "SA01",
+    "SA02",
+    "SA03",
+    "SE01",
+    "SE02",
+    "SE03",
+    "SI01",
+    "SI02",
+    "SI03",
+    "createdate"
+  ],
+  "native_geography": "directed census tabulation block pair",
+  "workplace": "tx",
+  "year": "2018",
+  "job_type": "JT04",
+  "state_file_part": "main",
+  "parts": [
+    {
+      "file": "part-0000.parquet",
+      "records": 59637,
+      "bytes": 385883,
+      "sha256": "4dbba9dbf7058312a843f90db44626b9ea7c856dddb9fb0cc90e4b6dcd588aac"
+    }
+  ],
+  "suppression_markers": 0,
+  "missing_cells": 0,
+  "parser_sha256": "da46d163d36b3283b27ac5615b895b357aa6de7b6daecc46d069a5a3ee989520"
+}

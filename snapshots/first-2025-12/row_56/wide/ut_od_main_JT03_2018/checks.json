@@ -1,0 +1,43 @@
+{
+  "original": "ut_od_main_JT03_2018.csv.gz",
+  "source_sha256": "0113777eb7fbc61c249db86b66ec5f902fc8797e6da830172d413256fb10a399",
+  "reconstructed_csv_sha256": "15eada5a6886a92bb60f2e58e1d5fcdb2371c3d6e452aab754a8a9052e8efbe0",
+  "records": 1030272,
+  "fields": [
+    "w_geocode",
+    "h_geocode",
+    "S000",
+    "SA01",
+    "SA02",
+    "SA03",
+    "SE01",
+    "SE02",
+    "SE03",
+    "SI01",
+    "SI02",
+    "SI03",
+    "createdate"
+  ],
+  "native_geography": "directed census tabulation block pair",
+  "workplace": "ut",
+  "year": "2018",
+  "job_type": "JT03",
+  "state_file_part": "main",
+  "parts": [
+    {
+      "file": "part-0000.parquet",
+      "records": 550069,
+      "bytes": 3041811,
+      "sha256": "b87af48b279064d7a0ff3da110fd8b958445ba65719675ce5bf01586b783f12d"
+    },
+    {
+      "file": "part-0001.parquet",
+      "records": 480203,
+      "bytes": 2611981,
+      "sha256": "ca3f8554b5bdf4e863313df89a8f14134b9f51dae2f08e314c8ca5abb39be70c"
+    }
+  ],
+  "suppression_markers": 0,
+  "missing_cells": 0,
+  "parser_sha256": "da46d163d36b3283b27ac5615b895b357aa6de7b6daecc46d069a5a3ee989520"
+}

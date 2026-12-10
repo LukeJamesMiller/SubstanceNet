@@ -1,0 +1,37 @@
+{
+  "original": "wv_od_aux_JT04_2018.csv.gz",
+  "source_sha256": "06a90e1d88ca6826b007ab56e95d83ee3a2df40075cd1786685cbdc8b1d0eecf",
+  "reconstructed_csv_sha256": "876e84218d3a1e15a5d8908964193e09ef0772dffd319017890fc9da1e2be883",
+  "records": 2775,
+  "fields": [
+    "w_geocode",
+    "h_geocode",
+    "S000",
+    "SA01",
+    "SA02",
+    "SA03",
+    "SE01",
+    "SE02",
+    "SE03",
+    "SI01",
+    "SI02",
+    "SI03",
+    "createdate"
+  ],
+  "native_geography": "directed census tabulation block pair",
+  "workplace": "wv",
+  "year": "2018",
+  "job_type": "JT04",
+  "state_file_part": "aux",
+  "parts": [
+    {
+      "file": "part-0000.parquet",
+      "records": 2775,
+      "bytes": 22401,
+      "sha256": "8ffe9d4c85555acb1ee40c1024ae204ed6e51fcff59fa000378752cb373f19b0"
+    }
+  ],
+  "suppression_markers": 0,
+  "missing_cells": 0,
+  "parser_sha256": "da46d163d36b3283b27ac5615b895b357aa6de7b6daecc46d069a5a3ee989520"
+}

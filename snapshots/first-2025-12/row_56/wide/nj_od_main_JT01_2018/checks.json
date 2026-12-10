@@ -1,0 +1,67 @@
+{
+  "original": "nj_od_main_JT01_2018.csv.gz",
+  "source_sha256": "83fc45b8c35614536278a4e3294c01502dc6a70c95dd6f83d8025da2cf43b220",
+  "reconstructed_csv_sha256": "b77320b79306a88e15a149ef3f1ac5194091d91ef932402f28db443457be9d37",
+  "records": 3080887,
+  "fields": [
+    "w_geocode",
+    "h_geocode",
+    "S000",
+    "SA01",
+    "SA02",
+    "SA03",
+    "SE01",
+    "SE02",
+    "SE03",
+    "SI01",
+    "SI02",
+    "SI03",
+    "createdate"
+  ],
+  "native_geography": "directed census tabulation block pair",
+  "workplace": "nj",
+  "year": "2018",
+  "job_type": "JT01",
+  "state_file_part": "main",
+  "parts": [
+    {
+      "file": "part-0000.parquet",
+      "records": 550065,
+      "bytes": 3314495,
+      "sha256": "ed2504e8597e6ebe403bcdc004b439467f306ae684bfe3bf7123b40fcb28c423"
+    },
+    {
+      "file": "part-0001.parquet",
+      "records": 550070,
+      "bytes": 3261152,
+      "sha256": "98c921a0917af7dc92995d686058adaa314af72be4857ee0bf2532647f69305d"
+    },
+    {
+      "file": "part-0002.parquet",
+      "records": 550061,
+      "bytes": 3325628,
+      "sha256": "3a8d0b6aebc74197db3696f58783c705c5b28596140f95a5cde5844838451eb6"
+    },
+    {
+      "file": "part-0003.parquet",
+      "records": 550070,
+      "bytes": 3370515,
+      "sha256": "73908175846fa8141046844d8550729cb4efd4fa663673591cfbe6ae017a98a2"
+    },
+    {
+      "file": "part-0004.parquet",
+      "records": 550069,
+      "bytes": 3310471,
+      "sha256": "6d15538b32e38aefe51f7768cc6a537989d917887e098282f461875f79851d53"
+    },
+    {
+      "file": "part-0005.parquet",
+      "records": 330552,
+      "bytes": 2023636,
+      "sha256": "c333f3112b7ed372aec83dc6bfba72cac7cc665a12739c3199dfd7da269bd4b1"
+    }
+  ],
+  "suppression_markers": 0,
+  "missing_cells": 0,
+  "parser_sha256": "da46d163d36b3283b27ac5615b895b357aa6de7b6daecc46d069a5a3ee989520"
+}
