@@ -1,0 +1,20 @@
+{
+  "url": "https://web.archive.org/cdx/search/cdx?url=data.hrsa.gov%2FDataDownload%2FDD_Files%2FHealth_Center_Service_Delivery_and_LookAlike_Sites.csv&from=1996&to=2025&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cmimetype%2Cdigest%2Clength&filter=statuscode%3A200&collapse=digest",
+  "method": "GET",
+  "robots_receipt": "robots-wayback",
+  "terms_receipts": [
+    "ia-terms-current"
+  ],
+  "started_utc": "2026-12-10T00:07:00.224209+00:00",
+  "robots_decision": "Q-002: 4xx sets no rule",
+  "requested_utc": "2026-12-10T00:07:00.224336+00:00",
+  "http_status": 200,
+  "headers": {
+    "Content-Type": "application/json"
+  },
+  "complete": true,
+  "body": "private_quarantine/cdx-csv.body",
+  "bytes": 4854,
+  "sha256": "18dc61d34890da338b3172c8b3d53b81f5f41fba6bee43bff4c9b2f622971de6",
+  "finished_utc": "2026-12-10T00:07:05.994699+00:00"
+}
