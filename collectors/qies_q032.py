@@ -175,7 +175,9 @@ def prepare_quarter(handoff, row, terms, quarter, target):
     assert not derived.is_symlink()
     reconstruction, names = check_derived(derived, checked, record, sidecar)
     # Preserve the exact stage program when available, not the release adapter as collector.
-    available = {}
+    # Repository-run batches do not carry a separate private script copy.
+    tracked_program = ROOT / 'collectors/stage_qies.py'
+    available = {digest(tracked_program): tracked_program}
     for path in sorted(handoff.glob('stage_qies*.py')):
         assert path.is_file() and not path.is_symlink()
         available[digest(path)] = path
