@@ -17,13 +17,17 @@ NETWORK_HOLD = re.compile(
     r"\bHTTP(?:Error|/[\d.]+)?(?:\s+(?:error|status|response))?\s*[:=]?\s*(?:401|403|408|429|500|502|503|504)\b"
     r"|\b(?:401|403|408|429|500|502|503|504)\s+(?:Client|Server|HTTP)\s+Error\b"
     r"|\b(?:ConnectionError|ConnectionResetError|ConnectionAbortedError|ConnectTimeout|ReadTimeout|URLError|SSLError):"
+    r"|\bFCC curl exit\s+(?:5|6|7|18|28|52|55|56|92)\s*,\s*HTTP\b"
+    r"|\bcurl:\s*\((?:5|6|7|18|28|52|55|56|92)\)(?=\s|$)"
+    r"|\bcurl:\s*\(22\)\s+The requested URL returned error:\s*(?:401|403|408|429|500|502|503|504)\b"
+    r"|\bFCC paginated transfer hold\s*:"
     r"|\b(?:rate[- ]limit(?:ed|ing)?|too many requests|access denied|forbidden)\b"
     r"|\bcooldown(?:\s+(?:active|until|remaining|for|in effect)|\s*:\s*\d)"
     r"|\bretry-after\s*[:=]?\s*\d"
     r"|\b(?:transport receipts|changed access route)\b",
     re.I,
 )
-PARSER_EXCEPTION = re.compile(r"^(?:[\w.]*\.)?(?:ValueError|TypeError|KeyError|IndexError|ParserError|JSONDecodeError|Unicode\w*Error|AssertionError|PermissionError):")
+PARSER_EXCEPTION = re.compile(r"^(?:Source task failed:\s*)?(?:[\w.]*\.)?(?:ValueError|TypeError|KeyError|IndexError|ParserError|JSONDecodeError|Unicode\w*Error|AssertionError|PermissionError):")
 HTTP_HOLD = re.compile(r"\bHTTP(?:Error|/[\d.]+)?(?:\s+(?:error|status|response))?\s*[:=]?\s*(?:401|403|408|429|500|502|503|504)\b", re.I)
 WONDER_RECOVERY_HOLD = re.compile(
     r"\b(?:prior WONDER attempt remains unresolved|unresolved (?:prior )?WONDER attempt)\b"

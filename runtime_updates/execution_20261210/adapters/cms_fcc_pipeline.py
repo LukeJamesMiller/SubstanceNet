@@ -86,6 +86,7 @@ def cms_inventory(repository, snapshot):
 
 
 def fcc_inventory(repository, snapshot):
+    from fcc_paged_pipeline import registered_api_complete
     path = repository / "collection_records/fcc-form477/2017-06/inventory.json"
     if not path.exists():
         return [], ["FCC historical Form 477 catalog inventory is missing."], None
@@ -109,7 +110,7 @@ def fcc_inventory(repository, snapshot):
         elif edition == prior[0] and identifier != prior[1]["id"]:
             raise ValueError("FCC has multiple undistinguished editions for one date.")
     selected = [release for _, release in sorted(by_date.values(), key=lambda item: item[1]["observation_date"])
-                if release["bulk_csv"] not in known]
+                if release["bulk_csv"] not in known and not registered_api_complete(repository, snapshot, release, manifest)]
     gaps = ["FCC: saved approved historical catalog ends June 2021. Later historical Form 477 periods are not represented by this inventory; no Broadband Data Collection substitute is selected."]
     return selected, gaps, path
 
@@ -130,14 +131,16 @@ def build_tasks(repository, snapshot, work_root, runtime_path):
             workspace = base / key
             prepare_id, import_id = key + "-prepare", key + "-import"
             argument = f"{item['family']}:{item['quarter_start']}" if mode == "cms" else item["id"]
-            argv = ["{python}", str(adapter), mode, "--repo", str(repository), "--snapshot", snapshot,
+            source_adapter = adapter if mode == "cms" else runtime_path / "adapters/fcc_paged_pipeline.py"
+            argv = ["{python}", str(source_adapter), mode if mode == "cms" else "run", "--repo", str(repository), "--snapshot", snapshot,
                     "--workspace", str(workspace), "--work-root", str(work_root), "--item", argument]
             reserve = max(512_000_000, int(item.get("advertised_bytes") or 0) * 2) if mode == "cms" else FCC_WORKSPACE_BYTES
-            tasks.append(dict(id=prepare_id, description=f"Collect, check and publish native {key}", argv=argv,
+            description = f"Collect, check and publish native {key}" if mode == "cms" else f"Collect, check and publish historical {key} source responses"
+            tasks.append(dict(id=prepare_id, description=description, argv=argv,
                               cwd=str(workspace), resources=["host:cms" if mode == "cms" else "host:fcc"],
                               timeout_seconds=14400, resumable=True, reserve_bytes=reserve,
-                              outputs=[str(workspace / "complete.json")], revision=FCC_TRANSFER_VERSION if mode == "fcc" else VERSION))
-            tasks.append(dict(id=import_id, description=f"Register native {key}",
+                              outputs=[str(workspace / "complete.json")], revision="2026-12-fcc-api-pages-1" if mode == "fcc" else VERSION))
+            tasks.append(dict(id=import_id, description=f"Register native {key}" if mode == "cms" else f"Register {key} source responses",
                               argv=["{python}", str(integrate), "integrate", "--repo", str(repository),
                                     "--snapshot", snapshot, "--workspace", str(workspace / "integration"),
                                     "--candidate", str(workspace / "package")],
@@ -352,11 +355,26 @@ def retryable_fcc_transfer(receipt):
     if receipt.get("status") != "failed":
         return False
     status = receipt.get("http_status")
+    reason = str(receipt.get("error") or "")
+    if re.match(r"^(?:Source task failed:\s*)?(?:[\w.]*\.)?(?:ValueError|TypeError|KeyError|IndexError|ParserError|JSONDecodeError|Unicode\w*Error|AssertionError|PermissionError):", reason):
+        return False
+    curl_failure = re.search(r"\bFCC curl exit\s+(\d+)\s*,\s*HTTP\b|\bcurl:\s*\((\d+)\)(?=\s|$)", reason, re.I)
+    if curl_failure:
+        # curl's local write/memory/size errors are not interrupted transfers.
+        # Exit 22 follows the actual HTTP status; never retry an access denial.
+        reported_status = re.search(r"\bHTTP\s+(\d{3})\b|\brequested URL returned error:\s*(\d{3})\b", reason, re.I)
+        reported_status = int(next(value for value in reported_status.groups() if value)) if reported_status else None
+        retryable_statuses = (408, 429, 500, 502, 503, 504)
+        if any(value not in (None, 0, 200, *retryable_statuses) for value in (status, reported_status)):
+            return False
+        exit_code = int(next(value for value in curl_failure.groups() if value))
+        if exit_code == 22:
+            return status in retryable_statuses or reported_status in retryable_statuses
+        return exit_code in {5, 6, 7, 18, 28, 52, 55, 56, 92}
     if status in (408, 429, 500, 502, 503, 504):
         return True
     if status not in (None, 200):
         return False
-    reason = receipt.get("error", "")
     return reason in {"IncompleteRead", "RemoteDisconnected", "ConnectionResetError", "ConnectionAbortedError",
                       "ConnectionRefusedError", "BrokenPipeError", "URLError", "TimeoutError", "BadStatusLine",
                       "Empty or truncated response"} or "timed out" in reason.lower()

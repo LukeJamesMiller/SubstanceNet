@@ -1,18 +1,28 @@
 # SubstanceNet execution update
 
-Version: `2026-12-execution-5`
+Version: `2026-12-execution-6`
 
 This update replaces the paid coordinator loop for routine work with a deterministic queue. It targets the existing `first-2025-12` snapshot and Droplet layout.
 
-## Failed upload and status display correction
+## FCC recovery after the current run
+
+Use [FCC_RECOVERY.md](FCC_RECOVERY.md) for the short installation and restart procedure.
+
+The FCC collector now uses checkpointed SODA2 JSON requests for unfinished editions. Public, unauthenticated requests were verified for the failed June 2017 edition, including its 70,168,830-record count and consecutive pages. No new token is required. Each request contains at most 50,000 records and uses the publisher's opaque `:id` order. Completed pages survive interruption; retries affect the unfinished page only. Source JSON fields, values, nulls, omitted fields and identifiers are retained in gzip storage, with provenance and a final count check.
+
+The pipeline publishes unchanged page files in bounded tar bundles and registers a complete API acquisition separately from a whole native CSV. Completed native originals and packages are reused. Known old HTTP/2 overrides are retired by the offline preparation command after the run stops. Dataset selection, earlier successful sources and their publication records stay intact.
+
+Curl transport failures are recognized as transport holds and do not consume model repair packets. Disk-write, memory, size-limit and parser failures retain their own diagnostics. Historical partial whole-file responses remain available; they are not joined to API pages.
+
+## Earlier failed upload and status display correction
 
 This version fixes the confirmed 2021 LEHD publication failure. GitHub retained `ca_od_main_JT00_2021.csv.gz` in `starter` state with a reported size of 90,408,519 bytes and no digest. The prior recovery condition incorrectly required a zero size. The adapter now identifies the incomplete upload by its state, absent digest and exact draft/release/member identity. It records the reported size, confirms that the same asset remains incomplete, then removes that failed upload and retries the saved local original. Completed assets are reused. An asset that finishes while being checked is reused rather than removed. Existing recovery journals and retry limits remain valid.
 
 The human-readable terminal status, public `STATUS.md` and local workflow status now retain the final error instead of the first lines of a long progress tail. Failed task summaries include the exit code and the task log path. JSON status retains its full existing fields.
 
-Only the Release preparation revision advances. The failed 2021 preparation and its dependent registration become eligible after installation and restart; existing data, parse receipts and successful uploads are reused. No blanket retry flag, new credential or spending reset is needed.
+The execution-5 correction advanced the Release preparation revision. Its failed 2021 preparation and dependent registration became eligible after installation and restart; existing data, parse receipts and successful uploads were reused. Execution-6 additionally advances the FCC preparation revision for paginated recovery. No blanket retry flag, new credential or spending reset is needed.
 
-An execution-4 installation needs only the stop, download, extract, install and normal restart steps below. The WONDER preparation step does not need repeating if it succeeded for execution-4. The current run may finish before this update is installed; the installer requires the run lock to be released.
+The current run may finish before this update is installed; the installer requires its run lock to be released. After installing execution-6, run FCC preparation once as described below. WONDER preparation need not be repeated if it previously succeeded.
 
 ## Earlier timeout and transport recovery update
 
@@ -30,7 +40,7 @@ The FBI adapter now distinguishes accepted robots responses, a denial at the sha
 
 The California encoding failure is handled during ordinary CSV parsing. Valid UTF-8 cells are unchanged. An invalid projected cell uses a strict reversible CP1252 fallback, recorded as a fallback rather than a declared source encoding. Undecodable bytes in unused columns do not abort the useful records. Undefined fallback bytes produce a specific member/row/field diagnostic. No additional archive scan is required and original ZIP bytes remain unchanged.
 
-FCC now permits five lifetime transfer attempts, counting the three already saved. Its socket idle timeout is 180 seconds. Transport failures receive persistent cooldowns of 5, 10, 20 and 30 minutes, measured from the failed attempt, with a progress message every 30 seconds. The reported file therefore has two additional attempts. Completed transfers are reused; partial gzip responses are retained and are never joined or resumed with a byte range. Access denials and size/schema failures are not transport retries. The final error includes the underlying failure and saved byte count.
+The earlier full-export FCC recovery permitted five lifetime transfer attempts, counting saved failures, with a 180-second socket idle timeout and persistent cooldowns. Those retries did not resolve the repeated connection resets. Execution-6 uses the paginated recovery described above for unfinished editions and retains completed transfers for reuse.
 
 ## Earlier API and source recovery fixes
 
@@ -44,7 +54,7 @@ This version fixes the observed API 400 on `input[2].async_` and the D77 2017 ex
 - New GitHub Releases target a commit read from GitHub's `main` reference. They no longer target a local checkpoint that may still be queued for publication. Existing drafts and uploaded assets are reused. An `already_exists` response triggers one targeted reconciliation; other validation errors retain their field/code details in the task error and `release-api-last-error.json` without exposing credentials.
 - FBI archives no longer require a README or one fixed container name. Native drug observations survive missing or ambiguous reference context, with explicit flags and nullable derived fields. No candidate join is guessed and no observation is multiplied. The original native cells and ZIP remain unchanged. Existing complete derivatives are reused.
 - ACS 2017–2020 sequence readers open the state ZIPs inside the national TAR/ZIP. They retain separate estimate and margin members and nested member provenance. Stored state ZIPs are accessed through bounded byte views; directory profiling does not rescan their full payloads.
-- An interrupted FCC gzip transfer is preserved with its receipt, then retried with a fresh full GET. The current five-attempt limit includes saved failures across restarts. Completed transfers are reused; publisher cooldowns and free-space reserves remain in effect.
+- Earlier full-export FCC recovery preserved failed gzip transfers before bounded fresh GET attempts. Execution-6 replaces unfinished whole-file collection with checkpointed API pages; completed native transfers remain reusable.
 
 The reported GitHub 422 messages did not retain their response bodies, so they do not establish the exact cause of every rejected request. The unpublished-local-commit defect is corrected and subsequent API failures report the actual validation field/code. No live Release operation was performed to test the update.
 
@@ -92,20 +102,32 @@ The package is on the update branch. Merging that branch is not necessary to ins
 ```bash
 python3 -m zipfile -e \
   ~/SubstanceNet_Execution_Update.zip \
-  ~/substancenet-execution-update-v5
+  ~/substancenet-execution-update-v6
 ```
 
 ### 3. Install alongside the current runtime
 
 ```bash
-python3 ~/substancenet-execution-update-v5/install_execution_update.py \
+python3 ~/substancenet-execution-update-v6/install_execution_update.py \
   --runtime ~/substancenet-runtime \
   --repo ~/SubstanceNet
 ```
 
 The installer validates and compiles the package. It preserves the old supervisor, its local patches, the environment, the repository, and the spending ledger. Replacements of the new execution modules receive local backups. It does not require an exact hash of the old supervisor.
 
-### 4. Prepare the smaller D77 monthly requests only if not already prepared
+### 4. Prepare FCC recovery
+
+```bash
+~/substancenet-runtime/.venv/bin/python -B \
+  ~/substancenet-runtime/adapters/fcc_paged_pipeline.py prepare \
+  --repo ~/SubstanceNet \
+  --runtime ~/substancenet-runtime \
+  --production-root /mnt/substancenet_data
+```
+
+This is an offline change to the known FCC task overrides. It requires the run to be stopped and preserves unrelated repository changes. It does not start data downloads.
+
+### 4a. Prepare the smaller D77 monthly requests only if not already prepared
 
 Skip this step when upgrading from execution-4 if its preparation command succeeded.
 
@@ -161,7 +183,7 @@ A later checkpoint also flushes after ten minutes. Failed pushes have a retry co
 | CMS | Remaining inventoried native CSVs, reuse of matching private transfers, ordinary profiles and Release publication. |
 | FBI | Remaining approved incident archives and scientifically relevant drug records, preserving units, agencies and reporting flags. |
 | ACS | Twenty-one originals for missing 2017–2023 editions and native county readers. Reuse completed 2016 and 2024 work. |
-| FCC | Approved historical Form 477 inventory, with adequate transfer time and actual coverage retained. No BDC substitution. |
+| FCC | Approved historical Form 477 inventory through complete native originals or checkpointed public API pages; representations remain explicit. No BDC substitution. |
 | LEHD | Remaining originals and county flows, reusing existing native Parquet. Keep all six job types separate and retain source-vintage counties. |
 
 The final-collection override closes exhausted historical investigations with limitations when its instruction and existing evidence are present. Row 26 is recorded as excluded from the first version, not collected. Remaining enumerated HRSA shortage-area targets receive a bounded implementation task. Accessible missing observations remain unfinished work.
@@ -214,7 +236,7 @@ The standalone offline check is:
 
 ```bash
 ~/substancenet-parquet/bin/python -m unittest discover \
-  -s ~/substancenet-execution-update-v5/tests -v
+  -s ~/substancenet-execution-update-v6/tests -v
 ```
 
 This check requires no API credentials. The bundled budget fixture is for isolated tests and is never installed over the live budget module.

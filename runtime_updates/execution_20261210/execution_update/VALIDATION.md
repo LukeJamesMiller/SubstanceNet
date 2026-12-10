@@ -1,14 +1,27 @@
 # Execution update validation
 
-Date: December 10, 2026. Version: `2026-12-execution-5`.
+Date: December 10, 2026. Version: `2026-12-execution-6`.
 
 ## Result
 
-**298 offline tests passed, with zero skipped tests.**
+**340 offline tests passed, with zero skipped tests.**
 
 The complete offline test output is in `TEST_RESULTS.txt` at the package root. Tests use Python 3.12, PyArrow 20.0.0, OpenAI SDK 3.62.2 and Pydantic 2.14.4.
 
 The tests use temporary repositories, temporary copies of the existing budget ledger implementation, fixture files, virtual browser pages and mocked API responses. No paid model requests, live CDC queries, bulk publisher transfers or GitHub Release writes were made during testing.
+
+## FCC paginated recovery checks
+
+- The reported full-export HTTP 200 response ended in curl error 56 after 417,066,946 bytes. This is an incomplete transport, not a completed source or evidence that the table is unavailable.
+- Tiny anonymous requests to the public SODA2 endpoint returned the June 2017 edition's 70,168,830-record count and all 17 source fields. Two consecutive two-row pages matched one ordered four-row response. An actual new-client request returned two rows after a transient metadata HTTP 503 was retried. No app token was supplied.
+- Fixtures preserve the actual metadata and tiny JSON responses. Socrata's `:id` is treated as an opaque row identifier ordered by the server, without an incorrect Python lexical comparison. Each next query uses the previous completed page's last identifier.
+- Tests exercise unchanged JSON storage, nulls, omitted fields, blank values, separate provider/block observations, page checkpoints, interruption around a saved receipt, missing-page-only resume, source revision changes, duplicate boundaries, changed final count, and completed acquisition reuse without a network request.
+- Truncated gzip and JSON responses count as failed attempts before any completion receipt is written. Per-request consecutive failure limits and publisher cooldowns survive restart. A successful metadata check resets consecutive failures without imposing a lifetime cap on successful resume checks. Denial, malformed identifiers, disk reserve and bounded response sizes remain distinct diagnostics.
+- Page bundling uses the saved gzip responses, records hashes during the necessary write, and reuses completed bundle receipts. Tests cover bounded bundles, interruption around a final rename, complete source registration, source-specific provenance, and post-publication cleanup eligibility. An incomplete page set cannot satisfy source completion.
+- Offline preparation removes only the exact known HTTP/2 task overrides, preserves custom overrides and unrelated work, checks both run and FCC worker locks, and recovers an interrupted scoped commit. Completed current, legacy and HTTP/2-wrapper bulk originals remain eligible for reuse before any API request.
+- Curl network failures are classified as transport holds without model repair. Disk-write, memory, size and parser errors retain separate handling. The FCC task IDs remain stable, while the new preparation revision makes the corrected failures eligible on the next launch. Other source revisions do not change for this FCC update.
+
+Primary route references: [FCC metadata](https://opendata.fcc.gov/api/views/9r8r-g7ut), [public JSON endpoint](https://opendata.fcc.gov/resource/9r8r-g7ut.json), [Socrata application tokens](https://dev.socrata.com/docs/app-tokens.html), and [system fields](https://dev.socrata.com/docs/system-fields.html). Live checks establish route behavior from the validation environment, not completion or guaranteed availability from the Droplet.
 
 ## Nonzero starter asset and status regression checks
 

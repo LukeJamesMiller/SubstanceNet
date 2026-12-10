@@ -119,7 +119,10 @@ def refresh_progress(repository, snapshot, logger=None):
                 registered = json.loads(manifest.read_text())
                 has_originals = bool(registered.get("external_originals")) or any(str(name).lower().endswith((".csv", ".csv.gz", ".zip", ".tsv")) for name in registered.get("files", {}))
                 state = "In progress" if pending or not has_originals else "Complete with limitations" if gaps else "Complete"
-                detail = f"{len(pending)} unregistered approved native originals remain in the saved inventory. Native originals can be read directly; redundant reconstruction is not required. " + " ".join(str(gap) for gap in gaps)
+                detail = (f"{len(pending)} unregistered approved native originals remain in the saved inventory. Native originals can be read directly; redundant reconstruction is not required. "
+                          if row == 29 else f"{len(pending)} unregistered approved historical FCC editions remain in the saved inventory. "
+                          "Registered coverage may use completed native exports or complete publisher API page sets, recorded separately in source metadata. ")
+                detail += " ".join(str(gap) for gap in gaps)
                 changes[row] = (state, detail)
                 notes[row] = {"state": state, "remaining": len(pending), "limitations": gaps}
     except (ImportError, FileNotFoundError):

@@ -1,0 +1,126 @@
+{
+  "id": "9r8r-g7ut",
+  "name": "Fixed Broadband Deployment Data: June, 2017 Status V1",
+  "rowsUpdatedAt": 1536314541,
+  "columns": [
+    {
+      "id": 358604673,
+      "position": 1,
+      "fieldName": "logrecno",
+      "name": "Logical Record Number",
+      "dataTypeName": "number"
+    },
+    {
+      "id": 358604674,
+      "position": 2,
+      "fieldName": "provider_id",
+      "name": "Provider ID",
+      "dataTypeName": "text"
+    },
+    {
+      "id": 358604675,
+      "position": 3,
+      "fieldName": "frn",
+      "name": "FRN",
+      "dataTypeName": "text"
+    },
+    {
+      "id": 358604676,
+      "position": 4,
+      "fieldName": "providername",
+      "name": "Provider Name",
+      "dataTypeName": "text"
+    },
+    {
+      "id": 358604677,
+      "position": 5,
+      "fieldName": "dbaname",
+      "name": "DBA Name",
+      "dataTypeName": "text"
+    },
+    {
+      "id": 358604678,
+      "position": 6,
+      "fieldName": "holdingcompanyname",
+      "name": "Holding Company Name",
+      "dataTypeName": "text"
+    },
+    {
+      "id": 358604679,
+      "position": 7,
+      "fieldName": "hoconum",
+      "name": "Holding Company Number",
+      "dataTypeName": "number"
+    },
+    {
+      "id": 358604680,
+      "position": 8,
+      "fieldName": "hocofinal",
+      "name": "Holding Company Final",
+      "dataTypeName": "text"
+    },
+    {
+      "id": 358604681,
+      "position": 9,
+      "fieldName": "stateabbr",
+      "name": "State",
+      "dataTypeName": "text"
+    },
+    {
+      "id": 358604682,
+      "position": 10,
+      "fieldName": "blockcode",
+      "name": "Census Block FIPS Code",
+      "dataTypeName": "text"
+    },
+    {
+      "id": 358604683,
+      "position": 11,
+      "fieldName": "techcode",
+      "name": "Technology Code",
+      "dataTypeName": "number"
+    },
+    {
+      "id": 358604684,
+      "position": 12,
+      "fieldName": "consumer",
+      "name": "Consumer",
+      "dataTypeName": "number"
+    },
+    {
+      "id": 358604685,
+      "position": 13,
+      "fieldName": "maxaddown",
+      "name": "Max Advertised Downstream Speed (mbps)",
+      "dataTypeName": "number"
+    },
+    {
+      "id": 358604686,
+      "position": 14,
+      "fieldName": "maxadup",
+      "name": "Max Advertised Upstream Speed (mbps)",
+      "dataTypeName": "number"
+    },
+    {
+      "id": 358604687,
+      "position": 15,
+      "fieldName": "business",
+      "name": "Business",
+      "dataTypeName": "number"
+    },
+    {
+      "id": 358604688,
+      "position": 16,
+      "fieldName": "maxcirdown",
+      "name": "Max CIR Downstream Speed (mbps)",
+      "dataTypeName": "number"
+    },
+    {
+      "id": 358604689,
+      "position": 17,
+      "fieldName": "maxcirup",
+      "name": "Max CIR Upstream Speed (mbps)",
+      "dataTypeName": "number"
+    }
+  ]
+}

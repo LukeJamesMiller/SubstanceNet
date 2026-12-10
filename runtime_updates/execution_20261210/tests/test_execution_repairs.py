@@ -249,6 +249,43 @@ class RepairPolicyTests(unittest.TestCase):
         self.assertFalse((self.state / "execution/repair_attempts.json").exists())
         self.assertEqual(policy.summary()["packets_started"], 0)
 
+    def test_curl_transport_and_fcc_page_holds_do_not_reserve_paid_attempts(self):
+        policy = self.policy()
+        diagnostics = [
+            "RuntimeError: FCC curl exit 56, HTTP 200: curl: (56) Recv failure: Connection reset by peer",
+            "RuntimeError: FCC paginated transfer hold: page 7 failed; retained receipt records HTTP 200 and curl exit 56",
+            "RuntimeError: FCC curl exit 22, HTTP 401: authentication required",
+            "curl: (22) The requested URL returned error: 403",
+        ]
+        for exit_code in (5, 6, 7, 18, 28, 52, 55, 56, 92):
+            diagnostics.extend((f"RuntimeError: FCC curl exit {exit_code}, HTTP 000: interrupted transfer",
+                                f"curl: ({exit_code}) interrupted transfer"))
+        for diagnostic in diagnostics:
+            with self.subTest(diagnostic=diagnostic):
+                self.assertIsNone(policy.select([self.failure("batch-1", diagnostic)], self.plan))
+                self.assertEqual(policy.summary()["held_failures"], 1)
+                self.assertEqual(policy.summary()["packets_started"], 0)
+        self.assertFalse((self.state / "execution/repair_attempts.json").exists())
+
+    def test_local_curl_failures_are_not_misclassified_as_network_holds(self):
+        for exit_code in (23, 27, 63, 156):
+            with self.subTest(exit_code=exit_code):
+                failure = self.failure("batch-1", f"RuntimeError: FCC curl exit {exit_code}, HTTP 200: curl: ({exit_code}) local failure")
+                policy = self.policy("local-curl-" + str(exit_code))
+                self.assertIsNotNone(policy.select([failure], self.plan))
+                self.assertEqual(policy.summary()["held_failures"], 0)
+
+    def test_parser_exceptions_containing_curl_or_page_hold_text_remain_repairable(self):
+        policy = self.policy()
+        failures = [
+            self.failure("batch-1", "curl: (56) earlier transfer recovered\nValueError: invalid county column"),
+            self.failure("batch-2", "Source task failed: ValueError: invalid source value 'curl: (56) reset'"),
+            self.failure("batch-3", "ParserError: unexpected field named FCC paginated transfer hold: "),
+        ]
+        packet = policy.select(failures, self.plan)
+        self.assertEqual(packet["handled_failure_ids"], ["batch-1", "batch-2", "batch-3"])
+        self.assertEqual(policy.summary()["held_failures"], 0)
+
     def test_derivative_wonder_holds_never_reserve_paid_attempts(self):
         plan = self.wonder_plan()
         diagnostics = [

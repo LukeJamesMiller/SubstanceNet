@@ -163,7 +163,7 @@ class NativeOriginalChecks(unittest.TestCase):
             self.assertTrue(integrate["writes_checkout"])
             self.assertEqual(prepare["timeout_seconds"], 14400)
             self.assertEqual(len(plan["publication_paths"][integrate["id"]]), 2)
-            self.assertEqual(prepare["revision"], adapter.FCC_TRANSFER_VERSION if prepare["id"].startswith("fcc-") else adapter.VERSION)
+            self.assertEqual(prepare["revision"], "2026-12-fcc-api-pages-1" if prepare["id"].startswith("fcc-") else adapter.VERSION)
             self.assertEqual(integrate["revision"], adapter.VERSION)
 
 
@@ -198,6 +198,41 @@ class FccResponse:
             raise IncompleteRead(b"", len(self.payload.getvalue()) - self.payload.tell())
         self.reads += 1
         return self.payload.read(size)
+
+
+class FccTransferClassificationChecks(unittest.TestCase):
+    def test_curl_connection_reset_and_documented_transient_exits_are_retryable(self):
+        receipt = dict(status="failed", http_status=200,
+                       error="FCC curl exit 56, HTTP 200: curl: (56) Recv failure: Connection reset by peer")
+        self.assertTrue(adapter.retryable_fcc_transfer(receipt))
+        for exit_code in (5, 6, 7, 18, 28, 52, 55, 56, 92):
+            for error in (f"FCC curl exit {exit_code}, HTTP 000: interrupted transfer",
+                          f"curl: ({exit_code}) interrupted transfer"):
+                with self.subTest(exit_code=exit_code, error=error):
+                    self.assertTrue(adapter.retryable_fcc_transfer(dict(status="failed", http_status=0, error=error)))
+
+    def test_nontransport_curl_exits_and_access_denials_are_not_retried(self):
+        errors = [f"FCC curl exit {code}, HTTP 200: curl: ({code}) local failure"
+                  for code in (23, 27, 63, 156)]
+        errors.extend(("FCC curl exit 22, HTTP 401: authentication required",
+                       "curl: (22) The requested URL returned error: 403",
+                       "FCC curl exit 56, HTTP 403: connection reset after denial",
+                       "ValueError: invalid source cell 'curl: (56) reset'",
+                       "Source task failed: ParserError: unexpected curl: (56) value"))
+        for error in errors:
+            with self.subTest(error=error):
+                self.assertFalse(adapter.retryable_fcc_transfer(dict(status="failed", http_status=200, error=error)))
+        for status in (401, 403):
+            self.assertFalse(adapter.retryable_fcc_transfer(dict(status="failed", http_status=status,
+                                                                 error="curl: (56) Recv failure")))
+
+    def test_curl_http_failures_preserve_existing_transient_status_rules(self):
+        for status in (408, 429, 500, 502, 503, 504):
+            with self.subTest(status=status):
+                self.assertTrue(adapter.retryable_fcc_transfer(dict(status="failed", http_status=status,
+                    error=f"FCC curl exit 22, HTTP {status}: curl: (22) The requested URL returned error: {status}")))
+        self.assertFalse(adapter.retryable_fcc_transfer(dict(status="failed", http_status=503,
+            error="FCC curl exit 23, HTTP 503: curl: (23) Failed writing received data")))
 
 
 class FccTransferRecoveryChecks(unittest.TestCase):

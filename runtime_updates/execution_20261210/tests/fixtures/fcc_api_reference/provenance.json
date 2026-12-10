@@ -1,0 +1,55 @@
+{
+  "purpose": "Tiny public FCC SODA2 response fixtures; no bulk download.",
+  "metadata": {
+    "url": "https://opendata.fcc.gov/api/views/9r8r-g7ut",
+    "observed_utc": "2026-12-10T21:59:07.028040+00:00",
+    "method": "GET",
+    "authentication": "No Authorization or application-token header or parameter sent",
+    "status": 200,
+    "bytes": 38632,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-socrata-requestid": "3c8a74b7e72bd31f061868a1329031b8"
+    },
+    "sha256": "fa11c443f09701262cfe3aa90c81005b2ecbbc2218d4b4d6eb36e30b1bdbfc73"
+  },
+  "first_page": {
+    "url": "https://opendata.fcc.gov/resource/9r8r-g7ut.json?%24select=%3Aid%2Clogrecno%2Cprovider_id%2Cfrn%2Cprovidername%2Cdbaname%2Choldingcompanyname%2Choconum%2Chocofinal%2Cstateabbr%2Cblockcode%2Ctechcode%2Cconsumer%2Cmaxaddown%2Cmaxadup%2Cbusiness%2Cmaxcirdown%2Cmaxcirup&%24order=%3Aid+ASC&%24limit=2",
+    "observed_utc": "2026-12-10T21:59:57.961118+00:00",
+    "method": "GET",
+    "authentication": "No Authorization or application-token header or parameter sent",
+    "status": 200,
+    "bytes": 947,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "etag": "W/\"Z29sZi4xNjI5Nl81XzE4OHlnMlJXR0ZrZU9Sa0w0TzFBUWotWkNHSWVIQQ---gzijBVQFKfSYh67gX3Dw53yMdTTTw2--gzip--gzip\"",
+      "x-soda2-fields": "[\":id\",\"logrecno\",\"provider_id\",\"frn\",\"providername\",\"dbaname\",\"holdingcompanyname\",\"hoconum\",\"hocofinal\",\"stateabbr\",\"blockcode\",\"techcode\",\"consumer\",\"maxaddown\",\"maxadup\",\"business\",\"maxcirdown\",\"maxcirup\"]",
+      "x-soda2-types": "[\"row_identifier\",\"number\",\"text\",\"text\",\"text\",\"text\",\"text\",\"number\",\"text\",\"text\",\"text\",\"number\",\"number\",\"number\",\"number\",\"number\",\"number\",\"number\"]",
+      "x-soda2-truth-last-modified": "Thu, 01 Aug 2019 16:17:09 GMT",
+      "x-soda2-secondary-last-modified": "Thu, 01 Aug 2019 16:17:09 GMT",
+      "last-modified": "Thu, 01 Aug 2019 16:17:09 GMT",
+      "x-socrata-requestid": "a756e086573cf84360926bb5b17b9f29"
+    },
+    "sha256": "aeee8810290700f5c6b782c82e79d286b3166ef24a14a05bd0fa8a201368855a"
+  },
+  "second_page": {
+    "url": "https://opendata.fcc.gov/resource/9r8r-g7ut.json?%24select=%3Aid%2Clogrecno%2Cprovider_id%2Cfrn%2Cprovidername%2Cdbaname%2Choldingcompanyname%2Choconum%2Chocofinal%2Cstateabbr%2Cblockcode%2Ctechcode%2Cconsumer%2Cmaxaddown%2Cmaxadup%2Cbusiness%2Cmaxcirdown%2Cmaxcirup&%24where=%3Aid+%3E+%27row-kbca_hrp4_8in6%27&%24order=%3Aid+ASC&%24limit=2",
+    "observed_utc": "2026-12-10T22:00:03.004904+00:00",
+    "method": "GET",
+    "authentication": "No Authorization or application-token header or parameter sent",
+    "status": 200,
+    "bytes": 853,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "etag": "W/\"Z29sZi4xNjI5Nl81XzE4OHJaci1oYlZwQk9Udm5zcVFweVd6VzFrdE5BVQ---gzin3VunhSjBU6PF9ujUZNO5f3vOeP--gzip--gzip\"",
+      "x-soda2-fields": "[\":id\",\"logrecno\",\"provider_id\",\"frn\",\"providername\",\"dbaname\",\"holdingcompanyname\",\"hoconum\",\"hocofinal\",\"stateabbr\",\"blockcode\",\"techcode\",\"consumer\",\"maxaddown\",\"maxadup\",\"business\",\"maxcirdown\",\"maxcirup\"]",
+      "x-soda2-types": "[\"row_identifier\",\"number\",\"text\",\"text\",\"text\",\"text\",\"text\",\"number\",\"text\",\"text\",\"text\",\"number\",\"number\",\"number\",\"number\",\"number\",\"number\",\"number\"]",
+      "x-soda2-truth-last-modified": "Thu, 01 Aug 2019 16:17:09 GMT",
+      "x-soda2-secondary-last-modified": "Thu, 01 Aug 2019 16:17:09 GMT",
+      "last-modified": "Thu, 01 Aug 2019 16:17:09 GMT",
+      "x-socrata-requestid": "a3d82707d2d78207d4586967c6453744"
+    },
+    "sha256": "68180c427a2519e4e36b8e9ef8a0cdba8821ca8137a42c9a8f557edfaf1c8cfe"
+  },
+  "verified_total_rows": 70168830
+}

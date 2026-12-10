@@ -21,6 +21,9 @@ test_validated_206_resumes_existing_bytes (test_acs_pipeline.ACSChecks.test_vali
 test_pydantic_fallback_uses_aliases_and_preserves_false (test_api_serialization.SDKSerializationTests.test_pydantic_fallback_uses_aliases_and_preserves_false) ... ok
 test_sdk_default_dump_reproduces_alias_bug_and_public_serialization_fixes_it (test_api_serialization.SDKSerializationTests.test_sdk_default_dump_reproduces_alias_bug_and_public_serialization_fixes_it) ... ok
 test_second_http_request_replays_sdk_items_with_valid_aliases_and_reasoning (test_api_serialization.SDKSerializationTests.test_second_http_request_replays_sdk_items_with_valid_aliases_and_reasoning) ... ok
+test_curl_connection_reset_and_documented_transient_exits_are_retryable (test_cms_fcc_pipeline.FccTransferClassificationChecks.test_curl_connection_reset_and_documented_transient_exits_are_retryable) ... ok
+test_curl_http_failures_preserve_existing_transient_status_rules (test_cms_fcc_pipeline.FccTransferClassificationChecks.test_curl_http_failures_preserve_existing_transient_status_rules) ... ok
+test_nontransport_curl_exits_and_access_denials_are_not_retried (test_cms_fcc_pipeline.FccTransferClassificationChecks.test_nontransport_curl_exits_and_access_denials_are_not_retried) ... ok
 test_access_denial_is_preserved_without_an_automatic_retry (test_cms_fcc_pipeline.FccTransferRecoveryChecks.test_access_denial_is_preserved_without_an_automatic_retry) ... ok
 test_completed_response_is_reused_without_new_network_or_disk_reservation (test_cms_fcc_pipeline.FccTransferRecoveryChecks.test_completed_response_is_reused_without_new_network_or_disk_reservation) ... ok
 test_existing_failure_counts_toward_five_attempt_limit_across_restarts (test_cms_fcc_pipeline.FccTransferRecoveryChecks.test_existing_failure_counts_toward_five_attempt_limit_across_restarts) ... FCC publisher/transport cooldown: 300 seconds before attempt 2/5
@@ -421,6 +424,7 @@ test_changed_revision_is_eligible (test_execution_repairs.RepairPolicyTests.test
 test_context_and_identifier_are_stable_when_receipt_metadata_changes (test_execution_repairs.RepairPolicyTests.test_context_and_identifier_are_stable_when_receipt_metadata_changes) ... ok
 test_corrupt_cache_is_preserved_and_holds_repeated_selection (test_execution_repairs.RepairPolicyTests.test_corrupt_cache_is_preserved_and_holds_repeated_selection) ... ok
 test_county_and_month_metadata_do_not_create_new_shared_causes (test_execution_repairs.RepairPolicyTests.test_county_and_month_metadata_do_not_create_new_shared_causes) ... ok
+test_curl_transport_and_fcc_page_holds_do_not_reserve_paid_attempts (test_execution_repairs.RepairPolicyTests.test_curl_transport_and_fcc_page_holds_do_not_reserve_paid_attempts) ... ok
 test_current_protocol_failure_never_automatically_reopens (test_execution_repairs.RepairPolicyTests.test_current_protocol_failure_never_automatically_reopens) ... ok
 test_d77_job_normalization_does_not_reopen_unrelated_legacy_sibling_history (test_execution_repairs.RepairPolicyTests.test_d77_job_normalization_does_not_reopen_unrelated_legacy_sibling_history) ... ok
 test_derivative_wonder_holds_never_reserve_paid_attempts (test_execution_repairs.RepairPolicyTests.test_derivative_wonder_holds_never_reserve_paid_attempts) ... ok
@@ -433,10 +437,12 @@ test_handled_failure_ids_are_complete_and_exclude_unselected_causes_and_pending_
 test_http_access_and_cooldown_holds_do_not_reserve_paid_attempts (test_execution_repairs.RepairPolicyTests.test_http_access_and_cooldown_holds_do_not_reserve_paid_attempts) ... ok
 test_large_shared_plan_produces_bounded_context (test_execution_repairs.RepairPolicyTests.test_large_shared_plan_produces_bounded_context) ... ok
 test_legacy_protocol_summary_and_failed_state_are_supported (test_execution_repairs.RepairPolicyTests.test_legacy_protocol_summary_and_failed_state_are_supported) ... ok
+test_local_curl_failures_are_not_misclassified_as_network_holds (test_execution_repairs.RepairPolicyTests.test_local_curl_failures_are_not_misclassified_as_network_holds) ... ok
 test_local_permission_errors_are_not_transport_holds (test_execution_repairs.RepairPolicyTests.test_local_permission_errors_are_not_transport_holds) ... ok
 test_nonmatching_legacy_history_remains_byte_for_byte_unchanged (test_execution_repairs.RepairPolicyTests.test_nonmatching_legacy_history_remains_byte_for_byte_unchanged) ... ok
 test_packet_cap_does_not_mark_undispatched_causes (test_execution_repairs.RepairPolicyTests.test_packet_cap_does_not_mark_undispatched_causes) ... ok
 test_parser_exception_is_not_held_for_earlier_network_logs_or_data_values (test_execution_repairs.RepairPolicyTests.test_parser_exception_is_not_held_for_earlier_network_logs_or_data_values) ... ok
+test_parser_exceptions_containing_curl_or_page_hold_text_remain_repairable (test_execution_repairs.RepairPolicyTests.test_parser_exceptions_containing_curl_or_page_hold_text_remain_repairable) ... ok
 test_parser_fields_named_forbidden_or_rate_limit_are_not_access_holds (test_execution_repairs.RepairPolicyTests.test_parser_fields_named_forbidden_or_rate_limit_are_not_access_holds) ... ok
 test_pending_siblings_are_included_while_active_and_successful_tasks_are_preserved (test_execution_repairs.RepairPolicyTests.test_pending_siblings_are_included_while_active_and_successful_tasks_are_preserved) ... ok
 test_primary_d77_validation_is_shared_without_hiding_the_cause (test_execution_repairs.RepairPolicyTests.test_primary_d77_validation_is_shared_without_hiding_the_cause) ... ok
@@ -477,6 +483,81 @@ ok
 test_saved_complete_original_does_not_need_network_access (test_fbi_transport.FBITransportTests.test_saved_complete_original_does_not_need_network_access) ... ok
 test_shared_broker_403_still_holds_other_jobs (test_fbi_transport.FBITransportTests.test_shared_broker_403_still_holds_other_jobs) ... ok
 test_unidentified_403_cannot_be_reclassified_without_receipts (test_fbi_transport.FBITransportTests.test_unidentified_403_cannot_be_reclassified_without_receipts) ... ok
+test_complete_flag_requires_exact_count (test_fcc_paged_download.PageDownloadTests.test_complete_flag_requires_exact_count) ... FCC 9r8r-g7ut: resuming 0/4 rows; 0 completed pages
+FCC 9r8r-g7ut: page 1 saved; 2/4 rows (50.0%)
+FCC 9r8r-g7ut: page 2 saved; 4/4 rows (100.0%)
+ok
+test_completed_acquisition_needs_no_network (test_fcc_paged_download.PageDownloadTests.test_completed_acquisition_needs_no_network) ... FCC 9r8r-g7ut: resuming 0/4 rows; 0 completed pages
+FCC 9r8r-g7ut: page 1 saved; 2/4 rows (50.0%)
+FCC 9r8r-g7ut: page 2 saved; 4/4 rows (100.0%)
+ok
+test_disk_hold_keeps_saved_state_and_does_not_fetch_page (test_fcc_paged_download.PageDownloadTests.test_disk_hold_keeps_saved_state_and_does_not_fetch_page) ... FCC 9r8r-g7ut: resuming 0/4 rows; 0 completed pages
+ok
+test_duplicate_native_identifier_and_repeated_boundary_rejected (test_fcc_paged_download.PageDownloadTests.test_duplicate_native_identifier_and_repeated_boundary_rejected) ... ok
+test_final_record_count_change_cannot_mark_dataset_complete (test_fcc_paged_download.PageDownloadTests.test_final_record_count_change_cannot_mark_dataset_complete) ... FCC 9r8r-g7ut: resuming 0/4 rows; 0 completed pages
+FCC 9r8r-g7ut: page 1 saved; 2/4 rows (50.0%)
+FCC 9r8r-g7ut: page 2 saved; 4/4 rows (100.0%)
+ok
+test_interrupted_download_resumes_only_missing_page (test_fcc_paged_download.PageDownloadTests.test_interrupted_download_resumes_only_missing_page) ... FCC 9r8r-g7ut: resuming 0/4 rows; 0 completed pages
+FCC 9r8r-g7ut: page 1 saved; 2/4 rows (50.0%)
+FCC 9r8r-g7ut: resuming 2/4 rows; 1 completed pages
+FCC 9r8r-g7ut: page 2 saved; 4/4 rows (100.0%)
+ok
+test_missing_saved_page_is_not_silently_refetched (test_fcc_paged_download.PageDownloadTests.test_missing_saved_page_is_not_silently_refetched) ... FCC 9r8r-g7ut: resuming 0/4 rows; 0 completed pages
+FCC 9r8r-g7ut: page 1 saved; 2/4 rows (50.0%)
+FCC 9r8r-g7ut: page 2 saved; 4/4 rows (100.0%)
+ok
+test_page_receipt_survives_interruption_before_state_checkpoint (test_fcc_paged_download.PageDownloadTests.test_page_receipt_survives_interruption_before_state_checkpoint) ... FCC 9r8r-g7ut: resuming 0/4 rows; 0 completed pages
+FCC 9r8r-g7ut: resuming 0/4 rows; 0 completed pages
+FCC 9r8r-g7ut: page 1 saved; 2/4 rows (50.0%)
+FCC 9r8r-g7ut: page 2 saved; 4/4 rows (100.0%)
+ok
+test_partial_page_sequence_cannot_overstate_rows (test_fcc_paged_download.PageDownloadTests.test_partial_page_sequence_cannot_overstate_rows) ... FCC 9r8r-g7ut: resuming 0/4 rows; 0 completed pages
+FCC 9r8r-g7ut: page 1 saved; 2/4 rows (50.0%)
+FCC 9r8r-g7ut: page 2 saved; 4/4 rows (100.0%)
+ok
+test_real_publisher_pages_preserve_values_and_opaque_order (test_fcc_paged_download.PageDownloadTests.test_real_publisher_pages_preserve_values_and_opaque_order) ... FCC 9r8r-g7ut: resuming 0/4 rows; 0 completed pages
+FCC 9r8r-g7ut: page 1 saved; 2/4 rows (50.0%)
+FCC 9r8r-g7ut: page 2 saved; 4/4 rows (100.0%)
+ok
+test_same_provider_block_rows_with_distinct_native_ids_are_retained (test_fcc_paged_download.PageDownloadTests.test_same_provider_block_rows_with_distinct_native_ids_are_retained) ... ok
+test_source_change_stops_before_new_pages (test_fcc_paged_download.PageDownloadTests.test_source_change_stops_before_new_pages) ... FCC 9r8r-g7ut: resuming 0/4 rows; 0 completed pages
+FCC 9r8r-g7ut: page 1 saved; 2/4 rows (50.0%)
+ok
+test_403_is_not_retried_and_token_is_not_saved (test_fcc_paged_download.RequestClientTests.test_403_is_not_retried_and_token_is_not_saved) ... ok
+test_connection_reset_retries_only_request_and_success_is_saved (test_fcc_paged_download.RequestClientTests.test_connection_reset_retries_only_request_and_success_is_saved) ... FCC API page-000001: ConnectionResetError; attempt 1/4; completed pages retained
+ok
+test_exhaustion_is_durable_and_does_not_trigger_fifth_request (test_fcc_paged_download.RequestClientTests.test_exhaustion_is_durable_and_does_not_trigger_fifth_request) ... FCC API page-000001: ConnectionResetError; attempt 1/4; completed pages retained
+FCC API page-000001: ConnectionResetError; attempt 2/4; completed pages retained
+FCC API page-000001: ConnectionResetError; attempt 3/4; completed pages retained
+FCC API page-000001: ConnectionResetError; attempt 4/4; completed pages retained
+ok
+test_small_request_body_bound_is_enforced (test_fcc_paged_download.RequestClientTests.test_small_request_body_bound_is_enforced) ... ok
+test_successful_metadata_refresh_does_not_consume_lifetime_retry_cap (test_fcc_paged_download.RequestClientTests.test_successful_metadata_refresh_does_not_consume_lifetime_retry_cap) ... ok
+test_truncated_gzip_is_a_bounded_transport_retry (test_fcc_paged_download.RequestClientTests.test_truncated_gzip_is_a_bounded_transport_retry) ... FCC API page-000001: EOFError; attempt 1/4; completed pages retained
+FCC API page-000001: EOFError; attempt 2/4; completed pages retained
+FCC API page-000001: EOFError; attempt 3/4; completed pages retained
+FCC API page-000001: EOFError; attempt 4/4; completed pages retained
+ok
+test_truncated_json_retries_but_invalid_source_identifiers_do_not (test_fcc_paged_download.RequestClientTests.test_truncated_json_retries_but_invalid_source_identifiers_do_not) ... FCC API metadata-start: JSONDecodeError; attempt 1/4; completed pages retained
+ok
+test_builder_preserves_task_identity_and_adds_publication_revision (test_fcc_paged_pipeline.FccPagePackagingChecks.test_builder_preserves_task_identity_and_adds_publication_revision) ... ok
+test_bundle_limit_and_receipts_reuse_payloads_without_a_second_tar_pass (test_fcc_paged_pipeline.FccPagePackagingChecks.test_bundle_limit_and_receipts_reuse_payloads_without_a_second_tar_pass) ... ok
+test_bundle_recovers_its_completed_rename_without_reading_pages_again (test_fcc_paged_pipeline.FccPagePackagingChecks.test_bundle_recovers_its_completed_rename_without_reading_pages_again) ... ok
+test_bundle_respects_free_space_without_discarding_completed_pages (test_fcc_paged_pipeline.FccPagePackagingChecks.test_bundle_respects_free_space_without_discarding_completed_pages) ... ok
+test_completed_http2_wrapper_original_uses_native_package_without_api (test_fcc_paged_pipeline.FccPagePackagingChecks.test_completed_http2_wrapper_original_uses_native_package_without_api) ... ok
+test_completed_legacy_bulk_receipt_is_found_by_exact_source (test_fcc_paged_pipeline.FccPagePackagingChecks.test_completed_legacy_bulk_receipt_is_found_by_exact_source) ... ok
+test_current_completed_bulk_original_uses_native_package_without_api (test_fcc_paged_pipeline.FccPagePackagingChecks.test_current_completed_bulk_original_uses_native_package_without_api) ... ok
+test_packages_unchanged_page_bytes_with_api_provenance_and_current_count (test_fcc_paged_pipeline.FccPagePackagingChecks.test_packages_unchanged_page_bytes_with_api_provenance_and_current_count) ... ok
+test_partial_pages_do_not_complete_inventory_and_registered_descriptor_does (test_fcc_paged_pipeline.FccPagePackagingChecks.test_partial_pages_do_not_complete_inventory_and_registered_descriptor_does) ... ok
+test_registered_completion_is_reused_after_owned_page_cleanup (test_fcc_paged_pipeline.FccPagePackagingChecks.test_registered_completion_is_reused_after_owned_page_cleanup) ... ok
+test_source_identity_schema_count_and_page_address_are_required (test_fcc_paged_pipeline.FccPagePackagingChecks.test_source_identity_schema_count_and_page_address_are_required) ... ok
+test_changed_custom_overrides_are_preserved (test_fcc_paged_pipeline.FccPreparationChecks.test_changed_custom_overrides_are_preserved) ... ok
+test_prepare_checks_supervisor_and_fcc_worker_locks_before_mutation (test_fcc_paged_pipeline.FccPreparationChecks.test_prepare_checks_supervisor_and_fcc_worker_locks_before_mutation) ... ok
+test_prepare_is_idempotent_scoped_and_preserves_unrelated_work (test_fcc_paged_pipeline.FccPreparationChecks.test_prepare_is_idempotent_scoped_and_preserves_unrelated_work) ... ok
+test_prepare_production_root_resolves_the_existing_runtime_identity (test_fcc_paged_pipeline.FccPreparationChecks.test_prepare_production_root_resolves_the_existing_runtime_identity) ... ok
+test_prepare_recovers_its_own_interrupted_scoped_commit (test_fcc_paged_pipeline.FccPreparationChecks.test_prepare_recovers_its_own_interrupted_scoped_commit) ... ok
+test_uncommitted_overrides_and_staged_work_are_not_modified (test_fcc_paged_pipeline.FccPreparationChecks.test_uncommitted_overrides_and_staged_work_are_not_modified) ... ok
 test_checksum_mismatch_does_not_install (test_installer.InstallerTests.test_checksum_mismatch_does_not_install) ... ok
 test_destination_parent_symlink_is_rejected (test_installer.InstallerTests.test_destination_parent_symlink_is_rejected) ... ok
 test_destination_symlink_is_rejected (test_installer.InstallerTests.test_destination_symlink_is_rejected) ... ok
@@ -653,25 +734,25 @@ test_saved_original_or_download_provenance_requires_original_recovery (test_wond
 test_split_preserves_completed_protected_annual_and_d176_jobs (test_wonder_timeout_recovery.WonderTimeoutRecoveryTests.test_split_preserves_completed_protected_annual_and_d176_jobs) ... ok
 test_split_rejects_duplicate_identifiers_and_pending_saved_receipts (test_wonder_timeout_recovery.WonderTimeoutRecoveryTests.test_split_rejects_duplicate_identifiers_and_pending_saved_receipts) ... ok
 test_two_attempts_remain_exhausted_in_another_control_instance (test_wonder_timeout_recovery.WonderTimeoutRecoveryTests.test_two_attempts_remain_exhausted_in_another_control_instance) ... ok
-test_collect_checks_queued_query_against_current_plan_while_holding_wonder_lock (test_wonder_v4_integration.WonderV4IntegrationTests.test_collect_checks_queued_query_against_current_plan_while_holding_wonder_lock) ... Prepared D77 monthly windows in local commit 5a61e5d0fc609b5c28dba32bb437faea55a5d384; same months and outcomes, annual queries and completed exports retained
+test_collect_checks_queued_query_against_current_plan_while_holding_wonder_lock (test_wonder_v4_integration.WonderV4IntegrationTests.test_collect_checks_queued_query_against_current_plan_while_holding_wonder_lock) ... Prepared D77 monthly windows in local commit 11a56825867886c3d758b03057455c75bb16b22e; same months and outcomes, annual queries and completed exports retained
 ok
 test_http_400_query_is_not_retried_after_resolution_or_restart (test_wonder_v4_integration.WonderV4IntegrationTests.test_http_400_query_is_not_retried_after_resolution_or_restart) ... WONDER D77-2017-drug-and-alcohol-monthly-01: timed-out request recorded; its files and publisher pacing are retained
 ok
-test_prepare_commits_exact_scope_and_preserves_saved_and_unrelated_work (test_wonder_v4_integration.WonderV4IntegrationTests.test_prepare_commits_exact_scope_and_preserves_saved_and_unrelated_work) ... Prepared D77 monthly windows in local commit 58951c383420bb7217f98baacee07d74d08fbb91; same months and outcomes, annual queries and completed exports retained
+test_prepare_commits_exact_scope_and_preserves_saved_and_unrelated_work (test_wonder_v4_integration.WonderV4IntegrationTests.test_prepare_commits_exact_scope_and_preserves_saved_and_unrelated_work) ... Prepared D77 monthly windows in local commit 2cd16e6d1696d5f464a6909335e231f5938d3609; same months and outcomes, annual queries and completed exports retained
 ok
 test_prepare_preserves_existing_index_and_unrelated_plan_edits (test_wonder_v4_integration.WonderV4IntegrationTests.test_prepare_preserves_existing_index_and_unrelated_plan_edits) ... ok
 test_prepare_recovers_a_crash_after_plan_write_before_commit (test_wonder_v4_integration.WonderV4IntegrationTests.test_prepare_recovers_a_crash_after_plan_write_before_commit) ... WONDER monthly windows are already prepared; no plan commit was needed
 WONDER monthly windows are already prepared; no plan commit was needed
 ok
-test_prepare_recovers_download_validation_before_protecting_its_query (test_wonder_v4_integration.WonderV4IntegrationTests.test_prepare_recovers_download_validation_before_protecting_its_query) ... Prepared D77 monthly windows in local commit c0f46444d9c89dfd17c69d29e4745b61d2ae3e39; same months and outcomes, annual queries and completed exports retained
+test_prepare_recovers_download_validation_before_protecting_its_query (test_wonder_v4_integration.WonderV4IntegrationTests.test_prepare_recovers_download_validation_before_protecting_its_query) ... Prepared D77 monthly windows in local commit 8b63fd483837438ec73a4de0c2550151c5ead0ee; same months and outcomes, annual queries and completed exports retained
 ok
 test_prepare_refuses_an_active_wonder_worker (test_wonder_v4_integration.WonderV4IntegrationTests.test_prepare_refuses_an_active_wonder_worker) ... ok
 test_prepare_refuses_running_supervisor_before_plan_or_control_changes (test_wonder_v4_integration.WonderV4IntegrationTests.test_prepare_refuses_running_supervisor_before_plan_or_control_changes) ... ok
-test_prepare_rerun_is_idempotent (test_wonder_v4_integration.WonderV4IntegrationTests.test_prepare_rerun_is_idempotent) ... Prepared D77 monthly windows in local commit 866737bbce29f82641610f9fc272d750ce0fea2c; same months and outcomes, annual queries and completed exports retained
+test_prepare_rerun_is_idempotent (test_wonder_v4_integration.WonderV4IntegrationTests.test_prepare_rerun_is_idempotent) ... Prepared D77 monthly windows in local commit 9446093b05427f19a42b517a87cd89a81096f42c; same months and outcomes, annual queries and completed exports retained
 WONDER monthly windows are already prepared; no plan commit was needed
 ok
 test_prepare_resolves_old_query_before_splitting_and_retains_timeout_evidence (test_wonder_v4_integration.WonderV4IntegrationTests.test_prepare_resolves_old_query_before_splitting_and_retains_timeout_evidence) ... WONDER D77-2017-drug-and-alcohol-monthly-01: timed-out request recorded; its files and publisher pacing are retained
-Prepared D77 monthly windows in local commit 866737bbce29f82641610f9fc272d750ce0fea2c; same months and outcomes, annual queries and completed exports retained
+Prepared D77 monthly windows in local commit 9446093b05427f19a42b517a87cd89a81096f42c; same months and outcomes, annual queries and completed exports retained
 ok
 test_queue_query_identity_changes_with_end_date_but_not_collection_state (test_wonder_v4_integration.WonderV4IntegrationTests.test_queue_query_identity_changes_with_end_date_but_not_collection_state) ... ok
 test_timeout_retries_once_then_restart_stays_exhausted_and_next_job_collects (test_wonder_v4_integration.WonderV4IntegrationTests.test_timeout_retries_once_then_restart_stays_exhausted_and_next_job_collects) ... WONDER D77-2017-drug-and-alcohol-monthly-01: timed-out request recorded; its files and publisher pacing are retained
@@ -702,6 +783,6 @@ test_successful_resume_and_dependency_invalidation (test_workflows.WorkflowCheck
 test_timeout_is_failed_and_bounded (test_workflows.WorkflowChecks.test_timeout_is_failed_and_bounded) ... ok
 
 ----------------------------------------------------------------------
-Ran 298 tests in 8.709s
+Ran 340 tests in 11.264s
 
 OK
