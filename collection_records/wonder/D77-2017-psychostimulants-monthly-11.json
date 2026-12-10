@@ -1,0 +1,84 @@
+{
+  "attempt_id": "D77-2017-psychostimulants-monthly-11-c205fe480e2948da8c259c4e7d0c6705",
+  "job": {
+    "job_id": "D77-2017-psychostimulants-monthly-11",
+    "database": "D77",
+    "outcome": "psychostimulants",
+    "underlying": "D1,D2,D3,D4",
+    "multiple_cause": [
+      "T43.6"
+    ],
+    "group_induced_parent": false,
+    "frequency": "monthly",
+    "start": "2017-11",
+    "end": "2017-12",
+    "measures": [
+      "Deaths"
+    ],
+    "release_status": "final"
+  },
+  "collector_commit": "765d30efa95992aa6dfea8c94eec182afbe997ed",
+  "validation_adapter": {
+    "adapter": "adapters/wonder_d77_pipeline.py",
+    "version": "2026-12-d77-3",
+    "sha256": "c7207746815967f80cd41ea962f48e18c5bb1cce131f3d914d3a767d425111a5"
+  },
+  "address": "https://wonder.cdc.gov/mcd-icd10.html",
+  "utc": "2026-12-10T17:43:40.410128+00:00",
+  "stage": "validated export",
+  "chromium": "141.0.7390.37",
+  "entry_timeout_ms": 180000,
+  "http_status": 200,
+  "destination_path": "/mcd-icd10.html",
+  "title": "Multiple Cause of Death, 1999-2020 Request",
+  "rendered_dom_sha256": "01923e25535c1c3b35a5951986eb37840bc83c93da65e16337eb6b19281bae21",
+  "form_count": 2,
+  "control_count": 19,
+  "agreement_sha256": "0592b929b63bff329e2de36c8babf22b42c7e0754d5cd2da3712342ddfdfe8bb",
+  "clicked_utc": "2026-12-10T17:43:42.619522+00:00",
+  "agreement_reply_status": 200,
+  "agreement_reply_title": "Multiple Cause of Death, 1999-2020 Request Form",
+  "request_controls": 215,
+  "controls": {
+    "B_1": "D77.V9-level2",
+    "B_2": "D77.V1-level2",
+    "B_3": "*None*",
+    "F_D77.V1": [
+      "2017/11",
+      "2017/12"
+    ],
+    "F_D77.V25": [
+      "D1",
+      "D2",
+      "D3",
+      "D4"
+    ],
+    "O_export-format": "tsv",
+    "O_mcd": "D77.V13",
+    "V_D77.V13": "T43.6",
+    "O_show_zeros": true,
+    "O_show_suppressed": true,
+    "O_change_action-Send-Export Results": true,
+    "O_show_totals": false,
+    "O_ucd": "D77.V25"
+  },
+  "query_http_status": 200,
+  "query_content_type": "text/html;charset=ISO-8859-1",
+  "downloaded_utc": "2026-12-10T17:43:52.218745+00:00",
+  "suggested_filename": "Multiple Cause of Death, 1999-2020.tsv",
+  "file_name": "D77-2017-psychostimulants-monthly-11.tsv",
+  "file_bytes": 547177,
+  "sha256": "db88605da501b755f658725490787d8f55b97767e3e8346540cf173c611ef5fe",
+  "rows": 6294,
+  "columns": [
+    "Notes",
+    "County",
+    "County Code",
+    "Month",
+    "Month Code",
+    "Deaths",
+    "Population",
+    "Crude Rate"
+  ],
+  "counties": 3147
+}
