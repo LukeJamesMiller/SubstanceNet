@@ -1412,5 +1412,39 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 43,
+    "completed_utc": "2026-12-10T05:29:50.689990+00:00",
+    "status": "continue",
+    "work_category": "validation",
+    "source_rows": [
+      56,
+      46
+    ],
+    "detail": "Verified all 600 public 2019 LEHD originals (2,908,984,390 bytes) against their recorded asset IDs, URLs, sizes and SHA-256 digests. All 600 passed validation with empty local staging. The verification receipt matches both snapshot indexes and was committed in 7e03582d4. No files were deleted. Separately queued offline parsing and registration checks for six staged 2022\u20132023 FBI incident archives.",
+    "elapsed_seconds": 42.827,
+    "api_calls": 17,
+    "model_cost_usd": 1.2613534,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 650.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 55.8313921,
+      "project_usd": 570.9792367,
+      "remaining_usd": 43.430332899999996,
+      "run_reserved_usd": 0.738275,
+      "project_reserved_usd": 0.738275
+    }
   }
 ]

@@ -144,22 +144,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T035626Z-e35f6cf5
-- **Updated (UTC):** 2026-12-10T05:28:59.493485+00:00
-- **Completed work units:** 42
+- **Updated (UTC):** 2026-12-10T05:29:50.689990+00:00
+- **Completed work units:** 43
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 42 includes this checkpoint. Earlier publication operations: 42.
+- **Ordinary work published:** The normal checked publication for unit 43 includes this checkpoint. Earlier publication operations: 43.
 - **Run report path:** results/20261210T035626Z-e35f6cf5.md
-- **Run API estimate:** $54.549019
-- **Project API estimate:** $569.696863
+- **Run API estimate:** $55.831392
+- **Project API estimate:** $570.979237
 
 **Reason**
 
-Registered 64 more 2020–2024 American Community Survey Detailed Tables, adding 200,233 county records with 4,516,287 estimates and 4,516,287 margins of error. Source-to-Parquet reconstruction passed, and the snapshot indexes agree on all 20,501 row 47 paths. The edition now has 668 of 1,199 tables registered; 531 remain.
+Verified all 600 public 2019 LEHD originals (2,908,984,390 bytes) against their recorded asset IDs, URLs, sizes and SHA-256 digests. All 600 passed validation with empty local staging. The verification receipt matches both snapshot indexes and was committed in 7e03582d4. No files were deleted. Separately queued offline parsing and registration checks for six staged 2022–2023 FBI incident archives.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $45.450981.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $43.430333.
 
 **Next action**
 
-The next 64-table batch is queued, starting at B22005B. Review the completed CMS Provider of Services batch for publication while ACS parsing proceeds.
+After confirming the verification receipt is published, reclaim redundant 2019 LEHD processing copies. Review the next completed ACS or FBI batch independently.
 
 <!-- substancenet-supervisor-status:end -->
