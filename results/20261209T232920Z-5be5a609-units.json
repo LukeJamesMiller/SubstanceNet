@@ -631,5 +631,39 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 19,
+    "completed_utc": "2026-12-10T00:34:58.475096+00:00",
+    "status": "continue",
+    "work_category": "integration",
+    "source_rows": [
+      18,
+      56
+    ],
+    "detail": "Registered the 2022 Medicare Part D prescriber address table. All 1,332,309 records and 84 fields reconstructed to the original CSV digest, with leading-zero ZIP codes and suppression flags preserved. The original remains staged, not published. Verified 24 more 2019 LEHD draft assets, bringing the draft to 252 of 600 originals; 348 remain. No checks failed and no owner action is needed.",
+    "elapsed_seconds": 99.542,
+    "api_calls": 14,
+    "model_cost_usd": 0.9615192,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 500.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 34.4532235,
+      "project_usd": 408.6178589,
+      "remaining_usd": 65.54677649999999,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
