@@ -144,22 +144,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T035626Z-e35f6cf5
-- **Updated (UTC):** 2026-12-10T05:22:05.767092+00:00
-- **Completed work units:** 36
+- **Updated (UTC):** 2026-12-10T05:23:16.613579+00:00
+- **Completed work units:** 37
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 36 includes this checkpoint. Earlier publication operations: 36.
+- **Ordinary work published:** The normal checked publication for unit 37 includes this checkpoint. Earlier publication operations: 37.
 - **Run report path:** results/20261210T035626Z-e35f6cf5.md
-- **Run API estimate:** $48.040510
-- **Project API estimate:** $563.188355
+- **Run API estimate:** $49.358976
+- **Project API estimate:** $564.506821
 
 **Reason**
 
-Registered 64 ACS 2020–2024 Detailed Tables containing 202,686 county records. The edition now has 540 of 1,199 tables registered; 659 remain. Reconstruction, candidate hash checks and the row 47 index check passed. Separately, the CMS QIES originals for Q4 2024 and Q2 2025 are public and passed signed-out asset checks, but are not yet registered in the snapshot. No action is required from Luke.
+Registered the public CMS Provider of Services QIES extracts for Q4 2024 and Q2 2025. Six derived parts reconstruct 231,978 facility address records with all 473 native fields preserved. All 22 registration paths passed verification before and after import, and the source and snapshot manifests agree. Row 29 now has 13 registered originals and remains In progress. No action is required from Luke.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $51.959490.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $50.641024.
 
 **Next action**
 
-Refresh the CMS QIES registration overlay against the updated snapshot index and verify it before import. The next ACS batch starts at B19037H. Recovery of the 2013–2017 HUD CHAS county archive is also queued.
+Review the completed FY 2019–2023 HUD Fair Market Rent package while the queued CMS job processes four earlier extracts. Keep the disputed Q1 2025 CMS file and throttled Q3 2025 route on hold.
 
 <!-- substancenet-supervisor-status:end -->
