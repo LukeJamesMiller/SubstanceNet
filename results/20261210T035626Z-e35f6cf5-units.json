@@ -1884,5 +1884,39 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 57,
+    "completed_utc": "2026-12-10T05:51:36.350575+00:00",
+    "status": "continue",
+    "work_category": "integration",
+    "source_rows": [
+      29,
+      47
+    ],
+    "detail": "Registered four CMS Provider of Services quarterly originals for Q3 2019 through Q2 2020. Their 15 derived parts reconstruct 588,700 facility records and all 278,455,100 native cells. Registered 64 more ACS Detailed Tables for 2020\u20132024, adding 206,208 county records. The edition now has 1,113 of 1,199 tables registered; 86 remain. Both batches passed their manifest checks and were committed. No action is required from Luke.",
+    "elapsed_seconds": 155.095,
+    "api_calls": 11,
+    "model_cost_usd": 1.282734,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 650.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 74.6237736,
+      "project_usd": 589.7716182,
+      "remaining_usd": 25.376226399999993,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

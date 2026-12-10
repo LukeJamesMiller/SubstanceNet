@@ -144,22 +144,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T035626Z-e35f6cf5
-- **Updated (UTC):** 2026-12-10T05:48:54.425238+00:00
-- **Completed work units:** 56
+- **Updated (UTC):** 2026-12-10T05:51:36.350575+00:00
+- **Completed work units:** 57
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 56 includes this checkpoint. Earlier publication operations: 56.
+- **Ordinary work published:** The normal checked publication for unit 57 includes this checkpoint. Earlier publication operations: 57.
 - **Run report path:** results/20261210T035626Z-e35f6cf5.md
-- **Run API estimate:** $73.341040
-- **Project API estimate:** $588.488884
+- **Run API estimate:** $74.623774
+- **Project API estimate:** $589.771618
 
 **Reason**
 
-Registered 62 new ACS Detailed Tables containing 180,338 county records. The 2020–2024 edition now has 1,049 of 1,199 tables registered; reconstruction, marker and manifest checks passed. Four CMS Provider of Services drafts for Q3 2019 through Q2 2020 passed asset identity checks but are not yet registered in the snapshot.
+Registered four CMS Provider of Services quarterly originals for Q3 2019 through Q2 2020. Their 15 derived parts reconstruct 588,700 facility records and all 278,455,100 native cells. Registered 64 more ACS Detailed Tables for 2020–2024, adding 206,208 county records. The edition now has 1,113 of 1,199 tables registered; 86 remain. Both batches passed their manifest checks and were committed. No action is required from Luke.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $26.658960.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $25.376226.
 
 **Next action**
 
-Review the CMS public release receipts and register the four originals after signed-out verification. Continue ACS parsing from B99162.
+Review the running Q3 2020–Q2 2021 CMS facility batch and the next 64 ACS tables. Register verified outputs and finish the remaining ACS tables before reclaiming staging.
 
 <!-- substancenet-supervisor-status:end -->
