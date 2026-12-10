@@ -78,22 +78,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261209T232920Z-5be5a609
-- **Updated (UTC):** 2026-12-10T00:09:53.274020+00:00
-- **Completed work units:** 9
+- **Updated (UTC):** 2026-12-10T00:10:58.138446+00:00
+- **Completed work units:** 10
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 9 includes this checkpoint. Earlier publication operations: 11.
+- **Ordinary work published:** The normal checked publication for unit 10 includes this checkpoint. Earlier publication operations: 12.
 - **Run report path:** results/20261209T232920Z-5be5a609.md
-- **Run API estimate:** $19.499685
-- **Project API estimate:** $393.664320
+- **Run API estimate:** $20.601338
+- **Project API estimate:** $394.765973
 
 **Reason**
 
-Published a reproducible FBI Crime Data Explorer inventory for 2017–2025: 9 national arrest file choices and 428 state or District of Columbia incident archive choices. Only two file sizes are verified; 435 remain unknown. No FBI archive was added to the snapshot. Q-040 asks Luke whether collection may use the temporary signed links previously authorized only for two access tests. Historical recovery for HRSA shortage designations was queued independently.
+Verified 24 additional LEHD originals on the 2019 GitHub draft. The draft now holds 108 of 600 staged originals (756,166,094 bytes). Every size and SHA-256 digest matched its staging record, and all 84 prior asset entries were unchanged. None of the 108 draft assets is published. The receipt and progress updates were committed in 00eb5e99.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $79.578065.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $79.398662.
 
 **Next action**
 
-Verify the next 2019 LEHD draft receipt against staged originals and review the provisional 2025 CDC WONDER exports as they finish. Continue authorized collection without waiting for Q-040.
+Review the next 24-asset transfer when its receipt is available. Continue independent collection while the 2019 draft is incomplete.
 
 <!-- substancenet-supervisor-status:end -->
