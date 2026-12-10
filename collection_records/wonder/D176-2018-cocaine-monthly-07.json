@@ -1,0 +1,81 @@
+{
+  "attempt_id": "D176-2018-cocaine-monthly-07-12e29c184b2044ada994517c02e9cda5",
+  "job": {
+    "job_id": "D176-2018-cocaine-monthly-07",
+    "database": "D176",
+    "outcome": "cocaine",
+    "underlying": "D1,D2,D3,D4",
+    "multiple_cause": [
+      "T40.5"
+    ],
+    "group_induced_parent": false,
+    "frequency": "monthly",
+    "start": "2018-07",
+    "end": "2018-08",
+    "measures": [
+      "Deaths"
+    ],
+    "release_status": "final"
+  },
+  "collector_commit": "d0e1f3303ee3d297164705cd3af886ad8363939d",
+  "address": "https://wonder.cdc.gov/mcd-icd10-provisional.html",
+  "utc": "2026-12-10T03:45:34.229526+00:00",
+  "stage": "validated export",
+  "chromium": "141.0.7390.37",
+  "entry_timeout_ms": 180000,
+  "http_status": 200,
+  "destination_path": "/mcd-icd10-provisional.html",
+  "title": "Provisional Mortality Statistics, 2018 through Last Week Request",
+  "rendered_dom_sha256": "b07645e425ebc9526ec8e8b2a28d7587119ef3ce1dbca4c8266a0e5a6febba6e",
+  "form_count": 2,
+  "control_count": 20,
+  "agreement_sha256": "6536a889dcc8939a7df1c9181d352fc7b1238bf2b4be58ee7ad55eadb98d7171",
+  "clicked_utc": "2026-12-10T03:45:36.068678+00:00",
+  "agreement_reply_status": 200,
+  "agreement_reply_title": "Provisional Mortality Statistics, 2018 through Last Week Request Form",
+  "request_controls": 304,
+  "controls": {
+    "B_1": "D176.V9-level2",
+    "B_2": "D176.V1-level2",
+    "B_3": "*None*",
+    "F_D176.V1": [
+      "2018/07",
+      "2018/08"
+    ],
+    "F_D176.V25": [
+      "D1",
+      "D2",
+      "D3",
+      "D4"
+    ],
+    "O_export-format": "tsv",
+    "O_mcd": "D176.V13",
+    "V_D176.V13": "T40.5",
+    "O_show_zeros": true,
+    "O_show_suppressed": true,
+    "O_change_action-Send-Export Results": true,
+    "O_show_totals": false,
+    "O_ucd": "D176.V25"
+  },
+  "query_http_status": 200,
+  "query_content_type": "text/html;charset=ISO-8859-1",
+  "downloaded_utc": "2026-12-10T03:45:46.311821+00:00",
+  "suggested_filename": "Provisional Mortality Statistics, 2018 through Last Week.tsv",
+  "file_name": "D176-2018-cocaine-monthly-07.tsv",
+  "file_bytes": 734483,
+  "sha256": "4d5bea09c4019245bfda56adf0f1b1a021d38076d3b5bcb1f918bfa1b27bcc32",
+  "rows": 6284,
+  "columns": [
+    "Notes",
+    "Residence County (without Puerto Rico)",
+    "Residence County (without Puerto Rico) Code",
+    "Month",
+    "Month Code",
+    "Deaths",
+    "Population",
+    "Crude Rate",
+    "Crude Rate Lower 95% Confidence Interval",
+    "Crude Rate Upper 95% Confidence Interval"
+  ],
+  "counties": 3142
+}
