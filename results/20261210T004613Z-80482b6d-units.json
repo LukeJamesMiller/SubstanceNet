@@ -37,5 +37,39 @@
       "run_reserved_usd": 0.412435,
       "project_reserved_usd": 0.412435
     }
+  },
+  {
+    "unit": 2,
+    "completed_utc": "2026-12-10T00:51:38.170798+00:00",
+    "status": "continue",
+    "work_category": "integration",
+    "source_rows": [
+      5,
+      9
+    ],
+    "detail": "Registered 17 CDC WONDER exports containing 106,828 county-month records for natural and semisynthetic opioid deaths. Monthly coverage now extends through October 2021. All 17,906 suppressed death cells and 88,604 explicit zeros in the batch were preserved. Row 9 has 335 of 411 jobs registered; derived tables remain outstanding. Marked HUD Continuum of Care boundaries Complete with limitations: all 136 originals were parsed and validated, but the first publication date of the 2016 vintage remains unverified. No owner action is required.",
+    "elapsed_seconds": 64.764,
+    "api_calls": 16,
+    "model_cost_usd": 1.0118771,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 500.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 3.1750656,
+      "project_usd": 414.3043812,
+      "remaining_usd": 85.69561879999998,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

@@ -84,22 +84,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T004613Z-80482b6d
-- **Updated (UTC):** 2026-12-10T00:50:05.619252+00:00
-- **Completed work units:** 1
+- **Updated (UTC):** 2026-12-10T00:51:38.170798+00:00
+- **Completed work units:** 2
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 1 includes this checkpoint. Earlier publication operations: 1.
+- **Ordinary work published:** The normal checked publication for unit 2 includes this checkpoint. Earlier publication operations: 2.
 - **Run report path:** results/20261210T004613Z-80482b6d.md
-- **Run API estimate:** $2.075237
-- **Project API estimate:** $413.204553
+- **Run API estimate:** $3.175066
+- **Project API estimate:** $414.304381
 
 **Reason**
 
-Published the recovery merge without changing owner controls or rulings. Registered four recovered 2017 BLS quarterly employment partitions covering 253 area files and 1,016,160 native records. Hashes, member order, record counts and manifest checks passed. The snapshot now covers 1,484 of 4,427 files in the 2017 archive. An incomplete fifth partition was not registered. Offline review also validated 17 CDC WONDER exports; they remain private pending registration. No owner action is required.
+Registered 17 CDC WONDER exports containing 106,828 county-month records for natural and semisynthetic opioid deaths. Monthly coverage now extends through October 2021. All 17,906 suppressed death cells and 88,604 explicit zeros in the batch were preserved. Row 9 has 335 of 411 jobs registered; derived tables remain outstanding. Marked HUD Continuum of Care boundaries Complete with limitations: all 136 originals were parsed and validated, but the first publication date of the 2016 vintage remains unverified. No owner action is required.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $86.383012.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $85.695619.
 
 **Next action**
 
-Register the 17 CDC WONDER exports and reconcile five published Medicare prescriber assets with the snapshot manifest. Continue the next quarterly employment parsing batch and paced LEHD draft uploads while the source reviews run.
+Integrate the five Medicare Part D release receipts while the paced CDC WONDER batch continues from November 2021. Review independent production results as they finish.
 
 <!-- substancenet-supervisor-status:end -->
