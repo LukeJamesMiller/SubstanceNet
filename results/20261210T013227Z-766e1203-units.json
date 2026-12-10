@@ -33,5 +33,38 @@
       "run_reserved_usd": 0.401445,
       "project_reserved_usd": 0.401445
     }
+  },
+  {
+    "unit": 2,
+    "completed_utc": "2026-12-10T01:35:49.173245+00:00",
+    "status": "continue",
+    "work_category": "integration",
+    "source_rows": [
+      35
+    ],
+    "detail": "Registered four recovered 2017 BLS Quarterly Census of Employment and Wages partitions in commit b7894298. They cover 397 area files and 1,030,748 native records. File hashes, archive order, record counts and disclosure-flag totals matched the reconstruction receipts. The snapshot now covers 3,585 of 4,427 files in the 2017 archive; 842 remain. The unfinished fifth partition was not registered.",
+    "elapsed_seconds": 53.514,
+    "api_calls": 11,
+    "model_cost_usd": 0.9800105,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 500.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 2.6007216,
+      "project_usd": 438.1209441,
+      "remaining_usd": 61.879055900000026,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

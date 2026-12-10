@@ -102,22 +102,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T013227Z-766e1203
-- **Updated (UTC):** 2026-12-10T01:34:50.917190+00:00
-- **Completed work units:** 1
+- **Updated (UTC):** 2026-12-10T01:35:49.173245+00:00
+- **Completed work units:** 2
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 1 includes this checkpoint. Earlier publication operations: 0.
+- **Ordinary work published:** The normal checked publication for unit 2 includes this checkpoint. Earlier publication operations: 1.
 - **Run report path:** results/20261210T013227Z-766e1203.md
-- **Run API estimate:** $1.620711
-- **Project API estimate:** $437.140934
+- **Run API estimate:** $2.600722
+- **Project API estimate:** $438.120944
 
 **Reason**
 
-Merged the interrupted local work with origin/main without rewriting history. Questions, rulings and operator controls match the fetched remote. Registered seven CDC WONDER exports containing 43,988 county-month records, completing monthly natural and semisynthetic opioid coverage for 2018–2025. Recovered 28 LEHD receipts: 542 of 600 verified 2019 originals are on the draft Release, not yet public. The NBER Provider of Services site redirected to maintenance and its data host timed out; no historical file was retrieved. No owner action is required.
+Registered four recovered 2017 BLS Quarterly Census of Employment and Wages partitions in commit b7894298. They cover 397 area files and 1,030,748 native records. File hashes, archive order, record counts and disclosure-flag totals matched the reconstruction receipts. The snapshot now covers 3,585 of 4,427 files in the 2017 archive; 842 remain. The unfinished fifth partition was not registered.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $62.457621.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $61.879056.
 
 **Next action**
 
-Register the four completed 2017 BLS QCEW partitions from the interrupted workspace, then resume at the first unregistered member. Review the independent production jobs as they finish.
+Review the next queued parsing batch from member offset 3,585 and integrate validated outputs as independent production jobs finish. No action is required from Luke.
 
 <!-- substancenet-supervisor-status:end -->
