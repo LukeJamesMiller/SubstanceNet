@@ -144,22 +144,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T035626Z-e35f6cf5
-- **Updated (UTC):** 2026-12-10T04:49:45.568098+00:00
-- **Completed work units:** 23
+- **Updated (UTC):** 2026-12-10T04:52:21.941588+00:00
+- **Completed work units:** 24
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 23 includes this checkpoint. Earlier publication operations: 23.
+- **Ordinary work published:** The normal checked publication for unit 24 includes this checkpoint. Earlier publication operations: 24.
 - **Run report path:** results/20261210T035626Z-e35f6cf5.md
-- **Run API estimate:** $32.026096
-- **Project API estimate:** $547.173941
+- **Run API estimate:** $33.340574
+- **Project API estimate:** $548.488419
 
 **Reason**
 
-Registered the 2018–2020 national FBI Arrest Master Files. All 12 members reconstructed byte for byte from Parquet, preserving 6,793,213 source lines. Nonstandard count encodings remain as published. Nine of 437 study-period FBI archives are now registered. The next FBI download was not admitted because production slots were full; no request ran. For ACS, both committed manifest pairs passed after a live-index read failed, and a replacement batch was queued. The three recovered HUD rent workbooks remain staged, not registered.
+All 600 published 2018 LEHD originals now have verified derived tables. The final 300 added 222,983,718 records, bringing the edition to 475,222,165 directed block-pair records in 1,308 Parquet parts. Reconstructed CSV hashes matched Census checksums. Signed-out metadata and remote-only validation passed for all 600 original assets. No processing copies were deleted. The 2017 and 2025 national FBI arrest archives were queued, not registered.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $67.973904.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $66.659426.
 
 **Next action**
 
-Review and register the final 300 reconstructed 2018 LEHD files. When a production slot opens, stage the remaining 2017 and 2025 national FBI arrest archives under Q-040.
+After publication, reclaim verified redundant 2018 LEHD copies. Review the next ACS county-table batch while 2019 LEHD parsing and FBI collection proceed.
 
 <!-- substancenet-supervisor-status:end -->
