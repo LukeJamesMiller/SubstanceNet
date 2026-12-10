@@ -1479,5 +1479,38 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 45,
+    "completed_utc": "2026-12-10T05:32:01.369209+00:00",
+    "status": "continue",
+    "work_category": "integration",
+    "source_rows": [
+      47
+    ],
+    "detail": "Registered 64 more 2020\u20132024 American Community Survey county tables in commit e572098db. The batch adds 167,542 county records and preserves 3,734,292 estimates and their margins of error. Reconstruction and literal marker checks passed. Both snapshot indexes agree. The edition now has 732 of 1,199 tables registered; no owner action is required.",
+    "elapsed_seconds": 48.138,
+    "api_calls": 9,
+    "model_cost_usd": 1.1397637,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 650.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 58.1266211,
+      "project_usd": 573.2744657,
+      "remaining_usd": 41.5465139,
+      "run_reserved_usd": 0.326865,
+      "project_reserved_usd": 0.326865
+    }
   }
 ]

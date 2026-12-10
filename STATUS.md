@@ -144,22 +144,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T035626Z-e35f6cf5
-- **Updated (UTC):** 2026-12-10T05:31:10.328528+00:00
-- **Completed work units:** 44
+- **Updated (UTC):** 2026-12-10T05:32:01.369209+00:00
+- **Completed work units:** 45
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 44 includes this checkpoint. Earlier publication operations: 44.
+- **Ordinary work published:** The normal checked publication for unit 45 includes this checkpoint. Earlier publication operations: 45.
 - **Run report path:** results/20261210T035626Z-e35f6cf5.md
-- **Run API estimate:** $56.986857
-- **Project API estimate:** $572.134702
+- **Run API estimate:** $58.126621
+- **Project API estimate:** $573.274466
 
 **Reason**
 
-Reclaimed 5,786,804,224 allocated bytes by removing 600 redundant 2019 LEHD originals and 1,315 duplicate Parquet parts after verifying their published copies. All 600 private reconstruction receipts remain. Remote-only validation passed after removal. Committed the receipts and progress update in 0a9352ed4.
+Registered 64 more 2020–2024 American Community Survey county tables in commit e572098db. The batch adds 167,542 county records and preserves 3,734,292 estimates and their margins of error. Reconstruction and literal marker checks passed. Both snapshot indexes agree. The edition now has 732 of 1,199 tables registered; no owner action is required.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $43.013143.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $41.546514.
 
 **Next action**
 
-Review the queued upload of the remaining 85 assets for the 2020 LEHD draft. Verify all 600 assets before publication. Integrate completed independent batches in the meantime.
+The next 64-table batch, beginning at B25006, is queued. Review the staged CMS Provider of Services quarters for Release publication while it runs.
 
 <!-- substancenet-supervisor-status:end -->
