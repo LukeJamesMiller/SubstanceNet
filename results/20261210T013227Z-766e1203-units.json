@@ -1077,5 +1077,39 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 33,
+    "completed_utc": "2026-12-10T02:33:14.866754+00:00",
+    "status": "continue",
+    "work_category": "integration",
+    "source_rows": [
+      36,
+      46
+    ],
+    "detail": "Row 36 is Complete with limitations. Six BEA series now cover 2017\u20132025: personal income, real GDP, current-dollar GDP and three broad transfer categories. All 169,650 derived records reconstructed to the publisher tables, including 1,500 unavailable cells. Detailed CAINC35 transfers end in 2022; the broad categories were not substituted for the missing detail. No owner action is required.",
+    "elapsed_seconds": 72.718,
+    "api_calls": 17,
+    "model_cost_usd": 1.0264897,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 500.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 38.2522781,
+      "project_usd": 473.7725006,
+      "remaining_usd": 25.5978794,
+      "run_reserved_usd": 0.62962,
+      "project_reserved_usd": 0.62962
+    }
   }
 ]

@@ -108,22 +108,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T013227Z-766e1203
-- **Updated (UTC):** 2026-12-10T02:31:57.796642+00:00
-- **Completed work units:** 32
+- **Updated (UTC):** 2026-12-10T02:33:14.866754+00:00
+- **Completed work units:** 33
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 32 includes this checkpoint. Earlier publication operations: 32.
+- **Ordinary work published:** The normal checked publication for unit 33 includes this checkpoint. Earlier publication operations: 33.
 - **Run report path:** results/20261210T013227Z-766e1203.md
-- **Run API estimate:** $37.225788
-- **Project API estimate:** $472.746011
+- **Run API estimate:** $38.252278
+- **Project API estimate:** $473.772501
 
 **Reason**
 
-Registered six provisional CDC WONDER exports for 2025, completing monthly county methadone coverage from January 2018 through December 2025. All 37,704 new county-month records passed validation, with 2,235 suppressed death cells and 35,459 explicit zeros preserved. Row 9 now has 408 of 491 planned originals registered; derived tables remain outstanding.
+Row 36 is Complete with limitations. Six BEA series now cover 2017–2025: personal income, real GDP, current-dollar GDP and three broad transfer categories. All 169,650 derived records reconstructed to the publisher tables, including 1,500 unavailable cells. Detailed CAINC35 transfers end in 2022; the broad categories were not substituted for the missing detail. No owner action is required.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $27.253989.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $25.597879.
 
 **Next action**
 
-Review the first 24 two-month exports for synthetic opioids other than methadone when the paced collector finishes. Integrate completed independent production batches meanwhile.
+Review the completed 2020 BLS employment and wages partitions when available. Independent parsing of the 2024 FBI arrest archive has been dispatched.
 
 <!-- substancenet-supervisor-status:end -->
