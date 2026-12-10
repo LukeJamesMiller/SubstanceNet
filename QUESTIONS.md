@@ -1,6 +1,6 @@
 # Questions
 
-Q-044 is open. The ruled entries below retain Luke’s rulings verbatim. The full records preserve the original alternatives, recommendations, evidence and action dates. Historical file links in rulings identify the handoffs as supplied; see [current handoff locations](docs/history/paths.json).
+No questions are open. The ruled entries below retain Luke’s rulings verbatim. The full records preserve the original alternatives, recommendations, evidence and action dates. Historical file links in rulings identify the handoffs as supplied; see [current handoff locations](docs/history/paths.json).
 
 ## Q-001 (ruled)
 
@@ -629,7 +629,7 @@ Ruling: (a) Accept for this research use. Test the [indexed HRSA listings](colle
 
 Acted on: 2026-12-10, 2d1fed8c.
 
-## Q-044 (open)
+## Q-044 (ruled)
 
 Asked: 2026-12-10
 
@@ -644,3 +644,5 @@ Blocked: Retrieving dated row 43 county files through Wayback. No manual transfe
 Done meanwhile: Verified the [HUD selector and header evidence](collection_records/hud-chas/archive-recovery/HANDOFF.md). The 3,221 previously collected county features remain undated.
 
 Ruling: I accept the Internet Archive Access aggreement for all queries related to substance net.
+
+Acted on: 2026-12-10, owner decision `9efd0b48`.

@@ -130,6 +130,8 @@ Under [Q-042](../QUESTIONS.md#q-042-ruled), Luke accepts the Internet Archive ag
 
 Under [Q-043](../QUESTIONS.md#q-043-ruled), Luke accepts the Internet Archive agreement for row 27 for this research use. Test the indexed HRSA listings starting with the two September 2024 PDF captures. Register only verified publisher observations under Q-016.
 
+Under [Q-044](../QUESTIONS.md#q-044-ruled), Luke accepts the Internet Archive access agreement for all queries related to SubstanceNet. This is acceptance of the archive access agreement, not a change to publisher use conditions.
+
 ### 2.4 Test fetch
 
 - A test fetch is the smallest real request that proves a route returns the data. One file is enough. One API call for one county and one period is enough.
