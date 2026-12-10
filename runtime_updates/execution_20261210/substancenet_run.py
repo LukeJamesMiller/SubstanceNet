@@ -1,0 +1,586 @@
+#!/usr/bin/env python3
+"""Execute SubstanceNet work without a paid coordinator.
+
+Only missing implementation and one bounded repair session can call Sol.
+Collection, waiting, checkpoints, publication and status are deterministic.
+"""
+from __future__ import annotations
+
+import argparse
+import ast
+import fcntl
+import hashlib
+import json
+import math
+import os
+from pathlib import Path
+import signal
+import subprocess
+import sys
+import threading
+import time
+import uuid
+
+from substancenet_execution_publication import GitPublication
+from substancenet_execution_progress import counts as collection_counts, outstanding_followup, refresh_progress
+from substancenet_execution_state import VERSION, EventLog, atomic_json, canonical_repository_identity, read_spending, redact, state_path, utc_now
+from substancenet_workflows import WorkflowExecutor, validate_plan
+
+
+ROOT = Path(__file__).resolve().parent
+STATUS_BEGIN = "<!-- substancenet-execution:start -->"
+STATUS_END = "<!-- substancenet-execution:end -->"
+
+
+def parser():
+    result = argparse.ArgumentParser(description=__doc__)
+    result.add_argument("--repo", required=True, type=Path)
+    result.add_argument("--production-root", type=Path, default=Path("/mnt/substancenet_data"))
+    result.add_argument("--snapshot", default="first-2025-12")
+    result.add_argument("--minutes", type=float, default=360)
+    result.add_argument("--workers", type=int, default=3, help="Concurrent deterministic commands.")
+    result.add_argument("--budget-usd", type=float, default=10, help="Total Sol implementation/repair allowance; 0 disables model use.")
+    result.add_argument("--project-budget-usd", type=float, default=650, help="Existing cumulative model spending cap; the ledger is retained.")
+    result.add_argument("--max-model-calls", type=int, default=40)
+    result.add_argument("--reasoning-effort", choices=["low", "medium", "high"], default="low")
+    result.add_argument("--reserve-gb", type=float, default=5)
+    result.add_argument("--task", help="One additional bounded implementation instruction.")
+    result.add_argument("--plan", action="append", type=Path, help="Additional executable JSON plan; can be repeated.")
+    result.add_argument("--plan-only", action="store_true", help="Prepare/validate the queue without Git writes, model calls or execution.")
+    result.add_argument("--status", action="store_true", help="Read local execution status and cumulative spending.")
+    result.add_argument("--stop", action="store_true", help="Request a graceful stop of the new execution runtime.")
+    result.add_argument("--retry-failed", action="store_true", help="Explicitly retry failed deterministic commands; interrupted nonresumable jobs stay held.")
+    result.add_argument("--retry-development", action="store_true", help="Explicitly permit another attempt at a previously attempted development packet.")
+    result.add_argument("--no-development", action="store_true", help="Run established workflows only, with zero model calls.")
+    result.add_argument("--no-git-push", "--no-publish", dest="no_publish", action="store_true", help="Disable Git pushes only. Collector Release uploads remain enabled; use --plan-only to execute nothing.")
+    result.add_argument("--publish-every", type=int, default=10, help="Batch this many successful checkpoints into one push; final progress is always flushed.")
+    result.add_argument("--resume-incomplete", action="store_true", help="Accepted for compatibility; receipts always support resume.")
+    result.add_argument("--console-format", choices=["human", "json"], default="human")
+    return result
+
+
+def repository_identity(repository):
+    command = subprocess.run(["git", "-C", str(repository), "remote", "get-url", "origin"],
+                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, timeout=15)
+    if command.returncode:
+        raise ValueError("--repo must name the existing SubstanceNet Git checkout.")
+    return canonical_repository_identity(command.stdout.strip())
+
+
+def combine_plans(plans, snapshot):
+    """Stable namespaces preserve receipts as source queues evolve."""
+    result = {"version": 1, "id": "substancenet-" + snapshot, "description": "Approved collection and construction workflows",
+              "tasks": [], "gaps": [], "publication_paths": {}}
+    used = set()
+    resolved_gaps = set()
+    for plan in plans:
+        if not plan.get("tasks"):
+            result["gaps"].extend(plan.get("gaps", []))
+            continue
+        validate_plan(plan)
+        resolved = plan.get("resolves_gaps", [])
+        if not isinstance(resolved, list) or any(not isinstance(item, str) or not item for item in resolved):
+            raise ValueError("resolves_gaps must list explicit gap ids.")
+        resolved_gaps.update(resolved)
+        namespace = plan["id"]
+        if namespace in used:
+            raise ValueError("Two workflow plans use the same id: " + namespace)
+        used.add(namespace)
+        rename = {}
+        for task in plan["tasks"]:
+            full_name = namespace + "--" + task["id"]
+            rename[task["id"]] = full_name if len(full_name) <= 120 else full_name[:100] + "--" + hashlib.sha256(full_name.encode()).hexdigest()[:16]
+        for original in plan["tasks"]:
+            task = dict(original)
+            task["id"] = rename[original["id"]]
+            task["dependencies"] = [rename[name] for name in task.get("dependencies", [])]
+            for field in ("argv", "outputs"):
+                if field in task:
+                    task[field] = [value.replace("{plan_work}", "{plan_work}/" + namespace) for value in task[field]]
+            if "cwd" in task:
+                task["cwd"] = task["cwd"].replace("{plan_work}", "{plan_work}/" + namespace)
+            result["tasks"].append(task)
+            paths = plan.get("publication_paths", {}).get(original["id"], [])
+            if paths:
+                result["publication_paths"][task["id"]] = paths
+        result["gaps"].extend(plan.get("gaps", []))
+    result["gaps"] = [gap for gap in result["gaps"] if not isinstance(gap, dict) or gap.get("id") not in resolved_gaps]
+    if result["tasks"]:
+        validate_plan(result)
+    return result
+
+
+def committed_document(repository, path):
+    """Load only a committed, unchanged local execution control file."""
+    try:
+        relative = path.resolve().relative_to(repository.resolve()).as_posix()
+    except ValueError:
+        return None, "The automatically discovered path resolves outside the repository."
+    result = subprocess.run(["git", "-C", str(repository), "show", "HEAD:" + relative],
+                            stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=20)
+    if result.returncode or not path.is_file() or result.stdout != path.read_bytes():
+        return None, "Not loaded: the file is uncommitted or differs from its committed version. Complete development and commit it, or explicitly supply a plan with --plan."
+    try:
+        document = json.loads(result.stdout)
+    except (ValueError, UnicodeError) as error:
+        return None, "The committed execution file is invalid JSON: " + str(error)
+    return document, None
+
+
+def apply_task_overrides(plan, document):
+    """Repair builtin argv without changing stable identities or dependencies."""
+    if not isinstance(document, dict) or document.get("version") != 1 or not isinstance(document.get("tasks"), dict):
+        raise ValueError("Task overrides need version 1 and a tasks mapping.")
+    replacements = document["tasks"]
+    for identifier, changes in replacements.items():
+        if not isinstance(identifier, str) or not isinstance(changes, dict) or not changes:
+            raise ValueError("Task override entries must map task ids to changed command fields.")
+        if set(changes) - {"argv", "revision", "timeout_seconds"}:
+            raise ValueError("Task overrides may change only argv, revision and timeout_seconds.")
+        if not isinstance(changes.get("revision"), str) or not changes["revision"]:
+            raise ValueError("Each task override needs an explicit revision.")
+    updated = dict(plan)
+    updated["tasks"] = [dict(task, **replacements.get(task["id"], {})) for task in plan["tasks"]]
+    if updated["tasks"]:
+        validate_plan(updated)
+    return updated
+
+
+def load_plans(arguments, repository, work_root):
+    from substancenet_recipes import build_plan
+    base_plan = build_plan(repository, work_root, ROOT, snapshot=arguments.snapshot)
+    plans = [{**base_plan, "gaps": list(base_plan.get("gaps", []))}]
+    plans[0].setdefault("gaps", []).extend(outstanding_followup(repository))
+    explicit = {path.expanduser().resolve() for path in (arguments.plan or [])}
+    paths = set((repository / "execution" / "plans").glob("*.json")) | explicit
+    for path in sorted(paths):
+        if path.resolve() in explicit:
+            document = json.loads(path.read_text())
+        else:
+            document, reason = committed_document(repository, path)
+            if reason:
+                plans[0]["gaps"].append({"id": "unready-plan-" + path.stem, "kind": "implementation", "path": str(path.relative_to(repository)), "reason": reason})
+                continue
+        if not isinstance(document, dict):
+            raise ValueError("A workflow plan must be a JSON object: " + str(path))
+        document.setdefault("gaps", [])
+        if path.resolve() not in explicit:
+            try:
+                validate_plan(document)
+                if any(item.get("id") == document["id"] for item in plans):
+                    raise ValueError("The plan id duplicates another loaded workflow.")
+                resolved = document.get("resolves_gaps", [])
+                if not isinstance(resolved, list) or any(not isinstance(item, str) or not item for item in resolved):
+                    raise ValueError("resolves_gaps must list explicit gap ids.")
+            except ValueError as error:
+                plans[0]["gaps"].append({"id": "invalid-plan-" + path.stem, "kind": "implementation", "path": str(path.relative_to(repository)), "reason": str(error)})
+                continue
+        plans.append(document)
+    combined = combine_plans(plans, arguments.snapshot)
+    overrides_path = repository / "execution/task_overrides.json"
+    if overrides_path.exists():
+        overrides, reason = committed_document(repository, overrides_path)
+        if reason:
+            combined["gaps"].append({"id": "unready-task-overrides", "kind": "implementation", "path": "execution/task_overrides.json", "reason": reason})
+        else:
+            try:
+                combined = apply_task_overrides(combined, overrides)
+            except ValueError as error:
+                combined["gaps"].append({"id": "invalid-task-overrides", "kind": "implementation", "path": "execution/task_overrides.json", "reason": str(error)})
+    return combined
+
+
+def owner_instructions(repository):
+    path = repository / "OVERRIDES.md"
+    return path.read_text() if path.exists() else "No local OVERRIDES.md found. Follow the explicitly provided owner task."
+
+
+def development_context(repository, plan, work_root):
+    runtime_notes = repository / "RUNTIME_NOTES.md"
+    return {
+        "runtime_notes": runtime_notes.read_text()[:12000] if runtime_notes.exists() else "",
+        "remaining_workflows": plan.get("gaps", []),
+        "already_scheduled": sorted({task["description"] for task in plan["tasks"]})[:100],
+        "production_work_root": str(work_root),
+        "plan_schema": {
+            "version": 1, "id": "unique-short-name", "tasks": [{"id": "stable-name", "description": "Concrete operation",
+                "argv": ["{python}", "{repo}/collectors/your_script.py", "--output", "{work}/receipt.json"],
+                "cwd": "workspace", "dependencies": [], "resources": ["source:NN"], "writes_checkout": False,
+                "timeout_seconds": 7200, "resumable": True, "outputs": ["{work}/receipt.json"], "revision": "1"}],
+            "publication_paths": {"integration-task-id": ["collectors/your_script.py", "collection_records/source"]},
+            "resolves_gaps": ["id of the implementation gap this plan schedules"]},
+        "plan_contract": "Use exact interfaces read from existing code. Private acquisition/processing and short serialized integration are separate tasks. Same plan ids and task ids resume. Use {plan_work} for shared batch outputs. Set resumable true only for commands that reconcile existing side effects. Metadata publication_paths identifies exact repository paths for each successful integration; never include owner control files. Do not duplicate existing scheduled workflows. No source collection or large validation during development. Put native observation coverage and scientific limitations into the plan/adapter outputs. Do not label collection complete merely because a queue is empty.",
+    }
+
+
+def class_context(repository):
+    specification = repository / "protocols" / "dataset_specification.md"
+    text = specification.read_text() if specification.exists() else ""
+    start = text.find("## 5. Class")
+    end = text.find("## 6. Exploration")
+    return text[start:end] if start >= 0 else "Implement the SubstanceNet snapshot interface with explicit construction parameters."
+
+
+def construction_handoff_valid(repository):
+    """A note alone cannot stand in for the requested dataset implementation."""
+    path = repository / "execution" / "construction-handoff.json"
+    try:
+        handoff = json.loads(path.read_text())
+        paths = handoff.get("implementation_paths", [])
+        if not isinstance(paths, list) or not paths or not handoff.get("tests"):
+            return False
+        for name in paths:
+            relative = Path(name)
+            if relative.is_absolute() or ".." in relative.parts or relative.suffix != ".py":
+                continue
+            source = (repository / relative).resolve()
+            if not source.is_relative_to(repository) or not source.is_file():
+                continue
+            tree = ast.parse(source.read_text())
+            for node in ast.walk(tree):
+                if isinstance(node, ast.ClassDef) and node.name == "SubstanceNet":
+                    methods = [item for item in node.body if isinstance(item, (ast.FunctionDef, ast.AsyncFunctionDef))]
+                    if any(any(not isinstance(statement, (ast.Pass, ast.Expr)) for statement in method.body) for method in methods):
+                        return True
+    except (OSError, ValueError, TypeError, SyntaxError):
+        pass
+    return False
+
+
+def write_public_status(repository, summary, model_totals, development_results, gaps, publication_state):
+    counts = summary.get("counts", {})
+    lines = ["## Current execution", "", f"Updated (UTC): {utc_now()}",
+             f"State: **{summary.get('state', 'not started')}**. Deterministic tasks: "
+             f"{counts.get('succeeded', 0)} succeeded; {counts.get('failed', 0)} failed; "
+             f"{counts.get('blocked', 0)} blocked; {counts.get('interrupted', 0)} interrupted.",
+             "", "Routine execution, waiting and reporting model calls: **0**.",
+             f"Implementation/repair estimate this run: **${model_totals.get('run_usd', 0):.4f}**. "
+             f"Cumulative project estimate: **${model_totals.get('project_usd', 0):.4f}**.",
+             f"Git publication: **{publication_state}**, observed before this report checkpoint.", "",
+             "Task completion describes executable work, not whole-source coverage. See [collection progress](collection_records/PROGRESS.md) for source coverage.", ""]
+    pending = [record for record in summary.get("tasks", []) if record.get("state") != "succeeded"]
+    if pending:
+        lines += ["### Remaining executable work", ""]
+        for record in pending[:20]:
+            lines.append(f"- **{record['id']}** ({record['state']}): {redact(record.get('message', ''))[:400]}")
+        if len(pending) > 20:
+            lines.append(f"- {len(pending) - 20} additional tasks are listed in the execution report.")
+    if gaps:
+        lines += ["", "### Coverage or implementation follow-up", ""]
+        for gap in gaps[:20]:
+            lines.append("- " + redact(json.dumps(gap, ensure_ascii=False) if not isinstance(gap, str) else gap)[:700])
+    if development_results:
+        lines += ["", "### Implementation work", ""]
+        for result in development_results:
+            lines.append("- " + redact(result.get("state", "unknown") + ": " + result.get("summary", ""))[:700])
+    block = STATUS_BEGIN + "\n" + "\n".join(lines) + "\n" + STATUS_END
+    path = repository / "STATUS.md"
+    old = path.read_text() if path.exists() else "# SubstanceNet status\n"
+    archives = []
+    if STATUS_BEGIN in old and STATUS_END in old:
+        start = old.index(STATUS_BEGIN)
+        end = old.index(STATUS_END, start) + len(STATUS_END)
+        new = old[:start] + block + old[end:]
+    else:
+        previous_path = Path("docs/history") / ("status-before-execution-" + hashlib.sha256(old.encode()).hexdigest()[:12] + ".md")
+        archive = repository / previous_path
+        archive.parent.mkdir(parents=True, exist_ok=True)
+        if not archive.exists():
+            archive.write_text(old)
+        archives.append(str(previous_path))
+        new = "# SubstanceNet status\n\n" + block + "\n\n## Earlier reports\n\n" + f"[Status before the execution update]({previous_path.as_posix()}). Detailed run records remain in `results/`.\n"
+    tally = collection_counts(repository)
+    collection_line = "Collection sources: " + "; ".join(f"{name}: {value}" for name, value in tally.items()) + "."
+    new = new.replace("## Current execution\n", "## Current execution\n\n" + collection_line + "\n", 1)
+    path.write_text(new)
+    return archives
+
+
+def execution_status(state_directory):
+    """Read active receipts under the shared lock, without creating any state."""
+    control = state_directory / "execution"
+    active = {}
+    held = False
+    lock_path = state_directory / "supervisor.lock"
+    if lock_path.exists():
+        with lock_path.open("rb") as lock:
+            try:
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                fcntl.flock(lock, fcntl.LOCK_UN)
+            except BlockingIOError:
+                held = True
+    active_path = control / "active.json"
+    if held and active_path.exists():
+        active = json.loads(active_path.read_text())
+    latest_path = control / "latest.json"
+    value = json.loads(latest_path.read_text()) if latest_path.exists() else {"state": "No execution run has been recorded."}
+    if held:
+        if active:
+            value = {"state": "running", "run_id": active["run_id"], "active": active,
+                     "summary": {"state": "running", "counts": {}, "tasks": []}}
+            plan_id = active.get("plan_id")
+            workflow_status = state_directory / "workflows" / str(plan_id) / "status.json"
+            if plan_id and workflow_status.is_file() and workflow_status.stat().st_mtime >= active.get("started_epoch", float("inf")):
+                value["summary"] = json.loads(workflow_status.read_text())
+            activity = control / "activity.json"
+            if activity.exists() and activity.stat().st_mtime >= active.get("started_epoch", float("inf")):
+                value["activity"] = json.loads(activity.read_text())
+        else:
+            value["state"] = "A legacy or other supervisor holds the shared lock; no current execution-run record is available."
+    value["spending"] = read_spending(state_directory, value.get("run_id"))
+    publication_path = control / "publication.json"
+    if publication_path.exists():
+        value["publication"] = json.loads(publication_path.read_text())
+    return value
+
+
+def print_execution_status(value, json_console=False):
+    if json_console:
+        print(redact(json.dumps(value, indent=2)))
+        return
+    summary = value.get("summary", {})
+    active = value.get("active", {})
+    tally = summary.get("counts", {})
+    spending = value.get("spending", {})
+    activity = value.get("activity", {})
+    state = value.get("state") or summary.get("state", "unknown")
+    lines = ["State: " + str(state) + (" (" + active["phase"] + ")" if active.get("phase") else ""),
+             "Run: " + str(value.get("run_id", "none")),
+             "Activity: " + str(activity.get("description") or activity.get("message") or activity.get("event") or "none recorded")[:300],
+             "Tasks: " + ("; ".join(f"{key}: {tally.get(key, 0)}" for key in ("succeeded", "running", "pending", "failed", "blocked", "interrupted")) if tally else "queue not started"),
+             f"API estimate: run ${spending.get('run_usd', 0):.4f}; project ${spending.get('project_usd', 0):.4f}; unresolved requests {spending.get('pending_requests', 0)}",
+             "Publication: " + str(value.get("publication", {}).get("state", "no checkpoint recorded")),
+             "Updated (UTC): " + str(activity.get("time") or summary.get("updated_utc") or value.get("updated_utc") or active.get("started_utc", "unknown")),
+             "Log: " + str(active.get("log_path", "execution run reports are in the runtime state directory"))]
+    interesting = [record for record in summary.get("tasks", []) if record.get("state") in {"running", "failed", "blocked", "interrupted"}]
+    interesting.sort(key=lambda item: 0 if item.get("state") == "running" else 1)
+    for item in interesting[:5]:
+        lines.append(f"- {item['state']}: {item.get('description') or item['id']} — {item.get('message', '')}"[:400])
+    print(redact("\n".join(line.replace("\n", " ") for line in lines)))
+
+
+def main(argv=None):
+    arguments = parser().parse_args(argv)
+    if any(not math.isfinite(value) or value <= 0 for value in (arguments.minutes, arguments.project_budget_usd, arguments.reserve_gb)):
+        raise SystemExit("Time, project cap and disk reserve must be positive finite values.")
+    if not math.isfinite(arguments.budget_usd) or arguments.budget_usd < 0 or not 1 <= arguments.workers <= 8 or not 0 <= arguments.max_model_calls <= 200 or not 1 <= arguments.publish_every <= 1000:
+        raise SystemExit("Invalid run budget, worker count or model-call limit.")
+    os.umask(0o077)
+    repository = arguments.repo.expanduser().resolve()
+    identity = repository_identity(repository)
+    state_directory = state_path(identity)
+    control = state_directory / "execution"
+    if arguments.status:
+        print_execution_status(execution_status(state_directory), arguments.console_format == "json")
+        return 0
+    control.mkdir(parents=True, exist_ok=True, mode=0o700)
+    if arguments.stop:
+        atomic_json(control / "stop.json", {"requested_utc": utc_now()})
+        print("Stop requested. The new execution runtime will stop active commands and preserve receipts. This command does not stop the legacy supervisor.")
+        return 0
+    lock = (state_directory / "supervisor.lock").open("a")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        lock.close()
+        raise SystemExit("A supervisor is already running. Stop that run before launching this one.")
+    run_id = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime()) + "-exec-" + uuid.uuid4().hex[:8]
+    logger = EventLog(control / (run_id + ".jsonl"), arguments.console_format == "json")
+    active_path = control / "active.json"
+    active_record = {"run_id": run_id, "pid": os.getpid(), "started_utc": utc_now(), "started_epoch": time.time(),
+                     "phase": "planning", "log_path": str(control / (run_id + ".jsonl"))}
+    atomic_json(active_path, active_record)
+    stop_event = threading.Event()
+    deadline = time.monotonic() + arguments.minutes * 60
+    publisher = GitPublication(repository, state_directory, logger, deadline, stop_event, enabled=not arguments.no_publish, publish_every=arguments.publish_every)
+    worker = None
+    results = []
+    summary = {"state": "not_started", "counts": {}, "tasks": []}
+    plan = {"tasks": [], "gaps": []}
+    error = None
+    started = False
+    reclaimable_packages = set()
+    prior_handlers = {}
+    stop_path = control / "stop.json"
+    stop_path.unlink(missing_ok=True)
+    for signum in (signal.SIGTERM, signal.SIGINT):
+        prior_handlers[signum] = signal.signal(signum, lambda *_: stop_event.set())
+
+    def monitor_stop():
+        while not stop_event.wait(1):
+            if stop_path.exists():
+                stop_event.set()
+                break
+
+    threading.Thread(target=monitor_stop, daemon=True, name="execution-stop").start()
+    try:
+        storage = arguments.production_root.expanduser().resolve()
+        if not storage.is_dir() or not os.path.ismount(storage) or not os.access(storage, os.W_OK | os.X_OK):
+            raise RuntimeError("--production-root must be the mounted writable data volume.")
+        work_root = storage / "execution" / hashlib.sha256(identity.encode()).hexdigest()[:16]
+        if not arguments.plan_only:
+            work_root.mkdir(parents=True, exist_ok=True, mode=0o700)
+            publisher.synchronize()
+            started = True
+        plan = load_plans(arguments, repository, work_root)
+        active_record.update(plan_id=plan["id"], phase="planning" if arguments.plan_only else "development")
+        atomic_json(active_path, active_record)
+        atomic_json(control / "plan.json", plan)
+        logger("execution_plan", message=f"{len(plan['tasks'])} executable tasks; {len(plan.get('gaps', []))} follow-up items. Routine model calls: 0.")
+        if arguments.plan_only:
+            print(redact(json.dumps({"plan": str(control / "plan.json"), "tasks": len(plan['tasks']), "gaps": plan.get('gaps', []), "model_calls": 0}, indent=2)))
+            return 0
+
+        from substancenet_execution_agent import DevelopmentWorker
+        worker = DevelopmentWorker(repository, state_directory, run_id, identity, logger, deadline, stop_event,
+                                   budget_usd=0 if arguments.no_development else arguments.budget_usd,
+                                   project_budget_usd=arguments.project_budget_usd, max_calls=arguments.max_model_calls,
+                                   effort=arguments.reasoning_effort)
+        instructions = owner_instructions(repository)
+
+        def develop(identifier, task, context, calls):
+            if arguments.no_development or arguments.budget_usd == 0 or stop_event.is_set():
+                return None
+            result = worker.develop(identifier, instructions + "\n\nCURRENT TASK:\n" + task, context,
+                                    max_calls=calls, force=arguments.retry_development)
+            results.append(result)
+            if result.get("state") == "complete" and result.get("changed_paths"):
+                try:
+                    publisher.checkpoint(result["changed_paths"], "implement " + identifier, force=True)
+                except Exception as publication_error:
+                    logger("implementation_publication_pending", reason=redact(publication_error))
+            return result
+
+        if arguments.task:
+            develop("owner-task-" + hashlib.sha256(arguments.task.encode()).hexdigest()[:12], arguments.task,
+                    development_context(repository, plan, work_root), 16)
+        # One finite implementation packet, not a reasoning loop around each batch.
+        actionable = [gap for gap in plan.get("gaps", []) if not isinstance(gap, dict) or gap.get("kind", "implementation") == "implementation"]
+        if actionable:
+            context = development_context(repository, plan, work_root)
+            context["remaining_workflows"] = actionable
+            develop("remaining-workflows", "Wire the remaining accessible work to deterministic executable plans. Prioritize existing private outputs, WONDER D77, and unfinished ACS editions. Do not repeat work already scheduled. Convert material technical gaps to specific failure records; close exhausted historical searches with documented limitations under the latest owner instructions. Write complete finite plans in execution/plans. Do not run collection now.", context, 24)
+        # Construction is not held behind obsolete source-reconstruction gates.
+        if not construction_handoff_valid(repository):
+            construction = develop("construction-foundation", "Begin implementing the SubstanceNet dataset class against the actual available snapshot. Reuse any existing implementation. Implement a usable explicit-parameter county tabular path and graph interface with focused offline fixtures. Preserve source flags, units and temporal/geographic definitions; do not choose the owner's scientific defaults. Document unsupported adapters/options honestly. Do not perform exhaustive option exploration or read/reconstruct all source data. Record actual implementation paths, focused tests and remaining work in execution/construction-handoff.json using keys implementation_paths (a list of repository-relative Python files), tests, and remaining_work. At least one listed file must implement the SubstanceNet class. A handoff note alone is not an implementation; do not call the full class complete unless supported.",
+                    {"class_requirements": class_context(repository), "runtime_notes": development_context(repository, plan, work_root)["runtime_notes"]}, 16)
+            if construction and construction.get("state") == "complete" and not construction_handoff_valid(repository):
+                construction["state"] = "partial"
+                construction["summary"] += " The construction handoff does not identify a tested SubstanceNet implementation."
+                if construction.get("receipt_path"):
+                    receipt_path = Path(construction["receipt_path"])
+                    receipt = json.loads(receipt_path.read_text())
+                    receipt["result"] = construction
+                    atomic_json(receipt_path, receipt)
+        plan = load_plans(arguments, repository, work_root)
+        active_record.update(plan_id=plan["id"], phase="execution")
+        atomic_json(active_path, active_record)
+        atomic_json(control / "plan.json", plan)
+
+        def reclaim_completed_packages(publication):
+            if publication.get("state") != "published":
+                return
+            from adapters.source_pipeline import reclaim_package
+            for candidate in list(reclaimable_packages):
+                try:
+                    reclaim_package(repository, Path(candidate), work_root, logger)
+                    reclaimable_packages.discard(candidate)
+                except Exception as cleanup_error:
+                    logger("storage_cleanup_pending", reason=redact(cleanup_error))
+
+        def successful_task(task, receipt):
+            paths = plan.get("publication_paths", {}).get(task["id"], [])
+            if not paths:
+                return {"state": "private"}
+            if not task.get("writes_checkout"):
+                raise ValueError("A publishing task must declare writes_checkout=true.")
+            publication = publisher.checkpoint(paths, task["description"])
+            # Only successful, committed integrations enter this reclamation
+            # set. Other active or failed workspaces are never swept.
+            if publication.get("state") in {"published", "queued"} and publication.get("commit"):
+                arguments_list = task.get("argv", [])
+                if "--candidate" in arguments_list:
+                    candidate = arguments_list[arguments_list.index("--candidate") + 1]
+                    if "{" not in candidate:
+                        reclaimable_packages.add(candidate)
+            reclaim_completed_packages(publication)
+            return publication
+
+        if plan["tasks"]:
+            executor = WorkflowExecutor(repository, state_directory, work_root, logger, deadline, stop_event,
+                                        workers=arguments.workers, reserve_bytes=int(arguments.reserve_gb * 1_000_000_000),
+                                        retry_failed=arguments.retry_failed, on_success=successful_task)
+            summary = executor.run(plan)
+            failed = [item for item in summary["tasks"] if item["state"] == "failed"]
+            if failed and not stop_event.is_set() and time.monotonic() < deadline:
+                fingerprint = hashlib.sha256(json.dumps([(item["id"], item.get("fingerprint"), item.get("message")) for item in failed], sort_keys=True).encode()).hexdigest()[:12]
+                repair = develop("repair-" + fingerprint, "Repair the specific failed executable workflows using their local logs and code. Do not retry downloads or execute production in the model loop. Change code or plan only for a concrete cause. Run a small offline test. Builtin runtime adapters are read-only: write a corrected repository-local script under collectors, preserving the existing input/output contract. Add or update execution/task_overrides.json using {version:1,tasks:{FULL_NAMESPACED_FAILED_TASK_ID:{argv:[corrected command arguments],revision:new explicit revision,timeout_seconds:optional limit}}}. Only argv, revision and timeout_seconds may change in an override; preserve task ids, dependencies, resource locks, checkout declaration and outputs. Merge existing override entries. The completed tested edits will be committed before the repaired plan is reloaded. For repository-local plans, increment the affected revision. No other cleanup or investigation.",
+                                 {"failed_tasks": failed, "plan_path": str(control / "plan.json"), "schema": development_context(repository, plan, work_root)["plan_schema"]}, 12)
+                if repair and repair.get("state") == "complete":
+                    plan = load_plans(arguments, repository, work_root)
+                    executor = WorkflowExecutor(repository, state_directory, work_root, logger, deadline, stop_event,
+                                                workers=arguments.workers, reserve_bytes=int(arguments.reserve_gb * 1_000_000_000),
+                                                retry_failed=True, on_success=successful_task)
+                    summary = executor.run(plan)
+            # A crash between computation and its callback can leave a success
+            # receipt without a checkpoint. Retry publication, never processing.
+            by_id = {task["id"]: task for task in plan["tasks"]}
+            for record in summary["tasks"]:
+                if record["state"] == "succeeded" and record.get("publication_pending") and not stop_event.is_set():
+                    try:
+                        result = successful_task(by_id[record["id"]], record)
+                        record.update(executor.record_publication(record["id"], result))
+                    except Exception as publication_error:
+                        logger("publication_pending", reason=redact(publication_error))
+        else:
+            summary = {"state": "no_executable_work", "counts": {}, "tasks": []}
+    except Exception as exception:
+        error = redact(f"{type(exception).__name__}: {exception}")
+        logger("execution_error", reason=error)
+        summary["state"] = "failed"
+        summary["error"] = error
+    finally:
+        active_record["phase"] = "reporting"
+        atomic_json(active_path, active_record)
+        if not arguments.plan_only:
+            model_totals = worker.totals() if worker else {"run_usd": 0.0, **read_spending(state_directory)}
+            report = {"version": VERSION, "run_id": run_id, "updated_utc": utc_now(), "summary": summary,
+                      "model": model_totals, "development": results, "gaps": plan.get("gaps", []),
+                      "routine_model_calls": 0, "error": error}
+            atomic_json(control / "latest.json", report)
+            atomic_json(control / (run_id + ".json"), report)
+            if started:
+                report_path = repository / "results" / (run_id + ".json")
+                atomic_json(report_path, report)
+                publication_result = publisher.push()
+                publication = publication_result.get("state", "pending")
+                if "reclaim_completed_packages" in locals():
+                    reclaim_completed_packages(publication_result)
+                progress_paths = []
+                try:
+                    progress_paths = refresh_progress(repository, arguments.snapshot, logger)
+                except Exception as progress_error:
+                    logger("collection_progress_error", reason=redact(progress_error))
+                archive_paths = write_public_status(repository, summary, model_totals, results, plan.get("gaps", []), publication)
+                try:
+                    final_publication = publisher.checkpoint(["STATUS.md", str(report_path.relative_to(repository)), *archive_paths, *progress_paths], "record execution progress", force=True)
+                    report["publication"] = final_publication if final_publication.get("state") != "unchanged" else publication_result
+                    atomic_json(control / "latest.json", report)
+                    atomic_json(control / (run_id + ".json"), report)
+                except Exception as publication_error:
+                    logger("publication_pending", reason=redact(publication_error))
+            logger("execution_finished", message=f"{summary.get('state')}; routine model calls 0; implementation/repair ${model_totals.get('run_usd', 0):.4f}.")
+        if worker:
+            worker.close()
+        stop_event.set()
+        for signum, handler in prior_handlers.items():
+            signal.signal(signum, handler)
+        active_path.unlink(missing_ok=True)
+        lock.close()
+    if stop_event.is_set() and summary.get("state") == "stopped":
+        return 130
+    return 1 if error or summary.get("state") in {"partial", "failed", "no_executable_work"} else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

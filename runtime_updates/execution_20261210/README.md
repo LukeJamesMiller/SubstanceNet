@@ -1,0 +1,141 @@
+# SubstanceNet execution update
+
+Version: `2026-12-execution-1`
+
+This update replaces the paid coordinator loop for routine work with a deterministic queue. It targets the existing `first-2025-12` snapshot and Droplet layout.
+
+## Install on the Droplet
+
+Run these commands at a prompt beginning with `substancenet@substancenet-agent`. A DigitalOcean browser console and an SSH terminal both operate on the same Droplet. Use the `substancenet` account. Do not run `su - substancenet` when already logged in as that account.
+
+If the old supervisor is running, press **Ctrl+C in its terminal** and wait for the prompt. The installer uses the same supervisor lock and refuses to install during a run.
+
+### 1. Download
+
+```bash
+curl --fail --location \
+  https://raw.githubusercontent.com/LukeJamesMiller/SubstanceNet/execution-update-20261210/runtime_updates/execution_20261210/SubstanceNet_Execution_Update.zip \
+  --output ~/SubstanceNet_Execution_Update.zip
+```
+
+The package is on the update branch. Merging that branch is not necessary to install it.
+
+### 2. Extract
+
+```bash
+python3 -m zipfile -e \
+  ~/SubstanceNet_Execution_Update.zip \
+  ~/substancenet-execution-update
+```
+
+### 3. Install alongside the current runtime
+
+```bash
+python3 ~/substancenet-execution-update/install_execution_update.py \
+  --runtime ~/substancenet-runtime \
+  --repo ~/SubstanceNet
+```
+
+The installer validates and compiles the package. It preserves the old supervisor, its local patches, the environment, the repository, and the spending ledger. Replacements of the new execution modules receive local backups. It does not require an exact hash of the old supervisor.
+
+### 4. Start the new entry point
+
+```bash
+cd ~/substancenet-runtime
+
+.venv/bin/python -u substancenet_run.py \
+  --repo ~/SubstanceNet \
+  --production-root /mnt/substancenet_data \
+  --minutes 360 \
+  --workers 3 \
+  --budget-usd 10 \
+  --project-budget-usd 650 \
+  --resume-incomplete
+```
+
+**Use `substancenet_run.py`.** Launching `substancenet_supervisor.py` still starts the old coordinator implementation.
+
+This allows six hours of execution, three deterministic commands, and up to $10 of estimated model use for implementation and repairs. The project cap remains $650 and includes past recorded spending. Change that number only if changing the cumulative cap is intended. Data collection and processing do not consume the model budget. A model-budget stop does not cancel otherwise runnable deterministic work.
+
+Use the existing environment. The update reuses `SUBSTANCENET_RELEASE_TOKEN`, `GITHUB_TOKEN`, `GH_TOKEN`, or `GITHUB_API_TOKEN`; no newly issued token is required. `OPENAI_API_KEY` is needed only for optional implementation or repair work.
+
+## Execution changes
+
+| Work | New behavior |
+|---|---|
+| Scheduling and waiting | Python advances the queue; no model calls. |
+| Successful batches | Register and continue automatically. |
+| Validation | Schema, identifiers, counts, units, flags and provenance. No byte reconstruction or exhaustive cell comparisons. |
+| Models | Bounded direct Sol implementation/debugging; no Astra coordinator. |
+| Publication | Scoped commits, pushes after ten integration checkpoints, and a final flush. |
+| Failure | Independent work continues; push failure does not repeat processing. |
+| Restart | Durable receipts skip successful work. |
+| Storage | Recorded redundant copies are removed after confirmed publication. |
+
+A later checkpoint also flushes after ten minutes. Failed pushes have a retry cooldown. Previously registered data are not repeatedly downloaded or rehashed for audit.
+
+## Included collection workflows
+
+| Source | Work |
+|---|---|
+| WONDER | Remaining monthly parsing and approved D77 exports for 2017, with actual agreement capture, existing browser lock and cooldown. |
+| CMS | Remaining inventoried native CSVs, reuse of matching private transfers, ordinary profiles and Release publication. |
+| FBI | Remaining approved incident archives and scientifically relevant drug records, preserving units, agencies and reporting flags. |
+| ACS | Twenty-one originals for missing 2017–2023 editions and native county readers. Reuse completed 2016 and 2024 work. |
+| FCC | Approved historical Form 477 inventory, with adequate transfer time and actual coverage retained. No BDC substitution. |
+| LEHD | Remaining originals and county flows, reusing existing native Parquet. Keep all six job types separate and retain source-vintage counties. |
+
+The final-collection override closes exhausted historical investigations with limitations when its instruction and existing evidence are present. Row 26 is recorded as excluded from the first version, not collected. Remaining enumerated HRSA shortage-area targets receive a bounded implementation task. Accessible missing observations remain unfinished work.
+
+## Model work and construction
+
+The default is at most 40 model calls per manually launched run, also bounded by spending. Individual work packets have smaller limits. Sol must produce code or a plan and pass a focused offline test. Incomplete edits are preserved privately and pre-attempt source is restored. Unchanged failed packets are not repeatedly billed on every launch.
+
+Construction begins against the available snapshot. Its handoff must name tested files containing the `SubstanceNet` class; a note alone does not count. Scientific choices remain explicit parameters. This package does not claim the full dataset class is already complete.
+
+## Status, stop and resume
+
+From another terminal on the Droplet:
+
+```bash
+cd ~/substancenet-runtime
+.venv/bin/python substancenet_run.py --repo ~/SubstanceNet --status
+```
+
+To stop the new runtime:
+
+```bash
+cd ~/substancenet-runtime
+.venv/bin/python substancenet_run.py --repo ~/SubstanceNet --stop
+```
+
+Ctrl+C in its running terminal also stops it. The stop command does not signal the legacy supervisor. Resume using installation step 4. Successful tasks are skipped. `--retry-failed` explicitly retries failed deterministic commands; it does not remove publisher cooldowns or pending WONDER claims.
+
+`STATUS.md` becomes a compact current report. Previous contents are archived once under `docs/history/`. Source coverage remains in `collection_records/PROGRESS.md`; full details remain in `results/` and private runtime records. Default `--status` is a short live report; `--console-format json` returns machine-readable details.
+
+For established workflows with zero model requests, append `--no-development --budget-usd 0` to the launch command.
+
+For one bounded implementation instruction, append a task such as:
+
+```bash
+--task "Consolidate the collection documentation and update its links."
+```
+
+That invocation then executes the queue. Owner rulings remain in `OVERRIDES.md` and `QUESTIONS.md`; the worker does not rewrite those controls.
+
+`--plan-only` builds the local queue without model calls, source requests or publication. It may create plan/workspace directories. `--no-git-push` suppresses only Git pushes; source Release uploads remain enabled. Use `--plan-only` to execute nothing.
+
+## Repairs and validation
+
+Built-in task repairs use repository-local scripts and a committed `execution/task_overrides.json`. It can replace a task's argument list, revision and timeout while retaining its stable ID, dependencies, locks and outputs. Additional workflows belong in committed `execution/plans/*.json`. An explicit `--plan PATH` can supply an operator-selected local plan.
+
+Tests use temporary Git repositories and ledgers, fixture data, mocked API responses and virtual browser pages. The source tests use PyArrow 20. No paid API probe, live CDC query, bulk publisher transfer or Droplet installation was performed. Live source changes can still cause a schema or access failure; the runtime records it and continues independent work.
+
+The standalone offline check is:
+
+```bash
+~/substancenet-parquet/bin/python -m unittest discover \
+  -s ~/substancenet-execution-update/tests -v
+```
+
+This check requires no API credentials. The bundled budget fixture is for isolated tests and is never installed over the live budget module.

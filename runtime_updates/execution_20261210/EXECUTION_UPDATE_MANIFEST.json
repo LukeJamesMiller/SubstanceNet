@@ -1,0 +1,65 @@
+{
+  "version": "2026-12-execution-1",
+  "files": {
+    "adapters/__init__.py": {
+      "sha256": "8e7d5fca104f893dcb9635a154987eb214df8008687a02d6d29e2e35e87e0035",
+      "mode": 384
+    },
+    "adapters/acs_pipeline.py": {
+      "sha256": "751c27b550cc4467d2121af8158b4c7e6e8401c7212ed5dcb8c97be4c7f99a60",
+      "mode": 384
+    },
+    "adapters/cms_fcc_pipeline.py": {
+      "sha256": "59168bf0f16bea684822a52dee2657d8e871768a0982a0f3596ef3fb316346b2",
+      "mode": 384
+    },
+    "adapters/source_pipeline.py": {
+      "sha256": "53b097bb18af93e608dd61b04b716244b3dbeffc3c1c191194c40b2e091df3c4",
+      "mode": 384
+    },
+    "adapters/wonder_d77_pipeline.py": {
+      "sha256": "fb505ab27938676bbc49c2bb25201aabc1d4291d19af24694c4b3518e4280654",
+      "mode": 384
+    },
+    "execution_update/README.md": {
+      "sha256": "13f461e90920c7ffe49b556b4f7fb0577ebaa842fd04a85d61c1382feea41712",
+      "mode": 384
+    },
+    "execution_update/VALIDATION.md": {
+      "sha256": "b68ab0523d18a91acd44b77f94f181fde72adb390b9b1c80394b8911c55a5414",
+      "mode": 384
+    },
+    "scripts/launch_execution.sh": {
+      "sha256": "367eb7fc8bbd3497f37f6c4eefb4cd1fa82ed5bff78d0fed7547832e6c36a12a",
+      "mode": 448
+    },
+    "substancenet_execution_agent.py": {
+      "sha256": "173635228d09c31ea23999bd2793b4a74d7dd2db91f6b41b4b52265304f4a6a9",
+      "mode": 384
+    },
+    "substancenet_execution_progress.py": {
+      "sha256": "5842a79119c93f79edd1041d566148c99d51fede3b136415ae17f415641e5200",
+      "mode": 384
+    },
+    "substancenet_execution_publication.py": {
+      "sha256": "91dc6a2304ffff7c2c5d3817333e816add568aa1545a01df98d560fb16099163",
+      "mode": 384
+    },
+    "substancenet_execution_state.py": {
+      "sha256": "0ef5e3abbeb7990949172ec105767c9e255b43a311e3371a0b4311d429798da1",
+      "mode": 384
+    },
+    "substancenet_recipes.py": {
+      "sha256": "24b199c1ee44c60dcf3777c2f948ee4d895d014d6312f8c3818931dafbb2859f",
+      "mode": 384
+    },
+    "substancenet_run.py": {
+      "sha256": "3ed6f575375bee6bdf28217a5a226c5d6faec65b32d850f263a711d083882d18",
+      "mode": 384
+    },
+    "substancenet_workflows.py": {
+      "sha256": "b2dcf21395a1ef1980446e654966d9a7ccbc7e4c391d20467687d334aa7a5971",
+      "mode": 384
+    }
+  }
+}

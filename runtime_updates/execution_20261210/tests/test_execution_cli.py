@@ -1,0 +1,280 @@
+"""Offline CLI integration checks with local Git and deterministic fixture work."""
+from contextlib import redirect_stdout
+import fcntl
+import io
+import json
+import os
+from pathlib import Path
+import signal
+import subprocess
+import sys
+import tempfile
+import time
+import types
+import unittest
+from unittest import mock
+
+BASE = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(BASE))
+import substancenet_run as cli
+
+
+class FakePublication:
+    instances = []
+
+    def __init__(self, repository, state_directory, logger, deadline, stop_event, enabled=True, publish_every=10):
+        self.enabled = enabled
+        self.operations = []
+        self.stop_event = stop_event
+        self.__class__.instances.append(self)
+
+    def synchronize(self):
+        self.operations.append("synchronize")
+
+    def checkpoint(self, paths, description, force=False):
+        self.operations.append(("checkpoint", paths))
+        return {"state": "published" if self.enabled else "local_only"}
+
+    def push(self):
+        self.operations.append("push")
+        return {"state": "published" if self.enabled else "local_only"}
+
+
+class ExecutionCliTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.repo, self.storage, self.state = self.root / "repo", self.root / "volume", self.root / "state"
+        self.repo.mkdir()
+        self.storage.mkdir()
+        subprocess.run(["git", "init", "--quiet", str(self.repo)], check=True)
+        subprocess.run(["git", "-C", str(self.repo), "remote", "add", "origin", "https://github.com/example/substancenet.git"], check=True)
+        self.plan = {"version": 1, "id": "fixture", "tasks": [{
+            "id": "write-output", "description": "Write a small fixture result", "cwd": "workspace",
+            "argv": ["{python}", "-c", "from pathlib import Path; p=Path('result.txt'); p.write_text(p.read_text()+'again' if p.exists() else 'once')"],
+            "outputs": ["result.txt"], "resumable": True,
+        }], "gaps": []}
+        self.recipe_module = types.SimpleNamespace(build_plan=lambda *args, **kwargs: self.plan)
+        self.patches = [
+            mock.patch.object(cli, "state_path", return_value=self.state),
+            mock.patch.object(cli.os.path, "ismount", return_value=True),
+            mock.patch.object(cli, "GitPublication", FakePublication),
+            mock.patch.dict(sys.modules, {"substancenet_recipes": self.recipe_module}),
+            mock.patch.dict(os.environ, {}, clear=True),
+        ]
+        for patch in self.patches:
+            patch.start()
+            self.addCleanup(patch.stop)
+        FakePublication.instances.clear()
+
+    def run_cli(self, *extra):
+        with redirect_stdout(io.StringIO()) as output:
+            code = cli.main(["--repo", str(self.repo), "--production-root", str(self.storage),
+                             "--reserve-gb", "0.000001", *extra])
+        return code, output.getvalue()
+
+    def test_plan_only_calls_no_models_or_publication(self):
+        with mock.patch("substancenet_execution_agent.DevelopmentWorker", side_effect=AssertionError("development was instantiated")):
+            code, output = self.run_cli("--plan-only")
+        self.assertEqual(code, 0)
+        self.assertIn('"model_calls": 0', output)
+        self.assertFalse((self.repo / "STATUS.md").exists())
+        self.assertFalse((self.state / "spending.sqlite3").exists())
+        self.assertEqual(FakePublication.instances[0].operations, [])
+
+    def test_status_is_read_only_without_existing_runtime_state(self):
+        code, output = self.run_cli("--status")
+        self.assertEqual(code, 0)
+        self.assertIn("No execution run has been recorded", output)
+        self.assertFalse(self.state.exists())
+        self.assertEqual(FakePublication.instances, [])
+
+    def test_legacy_lock_blocks_launch(self):
+        self.state.mkdir()
+        with (self.state / "supervisor.lock").open("a+b") as held:
+            fcntl.flock(held, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            with self.assertRaisesRegex(SystemExit, "already running"):
+                self.run_cli("--no-development")
+
+    def test_deterministic_execution_and_resume_need_no_api_key(self):
+        first, _ = self.run_cli("--no-development")
+        second, _ = self.run_cli("--no-development")
+        self.assertEqual((first, second), (0, 0))
+        outputs = list(self.storage.rglob("result.txt"))
+        self.assertEqual(len(outputs), 1)
+        self.assertEqual(outputs[0].read_text(), "once")
+        latest = json.loads((self.state / "execution/latest.json").read_text())
+        self.assertEqual(latest["routine_model_calls"], 0)
+        self.assertEqual(latest["summary"]["counts"]["succeeded"], 1)
+        self.assertFalse((self.state / "spending.sqlite3").exists())
+
+    def test_missing_model_key_does_not_stop_executable_work(self):
+        self.plan["gaps"] = [{"kind": "implementation", "description": "Fixture missing adapter"}]
+        code, _ = self.run_cli()
+        self.assertEqual(code, 0)
+        latest = json.loads((self.state / "execution/latest.json").read_text())
+        self.assertEqual(latest["summary"]["counts"]["succeeded"], 1)
+        self.assertTrue(all(result["state"] == "blocked" for result in latest["development"]))
+        self.assertTrue(all(result["model_calls"] == 0 for result in latest["development"]))
+        self.assertFalse((self.state / "spending.sqlite3").exists())
+
+    def test_zero_model_budget_runs_existing_tasks(self):
+        code, _ = self.run_cli("--budget-usd", "0")
+        self.assertEqual(code, 0)
+        self.assertEqual(len(list(self.storage.rglob("result.txt"))), 1)
+        self.assertFalse((self.state / "spending.sqlite3").exists())
+
+    def test_status_reports_observed_successful_publication(self):
+        code, _ = self.run_cli("--no-development")
+        self.assertEqual(code, 0)
+        self.assertIn("Git publication: **published**", (self.repo / "STATUS.md").read_text())
+        latest = json.loads((self.state / "execution/latest.json").read_text())
+        self.assertEqual(latest["publication"]["state"], "published")
+
+    def test_empty_queue_reports_no_executable_work(self):
+        self.plan = {"version": 1, "id": "empty", "tasks": [], "gaps": [{"kind": "implementation", "description": "A missing adapter"}]}
+        code, output = self.run_cli("--no-development")
+        self.assertEqual(code, 1)
+        self.assertIn("no_executable_work", output)
+        self.assertIn("A missing adapter", (self.repo / "STATUS.md").read_text())
+
+    def test_signal_handlers_and_lock_restore_after_stop(self):
+        old = signal.getsignal(signal.SIGINT)
+
+        class StopExecutor:
+            def __init__(self, repository, state_directory, work_root, logger, deadline, stop_event, **kwargs):
+                self.stop_event = stop_event
+
+            def run(self, plan):
+                signal.getsignal(signal.SIGINT)(signal.SIGINT, None)
+                return {"state": "stopped", "counts": {"interrupted": 1}, "tasks": []}
+
+        with mock.patch.object(cli, "WorkflowExecutor", StopExecutor):
+            code, _ = self.run_cli("--no-development")
+        self.assertEqual(code, 130)
+        self.assertEqual(signal.getsignal(signal.SIGINT), old)
+        with (self.state / "supervisor.lock").open("a+b") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+
+    def test_handoff_note_does_not_replace_class_implementation(self):
+        path = self.repo / "execution/construction-handoff.json"
+        path.parent.mkdir()
+        path.write_text(json.dumps({"summary": "Construction will be implemented later"}))
+        self.assertFalse(cli.construction_handoff_valid(self.repo))
+        (self.repo / "dataset.py").write_text("class SubstanceNet:\n    def table(self):\n        return []\n")
+        path.write_text(json.dumps({"implementation_paths": ["dataset.py"], "tests": ["test fixture passed"], "remaining_work": []}))
+        self.assertTrue(cli.construction_handoff_valid(self.repo))
+
+    def test_long_valid_plan_and_task_names_have_stable_namespaces(self):
+        first = {"id": "a" * 100, "version": 1, "tasks": [{"id": "b" * 100, "argv": ["true"]},
+                  {"id": "c" * 100, "argv": ["true"], "dependencies": ["b" * 100]}]}
+        combined = cli.combine_plans([first], "fixture")
+        self.assertTrue(all(len(task["id"]) <= 120 for task in combined["tasks"]))
+        self.assertEqual(combined["tasks"][1]["dependencies"], [combined["tasks"][0]["id"]])
+        self.assertEqual(combined, cli.combine_plans([first], "fixture"))
+
+    def test_live_status_uses_current_receipts_and_has_short_human_output(self):
+        control = self.state / "execution"
+        control.mkdir(parents=True)
+        started = time.time()-2
+        (control / "active.json").write_text(json.dumps({"run_id": "live-run", "started_epoch": started,
+            "started_utc": "2026-12-10T12:00:00+00:00", "plan_id": "fixture-plan", "phase": "execution", "log_path": "live.log"}))
+        (control / "latest.json").write_text(json.dumps({"run_id": "old-run", "summary": {"state": "stopped"}}))
+        workflow = self.state / "workflows/fixture-plan/status.json"
+        workflow.parent.mkdir(parents=True)
+        workflow.write_text(json.dumps({"state": "running", "counts": {"running": 3, "succeeded": 400},
+            "tasks": [{"id": f"job-{i}", "state": "running", "description": f"Download batch {i}", "message": "working"} for i in range(100)]}))
+        (control / "activity.json").write_text(json.dumps({"event": "workflow_started", "description": "Downloading LEHD files"}))
+        with (self.state / "supervisor.lock").open("a+b") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            code, output = self.run_cli("--status")
+        self.assertEqual(code, 0)
+        self.assertIn("live-run", output)
+        self.assertIn("running (execution)", output)
+        self.assertIn("Downloading LEHD files", output)
+        self.assertIn("succeeded: 400", output)
+        self.assertNotIn("old-run", output)
+        self.assertLessEqual(len(output.splitlines()), 15)
+
+    def commit_fixture(self, *names):
+        for key, value in (("user.name", "Offline Test"), ("user.email", "offline@example.invalid")):
+            subprocess.run(["git", "-C", str(self.repo), "config", key, value], check=True)
+        subprocess.run(["git", "-C", str(self.repo), "add", "--", *names], check=True)
+        subprocess.run(["git", "-C", str(self.repo), "commit", "--quiet", "-m", "fixture"], check=True)
+
+    def test_uncommitted_automatic_plan_is_held_but_explicit_plan_is_allowed(self):
+        path = self.repo / "execution/plans/new.json"
+        path.parent.mkdir(parents=True)
+        path.write_text(json.dumps({"version": 1, "id": "new", "tasks": [{"id": "work", "argv": ["true"]}]}))
+        arguments = types.SimpleNamespace(snapshot="fixture", plan=[])
+        plan = cli.load_plans(arguments, self.repo, self.storage)
+        self.assertEqual(len(plan["tasks"]), 1)
+        self.assertTrue(any(gap.get("id") == "unready-plan-new" for gap in plan["gaps"]))
+        arguments.plan = [path]
+        self.assertEqual(len(cli.load_plans(arguments, self.repo, self.storage)["tasks"]), 2)
+        arguments.plan = []
+        self.commit_fixture("execution/plans/new.json")
+        self.assertEqual(len(cli.load_plans(arguments, self.repo, self.storage)["tasks"]), 2)
+        path.write_text(path.read_text().replace('"true"', '"false"'))
+        self.assertEqual(len(cli.load_plans(arguments, self.repo, self.storage)["tasks"]), 1)
+
+    def test_committed_command_override_preserves_task_identity_and_outputs(self):
+        path = self.repo / "execution/task_overrides.json"
+        path.parent.mkdir(parents=True)
+        document = {"version": 1, "tasks": {"fixture--write-output": {"argv": ["true"], "revision": "repair-1"}}}
+        path.write_text(json.dumps(document))
+        arguments = types.SimpleNamespace(snapshot="fixture", plan=[])
+        before = cli.load_plans(arguments, self.repo, self.storage)
+        self.assertNotEqual(before["tasks"][0]["argv"], ["true"])
+        self.commit_fixture("execution/task_overrides.json")
+        after = cli.load_plans(arguments, self.repo, self.storage)
+        self.assertEqual(after["tasks"][0]["argv"], ["true"])
+        self.assertEqual(after["tasks"][0]["id"], before["tasks"][0]["id"])
+        self.assertEqual(after["tasks"][0]["outputs"], before["tasks"][0]["outputs"])
+        invalid = {"version": 1, "tasks": {"fixture--write-output": {"revision": "bad", "writes_checkout": True}}}
+        with self.assertRaisesRegex(ValueError, "only argv"):
+            cli.apply_task_overrides(before, invalid)
+
+    def test_reclamation_requires_committed_integration_and_confirmed_push(self):
+        candidate = self.storage / "candidate"
+        self.plan = {"version": 1, "id": "fixture", "tasks": [{"id": "integrate", "description": "Register fixture",
+            "argv": ["true", "--candidate", str(candidate)], "writes_checkout": True, "cwd": "repo"}],
+            "gaps": [], "publication_paths": {"integrate": ["snapshots/fixture/row_46"]}}
+
+        class CallbackExecutor:
+            def __init__(self, *args, on_success=None, **kwargs):
+                self.callback = on_success
+
+            def run(self, plan):
+                task = plan["tasks"][0]
+                self.callback(task, {"state": "succeeded"})
+                return {"state": "complete", "counts": {"succeeded": 1},
+                        "tasks": [{"id": task["id"], "state": "succeeded"}]}
+
+        for checkpoint_state, final_state, commit, expected in (
+            ("queued", "published", "fixture-commit", 1),
+            ("published", "published", "fixture-commit", 1),
+            ("queued", "pending", "fixture-commit", 0),
+            ("pending", "pending", "fixture-commit", 0),
+            ("local_only", "local_only", "fixture-commit", 0),
+            ("private", "published", None, 0),
+            ("published", "published", None, 0),
+        ):
+            with self.subTest(checkpoint=checkpoint_state, final=final_state, commit=commit):
+                class ScenarioPublisher(FakePublication):
+                    def checkpoint(self, paths, description, force=False):
+                        return {"state": checkpoint_state, "commit": commit}
+
+                    def push(self):
+                        return {"state": final_state, "commit": commit}
+
+                reclaim = mock.Mock()
+                with mock.patch.object(cli, "WorkflowExecutor", CallbackExecutor), mock.patch.object(cli, "GitPublication", ScenarioPublisher), mock.patch.dict(sys.modules, {"adapters.source_pipeline": types.SimpleNamespace(reclaim_package=reclaim)}):
+                    code, _ = self.run_cli("--no-development")
+                self.assertEqual(code, 0)
+                self.assertEqual(reclaim.call_count, expected)
+
+
+if __name__ == "__main__":
+    unittest.main()
