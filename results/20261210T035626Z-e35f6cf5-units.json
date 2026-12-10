@@ -1379,5 +1379,38 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 42,
+    "completed_utc": "2026-12-10T05:28:59.493485+00:00",
+    "status": "continue",
+    "work_category": "integration",
+    "source_rows": [
+      47
+    ],
+    "detail": "Registered 64 more 2020\u20132024 American Community Survey Detailed Tables, adding 200,233 county records with 4,516,287 estimates and 4,516,287 margins of error. Source-to-Parquet reconstruction passed, and the snapshot indexes agree on all 20,501 row 47 paths. The edition now has 668 of 1,199 tables registered; 531 remain.",
+    "elapsed_seconds": 50.524,
+    "api_calls": 7,
+    "model_cost_usd": 0.7776145,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 650.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 54.5490187,
+      "project_usd": 569.6968633,
+      "remaining_usd": 45.4509813,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

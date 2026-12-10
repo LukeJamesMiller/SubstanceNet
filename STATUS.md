@@ -144,22 +144,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T035626Z-e35f6cf5
-- **Updated (UTC):** 2026-12-10T05:27:54.924751+00:00
-- **Completed work units:** 41
+- **Updated (UTC):** 2026-12-10T05:28:59.493485+00:00
+- **Completed work units:** 42
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 41 includes this checkpoint. Earlier publication operations: 41.
+- **Ordinary work published:** The normal checked publication for unit 42 includes this checkpoint. Earlier publication operations: 42.
 - **Run report path:** results/20261210T035626Z-e35f6cf5.md
-- **Run API estimate:** $53.755462
-- **Project API estimate:** $568.903307
+- **Run API estimate:** $54.549019
+- **Project API estimate:** $569.696863
 
 **Reason**
 
-Registered the 2017 FBI Arrest Master File and four tables that reconstruct all 2,442,941 source lines byte for byte. All nine national archives for 2017–2025 are now registered. The row index check passed for all 149 files. Of 428 incident archives, two are registered and 426 remain. No action is required from Luke.
+Registered 64 more 2020–2024 American Community Survey Detailed Tables, adding 200,233 county records with 4,516,287 estimates and 4,516,287 margins of error. Source-to-Parquet reconstruction passed, and the snapshot indexes agree on all 20,501 row 47 paths. The edition now has 668 of 1,199 tables registered; 531 remain.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $46.244538.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $45.450981.
 
 **Next action**
 
-Review the queued transfer of six 2022–2023 incident archives for Delaware, Rhode Island and Vermont. Parse and register verified arrivals while independent collection continues.
+The next 64-table batch is queued, starting at B22005B. Review the completed CMS Provider of Services batch for publication while ACS parsing proceeds.
 
 <!-- substancenet-supervisor-status:end -->
