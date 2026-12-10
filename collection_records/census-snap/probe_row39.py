@@ -82,7 +82,7 @@ def capture(method, name, address):
                         result['bytes'] = len(redacted)
                         result['sha256'] = hashlib.sha256(redacted).hexdigest()
                     else:
-                        result['error'] = 'Credential pattern matched; original quarantined and not imported.' 
+                        result['error'] = 'Credential pattern matched; original quarantined and not imported.'
                 else:
                     response_path.write_bytes(body)
                     result['saved'] = name

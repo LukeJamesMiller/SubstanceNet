@@ -136,7 +136,7 @@ def search_inventory():
     ))
     time.sleep(1)
     status, paged_body = signed_out_request(opener, 'inventory-page-two', 'POST', fields)
-    assert status == 200 and b'2016 Public Data' in paged_body, 'Final row was not returned' 
+    assert status == 200 and b'2016 Public Data' in paged_body, 'Final row was not returned'
 
 
 if __name__ == '__main__':
