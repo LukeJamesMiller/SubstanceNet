@@ -106,22 +106,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T013227Z-766e1203
-- **Updated (UTC):** 2026-12-10T02:23:31.177850+00:00
-- **Completed work units:** 26
+- **Updated (UTC):** 2026-12-10T02:24:22.375766+00:00
+- **Completed work units:** 27
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 26 includes this checkpoint. Earlier publication operations: 26.
+- **Ordinary work published:** The normal checked publication for unit 27 includes this checkpoint. Earlier publication operations: 27.
 - **Run report path:** results/20261210T013227Z-766e1203.md
-- **Run API estimate:** $31.764343
-- **Project API estimate:** $467.284566
+- **Run API estimate:** $32.585987
+- **Project API estimate:** $468.106210
 
 **Reason**
 
-Verified and registered receipts for 144 of 600 staged 2020 LEHD originals on the private GitHub draft. All 144 asset sizes and SHA-256 digests matched staging, totaling 844,762,693 bytes. No 2020 LEHD asset is public yet. The separate ACS 2012–2016 publication job started; public verification is pending.
+Published and registered three 2012–2016 ACS originals as six GitHub Release assets totaling 6,807,083,394 bytes. All six were accessible without signing in, and their sizes and SHA-256 digests matched the staging receipts. The snapshot now covers 53 of 55 selected sources. Row 47 remains in progress: no derived ACS county estimates are registered yet.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $31.697674.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $30.912040.
 
 **Next action**
 
-Review the ACS signed-out verification before registering its release. Resume bounded uploads of the remaining 456 LEHD draft assets when the shared GitHub publication slot is free.
+Review the completed 2019 Medicare prescriber reconstruction and parse the published ACS archive using its geography keys and table templates. Independent jobs were dispatched for 2019 QCEW parsing and the next 144 LEHD 2020 draft uploads.
 
 <!-- substancenet-supervisor-status:end -->

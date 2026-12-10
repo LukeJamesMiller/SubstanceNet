@@ -876,5 +876,40 @@
       "run_reserved_usd": 1.01776,
       "project_reserved_usd": 1.01776
     }
+  },
+  {
+    "unit": 27,
+    "completed_utc": "2026-12-10T02:24:22.375766+00:00",
+    "status": "continue",
+    "work_category": "integration",
+    "source_rows": [
+      35,
+      47,
+      56
+    ],
+    "detail": "Published and registered three 2012\u20132016 ACS originals as six GitHub Release assets totaling 6,807,083,394 bytes. All six were accessible without signing in, and their sizes and SHA-256 digests matched the staging receipts. The snapshot now covers 53 of 55 selected sources. Row 47 remains in progress: no derived ACS county estimates are registered yet.",
+    "elapsed_seconds": 48.049,
+    "api_calls": 15,
+    "model_cost_usd": 0.7826321,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 500.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 32.5859872,
+      "project_usd": 468.1062097,
+      "remaining_usd": 30.912040299999976,
+      "run_reserved_usd": 0.98175,
+      "project_reserved_usd": 0.98175
+    }
   }
 ]
