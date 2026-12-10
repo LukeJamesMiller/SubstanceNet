@@ -144,22 +144,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T035626Z-e35f6cf5
-- **Updated (UTC):** 2026-12-10T05:42:08.356249+00:00
-- **Completed work units:** 53
+- **Updated (UTC):** 2026-12-10T05:44:11.944178+00:00
+- **Completed work units:** 54
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 53 includes this checkpoint. Earlier publication operations: 53.
+- **Ordinary work published:** The normal checked publication for unit 54 includes this checkpoint. Earlier publication operations: 54.
 - **Run report path:** results/20261210T035626Z-e35f6cf5.md
-- **Run API estimate:** $69.572332
-- **Project API estimate:** $584.720176
+- **Run API estimate:** $70.645888
+- **Project API estimate:** $585.793732
 
 **Reason**
 
-Registered all 600 public 2020 LEHD originals in commit 7d6c9dc0e. Both manifest indexes match the verified sidecars. The originals total 2,761,303,235 compressed bytes and contain 456,619,386 native block-pair records. All 2,400 inventoried originals for 2017–2020 are now public. The 2020 derived tables are not yet registered.
+Registered 64 ACS Detailed Tables for 2020–2024, adding 167,379 county records with 3,792,209 estimates and their margins of error. Source-to-Parquet reconstruction and marker checks passed. The edition now has 924 of 1,199 tables registered; 275 remain. No action is required from Luke.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $30.427668.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $29.354112.
 
 **Next action**
 
-Review the queued reconstruction of the first 300 LEHD originals for 2020. Retain staging until the derived tables are published and verified. Meanwhile, integrate the 24 validated CDC WONDER exports for 2022–2025.
+Review the repaired 2020–2021 FBI incident batch and the staged CDC WONDER exports while the next 64 ACS tables, beginning at B26103I, are processed.
 
 <!-- substancenet-supervisor-status:end -->

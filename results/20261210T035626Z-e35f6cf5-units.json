@@ -1783,5 +1783,38 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 54,
+    "completed_utc": "2026-12-10T05:44:11.944178+00:00",
+    "status": "continue",
+    "work_category": "integration",
+    "source_rows": [
+      47
+    ],
+    "detail": "Registered 64 ACS Detailed Tables for 2020\u20132024, adding 167,379 county records with 3,792,209 estimates and their margins of error. Source-to-Parquet reconstruction and marker checks passed. The edition now has 924 of 1,199 tables registered; 275 remain. No action is required from Luke.",
+    "elapsed_seconds": 111.549,
+    "api_calls": 7,
+    "model_cost_usd": 1.073556,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 650.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 70.6458876,
+      "project_usd": 585.7937322,
+      "remaining_usd": 29.354112400000005,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
