@@ -1,6 +1,6 @@
 # Questions
 
-Q-042 and Q-043 are open. The ruled entries below retain Luke’s rulings verbatim. The full records preserve the original alternatives, recommendations, evidence and action dates. Historical file links in rulings identify the handoffs as supplied; see [current handoff locations](docs/history/paths.json).
+No questions are open. The ruled entries below retain Luke’s rulings verbatim. The full records preserve the original alternatives, recommendations, evidence and action dates. Historical file links in rulings identify the handoffs as supplied; see [current handoff locations](docs/history/paths.json).
 
 ## Q-001 (ruled)
 
@@ -593,7 +593,7 @@ Ruling:(a) Accept the archive access conditions for this research use and publis
 
 Acted on: 2026-12-10, 78ee794e.
 
-## Q-042 (open)
+## Q-042 (ruled)
 
 Asked: 2026-12-10
 
@@ -609,7 +609,9 @@ Done meanwhile: Verified 72 of the 108 requested ending months in the saved orig
 
 Ruling:(a) Accept the agreement for this source and test the [December 7, 2022 capture of the CDC CSV](https://web.archive.org/web/20221207211649id_/https://data.cdc.gov/api/views/gb4e-yj24/rows.csv?accessType=DOWNLOAD) for the 36 missing ending months.
 
-## Q-043 (open)
+Acted on: 2026-12-10, 2d1fed8c.
+
+## Q-043 (ruled)
 
 Asked: 2026-12-10
 
@@ -624,3 +626,5 @@ Blocked: Wayback payload retrieval for row 27. The existing October 2024 HRSA li
 Done meanwhile: Verified 11 distinct indexed targets at four HRSA file addresses. Their capture dates do not establish the internal reporting dates. No archive payload was requested.
 
 Ruling: (a) Accept for this research use. Test the [indexed HRSA listings](collection_records/hrsa-shortage-areas/archive-recovery/replay-candidates.json), starting with the two September 2024 PDF captures, and register only verified publisher observations under Q-016. 
+
+Acted on: 2026-12-10, 2d1fed8c.
