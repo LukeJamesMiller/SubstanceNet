@@ -17,6 +17,12 @@ ROW = 'row_56'
 DIRECTORY = ROOT / 'snapshots' / SNAPSHOT / ROW
 MANIFEST = 'manifest.json'
 PAGE_SIZE = 100
+# The parallel uploader keeps its draft receipt separate from workplace manifests.
+DRAFT_PATHS = {
+    '2017': REPORT / 'release-drafts' / SNAPSHOT / '2017.json',
+    '2018': REPORT / 'release-drafts' / SNAPSHOT / '2018.json',
+    '2019': REPORT / 'drafts' / 'release-draft-2019.json',
+}
 
 
 def public_json(address):
@@ -34,7 +40,7 @@ def verify(year):
     parent_path = DIRECTORY.parent / MANIFEST
     parent = json.loads(parent_path.read_bytes())
     assert parent['files'][ROW + '/' + MANIFEST] == transfer.file_digest(manifest_path)
-    draft = json.loads((REPORT / 'release-drafts' / SNAPSHOT / (year + '.json')).read_bytes())
+    draft = json.loads(DRAFT_PATHS[year].read_bytes())
     tag = draft['tag']
     endpoint = API + '/tags/' + tag
     release = public_json(endpoint)
@@ -89,5 +95,5 @@ def verify(year):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('year', choices=('2017', '2018'))
+    parser.add_argument('year', choices=sorted(DRAFT_PATHS))
     verify(parser.parse_args().year)
