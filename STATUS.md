@@ -116,23 +116,21 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 ## Supervisor Status
 
 - **State:** running
-- **Run:** 20261210T013227Z-766e1203
-- **Updated (UTC):** 2026-12-10T02:58:14.499494+00:00
-- **Completed work units:** 48
+- **Run:** 20261210T030948Z-cddc94dc
+- **Updated (UTC):** 2026-12-10T03:09:49.851361+00:00
+- **Completed work units:** 0
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 48 includes this checkpoint. Earlier publication operations: 49.
-- **Run report path:** results/20261210T013227Z-766e1203.md
-- **Run API estimate:** $53.005946
-- **Project API estimate:** $488.526168
+- **Ordinary work published:** No publication has been attempted in this run yet.
+- **Run report path:** results/20261210T030948Z-cddc94dc.md
+- **Run API estimate:** $0.000000
+- **Project API estimate:** $488.749359
 
 **Reason**
 
-Registered 1,220 estimate and margin-of-error sequence pairs from the 2012–2016 American Community Survey for 481 counties and county equivalents in ten jurisdictions. All 481 identifiers matched the 2016 Census county list. The snapshot now contains 1,586 of 6,344 sequence pairs for this edition. Commit: 49f9919d.
-
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $11.473832.
+The manually initiated supervisor run is active.
 
 **Next action**
 
-Review and register the remaining 4,758 sequence pairs after the submitted offline parser finishes. Continue reviewing independent production batches meanwhile.
+See the project progress below and the current run report.
 
 <!-- substancenet-supervisor-status:end -->
