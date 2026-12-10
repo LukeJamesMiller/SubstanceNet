@@ -19,7 +19,7 @@ from index_changed_source import index
 from qcew_by_area import ROW, digest
 
 LIMIT = 80_000_000  # Sum of uncompressed member sizes per batch, not a source filter.
-MAX_PRIVATE_PARTITIONS = 16
+MAX_PRIVATE_PARTITIONS = 128
 LAYOUT = 'naics-based-quarterly-layout-csv.csv'
 COLUMNS = 'geo_type geo_code geo_vintage period_start period_end variable value_as_published value value_flag source_release context_id'.split()
 NUMERIC = re.compile(r'-?\d+(?:\.\d+)?')
@@ -153,7 +153,7 @@ def verified_identity(path, expected, verified):
         verified[path] = identity
 
 
-def run(label, private_output=None, prior_parts=(), verified=None):
+def run(label, private_output=None, prior_parts=(), verified=None, wide=False, release_year=None):
     """Find the next contiguous unread block; advance only after reconstruction and indexing."""
     directory = SNAPSHOTS/label/ROW
     destination = directory
@@ -164,6 +164,8 @@ def run(label, private_output=None, prior_parts=(), verified=None):
     manifest = json.loads((directory/'manifest.json').read_bytes())
     layout,receipt = quantities()
     for release,entry in sorted(manifest['external_originals'].items()):
+        if release_year and release[:4] != release_year:
+            continue
         if not release.endswith('.zip'):
             continue
         path = PRIVATE/entry['drive_file_id']/release
@@ -188,7 +190,12 @@ def run(label, private_output=None, prior_parts=(), verified=None):
                 size+=info.file_size
                 names.append(info.filename)
             prefix = f'{release[:4]}-part-{len(previous):05}'
-            result = partition(destination,archive,names,prefix,release,layout)
+            if wide:
+                assert private_output is not None
+                from qcew_wide_partition import partition as write_wide
+                result = write_wide(destination,archive,names,prefix,release,layout)
+            else:
+                result = partition(destination,archive,names,prefix,release,layout)
         result.update(source_sha256=entry['sha256'],layout_sha256=receipt['sha256'],archive_csv_members=len(inventory),uncompressed_member_bytes=size)
         save_json(destination/(prefix+'-checks.json'),result)
         if private_output is not None:
@@ -204,7 +211,9 @@ def run(label, private_output=None, prior_parts=(), verified=None):
         index(label,ROW)
         print(prefix,len(names),result['source_rows'],result['long_cells'])
         return
-    print('All registered archive members already parsed.')
+    if release_year:
+        assert any(name.startswith(release_year) and name.endswith('.zip') for name in manifest['external_originals'])
+    print('No unparsed members remain in the requested registered editions.')
 
 
 if __name__=='__main__':
@@ -212,15 +221,17 @@ if __name__=='__main__':
     parser.add_argument('snapshot')
     parser.add_argument('--private-output',type=Path)
     parser.add_argument('--parts',type=int,default=1,choices=range(1, MAX_PRIVATE_PARTITIONS + 1))
+    parser.add_argument('--wide', action='store_true', help='Write all native fields as lossless Parquet strings')
+    parser.add_argument('--release-year', help='Schedule one registered edition independently')
     arguments = parser.parse_args()
     if arguments.parts == 1:
-        run(arguments.snapshot, arguments.private_output)
+        run(arguments.snapshot, arguments.private_output, wide=arguments.wide, release_year=arguments.release_year)
     else:
         assert arguments.private_output is not None
         prior_parts = []
         verified = {}
         for number in range(arguments.parts):
             output = arguments.private_output / f'partition-{number:02}'
-            if not run(arguments.snapshot, output, prior_parts, verified):
+            if not run(arguments.snapshot, output, prior_parts, verified, wide=arguments.wide, release_year=arguments.release_year):
                 break
             prior_parts.append(output)

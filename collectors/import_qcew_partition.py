@@ -34,7 +34,15 @@ def register(label, partitions):
         check_file, = work.glob('*' + CHECK_SUFFIX)
         checks = json.loads(check_file.read_bytes())
         prefix = check_file.name.removesuffix(CHECK_SUFFIX)
-        expected = {prefix + suffix for suffix in PART_SUFFIXES}
+        suffixes = PART_SUFFIXES
+        if 'representation' in checks:
+            assert checks['representation'] == 'wide-parquet-v1'
+            assert len(checks['member_rows']) == len(checks['members'])
+            assert sum(checks['member_rows']) == checks['source_rows']
+            assert checks['reconstructed_fields'] == 47 * checks['source_rows']
+            assert checks['long_cells'] == 32 * checks['source_rows']
+            suffixes = (CHECK_SUFFIX, '-wide.parquet')
+        expected = {prefix + suffix for suffix in suffixes}
         assert set(hashes) == expected and checks['layout_sha256'] == layout['sha256']
         release, = [name for name, source in manifest['external_originals'].items()
                     if source['sha256'] == checks['source_sha256'] and name.endswith('.zip')]
