@@ -1,0 +1,51 @@
+{
+  "archive_access_ruling": "Q-044",
+  "body_storage": "Private technical error response; not source data.",
+  "bytes": 11832,
+  "complete": true,
+  "credential_pattern_hits": 0,
+  "finished_utc": "2026-12-10T05:34:37.242987+00:00",
+  "headers": {
+    "Content-Type": "text/html"
+  },
+  "method": "GET",
+  "policies": [
+    {
+      "body": "collection_records/hrsa-sites/archive-recovery/robots-wayback-response.txt",
+      "receipt": "collection_records/hrsa-sites/archive-recovery/robots-wayback.json",
+      "sha256": "55f7d9e99b8e2d4e0e193b2f0275501e6d9c1ebd29cadbea6a0da48a8587e3e0"
+    },
+    {
+      "body": "collection_records/hrsa-sites/archive-recovery/ia-terms-metadata-response.json",
+      "receipt": "collection_records/hrsa-sites/archive-recovery/ia-terms-metadata.json",
+      "sha256": "b4bceb2d384b79ca841dbf8a0911ca8afbb8fd90838cc1bd721ba8549d97f1ed"
+    },
+    {
+      "body": "access_test/row_05/evidence/hud-pub.pdf",
+      "receipt": "access_test/row_05/evidence/hud-pub.pdf.json",
+      "sha256": "a3c7695daad70e117c64d3522fe4855e1689ccde744e7dbe88258e7cecdf12f8"
+    },
+    {
+      "body": "access_test/row_05/evidence/hud-govern.pdf",
+      "receipt": "access_test/row_05/evidence/hud-govern.pdf.json",
+      "sha256": "27a2d9568da1953bcad8347d1ba7a635474bfd075627f595d7f8efe7cf329a9a"
+    },
+    {
+      "body": "access_test/row_04/evidence/q002-hud-robots.txt",
+      "receipt": "access_test/row_04/evidence/q002-hud-robots.txt.json",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "body": "collection_records/hrsa-shortage-areas/archive-recovery/evidence/archive-org-robots.body",
+      "receipt": "collection_records/hrsa-shortage-areas/archive-recovery/evidence/archive-org-robots.json",
+      "sha256": "83e00f46c71e9fa872694af73fa9c15a615b9052b2f10820a3d146bc506c6161"
+    }
+  ],
+  "private_receipt_sha256": "f97bc671e7466f8bb2a1f29d13c98116edd727dfbd0be7a47140cd03227b6535",
+  "requested_utc": "2026-12-10T05:34:32.003322+00:00",
+  "response_title": "Internet Archive: Temporarily Offline",
+  "robots_decision": "Q-002: saved Wayback 404 sets no rule",
+  "sha256": "e084d527921708642a79724e9f0210da659bbc0905c6ce9a3a1f416e4628091c",
+  "status": 503,
+  "url": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fwww.huduser.gov%2Fportal%2Fdatasets%2Ffmr%2Ffmr2025%2FFY25_FMRs.xlsx&matchType=exact&output=json&from=20240814&to=20250426&filter=statuscode%3A200&limit=30"
+}

@@ -1,0 +1,17 @@
+# HUD Fair Market Rents: FY 2025 base national schedule
+
+The [archived HUD selector](selector-evidence.json) lists `FY25_FMRs.xlsx` as County Level Data under October 1, 2024, separately from the revised workbook. The [February 1 redirect lookup](february-resolver.json) identified a distinct January 31, 2025 22:55:02 UTC capture of that exact attachment. The [raw replay](fy2025-january-capture.json) returned HTTP 200 and 362,523 bytes, matching the archive's original and response Content-Length. SHA-256: `21217df7d8c5c2bd6633fe8d3deb460d7114712ac809fe1644235980240f2ab5`. The worker completed retrieval on December 10, 2026 05:35:10 UTC. The exact-path [CDX query](exact-cdx.json) and [April availability query](availability-april.json) returned HTTP 503 with “Internet Archive: Temporarily Offline.” The earlier August 2024 timed-out replay, the direct HUD failures, and the unconfirmed HUD documents-host alias were not repeated. No revisions were requested or compared.
+
+The [August 14, 2024 HUD notice](https://www.govinfo.gov/content/pkg/FR-2024-08-14/html/2024-18002.htm) establishes October 1, 2024 as the standard start, except where HUD receives valid specific-area reevaluation requests. The standard schedule runs through September 30, 2025. The capture date, notice date, standard period, worker retrieval, and actual area implementation are distinct. The workbook sheet and defined name are both `FY25_FMRs`. `Field_Descriptions` labels all five rent fields FY 2025.
+
+The workbook contains 4,764 unique native listing codes and 2,601 distinct HUD rent-area codes. It includes all 50 states, DC, AS, GU, MP, PR and VI as published. The ten-character listing code is a text combination of state, county and county subdivision; it is not a five-digit county FIPS. All 23,820 zero- through four-bedroom rents are present, in gross US dollars per month. No suppression or blank cell was observed. Reconstructed 66,740 physical XLSX cells with coordinates, decoded source values, types, style indices, formulas and explicit value-node flags. No county attribution, area-level date assignment, monthly expansion, deduplication or value replacement was performed.
+
+Credit the U.S. Department of Housing and Urban Development and cite the official workbook address in its sidecar. Do not imply HUD endorsement. HUD Web Publication Standards section D states: “As a rule, all content--including written materials and graphics--on HUD's Internet websites is in the public domain. Anyone can use or link to any material written or created for HUD's Internet websites.” Saved terms and robots evidence were hash-verified under Q-002 and Q-044, not downloaded again. No workbook-specific exception or suppression notice was found in the decoded-cell and XLSX package screens. The Internet Archive's access agreement under Q-044 is separate from publisher reuse.
+
+Regenerate just the new edition, with an explicit private output directory:
+
+```sh
+/usr/bin/python3 -B collectors/hud_fmr_archived_workbooks.py --originals snapshots/first-2025-12/row_40 --output /path/to/private/fmr-check --year 2025
+```
+
+The original and four associated snapshot files are listed in [the manifest fragment](manifest-fragment.json). [Offline checks](offline-checks.json) document replay, units, scope, missingness and validation. The `delivery/` scripts preserve the executed private retrieval logic. Do not rerun the known failures or redownload the verified workbook for routine checks. No owner action is needed.

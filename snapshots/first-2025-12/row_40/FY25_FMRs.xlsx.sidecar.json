@@ -1,0 +1,87 @@
+{
+  "capture_memento_datetime": "Fri, 31 Jan 2025 22:55:02 GMT",
+  "citation": "U.S. Department of Housing and Urban Development, FY 2025 base county-level Fair Market Rents workbook",
+  "collector": {
+    "assigned_base_commit": "20e48bb28249a025edbc8601e3b8855b39c89ddf",
+    "commit": "Not committed at execution; private worker 20261210T035626Z-e35f6cf5-a92877d72449",
+    "delivery_script_sha256": {
+      "probe_index.py": "57451c0d67634e56ece391ee7d6f140655ccc5809a801c5fc8975b7f9f116fe8",
+      "probe_resolver.py": "002e54c9151dfafe515abeaeaeef15c59c183e12e8cc18006531ac89d5dbd175",
+      "recover_fmr.py": "6e47f78d612f527a2bdf56d46233c965b7e9095f8198d53d33f8aa8c5ef73b0c",
+      "replay_fy2025.py": "d9cc041828679f85f13bfae5eba79d6fc5d9fc147f6dfeda2488409e1dd13435"
+    },
+    "name": "recover_fmr.py via replay_fy2025.py"
+  },
+  "coverage_end": "2025-09-30",
+  "coverage_start": "2024-10-01",
+  "delivery_receipt": "collection_records/hud-fair-market-rents/archive-recovery/fy2025/fy2025-january-capture.json",
+  "file_bytes": 362523,
+  "file_name": "FY25_FMRs.xlsx",
+  "fiscal_label_validation": {
+    "FY25_FMRs": "'FY25_FMRs'!$A$1:$N$4765",
+    "Field_Descriptions": "'Field_Descriptions'!$A$1:$B$15"
+  },
+  "lookup_receipt": "collection_records/hud-fair-market-rents/archive-recovery/fy2025/february-resolver.json",
+  "manual_steps": "None",
+  "native_geography": "HUD FMR areas and native county, county subdivision or territorial listings",
+  "native_time_step": "Federal fiscal year schedule",
+  "notes": "Do not imply HUD endorsement. Standard federal fiscal-year dates are not uniform local effective dates.",
+  "publisher_address": "https://www.huduser.gov/portal/datasets/fmr/fmr2025/FY25_FMRs.xlsx",
+  "release": "FY 2025 base county-level workbook",
+  "request": "Unauthenticated GET of exact raw Wayback id_ replay",
+  "retrieval_method": "Internet Archive Wayback Machine raw replay under Q-044; not a fresh publisher download",
+  "retrieved_utc": "2026-12-10T05:35:10.937812+00:00",
+  "selector_capture": "https://web.archive.org/web/20251001223922id_/https://www.huduser.gov/portal/datasets/fmr.html",
+  "selector_evidence": "collection_records/hud-fair-market-rents/archive-recovery/fy2025/selector-evidence.json",
+  "selector_sha256": "f0669ec315e84b5c492a97ab7399ec7c60460e639a5b503eca061a586dadde83",
+  "sha256": "21217df7d8c5c2bd6633fe8d3deb460d7114712ac809fe1644235980240f2ab5",
+  "snapshot": "first-2025-12",
+  "source_address": "https://web.archive.org/web/20250131225502id_/https://www.huduser.gov/portal/datasets/fmr/fmr2025/FY25_FMRs.xlsx",
+  "source_name": "HUD Fair Market Rents",
+  "source_notice": "https://www.govinfo.gov/content/pkg/FR-2024-08-14/html/2024-18002.htm",
+  "source_notice_record": {
+    "effective_date_passage": "Implementation Date of Revised FMRs: October 1, 2024, unless HUD receives a valid request for reevaluation of specific area FMRs as described below.",
+    "file_bytes": 47974,
+    "path": "access_test/row_40/research_20261203T022819Z-35c5d659_592b2e656b75/evidence/fy2025-notice.html",
+    "publication_date": "2024-08-14",
+    "publisher_address": "https://www.govinfo.gov/content/pkg/FR-2024-08-14/html/2024-18002.htm",
+    "receipt": "access_test/row_40/research_20261203T022819Z-35c5d659_592b2e656b75/evidence/fy2025-notice.html.json",
+    "retrieved_utc": "2026-12-03T03:28:07+00:00",
+    "sha256": "16dcbd607eed5567621970b6b86915e09e2eedaf09cb95361c63d83b211e6dcb",
+    "unit_passage": "gross rent (shelter rent plus utilities)"
+  },
+  "source_row": 40,
+  "status_in_source": "Base national schedule; area-specific reevaluation exceptions may apply.",
+  "terms_file": [
+    {
+      "body": "collection_records/hrsa-sites/archive-recovery/robots-wayback-response.txt",
+      "receipt": "collection_records/hrsa-sites/archive-recovery/robots-wayback.json",
+      "sha256": "55f7d9e99b8e2d4e0e193b2f0275501e6d9c1ebd29cadbea6a0da48a8587e3e0"
+    },
+    {
+      "body": "collection_records/hrsa-sites/archive-recovery/ia-terms-metadata-response.json",
+      "receipt": "collection_records/hrsa-sites/archive-recovery/ia-terms-metadata.json",
+      "sha256": "b4bceb2d384b79ca841dbf8a0911ca8afbb8fd90838cc1bd721ba8549d97f1ed"
+    },
+    {
+      "body": "access_test/row_05/evidence/hud-pub.pdf",
+      "receipt": "access_test/row_05/evidence/hud-pub.pdf.json",
+      "sha256": "a3c7695daad70e117c64d3522fe4855e1689ccde744e7dbe88258e7cecdf12f8"
+    },
+    {
+      "body": "access_test/row_05/evidence/hud-govern.pdf",
+      "receipt": "access_test/row_05/evidence/hud-govern.pdf.json",
+      "sha256": "27a2d9568da1953bcad8347d1ba7a635474bfd075627f595d7f8efe7cf329a9a"
+    },
+    {
+      "body": "access_test/row_04/evidence/q002-hud-robots.txt",
+      "receipt": "access_test/row_04/evidence/q002-hud-robots.txt.json",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "body": "collection_records/hrsa-shortage-areas/archive-recovery/evidence/archive-org-robots.body",
+      "receipt": "collection_records/hrsa-shortage-areas/archive-recovery/evidence/archive-org-robots.json",
+      "sha256": "83e00f46c71e9fa872694af73fa9c15a615b9052b2f10820a3d146bc506c6161"
+    }
+  ]
+}

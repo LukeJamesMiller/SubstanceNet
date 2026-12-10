@@ -84,6 +84,8 @@ EDITIONS = {
            'fips', 'hud_area_code', 'state_alpha'),
     2024: ('FY24_FMRs.xlsx', 'FY24_FMRs', 4764, 2602, 66742,
            'fips', 'hud_area_code', 'stusps'),
+    2025: ('FY25_FMRs.xlsx', 'FY25_FMRs', 4764, 2601, 66740,
+           'fips', 'hud_area_code', 'stusps'),
     2026: ('FY26_FMRs.xlsx', 'FY26_FMRs', 4764, 2622, 66740,
            'fips', 'hud_area_code', 'stusps'),
 }
@@ -110,6 +112,7 @@ GEOGRAPHY = {
     2022: 'fips2010 is the workbook listing field. Its label does not date the HUD metro definitions.',
     2023: 'The composite fips field has no stated vintage in the workbook; it is not the HUD rent-area code.',
     2024: 'Composite listing uses state, county and county subdivision. No single definition year is specified by its field description.',
+    2025: 'Composite listing uses state, county and county subdivision. The workbook does not identify one definition year for the listing and rent-area fields.',
     2026: 'Composite listing uses state, county and county subdivision. The notice discusses revised metro definitions and Connecticut planning regions. A single year is not assigned to both identifiers.',
 }
 
