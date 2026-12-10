@@ -1,0 +1,89 @@
+{
+  "attempt_id": "D77-2017-any-opioid-monthly-07-57559b17d7ae4912a34a5fa413c5c53b",
+  "job": {
+    "job_id": "D77-2017-any-opioid-monthly-07",
+    "database": "D77",
+    "outcome": "any-opioid",
+    "underlying": "D1,D2,D3,D4",
+    "multiple_cause": [
+      "T40.0",
+      "T40.1",
+      "T40.2",
+      "T40.3",
+      "T40.4",
+      "T40.6"
+    ],
+    "group_induced_parent": false,
+    "frequency": "monthly",
+    "start": "2017-07",
+    "end": "2017-08",
+    "measures": [
+      "Deaths"
+    ],
+    "release_status": "final"
+  },
+  "collector_commit": "8a4ca692d3550c4b14ea2580b0c2e4bbf57f90b9",
+  "validation_adapter": {
+    "adapter": "adapters/wonder_d77_pipeline.py",
+    "version": "2026-12-d77-3",
+    "sha256": "c7207746815967f80cd41ea962f48e18c5bb1cce131f3d914d3a767d425111a5"
+  },
+  "address": "https://wonder.cdc.gov/mcd-icd10.html",
+  "utc": "2026-12-10T16:55:38.376433+00:00",
+  "stage": "validated export",
+  "chromium": "141.0.7390.37",
+  "entry_timeout_ms": 180000,
+  "http_status": 200,
+  "destination_path": "/mcd-icd10.html",
+  "title": "Multiple Cause of Death, 1999-2020 Request",
+  "rendered_dom_sha256": "e3b2039f49978dc9989c1d239ed5c6814c0e468e51ff8e01c659c127d548a2a3",
+  "form_count": 2,
+  "control_count": 19,
+  "agreement_sha256": "0592b929b63bff329e2de36c8babf22b42c7e0754d5cd2da3712342ddfdfe8bb",
+  "clicked_utc": "2026-12-10T16:55:39.891721+00:00",
+  "agreement_reply_status": 200,
+  "agreement_reply_title": "Multiple Cause of Death, 1999-2020 Request Form",
+  "request_controls": 215,
+  "controls": {
+    "B_1": "D77.V9-level2",
+    "B_2": "D77.V1-level2",
+    "B_3": "*None*",
+    "F_D77.V1": [
+      "2017/07",
+      "2017/08"
+    ],
+    "F_D77.V25": [
+      "D1",
+      "D2",
+      "D3",
+      "D4"
+    ],
+    "O_export-format": "tsv",
+    "O_mcd": "D77.V13",
+    "V_D77.V13": "T40.0\nT40.1\nT40.2\nT40.3\nT40.4\nT40.6",
+    "O_show_zeros": true,
+    "O_show_suppressed": true,
+    "O_change_action-Send-Export Results": true,
+    "O_show_totals": false,
+    "O_ucd": "D77.V25"
+  },
+  "query_http_status": 200,
+  "query_content_type": "text/html;charset=ISO-8859-1",
+  "downloaded_utc": "2026-12-10T16:55:48.812977+00:00",
+  "suggested_filename": "Multiple Cause of Death, 1999-2020.tsv",
+  "file_name": "D77-2017-any-opioid-monthly-07.tsv",
+  "file_bytes": 555032,
+  "sha256": "a2f9f8be173a8fea1819cb8a2e0f9c069c328f3c9d8e37bd1c6b071ec8baa9be",
+  "rows": 6294,
+  "columns": [
+    "Notes",
+    "County",
+    "County Code",
+    "Month",
+    "Month Code",
+    "Deaths",
+    "Population",
+    "Crude Rate"
+  ],
+  "counties": 3147
+}
