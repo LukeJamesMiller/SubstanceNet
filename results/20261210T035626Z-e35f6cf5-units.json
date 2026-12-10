@@ -1346,5 +1346,38 @@
       "run_reserved_usd": 0.315785,
       "project_reserved_usd": 0.315785
     }
+  },
+  {
+    "unit": 41,
+    "completed_utc": "2026-12-10T05:27:54.924751+00:00",
+    "status": "continue",
+    "work_category": "integration",
+    "source_rows": [
+      46
+    ],
+    "detail": "Registered the 2017 FBI Arrest Master File and four tables that reconstruct all 2,442,941 source lines byte for byte. All nine national archives for 2017\u20132025 are now registered. The row index check passed for all 149 files. Of 428 incident archives, two are registered and 426 remain. No action is required from Luke.",
+    "elapsed_seconds": 76.164,
+    "api_calls": 17,
+    "model_cost_usd": 1.1920399,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 650.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 53.7554621,
+      "project_usd": 568.9033067,
+      "remaining_usd": 46.2445379,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
