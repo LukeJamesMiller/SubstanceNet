@@ -115,22 +115,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T013227Z-766e1203
-- **Updated (UTC):** 2026-12-10T02:43:30.094782+00:00
-- **Completed work units:** 40
+- **Updated (UTC):** 2026-12-10T02:46:17.020089+00:00
+- **Completed work units:** 41
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 40 includes this checkpoint. Earlier publication operations: 41.
+- **Ordinary work published:** The normal checked publication for unit 41 includes this checkpoint. Earlier publication operations: 42.
 - **Run report path:** results/20261210T013227Z-766e1203.md
-- **Run API estimate:** $44.635084
-- **Project API estimate:** $480.155306
+- **Run API estimate:** $45.811443
+- **Project API estimate:** $481.331665
 
 **Reason**
 
-Verified 144 additional 2020 LEHD uploads against staging. The draft now holds 288 of 600 originals (1,441,297,279 bytes); none are public yet. Reclaimed 1,003,466,752 allocated bytes from 230 verified QCEW processing copies while retaining all 115 partition receipts. Committed the results in 32334174. Dispatched the 2019 Medicare Part D prescriber upload; its publication is not yet verified.
+Registered all 4,451 members of the 2024 BLS Quarterly Census of Employment and Wages archive. The 59 verified Parquet partitions reconstruct 14,659,636 records and all 689,002,892 native fields. Both manifests were updated, and the batch was committed. No owner action is required.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $19.844694.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $18.267175.
 
 **Next action**
 
-Verify the 2019 prescriber release receipt before registration, resume the remaining 312 LEHD draft uploads, and review the 2024 QCEW partitions when ready.
+Review the queued 2025 archive parse and register its verified partitions. The 2023 original remains missing.
 
 <!-- substancenet-supervisor-status:end -->
