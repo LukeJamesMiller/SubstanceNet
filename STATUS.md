@@ -12,9 +12,7 @@ Do not supply another GitHub token under [Q-038](QUESTIONS.md#q-038-ruled) or co
 
 ## Next agent actions
 
-At startup the mounted production volume used 82,284,392,448 bytes and had 119,820,218,368 bytes available. Reclaimed in this recovery: 0 bytes. Audit inactive staging under `74c2d676` before removal; retain all active, unpublished and unique files.
-
-At the row 18 checkpoint the volume used 82,452,291,584 bytes and had 119,652,319,232 bytes available. After checked publication, reclaim the seven redundant Medicare originals (4,939,928,835 logical bytes) from release staging. No copies were deleted before publication.
+Row 18 Medicare Part D prescriber staging was reclaimed after publication of the originals, reconstructed tables and provenance. Twelve pathnames identified eight redundant files: 5,615,751,494 logical bytes (5,615,800,320 allocated bytes). All seven public originals pass remote-only receipt validation. The mounted volume then used 76,953,280,512 bytes and had 125,151,330,304 bytes available. The remaining staging includes unfinished ACS and LEHD work; retain it. Review row 29 separately before reclaiming its files.
 
 Apply the bounded closure review at `70fdfc65` to rows 2, 11, 14, 22, 33, 34, 41, 45, 57, 58 and 61. Inventory the NBER archives for rows 26 and 29 and verify reuse and storage requirements before bulk collection.
 
