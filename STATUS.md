@@ -144,22 +144,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T035626Z-e35f6cf5
-- **Updated (UTC):** 2026-12-10T05:44:11.944178+00:00
-- **Completed work units:** 54
+- **Updated (UTC):** 2026-12-10T05:46:44.933546+00:00
+- **Completed work units:** 55
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 54 includes this checkpoint. Earlier publication operations: 54.
+- **Ordinary work published:** The normal checked publication for unit 55 includes this checkpoint. Earlier publication operations: 55.
 - **Run report path:** results/20261210T035626Z-e35f6cf5.md
-- **Run API estimate:** $70.645888
-- **Project API estimate:** $585.793732
+- **Run API estimate:** $72.101174
+- **Project API estimate:** $587.249018
 
 **Reason**
 
-Registered 64 ACS Detailed Tables for 2020–2024, adding 167,379 county records with 3,792,209 estimates and their margins of error. Source-to-Parquet reconstruction and marker checks passed. The edition now has 924 of 1,199 tables registered; 275 remain. No action is required from Luke.
+Registered 63 new ACS Detailed Tables for 2020–2024, adding 57,991 county records. One table in the batch was already registered and was not counted twice. The edition now has 987 of 1,199 tables and 2,630,802 county records. The row index check passed. Four staged CMS quarters failed offline release preparation because the verifier could not locate the executed collector. Its hash matches the tracked program; the lookup was corrected and a retry queued. No CMS upload occurred.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $29.354112.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $27.898826.
 
 **Next action**
 
-Review the repaired 2020–2021 FBI incident batch and the staged CDC WONDER exports while the next 64 ACS tables, beginning at B26103I, are processed.
+Review the CMS preflight retry before uploading any draft assets. Integrate the next ACS batch after validation and review the staged FBI parser repair.
 
 <!-- substancenet-supervisor-status:end -->

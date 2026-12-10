@@ -1816,5 +1816,39 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 55,
+    "completed_utc": "2026-12-10T05:46:44.933546+00:00",
+    "status": "continue",
+    "work_category": "mixed",
+    "source_rows": [
+      29,
+      47
+    ],
+    "detail": "Registered 63 new ACS Detailed Tables for 2020\u20132024, adding 57,991 county records. One table in the batch was already registered and was not counted twice. The edition now has 987 of 1,199 tables and 2,630,802 county records. The row index check passed. Four staged CMS quarters failed offline release preparation because the verifier could not locate the executed collector. Its hash matches the tracked program; the lookup was corrected and a retry queued. No CMS upload occurred.",
+    "elapsed_seconds": 145.46,
+    "api_calls": 14,
+    "model_cost_usd": 1.455286,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 650.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 72.1011736,
+      "project_usd": 587.2490182,
+      "remaining_usd": 27.898826400000004,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
