@@ -144,22 +144,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T035626Z-e35f6cf5
-- **Updated (UTC):** 2026-12-10T04:38:41.524740+00:00
-- **Completed work units:** 17
+- **Updated (UTC):** 2026-12-10T04:40:06.748724+00:00
+- **Completed work units:** 18
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 17 includes this checkpoint. Earlier publication operations: 17.
+- **Ordinary work published:** The normal checked publication for unit 18 includes this checkpoint. Earlier publication operations: 18.
 - **Run report path:** results/20261210T035626Z-e35f6cf5.md
-- **Run API estimate:** $23.590918
-- **Project API estimate:** $538.738763
+- **Run API estimate:** $24.861078
+- **Project API estimate:** $540.008923
 
 **Reason**
 
-Committed 64 more 2020–2024 ACS Detailed Tables in b92a5d2a. They add 193,320 county records, bringing the edition to 92 of 1,199 tables and 276,991 county records. Source reconstruction, provenance hashes and the row 47 manifest checks passed. No absent county rows were filled. No owner action is needed.
+Reclaimed all 600 redundant local copies of the 2017 LEHD originals, freeing 2,845,319,168 allocated bytes. Each matched its published asset and reconstruction receipts, and all 600 passed remote-only validation after removal. The 2018–2020 staging was untouched. Committed as 062744ac. No owner action is required.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $76.409082.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $75.138922.
 
 **Next action**
 
-Review and register the next queued batch of 64 ACS tables when its checks finish. Continue independent production while it runs.
+Review and register the final 300 reconstructed 2018 LEHD tables when the active parser finishes. Retain the 2018 originals until publication and remote-only checks pass.
 
 <!-- substancenet-supervisor-status:end -->
