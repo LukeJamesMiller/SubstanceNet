@@ -1,0 +1,15 @@
+2016-05-13 https://www.govinfo.gov/content/pkg/FR-2016-07-01/html/2016-15678.htm
+2017-05-01 https://www.govinfo.gov/content/pkg/FR-2017-06-26/html/2017-13313.htm
+2018-05-01 https://www.govinfo.gov/content/pkg/FR-2018-07-02/html/2018-14115.htm
+2019-05-01 https://www.govinfo.gov/content/pkg/FR-2019-06-25/html/2019-13395.htm
+2020-05-01 https://www.govinfo.gov/content/pkg/FR-2020-06-15/html/2020-12832.htm
+2021-04-30 https://www.govinfo.gov/content/pkg/FR-2021-07-07/html/2021-14408.htm
+2022-04-29 https://www.govinfo.gov/content/pkg/FR-2022-07-07/html/2022-14501.htm
+2023-04-28 https://www.govinfo.gov/content/pkg/FR-2023-07-03/html/2023-14092.htm
+2023-12-02 https://www.govinfo.gov/content/pkg/FR-2024-01-02/html/2023-28844.htm
+2024-04-15 https://www.govinfo.gov/content/pkg/FR-2024-07-01/html/2024-14477.htm
+2024-10-15 https://www.govinfo.gov/content/pkg/FR-2024-11-05/html/2024-25624.htm
+PASS: 11 GovInfo originals, 11 distinct indexed historical targets, ODbL text and notice
+NOT RUN: replay payload retrieval, original integrity, internal as-of, native geography
+PASS: 50/53 response receipts with retained bytes verified; the other 3 record errors without bodies.
+PASS: no matching Mapbox/GitHub credential pattern in 122 current private paths.

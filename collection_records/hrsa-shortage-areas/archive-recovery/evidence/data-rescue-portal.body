@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html class="no-js" prefix="dct: http://purl.org/dc/terms/
+              rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
+              dcat: http://www.w3.org/ns/dcat#
+              foaf: http://xmlns.com/foaf/0.1/">
+
+  <head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Data Rescue Project Portal</title>
+  <link rel="icon" type="image/png" href="/assets/images/favicon.png">
+  <meta name="description"
+    content="Links to public data archived through combined efforts and coordinated by the Data Rescue Project.">
+  <meta name="theme-color" content="#f4f6fb">
+
+  <!-- Keep the browser canvas stable while blocking stylesheets load. -->
+  <style>
+    html,
+    body {
+      background: #f4f6fb;
+    }
+  </style>
+  <link rel="preload" href="/assets/css/main.css" as="style">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Work+Sans:wght@600;700;800&amp;display=swap"
+    rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"
+    defer></script>
+
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="canonical" href="https://portal.datarescueproject.org/">
+
+  <script defer src="https://umami.datarescueproject.org/script.js"
+    data-website-id="fd0203d9-86a6-4ccd-8d26-983dfa2362af"></script>
+
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="Data Rescue Project Portal" />
+<meta property="og:site_name" content="Data Rescue Project Portal" />
+
+<meta property="og:description" content="Links to public data archived through combined efforts and coordinated by the Data Rescue Project." />
+<meta name="og:image" content="/assets/images/drp-brand-3.png" />
+<meta name="og:image:width" content="150" />
+<meta name="og:image:height" content="150" />
+
+  
+
+  <script>
+    document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/, 'js');
+
+    var settings = {
+      BASE_URL: "" || ""
+  }
+  </script>
+
+  
+
+</head>
+
+  <body class="site-shell">
+
+    <header class="site-header">
+  <div class="site-header__inner">
+    <a class="portal-brand" href="/" aria-label="Data Rescue Project Portal home">
+      <svg class="portal-brand__mark" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+        <rect x="2" y="2" width="26" height="26" rx="3" fill="#1030c5"/>
+        <rect x="6" y="3" width="15" height="10" rx="1" fill="white" opacity=".9"/>
+        <rect x="8" y="4" width="4" height="8" rx="0.5" fill="#1030c5" />
+        <rect x="5" y="17" width="20" height="8" rx="1.5" fill="white" opacity=".15"/>
+        <circle cx="15" cy="17.5" r="3.5" fill="#f4f6fb" opacity=".9"/>
+      </svg>
+      <span>DRP Portal</span>
+    </a>
+    <button class="site-nav__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#siteNavigation" aria-controls="siteNavigation" aria-expanded="false" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav collapse" id="siteNavigation" aria-label="Primary navigation">
+      
+      
+      
+      <a class="site-nav__link" href="/datasets/">Datasets</a>
+      
+      
+      
+      <a class="site-nav__link" href="/offices/">Offices</a>
+      
+      
+      
+      <a class="site-nav__link" href="/categories/">Categories</a>
+      
+      
+      
+      <a class="site-nav__link" href="/status/">Status</a>
+      
+    </nav>
+    <div class="site-header__actions">
+      <a class="github-link" href="https://github.com/datarescueproject/portal" target="_blank" rel="noopener" aria-label="Data Rescue Project on GitHub">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.44 9.8 8.21 11.39.6.1.82-.26.82-.57v-2.24c-3.01.56-3.79-.73-4.03-1.41-.14-.35-.72-1.41-1.23-1.7-.42-.22-1.02-.78-.02-.79.95-.02 1.62.87 1.85 1.23 1.08 1.81 2.8 1.3 3.5.99.1-.78.42-1.31.76-1.61-2.67-.3-5.46-1.33-5.46-5.92 0-1.31.47-2.39 1.23-3.23-.12-.3-.54-1.53.12-3.18 0 0 1.01-.31 3.3 1.23a11.5 11.5 0 0 1 6 0c2.3-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.23 0 4.6-2.8 5.62-5.47 5.92.43.38.81 1.1.81 2.22v3.3c0 .32.23.69.83.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12Z"/></svg>
+      </a>
+      <a class="project-brand" href="https://www.datarescueproject.org/" target="_blank" rel="noopener">
+        <img src="/assets/images/drp-brand-3.png" alt="Data Rescue Project">
+      </a>
+    </div>
+  </div>
+</header>
+
+
+    <main data-hook="main" class="site-main">
+      
+
+
+
+
+<div class="page-width home-page">
+  <section class="home-hero">
+    <h1>The Data Rescue<br>Project Portal</h1>
+    <p class="home-hero__lede">A crowdsourced catalog of public government data rescued and archived by volunteers
+      before it could be removed, modified, or restricted. Discoverable for researchers, journalists, and the public.
+    </p>
+    <div class="home-hero__actions">
+      <a class="button button--primary" href="/datasets/">Browse Datasets</a>
+      <a class="button button--secondary" href="/offices/">Browse Offices</a>
+      <a class="button button--secondary" href="/categories/">Browse Categories</a>
+      <a class="button button--secondary" href="/status/">View by Status</a>
+    </div>
+  </section>
+
+  <section class="stats-grid" aria-label="Portal statistics">
+    <div class="stat"><strong>11884</strong><span>Rescued datasets</span></div>
+    <div class="stat"><strong>500+</strong><span>Volunteers</span></div>
+    <div class="stat"><strong>120</strong><span>Government offices</span></div>
+    <div class="stat"><strong>21</strong><span>Categories</span></div>
+  </section>
+
+  <section class="about-grid">
+    <div class="about-grid__image">
+      <img src="/assets/images/homepage-hero.jpg" alt="">
+    </div>
+    <div class="about-grid__copy">
+      <h2>About the Mission</h2>
+      <p>The Data Rescue Project (DRP) serves as a clearinghouse for preserving at-risk public information. What began
+        as a simple Google Sheet has evolved into a crowdsourced tool that catalogs and coordinates data preservation
+        efforts across institutions.</p>
+      <p>The Data Rescue Portal centralizes these efforts, providing a user-friendly gateway to over 11000 preserved datasets. By integrating information from multiple data rescue
+        initiatives—including DataLumos and others—the portal eliminates the need to search across disparate sources,
+        making critical data more accessible than ever. </p>
+      <p>Users can explore metadata for each rescued dataset, including archived locations, maintaining volunteers,
+        rescuer notes, and downloaded dates. Every dataset is also categorized by its government office and labeled for
+        efficient searching and filtering. We are continuously working to enhance the depth and quality of this
+        metadata.</p>
+      <p>Through this centralized approach, the portal prevents duplicated rescue efforts while ensuring all preserved
+        data remains discoverable for researchers, journalists, and the public.</p>
+    </div>
+  </section>
+</div>
+
+    </main>
+
+    <footer class="site-footer">
+  <div class="site-footer__inner">
+    <a class="site-footer__brand" href="https://datarescueproject.org/">
+      <span>Data Rescue Project</span>
+    </a>
+    <nav class="site-footer__links" aria-label="Footer navigation">
+      <a href="https://github.com/datarescueproject/portal" target="_blank" rel="noopener">GitHub Repository</a>
+      <a href="https://github.com/datarescueproject/portal/blob/main/LICENSE" target="_blank" rel="noopener">Source License</a>
+      <a href="https://www.datarescueproject.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+    </nav>
+  </div>
+</footer>
+
+
+    
+
+  </body>
+
+</html>

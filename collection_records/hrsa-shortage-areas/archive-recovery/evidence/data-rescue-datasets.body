@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html class="no-js" prefix="dct: http://purl.org/dc/terms/
+              rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
+              dcat: http://www.w3.org/ns/dcat#
+              foaf: http://xmlns.com/foaf/0.1/">
+
+  <head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Datasets - Data Rescue Project Portal</title>
+  <link rel="icon" type="image/png" href="/assets/images/favicon.png">
+  <meta name="description"
+    content="Links to public data archived through combined efforts and coordinated by the Data Rescue Project.">
+  <meta name="theme-color" content="#f4f6fb">
+
+  <!-- Keep the browser canvas stable while blocking stylesheets load. -->
+  <style>
+    html,
+    body {
+      background: #f4f6fb;
+    }
+  </style>
+  <link rel="preload" href="/assets/css/main.css" as="style">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Work+Sans:wght@600;700;800&amp;display=swap"
+    rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"
+    defer></script>
+
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="canonical" href="https://portal.datarescueproject.org/datasets/">
+
+  <script defer src="https://umami.datarescueproject.org/script.js"
+    data-website-id="fd0203d9-86a6-4ccd-8d26-983dfa2362af"></script>
+
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="Datasets" />
+<meta property="og:site_name" content="Data Rescue Project Portal" />
+
+<meta property="og:description" content="Links to public data archived through combined efforts and coordinated by the Data Rescue Project." />
+<meta name="og:image" content="/assets/images/drp-brand-3.png" />
+<meta name="og:image:width" content="150" />
+<meta name="og:image:height" content="150" />
+
+  
+
+  <script>
+    document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/, 'js');
+
+    var settings = {
+      BASE_URL: "" || ""
+  }
+  </script>
+
+  
+
+</head>
+
+  <body class="site-shell">
+
+    <header class="site-header">
+  <div class="site-header__inner">
+    <a class="portal-brand" href="/" aria-label="Data Rescue Project Portal home">
+      <svg class="portal-brand__mark" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+        <rect x="2" y="2" width="26" height="26" rx="3" fill="#1030c5"/>
+        <rect x="6" y="3" width="15" height="10" rx="1" fill="white" opacity=".9"/>
+        <rect x="8" y="4" width="4" height="8" rx="0.5" fill="#1030c5" />
+        <rect x="5" y="17" width="20" height="8" rx="1.5" fill="white" opacity=".15"/>
+        <circle cx="15" cy="17.5" r="3.5" fill="#f4f6fb" opacity=".9"/>
+      </svg>
+      <span>DRP Portal</span>
+    </a>
+    <button class="site-nav__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#siteNavigation" aria-controls="siteNavigation" aria-expanded="false" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav collapse" id="siteNavigation" aria-label="Primary navigation">
+      
+      
+      
+      <a class="site-nav__link is-active" href="/datasets/" aria-current="page">Datasets</a>
+      
+      
+      
+      <a class="site-nav__link" href="/offices/">Offices</a>
+      
+      
+      
+      <a class="site-nav__link" href="/categories/">Categories</a>
+      
+      
+      
+      <a class="site-nav__link" href="/status/">Status</a>
+      
+    </nav>
+    <div class="site-header__actions">
+      <a class="github-link" href="https://github.com/datarescueproject/portal" target="_blank" rel="noopener" aria-label="Data Rescue Project on GitHub">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.44 9.8 8.21 11.39.6.1.82-.26.82-.57v-2.24c-3.01.56-3.79-.73-4.03-1.41-.14-.35-.72-1.41-1.23-1.7-.42-.22-1.02-.78-.02-.79.95-.02 1.62.87 1.85 1.23 1.08 1.81 2.8 1.3 3.5.99.1-.78.42-1.31.76-1.61-2.67-.3-5.46-1.33-5.46-5.92 0-1.31.47-2.39 1.23-3.23-.12-.3-.54-1.53.12-3.18 0 0 1.01-.31 3.3 1.23a11.5 11.5 0 0 1 6 0c2.3-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.23 0 4.6-2.8 5.62-5.47 5.92.43.38.81 1.1.81 2.22v3.3c0 .32.23.69.83.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12Z"/></svg>
+      </a>
+      <a class="project-brand" href="https://www.datarescueproject.org/" target="_blank" rel="noopener">
+        <img src="/assets/images/drp-brand-3.png" alt="Data Rescue Project">
+      </a>
+    </div>
+  </div>
+</header>
+
+
+    <main data-hook="main" class="site-main">
+      
+
+<div class="page-width listing-page">
+  <header class="page-heading">
+    <h1>Datasets</h1>
+    <p>11884 rescued datasets — search and filter by category, office, or status.</p>
+  </header>
+
+  <div class="dataset-browser">
+    <aside class="filters" aria-label="Dataset filters">
+      <section class="filter-section">
+        <h2>Status</h2>
+        <div class="list-group js-shown" data-component="status-filter"></div>
+        <div class="list-group js-hidden">
+          
+          
+          
+          <a href="?status=removed" class="list-group-item">Removed
+            <span>2</span></a>
+          
+          
+          <a href="?status=modified" class="list-group-item">Modified
+            <span>31</span></a>
+          
+          
+          <a href="?status=reinstated" class="list-group-item">Reinstated
+            <span>2</span></a>
+          
+          
+          <a href="?status=restricted" class="list-group-item">Restricted
+            <span>0</span></a>
+          
+          
+          <a href="?status=discontinued" class="list-group-item">Discontinued
+            <span>9</span></a>
+          
+          
+          <a href="?status=tool-removed" class="list-group-item">Tool removed
+            <span>2</span></a>
+          
+        </div>
+      </section>
+      <section class="filter-section">
+        <h2>Categories</h2>
+        <div class="list-group js-shown" data-component="categories-filter" data-show="10"></div>
+        <div class="list-group js-hidden">
+          
+          
+          <a href="/categories/agriculture/" class="list-group-item">Agriculture <span>1919</span></a>
+          
+          
+          <a href="/categories/arts-culture/" class="list-group-item">Arts &amp; Culture <span>15</span></a>
+          
+          
+          <a href="/categories/business-economy/" class="list-group-item">Business &amp; Economy <span>75</span></a>
+          
+          
+          <a href="/categories/climate-environment/" class="list-group-item">Climate &amp; Environment <span>5251</span></a>
+          
+          
+          <a href="/categories/communications/" class="list-group-item">Communications <span>3</span></a>
+          
+          
+          <a href="/categories/education/" class="list-group-item">Education <span>150</span></a>
+          
+          
+          <a href="/categories/energy/" class="list-group-item">Energy <span>153</span></a>
+          
+          
+          <a href="/categories/finance-budget/" class="list-group-item">Finance &amp; Budget <span>94</span></a>
+          
+          
+          <a href="/categories/health-healthcare/" class="list-group-item">Health &amp; Healthcare <span>1432</span></a>
+          
+          
+          <a href="/categories/housing-community-development/" class="list-group-item">Housing &amp; Community Development <span>122</span></a>
+          
+          
+          <a href="/categories/humanitarian-disaster-relief/" class="list-group-item">Humanitarian &amp; Disaster Relief <span>134</span></a>
+          
+          
+          <a href="/categories/infrastructure/" class="list-group-item">Infrastructure <span>2178</span></a>
+          
+          
+          <a href="/categories/justice-public-safety/" class="list-group-item">Justice &amp; Public Safety <span>29</span></a>
+          
+          
+          <a href="/categories/labor-employment/" class="list-group-item">Labor &amp; Employment <span>127</span></a>
+          
+          
+          <a href="/categories/military-veterans-affairs/" class="list-group-item">Military &amp; Veterans Affairs <span>345</span></a>
+          
+          
+          <a href="/categories/national-security-defense/" class="list-group-item">National Security &amp; Defense <span>4</span></a>
+          
+          
+          <a href="/categories/science-research/" class="list-group-item">Science &amp; Research <span>3595</span></a>
+          
+          
+          <a href="/categories/social-services/" class="list-group-item">Social Services <span>1839</span></a>
+          
+          
+          <a href="/categories/state-policy/" class="list-group-item">State &amp; Policy <span>8</span></a>
+          
+          
+          <a href="/categories/transportation/" class="list-group-item">Transportation <span>1363</span></a>
+          
+          
+          <a href="/categories/uncategorized/" class="list-group-item">Uncategorized <span>1</span></a>
+          
+        </div>
+      </section>
+      <section class="filter-section">
+        <h2>Govt. Offices</h2>
+        <div class="list-group js-shown" data-component="organizations-filter" data-show="10"></div>
+        <div class="list-group js-hidden">
+          
+          
+          <a href="/offices/administration-for-children-and-families/" class="list-group-item">Administration for Children and Families
+            <span>6</span></a>
+          
+          
+          <a href="/offices/administration-for-community-living/" class="list-group-item">Administration for Community Living
+            <span>3</span></a>
+          
+          
+          <a href="/offices/agency-for-healthcare-research-and-quality/" class="list-group-item">Agency for Healthcare Research and Quality
+            <span>94</span></a>
+          
+          
+          <a href="/offices/agency-for-toxic-substances-and-disease-registry-atsdr/" class="list-group-item">Agency for Toxic Substances and Disease Registry (ATSDR)
+            <span>1</span></a>
+          
+          
+          <a href="/offices/americorps/" class="list-group-item">AmeriCorps
+            <span>45</span></a>
+          
+          
+          <a href="/offices/assistant-secretary-for-planning-and-evaluation---office-of-the-secretary/" class="list-group-item">Assistant Secretary for Planning and Evaluation - Office of the Secretary
+            <span>1</span></a>
+          
+          
+          <a href="/offices/bureau-of-economic-analysis/" class="list-group-item">Bureau of Economic Analysis
+            <span>15</span></a>
+          
+          
+          <a href="/offices/bureau-of-global-public-affairs-gpa/" class="list-group-item">Bureau of Global Public Affairs (GPA)
+            <span>1</span></a>
+          
+          
+          <a href="/offices/bureau-of-indian-affairs/" class="list-group-item">Bureau of Indian Affairs
+            <span>2</span></a>
+          
+          
+          <a href="/offices/bureau-of-international-labor-affairs-ilab/" class="list-group-item">Bureau of International Labor Affairs (ILAB)
+            <span>2</span></a>
+          
+          
+          <a href="/offices/bureau-of-labor-statistics/" class="list-group-item">Bureau of Labor Statistics
+            <span>17</span></a>
+          
+          
+          <a href="/offices/bureau-of-the-fiscal-service/" class="list-group-item">Bureau of the Fiscal Service
+            <span>1</span></a>
+          
+          
+          <a href="/offices/bureau-of-transportation-statistics/" class="list-group-item">Bureau of Transportation Statistics
+            <span>1324</span></a>
+          
+          
+          <a href="/offices/census-bureau/" class="list-group-item">Census Bureau
+            <span>16</span></a>
+          
+          
+          <a href="/offices/centers-for-disease-control-and-prevention-cdc-office-of-the-secretary---department-of-health-and-human-services/" class="list-group-item">Centers for Disease Control and Prevention (CDC), Office of the Secretary - Department of Health and Human Services
+            <span>1</span></a>
+          
+          
+          <a href="/offices/centers-for-disease-control-and-prevention-cdc/" class="list-group-item">Centers for Disease Control and Prevention (CDC)
+            <span>1067</span></a>
+          
+          
+          <a href="/offices/centers-for-medicare-and-medicaid-services-cms/" class="list-group-item">Centers for Medicare and Medicaid Services (CMS)
+            <span>142</span></a>
+          
+          
+          <a href="/offices/central-intelligence-agency/" class="list-group-item">Central Intelligence Agency
+            <span>1</span></a>
+          
+          
+          <a href="/offices/community-development-financial-institution-cdfi/" class="list-group-item">Community Development Financial Institution (CDFI)
+            <span>14</span></a>
+          
+          
+          <a href="/offices/consumer-financial-protection-bureau-federal-housing-finance-agency/" class="list-group-item">Consumer Financial Protection Bureau, Federal Housing Finance Agency
+            <span>1</span></a>
+          
+          
+          <a href="/offices/consumer-financial-protection-bureau/" class="list-group-item">Consumer Financial Protection Bureau
+            <span>17</span></a>
+          
+          
+          <a href="/offices/consumer-product-safety-commission/" class="list-group-item">Consumer Product Safety Commission
+            <span>5</span></a>
+          
+          
+          <a href="/offices/department-of-energy/" class="list-group-item">Department of Energy
+            <span>1</span></a>
+          
+          
+          <a href="/offices/department-of-housing-and-urban-development/" class="list-group-item">Department of Housing and Urban Development
+            <span>6</span></a>
+          
+          
+          <a href="/offices/department-of-the-interior/" class="list-group-item">Department of the Interior
+            <span>1</span></a>
+          
+          
+          <a href="/offices/department-of-transportation/" class="list-group-item">Department of Transportation
+            <span>6</span></a>
+          
+          
+          <a href="/offices/department-of-veterans-affairs/" class="list-group-item">Department of Veterans Affairs
+            <span>64</span></a>
+          
+          
+          <a href="/offices/departmental-offices/" class="list-group-item">Departmental Offices
+            <span>2</span></a>
+          
+          
+          <a href="/offices/dhs-headquarters/" class="list-group-item">DHS Headquarters
+            <span>1</span></a>
+          
+          
+          <a href="/offices/economic-research-service/" class="list-group-item">Economic Research Service
+            <span>37</span></a>
+          
+          
+          <a href="/offices/employment-and-training-administration-eta/" class="list-group-item">Employment and Training Administration (ETA)
+            <span>4</span></a>
+          
+          
+          <a href="/offices/energy-information-administration/" class="list-group-item">Energy Information Administration
+            <span>6</span></a>
+          
+          
+          <a href="/offices/environmental-protection-agency/" class="list-group-item">Environmental Protection Agency
+            <span>2177</span></a>
+          
+          
+          <a href="/offices/equal-employment-opportunity-commission/" class="list-group-item">Equal Employment Opportunity Commission
+            <span>6</span></a>
+          
+          
+          <a href="/offices/federal-emergency-management-agency/" class="list-group-item">Federal Emergency Management Agency
+            <span>34</span></a>
+          
+          
+          <a href="/offices/federal-energy-regulatory-commission/" class="list-group-item">Federal Energy Regulatory Commission
+            <span>7</span></a>
+          
+          
+          <a href="/offices/federal-highway-administration/" class="list-group-item">Federal Highway Administration
+            <span>17</span></a>
+          
+          
+          <a href="/offices/federal-housing-finance-agency/" class="list-group-item">Federal Housing Finance Agency
+            <span>14</span></a>
+          
+          
+          <a href="/offices/federal-mediation-and-conciliation-service/" class="list-group-item">Federal Mediation and Conciliation Service
+            <span>40</span></a>
+          
+          
+          <a href="/offices/food-and-nutrition-administration/" class="list-group-item">Food and Nutrition Administration
+            <span>4</span></a>
+          
+          
+          <a href="/offices/foreign-assistance-office-fpps/" class="list-group-item">Foreign Assistance Office (F/PPS)
+            <span>1</span></a>
+          
+          
+          <a href="/offices/gsa---idi---ecas-ii/" class="list-group-item">GSA - IDI - ECAS II
+            <span>2</span></a>
+          
+          
+          <a href="/offices/gsa---iq-fpds-fpds-portal/" class="list-group-item">GSA - IQ-FPDS-FPDS Portal
+            <span>1</span></a>
+          
+          
+          <a href="/offices/gsa--fas--technology-transformation-service/" class="list-group-item">GSA -FAS -Technology Transformation Service
+            <span>2</span></a>
+          
+          
+          <a href="/offices/health-resources-and-services-administration-hrsa/" class="list-group-item">Health Resources and Services Administration (HRSA)
+            <span>26</span></a>
+          
+          
+          <a href="/offices/homeland-infrastructure-foundation-level-data-hifld/" class="list-group-item">Homeland Infrastructure Foundation-Level Data (HIFLD)
+            <span>417</span></a>
+          
+          
+          <a href="/offices/institute-of-international-education-iie/" class="list-group-item">Institute of International Education (IIE)
+            <span>1</span></a>
+          
+          
+          <a href="/offices/institute-of-museum-and-library-services/" class="list-group-item">Institute of Museum and Library Services
+            <span>11</span></a>
+          
+          
+          <a href="/offices/internal-revenue-service/" class="list-group-item">Internal Revenue Service
+            <span>1</span></a>
+          
+          
+          <a href="/offices/justice-management-division/" class="list-group-item">Justice Management Division
+            <span>3</span></a>
+          
+          
+          <a href="/offices/lawrence-berkeley-national-laboratory/" class="list-group-item">Lawrence Berkeley National Laboratory
+            <span>1</span></a>
+          
+          
+          <a href="/offices/marine-mammal-commission/" class="list-group-item">Marine Mammal Commission
+            <span>1</span></a>
+          
+          
+          <a href="/offices/mcio-development-information-solution-dis/" class="list-group-item">M/CIO Development Information Solution (DIS)
+            <span>45</span></a>
+          
+          
+          <a href="/offices/minerals-management-service/" class="list-group-item">Minerals Management Service
+            <span>3</span></a>
+          
+          
+          <a href="/offices/minority-business-development-agency/" class="list-group-item">Minority Business Development Agency
+            <span>3</span></a>
+          
+          
+          <a href="/offices/nasa-goddard-space-flight-center/" class="list-group-item">NASA Goddard Space Flight Center
+            <span>20</span></a>
+          
+          
+          <a href="/offices/nasa-office-of-the-chief-information-officer/" class="list-group-item">NASA Office of the Chief Information Officer
+            <span>1</span></a>
+          
+          
+          <a href="/offices/national-aeronautics-and-space-administration/" class="list-group-item">National Aeronautics and Space Administration
+            <span>7</span></a>
+          
+          
+          <a href="/offices/national-agricultural-library/" class="list-group-item">National Agricultural Library
+            <span>748</span></a>
+          
+          
+          <a href="/offices/national-archives-and-records-administration/" class="list-group-item">National Archives and Records Administration
+            <span>3</span></a>
+          
+          
+          <a href="/offices/national-cancer-institute---nih/" class="list-group-item">National Cancer Institute - NIH
+            <span>0</span></a>
+          
+          
+          <a href="/offices/national-center-for-education-statistics/" class="list-group-item">National Center for Education Statistics
+            <span>65</span></a>
+          
+          
+          <a href="/offices/national-highway-traffic-safety-administration/" class="list-group-item">National Highway Traffic Safety Administration
+            <span>11</span></a>
+          
+          
+          <a href="/offices/national-institute-of-standards-and-technology/" class="list-group-item">National Institute of Standards and Technology
+            <span>1</span></a>
+          
+          
+          <a href="/offices/national-institutes-of-health/" class="list-group-item">National Institutes of Health
+            <span>7</span></a>
+          
+          
+          <a href="/offices/national-labor-relations-board/" class="list-group-item">National Labor Relations Board
+            <span>34</span></a>
+          
+          
+          <a href="/offices/national-library-of-medicine---nih/" class="list-group-item">National Library of Medicine - NIH
+            <span>2</span></a>
+          
+          
+          <a href="/offices/national-museum-of-american-history/" class="list-group-item">National Museum of American History
+            <span>1</span></a>
+          
+          
+          <a href="/offices/national-oceanic-and-atmospheric-administration-department-of-housing-and-urban-development/" class="list-group-item">National Oceanic and Atmospheric Administration, Department of Housing and Urban Development
+            <span>1</span></a>
+          
+          
+          <a href="/offices/national-oceanic-and-atmospheric-administration/" class="list-group-item">National Oceanic and Atmospheric Administration
+            <span>111</span></a>
+          
+          
+          <a href="/offices/national-park-service/" class="list-group-item">National Park Service
+            <span>1650</span></a>
+          
+          
+          <a href="/offices/national-renewable-energy-laboratory/" class="list-group-item">National Renewable Energy Laboratory
+            <span>11</span></a>
+          
+          
+          <a href="/offices/national-science-foundation/" class="list-group-item">National Science Foundation
+            <span>11</span></a>
+          
+          
+          <a href="/offices/national-snow-and-ice-data-center/" class="list-group-item">National Snow and Ice Data Center
+            <span>1</span></a>
+          
+          
+          <a href="/offices/national-transportation-safety-board/" class="list-group-item">National Transportation Safety Board
+            <span>4</span></a>
+          
+          
+          <a href="/offices/national-wildfire-coordinating-group/" class="list-group-item">National Wildfire Coordinating Group
+            <span>1</span></a>
+          
+          
+          <a href="/offices/nuclear-regulatory-commission/" class="list-group-item">Nuclear Regulatory Commission
+            <span>36</span></a>
+          
+          
+          <a href="/offices/nwsops33/" class="list-group-item">NWS/OPS33
+            <span>31</span></a>
+          
+          
+          <a href="/offices/oak-ridge-national-laboratory/" class="list-group-item">Oak Ridge National Laboratory
+            <span>6</span></a>
+          
+          
+          <a href="/offices/occupational-safety-and-health-administration/" class="list-group-item">Occupational Safety and Health Administration
+            <span>2</span></a>
+          
+          
+          <a href="/offices/office-for-civil-rights/" class="list-group-item">Office for Civil Rights
+            <span>1</span></a>
+          
+          
+          <a href="/offices/office-of-chief-information-officer/" class="list-group-item">Office of Chief Information Officer
+            <span>12</span></a>
+          
+          
+          <a href="/offices/office-of-communications/" class="list-group-item">Office of Communications
+            <span>1</span></a>
+          
+          
+          <a href="/offices/office-of-electric-reliability/" class="list-group-item">Office of Electric Reliability
+            <span>1</span></a>
+          
+          
+          <a href="/offices/office-of-energy-market-regulation/" class="list-group-item">Office of Energy Market Regulation
+            <span>22</span></a>
+          
+          
+          <a href="/offices/office-of-energy-projects/" class="list-group-item">Office of Energy Projects
+            <span>12</span></a>
+          
+          
+          <a href="/offices/office-of-enforcement-and-regulatory-accounting/" class="list-group-item">Office of Enforcement and Regulatory Accounting
+            <span>6</span></a>
+          
+          
+          <a href="/offices/office-of-federal-sustainability/" class="list-group-item">Office of Federal Sustainability
+            <span>1</span></a>
+          
+          
+          <a href="/offices/office-of-information-and-technology---it-operations-and-services-itops/" class="list-group-item">Office of Information and Technology - IT Operations and Services (ITOPS)
+            <span>233</span></a>
+          
+          
+          <a href="/offices/office-of-information-resources-management/" class="list-group-item">Office of Information Resources Management
+            <span>48</span></a>
+          
+          
+          <a href="/offices/office-of-justice-programs/" class="list-group-item">Office of Justice Programs
+            <span>4</span></a>
+          
+          
+          <a href="/offices/office-of-management-and-budget-omb/" class="list-group-item">Office of Management and Budget (OMB)
+            <span>1</span></a>
+          
+          
+          <a href="/offices/office-of-personnel-management/" class="list-group-item">Office of Personnel Management
+            <span>1</span></a>
+          
+          
+          <a href="/offices/office-of-public-health-and-science---office-on-womens-health/" class="list-group-item">Office of Public Health and Science - Office on Women&#39;s Health
+            <span>1</span></a>
+          
+          
+          <a href="/offices/office-of-technical-reporting-and-economics/" class="list-group-item">Office of Technical Reporting and Economics
+            <span>2</span></a>
+          
+          
+          <a href="/offices/office-of-the-assistant-secretary-for-health---office-of-the-secretary/" class="list-group-item">Office of the Assistant Secretary for Health - Office of the Secretary
+            <span>5</span></a>
+          
+          
+          <a href="/offices/office-of-the-chief-information-officer/" class="list-group-item">Office of the Chief Information Officer
+            <span>3</span></a>
+          
+          
+          <a href="/offices/office-of-the-executive-director/" class="list-group-item">Office of the Executive Director
+            <span>12</span></a>
+          
+          
+          <a href="/offices/office-of-the-secretary---department-of-health-and-human-services/" class="list-group-item">Office of the Secretary - Department of Health and Human Services
+            <span>4</span></a>
+          
+          
+          <a href="/offices/open-data-dc/" class="list-group-item">Open Data DC
+            <span>17</span></a>
+          
+          
+          <a href="/offices/pipeline-and-hazardous-material-safety-administration/" class="list-group-item">Pipeline and Hazardous Material Safety Administration
+            <span>1</span></a>
+          
+          
+          <a href="/offices/sandia-national-laboratories/" class="list-group-item">Sandia National Laboratories
+            <span>1</span></a>
+          
+          
+          <a href="/offices/social-security-administration/" class="list-group-item">Social Security Administration
+            <span>1663</span></a>
+          
+          
+          <a href="/offices/socioeconomic-data-and-applications-center/" class="list-group-item">Socioeconomic Data and Applications Center
+            <span>1</span></a>
+          
+          
+          <a href="/offices/substance-abuse-and-mental-health-services-administration-samhsa/" class="list-group-item">Substance Abuse and Mental Health Services Administration (SAMHSA)
+            <span>9</span></a>
+          
+          
+          <a href="/offices/the-white-house/" class="list-group-item">The White House
+            <span>1</span></a>
+          
+          
+          <a href="/offices/transportation-security-administration/" class="list-group-item">Transportation Security Administration
+            <span>1</span></a>
+          
+          
+          <a href="/offices/u-s-food-and-drug-administration/" class="list-group-item">U. S. Food and Drug Administration
+            <span>8</span></a>
+          
+          
+          <a href="/offices/united-states-government-accountability-office-gao/" class="list-group-item">United States Government Accountability Office (GAO)
+            <span>1</span></a>
+          
+          
+          <a href="/offices/united-states-patent-and-trademark-office/" class="list-group-item">United States Patent and Trademark Office
+            <span>1</span></a>
+          
+          
+          <a href="/offices/unknown/" class="list-group-item">Unknown
+            <span>1</span></a>
+          
+          
+          <a href="/offices/us-agency-for-international-development/" class="list-group-item">U.S. Agency for International Development
+            <span>3</span></a>
+          
+          
+          <a href="/offices/us-department-of-agriculture/" class="list-group-item">U.S. Department of Agriculture
+            <span>13</span></a>
+          
+          
+          <a href="/offices/us-department-of-energy---office-of-the-cio/" class="list-group-item">US Department of Energy - Office of the CIO
+            <span>15</span></a>
+          
+          
+          <a href="/offices/us-department-of-housing-and-urban-development---office-of-policy-development-and-research/" class="list-group-item">U.S. Department of Housing and Urban Development - Office of Policy Development and Research
+            <span>58</span></a>
+          
+          
+          <a href="/offices/us-department-of-justice---national-security-division/" class="list-group-item">U.S. Department of Justice - National Security Division
+            <span>1</span></a>
+          
+          
+          <a href="/offices/us-fish-and-wildlife-service/" class="list-group-item">U.S. Fish and Wildlife Service
+            <span>3</span></a>
+          
+          
+          <a href="/offices/us-forest-service/" class="list-group-item">US Forest Service
+            <span>1112</span></a>
+          
+          
+          <a href="/offices/us-geological-survey/" class="list-group-item">U.S. Geological Survey
+            <span>109</span></a>
+          
+          
+          <a href="/offices/web-master-public-affair/" class="list-group-item">Web Master Public Affair
+            <span>8</span></a>
+          
+        </div>
+      </section>
+    </aside>
+
+    <section class="datasets-panel" data-component="datasets-list" data-page-size="10">
+      <div class="dataset-toolbar">
+        <label class="search-field">
+          <span class="visually-hidden">Search datasets</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+            <circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" />
+            <path d="m10.5 10.5 3 3" stroke="currentColor" stroke-linecap="round" />
+          </svg>
+          <input type="search" data-hook="search-query" placeholder="Search datasets…" autocomplete="off">
+        </label>
+        <span class="datasets-count" data-hook="datasets-count">11884 datasets</span>
+      </div>
+      <div class="dataset-cards" data-hook="datasets-items">
+        
+        
+<article class="dataset-card">
+  <div class="dataset-card__meta">
+    
+    <span class="dataset-card__office" title="US Forest Service">US Forest Service</span>
+  </div>
+  <h2><a href="/datasets/10-year-allegheny-hardwood-forest-type-regeneration-data/">10-year Allegheny hardwood forest type regeneration data</a></h2>
+  
+  
+  
+  <div class="tag-row">
+    <span class="category-tag">Agriculture</span><span class="category-tag">Climate &amp; Environment</span><span class="category-tag">Science &amp; Research</span>
+  </div>
+  
+</article>
+
+        
+        
+<article class="dataset-card">
+  <div class="dataset-card__meta">
+    
+    <span class="dataset-card__office" title="National Labor Relations Board">National Labor Relations Board</span>
+  </div>
+  <h2><a href="/datasets/10j-injunctions/">10(j) Injunctions</a></h2>
+  
+  
+  
+  <div class="tag-row">
+    <span class="category-tag">Labor &amp; Employment</span>
+  </div>
+  
+</article>
+
+        
+        
+<article class="dataset-card">
+  <div class="dataset-card__meta">
+    
+    <span class="dataset-card__office" title="Environmental Protection Agency">Environmental Protection Agency</span>
+  </div>
+  <h2><a href="/datasets/180626-thyroid-hormone-pfoa-pfos-manuscript-data/">180626 Thyroid Hormone PFOA PFOS Manuscript Data</a></h2>
+  
+  
+  
+  <div class="tag-row">
+    <span class="category-tag">Climate &amp; Environment</span>
+  </div>
+  
+</article>
+
+        
+        
+<article class="dataset-card">
+  <div class="dataset-card__meta">
+    
+    <span class="dataset-card__office" title="US Forest Service">US Forest Service</span>
+  </div>
+  <h2><a href="/datasets/1903-cooper-river-holdings-map-in-berkeley-county-south-carolina/">1903 Cooper River holdings map in Berkeley County, South Carolina</a></h2>
+  
+  
+  
+  <div class="tag-row">
+    <span class="category-tag">Agriculture</span><span class="category-tag">Climate &amp; Environment</span><span class="category-tag">Science &amp; Research</span>
+  </div>
+  
+</article>
+
+        
+        
+<article class="dataset-card">
+  <div class="dataset-card__meta">
+    
+    <span class="dataset-card__office" title="US Forest Service">US Forest Service</span>
+  </div>
+  <h2><a href="/datasets/1936-control-survey-map-of-berkeley-county-south-carolina/">1936 control survey map of Berkeley County, South Carolina</a></h2>
+  
+  
+  
+  <div class="tag-row">
+    <span class="category-tag">Agriculture</span><span class="category-tag">Climate &amp; Environment</span><span class="category-tag">Science &amp; Research</span>
+  </div>
+  
+</article>
+
+        
+        
+<article class="dataset-card">
+  <div class="dataset-card__meta">
+    
+    <span class="dataset-card__office" title="Centers for Disease Control and Prevention (CDC)">Centers for Disease Control and Prevention (CDC)</span>
+  </div>
+  <h2><a href="/datasets/1998-2023-serotype-data-for-invasive-pneumococcal-disease-cases-by-age-group-from-active-bacterial-core-surveillance/">1998-2023 Serotype Data for Invasive Pneumococcal Disease Cases by Age Group from Active Bacterial Core surveillance</a></h2>
+  
+  
+  
+  <div class="tag-row">
+    <span class="category-tag">Health &amp; Healthcare</span>
+  </div>
+  
+</article>
+
+        
+        
+<article class="dataset-card">
+  <div class="dataset-card__meta">
+    
+    <span class="dataset-card__office" title="Environmental Protection Agency">Environmental Protection Agency</span>
+  </div>
+  <h2><a href="/datasets/2000-2010-annual-state-scale-service-and-domain-scores-for-forecasting-well-being-from-service-based-decisions/">2000-2010 Annual State-Scale Service and Domain Scores for Forecasting Well-Being from Service-Based Decisions</a></h2>
+  
+  
+  
+  <div class="tag-row">
+    <span class="category-tag">Climate &amp; Environment</span>
+  </div>
+  
+</article>
+
+        
+        
+<article class="dataset-card">
+  <div class="dataset-card__meta">
+    
+    <span class="dataset-card__office" title="Minority Business Development Agency">Minority Business Development Agency</span>
+  </div>
+  <h2><a href="/datasets/2002-2024-mbda-grantees/">2002-2024 MBDA Grantees</a></h2>
+  
+  
+  
+  <div class="tag-row">
+    <span class="category-tag">Business &amp; Economy</span>
+  </div>
+  
+</article>
+
+        
+        
+<article class="dataset-card">
+  <div class="dataset-card__meta">
+    
+    <span class="dataset-card__office" title="Environmental Protection Agency">Environmental Protection Agency</span>
+  </div>
+  <h2><a href="/datasets/2006-iur-public-database/">2006 IUR Public Database</a></h2>
+  
+  
+  
+  <div class="tag-row">
+    <span class="category-tag">Climate &amp; Environment</span>
+  </div>
+  
+</article>
+
+        
+        
+<article class="dataset-card">
+  <div class="dataset-card__meta">
+    
+    <span class="dataset-card__office" title="US Forest Service">US Forest Service</span>
+  </div>
+  <h2><a href="/datasets/2006-ventenata-dubia-distribution-in-the-blue-mountains-ecoregion-of-oregon-washington-and-idaho---probability/">2006 Ventenata dubia distribution in the Blue Mountains Ecoregion of Oregon, Washington, and Idaho - probability</a></h2>
+  
+  
+  
+  <div class="tag-row">
+    <span class="category-tag">Agriculture</span><span class="category-tag">Climate &amp; Environment</span><span class="category-tag">Science &amp; Research</span>
+  </div>
+  
+</article>
+
+        
+      </div>
+      <div class="empty-state" data-hook="datasets-empty" hidden>No datasets found matching your search and filters.
+      </div>
+      <nav class="pagination-wrap" data-hook="datasets-pagination-nav" aria-label="Dataset pages">
+        <ul class="pagination" data-hook="datasets-pagination"></ul>
+      </nav>
+    </section>
+  </div>
+</div>
+
+    </main>
+
+    <footer class="site-footer">
+  <div class="site-footer__inner">
+    <a class="site-footer__brand" href="https://datarescueproject.org/">
+      <span>Data Rescue Project</span>
+    </a>
+    <nav class="site-footer__links" aria-label="Footer navigation">
+      <a href="https://github.com/datarescueproject/portal" target="_blank" rel="noopener">GitHub Repository</a>
+      <a href="https://github.com/datarescueproject/portal/blob/main/LICENSE" target="_blank" rel="noopener">Source License</a>
+      <a href="https://www.datarescueproject.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+    </nav>
+  </div>
+</footer>
+
+
+    
+    <script type="module" src="/assets/js/dist/index.js"></script>
+    
+
+  </body>
+
+</html>

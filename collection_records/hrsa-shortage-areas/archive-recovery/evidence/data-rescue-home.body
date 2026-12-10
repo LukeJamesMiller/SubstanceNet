@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <title>Data Rescue Project</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="preload" as="style" href="/assets/built/screen.css?v=3CkKTLEXFlbzNP-D">
+    <link rel="preload" as="script" href="/assets/built/source.js?v=O86vpTJppMBcH1np">
+    
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-roman.woff2?v=OecsB5TBLy27FKD2" crossorigin="anonymous">
+<style>
+    @font-face {
+        font-family: "Inter";
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: optional;
+        src: url(/assets/fonts/inter-roman.woff2?v=OecsB5TBLy27FKD2) format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+</style>
+
+    <link rel="stylesheet" type="text/css" href="/assets/built/screen.css?v=3CkKTLEXFlbzNP-D">
+
+    <style>
+        :root {
+            --background-color: #ffffff
+        }
+    </style>
+
+    <script>
+        /* The script for calculating the color contrast has been taken from
+        https://gomakethings.com/dynamically-changing-the-text-color-based-on-background-color-contrast-with-vanilla-js/ */
+        var accentColor = getComputedStyle(document.documentElement).getPropertyValue('--background-color');
+        accentColor = accentColor.trim().slice(1);
+
+        if (accentColor.length === 3) {
+            accentColor = accentColor[0] + accentColor[0] + accentColor[1] + accentColor[1] + accentColor[2] + accentColor[2];
+        }
+
+        var r = parseInt(accentColor.substr(0, 2), 16);
+        var g = parseInt(accentColor.substr(2, 2), 16);
+        var b = parseInt(accentColor.substr(4, 2), 16);
+        var yiq = ((r * 299) + (g * 587) + (b * 114)) / 1000;
+        var textColor = (yiq >= 128) ? 'dark' : 'light';
+
+        document.documentElement.className = `has-${textColor}-text`;
+    </script>
+
+    <meta name="description" content="Preserving public data">
+    <link rel="icon" href="https://www.datarescueproject.org/content/images/size/w256h256/2025/02/data-rescue-logo-v2-transparent-scaled-6.png" type="image/png">
+    <link rel="canonical" href="https://www.datarescueproject.org/">
+    <meta name="robots" content="max-image-preview:large">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    <link rel="next" href="https://www.datarescueproject.org/page/2/">
+    
+    <meta property="og:site_name" content="Data Rescue Project">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Data Rescue Project">
+    <meta property="og:description" content="Preserving public data">
+    <meta property="og:url" content="https://www.datarescueproject.org/">
+    <meta property="og:image" content="https://www.datarescueproject.org/content/images/size/w1200/2025/07/drp-cover-5.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Data Rescue Project">
+    <meta name="twitter:description" content="Preserving public data">
+    <meta name="twitter:url" content="https://www.datarescueproject.org/">
+    <meta name="twitter:image" content="https://www.datarescueproject.org/content/images/size/w1200/2025/07/drp-cover-4.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="585">
+    
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Data Rescue Project",
+        "url": "https://www.datarescueproject.org/",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.datarescueproject.org/content/images/2025/07/drp-brand.png"
+        }
+    },
+    "url": "https://www.datarescueproject.org/",
+    "name": "Data Rescue Project",
+    "image": {
+        "@type": "ImageObject",
+        "url": "https://www.datarescueproject.org/content/images/size/w1200/2025/07/drp-cover-3.png",
+        "width": 1200,
+        "height": 585
+    },
+    "mainEntityOfPage": "https://www.datarescueproject.org/",
+    "description": "Preserving public data"
+}
+    </script>
+
+    <meta name="generator" content="Ghost 6.81">
+    <link rel="alternate" type="application/rss+xml" title="Data Rescue Project" href="https://www.datarescueproject.org/rss/">
+    <script defer src="https://cdn.jsdelivr.net/ghost/portal@~2.72/umd/portal.min.js" data-i18n="true" data-ghost="https://www.datarescueproject.org/" data-key="880ea5c7c9a78aef8b2d968c82" data-api="https://www.datarescueproject.org/ghost/api/content/" data-locale="en" crossorigin="anonymous"></script><style id="gh-members-styles">.gh-post-upgrade-cta-content,
+.gh-post-upgrade-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    text-align: center;
+    width: 100%;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.gh-post-upgrade-cta-content {
+    border-radius: 8px;
+    padding: 40px 4vw;
+}
+
+.gh-post-upgrade-cta h2 {
+    color: #ffffff;
+    font-size: 28px;
+    letter-spacing: -0.2px;
+    margin: 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta p {
+    margin: 20px 0 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta small {
+    font-size: 16px;
+    letter-spacing: -0.2px;
+}
+
+.gh-post-upgrade-cta a {
+    color: #ffffff;
+    cursor: pointer;
+    font-weight: 500;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a:hover {
+    color: #ffffff;
+    opacity: 0.8;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a.gh-btn {
+    display: block;
+    background: #ffffff;
+    text-decoration: none;
+    margin: 28px 0 0;
+    padding: 8px 18px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.gh-post-upgrade-cta a.gh-btn:hover {
+    opacity: 0.92;
+}</style>
+    <script defer src="https://cdn.jsdelivr.net/ghost/sodo-search@~1.9/umd/sodo-search.min.js" data-key="880ea5c7c9a78aef8b2d968c82" data-styles="https://cdn.jsdelivr.net/ghost/sodo-search@~1.9/umd/main.css" data-sodo-search="https://www.datarescueproject.org/" data-locale="en" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/ghost/announcement-bar@~1.1/umd/announcement-bar.min.js" data-announcement-bar="https://www.datarescueproject.org/" data-api-url="https://www.datarescueproject.org/members/api/announcement/" crossorigin="anonymous"></script>
+    <link href="https://www.datarescueproject.org/webmentions/receive/" rel="webmention">
+    <script defer src="/public/cards.min.js?v=mLGdiz8Ij-Hk3ydN"></script><style>:root {--ghost-accent-color:#3149ee;}</style>
+    <link rel="stylesheet" type="text/css" href="/public/cards.min.css?v=cxfuODurji2bBYMs">
+    <style type="text/css">
+  .gh-article-image {
+    grid-column: main;
+  }
+</style>
+
+</head>
+<body class="home-template has-sans-title has-sans-body">
+
+<div class="gh-viewport">
+    
+    <header id="gh-navigation" class="gh-navigation is-stacked gh-outer">
+    <div class="gh-navigation-inner gh-inner">
+
+        <div class="gh-navigation-brand">
+            <a class="gh-navigation-logo is-title" href="https://www.datarescueproject.org">
+                    <img src="https://www.datarescueproject.org/content/images/2025/07/drp-brand.png" alt="Data Rescue Project">
+            </a>
+            <button class="gh-search gh-icon-button" aria-label="Search this site" data-ghost-search>
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>            <button class="gh-burger gh-icon-button" aria-label="Menu">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"></path></svg>                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 256 256"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"></path></svg>            </button>
+        </div>
+
+        <nav class="gh-navigation-menu">
+            <ul class="nav">
+    <li class="nav-home nav-current"><a href="https://www.datarescueproject.org/">Home</a></li>
+    <li class="nav-about"><a href="https://www.datarescueproject.org/about-data-rescue-project/">About</a></li>
+    <li class="nav-donate"><a href="https://www.datarescueproject.org/help-us-keep-our-data-afloat/">Donate</a></li>
+    <li class="nav-data-discovery-portal"><a href="https://portal.datarescueproject.org/">Data Discovery Portal ↗</a></li>
+    <li class="nav-volunteer-wiki"><a href="https://wiki.datarescueproject.org/s/volunteer">Volunteer Wiki ↗</a></li>
+    <li class="nav-community-resources"><a href="https://wiki.datarescueproject.org/s/community-resources">Community Resources ↗</a></li>
+    <li class="nav-press"><a href="https://www.datarescueproject.org/press/">Press</a></li>
+    <li class="nav-contact"><a href="https://www.datarescueproject.org/contact-us/">Contact</a></li>
+</ul>
+
+        </nav>
+
+        <div class="gh-navigation-actions">
+                <button class="gh-search gh-icon-button" aria-label="Search this site" data-ghost-search>
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>                <div class="gh-navigation-members">
+                            <a href="#/portal/signin" data-portal="signin">Sign in</a>
+                                <a class="gh-button" href="#/portal/signup" data-portal="signup">Subscribe</a>
+                </div>
+        </div>
+
+    </div>
+</header>
+
+    
+
+        <section class="gh-header is-highlight has-image gh-outer">
+
+
+    <div class="gh-header-inner gh-inner">
+
+            <div class="gh-header-left">
+                    <article class="gh-card post tag-events tag-news featured">
+    <a class="gh-card-link" href="/idcc-2027-workshop/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w160/format/webp/2026/12/Workshop-6.png 160w,
+                            /content/images/size/w320/format/webp/2026/12/Workshop-6.png 320w,
+                            /content/images/size/w600/format/webp/2026/12/Workshop-6.png 600w,
+                            /content/images/size/w960/format/webp/2026/12/Workshop-6.png 960w,
+                            /content/images/size/w1200/format/webp/2026/12/Workshop-6.png 1200w,
+                            /content/images/size/w2000/format/webp/2026/12/Workshop-6.png 2000w"
+                    sizes="(max-width: 767px) calc(100vw - max(8vmin, 40px)), 640px"
+                    src="/content/images/size/w600/2026/12/Workshop-6.png"
+                    alt="Curating Chaos: IDCC 2027 Workshop"
+                    
+                >
+            </figure>
+        <div class="gh-card-wrapper">
+                <p class="gh-card-tag">events</p>
+            <h3 class="gh-card-title is-title">Curating Chaos: IDCC 2027 Workshop</h3>
+                    <p class="gh-card-excerpt is-body">We&#39;re excited to share that we&#39;ll be at the 2027 edition of the International Digital Curation Conference! Join us for a workshop on the morning of Friday, February 12, which we&#39;ve called &quot;Curating chaos: rapid-response archiving with the Data Rescue Project.&quot;</p>
+            <footer class="gh-card-meta">
+<!--
+             -->                    <time class="gh-card-date" datetime="2026-12-02">02 Dec 2026</time>
+                <!--
+         --></footer>
+        </div>
+    </a>
+</article>
+            </div>
+            <div class="gh-header-middle">
+                    <article class="gh-card post tag-news">
+    <a class="gh-card-link" href="/reflections-from-ipres-2026/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w160/format/webp/2026/12/nastya-dulhiier-OKOOGO578eo-unsplash.jpg 160w,
+                            /content/images/size/w320/format/webp/2026/12/nastya-dulhiier-OKOOGO578eo-unsplash.jpg 320w,
+                            /content/images/size/w600/format/webp/2026/12/nastya-dulhiier-OKOOGO578eo-unsplash.jpg 600w,
+                            /content/images/size/w960/format/webp/2026/12/nastya-dulhiier-OKOOGO578eo-unsplash.jpg 960w,
+                            /content/images/size/w1200/format/webp/2026/12/nastya-dulhiier-OKOOGO578eo-unsplash.jpg 1200w,
+                            /content/images/size/w2000/format/webp/2026/12/nastya-dulhiier-OKOOGO578eo-unsplash.jpg 2000w"
+                    sizes="320px"
+                    src="/content/images/size/w600/2026/12/nastya-dulhiier-OKOOGO578eo-unsplash.jpg"
+                    alt="Preserving Our Data, Preserving Ourselves: Reflections from iPRES 2026"
+                    
+                >
+            </figure>
+        <div class="gh-card-wrapper">
+                <p class="gh-card-tag">News</p>
+            <h3 class="gh-card-title is-title">Preserving Our Data, Preserving Ourselves: Reflections from iPRES 2026</h3>
+                    <p class="gh-card-excerpt is-body">Halle Burns (Product and Research Manager for the Public Data Project) and Mikala Narlock (Director, Research Data Services at Indiana University Bloomington), both Communications Co-Directors for the Data Rescue Project, presented their paper “We the Data: Community Preservation of US Federal Data” at the iPRES 2026 Conference in Copenhagen,</p>
+            <footer class="gh-card-meta">
+<!--
+             -->                    <time class="gh-card-date" datetime="2026-12-08">08 Dec 2026</time>
+                <!--
+         --></footer>
+        </div>
+    </a>
+</article>
+                    <article class="gh-card post tag-news">
+    <a class="gh-card-link" href="/our-gratitude/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w160/format/webp/2026/11/hannah-skelly-HTgxa_EtzAo-unsplash.jpg 160w,
+                            /content/images/size/w320/format/webp/2026/11/hannah-skelly-HTgxa_EtzAo-unsplash.jpg 320w,
+                            /content/images/size/w600/format/webp/2026/11/hannah-skelly-HTgxa_EtzAo-unsplash.jpg 600w,
+                            /content/images/size/w960/format/webp/2026/11/hannah-skelly-HTgxa_EtzAo-unsplash.jpg 960w,
+                            /content/images/size/w1200/format/webp/2026/11/hannah-skelly-HTgxa_EtzAo-unsplash.jpg 1200w,
+                            /content/images/size/w2000/format/webp/2026/11/hannah-skelly-HTgxa_EtzAo-unsplash.jpg 2000w"
+                    sizes="320px"
+                    src="/content/images/size/w600/2026/11/hannah-skelly-HTgxa_EtzAo-unsplash.jpg"
+                    alt="Showing up for Public Data: Our Gratitude"
+                    
+                >
+            </figure>
+        <div class="gh-card-wrapper">
+                <p class="gh-card-tag">News</p>
+            <h3 class="gh-card-title is-title">Showing up for Public Data: Our Gratitude</h3>
+                    <p class="gh-card-excerpt is-body">For many of us, the Data Rescue Project was a lifeline over the past two years, giving us space and agency to work towards the future we wanted to see happen. This November, as many in America are preparing to celebrate Thanksgiving, we are grateful to every one of you</p>
+            <footer class="gh-card-meta">
+<!--
+             -->                    <time class="gh-card-date" datetime="2026-11-24">24 Nov 2026</time>
+                <!--
+         --></footer>
+        </div>
+    </a>
+</article>
+                    <article class="gh-card post tag-news tag-events">
+    <a class="gh-card-link" href="/hae-webinar-this-week/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w160/format/webp/2026/11/hansheng-zhao-cwKwug-yyXM-unsplash.jpg 160w,
+                            /content/images/size/w320/format/webp/2026/11/hansheng-zhao-cwKwug-yyXM-unsplash.jpg 320w,
+                            /content/images/size/w600/format/webp/2026/11/hansheng-zhao-cwKwug-yyXM-unsplash.jpg 600w,
+                            /content/images/size/w960/format/webp/2026/11/hansheng-zhao-cwKwug-yyXM-unsplash.jpg 960w,
+                            /content/images/size/w1200/format/webp/2026/11/hansheng-zhao-cwKwug-yyXM-unsplash.jpg 1200w,
+                            /content/images/size/w2000/format/webp/2026/11/hansheng-zhao-cwKwug-yyXM-unsplash.jpg 2000w"
+                    sizes="320px"
+                    src="/content/images/size/w600/2026/11/hansheng-zhao-cwKwug-yyXM-unsplash.jpg"
+                    alt="Humanitarian Archive Emergency Webinar: This week!"
+                    
+                >
+            </figure>
+        <div class="gh-card-wrapper">
+                <p class="gh-card-tag">News</p>
+            <h3 class="gh-card-title is-title">Humanitarian Archive Emergency Webinar: This week!</h3>
+                    <p class="gh-card-excerpt is-body">Join our colleagues at the Humanitarian Archive Emergency for a webinar on insights and next steps for the project on November 19 at 10am Eastern. At this webinar, attendees will hear more about the HAE project, with updates on the project registry and landscape report as well as insights drawn</p>
+            <footer class="gh-card-meta">
+<!--
+             -->                    <time class="gh-card-date" datetime="2026-11-17">17 Nov 2026</time>
+                <!--
+         --></footer>
+        </div>
+    </a>
+</article>
+            </div>
+            <div class="gh-header-right">
+                    <div class="gh-featured-feed">
+                            <article class="gh-card post tag-news">
+    <a class="gh-card-link" href="/guest-post-wdpd-2026/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w160/format/webp/2026/11/kun-liu-QT4zhLgbEtY-unsplash.jpg 160w,
+                            /content/images/size/w320/format/webp/2026/11/kun-liu-QT4zhLgbEtY-unsplash.jpg 320w,
+                            /content/images/size/w600/format/webp/2026/11/kun-liu-QT4zhLgbEtY-unsplash.jpg 600w,
+                            /content/images/size/w960/format/webp/2026/11/kun-liu-QT4zhLgbEtY-unsplash.jpg 960w,
+                            /content/images/size/w1200/format/webp/2026/11/kun-liu-QT4zhLgbEtY-unsplash.jpg 1200w,
+                            /content/images/size/w2000/format/webp/2026/11/kun-liu-QT4zhLgbEtY-unsplash.jpg 2000w"
+                    sizes="80px"
+                    src="/content/images/size/w600/2026/11/kun-liu-QT4zhLgbEtY-unsplash.jpg"
+                    alt="Guest Post: Preserving At-Risk US Federal Data at the University of Cambridge"
+                    
+                >
+            </figure>
+        <div class="gh-card-wrapper">
+                <p class="gh-card-tag">News</p>
+            <h3 class="gh-card-title is-title">Guest Post: Preserving At-Risk US Federal Data at the University of Cambridge</h3>
+                    <p class="gh-card-excerpt is-body">The following post was written by Alea Cook, Digital Preservation Analysis and Cambridge University Library and Archives. This post originally appeared on the Digital Preservation Coalition website in celebration of World Digital Preservation Day.
+
+When we talk about digital preservation today, the scope goes beyond scanning historical volumes or maintaining</p>
+            <footer class="gh-card-meta">
+<!--
+             -->                    <time class="gh-card-date" datetime="2026-11-05">05 Nov 2026</time>
+                <!--
+         --></footer>
+        </div>
+    </a>
+</article>
+                            <article class="gh-card post tag-events tag-news">
+    <a class="gh-card-link" href="/nov-2026-office-hours/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w160/format/webp/2026/10/nick-morrison-FHnnjk1Yj7Y-unsplash.jpg 160w,
+                            /content/images/size/w320/format/webp/2026/10/nick-morrison-FHnnjk1Yj7Y-unsplash.jpg 320w,
+                            /content/images/size/w600/format/webp/2026/10/nick-morrison-FHnnjk1Yj7Y-unsplash.jpg 600w,
+                            /content/images/size/w960/format/webp/2026/10/nick-morrison-FHnnjk1Yj7Y-unsplash.jpg 960w,
+                            /content/images/size/w1200/format/webp/2026/10/nick-morrison-FHnnjk1Yj7Y-unsplash.jpg 1200w,
+                            /content/images/size/w2000/format/webp/2026/10/nick-morrison-FHnnjk1Yj7Y-unsplash.jpg 2000w"
+                    sizes="80px"
+                    src="/content/images/size/w600/2026/10/nick-morrison-FHnnjk1Yj7Y-unsplash.jpg"
+                    alt="November 2026 Office Hours: DataLumos Metadata"
+                    
+                >
+            </figure>
+        <div class="gh-card-wrapper">
+                <p class="gh-card-tag">events</p>
+            <h3 class="gh-card-title is-title">November 2026 Office Hours: DataLumos Metadata</h3>
+                    <p class="gh-card-excerpt is-body">Y&#39;all know how much we love DataLumos (and ICPSR!). DataLumos is the primary repository in which members of the DRP deposit and make accessible the rescued datasets. So without them, who knows where we would be today!
+
+Which is why we&#39;re incredibly excited for our upcoming</p>
+            <footer class="gh-card-meta">
+<!--
+             -->                    <time class="gh-card-date" datetime="2026-10-21">21 Oct 2026</time>
+                <!--
+         --></footer>
+        </div>
+    </a>
+</article>
+                            <article class="gh-card post tag-news">
+    <a class="gh-card-link" href="/protecting-a-public-good/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w160/format/webp/2026/10/jose-martin-ramirez-carrasco-45sjAjSjArQ-unsplash.jpg 160w,
+                            /content/images/size/w320/format/webp/2026/10/jose-martin-ramirez-carrasco-45sjAjSjArQ-unsplash.jpg 320w,
+                            /content/images/size/w600/format/webp/2026/10/jose-martin-ramirez-carrasco-45sjAjSjArQ-unsplash.jpg 600w,
+                            /content/images/size/w960/format/webp/2026/10/jose-martin-ramirez-carrasco-45sjAjSjArQ-unsplash.jpg 960w,
+                            /content/images/size/w1200/format/webp/2026/10/jose-martin-ramirez-carrasco-45sjAjSjArQ-unsplash.jpg 1200w,
+                            /content/images/size/w2000/format/webp/2026/10/jose-martin-ramirez-carrasco-45sjAjSjArQ-unsplash.jpg 2000w"
+                    sizes="80px"
+                    src="/content/images/size/w600/2026/10/jose-martin-ramirez-carrasco-45sjAjSjArQ-unsplash.jpg"
+                    alt="Protecting a Public Good: Hands Off Our Census"
+                    
+                >
+            </figure>
+        <div class="gh-card-wrapper">
+                <p class="gh-card-tag">News</p>
+            <h3 class="gh-card-title is-title">Protecting a Public Good: Hands Off Our Census</h3>
+                    <p class="gh-card-excerpt is-body">Recent proposed changes to the census collection process threaten the integrity of the data, and therefore all subsequent projects, funding mechanisms, and infrastructures that rely on accurate counting of the American people.
+
+As partners of the Hands Off Our Census project, DRP Director Lynda Kellam recently co-authored a post</p>
+            <footer class="gh-card-meta">
+<!--
+             -->                    <time class="gh-card-date" datetime="2026-10-15">15 Oct 2026</time>
+                <!--
+         --></footer>
+        </div>
+    </a>
+</article>
+                            <article class="gh-card post tag-news">
+    <a class="gh-card-link" href="/hands-off-our-census/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w160/format/webp/2026/10/jason-leung-mZNRsYE9Qi4-unsplash.jpg 160w,
+                            /content/images/size/w320/format/webp/2026/10/jason-leung-mZNRsYE9Qi4-unsplash.jpg 320w,
+                            /content/images/size/w600/format/webp/2026/10/jason-leung-mZNRsYE9Qi4-unsplash.jpg 600w,
+                            /content/images/size/w960/format/webp/2026/10/jason-leung-mZNRsYE9Qi4-unsplash.jpg 960w,
+                            /content/images/size/w1200/format/webp/2026/10/jason-leung-mZNRsYE9Qi4-unsplash.jpg 1200w,
+                            /content/images/size/w2000/format/webp/2026/10/jason-leung-mZNRsYE9Qi4-unsplash.jpg 2000w"
+                    sizes="80px"
+                    src="/content/images/size/w600/2026/10/jason-leung-mZNRsYE9Qi4-unsplash.jpg"
+                    alt="Hands Off Our Census: Comments due November 2"
+                    
+                >
+            </figure>
+        <div class="gh-card-wrapper">
+                <p class="gh-card-tag">News</p>
+            <h3 class="gh-card-title is-title">Hands Off Our Census: Comments due November 2</h3>
+                    <p class="gh-card-excerpt is-body">The US Census, conducted once every 10 years, has an importance that is difficult to overstate. The goal of every census is to “count everyone once, only once, and in the right place&quot;. While most people probably associate the Census with apportionment of seats in the House of Representatives,</p>
+            <footer class="gh-card-meta">
+<!--
+             -->                    <time class="gh-card-date" datetime="2026-10-05">05 Oct 2026</time>
+                <!--
+         --></footer>
+        </div>
+    </a>
+</article>
+                            <article class="gh-card post tag-events">
+    <a class="gh-card-link" href="/october-office-hour/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="https://images.unsplash.com/photo-1750139748925-148ae2c0282b?crop&#x3D;entropy&amp;cs&#x3D;tinysrgb&amp;fit&#x3D;max&amp;fm&#x3D;webp&amp;ixid&#x3D;M3wxMTc3M3wwfDF8c2VhcmNofDQwfHxsaWZlJTIwc2F2ZXJ8ZW58MHx8fHwxNzkwNzA2MDU3fDA&amp;ixlib&#x3D;rb-4.1.0&amp;q&#x3D;80&amp;w&#x3D;160 160w,
+                            https://images.unsplash.com/photo-1750139748925-148ae2c0282b?crop&#x3D;entropy&amp;cs&#x3D;tinysrgb&amp;fit&#x3D;max&amp;fm&#x3D;webp&amp;ixid&#x3D;M3wxMTc3M3wwfDF8c2VhcmNofDQwfHxsaWZlJTIwc2F2ZXJ8ZW58MHx8fHwxNzkwNzA2MDU3fDA&amp;ixlib&#x3D;rb-4.1.0&amp;q&#x3D;80&amp;w&#x3D;320 320w,
+                            https://images.unsplash.com/photo-1750139748925-148ae2c0282b?crop&#x3D;entropy&amp;cs&#x3D;tinysrgb&amp;fit&#x3D;max&amp;fm&#x3D;webp&amp;ixid&#x3D;M3wxMTc3M3wwfDF8c2VhcmNofDQwfHxsaWZlJTIwc2F2ZXJ8ZW58MHx8fHwxNzkwNzA2MDU3fDA&amp;ixlib&#x3D;rb-4.1.0&amp;q&#x3D;80&amp;w&#x3D;600 600w,
+                            https://images.unsplash.com/photo-1750139748925-148ae2c0282b?crop&#x3D;entropy&amp;cs&#x3D;tinysrgb&amp;fit&#x3D;max&amp;fm&#x3D;webp&amp;ixid&#x3D;M3wxMTc3M3wwfDF8c2VhcmNofDQwfHxsaWZlJTIwc2F2ZXJ8ZW58MHx8fHwxNzkwNzA2MDU3fDA&amp;ixlib&#x3D;rb-4.1.0&amp;q&#x3D;80&amp;w&#x3D;960 960w,
+                            https://images.unsplash.com/photo-1750139748925-148ae2c0282b?crop&#x3D;entropy&amp;cs&#x3D;tinysrgb&amp;fit&#x3D;max&amp;fm&#x3D;webp&amp;ixid&#x3D;M3wxMTc3M3wwfDF8c2VhcmNofDQwfHxsaWZlJTIwc2F2ZXJ8ZW58MHx8fHwxNzkwNzA2MDU3fDA&amp;ixlib&#x3D;rb-4.1.0&amp;q&#x3D;80&amp;w&#x3D;1200 1200w,
+                            https://images.unsplash.com/photo-1750139748925-148ae2c0282b?crop&#x3D;entropy&amp;cs&#x3D;tinysrgb&amp;fit&#x3D;max&amp;fm&#x3D;webp&amp;ixid&#x3D;M3wxMTc3M3wwfDF8c2VhcmNofDQwfHxsaWZlJTIwc2F2ZXJ8ZW58MHx8fHwxNzkwNzA2MDU3fDA&amp;ixlib&#x3D;rb-4.1.0&amp;q&#x3D;80&amp;w&#x3D;2000 2000w"
+                    sizes="80px"
+                    src="https://images.unsplash.com/photo-1750139748925-148ae2c0282b?crop&#x3D;entropy&amp;cs&#x3D;tinysrgb&amp;fit&#x3D;max&amp;fm&#x3D;jpg&amp;ixid&#x3D;M3wxMTc3M3wwfDF8c2VhcmNofDQwfHxsaWZlJTIwc2F2ZXJ8ZW58MHx8fHwxNzkwNzA2MDU3fDA&amp;ixlib&#x3D;rb-4.1.0&amp;q&#x3D;80&amp;w&#x3D;600"
+                    alt="October Office Hour"
+                    
+                >
+            </figure>
+        <div class="gh-card-wrapper">
+                <p class="gh-card-tag">events</p>
+            <h3 class="gh-card-title is-title">October Office Hour</h3>
+                <p class="gh-card-excerpt is-body">Come to October&#x27;s Office Hour to learn more about the DRP Baserow Tracker and how to use OpenRefine for common metadata tasks!</p>
+            <footer class="gh-card-meta">
+<!--
+             -->                    <time class="gh-card-date" datetime="2026-10-01">01 Oct 2026</time>
+                <!--
+         --></footer>
+        </div>
+    </a>
+</article>
+                            <article class="gh-card post tag-events tag-news">
+    <a class="gh-card-link" href="/hae-coalition-get-involved/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="https://images.unsplash.com/photo-1762627105132-f6ed848a23bf?crop&#x3D;entropy&amp;cs&#x3D;tinysrgb&amp;fit&#x3D;max&amp;fm&#x3D;webp&amp;ixid&#x3D;M3wxMTc3M3wwfDF8c2VhcmNofDR8fFVOJTIwYXJjaGl2ZXxlbnwwfHx8fDE3ODk1MDMxNjR8MA&amp;ixlib&#x3D;rb-4.1.0&amp;q&#x3D;80&amp;w&#x3D;160 160w,
+                            https://images.unsplash.com/photo-1762627105132-f6ed848a23bf?crop&#x3D;entropy&amp;cs&#x3D;tinysrgb&amp;fit&#x3D;max&amp;fm&#x3D;webp&amp;ixid&#x3D;M3wxMTc3M3wwfDF8c2VhcmNofDR8fFVOJTIwYXJjaGl2ZXxlbnwwfHx8fDE3ODk1MDMxNjR8MA&amp;ixlib&#x3D;rb-4.1.0&amp;q&#x3D;80&amp;w&#x3D;320 320w,
+                            https://images.unsplash.com/photo-1762627105132-f6ed848a23bf?crop&#x3D;entropy&amp;cs&#x3D;tinysrgb&amp;fit&#x3D;max&amp;fm&#x3D;webp&amp;ixid&#x3D;M3wxMTc3M3wwfDF8c2VhcmNofDR8fFVOJTIwYXJjaGl2ZXxlbnwwfHx8fDE3ODk1MDMxNjR8MA&amp;ixlib&#x3D;rb-4.1.0&amp;q&#x3D;80&amp;w&#x3D;600 600w,
+                            https://images.unsplash.com/photo-1762627105132-f6ed848a23bf?crop&#x3D;entropy&amp;cs&#x3D;tinysrgb&amp;fit&#x3D;max&amp;fm&#x3D;webp&amp;ixid&#x3D;M3wxMTc3M3wwfDF8c2VhcmNofDR8fFVOJTIwYXJjaGl2ZXxlbnwwfHx8fDE3ODk1MDMxNjR8MA&amp;ixlib&#x3D;rb-4.1.0&amp;q&#x3D;80&amp;w&#x3D;960 960w,
+                            https://images.unsplash.com/photo-1762627105132-f6ed848a23bf?crop&#x3D;entropy&amp;cs&#x3D;tinysrgb&amp;fit&#x3D;max&amp;fm&#x3D;webp&amp;ixid&#x3D;M3wxMTc3M3wwfDF8c2VhcmNofDR8fFVOJTIwYXJjaGl2ZXxlbnwwfHx8fDE3ODk1MDMxNjR8MA&amp;ixlib&#x3D;rb-4.1.0&amp;q&#x3D;80&amp;w&#x3D;1200 1200w,
+                            https://images.unsplash.com/photo-1762627105132-f6ed848a23bf?crop&#x3D;entropy&amp;cs&#x3D;tinysrgb&amp;fit&#x3D;max&amp;fm&#x3D;webp&amp;ixid&#x3D;M3wxMTc3M3wwfDF8c2VhcmNofDR8fFVOJTIwYXJjaGl2ZXxlbnwwfHx8fDE3ODk1MDMxNjR8MA&amp;ixlib&#x3D;rb-4.1.0&amp;q&#x3D;80&amp;w&#x3D;2000 2000w"
+                    sizes="80px"
+                    src="https://images.unsplash.com/photo-1762627105132-f6ed848a23bf?crop&#x3D;entropy&amp;cs&#x3D;tinysrgb&amp;fit&#x3D;max&amp;fm&#x3D;jpg&amp;ixid&#x3D;M3wxMTc3M3wwfDF8c2VhcmNofDR8fFVOJTIwYXJjaGl2ZXxlbnwwfHx8fDE3ODk1MDMxNjR8MA&amp;ixlib&#x3D;rb-4.1.0&amp;q&#x3D;80&amp;w&#x3D;600"
+                    alt="Humanitarian Archive Emergency Coalition: Get Involved Remotely!"
+                    
+                >
+            </figure>
+        <div class="gh-card-wrapper">
+                <p class="gh-card-tag">events</p>
+            <h3 class="gh-card-title is-title">Humanitarian Archive Emergency Coalition: Get Involved Remotely!</h3>
+                    <p class="gh-card-excerpt is-body">The DRP has been pleased to be part of a growing coalition concerned about the future of humanitarian archives amid challenges to foreign aid funding. 
+
+In response to these concerns, a Steering Committee from around the world was convened by researchers at the University of Manchester’s Humanitarian and Conflict</p>
+            <footer class="gh-card-meta">
+<!--
+             -->                    <time class="gh-card-date" datetime="2026-09-17">17 Sep 2026</time>
+                <!--
+         --></footer>
+        </div>
+    </a>
+</article>
+                    </div>
+            </div>
+
+
+
+
+    </div>
+
+</section>
+
+
+            <section class="gh-cta gh-outer">
+                <div class="gh-cta-inner gh-inner">
+                    <div class="gh-cta-content">
+                        <h2 class="gh-cta-title is-title">
+                            Data Rescue Project
+                        </h2>
+                        <p class="gh-cta-description is-body">
+                            Preserving public data
+                        </p>
+                    </div>
+                    <form class="gh-form" data-members-form>
+    <input class="gh-form-input" id="cta-email" name="email" type="email" placeholder="jamie@example.com" required data-members-email>
+    <button class="gh-button" type="submit" aria-label="Subscribe">
+        <span><span>Subscribe</span> <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" viewBox="0 0 256 256"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"></path></svg></span>
+        <svg xmlns="http://www.w3.org/2000/svg" height="24" width="24" viewBox="0 0 24 24">
+    <g stroke-linecap="round" stroke-width="2" fill="currentColor" stroke="none" stroke-linejoin="round" class="nc-icon-wrapper">
+        <g class="nc-loop-dots-4-24-icon-o">
+            <circle cx="4" cy="12" r="3"></circle>
+            <circle cx="12" cy="12" r="3"></circle>
+            <circle cx="20" cy="12" r="3"></circle>
+        </g>
+        <style data-cap="butt">
+            .nc-loop-dots-4-24-icon-o{--animation-duration:0.8s}
+            .nc-loop-dots-4-24-icon-o *{opacity:.4;transform:scale(.75);animation:nc-loop-dots-4-anim var(--animation-duration) infinite}
+            .nc-loop-dots-4-24-icon-o :nth-child(1){transform-origin:4px 12px;animation-delay:-.3s;animation-delay:calc(var(--animation-duration)/-2.666)}
+            .nc-loop-dots-4-24-icon-o :nth-child(2){transform-origin:12px 12px;animation-delay:-.15s;animation-delay:calc(var(--animation-duration)/-5.333)}
+            .nc-loop-dots-4-24-icon-o :nth-child(3){transform-origin:20px 12px}
+            @keyframes nc-loop-dots-4-anim{0%,100%{opacity:.4;transform:scale(.75)}50%{opacity:1;transform:scale(1)}}
+        </style>
+    </g>
+</svg>        <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+    <path class="checkmark__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+    <style>
+        .checkmark {
+            width: 40px;
+            height: 40px;
+            display: block;
+            stroke-width: 2.5;
+            stroke: currentColor;
+            stroke-miterlimit: 10;
+        }
+
+        .checkmark__check {
+            transform-origin: 50% 50%;
+            stroke-dasharray: 48;
+            stroke-dashoffset: 48;
+            animation: stroke .3s cubic-bezier(0.650, 0.000, 0.450, 1.000) forwards;
+        }
+
+        @keyframes stroke {
+            100% { stroke-dashoffset: 0; }
+        }
+    </style>
+</svg>    </button>
+    <p data-members-error></p>
+</form>                </div>
+            </section>
+
+
+<section class="gh-container is-list gh-outer">
+    <div class="gh-container-inner gh-inner">
+        
+            <h2 class="gh-container-title">
+                Latest posts
+            </h2>
+
+        <main class="gh-main">
+            <div class="gh-feed">
+
+                                        <article class="gh-card post">
+    <a class="gh-card-link" href="/new-workflow-fall-hours/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="https://images.unsplash.com/photo-1698434156088-a80e7bcdd198?crop&#x3D;entropy&amp;cs&#x3D;tinysrgb&amp;fit&#x3D;max&amp;fm&#x3D;webp&amp;ixid&#x3D;M3wxMTc3M3wwfDF8c2VhcmNofDMyfHx3b3JrZmxvd3xlbnwwfHx8fDE3ODg5ODA0NDl8MA&amp;ixlib&#x3D;rb-4.1.0&amp;q&#x3D;80&amp;w&#x3D;160 160w,
+                            https://images.unsplash.com/photo-1698434156088-a80e7bcdd198?crop&#x3D;entropy&amp;cs&#x3D;tinysrgb&amp;fit&#x3D;max&amp;fm&#x3D;webp&amp;ixid&#x3D;M3wxMTc3M3wwfDF8c2VhcmNofDMyfHx3b3JrZmxvd3xlbnwwfHx8fDE3ODg5ODA0NDl8MA&amp;ixlib&#x3D;rb-4.1.0&amp;q&#x3D;80&amp;w&#x3D;320 320w,
+                            https://images.unsplash.com/photo-1698434156088-a80e7bcdd198?crop&#x3D;entropy&amp;cs&#x3D;tinysrgb&amp;fit&#x3D;max&amp;fm&#x3D;webp&amp;ixid&#x3D;M3wxMTc3M3wwfDF8c2VhcmNofDMyfHx3b3JrZmxvd3xlbnwwfHx8fDE3ODg5ODA0NDl8MA&amp;ixlib&#x3D;rb-4.1.0&amp;q&#x3D;80&amp;w&#x3D;600 600w,
+                            https://images.unsplash.com/photo-1698434156088-a80e7bcdd198?crop&#x3D;entropy&amp;cs&#x3D;tinysrgb&amp;fit&#x3D;max&amp;fm&#x3D;webp&amp;ixid&#x3D;M3wxMTc3M3wwfDF8c2VhcmNofDMyfHx3b3JrZmxvd3xlbnwwfHx8fDE3ODg5ODA0NDl8MA&amp;ixlib&#x3D;rb-4.1.0&amp;q&#x3D;80&amp;w&#x3D;960 960w,
+                            https://images.unsplash.com/photo-1698434156088-a80e7bcdd198?crop&#x3D;entropy&amp;cs&#x3D;tinysrgb&amp;fit&#x3D;max&amp;fm&#x3D;webp&amp;ixid&#x3D;M3wxMTc3M3wwfDF8c2VhcmNofDMyfHx3b3JrZmxvd3xlbnwwfHx8fDE3ODg5ODA0NDl8MA&amp;ixlib&#x3D;rb-4.1.0&amp;q&#x3D;80&amp;w&#x3D;1200 1200w,
+                            https://images.unsplash.com/photo-1698434156088-a80e7bcdd198?crop&#x3D;entropy&amp;cs&#x3D;tinysrgb&amp;fit&#x3D;max&amp;fm&#x3D;webp&amp;ixid&#x3D;M3wxMTc3M3wwfDF8c2VhcmNofDMyfHx3b3JrZmxvd3xlbnwwfHx8fDE3ODg5ODA0NDl8MA&amp;ixlib&#x3D;rb-4.1.0&amp;q&#x3D;80&amp;w&#x3D;2000 2000w"
+                    sizes="320px"
+                    src="https://images.unsplash.com/photo-1698434156088-a80e7bcdd198?crop&#x3D;entropy&amp;cs&#x3D;tinysrgb&amp;fit&#x3D;max&amp;fm&#x3D;jpg&amp;ixid&#x3D;M3wxMTc3M3wwfDF8c2VhcmNofDMyfHx3b3JrZmxvd3xlbnwwfHx8fDE3ODg5ODA0NDl8MA&amp;ixlib&#x3D;rb-4.1.0&amp;q&#x3D;80&amp;w&#x3D;600"
+                    alt="New Data Rescue Workflow and Fall Office Hours"
+                    loading="lazy"
+                >
+            </figure>
+        <div class="gh-card-wrapper">
+            <h3 class="gh-card-title is-title">New Data Rescue Workflow and Fall Office Hours</h3>
+                    <p class="gh-card-excerpt is-body">Since our earliest days, we have used a Google spreadsheet to track and manage the dataset rescue workflow, ensuring that data identified as at-risk are preserved, curated, and made accessible. The spreadsheet has served us well for 20 months and for thousands of rescues. However, we know it is</p>
+            <footer class="gh-card-meta">
+<!--
+             -->                    <time class="gh-card-date" datetime="2026-09-10">10 Sep 2026</time>
+                <!--
+         --></footer>
+        </div>
+    </a>
+</article>
+                                        <article class="gh-card post">
+    <a class="gh-card-link" href="/tracking-censorship-sos/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w160/format/webp/2026/08/Screenshot-2026-08-31-171644.png 160w,
+                            /content/images/size/w320/format/webp/2026/08/Screenshot-2026-08-31-171644.png 320w,
+                            /content/images/size/w600/format/webp/2026/08/Screenshot-2026-08-31-171644.png 600w,
+                            /content/images/size/w960/format/webp/2026/08/Screenshot-2026-08-31-171644.png 960w,
+                            /content/images/size/w1200/format/webp/2026/08/Screenshot-2026-08-31-171644.png 1200w,
+                            /content/images/size/w2000/format/webp/2026/08/Screenshot-2026-08-31-171644.png 2000w"
+                    sizes="320px"
+                    src="/content/images/size/w600/2026/08/Screenshot-2026-08-31-171644.png"
+                    alt="Tracking Censorship in National Parks: An Update from the Save Our Signs team"
+                    loading="lazy"
+                >
+            </figure>
+        <div class="gh-card-wrapper">
+            <h3 class="gh-card-title is-title">Tracking Censorship in National Parks: An Update from the Save Our Signs team</h3>
+                    <p class="gh-card-excerpt is-body">As censorship of NPS materials continues, the Save Our Signs team has released new resources and a key update to the existing infrastructure to make it easier to understand what has changed.
+
+
+SOS Censorship Tracker
+
+Through both news reports and before-and-after photos, the SOS team is documenting reported</p>
+            <footer class="gh-card-meta">
+<!--
+             -->                    <time class="gh-card-date" datetime="2026-09-03">03 Sep 2026</time>
+                <!--
+         --></footer>
+        </div>
+    </a>
+</article>
+                                        <article class="gh-card post">
+    <a class="gh-card-link" href="/summer-2026-office-hours/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w160/format/webp/2026/08/luca-bravo-9l_326FISzk-unsplash.jpg 160w,
+                            /content/images/size/w320/format/webp/2026/08/luca-bravo-9l_326FISzk-unsplash.jpg 320w,
+                            /content/images/size/w600/format/webp/2026/08/luca-bravo-9l_326FISzk-unsplash.jpg 600w,
+                            /content/images/size/w960/format/webp/2026/08/luca-bravo-9l_326FISzk-unsplash.jpg 960w,
+                            /content/images/size/w1200/format/webp/2026/08/luca-bravo-9l_326FISzk-unsplash.jpg 1200w,
+                            /content/images/size/w2000/format/webp/2026/08/luca-bravo-9l_326FISzk-unsplash.jpg 2000w"
+                    sizes="320px"
+                    src="/content/images/size/w600/2026/08/luca-bravo-9l_326FISzk-unsplash.jpg"
+                    alt="DRP Office Hours and New Data Rescue Workflow"
+                    loading="lazy"
+                >
+            </figure>
+        <div class="gh-card-wrapper">
+            <h3 class="gh-card-title is-title">DRP Office Hours and New Data Rescue Workflow</h3>
+                    <p class="gh-card-excerpt is-body">We are excited to announce that over the course of this summer, due in no small part to the hard work of our wonderful metadata analyst and volunteer coordinator, we have overhauled our data rescue workflow! While our data inventory spreadsheet served us well, we are now transitioning to a</p>
+            <footer class="gh-card-meta">
+<!--
+             -->                    <time class="gh-card-date" datetime="2026-08-25">25 Aug 2026</time>
+                <!--
+         --></footer>
+        </div>
+    </a>
+</article>
+                                        <article class="gh-card post">
+    <a class="gh-card-link" href="/volunteer-coordinator/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w160/format/webp/2026/08/my-life-through-a-lens-bq31L0jQAjU-unsplash.jpg 160w,
+                            /content/images/size/w320/format/webp/2026/08/my-life-through-a-lens-bq31L0jQAjU-unsplash.jpg 320w,
+                            /content/images/size/w600/format/webp/2026/08/my-life-through-a-lens-bq31L0jQAjU-unsplash.jpg 600w,
+                            /content/images/size/w960/format/webp/2026/08/my-life-through-a-lens-bq31L0jQAjU-unsplash.jpg 960w,
+                            /content/images/size/w1200/format/webp/2026/08/my-life-through-a-lens-bq31L0jQAjU-unsplash.jpg 1200w,
+                            /content/images/size/w2000/format/webp/2026/08/my-life-through-a-lens-bq31L0jQAjU-unsplash.jpg 2000w"
+                    sizes="320px"
+                    src="/content/images/size/w600/2026/08/my-life-through-a-lens-bq31L0jQAjU-unsplash.jpg"
+                    alt="Announcing Volunteer Coordinator"
+                    loading="lazy"
+                >
+            </figure>
+        <div class="gh-card-wrapper">
+            <h3 class="gh-card-title is-title">Announcing Volunteer Coordinator</h3>
+                    <p class="gh-card-excerpt is-body">Today’s post is an interview with our new Volunteer Coordinator! The DRP is able to offer this position because of the generous support of the Portfolio to Protect Science, a fiscally sponsored initiative of Global Impact, as well as other anonymous individual donors.
+
+We are so excited to have</p>
+            <footer class="gh-card-meta">
+<!--
+             -->                    <time class="gh-card-date" datetime="2026-08-20">20 Aug 2026</time>
+                <!--
+         --></footer>
+        </div>
+    </a>
+</article>
+                                        <article class="gh-card post">
+    <a class="gh-card-link" href="/data-loss-report/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w160/format/webp/2026/08/david-pupaza-heNwUmEtZzo-unsplash.jpg 160w,
+                            /content/images/size/w320/format/webp/2026/08/david-pupaza-heNwUmEtZzo-unsplash.jpg 320w,
+                            /content/images/size/w600/format/webp/2026/08/david-pupaza-heNwUmEtZzo-unsplash.jpg 600w,
+                            /content/images/size/w960/format/webp/2026/08/david-pupaza-heNwUmEtZzo-unsplash.jpg 960w,
+                            /content/images/size/w1200/format/webp/2026/08/david-pupaza-heNwUmEtZzo-unsplash.jpg 1200w,
+                            /content/images/size/w2000/format/webp/2026/08/david-pupaza-heNwUmEtZzo-unsplash.jpg 2000w"
+                    sizes="320px"
+                    src="/content/images/size/w600/2026/08/david-pupaza-heNwUmEtZzo-unsplash.jpg"
+                    alt="Understanding Federal Data Loss and Future Directions"
+                    loading="lazy"
+                >
+            </figure>
+        <div class="gh-card-wrapper">
+            <h3 class="gh-card-title is-title">Understanding Federal Data Loss and Future Directions</h3>
+                    <p class="gh-card-excerpt is-body">At just about every presentation, webinar, interview, and hackathon, not to mention in-passing conversations and speculative Bluesky posts, we’re asked: “But exactly how many datasets have been removed since January 2025?”
+
+As we have stated since the start, this is an impossible question to answer for a wide</p>
+            <footer class="gh-card-meta">
+<!--
+             -->                    <time class="gh-card-date" datetime="2026-08-18">18 Aug 2026</time>
+                <!--
+         --></footer>
+        </div>
+    </a>
+</article>
+                                        <article class="gh-card post">
+    <a class="gh-card-link" href="/asa-2026-midyear-update/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w160/format/webp/2026/08/Screenshot-2026-08-11-at-1.09.53---PM.png 160w,
+                            /content/images/size/w320/format/webp/2026/08/Screenshot-2026-08-11-at-1.09.53---PM.png 320w,
+                            /content/images/size/w600/format/webp/2026/08/Screenshot-2026-08-11-at-1.09.53---PM.png 600w,
+                            /content/images/size/w960/format/webp/2026/08/Screenshot-2026-08-11-at-1.09.53---PM.png 960w,
+                            /content/images/size/w1200/format/webp/2026/08/Screenshot-2026-08-11-at-1.09.53---PM.png 1200w,
+                            /content/images/size/w2000/format/webp/2026/08/Screenshot-2026-08-11-at-1.09.53---PM.png 2000w"
+                    sizes="320px"
+                    src="/content/images/size/w600/2026/08/Screenshot-2026-08-11-at-1.09.53---PM.png"
+                    alt="New Report Documents Continued Staffing, Leadership Strains at Federal Statistical Agencies"
+                    loading="lazy"
+                >
+            </figure>
+        <div class="gh-card-wrapper">
+            <h3 class="gh-card-title is-title">New Report Documents Continued Staffing, Leadership Strains at Federal Statistical Agencies</h3>
+                    <p class="gh-card-excerpt is-body">Below is a guest post from Michelle Crosby and Steve Pierson of the American Statistical Association.
+
+The American Statistical Association (ASA) “FedStat Health” project team recently released its mid-year status report, 2026 Midyear Update: Resources and Leadership Supporting Federal Statistics. As someone who spends every day monitoring, analyzing, and</p>
+            <footer class="gh-card-meta">
+<!--
+             -->                    <time class="gh-card-date" datetime="2026-08-11">11 Aug 2026</time>
+                <!--
+         --></footer>
+        </div>
+    </a>
+</article>
+                                        <article class="gh-card post">
+    <a class="gh-card-link" href="/nara-facility-closures/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w160/format/webp/2026/07/national-cancer-institute-89rul39ox2I-unsplash.jpg 160w,
+                            /content/images/size/w320/format/webp/2026/07/national-cancer-institute-89rul39ox2I-unsplash.jpg 320w,
+                            /content/images/size/w600/format/webp/2026/07/national-cancer-institute-89rul39ox2I-unsplash.jpg 600w,
+                            /content/images/size/w960/format/webp/2026/07/national-cancer-institute-89rul39ox2I-unsplash.jpg 960w,
+                            /content/images/size/w1200/format/webp/2026/07/national-cancer-institute-89rul39ox2I-unsplash.jpg 1200w,
+                            /content/images/size/w2000/format/webp/2026/07/national-cancer-institute-89rul39ox2I-unsplash.jpg 2000w"
+                    sizes="320px"
+                    src="/content/images/size/w600/2026/07/national-cancer-institute-89rul39ox2I-unsplash.jpg"
+                    alt="Urgent: Oppose NARA Facility Closures"
+                    loading="lazy"
+                >
+            </figure>
+        <div class="gh-card-wrapper">
+            <h3 class="gh-card-title is-title">Urgent: Oppose NARA Facility Closures</h3>
+                    <p class="gh-card-excerpt is-body">We recently learned that some regional facilities of the National Archives and Records Administration (NARA) are being targeted for closures, including the ones in San Francisco/San Bruno, CA and Chicago. These facilities hold important records especially to people in those areas. Among the 100,000 cubic feet of documents</p>
+            <footer class="gh-card-meta">
+<!--
+             -->                    <time class="gh-card-date" datetime="2026-08-05">05 Aug 2026</time>
+                <!--
+         --></footer>
+        </div>
+    </a>
+</article>
+                                        <article class="gh-card post">
+    <a class="gh-card-link" href="/open-for-community-comment-coalition-for-resilient-research-data-infrastructure-crrdi-strategic-plan/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w160/format/webp/2026/08/compagnons-_dJCBtdUu74-unsplash.jpg 160w,
+                            /content/images/size/w320/format/webp/2026/08/compagnons-_dJCBtdUu74-unsplash.jpg 320w,
+                            /content/images/size/w600/format/webp/2026/08/compagnons-_dJCBtdUu74-unsplash.jpg 600w,
+                            /content/images/size/w960/format/webp/2026/08/compagnons-_dJCBtdUu74-unsplash.jpg 960w,
+                            /content/images/size/w1200/format/webp/2026/08/compagnons-_dJCBtdUu74-unsplash.jpg 1200w,
+                            /content/images/size/w2000/format/webp/2026/08/compagnons-_dJCBtdUu74-unsplash.jpg 2000w"
+                    sizes="320px"
+                    src="/content/images/size/w600/2026/08/compagnons-_dJCBtdUu74-unsplash.jpg"
+                    alt="Open for Community Comment: Coalition for Resilient Research Data Infrastructure (CRRDI) Strategic Plan"
+                    loading="lazy"
+                >
+            </figure>
+        <div class="gh-card-wrapper">
+            <h3 class="gh-card-title is-title">Open for Community Comment: Coalition for Resilient Research Data Infrastructure (CRRDI) Strategic Plan</h3>
+                    <p class="gh-card-excerpt is-body">The DRP Steering Committee is excited about the release of the draft Strategic Plan of the Coalition for Resilient Research Data Infrastructure (CRRDI). DRP Director Lynda Kellam has been working with a committee of experts organized by the Center for Open Science (COS) to develop a strategic plan that promotes</p>
+            <footer class="gh-card-meta">
+<!--
+             -->                    <time class="gh-card-date" datetime="2026-08-03">03 Aug 2026</time>
+                <!--
+         --></footer>
+        </div>
+    </a>
+</article>
+                                        <article class="gh-card post">
+    <a class="gh-card-link" href="/announcing-metadata-analyst/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w160/format/webp/2026/07/carl-nenzen-loven-N8GdKC4Rcvs-unsplash.jpg 160w,
+                            /content/images/size/w320/format/webp/2026/07/carl-nenzen-loven-N8GdKC4Rcvs-unsplash.jpg 320w,
+                            /content/images/size/w600/format/webp/2026/07/carl-nenzen-loven-N8GdKC4Rcvs-unsplash.jpg 600w,
+                            /content/images/size/w960/format/webp/2026/07/carl-nenzen-loven-N8GdKC4Rcvs-unsplash.jpg 960w,
+                            /content/images/size/w1200/format/webp/2026/07/carl-nenzen-loven-N8GdKC4Rcvs-unsplash.jpg 1200w,
+                            /content/images/size/w2000/format/webp/2026/07/carl-nenzen-loven-N8GdKC4Rcvs-unsplash.jpg 2000w"
+                    sizes="320px"
+                    src="/content/images/size/w600/2026/07/carl-nenzen-loven-N8GdKC4Rcvs-unsplash.jpg"
+                    alt="Announcing the DRP Metadata Analyst"
+                    loading="lazy"
+                >
+            </figure>
+        <div class="gh-card-wrapper">
+            <h3 class="gh-card-title is-title">Announcing the DRP Metadata Analyst</h3>
+                    <p class="gh-card-excerpt is-body">Today’s post is an interview with our new Metadata Analyst! The DRP is grateful to be able to offer this position throught the generous support of the Portfolio to Protect Science, a fiscally sponsored initiative of Global Impact, as well as other anonymous individual donors.
+
+We are so excited</p>
+            <footer class="gh-card-meta">
+<!--
+             -->                    <time class="gh-card-date" datetime="2026-07-31">31 Jul 2026</time>
+                <!--
+         --></footer>
+        </div>
+    </a>
+</article>
+                                        <article class="gh-card post">
+    <a class="gh-card-link" href="/pre-review/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w160/format/webp/2026/07/PREreview-Review-a-thon-landscape-flyer--1920-x-1080-px-.png 160w,
+                            /content/images/size/w320/format/webp/2026/07/PREreview-Review-a-thon-landscape-flyer--1920-x-1080-px-.png 320w,
+                            /content/images/size/w600/format/webp/2026/07/PREreview-Review-a-thon-landscape-flyer--1920-x-1080-px-.png 600w,
+                            /content/images/size/w960/format/webp/2026/07/PREreview-Review-a-thon-landscape-flyer--1920-x-1080-px-.png 960w,
+                            /content/images/size/w1200/format/webp/2026/07/PREreview-Review-a-thon-landscape-flyer--1920-x-1080-px-.png 1200w,
+                            /content/images/size/w2000/format/webp/2026/07/PREreview-Review-a-thon-landscape-flyer--1920-x-1080-px-.png 2000w"
+                    sizes="320px"
+                    src="/content/images/size/w600/2026/07/PREreview-Review-a-thon-landscape-flyer--1920-x-1080-px-.png"
+                    alt="Celebrate Peer Review Week by reviewing together!"
+                    loading="lazy"
+                >
+            </figure>
+        <div class="gh-card-wrapper">
+            <h3 class="gh-card-title is-title">Celebrate Peer Review Week by reviewing together!</h3>
+                    <p class="gh-card-excerpt is-body">To celebrate 2026 Peer Review Week (September 14-18), PREreview is organizing a Review-a-thon: a global event where newly-formed and existing PREreview Clubs synchronously carry out collaborative reviews of preprints and datasets. Our goal is to showcase how human, community-driven peer review can help drive change</p>
+            <footer class="gh-card-meta">
+<!--
+             -->                    <time class="gh-card-date" datetime="2026-07-28">28 Jul 2026</time>
+                <!--
+         --></footer>
+        </div>
+    </a>
+</article>
+                                        <article class="gh-card post">
+    <a class="gh-card-link" href="/lgbtq-data-rescue-two/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w160/format/webp/2026/07/ricardo-gomez-angel-pRZVCSTqje4-unsplash.jpg 160w,
+                            /content/images/size/w320/format/webp/2026/07/ricardo-gomez-angel-pRZVCSTqje4-unsplash.jpg 320w,
+                            /content/images/size/w600/format/webp/2026/07/ricardo-gomez-angel-pRZVCSTqje4-unsplash.jpg 600w,
+                            /content/images/size/w960/format/webp/2026/07/ricardo-gomez-angel-pRZVCSTqje4-unsplash.jpg 960w,
+                            /content/images/size/w1200/format/webp/2026/07/ricardo-gomez-angel-pRZVCSTqje4-unsplash.jpg 1200w,
+                            /content/images/size/w2000/format/webp/2026/07/ricardo-gomez-angel-pRZVCSTqje4-unsplash.jpg 2000w"
+                    sizes="320px"
+                    src="/content/images/size/w600/2026/07/ricardo-gomez-angel-pRZVCSTqje4-unsplash.jpg"
+                    alt="The Great Federal SOGI Data Rescue"
+                    loading="lazy"
+                >
+            </figure>
+        <div class="gh-card-wrapper">
+            <h3 class="gh-card-title is-title">The Great Federal SOGI Data Rescue</h3>
+                    <p class="gh-card-excerpt is-body">During the Trump administration’s first year, sexual orientation and gender identity (SOGI) measures were widely removed from national surveys, programmatic data, and administrative systems. These changes often happened with little transparency, accountability, or evidence-based decision-making. While the removals have largely impacted data collection and dissemination beginning in</p>
+            <footer class="gh-card-meta">
+<!--
+             -->                    <time class="gh-card-date" datetime="2026-07-22">22 Jul 2026</time>
+                <!--
+         --></footer>
+        </div>
+    </a>
+</article>
+                                        <article class="gh-card post">
+    <a class="gh-card-link" href="/thank-you-maggie/">
+            <figure class="gh-card-image">
+                <img
+                    srcset="/content/images/size/w160/format/webp/2026/07/Untitled---July-20--2026-at-13.13.36.png 160w,
+                            /content/images/size/w320/format/webp/2026/07/Untitled---July-20--2026-at-13.13.36.png 320w,
+                            /content/images/size/w600/format/webp/2026/07/Untitled---July-20--2026-at-13.13.36.png 600w,
+                            /content/images/size/w960/format/webp/2026/07/Untitled---July-20--2026-at-13.13.36.png 960w,
+                            /content/images/size/w1200/format/webp/2026/07/Untitled---July-20--2026-at-13.13.36.png 1200w,
+                            /content/images/size/w2000/format/webp/2026/07/Untitled---July-20--2026-at-13.13.36.png 2000w"
+                    sizes="320px"
+                    src="/content/images/size/w600/2026/07/Untitled---July-20--2026-at-13.13.36.png"
+                    alt="Thank you Maggie Levenstein, outgoing ICPSR Director"
+                    loading="lazy"
+                >
+            </figure>
+        <div class="gh-card-wrapper">
+            <h3 class="gh-card-title is-title">Thank you Maggie Levenstein, outgoing ICPSR Director</h3>
+                    <p class="gh-card-excerpt is-body">ICPSR has been an integral partner in the work to back up and advocate for public data. Without ICPSR’s DataLumos, the volunteers of the Data Rescue Project would not have had the infrastructure necessary to make our rescued data accessible. This has been key for the DRP, as our</p>
+            <footer class="gh-card-meta">
+<!--
+             -->                    <time class="gh-card-date" datetime="2026-07-21">21 Jul 2026</time>
+                <!--
+         --></footer>
+        </div>
+    </a>
+</article>
+
+
+
+            </div>
+        </main>
+
+
+            <div class="gh-more is-title">
+                <a href="https://www.datarescueproject.org/page/2">See all <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" viewBox="0 0 256 256"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"></path></svg></a>
+            </div>
+
+    </div>
+</section>
+    
+    <footer class="gh-footer gh-outer">
+    <div class="gh-footer-inner gh-inner">
+
+        <div class="gh-footer-bar">
+            <span class="gh-footer-logo is-title">
+                    <img src="https://www.datarescueproject.org/content/images/2025/07/drp-brand.png" alt="Data Rescue Project">
+            </span>
+            <nav class="gh-footer-menu">
+                <ul class="nav">
+    <li class="nav-privacy-policy"><a href="https://www.datarescueproject.org/privacy-policy/">Privacy Policy</a></li>
+    <li class="nav-terms-of-service"><a href="https://www.datarescueproject.org/terms-of-service/">Terms of Service</a></li>
+    <li class="nav-contact"><a href="https://www.datarescueproject.org/contact-us/">Contact</a></li>
+    <li class="nav-archive"><a href="https://www.datarescueproject.org/tag/news/">Archive</a></li>
+</ul>
+
+            </nav>
+            <div class="gh-footer-copyright">
+
+            </div>
+        </div>
+
+                <section class="gh-footer-signup">
+                    <h2 class="gh-footer-signup-header is-title">
+                        Data Rescue Project
+                    </h2>
+                    <p class="gh-footer-signup-subhead is-body">
+                        Preserving public data
+                    </p>
+                    <form class="gh-form" data-members-form>
+    <input class="gh-form-input" id="footer-email" name="email" type="email" placeholder="jamie@example.com" required data-members-email>
+    <button class="gh-button" type="submit" aria-label="Subscribe">
+        <span><span>Subscribe</span> <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" viewBox="0 0 256 256"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"></path></svg></span>
+        <svg xmlns="http://www.w3.org/2000/svg" height="24" width="24" viewBox="0 0 24 24">
+    <g stroke-linecap="round" stroke-width="2" fill="currentColor" stroke="none" stroke-linejoin="round" class="nc-icon-wrapper">
+        <g class="nc-loop-dots-4-24-icon-o">
+            <circle cx="4" cy="12" r="3"></circle>
+            <circle cx="12" cy="12" r="3"></circle>
+            <circle cx="20" cy="12" r="3"></circle>
+        </g>
+        <style data-cap="butt">
+            .nc-loop-dots-4-24-icon-o{--animation-duration:0.8s}
+            .nc-loop-dots-4-24-icon-o *{opacity:.4;transform:scale(.75);animation:nc-loop-dots-4-anim var(--animation-duration) infinite}
+            .nc-loop-dots-4-24-icon-o :nth-child(1){transform-origin:4px 12px;animation-delay:-.3s;animation-delay:calc(var(--animation-duration)/-2.666)}
+            .nc-loop-dots-4-24-icon-o :nth-child(2){transform-origin:12px 12px;animation-delay:-.15s;animation-delay:calc(var(--animation-duration)/-5.333)}
+            .nc-loop-dots-4-24-icon-o :nth-child(3){transform-origin:20px 12px}
+            @keyframes nc-loop-dots-4-anim{0%,100%{opacity:.4;transform:scale(.75)}50%{opacity:1;transform:scale(1)}}
+        </style>
+    </g>
+</svg>        <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+    <path class="checkmark__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+    <style>
+        .checkmark {
+            width: 40px;
+            height: 40px;
+            display: block;
+            stroke-width: 2.5;
+            stroke: currentColor;
+            stroke-miterlimit: 10;
+        }
+
+        .checkmark__check {
+            transform-origin: 50% 50%;
+            stroke-dasharray: 48;
+            stroke-dashoffset: 48;
+            animation: stroke .3s cubic-bezier(0.650, 0.000, 0.450, 1.000) forwards;
+        }
+
+        @keyframes stroke {
+            100% { stroke-dashoffset: 0; }
+        }
+    </style>
+</svg>    </button>
+    <p data-members-error></p>
+</form>                </section>
+
+    </div>
+</footer>    
+</div>
+
+
+<script src="/assets/built/source.js?v=O86vpTJppMBcH1np"></script>
+
+<script defer src="https://umami.datarescueproject.org/script.js" data-website-id="029826fe-d92b-4e6a-b26f-1325d8791c72"></script>
+
+</body>
+</html>
