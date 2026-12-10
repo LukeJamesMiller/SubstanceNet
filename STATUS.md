@@ -102,22 +102,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T004613Z-80482b6d
-- **Updated (UTC):** 2026-12-10T01:17:24.517244+00:00
-- **Completed work units:** 16
+- **Updated (UTC):** 2026-12-10T01:18:48.683268+00:00
+- **Completed work units:** 17
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 16 includes this checkpoint. Earlier publication operations: 20.
+- **Ordinary work published:** The normal checked publication for unit 17 includes this checkpoint. Earlier publication operations: 21.
 - **Run report path:** results/20261210T004613Z-80482b6d.md
-- **Run API estimate:** $20.796180
-- **Project API estimate:** $431.925496
+- **Run API estimate:** $21.775306
+- **Project API estimate:** $432.904622
 
 **Reason**
 
-Registered the national 2025 Q4 HUD-USPS ZIP-to-county crosswalk: 54,571 relationships for 39,494 ZIP codes. Offline validation preserved eight two-character geographic identifiers exactly as HUD published them. The source index verified all 11 paths. A paced production job was submitted for the other 35 study quarters; those quarters are not counted as collected.
+Registered 16 validated 2017 QCEW partitions covering 4,126,656 records. The snapshot now covers 3,188 of 4,427 archive members. Closed ACS county-to-county migration with limitations: all 21 workbooks are reconstructed, and the last county-pair window is 2016–2020. Dispatched a search for the January 2017 HIDTA designation baseline. No owner action is required.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $68.074504.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $67.095378.
 
 **Next action**
 
-Review and integrate the 16 finished 2017 QCEW partitions while the HUD batch runs. Then validate the historical HUD responses and reconstruct their native ratio fields.
+Review completed private production receipts and resume QCEW parsing at member offset 3,188 when a command slot opens.
 
 <!-- substancenet-supervisor-status:end -->
