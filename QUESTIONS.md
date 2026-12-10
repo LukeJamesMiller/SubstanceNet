@@ -1,6 +1,6 @@
 # Questions
 
-No questions are open. The ruled entries below retain Luke’s rulings verbatim. The full records preserve the original alternatives, recommendations, evidence and action dates. Historical file links in rulings identify the handoffs as supplied; see [current handoff locations](docs/history/paths.json).
+Q-042 is open. The ruled entries below retain Luke’s rulings verbatim. The full records preserve the original alternatives, recommendations, evidence and action dates. Historical file links in rulings identify the handoffs as supplied; see [current handoff locations](docs/history/paths.json).
 
 ## Q-001 (ruled)
 
@@ -592,3 +592,19 @@ Done meanwhile: Verified both original hashes and reconstructed all native field
 Ruling:(a) Accept the archive access conditions for this research use and publish the HRSA originals and derived tables under the existing HRSA direct-file notice, citing the Internet Archive as the recovery route.
 
 Acted on: 2026-12-10, 78ee794e.
+
+## Q-042 (open)
+
+Asked: 2026-12-10
+
+Question: Do you accept the Internet Archive access agreement for retrieving archived CDC provisional county overdose counts in row 10 for this research use?
+
+Options: (a) Accept the agreement for this source and test the [December 7, 2022 capture of the CDC CSV](https://web.archive.org/web/20221207211649id_/https://data.cdc.gov/api/views/gb4e-yj24/rows.csv?accessType=DOWNLOAD) for the 36 missing ending months. (b) Do not use Wayback for row 10; pursue a permitted independent copy or leave those months absent. The [saved agreement](collection_records/hrsa-sites/archive-recovery/ia-terms-metadata-response.json) says: “You agree to indemnify and hold harmless the Internet Archive and its parents, subsidiaries, affiliates, agents, officers, directors, and employees from and against any and all liability, loss, claims, damages, costs, and/or actions (including attorneys’ fees) arising from your use of the Archive’s services, the site, or the Collections.” Q-041 covered the HRSA health center sites, not the CDC table.
+
+Recommendation: I have no basis to decide whether you can accept indemnification for this use. The index identifies the publisher CSV, not its internal dates.
+
+Blocked: Wayback retrieval for row 10 only. Q-009 continues to authorize publication of the released CDC values under CDC’s conditions.
+
+Done meanwhile: Verified 72 of the 108 requested ending months in the saved original. Located an independent DataLumos project; its public project page returned HTTP 403. No archive payload was collected.
+
+Ruling:

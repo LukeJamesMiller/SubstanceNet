@@ -5,6 +5,7 @@
 Of 55 selected sources, **15 are Complete, 22 Complete with limitations, 17 In progress, 1 Blocked and 0 Not started**. The [source progress table](collection_records/PROGRESS.md) identifies remaining work and responsibility for every source. The snapshot covers 53 sources, including nine Drive-hosted originals for row 34 and nine for row 35. Other staged or partial acquisitions are not snapshot files. GitHub Releases hold three ACS 2012–2016 originals in six assets, seven Medicare Part D prescriber originals, three CMS Provider of Services originals and all 1,800 inventoried LEHD originals for 2017–2019.
 
 ## Action required from Luke
+**Row 10, CDC provisional county overdose counts:** Decide [Q-042](QUESTIONS.md#q-042-open) on the Internet Archive access agreement for this source. No file transfer is requested. The independent DataLumos investigation and other sources can proceed.
 
 **Row 28, HRSA health center sites:** No action required. Luke accepted the archive access conditions in [Q-041](QUESTIONS.md#q-041-ruled). Both verified originals and three derived tables are registered. The sidecars cite the Internet Archive as the recovery route.
 
