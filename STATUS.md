@@ -144,22 +144,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T035626Z-e35f6cf5
-- **Updated (UTC):** 2026-12-10T05:32:50.138077+00:00
-- **Completed work units:** 46
+- **Updated (UTC):** 2026-12-10T05:34:27.727681+00:00
+- **Completed work units:** 47
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 46 includes this checkpoint. Earlier publication operations: 46.
+- **Ordinary work published:** The normal checked publication for unit 47 includes this checkpoint. Earlier publication operations: 47.
 - **Run report path:** results/20261210T035626Z-e35f6cf5.md
-- **Run API estimate:** $59.268451
-- **Project API estimate:** $574.416295
+- **Run API estimate:** $61.035273
+- **Project API estimate:** $576.183117
 
 **Reason**
 
-Committed the FY 2018 HUD Fair Market Rent schedule at 60884221d. The reconstructed table preserves all 95,398 worksheet cells, including 23,845 rent amounts across 4,769 native listings. Package hashes and both snapshot indexes passed verification. Nine national schedules are now registered; FY 2025 is the only gap. No action is required from Luke.
+Registered 64 ACS 2020–2024 Detailed Tables, adding 206,207 county records. Source-to-Parquet reconstruction passed, all 132 candidate paths were verified, and both snapshot indexes agree. Table B25022 contained 3,221 of the 3,222 native county identifiers; no missing row was filled. The edition now has 796 of 1,199 tables registered. Separately queued an offline release check for four staged CMS Provider of Services quarters; they are not counted as published.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $40.731549.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $38.651572.
 
 **Next action**
 
-Review the queued FY 2025 recovery job for a distinct verified route without repeating the timed-out request. Continue integrating completed production batches meanwhile.
+Parse the next ACS batch beginning at B25039. Review the four-quarter CMS release check and the 2020 LEHD draft receipt before publication.
 
 <!-- substancenet-supervisor-status:end -->

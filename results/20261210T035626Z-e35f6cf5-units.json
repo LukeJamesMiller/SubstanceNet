@@ -1545,5 +1545,39 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 47,
+    "completed_utc": "2026-12-10T05:34:27.727681+00:00",
+    "status": "continue",
+    "work_category": "integration",
+    "source_rows": [
+      47,
+      29
+    ],
+    "detail": "Registered 64 ACS 2020\u20132024 Detailed Tables, adding 206,207 county records. Source-to-Parquet reconstruction passed, all 132 candidate paths were verified, and both snapshot indexes agree. Table B25022 contained 3,221 of the 3,222 native county identifiers; no missing row was filled. The edition now has 796 of 1,199 tables registered. Separately queued an offline release check for four staged CMS Provider of Services quarters; they are not counted as published.",
+    "elapsed_seconds": 91.889,
+    "api_calls": 26,
+    "model_cost_usd": 1.7668221,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 650.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 61.0352726,
+      "project_usd": 576.1831172,
+      "remaining_usd": 38.6515724,
+      "run_reserved_usd": 0.313155,
+      "project_reserved_usd": 0.313155
+    }
   }
 ]
