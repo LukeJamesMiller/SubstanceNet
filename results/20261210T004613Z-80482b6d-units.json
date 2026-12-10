@@ -346,5 +346,38 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 11,
+    "completed_utc": "2026-12-10T01:08:28.813795+00:00",
+    "status": "continue",
+    "work_category": "integration",
+    "source_rows": [
+      28
+    ],
+    "detail": "Published two HRSA health center site inventories recovered through the Internet Archive under Q-041: 15,022 sites as of March 17, 2021, and 18,640 as of November 16, 2025. Both originals and all three derived tables matched their recorded sizes and SHA-256 hashes. The snapshot now contains files for 51 of 55 selected sources. Q-041 is closed; other historical site inventories remain agent work.",
+    "elapsed_seconds": 108.914,
+    "api_calls": 13,
+    "model_cost_usd": 1.66051,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 500.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 14.684164,
+      "project_usd": 425.8134796,
+      "remaining_usd": 74.1865204,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

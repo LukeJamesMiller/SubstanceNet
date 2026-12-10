@@ -94,22 +94,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T004613Z-80482b6d
-- **Updated (UTC):** 2026-12-10T01:06:37.852287+00:00
-- **Completed work units:** 10
+- **Updated (UTC):** 2026-12-10T01:08:28.813795+00:00
+- **Completed work units:** 11
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 10 includes this checkpoint. Earlier publication operations: 13.
+- **Ordinary work published:** The normal checked publication for unit 11 includes this checkpoint. Earlier publication operations: 15.
 - **Run report path:** results/20261210T004613Z-80482b6d.md
-- **Run API estimate:** $13.023654
-- **Project API estimate:** $424.152970
+- **Run API estimate:** $14.684164
+- **Project API estimate:** $425.813480
 
 **Reason**
 
-The corrected push succeeded at commit ec26d7b2. The merge preserved both the five-source closure work and Luke’s concurrent Q-041 ruling without rewriting history. Post-merge checks passed for all five inventories, all 255 recorded digest references, and the coverage and collection-state counts. No data files changed. Q-041 authorizes publication of the two recovered HRSA files; they are not yet registered in the snapshot.
+Published two HRSA health center site inventories recovered through the Internet Archive under Q-041: 15,022 sites as of March 17, 2021, and 18,640 as of November 16, 2025. Both originals and all three derived tables matched their recorded sizes and SHA-256 hashes. The snapshot now contains files for 51 of 55 selected sources. Q-041 is closed; other historical site inventories remain agent work.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $75.847030.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $74.186520.
 
 **Next action**
 
-Register the two verified HRSA originals and their derived tables under Q-041, retaining the HRSA notice and citing the Internet Archive as the recovery route.
+Review and integrate completed production batches. For row 28, verify the published files before reclaiming redundant staging copies, then pursue archive leads for missing observation dates.
 
 <!-- substancenet-supervisor-status:end -->
