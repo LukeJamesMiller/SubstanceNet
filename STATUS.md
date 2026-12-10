@@ -100,22 +100,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T004613Z-80482b6d
-- **Updated (UTC):** 2026-12-10T01:14:50.988255+00:00
-- **Completed work units:** 15
+- **Updated (UTC):** 2026-12-10T01:17:24.517244+00:00
+- **Completed work units:** 16
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 15 includes this checkpoint. Earlier publication operations: 19.
+- **Ordinary work published:** The normal checked publication for unit 16 includes this checkpoint. Earlier publication operations: 20.
 - **Run report path:** results/20261210T004613Z-80482b6d.md
-- **Run API estimate:** $19.104814
-- **Project API estimate:** $430.234130
+- **Run API estimate:** $20.796180
+- **Project API estimate:** $431.925496
 
 **Reason**
 
-Closed row 22, DEA ARCOS, as Complete with limitations. All nine 2017–2025 annual volumes are present. Across the snapshot, 16 original PDFs support 66 reconstructed report tables. DEA omitted buprenorphine from the 2024 and 2025 reports; those quantities remain absent, not zero. Row 11 remains In progress while a worker investigates successor modeled county overdose estimates for 2022–2025. No owner action is required.
+Registered the national 2025 Q4 HUD-USPS ZIP-to-county crosswalk: 54,571 relationships for 39,494 ZIP codes. Offline validation preserved eight two-character geographic identifiers exactly as HUD published them. The source index verified all 11 paths. A paced production job was submitted for the other 35 study quarters; those quarters are not counted as collected.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $69.765870.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $68.074504.
 
 **Next action**
 
-Review completed production batches and priority-source investigations. For row 11, verify any successor’s methodology, geography and period before counting it toward coverage.
+Review and integrate the 16 finished 2017 QCEW partitions while the HUD batch runs. Then validate the historical HUD responses and reconstruct their native ratio fields.
 
 <!-- substancenet-supervisor-status:end -->
