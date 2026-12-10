@@ -1448,5 +1448,38 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 44,
+    "completed_utc": "2026-12-10T02:53:22.885363+00:00",
+    "status": "continue",
+    "work_category": "integration",
+    "source_rows": [
+      47
+    ],
+    "detail": "Registered the 2012\u20132016 ACS estimates and margins of error for all 148 counties and municipios in Alabama, Delaware and Puerto Rico. All 366 sequence pairs reconstructed, and every geographic identifier matched the 2016 Census county list. Commit d3eb624f preserves the tables, dictionary, parsers and verification receipts. Another ten jurisdictions are queued; their results are not counted.",
+    "elapsed_seconds": 140.153,
+    "api_calls": 18,
+    "model_cost_usd": 1.1789743,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 500.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 49.154042,
+      "project_usd": 484.6742645,
+      "remaining_usd": 15.325735500000008,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

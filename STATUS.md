@@ -115,22 +115,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T013227Z-766e1203
-- **Updated (UTC):** 2026-12-10T02:50:04.844166+00:00
-- **Completed work units:** 43
+- **Updated (UTC):** 2026-12-10T02:53:22.885363+00:00
+- **Completed work units:** 44
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 43 includes this checkpoint. Earlier publication operations: 44.
+- **Ordinary work published:** The normal checked publication for unit 44 includes this checkpoint. Earlier publication operations: 45.
 - **Run report path:** results/20261210T013227Z-766e1203.md
-- **Run API estimate:** $47.975068
-- **Project API estimate:** $483.495290
+- **Run API estimate:** $49.154042
+- **Project API estimate:** $484.674264
 
 **Reason**
 
-Registered all four quarters of the 2025 BLS Quarterly Census of Employment and Wages in commit 020cc1ea. The 58 verified Parquet partitions reconstruct all 14,639,988 records and 688,079,436 native fields from 4,451 source CSVs. All eight registered annual archives are now parsed; the 2023 original remains missing. Dispatched the 2012–2016 ACS county parser for Delaware and Puerto Rico. Its outputs are not yet counted.
+Registered the 2012–2016 ACS estimates and margins of error for all 148 counties and municipios in Alabama, Delaware and Puerto Rico. All 366 sequence pairs reconstructed, and every geographic identifier matched the 2016 Census county list. Commit d3eb624f preserves the tables, dictionary, parsers and verification receipts. Another ten jurisdictions are queued; their results are not counted.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $16.504710.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $15.325736.
 
 **Next action**
 
-Review and register the completed Alabama ACS county tables, then check the Delaware and Puerto Rico pilot against its source receipts.
+Review completed production outputs as they arrive. For ACS, verify and register the ten-jurisdiction batch before counting it toward the 5,978 remaining sequence pairs.
 
 <!-- substancenet-supervisor-status:end -->
