@@ -126,6 +126,10 @@ For row 29 ([Q-032](../QUESTIONS.md#q-032-ruled)): If selected, publish the unch
 
 For row 50 ([Q-033](../QUESTIONS.md#q-033-ruled)): If selected, publish unchanged historical FCC Form 477 fixed broadband deployment originals as public GitHub Release assets. Split oversized files losslessly. Keep source and asset addresses, sizes, hashes and reassembly instructions in Git. This does not establish access or rights to the later Broadband Data Collection files.
 
+Under [Q-042](../QUESTIONS.md#q-042-ruled), Luke accepts the Internet Archive agreement for row 10. Test the December 7, 2022 capture of the CDC CSV for the 36 missing ending months.
+
+Under [Q-043](../QUESTIONS.md#q-043-ruled), Luke accepts the Internet Archive agreement for row 27 for this research use. Test the indexed HRSA listings starting with the two September 2024 PDF captures. Register only verified publisher observations under Q-016.
+
 ### 2.4 Test fetch
 
 - A test fetch is the smallest real request that proves a route returns the data. One file is enough. One API call for one county and one period is enough.
