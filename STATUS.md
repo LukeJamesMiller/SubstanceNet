@@ -138,22 +138,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T035626Z-e35f6cf5
-- **Updated (UTC):** 2026-12-10T04:23:34.601661+00:00
-- **Completed work units:** 10
+- **Updated (UTC):** 2026-12-10T04:24:49.052948+00:00
+- **Completed work units:** 11
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 10 includes this checkpoint. Earlier publication operations: 10.
+- **Ordinary work published:** The normal checked publication for unit 11 includes this checkpoint. Earlier publication operations: 11.
 - **Run report path:** results/20261210T035626Z-e35f6cf5.md
-- **Run API estimate:** $14.759032
-- **Project API estimate:** $529.906876
+- **Run API estimate:** $16.154872
+- **Project API estimate:** $531.302717
 
 **Reason**
 
-Registered two HRSA health center site inventories: 16,773 sites on March 22, 2023, and 17,798 on May 31, 2024. All 61 native site fields and both data dictionaries reconstructed without value changes. All 24 files in the updated row 28 index passed verification. Commit: 37bf59eb. Five inventory dates are now verified across 2021–2025; they do not establish continuous coverage. No action is required from Luke.
+Registered four public CMS iQIES originals for Q1 2024 and Q1–Q3 2025: 182,925,521 bytes and 176,766 native address records in eight derived parts. All 28 integration paths passed pre-copy and post-copy checks. Q2 2024 remains on a private draft: its size and digest match the original, but GitHub replaced spaces in the asset name with periods. Q3 and Q4 2024 remain staged locally. No owner action is required.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $85.240968.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $83.845128.
 
 **Next action**
 
-Screen the remaining historical leads for 2017–2020 HRSA site inventories. Review the finished HIDTA search and incoming production results, including the FBI parser repair and CMS release checks.
+Review the filename-mapping fix, resume the existing Q2 2024 draft without reuploading, and publish the two remaining staged quarters after verification. Continue independent production meanwhile.
 
 <!-- substancenet-supervisor-status:end -->
