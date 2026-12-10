@@ -122,22 +122,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T030948Z-cddc94dc
-- **Updated (UTC):** 2026-12-10T03:41:45.823586+00:00
-- **Completed work units:** 12
+- **Updated (UTC):** 2026-12-10T03:42:40.396279+00:00
+- **Completed work units:** 13
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 12 includes this checkpoint. Earlier publication operations: 14.
+- **Ordinary work published:** The normal checked publication for unit 13 includes this checkpoint. Earlier publication operations: 15.
 - **Run report path:** results/20261210T030948Z-cddc94dc.md
-- **Run API estimate:** $16.573549
-- **Project API estimate:** $505.322908
+- **Run API estimate:** $17.658011
+- **Project API estimate:** $506.407370
 
 **Reason**
 
-Verified 33 receipts for row 43. HUD’s selector identifies a 2016–2020 county ZIP, and an archived header reports 16,737,383 bytes. No ZIP was downloaded or validated. The 3,221 existing county features remain undated. Published Q-044 for Luke’s decision on the archive agreement; it blocks only this retrieval. The offline CDC WONDER review returned 24 exports ready for coordinator registration.
+Registered 24 CDC WONDER exports containing 150,816 county-month records. Monthly synthetic opioid deaths other than methadone now cover January 2018 through December 2025; 2025 is provisional. All 43,934 suppressed counts and 101,356 explicit zeros in this batch were preserved. Row 9 has 456 registered exports and 75 pending jobs. Dispatched the first 24 monthly cocaine export jobs and an independent review of four Eviction Tracking System files. Neither dispatch is counted as completed collection.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $83.133396.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $82.341989.
 
 **Next action**
 
-Register the 24 CDC WONDER exports for 2022–2025, then review the staged CMS, CDC AtlasPlus, FBI and LEHD results while independent production continues.
+Review and register the staged CDC AtlasPlus county HIV package, then integrate the completed CMS, FBI and LEHD batches while private production continues.
 
 <!-- substancenet-supervisor-status:end -->
