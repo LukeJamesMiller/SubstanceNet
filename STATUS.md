@@ -5,6 +5,9 @@
 Of 55 selected sources, **15 are Complete, 24 Complete with limitations, 15 In progress, 1 Blocked and 0 Not started**. The [source progress table](collection_records/PROGRESS.md) identifies remaining work and responsibility for every source. The snapshot covers 53 sources, including nine Drive-hosted originals for row 34 and nine for row 35. Other staged or partial acquisitions are not snapshot files. GitHub Releases hold three ACS 2012–2016 originals in six assets, eight Medicare Part D prescriber originals, three CMS Provider of Services originals and all 1,800 inventoried LEHD originals for 2017–2019.
 
 ## Action required from Luke
+
+**Row 43, HUD Comprehensive Housing Affordability Strategy:** Decide [Q-044](QUESTIONS.md#q-044-open) on the Internet Archive access agreement. Five HUD county ZIP header requests returned empty HTTP 202 responses. The [archived 2016–2020 ZIP header](collection_records/hud-chas/archive-recovery/HANDOFF.md) returned HTTP 200. No payload was retrieved. Only Wayback retrieval waits on this decision.
+
 Rows 10 and 27 require no owner action. Luke accepted the source-specific Internet Archive agreements in [Q-042](QUESTIONS.md#q-042-ruled) and [Q-043](QUESTIONS.md#q-043-ruled). Test the December 2022 CDC capture and the two September 2024 HRSA PDFs. No historical observations have been added by these decisions.
 
 **Row 28, HRSA health center sites:** No action required. Luke accepted the archive access conditions in [Q-041](QUESTIONS.md#q-041-ruled). Three verified originals and five derived tables are registered. The sidecars cite the Internet Archive as the recovery route.
