@@ -1,0 +1,18 @@
+Sitemap: https://geoplatform.gov/sitemap-index.xml
+
+# Define access-restrictions for robots/spiders
+# http://www.robotstxt.org/wc/norobots.html
+
+User-agent: *
+Disallow: /search
+Disallow: /login
+
+# Add Googlebot-specific syntax extension to exclude forms
+# that are repeated for each piece of content in the site
+# the wildcard is only supported by Googlebot
+# http://www.google.com/support/webmasters/bin/answer.py?answer=40367&ctx=sibling
+
+User-Agent: Googlebot
+Disallow: /*login
+Disallow: /*search
+Disallow: /*edit
