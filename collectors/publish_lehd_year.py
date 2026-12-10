@@ -1,6 +1,8 @@
 """Publish a fully staged LEHD workplace year and register unchanged external originals."""
 import argparse
 import json
+import os
+from pathlib import Path
 from urllib.request import Request, urlopen
 
 from index_changed_source import index
@@ -18,7 +20,11 @@ def publish_year(snapshot, end_month, year):
     assert snapshot == FIRST_SNAPSHOT and end_month == END_MONTH
     inventory = transfer.release_groups(transfer.source_assets(), snapshot)[year]
     expected = {entry['filename']: entry for entry in inventory}
-    receipt = json.loads((REPORT / 'release-drafts' / snapshot / (year + '.json')).read_text())
+    receipt_path = REPORT / 'release-drafts' / snapshot / (year + '.json')
+    if year == '2019':
+        receipt_path = REPORT / 'drafts' / 'release-draft-2019.json'
+    receipt = json.loads(receipt_path.read_text())
+    assert receipt['tag'] == inventory[0]['release_tag']
     records = {}
     for group in sorted((REPORT / snapshot).glob(f'*-{year}.json')):
         for record in json.loads(group.read_text()):
@@ -49,10 +55,16 @@ def publish_year(snapshot, end_month, year):
     for name, asset in assets.items():
         transfer.check_remote(asset, records[name], records[name]['planned_asset_url'])
     root = ROOT / 'snapshots' / snapshot
-    destination = root / ROW
+    # Private production writes candidate sidecars only. The coordinator indexes them.
+    private_root = os.environ.get('SUBSTANCENET_JOB_DIR')
+    destination = Path(private_root).resolve() / ROW if private_root else root / ROW
+    if private_root:
+        assert not destination.is_relative_to(ROOT)
     destination.mkdir(exist_ok=True)
     path = destination / MANIFEST
-    if path.exists():
+    if private_root:
+        manifest = {'files': {}, 'external_originals': {}}
+    elif path.exists():
         manifest = json.loads(path.read_text())
     else:
         top = json.loads((root / MANIFEST).read_text())
@@ -68,7 +80,8 @@ def publish_year(snapshot, end_month, year):
         manifest['files'][sidecar.name] = transfer.file_digest(sidecar)
         manifest['external_originals'][name] = {key: record[key] for key in EXTERNAL_KEYS}
     atomic_json(path, manifest)
-    index(snapshot, ROW)
+    if not private_root:
+        index(snapshot, ROW)
     print('Public release:', public['html_url'], len(records), 'assets')
 
 
