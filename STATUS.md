@@ -121,22 +121,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T030948Z-cddc94dc
-- **Updated (UTC):** 2026-12-10T03:26:27.363528+00:00
-- **Completed work units:** 9
+- **Updated (UTC):** 2026-12-10T03:28:49.053684+00:00
+- **Completed work units:** 10
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 9 includes this checkpoint. Earlier publication operations: 9.
+- **Ordinary work published:** The normal checked publication for unit 10 includes this checkpoint. Earlier publication operations: 10.
 - **Run report path:** results/20261210T030948Z-cddc94dc.md
-- **Run API estimate:** $10.947573
-- **Project API estimate:** $499.696932
+- **Run API estimate:** $12.293148
+- **Project API estimate:** $501.042507
 
 **Reason**
 
-Prepared a private collector for seven missing CMS iQIES extracts: Q4 2023, all four quarters of 2024, and Q1 and Q3 2025. Offline preflight verified the publisher URLs, reporting intervals and advertised sizes for all seven files (223,624,584 bytes total). No files were downloaded or parsed in this unit. The separate throttled QIES hospital file was not requested. Committed as 3fc5ee68.
+Registered the January 21, 2022 HRSA health center workbook and reconstructed all 66 fields for 15,767 sites, plus its 67-row dictionary. The April 2022 CSV ended early despite HTTP 200; no April observations were registered. Row 28 now has three verified site inventories. No action is required from Luke.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $89.052427.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $87.706852.
 
 **Next action**
 
-Review completed private jobs and dispatch the seven-quarter iQIES batch when a production command slot becomes available. No action is required from Luke.
+Review finished production jobs and test the indexed 2023 and 2024 HRSA captures. Verify each file’s internal warehouse date before registering it.
 
 <!-- substancenet-supervisor-status:end -->

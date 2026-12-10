@@ -296,5 +296,38 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 10,
+    "completed_utc": "2026-12-10T03:28:49.053684+00:00",
+    "status": "continue",
+    "work_category": "mixed",
+    "source_rows": [
+      28
+    ],
+    "detail": "Registered the January 21, 2022 HRSA health center workbook and reconstructed all 66 fields for 15,767 sites, plus its 67-row dictionary. The April 2022 CSV ended early despite HTTP 200; no April observations were registered. Row 28 now has three verified site inventories. No action is required from Luke.",
+    "elapsed_seconds": 139.361,
+    "api_calls": 17,
+    "model_cost_usd": 1.3455753,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 650.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 12.2931481,
+      "project_usd": 501.0425071,
+      "remaining_usd": 87.7068519,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
