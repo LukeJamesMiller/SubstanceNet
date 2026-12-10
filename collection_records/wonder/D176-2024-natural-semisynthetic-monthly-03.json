@@ -1,0 +1,81 @@
+{
+  "attempt_id": "D176-2024-natural-semisynthetic-monthly-03-5b812a72bb834020bc6c0d33ac369604",
+  "job": {
+    "job_id": "D176-2024-natural-semisynthetic-monthly-03",
+    "database": "D176",
+    "outcome": "natural-semisynthetic",
+    "underlying": "D1,D2,D3,D4",
+    "multiple_cause": [
+      "T40.2"
+    ],
+    "group_induced_parent": false,
+    "frequency": "monthly",
+    "start": "2024-03",
+    "end": "2024-04",
+    "measures": [
+      "Deaths"
+    ],
+    "release_status": "final"
+  },
+  "collector_commit": "692c8af1776201a81f9389941488d7e9188d0042",
+  "address": "https://wonder.cdc.gov/mcd-icd10-provisional.html",
+  "utc": "2026-12-10T01:06:22.825299+00:00",
+  "stage": "validated export",
+  "chromium": "141.0.7390.37",
+  "entry_timeout_ms": 180000,
+  "http_status": 200,
+  "destination_path": "/mcd-icd10-provisional.html",
+  "title": "Provisional Mortality Statistics, 2018 through Last Week Request",
+  "rendered_dom_sha256": "0e69770254d1c9370e25356e073b8473058ed86916a37e8f80a1990196ed46f0",
+  "form_count": 2,
+  "control_count": 20,
+  "agreement_sha256": "6536a889dcc8939a7df1c9181d352fc7b1238bf2b4be58ee7ad55eadb98d7171",
+  "clicked_utc": "2026-12-10T01:06:24.279824+00:00",
+  "agreement_reply_status": 200,
+  "agreement_reply_title": "Provisional Mortality Statistics, 2018 through Last Week Request Form",
+  "request_controls": 304,
+  "controls": {
+    "B_1": "D176.V9-level2",
+    "B_2": "D176.V1-level2",
+    "B_3": "*None*",
+    "F_D176.V1": [
+      "2024/03",
+      "2024/04"
+    ],
+    "F_D176.V25": [
+      "D1",
+      "D2",
+      "D3",
+      "D4"
+    ],
+    "O_export-format": "tsv",
+    "O_mcd": "D176.V13",
+    "V_D176.V13": "T40.2",
+    "O_show_zeros": true,
+    "O_show_suppressed": true,
+    "O_change_action-Send-Export Results": true,
+    "O_show_totals": false,
+    "O_ucd": "D176.V25"
+  },
+  "query_http_status": 200,
+  "query_content_type": "text/html;charset=ISO-8859-1",
+  "downloaded_utc": "2026-12-10T01:06:34.868185+00:00",
+  "suggested_filename": "Provisional Mortality Statistics, 2018 through Last Week.tsv",
+  "file_name": "D176-2024-natural-semisynthetic-monthly-03.tsv",
+  "file_bytes": 734917,
+  "sha256": "471e01804fee2b09588e232e30ff4f48c749fa03e779e526eb1d03a926e1fca4",
+  "rows": 6284,
+  "columns": [
+    "Notes",
+    "Residence County (without Puerto Rico)",
+    "Residence County (without Puerto Rico) Code",
+    "Month",
+    "Month Code",
+    "Deaths",
+    "Population",
+    "Crude Rate",
+    "Crude Rate Lower 95% Confidence Interval",
+    "Crude Rate Upper 95% Confidence Interval"
+  ],
+  "counties": 3142
+}
