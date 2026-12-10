@@ -90,22 +90,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T004613Z-80482b6d
-- **Updated (UTC):** 2026-12-10T01:03:19.467279+00:00
-- **Completed work units:** 8
+- **Updated (UTC):** 2026-12-10T01:04:13.269558+00:00
+- **Completed work units:** 9
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 8 includes this checkpoint. Earlier publication operations: 9.
+- **Ordinary work published:** The normal checked publication for unit 9 includes this checkpoint. Earlier publication operations: 10.
 - **Run report path:** results/20261210T004613Z-80482b6d.md
-- **Run API estimate:** $10.532830
-- **Project API estimate:** $421.662145
+- **Run API estimate:** $11.431263
+- **Project API estimate:** $422.560578
 
 **Reason**
 
-Verified both historical HRSA originals and reconstructed every native field for 15,022 March 2021 site records and 18,640 November 2025 site records, plus all 67 workbook dictionary entries. The files remain private pending Luke’s ruling on the Internet Archive indemnification condition in Q-041. No manual transfer is needed.
+Closed row 2, Census county population estimates, as Complete with limitations in commit 2ae14e63. The inventory accounts for 330 originals and 596 derived files. County totals and joint demographic estimates cover July of every year from 2017 through 2025. Publisher release notes establish Vintage 2015 as the pre-2017 release for both series. Earlier standalone age detail and Puerto Rico joint race and Hispanic-origin detail remain unverified. The progress table reconciles to 55 selected sources: 15 Complete, 8 Complete with limitations, 31 In progress and 1 Blocked. No new owner action is required.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $78.337855.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $77.439422.
 
 **Next action**
 
-Review completed private production jobs and continue independent collection. Other authorized historical recovery routes remain available while Q-041 is open.
+Review completed private production batches as they finish. A row 47 worker has been dispatched to inspect the rejected 2016 ACS archive member without redownloading the original.
 
 <!-- substancenet-supervisor-status:end -->
