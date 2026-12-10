@@ -102,22 +102,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T013227Z-766e1203
-- **Updated (UTC):** 2026-12-10T01:51:53.412687+00:00
-- **Completed work units:** 11
+- **Updated (UTC):** 2026-12-10T01:54:56.692005+00:00
+- **Completed work units:** 12
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 11 includes this checkpoint. Earlier publication operations: 10.
+- **Ordinary work published:** The normal checked publication for unit 12 includes this checkpoint. Earlier publication operations: 11.
 - **Run report path:** results/20261210T013227Z-766e1203.md
-- **Run API estimate:** $13.644165
-- **Project API estimate:** $449.164388
+- **Run API estimate:** $14.840299
+- **Project API estimate:** $450.360522
 
 **Reason**
 
-Registered 24 HUD originals and their receipts. Row 4 now has 25 of 36 study quarters reconstructed: 2017 Q1–2022 Q4 and 2025 Q4. The tables preserve 1,347,771 ZIP-to-partner relationships, including source-released zeros and two-character partner identifiers. The affected-source check verified all 86 snapshot files. No owner action is required.
+Registered 16 BLS employment and wages partitions containing 3,908,408 source records. All 4,427 members of the 2017 archive now reconstruct, and 580 of 4,428 members of 2018 are registered. Member order, record counts, flag totals and file hashes passed verification. Separately dispatched the offline review of 18 CDC WONDER exports and retrieval of 11 missing HUD quarters; neither batch is counted as registered.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $50.835612.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $49.639478.
 
 **Next action**
 
-Integrate the completed row 35 BLS employment partitions. When a production slot opens, collect the 11 missing HUD quarters from 2023 Q1 through 2025 Q3 using the paced national API route.
+Review and register the CDC WONDER and HUD results as they finish. Resume BLS parsing at 2018 member offset 580 and reconcile the six ACS draft assets before publication.
 
 <!-- substancenet-supervisor-status:end -->

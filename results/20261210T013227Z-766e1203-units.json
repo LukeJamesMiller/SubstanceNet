@@ -369,5 +369,40 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 12,
+    "completed_utc": "2026-12-10T01:54:56.692005+00:00",
+    "status": "continue",
+    "work_category": "integration",
+    "source_rows": [
+      35,
+      9,
+      4
+    ],
+    "detail": "Registered 16 BLS employment and wages partitions containing 3,908,408 source records. All 4,427 members of the 2017 archive now reconstruct, and 580 of 4,428 members of 2018 are registered. Member order, record counts, flag totals and file hashes passed verification. Separately dispatched the offline review of 18 CDC WONDER exports and retrieval of 11 missing HUD quarters; neither batch is counted as registered.",
+    "elapsed_seconds": 147.573,
+    "api_calls": 30,
+    "model_cost_usd": 1.1961337,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 500.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 14.8402991,
+      "project_usd": 450.3605216,
+      "remaining_usd": 49.63947839999997,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
