@@ -80,22 +80,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261209T232920Z-5be5a609
-- **Updated (UTC):** 2026-12-10T00:21:23.573855+00:00
-- **Completed work units:** 14
+- **Updated (UTC):** 2026-12-10T00:24:42.655180+00:00
+- **Completed work units:** 15
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 14 includes this checkpoint. Earlier publication operations: 17.
+- **Ordinary work published:** The normal checked publication for unit 15 includes this checkpoint. Earlier publication operations: 18.
 - **Run report path:** results/20261209T232920Z-5be5a609.md
-- **Run API estimate:** $27.792360
-- **Project API estimate:** $401.956996
+- **Run API estimate:** $29.644876
+- **Project API estimate:** $403.809512
 
 **Reason**
 
-Registered the Census Bureau’s April 1, 2020 population estimate for 51 state-level and 3,143 county-level records. All 44,716 derived cells reconstructed, including two native X markers. Verified seven payload hashes against both manifests. The 2019 LEHD draft now holds 156 of 600 verified originals totaling 899,536,359 bytes; none are public yet. The 2016 ACS validator rejected an unexpected archive member, so release-part preparation remains pending. Committed as dc253d35.
+Registered the 2020 Medicare Part D prescriber address table. All 1,255,175 records and 84 fields reconstructed byte-for-byte; the publisher original remains staged for Release publication. Registered six final CDC WONDER exports covering all 37,704 county-months of 2018 for natural and semisynthetic opioids. The mortality snapshot now contains 318 of 411 planned exports. Verified 180 of 600 originals on the unpublished 2019 LEHD draft. The interrupted HRSA shortage-area investigation produced dated leads but no verified historical original. No owner action is required.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $72.207640.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $70.355124.
 
 **Next action**
 
-Integrate the completed 2020 Medicare Part D prescriber derivation. Continue CDC WONDER collection and LEHD draft uploads while the FBI broker collection and ACS archive diagnosis run privately.
+Review the 2021–2024 Medicare acquisition receipts and the pending HRSA and ACS handoffs. Continue the paced CDC WONDER and LEHD batches without duplicating active jobs.
 
 <!-- substancenet-supervisor-status:end -->

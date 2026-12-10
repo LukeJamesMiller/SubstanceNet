@@ -493,5 +493,42 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 15,
+    "completed_utc": "2026-12-10T00:24:42.655180+00:00",
+    "status": "continue",
+    "work_category": "mixed",
+    "source_rows": [
+      9,
+      18,
+      27,
+      28,
+      56
+    ],
+    "detail": "Registered the 2020 Medicare Part D prescriber address table. All 1,255,175 records and 84 fields reconstructed byte-for-byte; the publisher original remains staged for Release publication. Registered six final CDC WONDER exports covering all 37,704 county-months of 2018 for natural and semisynthetic opioids. The mortality snapshot now contains 318 of 411 planned exports. Verified 180 of 600 originals on the unpublished 2019 LEHD draft. The interrupted HRSA shortage-area investigation produced dated leads but no verified historical original. No owner action is required.",
+    "elapsed_seconds": 193.128,
+    "api_calls": 25,
+    "model_cost_usd": 1.8525161,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 500.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 29.6448763,
+      "project_usd": 403.8095117,
+      "remaining_usd": 70.35512370000001,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
