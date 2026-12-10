@@ -117,22 +117,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T030948Z-cddc94dc
-- **Updated (UTC):** 2026-12-10T03:11:28.084480+00:00
-- **Completed work units:** 1
+- **Updated (UTC):** 2026-12-10T03:13:46.486790+00:00
+- **Completed work units:** 2
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 1 includes this checkpoint. Earlier publication operations: 0.
+- **Ordinary work published:** The normal checked publication for unit 2 includes this checkpoint. Earlier publication operations: 1.
 - **Run report path:** results/20261210T030948Z-cddc94dc.md
-- **Run API estimate:** $1.799682
-- **Project API estimate:** $490.549041
+- **Run API estimate:** $3.276137
+- **Project API estimate:** $492.025496
 
 **Reason**
 
-Resolved the startup merge without changing owner controls or rulings. Registered 24 CDC WONDER exports covering monthly synthetic opioid deaths other than methadone from January 2018 through December 2021. All 150,816 county-month rows retain CDC’s released values, including 37,323 suppressed cells and 108,657 explicit zeros. Row 9 now has 432 of 491 jobs registered. Recovered receipts for 83 additional 2020 LEHD draft assets, bringing the verified draft to 371 of 600; none is counted as public. Committed the batch at 54262ab3.
+Registered the publisher’s Providence monthly eviction filings CSV. Its byte count, Git blob identity, SHA-256 and 11,972 unique geography-month records passed validation. Of those records, 10,512 fall within January 2020–December 2025. The original retains all later months and all 82 `sealed` location labels. These are local observations, not national county estimates. No action is required from Luke.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $97.505858.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $96.723863.
 
 **Next action**
 
-Review the resumed 2022–2025 WONDER collection, 2020 LEHD uploads and 2012–2016 ACS parsing. Integrate each verified batch without waiting for unrelated jobs.
+Build and verify the Providence derived table. Inspect the four additional county-labeled publisher files for actual geography, periods and overlap before registering them.
 
 <!-- substancenet-supervisor-status:end -->

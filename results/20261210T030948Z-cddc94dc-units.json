@@ -32,5 +32,38 @@
       "run_reserved_usd": 0.6944600000000001,
       "project_reserved_usd": 0.6944600000000001
     }
+  },
+  {
+    "unit": 2,
+    "completed_utc": "2026-12-10T03:13:46.486790+00:00",
+    "status": "continue",
+    "work_category": "collection",
+    "source_rows": [
+      45
+    ],
+    "detail": "Registered the publisher\u2019s Providence monthly eviction filings CSV. Its byte count, Git blob identity, SHA-256 and 11,972 unique geography-month records passed validation. Of those records, 10,512 fall within January 2020\u2013December 2025. The original retains all later months and all 82 `sealed` location labels. These are local observations, not national county estimates. No action is required from Luke.",
+    "elapsed_seconds": 129.485,
+    "api_calls": 16,
+    "model_cost_usd": 1.4580471,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 650.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 3.2761367999999997,
+      "project_usd": 492.0254958,
+      "remaining_usd": 96.7238632,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
