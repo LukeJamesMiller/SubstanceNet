@@ -106,22 +106,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T013227Z-766e1203
-- **Updated (UTC):** 2026-12-10T02:13:39.056580+00:00
-- **Completed work units:** 21
+- **Updated (UTC):** 2026-12-10T02:14:34.302725+00:00
+- **Completed work units:** 22
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 21 includes this checkpoint. Earlier publication operations: 21.
+- **Ordinary work published:** The normal checked publication for unit 22 includes this checkpoint. Earlier publication operations: 22.
 - **Run report path:** results/20261210T013227Z-766e1203.md
-- **Run API estimate:** $25.830370
-- **Project API estimate:** $461.350592
+- **Run API estimate:** $26.823733
+- **Project API estimate:** $462.343955
 
 **Reason**
 
-Row 46: Registered the 2024 Vermont FBI incident archive without another download. All six native fields reconstructed for all 1,504 suspected-drug records from 66 reporting agencies. The 340 quantities with no reported unit remain unchanged. All 28 row 46 inventory entries passed verification. Row 18: Dispatched the single authorized retry for the 2019 Medicare Part D prescriber file; collection is not yet verified.
+Registered 16 verified 2018 BLS Quarterly Census of Employment and Wages partitions. They add 4,159,724 records from 1,253 consecutive archive members, with 1,039,931 records in each quarter. Member order, counts, disclosure flags and file hashes passed the batch checks. The 2018 snapshot now covers 1,833 of 4,428 members. No owner action is required.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $38.649408.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $37.267090.
 
 **Next action**
 
-Review and register the 16 completed 2018 BLS partitions. Check the row 18 transfer receipt before making another CMS request.
+Resume 2018 at member offset 1,833 using lossless wide Parquet when a production slot opens. Verify publication before reclaiming the duplicate private partition files.
 
 <!-- substancenet-supervisor-status:end -->

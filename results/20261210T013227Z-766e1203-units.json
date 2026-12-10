@@ -709,5 +709,38 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 22,
+    "completed_utc": "2026-12-10T02:14:34.302725+00:00",
+    "status": "continue",
+    "work_category": "integration",
+    "source_rows": [
+      35
+    ],
+    "detail": "Registered 16 verified 2018 BLS Quarterly Census of Employment and Wages partitions. They add 4,159,724 records from 1,253 consecutive archive members, with 1,039,931 records in each quarter. Member order, counts, disclosure flags and file hashes passed the batch checks. The 2018 snapshot now covers 1,833 of 4,428 members. No owner action is required.",
+    "elapsed_seconds": 51.804,
+    "api_calls": 13,
+    "model_cost_usd": 0.9933632,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 500.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 26.823733,
+      "project_usd": 462.3439555,
+      "remaining_usd": 37.267089500000004,
+      "run_reserved_usd": 0.388955,
+      "project_reserved_usd": 0.388955
+    }
   }
 ]
