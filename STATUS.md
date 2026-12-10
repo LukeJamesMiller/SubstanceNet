@@ -98,24 +98,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 <!-- substancenet-supervisor-status:start -->
 ## Supervisor Status
 
-- **State:** running
+- **State:** failed
 - **Run:** 20261210T004613Z-80482b6d
-- **Updated (UTC):** 2026-12-10T01:17:24.517244+00:00
+- **Updated (UTC):** 2026-12-10T01:21:59.334880+00:00
 - **Completed work units:** 16
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 16 includes this checkpoint. Earlier publication operations: 20.
+- **Ordinary work published:** 21 project publication operation(s) completed. Unfinished changes, if any, remain local.
 - **Run report path:** results/20261210T004613Z-80482b6d.md
-- **Run API estimate:** $20.796180
-- **Project API estimate:** $431.925496
+- **Run API estimate:** $22.284690
+- **Project API estimate:** $433.414005
 
 **Reason**
 
-Registered the national 2025 Q4 HUD-USPS ZIP-to-county crosswalk: 54,571 relationships for 39,494 ZIP codes. Offline validation preserved eight two-character geographic identifiers exactly as HUD published them. The source index verified all 11 paths. A paced production job was submitted for the other 35 study quarters; those quarters are not counted as collected.
-
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $68.074504.
+TimeoutExpired: Command '['git', '-C', '/home/substancenet/SubstanceNet', 'push', 'origin', 'HEAD:main']' timed out after 180 seconds
 
 **Next action**
 
-Review and integrate the 16 finished 2017 QCEW partitions while the HUD batch runs. Then validate the historical HUD responses and reconstruct their native ratio fields.
+Resolve or explicitly override the reported blocker, then rerun with --resume-incomplete.
 
 <!-- substancenet-supervisor-status:end -->
