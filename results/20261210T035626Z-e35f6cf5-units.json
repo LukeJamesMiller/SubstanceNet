@@ -1647,5 +1647,40 @@
       "run_reserved_usd": 0.4544,
       "project_reserved_usd": 0.4544
     }
+  },
+  {
+    "unit": 50,
+    "completed_utc": "2026-12-10T05:38:43.279851+00:00",
+    "status": "continue",
+    "work_category": "mixed",
+    "source_rows": [
+      29,
+      40,
+      46
+    ],
+    "detail": "Registered the FY 2025 HUD Fair Market Rents workbook. All 66,740 worksheet cells reconstructed, including 23,820 rent amounts. Row 40 is Complete with limitations: all ten national base schedules covering the study period are registered, but standard fiscal dates do not establish local implementation dates. Four CMS Provider of Services draft uploads were queued. Six FBI incident archives remain staged and unregistered after the parser rejected an unexpected Delaware property-table schema. No action is required from Luke.",
+    "elapsed_seconds": 83.932,
+    "api_calls": 18,
+    "model_cost_usd": 1.5568456,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 650.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 65.635542,
+      "project_usd": 580.7833866,
+      "remaining_usd": 34.106153,
+      "run_reserved_usd": 0.258305,
+      "project_reserved_usd": 0.258305
+    }
   }
 ]

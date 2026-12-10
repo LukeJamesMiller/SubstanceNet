@@ -144,22 +144,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T035626Z-e35f6cf5
-- **Updated (UTC):** 2026-12-10T05:37:12.679008+00:00
-- **Completed work units:** 49
+- **Updated (UTC):** 2026-12-10T05:38:43.279851+00:00
+- **Completed work units:** 50
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 49 includes this checkpoint. Earlier publication operations: 49.
+- **Ordinary work published:** The normal checked publication for unit 50 includes this checkpoint. Earlier publication operations: 50.
 - **Run report path:** results/20261210T035626Z-e35f6cf5.md
-- **Run API estimate:** $64.066959
-- **Project API estimate:** $579.214804
+- **Run API estimate:** $65.635542
+- **Project API estimate:** $580.783387
 
 **Reason**
 
-Registered six FBI incident archives for Delaware, Rhode Island and Vermont covering 2022–2023. The derived tables reconstruct all 19,120 suspected-drug records in source order, preserving native units and reporting flags. All 59 installed file hashes matched the integration plan, and both snapshot indexes agreed. Commit: 998c0356c. Row 46 now has 17 of 437 study-period archives registered; 420 incident archives remain.
+Registered the FY 2025 HUD Fair Market Rents workbook. All 66,740 worksheet cells reconstructed, including 23,820 rent amounts. Row 40 is Complete with limitations: all ten national base schedules covering the study period are registered, but standard fiscal dates do not establish local implementation dates. Four CMS Provider of Services draft uploads were queued. Six FBI incident archives remain staged and unregistered after the parser rejected an unexpected Delaware property-table schema. No action is required from Luke.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $35.478641.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $34.106153.
 
 **Next action**
 
-Review and register the 24 staged CDC WONDER psychostimulant exports for 2022–2025. Parse the six queued FBI archives for 2020–2021 after their acquisition receipts pass verification.
+Register the 24 reviewed CDC WONDER exports for 2022–2025, then integrate the next 64 ACS tables and verify the completed 2020 LEHD draft receipt. Review the FBI parser correction before registering those archives.
 
 <!-- substancenet-supervisor-status:end -->
