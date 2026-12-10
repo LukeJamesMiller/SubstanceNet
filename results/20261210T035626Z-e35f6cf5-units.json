@@ -2226,5 +2226,39 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 67,
+    "completed_utc": "2026-12-10T06:11:31.673213+00:00",
+    "status": "continue",
+    "work_category": "integration",
+    "source_rows": [
+      9,
+      29
+    ],
+    "detail": "Registered 24 previously collected CDC WONDER psychostimulant exports for January 2022 through December 2025 without another CDC request. The exports preserve 150,816 county-month rows, including 39,662 suppressed death counts and 109,065 explicit zeros. All 552 D176 originals are now registered. The 19 planned D77 jobs for 2017 and reconstruction of 432 D176 monthly tables remain.",
+    "elapsed_seconds": 64.38,
+    "api_calls": 11,
+    "model_cost_usd": 1.2778772,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 650.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 87.1740114,
+      "project_usd": 602.321856,
+      "remaining_usd": 12.825988600000002,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

@@ -144,22 +144,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T035626Z-e35f6cf5
-- **Updated (UTC):** 2026-12-10T06:08:29.831586+00:00
-- **Completed work units:** 66
+- **Updated (UTC):** 2026-12-10T06:11:31.673213+00:00
+- **Completed work units:** 67
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 66 includes this checkpoint. Earlier publication operations: 66.
+- **Ordinary work published:** The normal checked publication for unit 67 includes this checkpoint. Earlier publication operations: 67.
 - **Run report path:** results/20261210T035626Z-e35f6cf5.md
-- **Run API estimate:** $85.896134
-- **Project API estimate:** $601.043979
+- **Run API estimate:** $87.174011
+- **Project API estimate:** $602.321856
 
 **Reason**
 
-Registered the final 300 LEHD tables for 2020 in commit a525f0487. All 600 published originals now reconstruct 456,619,386 native block-pair records in 1,281 Parquet parts. No staging was removed. Four CMS facility originals passed signed-out publication checks, and eight FBI incident archives passed private reconstruction checks; neither batch is registered yet. The CDC WONDER selector made no request, so its registered coverage is unchanged.
+Registered 24 previously collected CDC WONDER psychostimulant exports for January 2022 through December 2025 without another CDC request. The exports preserve 150,816 county-month rows, including 39,662 suppressed death counts and 109,065 explicit zeros. All 552 D176 originals are now registered. The 19 planned D77 jobs for 2017 and reconstruction of 432 D176 monthly tables remain.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $14.103866.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $12.825989.
 
 **Next action**
 
-Register the verified CMS and FBI batches against the current snapshot. Review the CDC WONDER ledger before another browser request, and verify permanent storage before reclaiming the 2020 LEHD processing copies.
+Integrate the eight verified FBI incident archives and four published CMS originals against the current manifests. Review the queued CDC WONDER monthly reconstruction and the next four-quarter CMS collection batch.
 
 <!-- substancenet-supervisor-status:end -->
