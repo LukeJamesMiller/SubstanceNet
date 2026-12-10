@@ -19,6 +19,7 @@ from index_changed_source import index
 from qcew_by_area import ROW, digest
 
 LIMIT = 80_000_000  # Sum of uncompressed member sizes per batch, not a source filter.
+MAX_PRIVATE_PARTITIONS = 16
 LAYOUT = 'naics-based-quarterly-layout-csv.csv'
 COLUMNS = 'geo_type geo_code geo_vintage period_start period_end variable value_as_published value value_flag source_release context_id'.split()
 NUMERIC = re.compile(r'-?\d+(?:\.\d+)?')
@@ -210,7 +211,7 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('snapshot')
     parser.add_argument('--private-output',type=Path)
-    parser.add_argument('--parts',type=int,default=1,choices=range(1,9))
+    parser.add_argument('--parts',type=int,default=1,choices=range(1, MAX_PRIVATE_PARTITIONS + 1))
     arguments = parser.parse_args()
     if arguments.parts == 1:
         run(arguments.snapshot, arguments.private_output)
