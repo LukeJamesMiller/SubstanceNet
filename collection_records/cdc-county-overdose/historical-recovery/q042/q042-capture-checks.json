@@ -1,0 +1,513 @@
+{
+  "archive_source_records": 84888,
+  "cdx_digest_matches_encoded_body": true,
+  "columns": [
+    "Data as of",
+    "Year",
+    "Month",
+    "ST_ABBREV",
+    "STATE_NAME",
+    "COUNTYNAME",
+    "FIPS",
+    "STATEFIPS",
+    "COUNTYFIPS",
+    "CODE2013",
+    "Provisional Drug Overdose Deaths",
+    "Footnote",
+    "Percentage Of Records Pending Investigation",
+    "HistoricalDataCompletenessNote",
+    "MonthEndingDate",
+    "Start Date",
+    "End Date"
+  ],
+  "counts_by_month_ending": {
+    "2020-01-31": 3144,
+    "2020-02-29": 3144,
+    "2020-03-31": 3144,
+    "2020-04-30": 3144,
+    "2020-05-31": 3144,
+    "2020-06-30": 3144,
+    "2020-07-31": 3144,
+    "2020-08-31": 3144,
+    "2020-09-30": 3144,
+    "2020-10-31": 3144,
+    "2020-11-30": 3144,
+    "2020-12-31": 3144,
+    "2021-01-31": 3144,
+    "2021-02-28": 3144,
+    "2021-03-31": 3144,
+    "2021-04-30": 3144,
+    "2021-05-31": 3144,
+    "2021-06-30": 3144,
+    "2021-07-31": 3144,
+    "2021-08-31": 3144,
+    "2021-09-30": 3144,
+    "2021-10-31": 3144,
+    "2021-11-30": 3144,
+    "2021-12-31": 3144,
+    "2022-01-31": 3144,
+    "2022-02-28": 3144,
+    "2022-03-31": 3144
+  },
+  "credential_pattern_counts": {
+    "gzip-decoded CSV": {
+      "AWS access key identifier": 0,
+      "GitHub token": 0,
+      "Mapbox secret JWT": 0,
+      "Mapbox token JWT": 0,
+      "Private key header": 0
+    },
+    "private_quarantine/wayback-20221207211649.body": {
+      "AWS access key identifier": 0,
+      "GitHub token": 0,
+      "Mapbox secret JWT": 0,
+      "Mapbox token JWT": 0,
+      "Private key header": 0
+    },
+    "wayback-20221207211649.body.sidecar.json": {
+      "AWS access key identifier": 0,
+      "GitHub token": 0,
+      "Mapbox secret JWT": 0,
+      "Mapbox token JWT": 0,
+      "Private key header": 0
+    },
+    "wayback-20221207211649.json": {
+      "AWS access key identifier": 0,
+      "GitHub token": 0,
+      "Mapbox secret JWT": 0,
+      "Mapbox token JWT": 0,
+      "Private key header": 0
+    }
+  },
+  "decoded_csv_sha256": "3765d7beb2377f6d977e6416baeef2cb681b0b0614339ac7e7248bb81f58afae",
+  "first_month_ending": "2020-01-31",
+  "first_window_start": "2019-02-01",
+  "gzip_stream_integrity_verified": true,
+  "historical_completeness_notes_not_observations": {
+    "Completeness of provisional 2019 data under 90% after 6 months.": 14715
+  },
+  "last_month_ending": "2022-03-31",
+  "nonempty_nonzero_death_counts": 31988,
+  "observed_zeros": 13093,
+  "original_sha256": "612836bbfbba43eedd4d312390b2ebe965b37f931ead0e8c6d8ca9634d630fef",
+  "records_for_requested_gap": 0,
+  "release_as_published": "10/02/2022",
+  "repeated_county_identifiers_within_month_native_names": {
+    "51005": [
+      "Alleghany",
+      "Clifton Forge (city)"
+    ],
+    "51019": [
+      "Bedford",
+      "Bedford (city)"
+    ]
+  },
+  "repeated_fips_month_key_count": 54,
+  "state_identifier_abbreviation_name": [
+    [
+      "01",
+      "AL",
+      "Alabama"
+    ],
+    [
+      "02",
+      "AK",
+      "Alaska"
+    ],
+    [
+      "04",
+      "AZ",
+      "Arizona"
+    ],
+    [
+      "05",
+      "AR",
+      "Arkansas"
+    ],
+    [
+      "06",
+      "CA",
+      "California"
+    ],
+    [
+      "08",
+      "CO",
+      "Colorado"
+    ],
+    [
+      "09",
+      "CT",
+      "Connecticut"
+    ],
+    [
+      "10",
+      "DE",
+      "Delaware"
+    ],
+    [
+      "11",
+      "DC",
+      "District of Columbia"
+    ],
+    [
+      "12",
+      "FL",
+      "Florida"
+    ],
+    [
+      "13",
+      "GA",
+      "Georgia"
+    ],
+    [
+      "15",
+      "HI",
+      "Hawaii"
+    ],
+    [
+      "16",
+      "ID",
+      "Idaho"
+    ],
+    [
+      "17",
+      "IL",
+      "Illinois"
+    ],
+    [
+      "18",
+      "IN",
+      "Indiana"
+    ],
+    [
+      "19",
+      "IA",
+      "Iowa"
+    ],
+    [
+      "20",
+      "KS",
+      "Kansas"
+    ],
+    [
+      "21",
+      "KY",
+      "Kentucky"
+    ],
+    [
+      "22",
+      "LA",
+      "Louisiana"
+    ],
+    [
+      "23",
+      "ME",
+      "Maine"
+    ],
+    [
+      "24",
+      "MD",
+      "Maryland"
+    ],
+    [
+      "25",
+      "MA",
+      "Massachusetts"
+    ],
+    [
+      "26",
+      "MI",
+      "Michigan"
+    ],
+    [
+      "27",
+      "MN",
+      "Minnesota"
+    ],
+    [
+      "28",
+      "MS",
+      "Mississippi"
+    ],
+    [
+      "29",
+      "MO",
+      "Missouri"
+    ],
+    [
+      "30",
+      "MT",
+      "Montana"
+    ],
+    [
+      "31",
+      "NE",
+      "Nebraska"
+    ],
+    [
+      "32",
+      "NV",
+      "Nevada"
+    ],
+    [
+      "33",
+      "NH",
+      "New Hampshire"
+    ],
+    [
+      "34",
+      "NJ",
+      "New Jersey"
+    ],
+    [
+      "35",
+      "NM",
+      "New Mexico"
+    ],
+    [
+      "36",
+      "NY",
+      "New York"
+    ],
+    [
+      "37",
+      "NC",
+      "North Carolina"
+    ],
+    [
+      "38",
+      "ND",
+      "North Dakota"
+    ],
+    [
+      "39",
+      "OH",
+      "Ohio"
+    ],
+    [
+      "40",
+      "OK",
+      "Oklahoma"
+    ],
+    [
+      "41",
+      "OR",
+      "Oregon"
+    ],
+    [
+      "42",
+      "PA",
+      "Pennsylvania"
+    ],
+    [
+      "44",
+      "RI",
+      "Rhode Island"
+    ],
+    [
+      "45",
+      "SC",
+      "South Carolina"
+    ],
+    [
+      "46",
+      "SD",
+      "South Dakota"
+    ],
+    [
+      "47",
+      "TN",
+      "Tennessee"
+    ],
+    [
+      "48",
+      "TX",
+      "Texas"
+    ],
+    [
+      "49",
+      "UT",
+      "Utah"
+    ],
+    [
+      "50",
+      "VT",
+      "Vermont"
+    ],
+    [
+      "51",
+      "VA",
+      "Virginia"
+    ],
+    [
+      "53",
+      "WA",
+      "Washington"
+    ],
+    [
+      "54",
+      "WV",
+      "West Virginia"
+    ],
+    [
+      "55",
+      "WI",
+      "Wisconsin"
+    ],
+    [
+      "56",
+      "WY",
+      "Wyoming"
+    ]
+  ],
+  "still_missing_calendar_targets_not_observations": [
+    {
+      "window_end": "2017-01-31",
+      "window_start": "2016-02-01"
+    },
+    {
+      "window_end": "2017-02-28",
+      "window_start": "2016-03-01"
+    },
+    {
+      "window_end": "2017-03-31",
+      "window_start": "2016-04-01"
+    },
+    {
+      "window_end": "2017-04-30",
+      "window_start": "2016-05-01"
+    },
+    {
+      "window_end": "2017-05-31",
+      "window_start": "2016-06-01"
+    },
+    {
+      "window_end": "2017-06-30",
+      "window_start": "2016-07-01"
+    },
+    {
+      "window_end": "2017-07-31",
+      "window_start": "2016-08-01"
+    },
+    {
+      "window_end": "2017-08-31",
+      "window_start": "2016-09-01"
+    },
+    {
+      "window_end": "2017-09-30",
+      "window_start": "2016-10-01"
+    },
+    {
+      "window_end": "2017-10-31",
+      "window_start": "2016-11-01"
+    },
+    {
+      "window_end": "2017-11-30",
+      "window_start": "2016-12-01"
+    },
+    {
+      "window_end": "2017-12-31",
+      "window_start": "2017-01-01"
+    },
+    {
+      "window_end": "2018-01-31",
+      "window_start": "2017-02-01"
+    },
+    {
+      "window_end": "2018-02-28",
+      "window_start": "2017-03-01"
+    },
+    {
+      "window_end": "2018-03-31",
+      "window_start": "2017-04-01"
+    },
+    {
+      "window_end": "2018-04-30",
+      "window_start": "2017-05-01"
+    },
+    {
+      "window_end": "2018-05-31",
+      "window_start": "2017-06-01"
+    },
+    {
+      "window_end": "2018-06-30",
+      "window_start": "2017-07-01"
+    },
+    {
+      "window_end": "2018-07-31",
+      "window_start": "2017-08-01"
+    },
+    {
+      "window_end": "2018-08-31",
+      "window_start": "2017-09-01"
+    },
+    {
+      "window_end": "2018-09-30",
+      "window_start": "2017-10-01"
+    },
+    {
+      "window_end": "2018-10-31",
+      "window_start": "2017-11-01"
+    },
+    {
+      "window_end": "2018-11-30",
+      "window_start": "2017-12-01"
+    },
+    {
+      "window_end": "2018-12-31",
+      "window_start": "2018-01-01"
+    },
+    {
+      "window_end": "2019-01-31",
+      "window_start": "2018-02-01"
+    },
+    {
+      "window_end": "2019-02-28",
+      "window_start": "2018-03-01"
+    },
+    {
+      "window_end": "2019-03-31",
+      "window_start": "2018-04-01"
+    },
+    {
+      "window_end": "2019-04-30",
+      "window_start": "2018-05-01"
+    },
+    {
+      "window_end": "2019-05-31",
+      "window_start": "2018-06-01"
+    },
+    {
+      "window_end": "2019-06-30",
+      "window_start": "2018-07-01"
+    },
+    {
+      "window_end": "2019-07-31",
+      "window_start": "2018-08-01"
+    },
+    {
+      "window_end": "2019-08-31",
+      "window_start": "2018-09-01"
+    },
+    {
+      "window_end": "2019-09-30",
+      "window_start": "2018-10-01"
+    },
+    {
+      "window_end": "2019-10-31",
+      "window_start": "2018-11-01"
+    },
+    {
+      "window_end": "2019-11-30",
+      "window_start": "2018-12-01"
+    },
+    {
+      "window_end": "2019-12-31",
+      "window_start": "2019-01-01"
+    }
+  ],
+  "suppression_footnotes_with_empty_death_count": {
+    "One or more data cells have counts between 1-9 and have been suppressed in accordance with NCHS confidentiality standards.": 39807
+  },
+  "unique_native_fips_strings": 3142
+}

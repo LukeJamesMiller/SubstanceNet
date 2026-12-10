@@ -2,6 +2,10 @@
 
 **A bounded gap assessment. No county observations were recovered.** Two concrete archive leads exist. Neither has verified contents for the missing windows.
 
+## December 10 follow-up
+
+The [Q-042 replay and checks](q042/Q042_HANDOFF.md) verified the December 2022 capture after owner approval. It contains zero rows ending in the 36 missing months. The original search findings below describe the investigation before that test.
+
 ## Current published snapshot
 
 The [row 10 original](https://data.cdc.gov/api/v3/views/gb4e-yj24/export.csv?accessType=DOWNLOAD) is registered at `snapshots/first-2025-12/row_10/gb4e-yj24.csv`. This investigation used the saved original, not a fresh publisher export. The row 10 access and snapshot paths had no changes between the assigned base `d1db3f7` and the checked read-only checkout `a8df640`. The original has 45,582,698 bytes and 235,800 records. Its SHA-256 agrees with the manifest and sidecar. The original has 75 ending dates from January 31, 2020 through March 31, 2026. Each has 3,144 source records. Of the 108 ending dates in scope, 72 are present. Source record counts are not unique-county counts. All records say `10/04/2026` in `Data as of`.
