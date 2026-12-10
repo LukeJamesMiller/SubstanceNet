@@ -1,0 +1,90 @@
+{
+  "2017_ASR12MON_NATIONAL_MASTER_FILE.txt": {
+    "bytes": 149750425,
+    "crc32": "71805801",
+    "lengths": {
+      "564:LF": 265045
+    },
+    "month_labels": {},
+    "non_ascii_records": {},
+    "shape": {
+      "564:agency_header": 13739,
+      "564:offense_detail": 251306
+    },
+    "shift_markers": {},
+    "year_labels": {
+      "17": 265045
+    }
+  },
+  "2017_ASR1MON_NATIONAL_MASTER_FILE.txt": {
+    "bytes": 160607465,
+    "crc32": "e67c5fd8",
+    "lengths": {
+      "564:LF": 284261
+    },
+    "month_labels": {},
+    "non_ascii_records": {},
+    "shape": {
+      "564:agency_header": 15884,
+      "564:offense_detail": 268377
+    },
+    "shift_markers": {},
+    "year_labels": {
+      "17": 284261
+    }
+  },
+  "2017_ASR6MON_NATIONAL_MASTER_FILE.txt": {
+    "bytes": 158729970,
+    "crc32": "a0263a27",
+    "lengths": {
+      "564:LF": 280938
+    },
+    "month_labels": {},
+    "non_ascii_records": {},
+    "shape": {
+      "564:agency_header": 15166,
+      "564:offense_detail": 265772
+    },
+    "shift_markers": {},
+    "year_labels": {
+      "17": 280938
+    }
+  },
+  "2017_ASRMONTHLY_NATIONAL_MASTER_FILE.txt": {
+    "bytes": 761193422,
+    "crc32": "7ba3b249",
+    "lengths": {
+      "471:LF": 1612259,
+      "472:LF": 438
+    },
+    "month_labels": {
+      "00": 15884,
+      "01": 131138,
+      "02": 130516,
+      "03": 136511,
+      "04": 134711,
+      "05": 136744,
+      "06": 134960,
+      "07": 135144,
+      "08": 135881,
+      "09": 132587,
+      "10": 133360,
+      "11": 129070,
+      "12": 126191
+    },
+    "non_ascii_records": {},
+    "shape": {
+      "471:agency_header": 15884,
+      "471:monthly_header": 181445,
+      "471:offense_detail": 1414930,
+      "472:monthly_header": 84,
+      "472:offense_detail": 354
+    },
+    "shift_markers": {
+      "99": 438
+    },
+    "year_labels": {
+      "17": 1612697
+    }
+  }
+}

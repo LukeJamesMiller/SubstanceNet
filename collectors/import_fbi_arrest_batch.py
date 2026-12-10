@@ -19,6 +19,9 @@ PROGRAMS = {
     Path('collectors/recover_asr.py'), Path('collectors/prepare_asr_integration.py'),
     Path('collectors/recover_legacy_asr.py'), Path('collectors/prepare_legacy_asr_integration.py'),
     Path('collectors/fbi_arrest_legacy_layout.py'),
+    Path('collectors/fbi_arrest_2017_layout.py'),
+    Path('collectors/prepare_fbi_asr_2017_integration.py'),
+    Path('collectors/recover_fbi_asr_2017.py'),
 }
 CREDENTIAL_PATTERN = re.compile(rb'(?:sk|pk|tk)\.[A-Za-z0-9_-]{12,}\.[A-Za-z0-9_-]{12,}|gh[pousr]_[A-Za-z0-9]{36,}|X-Amz-Signature=[0-9a-fA-F]{64}', re.I)
 

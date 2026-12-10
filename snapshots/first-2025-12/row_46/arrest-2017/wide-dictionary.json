@@ -1,0 +1,36 @@
+{
+  "agency_geography": "Native ORI and UCR state code. Native county text on header is not FIPS. No county attribution.",
+  "count_reporting_qualified": "True projects the existing published_with_reporting_qualifier flag for active monthly arrest counters, monthly juvenile disposition counts, or summarized offense counts, according to record type. It never implies suppression or identifies individual missing cells.",
+  "links": "Header links are source line numbers in the same member, not ORI-only joins.",
+  "native_field_dictionary": "variable-dictionary.json",
+  "native_field_types": "Exact ASCII strings, except the explicitly binary physical_monthly_slots array.",
+  "nulls": "Only columns inapplicable to the record type and absent monthly-header links are null. The one-byte division is null on extended records; the two source bytes are in extended_monthly_geography_bytes. Native whitespace is retained.",
+  "numeric_units": "Native text is unaltered. Non-decimal exceptions are profiled in coverage.json; no suppression or numeric conversion is inferred.",
+  "period_basis": "Monthly record labels or reporting-year labels only. The summarized products overlap and are not interchangeable.",
+  "physical_monthly_slots": {
+    "byte_start": 24,
+    "code_width": 3,
+    "counter_width": 5,
+    "long_projection": "Byte offset 24 normally, or 25 on offense_detail_extended. Keep the entire payload. Only nominal arrays passing the documented slot shape have a validated slot projection. Nonstandard arrays remain native bytes; do not assign them count or suppression meanings.",
+    "record_type": "monthly offense_detail",
+    "slot_count": 56,
+    "slot_width": 8
+  },
+  "record_key": [
+    "source_member (Parquet metadata)",
+    "source_line"
+  ],
+  "representation": "fbi-asr-wide-parquet-v1",
+  "representation_extensions": {
+    "column": "extended_monthly_geography_bytes",
+    "end": 14,
+    "interpretation": "Unresolved native two-byte span; division is inapplicable for these records. Fields after the span shift one position right. The preceding state, ORI and population group retain their native offsets.",
+    "observed_text": "99",
+    "only_on": [
+      "monthly_header_extended",
+      "offense_detail_extended"
+    ],
+    "start": 13
+  },
+  "source": "Federal Bureau of Investigation, Uniform Crime Reporting Program, Crime Data Explorer. No FBI endorsement is implied."
+}
