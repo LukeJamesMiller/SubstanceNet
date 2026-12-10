@@ -110,22 +110,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T013227Z-766e1203
-- **Updated (UTC):** 2026-12-10T02:37:12.973921+00:00
-- **Completed work units:** 36
+- **Updated (UTC):** 2026-12-10T02:38:07.443755+00:00
+- **Completed work units:** 37
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 36 includes this checkpoint. Earlier publication operations: 36.
+- **Ordinary work published:** The normal checked publication for unit 37 includes this checkpoint. Earlier publication operations: 37.
 - **Run report path:** results/20261210T013227Z-766e1203.md
-- **Run API estimate:** $41.005394
-- **Project API estimate:** $476.525617
+- **Run API estimate:** $41.507376
+- **Project API estimate:** $477.027599
 
 **Reason**
 
-Verified 116 Eviction Tracking System download links for 56 named sites or groups and two pooled entries. The Providence monthly CSV request returned HTTP 403, so no post-2018 filing observations were added. The 2021 BLS parser finished, and the 2022 batch was queued. No action is required from Luke.
+Registered all 4,429 CSV members of the 2021 BLS Quarterly Census of Employment and Wages archive in 57 Parquet partitions. Reconstruction verified 14,527,228 records and 682,779,716 native fields. File hashes and manifest checks passed. The 2023 original remains missing.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $23.474383.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $22.972401.
 
 **Next action**
 
-Verify and register the completed 2021 BLS partitions. Check the Eviction Lab publisher’s public repository for a posted CSV and applicable notices without repeating the denied request.
+Review and register the 2022 partitions when the active parser finishes. Reclaim redundant 2021 staging copies after verifying publication.
 
 <!-- substancenet-supervisor-status:end -->
