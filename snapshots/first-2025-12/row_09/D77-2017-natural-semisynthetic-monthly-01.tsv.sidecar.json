@@ -1,0 +1,52 @@
+{
+  "collector": {
+    "adapter_version": "2026-12-d77-3",
+    "repository_commit": "48a8a03b5765884cd094835e9324845c08952f46"
+  },
+  "coverage_end": "2017-02",
+  "coverage_start": "2017-01",
+  "file_bytes": 550180,
+  "file_name": "D77-2017-natural-semisynthetic-monthly-01.tsv",
+  "manual_steps": "none",
+  "native_geography": "US county of residence excluding Puerto Rico",
+  "native_time_step": "monthly",
+  "notes": "Unchanged original TSV. Retain source Missing as unavailable, suppression, released zeros, citation, caveats and query footer.",
+  "release": "D77 1999\u20132020 final; selected 2017",
+  "request": {
+    "database": "D77",
+    "end": "2017-02",
+    "frequency": "monthly",
+    "group_induced_parent": false,
+    "job_id": "D77-2017-natural-semisynthetic-monthly-01",
+    "measures": [
+      "Deaths"
+    ],
+    "multiple_cause": [
+      "T40.2"
+    ],
+    "outcome": "natural-semisynthetic",
+    "release_status": "final",
+    "start": "2017-01",
+    "underlying": "D1,D2,D3,D4"
+  },
+  "retrieved_utc": "2026-12-10T17:07:49.397929+00:00",
+  "sha256": "abb3833c04ba59b6ed4e294f5669411923932c8cb2551c0a3bfdc35bdf6f5756",
+  "snapshot": "first-2025-12",
+  "source_address": "https://wonder.cdc.gov/mcd-icd10.html",
+  "source_death_markers": {
+    "0": "released_zero",
+    "Missing": "unavailable_in_source",
+    "Suppressed": "suppressed_by_source"
+  },
+  "source_name": "CDC WONDER Multiple Cause of Death",
+  "source_row": 9,
+  "status_in_source": "final",
+  "terms_accepted_utc": "2026-12-10T17:07:40.844105+00:00",
+  "terms_file": "collection_records/wonder/d77-agreement.txt",
+  "terms_sha256": "0592b929b63bff329e2de36c8babf22b42c7e0754d5cd2da3712342ddfdfe8bb",
+  "validation_adapter": {
+    "adapter": "adapters/wonder_d77_pipeline.py",
+    "sha256": "c7207746815967f80cd41ea962f48e18c5bb1cce131f3d914d3a767d425111a5",
+    "version": "2026-12-d77-3"
+  }
+}
