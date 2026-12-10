@@ -1,0 +1,107 @@
+{
+  "input_sha256": {
+    "psx4-wq38.csv": "ff416aa897753ebdc9c5c6145400a8f1484fb6062a8b860efadfcc1323cae3b5",
+    "miov-evidence/Injury_DataDictionary.xlsx": "0ff4689e97a0f9b8cf80ff1524c5062ac7fd13e46347eeb6953fc6b27e1b645e",
+    "miov-evidence/psx4-wq38.profile.json": "0dc0a4b48ff58f5eb0b4a6f035c8625b73e2254c84fc9489050cd22f077b0da8"
+  },
+  "release": "psx4-wq38; annual analysis 2026-05-14; TTM analysis 2026-12-07",
+  "citation": "Centers for Disease Control and Prevention, National Center for Injury Prevention and Control. Mapping Injury, Overdose, and Violence - County. https://data.cdc.gov/d/psx4-wq38. Accessed 2026-12-10 UTC. No CDC endorsement is implied.",
+  "variables": [
+    {
+      "variable": "GEOID",
+      "source_name": "GEOID",
+      "definition": "County FIPS code",
+      "unit": "identifier",
+      "publisher_notes": "",
+      "notes": ""
+    },
+    {
+      "variable": "NAME",
+      "source_name": "NAME",
+      "definition": "Full name of county",
+      "unit": "text",
+      "publisher_notes": "",
+      "notes": ""
+    },
+    {
+      "variable": "ST_GEOID",
+      "source_name": "ST_GEOID",
+      "definition": "State FIPS code",
+      "unit": "identifier",
+      "publisher_notes": "",
+      "notes": ""
+    },
+    {
+      "variable": "ST_NAME",
+      "source_name": "ST_NAME",
+      "definition": "Full name of state",
+      "unit": "text",
+      "publisher_notes": "",
+      "notes": ""
+    },
+    {
+      "variable": "Intent",
+      "source_name": "Intent",
+      "definition": "Indicator of interest (All_Homicide, All_Suicide, Drug_OD, FA_Deaths, FA_Homicide, FA_Suicide)",
+      "unit": "category",
+      "publisher_notes": "All_Homicide: deaths from homicide, including any of the ways that people die from homicide: firearm, cut/pierce, suffocation, blunt force, poisoning, and all other methods\nAll_Suicide: deaths from suicide, including any of the ways that people die from suicide: firearm, poisoning, suffocation, falls, cut/pierce, and all other methods\nDrug_OD: deaths from unintentional or undetermined intent drug overdose\nFA_Deaths: deaths from any type of firearm injury, including suicide, homicide, unintentional injury, legal intervention, and undetermined intent\nFA_Homicide: deaths from firearm homicide\nFA_Suicide: deaths from firearm suicide",
+      "notes": ""
+    },
+    {
+      "variable": "Period",
+      "source_name": "Period",
+      "definition": "Time period of analysis, year or TTM (trailing twelve months)",
+      "unit": "category",
+      "publisher_notes": "",
+      "notes": ""
+    },
+    {
+      "variable": "Count",
+      "source_name": "Count",
+      "definition": "Count of deaths",
+      "unit": "deaths",
+      "publisher_notes": "",
+      "notes": "CDC represents withheld exact counts as ranges 1-9 and 10-50. Preserve both strings. The dictionary does not give the rule for 10-50."
+    },
+    {
+      "variable": "Rate",
+      "source_name": "Rate",
+      "definition": "Rate of deaths per 100,000 people",
+      "unit": "deaths per 100,000 people",
+      "publisher_notes": "-999: Unstable Rate",
+      "notes": "-999: Unstable Rate. Dictionary does not establish crude versus age-adjusted rates or the population denominator vintage."
+    },
+    {
+      "variable": "Rate_M",
+      "source_name": "Rate_M",
+      "definition": "Flag if rate is modeled",
+      "unit": "binary indicator",
+      "publisher_notes": "1: Modeled\n0: Not modeled",
+      "notes": "Applies to Rate and its modeled credible interval, not to Count or the whole record."
+    },
+    {
+      "variable": "Rate_M_CI",
+      "source_name": "Rate_M_CI",
+      "definition": "Credible interval for rate if rate is modeled",
+      "unit": "deaths per 100,000 people",
+      "publisher_notes": "-999: Unstable Rate",
+      "notes": "-999: Unstable Rate. No credible interval probability is given. Blank on records with Rate_M=0."
+    },
+    {
+      "variable": "Data_As_Of",
+      "source_name": "Data_As_Of",
+      "definition": "Date of analysis",
+      "unit": "date",
+      "publisher_notes": "",
+      "notes": ""
+    },
+    {
+      "variable": "TTM_Date_Range",
+      "source_name": "TTM_Date_Range",
+      "definition": "Date range of trailing twelve month (TTM) period ",
+      "unit": "text",
+      "publisher_notes": "Suicide, homicide, and firearm injury death data have a lag of approximately 4 months.\nDrug overdose death data have a lag of approximately 6 months.",
+      "notes": "Blank on annual rows. The rolling period differs by outcome."
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "source_row": 11,
+  "source_name": "NCHS model-based county overdose rates",
+  "publisher_product": "Mapping Injury, Overdose, and Violence - County",
+  "source_address": "https://data.cdc.gov/api/views/psx4-wq38.json",
+  "request": "GET https://data.cdc.gov/api/views/psx4-wq38.json",
+  "retrieved_utc": "2026-12-10T01:19:57.659815+00:00",
+  "sha256": "0dc0a4b48ff58f5eb0b4a6f035c8625b73e2254c84fc9489050cd22f077b0da8",
+  "file_name": "miov-evidence/psx4-wq38.profile.json",
+  "file_bytes": 21464,
+  "release": "psx4-wq38 publisher documentation; version date not verified",
+  "status_in_source": "not applicable (documentation)",
+  "terms_file": [
+    {
+      "path": "snapshots/first-2025-12/row_11/miov-evidence/psx4-wq38.profile.json",
+      "sha256": "0dc0a4b48ff58f5eb0b4a6f035c8625b73e2254c84fc9489050cd22f077b0da8",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_11/evidence/works-policy.txt",
+      "sha256": "b5128fd8bd0fbcb642b2cc21647a3352bfeea66030abe6221084b41db2cc1c71",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_11/evidence/works-current.txt",
+      "sha256": "b70ac3de52031e945744df6d12fa064043584fc3d2e74877dec9bdaa992bfa38",
+      "accepted": false
+    },
+    {
+      "path": "access_test/row_11/evidence/portal-robots.txt",
+      "sha256": "934839c9662d4a494493659112786f936b7b342af35f3f7036977aa79c41803e",
+      "accepted": false
+    }
+  ],
+  "native_geography": "not applicable (documentation)",
+  "native_time_step": "not applicable (documentation)",
+  "coverage_start": "not applicable (documentation)",
+  "coverage_end": "not applicable (documentation)",
+  "collector": {
+    "path": "collection_records/cdc-miov/verify_alternate.py",
+    "workspace_job": "20261210T004613Z-80482b6d-749c50a5e07f",
+    "script_sha256": "075269defc2c62376e186b35346479109b2ec44c05776f2f6da0bed997ed3822",
+    "imported_module": "collection_records/cdc-miov/probe_successor.py",
+    "imported_module_sha256": "ae6bc65b398f4300955105fc7e53dfbda7b8f8f6e193a5b5f8f7bb0ce5ae980e",
+    "commit": "not committed when executed; exact scripts retained"
+  },
+  "snapshot": "first-2025-12",
+  "manual_steps": "none",
+  "transfer_receipt": "snapshots/first-2025-12/row_11/miov-evidence/psx4-wq38.profile.original-receipt.json",
+  "notes": "Publisher documentation for psx4-wq38, not a separate observation product. Centers for Disease Control and Prevention, National Center for Injury Prevention and Control. Mapping Injury, Overdose, and Violence - County. https://data.cdc.gov/d/psx4-wq38. Accessed 2026-12-10 UTC. No CDC endorsement is implied."
+}

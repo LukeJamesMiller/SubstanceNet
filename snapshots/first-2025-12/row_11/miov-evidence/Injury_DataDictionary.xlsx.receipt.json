@@ -1,0 +1,21 @@
+{
+  "address": "https://data.cdc.gov/api/views/psx4-wq38/files/4cd4fb74-439d-434e-8363-912cb84d1bcc?download=true&filename=Injury_DataDictionary.xlsx",
+  "request": "GET",
+  "started_utc": "2026-12-10T01:27:22.797496+00:00",
+  "redirects": [
+    {
+      "status": 303,
+      "host": "sa-core-blob-storage-us-east-1-fedramp-prod.s3-fips.us-east-1.amazonaws.com"
+    }
+  ],
+  "status": 200,
+  "final_host": "sa-core-blob-storage-us-east-1-fedramp-prod.s3-fips.us-east-1.amazonaws.com",
+  "content_type": "application/octet-stream",
+  "content_length": "14994",
+  "last_modified": "Fri, 20 Dec 2024 20:35:33 GMT",
+  "retrieved_utc": "2026-12-10T01:27:24.086323+00:00",
+  "bytes": 14994,
+  "sha256": "0ff4689e97a0f9b8cf80ff1524c5062ac7fd13e46347eeb6953fc6b27e1b645e",
+  "path": "evidence/Injury_DataDictionary.xlsx",
+  "complete_transfer": true
+}
