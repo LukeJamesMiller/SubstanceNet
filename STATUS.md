@@ -83,23 +83,21 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 ## Supervisor Status
 
 - **State:** running
-- **Run:** 20261209T232920Z-5be5a609
-- **Updated (UTC):** 2026-12-10T00:39:15.686175+00:00
-- **Completed work units:** 20
+- **Run:** 20261210T004613Z-80482b6d
+- **Updated (UTC):** 2026-12-10T00:46:15.208488+00:00
+- **Completed work units:** 0
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 20 includes this checkpoint. Earlier publication operations: 23.
-- **Run report path:** results/20261209T232920Z-5be5a609.md
-- **Run API estimate:** $35.750905
-- **Project API estimate:** $409.915540
+- **Ordinary work published:** No publication has been attempted in this run yet.
+- **Run report path:** results/20261210T004613Z-80482b6d.md
+- **Run API estimate:** $0.000000
+- **Project API estimate:** $411.129316
 
 **Reason**
 
-Registered the 2023 and 2024 Medicare Part D prescriber tables. All 2,797,548 provider records reconstructed to the original CSV digests, preserving text ZIP codes and suppression fields. Seven annual tables are now registered; 2019 remains missing. Verified 24 more 2019 LEHD draft assets, bringing the unpublished draft to 276 of 600. Queued publication of the five staged 2020–2024 Medicare originals and parsing of eight 2017 quarterly employment partitions. Neither queued job is counted as complete.
-
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $64.249095.
+The manually initiated supervisor run is active.
 
 **Next action**
 
-Review the Medicare public Release receipt before registering its assets, verify completed quarterly employment partitions, and integrate the 2016 ACS archive once its release parts pass reassembly.
+See the project progress below and the current run report.
 
 <!-- substancenet-supervisor-status:end -->
