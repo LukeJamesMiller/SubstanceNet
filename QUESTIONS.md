@@ -643,4 +643,4 @@ Blocked: Retrieving dated row 43 county files through Wayback. No manual transfe
 
 Done meanwhile: Verified the [HUD selector and header evidence](collection_records/hud-chas/archive-recovery/HANDOFF.md). The 3,221 previously collected county features remain undated.
 
-Ruling:
+Ruling: I accept the Internet Archive Access aggreement for all queries related to substance net.
