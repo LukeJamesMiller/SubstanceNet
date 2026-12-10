@@ -1750,5 +1750,38 @@
       "run_reserved_usd": 0.4145,
       "project_reserved_usd": 0.4145
     }
+  },
+  {
+    "unit": 53,
+    "completed_utc": "2026-12-10T05:42:08.356249+00:00",
+    "status": "continue",
+    "work_category": "integration",
+    "source_rows": [
+      56
+    ],
+    "detail": "Registered all 600 public 2020 LEHD originals in commit 7d6c9dc0e. Both manifest indexes match the verified sidecars. The originals total 2,761,303,235 compressed bytes and contain 456,619,386 native block-pair records. All 2,400 inventoried originals for 2017\u20132020 are now public. The 2020 derived tables are not yet registered.",
+    "elapsed_seconds": 49.42,
+    "api_calls": 12,
+    "model_cost_usd": 1.2069999,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 650.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 69.5723316,
+      "project_usd": 584.7201762,
+      "remaining_usd": 30.4276684,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

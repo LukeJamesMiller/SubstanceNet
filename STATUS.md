@@ -144,22 +144,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T035626Z-e35f6cf5
-- **Updated (UTC):** 2026-12-10T05:41:07.104306+00:00
-- **Completed work units:** 52
+- **Updated (UTC):** 2026-12-10T05:42:08.356249+00:00
+- **Completed work units:** 53
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 52 includes this checkpoint. Earlier publication operations: 52.
+- **Ordinary work published:** The normal checked publication for unit 53 includes this checkpoint. Earlier publication operations: 53.
 - **Run report path:** results/20261210T035626Z-e35f6cf5.md
-- **Run API estimate:** $68.365332
-- **Project API estimate:** $583.513176
+- **Run API estimate:** $69.572332
+- **Project API estimate:** $584.720176
 
 **Reason**
 
-Registered four public CMS Provider of Services extracts for Q4 2017, Q4 2018 and Q1–Q2 2019. Their 16 derived parts preserve 586,163 address records and 277,255,099 cells. All 43 registration paths passed checks before and after copying, bringing the CMS snapshot to 17 public originals. For 2020 LEHD, all 600 draft assets matched the staged sizes and hashes (2,761,303,235 bytes). Publication was queued; the draft is not counted as a public snapshot. Committed as 324c9b86. No owner action is required.
+Registered all 600 public 2020 LEHD originals in commit 7d6c9dc0e. Both manifest indexes match the verified sidecars. The originals total 2,761,303,235 compressed bytes and contain 456,619,386 native block-pair records. All 2,400 inventoried originals for 2017–2020 are now public. The 2020 derived tables are not yet registered.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $31.220168.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $30.427668.
 
 **Next action**
 
-Register the 24 reviewed CDC WONDER exports while the 2020 LEHD publication and the next four CMS quarterly collections run. Verify the LEHD public receipts before registering its sidecars.
+Review the queued reconstruction of the first 300 LEHD originals for 2020. Retain staging until the derived tables are published and verified. Meanwhile, integrate the 24 validated CDC WONDER exports for 2022–2025.
 
 <!-- substancenet-supervisor-status:end -->
