@@ -106,22 +106,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T013227Z-766e1203
-- **Updated (UTC):** 2026-12-10T02:03:17.149649+00:00
+- **Updated (UTC):** 2026-12-10T02:04:13.092354+00:00
 - **Completed work units:** 16
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 16 includes this checkpoint. Earlier publication operations: 15.
+- **Ordinary work published:** The normal checked publication for unit 16 includes this checkpoint. Earlier publication operations: 16.
 - **Run report path:** results/20261210T013227Z-766e1203.md
-- **Run API estimate:** $19.289651
-- **Project API estimate:** $454.809874
+- **Run API estimate:** $19.765916
+- **Project API estimate:** $455.286138
 
 **Reason**
 
-Row 4 is Complete with limitations. The final 11 HUD quarters added 599,689 ZIP-to-partner relationships. All 36 study quarters now reconstruct 1,947,460 relationships and 9,857,072 long-form cells. A manifest-finalization error was recovered from verified checkpoints without another download or reparse. The source index verified 119 files. HUD’s county geography vintage remains unknown; the Census ZCTA files remain separate. No owner action is required.
+The corrected unit was published to main. The first push failed because the remote branch contained a new owner commit. An ordinary merge preserved that commit and both local commits without rewriting history. Post-merge checks verified all 119 row 4 files, all 36 HUD quarters, the 11 new receipt hashes, and the coverage and suppression totals. Reindexing left the snapshot manifest unchanged. Row 4 remains Complete with limitations.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $45.190126.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $44.713862.
 
 **Next action**
 
-Review the 2024 FBI national arrest parser and its pilot partitions. Continue the paced 2020 LEHD draft upload and review the HIDTA baseline and post-2018 eviction investigations when their evidence is ready.
+Review the staged ACS 2016 release and the ongoing LEHD 2020 upload, prioritizing verification and publication of those editions before staging more data.
 
 <!-- substancenet-supervisor-status:end -->
