@@ -106,22 +106,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T013227Z-766e1203
-- **Updated (UTC):** 2026-12-10T02:26:23.019990+00:00
-- **Completed work units:** 29
+- **Updated (UTC):** 2026-12-10T02:28:41.291353+00:00
+- **Completed work units:** 30
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 29 includes this checkpoint. Earlier publication operations: 29.
+- **Ordinary work published:** The normal checked publication for unit 30 includes this checkpoint. Earlier publication operations: 30.
 - **Run report path:** results/20261210T013227Z-766e1203.md
-- **Run API estimate:** $34.499948
-- **Project API estimate:** $470.020171
+- **Run API estimate:** $35.423175
+- **Project API estimate:** $470.943398
 
 **Reason**
 
-Registered the 2019 Medicare Part D prescriber address table. Its ten parts reconstruct all 1,240,595 records and 84 fields byte for byte, preserving ZIP codes and disclosure markers. All eight inventoried years now have verified derived tables. Seven original CSVs are public; the 2019 original remains staged. Independent ACS parser development was dispatched, but no ACS table is registered yet.
+Registered two derived tables for the Q2 2025 CMS iQIES Provider of Services file. They reconstruct all 40,259 provider records and 104 fields, preserving leading-zero identifiers and source missing-value labels. All 22 private package checksums passed, and the updated row index verified 35 files. The 42,897,603-byte original is staged but not yet published. No action is required from Luke.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $29.979829.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $29.056602.
 
 **Next action**
 
-Review the completed Q2 2025 CMS Provider of Services package. When the shared GitHub Release slot is free, publish the 2019 prescriber CSV under Q-030 and verify its public size and digest before reclaiming staging.
+Publish the unchanged Q2 CSV under Q-032 when the shared GitHub Release slot is free, then verify its public URL, size and digest. Continue reviewing independent production results meanwhile.
 
 <!-- substancenet-supervisor-status:end -->
