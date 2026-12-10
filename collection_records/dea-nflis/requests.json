@@ -1,0 +1,304 @@
+[
+  {
+    "label": "current-robots",
+    "method": "GET",
+    "url": "https://www.nflis.deadiversion.usdoj.gov/robots.txt",
+    "started_utc": "2026-12-10T01:49:49.241011+00:00",
+    "status": 404,
+    "headers": {
+      "Content-Type": "text/html;charset=UTF-8",
+      "Content-Length": "26667"
+    },
+    "original_bytes": 26667,
+    "original_sha256": "0f5dfc614e365999629e9985ee0e0580c91bd3b91b2f7d9659952fb9e150c2c6",
+    "redactions": {
+      "session_id": 17,
+      "window_id": 17,
+      "jsf_client_window": 4,
+      "jsf_view_state": 4
+    },
+    "file": "evidence/current-robots.sanitized.body",
+    "bytes": 20191,
+    "sha256": "242a6fd8151075d5174c8052a648d27802491abb7497dcdfd9d6c6518863c217"
+  },
+  {
+    "label": "current-terms",
+    "method": "GET",
+    "url": "https://www.nflis.deadiversion.usdoj.gov/terms-of-use.xhtml",
+    "started_utc": "2026-12-10T01:49:49.840663+00:00",
+    "status": 200,
+    "headers": {
+      "Content-Type": "text/html;charset=UTF-8",
+      "Content-Length": "40869"
+    },
+    "original_bytes": 40869,
+    "original_sha256": "f2f96f4502a09d433b1cdfd03c7411784b430f0cccaf862fec075855e1b33e76",
+    "redactions": {
+      "session_id": 23,
+      "window_id": 18,
+      "jsf_client_window": 5,
+      "jsf_view_state": 5
+    },
+    "file": "evidence/current-terms.sanitized.body",
+    "bytes": 30867,
+    "sha256": "2cf86eb085797c53226b32baf13e508121d74128102e0602657da68eb0c19832"
+  },
+  {
+    "label": "current-citation",
+    "method": "GET",
+    "url": "https://www.nflis.deadiversion.usdoj.gov/nflisdata/docs/2k17NFLISCitationsGuide.pdf",
+    "started_utc": "2026-12-10T01:49:50.410169+00:00",
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/pdf",
+      "Content-Length": "159763",
+      "Last-Modified": "Mon, 14 Sep 2026 17:01:39 GMT",
+      "Accept-Ranges": "bytes"
+    },
+    "file": "evidence/current-citation.body",
+    "bytes": 159763,
+    "sha256": "0d7270584b7e53f6ba62b6c478a62e39cc2b9e2db3b8a5336844b28a1b0d281e"
+  },
+  {
+    "label": "current-drug",
+    "method": "GET",
+    "url": "https://www.nflis.deadiversion.usdoj.gov/drug.xhtml",
+    "started_utc": "2026-12-10T01:49:51.142829+00:00",
+    "status": 200,
+    "headers": {
+      "Content-Type": "text/html;charset=UTF-8",
+      "Content-Length": "43014"
+    },
+    "original_bytes": 43014,
+    "original_sha256": "2f8c8545880288a2b37c821afd6d95a49d0368385db1d15da039c232cbe7b91f",
+    "redactions": {
+      "session_id": 25,
+      "window_id": 18,
+      "jsf_client_window": 5,
+      "jsf_view_state": 5
+    },
+    "file": "evidence/current-drug.sanitized.body",
+    "bytes": 32808,
+    "sha256": "e282722f8d58eea5d51cad8cef285e5d853f7152c9371a42bf376997824bd124"
+  },
+  {
+    "label": "catalog-home",
+    "method": "GET",
+    "url": "https://www.nflis.deadiversion.usdoj.gov/publicationsRedesign.xhtml",
+    "started_utc": "2026-12-10T01:49:54.332303+00:00",
+    "status": 200,
+    "headers": {
+      "Content-Type": "text/html;charset=UTF-8",
+      "Content-Length": "104272"
+    },
+    "original_bytes": 104272,
+    "original_sha256": "27908676de4354b175b70aabe9d898c221881fbe63031e60808ddb8989760a8e",
+    "redactions": {
+      "session_id": 26,
+      "window_id": 34,
+      "jsf_client_window": 5,
+      "jsf_view_state": 5
+    },
+    "file": "evidence/catalog-home.sanitized.body",
+    "bytes": 101677,
+    "sha256": "6898979e37ca772991a9a8902d388116dbafc452dd6437d2e0bd5bd02a10c768"
+  },
+  {
+    "label": "inventory-paging-form",
+    "method": "GET",
+    "url": "https://www.nflis.deadiversion.usdoj.gov/publicationsRedesign.xhtml",
+    "started_utc": "2026-12-10T01:52:42.909873+00:00",
+    "status": 200,
+    "headers": {
+      "Content-Type": "text/html;charset=UTF-8",
+      "Content-Length": "104272"
+    },
+    "original_bytes": 104272,
+    "original_sha256": "727610223cf0fee233220da163c637a0bfb47c4c3c87e2b9dc36f8a8bd035e2d",
+    "redactions": {
+      "session_id": 26,
+      "window_id": 34,
+      "jsf_client_window": 5,
+      "jsf_view_state": 5
+    },
+    "file": "evidence/inventory-paging-form.sanitized.body",
+    "bytes": 101677,
+    "sha256": "87e67b8ebc1a02aa7db416d040ff88fcefb943ec00df89a5813ed7d68b6876c2"
+  },
+  {
+    "label": "inventory-paging-filter",
+    "method": "POST",
+    "url": "https://www.nflis.deadiversion.usdoj.gov/publicationsRedesign.xhtml",
+    "started_utc": "2026-12-10T01:52:44.616670+00:00",
+    "selection": "Report Type: Public Data Sets only. All program types. No year or title filter.",
+    "status": 200,
+    "headers": {
+      "Content-Type": "text/xml; charset=UTF-8"
+    },
+    "original_bytes": 25008,
+    "original_sha256": "dbb60b4d35ca20a79277d881b4fe698b8bc9be1556ac96f158ebd7cf1ec931eb",
+    "redactions": {
+      "window_id": 15,
+      "jsf_partial_view_state": 1
+    },
+    "file": "evidence/inventory-paging-filter.sanitized.body",
+    "bytes": 24529,
+    "sha256": "1e69870033367051d270afebee587805453faab4bd8247400c146242b6bb0935"
+  },
+  {
+    "label": "inventory-page-two",
+    "method": "POST",
+    "url": "https://www.nflis.deadiversion.usdoj.gov/publicationsRedesign.xhtml",
+    "started_utc": "2026-12-10T01:52:47.205334+00:00",
+    "selection": "Report Type: Public Data Sets only. All program types. No year or title filter. Next page from row offset 15.",
+    "status": 200,
+    "headers": {
+      "Content-Type": "text/xml; charset=ISO-8859-1"
+    },
+    "original_bytes": 1544,
+    "original_sha256": "193cd5168e358ef7797ad7086ce32b5cf208bccaf9c9f7367231a7b451236f74",
+    "redactions": {
+      "window_id": 1,
+      "jsf_partial_view_state": 1
+    },
+    "file": "evidence/inventory-page-two.sanitized.body",
+    "bytes": 1513,
+    "sha256": "5d26edbeace018771917214ab4d4d4d9a49a115a84b104b3a044ba6e1e7bab7d"
+  },
+  {
+    "label": "recent-form",
+    "method": "GET",
+    "url": "https://www.nflis.deadiversion.usdoj.gov/publicationsRedesign.xhtml",
+    "started_utc": "2026-12-10T01:53:08.203806+00:00",
+    "status": 200,
+    "headers": {
+      "Content-Type": "text/html;charset=UTF-8",
+      "Content-Length": "104272"
+    },
+    "original_bytes": 104272,
+    "original_sha256": "93a5eeeaefb2e2e878aac283109efd3ee96aad073b23792e32d63075aa60d17e",
+    "redactions": {
+      "session_id": 26,
+      "window_id": 34,
+      "jsf_client_window": 5,
+      "jsf_view_state": 5
+    },
+    "file": "evidence/recent-form.sanitized.body",
+    "bytes": 101677,
+    "sha256": "9f1f4a8f166f9e0fa693f5a97293d2ae42577473e04ec96cb5dc28e4f98636ab"
+  },
+  {
+    "label": "recent-filter",
+    "method": "POST",
+    "url": "https://www.nflis.deadiversion.usdoj.gov/publicationsRedesign.xhtml",
+    "started_utc": "2026-12-10T01:53:09.865214+00:00",
+    "selection": "Program: NFLIS-Drug only. Publication years 2023\u20132026. All report categories.",
+    "status": 200,
+    "headers": {
+      "Content-Type": "text/xml; charset=UTF-8"
+    },
+    "original_bytes": 25752,
+    "original_sha256": "eda669c94012e86aaf68e62ba2fa257a65b0da29b34bcd1f1b9b2a4d666eafbc",
+    "redactions": {
+      "window_id": 15,
+      "jsf_partial_view_state": 1
+    },
+    "file": "evidence/recent-filter.sanitized.body",
+    "bytes": 25273,
+    "sha256": "de54dbfc45cd880be9502a7345f2f5676c9f02324d317976c322c3f0624155df"
+  },
+  {
+    "label": "recent-offset-15",
+    "method": "POST",
+    "url": "https://www.nflis.deadiversion.usdoj.gov/publicationsRedesign.xhtml",
+    "started_utc": "2026-12-10T01:53:13.452607+00:00",
+    "selection": "Program: NFLIS-Drug only. Publication years 2023\u20132026. All report categories. Offset 15.",
+    "status": 200,
+    "headers": {
+      "Content-Type": "text/xml; charset=ISO-8859-1"
+    },
+    "original_bytes": 5237,
+    "original_sha256": "32e7cab52133ce4ddae15aff136d1424ec1235b2b571c3eb4d16422806c73cb5",
+    "redactions": {
+      "window_id": 4,
+      "jsf_partial_view_state": 1
+    },
+    "file": "evidence/recent-offset-15.sanitized.body",
+    "bytes": 5110,
+    "sha256": "3a13a78ba1bdbc5d6c18ee638282991c25d0205a50e906a2208f438e5e82fefe"
+  },
+  {
+    "label": "current-faq",
+    "method": "GET",
+    "url": "https://www.nflis.deadiversion.usdoj.gov/faq.xhtml",
+    "started_utc": "2026-12-10T01:53:22.838076+00:00",
+    "status": 200,
+    "headers": {
+      "Content-Type": "text/html;charset=UTF-8",
+      "Content-Length": "41894"
+    },
+    "original_bytes": 41894,
+    "original_sha256": "2b4a0cc21a37dc85f915035d4d5f74d504704f35b258779a1021fe083b34ee2a",
+    "redactions": {
+      "session_id": 23,
+      "window_id": 18,
+      "jsf_client_window": 5,
+      "jsf_view_state": 5
+    },
+    "file": "evidence/current-faq.sanitized.body",
+    "bytes": 31892,
+    "sha256": "054d05fbf738275dbb86313f1c4978780c1827c32fec64163704542e04768da5"
+  },
+  {
+    "label": "notice-march-2025-snapshot",
+    "method": "HEAD",
+    "url": "https://www.nflis.deadiversion.usdoj.gov/nflisdata/docs/publications/NFLIS-Drug%20Snapshot%20(March%202025).pdf",
+    "started_utc": "2026-12-10T01:53:30.988738+00:00",
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/pdf",
+      "Content-Length": "1251396",
+      "Last-Modified": "Wed, 16 Sep 2026 15:15:45 GMT",
+      "Accept-Ranges": "bytes"
+    }
+  },
+  {
+    "label": "notice-december-2024-snapshot",
+    "method": "HEAD",
+    "url": "https://www.nflis.deadiversion.usdoj.gov/nflisdata/docs/publications/NFLIS-Drug%20Snapshot%20(December%202024).pdf",
+    "started_utc": "2026-12-10T01:53:32.459514+00:00",
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/pdf",
+      "Content-Length": "3717313",
+      "Last-Modified": "Wed, 16 Sep 2026 15:15:47 GMT",
+      "Accept-Ranges": "bytes"
+    }
+  },
+  {
+    "label": "notice-september-2024-bulletin",
+    "method": "HEAD",
+    "url": "https://www.nflis.deadiversion.usdoj.gov/nflisdata/docs/publications/NFLIS-Drug%20Bulletin%20(September%202024).pdf",
+    "started_utc": "2026-12-10T01:53:33.930795+00:00",
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/pdf",
+      "Content-Length": "1308313",
+      "Last-Modified": "Wed, 16 Sep 2026 15:15:53 GMT",
+      "Accept-Ranges": "bytes"
+    }
+  },
+  {
+    "label": "notice-june-2023-fentanyl-brief",
+    "method": "HEAD",
+    "url": "https://www.nflis.deadiversion.usdoj.gov/nflisdata/docs/publications/NFLIS-Drug%20Brief_%20Substances%20Co-Reported%20with%20Fentanyl%20in%20NFLIS-Drug%20and%20DEA-Tox%2C%20January%202013-June%202023.pdf",
+    "started_utc": "2026-12-10T01:53:35.370453+00:00",
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/pdf",
+      "Content-Length": "626369",
+      "Last-Modified": "Wed, 16 Sep 2026 15:15:52 GMT",
+      "Accept-Ranges": "bytes"
+    }
+  }
+]

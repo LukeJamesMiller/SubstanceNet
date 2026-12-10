@@ -476,6 +476,29 @@ def prepare_quarter(period, arguments, context):
     return profile
 
 
+def reuse_registered_profiles(context, profile_directory, periods, marker_list):
+    """Carry verified profiles forward when their original and table identities match the index."""
+    issues_name = 'hud-postal-ratios-issues.json'
+    manifest_files = context['manifest']['files']
+    issue_bytes = (context['snapshot_directory'] / issues_name).read_bytes()
+    require(digest(issue_bytes) == manifest_files[issues_name], 'Registered issue list hash mismatch')
+    issues = json.loads(issue_bytes, object_pairs_hook=unique_object)
+    require(issues['recognized_ratio_suppression_markers'] == list(marker_list), 'Changed suppression rules')
+    for period in periods:
+        profile = issues['periods_processed'][period]
+        native_name = f'hud-zip-county-{period}.json'
+        table_name = f'hud-postal-ratios-{period}.csv.gz'
+        require(profile['input_sha256'] == {native_name: manifest_files[native_name]}, 'Original identity changed')
+        require(profile['table'] == table_name and profile['table_sha256'] == manifest_files[table_name],
+                'Registered table identity changed')
+        checkpoint_path = profile_directory / f'{period}.json'
+        saved = dict(profile=profile, snapshot_hashes={}, receipt_hashes={})
+        if checkpoint_path.exists():
+            require(json.loads(checkpoint_path.read_bytes()) == saved, 'Changed registered profile')
+        else:
+            write_json(checkpoint_path, saved)
+
+
 def prepare(arguments):
     """Build a private overlay and fully indexed row-04 manifest without changing inputs."""
     require(re.fullmatch('[A-Za-z0-9_-]+', arguments.snapshot), 'Invalid snapshot label')
@@ -520,8 +543,11 @@ def prepare(arguments):
         require(json.loads(checkpoint.read_bytes()) == identity, 'Checkpoint input identity changed')
     else:
         write_json(checkpoint, identity)
+    if arguments.only_new:
+        reuse_registered_profiles(context, profile_directory, registered, arguments.suppression_marker)
     if not arguments.finalize:
-        requested = set(arguments.period or all_periods)
+        requested = set(arguments.period or (staged if arguments.only_new else all_periods))
+        require(not arguments.only_new or requested <= staged, 'Only new staged quarters requested')
         require(requested <= all_periods, 'Requested quarter has no original')
         for period in sorted(requested):
             checkpoint_path = profile_directory / f'{period}.json'
@@ -597,6 +623,7 @@ if __name__ == '__main__':
     parser.add_argument('--staged-revision')
     parser.add_argument('--reuse-prepared', type=Path, help='Prior private snapshot and receipts to validate without regenerating tables.')
     parser.add_argument('--period', action='append', help='Prepare specified quarter(s) only; repeat for each desired quarter.')
+    parser.add_argument('--only-new', action='store_true', help='Reuse previously registered quarterly validation profiles.')
     parser.add_argument('--finalize', action='store_true', help='Build manifests from completed local quarter checkpoints.')
     parser.add_argument('--suppression-marker', action='append', default=[], help='Exact externally verified source marker; optional and repeatable.')
     options = parser.parse_args()

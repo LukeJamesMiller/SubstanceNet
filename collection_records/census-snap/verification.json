@@ -1,0 +1,68 @@
+{
+  "snapshot": {
+    "manifest_payloads_ok": 8,
+    "original_sizes": {
+      "cntysnap.csv": 786292,
+      "cntysnap.xls": 900096
+    },
+    "county_template_rows": 3163,
+    "state_rows": 51,
+    "july_coverage": {
+      "Jul-2017": {
+        "numeric": 3141,
+        "blank": 22
+      },
+      "Jul-2018": {
+        "numeric": 3141,
+        "blank": 22
+      },
+      "Jul-2019": {
+        "numeric": 3142,
+        "blank": 21,
+        "numeric_zero_subset": 1
+      },
+      "Jul-2020": {
+        "numeric": 3142,
+        "blank": 21
+      },
+      "Jul-2021": {
+        "numeric": 3143,
+        "blank": 20
+      },
+      "Jul-2022": {
+        "numeric": 3143,
+        "blank": 20
+      },
+      "Jul-2023": {
+        "numeric": 3143,
+        "blank": 20
+      },
+      "Jul-2024": {
+        "period_column": "absent"
+      },
+      "Jul-2025": {
+        "period_column": "absent"
+      }
+    }
+  },
+  "evidence": {
+    "request_statuses": {
+      "county-layout.txt": 200,
+      "datasets.html": 200,
+      "file-directory.html": 200,
+      "model-2024-method.html": 200,
+      "model-tables.html": 200,
+      "saipe-2024-county-directory.html": 200,
+      "saipe-2024-directory.html": 200,
+      "saipe-2024-layout.txt": 200,
+      "saipe-2024.html": 200,
+      "snap-guidance.html": 200,
+      "treemap-2024-head": 404,
+      "treemap-2025-head": 404,
+      "treemap.html": 200
+    },
+    "latest_layout_july": 2023,
+    "latest_treemap_year": 2023
+  },
+  "scanned_files": 28
+}
