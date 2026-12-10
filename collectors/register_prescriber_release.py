@@ -16,9 +16,13 @@ DIRECTORY = SNAPSHOT / ROW
 ASSET_FIELDS = ('name', 'size', 'digest', 'id', 'browser_download_url', 'state')
 
 
-def register(prior_receipt):
+def register(prior_receipt, upload_ids_only):
     """Check signed-out GitHub metadata against staging and reconstruction before indexing."""
     prior = json.loads(prior_receipt.read_bytes())
+    if upload_ids_only:
+        # Pin release identity to the prior published verification, not the failed job.
+        existing = json.loads((DIRECTORY / REMOTE_CHECK).read_bytes())
+        prior = {'tag': existing['tag'], 'release_id': existing['release_id'], 'assets': prior}
     records = plan()
     revision = next(iter(records.values()))['collector']['commit']
     pacer = RequestPacer()
@@ -27,7 +31,9 @@ def register(prior_receipt):
     release = metadata(ENDPOINT, pacer)
     assets = validate_release(release, revision, records)
     assert assets == prior['assets'] and records.keys() == assets.keys()
-    assert (TAG, release['id'], release['published_at']) == (prior['tag'], prior['release_id'], prior['release_published_utc'])
+    assert (TAG, release['id']) == (prior['tag'], prior['release_id'])
+    if not upload_ids_only:
+        assert release['published_at'] == prior['release_published_utc']
     evidence = dict(endpoint=ENDPOINT, checked_utc=datetime.now(timezone.utc).isoformat(),
                     tag=TAG, target=revision, release_id=release['id'], assets={})
     source = json.loads((DIRECTORY / MANIFEST).read_bytes())
@@ -66,4 +72,6 @@ def register(prior_receipt):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('verification_receipt', type=Path)
-    register(parser.parse_args().verification_receipt)
+    parser.add_argument('--upload-ids-only', action='store_true', help='Reconcile a completed upload after a failed roster check')
+    arguments = parser.parse_args()
+    register(arguments.verification_receipt, arguments.upload_ids_only)

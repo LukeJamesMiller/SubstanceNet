@@ -101,7 +101,7 @@
     "mup_dpr_ry24_p04_v20_dy22_npi.csv.sidecar.json": "ffb67eae3c23d66b418b489cba9ffc4e5aec50fbbef11454251ff532991f34bc",
     "mup_dpr_ry25_p04_v20_dy23_npi.csv.sidecar.json": "99eb6f4f0e5bbe51008c262fe76570c947720176dcecc6bbc81034cbc60db812",
     "mup_dpr_ry26_p04_v20_dy24_npi.csv.sidecar.json": "be215522e04d917607530c8a7b5a95cf378184a9e20ebc8879b89433a68c9e60",
-    "public-release-verification.json": "e27b018feead57b8a82143889185ae429ff1fd5c982b029c0a4361c7f9210239",
+    "public-release-verification.json": "660dc8ca9ce4911cc148d721b54d40bf675c928a8a629728ccce78b1e5ba1211",
     "address-2019/manifest.json": "d2a36b6fcac67a6db6daf02f10b6c69e7a7b767958221cfea57872f4d5df3696",
     "address-2019/verification.json": "f3fc621538367c0e02cc769ce69c0e8bccb065868f6985ae57e5854901b6a9ec",
     "address-2019/part-001.jsonl.gz": "c32886de60d1e4af66377d8a628535730b83b64048c247231b476dea07eb81e3",
@@ -113,7 +113,8 @@
     "address-2019/part-007.jsonl.gz": "257e2bb9ed8836a10af125da9731d3cc435a2abc8819fc34d68ad60ef4bd30de",
     "address-2019/part-008.jsonl.gz": "e4e1e04b9c0a881c52cf32e2ea50c59a43e8d7cd314f0233ab4e703638d8727a",
     "address-2019/part-009.jsonl.gz": "97f2d385ce6e290b5056471573c42b8328851801ef9bc407d6ad00de41217a55",
-    "address-2019/part-010.jsonl.gz": "daa382d4c1576f51023ce18674f945c5b9e61e74e1cb4c9a57c6883d32b9704e"
+    "address-2019/part-010.jsonl.gz": "daa382d4c1576f51023ce18674f945c5b9e61e74e1cb4c9a57c6883d32b9704e",
+    "mup_dpr_ry21_p04_v20_dy19_npi.csv.sidecar.json": "d2e5e8aa4f485d8acf034e17ad9f7c60e443d221b2eb11b993365eb9c02a0a8c"
   },
   "external_originals": {
     "mup_dpr_ry21_p04_v20_dy17_npi.csv": {
@@ -164,6 +165,13 @@
       "file_bytes": 786130236,
       "sha256": "5fbaf1a24f5c54bfd61719f7910fe6cc31cefc388ba9e3159d611f1810e30166",
       "source_address": "https://data.cms.gov/sites/default/files/2026-08/373e45e5-33ec-452c-9302-a4bdbc203459/mup_dpr_ry26_p04_v20_dy24_npi.csv"
+    },
+    "mup_dpr_ry21_p04_v20_dy19_npi.csv": {
+      "release_asset_id": 858350746,
+      "asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/first-2025-12-part-d-prescribers/mup_dpr_ry21_p04_v20_dy19_npi.csv",
+      "file_bytes": 671751347,
+      "sha256": "93ab118f8c486471eef978b9ff72a23c4ac89eafcf66a57383142833eee35405",
+      "source_address": "https://data.cms.gov/sites/default/files/2026-08/d4a0a871-5e6a-4180-8d89-82b56ff08175/mup_dpr_ry21_p04_v20_dy19_npi.csv"
     }
   }
 }
