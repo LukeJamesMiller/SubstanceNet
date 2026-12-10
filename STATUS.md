@@ -106,22 +106,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T013227Z-766e1203
-- **Updated (UTC):** 2026-12-10T02:29:45.694832+00:00
-- **Completed work units:** 31
+- **Updated (UTC):** 2026-12-10T02:31:57.796642+00:00
+- **Completed work units:** 32
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 31 includes this checkpoint. Earlier publication operations: 31.
+- **Ordinary work published:** The normal checked publication for unit 32 includes this checkpoint. Earlier publication operations: 32.
 - **Run report path:** results/20261210T013227Z-766e1203.md
-- **Run API estimate:** $36.081156
-- **Project API estimate:** $471.601378
+- **Run API estimate:** $37.225788
+- **Project API estimate:** $472.746011
 
 **Reason**
 
-Completed the 2019 BLS Quarterly Census of Employment and Wages edition. The final 55 partitions added 14,092,984 records. All 4,428 CSV members now reconstruct across 56 partitions, preserving 14,353,496 records and all 47 native fields. File hashes, member order, quarter and area counts, and flag totals passed registration checks.
+Registered six provisional CDC WONDER exports for 2025, completing monthly county methadone coverage from January 2018 through December 2025. All 37,704 new county-month records passed validation, with 2,235 suppressed death cells and 35,459 explicit zeros preserved. Row 9 now has 408 of 491 planned originals registered; derived tables remain outstanding.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $28.398622.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $27.253989.
 
 **Next action**
 
-Review the dispatched 2020 QCEW batch when it finishes and register its verified partitions. The 2023 archive remains missing.
+Review the first 24 two-month exports for synthetic opioids other than methadone when the paced collector finishes. Integrate completed independent production batches meanwhile.
 
 <!-- substancenet-supervisor-status:end -->

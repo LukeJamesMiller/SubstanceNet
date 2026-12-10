@@ -1044,5 +1044,38 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 32,
+    "completed_utc": "2026-12-10T02:31:57.796642+00:00",
+    "status": "continue",
+    "work_category": "integration",
+    "source_rows": [
+      9
+    ],
+    "detail": "Registered six provisional CDC WONDER exports for 2025, completing monthly county methadone coverage from January 2018 through December 2025. All 37,704 new county-month records passed validation, with 2,235 suppressed death cells and 35,459 explicit zeros preserved. Row 9 now has 408 of 491 planned originals registered; derived tables remain outstanding.",
+    "elapsed_seconds": 49.205,
+    "api_calls": 14,
+    "model_cost_usd": 1.1284917,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 500.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 37.2257884,
+      "project_usd": 472.7460109,
+      "remaining_usd": 27.253989100000013,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
