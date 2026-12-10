@@ -471,5 +471,39 @@
       "run_reserved_usd": 0.441185,
       "project_reserved_usd": 0.441185
     }
+  },
+  {
+    "unit": 15,
+    "completed_utc": "2026-12-10T03:45:42.377013+00:00",
+    "status": "continue",
+    "work_category": "integration",
+    "source_rows": [
+      56,
+      27
+    ],
+    "detail": "Registered 48 LEHD tables for 2017. Their 74,942,718 block-pair records reconstructed to the Census CSV checksums. Of 600 published 2017 originals, 50 now have registered tables and 550 remain. Verified 515 of 600 assets on the 2020 draft; none is public. Queued the next 96 LEHD originals for parsing and the two authorized historical HRSA shortage-area PDF checks. Neither queued job is counted as complete.",
+    "elapsed_seconds": 76.192,
+    "api_calls": 13,
+    "model_cost_usd": 1.106736,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 650.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 19.929765,
+      "project_usd": 508.679124,
+      "remaining_usd": 80.070235,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

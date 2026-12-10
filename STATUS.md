@@ -122,22 +122,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T030948Z-cddc94dc
-- **Updated (UTC):** 2026-12-10T03:44:21.336340+00:00
-- **Completed work units:** 14
+- **Updated (UTC):** 2026-12-10T03:45:42.377013+00:00
+- **Completed work units:** 15
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 14 includes this checkpoint. Earlier publication operations: 16.
+- **Ordinary work published:** The normal checked publication for unit 15 includes this checkpoint. Earlier publication operations: 17.
 - **Run report path:** results/20261210T030948Z-cddc94dc.md
-- **Run API estimate:** $18.823029
-- **Project API estimate:** $507.572388
+- **Run API estimate:** $19.929765
+- **Project API estimate:** $508.679124
 
 **Reason**
 
-Row 24, CDC AtlasPlus, is Complete with limitations. Registered two CDC originals and verified that the derived table reconstructs all 61,427 county HIV records, including 29,097 county-years for 2017–2025. All 41,491 suppressed measure cells were preserved. The preliminary 2025 data contain 2,043 numeric case counts but no numeric rates or denominators. County geography vintage remains unverified. The separate state acute hepatitis C series ends in 2023. No action is required from Luke for this source.
+Registered 48 LEHD tables for 2017. Their 74,942,718 block-pair records reconstructed to the Census CSV checksums. Of 600 published 2017 originals, 50 now have registered tables and 550 remain. Verified 515 of 600 assets on the 2020 draft; none is public. Queued the next 96 LEHD originals for parsing and the two authorized historical HRSA shortage-area PDF checks. Neither queued job is counted as complete.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $80.735786.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $80.070235.
 
 **Next action**
 
-Integrate the staged 2023 FBI national arrest file, then review the completed CMS Provider of Services and LEHD batches.
+Review and integrate the staged 2023 FBI arrest package while production continues. Upload the remaining 85 LEHD draft assets when the row is available, then verify the public release before registering it.
 
 <!-- substancenet-supervisor-status:end -->
