@@ -106,22 +106,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T013227Z-766e1203
-- **Updated (UTC):** 2026-12-10T02:12:04.158768+00:00
-- **Completed work units:** 20
+- **Updated (UTC):** 2026-12-10T02:13:39.056580+00:00
+- **Completed work units:** 21
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 20 includes this checkpoint. Earlier publication operations: 20.
+- **Ordinary work published:** The normal checked publication for unit 21 includes this checkpoint. Earlier publication operations: 21.
 - **Run report path:** results/20261210T013227Z-766e1203.md
-- **Run API estimate:** $24.403998
-- **Project API estimate:** $459.924220
+- **Run API estimate:** $25.830370
+- **Project API estimate:** $461.350592
 
 **Reason**
 
-Registered the first two derived tables for the 2017 Census LEHD edition: 77,008 Alabama auxiliary all-jobs records and 70,793 primary-jobs records. All 13 native fields were preserved. Each table reconstructed its original CSV to the Census SHA-256 checksum. The two job types remain separate; no county aggregation was performed. Commit: f6fdc459.
+Row 46: Registered the 2024 Vermont FBI incident archive without another download. All six native fields reconstructed for all 1,504 suspected-drug records from 66 reporting agencies. The 340 quantities with no reported unit remain unchanged. All 28 row 46 inventory entries passed verification. Row 18: Dispatched the single authorized retry for the 2019 Medicare Part D prescriber file; collection is not yet verified.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $40.075780.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $38.649408.
 
 **Next action**
 
-Review the active 2020 LEHD draft transfer when it finishes. Resume 2017 parsing at Alabama auxiliary JT02; 598 of the 600 published originals still need derived tables.
+Review and register the 16 completed 2018 BLS partitions. Check the row 18 transfer receipt before making another CMS request.
 
 <!-- substancenet-supervisor-status:end -->

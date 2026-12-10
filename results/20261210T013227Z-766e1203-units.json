@@ -675,5 +675,39 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 21,
+    "completed_utc": "2026-12-10T02:13:39.056580+00:00",
+    "status": "continue",
+    "work_category": "mixed",
+    "source_rows": [
+      46,
+      18
+    ],
+    "detail": "Row 46: Registered the 2024 Vermont FBI incident archive without another download. All six native fields reconstructed for all 1,504 suspected-drug records from 66 reporting agencies. The 340 quantities with no reported unit remain unchanged. All 28 row 46 inventory entries passed verification. Row 18: Dispatched the single authorized retry for the 2019 Medicare Part D prescriber file; collection is not yet verified.",
+    "elapsed_seconds": 91.388,
+    "api_calls": 29,
+    "model_cost_usd": 1.4263721,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 500.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 25.8303698,
+      "project_usd": 461.3505923,
+      "remaining_usd": 38.64940769999998,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
