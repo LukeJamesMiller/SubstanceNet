@@ -574,5 +574,40 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 18,
+    "completed_utc": "2026-12-10T02:07:13.878651+00:00",
+    "status": "continue",
+    "work_category": "mixed",
+    "source_rows": [
+      18,
+      35,
+      50
+    ],
+    "detail": "The 2019 Medicare Part D prescriber retry passed offline checks for the expected 671,751,347-byte file; no request was sent. Removed the FCC collector\u2019s 220-second cutoff and verified the June 2017 inventory entry and three saved notices without downloading data. Reclaimed 733,065,216 allocated bytes from 48 QCEW partition copies after matching each to its published size, Git identity and SHA-256. All 16 receipts remain.",
+    "elapsed_seconds": 113.998,
+    "api_calls": 12,
+    "model_cost_usd": 1.159772,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 500.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 22.0155889,
+      "project_usd": 457.5358114,
+      "remaining_usd": 42.4641886,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

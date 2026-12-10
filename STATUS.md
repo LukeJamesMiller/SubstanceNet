@@ -106,22 +106,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T013227Z-766e1203
-- **Updated (UTC):** 2026-12-10T02:05:16.760221+00:00
-- **Completed work units:** 17
+- **Updated (UTC):** 2026-12-10T02:07:13.878651+00:00
+- **Completed work units:** 18
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 17 includes this checkpoint. Earlier publication operations: 17.
+- **Ordinary work published:** The normal checked publication for unit 18 includes this checkpoint. Earlier publication operations: 18.
 - **Run report path:** results/20261210T013227Z-766e1203.md
-- **Run API estimate:** $20.855817
-- **Project API estimate:** $456.376039
+- **Run API estimate:** $22.015589
+- **Project API estimate:** $457.535811
 
 **Reason**
 
-Registered five partitions of the 2024 FBI Arrest Master File in commit 75c8e528. All 1,252 source records reconstructed byte for byte from 50,569 derived rows. Agency identifiers matched, and no suppression markers were present. Row 46 remains In progress; no action is required from Luke.
+The 2019 Medicare Part D prescriber retry passed offline checks for the expected 671,751,347-byte file; no request was sent. Removed the FCC collector’s 220-second cutoff and verified the June 2017 inventory entry and three saved notices without downloading data. Reclaimed 733,065,216 allocated bytes from 48 QCEW partition copies after matching each to its published size, Git identity and SHA-256. All 16 receipts remain.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $43.623961.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $42.464189.
 
 **Next action**
 
-Resume the monthly arrest file at line 902 and each of the three summarized files at line 118. Schedule the authorized 2019 Medicare Part D prescriber retry when a production slot opens.
+Run the single paced 2019 prescriber retry when a production command slot opens. Keep the incomplete FCC export out of the snapshot until a full transfer can finish or a resumable route is verified.
 
 <!-- substancenet-supervisor-status:end -->
