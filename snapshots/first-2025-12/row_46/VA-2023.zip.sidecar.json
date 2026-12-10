@@ -1,0 +1,25 @@
+{
+  "collector": "substancenet deterministic source adapter",
+  "coverage_end": "2023",
+  "coverage_start": "2023",
+  "file_bytes": 34097700,
+  "file_name": "VA-2023.zip",
+  "manual_steps": "none",
+  "native_geography": "reporting agency",
+  "native_time_step": "incident and reporting month",
+  "notes": "Federal Bureau of Investigation, Uniform Crime Reporting Program, Crime Data Explorer. No FBI endorsement. Reporting labels are not publication dates.",
+  "release": "2023",
+  "request": {
+    "key": "nibrs/incident/2023/VA-2023.zip",
+    "method": "GET"
+  },
+  "retrieved_utc": "2026-12-10T16:33:48.460280+00:00",
+  "sha256": "0a2b2aa6fcc42ae07bcb98df46b58e6334de7b50d9d1a567e008c31720ebd1c0",
+  "snapshot": "first-2025-12",
+  "source_address": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=nibrs%2Fincident%2F2023%2FVA-2023.zip",
+  "source_name": "FBI Crime Data Explorer",
+  "source_row": 46,
+  "source_terms_record": "collection_records/fbi-crime/selector-inventory/FINDINGS.md",
+  "status_in_source": "not stated",
+  "terms_acceptance": "No agreement accepted; Q-040"
+}
