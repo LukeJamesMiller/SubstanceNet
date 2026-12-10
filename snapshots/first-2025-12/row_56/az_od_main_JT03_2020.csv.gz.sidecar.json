@@ -1,0 +1,47 @@
+{
+  "source_row": 56,
+  "source_name": "LEHD origin-destination files",
+  "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/az/od/az_od_main_JT03_2020.csv.gz",
+  "request": "GET, Accept-Encoding: identity; no query",
+  "retrieved_utc": "2026-12-04T19:22:25.310727+00:00",
+  "sha256": "6d3905a3e62dfffdbc307eedf8c372b6c1f152cad998ee2ec96136f1a9b3edcb",
+  "file_name": "az_od_main_JT03_2020.csv.gz",
+  "file_bytes": 12373737,
+  "release": "LEHD Origin-Destination Employment Statistics (LODES)\nAZ (Arizona)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+  "status_in_source": "not stated",
+  "terms_file": {
+    "https://lehd.ces.census.gov/data/": {
+      "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+      "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd",
+      "accepted": false
+    },
+    "https://www.census.gov/about/policies/open-gov.html": {
+      "path": "access_test/row_04/evidence/open-gov.html",
+      "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7",
+      "accepted": false
+    }
+  },
+  "native_geography": "directed census tabulation block pair",
+  "native_time_step": "annual",
+  "coverage_start": "2020-01-01",
+  "coverage_end": "2020-12-31",
+  "collector": {
+    "name": "transfer_draft.py",
+    "commit": "ba8be7759f08b916c5a7e19427169736556b4b78"
+  },
+  "snapshot": "first-2025-12",
+  "manual_steps": "none",
+  "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+  "last_modified": "Thu, 30 Mar 2023 21:39:09 GMT",
+  "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/az/od/az_od_main_JT03_2020.csv.sha256sum",
+  "publisher_checksum_retrieved_utc": "2026-12-04T19:22:25.257353+00:00",
+  "publisher_checksum_file_sha256": "90b62efa4c05e3f0bc85a79c2c49d92d55d3a18afa238605565c657bd9e6cc0b",
+  "publisher_checksum_decompressed_sha256": "33933fcae83d64f85f7cd4a59591f6276c370cfbe3543c8d15ba7dd84c99fe3a",
+  "block_pair_records": 2133644,
+  "publication_status": "published Release asset",
+  "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/az_od_main_JT03_2020.csv.gz",
+  "asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2020/az_od_main_JT03_2020.csv.gz",
+  "release_asset_id": 858230062,
+  "release_published_utc": "2026-12-10T05:41:04Z",
+  "staging_path": "first-2025-12/originals/2020/az_od_main_JT03_2020.csv.gz"
+}

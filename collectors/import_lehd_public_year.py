@@ -5,7 +5,7 @@ import shutil
 from pathlib import Path
 
 from lehd_origin_destination import ROOT, REPORT, STAGING, transfer
-from lehd_release_batch_2019 import FIRST_SNAPSHOT, YEAR, read_plan
+from lehd_release_batch_2019 import FIRST_SNAPSHOT, SUPPORTED_YEARS, YEAR, read_plan
 from publish_provider_of_services import atomic_json
 from release_original import EXTERNAL_KEYS
 
@@ -13,13 +13,13 @@ ROW = 'row_56'
 MANIFEST = 'manifest.json'
 SIDECAR = '.sidecar.json'
 SNAPSHOT = ROOT / 'snapshots' / FIRST_SNAPSHOT
-DRAFT = REPORT / 'drafts' / 'release-draft-2019.json'
+DRAFT_DIRECTORY = REPORT / 'drafts'
 
 
-def register(candidate):
+def register(candidate, year):
     """Validate every candidate before adding sidecars and updating the two indexes."""
-    tag, revision, directory, staged = read_plan(STAGING.resolve(strict=True))
-    draft = json.loads(DRAFT.read_text())
+    tag, revision, directory, staged = read_plan(STAGING.resolve(strict=True), year)
+    draft = json.loads((DRAFT_DIRECTORY / f'release-draft-{year}.json').read_text())
     assert (tag, revision) == (draft['tag'], draft['target_commit'])
     delta = json.loads((candidate / MANIFEST).read_text())
     assert delta['external_originals'].keys() == draft['assets'].keys() == staged.keys()
@@ -52,10 +52,12 @@ def register(candidate):
     atomic_json(destination / MANIFEST, manifest)
     snapshot['files'][ROW + '/' + MANIFEST] = transfer.file_digest(destination / MANIFEST)
     atomic_json(SNAPSHOT / MANIFEST, snapshot)
-    print(f'{YEAR}: verified {len(files)} sidecars; {len(manifest["external_originals"])} registered originals')
+    print(f'{year}: verified {len(files)} sidecars; {len(manifest["external_originals"])} registered originals')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('candidate', type=Path)
-    register(parser.parse_args().candidate)
+    parser.add_argument('--year', choices=SUPPORTED_YEARS, default=YEAR)
+    arguments = parser.parse_args()
+    register(arguments.candidate, arguments.year)
