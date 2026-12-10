@@ -1,0 +1,45 @@
+{
+  "collector": {
+    "commit": "7d003bcea47fcf059cc64a25917d9585059284e0",
+    "execution": "Identical private workspace copy, imported with a 45-second HTTP socket timeout and verified prior policy receipts",
+    "name": "collection_records/hrsa-sites/archive-recovery/hrsa_archive.py",
+    "program_sha256": "ffebba5486a8b4e724231b8a8075218be40b22799dbdd271a256c6884b607de5"
+  },
+  "coverage_end": "2020-12-31",
+  "coverage_start": "2016-01-01",
+  "file_bytes": 16737383,
+  "file_name": "chas-2016thru2020/2016thru2020-050-csv.zip",
+  "manual_steps": "None",
+  "native_geography": "county and county equivalent, Census summary level 050",
+  "native_time_step": "five-year ACS pool",
+  "notes": "Archive capture 2024-11-13T04:49:21Z, not the publisher release date; publisher release date not verified. Original ZIP includes the file-specific README and workbook, with no contrary redistribution condition found. This product does not date the separate HUD eGIS layer.",
+  "publisher_address": "https://www.huduser.gov/portal/datasets/cp/2016thru2020-050-csv.zip",
+  "release": "2016thru2020",
+  "request": "HTTP GET; identity replay; no query, form, or credentials",
+  "request_receipt": "collection_records/hud-chas/archive-recovery/q044/chas-county-2016thru2020-get.json",
+  "request_started_utc": "2026-12-10T03:57:53.824552+00:00",
+  "retrieved_utc": "2026-12-10T03:58:07.058495+00:00",
+  "sha256": "8e513c9b0fae21997c5253deb77c5f8eaa372127ad6e30843d57d87b7dad0bcf",
+  "snapshot": "first-2025-12",
+  "source_address": "https://web.archive.org/web/20241113044921id_/https://www.huduser.gov/portal/datasets/cp/2016thru2020-050-csv.zip",
+  "source_name": "HUD Comprehensive Housing Affordability Strategy",
+  "source_row": 43,
+  "status_in_source": "not stated",
+  "terms_file": {
+    "access_test/row_05/evidence/hud-govern.pdf": {
+      "decision": "HUD web-policy scope; no click-through accepted",
+      "evidence_receipt": "access_test/row_05/evidence/hud-govern.pdf.json",
+      "sha256": "27a2d9568da1953bcad8347d1ba7a635474bfd075627f595d7f8efe7cf329a9a"
+    },
+    "access_test/row_05/evidence/hud-pub.pdf": {
+      "decision": "Publisher general public-domain notice; no click-through accepted",
+      "evidence_receipt": "access_test/row_05/evidence/hud-pub.pdf.json",
+      "sha256": "a3c7695daad70e117c64d3522fe4855e1689ccde744e7dbe88258e7cecdf12f8"
+    },
+    "collection_records/hrsa-sites/archive-recovery/ia-terms-metadata-response.json": {
+      "decision": "Internet Archive access agreement accepted by Luke under Q-044, owner decision 9efd0b48; not a license to HUD data",
+      "evidence_receipt": "collection_records/hrsa-sites/archive-recovery/ia-terms-metadata.json",
+      "sha256": "b4bceb2d384b79ca841dbf8a0911ca8afbb8fd90838cc1bd721ba8549d97f1ed"
+    }
+  }
+}

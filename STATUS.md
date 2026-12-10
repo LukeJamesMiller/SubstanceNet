@@ -2,11 +2,11 @@
 
 ## Collection totals
 
-Of 55 selected sources, **15 are Complete, 26 Complete with limitations, 13 In progress, 1 Blocked and 0 Not started**. The [source progress table](collection_records/PROGRESS.md) identifies remaining work and responsibility for every source. The snapshot covers 53 sources, including nine Drive-hosted originals for row 34 and ten for row 35 (nine annual archives and one field layout). Other staged or partial acquisitions are not snapshot files. GitHub Releases hold three ACS 2012–2016 originals in six assets, eight Medicare Part D prescriber originals, three CMS Provider of Services originals and all 1,800 inventoried LEHD originals for 2017–2019.
+Of 55 selected sources, **15 are Complete, 26 Complete with limitations, 13 In progress, 1 Blocked and 0 Not started**. The [source progress table](collection_records/PROGRESS.md) identifies remaining work and responsibility for every source. The snapshot covers 53 sources, including nine Drive-hosted originals for row 34 and ten for row 35 (nine annual archives and one field layout). Other staged or partial acquisitions are not snapshot files. GitHub Releases hold six ACS originals for 2012–2016 and 2020–2024 in 15 assets, eight Medicare Part D prescriber originals, three CMS Provider of Services originals and all 1,800 inventoried LEHD originals for 2017–2019.
 
 ## Action required from Luke
 
-No decision or manual transfer is due. [Q-044](QUESTIONS.md#q-044-ruled) accepts the Internet Archive access agreement for all SubstanceNet queries. The agent is testing the archived 2016–2020 HUD county ZIP. The 3,221 separate eGIS features remain undated.
+No decision or manual transfer is due. [Q-044](QUESTIONS.md#q-044-ruled) accepts the Internet Archive access agreement for all SubstanceNet queries. The archived 2016–2020 HUD county ZIP and 24 reconstructed tables are registered. The 3,221 separate eGIS features remain undated.
 
 Rows 10 and 27 require no owner action. Luke accepted the source-specific Internet Archive agreements in [Q-042](QUESTIONS.md#q-042-ruled) and [Q-043](QUESTIONS.md#q-043-ruled). The December 2022 CDC capture added no missing ending months. The two September 2024 HRSA PDFs are verified but undated.
 
@@ -20,7 +20,11 @@ Do not supply another GitHub token under [Q-038](QUESTIONS.md#q-038-ruled) or co
 
 Row 56: 338 of 600 published 2017 originals now have reconstructed tables. The additions cover 124,230,520 native block-pair records in 192 originals. The remaining 262 are queued for parsing. No new original was downloaded.
 
-Row 35: verified 116 redundant 2023 files against published Git objects at `ff46eb66`. Removed only those copies, releasing 511,840,256 allocated bytes. All 58 private receipts remain. The volume used 70,006,505,472 bytes with 132,098,105,344 available. Row 47: the 2020–2024 ACS draft transfer has started under Q-031. No new assets are registered as public.
+Row 35: verified 116 redundant 2023 files against published Git objects at `ff46eb66`. Removed only those copies, releasing 511,840,256 allocated bytes. All 58 private receipts remain. The volume used 70,006,505,472 bytes with 132,098,105,344 available. Row 47: the [2020–2024 ACS release](https://github.com/LukeJamesMiller/SubstanceNet/releases/tag/first-2025-12-acs-summary-2024) holds three originals in nine assets (12,467,131,251 bytes). Signed-out range and digest checks passed for all nine. Parse the county tables before reclaiming staging.
+
+Row 43: the [2016–2020 HUD CHAS archive](collection_records/hud-chas/archive-recovery/q044/IMPORT.md) adds 24 county tables, each covering 3,221 areas. The first parser stopped on cached formula strings; preserving the cached labels fixed the workbook read. A private validation fixture initially lacked the end month. The corrected fixture and production row index passed. The undated eGIS layer was not changed. Seek the remaining selector-listed county windows through new permitted routes only.
+
+Row 29: eight iQIES originals are staged, not registered as public. Five draft uploads are queued under Q-032. No duplicate download or owner action is needed. Row 8 has an independent federal GIS baseline search; row 28 has a recovery batch for indexed 2023 and 2024 site files. No new coverage claimed for these jobs. This unit reclaimed no storage. The processing volume used 70,969,954,304 bytes with 131,134,656,512 available.
 
 Row 47: the three 2012–2016 ACS originals and all 6,344 county sequence pairs are on permanent storage. [Reclamation receipt](collection_records/acs-summary-file/reclaimed-2016.json): nine redundant files released 13,614,206,976 allocated bytes. The processing volume used 70,352,527,360 bytes with 131,752,083,456 available. Continue missing study-period editions. Eleven staged originals from other editions were not removed.
 

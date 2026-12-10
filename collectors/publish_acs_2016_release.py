@@ -139,10 +139,10 @@ def check_staged_inputs(directory, production_root, expected, layout):
                     f'Upload input is not the checked part inode: {name}')
 
 
-def validate_release(release, allow_draft):
+def validate_release(release, draft, allow_draft):
     """Pin Release identity and prevent publishing a substitute or prerelease."""
     require((release['id'], release['tag_name'], release['target_commitish'], release['prerelease']) ==
-            (RELEASE_ID, TAG, TARGET, False) and type(release['draft']) is bool
+            (draft['draft_id'], draft['tag'], draft['target_commit'], False) and type(release['draft']) is bool
             and (allow_draft or release['draft'] is False), 'GitHub Release identity or state mismatch')
 
 
@@ -157,10 +157,10 @@ def verify_assets(assets, draft, expected, transfer, public):
 
 def publish_if_draft(service, draft, expected, transfer):
     """Reuse the existing publisher for at most one PATCH, never create or upload."""
-    route = f'{transfer.API_PATH}/releases/{RELEASE_ID}'
+    route = f"{transfer.API_PATH}/releases/{draft['draft_id']}"
     release = service.request('GET', route, {200})
-    validate_release(release, allow_draft=True)
-    service.verify_tag(TAG, TARGET, may_be_absent=release['draft'])
+    validate_release(release, draft, allow_draft=True)
+    service.verify_tag(draft['tag'], draft['target_commit'], may_be_absent=release['draft'])
     verify_assets(service.list_assets(release), draft, expected, transfer, public=not release['draft'])
     if release['draft']:
         service.publish(release)
@@ -217,15 +217,15 @@ def check_download(asset, transfer):
     raise RuntimeError(f'Asset redirect cap reached: {name}')
 
 
-def verify_public(draft, expected, transfer):
+def verify_public(draft, expected, transfer, draft_hash=DRAFT_HASH):
     """Require signed-out ref, Release metadata, and public download availability for all six assets."""
-    ref_route = f'{transfer.API_PATH}/git/ref/tags/{TAG}'
-    release_route = f'{transfer.API_PATH}/releases/tags/{TAG}'
+    ref_route = f"{transfer.API_PATH}/git/ref/tags/{draft['tag']}"
+    release_route = f"{transfer.API_PATH}/releases/tags/{draft['tag']}"
     reference = public_json(ref_route, transfer)
-    require(reference['ref'] == f'refs/tags/{TAG}' and reference['object']['type'] == 'commit'
-            and reference['object']['sha'] == TARGET, 'Signed-out tag target mismatch')
+    require(reference['ref'] == f"refs/tags/{draft['tag']}" and reference['object']['type'] == 'commit'
+            and reference['object']['sha'] == draft['target_commit'], 'Signed-out tag target mismatch')
     public = public_json(release_route, transfer)
-    validate_release(public, allow_draft=False)
+    validate_release(public, draft, allow_draft=False)
     published = public['published_at']
     require(isinstance(published, str) and published.endswith('Z'), 'Missing GitHub publication timestamp')
     datetime.fromisoformat(published)
@@ -239,8 +239,8 @@ def verify_public(draft, expected, transfer):
         ranges[name] = check_download(asset, transfer)
     api_root = 'https://' + transfer.API_HOST
     return dict(endpoint=api_root + release_route, tag_endpoint=api_root + ref_route,
-                checked_utc=datetime.now(UTC).isoformat(), tag=TAG, target=TARGET,
-                release_id=RELEASE_ID, release_published_utc=published, draft_receipt_sha256=DRAFT_HASH,
+                checked_utc=datetime.now(UTC).isoformat(), tag=draft['tag'], target=draft['target_commit'],
+                release_id=draft['draft_id'], release_published_utc=published, draft_receipt_sha256=draft_hash,
                 assets=evidence, download_range_checks=ranges)
 
 
@@ -249,13 +249,15 @@ def document(data):
     return (json.dumps(data, indent=2, sort_keys=True, ensure_ascii=False) + '\n').encode()
 
 
-def registration_files(snapshot, originals, expected, evidence):
+def registration_files(snapshot, originals, expected, evidence, *, archive_name=ARCHIVE,
+                       verification_name=REMOTE_CHECK, staging_path=STAGING_PATH):
     """Build an indexer-compatible row with three originals represented by six assets."""
     require(snapshot['snapshot'] == SNAPSHOT and snapshot['end_month'] == '2025-12', 'Wrong snapshot index')
     manifest = {key: snapshot[key] for key in ('snapshot', 'end_month', 'snapshot_date')}
     manifest.update(external_originals={}, split_release_originals={})
-    files = {REMOTE_CHECK: document(evidence)}
-    archive = originals[ARCHIVE]
+    reassembly_name = archive_name + '.reassembly.json'
+    files = {verification_name: document(evidence)}
+    archive = originals[archive_name]
     part_names = [part['file_name'] for part in archive['ordered_parts']]
     for name, entry in expected.items():
         is_part = name in part_names
@@ -266,27 +268,27 @@ def registration_files(snapshot, originals, expected, evidence):
                          'coverage_start', 'coverage_end', 'native_geography', 'native_time_step',
                          'request', 'retrieved_utc', 'collector', 'status_in_source', 'manual_steps', 'notes')
             record = {key: original[key] for key in inherited}
-            record.update(entry, original_file_name=ARCHIVE, part_number=part_names.index(name) + 1,
-                          reassembly_record=REASSEMBLY)
+            record.update(entry, original_file_name=archive_name, part_number=part_names.index(name) + 1,
+                          reassembly_record=reassembly_name)
         else:
             # Preserve optional empty HTTP fields in the staged receipt, not as empty sidecar fields.
             record = {key: value for key, value in original.items() if value not in (None, '', [], {})}
         asset = evidence['assets'][name]
         record.update(asset_url=asset['browser_download_url'], release_asset_id=asset['id'],
                       publication_status='published Release asset', release_published_utc=evidence['release_published_utc'],
-                      staging_path=str(STAGING_PATH / name))
+                      staging_path=str(staging_path / name))
         manifest['external_originals'][name] = {key: record[key] for key in EXTERNAL_KEYS}
         files[name + '.sidecar.json'] = document(record)
     # Keep the original Census transfer and profile distinct from GitHub publication metadata.
     published_parts = [dict(part, asset_url=evidence['assets'][part['file_name']]['browser_download_url'],
                             release_asset_id=evidence['assets'][part['file_name']]['id'])
                        for part in archive['ordered_parts']]
-    reassembly = dict(archive, ordered_parts=published_parts, publication_status='published as four Release assets',
+    reassembly = dict(archive, ordered_parts=published_parts, publication_status=f'published as {len(part_names)} Release assets' if archive_name != ARCHIVE else 'published as four Release assets',
                       release_published_utc=evidence['release_published_utc'],
                       reassembly_program='collectors/reassemble_release_asset.py')
-    files[REASSEMBLY] = document(reassembly)
-    manifest['split_release_originals'][ARCHIVE] = dict(file_bytes=WHOLE_BYTES, sha256=WHOLE_SHA256,
-                                                         reassembly_record=REASSEMBLY, ordered_assets=part_names)
+    files[reassembly_name] = document(reassembly)
+    manifest['split_release_originals'][archive_name] = dict(file_bytes=archive['file_bytes'], sha256=archive['sha256'],
+                                                         reassembly_record=reassembly_name, ordered_assets=part_names)
     manifest['files'] = {name: digest(body) for name, body in files.items()}
     files[MANIFEST] = document(manifest)
     return files

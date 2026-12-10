@@ -1,0 +1,65 @@
+{
+  "asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/first-2025-12-acs-summary-2024/ACS20245YR_Table_Shells.txt",
+  "collector": {
+    "commit": "a570fc62a8b63142fe9649e7949a56b1a8beb8bc",
+    "path": "collectors/acs_summary_file.py"
+  },
+  "coverage_end": "2024-12-31",
+  "coverage_start": "2020-01-01",
+  "file_bytes": 5622840,
+  "file_name": "ACS20245YR_Table_Shells.txt",
+  "manual_steps": "none",
+  "native_geography": "multiple published ACS geographies, including counties",
+  "native_time_step": "five-year estimate",
+  "notes": "U.S. Census Bureau, American Community Survey 2020–2024 Five-Year Estimates. Released January 29, 2026.",
+  "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/first-2025-12-acs-summary-2024/ACS20245YR_Table_Shells.txt",
+  "profile": {
+    "following_lines": 28626,
+    "header": "Table ID|Line|Indent|Unique ID|Label|Title|Universe|Type"
+  },
+  "publication_status": "published Release asset",
+  "release": "2020–2024 ACS 5-Year Estimates",
+  "release_asset_id": 858593983,
+  "release_published_utc": "2026-12-10T04:13:52Z",
+  "request": "GET; no query",
+  "retrieved_utc": "2026-12-04T16:27:19.669208+00:00",
+  "sha256": "5b46f4af873744a415c4974204010db976e2a61ff916674732f81c496a6b517d",
+  "snapshot": "first-2025-12",
+  "source_address": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/documentation/ACS20245YR_Table_Shells.txt",
+  "source_name": "ACS 5-year county tables",
+  "source_row": 47,
+  "staging_path": "first-2025-12/acs-summary-file/2024/ACS20245YR_Table_Shells.txt",
+  "status_in_source": "not stated",
+  "terms_file": [
+    {
+      "accepted": false,
+      "address": "https://www.census.gov/about/policies/open-gov.html",
+      "path": "access_test/row_01/evidence/open-gov.html",
+      "sha256": "d852565863684ce5a7f9f9d97d620cd40499889b16cd4e9e49f5d307173c0f71"
+    },
+    {
+      "accepted": false,
+      "address": "https://www.census.gov/topics/research/research-transparency-public-access/open-data.html",
+      "path": "access_test/row_01/evidence/open-data.html",
+      "sha256": "93d00da45a86668b8aa8a101f3c934e2bc90a4c89826eb858f59429da626812a"
+    },
+    {
+      "accepted": false,
+      "address": "https://www.census.gov/about/policies/citation.html",
+      "path": "access_test/row_01/evidence/citation.html",
+      "sha256": "57fc505296550fa204f2aef22e9c1fc0e54553f9b8e3e6fb2f3d7223c8199137"
+    },
+    {
+      "accepted": false,
+      "address": "https://www.census.gov/about/policies.html",
+      "path": "access_test/row_01/evidence/policies.html",
+      "sha256": "64a9b8fa19800f7f0083c7fbf9f53338f5b210cca76c1ee12b676f72dbaeae84"
+    },
+    {
+      "accepted": false,
+      "address": "https://www2.census.gov/robots.txt",
+      "path": "access_test/row_01/evidence/files-robots.txt",
+      "sha256": "556079bfdc70dd9a582e93f15d6ce906c00338960ece05ef6126e29ada018627"
+    }
+  ]
+}
