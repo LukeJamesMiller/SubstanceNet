@@ -144,22 +144,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T035626Z-e35f6cf5
-- **Updated (UTC):** 2026-12-10T04:43:16.357307+00:00
-- **Completed work units:** 20
+- **Updated (UTC):** 2026-12-10T04:45:44.115507+00:00
+- **Completed work units:** 21
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 20 includes this checkpoint. Earlier publication operations: 20.
+- **Ordinary work published:** The normal checked publication for unit 21 includes this checkpoint. Earlier publication operations: 21.
 - **Run report path:** results/20261210T035626Z-e35f6cf5.md
-- **Run API estimate:** $27.373085
-- **Project API estimate:** $542.520929
+- **Run API estimate:** $29.110944
+- **Project API estimate:** $544.258789
 
 **Reason**
 
-Registered 64 more 2020–2024 ACS Detailed Tables in commit 5393e3d3. They add 103,104 county records with 1,850,310 estimates and 1,850,310 margins of error. The edition now has 156 of 1,199 tables registered. All 19,477 files in the row 47 index passed verification. No missing county rows were filled, and no owner action is required.
+Registered the Q2–Q4 2024 CMS iQIES originals in commit 54fa0e10. Signed-out GitHub metadata matched all three asset identities, sizes and hashes. Four derived tables preserve 117,988 native address records. Row 29 now has nine consecutive iQIES quarters from Q4 2023 through Q4 2025; the separate QIES products remain in progress. No owner action is required.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $72.626915.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $70.163601.
 
 **Next action**
 
-Review the next queued batch of 64 tables, beginning with B07009PR. Retain the three original processing copies until edition parsing and publication checks are complete.
+Review the finished batch of 64 ACS county tables for registration while the private CMS job prepares missing QIES quarters.
 
 <!-- substancenet-supervisor-status:end -->

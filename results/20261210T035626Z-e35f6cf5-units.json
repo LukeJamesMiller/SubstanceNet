@@ -675,5 +675,38 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 21,
+    "completed_utc": "2026-12-10T04:45:44.115507+00:00",
+    "status": "continue",
+    "work_category": "integration",
+    "source_rows": [
+      29
+    ],
+    "detail": "Registered the Q2\u2013Q4 2024 CMS iQIES originals in commit 54fa0e10. Signed-out GitHub metadata matched all three asset identities, sizes and hashes. Four derived tables preserve 117,988 native address records. Row 29 now has nine consecutive iQIES quarters from Q4 2023 through Q4 2025; the separate QIES products remain in progress. No owner action is required.",
+    "elapsed_seconds": 140.338,
+    "api_calls": 29,
+    "model_cost_usd": 1.7378590999999999,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 650.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 29.1109439,
+      "project_usd": 544.2587885,
+      "remaining_usd": 70.16360110000001,
+      "run_reserved_usd": 0.725455,
+      "project_reserved_usd": 0.725455
+    }
   }
 ]
