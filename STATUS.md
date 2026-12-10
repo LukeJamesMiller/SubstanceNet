@@ -144,22 +144,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T035626Z-e35f6cf5
-- **Updated (UTC):** 2026-12-10T04:41:23.155588+00:00
-- **Completed work units:** 19
+- **Updated (UTC):** 2026-12-10T04:43:16.357307+00:00
+- **Completed work units:** 20
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 19 includes this checkpoint. Earlier publication operations: 19.
+- **Ordinary work published:** The normal checked publication for unit 20 includes this checkpoint. Earlier publication operations: 20.
 - **Run report path:** results/20261210T035626Z-e35f6cf5.md
-- **Run API estimate:** $26.130402
-- **Project API estimate:** $541.278246
+- **Run API estimate:** $27.373085
+- **Project API estimate:** $542.520929
 
 **Reason**
 
-Registered 13 CDC WONDER exports covering November 2023 through December 2025. Monthly cocaine coverage now spans January 2018 through December 2025; 2025 is provisional. The new exports contain 81,692 county-month records and preserve 12,443 source-suppressed death cells and 68,219 explicit zeros. All 1,178 row 9 snapshot files passed the source index check. Overall, 504 of 571 planned exports are registered, and 384 registered monthly exports still await parsing. No owner action is needed.
+Registered 64 more 2020–2024 ACS Detailed Tables in commit 5393e3d3. They add 103,104 county records with 1,850,310 estimates and 1,850,310 margins of error. The edition now has 156 of 1,199 tables registered. All 19,477 files in the row 47 index passed verification. No missing county rows were filled, and no owner action is required.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $73.450723.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $72.626915.
 
 **Next action**
 
-The next paced batch is queued for up to 24 monthly psychostimulant exports covering 2018–2021. Review its receipts before registration and integrate independent production results as they finish.
+Review the next queued batch of 64 tables, beginning with B07009PR. Retain the three original processing copies until edition parsing and publication checks are complete.
 
 <!-- substancenet-supervisor-status:end -->
