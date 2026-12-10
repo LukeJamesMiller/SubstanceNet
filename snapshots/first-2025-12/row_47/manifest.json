@@ -1,0 +1,72 @@
+{
+  "end_month": "2025-12",
+  "external_originals": {
+    "2016_5yr_Summary_FileTemplates.zip": {
+      "asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/first-2025-12-acs-summary-2016/2016_5yr_Summary_FileTemplates.zip",
+      "file_bytes": 1801979,
+      "release_asset_id": 858181367,
+      "sha256": "60a9e75ea1fd9dc81d9a60043f831c3eb25fb17d55f126503446a126dbed173d",
+      "source_address": "https://www2.census.gov/programs-surveys/acs/summary_file/2016/data/2016_5yr_Summary_FileTemplates.zip"
+    },
+    "2016_ACS_Geography_Files.zip": {
+      "asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/first-2025-12-acs-summary-2016/2016_ACS_Geography_Files.zip",
+      "file_bytes": 35662037,
+      "release_asset_id": 858180985,
+      "sha256": "7f6509ff865ae7e82ccfce479b9ed6dc449a3231fd4db6b37de14a10400226f8",
+      "source_address": "https://www2.census.gov/programs-surveys/acs/summary_file/2016/data/5_year_entire_sf/2016_ACS_Geography_Files.zip"
+    },
+    "All_Geographies_Not_Tracts_Block_Groups.tar.gz.part001": {
+      "asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/first-2025-12-acs-summary-2016/All_Geographies_Not_Tracts_Block_Groups.tar.gz.part001",
+      "file_bytes": 1900000000,
+      "release_asset_id": 858181868,
+      "sha256": "f7bf3fc7a7def6e661630e2191c6f427394bff72ada20c7cc10186a064c17fe6",
+      "source_address": "https://www2.census.gov/programs-surveys/acs/summary_file/2016/data/5_year_entire_sf/All_Geographies_Not_Tracts_Block_Groups.tar.gz"
+    },
+    "All_Geographies_Not_Tracts_Block_Groups.tar.gz.part002": {
+      "asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/first-2025-12-acs-summary-2016/All_Geographies_Not_Tracts_Block_Groups.tar.gz.part002",
+      "file_bytes": 1900000000,
+      "release_asset_id": 858182332,
+      "sha256": "b09d07e2e0eab14bfc893fee5fcc68a4a85a966ee65f4cd05a717eaca8db52ce",
+      "source_address": "https://www2.census.gov/programs-surveys/acs/summary_file/2016/data/5_year_entire_sf/All_Geographies_Not_Tracts_Block_Groups.tar.gz"
+    },
+    "All_Geographies_Not_Tracts_Block_Groups.tar.gz.part003": {
+      "asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/first-2025-12-acs-summary-2016/All_Geographies_Not_Tracts_Block_Groups.tar.gz.part003",
+      "file_bytes": 1900000000,
+      "release_asset_id": 858185050,
+      "sha256": "06b0facb5f1fb35befffe5dc68537c5f0c9dfccbae6da6e06e61eb939a8dc8cd",
+      "source_address": "https://www2.census.gov/programs-surveys/acs/summary_file/2016/data/5_year_entire_sf/All_Geographies_Not_Tracts_Block_Groups.tar.gz"
+    },
+    "All_Geographies_Not_Tracts_Block_Groups.tar.gz.part004": {
+      "asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/first-2025-12-acs-summary-2016/All_Geographies_Not_Tracts_Block_Groups.tar.gz.part004",
+      "file_bytes": 1069619378,
+      "release_asset_id": 858184663,
+      "sha256": "346ba5970f171a0a14c5a2105ae87a17fb2b689fa6e2949a560147b0c1c2927c",
+      "source_address": "https://www2.census.gov/programs-surveys/acs/summary_file/2016/data/5_year_entire_sf/All_Geographies_Not_Tracts_Block_Groups.tar.gz"
+    }
+  },
+  "files": {
+    "2016_5yr_Summary_FileTemplates.zip.sidecar.json": "b7937deb5c193a4a5f952a4a753ac79c0ffe0d20c71d21fbbf2f31b9cedf0947",
+    "2016_ACS_Geography_Files.zip.sidecar.json": "b583962da47506dd7120f7ba6b36e4869ac727a6a769de38e0382fdd0bab009a",
+    "All_Geographies_Not_Tracts_Block_Groups.tar.gz.part001.sidecar.json": "4e53ca116e580b46073adb91051af900dc091c1a3c93455d0ad2c177c70ee918",
+    "All_Geographies_Not_Tracts_Block_Groups.tar.gz.part002.sidecar.json": "f3e74bf5b4fddf36b1744cffb5c9607119780cf7beed230be9da03fa0b4d8c4a",
+    "All_Geographies_Not_Tracts_Block_Groups.tar.gz.part003.sidecar.json": "37c6586c7650aac9d397e84889950ca4f6199c525283b8c4a222b3013234f646",
+    "All_Geographies_Not_Tracts_Block_Groups.tar.gz.part004.sidecar.json": "947d6810a25328ba595a8d54698d70e01f90bf11563996cab4a972786ecebdf0",
+    "All_Geographies_Not_Tracts_Block_Groups.tar.gz.reassembly.json": "424c9f408f951f65ff2d7a6e92d6eaeb61d324e1f666685480ab341e3b0d2f8c",
+    "public-release-verification.json": "6eaf3d36719dff74df707f223b165ddd25817b399fe87cfd422ce298664ce073"
+  },
+  "snapshot": "first-2025-12",
+  "snapshot_date": "2026-12-03",
+  "split_release_originals": {
+    "All_Geographies_Not_Tracts_Block_Groups.tar.gz": {
+      "file_bytes": 6769619378,
+      "ordered_assets": [
+        "All_Geographies_Not_Tracts_Block_Groups.tar.gz.part001",
+        "All_Geographies_Not_Tracts_Block_Groups.tar.gz.part002",
+        "All_Geographies_Not_Tracts_Block_Groups.tar.gz.part003",
+        "All_Geographies_Not_Tracts_Block_Groups.tar.gz.part004"
+      ],
+      "reassembly_record": "All_Geographies_Not_Tracts_Block_Groups.tar.gz.reassembly.json",
+      "sha256": "d2eb4f8c453823952ff52f8fc9a4fa8c11531ae7ce7684d71d4cc7bad30aec03"
+    }
+  }
+}

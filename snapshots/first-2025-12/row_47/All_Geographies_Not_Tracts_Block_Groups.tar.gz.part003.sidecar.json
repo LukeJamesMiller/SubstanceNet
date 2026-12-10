@@ -1,0 +1,66 @@
+{
+  "asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/first-2025-12-acs-summary-2016/All_Geographies_Not_Tracts_Block_Groups.tar.gz.part003",
+  "collector": {
+    "base_commit": "dd2608a4a14f63bed3f826a6ca5454f6570607ff",
+    "commit": null,
+    "executed_script_sha256": "619ccd742ba02839065081b317ce29bf1fa58fdd4d916aa4441fcc6cbb8af3ad",
+    "path": "collectors/acs_2016_sequence_private.py"
+  },
+  "coverage_end": "2016-12-31",
+  "coverage_start": "2012-01-01",
+  "file_bytes": 1900000000,
+  "file_name": "All_Geographies_Not_Tracts_Block_Groups.tar.gz.part003",
+  "manual_steps": "none",
+  "native_geography": "Multiple published ACS geographies, including counties and Puerto Rico",
+  "native_time_step": "five-year estimate",
+  "notes": "United States Census Bureau, American Community Survey five-year Summary File; sequence-based distribution.",
+  "original_file_name": "All_Geographies_Not_Tracts_Block_Groups.tar.gz",
+  "part_number": 3,
+  "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/first-2025-12-acs-summary-2016/All_Geographies_Not_Tracts_Block_Groups.tar.gz.part003",
+  "publication_status": "published Release asset",
+  "reassembly_record": "All_Geographies_Not_Tracts_Block_Groups.tar.gz.reassembly.json",
+  "release": "2012–2016 ACS 5-Year Estimates",
+  "release_asset_id": 858185050,
+  "release_published_utc": "2026-12-10T02:23:14Z",
+  "request": "GET; no query; conditional byte range only for a resumed transfer",
+  "retrieved_utc": "2026-12-10T00:13:07.085178+00:00",
+  "sha256": "06b0facb5f1fb35befffe5dc68537c5f0c9dfccbae6da6e06e61eb939a8dc8cd",
+  "snapshot": "first-2025-12",
+  "source_address": "https://www2.census.gov/programs-surveys/acs/summary_file/2016/data/5_year_entire_sf/All_Geographies_Not_Tracts_Block_Groups.tar.gz",
+  "source_name": "ACS 5-year county tables",
+  "source_row": 47,
+  "staging_path": "first-2025-12/acs-summary-file/2016/All_Geographies_Not_Tracts_Block_Groups.tar.gz.part003",
+  "status_in_source": "not stated",
+  "terms_file": [
+    {
+      "accepted": false,
+      "address": "https://www.census.gov/about/policies/open-gov.html",
+      "path": "access_test/row_01/evidence/open-gov.html",
+      "sha256": "d852565863684ce5a7f9f9d97d620cd40499889b16cd4e9e49f5d307173c0f71"
+    },
+    {
+      "accepted": false,
+      "address": "https://www.census.gov/topics/research/research-transparency-public-access/open-data.html",
+      "path": "access_test/row_01/evidence/open-data.html",
+      "sha256": "93d00da45a86668b8aa8a101f3c934e2bc90a4c89826eb858f59429da626812a"
+    },
+    {
+      "accepted": false,
+      "address": "https://www.census.gov/about/policies/citation.html",
+      "path": "access_test/row_01/evidence/citation.html",
+      "sha256": "57fc505296550fa204f2aef22e9c1fc0e54553f9b8e3e6fb2f3d7223c8199137"
+    },
+    {
+      "accepted": false,
+      "address": "https://www.census.gov/about/policies.html",
+      "path": "access_test/row_01/evidence/policies.html",
+      "sha256": "64a9b8fa19800f7f0083c7fbf9f53338f5b210cca76c1ee12b676f72dbaeae84"
+    },
+    {
+      "accepted": false,
+      "address": "https://www2.census.gov/robots.txt",
+      "path": "access_test/row_01/evidence/files-robots.txt",
+      "sha256": "556079bfdc70dd9a582e93f15d6ce906c00338960ece05ef6126e29ada018627"
+    }
+  ]
+}
