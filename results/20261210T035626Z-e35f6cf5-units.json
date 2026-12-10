@@ -172,5 +172,42 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 6,
+    "completed_utc": "2026-12-10T04:15:14.438244+00:00",
+    "status": "continue",
+    "work_category": "mixed",
+    "source_rows": [
+      8,
+      28,
+      29,
+      43,
+      47
+    ],
+    "detail": "Published the three 2020\u20132024 ACS originals in nine assets totaling 12,467,131,251 bytes. All nine matched their recorded digests and passed signed-out download checks. County parsing remains. Registered the recovered 2016\u20132020 HUD CHAS archive: all 24 tables reconstruct, covering 77,304 records across 3,221 county areas. The separate HUD eGIS layer remains undated. Queued five CMS iQIES draft transfers; none is counted as public. Committed as b483bc66. No owner action is required.",
+    "elapsed_seconds": 326.02,
+    "api_calls": 44,
+    "model_cost_usd": 2.2791306,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 650.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 9.6832526,
+      "project_usd": 524.8310972,
+      "remaining_usd": 90.3167474,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

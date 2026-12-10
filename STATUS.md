@@ -134,22 +134,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T035626Z-e35f6cf5
-- **Updated (UTC):** 2026-12-10T04:08:22.491918+00:00
-- **Completed work units:** 5
+- **Updated (UTC):** 2026-12-10T04:15:14.438244+00:00
+- **Completed work units:** 6
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 5 includes this checkpoint. Earlier publication operations: 5.
+- **Ordinary work published:** The normal checked publication for unit 6 includes this checkpoint. Earlier publication operations: 6.
 - **Run report path:** results/20261210T035626Z-e35f6cf5.md
-- **Run API estimate:** $7.370460
-- **Project API estimate:** $522.518305
+- **Run API estimate:** $9.683253
+- **Project API estimate:** $524.831097
 
 **Reason**
 
-Registered 192 reconstructed 2017 LEHD tables covering 124,230,520 block-pair records. Every reconstructed CSV matched its Census checksum. This brings 2017 coverage to 338 of 600 published originals; the remaining 262 are queued for parsing. For 2023 QCEW, verified 116 redundant processing files against published Git objects before removing them, reclaiming 511,840,256 allocated bytes. All private receipts and the original archive were retained. Committed as aaab1e66. No owner action is required.
+Published the three 2020–2024 ACS originals in nine assets totaling 12,467,131,251 bytes. All nine matched their recorded digests and passed signed-out download checks. County parsing remains. Registered the recovered 2016–2020 HUD CHAS archive: all 24 tables reconstruct, covering 77,304 records across 3,221 county areas. The separate HUD eGIS layer remains undated. Queued five CMS iQIES draft transfers; none is counted as public. Committed as b483bc66. No owner action is required.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $92.629540.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $90.316747.
 
 **Next action**
 
-Review and integrate the next finished private production batch. Verify publication of the 192 LEHD tables before reclaiming their processing copies.
+Start county parsing for the published 2020–2024 ACS edition as capacity opens. Review the CMS draft receipts and the next completed FBI, LEHD, CDC WONDER and historical recovery batches before registering them.
 
 <!-- substancenet-supervisor-status:end -->
