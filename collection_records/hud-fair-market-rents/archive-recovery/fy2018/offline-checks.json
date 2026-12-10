@@ -1,0 +1,207 @@
+{
+  "archive_policy_evidence": [
+    {
+      "body": "collection_records/hrsa-sites/archive-recovery/robots-wayback-response.txt",
+      "receipt": "collection_records/hrsa-sites/archive-recovery/robots-wayback.json",
+      "sha256": "55f7d9e99b8e2d4e0e193b2f0275501e6d9c1ebd29cadbea6a0da48a8587e3e0"
+    },
+    {
+      "body": "collection_records/hrsa-sites/archive-recovery/ia-terms-metadata-response.json",
+      "receipt": "collection_records/hrsa-sites/archive-recovery/ia-terms-metadata.json",
+      "sha256": "b4bceb2d384b79ca841dbf8a0911ca8afbb8fd90838cc1bd721ba8549d97f1ed"
+    },
+    {
+      "body": "access_test/row_05/evidence/hud-pub.pdf",
+      "receipt": "access_test/row_05/evidence/hud-pub.pdf.json",
+      "sha256": "a3c7695daad70e117c64d3522fe4855e1689ccde744e7dbe88258e7cecdf12f8"
+    },
+    {
+      "body": "access_test/row_05/evidence/hud-govern.pdf",
+      "receipt": "access_test/row_05/evidence/hud-govern.pdf.json",
+      "sha256": "27a2d9568da1953bcad8347d1ba7a635474bfd075627f595d7f8efe7cf329a9a"
+    },
+    {
+      "body": "access_test/row_04/evidence/q002-hud-robots.txt",
+      "receipt": "access_test/row_04/evidence/q002-hud-robots.txt.json",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "network_requests": 2,
+  "no_revisions_requested_or_compared": true,
+  "release": {
+    "absent_pop2010_coordinates": [
+      "N1467",
+      "N1804"
+    ],
+    "all_physical_cells_reconstructed": 95398,
+    "base_schedule_applicability_date": "2017-10-02",
+    "biff_cell_record_counts": {
+      "0x203": 4751,
+      "0x27e": 9522,
+      "0xbd": 14236,
+      "0xfd": 33403
+    },
+    "credential_screen": "Passed on original CFB, Workbook stream, UTF-16LE projection and decompressed derived table",
+    "defined_name": "FMR18_INFO",
+    "derived_table_sha256": "8de080d4cb925c2d07136c18c3e8f12290a5927b1e2c1031e007799ca5437048",
+    "distinct_hud_rent_area_codes": 2598,
+    "distinct_native_listing_codes": 4769,
+    "fiscal_year": 2018,
+    "flags": {
+      "observed": 95398
+    },
+    "formats_by_source_field": {
+      "acs_2017_2": [
+        0
+      ],
+      "areaname": [
+        0
+      ],
+      "county": [
+        0
+      ],
+      "county_town_name": [
+        0
+      ],
+      "countyname": [
+        0
+      ],
+      "cousub": [
+        0
+      ],
+      "fips2010": [
+        0
+      ],
+      "fmr_0": [
+        0
+      ],
+      "fmr_1": [
+        0
+      ],
+      "fmr_2": [
+        0
+      ],
+      "fmr_3": [
+        0
+      ],
+      "fmr_4": [
+        0
+      ],
+      "fmr_dollar_chg": [
+        0
+      ],
+      "fmr_pct_chg": [
+        0
+      ],
+      "fmr_type": [
+        0
+      ],
+      "metro": [
+        0
+      ],
+      "metro_code": [
+        0
+      ],
+      "pop2010": [
+        0
+      ],
+      "state": [
+        0
+      ],
+      "state_alpha": [
+        0
+      ]
+    },
+    "listing_rows": 4769,
+    "period_end": "2018-09-30",
+    "period_note": "Standard fiscal-year bounds are distinct from the base applicability date and do not establish local effective dates.",
+    "period_start": "2017-10-01",
+    "reconstruction": "Complete coordinate/type/decoded value/style/raw payload check; raw number decoding independently matches FreeXL; original CFB retained.",
+    "rent_blanks_or_suppression_markers": 0,
+    "rent_cells_per_field": {
+      "fmr_0": 4769,
+      "fmr_1": 4769,
+      "fmr_2": 4769,
+      "fmr_3": 4769,
+      "fmr_4": 4769
+    },
+    "rent_unit": "Gross US dollars per month",
+    "source_release": "FY 2018 base county-level workbook",
+    "state_and_territory_codes": [
+      "AK",
+      "AL",
+      "AR",
+      "AS",
+      "AZ",
+      "CA",
+      "CO",
+      "CT",
+      "DC",
+      "DE",
+      "FL",
+      "GA",
+      "GU",
+      "HI",
+      "IA",
+      "ID",
+      "IL",
+      "IN",
+      "KS",
+      "KY",
+      "LA",
+      "MA",
+      "MD",
+      "ME",
+      "MI",
+      "MN",
+      "MO",
+      "MP",
+      "MS",
+      "MT",
+      "NC",
+      "ND",
+      "NE",
+      "NH",
+      "NJ",
+      "NM",
+      "NV",
+      "NY",
+      "OH",
+      "OK",
+      "OR",
+      "PA",
+      "PR",
+      "RI",
+      "SC",
+      "SD",
+      "TN",
+      "TX",
+      "UT",
+      "VA",
+      "VI",
+      "VT",
+      "WA",
+      "WI",
+      "WV",
+      "WY"
+    ],
+    "workbook_bytes": 2983936,
+    "workbook_format": "CFB v3 / BIFF8",
+    "workbook_sha256": "1cd73ff3b6d1577f089c4eae9322367777fca91a51a449c818ed7a4b1eaf2c49"
+  },
+  "replay_response_verified": true,
+  "scope": "FY 2018 changed batch only. No collection-wide checks.",
+  "selector_excerpt_verified": true,
+  "source_notice": {
+    "effective_date_passage": "Applicability Date: October 2, 2017 unless HUD receives a request for reevaluation of specific area FMRs as described below.",
+    "path": "access_test/row_40/research_20261203T022819Z-35c5d659_592b2e656b75/evidence/fy2018-notice.html",
+    "path_bytes": 64545,
+    "publication_date": "2017-09-01",
+    "publisher_address": "https://www.govinfo.gov/content/pkg/FR-2017-09-01/html/2017-18431.htm",
+    "receipt": "access_test/row_40/research_20261203T022819Z-35c5d659_592b2e656b75/evidence/fy2018-notice.html.json",
+    "retrieval_utc": "2026-12-03T03:28:45+00:00",
+    "reused": true,
+    "sha256": "039209ce3530510806261b7ae03c58f14315ee96911f4110f2a53c60b745e3e7",
+    "unit_passage": "gross rent (shelter rent plus utilities)"
+  }
+}

@@ -1,0 +1,17 @@
+# HUD Fair Market Rents: FY 2018 base national schedule
+
+The [HUD publisher selector](https://www.huduser.gov/portal/datasets/fmr.html) names `FY18_4050_FMRs.xls` as the county-level data file effective October 2, 2017. The archived selector evidence contains the exact excerpt and records the original selector hash. The selector labels the attachment “*.xlsx”; the delivered `.xls` is a genuine CFB v3 / BIFF8 workbook. One dated Wayback lookup returned HTTP 302. The validated exact replay returned HTTP 200 and 2,983,936 bytes. The Wayback capture is dated 2019-01-10 14:58:14 UTC. The worker finished the replay on 2026-12-10 05:26:41 UTC. Neither timestamp establishes first publisher availability. The `.xls` is the intact replay payload. Q-044 authorizes Wayback access. The existing HUD public-domain policy, citation and non-endorsement conditions apply. Credit the U.S. Department of Housing and Urban Development. Do not imply HUD endorsement.
+
+The workbook is FY 2018, with `FMR18_INFO` as both its single worksheet and its defined name. Standard fiscal-year bounds are October 1, 2017 through September 30, 2018. The [official FY 2018 notice](https://www.govinfo.gov/content/pkg/FR-2017-09-01/html/2017-18431.htm) states: “Applicability Date: October 2, 2017 unless HUD receives a request for reevaluation of specific area FMRs as described below.” The repository's saved notice passed its checksum check. Fiscal-year bounds in the derived rent records do not assign values to October 1 or resolve individual area applicability. The notice defines gross rent as “gross rent (shelter rent plus utilities).”
+
+The workbook publishes 4,769 distinct native listing codes and 2,598 HUD rent-area codes. It includes all 50 states, DC and AS, GU, MP, PR and VI. Each listing has five integer rents in gross US dollars per month, totaling 23,845 rent values. No rent is blank or suppressed. The two absent cells are `N1467` and `N1804`, both in `pop2010`. No placeholder cells were created. The ten-character `fips2010` is a text listing code, not a five-digit county FIPS. The distinct `metro_code` is the native HUD rent-area code. Both were retained. There is no county attribution, deduplication, or monthly expansion. `fmr_pct_chg` and `fmr_dollar_chg` are publisher values, not computed comparisons.
+
+## Reconstruct locally
+
+Run from the repository root with Python 3 and system FreeXL 2.0.0 (`libfreexl.so.1`):
+
+```sh
+python3 -B collectors/hud_fmr_fy2018_xls.py --originals snapshots/first-2025-12/row_40 --output /path/to/private/fy2018-check
+```
+
+The three `fy2018-schedule-*` files are separate derived outputs. `cell_role=rent` selects rent values. Read IDs as text; decimal numeric strings round-trip to their original BIFF numeric values. Unlike the XLSX editions, the derived table retains `biff_type`, `style_index`, `biff_format_index`, and `biff_value_bits`. These preserve the original physical type, format identity, and numeric bytes or shared-string index. The check reconstructs 95,398 cells, including headers, with exact coordinates, styles, payloads, and decoded values. It checks native geography, population-cell omissions, suppression, fiscal labels, and numeric decoding independently against FreeXL. It does not recreate workbook formatting, package metadata, or allocation; the original workbook is authoritative for those. The selector and official notice were reused locally; they were not downloaded again. No other edition or variant was requested or compared.

@@ -1,0 +1,161 @@
+{
+  "absent_pop2010_coordinates": [
+    "N1467",
+    "N1804"
+  ],
+  "all_physical_cells_reconstructed": 95398,
+  "base_schedule_applicability_date": "2017-10-02",
+  "biff_cell_record_counts": {
+    "0x203": 4751,
+    "0x27e": 9522,
+    "0xbd": 14236,
+    "0xfd": 33403
+  },
+  "credential_screen": "Passed on original CFB, Workbook stream, UTF-16LE projection and decompressed derived table",
+  "defined_name": "FMR18_INFO",
+  "derived_table_sha256": "8de080d4cb925c2d07136c18c3e8f12290a5927b1e2c1031e007799ca5437048",
+  "distinct_hud_rent_area_codes": 2598,
+  "distinct_native_listing_codes": 4769,
+  "fiscal_year": 2018,
+  "flags": {
+    "observed": 95398
+  },
+  "formats_by_source_field": {
+    "acs_2017_2": [
+      0
+    ],
+    "areaname": [
+      0
+    ],
+    "county": [
+      0
+    ],
+    "county_town_name": [
+      0
+    ],
+    "countyname": [
+      0
+    ],
+    "cousub": [
+      0
+    ],
+    "fips2010": [
+      0
+    ],
+    "fmr_0": [
+      0
+    ],
+    "fmr_1": [
+      0
+    ],
+    "fmr_2": [
+      0
+    ],
+    "fmr_3": [
+      0
+    ],
+    "fmr_4": [
+      0
+    ],
+    "fmr_dollar_chg": [
+      0
+    ],
+    "fmr_pct_chg": [
+      0
+    ],
+    "fmr_type": [
+      0
+    ],
+    "metro": [
+      0
+    ],
+    "metro_code": [
+      0
+    ],
+    "pop2010": [
+      0
+    ],
+    "state": [
+      0
+    ],
+    "state_alpha": [
+      0
+    ]
+  },
+  "listing_rows": 4769,
+  "period_end": "2018-09-30",
+  "period_note": "Standard fiscal-year bounds are distinct from the base applicability date and do not establish local effective dates.",
+  "period_start": "2017-10-01",
+  "reconstruction": "Complete coordinate/type/decoded value/style/raw payload check; raw number decoding independently matches FreeXL; original CFB retained.",
+  "rent_blanks_or_suppression_markers": 0,
+  "rent_cells_per_field": {
+    "fmr_0": 4769,
+    "fmr_1": 4769,
+    "fmr_2": 4769,
+    "fmr_3": 4769,
+    "fmr_4": 4769
+  },
+  "rent_unit": "Gross US dollars per month",
+  "source_release": "FY 2018 base county-level workbook",
+  "state_and_territory_codes": [
+    "AK",
+    "AL",
+    "AR",
+    "AS",
+    "AZ",
+    "CA",
+    "CO",
+    "CT",
+    "DC",
+    "DE",
+    "FL",
+    "GA",
+    "GU",
+    "HI",
+    "IA",
+    "ID",
+    "IL",
+    "IN",
+    "KS",
+    "KY",
+    "LA",
+    "MA",
+    "MD",
+    "ME",
+    "MI",
+    "MN",
+    "MO",
+    "MP",
+    "MS",
+    "MT",
+    "NC",
+    "ND",
+    "NE",
+    "NH",
+    "NJ",
+    "NM",
+    "NV",
+    "NY",
+    "OH",
+    "OK",
+    "OR",
+    "PA",
+    "PR",
+    "RI",
+    "SC",
+    "SD",
+    "TN",
+    "TX",
+    "UT",
+    "VA",
+    "VI",
+    "VT",
+    "WA",
+    "WI",
+    "WV",
+    "WY"
+  ],
+  "workbook_bytes": 2983936,
+  "workbook_format": "CFB v3 / BIFF8",
+  "workbook_sha256": "1cd73ff3b6d1577f089c4eae9322367777fca91a51a449c818ed7a4b1eaf2c49"
+}
