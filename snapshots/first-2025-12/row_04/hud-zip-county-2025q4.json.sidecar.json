@@ -1,0 +1,41 @@
+{
+  "source_row": 4,
+  "source_name": "HUD-USPS ZIP Code Crosswalk and Census ZCTA relationship files",
+  "source_address": "https://www.huduser.gov/hudapi/public/usps?type=2&query=All&year=2025&quarter=4",
+  "request": {
+    "type": [
+      "2"
+    ],
+    "query": [
+      "All"
+    ],
+    "year": [
+      "2025"
+    ],
+    "quarter": [
+      "4"
+    ]
+  },
+  "retrieved_utc": "2026-12-10T01:15:49.435137+00:00",
+  "sha256": "72f7c78d1439b6b38c0ebc5a163765c6c0e90caae1bc921e59a0a4a03b99cda4",
+  "file_name": "hud-zip-county-2025q4.json",
+  "file_bytes": 7800489,
+  "release": "2025 Q4",
+  "status_in_source": "not stated",
+  "terms_file": {
+    "path": "access_test/row_04/evidence/q002-api-terms.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "authority": "Q-006; prior owner acceptance. Saved page was empty HTTP 202."
+  },
+  "native_geography": "postal ZIP to published geoid",
+  "native_time_step": "quarter",
+  "coverage_start": "2025 Q4",
+  "coverage_end": "2025 Q4",
+  "collector": {
+    "path": "collectors/hud_postal_ratios.py",
+    "commit": "9996edf240e5a5bb46bd057590c547b6a40879a9"
+  },
+  "snapshot": "first-2025-12",
+  "manual_steps": "Owner registered and accepted HUD API terms.",
+  "notes": "National All query. Preserve native geoid strings without padding. No ZCTA substitution."
+}
