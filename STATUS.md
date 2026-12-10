@@ -86,22 +86,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T004613Z-80482b6d
-- **Updated (UTC):** 2026-12-10T00:55:15.886978+00:00
-- **Completed work units:** 4
+- **Updated (UTC):** 2026-12-10T00:56:53.366513+00:00
+- **Completed work units:** 5
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 4 includes this checkpoint. Earlier publication operations: 4.
+- **Ordinary work published:** The normal checked publication for unit 5 includes this checkpoint. Earlier publication operations: 5.
 - **Run report path:** results/20261210T004613Z-80482b6d.md
-- **Run API estimate:** $5.125762
-- **Project API estimate:** $416.255078
+- **Run API estimate:** $6.077337
+- **Project API estimate:** $417.206653
 
 **Reason**
 
-Reclaimed 5,615,800,320 allocated bytes from redundant Medicare Part D prescriber files. All seven public originals matched their committed provenance and reconstruction hashes, and all seven passed receipt validation after local removal. No new download or owner action was needed. Recorded in commit dbd2aa8f.
+Marked three collections Complete with limitations after checking their manifests against existing reconstruction records. NCHS numerical overdose rates end in 2021. BLS reconstructed all 6,154,704 county observations, but the county boundary vintage and pre-2017 release remain unverified. Each of NOAA’s four climate tables covers 339,336 study-period county-months; no pre-2017 release was verified. No data were redownloaded or imputed. Of 55 selected sources, 15 are Complete, 4 Complete with limitations, 35 In progress, and 1 Blocked.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $83.744922.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $82.793347.
 
 **Next action**
 
-Review the next completed production batch. Apply the same publication and reconstruction checks to the three row 29 CMS Provider of Services originals before reclaiming their staging copies.
+Review and integrate the next completed production results. Retain the row 29 Provider of Services originals until their public asset verification is indexed.
 
 <!-- substancenet-supervisor-status:end -->

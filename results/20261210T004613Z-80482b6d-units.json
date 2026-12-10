@@ -137,5 +137,40 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 5,
+    "completed_utc": "2026-12-10T00:56:53.366513+00:00",
+    "status": "continue",
+    "work_category": "validation",
+    "source_rows": [
+      11,
+      34,
+      61
+    ],
+    "detail": "Marked three collections Complete with limitations after checking their manifests against existing reconstruction records. NCHS numerical overdose rates end in 2021. BLS reconstructed all 6,154,704 county observations, but the county boundary vintage and pre-2017 release remain unverified. Each of NOAA\u2019s four climate tables covers 339,336 study-period county-months; no pre-2017 release was verified. No data were redownloaded or imputed. Of 55 selected sources, 15 are Complete, 4 Complete with limitations, 35 In progress, and 1 Blocked.",
+    "elapsed_seconds": 95.373,
+    "api_calls": 11,
+    "model_cost_usd": 0.9515747999999999,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 500.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 6.0773372,
+      "project_usd": 417.20665280000003,
+      "remaining_usd": 82.79334719999997,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]
