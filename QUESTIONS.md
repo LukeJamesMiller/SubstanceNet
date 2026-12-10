@@ -571,4 +571,4 @@ Blocked: Sizing and collecting originals through the signed route. This decision
 
 Done meanwhile: Verified the two known lengths (41,427,661 bytes combined) and reproduced the inventory. The other 435 sizes are unknown. No broker collection request was made. Other sources continue.
 
-Ruling:
+Ruling: (a) Use the official FBI broker to size and retrieve selected whole originals, including a predecessor once verified. Check destination access rules. Keep signed queries in memory only. Record the unsigned broker request, destination host and path, withheld-query label, retrieval time, byte count and digest. Do not use the embedded API key.

@@ -624,3 +624,21 @@ Distinguish archive capture dates from observation dates.
 Apply this recovery approach to other sources with missing historical
 releases. Do not collect duplicate captures of equivalent editions
 solely for comparison.
+
+
+
+### Production efficiency
+
+- Transition proven collectors to deterministic execution. Reserve
+  model calls for development, exceptions, and substantive decisions.
+- Verify immutable input archives once per production batch rather
+  than once per partition.
+- Register multiple completed partitions before reindexing the
+  affected source. Avoid rehashing unchanged, verified files.
+- Increase deterministic batch sizes where execution time and
+  storage capacity permit.
+- Decouple collection and upload operations when their inputs,
+  outputs, and resource requirements are independent.
+- Prioritize missing study-period observations over historical
+  predecessor documentation.
+- Report actual collection throughput alongside API expenditure.
