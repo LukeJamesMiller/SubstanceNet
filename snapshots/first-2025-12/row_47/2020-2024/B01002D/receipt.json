@@ -1,0 +1,67 @@
+{
+  "county_rows": 3222,
+  "estimate_cells": 9666,
+  "marker_spellings": {
+    "estimate": {
+      "-666666666": 2533
+    },
+    "margin_of_error": {
+      "-222222222": 2533,
+      "-333333333": 5
+    }
+  },
+  "member": "data/prt01/prod/sumfile_new/output/2024/5YRData/acsdt5y2024-b01002d.dat",
+  "member_zip_crc32": "00fb381c",
+  "moe_cells": 9666,
+  "noncounty_rows_retained_only_in_original": 540357,
+  "outputs": {
+    "county.parquet": {
+      "bytes": 38626,
+      "canonical_fields_sha256": "75c2152f7304d05f453dabad099ab8aeb67f3d5f3f4470df19b921780152dd52",
+      "columns": 7,
+      "rows": 3222,
+      "sha256": "5263f7c1c028abcb5409df5c93a66321e5441b27ac6859bca0e834d435669aff"
+    }
+  },
+  "provenance": {
+    "geo_vintage": "2024",
+    "originals": {
+      "5YRData.zip": {
+        "bytes": 12370801169,
+        "publisher_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/5YRData.zip",
+        "receipt_path": "snapshots/first-2025-12/row_47/5YRData.zip.reassembly.json",
+        "receipt_sha256": "83e0c586df27c2768722525039c1f5570c5969aaaf3f3dfd5941764b146f16e2",
+        "retrieved_utc": "2026-12-04T16:28:42.538182+00:00",
+        "sha256": "b06a4ef7bddd232d5829ed90948d251441a58464c127b03a0c2fd68f18e259ff"
+      },
+      "ACS20245YR_Table_Shells.txt": {
+        "bytes": 5622840,
+        "publisher_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/documentation/ACS20245YR_Table_Shells.txt",
+        "receipt_path": "snapshots/first-2025-12/row_47/ACS20245YR_Table_Shells.txt.sidecar.json",
+        "receipt_sha256": "0421cc68621277f689ce15e7a2f0c64fc7984a816f84d051146190fa1e679d94",
+        "retrieved_utc": "2026-12-04T16:27:19.669208+00:00",
+        "sha256": "5b46f4af873744a415c4974204010db976e2a61ff916674732f81c496a6b517d"
+      },
+      "Geos20245YR.txt": {
+        "bytes": 90707242,
+        "publisher_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/documentation/Geos20245YR.txt",
+        "receipt_path": "snapshots/first-2025-12/row_47/Geos20245YR.txt.sidecar.json",
+        "receipt_sha256": "71088b14d8e6bc653b66d65517d15d07f32ced5d1331d2d5f6e6e0b5a138e350",
+        "retrieved_utc": "2026-12-04T16:27:20.595210+00:00",
+        "sha256": "b87a1d1a4db9f826d0d133d20cbf7d011932f9ec2cfa74eacf8c9cf387aea344"
+      }
+    },
+    "parser_sha256": "ab0d1325ae5fce1bd5cd382c9bfc0130af0f8ea3ff0dae76d7e200df744be994",
+    "period_end": "2024-12-31",
+    "period_start": "2020-01-01",
+    "publication_receipt_path": "snapshots/first-2025-12/row_47/public-release-verification-2024.json",
+    "publication_receipt_sha256": "7143319b893f9d1d08056f9c81cfe3953142be1a04c8315582de4de268c472ec",
+    "pyarrow_version": "20.0.0",
+    "release": "2020–2024 ACS 5-Year Estimates",
+    "row_1_reference": "snapshots/first-2025-12/row_01/annual-geographies-2024.csv.gz",
+    "row_1_reference_sha256": "0b4488beb3916a446aa9a0b5f541875664e1937e7b1264feefe861245bb03175"
+  },
+  "roster_counties_without_published_rows": [],
+  "source_member_rows": 543579,
+  "table_id": "B01002D"
+}

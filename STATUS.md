@@ -22,7 +22,7 @@ Row 56: the first 300 of 600 published 2018 LEHD originals have reconstructed ta
 
 Row 56: [2017 storage receipt](collection_records/lehd/reclaimed-2017-tables.json). Removed 1,293 duplicate Parquet parts from four finished jobs after matching their sizes, SHA-256 hashes and Git blob identities to published revision `6f255bda`. All 598 private reconstruction receipts remain. This released 2,813,448,192 allocated bytes. The volume used 70,239,649,792 bytes with 131,864,961,024 available. No original was removed. The 2018 parser continues independently.
 
-Row 47: the first 28 of 1,199 Detailed Tables for 2020–2024 are registered. Their 83,671 county records contain 1,623,259 estimates and 1,613,593 margins of error. Two tables publish no county rows. The [parser handoff](collection_records/acs-summary-file/ACS_2024_HANDOFF.md) explains the 3,222-code county roster and literal marker counts. No missing rows were filled. Continue with the next 64 tables; retain the three original processing copies.
+Row 47: 92 of 1,199 Detailed Tables for the pooled 2020–2024 ACS edition are registered. The latest 64 tables add 193,320 county records, 5,483,214 estimate cells and 5,483,214 margin-of-error cells. The edition now has 276,991 county table records. No absent county rows were filled. Of the 1,107 remaining tables, the next 64 are queued. Retain the three staged originals until parsing and permanent-storage verification finish.
 
 Row 28: five point-in-time inventories now cover dates in 2021–2025. No continuous coverage is implied. Check remaining leads for 2017–2020. No processing copy was reclaimed; the volume used 72,073,752,576 bytes with 130,030,858,240 available.
 
