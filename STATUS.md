@@ -106,22 +106,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T013227Z-766e1203
-- **Updated (UTC):** 2026-12-10T02:20:08.520220+00:00
-- **Completed work units:** 24
+- **Updated (UTC):** 2026-12-10T02:21:27.266288+00:00
+- **Completed work units:** 25
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 24 includes this checkpoint. Earlier publication operations: 24.
+- **Ordinary work published:** The normal checked publication for unit 25 includes this checkpoint. Earlier publication operations: 25.
 - **Run report path:** results/20261210T013227Z-766e1203.md
-- **Run API estimate:** $29.391752
-- **Project API estimate:** $464.911974
+- **Run API estimate:** $30.487819
+- **Project API estimate:** $466.008042
 
 **Reason**
 
-The 2012–2016 ACS draft passed offline verification: six assets totaling 6,807,083,394 bytes matched receipts for three Census originals. Commit 398f171b adds the guarded publisher. The draft is still private; no public access or county estimates were verified in this unit.
+Completed the 2018 BLS Quarterly Census of Employment and Wages archive. All 4,428 area CSV members now reconstruct, covering 14,302,748 records. The final 31 Parquet partitions preserve all 47 native fields and disclosure markers. Commit 54718e23 also fixes an empty-directory error at the end of an edition. The 2019 Medicare prescriber reconstruction was dispatched but has not yet been verified.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $34.045211.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $33.991958.
 
 **Next action**
 
-Continue independent production while LEHD uses the shared GitHub mutation slot. Once it is free, publish the ACS draft under Q-031 and verify all six assets signed out before registering the three originals.
+Resume the 2019 BLS archive at member offset 71. Review the Medicare reconstruction receipt when available.
 
 <!-- substancenet-supervisor-status:end -->
