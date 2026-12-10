@@ -1,0 +1,22 @@
+{
+  "checked_utc": "2026-12-10T00:22:29.216087+00:00",
+  "content_encoding": null,
+  "content_length": "694392872",
+  "content_type": "text/csv",
+  "disk_free_bytes_before": 131069231104,
+  "expected_bytes": 694392872,
+  "file_bytes": 694392872,
+  "finished_utc": "2026-12-10T00:23:08.317996+00:00",
+  "host_wait_seconds": 10,
+  "http_status": 200,
+  "known_provider_of_services_hold_until_utc": "2026-12-04T15:38:26.782940+00:00",
+  "method": "GET",
+  "outcome": "downloaded",
+  "prior_2019_failure": "HTTP 429 on 2026-12-04 at approximately 16:20 UTC; no retry made",
+  "prior_failure_record": "results/20261204T135333Z-0ab42e79.md",
+  "retry_reason": "Distinct annual file from saved CMS dated resources metadata; not the 2019 URL that returned HTTP 429.",
+  "sha256": "9ccbfd11051d8223a3b8273295a4f7f9df7371313c45f79b3ec024d32236ca2c",
+  "started_utc": "2026-12-10T00:22:39.216187+00:00",
+  "url": "https://data.cms.gov/sites/default/files/2026-08/a8cb773f-4a79-42de-b7ad-83da254416bf/mup_dpr_ry23_p04_v20_dy21_npi.csv",
+  "user_agent": "SubstanceNet-collector (research dataset; University of Missouri-Kansas City)"
+}

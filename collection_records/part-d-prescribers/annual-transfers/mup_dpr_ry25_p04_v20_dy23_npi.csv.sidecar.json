@@ -1,0 +1,57 @@
+{
+  "collector": {
+    "commit": "c1e57364323f81eb14db30dedd88f666f404dc26",
+    "path": "collectors/stage_part_d_years.py",
+    "path_scope": "committed repository program",
+    "sha256": "e43789b174a1f54f4363e6a38a52af9d57da78ebc5f02345740a0a3240a38ae9"
+  },
+  "coverage_end": "2023-12-31",
+  "coverage_start": "2023-01-01",
+  "dated_metadata": {
+    "address": "https://data.cms.gov/data-api/v1/dataset-resources/42888afe-3b85-4a61-a4ee-091f00bd62bc",
+    "catalog_modified": "2026-08-03",
+    "receipt_path": "access_test/row_18/research_20261203T022819Z-35c5d659_70da8b8920f1/evidence/resources-2023.json",
+    "retrieved_utc": "2026-12-03T02:41:54.328370+00:00",
+    "sha256": "4d01f37f5602bcf168a1f0f35ccecc83c433caf52d217af486a72d730f6d4ac7"
+  },
+  "file_bytes": 761185821,
+  "file_name": "mup_dpr_ry25_p04_v20_dy23_npi.csv",
+  "manual_steps": "none",
+  "native_geography": "prescriber address",
+  "native_time_step": "annual",
+  "notes": "Source: Centers for Medicare & Medicaid Services. No endorsement implied. Data year is not publication year. Coverage follows the dated CMS distribution; the CSV has no independent row-level time field. Native address, blanks, flags and zeros are unchanged.",
+  "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/first-2025-12-part-d-prescribers/mup_dpr_ry25_p04_v20_dy23_npi.csv",
+  "publication_status": "staged only",
+  "release": "Medicare Part D Prescribers - by Provider 2023",
+  "request": "GET; no query; identity encoding",
+  "retrieved_utc": "2026-12-10T00:25:12.356228+00:00",
+  "sha256": "77131e6d82b4c6ed913d9f1eb2c030e196b68dfc4478629c3675386b2f5c4b37",
+  "snapshot": "first-2025-12",
+  "source_address": "https://data.cms.gov/sites/default/files/2026-08/7f74c86e-ca81-4255-8951-3275c4361241/mup_dpr_ry25_p04_v20_dy23_npi.csv",
+  "source_name": "CMS Medicare Part D prescribers",
+  "source_row": 18,
+  "status_in_source": "not stated",
+  "terms_file": [
+    {
+      "accepted": false,
+      "path": "access_test/row_16/evidence/legacy-catalog.txt",
+      "sha256": "65f01ebf4e634d2b81b8f4f178d4d2716a6442a8eacec013efbad22bfdedad78"
+    },
+    {
+      "accepted": false,
+      "path": "access_test/row_16/evidence/api-faq.txt",
+      "sha256": "e252f0c5f8b62d73b3c0929a0264e8c5a4a3cdef0c0ced0be42d70b3d5298153"
+    },
+    {
+      "accepted": false,
+      "path": "access_test/row_16/evidence/works-current.txt",
+      "sha256": "b70ac3de52031e945744df6d12fa064043584fc3d2e74877dec9bdaa992bfa38"
+    },
+    {
+      "accepted": false,
+      "path": "access_test/row_16/evidence/data-robots-final.txt",
+      "sha256": "89c4d30482ff249f0b0ac36f58a58d99059c615da6d4b840d13bca109daf2b5d"
+    }
+  ],
+  "validation": "CMS advertised byte count, streaming and readback SHA-256 equality, distinct original, full strict CSV parse, unique ten-digit NPIs, text geography and suppression profiles, credential screening during GET"
+}

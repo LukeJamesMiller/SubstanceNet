@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build or verify private, lossless address-table parts from the saved 2020 CMS CSV."""
+"""Build or verify private, lossless address-table parts from saved 2020–2024 CMS CSVs."""
 
 import argparse
 from collections import Counter
@@ -15,7 +15,6 @@ import sys
 import time
 import zlib
 
-ORIGINAL = 'mup_dpr_ry22_p04_v20_dy20_npi.csv'
 SNAPSHOT_NAME = 'first-2025-12'
 EVIDENCE = Path('access_test/row_18/research_20261203T022819Z-35c5d659_70da8b8920f1')
 DICTIONARY_TEXT = EVIDENCE / 'dictionary-pdf-derived.txt'
@@ -23,18 +22,13 @@ DICTIONARY_RECEIPT = EVIDENCE / 'evidence/dictionary-pdf.json'
 MANIFEST = 'manifest.json'
 VERIFICATION = 'verification.json'
 PART_TEMPLATE = 'part-{number:03d}.jsonl.gz'
-SOURCE_YEAR_START = '2020-01-01'
-SOURCE_YEAR_END = '2020-12-31'
+YEARS = ('2020', '2021', '2022', '2023', '2024')
 WIDTH = 84
 ROWS_PER_PART = 125_000
 MAX_PART_BYTES = 95_000_000
 COMPRESSION_LEVEL = 3
-RESOURCES_RECEIPT = EVIDENCE / 'evidence/resources-2020.json'
 METHODOLOGY_RECEIPT = EVIDENCE / 'evidence/methodology.json'
 METHODOLOGY_TEXT = EVIDENCE / 'methodology-derived.txt'
-STAGED_SIDECAR = ORIGINAL + '.sidecar.json'
-COLLECTION_RECEIPT = '2020.json'
-TRANSFER_RECEIPT = '2020-transfer.json'
 ORIGINAL_JOB = '20261209T232920Z-5be5a609-16ed25c35af6'
 PARSER_BASIS = 'collectors/parse_cms_part_d_2018.py at be8caef80f9b5574e597c8c313394b575a161a58'
 FLAG_FIELDS = {
@@ -94,21 +88,21 @@ def encoded_record(record):
     return (json.dumps(record, ensure_ascii=False) + '\n').encode('utf-8')
 
 
-def load_provenance(receipt_directory, source):
+def load_provenance(receipt_directory, source, year, job):
     """Match the staged sidecar, collection receipt, transfer receipt and local original."""
-    sidecar_path = receipt_directory / STAGED_SIDECAR
-    collection_path = receipt_directory / COLLECTION_RECEIPT
-    transfer_path = receipt_directory / TRANSFER_RECEIPT
+    sidecar_path = receipt_directory / (source.name + '.sidecar.json')
+    collection_path = receipt_directory / f'{year}.json'
+    transfer_path = receipt_directory / f'{year}-transfer.json'
     sidecar = load_json(sidecar_path)
     collection = load_json(collection_path)
     transfer = load_json(transfer_path)
     require({key: value for key, value in collection.items() if key != 'csv_profile'} == sidecar,
             'Staged sidecar and collection receipt disagree')
-    require(sidecar['file_name'] == ORIGINAL and source.name == ORIGINAL and sidecar['source_row'] == 18,
+    require(sidecar['file_name'] == source.name and sidecar['source_row'] == 18,
             'Wrong original or source row')
     require(sidecar['snapshot'] == SNAPSHOT_NAME and sidecar['publication_status'] == 'staged only',
             'Unexpected snapshot or status at collection')
-    require(sidecar['coverage_start'] == SOURCE_YEAR_START and sidecar['coverage_end'] == SOURCE_YEAR_END,
+    require(sidecar['coverage_start'] == f'{year}-01-01' and sidecar['coverage_end'] == f'{year}-12-31',
             'Wrong observation year')
     require(transfer['outcome'] == 'downloaded' and transfer['http_status'] == 200, 'Transfer did not succeed')
     require(transfer['finished_utc'] == sidecar['retrieved_utc'] and transfer['url'] == sidecar['source_address'],
@@ -117,7 +111,7 @@ def load_provenance(receipt_directory, source):
     require(source.stat().st_size == size == transfer['file_bytes'] == transfer['expected_bytes']
             == int(transfer['content_length']), 'Original byte counts differ')
     require(sha256(source) == sidecar['sha256'] == transfer['sha256'], 'Original SHA-256 digests differ')
-    record = {'snapshot': SNAPSHOT_NAME, 'original_at_collection': sidecar, 'collection_job': ORIGINAL_JOB}
+    record = {'snapshot': SNAPSHOT_NAME, 'original_at_collection': sidecar, 'collection_job': job}
     for path, field in ((sidecar_path, 'original_sidecar'), (collection_path, 'collection_receipt'),
                         (transfer_path, 'transfer_receipt')):
         record[field] = {'filename': path.name, 'sha256': sha256(path)}
@@ -137,16 +131,16 @@ def saved_response(repository, receipt_path):
                   'receipt_path': receipt_path.as_posix(), 'receipt_sha256': sha256(absolute_receipt_path)}
 
 
-def inspect_dictionary(repository, columns, provenance):
-    """Verify the dictionary and methodology linked by the saved 2020 catalog."""
+def inspect_dictionary(repository, columns, provenance, year):
+    """Verify the dictionary and methodology linked by the saved annual catalog."""
     dictionary_path, dictionary = saved_response(repository, DICTIONARY_RECEIPT)
     methodology_path, methodology = saved_response(repository, METHODOLOGY_RECEIPT)
-    resources_path, resources = saved_response(repository, RESOURCES_RECEIPT)
+    resources_path, resources = saved_response(repository, EVIDENCE / f'evidence/resources-{year}.json')
     for path in (dictionary_path, methodology_path):
         with path.open('rb') as stream:
             require(stream.read(5) == b'%PDF-', f'Not a PDF: {path.name}')
     catalog = load_json(resources_path)
-    require(catalog['meta']['success'] is True, 'CMS 2020 catalog reports a failure')
+    require(catalog['meta']['success'] is True, 'CMS annual catalog reports a failure')
     asset = provenance['original_at_collection']
     metadata = asset['dated_metadata']
     require(metadata['address'] == resources['publisher_url']
@@ -158,10 +152,10 @@ def inspect_dictionary(repository, columns, provenance):
                           (methodology['publisher_url'], methodology['bytes'])):
         matches = [item for item in catalog['data'] if item['downloadURL'] == address]
         require(len(matches) == 1 and matches[0]['fileSize'] == size,
-                'CMS 2020 catalog does not link the expected resource')
+                'CMS annual catalog does not link the expected resource')
     text = (repository / DICTIONARY_TEXT).read_text(encoding='utf-8')
     missing = [column for column in columns if not re.search(rf'\b{re.escape(column)}\b', text)]
-    require(not missing, f'2020 field names missing from saved CMS dictionary extract: {missing}')
+    require(not missing, f'{year} field names missing from saved CMS dictionary extract: {missing}')
     return {'status': 'saved CMS catalog, dictionary and methodology hashes checked; all field names checked',
             'checked_field_names': len(columns), 'field_names_not_found': missing,
             'catalog': resources, 'dictionary': dictionary, 'methodology': methodology,
@@ -169,8 +163,8 @@ def inspect_dictionary(repository, columns, provenance):
             'saved_dictionary_text_sha256': sha256(repository / DICTIONARY_TEXT),
             'saved_methodology_text_path': METHODOLOGY_TEXT.as_posix(),
             'saved_methodology_text_sha256': sha256(repository / METHODOLOGY_TEXT),
-            'scope_note': 'The saved 2020 CMS catalog links the April 2025 RY25 dictionary and April 2026 '
-                          'RY26 current methodology. No contemporaneous 2020 dictionary was verified.'}
+            'scope_note': f'The saved {year} CMS catalog links the April 2025 RY25 dictionary and April 2026 '
+                          f'RY26 current methodology. No contemporaneous {year} dictionary was verified.'}
 
 
 def build_parts(source, output, expected):
@@ -382,9 +376,13 @@ def main():
     parser.add_argument('--output', type=Path, required=True, help='New directory for build; existing bundle for verify')
     parser.add_argument('--reconstructed-csv', type=Path, help='Optional new private CSV file written from the gzip parts')
     parser.add_argument('--receipts', type=Path, required=True, help='Directory containing staged source receipts')
+    parser.add_argument('--year', choices=YEARS, default=YEARS[0])
+    parser.add_argument('--collection-job', help='Private transfer job ID for the staged original')
     args = parser.parse_args()
-    provenance, expected = load_provenance(args.receipts, args.original)
-    dictionary = inspect_dictionary(args.repository, expected['fields'], provenance)
+    if args.year != YEARS[0] and not args.collection_job:
+        parser.error('A later year requires its transfer job ID')
+    provenance, expected = load_provenance(args.receipts, args.original, args.year, args.collection_job or ORIGINAL_JOB)
+    dictionary = inspect_dictionary(args.repository, expected['fields'], provenance, args.year)
     if args.command == 'build':
         args.output.mkdir(mode=0o700)
         parts = build_parts(args.original, args.output, expected)
