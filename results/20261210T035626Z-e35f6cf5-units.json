@@ -277,5 +277,38 @@
       "run_reserved_usd": 0.8860399999999999,
       "project_reserved_usd": 0.8860399999999999
     }
+  },
+  {
+    "unit": 9,
+    "completed_utc": "2026-12-10T04:20:05.741924+00:00",
+    "status": "continue",
+    "work_category": "integration",
+    "source_rows": [
+      56
+    ],
+    "detail": "All 600 published 2017 LEHD originals now have verified derived tables. The final batch added 202,447,564 native block-pair records from 262 originals, bringing the edition to 468,073,719 records in 1,295 Parquet parts. All reconstructed CSV hashes matched Census checksums, and the derived-table roster matched all 600 source sidecars. Committed as 82e7e102. No owner action is required.",
+    "elapsed_seconds": 93.007,
+    "api_calls": 17,
+    "model_cost_usd": 1.0762315,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 650.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 13.484061800000001,
+      "project_usd": 528.6319064,
+      "remaining_usd": 85.8410282,
+      "run_reserved_usd": 0.67491,
+      "project_reserved_usd": 0.67491
+    }
   }
 ]

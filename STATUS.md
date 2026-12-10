@@ -138,22 +138,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T035626Z-e35f6cf5
-- **Updated (UTC):** 2026-12-10T04:18:27.928681+00:00
-- **Completed work units:** 8
+- **Updated (UTC):** 2026-12-10T04:20:05.741924+00:00
+- **Completed work units:** 9
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 8 includes this checkpoint. Earlier publication operations: 8.
+- **Ordinary work published:** The normal checked publication for unit 9 includes this checkpoint. Earlier publication operations: 9.
 - **Run report path:** results/20261210T035626Z-e35f6cf5.md
-- **Run API estimate:** $12.367159
-- **Project API estimate:** $527.515004
+- **Run API estimate:** $13.484062
+- **Project API estimate:** $528.631906
 
 **Reason**
 
-Registered the public Q4 2023 CMS Provider of Services iQIES original and its reconstructed address table: 38,415 records, 102 native fields and 3,918,330 cells. All ten integration paths passed checks before and after import. A read-only check confirmed that the Q1 2024 public asset and tag match the saved identities; signed-out verification is still required before registration. No reupload or owner action is needed.
+All 600 published 2017 LEHD originals now have verified derived tables. The final batch added 202,447,564 native block-pair records from 262 originals, bringing the edition to 468,073,719 records in 1,295 Parquet parts. All reconstructed CSV hashes matched Census checksums, and the derived-table roster matched all 600 source sidecars. Committed as 82e7e102. No owner action is required.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $86.746801.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $85.841028.
 
 **Next action**
 
-Review completed private jobs. When a production slot opens, obtain the Q1 2024 signed-out receipt and publish the three verified 2025 iQIES drafts.
+Verify permanent publication before reclaiming 2017 processing copies. The first 300 published 2018 LEHD originals are queued for parsing; review independent production results as they finish.
 
 <!-- substancenet-supervisor-status:end -->
