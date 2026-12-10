@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "id": "row27-final-targets",
+  "resolves_gaps": ["row27-final-targets"],
+  "publication_paths": {
+    "register": ["collectors/hrsa_final_targets.py", "collection_records/hrsa-shortage-areas/archive-recovery/final-pass"]
+  },
+  "tasks": [
+    {
+      "id": "replay",
+      "description": "Attempt only remaining indexed HRSA replays and the recorded 2025 listing capture; reuse four verified PDFs and retain per-target coverage and failure receipts",
+      "argv": ["/tmp/row02/pdfenv/bin/python", "{repo}/collectors/hrsa_final_targets.py", "acquire", "{plan_work}/replays"],
+      "cwd": "workspace",
+      "dependencies": [],
+      "outputs": ["{plan_work}/replays/report.json"],
+      "resources": ["source:27"],
+      "resumable": true,
+      "revision": "1",
+      "timeout_seconds": 600,
+      "writes_checkout": false
+    },
+    {
+      "id": "register",
+      "description": "Register validated HRSA originals and bounded historical-recovery dispositions without assigning capture dates to observations",
+      "argv": ["/tmp/row02/pdfenv/bin/python", "{repo}/collectors/hrsa_final_targets.py", "integrate", "{plan_work}/replays"],
+      "cwd": "workspace",
+      "dependencies": ["replay"],
+      "outputs": ["{repo}/collection_records/hrsa-shortage-areas/archive-recovery/final-pass/report.json"],
+      "resources": ["source:27"],
+      "resumable": true,
+      "revision": "1",
+      "timeout_seconds": 120,
+      "writes_checkout": true
+    }
+  ]
+}
