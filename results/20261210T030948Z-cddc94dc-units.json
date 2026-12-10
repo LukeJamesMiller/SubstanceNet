@@ -367,5 +367,42 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 12,
+    "completed_utc": "2026-12-10T03:41:45.823586+00:00",
+    "status": "continue",
+    "work_category": "mixed",
+    "source_rows": [
+      9,
+      10,
+      43,
+      46,
+      56
+    ],
+    "detail": "Verified 33 receipts for row 43. HUD\u2019s selector identifies a 2016\u20132020 county ZIP, and an archived header reports 16,737,383 bytes. No ZIP was downloaded or validated. The 3,221 existing county features remain undated. Published Q-044 for Luke\u2019s decision on the archive agreement; it blocks only this retrieval. The offline CDC WONDER review returned 24 exports ready for coordinator registration.",
+    "elapsed_seconds": 91.973,
+    "api_calls": 28,
+    "model_cost_usd": 1.7490814,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 650.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 16.5735495,
+      "project_usd": 505.3229085,
+      "remaining_usd": 83.1333955,
+      "run_reserved_usd": 0.293055,
+      "project_reserved_usd": 0.293055
+    }
   }
 ]

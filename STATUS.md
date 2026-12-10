@@ -122,22 +122,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T030948Z-cddc94dc
-- **Updated (UTC):** 2026-12-10T03:40:11.254639+00:00
-- **Completed work units:** 11
+- **Updated (UTC):** 2026-12-10T03:41:45.823586+00:00
+- **Completed work units:** 12
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 11 includes this checkpoint. Earlier publication operations: 12.
+- **Ordinary work published:** The normal checked publication for unit 12 includes this checkpoint. Earlier publication operations: 14.
 - **Run report path:** results/20261210T030948Z-cddc94dc.md
-- **Run API estimate:** $14.824468
-- **Project API estimate:** $503.573827
+- **Run API estimate:** $16.573549
+- **Project API estimate:** $505.322908
 
 **Reason**
 
-Fixed the rejected push by merging both incoming owner commits without rewriting history. The checked push succeeded. Local main and origin/main match at 29041046, and the working tree is clean. The ACS snapshot is unchanged from its validated commit. Verification also confirmed that every owner ruling was preserved verbatim. Q-042 and Q-043 are now recorded as ruled.
+Verified 33 receipts for row 43. HUD’s selector identifies a 2016–2020 county ZIP, and an archived header reports 16,737,383 bytes. No ZIP was downloaded or validated. The 3,221 existing county features remain undated. Published Q-044 for Luke’s decision on the archive agreement; it blocks only this retrieval. The offline CDC WONDER review returned 24 exports ready for coordinator registration.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $85.175532.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $83.133396.
 
 **Next action**
 
-Test the authorized CDC and HRSA archive captures, review the CMS transfer receipts, and continue FBI and LEHD production under the updated batch instructions.
+Register the 24 CDC WONDER exports for 2022–2025, then review the staged CMS, CDC AtlasPlus, FBI and LEHD results while independent production continues.
 
 <!-- substancenet-supervisor-status:end -->
