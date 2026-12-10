@@ -106,22 +106,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T013227Z-766e1203
-- **Updated (UTC):** 2026-12-10T02:09:43.617670+00:00
-- **Completed work units:** 19
+- **Updated (UTC):** 2026-12-10T02:12:04.158768+00:00
+- **Completed work units:** 20
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 19 includes this checkpoint. Earlier publication operations: 19.
+- **Ordinary work published:** The normal checked publication for unit 20 includes this checkpoint. Earlier publication operations: 20.
 - **Run report path:** results/20261210T013227Z-766e1203.md
-- **Run API estimate:** $23.073264
-- **Project API estimate:** $458.593486
+- **Run API estimate:** $24.403998
+- **Project API estimate:** $459.924220
 
 **Reason**
 
-Registered the first 71 of 4,428 members of the 2019 BLS Quarterly Census of Employment and Wages archive. The lossless wide Parquet table contains 260,512 records. An independent CSV reader confirmed that all 12,244,064 fields match the source, including identifiers and disclosure markers. Existing long tables were unchanged. Commit: e7464aba.
+Registered the first two derived tables for the 2017 Census LEHD edition: 77,008 Alabama auxiliary all-jobs records and 70,793 primary-jobs records. All 13 native fields were preserved. Each table reconstructed its original CSV to the Census SHA-256 checksum. The two job types remain separate; no county aggregation was performed. Commit: f6fdc459.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $41.406514.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $40.075780.
 
 **Next action**
 
-Review and register the active 2018 batch when it finishes. Continue 2019 wide parsing at member offset 71; no owner action is required.
+Review the active 2020 LEHD draft transfer when it finishes. Resume 2017 parsing at Alabama auxiliary JT02; 598 of the 600 published originals still need derived tables.
 
 <!-- substancenet-supervisor-status:end -->
