@@ -106,22 +106,22 @@ The [Drive listing](collection_records/drive/visible-files.json) still contained
 
 - **State:** running
 - **Run:** 20261210T013227Z-766e1203
-- **Updated (UTC):** 2026-12-10T02:07:13.878651+00:00
-- **Completed work units:** 18
+- **Updated (UTC):** 2026-12-10T02:09:43.617670+00:00
+- **Completed work units:** 19
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 18 includes this checkpoint. Earlier publication operations: 18.
+- **Ordinary work published:** The normal checked publication for unit 19 includes this checkpoint. Earlier publication operations: 19.
 - **Run report path:** results/20261210T013227Z-766e1203.md
-- **Run API estimate:** $22.015589
-- **Project API estimate:** $457.535811
+- **Run API estimate:** $23.073264
+- **Project API estimate:** $458.593486
 
 **Reason**
 
-The 2019 Medicare Part D prescriber retry passed offline checks for the expected 671,751,347-byte file; no request was sent. Removed the FCC collector’s 220-second cutoff and verified the June 2017 inventory entry and three saved notices without downloading data. Reclaimed 733,065,216 allocated bytes from 48 QCEW partition copies after matching each to its published size, Git identity and SHA-256. All 16 receipts remain.
+Registered the first 71 of 4,428 members of the 2019 BLS Quarterly Census of Employment and Wages archive. The lossless wide Parquet table contains 260,512 records. An independent CSV reader confirmed that all 12,244,064 fields match the source, including identifiers and disclosure markers. Existing long tables were unchanged. Commit: e7464aba.
 
-Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $42.464189.
+Configured run cap $100.0; cumulative project cap $500.0; remaining estimated allowance $41.406514.
 
 **Next action**
 
-Run the single paced 2019 prescriber retry when a production command slot opens. Keep the incomplete FCC export out of the snapshot until a full transfer can finish or a resumable route is verified.
+Review and register the active 2018 batch when it finishes. Continue 2019 wide parsing at member offset 71; no owner action is required.
 
 <!-- substancenet-supervisor-status:end -->
