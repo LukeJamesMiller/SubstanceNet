@@ -1,0 +1,61 @@
+{
+  "original": "mo_od_main_JT00_2020.csv.gz",
+  "source_sha256": "f263bae4f9836060ddd0aa4f903f4f636740b6de55186c1c441f6b828bbf7002",
+  "reconstructed_csv_sha256": "bd529d209471dfee7e7656d86fefea0a50f173753e780b657e5451e545d59d9f",
+  "records": 2225594,
+  "fields": [
+    "w_geocode",
+    "h_geocode",
+    "S000",
+    "SA01",
+    "SA02",
+    "SA03",
+    "SE01",
+    "SE02",
+    "SE03",
+    "SI01",
+    "SI02",
+    "SI03",
+    "createdate"
+  ],
+  "native_geography": "directed census tabulation block pair",
+  "workplace": "mo",
+  "year": "2020",
+  "job_type": "JT00",
+  "state_file_part": "main",
+  "parts": [
+    {
+      "file": "part-0000.parquet",
+      "records": 550055,
+      "bytes": 3146450,
+      "sha256": "590d8b4aeaa75fe92d1142f34727976df372b120a05c91056f92478926639d55"
+    },
+    {
+      "file": "part-0001.parquet",
+      "records": 550066,
+      "bytes": 3139452,
+      "sha256": "5e759b7574ced5e6818da96c8e363cf003a3a47a08daada2ada0f61723734a5a"
+    },
+    {
+      "file": "part-0002.parquet",
+      "records": 550068,
+      "bytes": 3186277,
+      "sha256": "91ab3ef93b28a1aaaf1a11b316bafbb427e432dbe76eb875be9105a3fe701b39"
+    },
+    {
+      "file": "part-0003.parquet",
+      "records": 550067,
+      "bytes": 3174920,
+      "sha256": "29c005143f0b96ade73db079d377e9bb1d8984da15123bd41f2c5d1e57d0f448"
+    },
+    {
+      "file": "part-0004.parquet",
+      "records": 25338,
+      "bytes": 149687,
+      "sha256": "494e69caf57efa2d2fc635f13a3e8e9265f3cb889fe2af12de7bfb97d26d103e"
+    }
+  ],
+  "suppression_markers": 0,
+  "missing_cells": 0,
+  "parser_sha256": "da46d163d36b3283b27ac5615b895b357aa6de7b6daecc46d069a5a3ee989520"
+}

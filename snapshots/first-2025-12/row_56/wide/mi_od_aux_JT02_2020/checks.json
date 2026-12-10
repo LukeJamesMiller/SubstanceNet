@@ -1,0 +1,37 @@
+{
+  "original": "mi_od_aux_JT02_2020.csv.gz",
+  "source_sha256": "0ea7a5ddfe19d469bd1bdbd3b08bd70ad96b80f9b568ea63f053d43060d4ba40",
+  "reconstructed_csv_sha256": "69297433490f929ca892f373197f1209f82843e407fcc22f1e2f642a44d0c81d",
+  "records": 57848,
+  "fields": [
+    "w_geocode",
+    "h_geocode",
+    "S000",
+    "SA01",
+    "SA02",
+    "SA03",
+    "SE01",
+    "SE02",
+    "SE03",
+    "SI01",
+    "SI02",
+    "SI03",
+    "createdate"
+  ],
+  "native_geography": "directed census tabulation block pair",
+  "workplace": "mi",
+  "year": "2020",
+  "job_type": "JT02",
+  "state_file_part": "aux",
+  "parts": [
+    {
+      "file": "part-0000.parquet",
+      "records": 57848,
+      "bytes": 560090,
+      "sha256": "481b2bb0e7814ac747e047310686deb48902a6e9148d251c81434f490d11742b"
+    }
+  ],
+  "suppression_markers": 0,
+  "missing_cells": 0,
+  "parser_sha256": "da46d163d36b3283b27ac5615b895b357aa6de7b6daecc46d069a5a3ee989520"
+}

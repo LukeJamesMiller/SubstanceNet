@@ -1,0 +1,37 @@
+{
+  "original": "ca_od_aux_JT00_2020.csv.gz",
+  "source_sha256": "b52872fe3df25df17b55b5543b2e92ca9f8af6592fc194f96839df591d6e478c",
+  "reconstructed_csv_sha256": "e135064254d61bb4320a6024c8816c5df9ab6919d75a771789c72c289ba01fb2",
+  "records": 186992,
+  "fields": [
+    "w_geocode",
+    "h_geocode",
+    "S000",
+    "SA01",
+    "SA02",
+    "SA03",
+    "SE01",
+    "SE02",
+    "SE03",
+    "SI01",
+    "SI02",
+    "SI03",
+    "createdate"
+  ],
+  "native_geography": "directed census tabulation block pair",
+  "workplace": "ca",
+  "year": "2020",
+  "job_type": "JT00",
+  "state_file_part": "aux",
+  "parts": [
+    {
+      "file": "part-0000.parquet",
+      "records": 186992,
+      "bytes": 1799862,
+      "sha256": "4cf33869d0efe645ce67c15b994a2f88a637212c9bd41754f3d7d2e9c24b19bd"
+    }
+  ],
+  "suppression_markers": 0,
+  "missing_cells": 0,
+  "parser_sha256": "da46d163d36b3283b27ac5615b895b357aa6de7b6daecc46d069a5a3ee989520"
+}

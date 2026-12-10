@@ -1,0 +1,37 @@
+{
+  "original": "al_od_aux_JT04_2020.csv.gz",
+  "source_sha256": "9fe9d522a347c38e03bb712f2a2c951ea1202ed2a9ba12223c0a3a3f9b130cb0",
+  "reconstructed_csv_sha256": "178096afe23319d7739b9150713adcdf7f4d12972abe0281f37db3058caedd2c",
+  "records": 520,
+  "fields": [
+    "w_geocode",
+    "h_geocode",
+    "S000",
+    "SA01",
+    "SA02",
+    "SA03",
+    "SE01",
+    "SE02",
+    "SE03",
+    "SI01",
+    "SI02",
+    "SI03",
+    "createdate"
+  ],
+  "native_geography": "directed census tabulation block pair",
+  "workplace": "al",
+  "year": "2020",
+  "job_type": "JT04",
+  "state_file_part": "aux",
+  "parts": [
+    {
+      "file": "part-0000.parquet",
+      "records": 520,
+      "bytes": 8688,
+      "sha256": "c6826d2d97cf4a72dd73972368e8da454b60eeb606ac7c10ae969e9903e7e029"
+    }
+  ],
+  "suppression_markers": 0,
+  "missing_cells": 0,
+  "parser_sha256": "da46d163d36b3283b27ac5615b895b357aa6de7b6daecc46d069a5a3ee989520"
+}

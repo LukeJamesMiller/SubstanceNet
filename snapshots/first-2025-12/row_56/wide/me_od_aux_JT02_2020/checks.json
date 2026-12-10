@@ -1,0 +1,37 @@
+{
+  "original": "me_od_aux_JT02_2020.csv.gz",
+  "source_sha256": "a33688a04194e534c871211f937c89a94c8ef3236ae78a1385b8b77cd3368870",
+  "reconstructed_csv_sha256": "071b3cab36d0fa7d460215e09aa81f823d642da209cf8c1321d05bf6b4fad519",
+  "records": 14971,
+  "fields": [
+    "w_geocode",
+    "h_geocode",
+    "S000",
+    "SA01",
+    "SA02",
+    "SA03",
+    "SE01",
+    "SE02",
+    "SE03",
+    "SI01",
+    "SI02",
+    "SI03",
+    "createdate"
+  ],
+  "native_geography": "directed census tabulation block pair",
+  "workplace": "me",
+  "year": "2020",
+  "job_type": "JT02",
+  "state_file_part": "aux",
+  "parts": [
+    {
+      "file": "part-0000.parquet",
+      "records": 14971,
+      "bytes": 132613,
+      "sha256": "4a0c76063bb422f4adaa280f086376790ecfe13f0e9aef90d1761d44d00a2acd"
+    }
+  ],
+  "suppression_markers": 0,
+  "missing_cells": 0,
+  "parser_sha256": "da46d163d36b3283b27ac5615b895b357aa6de7b6daecc46d069a5a3ee989520"
+}

@@ -1,0 +1,37 @@
+{
+  "original": "ky_od_aux_JT04_2020.csv.gz",
+  "source_sha256": "5c054e5974598d28625f5a457d3777eed216b5f4d9189ab9d7acf76172091dd1",
+  "reconstructed_csv_sha256": "ddfee692df3701a163b87951ef40b42dbedbaeb0179cf623e05585253f412b12",
+  "records": 2143,
+  "fields": [
+    "w_geocode",
+    "h_geocode",
+    "S000",
+    "SA01",
+    "SA02",
+    "SA03",
+    "SE01",
+    "SE02",
+    "SE03",
+    "SI01",
+    "SI02",
+    "SI03",
+    "createdate"
+  ],
+  "native_geography": "directed census tabulation block pair",
+  "workplace": "ky",
+  "year": "2020",
+  "job_type": "JT04",
+  "state_file_part": "aux",
+  "parts": [
+    {
+      "file": "part-0000.parquet",
+      "records": 2143,
+      "bytes": 20605,
+      "sha256": "670b87cfe2c4f3307df75cc6b015965c13f6cc076c366700f4685e2f80bff5b6"
+    }
+  ],
+  "suppression_markers": 0,
+  "missing_cells": 0,
+  "parser_sha256": "da46d163d36b3283b27ac5615b895b357aa6de7b6daecc46d069a5a3ee989520"
+}
