@@ -1247,5 +1247,38 @@
       "run_reserved_usd": 0.0,
       "project_reserved_usd": 0.0
     }
+  },
+  {
+    "unit": 38,
+    "completed_utc": "2026-12-10T05:24:05.496660+00:00",
+    "status": "continue",
+    "work_category": "integration",
+    "source_rows": [
+      43
+    ],
+    "detail": "Registered the 2013\u20132017 HUD Comprehensive Housing Affordability Strategy county archive. All 24 tables reconstructed losslessly: 77,280 records for 3,220 county areas. All 29 new snapshot hashes matched, and the row index verified 287 files. Row 43 now has three dated pooled windows; the separate HUD eGIS features remain undated. No action is required from Luke.",
+    "elapsed_seconds": 43.068,
+    "api_calls": 6,
+    "model_cost_usd": 1.0308552,
+    "configured_limits": {
+      "run_budget_usd": 100.0,
+      "project_budget_usd": 650.0,
+      "minutes": 360.0,
+      "max_units": 1000,
+      "parallel_sources": 8,
+      "source_minutes": 15.0,
+      "source_max_calls": 24,
+      "production_workers": 6,
+      "production_commands": 3,
+      "production_minutes": 30.0,
+      "production_root": "/mnt/substancenet_data"
+    },
+    "spending": {
+      "run_usd": 50.3898315,
+      "project_usd": 565.5376761,
+      "remaining_usd": 49.6101685,
+      "run_reserved_usd": 0.0,
+      "project_reserved_usd": 0.0
+    }
   }
 ]

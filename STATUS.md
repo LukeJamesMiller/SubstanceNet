@@ -144,22 +144,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T035626Z-e35f6cf5
-- **Updated (UTC):** 2026-12-10T05:23:16.613579+00:00
-- **Completed work units:** 37
+- **Updated (UTC):** 2026-12-10T05:24:05.496660+00:00
+- **Completed work units:** 38
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 37 includes this checkpoint. Earlier publication operations: 37.
+- **Ordinary work published:** The normal checked publication for unit 38 includes this checkpoint. Earlier publication operations: 38.
 - **Run report path:** results/20261210T035626Z-e35f6cf5.md
-- **Run API estimate:** $49.358976
-- **Project API estimate:** $564.506821
+- **Run API estimate:** $50.389831
+- **Project API estimate:** $565.537676
 
 **Reason**
 
-Registered the public CMS Provider of Services QIES extracts for Q4 2024 and Q2 2025. Six derived parts reconstruct 231,978 facility address records with all 473 native fields preserved. All 22 registration paths passed verification before and after import, and the source and snapshot manifests agree. Row 29 now has 13 registered originals and remains In progress. No action is required from Luke.
+Registered the 2013–2017 HUD Comprehensive Housing Affordability Strategy county archive. All 24 tables reconstructed losslessly: 77,280 records for 3,220 county areas. All 29 new snapshot hashes matched, and the row index verified 287 files. Row 43 now has three dated pooled windows; the separate HUD eGIS features remain undated. No action is required from Luke.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $50.641024.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $49.610169.
 
 **Next action**
 
-Review the completed FY 2019–2023 HUD Fair Market Rent package while the queued CMS job processes four earlier extracts. Keep the disputed Q1 2025 CMS file and throttled Q3 2025 route on hold.
+Review and integrate the recovered FY 2019–2023 HUD Fair Market Rent schedules. For row 43, pursue distinct routes for the missing 2015–2019 and 2017–2021 windows rather than repeating failed requests.
 
 <!-- substancenet-supervisor-status:end -->
