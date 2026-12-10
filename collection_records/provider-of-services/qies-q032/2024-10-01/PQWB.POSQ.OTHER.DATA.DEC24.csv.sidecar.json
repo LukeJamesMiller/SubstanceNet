@@ -1,0 +1,54 @@
+{
+  "catalog_evidence": "access_test/row_29/research_20261203T193537Z-9fe6a610_33c6f4b00351/storage-inventory.csv",
+  "cms_catalog_title": "Provider of Services File - Hospital & Non-Hospital Facilities : 2024-12-02",
+  "cms_resource_title": "POS File - Hospital & Non-Hospital Facilities Q4 2024",
+  "cms_size_evidence": "access_test/row_29/research_20261203T193537Z-9fe6a610_33c6f4b00351/evidence/qies-2024-10-01.json",
+  "collector": {
+    "parser_path": "collectors/parse_row29.py",
+    "parser_sha256": "1228f7dfdbe56d5752c59f3761408035d5c9a5f27272e12e2d7bb40809d39d4f",
+    "path": "stage_qies.py",
+    "repository_base_commit": "183158c1e833bbe134ccd377654200df12b24c89",
+    "sha256": "6ec171239138369f5330d770b0bf2b6c846139b9ebe4baf39a7fcdfa07bf35f6"
+  },
+  "coverage_end": "2024-12-31",
+  "coverage_start": "2024-10-01",
+  "file_bytes": 83978787,
+  "file_name": "PQWB.POSQ.OTHER.DATA.DEC24.csv",
+  "manual_steps": "none",
+  "native_geography": "provider address with native geography fields",
+  "native_time_step": "quarterly extract",
+  "notes": "Source: Centers for Medicare & Medicaid Services. No endorsement implied. Catalog intervals label extracts, not facility operation dates.",
+  "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/first-2025-12-pos-qies-2024-10-01/PQWB.POSQ.OTHER.DATA.DEC24.csv",
+  "publication_status": "staged only",
+  "release": "qies 2024-10-01",
+  "request": "GET; no query",
+  "retrieved_utc": "2026-12-10T04:46:42.290570+00:00",
+  "sha256": "25cbd95b347dfc92130d4a4a3bc7c79dc7bbd8fbd1a16fc294029f22e7bfcb09",
+  "snapshot": "first-2025-12",
+  "source_address": "https://data.cms.gov/sites/default/files/2025-01/b5fb8b31-8e6e-41d0-8d73-8da1e2185ee2/PQWB.POSQ.OTHER.DATA.DEC24.csv",
+  "source_name": "CMS Provider of Services file",
+  "source_row": 29,
+  "status_in_source": "not stated",
+  "terms_file": [
+    {
+      "accepted": false,
+      "path": "access_test/row_16/evidence/legacy-catalog.txt",
+      "sha256": "65f01ebf4e634d2b81b8f4f178d4d2716a6442a8eacec013efbad22bfdedad78"
+    },
+    {
+      "accepted": false,
+      "path": "access_test/row_16/evidence/api-faq.txt",
+      "sha256": "e252f0c5f8b62d73b3c0929a0264e8c5a4a3cdef0c0ced0be42d70b3d5298153"
+    },
+    {
+      "accepted": false,
+      "path": "access_test/row_16/evidence/works-current.txt",
+      "sha256": "b70ac3de52031e945744df6d12fa064043584fc3d2e74877dec9bdaa992bfa38"
+    },
+    {
+      "accepted": false,
+      "path": "access_test/row_16/evidence/data-robots-final.txt",
+      "sha256": "89c4d30482ff249f0b0ac36f58a58d99059c615da6d4b840d13bca109daf2b5d"
+    }
+  ]
+}
