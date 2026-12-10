@@ -1,4 +1,4 @@
-"""Stage distinct 2021–2024 CMS provider originals in a private production batch."""
+"""Stage approved CMS Part D annual provider originals in a private production batch."""
 import argparse
 import csv
 from datetime import UTC, datetime
@@ -20,11 +20,16 @@ ROOT = Path(os.environ['SUBSTANCENET_REPO']).resolve(strict=True)
 WORKSPACE = Path(os.environ['SUBSTANCENET_JOB_DIR']).resolve(strict=True)
 PROGRAM = 'collectors/stage_part_d_years.py'
 BASE = subprocess.check_output(['git', '-C', str(ROOT), 'rev-parse', 'HEAD'], text=True).strip()
-YEARS = ('2021', '2022', '2023', '2024')
+YEARS = ('2019', '2021', '2022', '2023', '2024')
 SNAPSHOT = 'first-2025-12'
 PRODUCT = 'part-d-prescribers'
 HOLD_PATH = Path.home() / 'substancenet-release-staging' / SNAPSHOT / 'provider-of-services/retry-after.txt'
 REASON = 'Distinct annual file from saved CMS dated resources metadata; not the 2019 URL that returned HTTP 429.'
+RETRY_YEAR = '2019'
+RETRY_AUTHORITY = '3fccf4ef'
+RETRY_REASON = 'Owner-authorized single retry of the 2019 original after the December 4 cooldown.'
+RETRY_RECEIPT = '2019-transfer.json'
+PRODUCTION_ROOT = Path('/mnt/substancenet_data/production-jobs')
 RESERVE = 5_000_000_000
 BLOCK_SIZE = 1024 * 1024
 OVERLAP = 8192
@@ -85,6 +90,17 @@ def load_route(year):
     return row, resource, terms
 
 
+def check_retry_eligibility():
+    """Refuse a second attempt even when a fresh job workspace is supplied."""
+    assert __debug__ and WORKSPACE.is_relative_to(PRODUCTION_ROOT)
+    subprocess.run(['git', 'merge-base', '--is-ancestor', RETRY_AUTHORITY, BASE], cwd=ROOT, check=True)
+    # The supervisor reserves the row and CMS host. The attempt receipt is
+    # written before the GET, so interruption cannot silently permit a replay.
+    published = ROOT / 'collection_records' / PRODUCT
+    assert not list(published.rglob(RETRY_RECEIPT)), 'Retry already recorded in the repository'
+    assert not list(WORKSPACE.parents[1].glob(f'*/*/{RETRY_RECEIPT}')), 'A prior production job recorded the retry'
+
+
 def fetch(row, resource, path, year):
     """Make one paced GET, retaining the request outcome and any interrupted download."""
     attempt = WORKSPACE / f'{year}-transfer.json'
@@ -103,6 +119,10 @@ def fetch(row, resource, path, year):
                    prior_failure_record='results/20261204T135333Z-0ab42e79.md',
                    known_provider_of_services_hold_until_utc=hold, checked_utc=now(),
                    disk_free_bytes_before=free, expected_bytes=required_size, host_wait_seconds=DELAY)
+    if year == RETRY_YEAR:
+        check_retry_eligibility()
+        receipt.update(retry_reason=RETRY_REASON, owner_revision=RETRY_AUTHORITY,
+                       prior_2019_failure='HTTP 429 on December 4 at approximately 16:20 UTC')
     time.sleep(DELAY)
     receipt['started_utc'] = now()
     write_json(attempt, receipt)
@@ -210,7 +230,9 @@ def verify(row, resource, terms, path, transfer, year):
 def main():
     """Recover once, or revalidate the already saved original without a request."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--verify-only', action='store_true')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--verify-only', action='store_true')
+    mode.add_argument('--preflight-only', action='store_true')
     parser.add_argument('years', nargs='+', choices=YEARS)
     args = parser.parse_args()
     assert Path.cwd().resolve() == WORKSPACE and not WORKSPACE.is_relative_to(ROOT)
@@ -221,6 +243,11 @@ def main():
         path = WORKSPACE / Path(urlsplit(row['csv_address']).path).name
         receipt = ROOT / 'collection_records' / PRODUCT / SNAPSHOT / f'{year}.json'
         assert not receipt.exists(), 'Annual original already registered for staging'
+        if args.preflight_only:
+            if year == RETRY_YEAR:
+                check_retry_eligibility()
+            print(year, resource['fileSize'], 'bytes; offline route and eligibility checks passed')
+            continue
         attempt = WORKSPACE / f'{year}-transfer.json'
         transfer = json.loads(attempt.read_bytes()) if args.verify_only else fetch(row, resource, path, year)
         verify(row, resource, terms, path, transfer, year)
