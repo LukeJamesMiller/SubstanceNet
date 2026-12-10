@@ -144,22 +144,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 
 - **State:** running
 - **Run:** 20261210T035626Z-e35f6cf5
-- **Updated (UTC):** 2026-12-10T05:18:02.353862+00:00
-- **Completed work units:** 35
+- **Updated (UTC):** 2026-12-10T05:22:05.767092+00:00
+- **Completed work units:** 36
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 35 includes this checkpoint. Earlier publication operations: 35.
+- **Ordinary work published:** The normal checked publication for unit 36 includes this checkpoint. Earlier publication operations: 36.
 - **Run report path:** results/20261210T035626Z-e35f6cf5.md
-- **Run API estimate:** $46.547696
-- **Project API estimate:** $561.695540
+- **Run API estimate:** $48.040510
+- **Project API estimate:** $563.188355
 
 **Reason**
 
-Committed the final 300 LEHD originals’ reconstructed tables for 2019 in 0dd595728. All 600 published originals now reconstruct to their Census checksums: 478,823,685 native block-pair records in 1,315 Parquet parts across 50 workplace jurisdictions. No processing copies were removed. Separately queued draft staging for two CMS QIES quarters; neither is counted as published or registered.
+Registered 64 ACS 2020–2024 Detailed Tables containing 202,686 county records. The edition now has 540 of 1,199 tables registered; 659 remain. Reconstruction, candidate hash checks and the row 47 index check passed. Separately, the CMS QIES originals for Q4 2024 and Q2 2025 are public and passed signed-out asset checks, but are not yet registered in the snapshot. No action is required from Luke.
 
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $53.452304.
+Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $51.959490.
 
 **Next action**
 
-Verify the public 2019 LEHD assets and remote-only validation before reclaiming local copies. Review the two CMS draft receipts before publication and continue the 2020 LEHD release.
+Refresh the CMS QIES registration overlay against the updated snapshot index and verify it before import. The next ACS batch starts at B19037H. Recovery of the 2013–2017 HUD CHAS county archive is also queued.
 
 <!-- substancenet-supervisor-status:end -->
