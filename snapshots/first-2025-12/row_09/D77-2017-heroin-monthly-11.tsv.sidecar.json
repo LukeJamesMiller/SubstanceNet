@@ -1,0 +1,52 @@
+{
+  "collector": {
+    "adapter_version": "2026-12-d77-3",
+    "repository_commit": "f57f73b24dd1fcd36ff97a07f7067b1a42cd9b78"
+  },
+  "coverage_end": "2017-12",
+  "coverage_start": "2017-11",
+  "file_bytes": 547360,
+  "file_name": "D77-2017-heroin-monthly-11.tsv",
+  "manual_steps": "none",
+  "native_geography": "US county of residence excluding Puerto Rico",
+  "native_time_step": "monthly",
+  "notes": "Unchanged original TSV. Retain source Missing as unavailable, suppression, released zeros, citation, caveats and query footer.",
+  "release": "D77 1999\u20132020 final; selected 2017",
+  "request": {
+    "database": "D77",
+    "end": "2017-12",
+    "frequency": "monthly",
+    "group_induced_parent": false,
+    "job_id": "D77-2017-heroin-monthly-11",
+    "measures": [
+      "Deaths"
+    ],
+    "multiple_cause": [
+      "T40.1"
+    ],
+    "outcome": "heroin",
+    "release_status": "final",
+    "start": "2017-11",
+    "underlying": "D1,D2,D3,D4"
+  },
+  "retrieved_utc": "2026-12-10T17:05:38.076337+00:00",
+  "sha256": "ba2750582eed97d9a58b3ae1653725c86576357e3a4df5ddc339dd76e15e551d",
+  "snapshot": "first-2025-12",
+  "source_address": "https://wonder.cdc.gov/mcd-icd10.html",
+  "source_death_markers": {
+    "0": "released_zero",
+    "Missing": "unavailable_in_source",
+    "Suppressed": "suppressed_by_source"
+  },
+  "source_name": "CDC WONDER Multiple Cause of Death",
+  "source_row": 9,
+  "status_in_source": "final",
+  "terms_accepted_utc": "2026-12-10T17:05:29.853372+00:00",
+  "terms_file": "collection_records/wonder/d77-agreement.txt",
+  "terms_sha256": "0592b929b63bff329e2de36c8babf22b42c7e0754d5cd2da3712342ddfdfe8bb",
+  "validation_adapter": {
+    "adapter": "adapters/wonder_d77_pipeline.py",
+    "sha256": "c7207746815967f80cd41ea962f48e18c5bb1cce131f3d914d3a767d425111a5",
+    "version": "2026-12-d77-3"
+  }
+}
