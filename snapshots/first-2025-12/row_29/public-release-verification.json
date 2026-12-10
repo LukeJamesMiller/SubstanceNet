@@ -1,0 +1,48 @@
+{
+  "assets": {
+    "Hospital_and_other.DATA.Q4_2025.csv": {
+      "name": "Hospital_and_other.DATA.Q4_2025.csv",
+      "id": 856716459,
+      "state": "uploaded",
+      "size": 51436939,
+      "digest": "sha256:32b84da5c1ec9737d9f62dc4e1d397e9c60b78051d971048d899a005c6b8841e",
+      "browser_download_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/first-2025-12-pos-qies-2025-10-01/Hospital_and_other.DATA.Q4_2025.csv"
+    },
+    "POS_CLIA_Q4_2025.csv": {
+      "name": "POS_CLIA_Q4_2025.csv",
+      "id": 856717220,
+      "state": "uploaded",
+      "size": 217293360,
+      "digest": "sha256:159eaa366b64979cba282ab1104c88b4790dac5fe833d15e4fb4beebf65c2002",
+      "browser_download_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/first-2025-12-pos-clia-2025-10-01/POS_CLIA_Q4_2025.csv"
+    },
+    "POS_File_iQIES_Q4_2025.csv": {
+      "name": "POS_File_iQIES_Q4_2025.csv",
+      "id": 856716782,
+      "state": "uploaded",
+      "size": 84037163,
+      "digest": "sha256:8bae9ae47f4f9095b0befcbf675873ca70929079314e0727027de0a56c1d2bc2",
+      "browser_download_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/first-2025-12-pos-iqies-2025-10-01/POS_File_iQIES_Q4_2025.csv"
+    }
+  },
+  "releases": {
+    "first-2025-12-pos-qies-2025-10-01": {
+      "endpoint": "https://api.github.com/repos/LukeJamesMiller/SubstanceNet/releases/tags/first-2025-12-pos-qies-2025-10-01",
+      "checked_utc": "2026-12-10T01:00:58.760503+00:00",
+      "release_id": 475652497,
+      "target": "691873e52d7e12ad3578fba712d431e7297acb72"
+    },
+    "first-2025-12-pos-clia-2025-10-01": {
+      "endpoint": "https://api.github.com/repos/LukeJamesMiller/SubstanceNet/releases/tags/first-2025-12-pos-clia-2025-10-01",
+      "checked_utc": "2026-12-10T01:00:58.887786+00:00",
+      "release_id": 475652755,
+      "target": "691873e52d7e12ad3578fba712d431e7297acb72"
+    },
+    "first-2025-12-pos-iqies-2025-10-01": {
+      "endpoint": "https://api.github.com/repos/LukeJamesMiller/SubstanceNet/releases/tags/first-2025-12-pos-iqies-2025-10-01",
+      "checked_utc": "2026-12-10T01:00:59.016786+00:00",
+      "release_id": 475652620,
+      "target": "691873e52d7e12ad3578fba712d431e7297acb72"
+    }
+  }
+}

@@ -54,6 +54,14 @@ def publish(label, end_month):
         family, quarter = record['release'].split()
         assert family in FAMILIES and re.fullmatch(r'\d{4}-\d\d-\d\d', quarter)
         name = record['file_name']
+        # Published originals may have been reclaimed after parsing. Do not stage them again.
+        directory = root / ROW
+        registered = directory / (name + '.sidecar.json')
+        if registered.exists():
+            sidecar = json.loads(registered.read_text())
+            assert all(record[key] == sidecar[key] for key in ('file_name', 'file_bytes', 'sha256', 'release', 'source_address'))
+            verify_release_original(sidecar, json.loads((directory / MANIFEST).read_text()), directory)
+            continue
         original = STAGING / label / 'provider-of-services' / family / quarter / name
         tag = f'{label}-pos-{family}-{quarter}'
         expected_url = PUBLIC_ROOT + tag + '/' + name
