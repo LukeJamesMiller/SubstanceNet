@@ -120,24 +120,22 @@ The [Drive listing](collection_records/drive/visible-files.json) and its [Decemb
 <!-- substancenet-supervisor-status:start -->
 ## Supervisor Status
 
-- **State:** running
+- **State:** failed
 - **Run:** 20261210T030948Z-cddc94dc
-- **Updated (UTC):** 2026-12-10T03:54:39.404915+00:00
+- **Updated (UTC):** 2026-12-10T03:55:14.733047+00:00
 - **Completed work units:** 19
 - **Source progress:** 61/61 investigated; 55 Ready; 5 Deferred; 0 Needs Luke; 0 No route; 1 Out
-- **Ordinary work published:** The normal checked publication for unit 19 includes this checkpoint. Earlier publication operations: 22.
+- **Ordinary work published:** 23 project publication operation(s) completed. Unfinished changes, if any, remain local.
 - **Run report path:** results/20261210T030948Z-cddc94dc.md
-- **Run API estimate:** $25.413848
-- **Project API estimate:** $514.163207
+- **Run API estimate:** $26.398486
+- **Project API estimate:** $515.147845
 
 **Reason**
 
-Verified both September 2024 HRSA shortage designation PDFs against their archive digests and byte counts. The offline audit covered all 561 pages and found 60 jurisdiction headings in each file. Neither PDF states an observation date, and the Federal Register notice does not identify these exact files. Commit 40872bc4 preserves the originals and receipts as evidence without adding dated observations to the snapshot. No owner action is required.
-
-Configured run cap $100.0; cumulative project cap $650.0; remaining estimated allowance $74.586152.
+RateLimitError: Error code: 429 - Your API key has reached its configured spend limit. Update your limit at https://platform.openai.com/goto/api-keys/key_ahoSi6skLinORIYh?target_org_id=org-fzxvhB1cUGkXejiCH26y8oqx&amp;target_project_id=proj_MCcAMblZQkS1hbNRlb5cCTmz.
 
 **Next action**
 
-Review the four Eviction Tracking System files while the March 2024 HRSA archive test runs. Register HRSA observations only if publisher evidence establishes their reporting date.
+Resolve or explicitly override the reported blocker, then rerun with --resume-incomplete.
 
 <!-- substancenet-supervisor-status:end -->
