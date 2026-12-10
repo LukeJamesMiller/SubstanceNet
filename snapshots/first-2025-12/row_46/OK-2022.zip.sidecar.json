@@ -1,0 +1,25 @@
+{
+  "collector": "substancenet deterministic source adapter",
+  "coverage_end": "2022",
+  "coverage_start": "2022",
+  "file_bytes": 19291422,
+  "file_name": "OK-2022.zip",
+  "manual_steps": "none",
+  "native_geography": "reporting agency",
+  "native_time_step": "incident and reporting month",
+  "notes": "Federal Bureau of Investigation, Uniform Crime Reporting Program, Crime Data Explorer. No FBI endorsement. Reporting labels are not publication dates.",
+  "release": "2022",
+  "request": {
+    "key": "nibrs/incident/2022/OK-2022.zip",
+    "method": "GET"
+  },
+  "retrieved_utc": "2026-12-10T15:19:30.508956+00:00",
+  "sha256": "24ee6af2a74177d58981f8d6c95487783f4b7a13694b12747fe935a3ddaa46ac",
+  "snapshot": "first-2025-12",
+  "source_address": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=nibrs%2Fincident%2F2022%2FOK-2022.zip",
+  "source_name": "FBI Crime Data Explorer",
+  "source_row": 46,
+  "source_terms_record": "collection_records/fbi-crime/selector-inventory/FINDINGS.md",
+  "status_in_source": "not stated",
+  "terms_acceptance": "No agreement accepted; Q-040"
+}
