@@ -22,7 +22,7 @@ Row 56: all 600 published 2018 LEHD originals have reconstructed tables. The fin
 
 Row 56: [2017 storage receipt](collection_records/lehd/reclaimed-2017-tables.json). Removed 1,293 duplicate Parquet parts from four finished jobs after matching their sizes, SHA-256 hashes and Git blob identities to published revision `6f255bda`. All 598 private reconstruction receipts remain. This released 2,813,448,192 allocated bytes. The volume used 70,239,649,792 bytes with 131,864,961,024 available. No original was removed. The 2018 parser continues independently.
 
-Row 47: 604 of 1,199 Detailed Tables for the pooled 2020–2024 American Community Survey are registered. The 64 tables from B19037H through B19202D add 202,898 county records, 1,906,752 estimates and 1,906,752 margins of error. The edition now contains 1,631,598 county records across tables; 595 tables remain.
+Row 47: 668 of 1,199 Detailed Tables for the pooled 2020–2024 American Community Survey are registered. The 64 tables from B19202E through B22005A add 200,233 county records, 4,516,287 estimates and 4,516,287 margins of error. The edition now contains 1,831,831 county records across tables; 531 tables remain.
 
 Row 28: five point-in-time inventories now cover dates in 2021–2025. No continuous coverage is implied. Check remaining leads for 2017–2020. No processing copy was reclaimed; the volume used 72,073,752,576 bytes with 130,030,858,240 available.
 
