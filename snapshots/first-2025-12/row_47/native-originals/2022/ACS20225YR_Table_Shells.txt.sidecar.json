@@ -1,0 +1,75 @@
+{
+  "asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/untagged-28c4860687ed3dc0a0ce/ACS20225YR_Table_Shells.txt",
+  "attempt_started_utc": "2026-12-10T14:35:38.447485+00:00",
+  "attempts_total": 1,
+  "collector": {
+    "path": "adapters/acs_pipeline.py",
+    "version": "2026-12-acs-native-1"
+  },
+  "coverage_end": "2022-12-31",
+  "coverage_start": "2018-01-01",
+  "expected_file_bytes": 5568724,
+  "file_bytes": 5568724,
+  "file_name": "ACS20225YR_Table_Shells.txt",
+  "listed_in": "collection_records/acs-summary-file/listings/2022/table-based-SF/documentation/index.html",
+  "native_time_step": "five-year pooled estimate",
+  "profile": {
+    "fields": [
+      "Table ID",
+      "Line",
+      "Indent",
+      "Unique ID",
+      "Label",
+      "Title",
+      "Universe",
+      "Type"
+    ],
+    "following_records": 28331,
+    "native_format": "pipe-delimited text"
+  },
+  "reader": {
+    "native_format": "table-based",
+    "reader": "acs_native_readers.iter_table_counties",
+    "variable_definitions": "ACS20225YR_Table_Shells.txt"
+  },
+  "reader_provenance": {
+    "registered_reader": {
+      "path": "native-readers/acs_native_readers.py",
+      "sha256": "845c5f90508b57371409b9575440b3f44997559f69f36abf3e175d022c98ba5d"
+    },
+    "runtime_adapter": {
+      "location": "Installed deterministic runtime update package; not assumed to be present in the dataset repository's collector commit",
+      "path": "adapters/acs_pipeline.py",
+      "sha256": "6f055e5115e55c04bb291f473c02fe3dcde9ca6580460d8342e0156035e63c16",
+      "version": "2026-12-acs-native-1"
+    }
+  },
+  "release": "2018\u20132022 ACS 5-Year Estimates",
+  "release_asset_id": 863236797,
+  "release_asset_name": "ACS20225YR_Table_Shells.txt",
+  "representation": "unchanged native original, readable through the supplied county reader; no reconstructed table required",
+  "response_headers": {
+    "Accept-Ranges": "bytes",
+    "Content-Length": "5568724",
+    "Last-Modified": "Thu, 30 Nov 2023 11:53:41 GMT"
+  },
+  "resumed_from_byte": 0,
+  "retrieved_utc": "2026-12-10T14:35:38.619832+00:00",
+  "role": "shells",
+  "sha256": "0d6a39255ad25bdb95f838ff6596ac2c9755bb8ee3150f82b7685e75341c7b5f",
+  "snapshot": "first-2025-12",
+  "source_address": "https://www2.census.gov/programs-surveys/acs/summary_file/2022/table-based-SF/documentation/ACS20225YR_Table_Shells.txt",
+  "source_name": "ACS 5-year county tables",
+  "source_row": 47,
+  "started_utc": "2026-12-10T14:35:38.447365+00:00",
+  "status": "complete",
+  "status_in_source": "not stated",
+  "terms_file": [
+    {
+      "agency": "U.S. Census Bureau",
+      "ruling": "Q-031"
+    }
+  ],
+  "transfer_mode": "full_response",
+  "year": 2022
+}
