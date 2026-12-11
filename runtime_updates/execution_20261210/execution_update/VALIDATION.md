@@ -1,17 +1,17 @@
-# Execution-8 validation
+# Execution-9 validation
 
-Date: December 11, 2026. Version: `2026-12-execution-8`.
+Date: December 11, 2026. Version: `2026-12-execution-9`.
 
 ## Result
 
-**400 offline tests passed, with zero skipped tests.**
+**445 offline tests passed, with zero skipped tests.**
 
-The suite covers automatic worker growth and draining, disk checks on both filesystems, memory reservations, shared coordination budgets, deterministic fallback, completed-task reuse, parallel FCC collection, independent Release uploads, and serialized writes to shared targets.
+The offline suite covers frozen-prefix reuse, disjoint FCC numeric ranges, nullable identifiers, interrupted pages, per-edition storage accounting, concurrent partitions, cooperative checkpoint dispatch, a single worker ceiling, finalization dependencies and isolated planning failures.
 
-Packaged upgrades from execution-6 and execution-7 passed. Repeated installation is idempotent. Existing spending records, completed-task receipts, repair history and legacy runtime files are preserved. All installed file digests match the package manifest, and the installed command-line help exposes automatic workers.
+The packaged upgrade checks exercise execution-6, execution-7 and execution-8 installations. They verify idempotent installation, preserved spending records and completed receipts, installed file digests and command-line availability.
 
 ## Scope
 
-Tests used temporary fixtures and mocked service responses. No paid model call, live publisher collection, GitHub Release upload or Droplet installation was performed during validation. Resource estimates do not guarantee peak memory or publisher throughput.
+Tests use temporary fixtures and mocked service responses. Separate small public metadata, aggregate and two-record requests verified the numeric API route. No bulk publisher collection, paid model call, GitHub Release upload or Droplet installation is part of validation. Resource estimates do not guarantee peak memory or publisher throughput.
 
-The concise test result is in `TEST_RESULTS.txt`. Detailed test logs and historical operational diagnostics are excluded from this distribution.
+`TEST_RESULTS.txt` contains the concise test result. Detailed test diagnostics are excluded from this distribution.

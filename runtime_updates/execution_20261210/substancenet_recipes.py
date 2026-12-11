@@ -30,7 +30,7 @@ def apply_collection_revisions(tasks):
     """Reopen corrected preparation tasks; registration follows its dependencies."""
     publication_actions = {"source_pipeline.py": {"fbi", "lehd"},
                            "acs_pipeline.py": {"prepare"}, "cms_fcc_pipeline.py": {"cms", "fcc"},
-                           "fcc_paged_pipeline.py": {"run"}}
+                           "fcc_paged_pipeline.py": {"run", "finalize"}}
     for task in tasks:
         arguments = task.get("argv", [])
         for index, argument in enumerate(arguments[:-1]):

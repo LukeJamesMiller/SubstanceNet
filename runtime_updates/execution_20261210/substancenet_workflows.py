@@ -31,7 +31,8 @@ RESOURCE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,159}$")
 TASK_FIELDS = {
     "id", "description", "argv", "cwd", "dependencies", "resources",
     "writes_checkout", "timeout_seconds", "retry_limit", "retryable_exit_codes",
-    "resumable", "outputs", "reserve_bytes", "revision",
+    "resumable", "outputs", "reserve_bytes", "revision", "yield_exit_code",
+    "dispatch_priority",
 }
 TERMINAL = {"succeeded", "failed", "blocked", "interrupted"}
 STATUS_STATE_PRIORITY = {"failed": 0, "blocked": 1, "interrupted": 2, "running": 3, "pending": 4}
@@ -119,6 +120,17 @@ def validate_plan(plan):
         task.setdefault("retryable_exit_codes", [])
         if not isinstance(task["retryable_exit_codes"], list) or any(type(code) is not int or code == 0 for code in task["retryable_exit_codes"]):
             raise ValueError(f"{identifier}: invalid retryable_exit_codes.")
+        # Optional fields stay absent on legacy tasks: their complete normalized
+        # definitions are fingerprinted in saved workflow receipts.
+        if "yield_exit_code" in task:
+            code = task["yield_exit_code"]
+            if type(code) is not int or not 1 <= code <= 255 or code == 124:
+                raise ValueError(f"{identifier}: yield_exit_code must be 1–255, excluding timeout code 124.")
+            if not task["resumable"] or code in task["retryable_exit_codes"]:
+                raise ValueError(f"{identifier}: a yielding task must be resumable and its yield code must not be retryable.")
+        if "dispatch_priority" in task and (type(task["dispatch_priority"]) is not int or
+                                              not 0 <= task["dispatch_priority"] <= 100):
+            raise ValueError(f"{identifier}: dispatch_priority must be an integer from 0 to 100.")
         for field in ("dependencies", "resources", "outputs"):
             task.setdefault(field, [])
             if not isinstance(task[field], list) or any(not isinstance(item, str) or not item for item in task[field]):
@@ -171,7 +183,7 @@ class WorkflowExecutor:
                  deadline=None, stop_event=None, workers=3,
                  reserve_bytes=5_000_000_000, retry_failed=False, on_success=None,
                  on_failure=None, capacity_checks=False, automatic_workers=False,
-                 worker_coordinator=None):
+                 worker_coordinator=None, retry_failed_exclude=(), held_task_ids=()):
         if type(workers) is not int or not 1 <= workers <= 16:
             raise ValueError("workers must be 1–16.")
         self.repository = Path(repository).resolve()
@@ -186,6 +198,14 @@ class WorkflowExecutor:
         self.deadline = float("inf") if deadline is None else deadline
         self.stop_event = stop_event or threading.Event()
         self.workers, self.reserve_bytes, self.retry_failed = workers, reserve_bytes, retry_failed
+        self.retry_failed_exclude = frozenset(retry_failed_exclude)
+        if any(not isinstance(identifier, str) or not IDENTIFIER.fullmatch(identifier)
+               for identifier in self.retry_failed_exclude):
+            raise ValueError("retry_failed_exclude must contain valid task ids.")
+        self.held_task_ids = frozenset(held_task_ids)
+        if any(not isinstance(identifier, str) or not IDENTIFIER.fullmatch(identifier)
+               for identifier in self.held_task_ids):
+            raise ValueError("held_task_ids must contain valid task ids.")
         self.on_success = on_success
         self.on_failure = on_failure
         self.capacity_checks = bool(capacity_checks or automatic_workers)
@@ -297,7 +317,8 @@ class WorkflowExecutor:
             return None
         from substancenet_worker_capacity import evaluate_worker_capacity, probe_capacity, process_tree_memory_bytes
         active = [task for task in tasks if task["id"] in active_ids]
-        ready = [task for task in tasks if self.records[task["id"]]["state"] == "pending"
+        ready = [task for task in tasks if task["id"] not in active_ids
+                 and self.records[task["id"]]["state"] == "pending"
                  and all(self.records[parent]["state"] == "succeeded" for parent in task["dependencies"])]
         def measured_capacity():
             snapshot = probe_capacity(self.repository, self.state_directory, self.work_root)
@@ -341,6 +362,19 @@ class WorkflowExecutor:
                       message=f"Target {self.worker_target}/{self.workers} workers; {reason}")
             self._allocation_signature = signature
         return snapshot
+
+    def _dispatch_order(self, tasks):
+        """Offer ready work fairly after a cooperative slice releases its slot.
+
+        This changes admission order, never task definitions or dependency
+        fingerprints. Explicit priorities permit short finalization/registration
+        work to start before another slice once its dependencies are satisfied.
+        """
+        if not any("yield_exit_code" in task or "dispatch_priority" in task for task in tasks):
+            return tasks
+        return sorted(tasks, key=lambda task: (
+            -task.get("dispatch_priority", 0),
+            self.records[task["id"]].get("dispatch_sequence", 0)))
 
     def _report(self):
         with self.lock:
@@ -521,7 +555,8 @@ class WorkflowExecutor:
                 record["attempts"] = record.get("attempts", 0) + 1
                 self._save(identifier)
                 result = self._command(task, record["attempts"])
-                if result["interrupted"] or result["exit_code"] == 0:
+                if (result["interrupted"] or result["exit_code"] == 0 or
+                        result["exit_code"] == task.get("yield_exit_code")):
                     break
                 if local_attempt >= task["retry_limit"] or result["exit_code"] not in task["retryable_exit_codes"]:
                     break
@@ -536,6 +571,17 @@ class WorkflowExecutor:
             record.update(result or {})
             if result and result["interrupted"]:
                 record["state"] = "interrupted"
+            elif result and result["exit_code"] == task.get("yield_exit_code"):
+                stopped = self.stop_event.is_set() or time.monotonic() >= self.deadline
+                record["state"] = "interrupted" if stopped else "pending"
+                record["slices_completed"] = record.get("slices_completed", 0) + 1
+                record["last_checkpoint_utc"] = _utc()
+                detail = record.get("message", "").strip()
+                record["message"] = ("Checkpoint saved; run stopped before the next slice." if stopped else
+                                     "Checkpoint saved; remaining work queued.") + (" " + detail if detail else "")
+                self._log("workflow_yielded", task_id=identifier,
+                          slices_completed=record["slices_completed"], state=record["state"],
+                          message=record["message"][-500:])
             elif result and result["exit_code"] == 0:
                 missing = [str(path) for path in self._outputs(task) if not path.exists()]
                 record["state"] = "failed" if missing else "succeeded"
@@ -558,7 +604,10 @@ class WorkflowExecutor:
         except Exception as error:
             record.update(state="failed", message=self.redact(f"{type(error).__name__}: {error}"))
         finally:
-            record["finished_utc"] = _utc()
+            if record["state"] == "pending":
+                record.pop("finished_utc", None)
+            else:
+                record["finished_utc"] = _utc()
             self._save(identifier)
             self._log("workflow_finished", task_id=identifier, state=record["state"], message=record.get("message", "")[-500:])
         return record
@@ -697,10 +746,12 @@ class WorkflowExecutor:
                 elif state == "succeeded":
                     record.update(state="pending", message="Expected output missing; scheduling regeneration.")
                 elif state in {"running", "interrupted"}:
-                    may_resume = task["resumable"] or not record.get("attempts")
-                    record.update(state="pending" if may_resume else "interrupted", message="Previous run interrupted; " + ("resuming declared resumable or unstarted task." if may_resume else "inspect side effects before explicitly retrying."))
+                    if not (state == "interrupted" and identifier in self.held_task_ids):
+                        may_resume = task["resumable"] or not record.get("attempts")
+                        record.update(state="pending" if may_resume else "interrupted", message="Previous run interrupted; " + ("resuming declared resumable or unstarted task." if may_resume else "inspect side effects before explicitly retrying."))
                 elif state == "failed":
-                    if self.retry_failed:
+                    if (self.retry_failed and identifier not in self.retry_failed_exclude
+                            and identifier not in self.held_task_ids):
                         record.update(state="pending", message="Explicit retry requested.")
                 elif state in {"blocked", "pending"}:
                     record.update(state="pending", message="")
@@ -708,8 +759,11 @@ class WorkflowExecutor:
                     record.update(state="failed", message="Unknown receipt state; inspect before retrying.")
             if record["state"] == "succeeded" and any(self.records[parent]["state"] != "succeeded" for parent in task["dependencies"]):
                 record.update(state="pending", message="A prerequisite must run again.")
+            if identifier in self.held_task_ids and record["state"] == "pending":
+                record.update(state="blocked", message="Planning did not complete in the earlier phase; resume to plan its jobs.")
             self.records[identifier] = record
             self._save(identifier)
+        dispatch_sequence = max((record.get("dispatch_sequence", 0) for record in self.records.values()), default=0)
         futures = {}
         by_id = {task["id"]: task for task in tasks}
         notified_failures = set()
@@ -729,7 +783,8 @@ class WorkflowExecutor:
                 active_ids = set(futures.values())
                 tasks, plan, remaining_failures = self._repair_failures(tasks, plan, active_ids, notified_failures)
                 by_id = {task["id"]: task for task in tasks}
-                capacity_snapshot = self._allocate_workers(tasks, active_ids)
+                dispatch_tasks = self._dispatch_order(tasks)
+                capacity_snapshot = self._allocate_workers(dispatch_tasks, active_ids)
                 active_tasks = [by_id[identifier] for identifier in active_ids]
                 newly_admitted_tasks = []
                 resources = {resource for identifier in active_ids for resource in by_id[identifier]["resources"]}
@@ -742,10 +797,12 @@ class WorkflowExecutor:
                 disk_requests = []
                 free_bytes = None
                 capacity_hold = None
-                for task in tasks:
+                for task in dispatch_tasks:
                     identifier = task["id"]
                     record = self.records[identifier]
-                    if record["state"] != "pending" or self.stop_event.is_set():
+                    # A yielding command can save pending before its Future has
+                    # returned. Its slot remains occupied until that return.
+                    if identifier in active_ids or record["state"] != "pending" or self.stop_event.is_set():
                         continue
                     parents = [self.records[parent]["state"] for parent in task["dependencies"]]
                     if any(state in {"failed", "blocked", "interrupted"} for state in parents):
@@ -790,7 +847,8 @@ class WorkflowExecutor:
                         waiting["waiting_workers"] += 1
                         continue
                     # Mark running before submitting; a fast scheduler must never submit twice.
-                    record.update(state="running", message="Starting command.")
+                    dispatch_sequence += 1
+                    record.update(state="running", message="Starting command.", dispatch_sequence=dispatch_sequence)
                     self._save(identifier)
                     future = executor.submit(self._execute, task)
                     futures[future] = identifier

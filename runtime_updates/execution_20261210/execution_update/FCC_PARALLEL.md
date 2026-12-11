@@ -1,21 +1,10 @@
-# Automatic workers and parallel FCC collection
+# Small FCC jobs and automatic workers
 
-Version: `2026-12-execution-8`.
+Version: `2026-12-execution-9`.
 
-## What changes
+## 1. Stop the current run
 
-- Automatic mode selects a worker target from CPU capacity, available RAM, free disk space and independent ready tasks. The coordinator can adjust that target within the measured limits.
-- Independent FCC editions and uploads to different GitHub Releases run concurrently. The same release remains protected against competing writers. Git registration remains serialized because it edits one checkout.
-- Completed FCC pages, archives, uploads and successful task receipts are reused. Each edition continues its saved pagination cursor.
-- The FCC task deadline is 24 hours; the overall run still obeys `--minutes` and stop requests.
-- Heartbeats and status show worker occupancy, the selected target, coordination decisions and reasons for idle slots.
-- Shared publisher cooldowns and per-release pacing remain effective. Independent transfers do not hold a shared network lock.
-
-The update checks space before Git synchronization and before launching more collection work. A known full root filesystem holds new work even when the separate data volume has room. It does not delete files or change scientific source selection.
-
-## 1. Stop the running agent
-
-Run this as `substancenet` in another terminal on the Droplet:
+In another terminal on the Droplet, logged in as `substancenet`:
 
 ```bash
 ~/substancenet-runtime/.venv/bin/python \
@@ -23,47 +12,37 @@ Run this as `substancenet` in another terminal on the Droplet:
   --repo ~/SubstanceNet --stop
 ```
 
-Wait for the running terminal to return to its shell prompt. Completed pages and upload receipts remain available for resume. The current incomplete page or upload can be interrupted. The installer checks the shared run lock and cannot install over an active run.
+Wait for the running terminal to return to its shell prompt. Completed pages and upload receipts are retained. The current unfinished response can be interrupted. The installer checks the shared run lock.
 
-## 2. Download and extract execution-8
+## 2. Download
 
 ```bash
 curl -fL \
   https://raw.githubusercontent.com/LukeJamesMiller/SubstanceNet/execution-update-20261210/runtime_updates/execution_20261210/SubstanceNet_Execution_Update.zip \
-  -o ~/SubstanceNet_Execution_Update_v8.zip
+  -o ~/SubstanceNet_Execution_Update_v9.zip
 ```
 
-After the download succeeds:
+Continue only after the download succeeds.
+
+## 3. Extract and install
 
 ```bash
 python3 -m zipfile -e \
-  ~/SubstanceNet_Execution_Update_v8.zip \
-  ~/substancenet-execution-update-v8
+  ~/SubstanceNet_Execution_Update_v9.zip \
+  ~/substancenet-execution-update-v9
 ```
 
-## 3. Install
-
 ```bash
-python3 ~/substancenet-execution-update-v8/install_execution_update.py \
+python3 ~/substancenet-execution-update-v9/install_execution_update.py \
   --runtime ~/substancenet-runtime \
   --repo ~/SubstanceNet
 ```
 
-The installer reports `2026-12-execution-8` and the backup directory. Upgrading from execution-6 or execution-7 needs no Git pull, new environment variable or repeated FCC preparation. Existing runtime configuration, spending records and completed-task receipts remain in use.
+The installer should report `2026-12-execution-9` and its backup location. Existing execution-6, execution-7 and execution-8 installations upgrade directly. The running update requires no new environment variable, Git pull or repeated FCC preparation.
 
-Only when upgrading directly from the older whole-export FCC runtime, run the existing offline preparation once after installation:
+## 4. Resume
 
-```bash
-~/substancenet-runtime/.venv/bin/python -B \
-  ~/substancenet-runtime/adapters/fcc_paged_pipeline.py prepare \
-  --repo ~/SubstanceNet \
-  --runtime ~/substancenet-runtime \
-  --production-root /mnt/substancenet_data
-```
-
-## 4. Resume with automatic worker sizing
-
-Use the same terminal environment that already contains the existing credentials:
+Use the terminal environment that already has the existing credentials:
 
 ```bash
 cd ~/substancenet-runtime
@@ -73,45 +52,43 @@ cd ~/substancenet-runtime
   --production-root /mnt/substancenet_data \
   --minutes 360 \
   --workers auto \
-  --max-workers 8 \
+  --max-workers 16 \
   --budget-usd 10 \
   --project-budget-usd 650 \
   --resume-incomplete
 ```
 
-This retains the six-hour run, $10 run allowance and $650 cumulative project cap. Coordination, implementation and repairs share those model limits. The deterministic collection commands do not incur model charges merely by running.
+The API allowances remain $10 per run and $650 cumulative. The worker ceiling becomes 16; automatic capacity checks and coordinator advice determine the actual active count. The same ceiling covers downloads, bundling and uploads. There are no nested worker pools.
 
-`auto` is the default worker setting. `--max-workers` accepts 1–16 and limits the automatic target. A numeric setting such as `--workers 3` gives a manual ceiling, still subject to resource admission checks. Raising a ceiling does not force work to start when its requirements cannot fit.
+## Expected behavior
 
-## How the worker count is chosen
+The first phase displays `Plan small download jobs for FCC ...`. It reads publisher metadata and aggregate bounds, adopts existing page receipts, and saves the remaining ranges. It does not download the old prefix again. A failed planning job blocks only that edition.
 
-The scheduler measures CPU affinity/cgroup limits, live available RAM and free bytes on the production, repository and state filesystems. It reevaluates capacity during execution and can increase the target when resources become available. If the target decreases, existing tasks finish; subsequent launches wait for capacity.
+The next phase displays separate partition jobs, such as:
 
-| Resource | Admission rule |
+```text
+Download FCC hicn-aujz p0001: logrecno >= 0 AND logrecno < 200000
+Download FCC hicn-aujz p0002: logrecno >= 200000 AND logrecno < 400000
+```
+
+These are illustrative ranges; the saved publisher bounds determine the actual jobs. Several workers can process one edition simultaneously. A normal 200,000-wide range ends within four data pages plus an exhaustion request. A longer partition yields after five responses and resumes from its own cursor when selected again.
+
+A complete edition moves to bundling/upload, then registration. Those ready tasks have priority over another download slice. Other workers continue downloading. Existing publication and cleanup operate as each edition completes.
+
+Task totals now include range jobs, edition finalizers and registrations. A larger task count means finer scheduling; the source selection is unchanged.
+
+## Resource limits
+
+| Check | Behavior |
 |---|---|
-| Production disk | Existing task reservations plus the configured `--reserve-gb` floor; the default floor is 5 decimal GB. |
-| Repository/state disk | Keep 1 decimal GB free on each distinct filesystem. A shared filesystem uses the greater applicable floor, without counting the same floor twice. |
-| CPU | Up to two I/O workers per effective CPU, bounded by the user ceiling and ready tasks. |
-| RAM | Preserve headroom and reserve estimated memory for new tasks and unallocated growth of active tasks. Observed active RSS is credited to avoid reserving its current allocation twice. |
-| Task dependencies/resources | Start only ready tasks whose shared resource locks are available. |
+| Global workers | `--max-workers 16` is a ceiling. All task processes share it. |
+| CPU/RAM | Current admission policy and live memory readings still apply. Existing active work drains if the selected target decreases. |
+| New page storage | Each active five-response slice reserves 512 MB. Completed pages are already reflected in filesystem free space. |
+| Edition packaging | Finalizers retain a separate 12 GB reservation; a shared page ledger also protects room for bundles. |
+| Disk floor | Keep the configured 5 GB production reserve and 1 GB repository/state reserve. |
+| FCC pacing | Request starts are spaced per edition. Publisher cooldowns are shared, without holding network transfers under a global lock. |
 
-The memory estimates are 1 GiB for FCC, ACS and FBI commands; 2 GiB for LEHD; 512 MiB for general commands; and 256 MiB for checkout tasks. They are admission estimates, not measured peak-memory guarantees. Effective total RAM is also checked. Missing capacity measurements produce an explained one-worker fallback.
-
-Each FCC task retains its 12 decimal GB workspace reservation. Initial admission needs at least 41 GB for three simultaneous FCC tasks, 53 GB for four, or 77 GB for six, including the shared 5 GB production reserve. Other active workflows also consume reservations. A temporarily held large task does not prevent a later smaller task from starting when it fits.
-
-## Coordinator reviews and spending
-
-Automatic mode can request a compact worker-sizing review at startup and after relevant capacity or workload changes. Reviews are at least five minutes apart and limited to twelve per run. The coordinator receives a compact numerical summary; it does not inspect source payloads or receive the complete execution log to choose a worker count.
-
-These calls share the default 40-call run allowance and the existing spending ledger with development and repairs. They cannot override measured capacity, task locks, publisher cooldowns or the user ceiling. If credentials, API access or the model allowance are unavailable, local resource-based scheduling continues. `--budget-usd 0` disables model calls while retaining deterministic capacity checks.
-
-## What to expect
-
-Different FCC dataset IDs should produce interleaved page-progress messages while independent editions are ready and fit the measured limits. Each resumes its own completed-page count. Status explains whether an idle slot reflects dependencies, a shared resource, storage, RAM or the selected worker target.
-
-Each edition still uses one sequential cursor. When only one such stream remains, it uses one worker. Completion for an edition includes acquisition, packaging, Release publication and repository registration.
-
-Read status from another terminal:
+## Status
 
 ```bash
 ~/substancenet-runtime/.venv/bin/python \
@@ -119,4 +96,4 @@ Read status from another terminal:
   --repo ~/SubstanceNet --status
 ```
 
-The concise validation summary is included in `TEST_RESULTS.txt`; detailed test logs are excluded from the distribution. Publishing this package does not install it on the Droplet or perform live FCC collection.
+The status reports the actual active count, worker target, queued jobs and any capacity hold. Partition yields are checkpoints, not failures. No full dataset rescan or routine model call is needed to advance the queue.

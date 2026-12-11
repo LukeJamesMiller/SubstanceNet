@@ -1,11 +1,11 @@
-SubstanceNet execution-8 validation summary
+SubstanceNet execution-9 validation summary
 
-Ran 400 tests in 9.677s
+Ran 445 tests in 12.860s
 OK
 
-Zero skipped tests. Tests used temporary fixtures and mocked network responses.
-Automatic worker growth/draining, both-filesystem disk admission, active-memory
-reservations, shared coordination budgets, cached-advice fallback, checkpoint
-reuse, parallel FCC downloads and independent Release uploads were covered.
-No live publisher download, Release upload or paid model request was used.
-Detailed per-test diagnostics are excluded from the distribution.
+Zero skipped tests. Tests use temporary fixtures and mocked service responses.
+Coverage includes FCC remainder partitioning, retained prefixes, interrupted
+page reuse, cooperative slices, global concurrency, disk reservations, isolated
+planning failures, publication dependencies and installation compatibility.
+No bulk publisher download, Release upload or paid model request is part of
+the offline suite. Detailed per-test diagnostics are excluded.

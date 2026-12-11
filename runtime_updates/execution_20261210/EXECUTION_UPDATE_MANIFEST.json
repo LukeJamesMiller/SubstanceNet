@@ -10,15 +10,19 @@
     },
     "adapters/cms_fcc_pipeline.py": {
       "mode": 384,
-      "sha256": "dcd30e54595b1fb333c7f974e797229e6907ab22e5b331180e1131c996ef6cfe"
+      "sha256": "412f22db61b539ab76607d70f17540cb0b0f26c8cee2c91e09ed88f9a9ef2778"
     },
     "adapters/fcc_paged_download.py": {
       "mode": 384,
-      "sha256": "3e86943b29f49bfa9ff7e69320b7fe35a64a8c065af7fa65c0b18cb8112ee8cc"
+      "sha256": "76bd48a7e74d90c2a4a12fb1acc933967a97b742087de650f2be5edadfabcce1"
     },
     "adapters/fcc_paged_pipeline.py": {
       "mode": 384,
-      "sha256": "8f109485735d02035e3e4f70d1dde7d179c2614ee1fb45c906889a6b3363c90c"
+      "sha256": "153353832d04e34085783df8994d117b68d9a1111e0510ffd4919704031c7667"
+    },
+    "adapters/fcc_partition_download.py": {
+      "mode": 384,
+      "sha256": "3600ccc752a0b10bce1c4c415d59c942387ec44b6b5432770a63584999b8ca87"
     },
     "adapters/release_api.py": {
       "mode": 384,
@@ -38,15 +42,15 @@
     },
     "execution_update/FCC_PARALLEL.md": {
       "mode": 384,
-      "sha256": "4e54747f0bcfaf98319118ed13a629237332e716b22e43e022ef65f38c6a7693"
+      "sha256": "933d1fbca50d72ea9080d1bef8fb04b9f231b171caa17ffc784a24b7159e2ad4"
     },
     "execution_update/README.md": {
       "mode": 384,
-      "sha256": "93ed94b997c80dce2e87492f8320c62a5a3071def4a41947eff57378a08427a1"
+      "sha256": "efb5e34fa8f38e68cdae4f32dd904e5308228a07fca1786e7c52a17dcc3d229f"
     },
     "execution_update/VALIDATION.md": {
       "mode": 384,
-      "sha256": "4093fbc8321c092d08c76a0389cdd7336ccfcf396eb3acf934a6defd4c1b7dc2"
+      "sha256": "73c612244a84f3749defdbc4a74db6f36fe2b84f128dad3adcb5eef1d61bc259"
     },
     "scripts/launch_execution.sh": {
       "mode": 448,
@@ -70,15 +74,15 @@
     },
     "substancenet_execution_state.py": {
       "mode": 384,
-      "sha256": "6e9195de246fe20db75c14070ed641cc9e72fbf0309b622db6902e344009facd"
+      "sha256": "23c4924f0e6391ea072c71a9fe7b1666aeddee7865e7cb06185c25ed533a3b59"
     },
     "substancenet_recipes.py": {
       "mode": 384,
-      "sha256": "a054893c679ecaebcdd7c52addc7fcb9cb219ba7f1d19f3874110b6573f75427"
+      "sha256": "829e15bddf2779f5e48aec9e818a7a38e41849b008c2ada26cdf849039743411"
     },
     "substancenet_run.py": {
       "mode": 384,
-      "sha256": "f585d91f2669cade75816468cfc3d5d0592bb11219217ddf7fcd527dff067b9a"
+      "sha256": "11982ba2d4c73cf7f0fcb45691dfed0875bf95a7d8623210025dce19e2a03bde"
     },
     "substancenet_worker_capacity.py": {
       "mode": 384,
@@ -90,8 +94,8 @@
     },
     "substancenet_workflows.py": {
       "mode": 384,
-      "sha256": "3c5b6d2fe03512972781ce5407de2696a45522c9dc10e5bf9b8b917885e2a32a"
+      "sha256": "2e857e49308ce1d81bfeb07fe85086c6e0c27254c6703349fd044770a740ab3f"
     }
   },
-  "version": "2026-12-execution-8"
+  "version": "2026-12-execution-9"
 }

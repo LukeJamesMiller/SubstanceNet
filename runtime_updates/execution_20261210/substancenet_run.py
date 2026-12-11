@@ -204,6 +204,22 @@ def load_plans(arguments, repository, work_root):
     return combined
 
 
+def fcc_partition_seed_plan(plan):
+    """Select small FCC planning jobs without starting observation downloads.
+
+    The two phases share task IDs and the workflow receipt directory. The
+    executor preserves receipts for tasks absent from this temporary view.
+    A failed seed is retained in the full DAG and blocks only its edition.
+    """
+    tasks = []
+    for task in plan.get("tasks", []):
+        arguments = task.get("argv", [])
+        if any(Path(argument).name == "fcc_paged_pipeline.py" and arguments[index + 1] == "seed"
+               for index, argument in enumerate(arguments[:-1])):
+            tasks.append(task)
+    return {**plan, "tasks": tasks, "publication_paths": {}, "gaps": []}
+
+
 def merge_repaired_plan(current, reloaded):
     """Adopt committed corrections without replacing active or finished work."""
     if current.get("id") != reloaded.get("id"):
@@ -474,6 +490,8 @@ def main(argv=None):
     error = None
     started = False
     reclaimable_packages = set()
+    attempted_seed_failures = set()
+    attempted_seed_holds = set()
     prior_handlers = {}
     stop_path = control / "stop.json"
     stop_path.unlink(missing_ok=True)
@@ -566,6 +584,24 @@ def main(argv=None):
                     receipt["result"] = construction
                     atomic_json(receipt_path, receipt)
         plan = load_plans(arguments, repository, work_root)
+        seed_plan = fcc_partition_seed_plan(plan)
+        if seed_plan["tasks"] and not stop_event.is_set():
+            active_record.update(plan_id=plan["id"], phase="partition planning")
+            atomic_json(active_path, active_record)
+            atomic_json(control / "plan.json", seed_plan)
+            logger("fcc_partition_planning", message=f"Preparing {len(seed_plan['tasks'])} FCC range plans; saved pages are reused.")
+            seed_executor = WorkflowExecutor(repository, state_directory, work_root, logger, deadline, stop_event,
+                                             workers=maximum_workers, reserve_bytes=int(arguments.reserve_gb * 1_000_000_000),
+                                             retry_failed=arguments.retry_failed, capacity_checks=True,
+                                             automatic_workers=automatic_workers)
+            summary = seed_executor.run(seed_plan)
+            attempted_seed_failures = {task["id"] for task in summary.get("tasks", [])
+                                       if task.get("state") == "failed"}
+            attempted_seed_holds = {task["id"] for task in summary.get("tasks", [])
+                                    if task.get("state") != "succeeded"}
+            plan = load_plans(arguments, repository, work_root)
+            logger("fcc_partition_planned", message=f"Range plans prepared; {len(plan['tasks'])} tasks in the shared queue. "
+                   f"{summary.get('counts', {}).get('failed', 0)} edition planning failures.")
         active_record.update(plan_id=plan["id"], phase="execution")
         atomic_json(active_path, active_record)
         atomic_json(control / "plan.json", plan)
@@ -709,7 +745,9 @@ def main(argv=None):
                                         workers=maximum_workers, reserve_bytes=int(arguments.reserve_gb * 1_000_000_000),
                                         retry_failed=arguments.retry_failed, on_success=successful_task,
                                         on_failure=repair_failed_tasks, capacity_checks=True,
-                                        automatic_workers=automatic_workers, worker_coordinator=coordinator)
+                                        automatic_workers=automatic_workers, worker_coordinator=coordinator,
+                                        retry_failed_exclude=attempted_seed_failures,
+                                        held_task_ids=attempted_seed_holds)
             summary = executor.run(plan)
             # A crash between computation and its callback can leave a success
             # receipt without a checkpoint. Retry publication, never processing.

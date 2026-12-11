@@ -299,15 +299,17 @@ class FccPagePackagingChecks(FccPageFixture):
 
     def test_builder_preserves_task_identity_and_adds_publication_revision(self):
         plan = pipeline.native.build_tasks(self.repo, self.snapshot, self.work_root, self.runtime)
-        prepare, integrate = plan["tasks"]
+        seed, prepare, integrate = plan["tasks"]
+        self.assertEqual(seed["id"], "fcc-aaaa-1111-seed")
         self.assertEqual(prepare["id"], "fcc-aaaa-1111-prepare")
-        self.assertEqual(prepare["argv"][1:3], [str(self.runtime / "adapters/fcc_paged_pipeline.py"), "run"])
-        self.assertEqual(prepare["revision"], "2026-12-fcc-parallel-1")
+        self.assertEqual(prepare["argv"][1:3], [str(self.runtime / "adapters/fcc_paged_pipeline.py"), "finalize"])
+        self.assertEqual(prepare["revision"], "2026-12-fcc-partitions-1")
         self.assertEqual(prepare["resources"], ["fcc-release:aaaa-1111"])
         self.assertEqual(prepare["timeout_seconds"], 86400)
+        self.assertEqual(prepare["dependencies"], [seed["id"]])
         self.assertEqual(integrate["dependencies"], [prepare["id"]])
         recipes.apply_collection_revisions(plan["tasks"])
-        self.assertEqual(prepare["revision"], "2026-12-fcc-parallel-1+" + recipes.RELEASE_PUBLICATION_REVISION)
+        self.assertEqual(prepare["revision"], "2026-12-fcc-partitions-1+" + recipes.RELEASE_PUBLICATION_REVISION)
 
 
 class FccPreparationChecks(FccPageFixture):

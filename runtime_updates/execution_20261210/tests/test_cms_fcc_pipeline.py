@@ -157,29 +157,76 @@ class NativeOriginalChecks(unittest.TestCase):
         self.cms_rows([("clia", "2020-01-01", "new.csv")])
         self.save("collection_records/fcc-form477/2017-06/inventory.json", {"releases": [self.fcc_release("aaaa-1111", "2020-06-30", 1)]})
         plan = adapter.build_tasks(self.repo, self.snapshot, self.root / "work", self.root / "runtime")
-        self.assertEqual(len(plan["tasks"]), 4)
-        for prepare, integrate in zip(plan["tasks"][::2], plan["tasks"][1::2]):
+        self.assertEqual(len(plan["tasks"]), 5)
+        by_id = {task["id"]: task for task in plan["tasks"]}
+        for key in ("cms-clia-2020-01-01", "fcc-aaaa-1111"):
+            prepare, integrate = by_id[key + "-prepare"], by_id[key + "-import"]
             self.assertEqual(integrate["dependencies"], [prepare["id"]])
             self.assertTrue(integrate["writes_checkout"])
             is_fcc = prepare["id"].startswith("fcc-")
             self.assertEqual(prepare["timeout_seconds"], 86400 if is_fcc else 14400)
             self.assertEqual(len(plan["publication_paths"][integrate["id"]]), 2)
-            self.assertEqual(prepare["revision"], adapter.FCC_PREPARATION_REVISION if is_fcc else adapter.VERSION)
+            self.assertEqual(prepare["revision"], adapter.FCC_PARTITION_REVISION if is_fcc else adapter.VERSION)
             self.assertEqual(integrate["revision"], adapter.VERSION)
+        self.assertEqual(by_id["fcc-aaaa-1111-prepare"]["dependencies"], ["fcc-aaaa-1111-seed"])
+        self.assertEqual(by_id["fcc-aaaa-1111-seed"]["argv"][2], "seed")
 
     def test_independent_fcc_editions_have_distinct_resources_and_retain_disk_reserves(self):
         releases = [self.fcc_release("aaaa-1111", "2018-12-31", 1),
                     self.fcc_release("bbbb-2222", "2019-06-30", 2)]
         self.save("collection_records/fcc-form477/2017-06/inventory.json", {"releases": releases})
         plan = adapter.build_tasks(self.repo, self.snapshot, self.root / "work", self.root / "runtime")
-        first, first_registration, second, second_registration = plan["tasks"]
+        by_id = {task["id"]: task for task in plan["tasks"]}
+        first, first_registration = by_id["fcc-aaaa-1111-prepare"], by_id["fcc-aaaa-1111-import"]
+        second, second_registration = by_id["fcc-bbbb-2222-prepare"], by_id["fcc-bbbb-2222-import"]
         self.assertFalse(set(first["resources"]) & set(second["resources"]))
         for prepare, registration in ((first, first_registration), (second, second_registration)):
-            self.assertFalse(prepare.get("dependencies"))
+            self.assertEqual(prepare["dependencies"], [prepare["id"].removesuffix("-prepare") + "-seed"])
             self.assertEqual(prepare["reserve_bytes"], 12_000_000_000)
             self.assertEqual(registration["dependencies"], [prepare["id"]])
             self.assertTrue(registration["writes_checkout"])
             self.assertNotIn("host:fcc", prepare["resources"])
+
+    def test_partition_jobs_share_workers_without_an_edition_exclusive_resource(self):
+        self.save("collection_records/fcc-form477/2017-06/inventory.json", {
+            "releases": [self.fcc_release("aaaa-1111", "2020-06-30", 1)]})
+        work = self.root / "work"
+        directory = work / "source-workflows" / self.snapshot / "fcc-aaaa-1111/api-pages-v1"
+        directory.mkdir(parents=True)
+        (directory / "partition-plan.json").write_text(json.dumps({
+            "dataset_id": "aaaa-1111", "partitions": [
+                {"id": "p0001", "predicate": "logrecno >= 0 AND logrecno < 200000"},
+                {"id": "p0002", "predicate": "logrecno >= 200000 AND logrecno < 400000"}]}))
+        plan = adapter.build_tasks(self.repo, self.snapshot, work, self.root / "runtime")
+        by_id = {task["id"]: task for task in plan["tasks"]}
+        jobs = [task for task in plan["tasks"] if "-partition-" in task["id"]]
+        self.assertEqual(len(jobs), 2)
+        self.assertFalse(set(jobs[0]["resources"]) & set(jobs[1]["resources"]))
+        for task in jobs:
+            self.assertEqual(task["reserve_bytes"], 512_000_000)
+            self.assertEqual(task["yield_exit_code"], 75)
+            self.assertEqual(task["dependencies"], ["fcc-aaaa-1111-seed"])
+            self.assertIn("partition", task["argv"])
+        finalizer = by_id["fcc-aaaa-1111-prepare"]
+        self.assertEqual(set(finalizer["dependencies"]), {"fcc-aaaa-1111-seed", *[task["id"] for task in jobs]})
+        self.assertEqual(finalizer["argv"][2], "finalize")
+        self.assertGreater(finalizer["dispatch_priority"], jobs[0].get("dispatch_priority", 0))
+        self.assertGreater(by_id["fcc-aaaa-1111-import"]["dispatch_priority"], finalizer["dispatch_priority"])
+
+    def test_complete_legacy_acquisition_retains_its_original_task_definition(self):
+        self.save("collection_records/fcc-form477/2017-06/inventory.json", {
+            "releases": [self.fcc_release("aaaa-1111", "2020-06-30", 1)]})
+        work = self.root / "work"
+        directory = work / "source-workflows" / self.snapshot / "fcc-aaaa-1111/api-pages-v1"
+        directory.mkdir(parents=True)
+        (directory / "state.json").write_text(json.dumps({"status": "complete"}))
+        plan = adapter.build_tasks(self.repo, self.snapshot, work, self.root / "runtime")
+        prepare, registration = plan["tasks"]
+        self.assertEqual(prepare["argv"][2], "run")
+        self.assertEqual(prepare["revision"], adapter.FCC_PREPARATION_REVISION)
+        self.assertNotIn("dispatch_priority", prepare)
+        self.assertNotIn("dependencies", prepare)
+        self.assertNotIn("dispatch_priority", registration)
 
 
 def fcc_reference_collector():

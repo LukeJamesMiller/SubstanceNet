@@ -32,6 +32,8 @@ FCC_RETRY_BACKOFF_SECONDS = 300
 FCC_MAX_RETRY_BACKOFF_SECONDS = 1800
 FCC_WORKSPACE_BYTES = 12_000_000_000
 FCC_PREPARATION_REVISION = "2026-12-fcc-parallel-1"
+FCC_PARTITION_REVISION = "2026-12-fcc-partitions-1"
+FCC_PARTITION_SLICE_BYTES = 512_000_000
 FCC_TASK_TIMEOUT_SECONDS = 86_400
 FCC_REQUEST_INTERVAL_SECONDS = 5
 CMS_HOLDS = {
@@ -138,17 +140,66 @@ def build_tasks(repository, snapshot, work_root, runtime_path):
                     "--workspace", str(workspace), "--work-root", str(work_root), "--item", argument]
             reserve = max(512_000_000, int(item.get("advertised_bytes") or 0) * 2) if mode == "cms" else FCC_WORKSPACE_BYTES
             description = f"Collect, check and publish native {key}" if mode == "cms" else f"Collect, check and publish historical {key} source responses"
+            dependencies = []
+            partitioned = False
+            if mode == "fcc":
+                # A complete old acquisition or prepared package keeps its old
+                # task definition and packaging receipts. Only unfinished
+                # acquisitions need a new partition plan.
+                legacy_state = _json(workspace / "api-pages-v1/state.json", {})
+                prepared = (workspace / "complete.json").is_file() and (workspace / "package/package.json").is_file()
+                complete_legacy = legacy_state.get("status") == "complete"
+                partitioned = not (prepared or complete_legacy)
+                if partitioned:
+                    seed_id = key + "-seed"
+                    common_arguments = argv[3:]
+                    tasks.append(dict(id=seed_id, description=f"Plan small download jobs for FCC {item['id']}",
+                                      argv=["{python}", str(source_adapter), "seed", *common_arguments],
+                                      cwd=str(workspace), resources=[f"fcc-release:{item['id']}"],
+                                      timeout_seconds=900, resumable=True, reserve_bytes=64_000_000,
+                                      outputs=[str(workspace / "api-pages-v1/partition-seed.json")],
+                                      revision=FCC_PARTITION_REVISION))
+                    dependencies.append(seed_id)
+                    partition_plan = _json(workspace / "api-pages-v1/partition-plan.json", {})
+                    partitions = partition_plan.get("partitions", [])
+                    if partition_plan and (partition_plan.get("dataset_id") != item['id'] or not isinstance(partitions, list)):
+                        raise ValueError("FCC partition plan does not match the selected edition.")
+                    seen = set()
+                    for partition in partitions:
+                        partition_id = partition.get("id", "")
+                        if not re.fullmatch(r"p[0-9]{4}", partition_id) or partition_id in seen:
+                            raise ValueError("FCC partition plan contains a repeated or invalid job identifier.")
+                        seen.add(partition_id)
+                        task_id = key + "-partition-" + partition_id
+                        label = str(partition.get("label") or partition.get("predicate") or partition_id)
+                        tasks.append(dict(id=task_id, description=f"Download FCC {item['id']} {partition_id}: {label}",
+                                          argv=["{python}", str(source_adapter), "partition", *common_arguments,
+                                                "--partition", partition_id, "--page-budget", "5"],
+                                          cwd=str(workspace), dependencies=[seed_id],
+                                          resources=[f"fcc-partition:{item['id']}:{partition_id}"],
+                                          timeout_seconds=1800, resumable=True,
+                                          reserve_bytes=FCC_PARTITION_SLICE_BYTES, yield_exit_code=75,
+                                          outputs=[str(workspace / "api-pages-v1/partitions" / partition_id / "complete.json")],
+                                          revision=FCC_PARTITION_REVISION))
+                        dependencies.append(task_id)
+                    argv[2] = "finalize"
+                    description = f"Bundle and publish completed FCC {item['id']} source responses"
             tasks.append(dict(id=prepare_id, description=description, argv=argv,
                               cwd=str(workspace), resources=["host:cms" if mode == "cms" else f"fcc-release:{item['id']}"],
                               timeout_seconds=14400 if mode == "cms" else FCC_TASK_TIMEOUT_SECONDS,
                               resumable=True, reserve_bytes=reserve,
-                              outputs=[str(workspace / "complete.json")], revision=FCC_PREPARATION_REVISION if mode == "fcc" else VERSION))
+                              outputs=[str(workspace / "complete.json")],
+                              revision=FCC_PARTITION_REVISION if partitioned else FCC_PREPARATION_REVISION if mode == "fcc" else VERSION))
+            if partitioned:
+                tasks[-1].update(dependencies=dependencies, dispatch_priority=20)
             tasks.append(dict(id=import_id, description=f"Register native {key}" if mode == "cms" else f"Register {key} source responses",
                               argv=["{python}", str(integrate), "integrate", "--repo", str(repository),
                                     "--snapshot", snapshot, "--workspace", str(workspace / "integration"),
                                     "--candidate", str(workspace / "package")],
                               cwd=str(workspace), dependencies=[prepare_id], writes_checkout=True,
                               timeout_seconds=600, resumable=True, outputs=[str(workspace / "integration/complete.json")], revision=VERSION))
+            if partitioned:
+                tasks[-1]["dispatch_priority"] = 30
             publication_paths[import_id] = [f"snapshots/{snapshot}/{row}", f"snapshots/{snapshot}/manifest.json"]
     return dict(tasks=tasks, publication_paths=publication_paths, gaps=gaps)
 

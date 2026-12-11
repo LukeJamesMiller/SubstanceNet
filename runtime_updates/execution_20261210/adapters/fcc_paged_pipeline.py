@@ -35,6 +35,21 @@ def download_pages(args, release):
     return download(args, release)
 
 
+def seed_partition_plan(args, release):
+    from fcc_partition_download import seed_partition_plan as seed
+    return seed(args, release)
+
+
+def download_partition(args, release, partition_id, page_budget=5):
+    from fcc_partition_download import download_partition as download
+    return download(args, release, partition_id, page_budget=page_budget)
+
+
+def finalize_partition_manifest(args, release):
+    from fcc_partition_download import finalize_partition_manifest as finalize
+    return finalize(args, release)
+
+
 def source_address(identifier):
     if not re.fullmatch(r"[a-z0-9]{4}-[a-z0-9]{4}", identifier):
         raise ValueError("FCC dataset identity is invalid")
@@ -320,10 +335,13 @@ def package_pages(args, release, inventory_path, directory, manifest):
 
 
 @contextmanager
-def worker_lock(work_root, snapshot=SNAPSHOT, dataset_id=None):
-    """Exclude preparation and duplicate releases, while independent releases overlap."""
+def worker_lock(work_root, snapshot=SNAPSHOT, dataset_id=None, partition_id=None):
+    """Allow independent partitions, excluding maintenance and edition finalization."""
     if dataset_id is not None:
         source_address(dataset_id)
+    if partition_id is not None and (dataset_id is None or not isinstance(partition_id, str)
+            or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,95}", partition_id)):
+        raise ValueError("FCC partition identity is invalid")
     path = Path(work_root) / "source-workflows" / snapshot / "fcc-api-pages.lock"
     path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
     descriptor = os.open(path, os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o600)
@@ -342,48 +360,133 @@ def worker_lock(work_root, snapshot=SNAPSHOT, dataset_id=None):
             descriptor = os.open(dataset_path, os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o600)
             with os.fdopen(descriptor, "a+b") as dataset_lock:
                 try:
-                    fcntl.flock(dataset_lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    mode = fcntl.LOCK_SH if partition_id is not None else fcntl.LOCK_EX
+                    fcntl.flock(dataset_lock, mode | fcntl.LOCK_NB)
                 except BlockingIOError:
                     raise RuntimeError(f"An FCC worker for {dataset_id} is already active; its saved pages are in use") from None
-                yield
+                if partition_id is None:
+                    yield
+                else:
+                    partition_path = path.with_name(f"fcc-api-pages-{dataset_id}-{partition_id}.lock")
+                    descriptor = os.open(partition_path, os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o600)
+                    with os.fdopen(descriptor, "a+b") as partition_lock:
+                        try:
+                            fcntl.flock(partition_lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                        except BlockingIOError:
+                            raise RuntimeError(f"FCC partition {dataset_id}/{partition_id} is already active") from None
+                        yield
 
 
-def run(args):
-    with worker_lock(args.work_root, args.snapshot, args.item):
-        inventory_path = args.repo / "collection_records/fcc-form477/2017-06/inventory.json"
-        inventory = common.read(inventory_path)
-        saved_releases = [release for release in inventory["releases"] if release["id"] == args.item]
-        if len(saved_releases) != 1:
-            raise ValueError("FCC task source identity is missing or ambiguous in the approved inventory")
-        release = saved_releases[0]
-        row_manifest_path = args.repo / "snapshots" / args.snapshot / "row_50/manifest.json"
-        row_manifest = common.read(row_manifest_path) if row_manifest_path.exists() else {}
-        if (any(entry.get("source_address") == release["bulk_csv"] for entry in row_manifest.get("external_originals", {}).values())
-                or registered_api_complete(args.repo, args.snapshot, release, row_manifest)):
-            if not (args.workspace / "package/package.json").exists() or not (args.workspace / "complete.json").exists():
-                common.finish(args.workspace, common.new_package(args.snapshot, "row_50"))
-            print("FCC source is already registered; no acquisition or publication is needed", flush=True)
-            return
-        releases, _, inventory_path = native.fcc_inventory(args.repo, args.snapshot)
-        matches = [release for release in releases if release["id"] == args.item]
-        if len(matches) != 1:
+def selected_release(args, *, validate_missing_selection=True):
+    """Read the exact approved source; check catalog selection at edition gates."""
+    inventory_path = args.repo / "collection_records/fcc-form477/2017-06/inventory.json"
+    inventory = common.read(inventory_path)
+    matches = [release for release in inventory["releases"] if release["id"] == args.item]
+    if len(matches) != 1:
+        raise ValueError("FCC task source identity is missing or ambiguous in the approved inventory")
+    release = matches[0]
+    if not "2017-01-01" <= release["observation_date"] <= "2025-12-31":
+        raise ValueError("FCC task is not a selected historical edition")
+    expected = f"https://opendata.fcc.gov/api/v3/views/{release['id']}/export.csv?accessType=DOWNLOAD"
+    if release["bulk_csv"] != expected:
+        raise ValueError("FCC inventory route is not the reviewed historical Form 477 export")
+    if validate_missing_selection and saved_completion(args, release) != "registered":
+        selected, _, _ = native.fcc_inventory(args.repo, args.snapshot)
+        if not any(item["id"] == args.item for item in selected):
             raise ValueError("FCC task is not a currently missing selected historical edition")
-        release = matches[0]
-        prepared = args.workspace / "package/package.json"
-        if prepared.exists() and (args.workspace / "complete.json").exists():
-            package = common.read(prepared)
-            entries = package.get("external_originals", {})
-            if (package.get("snapshot") != args.snapshot or package.get("row") != "row_50" or not entries
-                    or not all(entry.get("source_address") in {release["bulk_csv"], source_address(release["id"])}
-                               for entry in entries.values())):
-                raise ValueError("Prepared FCC package belongs to a different source")
-            print("Completed FCC source package retained; publication and registration can resume", flush=True)
+    return release, inventory_path
+
+
+def saved_completion(args, release):
+    """Recognize registered and staged completion without reopening source data."""
+    row_manifest_path = args.repo / "snapshots" / args.snapshot / "row_50/manifest.json"
+    row_manifest = common.read(row_manifest_path) if row_manifest_path.exists() else {}
+    if (any(entry.get("source_address") == release["bulk_csv"] for entry in row_manifest.get("external_originals", {}).values())
+            or registered_api_complete(args.repo, args.snapshot, release, row_manifest)):
+        return "registered"
+    prepared = args.workspace / "package/package.json"
+    if prepared.exists() and (args.workspace / "complete.json").exists():
+        package = common.read(prepared)
+        entries = package.get("external_originals", {})
+        if (package.get("snapshot") != args.snapshot or package.get("row") != "row_50" or not entries
+                or not all(entry.get("source_address") in {release["bulk_csv"], source_address(release["id"])}
+                           for entry in entries.values())):
+            raise ValueError("Prepared FCC package belongs to a different source")
+        return "prepared"
+    return None
+
+
+def reuse_completion(args, release):
+    completion = saved_completion(args, release)
+    if completion == "registered":
+        if not (args.workspace / "package/package.json").exists() or not (args.workspace / "complete.json").exists():
+            common.finish(args.workspace, common.new_package(args.snapshot, "row_50"))
+        print("FCC source is already registered; no acquisition or publication is needed", flush=True)
+    elif completion == "prepared":
+        print("Completed FCC source package retained; publication and registration can resume", flush=True)
+    return completion
+
+
+def seed(args):
+    """Freeze existing pages and prepare independently schedulable remainder jobs."""
+    with worker_lock(args.work_root, args.snapshot, args.item):
+        release, _ = selected_release(args)
+        completion = saved_completion(args, release)
+        if completion or completed_bulk_original(args, release):
+            plan = dict(dataset_id=release["id"], status=completion or "completed_bulk", partitions=[])
+        else:
+            plan = seed_partition_plan(args, release)
+        common.save(args.workspace / "api-pages-v1/partition-seed.json", dict(status="complete",
+            dataset_id=release["id"], partition_count=len(plan.get("partitions", [])),
+            plan_status=plan.get("status"), plan_sha256=plan.get("plan_sha256")))
+        print(json.dumps(dict(dataset_id=release["id"], status=plan.get("status"),
+            partitions=len(plan.get("partitions", [])), preserved_rows=plan.get("prefix_rows", 0),
+            expected_rows=plan.get("expected_rows"))), flush=True)
+        return plan
+
+
+def partition(args):
+    """Run a bounded slice using its immutable plan, without rescanning releases."""
+    partition_id = args.partition
+    page_budget = getattr(args, "page_budget", 5)
+    if type(page_budget) is not int or not 1 <= page_budget <= 100:
+        raise ValueError("FCC partition page budget must be between 1 and 100")
+    with worker_lock(args.work_root, args.snapshot, args.item, partition_id):
+        # Seed already established the selected edition. Its immutable plan
+        # binds every partition to that source and metadata identity. The DAG
+        # delays edition publication and cleanup until all partitions finish.
+        release, _ = selected_release(args, validate_missing_selection=False)
+        return download_partition(args, release, partition_id, page_budget=page_budget)
+
+
+def finalize(args):
+    """Publish an edition only after every remainder partition has completed."""
+    with worker_lock(args.work_root, args.snapshot, args.item):
+        release, inventory_path = selected_release(args)
+        if reuse_completion(args, release):
             return
         completed = completed_bulk_original(args, release)
         if completed:
             package_bulk_original(args, release, inventory_path, *completed)
             return
-        directory, manifest = download_pages(args, release)
+        directory, manifest = finalize_partition_manifest(args, release)
+        package_pages(args, release, inventory_path, directory, manifest)
+
+
+def run(args):
+    """Keep the edition command compatible with saved and partitioned acquisitions."""
+    with worker_lock(args.work_root, args.snapshot, args.item):
+        release, inventory_path = selected_release(args)
+        if reuse_completion(args, release):
+            return
+        completed = completed_bulk_original(args, release)
+        if completed:
+            package_bulk_original(args, release, inventory_path, *completed)
+            return
+        if (args.workspace / "api-pages-v1/partition-plan.json").exists():
+            directory, manifest = finalize_partition_manifest(args, release)
+        else:
+            directory, manifest = download_pages(args, release)
         package_pages(args, release, inventory_path, directory, manifest)
 
 
@@ -487,14 +590,17 @@ def prepare(args):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     actions = parser.add_subparsers(dest="action", required=True)
-    for action in ("run", "prepare"):
+    for action in ("run", "prepare", "seed", "partition", "finalize"):
         command = actions.add_parser(action)
         command.add_argument("--repo", type=Path, required=True)
         command.add_argument("--snapshot", default=SNAPSHOT)
-        if action == "run":
+        if action != "prepare":
             command.add_argument("--work-root", type=Path, required=True)
             command.add_argument("--workspace", type=Path, required=True)
             command.add_argument("--item", required=True)
+            if action == "partition":
+                command.add_argument("--partition", required=True)
+                command.add_argument("--page-budget", type=int, default=5)
         else:
             command.add_argument("--runtime", type=Path, required=True)
             storage = command.add_mutually_exclusive_group(required=True)
@@ -521,8 +627,10 @@ def main(argv=None):
         if args.workspace.is_relative_to(args.repo) or not args.workspace.is_relative_to(args.work_root):
             raise ValueError("FCC collection workspace must be inside the private work root")
         args.workspace.mkdir(parents=True, exist_ok=True)
-        run(args)
+        if args.action == "partition":
+            return 0 if partition(args) else 75
+        {"run": run, "seed": seed, "finalize": finalize}[args.action](args)
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

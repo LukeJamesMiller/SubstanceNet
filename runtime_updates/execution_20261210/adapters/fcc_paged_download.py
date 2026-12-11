@@ -95,12 +95,16 @@ def retry_after_seconds(value):
 class RequestClient:
     """Persist attempt and cooldown state; never restart a completed dataset."""
 
-    def __init__(self, directory):
+    def __init__(self, directory, *, cooldown_path=None, pacing_path=None):
         self.directory = Path(directory)
         self.requests_directory = self.directory / "requests"
         self.requests_directory.mkdir(parents=True, exist_ok=True)
-        self.cooldown_path = self.directory.parent.parent / "fcc-api-cooldown.json"
-        self.pacing_path = self.directory / "request-pacing.json"
+        self.cooldown_path = (Path(cooldown_path) if cooldown_path is not None
+                              else self.directory.parent.parent / "fcc-api-cooldown.json")
+        self.pacing_path = (Path(pacing_path) if pacing_path is not None
+                           else self.directory / "request-pacing.json")
+        self.cooldown_path.parent.mkdir(parents=True, exist_ok=True)
+        self.pacing_path.parent.mkdir(parents=True, exist_ok=True)
         self.opener = build_opener(NoRedirect())
 
     @contextmanager
@@ -246,8 +250,8 @@ def source_metadata(profile, dataset_id):
     return fields, columns, identity
 
 
-def validate_page(body, fields, cursor, maximum_rows):
-    rows = json.loads(body)
+def validate_page(body, fields, cursor, maximum_rows, *, rows=None, validate_geography=True):
+    rows = json.loads(body) if rows is None else rows
     if not isinstance(rows, list) or not rows or len(rows) > maximum_rows:
         raise ValueError("FCC API page is empty, oversized, or not a record array")
     allowed, identifiers = set(fields) | {":id"}, set()
@@ -262,9 +266,9 @@ def validate_page(body, fields, cursor, maximum_rows):
         # source fields are preserved exactly in the saved JSON response.
         block = row.get("blockcode")
         state = row.get("stateabbr")
-        if not isinstance(block, str) or not re.fullmatch(r"[0-9]{15}", block):
+        if validate_geography and (not isinstance(block, str) or not re.fullmatch(r"[0-9]{15}", block)):
             raise ValueError("FCC API page has an invalid native block identifier")
-        if not isinstance(state, str) or not re.fullmatch(r"[A-Z]{2}", state):
+        if validate_geography and (not isinstance(state, str) or not re.fullmatch(r"[A-Z]{2}", state)):
             raise ValueError("FCC API page has an invalid native state label")
     # Socrata's row_identifier ordering is opaque, not Python string ordering.
     return len(rows), rows[0][":id"], rows[-1][":id"]
@@ -348,6 +352,8 @@ def download_pages(args, release):
     source_address = api_address(dataset_id)
     directory = Path(args.workspace) / "api-pages-v1"
     directory.mkdir(parents=True, exist_ok=True)
+    if (directory / "partition-plan.json").exists():
+        raise ValueError("FCC acquisition has a partition plan; resume its partition workflow instead of the sequential collector")
     state_path = directory / "state.json"
     state = read_json(state_path)
     if state:
