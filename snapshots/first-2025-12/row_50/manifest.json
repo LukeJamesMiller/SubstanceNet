@@ -19,6 +19,15 @@
       "sha256": "2f60130590b358c5eda93571ea82291cff7c500ef627484d0e7d6823bff9a12e",
       "source_address": "https://opendata.fcc.gov/resource/9r8r-g7ut.json"
     },
+    "fcc-ehbi-rr4z-api-pages-0001.tar": {
+      "asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/untagged-cfda705aafb7a8b03417/fcc-ehbi-rr4z-api-pages-0001.tar",
+      "dataset_id": "ehbi-rr4z",
+      "file_bytes": 1350451200,
+      "release_asset_id": 863912179,
+      "representation": "tar bundle of unchanged gzip JSON API response pages; not a native whole CSV export",
+      "sha256": "7dcd275584101a83f7f8b94d7df9d85a3d0804c1fff91132883886a8b7db7566",
+      "source_address": "https://opendata.fcc.gov/resource/ehbi-rr4z.json"
+    },
     "pq3u-a6vs.csv.gz": {
       "asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/untagged-763ae76f2560368086f9/pq3u-a6vs.csv.gz",
       "file_bytes": 481244294,
@@ -31,9 +40,11 @@
     "api-pages/9r8r-g7ut.json": "a037f3fc2f56ea4bd4e2e4d1d6c4c502ed88d339dee180711e5765fb0b416f2d",
     "api-pages/9r8r-g7ut/fcc-9r8r-g7ut-api-pages-0001.tar.sidecar.json": "78b0f39777faef9d5dbc8f1e21f887f2b7f176495544b0fa59b5bdfc41ac7625",
     "api-pages/9r8r-g7ut/fcc-9r8r-g7ut-api-pages-0002.tar.sidecar.json": "0b240fc96f805cded8fe35fcd2c3eb84a2c639e839cfff4135e4bfb51f67a787",
+    "api-pages/ehbi-rr4z.json": "c6959d0ad879c7de196fa88d634efdc8402bbc84e9f6f3656d80924d67fdf1f2",
+    "api-pages/ehbi-rr4z/fcc-ehbi-rr4z-api-pages-0001.tar.sidecar.json": "cfa2a979c83595cec0ef6e50f995472aa6c7def0730a9946a6155fb1876a5cb0",
     "native-originals/pq3u-a6vs.csv.gz.profile.json": "53837ef462e206db5d1d5f8d3832d39afe2c7cc589788ef1a2ef3cc321f1a60c",
     "native-originals/pq3u-a6vs.csv.gz.sidecar.json": "0d3a2f7871088e7e17b7a3d124e6bb8becbb53efeaf8b81fb4aabe252a2cc633",
-    "public-release-verification.json": "2755b871aa86a8424f3ca8aab9506292d6f935d602a65ee8c65433eb70a1684c"
+    "public-release-verification.json": "826ff107d7b80eed4f9ee3f3295b88ec46b13f1fc40e6d0ce8ebb9b96ac00a6e"
   },
   "snapshot": "first-2025-12",
   "snapshot_date": "2026-12-03"
