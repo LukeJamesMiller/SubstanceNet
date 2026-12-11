@@ -1,91 +1,35 @@
-# FCC recovery after the current run
+# FCC timeout recovery
 
-Version: `2026-12-execution-6`. Run these commands as `substancenet` on the Droplet, after the current run finishes or reaches its time limit and releases its run lock.
+Version: `2026-12-execution-11`.
 
-## What changes
+## Recovery behavior
 
-The failed source is the June 2017 Form 477 table, `9r8r-g7ut`. Its whole-file connection has repeatedly reset. The updated collector obtains the same selected table through public JSON API pages of up to 50,000 rows. It saves each completed page and resumes at the next page. Ordinary acquisition makes no model calls.
+The collector uses a 600-second socket timeout for FCC API requests. Saved attempts left as `started` by a previous process become interrupted entries; their original attempt records remain available.
 
-No new token is required. Anonymous requests returned the table's 70,168,830-record count and consecutive pages during verification. The saved API responses retain every selected source field and value and are labeled as an API extraction. Completed native originals, including completed HTTP/2-wrapper downloads, are reused.
+When the saved attempt window is exhausted by socket timeouts, the collector opens one additional window of at most four attempts for that unfinished request. It records the window boundary in the existing request receipt. A five-minute cooldown is measured from the last recorded attempt, so an interval that has already elapsed does not restart on installation or launch. Any longer existing publisher cooldown still applies.
 
-## 1. Download the update
+Completed pages and partial partition checkpoints are reused. The immutable partition plan, batch membership and full attempt history remain intact. Restarting does not create unlimited recovery windows.
+
+If the additional window also exhausts its timeout attempts, the task reports `FCCPageTimeoutError`. The repair policy treats that result as an actionable failure and groups matching failures for bounded model repair, subject to the existing spending limit, call allowance and API availability. Access denials and other publisher holds retain their existing handling.
+
+## Apply
+
+Download the current single-file installer:
 
 ```bash
 curl --fail --location --retry 3 \
-  https://raw.githubusercontent.com/LukeJamesMiller/SubstanceNet/execution-update-20261210/runtime_updates/execution_20261210/SubstanceNet_Execution_Update.zip \
-  --output ~/SubstanceNet_Execution_Update_v6.zip
+  https://raw.githubusercontent.com/LukeJamesMiller/SubstanceNet/execution-update-20261210/runtime_updates/execution_20261210/substancenet_middle_ground.py \
+  --output ~/substancenet_middle_ground.py
 ```
 
-Proceed only after this command succeeds. The package is on the update branch; no manual merge or `git pull` is needed to install it.
+Stop the current run and wait for its terminal to return to the shell prompt before installing. Follow the commands in `README.md`; the installer must report `2026-12-execution-11`.
 
-## 2. Extract and install
+Resume with the same six-hour, automatic-worker, 16-worker-ceiling and spending limits, adding `--retry-failed` and retaining `--resume-incomplete`. Leave model development and repairs enabled. No manual receipt deletion, page reset or separate FCC preparation command is required.
 
-```bash
-python3 -m zipfile -e \
-  ~/SubstanceNet_Execution_Update_v6.zip \
-  ~/substancenet-execution-update-v6
-```
+## Failure reporting
 
-```bash
-python3 ~/substancenet-execution-update-v6/install_execution_update.py \
-  --runtime ~/substancenet-runtime \
-  --repo ~/SubstanceNet
-```
+`substancenet_run.py --repo ~/SubstanceNet --status` lists failures first and includes the exception, exit code and log file. Independent batches can continue while another batch fails or enters repair.
 
-The installer requires the agent to be stopped. It retains spending history and completed task receipts and backs up replaced execution modules.
+## Verification
 
-## 3. Activate FCC recovery
-
-```bash
-~/substancenet-runtime/.venv/bin/python -B \
-  ~/substancenet-runtime/adapters/fcc_paged_pipeline.py prepare \
-  --repo ~/SubstanceNet \
-  --runtime ~/substancenet-runtime \
-  --production-root /mnt/substancenet_data
-```
-
-This removes the known old HTTP/2 task overrides and commits that one local configuration change. It makes no source request. Its result lists the removed override IDs; a repeat preparation reports no further change. Custom or unrelated overrides remain intact. Proceed after successful completion.
-
-## 4. Resume
-
-Use the same shell environment as the current run.
-
-```bash
-cd ~/substancenet-runtime
-
-.venv/bin/python -u substancenet_run.py \
-  --repo ~/SubstanceNet \
-  --production-root /mnt/substancenet_data \
-  --minutes 360 \
-  --workers 3 \
-  --budget-usd 10 \
-  --project-budget-usd 650 \
-  --resume-incomplete
-```
-
-These are the existing six-hour, $10 run and $650 cumulative project caps. Keep any subsequently authorized cap instead if it has changed. Successful work is reused; unfinished FCC tasks become eligible through the new collector revision. No blanket `--retry-failed` or repeated WONDER preparation is required for this upgrade.
-
-## Progress and interruption
-
-The collector reports progress such as:
-
-```text
-FCC 9r8r-g7ut: page 1 saved; 50,000/70,168,830 rows (0.1%)
-FCC 9r8r-g7ut: page 2 saved; 100,000/70,168,830 rows (0.1%)
-```
-
-From another Droplet terminal:
-
-```bash
-~/substancenet-runtime/.venv/bin/python \
-  ~/substancenet-runtime/substancenet_run.py \
-  --repo ~/SubstanceNet --status
-```
-
-A normal run-time interruption leaves completed pages available for the next `--resume-incomplete` launch. The collector retries transient failures of the unfinished request, with backoff and any publisher cooldown. Four consecutive failed attempts for that request produce an explicit hold whose receipt survives restart. An access denial, insufficient disk reserve, or changed source schema produces a specific diagnostic. Such holds leave the saved pages intact; repeated restarts do not erase the failure history.
-
-After all pages and the final count are complete, the pipeline uploads bounded tar bundles through the existing Release credential and registers the acquisition. Registration remains blocked until its acquisition completes. Historical partial whole-file downloads remain separate from the new pages.
-
-## Verification limits
-
-The package includes offline collector, resume, packaging, preparation and runtime regression tests. Tiny live public requests verified the route, field selection, count and consecutive-page behavior, including a request through the new client. No full FCC edition was downloaded during validation, and the Droplet has not been changed from this chat. The detailed results are in [VALIDATION.md](VALIDATION.md).
+All 23 Python source files compiled. One focused offline recovery check passed. No live publisher request, model call or full test suite ran. This patch has not been installed or executed on the Droplet by this chat.

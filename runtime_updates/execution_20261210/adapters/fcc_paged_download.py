@@ -23,7 +23,8 @@ VERSION = "2026-12-fcc-api-pages-1"
 PAGE_SIZE = 50_000
 REQUEST_ATTEMPTS = 4
 REQUEST_INTERVAL_SECONDS = 2
-SOCKET_TIMEOUT_SECONDS = 180
+SOCKET_TIMEOUT_SECONDS = 600
+TIMEOUT_RECOVERY_COOLDOWN_SECONDS = 300
 MAX_RESPONSE_BYTES = 64_000_000
 MAX_DECODED_PAGE_BYTES = 128_000_000
 WORKSPACE_LIMIT_BYTES = 12_000_000_000
@@ -36,6 +37,39 @@ TRANSIENT_HTTP = {408, 429, 500, 502, 503, 504}
 
 class FCCPageTransportHold(RuntimeError):
     pass
+
+
+class FCCPageTimeoutError(FCCPageTransportHold):
+    """A bounded timeout recovery window failed and needs executable repair."""
+
+
+def request_attempt_window(history):
+    """Keep one additional timeout window per consecutive failure sequence."""
+    attempts = history["attempts"]
+    start = 0
+    for index, attempt in enumerate(attempts):
+        if attempt.get("status") == "received":
+            start = index + 1
+    recovered = False
+    windows = history.get("timeout_recovery_windows", [])
+    if not isinstance(windows, list):
+        raise ValueError("FCC timeout recovery history is invalid")
+    for window in windows:
+        first = window.get("first_attempt_index") if isinstance(window, dict) else None
+        if type(first) is not int or not 0 <= first <= len(attempts):
+            raise ValueError("FCC timeout recovery window has an invalid attempt boundary")
+        if first >= start:
+            start, recovered = first, True
+    return start, recovered
+
+
+def timeout_only_window(attempts):
+    """Recognize recorded socket timeouts without reopening HTTP access holds."""
+    failed = [attempt for attempt in attempts if attempt.get("status") != "interrupted"]
+    return bool(failed) and all(attempt.get("status") == "failed"
+        and attempt.get("error") == "TimeoutError"
+        and attempt.get("http_status") in (None, 200)
+        and not attempt.get("permanent") for attempt in failed)
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -153,12 +187,55 @@ class RequestClient:
             attempt = history["attempts"][-1]
             raise FCCPageTransportHold(f"FCC paginated transfer hold: HTTP {attempt.get('http_status')}; "
                                        f"request {key}; see {path}")
-        consecutive = 0
-        for previous in reversed(history["attempts"]):
-            if previous.get("status") == "received":
-                break
-            consecutive += 1
-        while consecutive < REQUEST_ATTEMPTS:
+        # Callers already own the edition/partition lock. A saved "started"
+        # entry therefore belongs to a prior process, not an active request.
+        interrupted = False
+        for previous in history["attempts"]:
+            if previous.get("status") == "started":
+                previous.update(status="interrupted", recovered_from_status="started",
+                                recovered_utc=now())
+                interrupted = True
+        if interrupted:
+            save_json(path, history)
+        window_start, recovered = request_attempt_window(history)
+        consecutive = len(history["attempts"]) - window_start
+        while True:
+            if consecutive >= REQUEST_ATTEMPTS:
+                attempts = history["attempts"][window_start:]
+                if timeout_only_window(attempts):
+                    if recovered:
+                        raise FCCPageTimeoutError(
+                            f"FCC timeout recovery exhausted: request {key}; "
+                            f"{REQUEST_ATTEMPTS} attempts in the recovery window; "
+                            f"completed pages retained; see {path}")
+                    timestamps = []
+                    for previous in attempts:
+                        for field in ("ended_utc", "started_utc"):
+                            value = previous.get(field)
+                            if isinstance(value, str):
+                                try:
+                                    timestamps.append(datetime.fromisoformat(value).timestamp())
+                                except ValueError:
+                                    pass
+                    last_attempt = max(timestamps) if timestamps else time.time()
+                    remaining = last_attempt + TIMEOUT_RECOVERY_COOLDOWN_SECONDS - time.time()
+                    if remaining > 0:
+                        self._defer(remaining)
+                    window_start = len(history["attempts"])
+                    history.setdefault("timeout_recovery_windows", []).append(dict(
+                        first_attempt_index=window_start, opened_utc=now(),
+                        previous_window_start=window_start - consecutive,
+                        maximum_attempts=REQUEST_ATTEMPTS,
+                        socket_timeout_seconds=SOCKET_TIMEOUT_SECONDS))
+                    save_json(path, history)
+                    recovered, consecutive = True, 0
+                    print(f"FCC API {key}: opening one timeout recovery window "
+                          f"({REQUEST_ATTEMPTS} attempts, {SOCKET_TIMEOUT_SECONDS}s socket timeout); "
+                          "attempt history and completed pages retained", flush=True)
+                else:
+                    raise FCCPageTransportHold(
+                        f"FCC paginated transfer hold: request {key} exhausted "
+                        f"{REQUEST_ATTEMPTS} attempts; completed pages retained; see {path}")
             self._wait()
             attempt = {"started_utc": now(), "status": "started", "http_status": None, "bytes": 0}
             history["attempts"].append(attempt)
@@ -204,6 +281,8 @@ class RequestClient:
             except (URLError, TimeoutError, ConnectionError, http.client.HTTPException,
                     EOFError, gzip.BadGzipFile, json.JSONDecodeError) as error:
                 attempt["error"] = type(error).__name__
+                if isinstance(error, URLError) and isinstance(error.reason, TimeoutError):
+                    attempt.update(error="TimeoutError", wrapped_error="URLError")
             except BaseException:
                 attempt.update(status="interrupted", ended_utc=now(), bytes=len(body))
                 save_json(path, history)
@@ -219,8 +298,6 @@ class RequestClient:
                                       "Retry-After" in attempt.get("headers", {})))
             print(f"FCC API {key}: {attempt['error']}; attempt {consecutive}/{REQUEST_ATTEMPTS}; "
                   f"completed pages retained", flush=True)
-        raise FCCPageTransportHold(f"FCC paginated transfer hold: request {key} exhausted "
-                                   f"{REQUEST_ATTEMPTS} attempts; completed pages retained; see {path}")
 
 
 def decoded_response(body, receipt, maximum=MAX_DECODED_PAGE_BYTES):

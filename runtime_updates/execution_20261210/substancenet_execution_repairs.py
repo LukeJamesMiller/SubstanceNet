@@ -36,6 +36,9 @@ WONDER_RECOVERY_HOLD = re.compile(
 D77_JOB_IDENTIFIER = re.compile(r"\bD77-\d{4}-[a-z0-9-]+-(?:annual|monthly)-\d{2}\b", re.I)
 D77_DIAGNOSTIC_JOB = "D77-<job>"
 D77_VALIDATION = re.compile(r"\bD77 validation \[[^\]\r\n]{1,80}\]:", re.I)
+FCC_TIMEOUT_RECOVERY = re.compile(
+    r"^(?:[\w.]*\.)?FCCPageTimeoutError:\s*FCC timeout recovery exhausted:", re.I,
+)
 
 
 def _digest(value):
@@ -91,6 +94,10 @@ def _stable_diagnostic(failure, normalize_job_identifiers=True):
     diagnostic = re.sub(r"\b\d{2}:\d{2}:\d{2}(?:\.\d+)?\b", "<time>", diagnostic)
     diagnostic = re.sub(r"\b(attempts?|line|row|record|offset|batch|job)[- _:=#]*\d+\b", r"\1 <number>", diagnostic, flags=re.I)
     diagnostic = re.sub(r"\b0x[0-9a-fA-F]+\b", "<address>", diagnostic)
+    if FCC_TIMEOUT_RECOVERY.match(diagnostic):
+        # A bounded timeout recovery is an actionable failure. Its page
+        # number must not create a separate model repair for every sibling.
+        diagnostic = re.sub(r"\bpage-\d+\b", "page-<number>", diagnostic, flags=re.I)
     if normalize_job_identifiers:
         diagnostic = D77_JOB_IDENTIFIER.sub(D77_DIAGNOSTIC_JOB, diagnostic)
     return re.sub(r"\s+", " ", diagnostic).strip()[:1200]
@@ -167,11 +174,12 @@ class RepairPolicy:
         execution_states = plan.get("execution_states", {})
         states = {identifier: value.get("state", "pending") if isinstance(value, dict) else value
                   for identifier, value in execution_states.items()}
-        groups = {}
+        groups, failure_details = {}, {}
         for failure in failures:
             identifier = failure.get("id")
             if identifier not in tasks or failure.get("state", "failed") != "failed":
                 continue
+            failure_details[identifier] = failure
             states[identifier] = "failed"
             family, command = families[identifier]
             diagnostic = _stable_diagnostic(failure)
@@ -224,6 +232,13 @@ class RepairPolicy:
                               "succeeded_task_ids": [identifier for identifier in matching if states.get(identifier) == "succeeded"][:10]}
             representative = {"id": min(group["failures"]), "state": "failed", "message": group["diagnostic"],
                               "command": group["command"], "revision": group["family"][1]}
+            recorded_failure = failure_details[representative["id"]]
+            if recorded_failure.get("log_file"):
+                representative["log_file"] = redact(str(recorded_failure["log_file"]))
+            if recorded_failure.get("exit_code") is not None:
+                representative["exit_code"] = recorded_failure["exit_code"]
+            if FCC_TIMEOUT_RECOVERY.match(group["diagnostic"]):
+                representative["recovery_kind"] = "fcc_timeout_after_bounded_recovery"
             context["failed_tasks"].append(representative)
             context["failure_families"].append(family_context)
             if len(json.dumps(context, ensure_ascii=False).encode()) > MAX_CONTEXT_BYTES:

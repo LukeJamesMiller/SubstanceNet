@@ -1,9 +1,9 @@
 # Verification
 
-Version: `2026-12-execution-10`.
+Version: `2026-12-execution-11`.
 
-Passed Python syntax compilation and one isolated offline scheduling/resume check. It exercised the actual partition downloader and batch wrapper with a fake transport, including a previously saved partial page and an empty terminal page. Existing page bytes and the immutable source plan stayed unchanged. A synthetic five-edition, 1,700-range plan produced exactly 25 download tasks with the expected publication dependencies.
+All 23 Python source files passed syntax compilation. One focused offline unittest in `tests/test_fcc_timeout_recovery.py` passed in 0.009 seconds.
 
-A focused read-only review identified and fixed the pre-seed empty-plan case.
+The check covered three saved timeout failures plus one legacy `started` attempt; four attempts using the 600-second timeout; receipt, page and shared-cooldown retention; elapsed cooldown handling; no new window on repeated restart; a successful recovery window; grouped repair eligibility; unchanged HTTP 403/429 holds; and failure-first status with the log path.
 
-No full suite, publisher request or production throughput benchmark ran. The code was not installed or executed on the user's Droplet by this chat.
+The existing batching implementation is unchanged. No live FCC request, model call, full test suite or production throughput benchmark ran. This patch has not been installed or executed on the user's Droplet by this chat.

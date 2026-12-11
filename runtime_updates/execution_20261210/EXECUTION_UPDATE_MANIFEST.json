@@ -18,7 +18,7 @@
     },
     "adapters/fcc_paged_download.py": {
       "mode": 384,
-      "sha256": "76bd48a7e74d90c2a4a12fb1acc933967a97b742087de650f2be5edadfabcce1"
+      "sha256": "2e6e52d994e8dbbca9092a2fbc933fae236099eb9d4a75dab67a421e7e53aecb"
     },
     "adapters/fcc_paged_pipeline.py": {
       "mode": 384,
@@ -46,15 +46,19 @@
     },
     "execution_update/FCC_PARALLEL.md": {
       "mode": 384,
-      "sha256": "0056754ac845f30ad4bfaafc331bdfa5d4299a810252b232687b86055b07577a"
+      "sha256": "a9de3b4ed9d3c329181f5f9380e8363422bf3fff3fe2fefaada864f4d236746e"
+    },
+    "execution_update/FCC_RECOVERY.md": {
+      "mode": 384,
+      "sha256": "7367416a949afa6ee3cf96b2c10d645d34198e303c4ebdfec372a28c4046bf75"
     },
     "execution_update/README.md": {
       "mode": 384,
-      "sha256": "0056754ac845f30ad4bfaafc331bdfa5d4299a810252b232687b86055b07577a"
+      "sha256": "ce555c8a973d09e6efd69e61aa62d1c25dd1b241603fe0adbe7443ef71376cf1"
     },
     "execution_update/VALIDATION.md": {
       "mode": 384,
-      "sha256": "fd6be20cc6bcdf745044ffe36a672393b893e46a0ce9b239ca085c55cb0689da"
+      "sha256": "fdd527e88def7d564a304c537d8c53f712e1017d6ca6f66b6a72b53878f711d8"
     },
     "scripts/launch_execution.sh": {
       "mode": 448,
@@ -74,11 +78,11 @@
     },
     "substancenet_execution_repairs.py": {
       "mode": 384,
-      "sha256": "5e891c84d49feed07b05c054f75320d2fcd9ae3db56c6ed89a4f405c6647d080"
+      "sha256": "eec160f5ced6d358f84b539fe7f449efb76f3c5fb79045c244db6471326c6eb3"
     },
     "substancenet_execution_state.py": {
       "mode": 384,
-      "sha256": "bb603524d63479a2b9ca0ef7f0d9dc7914583b4cba34fda058f9c0d8e5cfc48f"
+      "sha256": "5c1d1c170569b85c998e695e2973c4678162f1b42fdb2d8fac9c982a0d03c902"
     },
     "substancenet_recipes.py": {
       "mode": 384,
@@ -86,7 +90,7 @@
     },
     "substancenet_run.py": {
       "mode": 384,
-      "sha256": "11982ba2d4c73cf7f0fcb45691dfed0875bf95a7d8623210025dce19e2a03bde"
+      "sha256": "9835c080a09d212e92a6965e7c710facf9e770ee1536566f7df6f21ae5533067"
     },
     "substancenet_worker_capacity.py": {
       "mode": 384,
@@ -101,5 +105,5 @@
       "sha256": "2e857e49308ce1d81bfeb07fe85086c6e0c27254c6703349fd044770a740ab3f"
     }
   },
-  "version": "2026-12-execution-10"
+  "version": "2026-12-execution-11"
 }

@@ -1,24 +1,31 @@
-# SubstanceNet middle-ground update
+# SubstanceNet FCC timeout recovery
 
-Version: `2026-12-execution-10`.
+Version: `2026-12-execution-11`.
 
-This update groups the existing FCC ranges into five batches per unfinished edition. Five unfinished editions therefore produce 25 download tasks, plus their existing planning, publication and registration tasks.
+This update resumes saved FCC timeout failures and restores automatic repair eligibility. The existing five batches per unfinished edition remain unchanged: five editions produce 25 download tasks, plus planning, publication and registration.
 
-## Behavior
+## Changes
 
-- A batch handles up to 100 successful response pages per invocation in one Python process. It checkpoints and yields earlier when the existing 512 MB disk-growth allowance would be exceeded.
-- Each completed page is still saved immediately. On restart, batches skip completed partitions and resume partial partitions from their saved publisher cursor.
-- The immutable partition plans, completed pages and request histories remain compatible with execution-9. Existing downloads are reused.
-- Batch membership is fixed. All five batches must finish before the edition is bundled, uploaded and registered. Completed editions retain publication priority and existing cleanup.
-- The existing global worker pool, RAM admission checks, disk reserves and publisher retry policy still apply. The requested maximum of 16 workers is a ceiling; the current machine may still admit about six workers.
+- FCC requests use a 600-second socket timeout.
+- Saved attempts left as `started` by an earlier process are recorded as interrupted.
+- A request exhausted by timeouts receives one additional window of at most four attempts. Its five-minute cooldown is measured from the last attempt; an already elapsed interval is not restarted.
+- Completed pages, partial partition checkpoints and the full request history are retained. Collection resumes at the unfinished request.
+- Repeated timeouts after that recovery window become eligible for automatic model repair within the existing budget, call limits and API availability.
+- Status lists failures first and includes the exception, exit code and log path.
 
-The change reduces process launches and scheduling work. FCC pacing and retry cooldowns apply to requests, not task IDs. This update retains the existing request ranges and therefore does not reduce the underlying request count or promise shorter publisher backoff.
+Batch limits remain 100 responses per invocation and the existing 512 MB disk-growth allowance. Worker admission, publisher pacing, HTTP cooldowns, publication and registration remain in effect.
 
-## Install
+## Download, stop and install
 
-Copy the provided `substancenet_middle_ground.py` file to the Droplet home directory. Run the commands as `substancenet`.
+Run as `substancenet` on the Droplet:
 
-Stop the active execution run:
+```bash
+curl --fail --location --retry 3 \
+  https://raw.githubusercontent.com/LukeJamesMiller/SubstanceNet/execution-update-20261210/runtime_updates/execution_20261210/substancenet_middle_ground.py \
+  --output ~/substancenet_middle_ground.py
+```
+
+After the download succeeds, stop the active run:
 
 ```bash
 ~/substancenet-runtime/.venv/bin/python \
@@ -34,11 +41,11 @@ python3 ~/substancenet_middle_ground.py \
   --repo ~/SubstanceNet
 ```
 
-The installer reports `2026-12-execution-10`, backs up replaced runtime files and checks the existing run lock. It includes its required runtime source files and needs no download during installation. Credentials, the budget ledger and collection workspaces are preserved.
+The installer must report `2026-12-execution-11`. It checks the run lock and backs up replaced runtime files. Credentials, spending history and collection workspaces are retained. No merge, repository pull or separate FCC preparation command is needed for this update.
 
-## Resume collection
+## Resume
 
-Use the terminal environment that already contains the existing credentials:
+Use the shell environment containing the existing credentials:
 
 ```bash
 ~/substancenet-runtime/.venv/bin/python -u \
@@ -50,13 +57,13 @@ Use the terminal environment that already contains the existing credentials:
   --max-workers 16 \
   --budget-usd 10 \
   --project-budget-usd 650 \
-  --no-development \
+  --retry-failed \
   --resume-incomplete
 ```
 
-`--no-development` runs established collection workflows without implementation, repair or coordinator model calls. Automatic worker admission still uses local CPU, memory and disk readings.
+This requeues failed deterministic tasks and resumes interrupted work. Development and repair calls remain enabled within the existing $10 run and $650 cumulative project caps. The 16-worker setting remains a ceiling; actual concurrency depends on available memory and disk capacity.
 
-Status:
+## Status
 
 ```bash
 ~/substancenet-runtime/.venv/bin/python \
@@ -64,12 +71,8 @@ Status:
   --repo ~/SubstanceNet --status
 ```
 
-The status will show batch IDs such as `fcc-hicn-aujz-batch-b0001`. Overall task totals include finalizers and registrations, so the total can exceed 25.
+Failures appear before running tasks, with their diagnostic, exit code and log path. Batch IDs retain the form `fcc-hicn-aujz-batch-b0001`.
 
 ## Verification
 
-Python syntax compilation and one offline scheduling/resume check passed. The check covered a 1,700-partition plan becoming 25 download tasks, the pre-seed path, exact membership, finalizer dependencies, saved-page reuse, an interrupted batch, empty terminal responses, completion markers and actual nested file locks. It used a local fake transport and made no publisher requests. No full test suite or live throughput benchmark ran.
-
-## Source inspection
-
-The installer supports `--extract-to DIRECTORY` to unpack all included Python source files and this README without installing them. This is optional and is not needed to resume collection.
+All 23 Python source files passed syntax compilation. One focused offline timeout-recovery check passed. It covered saved attempts, bounded recovery, page and cooldown retention, repair eligibility, and failure visibility. No live publisher request, model call, full suite or production throughput benchmark ran. See `execution_update/VALIDATION.md`.

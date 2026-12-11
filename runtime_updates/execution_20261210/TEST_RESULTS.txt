@@ -1,3 +1,4 @@
-PASS: Python syntax compilation.
-PASS: One offline scheduling and checkpoint-resume smoke check.
-No full suite or publisher requests.
+PASS: All 23 Python source files compiled.
+PASS: One focused offline unittest, tests/test_fcc_timeout_recovery.py, in 0.009 seconds.
+Coverage: saved timeout/interruption history, bounded 600-second recovery, page/cooldown retention, restart limits, repair eligibility, HTTP holds, failure-first status and log path.
+NOT RUN: Live FCC requests, model calls, full test suite, production throughput benchmark.

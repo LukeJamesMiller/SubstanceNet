@@ -437,11 +437,15 @@ def print_execution_status(value, json_console=False):
     if coordination:
         lines.insert(5, "Coordination: " + coordination_message(coordination))
     interesting = [record for record in summary.get("tasks", []) if record.get("state") in {"running", "failed", "blocked", "interrupted"}]
-    interesting.sort(key=lambda item: 0 if item.get("state") == "running" else 1)
-    for item in interesting[:5]:
+    interesting.sort(key=lambda item: STATUS_STATE_PRIORITY.get(item.get("state"), 5))
+    visible = [item for index, item in enumerate(interesting)
+               if index < 5 or item.get("state") in {"failed", "interrupted"}]
+    for item in visible:
+        identifier = redact(item["id"])
         description = redact(item.get("description") or item["id"])[:160]
+        label = identifier + (": " + description if description != identifier else "")
         message_limit = 400 if item.get("state") in {"failed", "interrupted"} else 200
-        lines.append(f"- {item['state']}: {description} — {task_status_detail(item, redact, message_limit)}")
+        lines.append(f"- {item['state']}: {label} — {task_status_detail(item, redact, message_limit)}")
     print(redact("\n".join(line.replace("\n", " ") for line in lines)))
 
 

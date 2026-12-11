@@ -1,5 +1,6 @@
-Execution-10 publication
-Archive SHA-256: 5cc71642eb090ef41fc829735ff0767f2ca44e3e557d3fdf4a6268b3490db4c1
+Execution-11 publication
+Archive SHA-256: a3062fea7222c146eb563568e37128d373a06efd2be57bfeb594ced2857fde46
 Embedded installer and standalone archive contain identical bytes.
-Verification from implementation turn: syntax compilation, package integrity and one offline scheduling/resume check.
-No full test suite or live FCC requests.
+All managed file checksums verified against the package manifest.
+Verification: Python syntax compilation and one offline timeout recovery/status check.
+No full test suite, model calls or live FCC requests.
