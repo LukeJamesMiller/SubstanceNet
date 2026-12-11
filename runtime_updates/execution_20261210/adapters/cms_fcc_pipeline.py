@@ -33,6 +33,8 @@ FCC_MAX_RETRY_BACKOFF_SECONDS = 1800
 FCC_WORKSPACE_BYTES = 12_000_000_000
 FCC_PREPARATION_REVISION = "2026-12-fcc-parallel-1"
 FCC_PARTITION_REVISION = "2026-12-fcc-partitions-1"
+FCC_BATCH_REVISION = "2026-12-fcc-batches-1"
+FCC_BATCH_PAGE_BUDGET = 100
 FCC_PARTITION_SLICE_BYTES = 512_000_000
 FCC_TASK_TIMEOUT_SECONDS = 86_400
 FCC_REQUEST_INTERVAL_SECONDS = 5
@@ -164,23 +166,21 @@ def build_tasks(repository, snapshot, work_root, runtime_path):
                     partitions = partition_plan.get("partitions", [])
                     if partition_plan and (partition_plan.get("dataset_id") != item['id'] or not isinstance(partitions, list)):
                         raise ValueError("FCC partition plan does not match the selected edition.")
-                    seen = set()
-                    for partition in partitions:
-                        partition_id = partition.get("id", "")
-                        if not re.fullmatch(r"p[0-9]{4}", partition_id) or partition_id in seen:
-                            raise ValueError("FCC partition plan contains a repeated or invalid job identifier.")
-                        seen.add(partition_id)
-                        task_id = key + "-partition-" + partition_id
-                        label = str(partition.get("label") or partition.get("predicate") or partition_id)
-                        tasks.append(dict(id=task_id, description=f"Download FCC {item['id']} {partition_id}: {label}",
-                                          argv=["{python}", str(source_adapter), "partition", *common_arguments,
-                                                "--partition", partition_id, "--page-budget", "5"],
+                    from fcc_batch_download import build_batches
+                    for batch in build_batches(partition_plan):
+                        batch_id = batch["id"]
+                        task_id = key + "-batch-" + batch_id
+                        partition_ids = batch["partition_ids"]
+                        label = f"{partition_ids[0]} through {partition_ids[-1]}"
+                        tasks.append(dict(id=task_id, description=f"Download FCC {item['id']} batch {batch_id}: {label}",
+                                          argv=["{python}", str(source_adapter), "batch", *common_arguments,
+                                                "--batch", batch_id, "--page-budget", str(FCC_BATCH_PAGE_BUDGET)],
                                           cwd=str(workspace), dependencies=[seed_id],
-                                          resources=[f"fcc-partition:{item['id']}:{partition_id}"],
-                                          timeout_seconds=1800, resumable=True,
+                                          resources=[f"fcc-batch:{item['id']}:{batch_id}"],
+                                          timeout_seconds=FCC_TASK_TIMEOUT_SECONDS, resumable=True,
                                           reserve_bytes=FCC_PARTITION_SLICE_BYTES, yield_exit_code=75,
-                                          outputs=[str(workspace / "api-pages-v1/partitions" / partition_id / "complete.json")],
-                                          revision=FCC_PARTITION_REVISION))
+                                          outputs=[str(workspace / "api-pages-v1/batches" / batch_id / "complete.json")],
+                                          revision=FCC_BATCH_REVISION))
                         dependencies.append(task_id)
                     argv[2] = "finalize"
                     description = f"Bundle and publish completed FCC {item['id']} source responses"

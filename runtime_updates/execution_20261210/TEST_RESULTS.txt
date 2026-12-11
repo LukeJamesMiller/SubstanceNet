@@ -1,11 +1,3 @@
-SubstanceNet execution-9 validation summary
-
-Ran 445 tests in 12.860s
-OK
-
-Zero skipped tests. Tests use temporary fixtures and mocked service responses.
-Coverage includes FCC remainder partitioning, retained prefixes, interrupted
-page reuse, cooperative slices, global concurrency, disk reservations, isolated
-planning failures, publication dependencies and installation compatibility.
-No bulk publisher download, Release upload or paid model request is part of
-the offline suite. Detailed per-test diagnostics are excluded.
+PASS: Python syntax compilation.
+PASS: One offline scheduling and checkpoint-resume smoke check.
+No full suite or publisher requests.

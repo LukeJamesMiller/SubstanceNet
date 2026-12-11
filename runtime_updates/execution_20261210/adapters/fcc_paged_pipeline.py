@@ -459,6 +459,15 @@ def partition(args):
         return download_partition(args, release, partition_id, page_budget=page_budget)
 
 
+def batch(args):
+    """Run a fixed group in one process, retaining the existing partition locks."""
+    from fcc_batch_download import download_batch
+    with worker_lock(args.work_root, args.snapshot, args.item, args.batch):
+        release, _ = selected_release(args, validate_missing_selection=False)
+        return download_batch(args, release, args.batch, page_budget=args.page_budget,
+            partition_lock=lambda identifier: worker_lock(args.work_root, args.snapshot, args.item, identifier))
+
+
 def finalize(args):
     """Publish an edition only after every remainder partition has completed."""
     with worker_lock(args.work_root, args.snapshot, args.item):
@@ -590,7 +599,7 @@ def prepare(args):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     actions = parser.add_subparsers(dest="action", required=True)
-    for action in ("run", "prepare", "seed", "partition", "finalize"):
+    for action in ("run", "prepare", "seed", "partition", "batch", "finalize"):
         command = actions.add_parser(action)
         command.add_argument("--repo", type=Path, required=True)
         command.add_argument("--snapshot", default=SNAPSHOT)
@@ -601,6 +610,9 @@ def main(argv=None):
             if action == "partition":
                 command.add_argument("--partition", required=True)
                 command.add_argument("--page-budget", type=int, default=5)
+            elif action == "batch":
+                command.add_argument("--batch", required=True)
+                command.add_argument("--page-budget", type=int, default=100)
         else:
             command.add_argument("--runtime", type=Path, required=True)
             storage = command.add_mutually_exclusive_group(required=True)
@@ -629,6 +641,8 @@ def main(argv=None):
         args.workspace.mkdir(parents=True, exist_ok=True)
         if args.action == "partition":
             return 0 if partition(args) else 75
+        if args.action == "batch":
+            return 0 if batch(args) else 75
         {"run": run, "seed": seed, "finalize": finalize}[args.action](args)
 
 

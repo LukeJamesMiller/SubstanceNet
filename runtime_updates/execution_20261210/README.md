@@ -1,40 +1,75 @@
-# SubstanceNet execution update
+# SubstanceNet middle-ground update
 
-Version: `2026-12-execution-9`
+Version: `2026-12-execution-10`.
 
-This update divides each unfinished FCC edition into small, resumable download jobs. Multiple workers can collect different ranges from the same edition through one shared worker queue.
+This update groups the existing FCC ranges into five batches per unfinished edition. Five unfinished editions therefore produce 25 download tasks, plus their existing planning, publication and registration tasks.
 
-## Install and resume
+## Behavior
 
-Use [FCC_PARALLEL.md](execution_update/FCC_PARALLEL.md) for the complete stop, install and launch commands. The update must be installed after the current run stops. Its installer backs up replaced execution files and preserves the existing supervisor, credentials, spending ledger and task receipts.
+- A batch handles up to 100 successful response pages per invocation in one Python process. It checkpoints and yields earlier when the existing 512 MB disk-growth allowance would be exceeded.
+- Each completed page is still saved immediately. On restart, batches skip completed partitions and resume partial partitions from their saved publisher cursor.
+- The immutable partition plans, completed pages and request histories remain compatible with execution-9. Existing downloads are reused.
+- Batch membership is fixed. All five batches must finish before the edition is bundled, uploaded and registered. Completed editions retain publication priority and existing cleanup.
+- The existing global worker pool, RAM admission checks, disk reserves and publisher retry policy still apply. The requested maximum of 16 workers is a ceiling; the current machine may still admit about six workers.
 
-Upgrading from execution-6, execution-7 or execution-8 does not require another Git pull or a repeated FCC preparation command. The normal launch prepares the range plans automatically.
+The change reduces process launches and scheduling work. FCC pacing and retry cooldowns apply to requests, not task IDs. This update retains the existing request ranges and therefore does not reduce the underlying request count or promise shorter publisher backoff.
 
-## How the smaller jobs work
+## Install
 
-1. A short planning phase reuses completed response pages, freezes their last publisher cursor and queries the remaining numeric record bounds. It runs through the same bounded executor, with no model calls.
-2. The queue receives disjoint ranges of the native numeric `logrecno` field. The normal width is 200,000; a normal dense range takes about four 50,000-record pages plus an exhaustion check. Null identifiers have a separate partition. For a different approved schema without the numeric field, the fallback partitions the exact state values returned by the publisher.
-3. Each command handles at most five API responses. An unfinished command checkpoints its cursor, releases its worker slot and returns to the queue. This is a checkpoint, not a failed task. A worker can then take another ready job.
-4. Each edition has a final bundling/upload task that depends on all its range jobs. Ready finalizers and registrations receive priority. Other editions continue while completed editions upload and register. Existing publication-dependent cleanup reclaims their processing copies.
+Copy the provided `substancenet_middle_ground.py` file to the Droplet home directory. Run the commands as `substancenet`.
 
-The completed prefix is excluded on the server from every new range. Ranges use half-open numeric bounds. Within each range, pagination still follows the publisher's opaque `:id` ordering. IDs are never compared lexically in Python. Page files and receipts remain reusable after stopping or restarting.
+Stop the active execution run:
 
-Source fields and values remain unchanged. Missing or nonstandard source geography is recorded in page quality counts rather than discarded. The final edition check reconciles its retained prefix and completed partitions to the source count and metadata identity. It does not redownload completed pages or compare source versions.
+```bash
+~/substancenet-runtime/.venv/bin/python \
+  ~/substancenet-runtime/substancenet_run.py \
+  --repo ~/SubstanceNet --stop
+```
 
-## Workers, space and cost
+Wait for the running terminal to return to its shell prompt. Then install:
 
-`--workers auto` selects concurrency within `--max-workers` and the measured CPU, RAM and disk limits. The launch example uses a ceiling of 16; this is a ceiling, not a promise that 16 workers will fit. The existing CPU policy permits up to two I/O workers per effective CPU. Actual concurrency also depends on RAM, disk and publisher cooldowns.
+```bash
+python3 ~/substancenet_middle_ground.py \
+  --runtime ~/substancenet-runtime \
+  --repo ~/SubstanceNet
+```
 
-A five-response download slice reserves 512 MB of additional disk growth. Edition bundling retains its separate 12 GB reservation. The downloader also tracks per-edition page storage and future bundle space. The default production reserve remains 5 GB; the root/repository reserve remains 1 GB. No new worker starts unless its measured requirements fit.
+The installer reports `2026-12-execution-10`, backs up replaced runtime files and checks the existing run lock. It includes its required runtime source files and needs no download during installation. Credentials, the budget ledger and collection workspaces are preserved.
 
-All jobs share the global worker pool. There are no per-edition worker pools multiplying the configured ceiling. Shared publisher cooldowns and per-edition request spacing remain active, while network requests can overlap.
+## Resume collection
 
-The coordinator receives compact workload and capacity summaries and can recommend worker counts within these limits. Ordinary range downloads, checkpoint handling and publication remain deterministic. Coordination and repairs share the existing run and project API limits. No new credential is required.
+Use the terminal environment that already contains the existing credentials:
 
-Task counts will increase because each FCC edition now contains many small jobs. Those counts do not represent additional sources or a wider collection scope. Each edition is registered only when its full collection is complete.
+```bash
+~/substancenet-runtime/.venv/bin/python -u \
+  ~/substancenet-runtime/substancenet_run.py \
+  --repo ~/SubstanceNet \
+  --production-root /mnt/substancenet_data \
+  --minutes 360 \
+  --workers auto \
+  --max-workers 16 \
+  --budget-usd 10 \
+  --project-budget-usd 650 \
+  --no-development \
+  --resume-incomplete
+```
 
-## Validation and references
+`--no-development` runs established collection workflows without implementation, repair or coordinator model calls. Automatic worker admission still uses local CPU, memory and disk readings.
 
-See [VALIDATION.md](execution_update/VALIDATION.md) and `TEST_RESULTS.txt` for the concise verification result. Offline tests cover range coverage, prefix reuse, interruption recovery, concurrent workers, fair checkpoint dispatch, finalization dependencies and installation upgrades. Small public metadata and two-record queries verified the numeric route; production throughput remains dependent on the FCC service.
+Status:
 
-Primary API references: [Socrata Number datatype](https://dev.socrata.com/docs/datatypes/number.html), [system fields](https://dev.socrata.com/docs/system-fields.html) and [WHERE clauses](https://dev.socrata.com/docs/queries/where.html).
+```bash
+~/substancenet-runtime/.venv/bin/python \
+  ~/substancenet-runtime/substancenet_run.py \
+  --repo ~/SubstanceNet --status
+```
+
+The status will show batch IDs such as `fcc-hicn-aujz-batch-b0001`. Overall task totals include finalizers and registrations, so the total can exceed 25.
+
+## Verification
+
+Python syntax compilation and one offline scheduling/resume check passed. The check covered a 1,700-partition plan becoming 25 download tasks, the pre-seed path, exact membership, finalizer dependencies, saved-page reuse, an interrupted batch, empty terminal responses, completion markers and actual nested file locks. It used a local fake transport and made no publisher requests. No full test suite or live throughput benchmark ran.
+
+## Source inspection
+
+The installer supports `--extract-to DIRECTORY` to unpack all included Python source files and this README without installing them. This is optional and is not needed to resume collection.

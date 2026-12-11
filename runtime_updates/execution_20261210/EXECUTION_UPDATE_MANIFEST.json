@@ -10,7 +10,11 @@
     },
     "adapters/cms_fcc_pipeline.py": {
       "mode": 384,
-      "sha256": "412f22db61b539ab76607d70f17540cb0b0f26c8cee2c91e09ed88f9a9ef2778"
+      "sha256": "57aa75a6cd56aaf54d62b29f424e98bf17250159219e8ff4b4044fd3d44a6044"
+    },
+    "adapters/fcc_batch_download.py": {
+      "mode": 384,
+      "sha256": "42363e91b7123e25108bbf9386afa1340bf9e60f44892af6a4fc6c105429bc47"
     },
     "adapters/fcc_paged_download.py": {
       "mode": 384,
@@ -18,7 +22,7 @@
     },
     "adapters/fcc_paged_pipeline.py": {
       "mode": 384,
-      "sha256": "153353832d04e34085783df8994d117b68d9a1111e0510ffd4919704031c7667"
+      "sha256": "167a9902409ddb92112b1badfaaabf37099cdc1743d70fba62a4bd9027a3182e"
     },
     "adapters/fcc_partition_download.py": {
       "mode": 384,
@@ -42,15 +46,15 @@
     },
     "execution_update/FCC_PARALLEL.md": {
       "mode": 384,
-      "sha256": "933d1fbca50d72ea9080d1bef8fb04b9f231b171caa17ffc784a24b7159e2ad4"
+      "sha256": "0056754ac845f30ad4bfaafc331bdfa5d4299a810252b232687b86055b07577a"
     },
     "execution_update/README.md": {
       "mode": 384,
-      "sha256": "efb5e34fa8f38e68cdae4f32dd904e5308228a07fca1786e7c52a17dcc3d229f"
+      "sha256": "0056754ac845f30ad4bfaafc331bdfa5d4299a810252b232687b86055b07577a"
     },
     "execution_update/VALIDATION.md": {
       "mode": 384,
-      "sha256": "73c612244a84f3749defdbc4a74db6f36fe2b84f128dad3adcb5eef1d61bc259"
+      "sha256": "fd6be20cc6bcdf745044ffe36a672393b893e46a0ce9b239ca085c55cb0689da"
     },
     "scripts/launch_execution.sh": {
       "mode": 448,
@@ -74,7 +78,7 @@
     },
     "substancenet_execution_state.py": {
       "mode": 384,
-      "sha256": "23c4924f0e6391ea072c71a9fe7b1666aeddee7865e7cb06185c25ed533a3b59"
+      "sha256": "bb603524d63479a2b9ca0ef7f0d9dc7914583b4cba34fda058f9c0d8e5cfc48f"
     },
     "substancenet_recipes.py": {
       "mode": 384,
@@ -97,5 +101,5 @@
       "sha256": "2e857e49308ce1d81bfeb07fe85086c6e0c27254c6703349fd044770a740ab3f"
     }
   },
-  "version": "2026-12-execution-9"
+  "version": "2026-12-execution-10"
 }

@@ -1,10 +1,24 @@
-# Small FCC jobs and automatic workers
+# SubstanceNet middle-ground update
 
-Version: `2026-12-execution-9`.
+Version: `2026-12-execution-10`.
 
-## 1. Stop the current run
+This update groups the existing FCC ranges into five batches per unfinished edition. Five unfinished editions therefore produce 25 download tasks, plus their existing planning, publication and registration tasks.
 
-In another terminal on the Droplet, logged in as `substancenet`:
+## Behavior
+
+- A batch handles up to 100 successful response pages per invocation in one Python process. It checkpoints and yields earlier when the existing 512 MB disk-growth allowance would be exceeded.
+- Each completed page is still saved immediately. On restart, batches skip completed partitions and resume partial partitions from their saved publisher cursor.
+- The immutable partition plans, completed pages and request histories remain compatible with execution-9. Existing downloads are reused.
+- Batch membership is fixed. All five batches must finish before the edition is bundled, uploaded and registered. Completed editions retain publication priority and existing cleanup.
+- The existing global worker pool, RAM admission checks, disk reserves and publisher retry policy still apply. The requested maximum of 16 workers is a ceiling; the current machine may still admit about six workers.
+
+The change reduces process launches and scheduling work. FCC pacing and retry cooldowns apply to requests, not task IDs. This update retains the existing request ranges and therefore does not reduce the underlying request count or promise shorter publisher backoff.
+
+## Install
+
+Copy the provided `substancenet_middle_ground.py` file to the Droplet home directory. Run the commands as `substancenet`.
+
+Stop the active execution run:
 
 ```bash
 ~/substancenet-runtime/.venv/bin/python \
@@ -12,42 +26,23 @@ In another terminal on the Droplet, logged in as `substancenet`:
   --repo ~/SubstanceNet --stop
 ```
 
-Wait for the running terminal to return to its shell prompt. Completed pages and upload receipts are retained. The current unfinished response can be interrupted. The installer checks the shared run lock.
-
-## 2. Download
+Wait for the running terminal to return to its shell prompt. Then install:
 
 ```bash
-curl -fL \
-  https://raw.githubusercontent.com/LukeJamesMiller/SubstanceNet/execution-update-20261210/runtime_updates/execution_20261210/SubstanceNet_Execution_Update.zip \
-  -o ~/SubstanceNet_Execution_Update_v9.zip
-```
-
-Continue only after the download succeeds.
-
-## 3. Extract and install
-
-```bash
-python3 -m zipfile -e \
-  ~/SubstanceNet_Execution_Update_v9.zip \
-  ~/substancenet-execution-update-v9
-```
-
-```bash
-python3 ~/substancenet-execution-update-v9/install_execution_update.py \
+python3 ~/substancenet_middle_ground.py \
   --runtime ~/substancenet-runtime \
   --repo ~/SubstanceNet
 ```
 
-The installer should report `2026-12-execution-9` and its backup location. Existing execution-6, execution-7 and execution-8 installations upgrade directly. The running update requires no new environment variable, Git pull or repeated FCC preparation.
+The installer reports `2026-12-execution-10`, backs up replaced runtime files and checks the existing run lock. It includes its required runtime source files and needs no download during installation. Credentials, the budget ledger and collection workspaces are preserved.
 
-## 4. Resume
+## Resume collection
 
-Use the terminal environment that already has the existing credentials:
+Use the terminal environment that already contains the existing credentials:
 
 ```bash
-cd ~/substancenet-runtime
-
-.venv/bin/python -u substancenet_run.py \
+~/substancenet-runtime/.venv/bin/python -u \
+  ~/substancenet-runtime/substancenet_run.py \
   --repo ~/SubstanceNet \
   --production-root /mnt/substancenet_data \
   --minutes 360 \
@@ -55,40 +50,13 @@ cd ~/substancenet-runtime
   --max-workers 16 \
   --budget-usd 10 \
   --project-budget-usd 650 \
+  --no-development \
   --resume-incomplete
 ```
 
-The API allowances remain $10 per run and $650 cumulative. The worker ceiling becomes 16; automatic capacity checks and coordinator advice determine the actual active count. The same ceiling covers downloads, bundling and uploads. There are no nested worker pools.
+`--no-development` runs established collection workflows without implementation, repair or coordinator model calls. Automatic worker admission still uses local CPU, memory and disk readings.
 
-## Expected behavior
-
-The first phase displays `Plan small download jobs for FCC ...`. It reads publisher metadata and aggregate bounds, adopts existing page receipts, and saves the remaining ranges. It does not download the old prefix again. A failed planning job blocks only that edition.
-
-The next phase displays separate partition jobs, such as:
-
-```text
-Download FCC hicn-aujz p0001: logrecno >= 0 AND logrecno < 200000
-Download FCC hicn-aujz p0002: logrecno >= 200000 AND logrecno < 400000
-```
-
-These are illustrative ranges; the saved publisher bounds determine the actual jobs. Several workers can process one edition simultaneously. A normal 200,000-wide range ends within four data pages plus an exhaustion request. A longer partition yields after five responses and resumes from its own cursor when selected again.
-
-A complete edition moves to bundling/upload, then registration. Those ready tasks have priority over another download slice. Other workers continue downloading. Existing publication and cleanup operate as each edition completes.
-
-Task totals now include range jobs, edition finalizers and registrations. A larger task count means finer scheduling; the source selection is unchanged.
-
-## Resource limits
-
-| Check | Behavior |
-|---|---|
-| Global workers | `--max-workers 16` is a ceiling. All task processes share it. |
-| CPU/RAM | Current admission policy and live memory readings still apply. Existing active work drains if the selected target decreases. |
-| New page storage | Each active five-response slice reserves 512 MB. Completed pages are already reflected in filesystem free space. |
-| Edition packaging | Finalizers retain a separate 12 GB reservation; a shared page ledger also protects room for bundles. |
-| Disk floor | Keep the configured 5 GB production reserve and 1 GB repository/state reserve. |
-| FCC pacing | Request starts are spaced per edition. Publisher cooldowns are shared, without holding network transfers under a global lock. |
-
-## Status
+Status:
 
 ```bash
 ~/substancenet-runtime/.venv/bin/python \
@@ -96,4 +64,12 @@ Task totals now include range jobs, edition finalizers and registrations. A larg
   --repo ~/SubstanceNet --status
 ```
 
-The status reports the actual active count, worker target, queued jobs and any capacity hold. Partition yields are checkpoints, not failures. No full dataset rescan or routine model call is needed to advance the queue.
+The status will show batch IDs such as `fcc-hicn-aujz-batch-b0001`. Overall task totals include finalizers and registrations, so the total can exceed 25.
+
+## Verification
+
+Python syntax compilation and one offline scheduling/resume check passed. The check covered a 1,700-partition plan becoming 25 download tasks, the pre-seed path, exact membership, finalizer dependencies, saved-page reuse, an interrupted batch, empty terminal responses, completion markers and actual nested file locks. It used a local fake transport and made no publisher requests. No full test suite or live throughput benchmark ran.
+
+## Source inspection
+
+The installer supports `--extract-to DIRECTORY` to unpack all included Python source files and this README without installing them. This is optional and is not needed to resume collection.
