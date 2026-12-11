@@ -1,0 +1,47 @@
+{
+  "asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/untagged-5077250509f5620e4503/pa_od_main_JT04_2024.csv.gz",
+  "block_pair_records": 33054,
+  "collector": {
+    "commit": "fd76444ac73fd3b0b7963d60ac1d22131af62122",
+    "name": "transfer_draft.py"
+  },
+  "coverage_end": "2024-12-31",
+  "coverage_start": "2024-01-01",
+  "file_bytes": 173528,
+  "file_name": "pa_od_main_JT04_2024.csv.gz",
+  "last_modified": "Wed, 14 Oct 2026 18:13:23 GMT",
+  "manual_steps": "none",
+  "native_geography": "directed census tabulation block pair",
+  "native_time_step": "annual",
+  "notes": "State directory version is not a per-file first publication date. Existing gzip bytes unchanged.",
+  "planned_asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/lodes8-od-first-2025-12-2024/pa_od_main_JT04_2024.csv.gz",
+  "publication_status": "published Release asset",
+  "publisher_checksum_decompressed_sha256": "fbf80abb9956e2948a9c71704f968ac96e25b45f130d9dddd7ae18a546ac271d",
+  "publisher_checksum_file_sha256": "ea868d541fbb6c3146d1f6a0250162095f85421e6ca0e4fbb3c3e019f3a7eeac",
+  "publisher_checksum_retrieved_utc": "2026-12-11T00:04:27.215123+00:00",
+  "publisher_checksum_url": "https://lehd.ces.census.gov/data/lodes/LODES8/pa/od/pa_od_main_JT04_2024.csv.sha256sum",
+  "release": "LEHD Origin-Destination Employment Statistics (LODES)\nPA (Pennsylvania)\nData Vintage: 20261014_0725\nRelease Format Version 8.5",
+  "release_asset_id": 863135391,
+  "release_published_utc": "2026-12-11T01:36:05Z",
+  "request": "GET, Accept-Encoding: identity; no query",
+  "retrieved_utc": "2026-12-11T00:04:27.263392+00:00",
+  "sha256": "393c95f58ff96558c2ad64fa8bd4779cd222c8d320306839bf4629c79b36ea4d",
+  "snapshot": "first-2025-12",
+  "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/pa/od/pa_od_main_JT04_2024.csv.gz",
+  "source_name": "LEHD origin-destination files",
+  "source_row": 56,
+  "staging_path": "first-2025-12/deterministic/row_56/pa_od_main_JT04_2024.csv.gz",
+  "status_in_source": "not stated",
+  "terms_file": {
+    "https://lehd.ces.census.gov/data/": {
+      "accepted": false,
+      "path": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/evidence/lehd-data.response",
+      "sha256": "769c43050758f86440832e1c58992908c514182497ecfa47091567f6ffae83cd"
+    },
+    "https://www.census.gov/about/policies/open-gov.html": {
+      "accepted": false,
+      "path": "access_test/row_04/evidence/open-gov.html",
+      "sha256": "d8684ec0f949327dd39e0484ab9c006a875df6002a886a44fb8b8c1e96d4a2f7"
+    }
+  }
+}
