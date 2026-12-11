@@ -1,0 +1,112 @@
+{
+  "asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/untagged-2d46813b4578e5627161/Geos20215YR.txt",
+  "attempt_started_utc": "2026-12-10T14:27:44.896991+00:00",
+  "attempts_total": 1,
+  "collector": {
+    "path": "adapters/acs_pipeline.py",
+    "version": "2026-12-acs-native-1"
+  },
+  "coverage_end": "2021-12-31",
+  "coverage_start": "2017-01-01",
+  "expected_file_bytes": 91379628,
+  "file_bytes": 91379628,
+  "file_name": "Geos20215YR.txt",
+  "listed_in": "collection_records/acs-summary-file/listings/2021/table-based-SF/documentation/index.html",
+  "native_time_step": "five-year pooled estimate",
+  "profile": {
+    "fields": [
+      "FILEID",
+      "STUSAB",
+      "SUMLEVEL",
+      "COMPONENT",
+      "US",
+      "REGION",
+      "DIVISION",
+      "STATE",
+      "COUNTY",
+      "COUSUB",
+      "PLACE",
+      "TRACT",
+      "BLKGRP",
+      "CONCIT",
+      "AIANHH",
+      "AIANHHFP",
+      "AIHHTLI",
+      "AITS",
+      "AITSFP",
+      "ANRC",
+      "CBSA",
+      "CSA",
+      "METDIV",
+      "MACC",
+      "MEMI",
+      "NECTA",
+      "CNECTA",
+      "NECTADIV",
+      "UA",
+      "CDCURR",
+      "SLDU",
+      "SLDL",
+      "ZCTA5",
+      "SUBMCD",
+      "SDELM",
+      "SDSEC",
+      "SDUNI",
+      "UR",
+      "PCI",
+      "PUMA5",
+      "GEO_ID",
+      "NAME",
+      "BTTR",
+      "BTBG",
+      "TL_GEO_ID"
+    ],
+    "following_records": 621296,
+    "native_format": "pipe-delimited text"
+  },
+  "reader": {
+    "native_format": "table-based",
+    "reader": "acs_native_readers.iter_table_counties",
+    "variable_definitions": "ACS20215YR_Table_Shells.txt"
+  },
+  "reader_provenance": {
+    "registered_reader": {
+      "path": "native-readers/acs_native_readers.py",
+      "sha256": "845c5f90508b57371409b9575440b3f44997559f69f36abf3e175d022c98ba5d"
+    },
+    "runtime_adapter": {
+      "location": "Installed deterministic runtime update package; not assumed to be present in the dataset repository's collector commit",
+      "path": "adapters/acs_pipeline.py",
+      "sha256": "6f055e5115e55c04bb291f473c02fe3dcde9ca6580460d8342e0156035e63c16",
+      "version": "2026-12-acs-native-1"
+    }
+  },
+  "release": "2017\u20132021 ACS 5-Year Estimates",
+  "release_asset_id": 863215767,
+  "release_asset_name": "Geos20215YR.txt",
+  "representation": "unchanged native original, readable through the supplied county reader; no reconstructed table required",
+  "response_headers": {
+    "Accept-Ranges": "bytes",
+    "Content-Length": "91379628",
+    "Last-Modified": "Thu, 01 Dec 2022 13:33:45 GMT"
+  },
+  "resumed_from_byte": 0,
+  "retrieved_utc": "2026-12-10T14:27:45.705883+00:00",
+  "role": "geography",
+  "sha256": "9505774d5a26320568dcbace294a101677a05a5bb832909483befe56596a9953",
+  "snapshot": "first-2025-12",
+  "source_address": "https://www2.census.gov/programs-surveys/acs/summary_file/2021/table-based-SF/documentation/Geos20215YR.txt",
+  "source_name": "ACS 5-year county tables",
+  "source_row": 47,
+  "started_utc": "2026-12-10T14:27:44.896940+00:00",
+  "status": "complete",
+  "status_in_source": "not stated",
+  "terms_file": [
+    {
+      "agency": "U.S. Census Bureau",
+      "ruling": "Q-031"
+    }
+  ],
+  "transfer_mode": "full_response",
+  "year": 2021
+}

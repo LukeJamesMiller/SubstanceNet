@@ -1,0 +1,25 @@
+{
+  "existing_editions": "Published 2016 and 2024 county tables remain unchanged.",
+  "instructions": "Import the registered native-readers/acs_native_readers.py module. For sequence editions, load the registered sequence-dictionary.json.gz and pass the original data/geography archives. For table-based editions, pass the native data ZIP. Originals split into Release parts must first be concatenated in listed order. Read only required variables/tables through the optional selectors. These readers require only Python's standard library.",
+  "native_format": "table-based",
+  "pooled_period": [
+    "2017-01-01",
+    "2021-12-31"
+  ],
+  "reader": "acs_native_readers.iter_table_counties",
+  "reader_provenance": {
+    "registered_reader": {
+      "path": "native-readers/acs_native_readers.py",
+      "sha256": "845c5f90508b57371409b9575440b3f44997559f69f36abf3e175d022c98ba5d"
+    },
+    "runtime_adapter": {
+      "location": "Installed deterministic runtime update package; not assumed to be present in the dataset repository's collector commit",
+      "path": "adapters/acs_pipeline.py",
+      "sha256": "6f055e5115e55c04bb291f473c02fe3dcde9ca6580460d8342e0156035e63c16",
+      "version": "2026-12-acs-native-1"
+    }
+  },
+  "value_handling": "Keep literal empty, suppression and special-value markers; do not coerce to zero.",
+  "variable_definitions": "ACS20215YR_Table_Shells.txt",
+  "year": 2021
+}
