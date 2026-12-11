@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Execute SubstanceNet work without a paid coordinator.
+"""Execute SubstanceNet work with resource-aware worker allocation.
 
-Only missing implementation and bounded event-driven repairs can call Sol.
 Collection, waiting, checkpoints, publication and status are deterministic.
+Bounded model calls can implement repairs and recommend an automatic worker count.
 """
 from __future__ import annotations
 
@@ -33,14 +33,27 @@ STATUS_BEGIN = "<!-- substancenet-execution:start -->"
 STATUS_END = "<!-- substancenet-execution:end -->"
 
 
+def worker_argument(value):
+    if value == "auto":
+        return value
+    try:
+        workers = int(value)
+    except ValueError as error:
+        raise argparse.ArgumentTypeError("--workers must be auto or an integer from 1 to 16.") from error
+    if not 1 <= workers <= 16:
+        raise argparse.ArgumentTypeError("--workers must be auto or an integer from 1 to 16.")
+    return workers
+
+
 def parser():
     result = argparse.ArgumentParser(description=__doc__)
     result.add_argument("--repo", required=True, type=Path)
     result.add_argument("--production-root", type=Path, default=Path("/mnt/substancenet_data"))
     result.add_argument("--snapshot", default="first-2025-12")
     result.add_argument("--minutes", type=float, default=360)
-    result.add_argument("--workers", type=int, default=3, help="Concurrent deterministic commands.")
-    result.add_argument("--budget-usd", type=float, default=10, help="Total Sol implementation/repair allowance; 0 disables model use.")
+    result.add_argument("--workers", type=worker_argument, default="auto", help="auto sizes concurrency from capacity and coordinator advice; an integer sets a manual ceiling.")
+    result.add_argument("--max-workers", type=int, default=8, help="Maximum concurrent commands in auto mode (1–16).")
+    result.add_argument("--budget-usd", type=float, default=10, help="Shared implementation, repair and worker-coordination allowance; 0 disables model use.")
     result.add_argument("--project-budget-usd", type=float, default=650, help="Existing cumulative model spending cap; the ledger is retained.")
     result.add_argument("--max-model-calls", type=int, default=40)
     result.add_argument("--reasoning-effort", choices=["low", "medium", "high"], default="low")
@@ -273,17 +286,34 @@ def construction_handoff_valid(repository):
     return False
 
 
+def coordination_message(coordination):
+    message = (f"{coordination.get('state', 'available')}; "
+               f"reviews {coordination.get('reviews', 0)}/{coordination.get('max_reviews', 12)}; "
+               f"calls {coordination.get('model_calls', 0)}; "
+               f"known cost ${coordination.get('cost_usd', 0):.4f}")
+    if coordination.get("unresolved_requests"):
+        message += f"; unresolved charges {coordination['unresolved_requests']}"
+    if coordination.get("message"):
+        message += "; " + str(coordination["message"])[:300]
+    return redact(message)
+
+
 def write_public_status(repository, summary, model_totals, development_results, gaps, publication_state):
     counts = summary.get("counts", {})
     lines = ["## Current execution", "", f"Updated (UTC): {utc_now()}",
              f"State: **{summary.get('state', 'not started')}**. Deterministic tasks: "
              f"{counts.get('succeeded', 0)} succeeded; {counts.get('failed', 0)} failed; "
              f"{counts.get('blocked', 0)} blocked; {counts.get('interrupted', 0)} interrupted.",
-             "", "Routine execution, waiting and reporting model calls: **0**.",
-             f"Implementation/repair estimate this run: **${model_totals.get('run_usd', 0):.4f}**. "
+             "", "Collection commands, waiting and reporting use **0** model calls.",
+             f"Total model estimate this run: **${model_totals.get('run_usd', 0):.4f}**. "
              f"Cumulative project estimate: **${model_totals.get('project_usd', 0):.4f}**.",
              f"Git publication: **{publication_state}**, observed before this report checkpoint.", "",
              "Task completion describes executable work, not whole-source coverage. See [collection progress](collection_records/PROGRESS.md) for source coverage.", ""]
+    if summary.get("scheduler"):
+        lines.extend(["Workers: " + WorkflowExecutor._scheduler_message(summary["scheduler"]) + ".", ""])
+    if summary.get("coordination"):
+        coordination = summary["coordination"]
+        lines.extend(["Worker coordination: " + coordination_message(coordination) + ".", ""])
     pending = [record for record in summary.get("tasks", []) if record.get("state") != "succeeded"]
     pending.sort(key=lambda record: STATUS_STATE_PRIORITY.get(record.get("state"), 5))
     if pending:
@@ -384,6 +414,12 @@ def print_execution_status(value, json_console=False):
         lines.insert(6, "Repairs: " + str(repair.get("state", "available")) +
                      f"; packets {repair.get('packets_started', 0)}/{repair.get('max_packets', 3)}" +
                      ("; " + str(repair["message"])[:220] if repair.get("message") else ""))
+    scheduler = summary.get("scheduler", {})
+    if isinstance(scheduler, dict) and {"workers", "running"}.issubset(scheduler):
+        lines.insert(4, "Workers: " + WorkflowExecutor._scheduler_message(scheduler))
+    coordination = summary.get("coordination", value.get("coordination", {}))
+    if coordination:
+        lines.insert(5, "Coordination: " + coordination_message(coordination))
     interesting = [record for record in summary.get("tasks", []) if record.get("state") in {"running", "failed", "blocked", "interrupted"}]
     interesting.sort(key=lambda item: 0 if item.get("state") == "running" else 1)
     for item in interesting[:5]:
@@ -397,8 +433,10 @@ def main(argv=None):
     arguments = parser().parse_args(argv)
     if any(not math.isfinite(value) or value <= 0 for value in (arguments.minutes, arguments.project_budget_usd, arguments.reserve_gb)):
         raise SystemExit("Time, project cap and disk reserve must be positive finite values.")
-    if not math.isfinite(arguments.budget_usd) or arguments.budget_usd < 0 or not 1 <= arguments.workers <= 8 or not 0 <= arguments.max_model_calls <= 200 or not 1 <= arguments.publish_every <= 1000:
+    if not math.isfinite(arguments.budget_usd) or arguments.budget_usd < 0 or not 1 <= arguments.max_workers <= 16 or not 0 <= arguments.max_model_calls <= 200 or not 1 <= arguments.publish_every <= 1000:
         raise SystemExit("Invalid run budget, worker count or model-call limit.")
+    automatic_workers = arguments.workers == "auto"
+    maximum_workers = arguments.max_workers if automatic_workers else arguments.workers
     os.umask(0o077)
     repository = arguments.repo.expanduser().resolve()
     identity = repository_identity(repository)
@@ -428,6 +466,7 @@ def main(argv=None):
     deadline = time.monotonic() + arguments.minutes * 60
     publisher = GitPublication(repository, state_directory, logger, deadline, stop_event, enabled=not arguments.no_publish, publish_every=arguments.publish_every)
     worker = None
+    coordinator = None
     repair_policy = None
     results = []
     summary = {"state": "not_started", "counts": {}, "tasks": []}
@@ -452,6 +491,15 @@ def main(argv=None):
         storage = arguments.production_root.expanduser().resolve()
         if not storage.is_dir() or not os.path.ismount(storage) or not os.access(storage, os.W_OK | os.X_OK):
             raise RuntimeError("--production-root must be the mounted writable data volume.")
+        from substancenet_worker_capacity import check_storage_capacity, probe_capacity
+        initial_capacity = probe_capacity(repository, state_directory, storage)
+        storage_check = check_storage_capacity(initial_capacity, int(arguments.reserve_gb * 1_000_000_000))
+        space_readings = "; ".join("/".join(item.get("roles", [])) + ": "
+                                   + (f"{item['free_bytes'] / 1e9:.2f} GB free" if item.get("free_bytes") is not None else "unavailable")
+                                   for item in initial_capacity.get("filesystems", []))
+        logger("storage_capacity", capacity=initial_capacity, message=storage_check["message"] + " " + space_readings)
+        if not arguments.plan_only and not storage_check["allowed"]:
+            raise RuntimeError(storage_check["message"])
         work_root = storage / "execution" / hashlib.sha256(identity.encode()).hexdigest()[:16]
         if not arguments.plan_only:
             work_root.mkdir(parents=True, exist_ok=True, mode=0o700)
@@ -461,7 +509,9 @@ def main(argv=None):
         active_record.update(plan_id=plan["id"], phase="planning" if arguments.plan_only else "development")
         atomic_json(active_path, active_record)
         atomic_json(control / "plan.json", plan)
-        logger("execution_plan", message=f"{len(plan['tasks'])} executable tasks; {len(plan.get('gaps', []))} follow-up items. Routine model calls: 0.")
+        logger("execution_plan", message=f"{len(plan['tasks'])} executable tasks; {len(plan.get('gaps', []))} follow-up items. "
+               + (f"Automatic workers; ceiling {maximum_workers}. Bounded coordination shares the model budget." if automatic_workers else
+                  f"Manual worker ceiling {maximum_workers}; resource checks enabled."))
         if arguments.plan_only:
             print(redact(json.dumps({"plan": str(control / "plan.json"), "tasks": len(plan['tasks']), "gaps": plan.get('gaps', []), "model_calls": 0}, indent=2)))
             return 0
@@ -471,6 +521,9 @@ def main(argv=None):
                                    budget_usd=0 if arguments.no_development else arguments.budget_usd,
                                    project_budget_usd=arguments.project_budget_usd, max_calls=arguments.max_model_calls,
                                    effort=arguments.reasoning_effort)
+        if automatic_workers:
+            from substancenet_worker_coordination import WorkerCoordinator
+            coordinator = WorkerCoordinator(worker, logger, maximum_workers)
         repair_policy = RepairPolicy(state_directory, run_id, logger,
                                      retry_development=arguments.retry_development)
         active_record["repair"] = {**repair_policy.summary(),
@@ -653,9 +706,10 @@ def main(argv=None):
 
         if plan["tasks"]:
             executor = WorkflowExecutor(repository, state_directory, work_root, logger, deadline, stop_event,
-                                        workers=arguments.workers, reserve_bytes=int(arguments.reserve_gb * 1_000_000_000),
+                                        workers=maximum_workers, reserve_bytes=int(arguments.reserve_gb * 1_000_000_000),
                                         retry_failed=arguments.retry_failed, on_success=successful_task,
-                                        on_failure=repair_failed_tasks)
+                                        on_failure=repair_failed_tasks, capacity_checks=True,
+                                        automatic_workers=automatic_workers, worker_coordinator=coordinator)
             summary = executor.run(plan)
             # A crash between computation and its callback can leave a success
             # receipt without a checkpoint. Retry publication, never processing.
@@ -681,7 +735,9 @@ def main(argv=None):
             model_totals = worker.totals() if worker else {"run_usd": 0.0, **read_spending(state_directory)}
             report = {"version": VERSION, "run_id": run_id, "updated_utc": utc_now(), "summary": summary,
                       "model": model_totals, "development": results, "gaps": plan.get("gaps", []),
-                      "routine_model_calls": 0, "error": error,
+                      "collection_model_calls": 0, "error": error,
+                      "routine_model_calls": model_totals.get("coordination_model_calls", 0),
+                      "coordination": coordinator.summary() if coordinator else {},
                       "repair": active_record.get("repair", {})}
             atomic_json(control / "latest.json", report)
             atomic_json(control / (run_id + ".json"), report)
@@ -705,7 +761,8 @@ def main(argv=None):
                     atomic_json(control / (run_id + ".json"), report)
                 except Exception as publication_error:
                     logger("publication_pending", reason=redact(publication_error))
-            logger("execution_finished", message=f"{summary.get('state')}; routine model calls 0; implementation/repair ${model_totals.get('run_usd', 0):.4f}.")
+            logger("execution_finished", message=f"{summary.get('state')}; collection model calls 0; total model spend ${model_totals.get('run_usd', 0):.4f}.",
+                   coordination=coordinator.summary() if coordinator else {})
         if worker:
             worker.close()
         stop_event.set()

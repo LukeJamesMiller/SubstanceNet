@@ -170,7 +170,8 @@ class WorkflowExecutor:
     def __init__(self, repository, state_directory, work_root, logger=None,
                  deadline=None, stop_event=None, workers=3,
                  reserve_bytes=5_000_000_000, retry_failed=False, on_success=None,
-                 on_failure=None):
+                 on_failure=None, capacity_checks=False, automatic_workers=False,
+                 worker_coordinator=None):
         if type(workers) is not int or not 1 <= workers <= 16:
             raise ValueError("workers must be 1–16.")
         self.repository = Path(repository).resolve()
@@ -187,11 +188,20 @@ class WorkflowExecutor:
         self.workers, self.reserve_bytes, self.retry_failed = workers, reserve_bytes, retry_failed
         self.on_success = on_success
         self.on_failure = on_failure
+        self.capacity_checks = bool(capacity_checks or automatic_workers)
+        self.automatic_workers = bool(automatic_workers)
+        self.worker_coordinator = worker_coordinator
+        self.worker_target = workers
+        self.capacity = {}
+        self.coordination = {}
+        self._allocation_signature = None
+        self.process_ids = {}
         self.lock = threading.RLock()
         self.checkout_lock = threading.RLock()
         self.secrets = sorted({value for name, value in os.environ.items()
                                if len(value) >= 8 and any(word in name.upper() for word in ("TOKEN", "SECRET", "PASSWORD", "API_KEY"))}, key=len, reverse=True)
         self.records = {}
+        self.scheduler = {}
 
     def redact(self, value):
         value = str(value)
@@ -248,6 +258,90 @@ class WorkflowExecutor:
             paths.append(path)
         return paths
 
+    @staticmethod
+    def _scheduler_message(scheduler):
+        target = scheduler.get("worker_target", scheduler["workers"])
+        parts = [f"{scheduler['running']}/{target} running"]
+        if scheduler.get("automatic_workers"):
+            parts[0] += f" (auto; ceiling {scheduler['workers']})"
+        for key, label in (("waiting_dependencies", "waiting dependencies"),
+                           ("waiting_workers", "ready waiting workers"),
+                           ("waiting_resources", "ready waiting resources"),
+                           ("waiting_disk", "ready waiting disk"),
+                           ("waiting_memory", "ready waiting RAM"),
+                           ("waiting_measurement", "waiting resource readings"),
+                           ("waiting_volume", "ready waiting volume"),
+                           ("blocked_disk", "blocked by disk"),
+                           ("blocked_memory", "blocked by RAM"),
+                           ("blocked_measurement", "blocked by unavailable resource readings"),
+                           ("blocked_volume", "blocked by changed volume")):
+            if scheduler.get(key):
+                parts.append(f"{scheduler[key]} {label}")
+        if scheduler.get("conflicting_resources"):
+            resources = ", ".join(value if len(value) <= 64 else value[:61] + "..."
+                                  for value in scheduler["conflicting_resources"][:3])
+            parts.append("resource conflicts: " + resources)
+        if scheduler.get("capacity_hold"):
+            parts.append(scheduler["capacity_hold"])
+        elif "disk_required_bytes" in scheduler:
+            parts.append(f"disk: {scheduler['disk_required_bytes'] / 1e9:.2f} GB required, "
+                         f"{scheduler['disk_free_bytes'] / 1e9:.2f} GB free "
+                         f"({scheduler['reserved_bytes'] / 1e9:.2f} GB active reservations + "
+                         f"{scheduler['safety_reserve_bytes'] / 1e9:.2f} GB safety reserve)")
+        return "; ".join(parts)
+
+    def _allocate_workers(self, tasks, active_ids):
+        """Change admission only; active commands and task fingerprints stay intact."""
+        if not self.capacity_checks:
+            self.worker_target = self.workers
+            return None
+        from substancenet_worker_capacity import evaluate_worker_capacity, probe_capacity, process_tree_memory_bytes
+        active = [task for task in tasks if task["id"] in active_ids]
+        ready = [task for task in tasks if self.records[task["id"]]["state"] == "pending"
+                 and all(self.records[parent]["state"] == "succeeded" for parent in task["dependencies"])]
+        def measured_capacity():
+            snapshot = probe_capacity(self.repository, self.state_directory, self.work_root)
+            with self.lock:
+                identifiers = dict(self.process_ids)
+            snapshot["active_memory_bytes"] = {identifier: process_tree_memory_bytes(identifiers[identifier])
+                                               for identifier in active_ids if identifier in identifiers}
+            return snapshot
+
+        snapshot = measured_capacity()
+        capacity = evaluate_worker_capacity(snapshot, ready, active, self.workers, self.reserve_bytes)
+        recommendation = None
+        if self.automatic_workers and self.worker_coordinator is not None and not self.stop_event.is_set():
+            families = {}
+            for task in ready:
+                family = next((Path(argument).name for argument in task["argv"] if argument.endswith(".py")), "command")
+                families[family] = families.get(family, 0) + 1
+            recommendation = self.worker_coordinator.recommend({
+                **capacity, "running_count": len(active), "ready_count": len(ready),
+                "capacity": snapshot, "workload": {"families": families},
+            })
+            self.coordination = self.worker_coordinator.summary()
+            # A model response can take seconds. Re-read capacity before admitting
+            # commands; the earlier model recommendation cannot override it.
+            snapshot = measured_capacity()
+            capacity = evaluate_worker_capacity(snapshot, ready, active, self.workers, self.reserve_bytes)
+        target = capacity["recommended_workers"] if self.automatic_workers else self.workers
+        if type(recommendation) is int:
+            target = recommendation
+        self.worker_target = max(0, min(target, capacity["safe_worker_limit"], self.workers))
+        self.capacity = capacity
+        signature = (self.worker_target, capacity.get("cpu_worker_limit"),
+                     tuple(sorted({item.get("reason_code", "") for item in capacity.get("held_tasks", [])})),
+                     self.coordination.get("state"), recommendation)
+        if signature != self._allocation_signature:
+            reason = "; ".join(capacity.get("reasons", [])) or "Ready work fits current capacity."
+            if self.coordination.get("source") == "model" and self.coordination.get("message"):
+                reason += " Coordinator: " + self.coordination["message"]
+            self._log("worker_allocation", workers=self.worker_target, maximum_workers=self.workers,
+                      automatic=self.automatic_workers, capacity=capacity, coordination=self.coordination,
+                      message=f"Target {self.worker_target}/{self.workers} workers; {reason}")
+            self._allocation_signature = signature
+        return snapshot
+
     def _report(self):
         with self.lock:
             counts = {state: sum(record["state"] == state for record in self.records.values())
@@ -261,14 +355,23 @@ class WorkflowExecutor:
             else:
                 state = "complete"
             summary = {"schema_version": 1, "plan_id": self.plan_id, "state": state,
-                       "updated_utc": _utc(), "model_calls": 0, "counts": counts,
+                       "updated_utc": _utc(), "model_calls": self.coordination.get("model_calls", 0),
+                       "collection_model_calls": 0, "counts": counts,
                        "publication_pending": sum(bool(record.get("publication_pending")) for record in self.records.values()),
                        "tasks": [dict(record) for record in self.records.values()]}
+            if self.scheduler:
+                summary["scheduler"] = dict(self.scheduler)
+            if self.coordination:
+                summary["coordination"] = dict(self.coordination)
             _write_json(self.control / "status.json", summary)
             lines = ["# Deterministic workflow status", "", f"Plan: `{self.plan_id}`", f"State: **{state}**",
-                     f"Updated (UTC): {summary['updated_utc']}", "Model calls: **0**", "",
+                     f"Updated (UTC): {summary['updated_utc']}", "Collection-command model calls: **0**", "",
                      f"Tasks: {counts['succeeded']}/{len(self.records)} succeeded; {counts['running']} running; "
                      f"{counts['failed']} failed; {counts['blocked']} blocked; {counts['interrupted']} interrupted.", ""]
+            if self.scheduler:
+                lines.extend([self._scheduler_message(self.scheduler) + ".", ""])
+            if self.coordination:
+                lines.extend(["Worker coordination: " + self.redact(json.dumps(self.coordination, ensure_ascii=False)) + ".", ""])
             if summary["publication_pending"]:
                 lines.extend([f"Git publication remains pending for **{summary['publication_pending']}** successful task(s). Data work will not repeat for this reason.", ""])
             interesting = [record for record in self.records.values() if record["state"] != "succeeded"]
@@ -349,6 +452,8 @@ class WorkflowExecutor:
             try:
                 process = subprocess.Popen(argv, cwd=cwd, env=environment, stdin=subprocess.DEVNULL,
                                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, start_new_session=True)
+                with self.lock:
+                    self.process_ids[task["id"]] = process.pid
                 assert process.stdout is not None
                 with selectors.DefaultSelector() as selector:
                     selector.register(process.stdout, selectors.EVENT_READ)
@@ -392,6 +497,8 @@ class WorkflowExecutor:
                     self._terminate(process)
                     if process.stdout is not None:
                         process.stdout.close()
+                with self.lock:
+                    self.process_ids.pop(task["id"], None)
         return {"exit_code": 124 if timed_out else code, "seconds": round(time.monotonic() - started, 3),
                 "message": "Run stopped; partial output preserved." if interrupted else "Command time limit reached." if timed_out else tail.strip()[-2000:],
                 "interrupted": interrupted, "log_file": str(log_path)}
@@ -568,6 +675,7 @@ class WorkflowExecutor:
         self.plan_work.mkdir(mode=0o700, parents=True, exist_ok=True)
         fingerprints = {}
         self.records = {}
+        self.scheduler = {}
         for task in tasks:
             identifier = task["id"]
             self._cwd(task)
@@ -608,6 +716,8 @@ class WorkflowExecutor:
         self._report()
         executor = ThreadPoolExecutor(max_workers=self.workers, thread_name_prefix="sn-workflow")
         last_heartbeat = time.monotonic()
+        last_scheduler_event = 0.0
+        last_scheduler_signature = None
         try:
             while True:
                 if self.stop_event.is_set() or time.monotonic() >= self.deadline:
@@ -619,8 +729,19 @@ class WorkflowExecutor:
                 active_ids = set(futures.values())
                 tasks, plan, remaining_failures = self._repair_failures(tasks, plan, active_ids, notified_failures)
                 by_id = {task["id"]: task for task in tasks}
+                capacity_snapshot = self._allocate_workers(tasks, active_ids)
+                active_tasks = [by_id[identifier] for identifier in active_ids]
+                newly_admitted_tasks = []
                 resources = {resource for identifier in active_ids for resource in by_id[identifier]["resources"]}
                 reserved = sum(by_id[identifier]["reserve_bytes"] for identifier in active_ids)
+                waiting = dict(waiting_dependencies=0, waiting_workers=0, waiting_resources=0,
+                               waiting_disk=0, waiting_volume=0, waiting_memory=0, waiting_measurement=0,
+                               blocked_disk=0, blocked_volume=0, blocked_memory=0, blocked_measurement=0)
+                conflicts = set()
+                admission_holds = {}
+                disk_requests = []
+                free_bytes = None
+                capacity_hold = None
                 for task in tasks:
                     identifier = task["id"]
                     record = self.records[identifier]
@@ -631,12 +752,42 @@ class WorkflowExecutor:
                         record.update(state="blocked", message="A prerequisite did not succeed.")
                         self._save(identifier)
                         continue
-                    if any(state != "succeeded" for state in parents) or len(futures) >= self.workers or resources.intersection(task["resources"]):
+                    if any(state != "succeeded" for state in parents):
+                        waiting["waiting_dependencies"] += 1
                         continue
-                    if self.work_root.stat().st_dev != self.device or shutil.disk_usage(self.work_root).free < self.reserve_bytes + reserved + task["reserve_bytes"]:
-                        if not futures:
-                            record.update(state="blocked", message="Production volume changed or free space is below the configured reserve.")
-                            self._save(identifier)
+                    task_conflicts = resources.intersection(task["resources"])
+                    if task_conflicts:
+                        waiting["waiting_resources"] += 1
+                        conflicts.update(task_conflicts)
+                        continue
+                    if self.work_root.stat().st_dev != self.device:
+                        waiting["waiting_volume"] += 1
+                        admission_holds[identifier] = "Production volume changed; no command was started."
+                        continue
+                    if self.capacity_checks:
+                        from substancenet_worker_capacity import assess_task_admission
+                        assessment = assess_task_admission(capacity_snapshot, task, active_tasks,
+                                                           newly_admitted_tasks, self.reserve_bytes)
+                        if not assessment["allowed"]:
+                            reason = assessment["reason_code"]
+                            waiting["waiting_" + reason] += 1
+                            if reason != "resources":
+                                admission_holds[identifier] = assessment["message"]
+                                capacity_hold = capacity_hold or assessment["message"]
+                            continue
+                    else:
+                        free_bytes = shutil.disk_usage(self.work_root).free
+                        required_bytes = self.reserve_bytes + reserved + task["reserve_bytes"]
+                        if free_bytes < required_bytes:
+                            waiting["waiting_disk"] += 1
+                            disk_requests.append(task["reserve_bytes"])
+                            admission_holds[identifier] = (
+                                f"Insufficient free disk space: {required_bytes / 1e9:.2f} GB required, "
+                                f"including the configured {self.reserve_bytes / 1e9:.2f} GB safety reserve; "
+                                f"{free_bytes / 1e9:.2f} GB free. No command was started.")
+                            continue
+                    if len(futures) >= self.worker_target:
+                        waiting["waiting_workers"] += 1
                         continue
                     # Mark running before submitting; a fast scheduler must never submit twice.
                     record.update(state="running", message="Starting command.")
@@ -645,6 +796,48 @@ class WorkflowExecutor:
                     futures[future] = identifier
                     resources.update(task["resources"])
                     reserved += task["reserve_bytes"]
+                    newly_admitted_tasks.append(task)
+                # A later small task may free storage. Keep earlier admission
+                # holds pending until a complete scan finds no active work.
+                if not futures:
+                    for identifier, message in admission_holds.items():
+                        self.records[identifier].update(state="blocked", message=message)
+                        self._save(identifier)
+                    for reason in ("disk", "volume", "memory", "measurement"):
+                        waiting["blocked_" + reason] = waiting["waiting_" + reason]
+                        waiting["waiting_" + reason] = 0
+                    if admission_holds:
+                        for task in tasks:
+                            record = self.records[task["id"]]
+                            if record["state"] == "pending" and any(self.records[parent]["state"] in {"failed", "blocked", "interrupted"}
+                                                                    for parent in task["dependencies"]):
+                                record.update(state="blocked", message="A prerequisite did not succeed.")
+                                self._save(task["id"])
+                        waiting["waiting_dependencies"] = sum(record["state"] == "pending" for record in self.records.values())
+                self.scheduler = dict(workers=self.workers, running=len(futures), **waiting,
+                                      reserved_bytes=reserved, safety_reserve_bytes=self.reserve_bytes)
+                if self.capacity_checks:
+                    self.scheduler.update(worker_target=self.worker_target, automatic_workers=self.automatic_workers,
+                                          capacity=dict(self.capacity))
+                if capacity_hold:
+                    self.scheduler["capacity_hold"] = capacity_hold
+                if conflicts:
+                    self.scheduler["conflicting_resources"] = sorted(conflicts)[:8]
+                if disk_requests:
+                    self.scheduler.update(disk_required_bytes=self.reserve_bytes + reserved + min(disk_requests),
+                                          disk_free_bytes=free_bytes)
+                # Byte-level free-space changes are not a new waiting reason.
+                # Emit one aggregate event rather than a heartbeat per task.
+                signature = _digest({key: value for key, value in self.scheduler.items()
+                                     if key not in {"disk_free_bytes", "capacity", "capacity_hold"}})
+                now = time.monotonic()
+                if (futures or any(waiting.values())) and (signature != last_scheduler_signature or now - last_scheduler_event >= 30):
+                    counts = {state: sum(record["state"] == state for record in self.records.values())
+                              for state in ("pending", "running", "succeeded", "failed", "blocked", "interrupted")}
+                    self._log("workflow_heartbeat", plan_id=self.plan_id, counts=counts,
+                              active_tasks=list(futures.values()), scheduler=dict(self.scheduler),
+                              message=self._scheduler_message(self.scheduler))
+                    last_scheduler_signature, last_scheduler_event = signature, now
                 if not futures:
                     if remaining_failures:
                         continue
@@ -654,9 +847,7 @@ class WorkflowExecutor:
                     futures.pop(future)
                     future.result()
                 if completed or time.monotonic() - last_heartbeat >= 30:
-                    summary = self._report()
-                    if not completed:
-                        self._log("workflow_heartbeat", plan_id=self.plan_id, counts=summary["counts"], active_tasks=list(futures.values()))
+                    self._report()
                     last_heartbeat = time.monotonic()
         except KeyboardInterrupt:
             self.stop_event.set()
@@ -666,6 +857,15 @@ class WorkflowExecutor:
                     self._save(record["id"])
         finally:
             executor.shutdown(wait=True, cancel_futures=True)
+        self.scheduler.update(running=0, reserved_bytes=0)
+        for key in list(self.scheduler):
+            if key.startswith("waiting_"):
+                self.scheduler[key] = 0
+        self.scheduler.pop("conflicting_resources", None)
+        if not self.scheduler.get("blocked_disk"):
+            self.scheduler.pop("disk_required_bytes", None)
+            self.scheduler.pop("disk_free_bytes", None)
         summary = self._report()
-        self._log("workflow_complete", plan_id=self.plan_id, state=summary["state"], counts=summary["counts"], model_calls=0)
+        self._log("workflow_complete", plan_id=self.plan_id, state=summary["state"], counts=summary["counts"],
+                  collection_model_calls=0, coordination=self.coordination)
         return summary

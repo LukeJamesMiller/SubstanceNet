@@ -1,10 +1,26 @@
 # SubstanceNet execution update
 
-Version: `2026-12-execution-6`
+Version: `2026-12-execution-8`
 
-This update replaces the paid coordinator loop for routine work with a deterministic queue. It targets the existing `first-2025-12` snapshot and Droplet layout.
+This update runs the collection queue with automatic worker sizing and occasional bounded coordinator reviews. It targets the existing `first-2025-12` snapshot and Droplet layout. Completed collection receipts, page checkpoints and spending history remain reusable.
 
-## FCC recovery after the current run
+## Automatic workers and parallel collection
+
+Use [FCC_PARALLEL.md](FCC_PARALLEL.md) for the stop, install and restart commands.
+
+The default `--workers auto` chooses a worker target from ready tasks, available RAM, effective CPU capacity and free space on both the data volume and the repository/state filesystems. `--max-workers 8` is the default ceiling; it accepts values from 1 through 16. A numeric setting such as `--workers 3` supplies a manual ceiling, with the same resource checks. The scheduler rechecks capacity before launching work. A lower target lets already-running tasks finish and limits subsequent starts.
+
+In automatic mode, the coordinator can recommend the target using a compact resource and workload summary. Reviews occur at startup and after relevant changes, no more frequently than once per five minutes and at most twelve times per run. Coordination shares the existing spending ledger, `--budget-usd`, project cap and default 40-call model allowance with implementation and repairs. Ordinary page downloads, waiting and completed-task handling remain deterministic. If the API, credentials or model allowance are unavailable, capacity-based scheduling continues locally.
+
+Independent FCC editions can run concurrently. Different GitHub Releases can upload concurrently, while competing writes to the same release remain excluded. Git registration stays serialized because it edits one checkout. Short shared locks protect catalog updates and publisher cooldowns; payload transfers do not hold those metadata locks. The FCC task deadline is 24 hours, bounded by the run's `--minutes` limit. Existing pages, completed bundles and registered sources are reused.
+
+Free-space checks preserve the default 5 GB production reserve and a 1 GB repository/state reserve. Filesystems sharing a device are counted once. FCC tasks retain their 12 GB workspace reservation, so three initially need 41 decimal GB free on the data volume, four need 53 GB and six need 77 GB. Other active tasks also consume reservations. CPU admission allows up to two I/O workers per effective CPU. RAM admission uses live available memory and documented task estimates with headroom; these estimates are not measured peak-memory guarantees.
+
+Heartbeats and status show the target, occupied slots, coordinator decisions and reasons queued tasks cannot start. These include dependencies, shared resources, disk and RAM. A held large task does not prevent a later smaller independent task from running. Missing capacity readings use an explained one-worker fallback. A known full filesystem holds new work.
+
+Each FCC edition retains one sequential pagination cursor. Parallelism overlaps different editions and other independent work. Publisher pacing and shared cooldowns remain effective; a tail containing only one cursor stream uses one worker. This update changes execution scheduling without changing scientific source selection.
+
+## Earlier FCC recovery
 
 Use [FCC_RECOVERY.md](FCC_RECOVERY.md) for the short installation and restart procedure.
 
@@ -22,7 +38,7 @@ The human-readable terminal status, public `STATUS.md` and local workflow status
 
 The execution-5 correction advanced the Release preparation revision. Its failed 2021 preparation and dependent registration became eligible after installation and restart; existing data, parse receipts and successful uploads were reused. Execution-6 additionally advances the FCC preparation revision for paginated recovery. No blanket retry flag, new credential or spending reset is needed.
 
-The current run may finish before this update is installed; the installer requires its run lock to be released. After installing execution-6, run FCC preparation once as described below. WONDER preparation need not be repeated if it previously succeeded.
+The execution-6 recovery required one FCC preparation step. Upgrades from execution-6 or execution-7 to the current version do not repeat that step. WONDER preparation need not be repeated if it previously succeeded.
 
 ## Earlier timeout and transport recovery update
 
@@ -102,20 +118,22 @@ The package is on the update branch. Merging that branch is not necessary to ins
 ```bash
 python3 -m zipfile -e \
   ~/SubstanceNet_Execution_Update.zip \
-  ~/substancenet-execution-update-v6
+  ~/substancenet-execution-update-v8
 ```
 
 ### 3. Install alongside the current runtime
 
 ```bash
-python3 ~/substancenet-execution-update-v6/install_execution_update.py \
+python3 ~/substancenet-execution-update-v8/install_execution_update.py \
   --runtime ~/substancenet-runtime \
   --repo ~/SubstanceNet
 ```
 
 The installer validates and compiles the package. It preserves the old supervisor, its local patches, the environment, the repository, and the spending ledger. Replacements of the new execution modules receive local backups. It does not require an exact hash of the old supervisor.
 
-### 4. Prepare FCC recovery
+### 4. Prepare FCC recovery only when upgrading from the older whole-export runtime
+
+**Skip this step when upgrading from execution-6 or execution-7.** Those versions already use the page checkpoints. A Git pull and new environment variable are also unnecessary for this upgrade.
 
 ```bash
 ~/substancenet-runtime/.venv/bin/python -B \
@@ -148,7 +166,8 @@ cd ~/substancenet-runtime
   --repo ~/SubstanceNet \
   --production-root /mnt/substancenet_data \
   --minutes 360 \
-  --workers 3 \
+  --workers auto \
+  --max-workers 8 \
   --budget-usd 10 \
   --project-budget-usd 650 \
   --resume-incomplete
@@ -156,18 +175,18 @@ cd ~/substancenet-runtime
 
 **Use `substancenet_run.py`.** Launching `substancenet_supervisor.py` still starts the old coordinator implementation.
 
-This allows six hours of execution, three deterministic commands, and up to $10 of estimated model use for implementation and repairs. The project cap remains $650 and includes past recorded spending. Change that number only if changing the cumulative cap is intended. Data collection and processing do not consume the model budget. A model-budget stop does not cancel otherwise runnable deterministic work.
+This allows six hours of execution, an automatically selected target of up to eight concurrent commands, and up to $10 of estimated model use for coordination, implementation and repairs combined. The project cap remains $650 and includes past recorded spending. Data collection and processing do not consume the model budget. Reaching a model allowance leaves otherwise runnable deterministic work active.
 
-Use the existing environment. The update reuses `SUBSTANCENET_RELEASE_TOKEN`, `GITHUB_TOKEN`, `GH_TOKEN`, or `GITHUB_API_TOKEN`; no newly issued token is required. `OPENAI_API_KEY` is needed only for optional implementation or repair work.
+Use the existing environment. The update reuses `SUBSTANCENET_RELEASE_TOKEN`, `GITHUB_TOKEN`, `GH_TOKEN`, or `GITHUB_API_TOKEN`; no newly issued token is required. `OPENAI_API_KEY` enables optional coordination, implementation and repair work. Local resource checks and established collection commands can run without it.
 
 ## Execution changes
 
 | Work | New behavior |
 |---|---|
-| Scheduling and waiting | Python advances the queue; no model calls. |
+| Scheduling and waiting | Python advances the queue and checks capacity; bounded coordinator reviews can adjust the automatic worker target. |
 | Successful batches | Register and continue automatically. |
 | Validation | Schema, identifiers, counts, units, flags and provenance. No byte reconstruction or exhaustive cell comparisons. |
-| Models | Bounded direct Sol implementation/debugging; no Astra coordinator. |
+| Models | Bounded coordination and direct Sol implementation/debugging share one spending and call allowance. |
 | Publication | Scoped commits, pushes after ten integration checkpoints, and a final flush. |
 | Failure | Bounded repair is triggered during execution; existing private work continues and unchanged failures stay held. Push failure does not repeat processing. |
 | Restart | Durable receipts skip successful work. |
@@ -190,7 +209,7 @@ The final-collection override closes exhausted historical investigations with li
 
 ## Model work and construction
 
-The default is at most 40 model calls per manually launched run, also bounded by spending. All implementation and repair packets share that allowance and the original run deadline. Individual work packets have smaller limits. Sol must produce code or a plan and pass a focused offline test. Incomplete edits are preserved privately and pre-attempt source is restored. Unchanged failed packets are not repeatedly billed on every launch. The terminal and `--status` report whether repairs are available, active, disabled, held or exhausted.
+The default is at most 40 model calls per manually launched run, also bounded by spending. Coordination, implementation and repair packets share that allowance and the original run deadline. Worker-sizing reviews use at most twelve calls per run and receive compact numerical capacity and workload summaries. They cannot bypass disk, RAM, concurrency or spending limits. Individual development packets have smaller limits. Sol must produce code or a plan and pass a focused offline test. Incomplete edits are preserved privately and pre-attempt source is restored. Unchanged failed packets are not repeatedly billed on every launch. The terminal and `--status` report the worker target and repair state.
 
 Construction begins against the available snapshot. Its handoff must name tested files containing the `SubstanceNet` class; a note alone does not count. Scientific choices remain explicit parameters. This package does not claim the full dataset class is already complete.
 
@@ -236,7 +255,7 @@ The standalone offline check is:
 
 ```bash
 ~/substancenet-parquet/bin/python -m unittest discover \
-  -s ~/substancenet-execution-update-v6/tests -v
+  -s ~/substancenet-execution-update-v8/tests -v
 ```
 
 This check requires no API credentials. The bundled budget fixture is for isolated tests and is never installed over the live budget module.

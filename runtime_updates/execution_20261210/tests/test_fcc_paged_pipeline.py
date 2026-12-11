@@ -1,5 +1,6 @@
 """Offline FCC page packaging, source identity, and scoped preparation checks."""
 from contextlib import redirect_stdout
+from concurrent.futures import ThreadPoolExecutor
 import copy
 import gzip
 import hashlib
@@ -10,6 +11,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import threading
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
@@ -176,6 +178,36 @@ class FccPagePackagingChecks(FccPageFixture):
         self.assertEqual({name: (directory / name).read_bytes() for name in payloads}, payloads)
         self.assertEqual(list((self.workspace / "api-page-bundles-v1").glob("*.tar")), [])
 
+    def test_distinct_release_workers_hold_their_locks_concurrently(self):
+        overlap = threading.Barrier(2)
+        def hold(identifier):
+            with pipeline.worker_lock(self.work_root, self.snapshot, identifier):
+                overlap.wait(timeout=5)
+                return identifier
+        with ThreadPoolExecutor(max_workers=2) as executor:
+            workers = [executor.submit(hold, identifier) for identifier in ("aaaa-1111", "bbbb-2222")]
+            self.assertEqual([worker.result(timeout=10) for worker in workers], ["aaaa-1111", "bbbb-2222"])
+
+    def test_same_release_worker_is_excluded_and_lock_is_released(self):
+        with pipeline.worker_lock(self.work_root, self.snapshot, self.release["id"]):
+            with self.assertRaisesRegex(RuntimeError, "aaaa-1111 is already active"):
+                with pipeline.worker_lock(self.work_root, self.snapshot, self.release["id"]):
+                    self.fail("duplicate release worker acquired its lock")
+            with pipeline.worker_lock(self.work_root, self.snapshot, "bbbb-2222"):
+                pass
+        with pipeline.worker_lock(self.work_root, self.snapshot, self.release["id"]):
+            pass
+
+    def test_prepare_and_legacy_exclusive_lock_exclude_parallel_workers(self):
+        with pipeline.worker_lock(self.work_root, self.snapshot, self.release["id"]):
+            with self.assertRaisesRegex(RuntimeError, "FCC worker is active"):
+                with pipeline.worker_lock(self.work_root, self.snapshot):
+                    self.fail("preparation overlapped a release worker")
+        with pipeline.worker_lock(self.work_root, self.snapshot):
+            with self.assertRaisesRegex(RuntimeError, "preparation is in progress"):
+                with pipeline.worker_lock(self.work_root, self.snapshot, self.release["id"]):
+                    self.fail("release worker overlapped preparation or a legacy worker")
+
     def test_partial_pages_do_not_complete_inventory_and_registered_descriptor_does(self):
         directory, manifest, _ = self.pages()
         row_manifest = dict(files={}, external_originals={"page.json.gz": dict(source_address=manifest["source_address"])})
@@ -270,11 +302,12 @@ class FccPagePackagingChecks(FccPageFixture):
         prepare, integrate = plan["tasks"]
         self.assertEqual(prepare["id"], "fcc-aaaa-1111-prepare")
         self.assertEqual(prepare["argv"][1:3], [str(self.runtime / "adapters/fcc_paged_pipeline.py"), "run"])
-        self.assertEqual(prepare["revision"], pipeline.VERSION)
-        self.assertEqual(prepare["resources"], ["host:fcc"])
+        self.assertEqual(prepare["revision"], "2026-12-fcc-parallel-1")
+        self.assertEqual(prepare["resources"], ["fcc-release:aaaa-1111"])
+        self.assertEqual(prepare["timeout_seconds"], 86400)
         self.assertEqual(integrate["dependencies"], [prepare["id"]])
         recipes.apply_collection_revisions(plan["tasks"])
-        self.assertEqual(prepare["revision"], pipeline.VERSION + "+" + recipes.RELEASE_PUBLICATION_REVISION)
+        self.assertEqual(prepare["revision"], "2026-12-fcc-parallel-1+" + recipes.RELEASE_PUBLICATION_REVISION)
 
 
 class FccPreparationChecks(FccPageFixture):
@@ -371,6 +404,9 @@ class FccPreparationChecks(FccPageFixture):
             with pipeline.preparation_lock(self.repo), self.assertRaisesRegex(RuntimeError, "agent is running"):
                 pipeline.prepare(self.args)
             with pipeline.worker_lock(self.work_root), self.assertRaisesRegex(RuntimeError, "FCC worker is active"):
+                pipeline.prepare(self.args)
+            with pipeline.worker_lock(self.work_root, self.snapshot, self.release["id"]), \
+                 self.assertRaisesRegex(RuntimeError, "FCC worker is active"):
                 pipeline.prepare(self.args)
             prepare.assert_not_called()
         self.assertEqual((self.repo / pipeline.OVERRIDES_PATH).read_bytes(), before)

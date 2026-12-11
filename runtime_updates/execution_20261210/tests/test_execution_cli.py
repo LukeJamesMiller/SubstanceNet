@@ -90,6 +90,52 @@ class ExecutionCliTests(unittest.TestCase):
         self.assertFalse(self.state.exists())
         self.assertEqual(FakePublication.instances, [])
 
+    def test_worker_arguments_support_automatic_default_and_manual_ceiling(self):
+        automatic = cli.parser().parse_args(["--repo", str(self.repo)])
+        self.assertEqual((automatic.workers, automatic.max_workers), ("auto", 8))
+        manual = cli.parser().parse_args(["--repo", str(self.repo), "--workers", "6"])
+        self.assertEqual(manual.workers, 6)
+        for invalid in ("0", "17", "unlimited"):
+            with self.subTest(value=invalid), self.assertRaises(cli.argparse.ArgumentTypeError):
+                cli.worker_argument(invalid)
+
+    def test_full_root_is_reported_before_git_synchronization(self):
+        snapshot = {"filesystems": [
+            {"roles": ["production"], "free_bytes": 100_000_000_000},
+            {"roles": ["repository", "state"], "free_bytes": 2_000_000}],
+            "memory_total_bytes": 16 * 1024**3, "memory_available_bytes": 12 * 1024**3,
+            "effective_cpu_count": 4, "warnings": []}
+        with mock.patch("substancenet_worker_capacity.probe_capacity", return_value=snapshot):
+            code, output = self.run_cli("--no-development")
+        self.assertEqual(code, 1)
+        self.assertIn("repository/state disk", output)
+        self.assertIn("1.00 GB required", output)
+        self.assertEqual(FakePublication.instances[0].operations, [])
+        self.assertEqual(list(self.storage.rglob("result.txt")), [])
+
+    def test_worker_coordination_status_separates_known_and_unresolved_cost(self):
+        message = cli.coordination_message({"state": "applied", "reviews": 2, "max_reviews": 12,
+            "model_calls": 2, "cost_usd": .12, "unresolved_requests": 1,
+            "message": "Three editions fit available capacity."})
+        self.assertIn("reviews 2/12; calls 2; known cost $0.1200", message)
+        self.assertIn("unresolved charges 1", message)
+        self.assertIn("Three editions fit", message)
+
+    def test_human_status_explains_idle_worker_slots_and_disk_requirement(self):
+        value = {"state": "running", "summary": {
+            "counts": {"running": 2, "pending": 4}, "tasks": [],
+            "scheduler": {"running": 2, "workers": 4, "waiting_dependencies": 2,
+                          "waiting_disk": 2, "disk_free_bytes": 30_000_000_000,
+                          "disk_required_bytes": 41_000_000_000,
+                          "reserved_bytes": 24_000_000_000, "safety_reserve_bytes": 5_000_000_000}}}
+        with redirect_stdout(io.StringIO()) as output:
+            cli.print_execution_status(value)
+        text = output.getvalue()
+        self.assertIn("Workers: 2/4 running", text)
+        self.assertIn("2 waiting dependencies", text)
+        self.assertIn("2 ready waiting disk", text)
+        self.assertIn("41.00 GB required, 30.00 GB free", text)
+
     def test_legacy_lock_blocks_launch(self):
         self.state.mkdir()
         with (self.state / "supervisor.lock").open("a+b") as held:

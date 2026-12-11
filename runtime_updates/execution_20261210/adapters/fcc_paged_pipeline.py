@@ -320,20 +320,36 @@ def package_pages(args, release, inventory_path, directory, manifest):
 
 
 @contextmanager
-def worker_lock(work_root, snapshot=SNAPSHOT):
+def worker_lock(work_root, snapshot=SNAPSHOT, dataset_id=None):
+    """Exclude preparation and duplicate releases, while independent releases overlap."""
+    if dataset_id is not None:
+        source_address(dataset_id)
     path = Path(work_root) / "source-workflows" / snapshot / "fcc-api-pages.lock"
     path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
     descriptor = os.open(path, os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o600)
     with os.fdopen(descriptor, "a+b") as lock:
         try:
-            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            # Reuse the old lock as a shared maintenance gate. An old worker's
+            # exclusive lock still excludes this version during an upgrade.
+            mode = fcntl.LOCK_EX if dataset_id is None else fcntl.LOCK_SH
+            fcntl.flock(lock, mode | fcntl.LOCK_NB)
         except BlockingIOError:
-            raise RuntimeError("An FCC worker is active; wait for it to finish before preparing or starting this workflow") from None
-        yield
+            raise RuntimeError("An FCC worker is active or preparation is in progress; wait before preparing or starting this workflow") from None
+        if dataset_id is None:
+            yield
+        else:
+            dataset_path = path.with_name(f"fcc-api-pages-{dataset_id}.lock")
+            descriptor = os.open(dataset_path, os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o600)
+            with os.fdopen(descriptor, "a+b") as dataset_lock:
+                try:
+                    fcntl.flock(dataset_lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                except BlockingIOError:
+                    raise RuntimeError(f"An FCC worker for {dataset_id} is already active; its saved pages are in use") from None
+                yield
 
 
 def run(args):
-    with worker_lock(args.work_root, args.snapshot):
+    with worker_lock(args.work_root, args.snapshot, args.item):
         inventory_path = args.repo / "collection_records/fcc-form477/2017-06/inventory.json"
         inventory = common.read(inventory_path)
         saved_releases = [release for release in inventory["releases"] if release["id"] == args.item]

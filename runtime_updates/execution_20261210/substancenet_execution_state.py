@@ -14,7 +14,7 @@ from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
 
-VERSION = "2026-12-execution-6"
+VERSION = "2026-12-execution-8"
 
 
 def utc_now():
@@ -112,7 +112,7 @@ class EventLog:
             if event == "api_finish":
                 message = f"${details.get('cost_usd', 0):.4f}; run ${details.get('run_usd', 0):.2f}"
             elif event == "api_start":
-                message = "Sol implementation/debugging call"
+                message = "Worker-count coordination review" if details.get("role") == "worker_coordinator" else "Sol implementation/debugging call"
             elif event in {"workflow_heartbeat", "heartbeat"}:
                 message = message or json.dumps({k: v for k, v in details.items() if k in {"active", "running", "completed", "seconds", "counts"}}, default=str)
             label = redact(label)[:180]

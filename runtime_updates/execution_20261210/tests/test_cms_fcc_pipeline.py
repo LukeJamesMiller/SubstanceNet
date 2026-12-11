@@ -161,10 +161,25 @@ class NativeOriginalChecks(unittest.TestCase):
         for prepare, integrate in zip(plan["tasks"][::2], plan["tasks"][1::2]):
             self.assertEqual(integrate["dependencies"], [prepare["id"]])
             self.assertTrue(integrate["writes_checkout"])
-            self.assertEqual(prepare["timeout_seconds"], 14400)
+            is_fcc = prepare["id"].startswith("fcc-")
+            self.assertEqual(prepare["timeout_seconds"], 86400 if is_fcc else 14400)
             self.assertEqual(len(plan["publication_paths"][integrate["id"]]), 2)
-            self.assertEqual(prepare["revision"], "2026-12-fcc-api-pages-1" if prepare["id"].startswith("fcc-") else adapter.VERSION)
+            self.assertEqual(prepare["revision"], adapter.FCC_PREPARATION_REVISION if is_fcc else adapter.VERSION)
             self.assertEqual(integrate["revision"], adapter.VERSION)
+
+    def test_independent_fcc_editions_have_distinct_resources_and_retain_disk_reserves(self):
+        releases = [self.fcc_release("aaaa-1111", "2018-12-31", 1),
+                    self.fcc_release("bbbb-2222", "2019-06-30", 2)]
+        self.save("collection_records/fcc-form477/2017-06/inventory.json", {"releases": releases})
+        plan = adapter.build_tasks(self.repo, self.snapshot, self.root / "work", self.root / "runtime")
+        first, first_registration, second, second_registration = plan["tasks"]
+        self.assertFalse(set(first["resources"]) & set(second["resources"]))
+        for prepare, registration in ((first, first_registration), (second, second_registration)):
+            self.assertFalse(prepare.get("dependencies"))
+            self.assertEqual(prepare["reserve_bytes"], 12_000_000_000)
+            self.assertEqual(registration["dependencies"], [prepare["id"]])
+            self.assertTrue(registration["writes_checkout"])
+            self.assertNotIn("host:fcc", prepare["resources"])
 
 
 def fcc_reference_collector():

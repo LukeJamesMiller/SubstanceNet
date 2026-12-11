@@ -31,6 +31,8 @@ FCC_SOCKET_IDLE_SECONDS = 180
 FCC_RETRY_BACKOFF_SECONDS = 300
 FCC_MAX_RETRY_BACKOFF_SECONDS = 1800
 FCC_WORKSPACE_BYTES = 12_000_000_000
+FCC_PREPARATION_REVISION = "2026-12-fcc-parallel-1"
+FCC_TASK_TIMEOUT_SECONDS = 86_400
 FCC_REQUEST_INTERVAL_SECONDS = 5
 CMS_HOLDS = {
     ("qies", "2025-01-01"): "CMS catalog label conflicts with the CLIA filename; retain the existing hold.",
@@ -137,9 +139,10 @@ def build_tasks(repository, snapshot, work_root, runtime_path):
             reserve = max(512_000_000, int(item.get("advertised_bytes") or 0) * 2) if mode == "cms" else FCC_WORKSPACE_BYTES
             description = f"Collect, check and publish native {key}" if mode == "cms" else f"Collect, check and publish historical {key} source responses"
             tasks.append(dict(id=prepare_id, description=description, argv=argv,
-                              cwd=str(workspace), resources=["host:cms" if mode == "cms" else "host:fcc"],
-                              timeout_seconds=14400, resumable=True, reserve_bytes=reserve,
-                              outputs=[str(workspace / "complete.json")], revision="2026-12-fcc-api-pages-1" if mode == "fcc" else VERSION))
+                              cwd=str(workspace), resources=["host:cms" if mode == "cms" else f"fcc-release:{item['id']}"],
+                              timeout_seconds=14400 if mode == "cms" else FCC_TASK_TIMEOUT_SECONDS,
+                              resumable=True, reserve_bytes=reserve,
+                              outputs=[str(workspace / "complete.json")], revision=FCC_PREPARATION_REVISION if mode == "fcc" else VERSION))
             tasks.append(dict(id=import_id, description=f"Register native {key}" if mode == "cms" else f"Register {key} source responses",
                               argv=["{python}", str(integrate), "integrate", "--repo", str(repository),
                                     "--snapshot", snapshot, "--workspace", str(workspace / "integration"),

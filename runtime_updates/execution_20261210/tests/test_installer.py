@@ -44,6 +44,8 @@ class InstallerTests(unittest.TestCase):
             "substancenet_run.py": b"def main():\n    return 0\n",
             "substancenet_workflows.py": b"STATE = 'ready'\n",
             "substancenet_recipes.py": b"RECIPES = []\n",
+            "substancenet_worker_capacity.py": b"CAPACITY = {}\n",
+            "substancenet_worker_coordination.py": b"COORDINATION = {}\n",
             "adapters/wonder.py": b"print('fixture only')\n",
             "execution_update/README.md": b"Execution update documentation.\n",
         }

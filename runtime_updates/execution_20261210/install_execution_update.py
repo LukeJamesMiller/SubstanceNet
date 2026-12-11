@@ -22,7 +22,7 @@ import tempfile
 from urllib.parse import urlsplit
 import uuid
 
-VERSION = "2026-12-execution-6"
+VERSION = "2026-12-execution-8"
 MANIFEST_NAME = "EXECUTION_UPDATE_MANIFEST.json"
 PRESERVED_MODULES = {
     "substancenet_supervisor.py", "substancenet_production.py",
@@ -31,7 +31,8 @@ PRESERVED_MODULES = {
     "substancenet_context.py", "substancenet_gates.py",
     "substancenet_reporting.py",
 }
-ENTRYPOINTS = {"substancenet_run.py", "substancenet_workflows.py", "substancenet_recipes.py"}
+ENTRYPOINTS = {"substancenet_run.py", "substancenet_workflows.py", "substancenet_recipes.py",
+               "substancenet_worker_capacity.py", "substancenet_worker_coordination.py"}
 
 
 class InstallationError(RuntimeError):

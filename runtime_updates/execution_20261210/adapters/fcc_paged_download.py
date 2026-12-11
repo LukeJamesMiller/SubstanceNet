@@ -2,8 +2,10 @@
 """Resume FCC historical records through bounded public SODA2 JSON pages."""
 from __future__ import annotations
 
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
+import fcntl
 import gzip
 import hashlib
 import http.client
@@ -98,18 +100,42 @@ class RequestClient:
         self.requests_directory = self.directory / "requests"
         self.requests_directory.mkdir(parents=True, exist_ok=True)
         self.cooldown_path = self.directory.parent.parent / "fcc-api-cooldown.json"
+        self.pacing_path = self.directory / "request-pacing.json"
         self.opener = build_opener(NoRedirect())
 
+    @contextmanager
+    def _cooldown_lock(self):
+        """Hold only while reading or updating the small shared cooldown record."""
+        path = self.cooldown_path.with_suffix(".lock")
+        descriptor = os.open(path, os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o600)
+        with os.fdopen(descriptor, "a+b") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            yield
+
     def _wait(self):
-        cooldown = read_json(self.cooldown_path, {})
-        remaining = max(cooldown.get("until", 0),
-                        cooldown.get("last_request", 0) + REQUEST_INTERVAL_SECONDS) - time.time()
-        while remaining > 0:
+        # Ordinary spacing is per release. A publisher Retry-After or an old
+        # saved host cooldown remains shared across concurrent FCC releases.
+        while True:
+            with self._cooldown_lock():
+                cooldown = read_json(self.cooldown_path, {})
+                pacing = read_json(self.pacing_path, {})
+                current = time.time()
+                remaining = max(cooldown.get("until", 0), pacing.get("until", 0),
+                                pacing.get("last_request", 0) + REQUEST_INTERVAL_SECONDS) - current
+                if remaining <= 0:
+                    save_json(self.pacing_path, {"last_request": current, "until": 0})
+                    return
             if remaining >= 10:
                 print(f"FCC API cooldown: {remaining:.0f} seconds", flush=True)
             time.sleep(min(30, remaining))
-            remaining = max(cooldown.get("until", 0),
-                            cooldown.get("last_request", 0) + REQUEST_INTERVAL_SECONDS) - time.time()
+
+    def _defer(self, delay, *, shared=False):
+        with self._cooldown_lock():
+            current = time.time()
+            path = self.cooldown_path if shared else self.pacing_path
+            previous = read_json(path, {})
+            save_json(path, {"last_request": max(previous.get("last_request", 0), current),
+                             "until": max(previous.get("until", 0), current + delay)})
 
     def request(self, address, key, *, max_bytes=MAX_RESPONSE_BYTES, response_validator=json.loads):
         """Return a complete response or hold after bounded, durable retries."""
@@ -134,7 +160,6 @@ class RequestClient:
             history["attempts"].append(attempt)
             consecutive += 1
             save_json(path, history)
-            save_json(self.cooldown_path, {"last_request": time.time(), "until": 0})
             headers = {"Accept": "application/json", "Accept-Encoding": "gzip", "User-Agent": USER_AGENT}
             token = os.environ.get("SOCRATA_APP_TOKEN") or os.environ.get("FCC_APP_TOKEN")
             if token:
@@ -186,7 +211,8 @@ class RequestClient:
                                            f"request {key}; see {path}")
             delay = max(min(300, 15 * 2 ** (consecutive - 1)),
                         retry_after_seconds(attempt.get("headers", {}).get("Retry-After")))
-            save_json(self.cooldown_path, {"last_request": time.time(), "until": time.time() + delay})
+            self._defer(delay, shared=(attempt.get("http_status") == 429 or
+                                      "Retry-After" in attempt.get("headers", {})))
             print(f"FCC API {key}: {attempt['error']}; attempt {consecutive}/{REQUEST_ATTEMPTS}; "
                   f"completed pages retained", flush=True)
         raise FCCPageTransportHold(f"FCC paginated transfer hold: request {key} exhausted "

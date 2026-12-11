@@ -1,5 +1,6 @@
 import gzip
 import hashlib
+from concurrent.futures import ThreadPoolExecutor
 from http.client import IncompleteRead
 import io
 import json
@@ -7,6 +8,7 @@ import os
 from pathlib import Path
 import sys
 import tempfile
+import threading
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
@@ -237,6 +239,15 @@ class RequestClientTests(unittest.TestCase):
         self.assertEqual(opened.call_count, 1)
         self.assertNotIn("fixture-private-token", (self.client.requests_directory / "page-000001.json").read_text())
 
+    def test_retry_after_remains_shared_after_a_successful_retry(self):
+        headers = Message()
+        headers["Retry-After"] = "60"
+        error = HTTPError(download.api_address("9r8r-g7ut"), 429, "slow down", headers, io.BytesIO())
+        with patch.object(download.time, "time", return_value=100), \
+             patch.object(self.client.opener, "open", side_effect=[error, HTTPResponse()]):
+            self.client.request(download.api_address("9r8r-g7ut"), "page-000001")
+        self.assertEqual(download.read_json(self.client.cooldown_path)["until"], 160)
+
     def test_small_request_body_bound_is_enforced(self):
         with patch.object(self.client.opener, "open", return_value=HTTPResponse(b"x" * 20)):
             with self.assertRaisesRegex(ValueError, "bounded response size"):
@@ -262,6 +273,64 @@ class RequestClientTests(unittest.TestCase):
                 self.client.request(download.api_address("9r8r-g7ut"), "page-000001",
                                     response_validator=lambda body: download.validate_page(body, ["blockcode", "stateabbr"], None, 2))
         self.assertEqual(opened.call_count, 1)
+
+
+class ParallelRequestClientTests(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        self.clients = [download.RequestClient(self.root / name / "api-pages-v1")
+                        for name in ("fcc-aaaa-1111", "fcc-bbbb-2222", "fcc-cccc-3333")]
+
+    def test_distinct_releases_overlap_http_requests(self):
+        overlap = threading.Barrier(2)
+        def response(*args, **kwargs):
+            overlap.wait(timeout=5)
+            return HTTPResponse()
+        with patch.object(self.clients[0].opener, "open", side_effect=response), \
+             patch.object(self.clients[1].opener, "open", side_effect=response), \
+             ThreadPoolExecutor(max_workers=2) as executor:
+            workers = [executor.submit(client.request, download.api_address(identifier), "metadata-start")
+                       for client, identifier in zip(self.clients, ("aaaa-1111", "bbbb-2222"))]
+            self.assertEqual([worker.result(timeout=10)[1]["http_status"] for worker in workers], [200, 200])
+
+    def test_concurrent_shared_deferrals_keep_the_longest_deadline(self):
+        start = threading.Barrier(3)
+        def defer(client, delay):
+            start.wait(timeout=5)
+            client._defer(delay, shared=True)
+        with patch.object(download.time, "time", return_value=100), ThreadPoolExecutor(max_workers=3) as executor:
+            workers = [executor.submit(defer, client, delay)
+                       for client, delay in zip(self.clients, (60, 30, 120))]
+            for worker in workers:
+                worker.result(timeout=10)
+        self.assertEqual(download.read_json(self.clients[0].cooldown_path)["until"], 220)
+        self.assertFalse(self.clients[0].cooldown_path.with_suffix(".json.tmp").exists())
+
+    def test_wait_rereads_a_cooldown_extended_by_another_release(self):
+        clock = [100.0]
+        waits = []
+        def sleep(seconds):
+            waits.append(seconds)
+            clock[0] += seconds
+            if len(waits) == 1:
+                self.clients[1]._defer(60, shared=True)
+        with patch.object(download.time, "time", side_effect=lambda: clock[0]), \
+             patch.object(download.time, "sleep", side_effect=sleep):
+            self.clients[0]._defer(30, shared=True)
+            self.clients[0]._wait()
+        self.assertEqual(clock[0], 190)
+        self.assertEqual(download.read_json(self.clients[0].pacing_path)["last_request"], 190)
+        self.assertEqual(download.read_json(self.clients[0].cooldown_path)["until"], 190)
+
+    def test_local_connection_backoff_does_not_delay_another_release(self):
+        with patch.object(download.time, "time", return_value=100), \
+             patch.object(download.time, "sleep", side_effect=AssertionError("unrelated release was delayed")):
+            self.clients[0]._defer(60)
+            self.clients[1]._wait()
+        self.assertEqual(download.read_json(self.clients[0].pacing_path)["until"], 160)
+        self.assertEqual(download.read_json(self.clients[1].pacing_path)["last_request"], 100)
 
 
 if __name__ == "__main__":

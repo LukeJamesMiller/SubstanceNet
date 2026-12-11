@@ -313,8 +313,24 @@ def release_credential():
 
 
 @contextmanager
-def release_lock(workspace):
+def release_lock(workspace, tag=None):
+    """Serialize one release while respecting older snapshot-wide publishers."""
+    workspace = Path(workspace)
     with (workspace.parent / ".release-upload.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX if tag is None else fcntl.LOCK_SH)
+        if tag is None:
+            yield
+        else:
+            identifier = hashlib.sha256(tag.encode()).hexdigest()
+            with (workspace.parent / (".release-upload-" + identifier + ".lock")).open("a") as scoped_lock:
+                fcntl.flock(scoped_lock, fcntl.LOCK_EX)
+                yield
+
+
+@contextmanager
+def release_catalog_lock(workspace):
+    """Keep catalog transactions short; remote requests do not hold this lock."""
+    with (Path(workspace).parent / ".release-draft-catalog.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         yield
 
@@ -333,18 +349,27 @@ def find_release_for_upload(service, api_path, workspace, tag, prior_receipt=Non
             raise ValueError("Release tag lookup returned a different tag")
         return release
     path = Path(workspace).parent / ".release-draft-catalog.json"
-    cache = read(path) if path.exists() else {}
-    age = time.time() - cache.get("checked_epoch", 0)
-    if refresh or not (cache.get("api_path") == api_path and 0 <= age < 300):
-        drafts = {}
-        for item in service.pages(api_path + "/releases"):
-            if item.get("draft"):
-                if item["tag_name"] in drafts:
-                    raise RuntimeError("More than one draft uses the intended release catalog tag")
-                drafts[item["tag_name"]] = {key: item[key] for key in ("id", "tag_name", "target_commitish", "draft")}
-        cache = dict(api_path=api_path, checked_epoch=time.time(), drafts=drafts)
-        save(path, cache)
-    return cache.get("drafts", {}).get(tag)
+    with release_catalog_lock(workspace):
+        cache = read(path) if path.exists() else {}
+        identity = stat_identity(path) if path.exists() else None
+        age = time.time() - cache.get("checked_epoch", 0)
+        if not refresh and cache.get("api_path") == api_path and 0 <= age < 300:
+            return cache.get("drafts", {}).get(tag)
+    drafts = {}
+    for item in service.pages(api_path + "/releases"):
+        if item.get("draft"):
+            if item["tag_name"] in drafts:
+                raise RuntimeError("More than one draft uses the intended release catalog tag")
+            drafts[item["tag_name"]] = {key: item[key] for key in ("id", "tag_name", "target_commitish", "draft")}
+    cache = dict(api_path=api_path, checked_epoch=time.time(), drafts=drafts)
+    with release_catalog_lock(workspace):
+        current_identity = stat_identity(path) if path.exists() else None
+        # A concurrent creation/publication can change the catalog while the
+        # remote listing is in flight. Keep its update and use this fresh
+        # response only for the current lookup instead of overwriting it.
+        if current_identity == identity:
+            save(path, cache)
+    return drafts.get(tag)
 
 
 def release_target_revision(service, api_path):
@@ -358,13 +383,14 @@ def release_target_revision(service, api_path):
 
 def remember_release(workspace, api_path, release):
     path = Path(workspace).parent / ".release-draft-catalog.json"
-    cache = read(path) if path.exists() else dict(api_path=api_path, checked_epoch=time.time(), drafts={})
-    if release["draft"]:
-        cache.setdefault("drafts", {})[release["tag_name"]] = {
-            key: release[key] for key in ("id", "tag_name", "target_commitish", "draft")}
-    else:
-        cache.setdefault("drafts", {}).pop(release["tag_name"], None)
-    save(path, cache)
+    with release_catalog_lock(workspace):
+        cache = read(path) if path.exists() else dict(api_path=api_path, checked_epoch=time.time(), drafts={})
+        if release["draft"]:
+            cache.setdefault("drafts", {})[release["tag_name"]] = {
+                key: release[key] for key in ("id", "tag_name", "target_commitish", "draft")}
+        else:
+            cache.setdefault("drafts", {}).pop(release["tag_name"], None)
+        save(path, cache)
 
 
 def create_release_with_recovery(service, transfer, workspace, tag, revision, description):
@@ -542,7 +568,7 @@ def publish_originals(args, records, originals, tag, release_description):
                         and receipt["assets"][name].get("size") == record["file_bytes"]
                         for name, record in records.items())):
             return receipt
-    with release_lock(args.workspace):
+    with release_lock(args.workspace, tag):
         service = make_release_service(transfer, args.workspace)
         release = find_release_for_upload(service, transfer.API_PATH, args.workspace, tag, receipt)
         if release is None:

@@ -1,8 +1,8 @@
-"""Small, bounded Sol development worker for missing or broken workflows.
+"""Bounded Sol development and worker-count advice on one spending ledger.
 
-Execution, waiting, successful-job handling and reporting never use this module.
-The API client and the existing spending ledger are loaded only when develop()
-has a new task. A recorded attempt is not repeated for unchanged task context.
+Execution, waiting, successful-job handling and reporting remain deterministic.
+The API client and existing ledger are loaded only for a new development task
+or a bounded worker-capacity review. Both share the call and spending limits.
 """
 from __future__ import annotations
 
@@ -30,8 +30,22 @@ PROTECTED_DIRECTORIES = {".git", "protocols", ".substancenet-runtime"}
 RUNTIME_MODULES = {"substancenet_supervisor.py", "substancenet_production.py", "substancenet_budget.py",
                    "substancenet_overrides.py", "substancenet_status.py", "substancenet_research.py",
                    "substancenet_context.py", "substancenet_gates.py", "substancenet_reporting.py",
-                   "substancenet_run.py", "substancenet_workflows.py", "substancenet_recipes.py"}
+                   "substancenet_run.py", "substancenet_workflows.py", "substancenet_recipes.py",
+                   "substancenet_worker_capacity.py", "substancenet_worker_coordination.py"}
 ROLE = "development_worker"
+COORDINATION_ROLE = "worker_coordinator"
+COORDINATION_INPUT_BYTES = 8_000
+COORDINATION_OUTPUT_TOKENS = 1_024
+COORDINATION_RULES = """Choose the number of concurrent deterministic SubstanceNet commands.
+Use only the supplied capacity and workload summary. Aim to keep independent
+eligible work running. The safe_worker_limit is a hard upper bound already
+computed from live resource checks. Choose an integer from 1 through that bound;
+prefer the supplied recommended_workers unless measured load or workload mix
+provides a concrete reason to lower it. Existing commands are not stopped when
+the target changes. Do not change data scope, budgets, retries, storage reserves,
+or publisher cooldowns. You have no tools. Return only the requested JSON with
+workers and one short reason based on the supplied measurements.
+"""
 REQUEST_PROTOCOL_VERSION = "responses-function-call-v2"
 # These are the replayable fields of the public Responses input item schemas.
 # Keep reasoning state and assistant phase, without copying output-only metadata.
@@ -146,6 +160,9 @@ class DevelopmentWorker:
             raise ValueError("The development worker supports Sol with low, medium or high effort.")
         self._client = self._ledger = self._budget_module = None
         self._calls = 0
+        self._coordination_calls = 0
+        self._coordination_usd = 0.0
+        self._coordination_uncertain = set()
         self._closed = False
         self._api_blocked = None
         self._secrets = sorted({value for name, value in os.environ.items()
@@ -157,13 +174,17 @@ class DevelopmentWorker:
             text = text.replace(secret, "[REDACTED]")
         return text
 
-    def _log(self, event, **details):
+    def _log(self, event, *, role=ROLE, **details):
         safe = json.loads(self.redact(json.dumps(details, ensure_ascii=False, default=str)))
-        self.logger(event, role=ROLE, **safe)
+        self.logger(event, role=role, **safe)
 
     def totals(self):
+        coordination = {"coordination_model_calls": self._coordination_calls,
+                        "coordination_usd": self._coordination_usd,
+                        "coordination_unresolved_requests": len(self._coordination_uncertain)}
         if self._ledger is not None:
-            return {**self._ledger.totals(), "model_calls": self._calls, "api_blocked": self._api_blocked}
+            return {**self._ledger.totals(), "model_calls": self._calls, "api_blocked": self._api_blocked,
+                    **coordination}
         project = run = 0.0
         ledger_path = self.state_directory / "spending.sqlite3"
         if ledger_path.exists():
@@ -178,7 +199,7 @@ class DevelopmentWorker:
         return {"run_usd": float(run), "project_usd": float(project),
                 "remaining_usd": max(0.0, min(self.budget_usd - run, self.project_budget_usd - project)),
                 "run_reserved_usd": 0.0, "project_reserved_usd": 0.0, "model_calls": self._calls,
-                "api_blocked": self._api_blocked}
+                "api_blocked": self._api_blocked, **coordination}
 
     def _initialize(self):
         if self._client is not None and self._ledger is not None:
@@ -195,7 +216,9 @@ class DevelopmentWorker:
             openai = importlib.import_module("openai")
             self._client = openai.OpenAI(max_retries=0, timeout=120)
 
-    def _request(self, model_input):
+    def _request(self, model_input, *, tools=None, max_output_tokens=MAX_OUTPUT_TOKENS,
+                 max_input_bytes=MAX_INPUT_BYTES, timeout_seconds=120, role=ROLE,
+                 response_format=None):
         if self._closed or self.stop_event.is_set() or time.monotonic() >= self.deadline:
             raise RuntimeError("Development stopped at the run deadline or stop request.")
         if self._api_blocked:
@@ -204,22 +227,28 @@ class DevelopmentWorker:
             raise RuntimeError("Development allowance exhausted; deterministic execution can continue.")
         self._initialize()
         encoded = json.dumps(model_input, ensure_ascii=False).encode("utf-8")
-        if len(encoded) > MAX_INPUT_BYTES:
+        if len(encoded) > max_input_bytes:
             raise RuntimeError("Development context exceeds the bounded input limit.")
-        bound = len(encoded) + len(json.dumps(TOOLS).encode()) + 4096
+        request_tools = TOOLS if tools is None else tools
+        bound = len(encoded) + len(json.dumps(request_tools).encode()) + 4096
+        if response_format is not None:
+            bound += len(json.dumps(response_format).encode())
         reserve = self._budget_module.estimate_usage_cost(self.model, {
-            "input_tokens": bound, "output_tokens": MAX_OUTPUT_TOKENS,
+            "input_tokens": bound, "output_tokens": max_output_tokens,
         })
-        request_id = self._ledger.start_request(self.model, ROLE, reservation_usd=max(reserve, 0.000001))
+        request_id = self._ledger.start_request(self.model, role, reservation_usd=max(reserve, 0.000001))
         self._calls += 1
+        if role == COORDINATION_ROLE:
+            self._coordination_calls += 1
         started = time.monotonic()
         self._log("api_start", request_id=request_id, model=self.model,
-                  reservation_usd=reserve, reasoning_effort=self.effort)
+                  reservation_usd=reserve, reasoning_effort=self.effort, role=role)
         try:
-            response = self._client.with_options(timeout=min(120, max(0.1, self.deadline - started))).responses.create(
+            request_options = {} if response_format is None else {"text": {"format": response_format}}
+            response = self._client.with_options(timeout=min(timeout_seconds, max(0.1, self.deadline - started))).responses.create(
                 model=self.model, input=model_input, reasoning={"effort": self.effort},
-                max_output_tokens=MAX_OUTPUT_TOKENS, tools=TOOLS, parallel_tool_calls=False,
-                store=False, service_tier="default",
+                max_output_tokens=max_output_tokens, tools=request_tools, parallel_tool_calls=False,
+                store=False, service_tier="default", **request_options,
             )
         except BaseException as error:
             if getattr(error, "status_code", None) in {400, 401, 403, 404, 422, 429}:
@@ -229,24 +258,61 @@ class DevelopmentWorker:
                                          + self.redact(f"{type(error).__name__}: {error}")[:3000])
             else:
                 self._ledger.mark_request_uncertain(request_id)
+                if role == COORDINATION_ROLE:
+                    self._coordination_uncertain.add(request_id)
                 self._api_blocked = "An API charge is unresolved; further model calls are paused."
-            self._log("api_error", request_id=request_id, reason=self.redact(error), seconds=time.monotonic()-started)
+            self._log("api_error", request_id=request_id, reason=self.redact(error), seconds=time.monotonic()-started, role=role)
             raise
         try:
             if response.usage is None:
                 raise RuntimeError("The API response has no usage record.")
             usage = response.usage.model_dump(mode="json") if hasattr(response.usage, "model_dump") else dict(response.usage)
             cost = self._ledger.finish_request(request_id, usage, response.id)
+            if role == COORDINATION_ROLE:
+                self._coordination_usd += cost
         except BaseException:
             self._ledger.mark_request_uncertain(request_id)
+            if role == COORDINATION_ROLE:
+                self._coordination_uncertain.add(request_id)
             self._api_blocked = "An API charge is unresolved; further model calls are paused."
             raise
         self._log("api_finish", request_id=request_id, response_id=response.id,
                   seconds=time.monotonic()-started, input_tokens=usage.get("input_tokens", 0),
-                  output_tokens=usage.get("output_tokens", 0), cost_usd=cost, **self.totals())
+                  output_tokens=usage.get("output_tokens", 0), cost_usd=cost, role=role, **self.totals())
         if response.status != "completed":
             raise RuntimeError(f"Model response is {response.status}; its usage was recorded.")
         return response
+
+    def recommend_workers(self, context):
+        """One tool-free advisory request, charged to the shared run ledger."""
+        if not isinstance(context, dict):
+            raise ValueError("Worker coordination needs a capacity object.")
+        upper_bound = context.get("safe_worker_limit")
+        if type(upper_bound) is not int or not 1 <= upper_bound <= 16:
+            raise ValueError("Worker coordination requires a positive capacity bound of at most 16.")
+        response_format = {
+            "type": "json_schema", "name": "worker_count_recommendation", "strict": True,
+            "schema": {"type": "object", "properties": {
+                "workers": {"type": "integer"}, "reason": {"type": "string"}},
+                "required": ["workers", "reason"], "additionalProperties": False},
+        }
+        response = self._request([
+            {"role": "system", "content": COORDINATION_RULES},
+            {"role": "user", "content": self.redact(json.dumps(context, separators=(",", ":")))},
+        ], tools=[], max_output_tokens=COORDINATION_OUTPUT_TOKENS,
+            max_input_bytes=COORDINATION_INPUT_BYTES, timeout_seconds=30,
+            role=COORDINATION_ROLE, response_format=response_format)
+        text = getattr(response, "output_text", "")
+        if not isinstance(text, str) or len(text.encode("utf-8")) > 4_096:
+            raise ValueError("Worker advice returned no bounded JSON result.")
+        decision = json.loads(text)
+        if (not isinstance(decision, dict) or set(decision) != {"workers", "reason"}
+                or type(decision.get("workers")) is not int
+                or not 1 <= decision["workers"] <= upper_bound
+                or not isinstance(decision.get("reason"), str)
+                or not decision["reason"].strip() or len(decision["reason"]) > 500):
+            raise ValueError("Worker advice did not match the allowed count and reason.")
+        return {"workers": decision["workers"], "reason": self.redact(" ".join(decision["reason"].split()))}
 
     def _path(self, name):
         if not isinstance(name, str) or not name or "\\" in name:
