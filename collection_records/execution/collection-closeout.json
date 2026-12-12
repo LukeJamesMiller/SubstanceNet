@@ -1,9 +1,8 @@
 {
-  "updated_utc": "2026-12-12T16:33:39.164999+00:00",
+  "updated_utc": "2026-12-12T16:37:24.238140+00:00",
   "snapshot": "first-2025-12",
   "collection_closed": false,
   "remaining_rows": [
-    26,
     29,
     43
   ],
@@ -11,8 +10,9 @@
     "selected": 55,
     "Complete with limitations": 37,
     "Complete": 15,
-    "In progress": 2,
-    "Blocked": 1
+    "Excluded from first version": 1,
+    "Blocked": 1,
+    "In progress": 1
   },
   "sources": {
     "43": {
@@ -666,10 +666,3611 @@
       "updated_utc": "2026-12-12T16:13:51Z"
     },
     "26": {
-      "state": "In progress",
-      "reason": "Resolve historical NPPES through the bounded original-archive pass",
+      "version": "2026-12-nppes-finish-1",
+      "status": "excluded",
+      "state": "Excluded from first version",
+      "reason": "No study-period raw monthly original was obtainable through the bounded CMS/NBER source discovery and access pass. Row 26 is excluded from this first version on recorded technical access/availability evidence, not on a restriction inferred from NBER boilerplate.",
+      "as_of_utc": "2026-12-12T16:36:33.546694+00:00",
+      "collected_months": [],
+      "missing_months": [
+        "2017-01",
+        "2017-02",
+        "2017-03",
+        "2017-04",
+        "2017-05",
+        "2017-06",
+        "2017-07",
+        "2017-08",
+        "2017-09",
+        "2017-10",
+        "2017-11",
+        "2017-12",
+        "2018-01",
+        "2018-02",
+        "2018-03",
+        "2018-04",
+        "2018-05",
+        "2018-06",
+        "2018-07",
+        "2018-08",
+        "2018-09",
+        "2018-10",
+        "2018-11",
+        "2018-12",
+        "2019-01",
+        "2019-02",
+        "2019-03",
+        "2019-04",
+        "2019-05",
+        "2019-06",
+        "2019-07",
+        "2019-08",
+        "2019-09",
+        "2019-10",
+        "2019-11",
+        "2019-12",
+        "2020-01",
+        "2020-02",
+        "2020-03",
+        "2020-04",
+        "2020-05",
+        "2020-06",
+        "2020-07",
+        "2020-08",
+        "2020-09",
+        "2020-10",
+        "2020-11",
+        "2020-12",
+        "2021-01",
+        "2021-02",
+        "2021-03",
+        "2021-04",
+        "2021-05",
+        "2021-06",
+        "2021-07",
+        "2021-08",
+        "2021-09",
+        "2021-10",
+        "2021-11",
+        "2021-12",
+        "2022-01",
+        "2022-02",
+        "2022-03",
+        "2022-04",
+        "2022-05",
+        "2022-06",
+        "2022-07",
+        "2022-08",
+        "2022-09",
+        "2022-10",
+        "2022-11",
+        "2022-12",
+        "2023-01",
+        "2023-02",
+        "2023-03",
+        "2023-04",
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2023-08",
+        "2023-09",
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ],
+      "expected_month_count": 108,
+      "collected_original_count": 0,
+      "observations_count": 0,
+      "full_study_coverage": false,
+      "missing_month_disposition": "Excluded from this first version only; no claim of permanent global inaccessibility",
+      "evidence": [
+        {
+          "address": "https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:23:45.583323+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:23:45.615679+00:00",
+              "bytes": 7926
+            }
+          ],
+          "complete": true,
+          "bytes": 7926,
+          "sha256": "3ba9e05386f107b949e6470cdb617a10b4b632c123663f7786209967a13e2dda",
+          "retrieved_utc": "2026-12-12T16:23:45.615714+00:00",
+          "final_address": "https://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://data.nber.org/npi/zip/",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:23:45.624676+00:00",
+              "status": "failed",
+              "method": "GET",
+              "ended_utc": "2026-12-12T16:24:30.680061+00:00",
+              "error": "URLError",
+              "message": "<urlopen error timed out>",
+              "http_status": null
+            },
+            {
+              "started_utc": "2026-12-12T16:24:40.688810+00:00",
+              "status": "failed",
+              "method": "GET",
+              "ended_utc": "2026-12-12T16:25:25.743978+00:00",
+              "error": "URLError",
+              "message": "<urlopen error timed out>",
+              "http_status": null
+            }
+          ]
+        },
+        {
+          "address": "https://data.nber.org/npi/zip/2025/",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:25:25.750913+00:00",
+              "status": "failed",
+              "method": "GET",
+              "ended_utc": "2026-12-12T16:26:10.803992+00:00",
+              "error": "URLError",
+              "message": "<urlopen error timed out>",
+              "http_status": null
+            },
+            {
+              "started_utc": "2026-12-12T16:26:20.811812+00:00",
+              "status": "failed",
+              "method": "GET",
+              "ended_utc": "2026-12-12T16:27:05.865046+00:00",
+              "error": "URLError",
+              "message": "<urlopen error timed out>",
+              "http_status": null
+            }
+          ]
+        },
+        {
+          "address": "https://web.archive.org/cdx/search/cdx?url=download.cms.gov%2Fnppes%2FNPI_Files.html&output=json&filter=statuscode%3A200&from=2017&to=2025&collapse=timestamp%3A6&fl=timestamp%2Coriginal&limit=108",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:27:05.871591+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/cdx/search/cdx?url=download.cms.gov%2Fnppes%2FNPI_Files.html&output=json&filter=statuscode%3A200&from=2017&to=2025&collapse=timestamp%3A6&fl=timestamp%2Coriginal&limit=108",
+              "content_type": "application/json",
+              "ended_utc": "2026-12-12T16:27:08.846754+00:00",
+              "bytes": 6668
+            }
+          ],
+          "complete": true,
+          "bytes": 6668,
+          "sha256": "012f607d016fd435aee7eec874639620705f3e27256154bb98e4bba7d4e86d6d",
+          "retrieved_utc": "2026-12-12T16:27:08.846801+00:00",
+          "final_address": "https://web.archive.org/cdx/search/cdx?url=download.cms.gov%2Fnppes%2FNPI_Files.html&output=json&filter=statuscode%3A200&from=2017&to=2025&collapse=timestamp%3A6&fl=timestamp%2Coriginal&limit=108"
+        },
+        {
+          "address": "https://web.archive.org/web/20170419080025id_/http://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:27:08.853667+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20170419080025id_/http://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:27:13.336200+00:00",
+              "bytes": 5441
+            }
+          ],
+          "complete": true,
+          "bytes": 5441,
+          "sha256": "b8836333acfa4cf0ca31598129a93f4cdc667f03bb6cef606d19d922574be023",
+          "retrieved_utc": "2026-12-12T16:27:13.336234+00:00",
+          "final_address": "https://web.archive.org/web/20170419080025id_/http://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20170506154132id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:27:14.348453+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20170506154132id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:27:18.771197+00:00",
+              "bytes": 5441
+            }
+          ],
+          "complete": true,
+          "bytes": 5441,
+          "sha256": "e6fdd76ffcc315d59868e612c792287d028fbc2e5eadfc8760fa730dfcf4ebca",
+          "retrieved_utc": "2026-12-12T16:27:18.771229+00:00",
+          "final_address": "https://web.archive.org/web/20170506154132id_/http://download.cms.gov:80/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20170613131055id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:27:19.785483+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20170613131055id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:27:24.671467+00:00",
+              "bytes": 5388
+            }
+          ],
+          "complete": true,
+          "bytes": 5388,
+          "sha256": "a8b1f5794c743f09cdff128afdd78071e41e4000315d43521a8ad65d47f260b7",
+          "retrieved_utc": "2026-12-12T16:27:24.671499+00:00",
+          "final_address": "https://web.archive.org/web/20170613131055id_/http://download.cms.gov:80/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20170713032715id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:27:25.684670+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20170713032715id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:27:29.193170+00:00",
+              "bytes": 5403
+            }
+          ],
+          "complete": true,
+          "bytes": 5403,
+          "sha256": "3d6dc046593169bb9da227c5d56f95fc9d24f525e68d5a1a9ca9c62d2c7315df",
+          "retrieved_utc": "2026-12-12T16:27:29.193203+00:00",
+          "final_address": "https://web.archive.org/web/20170713032715id_/http://download.cms.gov:80/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20170807112216id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:27:30.204450+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20170807112216id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:27:36.156233+00:00",
+              "bytes": 5404
+            }
+          ],
+          "complete": true,
+          "bytes": 5404,
+          "sha256": "12ca41f71a9eb4b1eb97dd00dd7787ad756eb63529b261cd99cb04adbfe308f7",
+          "retrieved_utc": "2026-12-12T16:27:36.156273+00:00",
+          "final_address": "https://web.archive.org/web/20170807112216id_/http://download.cms.gov:80/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20170907050800id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:27:37.172232+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20170907050800id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:27:40.721315+00:00",
+              "bytes": 5410
+            }
+          ],
+          "complete": true,
+          "bytes": 5410,
+          "sha256": "1f2fab61959d3d5e9e9feba7caf026596b94881bee7b3dd35c8aeb7deaf46b01",
+          "retrieved_utc": "2026-12-12T16:27:40.721347+00:00",
+          "final_address": "https://web.archive.org/web/20170907050800id_/http://download.cms.gov:80/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20171014014955id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:27:41.768803+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20171014014955id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:27:45.576092+00:00",
+              "bytes": 5412
+            }
+          ],
+          "complete": true,
+          "bytes": 5412,
+          "sha256": "c01fed3ce2e6c2b30566ade4feafdb2a78e2dfe74014818d4db343c0657038b6",
+          "retrieved_utc": "2026-12-12T16:27:45.576124+00:00",
+          "final_address": "https://web.archive.org/web/20171014014955id_/http://download.cms.gov:80/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20171109185025id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:27:46.640363+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20171109185025id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:27:50.838024+00:00",
+              "bytes": 5409
+            }
+          ],
+          "complete": true,
+          "bytes": 5409,
+          "sha256": "7d876f755e134da890de3181a29429a5bbe5f12a145c54bbf4d7c391590bea31",
+          "retrieved_utc": "2026-12-12T16:27:50.838057+00:00",
+          "final_address": "https://web.archive.org/web/20171109185025id_/http://download.cms.gov:80/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20171211074028id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:27:51.910237+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20171211074028id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:27:57.021397+00:00",
+              "bytes": 5410
+            }
+          ],
+          "complete": true,
+          "bytes": 5410,
+          "sha256": "fb54feb6befdc2951dac74468c202ed8d61cf3119dfa863bd605c11040514c42",
+          "retrieved_utc": "2026-12-12T16:27:57.021473+00:00",
+          "final_address": "https://web.archive.org/web/20171211074028id_/http://download.cms.gov:80/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20180112204925id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:27:58.033824+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20180112204925id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:28:02.580804+00:00",
+              "bytes": 5406
+            }
+          ],
+          "complete": true,
+          "bytes": 5406,
+          "sha256": "aa7c783eb9bc660b25d6ddfab62f0333089ddc1580a8a809a1661a88df2e2a69",
+          "retrieved_utc": "2026-12-12T16:28:02.580841+00:00",
+          "final_address": "https://web.archive.org/web/20180112204925id_/http://download.cms.gov:80/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20180209173009id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:28:03.593258+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20180209173009id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:28:08.812915+00:00",
+              "bytes": 5409
+            }
+          ],
+          "complete": true,
+          "bytes": 5409,
+          "sha256": "c25a05e847149ecfa995c1cac44ec5e741ab39dd29c53a9d9a5eb6fc17d49667",
+          "retrieved_utc": "2026-12-12T16:28:08.812950+00:00",
+          "final_address": "https://web.archive.org/web/20180209173009id_/http://download.cms.gov:80/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20180301221229id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:28:09.825606+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20180301221229id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:28:14.712681+00:00",
+              "bytes": 5411
+            }
+          ],
+          "complete": true,
+          "bytes": 5411,
+          "sha256": "6baac19763ed425f593aa0aafb0f6671afe0006c8507d8dbe798c9c8f5721489",
+          "retrieved_utc": "2026-12-12T16:28:14.712714+00:00",
+          "final_address": "https://web.archive.org/web/20180301221229id_/http://download.cms.gov:80/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20180418031913id_/http://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:28:15.724102+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20180418031913id_/http://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:28:19.873194+00:00",
+              "bytes": 5401
+            }
+          ],
+          "complete": true,
+          "bytes": 5401,
+          "sha256": "1627ed3715d28bc4bbccaa649177b21a2f76ae55cdf739ef9f4144f726c4dd1d",
+          "retrieved_utc": "2026-12-12T16:28:19.873226+00:00",
+          "final_address": "https://web.archive.org/web/20180418031913id_/http://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20180511190829id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:28:20.884777+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20180511190829id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:28:28.052568+00:00",
+              "bytes": 5404
+            }
+          ],
+          "complete": true,
+          "bytes": 5404,
+          "sha256": "2ee475fa013032a0df14095ee9fbf76e0545f144b432ea6badf0a16b855220ab",
+          "retrieved_utc": "2026-12-12T16:28:28.052611+00:00",
+          "final_address": "https://web.archive.org/web/20180511190829id_/http://download.cms.gov:80/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20180603060856id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:28:29.066175+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20180603060856id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:28:33.856276+00:00",
+              "bytes": 5843
+            }
+          ],
+          "complete": true,
+          "bytes": 5843,
+          "sha256": "cdb3a8da191cd267a1a301e7dc11396cef0bb7c516203c83d5e3ea3ac3ca7cbd",
+          "retrieved_utc": "2026-12-12T16:28:33.856356+00:00",
+          "final_address": "https://web.archive.org/web/20180603060856id_/http://download.cms.gov:80/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20180718225632id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:28:34.959309+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20180718225632id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:28:39.637966+00:00",
+              "bytes": 5428
+            }
+          ],
+          "complete": true,
+          "bytes": 5428,
+          "sha256": "028c2df231bdaa4219ccffa4eb04d9430c2b9dc02811b7c675dc893dbe38af65",
+          "retrieved_utc": "2026-12-12T16:28:39.637999+00:00",
+          "final_address": "https://web.archive.org/web/20180718225632id_/http://download.cms.gov:80/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20180807143510id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:28:40.649304+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20180807143510id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:28:45.791212+00:00",
+              "bytes": 5884
+            }
+          ],
+          "complete": true,
+          "bytes": 5884,
+          "sha256": "d5feb4a43cee0c0849891f4aac0b082061ef339a49726e9b48e754efd48cc23a",
+          "retrieved_utc": "2026-12-12T16:28:45.791244+00:00",
+          "final_address": "https://web.archive.org/web/20180807143510id_/http://download.cms.gov:80/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20180922021555id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:28:46.805487+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20180922021555id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:28:51.273888+00:00",
+              "bytes": 5130
+            }
+          ],
+          "complete": true,
+          "bytes": 5130,
+          "sha256": "edba56f86f13e3802185905abdf6e1ac63e1fb6dc6343b420f898fc736cd6169",
+          "retrieved_utc": "2026-12-12T16:28:51.273922+00:00",
+          "final_address": "https://web.archive.org/web/20180922021555id_/http://download.cms.gov:80/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20181012142143id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:28:52.286799+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20181012142143id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:28:56.220245+00:00",
+              "bytes": 4885
+            }
+          ],
+          "complete": true,
+          "bytes": 4885,
+          "sha256": "b9c068b7409b9322acea74e9529693daf59fcb92d431089ce943b6f5e15130c3",
+          "retrieved_utc": "2026-12-12T16:28:56.220330+00:00",
+          "final_address": "https://web.archive.org/web/20181012142143id_/http://download.cms.gov:80/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20181119131813id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:28:57.233638+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20181119131813id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:29:01.677574+00:00",
+              "bytes": 4903
+            }
+          ],
+          "complete": true,
+          "bytes": 4903,
+          "sha256": "7fab885da282ce499de1744234386a45e50e5f9f1b6cbcab63bfd9a1fa59dc0b",
+          "retrieved_utc": "2026-12-12T16:29:01.677610+00:00",
+          "final_address": "https://web.archive.org/web/20181119131813id_/http://download.cms.gov:80/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20181212182542id_/http://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:29:02.690069+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20181212182542id_/http://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:29:06.950982+00:00",
+              "bytes": 4938
+            }
+          ],
+          "complete": true,
+          "bytes": 4938,
+          "sha256": "0555316a314432d3b87e9bcbfd75844956d1f7f8884759a955d138578206be5e",
+          "retrieved_utc": "2026-12-12T16:29:06.951014+00:00",
+          "final_address": "https://web.archive.org/web/20181212182542id_/http://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20190107165222id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:29:07.961759+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20190107165222id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:29:12.269530+00:00",
+              "bytes": 5637
+            }
+          ],
+          "complete": true,
+          "bytes": 5637,
+          "sha256": "f0791438750dcff86f5efea6fc44f7413aaa305212da116ff1d74e31cf8d4112",
+          "retrieved_utc": "2026-12-12T16:29:12.269564+00:00",
+          "final_address": "https://web.archive.org/web/20190107165222id_/http://download.cms.gov:80/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20190216100840id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:29:13.283068+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20190216100840id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:29:18.202549+00:00",
+              "bytes": 4922
+            }
+          ],
+          "complete": true,
+          "bytes": 4922,
+          "sha256": "81c349bd4775487adb3b89277645a117b60d9269eaa60b25f6126762915f34d9",
+          "retrieved_utc": "2026-12-12T16:29:18.202582+00:00",
+          "final_address": "https://web.archive.org/web/20190216100840id_/http://download.cms.gov:80/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20190309052906id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:29:19.214873+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20190309052906id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:29:23.997183+00:00",
+              "bytes": 5621
+            }
+          ],
+          "complete": true,
+          "bytes": 5621,
+          "sha256": "1bc94a740b720e9a4b901c885e897673f3211c7406156ca390fdd879f8ac677d",
+          "retrieved_utc": "2026-12-12T16:29:23.997217+00:00",
+          "final_address": "https://web.archive.org/web/20190309052906id_/http://download.cms.gov:80/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20190419171339id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:29:25.010346+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20190419171339id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:29:30.068951+00:00",
+              "bytes": 5030
+            }
+          ],
+          "complete": true,
+          "bytes": 5030,
+          "sha256": "953c593d5c5d5e4fcb8e3bc83831915946f1d788edbcd7465d8ce2de5c627635",
+          "retrieved_utc": "2026-12-12T16:29:30.068991+00:00",
+          "final_address": "https://web.archive.org/web/20190419171339id_/http://download.cms.gov:80/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20190514043722id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:29:31.083962+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20190514043722id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:29:36.150364+00:00",
+              "bytes": 5729
+            }
+          ],
+          "complete": true,
+          "bytes": 5729,
+          "sha256": "61b9d21bf4cb7d3602469d04c0a6beb0666aab1847e5afdddda7618efbd51eb8",
+          "retrieved_utc": "2026-12-12T16:29:36.150432+00:00",
+          "final_address": "https://web.archive.org/web/20190514043722id_/http://download.cms.gov:80/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20190601152910id_/http://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:29:37.164771+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20190601152910id_/http://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:29:42.175653+00:00",
+              "bytes": 5358
+            }
+          ],
+          "complete": true,
+          "bytes": 5358,
+          "sha256": "4997cb287b47eba3360d16060daba443bf651aafea65a869c14f6bbb79eb8e97",
+          "retrieved_utc": "2026-12-12T16:29:42.175685+00:00",
+          "final_address": "https://web.archive.org/web/20190601152910id_/http://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20190715154057id_/http://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:29:43.189861+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20190716211606id_/http://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:29:58.977297+00:00",
+              "bytes": 5093
+            }
+          ],
+          "complete": true,
+          "bytes": 5093,
+          "sha256": "1aef92dc6786fc1ccfcbe06af15213c49d75f6c3fd87d3e9612236c3559311dd",
+          "retrieved_utc": "2026-12-12T16:29:58.977328+00:00",
+          "final_address": "https://web.archive.org/web/20190716211606id_/http://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20190805151321id_/http://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:29:59.990481+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20190805151321id_/http://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:30:05.259850+00:00",
+              "bytes": 6643
+            }
+          ],
+          "complete": true,
+          "bytes": 6643,
+          "sha256": "b5062dfba7f73807b9502658be83ac452d784cb80f6e613b402269081ebe6869",
+          "retrieved_utc": "2026-12-12T16:30:05.259893+00:00",
+          "final_address": "https://web.archive.org/web/20190805151321id_/http://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20190903174933id_/http://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:30:06.275427+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20190903174933id_/http://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:30:11.104473+00:00",
+              "bytes": 7238
+            }
+          ],
+          "complete": true,
+          "bytes": 7238,
+          "sha256": "b51ca95087970902b08681770d4c3b63a8c79752918c8c3f3e38961d863bc1a9",
+          "retrieved_utc": "2026-12-12T16:30:11.104507+00:00",
+          "final_address": "https://web.archive.org/web/20190903174933id_/http://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20191001213425id_/http://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:30:12.117174+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20191001213425id_/http://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:30:16.922893+00:00",
+              "bytes": 7247
+            }
+          ],
+          "complete": true,
+          "bytes": 7247,
+          "sha256": "26105a1be331d1546f10cf2cdb3d083668c6fa66660d18b3ae6e020289471e4a",
+          "retrieved_utc": "2026-12-12T16:30:16.922934+00:00",
+          "final_address": "https://web.archive.org/web/20191001213425id_/http://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20191108081956id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:30:17.937693+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20191108081956id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:30:22.357486+00:00",
+              "bytes": 7241
+            }
+          ],
+          "complete": true,
+          "bytes": 7241,
+          "sha256": "2e816d76f8c622efe56acca1eb7d7bf6bcef06fc16dd1a6508fb44a80025512c",
+          "retrieved_utc": "2026-12-12T16:30:22.357520+00:00",
+          "final_address": "https://web.archive.org/web/20191108081956id_/http://download.cms.gov:80/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20191215084036id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:30:23.369005+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20191215084036id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:30:27.909066+00:00",
+              "bytes": 6743
+            }
+          ],
+          "complete": true,
+          "bytes": 6743,
+          "sha256": "a0136f214e727b9cf341eaf0ae99c8775132a59dc84c333a347aef24d261622c",
+          "retrieved_utc": "2026-12-12T16:30:27.909100+00:00",
+          "final_address": "https://web.archive.org/web/20191215084036id_/http://download.cms.gov:80/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20200114150719id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:30:28.920390+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20200114150719id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:30:33.660966+00:00",
+              "bytes": 7423
+            }
+          ],
+          "complete": true,
+          "bytes": 7423,
+          "sha256": "6cfa088d8f6bec8652152fb8b009ff05d702ad568a1bc33fb7c51797b28fbfe6",
+          "retrieved_utc": "2026-12-12T16:30:33.660999+00:00",
+          "final_address": "https://web.archive.org/web/20200114150719id_/http://download.cms.gov:80/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20200214024942id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:30:34.673980+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20200214024942id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:30:39.962640+00:00",
+              "bytes": 7033
+            }
+          ],
+          "complete": true,
+          "bytes": 7033,
+          "sha256": "7b87b815c0c32c0dde8ea19dba6223f424b35356df5d464fdc619a5139eaf7c0",
+          "retrieved_utc": "2026-12-12T16:30:39.962682+00:00",
+          "final_address": "https://web.archive.org/web/20200214024942id_/http://download.cms.gov:80/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20200302145255id_/http://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:30:40.979041+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20200302145255id_/http://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:30:45.939815+00:00",
+              "bytes": 2525
+            }
+          ],
+          "complete": true,
+          "bytes": 2525,
+          "sha256": "155caa279c978d5c9b3eb4637079bebb6f3fdeee1c41b09a65b6d4b55c96ea0e",
+          "retrieved_utc": "2026-12-12T16:30:45.939853+00:00",
+          "final_address": "https://web.archive.org/web/20200302145255id_/http://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20200420035457id_/https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:30:46.951918+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20200420035457id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:30:52.446943+00:00",
+              "bytes": 7371
+            }
+          ],
+          "complete": true,
+          "bytes": 7371,
+          "sha256": "3b1bfcdc196a0c3f4daf95bab63c961cf4855e2968375c5940031328d6c48a0c",
+          "retrieved_utc": "2026-12-12T16:30:52.446989+00:00",
+          "final_address": "https://web.archive.org/web/20200420035457id_/https://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20200521041950id_/https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:30:53.462525+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20200521041950id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:30:58.249507+00:00",
+              "bytes": 7365
+            }
+          ],
+          "complete": true,
+          "bytes": 7365,
+          "sha256": "fa570ab19d186499715552eb7ecb5288f5a80bd28d39b6ae283b711b4d5bc218",
+          "retrieved_utc": "2026-12-12T16:30:58.249542+00:00",
+          "final_address": "https://web.archive.org/web/20200521041950id_/https://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20200626174443id_/https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:30:59.261281+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20200626174443id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:31:03.760694+00:00",
+              "bytes": 2648
+            }
+          ],
+          "complete": true,
+          "bytes": 2648,
+          "sha256": "02bbf979fa63ff954c1f92c30cd66af50a2742ae4dbbdd75b0be792c660d3483",
+          "retrieved_utc": "2026-12-12T16:31:03.760726+00:00",
+          "final_address": "https://web.archive.org/web/20200626174443id_/https://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20200715200350id_/https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:31:04.771267+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20200715200350id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:31:09.517248+00:00",
+              "bytes": 2618
+            }
+          ],
+          "complete": true,
+          "bytes": 2618,
+          "sha256": "02449b2a8d7645a469638f117009df780d60354c80ab7df0c8f50a316390b954",
+          "retrieved_utc": "2026-12-12T16:31:09.517283+00:00",
+          "final_address": "https://web.archive.org/web/20200715200350id_/https://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20200926081638id_/https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:31:10.529193+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20200926081638id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:31:14.936595+00:00",
+              "bytes": 7552
+            }
+          ],
+          "complete": true,
+          "bytes": 7552,
+          "sha256": "8ec2a0491a9d41e59afb845e742d693fc664974f9c5ccb43f7b0591ecfe22362",
+          "retrieved_utc": "2026-12-12T16:31:14.936629+00:00",
+          "final_address": "https://web.archive.org/web/20200926081638id_/https://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20201001022549id_/https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:31:15.949560+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20201001022549id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:31:21.420280+00:00",
+              "bytes": 7721
+            }
+          ],
+          "complete": true,
+          "bytes": 7721,
+          "sha256": "ad6bfce5f7745ce26202d1c212bd96e6c9fd6304cd575df87f786ac8ca9c1ef1",
+          "retrieved_utc": "2026-12-12T16:31:21.420316+00:00",
+          "final_address": "https://web.archive.org/web/20201001022549id_/https://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20201111230013id_/https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:31:22.432899+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20201111230013id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:31:27.023646+00:00",
+              "bytes": 7380
+            }
+          ],
+          "complete": true,
+          "bytes": 7380,
+          "sha256": "2ac79cab4624b58d17f986b363df288069bea95a4ad5be0c7b52a915ed4c2c80",
+          "retrieved_utc": "2026-12-12T16:31:27.023680+00:00",
+          "final_address": "https://web.archive.org/web/20201111230013id_/https://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20201223013046id_/https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:31:28.037922+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20201223013046id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:31:32.062488+00:00",
+              "bytes": 7549
+            }
+          ],
+          "complete": true,
+          "bytes": 7549,
+          "sha256": "15c139a6f83a395dd131e9683cd858f0ae463f675dfd11637bf935e59ffdea41",
+          "retrieved_utc": "2026-12-12T16:31:32.062529+00:00",
+          "final_address": "https://web.archive.org/web/20201223013046id_/https://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20210228003242id_/https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:31:33.074061+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20210228003242id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:31:37.199979+00:00",
+              "bytes": 7740
+            }
+          ],
+          "complete": true,
+          "bytes": 7740,
+          "sha256": "1a5a9a80e94777580d47394282571bf716f8081b0dc19b8e4986fbb0cb42e43c",
+          "retrieved_utc": "2026-12-12T16:31:37.200017+00:00",
+          "final_address": "https://web.archive.org/web/20210228003242id_/https://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20210312023204id_/https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:31:38.213677+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20210312023204id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:31:43.092127+00:00",
+              "bytes": 7405
+            }
+          ],
+          "complete": true,
+          "bytes": 7405,
+          "sha256": "28b4a741f270f6dee6a1bcebbb89f7b2784fedb66a14594469ca513c10b90005",
+          "retrieved_utc": "2026-12-12T16:31:43.092169+00:00",
+          "final_address": "https://web.archive.org/web/20210312023204id_/https://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20210423144458id_/https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:31:44.106124+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20210423144458id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:31:48.850011+00:00",
+              "bytes": 7557
+            }
+          ],
+          "complete": true,
+          "bytes": 7557,
+          "sha256": "8d5e5881f1a8c2253e3db6b7e9dda1a1bf212037771013330ca5239459ab287d",
+          "retrieved_utc": "2026-12-12T16:31:48.850052+00:00",
+          "final_address": "https://web.archive.org/web/20210423144458id_/https://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20210602145825id_/https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:31:49.862357+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20210602145825id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:31:54.623269+00:00",
+              "bytes": 7884
+            }
+          ],
+          "complete": true,
+          "bytes": 7884,
+          "sha256": "3b1219b826d0bb9f7aa4e66124d391b1aa0297c732a6d6a9355c49d27c0fe989",
+          "retrieved_utc": "2026-12-12T16:31:54.623310+00:00",
+          "final_address": "https://web.archive.org/web/20210602145825id_/https://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20210702160351id_/https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:31:55.637176+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20210702160351id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:32:00.551501+00:00",
+              "bytes": 7721
+            }
+          ],
+          "complete": true,
+          "bytes": 7721,
+          "sha256": "2d7b1964b734845aaab33f18b5d891067d1e5ae7d5b23592904fd387dfe85b28",
+          "retrieved_utc": "2026-12-12T16:32:00.551536+00:00",
+          "final_address": "https://web.archive.org/web/20210702160351id_/https://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20210803193629id_/https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:32:01.565012+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20210803193629id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:32:05.967934+00:00",
+              "bytes": 7719
+            }
+          ],
+          "complete": true,
+          "bytes": 7719,
+          "sha256": "74dc9e6097eaf168e23565f575f9686a43d781a16abc6da952c634c1c4df21c8",
+          "retrieved_utc": "2026-12-12T16:32:05.967970+00:00",
+          "final_address": "https://web.archive.org/web/20210803193629id_/https://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20211018012308id_/https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:32:06.981656+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20211018012308id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:32:11.254699+00:00",
+              "bytes": 7563
+            }
+          ],
+          "complete": true,
+          "bytes": 7563,
+          "sha256": "4cb468cf800b18ac81453fdcf388a430797de32a0fdcbba6e09f535b7366c641",
+          "retrieved_utc": "2026-12-12T16:32:11.254733+00:00",
+          "final_address": "https://web.archive.org/web/20211018012308id_/https://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20211203130122id_/https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:32:12.266473+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20211203130122id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:32:17.254474+00:00",
+              "bytes": 8071
+            }
+          ],
+          "complete": true,
+          "bytes": 8071,
+          "sha256": "1f79d49447ed2b3c0d5c1925585149383a15e2897835f6015abe6996ddb069fe",
+          "retrieved_utc": "2026-12-12T16:32:17.254516+00:00",
+          "final_address": "https://web.archive.org/web/20211203130122id_/https://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20220124035143id_/https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:32:18.267071+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20220124035143id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:32:23.863390+00:00",
+              "bytes": 7723
+            }
+          ],
+          "complete": true,
+          "bytes": 7723,
+          "sha256": "28df85e959ee03250fa77c604fdda39e4e79cf798d3d0dd75e8e3f577520a0ed",
+          "retrieved_utc": "2026-12-12T16:32:23.863456+00:00",
+          "final_address": "https://web.archive.org/web/20220124035143id_/https://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20220308114944id_/https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:32:24.876562+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20220308114944id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:32:31.486550+00:00",
+              "bytes": 7894
+            }
+          ],
+          "complete": true,
+          "bytes": 7894,
+          "sha256": "f45b1558505e716c92736d61173982086b16f764200f738b96568424241c0644",
+          "retrieved_utc": "2026-12-12T16:32:31.486590+00:00",
+          "final_address": "https://web.archive.org/web/20220308114944id_/https://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20220401033725id_/https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:32:32.500722+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20220401033725id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:32:37.391532+00:00",
+              "bytes": 7549
+            }
+          ],
+          "complete": true,
+          "bytes": 7549,
+          "sha256": "4469bde7a9b68d957c6a129ddaf58a8fcf5989ccc2362fce4021fe1f796d9e64",
+          "retrieved_utc": "2026-12-12T16:32:37.391568+00:00",
+          "final_address": "https://web.archive.org/web/20220401033725id_/https://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20220505072259id_/https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:32:38.409101+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20220505072259id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:32:42.976770+00:00",
+              "bytes": 2724
+            }
+          ],
+          "complete": true,
+          "bytes": 2724,
+          "sha256": "2695a0435911d2d16b467dc7738c4d1ca2ea12ca80746aeacae844bcbf48065d",
+          "retrieved_utc": "2026-12-12T16:32:42.976801+00:00",
+          "final_address": "https://web.archive.org/web/20220505072259id_/https://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20220609013431id_/https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:32:43.987285+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20220609013431id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:32:49.087165+00:00",
+              "bytes": 2737
+            }
+          ],
+          "complete": true,
+          "bytes": 2737,
+          "sha256": "2934a835a2cfbb4973d360b3cb87a671027d0da609be7130cb51019252d41560",
+          "retrieved_utc": "2026-12-12T16:32:49.087204+00:00",
+          "final_address": "https://web.archive.org/web/20220609013431id_/https://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20220701013255id_/https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:32:50.099818+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20220701013255id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:32:55.604906+00:00",
+              "bytes": 7886
+            }
+          ],
+          "complete": true,
+          "bytes": 7886,
+          "sha256": "3c5c1c5bbf7d7c9908249293efd7de7bd87e23abeeb823c658f93715e4474c56",
+          "retrieved_utc": "2026-12-12T16:32:55.604941+00:00",
+          "final_address": "https://web.archive.org/web/20220701013255id_/https://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20220831234039id_/https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:32:56.634026+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20220831234039id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:33:01.030925+00:00",
+              "bytes": 8057
+            }
+          ],
+          "complete": true,
+          "bytes": 8057,
+          "sha256": "1fbdbb04e728cc563928b7ce3467bc1e4c3bab0af69d3a6f9fa040cb474439dc",
+          "retrieved_utc": "2026-12-12T16:33:01.030966+00:00",
+          "final_address": "https://web.archive.org/web/20220831234039id_/https://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20220926061420id_/https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:33:02.043616+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20220926061420id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:33:06.712066+00:00",
+              "bytes": 7727
+            }
+          ],
+          "complete": true,
+          "bytes": 7727,
+          "sha256": "f119ea68104c107fe151ff5e5c853f81bfee63c6566307f9e1914951b08af538",
+          "retrieved_utc": "2026-12-12T16:33:06.712106+00:00",
+          "final_address": "https://web.archive.org/web/20220926061420id_/https://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20221105102924id_/https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:33:07.725422+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20221105102924id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:33:12.393633+00:00",
+              "bytes": 2719
+            }
+          ],
+          "complete": true,
+          "bytes": 2719,
+          "sha256": "9ee4f451d77472553774a1b5a657043cc60447fcf35136a7418c851ce9837a52",
+          "retrieved_utc": "2026-12-12T16:33:12.393669+00:00",
+          "final_address": "https://web.archive.org/web/20221105102924id_/https://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20230108191410id_/https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:33:13.404617+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20230108191410id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:33:17.794647+00:00",
+              "bytes": 2722
+            }
+          ],
+          "complete": true,
+          "bytes": 2722,
+          "sha256": "da08da46023756886107e062222ec09f59b422ad94fc81dca68082de60289424",
+          "retrieved_utc": "2026-12-12T16:33:17.794676+00:00",
+          "final_address": "https://web.archive.org/web/20230108191410id_/https://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20230201122237id_/https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:33:18.805516+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20230201122237id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:33:23.806038+00:00",
+              "bytes": 2785
+            }
+          ],
+          "complete": true,
+          "bytes": 2785,
+          "sha256": "0e1b0a5dd3e4faf0c509036f3340f22fe8cd896f19965a3bedce5fabb13dc8a1",
+          "retrieved_utc": "2026-12-12T16:33:23.806070+00:00",
+          "final_address": "https://web.archive.org/web/20230201122237id_/https://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20230303011415id_/https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:33:24.817879+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20230303011415id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:33:29.083282+00:00",
+              "bytes": 2760
+            }
+          ],
+          "complete": true,
+          "bytes": 2760,
+          "sha256": "4bd48d5fd12dfa55ef868956d8e14ae6e54335caba49c6bdb59a6db5e95e8922",
+          "retrieved_utc": "2026-12-12T16:33:29.083322+00:00",
+          "final_address": "https://web.archive.org/web/20230303011415id_/https://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20230404000728id_/https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:33:30.094975+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20230404000728id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:33:34.681284+00:00",
+              "bytes": 2785
+            }
+          ],
+          "complete": true,
+          "bytes": 2785,
+          "sha256": "d4916282aa98832d4ab15cbf24a198c7da5b1a1a135aeca8644fddcd2e23b5a2",
+          "retrieved_utc": "2026-12-12T16:33:34.681324+00:00",
+          "final_address": "https://web.archive.org/web/20230404000728id_/https://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20230505122750id_/https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:33:35.692857+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20230505122750id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:33:40.033908+00:00",
+              "bytes": 3121
+            }
+          ],
+          "complete": true,
+          "bytes": 3121,
+          "sha256": "bd68f46186a06214aa2179c1fc620923783890715cd56c22f5d87be195bce5ac",
+          "retrieved_utc": "2026-12-12T16:33:40.033943+00:00",
+          "final_address": "https://web.archive.org/web/20230505122750id_/https://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20230601121225id_/https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:33:41.044636+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20230601121225id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:33:45.146221+00:00",
+              "bytes": 9533
+            }
+          ],
+          "complete": true,
+          "bytes": 9533,
+          "sha256": "8e59d8625f2fdc065b956ce00230172285deb5b6b389a150d863de34a2d79412",
+          "retrieved_utc": "2026-12-12T16:33:45.146256+00:00",
+          "final_address": "https://web.archive.org/web/20230601121225id_/https://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20230710125612id_/https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:33:46.159438+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20230710125612id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:33:50.831497+00:00",
+              "bytes": 3062
+            }
+          ],
+          "complete": true,
+          "bytes": 3062,
+          "sha256": "ed1f51db1788300acbbbdf6422c59ba1c27ac142e2bdd7cb08d879625e192baa",
+          "retrieved_utc": "2026-12-12T16:33:50.831529+00:00",
+          "final_address": "https://web.archive.org/web/20230710125612id_/https://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20230801150940id_/https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:33:51.842545+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20230801150940id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:33:56.101295+00:00",
+              "bytes": 3130
+            }
+          ],
+          "complete": true,
+          "bytes": 3130,
+          "sha256": "98c39680b62ffb867bbfce89439c2b9541d65583572b86290995a9ffe8d323be",
+          "retrieved_utc": "2026-12-12T16:33:56.101330+00:00",
+          "final_address": "https://web.archive.org/web/20230801150940id_/https://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20230901194713id_/https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:33:57.111342+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20230901194713id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:34:01.774319+00:00",
+              "bytes": 3102
+            }
+          ],
+          "complete": true,
+          "bytes": 3102,
+          "sha256": "b95a5cd7e1a98b2c40fc5cf1168e86d04b2a325e1e28a537a20d101dc2058364",
+          "retrieved_utc": "2026-12-12T16:34:01.774349+00:00",
+          "final_address": "https://web.archive.org/web/20230901194713id_/https://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20231001161310id_/https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:34:02.784682+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20231001161310id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:34:07.529713+00:00",
+              "bytes": 3107
+            }
+          ],
+          "complete": true,
+          "bytes": 3107,
+          "sha256": "1ae3643be689accdec9e1c7e66f29ebfd5bbcab37b87466c78c44fa967f84549",
+          "retrieved_utc": "2026-12-12T16:34:07.529744+00:00",
+          "final_address": "https://web.archive.org/web/20231001161310id_/https://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20231101215900id_/https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:34:08.541633+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20231101215900id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:34:13.047215+00:00",
+              "bytes": 3122
+            }
+          ],
+          "complete": true,
+          "bytes": 3122,
+          "sha256": "6aab56173cea5d4e1bbd7f3fc41873354be6509865dc24be2452208ad34836ec",
+          "retrieved_utc": "2026-12-12T16:34:13.047255+00:00",
+          "final_address": "https://web.archive.org/web/20231101215900id_/https://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20231201192410id_/https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:34:14.059378+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20231201192410id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:34:19.656032+00:00",
+              "bytes": 3104
+            }
+          ],
+          "complete": true,
+          "bytes": 3104,
+          "sha256": "fb2e6b7dbcd3291f39480cb4f2b4dbc6790d8b754dfc3c54daff1abb5c6a218b",
+          "retrieved_utc": "2026-12-12T16:34:19.656063+00:00",
+          "final_address": "https://web.archive.org/web/20231201192410id_/https://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20240101204913id_/https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:34:20.667740+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20240101204913id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:34:25.211680+00:00",
+              "bytes": 2759
+            }
+          ],
+          "complete": true,
+          "bytes": 2759,
+          "sha256": "745083282e343a767748695e1f847ebfa7b041b7c821236eb49e5e7bd1ec6d55",
+          "retrieved_utc": "2026-12-12T16:34:25.211719+00:00",
+          "final_address": "https://web.archive.org/web/20240101204913id_/https://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20240201163620id_/https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:34:26.222776+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20240201163620id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:34:31.189507+00:00",
+              "bytes": 2755
+            }
+          ],
+          "complete": true,
+          "bytes": 2755,
+          "sha256": "ee3bebdc556a66c524bea7f882e41b150b09e2b45231739aa1da4b77d7bc07c1",
+          "retrieved_utc": "2026-12-12T16:34:31.189539+00:00",
+          "final_address": "https://web.archive.org/web/20240201163620id_/https://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20240304150125id_/https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:34:32.201848+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20240304150125id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:34:38.051666+00:00",
+              "bytes": 2759
+            }
+          ],
+          "complete": true,
+          "bytes": 2759,
+          "sha256": "d8b84eb73e8e604fdc071c8afe6ff44167cc6db02f2960819b640b278f63eeaf",
+          "retrieved_utc": "2026-12-12T16:34:38.051704+00:00",
+          "final_address": "https://web.archive.org/web/20240304150125id_/https://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20240402130300id_/https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:34:39.064765+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20240402130300id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:34:43.977866+00:00",
+              "bytes": 3104
+            }
+          ],
+          "complete": true,
+          "bytes": 3104,
+          "sha256": "da24f66ce7cec50248bac2de37bf0381d3ce36e90cf1924d4f0614cf5e174ef8",
+          "retrieved_utc": "2026-12-12T16:34:43.977896+00:00",
+          "final_address": "https://web.archive.org/web/20240402130300id_/https://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20240502163006id_/https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:34:44.988358+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20240502163006id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:34:50.241371+00:00",
+              "bytes": 3125
+            }
+          ],
+          "complete": true,
+          "bytes": 3125,
+          "sha256": "f6200cb1d4ca60634f49bb78cb2a86ce7299e0dd9a91d3b31ef8224d148db554",
+          "retrieved_utc": "2026-12-12T16:34:50.241447+00:00",
+          "final_address": "https://web.archive.org/web/20240502163006id_/https://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20240606132644id_/https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:34:51.254977+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20240606132644id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:34:56.645202+00:00",
+              "bytes": 3127
+            }
+          ],
+          "complete": true,
+          "bytes": 3127,
+          "sha256": "601006710701d1d9c7f5f94b49ac4cb60dcca2b698b80940488f3d10e33c1e18",
+          "retrieved_utc": "2026-12-12T16:34:56.645233+00:00",
+          "final_address": "https://web.archive.org/web/20240606132644id_/https://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20240707174131id_/https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:34:57.657629+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20240707174131id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:35:01.936712+00:00",
+              "bytes": 3125
+            }
+          ],
+          "complete": true,
+          "bytes": 3125,
+          "sha256": "b6c03d070062776cc17e342c7e57bd322759714edc8b8be33ee43225b05d5ccd",
+          "retrieved_utc": "2026-12-12T16:35:01.936756+00:00",
+          "final_address": "https://web.archive.org/web/20240707174131id_/https://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20240801071007id_/https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:35:02.949090+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20240801071007id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:35:08.624330+00:00",
+              "bytes": 9002
+            }
+          ],
+          "complete": true,
+          "bytes": 9002,
+          "sha256": "6c5710dc7ead5c613c4699169f03af89efdad4f55f7bd456b06f21564de7b5ce",
+          "retrieved_utc": "2026-12-12T16:35:08.624375+00:00",
+          "final_address": "https://web.archive.org/web/20240801071007id_/https://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20240902164940id_/https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:35:09.637655+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20240902164940id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:35:15.126963+00:00",
+              "bytes": 3124
+            }
+          ],
+          "complete": true,
+          "bytes": 3124,
+          "sha256": "3af8745fc0658556ce695192092ef7bb1a43b6a1592b7aa834c601ac16678044",
+          "retrieved_utc": "2026-12-12T16:35:15.126996+00:00",
+          "final_address": "https://web.archive.org/web/20240902164940id_/https://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20241001170004id_/https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:35:16.139296+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20241001170004id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:35:20.840953+00:00",
+              "bytes": 3126
+            }
+          ],
+          "complete": true,
+          "bytes": 3126,
+          "sha256": "246e740205107a8b052e2ff7d74e7a4b3b5ea8b431a2075339075de0667cec91",
+          "retrieved_utc": "2026-12-12T16:35:20.840986+00:00",
+          "final_address": "https://web.archive.org/web/20241001170004id_/https://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20241105163126id_/https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:35:21.852812+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20241105163126id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:35:27.377967+00:00",
+              "bytes": 3129
+            }
+          ],
+          "complete": true,
+          "bytes": 3129,
+          "sha256": "de30e48464f3ecc8d9cf0988255191857bc00b33c4dcf6fae2515abdc1eb247c",
+          "retrieved_utc": "2026-12-12T16:35:27.377999+00:00",
+          "final_address": "https://web.archive.org/web/20241105163126id_/https://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20241203170021id_/https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:35:28.389843+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20241203170021id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:35:32.399449+00:00",
+              "bytes": 3129
+            }
+          ],
+          "complete": true,
+          "bytes": 3129,
+          "sha256": "3a302d30b607e958ea2e18d18031af478a555d3db7144249b8fc1049b7e2fe0c",
+          "retrieved_utc": "2026-12-12T16:35:32.399479+00:00",
+          "final_address": "https://web.archive.org/web/20241203170021id_/https://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20250102185100id_/https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:35:33.410908+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20250102185100id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:35:37.560066+00:00",
+              "bytes": 2625
+            }
+          ],
+          "complete": true,
+          "bytes": 2625,
+          "sha256": "007e1e91416787d9568952112d106534f5229915d37c401c571f9d273bfa8016",
+          "retrieved_utc": "2026-12-12T16:35:37.560146+00:00",
+          "final_address": "https://web.archive.org/web/20250102185100id_/https://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20250201081517id_/https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:35:38.572393+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20250201081517id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:35:42.365619+00:00",
+              "bytes": 10156
+            }
+          ],
+          "complete": true,
+          "bytes": 10156,
+          "sha256": "f6d51c0c5ddc122d98e212c4da5add326944f2bdbf9624fad963902709889e7f",
+          "retrieved_utc": "2026-12-12T16:35:42.365655+00:00",
+          "final_address": "https://web.archive.org/web/20250201081517id_/https://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20250304170004id_/https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:35:43.379847+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20250304170004id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:35:46.698743+00:00",
+              "bytes": 2712
+            }
+          ],
+          "complete": true,
+          "bytes": 2712,
+          "sha256": "11d1c2eecd456819c90b272781fee9eb75c9d30cf56c6faac26d431a17e1770a",
+          "retrieved_utc": "2026-12-12T16:35:46.698773+00:00",
+          "final_address": "https://web.archive.org/web/20250304170004id_/https://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20250401170127id_/https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:35:47.709357+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20250401170127id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:35:51.555378+00:00",
+              "bytes": 2705
+            }
+          ],
+          "complete": true,
+          "bytes": 2705,
+          "sha256": "5e21e58e4553a16dca4fce03375d1edd34f51af9e0561052bce61949eddc39d5",
+          "retrieved_utc": "2026-12-12T16:35:51.555464+00:00",
+          "final_address": "https://web.archive.org/web/20250401170127id_/https://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20250503005053id_/https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:35:52.567037+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20250503005053id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:35:56.350003+00:00",
+              "bytes": 2676
+            }
+          ],
+          "complete": true,
+          "bytes": 2676,
+          "sha256": "79d3746cf45143a42d5112349281243970a57882a1e3c4927fa069c9f6c73041",
+          "retrieved_utc": "2026-12-12T16:35:56.350033+00:00",
+          "final_address": "https://web.archive.org/web/20250503005053id_/https://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20250603170057id_/https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:35:57.362148+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20250603170057id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:36:00.935860+00:00",
+              "bytes": 2714
+            }
+          ],
+          "complete": true,
+          "bytes": 2714,
+          "sha256": "cd465c65b0c59eca92bd56c1966138be4a688235aec3e7a3b44d9595a3265026",
+          "retrieved_utc": "2026-12-12T16:36:00.935893+00:00",
+          "final_address": "https://web.archive.org/web/20250603170057id_/https://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20250701170004id_/https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:36:01.948465+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20250701170004id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:36:05.914658+00:00",
+              "bytes": 2706
+            }
+          ],
+          "complete": true,
+          "bytes": 2706,
+          "sha256": "fcb7a1000bbccbd756e100bb5d4533b78aff7cafea0aff024328d9271c4a8827",
+          "retrieved_utc": "2026-12-12T16:36:05.914689+00:00",
+          "final_address": "https://web.archive.org/web/20250701170004id_/https://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20250802230206id_/https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:36:06.928871+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20250802230206id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:36:11.047620+00:00",
+              "bytes": 10130
+            }
+          ],
+          "complete": true,
+          "bytes": 10130,
+          "sha256": "82eed0a75526270791f89e9ad91f53833f43fff8f8662ac448ac61834a05b1ea",
+          "retrieved_utc": "2026-12-12T16:36:11.047657+00:00",
+          "final_address": "https://web.archive.org/web/20250802230206id_/https://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20250902170111id_/https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:36:12.061221+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20250902170111id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:36:17.755787+00:00",
+              "bytes": 2716
+            }
+          ],
+          "complete": true,
+          "bytes": 2716,
+          "sha256": "a79616cde0bc3fc25fdbc22541a4b41b7f899bafa6a2b841974dfcacb222f8aa",
+          "retrieved_utc": "2026-12-12T16:36:17.755820+00:00",
+          "final_address": "https://web.archive.org/web/20250902170111id_/https://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20251001032313id_/https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:36:18.772463+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20251001032313id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:36:23.053716+00:00",
+              "bytes": 2717
+            }
+          ],
+          "complete": true,
+          "bytes": 2717,
+          "sha256": "c9723d0eb82ac42aa4ea944ef5ecf4fa3c70f6e6ee6947d6ae4449fba28ff672",
+          "retrieved_utc": "2026-12-12T16:36:23.053750+00:00",
+          "final_address": "https://web.archive.org/web/20251001032313id_/https://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20251104170007id_/https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:36:24.065997+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20251104170007id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:36:27.968813+00:00",
+              "bytes": 2719
+            }
+          ],
+          "complete": true,
+          "bytes": 2719,
+          "sha256": "d67bd1f376e3c5c081fd5631e93348ccce38c5c167d141ab60440da5a786c561",
+          "retrieved_utc": "2026-12-12T16:36:27.968845+00:00",
+          "final_address": "https://web.archive.org/web/20251104170007id_/https://download.cms.gov/nppes/NPI_Files.html"
+        },
+        {
+          "address": "https://web.archive.org/web/20251202170122id_/https://download.cms.gov/nppes/NPI_Files.html",
+          "attempts": [
+            {
+              "started_utc": "2026-12-12T16:36:28.980621+00:00",
+              "status": "complete",
+              "method": "GET",
+              "http_status": 200,
+              "final_address": "https://web.archive.org/web/20251202170122id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "content_type": "text/html",
+              "ended_utc": "2026-12-12T16:36:32.538687+00:00",
+              "bytes": 2713
+            }
+          ],
+          "complete": true,
+          "bytes": 2713,
+          "sha256": "c596c58303f1697c5d0d5b8baed3b4b431ac8858b46c279f09e3b88423220baf",
+          "retrieved_utc": "2026-12-12T16:36:32.538727+00:00",
+          "final_address": "https://web.archive.org/web/20251202170122id_/https://download.cms.gov/nppes/NPI_Files.html"
+        }
+      ],
+      "access_evidence": {
+        "2017-04": {
+          "http://download.cms.gov/nppes/NPPES_Data_Dissemination_April_2017.zip": {
+            "reason": "Finite original access attempts failed: months/2017-04/originals/038ff5ac9e16ca20/transfer.json",
+            "recorded_utc": "2026-12-12T16:36:36.754426+00:00",
+            "candidate": {
+              "month": "2017-04",
+              "address": "http://download.cms.gov/nppes/NPPES_Data_Dissemination_April_2017.zip",
+              "listing_address": "https://web.archive.org/web/20170419080025id_/http://download.cms.gov/nppes/NPI_Files.html",
+              "kind": "CMS original"
+            },
+            "transfer": {
+              "attempts": [
+                {
+                  "ended_utc": "2026-12-12T16:36:36.750106+00:00",
+                  "error": "HTTPError",
+                  "http_status": 404,
+                  "message": "HTTP Error 404: Not Found",
+                  "method": "GET",
+                  "offset": 0,
+                  "started_utc": "2026-12-12T16:36:33.558616+00:00",
+                  "status": "failed"
+                }
+              ],
+              "file_name": "NPPES_Data_Dissemination_April_2017.zip",
+              "source_address": "http://download.cms.gov/nppes/NPPES_Data_Dissemination_April_2017.zip"
+            }
+          },
+          "http://download.cms.gov:80/nppes/NPPES_Data_Dissemination_April_2017.zip": {
+            "reason": "Finite original access attempts failed: months/2017-04/originals/9dcad2bf73ce3523/transfer.json",
+            "recorded_utc": "2026-12-12T16:36:36.817311+00:00",
+            "candidate": {
+              "month": "2017-04",
+              "address": "http://download.cms.gov:80/nppes/NPPES_Data_Dissemination_April_2017.zip",
+              "listing_address": "https://web.archive.org/web/20170506154132id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+              "kind": "CMS original"
+            },
+            "transfer": {
+              "attempts": [
+                {
+                  "ended_utc": "2026-12-12T16:36:36.812868+00:00",
+                  "error": "HTTPError",
+                  "http_status": 404,
+                  "message": "HTTP Error 404: Not Found",
+                  "method": "GET",
+                  "offset": 0,
+                  "started_utc": "2026-12-12T16:36:36.769712+00:00",
+                  "status": "failed"
+                }
+              ],
+              "file_name": "NPPES_Data_Dissemination_April_2017.zip",
+              "source_address": "http://download.cms.gov:80/nppes/NPPES_Data_Dissemination_April_2017.zip"
+            }
+          }
+        },
+        "2017-05": {
+          "http://download.cms.gov:80/nppes/NPPES_Data_Dissemination_May_2017.zip": {
+            "reason": "Finite original access attempts failed: months/2017-05/originals/8d7a4d0084e8b248/transfer.json",
+            "recorded_utc": "2026-12-12T16:36:37.810743+00:00",
+            "candidate": {
+              "month": "2017-05",
+              "address": "http://download.cms.gov:80/nppes/NPPES_Data_Dissemination_May_2017.zip",
+              "listing_address": "https://web.archive.org/web/20170613131055id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+              "kind": "CMS original"
+            },
+            "transfer": {
+              "attempts": [
+                {
+                  "ended_utc": "2026-12-12T16:36:37.806466+00:00",
+                  "error": "HTTPError",
+                  "http_status": 404,
+                  "message": "HTTP Error 404: Not Found",
+                  "method": "GET",
+                  "offset": 0,
+                  "started_utc": "2026-12-12T16:36:36.826800+00:00",
+                  "status": "failed"
+                }
+              ],
+              "file_name": "NPPES_Data_Dissemination_May_2017.zip",
+              "source_address": "http://download.cms.gov:80/nppes/NPPES_Data_Dissemination_May_2017.zip"
+            }
+          }
+        },
+        "2017-07": {
+          "http://download.cms.gov:80/nppes/NPPES_Data_Dissemination_July_2017.zip": {
+            "reason": "Finite original access attempts failed: months/2017-07/originals/a2836f02afd157b1/transfer.json",
+            "recorded_utc": "2026-12-12T16:36:38.574062+00:00",
+            "candidate": {
+              "month": "2017-07",
+              "address": "http://download.cms.gov:80/nppes/NPPES_Data_Dissemination_July_2017.zip",
+              "listing_address": "https://web.archive.org/web/20170713032715id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+              "kind": "CMS original"
+            },
+            "transfer": {
+              "attempts": [
+                {
+                  "ended_utc": "2026-12-12T16:36:38.570115+00:00",
+                  "error": "HTTPError",
+                  "http_status": 404,
+                  "message": "HTTP Error 404: Not Found",
+                  "method": "GET",
+                  "offset": 0,
+                  "started_utc": "2026-12-12T16:36:37.820472+00:00",
+                  "status": "failed"
+                }
+              ],
+              "file_name": "NPPES_Data_Dissemination_July_2017.zip",
+              "source_address": "http://download.cms.gov:80/nppes/NPPES_Data_Dissemination_July_2017.zip"
+            }
+          }
+        },
+        "2017-08": {
+          "http://download.cms.gov:80/nppes/NPPES_Data_Dissemination_August_2017.zip": {
+            "reason": "Finite original access attempts failed: months/2017-08/originals/67c2505aa2833329/transfer.json",
+            "recorded_utc": "2026-12-12T16:36:39.542852+00:00",
+            "candidate": {
+              "month": "2017-08",
+              "address": "http://download.cms.gov:80/nppes/NPPES_Data_Dissemination_August_2017.zip",
+              "listing_address": "https://web.archive.org/web/20170907050800id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+              "kind": "CMS original"
+            },
+            "transfer": {
+              "attempts": [
+                {
+                  "ended_utc": "2026-12-12T16:36:39.538925+00:00",
+                  "error": "HTTPError",
+                  "http_status": 404,
+                  "message": "HTTP Error 404: Not Found",
+                  "method": "GET",
+                  "offset": 0,
+                  "started_utc": "2026-12-12T16:36:38.583500+00:00",
+                  "status": "failed"
+                }
+              ],
+              "file_name": "NPPES_Data_Dissemination_August_2017.zip",
+              "source_address": "http://download.cms.gov:80/nppes/NPPES_Data_Dissemination_August_2017.zip"
+            }
+          }
+        },
+        "2017-10": {
+          "http://download.cms.gov:80/nppes/NPPES_Data_Dissemination_October_2017.zip": {
+            "reason": "Finite original access attempts failed: months/2017-10/originals/f719ce5f7b7e2000/transfer.json",
+            "recorded_utc": "2026-12-12T16:36:40.052313+00:00",
+            "candidate": {
+              "month": "2017-10",
+              "address": "http://download.cms.gov:80/nppes/NPPES_Data_Dissemination_October_2017.zip",
+              "listing_address": "https://web.archive.org/web/20171014014955id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+              "kind": "CMS original"
+            },
+            "transfer": {
+              "attempts": [
+                {
+                  "ended_utc": "2026-12-12T16:36:40.047898+00:00",
+                  "error": "HTTPError",
+                  "http_status": 404,
+                  "message": "HTTP Error 404: Not Found",
+                  "method": "GET",
+                  "offset": 0,
+                  "started_utc": "2026-12-12T16:36:39.552060+00:00",
+                  "status": "failed"
+                }
+              ],
+              "file_name": "NPPES_Data_Dissemination_October_2017.zip",
+              "source_address": "http://download.cms.gov:80/nppes/NPPES_Data_Dissemination_October_2017.zip"
+            }
+          }
+        },
+        "2017-11": {
+          "http://download.cms.gov:80/nppes/NPPES_Data_Dissemination_November_2017.zip": {
+            "reason": "Finite original access attempts failed: months/2017-11/originals/33e3240826cc4009/transfer.json",
+            "recorded_utc": "2026-12-12T16:36:41.135901+00:00",
+            "candidate": {
+              "month": "2017-11",
+              "address": "http://download.cms.gov:80/nppes/NPPES_Data_Dissemination_November_2017.zip",
+              "listing_address": "https://web.archive.org/web/20171211074028id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+              "kind": "CMS original"
+            },
+            "transfer": {
+              "attempts": [
+                {
+                  "ended_utc": "2026-12-12T16:36:41.132064+00:00",
+                  "error": "HTTPError",
+                  "http_status": 404,
+                  "message": "HTTP Error 404: Not Found",
+                  "method": "GET",
+                  "offset": 0,
+                  "started_utc": "2026-12-12T16:36:40.061626+00:00",
+                  "status": "failed"
+                }
+              ],
+              "file_name": "NPPES_Data_Dissemination_November_2017.zip",
+              "source_address": "http://download.cms.gov:80/nppes/NPPES_Data_Dissemination_November_2017.zip"
+            }
+          }
+        },
+        "2018-01": {
+          "http://download.cms.gov:80/nppes/NPPES_Data_Dissemination_January_2018.zip": {
+            "reason": "Finite original access attempts failed: months/2018-01/originals/2493d3d69c5d7a51/transfer.json",
+            "recorded_utc": "2026-12-12T16:36:43.377127+00:00",
+            "candidate": {
+              "month": "2018-01",
+              "address": "http://download.cms.gov:80/nppes/NPPES_Data_Dissemination_January_2018.zip",
+              "listing_address": "https://web.archive.org/web/20180112204925id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+              "kind": "CMS original"
+            },
+            "transfer": {
+              "attempts": [
+                {
+                  "ended_utc": "2026-12-12T16:36:43.373444+00:00",
+                  "error": "HTTPError",
+                  "http_status": 404,
+                  "message": "HTTP Error 404: Not Found",
+                  "method": "GET",
+                  "offset": 0,
+                  "started_utc": "2026-12-12T16:36:41.146189+00:00",
+                  "status": "failed"
+                }
+              ],
+              "file_name": "NPPES_Data_Dissemination_January_2018.zip",
+              "source_address": "http://download.cms.gov:80/nppes/NPPES_Data_Dissemination_January_2018.zip"
+            }
+          }
+        },
+        "2018-02": {
+          "http://download.cms.gov:80/nppes/NPPES_Data_Dissemination_February_2018.zip": {
+            "reason": "Finite original access attempts failed: months/2018-02/originals/ad03354028f6e13f/transfer.json",
+            "recorded_utc": "2026-12-12T16:36:44.542499+00:00",
+            "candidate": {
+              "month": "2018-02",
+              "address": "http://download.cms.gov:80/nppes/NPPES_Data_Dissemination_February_2018.zip",
+              "listing_address": "https://web.archive.org/web/20180301221229id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+              "kind": "CMS original"
+            },
+            "transfer": {
+              "attempts": [
+                {
+                  "ended_utc": "2026-12-12T16:36:44.538327+00:00",
+                  "error": "HTTPError",
+                  "http_status": 404,
+                  "message": "HTTP Error 404: Not Found",
+                  "method": "GET",
+                  "offset": 0,
+                  "started_utc": "2026-12-12T16:36:43.387806+00:00",
+                  "status": "failed"
+                }
+              ],
+              "file_name": "NPPES_Data_Dissemination_February_2018.zip",
+              "source_address": "http://download.cms.gov:80/nppes/NPPES_Data_Dissemination_February_2018.zip"
+            }
+          }
+        },
+        "2018-04": {
+          "http://download.cms.gov/nppes/NPPES_Data_Dissemination_April_2018.zip": {
+            "reason": "Finite original access attempts failed: months/2018-04/originals/9ce44bef918c18b0/transfer.json",
+            "recorded_utc": "2026-12-12T16:36:45.518832+00:00",
+            "candidate": {
+              "month": "2018-04",
+              "address": "http://download.cms.gov/nppes/NPPES_Data_Dissemination_April_2018.zip",
+              "listing_address": "https://web.archive.org/web/20180418031913id_/http://download.cms.gov/nppes/NPI_Files.html",
+              "kind": "CMS original"
+            },
+            "transfer": {
+              "attempts": [
+                {
+                  "ended_utc": "2026-12-12T16:36:45.515166+00:00",
+                  "error": "HTTPError",
+                  "http_status": 404,
+                  "message": "HTTP Error 404: Not Found",
+                  "method": "GET",
+                  "offset": 0,
+                  "started_utc": "2026-12-12T16:36:44.552703+00:00",
+                  "status": "failed"
+                }
+              ],
+              "file_name": "NPPES_Data_Dissemination_April_2018.zip",
+              "source_address": "http://download.cms.gov/nppes/NPPES_Data_Dissemination_April_2018.zip"
+            }
+          },
+          "http://download.cms.gov:80/nppes/NPPES_Data_Dissemination_April_2018.zip": {
+            "reason": "Finite original access attempts failed: months/2018-04/originals/f4eea2135b3874d1/transfer.json",
+            "recorded_utc": "2026-12-12T16:36:45.569578+00:00",
+            "candidate": {
+              "month": "2018-04",
+              "address": "http://download.cms.gov:80/nppes/NPPES_Data_Dissemination_April_2018.zip",
+              "listing_address": "https://web.archive.org/web/20180511190829id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+              "kind": "CMS original"
+            },
+            "transfer": {
+              "attempts": [
+                {
+                  "ended_utc": "2026-12-12T16:36:45.565879+00:00",
+                  "error": "HTTPError",
+                  "http_status": 404,
+                  "message": "HTTP Error 404: Not Found",
+                  "method": "GET",
+                  "offset": 0,
+                  "started_utc": "2026-12-12T16:36:45.527676+00:00",
+                  "status": "failed"
+                }
+              ],
+              "file_name": "NPPES_Data_Dissemination_April_2018.zip",
+              "source_address": "http://download.cms.gov:80/nppes/NPPES_Data_Dissemination_April_2018.zip"
+            }
+          }
+        },
+        "2018-05": {
+          "http://download.cms.gov:80/nppes/NPPES_Data_Dissemination_May_2018.zip": {
+            "reason": "Finite original access attempts failed: months/2018-05/originals/d216495a66415116/transfer.json",
+            "recorded_utc": "2026-12-12T16:36:46.496854+00:00",
+            "candidate": {
+              "month": "2018-05",
+              "address": "http://download.cms.gov:80/nppes/NPPES_Data_Dissemination_May_2018.zip",
+              "listing_address": "https://web.archive.org/web/20180603060856id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+              "kind": "CMS original"
+            },
+            "transfer": {
+              "attempts": [
+                {
+                  "ended_utc": "2026-12-12T16:36:46.492708+00:00",
+                  "error": "HTTPError",
+                  "http_status": 404,
+                  "message": "HTTP Error 404: Not Found",
+                  "method": "GET",
+                  "offset": 0,
+                  "started_utc": "2026-12-12T16:36:45.579848+00:00",
+                  "status": "failed"
+                }
+              ],
+              "file_name": "NPPES_Data_Dissemination_May_2018.zip",
+              "source_address": "http://download.cms.gov:80/nppes/NPPES_Data_Dissemination_May_2018.zip"
+            }
+          }
+        },
+        "2018-07": {
+          "http://download.cms.gov:80/nppes/NPPES_Data_Dissemination_July_2018.zip": {
+            "reason": "Finite original access attempts failed: months/2018-07/originals/51556c5aac25e1fa/transfer.json",
+            "recorded_utc": "2026-12-12T16:36:46.991725+00:00",
+            "candidate": {
+              "month": "2018-07",
+              "address": "http://download.cms.gov:80/nppes/NPPES_Data_Dissemination_July_2018.zip",
+              "listing_address": "https://web.archive.org/web/20180718225632id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+              "kind": "CMS original"
+            },
+            "transfer": {
+              "attempts": [
+                {
+                  "ended_utc": "2026-12-12T16:36:46.984148+00:00",
+                  "error": "HTTPError",
+                  "http_status": 404,
+                  "message": "HTTP Error 404: Not Found",
+                  "method": "GET",
+                  "offset": 0,
+                  "started_utc": "2026-12-12T16:36:46.506874+00:00",
+                  "status": "failed"
+                }
+              ],
+              "file_name": "NPPES_Data_Dissemination_July_2018.zip",
+              "source_address": "http://download.cms.gov:80/nppes/NPPES_Data_Dissemination_July_2018.zip"
+            }
+          }
+        },
+        "2018-09": {
+          "http://download.cms.gov:80/nppes/NPPES_Data_Dissemination_September_2018.zip": {
+            "reason": "Finite original access attempts failed: months/2018-09/originals/009cd8ff98347224/transfer.json",
+            "recorded_utc": "2026-12-12T16:36:48.450558+00:00",
+            "candidate": {
+              "month": "2018-09",
+              "address": "http://download.cms.gov:80/nppes/NPPES_Data_Dissemination_September_2018.zip",
+              "listing_address": "https://web.archive.org/web/20180922021555id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+              "kind": "CMS original"
+            },
+            "transfer": {
+              "attempts": [
+                {
+                  "ended_utc": "2026-12-12T16:36:48.443344+00:00",
+                  "error": "HTTPError",
+                  "http_status": 404,
+                  "message": "HTTP Error 404: Not Found",
+                  "method": "GET",
+                  "offset": 0,
+                  "started_utc": "2026-12-12T16:36:47.003557+00:00",
+                  "status": "failed"
+                }
+              ],
+              "file_name": "NPPES_Data_Dissemination_September_2018.zip",
+              "source_address": "http://download.cms.gov:80/nppes/NPPES_Data_Dissemination_September_2018.zip"
+            }
+          }
+        },
+        "2018-10": {
+          "http://download.cms.gov:80/nppes/NPPES_Data_Dissemination_October_2018.zip": {
+            "reason": "Finite original access attempts failed: months/2018-10/originals/1b0fef71cf563be6/transfer.json",
+            "recorded_utc": "2026-12-12T16:36:48.892141+00:00",
+            "candidate": {
+              "month": "2018-10",
+              "address": "http://download.cms.gov:80/nppes/NPPES_Data_Dissemination_October_2018.zip",
+              "listing_address": "https://web.archive.org/web/20181012142143id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+              "kind": "CMS original"
+            },
+            "transfer": {
+              "attempts": [
+                {
+                  "ended_utc": "2026-12-12T16:36:48.887275+00:00",
+                  "error": "HTTPError",
+                  "http_status": 404,
+                  "message": "HTTP Error 404: Not Found",
+                  "method": "GET",
+                  "offset": 0,
+                  "started_utc": "2026-12-12T16:36:48.460249+00:00",
+                  "status": "failed"
+                }
+              ],
+              "file_name": "NPPES_Data_Dissemination_October_2018.zip",
+              "source_address": "http://download.cms.gov:80/nppes/NPPES_Data_Dissemination_October_2018.zip"
+            }
+          }
+        },
+        "2018-11": {
+          "http://download.cms.gov:80/nppes/NPPES_Data_Dissemination_November_2018.zip": {
+            "reason": "Finite original access attempts failed: months/2018-11/originals/1e202684108ae1ed/transfer.json",
+            "recorded_utc": "2026-12-12T16:36:49.707642+00:00",
+            "candidate": {
+              "month": "2018-11",
+              "address": "http://download.cms.gov:80/nppes/NPPES_Data_Dissemination_November_2018.zip",
+              "listing_address": "https://web.archive.org/web/20181119131813id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+              "kind": "CMS original"
+            },
+            "transfer": {
+              "attempts": [
+                {
+                  "ended_utc": "2026-12-12T16:36:49.703800+00:00",
+                  "error": "HTTPError",
+                  "http_status": 404,
+                  "message": "HTTP Error 404: Not Found",
+                  "method": "GET",
+                  "offset": 0,
+                  "started_utc": "2026-12-12T16:36:48.903220+00:00",
+                  "status": "failed"
+                }
+              ],
+              "file_name": "NPPES_Data_Dissemination_November_2018.zip",
+              "source_address": "http://download.cms.gov:80/nppes/NPPES_Data_Dissemination_November_2018.zip"
+            }
+          }
+        },
+        "2018-12": {
+          "http://download.cms.gov/nppes/NPPES_Data_Dissemination_December_2018.zip": {
+            "reason": "Finite original access attempts failed: months/2018-12/originals/3c5b6a3058f514e7/transfer.json",
+            "recorded_utc": "2026-12-12T16:36:50.912713+00:00",
+            "candidate": {
+              "month": "2018-12",
+              "address": "http://download.cms.gov/nppes/NPPES_Data_Dissemination_December_2018.zip",
+              "listing_address": "https://web.archive.org/web/20181212182542id_/http://download.cms.gov/nppes/NPI_Files.html",
+              "kind": "CMS original"
+            },
+            "transfer": {
+              "attempts": [
+                {
+                  "ended_utc": "2026-12-12T16:36:50.908030+00:00",
+                  "error": "HTTPError",
+                  "http_status": 404,
+                  "message": "HTTP Error 404: Not Found",
+                  "method": "GET",
+                  "offset": 0,
+                  "started_utc": "2026-12-12T16:36:49.717746+00:00",
+                  "status": "failed"
+                }
+              ],
+              "file_name": "NPPES_Data_Dissemination_December_2018.zip",
+              "source_address": "http://download.cms.gov/nppes/NPPES_Data_Dissemination_December_2018.zip"
+            }
+          },
+          "http://download.cms.gov:80/nppes/NPPES_Data_Dissemination_December_2018.zip": {
+            "reason": "Finite original access attempts failed: months/2018-12/originals/7c1276799ede86a4/transfer.json",
+            "recorded_utc": "2026-12-12T16:36:50.972557+00:00",
+            "candidate": {
+              "month": "2018-12",
+              "address": "http://download.cms.gov:80/nppes/NPPES_Data_Dissemination_December_2018.zip",
+              "listing_address": "https://web.archive.org/web/20190107165222id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+              "kind": "CMS original"
+            },
+            "transfer": {
+              "attempts": [
+                {
+                  "ended_utc": "2026-12-12T16:36:50.968587+00:00",
+                  "error": "HTTPError",
+                  "http_status": 404,
+                  "message": "HTTP Error 404: Not Found",
+                  "method": "GET",
+                  "offset": 0,
+                  "started_utc": "2026-12-12T16:36:50.929904+00:00",
+                  "status": "failed"
+                }
+              ],
+              "file_name": "NPPES_Data_Dissemination_December_2018.zip",
+              "source_address": "http://download.cms.gov:80/nppes/NPPES_Data_Dissemination_December_2018.zip"
+            }
+          }
+        },
+        "2019-02": {
+          "http://download.cms.gov:80/nppes/NPPES_Data_Dissemination_February_2019.zip": {
+            "reason": "Finite original access attempts failed: months/2019-02/originals/771b227ea134c7cd/transfer.json",
+            "recorded_utc": "2026-12-12T16:36:51.400988+00:00",
+            "candidate": {
+              "month": "2019-02",
+              "address": "http://download.cms.gov:80/nppes/NPPES_Data_Dissemination_February_2019.zip",
+              "listing_address": "https://web.archive.org/web/20190216100840id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+              "kind": "CMS original"
+            },
+            "transfer": {
+              "attempts": [
+                {
+                  "ended_utc": "2026-12-12T16:36:51.396827+00:00",
+                  "error": "HTTPError",
+                  "http_status": 404,
+                  "message": "HTTP Error 404: Not Found",
+                  "method": "GET",
+                  "offset": 0,
+                  "started_utc": "2026-12-12T16:36:50.982641+00:00",
+                  "status": "failed"
+                }
+              ],
+              "file_name": "NPPES_Data_Dissemination_February_2019.zip",
+              "source_address": "http://download.cms.gov:80/nppes/NPPES_Data_Dissemination_February_2019.zip"
+            }
+          }
+        },
+        "2019-04": {
+          "http://download.cms.gov:80/nppes/NPPES_Data_Dissemination_April_2019.zip": {
+            "reason": "Finite original access attempts failed: months/2019-04/originals/a1d33c3552e628cb/transfer.json",
+            "recorded_utc": "2026-12-12T16:36:52.789265+00:00",
+            "candidate": {
+              "month": "2019-04",
+              "address": "http://download.cms.gov:80/nppes/NPPES_Data_Dissemination_April_2019.zip",
+              "listing_address": "https://web.archive.org/web/20190419171339id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+              "kind": "CMS original"
+            },
+            "transfer": {
+              "attempts": [
+                {
+                  "ended_utc": "2026-12-12T16:36:52.781953+00:00",
+                  "error": "HTTPError",
+                  "http_status": 404,
+                  "message": "HTTP Error 404: Not Found",
+                  "method": "GET",
+                  "offset": 0,
+                  "started_utc": "2026-12-12T16:36:51.411607+00:00",
+                  "status": "failed"
+                }
+              ],
+              "file_name": "NPPES_Data_Dissemination_April_2019.zip",
+              "source_address": "http://download.cms.gov:80/nppes/NPPES_Data_Dissemination_April_2019.zip"
+            }
+          }
+        },
+        "2019-05": {
+          "http://download.cms.gov/nppes/NPPES_Data_Dissemination_May_2019.zip": {
+            "reason": "Finite original access attempts failed: months/2019-05/originals/1f0b5efa84aa41f5/transfer.json",
+            "recorded_utc": "2026-12-12T16:36:53.388832+00:00",
+            "candidate": {
+              "month": "2019-05",
+              "address": "http://download.cms.gov/nppes/NPPES_Data_Dissemination_May_2019.zip",
+              "listing_address": "https://web.archive.org/web/20190601152910id_/http://download.cms.gov/nppes/NPI_Files.html",
+              "kind": "CMS original"
+            },
+            "transfer": {
+              "attempts": [
+                {
+                  "ended_utc": "2026-12-12T16:36:53.384873+00:00",
+                  "error": "HTTPError",
+                  "http_status": 404,
+                  "message": "HTTP Error 404: Not Found",
+                  "method": "GET",
+                  "offset": 0,
+                  "started_utc": "2026-12-12T16:36:52.807784+00:00",
+                  "status": "failed"
+                }
+              ],
+              "file_name": "NPPES_Data_Dissemination_May_2019.zip",
+              "source_address": "http://download.cms.gov/nppes/NPPES_Data_Dissemination_May_2019.zip"
+            }
+          }
+        },
+        "2019-07": {
+          "http://download.cms.gov/nppes/NPPES_Data_Dissemination_July_2019.zip": {
+            "reason": "Finite original access attempts failed: months/2019-07/originals/938cd0ce4b3f24e0/transfer.json",
+            "recorded_utc": "2026-12-12T16:36:54.397556+00:00",
+            "candidate": {
+              "month": "2019-07",
+              "address": "http://download.cms.gov/nppes/NPPES_Data_Dissemination_July_2019.zip",
+              "listing_address": "https://web.archive.org/web/20190715154057id_/http://download.cms.gov/nppes/NPI_Files.html",
+              "kind": "CMS original"
+            },
+            "transfer": {
+              "attempts": [
+                {
+                  "ended_utc": "2026-12-12T16:36:54.393123+00:00",
+                  "error": "HTTPError",
+                  "http_status": 404,
+                  "message": "HTTP Error 404: Not Found",
+                  "method": "GET",
+                  "offset": 0,
+                  "started_utc": "2026-12-12T16:36:53.398680+00:00",
+                  "status": "failed"
+                }
+              ],
+              "file_name": "NPPES_Data_Dissemination_July_2019.zip",
+              "source_address": "http://download.cms.gov/nppes/NPPES_Data_Dissemination_July_2019.zip"
+            }
+          }
+        },
+        "2019-08": {
+          "http://download.cms.gov/nppes/NPPES_Data_Dissemination_August_2019.zip": {
+            "reason": "Finite original access attempts failed: months/2019-08/originals/6c1f0703e7c70520/transfer.json",
+            "recorded_utc": "2026-12-12T16:36:54.898015+00:00",
+            "candidate": {
+              "month": "2019-08",
+              "address": "http://download.cms.gov/nppes/NPPES_Data_Dissemination_August_2019.zip",
+              "listing_address": "https://web.archive.org/web/20190903174933id_/http://download.cms.gov/nppes/NPI_Files.html",
+              "kind": "CMS original"
+            },
+            "transfer": {
+              "attempts": [
+                {
+                  "ended_utc": "2026-12-12T16:36:54.893785+00:00",
+                  "error": "HTTPError",
+                  "http_status": 404,
+                  "message": "HTTP Error 404: Not Found",
+                  "method": "GET",
+                  "offset": 0,
+                  "started_utc": "2026-12-12T16:36:54.407890+00:00",
+                  "status": "failed"
+                }
+              ],
+              "file_name": "NPPES_Data_Dissemination_August_2019.zip",
+              "source_address": "http://download.cms.gov/nppes/NPPES_Data_Dissemination_August_2019.zip"
+            }
+          }
+        },
+        "2019-09": {
+          "http://download.cms.gov/nppes/NPPES_Data_Dissemination_September_2019.zip": {
+            "reason": "Finite original access attempts failed: months/2019-09/originals/9c097df6c9d813c9/transfer.json",
+            "recorded_utc": "2026-12-12T16:36:56.462396+00:00",
+            "candidate": {
+              "month": "2019-09",
+              "address": "http://download.cms.gov/nppes/NPPES_Data_Dissemination_September_2019.zip",
+              "listing_address": "https://web.archive.org/web/20191001213425id_/http://download.cms.gov/nppes/NPI_Files.html",
+              "kind": "CMS original"
+            },
+            "transfer": {
+              "attempts": [
+                {
+                  "ended_utc": "2026-12-12T16:36:56.458261+00:00",
+                  "error": "HTTPError",
+                  "http_status": 404,
+                  "message": "HTTP Error 404: Not Found",
+                  "method": "GET",
+                  "offset": 0,
+                  "started_utc": "2026-12-12T16:36:54.908747+00:00",
+                  "status": "failed"
+                }
+              ],
+              "file_name": "NPPES_Data_Dissemination_September_2019.zip",
+              "source_address": "http://download.cms.gov/nppes/NPPES_Data_Dissemination_September_2019.zip"
+            }
+          }
+        },
+        "2019-10": {
+          "http://download.cms.gov:80/nppes/NPPES_Data_Dissemination_October_2019.zip": {
+            "reason": "Finite original access attempts failed: months/2019-10/originals/6538160f66a5e690/transfer.json",
+            "recorded_utc": "2026-12-12T16:36:57.268711+00:00",
+            "candidate": {
+              "month": "2019-10",
+              "address": "http://download.cms.gov:80/nppes/NPPES_Data_Dissemination_October_2019.zip",
+              "listing_address": "https://web.archive.org/web/20191108081956id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+              "kind": "CMS original"
+            },
+            "transfer": {
+              "attempts": [
+                {
+                  "ended_utc": "2026-12-12T16:36:57.264321+00:00",
+                  "error": "HTTPError",
+                  "http_status": 404,
+                  "message": "HTTP Error 404: Not Found",
+                  "method": "GET",
+                  "offset": 0,
+                  "started_utc": "2026-12-12T16:36:56.473996+00:00",
+                  "status": "failed"
+                }
+              ],
+              "file_name": "NPPES_Data_Dissemination_October_2019.zip",
+              "source_address": "http://download.cms.gov:80/nppes/NPPES_Data_Dissemination_October_2019.zip"
+            }
+          }
+        },
+        "2019-12": {
+          "http://download.cms.gov:80/nppes/NPPES_Data_Dissemination_December_2019.zip": {
+            "reason": "Finite original access attempts failed: months/2019-12/originals/78b9603988528478/transfer.json",
+            "recorded_utc": "2026-12-12T16:36:58.289987+00:00",
+            "candidate": {
+              "month": "2019-12",
+              "address": "http://download.cms.gov:80/nppes/NPPES_Data_Dissemination_December_2019.zip",
+              "listing_address": "https://web.archive.org/web/20191215084036id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+              "kind": "CMS original"
+            },
+            "transfer": {
+              "attempts": [
+                {
+                  "ended_utc": "2026-12-12T16:36:58.285844+00:00",
+                  "error": "HTTPError",
+                  "http_status": 404,
+                  "message": "HTTP Error 404: Not Found",
+                  "method": "GET",
+                  "offset": 0,
+                  "started_utc": "2026-12-12T16:36:57.284349+00:00",
+                  "status": "failed"
+                }
+              ],
+              "file_name": "NPPES_Data_Dissemination_December_2019.zip",
+              "source_address": "http://download.cms.gov:80/nppes/NPPES_Data_Dissemination_December_2019.zip"
+            }
+          }
+        },
+        "2020-02": {
+          "http://download.cms.gov:80/nppes/NPPES_Data_Dissemination_February_2020.zip": {
+            "reason": "Finite original access attempts failed: months/2020-02/originals/f5583539d05bd722/transfer.json",
+            "recorded_utc": "2026-12-12T16:36:59.092623+00:00",
+            "candidate": {
+              "month": "2020-02",
+              "address": "http://download.cms.gov:80/nppes/NPPES_Data_Dissemination_February_2020.zip",
+              "listing_address": "https://web.archive.org/web/20200214024942id_/http://download.cms.gov:80/nppes/NPI_Files.html",
+              "kind": "CMS original"
+            },
+            "transfer": {
+              "attempts": [
+                {
+                  "ended_utc": "2026-12-12T16:36:59.088312+00:00",
+                  "error": "HTTPError",
+                  "http_status": 404,
+                  "message": "HTTP Error 404: Not Found",
+                  "method": "GET",
+                  "offset": 0,
+                  "started_utc": "2026-12-12T16:36:58.299726+00:00",
+                  "status": "failed"
+                }
+              ],
+              "file_name": "NPPES_Data_Dissemination_February_2020.zip",
+              "source_address": "http://download.cms.gov:80/nppes/NPPES_Data_Dissemination_February_2020.zip"
+            }
+          }
+        },
+        "2020-04": {
+          "https://download.cms.gov/nppes/NPPES_Data_Dissemination_April_2020.zip": {
+            "reason": "Finite original access attempts failed: months/2020-04/originals/092752c0dff85add/transfer.json",
+            "recorded_utc": "2026-12-12T16:36:59.969962+00:00",
+            "candidate": {
+              "month": "2020-04",
+              "address": "https://download.cms.gov/nppes/NPPES_Data_Dissemination_April_2020.zip",
+              "listing_address": "https://web.archive.org/web/20200420035457id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "kind": "CMS original"
+            },
+            "transfer": {
+              "attempts": [
+                {
+                  "ended_utc": "2026-12-12T16:36:59.965999+00:00",
+                  "error": "HTTPError",
+                  "http_status": 404,
+                  "message": "HTTP Error 404: Not Found",
+                  "method": "GET",
+                  "offset": 0,
+                  "started_utc": "2026-12-12T16:36:59.103699+00:00",
+                  "status": "failed"
+                }
+              ],
+              "file_name": "NPPES_Data_Dissemination_April_2020.zip",
+              "source_address": "https://download.cms.gov/nppes/NPPES_Data_Dissemination_April_2020.zip"
+            }
+          }
+        },
+        "2020-05": {
+          "https://download.cms.gov/nppes/NPPES_Data_Dissemination_May_2020.zip": {
+            "reason": "Finite original access attempts failed: months/2020-05/originals/f86bca1077099c0d/transfer.json",
+            "recorded_utc": "2026-12-12T16:37:00.700152+00:00",
+            "candidate": {
+              "month": "2020-05",
+              "address": "https://download.cms.gov/nppes/NPPES_Data_Dissemination_May_2020.zip",
+              "listing_address": "https://web.archive.org/web/20200521041950id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "kind": "CMS original"
+            },
+            "transfer": {
+              "attempts": [
+                {
+                  "ended_utc": "2026-12-12T16:37:00.695796+00:00",
+                  "error": "HTTPError",
+                  "http_status": 404,
+                  "message": "HTTP Error 404: Not Found",
+                  "method": "GET",
+                  "offset": 0,
+                  "started_utc": "2026-12-12T16:36:59.980361+00:00",
+                  "status": "failed"
+                }
+              ],
+              "file_name": "NPPES_Data_Dissemination_May_2020.zip",
+              "source_address": "https://download.cms.gov/nppes/NPPES_Data_Dissemination_May_2020.zip"
+            }
+          }
+        },
+        "2020-09": {
+          "https://download.cms.gov/nppes/NPPES_Data_Dissemination_September_2020.zip": {
+            "reason": "Finite original access attempts failed: months/2020-09/originals/46381ab5b142463a/transfer.json",
+            "recorded_utc": "2026-12-12T16:37:01.171102+00:00",
+            "candidate": {
+              "month": "2020-09",
+              "address": "https://download.cms.gov/nppes/NPPES_Data_Dissemination_September_2020.zip",
+              "listing_address": "https://web.archive.org/web/20200926081638id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "kind": "CMS original"
+            },
+            "transfer": {
+              "attempts": [
+                {
+                  "ended_utc": "2026-12-12T16:37:01.165763+00:00",
+                  "error": "HTTPError",
+                  "http_status": 404,
+                  "message": "HTTP Error 404: Not Found",
+                  "method": "GET",
+                  "offset": 0,
+                  "started_utc": "2026-12-12T16:37:00.712182+00:00",
+                  "status": "failed"
+                }
+              ],
+              "file_name": "NPPES_Data_Dissemination_September_2020.zip",
+              "source_address": "https://download.cms.gov/nppes/NPPES_Data_Dissemination_September_2020.zip"
+            }
+          }
+        },
+        "2020-11": {
+          "https://download.cms.gov/nppes/NPPES_Data_Dissemination_November_2020.zip": {
+            "reason": "Finite original access attempts failed: months/2020-11/originals/afde274c67753b56/transfer.json",
+            "recorded_utc": "2026-12-12T16:37:02.088657+00:00",
+            "candidate": {
+              "month": "2020-11",
+              "address": "https://download.cms.gov/nppes/NPPES_Data_Dissemination_November_2020.zip",
+              "listing_address": "https://web.archive.org/web/20201111230013id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "kind": "CMS original"
+            },
+            "transfer": {
+              "attempts": [
+                {
+                  "ended_utc": "2026-12-12T16:37:02.080927+00:00",
+                  "error": "HTTPError",
+                  "http_status": 404,
+                  "message": "HTTP Error 404: Not Found",
+                  "method": "GET",
+                  "offset": 0,
+                  "started_utc": "2026-12-12T16:37:01.183937+00:00",
+                  "status": "failed"
+                }
+              ],
+              "file_name": "NPPES_Data_Dissemination_November_2020.zip",
+              "source_address": "https://download.cms.gov/nppes/NPPES_Data_Dissemination_November_2020.zip"
+            }
+          }
+        },
+        "2020-12": {
+          "https://download.cms.gov/nppes/NPPES_Data_Dissemination_December_2020.zip": {
+            "reason": "Finite original access attempts failed: months/2020-12/originals/de910ca05fac98f3/transfer.json",
+            "recorded_utc": "2026-12-12T16:37:02.489367+00:00",
+            "candidate": {
+              "month": "2020-12",
+              "address": "https://download.cms.gov/nppes/NPPES_Data_Dissemination_December_2020.zip",
+              "listing_address": "https://web.archive.org/web/20201223013046id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "kind": "CMS original"
+            },
+            "transfer": {
+              "attempts": [
+                {
+                  "ended_utc": "2026-12-12T16:37:02.484526+00:00",
+                  "error": "HTTPError",
+                  "http_status": 404,
+                  "message": "HTTP Error 404: Not Found",
+                  "method": "GET",
+                  "offset": 0,
+                  "started_utc": "2026-12-12T16:37:02.101179+00:00",
+                  "status": "failed"
+                }
+              ],
+              "file_name": "NPPES_Data_Dissemination_December_2020.zip",
+              "source_address": "https://download.cms.gov/nppes/NPPES_Data_Dissemination_December_2020.zip"
+            }
+          }
+        },
+        "2021-02": {
+          "https://download.cms.gov/nppes/NPPES_Data_Dissemination_February_2021.zip": {
+            "reason": "Finite original access attempts failed: months/2021-02/originals/9f9a54c11452b46f/transfer.json",
+            "recorded_utc": "2026-12-12T16:37:02.951290+00:00",
+            "candidate": {
+              "month": "2021-02",
+              "address": "https://download.cms.gov/nppes/NPPES_Data_Dissemination_February_2021.zip",
+              "listing_address": "https://web.archive.org/web/20210228003242id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "kind": "CMS original"
+            },
+            "transfer": {
+              "attempts": [
+                {
+                  "ended_utc": "2026-12-12T16:37:02.947606+00:00",
+                  "error": "HTTPError",
+                  "http_status": 404,
+                  "message": "HTTP Error 404: Not Found",
+                  "method": "GET",
+                  "offset": 0,
+                  "started_utc": "2026-12-12T16:37:02.501890+00:00",
+                  "status": "failed"
+                }
+              ],
+              "file_name": "NPPES_Data_Dissemination_February_2021.zip",
+              "source_address": "https://download.cms.gov/nppes/NPPES_Data_Dissemination_February_2021.zip"
+            }
+          }
+        },
+        "2021-03": {
+          "https://download.cms.gov/nppes/NPPES_Data_Dissemination_March_2021.zip": {
+            "reason": "Finite original access attempts failed: months/2021-03/originals/dedc7837b5c978e3/transfer.json",
+            "recorded_utc": "2026-12-12T16:37:03.457805+00:00",
+            "candidate": {
+              "month": "2021-03",
+              "address": "https://download.cms.gov/nppes/NPPES_Data_Dissemination_March_2021.zip",
+              "listing_address": "https://web.archive.org/web/20210312023204id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "kind": "CMS original"
+            },
+            "transfer": {
+              "attempts": [
+                {
+                  "ended_utc": "2026-12-12T16:37:03.453614+00:00",
+                  "error": "HTTPError",
+                  "http_status": 404,
+                  "message": "HTTP Error 404: Not Found",
+                  "method": "GET",
+                  "offset": 0,
+                  "started_utc": "2026-12-12T16:37:02.963714+00:00",
+                  "status": "failed"
+                }
+              ],
+              "file_name": "NPPES_Data_Dissemination_March_2021.zip",
+              "source_address": "https://download.cms.gov/nppes/NPPES_Data_Dissemination_March_2021.zip"
+            }
+          }
+        },
+        "2021-04": {
+          "https://download.cms.gov/nppes/NPPES_Data_Dissemination_April_2021.zip": {
+            "reason": "Finite original access attempts failed: months/2021-04/originals/ca74758d1d7e30c6/transfer.json",
+            "recorded_utc": "2026-12-12T16:37:03.896869+00:00",
+            "candidate": {
+              "month": "2021-04",
+              "address": "https://download.cms.gov/nppes/NPPES_Data_Dissemination_April_2021.zip",
+              "listing_address": "https://web.archive.org/web/20210423144458id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "kind": "CMS original"
+            },
+            "transfer": {
+              "attempts": [
+                {
+                  "ended_utc": "2026-12-12T16:37:03.892812+00:00",
+                  "error": "HTTPError",
+                  "http_status": 404,
+                  "message": "HTTP Error 404: Not Found",
+                  "method": "GET",
+                  "offset": 0,
+                  "started_utc": "2026-12-12T16:37:03.469025+00:00",
+                  "status": "failed"
+                }
+              ],
+              "file_name": "NPPES_Data_Dissemination_April_2021.zip",
+              "source_address": "https://download.cms.gov/nppes/NPPES_Data_Dissemination_April_2021.zip"
+            }
+          }
+        },
+        "2021-05": {
+          "https://download.cms.gov/nppes/NPPES_Data_Dissemination_May_2021.zip": {
+            "reason": "Finite original access attempts failed: months/2021-05/originals/00f1136a6e11623e/transfer.json",
+            "recorded_utc": "2026-12-12T16:37:04.288207+00:00",
+            "candidate": {
+              "month": "2021-05",
+              "address": "https://download.cms.gov/nppes/NPPES_Data_Dissemination_May_2021.zip",
+              "listing_address": "https://web.archive.org/web/20210602145825id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "kind": "CMS original"
+            },
+            "transfer": {
+              "attempts": [
+                {
+                  "ended_utc": "2026-12-12T16:37:04.283142+00:00",
+                  "error": "HTTPError",
+                  "http_status": 404,
+                  "message": "HTTP Error 404: Not Found",
+                  "method": "GET",
+                  "offset": 0,
+                  "started_utc": "2026-12-12T16:37:03.907592+00:00",
+                  "status": "failed"
+                }
+              ],
+              "file_name": "NPPES_Data_Dissemination_May_2021.zip",
+              "source_address": "https://download.cms.gov/nppes/NPPES_Data_Dissemination_May_2021.zip"
+            }
+          }
+        },
+        "2021-06": {
+          "https://download.cms.gov/nppes/NPPES_Data_Dissemination_June_2021.zip": {
+            "reason": "Finite original access attempts failed: months/2021-06/originals/a5bcb427e1e9b4f5/transfer.json",
+            "recorded_utc": "2026-12-12T16:37:04.671536+00:00",
+            "candidate": {
+              "month": "2021-06",
+              "address": "https://download.cms.gov/nppes/NPPES_Data_Dissemination_June_2021.zip",
+              "listing_address": "https://web.archive.org/web/20210702160351id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "kind": "CMS original"
+            },
+            "transfer": {
+              "attempts": [
+                {
+                  "ended_utc": "2026-12-12T16:37:04.668038+00:00",
+                  "error": "HTTPError",
+                  "http_status": 404,
+                  "message": "HTTP Error 404: Not Found",
+                  "method": "GET",
+                  "offset": 0,
+                  "started_utc": "2026-12-12T16:37:04.300573+00:00",
+                  "status": "failed"
+                }
+              ],
+              "file_name": "NPPES_Data_Dissemination_June_2021.zip",
+              "source_address": "https://download.cms.gov/nppes/NPPES_Data_Dissemination_June_2021.zip"
+            }
+          }
+        },
+        "2021-07": {
+          "https://download.cms.gov/nppes/NPPES_Data_Dissemination_July_2021.zip": {
+            "reason": "Finite original access attempts failed: months/2021-07/originals/c3835a4152b449cb/transfer.json",
+            "recorded_utc": "2026-12-12T16:37:05.866902+00:00",
+            "candidate": {
+              "month": "2021-07",
+              "address": "https://download.cms.gov/nppes/NPPES_Data_Dissemination_July_2021.zip",
+              "listing_address": "https://web.archive.org/web/20210803193629id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "kind": "CMS original"
+            },
+            "transfer": {
+              "attempts": [
+                {
+                  "ended_utc": "2026-12-12T16:37:05.862841+00:00",
+                  "error": "HTTPError",
+                  "http_status": 404,
+                  "message": "HTTP Error 404: Not Found",
+                  "method": "GET",
+                  "offset": 0,
+                  "started_utc": "2026-12-12T16:37:04.681763+00:00",
+                  "status": "failed"
+                }
+              ],
+              "file_name": "NPPES_Data_Dissemination_July_2021.zip",
+              "source_address": "https://download.cms.gov/nppes/NPPES_Data_Dissemination_July_2021.zip"
+            }
+          }
+        },
+        "2021-09": {
+          "https://download.cms.gov/nppes/NPPES_Data_Dissemination_September_2021.zip": {
+            "reason": "Finite original access attempts failed: months/2021-09/originals/73d9f8bbab4a33c5/transfer.json",
+            "recorded_utc": "2026-12-12T16:37:06.633908+00:00",
+            "candidate": {
+              "month": "2021-09",
+              "address": "https://download.cms.gov/nppes/NPPES_Data_Dissemination_September_2021.zip",
+              "listing_address": "https://web.archive.org/web/20211018012308id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "kind": "CMS original"
+            },
+            "transfer": {
+              "attempts": [
+                {
+                  "ended_utc": "2026-12-12T16:37:06.629378+00:00",
+                  "error": "HTTPError",
+                  "http_status": 404,
+                  "message": "HTTP Error 404: Not Found",
+                  "method": "GET",
+                  "offset": 0,
+                  "started_utc": "2026-12-12T16:37:05.881030+00:00",
+                  "status": "failed"
+                }
+              ],
+              "file_name": "NPPES_Data_Dissemination_September_2021.zip",
+              "source_address": "https://download.cms.gov/nppes/NPPES_Data_Dissemination_September_2021.zip"
+            }
+          }
+        },
+        "2021-11": {
+          "https://download.cms.gov/nppes/NPPES_Data_Dissemination_November_2021.zip": {
+            "reason": "Finite original access attempts failed: months/2021-11/originals/702180545f3a99de/transfer.json",
+            "recorded_utc": "2026-12-12T16:37:07.020456+00:00",
+            "candidate": {
+              "month": "2021-11",
+              "address": "https://download.cms.gov/nppes/NPPES_Data_Dissemination_November_2021.zip",
+              "listing_address": "https://web.archive.org/web/20211203130122id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "kind": "CMS original"
+            },
+            "transfer": {
+              "attempts": [
+                {
+                  "ended_utc": "2026-12-12T16:37:07.016185+00:00",
+                  "error": "HTTPError",
+                  "http_status": 404,
+                  "message": "HTTP Error 404: Not Found",
+                  "method": "GET",
+                  "offset": 0,
+                  "started_utc": "2026-12-12T16:37:06.646016+00:00",
+                  "status": "failed"
+                }
+              ],
+              "file_name": "NPPES_Data_Dissemination_November_2021.zip",
+              "source_address": "https://download.cms.gov/nppes/NPPES_Data_Dissemination_November_2021.zip"
+            }
+          }
+        },
+        "2022-01": {
+          "https://download.cms.gov/nppes/NPPES_Data_Dissemination_January_2022.zip": {
+            "reason": "Finite original access attempts failed: months/2022-01/originals/25f5d69ea7136790/transfer.json",
+            "recorded_utc": "2026-12-12T16:37:07.473303+00:00",
+            "candidate": {
+              "month": "2022-01",
+              "address": "https://download.cms.gov/nppes/NPPES_Data_Dissemination_January_2022.zip",
+              "listing_address": "https://web.archive.org/web/20220124035143id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "kind": "CMS original"
+            },
+            "transfer": {
+              "attempts": [
+                {
+                  "ended_utc": "2026-12-12T16:37:07.468177+00:00",
+                  "error": "HTTPError",
+                  "http_status": 404,
+                  "message": "HTTP Error 404: Not Found",
+                  "method": "GET",
+                  "offset": 0,
+                  "started_utc": "2026-12-12T16:37:07.031299+00:00",
+                  "status": "failed"
+                }
+              ],
+              "file_name": "NPPES_Data_Dissemination_January_2022.zip",
+              "source_address": "https://download.cms.gov/nppes/NPPES_Data_Dissemination_January_2022.zip"
+            }
+          }
+        },
+        "2022-02": {
+          "https://download.cms.gov/nppes/NPPES_Data_Dissemination_February_2022.zip": {
+            "reason": "Finite original access attempts failed: months/2022-02/originals/a9325cf5fb275726/transfer.json",
+            "recorded_utc": "2026-12-12T16:37:09.255747+00:00",
+            "candidate": {
+              "month": "2022-02",
+              "address": "https://download.cms.gov/nppes/NPPES_Data_Dissemination_February_2022.zip",
+              "listing_address": "https://web.archive.org/web/20220308114944id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "kind": "CMS original"
+            },
+            "transfer": {
+              "attempts": [
+                {
+                  "ended_utc": "2026-12-12T16:37:09.251623+00:00",
+                  "error": "HTTPError",
+                  "http_status": 404,
+                  "message": "HTTP Error 404: Not Found",
+                  "method": "GET",
+                  "offset": 0,
+                  "started_utc": "2026-12-12T16:37:07.486886+00:00",
+                  "status": "failed"
+                }
+              ],
+              "file_name": "NPPES_Data_Dissemination_February_2022.zip",
+              "source_address": "https://download.cms.gov/nppes/NPPES_Data_Dissemination_February_2022.zip"
+            }
+          }
+        },
+        "2022-03": {
+          "https://download.cms.gov/nppes/NPPES_Data_Dissemination_March_2022.zip": {
+            "reason": "Finite original access attempts failed: months/2022-03/originals/01691c3c5a4d33d5/transfer.json",
+            "recorded_utc": "2026-12-12T16:37:09.986817+00:00",
+            "candidate": {
+              "month": "2022-03",
+              "address": "https://download.cms.gov/nppes/NPPES_Data_Dissemination_March_2022.zip",
+              "listing_address": "https://web.archive.org/web/20220401033725id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "kind": "CMS original"
+            },
+            "transfer": {
+              "attempts": [
+                {
+                  "ended_utc": "2026-12-12T16:37:09.983065+00:00",
+                  "error": "HTTPError",
+                  "http_status": 404,
+                  "message": "HTTP Error 404: Not Found",
+                  "method": "GET",
+                  "offset": 0,
+                  "started_utc": "2026-12-12T16:37:09.266605+00:00",
+                  "status": "failed"
+                }
+              ],
+              "file_name": "NPPES_Data_Dissemination_March_2022.zip",
+              "source_address": "https://download.cms.gov/nppes/NPPES_Data_Dissemination_March_2022.zip"
+            }
+          }
+        },
+        "2022-06": {
+          "https://download.cms.gov/nppes/NPPES_Data_Dissemination_June_2022.zip": {
+            "reason": "Finite original access attempts failed: months/2022-06/originals/32ec56bd55336483/transfer.json",
+            "recorded_utc": "2026-12-12T16:37:10.373447+00:00",
+            "candidate": {
+              "month": "2022-06",
+              "address": "https://download.cms.gov/nppes/NPPES_Data_Dissemination_June_2022.zip",
+              "listing_address": "https://web.archive.org/web/20220701013255id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "kind": "CMS original"
+            },
+            "transfer": {
+              "attempts": [
+                {
+                  "ended_utc": "2026-12-12T16:37:10.369251+00:00",
+                  "error": "HTTPError",
+                  "http_status": 404,
+                  "message": "HTTP Error 404: Not Found",
+                  "method": "GET",
+                  "offset": 0,
+                  "started_utc": "2026-12-12T16:37:09.997197+00:00",
+                  "status": "failed"
+                }
+              ],
+              "file_name": "NPPES_Data_Dissemination_June_2022.zip",
+              "source_address": "https://download.cms.gov/nppes/NPPES_Data_Dissemination_June_2022.zip"
+            }
+          }
+        },
+        "2022-08": {
+          "https://download.cms.gov/nppes/NPPES_Data_Dissemination_August_2022.zip": {
+            "reason": "Finite original access attempts failed: months/2022-08/originals/eeaf072f03ac77c4/transfer.json",
+            "recorded_utc": "2026-12-12T16:37:10.833089+00:00",
+            "candidate": {
+              "month": "2022-08",
+              "address": "https://download.cms.gov/nppes/NPPES_Data_Dissemination_August_2022.zip",
+              "listing_address": "https://web.archive.org/web/20220831234039id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "kind": "CMS original"
+            },
+            "transfer": {
+              "attempts": [
+                {
+                  "ended_utc": "2026-12-12T16:37:10.829502+00:00",
+                  "error": "HTTPError",
+                  "http_status": 404,
+                  "message": "HTTP Error 404: Not Found",
+                  "method": "GET",
+                  "offset": 0,
+                  "started_utc": "2026-12-12T16:37:10.384868+00:00",
+                  "status": "failed"
+                }
+              ],
+              "file_name": "NPPES_Data_Dissemination_August_2022.zip",
+              "source_address": "https://download.cms.gov/nppes/NPPES_Data_Dissemination_August_2022.zip"
+            }
+          }
+        },
+        "2022-09": {
+          "https://download.cms.gov/nppes/NPPES_Data_Dissemination_September_2022.zip": {
+            "reason": "Finite original access attempts failed: months/2022-09/originals/e5bc5dfcf2274ebd/transfer.json",
+            "recorded_utc": "2026-12-12T16:37:11.235200+00:00",
+            "candidate": {
+              "month": "2022-09",
+              "address": "https://download.cms.gov/nppes/NPPES_Data_Dissemination_September_2022.zip",
+              "listing_address": "https://web.archive.org/web/20220926061420id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "kind": "CMS original"
+            },
+            "transfer": {
+              "attempts": [
+                {
+                  "ended_utc": "2026-12-12T16:37:11.230943+00:00",
+                  "error": "HTTPError",
+                  "http_status": 404,
+                  "message": "HTTP Error 404: Not Found",
+                  "method": "GET",
+                  "offset": 0,
+                  "started_utc": "2026-12-12T16:37:10.843090+00:00",
+                  "status": "failed"
+                }
+              ],
+              "file_name": "NPPES_Data_Dissemination_September_2022.zip",
+              "source_address": "https://download.cms.gov/nppes/NPPES_Data_Dissemination_September_2022.zip"
+            }
+          }
+        },
+        "2023-05": {
+          "https://download.cms.gov/nppes/NPPES_Data_Dissemination_May_2023.zip": {
+            "reason": "Finite original access attempts failed: months/2023-05/originals/60f85247ac5cb7b7/transfer.json",
+            "recorded_utc": "2026-12-12T16:37:13.121240+00:00",
+            "candidate": {
+              "month": "2023-05",
+              "address": "https://download.cms.gov/nppes/NPPES_Data_Dissemination_May_2023.zip",
+              "listing_address": "https://web.archive.org/web/20230601121225id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "kind": "CMS original"
+            },
+            "transfer": {
+              "attempts": [
+                {
+                  "ended_utc": "2026-12-12T16:37:13.116845+00:00",
+                  "error": "HTTPError",
+                  "http_status": 404,
+                  "message": "HTTP Error 404: Not Found",
+                  "method": "GET",
+                  "offset": 0,
+                  "started_utc": "2026-12-12T16:37:11.247312+00:00",
+                  "status": "failed"
+                }
+              ],
+              "file_name": "NPPES_Data_Dissemination_May_2023.zip",
+              "source_address": "https://download.cms.gov/nppes/NPPES_Data_Dissemination_May_2023.zip"
+            }
+          }
+        },
+        "2024-07": {
+          "https://download.cms.gov/nppes/NPPES_Data_Dissemination_July_2024.zip": {
+            "reason": "Finite original access attempts failed: months/2024-07/originals/ee6cd1ca75842b99/transfer.json",
+            "recorded_utc": "2026-12-12T16:37:13.951866+00:00",
+            "candidate": {
+              "month": "2024-07",
+              "address": "https://download.cms.gov/nppes/NPPES_Data_Dissemination_July_2024.zip",
+              "listing_address": "https://web.archive.org/web/20240801071007id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "kind": "CMS original"
+            },
+            "transfer": {
+              "attempts": [
+                {
+                  "ended_utc": "2026-12-12T16:37:13.948048+00:00",
+                  "error": "HTTPError",
+                  "http_status": 404,
+                  "message": "HTTP Error 404: Not Found",
+                  "method": "GET",
+                  "offset": 0,
+                  "started_utc": "2026-12-12T16:37:13.135102+00:00",
+                  "status": "failed"
+                }
+              ],
+              "file_name": "NPPES_Data_Dissemination_July_2024.zip",
+              "source_address": "https://download.cms.gov/nppes/NPPES_Data_Dissemination_July_2024.zip"
+            }
+          }
+        },
+        "2025-01": {
+          "https://download.cms.gov/nppes/NPPES_Data_Dissemination_January_2025.zip": {
+            "reason": "Finite original access attempts failed: months/2025-01/originals/9e81a1774a832ff6/transfer.json",
+            "recorded_utc": "2026-12-12T16:37:14.921284+00:00",
+            "candidate": {
+              "month": "2025-01",
+              "address": "https://download.cms.gov/nppes/NPPES_Data_Dissemination_January_2025.zip",
+              "listing_address": "https://web.archive.org/web/20250201081517id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "kind": "CMS original"
+            },
+            "transfer": {
+              "attempts": [
+                {
+                  "ended_utc": "2026-12-12T16:37:14.917396+00:00",
+                  "error": "HTTPError",
+                  "http_status": 404,
+                  "message": "HTTP Error 404: Not Found",
+                  "method": "GET",
+                  "offset": 0,
+                  "started_utc": "2026-12-12T16:37:13.962708+00:00",
+                  "status": "failed"
+                }
+              ],
+              "file_name": "NPPES_Data_Dissemination_January_2025.zip",
+              "source_address": "https://download.cms.gov/nppes/NPPES_Data_Dissemination_January_2025.zip"
+            }
+          },
+          "https://download.cms.gov/nppes/NPPES_Data_Dissemination_January_2025_V2.zip": {
+            "reason": "Finite original access attempts failed: months/2025-01/originals/7edba4b7d61dfb43/transfer.json",
+            "recorded_utc": "2026-12-12T16:37:15.472169+00:00",
+            "candidate": {
+              "month": "2025-01",
+              "address": "https://download.cms.gov/nppes/NPPES_Data_Dissemination_January_2025_V2.zip",
+              "listing_address": "https://web.archive.org/web/20250201081517id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "kind": "CMS original"
+            },
+            "transfer": {
+              "attempts": [
+                {
+                  "ended_utc": "2026-12-12T16:37:15.467965+00:00",
+                  "error": "HTTPError",
+                  "http_status": 404,
+                  "message": "HTTP Error 404: Not Found",
+                  "method": "GET",
+                  "offset": 0,
+                  "started_utc": "2026-12-12T16:37:14.932847+00:00",
+                  "status": "failed"
+                }
+              ],
+              "file_name": "NPPES_Data_Dissemination_January_2025_V2.zip",
+              "source_address": "https://download.cms.gov/nppes/NPPES_Data_Dissemination_January_2025_V2.zip"
+            }
+          }
+        },
+        "2025-07": {
+          "https://download.cms.gov/nppes/NPPES_Data_Dissemination_July_2025.zip": {
+            "reason": "Finite original access attempts failed: months/2025-07/originals/04ce52594f665d5d/transfer.json",
+            "recorded_utc": "2026-12-12T16:37:16.502491+00:00",
+            "candidate": {
+              "month": "2025-07",
+              "address": "https://download.cms.gov/nppes/NPPES_Data_Dissemination_July_2025.zip",
+              "listing_address": "https://web.archive.org/web/20250802230206id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "kind": "CMS original"
+            },
+            "transfer": {
+              "attempts": [
+                {
+                  "ended_utc": "2026-12-12T16:37:16.497957+00:00",
+                  "error": "HTTPError",
+                  "http_status": 404,
+                  "message": "HTTP Error 404: Not Found",
+                  "method": "GET",
+                  "offset": 0,
+                  "started_utc": "2026-12-12T16:37:15.483696+00:00",
+                  "status": "failed"
+                }
+              ],
+              "file_name": "NPPES_Data_Dissemination_July_2025.zip",
+              "source_address": "https://download.cms.gov/nppes/NPPES_Data_Dissemination_July_2025.zip"
+            }
+          },
+          "https://download.cms.gov/nppes/NPPES_Data_Dissemination_July_2025_V2.zip": {
+            "reason": "Finite original access attempts failed: months/2025-07/originals/b732f6c0da221b95/transfer.json",
+            "recorded_utc": "2026-12-12T16:37:16.902903+00:00",
+            "candidate": {
+              "month": "2025-07",
+              "address": "https://download.cms.gov/nppes/NPPES_Data_Dissemination_July_2025_V2.zip",
+              "listing_address": "https://web.archive.org/web/20250802230206id_/https://download.cms.gov/nppes/NPI_Files.html",
+              "kind": "CMS original"
+            },
+            "transfer": {
+              "attempts": [
+                {
+                  "ended_utc": "2026-12-12T16:37:16.899114+00:00",
+                  "error": "HTTPError",
+                  "http_status": 404,
+                  "message": "HTTP Error 404: Not Found",
+                  "method": "GET",
+                  "offset": 0,
+                  "started_utc": "2026-12-12T16:37:16.513147+00:00",
+                  "status": "failed"
+                }
+              ],
+              "file_name": "NPPES_Data_Dissemination_July_2025_V2.zip",
+              "source_address": "https://download.cms.gov/nppes/NPPES_Data_Dissemination_July_2025_V2.zip"
+            }
+          }
+        }
+      },
+      "evidence_files": [
+        "collection-finish/inventory.json",
+        "collection-finish/month-access-failures.json"
+      ],
+      "source_scope": "Unchanged CMS public NPPES originals, including NBER raw mirrors; no processed derivative or 2026 substitute",
       "row": 26,
-      "updated_utc": "2026-12-12T16:23:45.518068+00:00"
+      "updated_utc": "2026-12-12T16:37:21.494571+00:00",
+      "executed": true
     },
     "27": {
       "version": 1,

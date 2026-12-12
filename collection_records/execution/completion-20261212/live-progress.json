@@ -1,14 +1,13 @@
 {
   "version": "2026-12-collection-finish-1",
   "run_id": "20261212T162304Z-finish-788b22ca",
-  "updated_utc": "2026-12-12T16:33:39.171795+00:00",
+  "updated_utc": "2026-12-12T16:37:24.250669+00:00",
   "summary": {
     "state": "running",
     "counts": {
-      "succeeded": 3,
+      "succeeded": 4,
       "failed": 1,
-      "blocked": 1,
-      "running": 1
+      "blocked": 1
     },
     "tasks": [
       {
@@ -49,12 +48,12 @@
       {
         "id": "row-26",
         "description": "Resolve historical NPPES through the bounded original-archive pass",
-        "state": "running",
-        "message": "NPPES metadata: https://web.archive.org/web/20230505122750id_/https://download.cms.gov/nppes/NPI_Files.html",
-        "updated_utc": "2026-12-12T16:33:35.696205+00:00"
+        "state": "succeeded",
+        "message": "No study-period raw monthly original was obtainable through the bounded CMS/NBER source discovery and access pass. Row 26 is excluded from this first version on recorded technical access/availability evidence, not on a restriction inferred from NBER boilerplate.",
+        "updated_utc": "2026-12-12T16:37:16.908193+00:00"
       }
     ],
-    "updated_utc": "2026-12-12T16:33:39.169553+00:00"
+    "updated_utc": "2026-12-12T16:37:24.248554+00:00"
   },
   "collection_model_calls": 0,
   "model": {
@@ -64,13 +63,12 @@
   },
   "publication": {
     "state": "published",
-    "commit": "86ede83e0f3d1d9b9cb9dd1ad993817e4246f158",
-    "time": "2026-12-12T16:28:36.089125+00:00"
+    "commit": "115eb6af11cbd170881ab7658105ef9e3fc71e6c",
+    "time": "2026-12-12T16:37:21.479784+00:00"
   },
   "error": null,
   "collection_closed": false,
   "remaining_rows": [
-    26,
     29,
     43
   ],
@@ -78,8 +76,9 @@
     "selected": 55,
     "Complete with limitations": 37,
     "Complete": 15,
-    "In progress": 2,
-    "Blocked": 1
+    "Excluded from first version": 1,
+    "Blocked": 1,
+    "In progress": 1
   },
-  "free_bytes": 138434396160
+  "free_bytes": 138432602112
 }

@@ -3,10 +3,10 @@
 <!-- substancenet-execution:start -->
 ## Current execution
 
-Collection sources: selected: 55; Complete with limitations: 37; Complete: 15; In progress: 2; Blocked: 1.
+Collection sources: selected: 55; Complete with limitations: 37; Complete: 15; Excluded from first version: 1; Blocked: 1; In progress: 1.
 
-Updated (UTC): 2026-12-12T16:33:39.180005+00:00
-State: **running**. Deterministic tasks: 3 succeeded; 1 running; 0 pending; 1 failed; 1 blocked; 0 interrupted.
+Updated (UTC): 2026-12-12T16:37:24.259125+00:00
+State: **running**. Deterministic tasks: 4 succeeded; 0 running; 0 pending; 1 failed; 1 blocked; 0 interrupted.
 
 Collection commands, waiting and reporting use **0** model calls.
 Total model estimate this run: **$0.0000**. Cumulative project estimate: **$603.7719**.
@@ -14,13 +14,12 @@ Git publication: **published**, observed before this report checkpoint.
 
 Task completion describes executable work, not whole-source coverage. See [collection progress](collection_records/PROGRESS.md) for source coverage.
 
-Collection: **incomplete**. Remaining rows: 26, 29, 43.
+Collection: **incomplete**. Remaining rows: 29, 43.
 
 ### Remaining executable work
 
 - **row-29** (failed): KeyError: 'file_name'
 - **row-43** (blocked): Verified accessible CHAS editions still require the listed transfer or schema repair.
-- **row-26** (running): NPPES metadata: https://web.archive.org/web/20230505122750id_/https://download.cms.gov/nppes/NPI_Files.html
 <!-- substancenet-execution:end -->
 
 ## Earlier reports
