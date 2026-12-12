@@ -1,0 +1,59 @@
+{
+  "advertised_years": [
+    "2002",
+    "2003",
+    "2004",
+    "2005",
+    "2006",
+    "2007",
+    "2008",
+    "2009",
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024"
+  ],
+  "checked_state": "al",
+  "current_confirmation_errors": [],
+  "documented_publisher_release": {
+    "observation_year": "2024",
+    "release_date": "2026-11-05",
+    "source_address": "https://www.census.gov/programs-surveys/ces/news-and-updates/updates/11052026.html",
+    "version": "8.5"
+  },
+  "publisher_documents": {
+    "al-od.html": {
+      "attempts": [],
+      "complete": true,
+      "file_bytes": 143239,
+      "http_status": 200,
+      "method": "GET",
+      "retrieved_utc": "2026-12-12T16:23:34.422672+00:00",
+      "sha256": "84b56aa167e807a4204b972e5c20cc51f7042f34087414a92fadf8e0b714d4b7",
+      "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/al/od/"
+    },
+    "lodes8-root.html": {
+      "attempts": [],
+      "complete": true,
+      "file_bytes": 35703,
+      "http_status": 200,
+      "method": "GET",
+      "retrieved_utc": "2026-12-12T16:23:34.319462+00:00",
+      "sha256": "0f716b8ebd412ac5de59009e0763ac7f4b448892a9dbb28fe5b25e7b223a62e7",
+      "source_address": "https://lehd.ces.census.gov/data/lodes/LODES8/"
+    }
+  },
+  "saved_nationwide_record": "access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/record.md",
+  "scope": "Saved nationwide inventory plus bounded current root/state confirmation"
+}
