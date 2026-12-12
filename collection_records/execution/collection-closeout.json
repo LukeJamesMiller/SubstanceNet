@@ -1,18 +1,17 @@
 {
-  "updated_utc": "2026-12-12T16:23:32.098686+00:00",
+  "updated_utc": "2026-12-12T16:23:43.492354+00:00",
   "snapshot": "first-2025-12",
   "collection_closed": false,
   "remaining_rows": [
     26,
     29,
-    43,
-    56
+    43
   ],
   "counts": {
     "selected": 55,
-    "Complete with limitations": 36,
+    "Complete with limitations": 37,
     "Complete": 15,
-    "In progress": 4
+    "In progress": 3
   },
   "sources": {
     "43": {
@@ -72,10 +71,571 @@
       "detail": "All selected national arrest and incident archives. Drug observations retain agency geography and native quantity units; agencies are not assumed to be counties."
     },
     "56": {
+      "version": 1,
       "row": 56,
-      "state": "In progress",
-      "reason": "Reconcile LEHD published originals, county tables and actual year coverage",
-      "executed": false
+      "state": "Complete with limitations",
+      "status": "collected",
+      "snapshot": "first-2025-12",
+      "coverage_start": "2017-01-01",
+      "coverage_end": "2024-12-31",
+      "registered_originals": 4764,
+      "original_files_by_year": {
+        "2017": 600,
+        "2018": 600,
+        "2019": 600,
+        "2020": 600,
+        "2021": 600,
+        "2022": 588,
+        "2023": 588,
+        "2024": 588
+      },
+      "county_tables": 48,
+      "county_outputs": [
+        {
+          "file": "county-flows/2017-JT00.parquet",
+          "receipt": "county-flows/2017-JT00.json",
+          "year": "2017",
+          "job_type": "JT00",
+          "records": 812820,
+          "source_files": 100,
+          "input_records": 128860155,
+          "sha256": "a1a2f242f6f43fb76525eea7dd9426f59c65baaec472dcf80bdd79651a97b3e8"
+        },
+        {
+          "file": "county-flows/2017-JT01.parquet",
+          "receipt": "county-flows/2017-JT01.json",
+          "year": "2017",
+          "job_type": "JT01",
+          "records": 781265,
+          "source_files": 100,
+          "input_records": 119692940,
+          "sha256": "e85fd99c2fd20fccfe6ab98b6ca54ba8f6c1e5469ae19a1327ec4a26374f1c90"
+        },
+        {
+          "file": "county-flows/2017-JT02.parquet",
+          "receipt": "county-flows/2017-JT02.json",
+          "year": "2017",
+          "job_type": "JT02",
+          "records": 760519,
+          "source_files": 100,
+          "input_records": 113024634,
+          "sha256": "fa0524e4af0d95f4398ab30c6e766052da892afdb76783c167852fa2881c7800"
+        },
+        {
+          "file": "county-flows/2017-JT03.parquet",
+          "receipt": "county-flows/2017-JT03.json",
+          "year": "2017",
+          "job_type": "JT03",
+          "records": 730796,
+          "source_files": 100,
+          "input_records": 104623185,
+          "sha256": "ddd6e3cf269a2bf4084da5744ada4fa87142edab6a0726311008b5e43f9b777a"
+        },
+        {
+          "file": "county-flows/2017-JT04.parquet",
+          "receipt": "county-flows/2017-JT04.json",
+          "year": "2017",
+          "job_type": "JT04",
+          "records": 43923,
+          "source_files": 100,
+          "input_records": 941840,
+          "sha256": "5c649d10f493f49c86358e60adebd0ed87decbf66a4686aae30d201f1cac6582"
+        },
+        {
+          "file": "county-flows/2017-JT05.parquet",
+          "receipt": "county-flows/2017-JT05.json",
+          "year": "2017",
+          "job_type": "JT05",
+          "records": 43578,
+          "source_files": 100,
+          "input_records": 930965,
+          "sha256": "6ac6f137c9f5891bbf1dece5c4ec4efe43ee21dfa7f686a1be5cd3a705e03387"
+        },
+        {
+          "file": "county-flows/2018-JT00.parquet",
+          "receipt": "county-flows/2018-JT00.json",
+          "year": "2018",
+          "job_type": "JT00",
+          "records": 827741,
+          "source_files": 100,
+          "input_records": 130812587,
+          "sha256": "b9b71c2eaa0b2df264954e2cd464f13db1a4d93238f6be2aa592fc529fca2490"
+        },
+        {
+          "file": "county-flows/2018-JT01.parquet",
+          "receipt": "county-flows/2018-JT01.json",
+          "year": "2018",
+          "job_type": "JT01",
+          "records": 795289,
+          "source_files": 100,
+          "input_records": 121387578,
+          "sha256": "ea68e0bec8c51e7b6a481d90cde4672d6d09be340b718b9a709e10e314c03ff9"
+        },
+        {
+          "file": "county-flows/2018-JT02.parquet",
+          "receipt": "county-flows/2018-JT02.json",
+          "year": "2018",
+          "job_type": "JT02",
+          "records": 775181,
+          "source_files": 100,
+          "input_records": 114912044,
+          "sha256": "83ed96b48dc2811cb183dc2ff83662b2c9a3afe2dcb2789c0da9c9e8d9450bb7"
+        },
+        {
+          "file": "county-flows/2018-JT03.parquet",
+          "receipt": "county-flows/2018-JT03.json",
+          "year": "2018",
+          "job_type": "JT03",
+          "records": 744616,
+          "source_files": 100,
+          "input_records": 106260403,
+          "sha256": "2c93e31be470df93ace45971b8be0471a0b35c28861f72acfdd2160d0264ba04"
+        },
+        {
+          "file": "county-flows/2018-JT04.parquet",
+          "receipt": "county-flows/2018-JT04.json",
+          "year": "2018",
+          "job_type": "JT04",
+          "records": 43213,
+          "source_files": 100,
+          "input_records": 930862,
+          "sha256": "f3e86a81507b60387cd3c89d1e89e00d0df3f46b5da38003000c4749d0fba2af"
+        },
+        {
+          "file": "county-flows/2018-JT05.parquet",
+          "receipt": "county-flows/2018-JT05.json",
+          "year": "2018",
+          "job_type": "JT05",
+          "records": 42872,
+          "source_files": 100,
+          "input_records": 918691,
+          "sha256": "a9aae5dd52bc161eea4dab4bbe1142c7519585013fa01e9fb803d561a7c5d973"
+        },
+        {
+          "file": "county-flows/2019-JT00.parquet",
+          "receipt": "county-flows/2019-JT00.json",
+          "year": "2019",
+          "job_type": "JT00",
+          "records": 833397,
+          "source_files": 100,
+          "input_records": 131820531,
+          "sha256": "7fdb326ddca87525e6bb15a7a4e8b3551ce35247d02cf518d7c8ced7c1f7ad49"
+        },
+        {
+          "file": "county-flows/2019-JT01.parquet",
+          "receipt": "county-flows/2019-JT01.json",
+          "year": "2019",
+          "job_type": "JT01",
+          "records": 800352,
+          "source_files": 100,
+          "input_records": 122175779,
+          "sha256": "a35c8fa14ff830bbff2a83c501f1ed8751b8e23b408bbc4066cd8f305d8a8d46"
+        },
+        {
+          "file": "county-flows/2019-JT02.parquet",
+          "receipt": "county-flows/2019-JT02.json",
+          "year": "2019",
+          "job_type": "JT02",
+          "records": 781979,
+          "source_files": 100,
+          "input_records": 115943127,
+          "sha256": "c071a4197490b886613301612a7afefc21276ecf044fc1936c84bbad197098f2"
+        },
+        {
+          "file": "county-flows/2019-JT03.parquet",
+          "receipt": "county-flows/2019-JT03.json",
+          "year": "2019",
+          "job_type": "JT03",
+          "records": 750611,
+          "source_files": 100,
+          "input_records": 107065863,
+          "sha256": "38490a2aec28c8b81645b2bdc0595bece189917a777ebf86510d63ed06d7d918"
+        },
+        {
+          "file": "county-flows/2019-JT04.parquet",
+          "receipt": "county-flows/2019-JT04.json",
+          "year": "2019",
+          "job_type": "JT04",
+          "records": 44995,
+          "source_files": 100,
+          "input_records": 915286,
+          "sha256": "da3379d1ed818afe265cbb09fc6d2159776672d842db5dd151745e9d9770a79c"
+        },
+        {
+          "file": "county-flows/2019-JT05.parquet",
+          "receipt": "county-flows/2019-JT05.json",
+          "year": "2019",
+          "job_type": "JT05",
+          "records": 44623,
+          "source_files": 100,
+          "input_records": 903099,
+          "sha256": "0df357336d68f61f9994b761b4631752f0a0d8fdea58da96d6cb45d189c09fd3"
+        },
+        {
+          "file": "county-flows/2020-JT00.parquet",
+          "receipt": "county-flows/2020-JT00.json",
+          "year": "2020",
+          "job_type": "JT00",
+          "records": 799886,
+          "source_files": 100,
+          "input_records": 125112170,
+          "sha256": "361859bff79c897d24a5144943ccaa46fdeb91f46d3fb3e24f1a58886c95e93b"
+        },
+        {
+          "file": "county-flows/2020-JT01.parquet",
+          "receipt": "county-flows/2020-JT01.json",
+          "year": "2020",
+          "job_type": "JT01",
+          "records": 772315,
+          "source_files": 100,
+          "input_records": 117452419,
+          "sha256": "3c0a245ae68f50e19ced3e409209651724a96f9aac770f5eb4f04b892ac40613"
+        },
+        {
+          "file": "county-flows/2020-JT02.parquet",
+          "receipt": "county-flows/2020-JT02.json",
+          "year": "2020",
+          "job_type": "JT02",
+          "records": 749567,
+          "source_files": 100,
+          "input_records": 109623750,
+          "sha256": "cb9b28916fbfb40761a7837b16551ce1170ed9271658218bdf8ae770dc689406"
+        },
+        {
+          "file": "county-flows/2020-JT03.parquet",
+          "receipt": "county-flows/2020-JT03.json",
+          "year": "2020",
+          "job_type": "JT03",
+          "records": 723648,
+          "source_files": 100,
+          "input_records": 102573577,
+          "sha256": "a669fca93dd40c08ce65748b805af2c2c0bb1a608641652b2250852d8ab465a4"
+        },
+        {
+          "file": "county-flows/2020-JT04.parquet",
+          "receipt": "county-flows/2020-JT04.json",
+          "year": "2020",
+          "job_type": "JT04",
+          "records": 45811,
+          "source_files": 100,
+          "input_records": 933306,
+          "sha256": "3183debaf9f084c0be1075026f61f6f79c0e9d9a277bf5e8d018689296091474"
+        },
+        {
+          "file": "county-flows/2020-JT05.parquet",
+          "receipt": "county-flows/2020-JT05.json",
+          "year": "2020",
+          "job_type": "JT05",
+          "records": 45517,
+          "source_files": 100,
+          "input_records": 924164,
+          "sha256": "355627cd032aa89c804dd77f02bfdac1baa40e845fbbd0be4b32bba6303fe9ba"
+        },
+        {
+          "file": "county-flows/2021-JT00.parquet",
+          "receipt": "county-flows/2021-JT00.json",
+          "year": "2021",
+          "job_type": "JT00",
+          "records": 806003,
+          "source_files": 100,
+          "input_records": 126980168,
+          "sha256": "e25ad74a640f942cf70127ba7dbb87e554e72c0d3d0d6201e74588b0b3284b18"
+        },
+        {
+          "file": "county-flows/2021-JT01.parquet",
+          "receipt": "county-flows/2021-JT01.json",
+          "year": "2021",
+          "job_type": "JT01",
+          "records": 775797,
+          "source_files": 100,
+          "input_records": 118578622,
+          "sha256": "5bb963c43a206342247dcbb3548b08bee083d79c4d6e9685c489c1a9388a38db"
+        },
+        {
+          "file": "county-flows/2021-JT02.parquet",
+          "receipt": "county-flows/2021-JT02.json",
+          "year": "2021",
+          "job_type": "JT02",
+          "records": 757452,
+          "source_files": 100,
+          "input_records": 111689145,
+          "sha256": "53d81f29b7fc08937068534d37460a08fdf40cc76b5a25dc51e40745e7ebffcb"
+        },
+        {
+          "file": "county-flows/2021-JT03.parquet",
+          "receipt": "county-flows/2021-JT03.json",
+          "year": "2021",
+          "job_type": "JT03",
+          "records": 728890,
+          "source_files": 100,
+          "input_records": 103910463,
+          "sha256": "e432033b25fbd6e78e1d7bac6a8aa44b800009473a31803c60d3b6480e169001"
+        },
+        {
+          "file": "county-flows/2021-JT04.parquet",
+          "receipt": "county-flows/2021-JT04.json",
+          "year": "2021",
+          "job_type": "JT04",
+          "records": 46783,
+          "source_files": 100,
+          "input_records": 955676,
+          "sha256": "4c6f15b731f4a3c5c18914a6b62c0c33a98950e65bde9a5e27fff049f4ac52cb"
+        },
+        {
+          "file": "county-flows/2021-JT05.parquet",
+          "receipt": "county-flows/2021-JT05.json",
+          "year": "2021",
+          "job_type": "JT05",
+          "records": 46416,
+          "source_files": 100,
+          "input_records": 944719,
+          "sha256": "329f1f8291101576335effbb06c3b9151878c1d7cfcfc6e684ce292b1b0611d0"
+        },
+        {
+          "file": "county-flows/2022-JT00.parquet",
+          "receipt": "county-flows/2022-JT00.json",
+          "year": "2022",
+          "job_type": "JT00",
+          "records": 805650,
+          "source_files": 98,
+          "input_records": 129534829,
+          "sha256": "1c3d54fbd048c8732088f0e4d720ac21a51882388611b8cf10a7284fd2c36552"
+        },
+        {
+          "file": "county-flows/2022-JT01.parquet",
+          "receipt": "county-flows/2022-JT01.json",
+          "year": "2022",
+          "job_type": "JT01",
+          "records": 773782,
+          "source_files": 98,
+          "input_records": 120382226,
+          "sha256": "03dc4e09e6dcedf7089f43618ec87e7614e96d603f1c8598b039923cdd01f962"
+        },
+        {
+          "file": "county-flows/2022-JT02.parquet",
+          "receipt": "county-flows/2022-JT02.json",
+          "year": "2022",
+          "job_type": "JT02",
+          "records": 759913,
+          "source_files": 98,
+          "input_records": 114479771,
+          "sha256": "bd6d2facc8054a7ca3bf0ff5a8cfd1ee16634e58be6ffa4807f98c0910b630ad"
+        },
+        {
+          "file": "county-flows/2022-JT03.parquet",
+          "receipt": "county-flows/2022-JT03.json",
+          "year": "2022",
+          "job_type": "JT03",
+          "records": 729591,
+          "source_files": 98,
+          "input_records": 105990030,
+          "sha256": "f68645702018e5e1c90634a0d01a4f12b0e521873be31c9bf1f8dc72cfbe5e34"
+        },
+        {
+          "file": "county-flows/2022-JT04.parquet",
+          "receipt": "county-flows/2022-JT04.json",
+          "year": "2022",
+          "job_type": "JT04",
+          "records": 46129,
+          "source_files": 98,
+          "input_records": 920749,
+          "sha256": "971ca84880445d98ebd1b423102eab2e46beaefabc4f7dd05b407efb9315d64b"
+        },
+        {
+          "file": "county-flows/2022-JT05.parquet",
+          "receipt": "county-flows/2022-JT05.json",
+          "year": "2022",
+          "job_type": "JT05",
+          "records": 45773,
+          "source_files": 98,
+          "input_records": 909668,
+          "sha256": "e5ecae9b92541ab2a96054b36ef3fd2e158e53c402bfeb539801d88158d115f5"
+        },
+        {
+          "file": "county-flows/2023-JT00.parquet",
+          "receipt": "county-flows/2023-JT00.json",
+          "year": "2023",
+          "job_type": "JT00",
+          "records": 822757,
+          "source_files": 98,
+          "input_records": 132669106,
+          "sha256": "aa051a2d4931dba4e575daf9b82646409415631bc707083a3f7ff90a48b80a2f"
+        },
+        {
+          "file": "county-flows/2023-JT01.parquet",
+          "receipt": "county-flows/2023-JT01.json",
+          "year": "2023",
+          "job_type": "JT01",
+          "records": 787655,
+          "source_files": 98,
+          "input_records": 122922798,
+          "sha256": "22e4c50f7221100794c9b2925e385b8c8e8f007f5703d3729f145f75b57fc9fb"
+        },
+        {
+          "file": "county-flows/2023-JT02.parquet",
+          "receipt": "county-flows/2023-JT02.json",
+          "year": "2023",
+          "job_type": "JT02",
+          "records": 777049,
+          "source_files": 98,
+          "input_records": 117317185,
+          "sha256": "0629bd7a0444042dfdc4a4baedc9ee6fd1a14e046e234172538f44dcd4d921e9"
+        },
+        {
+          "file": "county-flows/2023-JT03.parquet",
+          "receipt": "county-flows/2023-JT03.json",
+          "year": "2023",
+          "job_type": "JT03",
+          "records": 743447,
+          "source_files": 98,
+          "input_records": 108256305,
+          "sha256": "30e3b77d7c0207f652d16f6b4af8c9428a04b558de72047ac6506497eef5539d"
+        },
+        {
+          "file": "county-flows/2023-JT04.parquet",
+          "receipt": "county-flows/2023-JT04.json",
+          "year": "2023",
+          "job_type": "JT04",
+          "records": 47969,
+          "source_files": 98,
+          "input_records": 961924,
+          "sha256": "903893d696352f5ad18fa0486dc0935fafff0864a5e18e73e9b6a563fa2c83ad"
+        },
+        {
+          "file": "county-flows/2023-JT05.parquet",
+          "receipt": "county-flows/2023-JT05.json",
+          "year": "2023",
+          "job_type": "JT05",
+          "records": 47645,
+          "source_files": 98,
+          "input_records": 951312,
+          "sha256": "ef20ca396c520dd6b76e934505c3edfed4ff36dc62d6634d0fab1e7926cfd123"
+        },
+        {
+          "file": "county-flows/2024-JT00.parquet",
+          "receipt": "county-flows/2024-JT00.json",
+          "year": "2024",
+          "job_type": "JT00",
+          "records": 826439,
+          "source_files": 98,
+          "input_records": 134401564,
+          "sha256": "de7c9dab3e82532bb6ec65b708f4a7125c82c50c904bf30721eafaf2058ac7d4"
+        },
+        {
+          "file": "county-flows/2024-JT01.parquet",
+          "receipt": "county-flows/2024-JT01.json",
+          "year": "2024",
+          "job_type": "JT01",
+          "records": 790384,
+          "source_files": 98,
+          "input_records": 124248725,
+          "sha256": "c8d41e4e0fba654ebea34e2c5b79fea83d42c195ba099a2e2f6879de0124c8ff"
+        },
+        {
+          "file": "county-flows/2024-JT02.parquet",
+          "receipt": "county-flows/2024-JT02.json",
+          "year": "2024",
+          "job_type": "JT02",
+          "records": 780840,
+          "source_files": 98,
+          "input_records": 118587641,
+          "sha256": "d5d28b41166e3f9d345959166ff4f659ebffb9aaa5a6778d252f4ab7d19e02d4"
+        },
+        {
+          "file": "county-flows/2024-JT03.parquet",
+          "receipt": "county-flows/2024-JT03.json",
+          "year": "2024",
+          "job_type": "JT03",
+          "records": 746246,
+          "source_files": 98,
+          "input_records": 109148758,
+          "sha256": "105521991c6886d7a56e29d7890df86267142d9318b6d37852206fde4abad010"
+        },
+        {
+          "file": "county-flows/2024-JT04.parquet",
+          "receipt": "county-flows/2024-JT04.json",
+          "year": "2024",
+          "job_type": "JT04",
+          "records": 48682,
+          "source_files": 98,
+          "input_records": 1006128,
+          "sha256": "8159b2a53add96a5a198f2f7e708f06f6f7a1acecbbbb7978bc24c15afc34630"
+        },
+        {
+          "file": "county-flows/2024-JT05.parquet",
+          "receipt": "county-flows/2024-JT05.json",
+          "year": "2024",
+          "job_type": "JT05",
+          "records": 48394,
+          "source_files": 98,
+          "input_records": 995934,
+          "sha256": "9e139762c26c4e4b676376437c66a74c1b0b1537318db7c3f5607d3be2012f40"
+        }
+      ],
+      "job_types": [
+        "JT00",
+        "JT01",
+        "JT02",
+        "JT03",
+        "JT04",
+        "JT05"
+      ],
+      "native_parts": [
+        "main",
+        "aux"
+      ],
+      "documented_publisher_release": {
+        "version": "8.5",
+        "observation_year": "2024",
+        "release_date": "2026-11-05",
+        "source_address": "https://www.census.gov/programs-surveys/ces/news-and-updates/updates/11052026.html"
+      },
+      "unavailable_coverage": [
+        {
+          "workplace": "ak",
+          "years": [
+            "2017",
+            "2018",
+            "2019",
+            "2020",
+            "2021",
+            "2022",
+            "2023",
+            "2024"
+          ],
+          "meaning": "No workplace-state OD in the saved nationwide inventory"
+        },
+        {
+          "workplace": "mi",
+          "years": [
+            "2022",
+            "2023",
+            "2024"
+          ],
+          "meaning": "No workplace-state OD in the saved nationwide inventory"
+        },
+        {
+          "year": "2025",
+          "meaning": "No 2025 file in the saved nationwide inventory or checked Alabama listing; no new nationwide absence claim"
+        }
+      ],
+      "limitations": [
+        "The current confirmation checks the LODES8 root and one state OD listing; it is not a new nationwide inventory.",
+        "Missing workplace coverage and absent block/county pairs are not observed zeros; job types overlap and remain separate.",
+        "County identifiers retain the source block vintage; observation years do not imply matching-year county boundaries.",
+        "Historical as-released minor-version originals, including the pre-2017 edition, remain unverified."
+      ],
+      "validation": "Existing manifest provenance, source membership in 48 county-flow receipts, and Parquet schema/row-count headers; no original or observation rescan",
+      "failures": [],
+      "current_metadata_failures": [],
+      "evidence": [
+        "https://lehd.ces.census.gov/data/lodes/LODES8/",
+        "https://lehd.ces.census.gov/data/lodes/LODES8/al/od/",
+        "https://www.census.gov/programs-surveys/ces/news-and-updates/updates/11052026.html"
+      ],
+      "reason": "4,764 original archives and all 48 annual job-type county-flow tables are already registered for 2017–2024. Existing post-2020 collection is reused. Alaska and Michigan gaps and the unverified 2025 period remain explicit limitations; the stale progress description is reconciled with usable registered outputs.",
+      "updated_utc": "2026-12-12T16:23:40.144584+00:00",
+      "executed": true
     },
     "29": {
       "state": "In progress",
