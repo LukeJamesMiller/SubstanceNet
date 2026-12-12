@@ -6,10 +6,10 @@
   "stage": "B",
   "stage_name": "native tables, fields and coverage",
   "started_utc": "2026-12-12T19:49:34.509121+00:00",
-  "updated_utc": "2026-12-12T21:07:48.245415+00:00",
-  "last_progress_utc": "2026-12-12T21:07:48.002687+00:00",
+  "updated_utc": "2026-12-12T21:11:22.351930+00:00",
+  "last_progress_utc": "2026-12-12T21:11:19.596296+00:00",
   "input_revision": "841f9bfebf2771addc885d16d5e3a55ca8c2107b",
-  "checkpoint_sequence": 340,
+  "checkpoint_sequence": 353,
   "collection_closed": true,
   "collection_counts": {
     "selected": 55,
@@ -30,17 +30,17 @@
     "artifacts_inventoried": 66605,
     "artifacts_total": 66605,
     "inventory_fixed": true,
-    "assets_profiled": 37301,
+    "assets_profiled": 37326,
     "assets_required": 66605,
-    "assets_pending": 29304,
+    "assets_pending": 29279,
     "products_assessed": 2728,
     "products_total": 21444,
     "products_pending": 18716,
     "tables_described": 53475,
     "schemas_described": 2979,
     "fields_described": 56005,
-    "pending": 33,
-    "running": 4,
+    "pending": 37,
+    "running": 0,
     "failed": 18,
     "blocked": 0,
     "limited": 0
@@ -51,10 +51,10 @@
       "name": "Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk",
       "collection_state": "Complete with limitations",
       "limitation": "Annual lists cover every study vintage. Change notes group 2014–2020; release timing is not an effective date. The Connecticut crosswalk supplies identifiers, not weights. [Reconstruction checks](../results/archive/2026-12/20261203T210841Z-8a6345a0.md#annual-census-estimates-geography-workbooks).",
-      "state": "running",
+      "state": "pending",
       "inventory_complete": true,
       "profile_complete": false,
-      "message": "Reading native evidence: 11,730,944 decoded bytes",
+      "message": "Stopped; completed artifact receipts are preserved.",
       "assets_total": 66,
       "products_total": 10,
       "issue_count": 0,
@@ -416,18 +416,18 @@
       "name": "CMS Medicare Part D prescribers",
       "collection_state": "Complete with limitations",
       "limitation": "All eight cataloged 2017–2024 originals are public (5,611,680,182 bytes). Their address tables reconstruct 10,280,914 provider-year records. Each annual manifest checks 84 field names against the CMS dictionary. Prescriber ZIPs and the source disclosure flags remain native. No 2025 edition was verified; no county allocation or missing year was inferred.",
-      "state": "running",
+      "state": "pending",
       "inventory_complete": true,
       "profile_complete": false,
-      "message": "Reading native evidence: 86,679,552 decoded bytes",
+      "message": "Stopped; completed artifact receipts are preserved.",
       "assets_total": 150,
       "products_total": 9,
       "issue_count": 0,
       "assets_required": 150,
-      "assets_pending": 150,
+      "assets_pending": 125,
       "products_required": 12,
       "products_pending": 12,
-      "assets_profiled": 0
+      "assets_profiled": 25
     },
     {
       "row": 21,
@@ -544,17 +544,18 @@
       "name": "HRSA shortage area designations",
       "collection_state": "Complete with limitations",
       "limitation": "All 11 recovered archive targets are integrated as undated evidence. The usable primary-care and mental-health observations remain dated 2024-10-15; no additional historical or 2025 observation date was established. Archive dates are not observation dates.",
-      "state": "running",
+      "state": "pending",
       "inventory_complete": true,
       "profile_complete": false,
-      "message": "Inventory complete.",
+      "message": "Stopped; completed artifact receipts are preserved.",
       "assets_total": 101,
       "products_total": 12,
       "issue_count": 0,
       "assets_required": 101,
       "assets_pending": 101,
       "products_required": 19,
-      "products_pending": 19
+      "products_pending": 19,
+      "assets_profiled": 0
     },
     {
       "row": 28,
@@ -1157,10 +1158,10 @@
       "name": "ACS county-to-county migration flows",
       "collection_state": "Complete with limitations",
       "limitation": "[21 reconstructed workbooks](acs-migration/closure.md). The final county-pair window is 2016–2020. No previous-state substitution under Q-025.",
-      "state": "running",
+      "state": "pending",
       "inventory_complete": true,
       "profile_complete": false,
-      "message": "Reading native evidence: 3,293,184 decoded bytes",
+      "message": "Stopped; completed artifact receipts are preserved.",
       "assets_total": 845,
       "products_total": 429,
       "issue_count": 0,
@@ -1215,55 +1216,14 @@
       "fields_described": 17
     }
   ],
-  "workers": [
-    {
-      "worker_id": "B-01",
-      "row": 1,
-      "source": "Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk",
-      "operation": "stream native structure",
-      "message": "Reading native evidence: 11,730,944 decoded bytes",
-      "updated_utc": "2026-12-12T21:07:45.768116+00:00",
-      "_last_console": 864236.704784394,
-      "artifact": "all-geocodes-v2022.xlsx#xl/worksheets/sheet1.xml",
-      "done": 11730944,
-      "total": null,
-      "unit": "decoded bytes"
-    },
-    {
-      "worker_id": "B-05",
-      "row": 58,
-      "source": "ACS county-to-county migration flows",
-      "operation": "stream native structure",
-      "message": "Reading native evidence: 3,293,184 decoded bytes",
-      "updated_utc": "2026-12-12T21:07:46.777441+00:00",
-      "_last_console": 864232.221802915,
-      "artifact": "county-to-county-2010-2014-ins-outs-nets-gross.xlsx#xl/worksheets/sheet36.xml",
-      "done": 3293184,
-      "total": null,
-      "unit": "decoded bytes"
-    },
-    {
-      "worker_id": "B-18",
-      "row": 18,
-      "source": "CMS Medicare Part D prescribers",
-      "operation": "stream native structure",
-      "message": "Reading native evidence: 86,679,552 decoded bytes",
-      "updated_utc": "2026-12-12T21:07:39.647198+00:00",
-      "_last_console": 864230.583866412,
-      "artifact": "address-2018/part-006.jsonl.gz",
-      "done": 86679552,
-      "total": null,
-      "unit": "decoded bytes"
-    },
-    {
-      "worker_id": "B-24",
-      "row": 27,
-      "source": "HRSA shortage area designations",
-      "operation": "native tables, fields and coverage"
-    }
-  ],
+  "workers": [],
   "activity": "Starting native tables, fields and coverage for 55 sources.",
-  "stop_reason": null,
+  "stop_reason": {
+    "kind": "stop_file",
+    "message": "A saved stop request was received: /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/census/stop.json",
+    "requested_utc": "2026-12-12T21:11:22.061661+00:00",
+    "path": "/home/substancenet/.substancenet-runtime/e9ec1268e482f85d/census/stop.json"
+  },
   "previous_checkpoint": {
     "run_id": "20261212T184143Z-census-1f19819f",
     "updated_utc": "2026-12-12T18:49:26.493675+00:00",
@@ -1323,13 +1283,13 @@
   },
   "profile_budget": {
     "limit_bytes": 0,
-    "reserved_bytes": 6486637652,
-    "read_bytes": 6401246476,
+    "reserved_bytes": 7147900516,
+    "read_bytes": 7062517532,
     "remaining_bytes": null,
     "unlimited": true,
     "exhausted": false,
-    "lifetime_reserved_bytes": 10781604896,
-    "lifetime_read_bytes": 10288126398,
+    "lifetime_reserved_bytes": 11442867760,
+    "lifetime_read_bytes": 10949397454,
     "scope": "profile/decoded reads this launch; 0 means no total cutoff; separate from memory admission"
   },
   "probe_allowance": {
@@ -1489,13 +1449,13 @@
   "source_limitation_count": 16819,
   "publication": {
     "state": "published",
-    "commit": "3a09fd74e46a76306cd3acb876a99b8a67f2634d",
-    "time": "2026-12-12T21:03:47.502382+00:00",
+    "commit": "e48df9c10bcab841bc155ef1b42963e76e763f28",
+    "time": "2026-12-12T21:07:50.902108+00:00",
     "last_confirmed": {
       "state": "published",
-      "commit": "3a09fd74e46a76306cd3acb876a99b8a67f2634d",
-      "time": "2026-12-12T21:03:47.502382+00:00",
-      "checkpoint_sequence": 329
+      "commit": "e48df9c10bcab841bc155ef1b42963e76e763f28",
+      "time": "2026-12-12T21:07:50.902108+00:00",
+      "checkpoint_sequence": 340
     }
   },
   "authentication": {
