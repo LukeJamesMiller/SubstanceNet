@@ -1,29 +1,28 @@
 # SubstanceNet census progress
 
-Updated (UTC): 2026-12-12T20:53:44.144735+00:00
+Updated (UTC): 2026-12-12T20:55:38.906987+00:00
 State: **running**. Stage: **B — native tables, fields and coverage**.
 Snapshot: first-2025-12. Run: 20261212T194934Z-census-c4591f29.
 
-Sources fully assessed: **0/55**. Inventoried: 55/55. Data-bearing sources profiled: 20/54.
+Sources fully assessed: **0/55**. Inventoried: 55/55. Data-bearing sources profiled: 21/54.
 Artifacts inventoried: 66605/66605.
-Tables described: 28943; schemas: 884; field definitions: 10468; finished stages: 1/6.
-Native evidence: 35302/66605 applicable artifacts; products 2202/21444; unfinished artifacts 31303; unfinished products 19242.
-Failed: 15; blocked: 0; pending: 36; limited: 0.
+Tables described: 30108; schemas: 1021; field definitions: 32182; finished stages: 1/6.
+Native evidence: 35584/66605 applicable artifacts; products 2508/21444; unfinished artifacts 31021; unfinished products 18936.
+Failed: 15; blocked: 0; pending: 37; limited: 0.
 
 Current activity: Starting native tables, fields and coverage for 55 sources.
 Stop reason: none
 Repair supervisor: **available**; packets 0/40; model calls 0/40. Technical census failures can receive agent repair; independent work continues.
-Last useful progress (UTC): 2026-12-12T20:53:40.206310+00:00
-Workers: 4/4. Requested 8; CPU limit 4; RAM admission 13; available RAM 6398808064 bytes; production free 136678694912 bytes.
+Last useful progress (UTC): 2026-12-12T20:55:34.681691+00:00
+Workers: 3/4. Requested 8; CPU limit 4; RAM admission 13; available RAM 6398808064 bytes; production free 136678694912 bytes.
 
 ## Active workers
 
 | Worker | Source | Artifact | Operation | Progress |
 |---|---|---|---|---|
-| B-01 | 1 Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk | all-geocodes-v2022.xlsx#xl/worksheets/sheet1.xml | stream native structure | 1622016/None decoded bytes |
-| B-05 | 58 ACS county-to-county migration flows | county-to-county-2010-2014-ins-outs-nets-gross.xlsx#xl/worksheets/sheet34.xml | stream native structure | 409600/None decoded bytes |
-| B-14 | 43 HUD Comprehensive Housing Affordability Strategy | private-production/production-jobs/e9ec1268e482f85d/20261210T035626Z-e35f6cf5/20261210T035626Z-e35f6cf5-f68fd5b9e1e8/import-package/snapshot/row_43/chas-2013thru2017/derived/Table8.parquet | native profile | 475/511 assets |
-| B-17 | 46 FBI Crime Data Explorer | MS-2019/suspected-drugs-wide-00000.parquet | native profile | 647/1955 assets |
+| B-01 | 1 Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk | all-geocodes-v2022.xlsx#xl/worksheets/sheet1.xml | stream native structure | 3801088/None decoded bytes |
+| B-05 | 58 ACS county-to-county migration flows | county-to-county-2010-2014-ins-outs-nets-gross.xlsx#xl/worksheets/sheet34.xml | stream native structure | 3997696/None decoded bytes |
+| B-17 | 46 FBI Crime Data Explorer | OH-2023.zip | native profile | 893/1955 assets |
 
 ## Issues and next actions
 
@@ -47,7 +46,7 @@ Workers: 4/4. Requested 8; CPU limit 4; RAM admission 13; available RAM 63988080
 
 | Row | Source | Collection state | Census state | Inventory | Profile | Artifacts | Fields | Current work / limitation |
 |---:|---|---|---|---|---|---:|---:|---|
-| 1 | Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk | Complete with limitations | running | done | pending | 66 | 0 | Reading native evidence: 1,622,016 decoded bytes |
+| 1 | Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk | Complete with limitations | running | done | pending | 66 | 0 | Reading native evidence: 3,801,088 decoded bytes |
 | 2 | Census county population estimates | Complete with limitations | failed | done | pending | 1352 | 1896 | RuntimeError: Native structure for acquired remote object CC-EST2020-ALLDATA.csv is not linked to a retained reader/schema or confirmed local copy \| affected evidence: snapshots/first-2025-12/row_02/manifest.json, snapshots/first-2025-12/row_02/CC-EST2020-ALLDATA.csv.sidecar.json; Native structure for acquired remote object CC-EST2020-ALLDATA6.csv is not linked to a retained reader/schema or confirmed local copy \| affected evidence: snapshots/first-2025-12/row_02/manifest.json, snapshots/first |
 | 3 | OMB metropolitan and micropolitan delineation files | Complete | profiled | done | done | 34 | 65 | Native evidence complete; shared analysis pending. |
 | 4 | HUD-USPS ZIP Code Crosswalk and Census ZCTA relationship files | Complete with limitations | profiled | done | done | 118 | 104 | Native evidence complete; shared analysis pending. |
@@ -84,10 +83,10 @@ Workers: 4/4. Requested 8; CPU limit 4; RAM admission 13; available RAM 63988080
 | 40 | HUD Fair Market Rents | Complete with limitations | profiled | done | done | 361 | 183 | Native evidence complete; shared analysis pending. |
 | 41 | FHFA House Price Index | Complete with limitations | profiled | done | done | 6 | 34 | Native evidence complete; shared analysis pending. |
 | 42 | Census Building Permits Survey | Complete with limitations | failed | done | pending | 40 | 53 | RuntimeError: ValueError: Native delimited row 2 has 30 fields; header has 29 at substancenet_census_readers.py:186 (text_profile) \| affected evidence: snapshots/first-2025-12/row_42/2022islandareas.txt; ValueError: Native delimited row 2 has 30 fields; header has 29 at substancenet_census_readers.py:186 (text_profile) \| affected evidence: snapshots/first-2025-12/row_42/2023islandareas.txt; ValueError: Native delimited row 2 has 30 fields; header has 29 at substancenet_census_readers.py:186 (t |
-| 43 | HUD Comprehensive Housing Affordability Strategy | Complete with limitations | running | done | pending | 511 | 0 | Row 43: native evidence complete for 475/511 assets; examined 475 |
+| 43 | HUD Comprehensive Housing Affordability Strategy | Complete with limitations | profiled | done | done | 511 | 21714 | Native evidence complete; shared analysis pending. |
 | 44 | HUD Point-in-Time counts | Complete with limitations | profiled | done | done | 7007 | 549 | Native evidence complete; shared analysis pending. |
 | 45 | Eviction Lab | Complete with limitations | failed | done | pending | 40 | 87 | RuntimeError: ReaderUnavailable: Text requires its retained fixed-width/native layout; no delimited header was established at substancenet_census_readers.py:163 (text_profile) \| affected evidence: snapshots/first-2025-12/row_45/README_estimating_eviction.txt at substancenet_execution_census.py:915 (source_worker) |
-| 46 | FBI Crime Data Explorer | Complete with limitations | running | done | pending | 1955 | 0 | Row 46: native evidence complete for 647/1,955 assets; examined 850 |
+| 46 | FBI Crime Data Explorer | Complete with limitations | running | done | pending | 1955 | 0 | Row 46: native evidence complete for 893/1,955 assets; examined 1,175 |
 | 47 | ACS 5-year county tables | Complete with limitations | inventoried | done | pending | 21675 | 0 | Inventory complete. |
 | 48 | CDC Social Vulnerability Index | Complete with limitations | inventoried | done | pending | 437 | 0 | Inventory complete. |
 | 49 | USDA rural-urban continuum codes | Complete | inventoried | done | pending | 11 | 0 | Inventory complete. |
@@ -99,17 +98,17 @@ Workers: 4/4. Requested 8; CPU limit 4; RAM admission 13; available RAM 63988080
 | 55 | ACS county-to-county commuting flows | Complete | profiled | done | done | 29 | 41 | Native evidence complete; shared analysis pending. |
 | 56 | LEHD origin-destination files | Complete with limitations | failed | done | pending | 18440 | 75 | RuntimeError: Native structure for acquired remote object al_od_aux_JT00_2021.csv.gz is not linked to a retained reader/schema or confirmed local copy \| affected evidence: snapshots/first-2025-12/row_56/manifest.json, snapshots/first-2025-12/row_56/al_od_aux_JT00_2021.csv.gz.sidecar.json; Native structure for acquired remote object al_od_aux_JT00_2022.csv.gz is not linked to a retained reader/schema or confirmed local copy \| affected evidence: snapshots/first-2025-12/row_56/manifest.json, snap |
 | 57 | IRS county-to-county migration | Complete with limitations | profiled | done | done | 35 | 797 | Native evidence complete; shared analysis pending. |
-| 58 | ACS county-to-county migration flows | Complete with limitations | running | done | pending | 845 | 0 | Reading native evidence: 409,600 decoded bytes |
+| 58 | ACS county-to-county migration flows | Complete with limitations | running | done | pending | 845 | 0 | Reading native evidence: 3,997,696 decoded bytes |
 | 59 | FHWA National Highway System | Complete | failed | done | pending | 6958 | 3515 | RuntimeError: 2024.05.01-0000000.zip#ACKNOWLEDGMENT.txt: ReaderUnavailable: Text requires its retained fixed-width/native layout; no delimited header was established \| affected evidence: snapshots/first-2025-12/row_59/2024.05.01-0000000.zip; 2024.05.01-0000000.zip#fhwa-item.response: ReaderUnavailable: Archive member fhwa-item.response requires its retained native schema or a response reader \| affected evidence: snapshots/first-2025-12/row_59/2024.05.01-0000000.zip; 2024.05.01-0000000.zip#may- |
 | 61 | NOAA county climate series (nClimDiv) | Complete with limitations | failed | done | pending | 27 | 17 | RuntimeError: ReaderUnavailable: A native 0-20261105 reader or exact retained schema is still required for climdiv-pcpncy-v1.0.0-20261105 at substancenet_census_inventory.py:1326 (profile_source) \| affected evidence: snapshots/first-2025-12/row_61/climdiv-pcpncy-v1.0.0-20261105; ReaderUnavailable: A native 0-20261105 reader or exact retained schema is still required for climdiv-tmaxcy-v1.0.0-20261105 at substancenet_census_inventory.py:1326 (profile_source) \| affected evidence: snapshots/first |
 
 ## Publication and resources
 
 Current publication state: published.
-Last confirmed remote checkpoint before this report: 31adebb46929d4bdd26bd06c67e7f266ad97e312 at 2026-12-12T20:48:43.918291+00:00.
+Last confirmed remote checkpoint before this report: 1efc3f515f820ab2b43ab2cede7ac029096a540e at 2026-12-12T20:53:46.769512+00:00.
 Any local checkpoint newer than that confirmation is pending until a successful push.
 Publication issue: none.
 Git authentication route: environment_credential_askpass; environment source: SUBSTANCENET_RELEASE_TOKEN; push preflight: passed.
-Profile allowance: no total cutoff. Reported profile reads: 4454728835 bytes.
+Profile allowance: no total cutoff. Reported profile reads: 4550513037 bytes.
 Representation measurement allowance: {'mode': 'finite allowance will be derived from all source/schema/format/grain groups at the metadata checkpoint', 'requested_bytes': 0, 'requested_seconds': 0, 'requested_samples': 0, 'zero_means': 'automatic workload-derived allowance'}
 Routine census model calls: 0; repair model calls: 0. Run estimate: USD 0.0000. Cumulative project estimate: USD 603.8631.
