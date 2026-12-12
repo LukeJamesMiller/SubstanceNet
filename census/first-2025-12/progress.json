@@ -3,13 +3,13 @@
   "run_id": "20261212T184143Z-census-1f19819f",
   "snapshot": "first-2025-12",
   "state": "running",
-  "stage": "A",
-  "stage_name": "acquisition inventory",
+  "stage": "B",
+  "stage_name": "native tables, fields and coverage",
   "started_utc": "2026-12-12T18:41:43.881851+00:00",
-  "updated_utc": "2026-12-12T18:42:04.858976+00:00",
-  "last_progress_utc": "2026-12-12T18:42:04.818027+00:00",
+  "updated_utc": "2026-12-12T18:42:14.033313+00:00",
+  "last_progress_utc": "2026-12-12T18:42:13.991381+00:00",
   "input_revision": "4fc09ddef7a693a4480c91a5747d6f4d13827484",
-  "checkpoint_sequence": 62,
+  "checkpoint_sequence": 76,
   "collection_closed": true,
   "collection_counts": {
     "selected": 55,
@@ -25,19 +25,19 @@
     "data_sources_total": 54,
     "sources_assessed": 0,
     "sources_inventoried": 55,
-    "sources_profiled": 0,
+    "sources_profiled": 7,
     "excluded_dispositions_assessed": 0,
     "artifacts_inventoried": 66605,
     "artifacts_total": 66605,
     "inventory_fixed": true,
-    "assets_profiled": 0,
-    "products_assessed": 0,
-    "tables_described": 0,
-    "schemas_described": 0,
-    "fields_described": 0,
-    "pending": 55,
-    "running": 0,
-    "failed": 0,
+    "assets_profiled": 750,
+    "products_assessed": 137,
+    "tables_described": 309,
+    "schemas_described": 35,
+    "fields_described": 482,
+    "pending": 48,
+    "running": 4,
+    "failed": 3,
     "blocked": 0,
     "limited": 0
   },
@@ -47,10 +47,10 @@
       "name": "Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk",
       "collection_state": "Complete with limitations",
       "limitation": "Annual lists cover every study vintage. Change notes group 2014–2020; release timing is not an effective date. The Connecticut crosswalk supplies identifiers, not weights. [Reconstruction checks](../results/archive/2026-12/20261203T210841Z-8a6345a0.md#annual-census-estimates-geography-workbooks).",
-      "state": "inventoried",
+      "state": "failed",
       "inventory_complete": true,
       "profile_complete": false,
-      "message": "Inventory complete.",
+      "message": "RuntimeError: ValueError: Delimited row 182 has 1 fields; header has 13 at substancenet_census_inventory.py:923 (_text_table) | affected evidence: snapshots/first-2025-12/row_01/ct_cou_to_cousub_crosswalk.txt at substancenet_execution_census.py:789 (source_worker)",
       "assets_total": 66,
       "products_total": 10,
       "issue_count": 0
@@ -60,10 +60,10 @@
       "name": "Census county population estimates",
       "collection_state": "Complete with limitations",
       "limitation": "[Annual county totals and joint demographics](census-population/closure.md) cover July 2017–2025. Vintage 2015 is the predecessor. Puerto Rico has no identified joint race and Hispanic-origin file.",
-      "state": "inventoried",
+      "state": "running",
       "inventory_complete": true,
       "profile_complete": false,
-      "message": "Inventory complete.",
+      "message": "Row 2: profiled or described 1,050/1,352 assets",
       "assets_total": 1352,
       "products_total": 506,
       "issue_count": 0
@@ -73,52 +73,68 @@
       "name": "OMB metropolitan and micropolitan delineation files",
       "collection_state": "Complete",
       "limitation": "Six delineations and their six bulletins verified, including July 2015.",
-      "state": "inventoried",
+      "state": "profiled",
       "inventory_complete": true,
-      "profile_complete": false,
-      "message": "Inventory complete.",
+      "profile_complete": true,
+      "message": "Native profile complete; shared analysis pending.",
       "assets_total": 34,
       "products_total": 13,
-      "issue_count": 0
+      "issue_count": 8,
+      "assets_profiled": 34,
+      "tables_described": 9,
+      "schemas_described": 4,
+      "fields_described": 35
     },
     {
       "row": 4,
       "name": "HUD-USPS ZIP Code Crosswalk and Census ZCTA relationship files",
       "collection_state": "Complete with limitations",
       "limitation": "All 36 national HUD quarters reconstruct 1,947,460 relationships. County vintage is unknown. Both decennial Census relationship files (2010 and 2020) reconstruct separately; they describe polygon intersections, not postal ratios.",
-      "state": "inventoried",
+      "state": "profiled",
       "inventory_complete": true,
-      "profile_complete": false,
-      "message": "Inventory complete.",
+      "profile_complete": true,
+      "message": "Native profile complete; shared analysis pending.",
       "assets_total": 118,
       "products_total": 11,
-      "issue_count": 0
+      "issue_count": 39,
+      "assets_profiled": 118,
+      "tables_described": 40,
+      "schemas_described": 6,
+      "fields_described": 97
     },
     {
       "row": 5,
       "name": "HUD Continuum of Care boundary files",
       "collection_state": "Complete with limitations",
       "limitation": "[All 136 originals parsed](hud-coc/closure.md). The 2016 vintage is retained; its first publication date is unverified.",
-      "state": "inventoried",
+      "state": "profiled",
       "inventory_complete": true,
-      "profile_complete": false,
-      "message": "Inventory complete.",
+      "profile_complete": true,
+      "message": "Native profile complete; shared analysis pending.",
       "assets_total": 424,
       "products_total": 70,
-      "issue_count": 0
+      "issue_count": 119,
+      "assets_profiled": 424,
+      "tables_described": 166,
+      "schemas_described": 6,
+      "fields_described": 73
     },
     {
       "row": 6,
       "name": "Census Gazetteer county file",
       "collection_state": "Complete",
       "limitation": "Inventoried county editions collected; native centroids and area are not derived county distances.",
-      "state": "inventoried",
+      "state": "profiled",
       "inventory_complete": true,
-      "profile_complete": false,
-      "message": "Inventory complete.",
+      "profile_complete": true,
+      "message": "Native profile complete; shared analysis pending.",
       "assets_total": 24,
       "products_total": 3,
-      "issue_count": 0
+      "issue_count": 3,
+      "assets_profiled": 24,
+      "tables_described": 2,
+      "schemas_described": 2,
+      "fields_described": 12
     },
     {
       "row": 7,
@@ -359,10 +375,10 @@
       "name": "HRSA health center sites",
       "collection_state": "Complete with limitations",
       "limitation": "Use the verified point-in-time inventories for 2021–2025. Do not infer intervening dates or 2017–2020 observations. Earlier unverified leads are deferred from this version; collected files are retained.",
-      "state": "inventoried",
+      "state": "failed",
       "inventory_complete": true,
       "profile_complete": false,
-      "message": "Inventory complete.",
+      "message": "RuntimeError: ValueError: Delimited row 2 has 55 fields; header has 56 at substancenet_census_inventory.py:923 (_text_table) | affected evidence: snapshots/first-2025-12/row_28/2025-11-16-sites.csv.gz; ValueError: Delimited row 2 has 55 fields; header has 56 at substancenet_census_inventory.py:923 (_text_table) | affected evidence: snapshots/first-2025-12/row_28/Health_Center_Service_Delivery_and_LookAlike_Sites.csv at substancenet_execution_census.py:789 (source_worker)",
       "assets_total": 34,
       "products_total": 14,
       "issue_count": 0
@@ -385,33 +401,41 @@
       "name": "CDC PLACES",
       "collection_state": "Complete",
       "limitation": "All six inventoried releases reconstructed. The earliest edition has no county ID; no substitute was assigned.",
-      "state": "inventoried",
+      "state": "profiled",
       "inventory_complete": true,
-      "profile_complete": false,
-      "message": "Inventory complete.",
+      "profile_complete": true,
+      "message": "Native profile complete; shared analysis pending.",
       "assets_total": 30,
       "products_total": 12,
-      "issue_count": 0
+      "issue_count": 3,
+      "assets_profiled": 30,
+      "tables_described": 12,
+      "schemas_described": 5,
+      "fields_described": 35
     },
     {
       "row": 33,
       "name": "Census Small Area Health Insurance Estimates",
       "collection_state": "Complete with limitations",
       "limitation": "The 12 CSV products reconstruct 4,064,208 records through estimate year 2024. The 2014 file predates 2017 by creation date; the date of publication remains unverified.",
-      "state": "inventoried",
+      "state": "profiled",
       "inventory_complete": true,
-      "profile_complete": false,
-      "message": "Inventory complete.",
+      "profile_complete": true,
+      "message": "Native profile complete; shared analysis pending.",
       "assets_total": 85,
       "products_total": 6,
-      "issue_count": 0
+      "issue_count": 3,
+      "assets_profiled": 85,
+      "tables_described": 24,
+      "schemas_described": 2,
+      "fields_described": 37
     },
     {
       "row": 34,
       "name": "BLS Local Area Unemployment Statistics",
       "collection_state": "Complete with limitations",
       "limitation": "Nine Drive originals; all 6,154,704 county observations reconstructed. The county boundary vintage and pre-2017 release are unverified. Keep 2025 unavailable cells and shortened averages as published.",
-      "state": "inventoried",
+      "state": "running",
       "inventory_complete": true,
       "profile_complete": false,
       "message": "Inventory complete.",
@@ -424,10 +448,10 @@
       "name": "BLS Quarterly Census of Employment and Wages",
       "collection_state": "Complete with limitations",
       "limitation": "All 39,901 area CSVs for 2017–2025 reconstruct in 516 partitions (130,221,072 records). [Annual coverage and unmatched county-format codes](drive/qcew-coverage.json). The county vintage and dash disclosure code are unverified. N is a group disclosure marker, not a replacement for any published numeric cell.",
-      "state": "inventoried",
+      "state": "running",
       "inventory_complete": true,
       "profile_complete": false,
-      "message": "Inventory complete.",
+      "message": "Row 35: profiled or described 150/1,147 assets",
       "assets_total": 1147,
       "products_total": 5,
       "issue_count": 0
@@ -671,10 +695,10 @@
       "name": "Census county adjacency file",
       "collection_state": "Complete",
       "limitation": "Four inventoried editions reconstructed. No interpolated adjacency for unlisted years.",
-      "state": "inventoried",
+      "state": "failed",
       "inventory_complete": true,
       "profile_complete": false,
-      "message": "Inventory complete.",
+      "message": "RuntimeError: ValueError: Native header contains duplicate field names; preserve positions and resolve before assigning identifiers at substancenet_census_inventory.py:941 (_text_table) | affected evidence: snapshots/first-2025-12/row_54/county_adjacency2010.txt at substancenet_execution_census.py:789 (source_worker)",
       "assets_total": 15,
       "products_total": 3,
       "issue_count": 0
@@ -697,7 +721,7 @@
       "name": "LEHD origin-destination files",
       "collection_state": "Complete with limitations",
       "limitation": "4,764 original archives and all 48 annual job-type county-flow tables are already registered for 2017–2024. Existing post-2020 collection is reused. Alaska and Michigan gaps and the unverified 2025 period remain explicit limitations; the stale progress description is reconciled with usable registered outputs.",
-      "state": "inventoried",
+      "state": "running",
       "inventory_complete": true,
       "profile_complete": false,
       "message": "Inventory complete.",
@@ -710,13 +734,17 @@
       "name": "IRS county-to-county migration",
       "collection_state": "Complete with limitations",
       "limitation": "Both county directions in all eight listed filing-year bundles reconstruct. The last pair is 2023–2024. The latest release published before January 2017 is unverified.",
-      "state": "inventoried",
+      "state": "profiled",
       "inventory_complete": true,
-      "profile_complete": false,
-      "message": "Inventory complete.",
+      "profile_complete": true,
+      "message": "Native profile complete; shared analysis pending.",
       "assets_total": 35,
       "products_total": 22,
-      "issue_count": 0
+      "issue_count": 3,
+      "assets_profiled": 35,
+      "tables_described": 56,
+      "schemas_described": 10,
+      "fields_described": 193
     },
     {
       "row": 58,
@@ -758,8 +786,47 @@
       "issue_count": 0
     }
   ],
-  "workers": [],
-  "activity": "Starting acquisition inventory for 55 sources.",
+  "workers": [
+    {
+      "worker_id": "B-02",
+      "row": 2,
+      "source": "Census county population estimates",
+      "operation": "native profile",
+      "artifact": "cc-est2025-alldata-from-0175001.tsv.gz",
+      "done": 1050,
+      "total": 1352,
+      "unit": "assets",
+      "message": "Row 2: profiled or described 1,050/1,352 assets",
+      "updated_utc": "2026-12-12T18:42:13.388016+00:00",
+      "_last_console": 855495.939735304
+    },
+    {
+      "worker_id": "B-03",
+      "row": 56,
+      "source": "LEHD origin-destination files",
+      "operation": "native tables, fields and coverage"
+    },
+    {
+      "worker_id": "B-06",
+      "row": 35,
+      "source": "BLS Quarterly Census of Employment and Wages",
+      "operation": "native profile",
+      "message": "Row 35: profiled or described 150/1,147 assets",
+      "updated_utc": "2026-12-12T18:42:13.991322+00:00",
+      "_last_console": 855501.955685643,
+      "artifact": "2017-part-03700-checks.json",
+      "done": 150,
+      "total": 1147,
+      "unit": "assets"
+    },
+    {
+      "worker_id": "B-05",
+      "row": 34,
+      "source": "BLS Local Area Unemployment Statistics",
+      "operation": "native tables, fields and coverage"
+    }
+  ],
+  "activity": "Starting native tables, fields and coverage for 55 sources.",
   "stop_reason": null,
   "previous_checkpoint": {
     "run_id": "20261212T173856Z-census-103aebb8",
@@ -791,8 +858,8 @@
     "version": 1,
     "effective_cpu_count": 4.0,
     "memory_total_bytes": 8326934528,
-    "memory_available_bytes": 7625662464,
-    "load_average_1m": 0.080078125,
+    "memory_available_bytes": 6302101504,
+    "load_average_1m": 0.2841796875,
     "filesystems": [
       {
         "device": 2048,
@@ -800,7 +867,7 @@
           "production"
         ],
         "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12",
-        "free_bytes": 137685483520,
+        "free_bytes": 137645080576,
         "total_bytes": 212858806272
       },
       {
@@ -810,19 +877,19 @@
           "state"
         ],
         "path": "/home/substancenet/SubstanceNet",
-        "free_bytes": 67310895104,
+        "free_bytes": 67310518272,
         "total_bytes": 165295407104
       }
     ],
     "warnings": [],
     "admitted_workers": 4,
-    "reason": "Requested 8; CPU limit 4; RAM admission 16; available RAM 7625662464 bytes; production free 137685483520 bytes."
+    "reason": "Requested 8; CPU limit 4; RAM admission 13; available RAM 6302101504 bytes; production free 137645080576 bytes."
   },
   "profile_budget": {
     "limit_bytes": 4294967296,
-    "reserved_bytes": 1992903168,
-    "read_bytes": 1764333125,
-    "remaining_bytes": 2302064128,
+    "reserved_bytes": 2531299238,
+    "read_bytes": 2290816179,
+    "remaining_bytes": 1763668058,
     "scope": "bounded profile/decoded reads; not total physical storage"
   },
   "probe_allowance": {
@@ -830,18 +897,43 @@
     "seconds": 1800,
     "max_samples": 8
   },
-  "active_issues": [],
+  "active_issues": [
+    {
+      "issue_id": "census-0001",
+      "kind": "execution",
+      "row": 1,
+      "message": "RuntimeError: ValueError: Delimited row 182 has 1 fields; header has 13 at substancenet_census_inventory.py:923 (_text_table) | affected evidence: snapshots/first-2025-12/row_01/ct_cou_to_cousub_crosswalk.txt at substancenet_execution_census.py:789 (source_worker)",
+      "next_action": "The repair supervisor will assess this failure after the current source pass; independent work continues.",
+      "updated_utc": "2026-12-12T18:42:07.256057+00:00"
+    },
+    {
+      "issue_id": "census-0002",
+      "kind": "execution",
+      "row": 28,
+      "message": "RuntimeError: ValueError: Delimited row 2 has 55 fields; header has 56 at substancenet_census_inventory.py:923 (_text_table) | affected evidence: snapshots/first-2025-12/row_28/2025-11-16-sites.csv.gz; ValueError: Delimited row 2 has 55 fields; header has 56 at substancenet_census_inventory.py:923 (_text_table) | affected evidence: snapshots/first-2025-12/row_28/Health_Center_Service_Delivery_and_LookAlike_Sites.csv at substancenet_execution_census.py:789 (source_worker)",
+      "next_action": "The repair supervisor will assess this failure after the current source pass; independent work continues.",
+      "updated_utc": "2026-12-12T18:42:10.414057+00:00"
+    },
+    {
+      "issue_id": "census-0003",
+      "kind": "execution",
+      "row": 54,
+      "message": "RuntimeError: ValueError: Native header contains duplicate field names; preserve positions and resolve before assigning identifiers at substancenet_census_inventory.py:941 (_text_table) | affected evidence: snapshots/first-2025-12/row_54/county_adjacency2010.txt at substancenet_execution_census.py:789 (source_worker)",
+      "next_action": "The repair supervisor will assess this failure after the current source pass; independent work continues.",
+      "updated_utc": "2026-12-12T18:42:10.810590+00:00"
+    }
+  ],
   "resolved_issue_count": 0,
-  "source_limitation_count": 0,
+  "source_limitation_count": 178,
   "publication": {
     "state": "published",
-    "commit": "0f476e115ecd5242fd0810ea78e5931fe207b069",
-    "time": "2026-12-12T18:41:59.474148+00:00",
+    "commit": "3516c6995a7179a52caa37a0b0fe6fa9321746cf",
+    "time": "2026-12-12T18:42:08.534179+00:00",
     "last_confirmed": {
       "state": "published",
-      "commit": "0f476e115ecd5242fd0810ea78e5931fe207b069",
-      "time": "2026-12-12T18:41:59.474148+00:00",
-      "checkpoint_sequence": 57
+      "commit": "3516c6995a7179a52caa37a0b0fe6fa9321746cf",
+      "time": "2026-12-12T18:42:08.534179+00:00",
+      "checkpoint_sequence": 62
     }
   },
   "authentication": {
