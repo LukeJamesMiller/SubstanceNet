@@ -1,42 +1,43 @@
 # SubstanceNet census progress
 
-Updated (UTC): 2026-12-12T19:53:42.653710+00:00
+Updated (UTC): 2026-12-12T19:54:02.707528+00:00
 State: **running**. Stage: **B — native tables, fields and coverage**.
 Snapshot: first-2025-12. Run: 20261212T194934Z-census-c4591f29.
 
 Sources fully assessed: **0/55**. Inventoried: 55/55. Data-bearing sources profiled: 1/54.
 Artifacts inventoried: 66605/66605.
-Tables described: 1067; schemas: 86; field definitions: 2037; finished stages: 1/6.
-Native evidence: 1531/66605 applicable artifacts; products 514/21444; unfinished artifacts 65074; unfinished products 20930.
-Failed: 2; blocked: 0; pending: 50; limited: 0.
+Tables described: 1962; schemas: 118; field definitions: 3453; finished stages: 1/6.
+Native evidence: 2521/66605 applicable artifacts; products 746/21444; unfinished artifacts 64084; unfinished products 20698.
+Failed: 3; blocked: 0; pending: 49; limited: 0.
 
 Current activity: Starting native tables, fields and coverage for 55 sources.
 Stop reason: none
 Repair supervisor: **available**; packets 0/40; model calls 0/40. Technical census failures can receive agent repair; independent work continues.
-Last useful progress (UTC): 2026-12-12T19:53:41.085599+00:00
+Last useful progress (UTC): 2026-12-12T19:54:02.473542+00:00
 Workers: 4/4. Requested 8; CPU limit 4; RAM admission 13; available RAM 6398808064 bytes; production free 136678694912 bytes.
 
 ## Active workers
 
 | Worker | Source | Artifact | Operation | Progress |
 |---|---|---|---|---|
-| B-01 | 1 Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk | all-geocodes-v2015.xlsx#xl/sharedStrings.xml | stream native structure | 851968/None decoded bytes |
-| B-02 | 2 Census county population estimates | supplement-workbook-dictionaries.json | native evidence pending | 1327/1352 assets |
-| B-03 | 3 OMB metropolitan and micropolitan delineation files | 2023-07_list1_2023.xlsx#xl/worksheets/sheet1.xml | stream native structure | 409600/None decoded bytes |
+| B-01 | 1 Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk | all-geocodes-v2015.xlsx#xl/sharedStrings.xml | stream native structure | 1212416/None decoded bytes |
+| B-03 | 3 OMB metropolitan and micropolitan delineation files | 2023-07_list1_2023.xlsx#xl/worksheets/sheet1.xml | stream native structure | 655360/None decoded bytes |
 | B-04 | 57 IRS county-to-county migration | 1617migrationdata.zip | native profile | 0/35 assets |
+| B-02 | 29 CMS Provider of Services file | private-production/production-jobs/e9ec1268e482f85d/20261210T035626Z-e35f6cf5/20261210T035626Z-e35f6cf5-d238e14fdbd7/qies-prepared/snapshots/first-2025-12/row_29/address-tables/qies/2022-10-01/part-004.csv.gz | native evidence pending | 990/991 assets |
 
 ## Issues and next actions
 
 - **census-0001**: RuntimeError: sahie-2014-csv.zip#sahie_2014.csv: ValueError: Native delimited row 5 has 2 fields; header has 1 \| affected evidence: snapshots/first-2025-12/row_33/sahie-2014-csv.zip; sahie-2014-txt.zip#sahie_2014.txt: ReaderUnavailable: Text requires its retained fixed-width/native layout; no delimited header was established \| affected evidence: snapshots/first-2025-12/row_33/sahie-2014-txt.zip; sahie-2015-csv.zip#sahie_2015.csv: ValueError: Native delimited row 5 has 2 fields; header has 1 \| affected evidence: snapshots/first-2025-12/row_33/sahie-2015-csv.zip at substancenet_execution_census.py:915 (source_worker) Next: The repair supervisor will assess this failure after the current source pass; independent work continues.
 - **census-0002**: RuntimeError: Native structure for acquired remote object CC-EST2020-ALLDATA.csv is not linked to a retained reader/schema or confirmed local copy \| affected evidence: snapshots/first-2025-12/row_02/manifest.json, snapshots/first-2025-12/row_02/CC-EST2020-ALLDATA.csv.sidecar.json; Native structure for acquired remote object CC-EST2020-ALLDATA6.csv is not linked to a retained reader/schema or confirmed local copy \| affected evidence: snapshots/first-2025-12/row_02/manifest.json, snapshots/first-2025-12/row_02/CC-EST2020-ALLDATA6.csv.sidecar.json; PEP_2015_PEPAGESEX.zip#PEP_2015_PEPAGESEX.txt: ReaderUnavailable: Text requires its retained fixed-width/native layout; no delimited header was established \| affected evidence: snapshots/first-2025-12/row_02/PEP_2015_PEPAGESEX.zip at substancenet_execution_census.py:915 (source_worker) Next: The repair supervisor will assess this failure after the current source pass; independent work continues.
+- **census-0003**: RuntimeError: Native structure for acquired remote object first-2025-12-cms-qies-2025-01-01-api-pages.zip is not linked to a retained reader/schema or confirmed local copy \| affected evidence: snapshots/first-2025-12/row_29/manifest.json at substancenet_execution_census.py:915 (source_worker) Next: The repair supervisor will assess this failure after the current source pass; independent work continues.
 
 ## Whole-source progress
 
 | Row | Source | Collection state | Census state | Inventory | Profile | Artifacts | Fields | Current work / limitation |
 |---:|---|---|---|---|---|---:|---:|---|
-| 1 | Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk | Complete with limitations | running | done | pending | 66 | 0 | Reading native evidence: 851,968 decoded bytes |
+| 1 | Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk | Complete with limitations | running | done | pending | 66 | 0 | Reading native evidence: 1,212,416 decoded bytes |
 | 2 | Census county population estimates | Complete with limitations | failed | done | pending | 1352 | 1896 | RuntimeError: Native structure for acquired remote object CC-EST2020-ALLDATA.csv is not linked to a retained reader/schema or confirmed local copy \| affected evidence: snapshots/first-2025-12/row_02/manifest.json, snapshots/first-2025-12/row_02/CC-EST2020-ALLDATA.csv.sidecar.json; Native structure for acquired remote object CC-EST2020-ALLDATA6.csv is not linked to a retained reader/schema or confirmed local copy \| affected evidence: snapshots/first-2025-12/row_02/manifest.json, snapshots/first |
-| 3 | OMB metropolitan and micropolitan delineation files | Complete | running | done | pending | 34 | 0 | Reading native evidence: 409,600 decoded bytes |
+| 3 | OMB metropolitan and micropolitan delineation files | Complete | running | done | pending | 34 | 0 | Reading native evidence: 655,360 decoded bytes |
 | 4 | HUD-USPS ZIP Code Crosswalk and Census ZCTA relationship files | Complete with limitations | profiled | done | done | 118 | 104 | Native evidence complete; shared analysis pending. |
 | 5 | HUD Continuum of Care boundary files | Complete with limitations | inventoried | done | pending | 424 | 0 | Inventory complete. |
 | 6 | Census Gazetteer county file | Complete | inventoried | done | pending | 24 | 0 | Inventory complete. |
@@ -59,7 +60,7 @@ Workers: 4/4. Requested 8; CPU limit 4; RAM admission 13; available RAM 63988080
 | 26 | CMS NPPES provider registry | Excluded from first version | inventoried | done | pending | 266 | 0 | Inventory complete. |
 | 27 | HRSA shortage area designations | Complete with limitations | inventoried | done | pending | 101 | 0 | Inventory complete. |
 | 28 | HRSA health center sites | Complete with limitations | inventoried | done | pending | 34 | 0 | Inventory complete. |
-| 29 | CMS Provider of Services file | Complete with limitations | inventoried | done | pending | 991 | 0 | Inventory complete. |
+| 29 | CMS Provider of Services file | Complete with limitations | failed | done | pending | 991 | 1416 | RuntimeError: Native structure for acquired remote object first-2025-12-cms-qies-2025-01-01-api-pages.zip is not linked to a retained reader/schema or confirmed local copy \| affected evidence: snapshots/first-2025-12/row_29/manifest.json at substancenet_execution_census.py:915 (source_worker) |
 | 32 | CDC PLACES | Complete | inventoried | done | pending | 30 | 0 | Inventory complete. |
 | 33 | Census Small Area Health Insurance Estimates | Complete with limitations | failed | done | pending | 85 | 37 | RuntimeError: sahie-2014-csv.zip#sahie_2014.csv: ValueError: Native delimited row 5 has 2 fields; header has 1 \| affected evidence: snapshots/first-2025-12/row_33/sahie-2014-csv.zip; sahie-2014-txt.zip#sahie_2014.txt: ReaderUnavailable: Text requires its retained fixed-width/native layout; no delimited header was established \| affected evidence: snapshots/first-2025-12/row_33/sahie-2014-txt.zip; sahie-2015-csv.zip#sahie_2015.csv: ValueError: Native delimited row 5 has 2 fields; header has 1 \| |
 | 34 | BLS Local Area Unemployment Statistics | Complete with limitations | inventoried | done | pending | 79 | 0 | Inventory complete. |
@@ -93,10 +94,10 @@ Workers: 4/4. Requested 8; CPU limit 4; RAM admission 13; available RAM 63988080
 ## Publication and resources
 
 Current publication state: published.
-Last confirmed remote checkpoint before this report: 9f41986614205685a6657002493540e5832afe1f at 2026-12-12T19:53:17.606327+00:00.
+Last confirmed remote checkpoint before this report: 6b00eaee2cc1f11ea3e619d9001be4675577831f at 2026-12-12T19:53:46.466833+00:00.
 Any local checkpoint newer than that confirmation is pending until a successful push.
 Publication issue: none.
 Git authentication route: environment_credential_askpass; environment source: SUBSTANCENET_RELEASE_TOKEN; push preflight: passed.
-Profile allowance: no total cutoff. Reported profile reads: 332539843 bytes.
+Profile allowance: no total cutoff. Reported profile reads: 363292935 bytes.
 Representation measurement allowance: {'mode': 'finite allowance will be derived from all source/schema/format/grain groups at the metadata checkpoint', 'requested_bytes': 0, 'requested_seconds': 0, 'requested_samples': 0, 'zero_means': 'automatic workload-derived allowance'}
 Routine census model calls: 0; repair model calls: 0. Run estimate: USD 0.0000. Cumulative project estimate: USD 603.8631.
