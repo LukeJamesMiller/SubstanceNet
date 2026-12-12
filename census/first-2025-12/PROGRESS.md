@@ -1,29 +1,29 @@
 # SubstanceNet census progress
 
-Updated (UTC): 2026-12-12T21:02:16.943688+00:00
+Updated (UTC): 2026-12-12T21:03:00.254716+00:00
 State: **running**. Stage: **B — native tables, fields and coverage**.
 Snapshot: first-2025-12. Run: 20261212T194934Z-census-c4591f29.
 
-Sources fully assessed: **0/55**. Inventoried: 55/55. Data-bearing sources profiled: 23/54.
+Sources fully assessed: **0/55**. Inventoried: 55/55. Data-bearing sources profiled: 24/54.
 Artifacts inventoried: 66605/66605.
-Tables described: 50075; schemas: 1280; field definitions: 53587; finished stages: 1/6.
-Native evidence: 36930/66605 applicable artifacts; products 2697/21444; unfinished artifacts 29675; unfinished products 18747.
-Failed: 17; blocked: 0; pending: 35; limited: 0.
+Tables described: 50085; schemas: 1289; field definitions: 53636; finished stages: 1/6.
+Native evidence: 36941/66605 applicable artifacts; products 2701/21444; unfinished artifacts 29664; unfinished products 18743.
+Failed: 17; blocked: 0; pending: 34; limited: 0.
 
 Current activity: Starting native tables, fields and coverage for 55 sources.
 Stop reason: none
 Repair supervisor: **available**; packets 0/40; model calls 0/40. Technical census failures can receive agent repair; independent work continues.
-Last useful progress (UTC): 2026-12-12T21:02:16.626210+00:00
+Last useful progress (UTC): 2026-12-12T21:03:00.027535+00:00
 Workers: 4/4. Requested 8; CPU limit 4; RAM admission 13; available RAM 6398808064 bytes; production free 136678694912 bytes.
 
 ## Active workers
 
 | Worker | Source | Artifact | Operation | Progress |
 |---|---|---|---|---|
-| B-01 | 1 Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk | all-geocodes-v2022.xlsx#xl/worksheets/sheet1.xml | stream native structure | 7421952/None decoded bytes |
-| B-05 | 58 ACS county-to-county migration flows | county-to-county-2010-2014-ins-outs-nets-gross.xlsx#xl/worksheets/sheet34.xml | stream native structure | 9748480/None decoded bytes |
-| B-18 | 18 CMS Medicare Part D prescribers | address-2017/part-007.jsonl.gz | stream native structure | 91897856/None decoded bytes |
-| B-20 | 22 DEA ARCOS retail drug summary reports | report_yr_2025.rpt3.issues.json | native evidence pending | 235/237 assets |
+| B-01 | 1 Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk | all-geocodes-v2022.xlsx#xl/worksheets/sheet1.xml | stream native structure | 8110080/None decoded bytes |
+| B-05 | 58 ACS county-to-county migration flows | county-to-county-2010-2014-ins-outs-nets-gross.xlsx#xl/worksheets/sheet34.xml | stream native structure | 10797056/None decoded bytes |
+| B-18 | 18 CMS Medicare Part D prescribers | address-2017/part-009.jsonl.gz | stream native structure | 15237120/None decoded bytes |
+| B-21 | 23 CBP nationwide drug seizures |  | native tables, fields and coverage | ?/?  |
 
 ## Issues and next actions
 
@@ -49,7 +49,7 @@ Workers: 4/4. Requested 8; CPU limit 4; RAM admission 13; available RAM 63988080
 
 | Row | Source | Collection state | Census state | Inventory | Profile | Artifacts | Fields | Current work / limitation |
 |---:|---|---|---|---|---|---:|---:|---|
-| 1 | Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk | Complete with limitations | running | done | pending | 66 | 0 | Reading native evidence: 7,421,952 decoded bytes |
+| 1 | Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk | Complete with limitations | running | done | pending | 66 | 0 | Reading native evidence: 8,110,080 decoded bytes |
 | 2 | Census county population estimates | Complete with limitations | failed | done | pending | 1352 | 1896 | RuntimeError: Native structure for acquired remote object CC-EST2020-ALLDATA.csv is not linked to a retained reader/schema or confirmed local copy \| affected evidence: snapshots/first-2025-12/row_02/manifest.json, snapshots/first-2025-12/row_02/CC-EST2020-ALLDATA.csv.sidecar.json; Native structure for acquired remote object CC-EST2020-ALLDATA6.csv is not linked to a retained reader/schema or confirmed local copy \| affected evidence: snapshots/first-2025-12/row_02/manifest.json, snapshots/first |
 | 3 | OMB metropolitan and micropolitan delineation files | Complete | profiled | done | done | 34 | 65 | Native evidence complete; shared analysis pending. |
 | 4 | HUD-USPS ZIP Code Crosswalk and Census ZCTA relationship files | Complete with limitations | profiled | done | done | 118 | 104 | Native evidence complete; shared analysis pending. |
@@ -66,10 +66,10 @@ Workers: 4/4. Requested 8; CPU limit 4; RAM admission 13; available RAM 63988080
 | 15 | CDC buprenorphine and naloxone dispensing rates | Complete with limitations | failed | done | pending | 9 | 16 | RuntimeError: Native structure for acquired remote object state-buprenorphine-dispensing.json is not linked to a retained reader/schema or confirmed local copy \| affected evidence: snapshots/first-2025-12/row_15/manifest.json, snapshots/first-2025-12/row_15/state-buprenorphine-dispensing.json.sidecar.json; Native structure for acquired remote object state-naloxone-dispensing.json is not linked to a retained reader/schema or confirmed local copy \| affected evidence: snapshots/first-2025-12/row_ |
 | 16 | CMS Medicare Part D opioid prescribing rates by geography | Complete with limitations | profiled | done | done | 21 | 40 | Native evidence complete; shared analysis pending. |
 | 17 | CMS Medicaid opioid prescribing rates by geography | Complete with limitations | profiled | done | done | 21 | 34 | Native evidence complete; shared analysis pending. |
-| 18 | CMS Medicare Part D prescribers | Complete with limitations | running | done | pending | 150 | 0 | Reading native evidence: 91,897,856 decoded bytes |
+| 18 | CMS Medicare Part D prescribers | Complete with limitations | running | done | pending | 150 | 0 | Reading native evidence: 15,237,120 decoded bytes |
 | 21 | DEA NFLIS-Drug public data | Complete with limitations | profiled | done | done | 50 | 17799 | Native evidence complete; shared analysis pending. |
 | 22 | DEA ARCOS retail drug summary reports | Complete with limitations | failed | done | pending | 237 | 2369 | RuntimeError: ReaderUnavailable: A native body reader or exact retained schema is still required for private-production/production-jobs/e9ec1268e482f85d/20261210T035626Z-e35f6cf5/20261210T035626Z-e35f6cf5-99ab115bcd67/integration-fixture/access_test/row_22/research_20261203T022819Z-35c5d659_13c714513598/evidence/justice-policy.body at substancenet_census_inventory.py:1326 (profile_source) \| affected evidence: private-production/production-jobs/e9ec1268e482f85d/20261210T035626Z-e35f6cf5/20261210 |
-| 23 | CBP nationwide drug seizures | Complete | inventoried | done | pending | 19 | 0 | Inventory complete. |
+| 23 | CBP nationwide drug seizures | Complete | running | done | pending | 19 | 0 | Inventory complete. |
 | 24 | CDC AtlasPlus | Complete with limitations | inventoried | done | pending | 25 | 0 | Inventory complete. |
 | 26 | CMS NPPES provider registry | Excluded from first version | inventoried | done | pending | 266 | 0 | Inventory complete. |
 | 27 | HRSA shortage area designations | Complete with limitations | inventoried | done | pending | 101 | 0 | Inventory complete. |
@@ -92,7 +92,7 @@ Workers: 4/4. Requested 8; CPU limit 4; RAM admission 13; available RAM 63988080
 | 46 | FBI Crime Data Explorer | Complete with limitations | failed | done | pending | 1955 | 601 | RuntimeError: AK-2021.zip#database_dump.sql: ReaderUnavailable: Archive member database_dump.sql requires its retained native schema or a sql reader \| affected evidence: snapshots/first-2025-12/row_46/AK-2021.zip; AK-2021.zip#postgres_load.sql: ReaderUnavailable: Archive member postgres_load.sql requires its retained native schema or a sql reader \| affected evidence: snapshots/first-2025-12/row_46/AK-2021.zip; AK-2021.zip#postgres_setup.sql: ReaderUnavailable: Archive member postgres_setup.sql |
 | 47 | ACS 5-year county tables | Complete with limitations | inventoried | done | pending | 21675 | 0 | Inventory complete. |
 | 48 | CDC Social Vulnerability Index | Complete with limitations | profiled | done | done | 437 | 636 | Native evidence complete; shared analysis pending. |
-| 49 | USDA rural-urban continuum codes | Complete | inventoried | done | pending | 11 | 0 | Inventory complete. |
+| 49 | USDA rural-urban continuum codes | Complete | profiled | done | done | 11 | 49 | Native evidence complete; shared analysis pending. |
 | 50 | FCC broadband data | Complete with limitations | inventoried | done | pending | 36 | 0 | Inventory complete. |
 | 51 | MIT Election Lab county presidential returns | Complete | inventoried | done | pending | 9 | 0 | Inventory complete. |
 | 52 | Joint Economic Committee social capital index | Complete | inventoried | done | pending | 6 | 0 | Inventory complete. |
@@ -101,17 +101,17 @@ Workers: 4/4. Requested 8; CPU limit 4; RAM admission 13; available RAM 63988080
 | 55 | ACS county-to-county commuting flows | Complete | profiled | done | done | 29 | 41 | Native evidence complete; shared analysis pending. |
 | 56 | LEHD origin-destination files | Complete with limitations | failed | done | pending | 18440 | 75 | RuntimeError: Native structure for acquired remote object al_od_aux_JT00_2021.csv.gz is not linked to a retained reader/schema or confirmed local copy \| affected evidence: snapshots/first-2025-12/row_56/manifest.json, snapshots/first-2025-12/row_56/al_od_aux_JT00_2021.csv.gz.sidecar.json; Native structure for acquired remote object al_od_aux_JT00_2022.csv.gz is not linked to a retained reader/schema or confirmed local copy \| affected evidence: snapshots/first-2025-12/row_56/manifest.json, snap |
 | 57 | IRS county-to-county migration | Complete with limitations | profiled | done | done | 35 | 797 | Native evidence complete; shared analysis pending. |
-| 58 | ACS county-to-county migration flows | Complete with limitations | running | done | pending | 845 | 0 | Reading native evidence: 9,748,480 decoded bytes |
+| 58 | ACS county-to-county migration flows | Complete with limitations | running | done | pending | 845 | 0 | Reading native evidence: 10,797,056 decoded bytes |
 | 59 | FHWA National Highway System | Complete | failed | done | pending | 6958 | 3515 | RuntimeError: 2024.05.01-0000000.zip#ACKNOWLEDGMENT.txt: ReaderUnavailable: Text requires its retained fixed-width/native layout; no delimited header was established \| affected evidence: snapshots/first-2025-12/row_59/2024.05.01-0000000.zip; 2024.05.01-0000000.zip#fhwa-item.response: ReaderUnavailable: Archive member fhwa-item.response requires its retained native schema or a response reader \| affected evidence: snapshots/first-2025-12/row_59/2024.05.01-0000000.zip; 2024.05.01-0000000.zip#may- |
 | 61 | NOAA county climate series (nClimDiv) | Complete with limitations | failed | done | pending | 27 | 17 | RuntimeError: ReaderUnavailable: A native 0-20261105 reader or exact retained schema is still required for climdiv-pcpncy-v1.0.0-20261105 at substancenet_census_inventory.py:1326 (profile_source) \| affected evidence: snapshots/first-2025-12/row_61/climdiv-pcpncy-v1.0.0-20261105; ReaderUnavailable: A native 0-20261105 reader or exact retained schema is still required for climdiv-tmaxcy-v1.0.0-20261105 at substancenet_census_inventory.py:1326 (profile_source) \| affected evidence: snapshots/first |
 
 ## Publication and resources
 
 Current publication state: published.
-Last confirmed remote checkpoint before this report: d037df5b79155e381676a15d4cef7db211df544b at 2026-12-12T21:02:08.360500+00:00.
+Last confirmed remote checkpoint before this report: 1cb2f04be1cf35fafb8412e7ea748fbe0a4878ca at 2026-12-12T21:02:19.504070+00:00.
 Any local checkpoint newer than that confirmation is pending until a successful push.
 Publication issue: none.
 Git authentication route: environment_credential_askpass; environment source: SUBSTANCENET_RELEASE_TOKEN; push preflight: passed.
-Profile allowance: no total cutoff. Reported profile reads: 5468734954 bytes.
+Profile allowance: no total cutoff. Reported profile reads: 5602956357 bytes.
 Representation measurement allowance: {'mode': 'finite allowance will be derived from all source/schema/format/grain groups at the metadata checkpoint', 'requested_bytes': 0, 'requested_seconds': 0, 'requested_samples': 0, 'zero_means': 'automatic workload-derived allowance'}
 Routine census model calls: 0; repair model calls: 0. Run estimate: USD 0.0000. Cumulative project estimate: USD 603.8631.
