@@ -1,28 +1,28 @@
 # SubstanceNet census progress
 
-Updated (UTC): 2026-12-12T18:44:38.657238+00:00
+Updated (UTC): 2026-12-12T18:44:47.516393+00:00
 State: **running**. Stage: **B — native tables, fields and coverage**.
 Snapshot: first-2025-12. Run: 20261212T184143Z-census-1f19819f.
 
-Sources fully assessed: **0/55**. Inventoried: 55/55. Data-bearing sources profiled: 33/54.
+Sources fully assessed: **0/55**. Inventoried: 55/55. Data-bearing sources profiled: 35/54.
 Artifacts inventoried: 66605/66605.
-Tables described: 2626; schemas: 124; field definitions: 7180; finished stages: 1/6.
+Tables described: 2729; schemas: 125; field definitions: 7264; finished stages: 1/6.
 Failed: 4; blocked: 0; pending: 47; limited: 0.
 
 Current activity: Starting native tables, fields and coverage for 55 sources.
 Stop reason: none
 Repair supervisor: **available**; packets 0/3; model calls 0/40. Census reader failures can receive a bounded agent repair after source workers finish.
-Last useful progress (UTC): 2026-12-12T18:44:38.641594+00:00
+Last useful progress (UTC): 2026-12-12T18:44:44.214640+00:00
 Workers: 4/4. Requested 8; CPU limit 4; RAM admission 13; available RAM 6302101504 bytes; production free 137645080576 bytes.
 
 ## Active workers
 
 | Worker | Source | Artifact | Operation | Progress |
 |---|---|---|---|---|
-| B-03 | 56 LEHD origin-destination files | wide/ut_od_aux_JT01_2017/part-0000.parquet | native profile | 17175/18440 assets |
-| B-06 | 59 FHWA National Highway System | 2025.08.08-0136000.zip.sidecar.json | native profile | 3325/6958 assets |
-| B-15 | 44 HUD Point-in-Time counts |  | native tables, fields and coverage | ?/?  |
-| B-17 | 46 FBI Crime Data Explorer | LA-2023/checks.json | native profile | 625/1955 assets |
+| B-03 | 56 LEHD origin-destination files | wy_od_main_JT05_2017.csv.gz.sidecar.json | profile complete | 18440/18440 assets |
+| B-06 | 59 FHWA National Highway System | 2025.08.08-0256000.zip.sidecar.json | native profile | 4525/6958 assets |
+| B-17 | 46 FBI Crime Data Explorer | arrest-2024/asr-m12-2024.txt/00000118-00046967/arrest-native-wide.parquet | native profile | 1825/1955 assets |
+| B-18 | 47 ACS 5-year county tables | 2012-2016/ak/0067/receipt.json | metadata profile | 200/21675 assets |
 
 ## Issues and next actions
 
@@ -52,7 +52,7 @@ Workers: 4/4. Requested 8; CPU limit 4; RAM admission 13; available RAM 63021015
 | 15 | CDC buprenorphine and naloxone dispensing rates | Complete with limitations | profiled | done | done | 9 | 0 | Native profile complete; shared analysis pending. |
 | 16 | CMS Medicare Part D opioid prescribing rates by geography | Complete with limitations | profiled | done | done | 21 | 0 | Native profile complete; shared analysis pending. |
 | 17 | CMS Medicaid opioid prescribing rates by geography | Complete with limitations | profiled | done | done | 21 | 0 | Native profile complete; shared analysis pending. |
-| 18 | CMS Medicare Part D prescribers | Complete with limitations | inventoried | done | pending | 150 | 0 | Inventory complete. |
+| 18 | CMS Medicare Part D prescribers | Complete with limitations | profiled | done | done | 150 | 84 | Native profile complete; shared analysis pending. |
 | 21 | DEA NFLIS-Drug public data | Complete with limitations | inventoried | done | pending | 50 | 0 | Inventory complete. |
 | 22 | DEA ARCOS retail drug summary reports | Complete with limitations | inventoried | done | pending | 237 | 0 | Inventory complete. |
 | 23 | CBP nationwide drug seizures | Complete | inventoried | done | pending | 19 | 0 | Inventory complete. |
@@ -73,10 +73,10 @@ Workers: 4/4. Requested 8; CPU limit 4; RAM admission 13; available RAM 63021015
 | 41 | FHFA House Price Index | Complete with limitations | profiled | done | done | 6 | 0 | Native profile complete; shared analysis pending. |
 | 42 | Census Building Permits Survey | Complete with limitations | profiled | done | done | 40 | 0 | Native profile complete; shared analysis pending. |
 | 43 | HUD Comprehensive Housing Affordability Strategy | Complete with limitations | profiled | done | done | 511 | 4940 | Native profile complete; shared analysis pending. |
-| 44 | HUD Point-in-Time counts | Complete with limitations | running | done | pending | 7007 | 0 | Inventory complete. |
+| 44 | HUD Point-in-Time counts | Complete with limitations | profiled | done | done | 7007 | 0 | Native profile complete; shared analysis pending. |
 | 45 | Eviction Lab | Complete with limitations | profiled | done | done | 40 | 2 | Native profile complete; shared analysis pending. |
-| 46 | FBI Crime Data Explorer | Complete with limitations | running | done | pending | 1955 | 0 | Row 46: profiled or described 625/1,955 assets |
-| 47 | ACS 5-year county tables | Complete with limitations | inventoried | done | pending | 21675 | 0 | Inventory complete. |
+| 46 | FBI Crime Data Explorer | Complete with limitations | running | done | pending | 1955 | 0 | Row 46: profiled or described 1,825/1,955 assets |
+| 47 | ACS 5-year county tables | Complete with limitations | running | done | pending | 21675 | 0 | Row 47: extracting retained schemas and field documentation |
 | 48 | CDC Social Vulnerability Index | Complete with limitations | inventoried | done | pending | 437 | 0 | Inventory complete. |
 | 49 | USDA rural-urban continuum codes | Complete | inventoried | done | pending | 11 | 0 | Inventory complete. |
 | 50 | FCC broadband data | Complete with limitations | inventoried | done | pending | 36 | 0 | Inventory complete. |
@@ -85,16 +85,16 @@ Workers: 4/4. Requested 8; CPU limit 4; RAM admission 13; available RAM 63021015
 | 53 | Opportunity Insights Social Capital Atlas | Complete | inventoried | done | pending | 10 | 0 | Inventory complete. |
 | 54 | Census county adjacency file | Complete | failed | done | pending | 15 | 0 | RuntimeError: ValueError: Native header contains duplicate field names; preserve positions and resolve before assigning identifiers at substancenet_census_inventory.py:941 (_text_table) \| affected evidence: snapshots/first-2025-12/row_54/county_adjacency2010.txt at substancenet_execution_census.py:789 (source_worker) |
 | 55 | ACS county-to-county commuting flows | Complete | profiled | done | done | 29 | 41 | Native profile complete; shared analysis pending. |
-| 56 | LEHD origin-destination files | Complete with limitations | running | done | pending | 18440 | 0 | Row 56: profiled or described 17,175/18,440 assets |
+| 56 | LEHD origin-destination files | Complete with limitations | running | done | pending | 18440 | 0 | Row 56: 18,440 assets described; 3,896 tables, 1 distinct schemas |
 | 57 | IRS county-to-county migration | Complete with limitations | profiled | done | done | 35 | 193 | Native profile complete; shared analysis pending. |
 | 58 | ACS county-to-county migration flows | Complete with limitations | profiled | done | done | 845 | 31 | Native profile complete; shared analysis pending. |
-| 59 | FHWA National Highway System | Complete | running | done | pending | 6958 | 0 | Row 59: profiled or described 3,325/6,958 assets |
+| 59 | FHWA National Highway System | Complete | running | done | pending | 6958 | 0 | Row 59: profiled or described 4,525/6,958 assets |
 | 61 | NOAA county climate series (nClimDiv) | Complete with limitations | profiled | done | done | 27 | 3 | Native profile complete; shared analysis pending. |
 
 ## Publication and resources
 
 Current publication state: published.
-Last confirmed remote checkpoint before this report: d61001eeded7fe9c6bec5968bc0df957bd076878 at 2026-12-12T18:44:33.591268+00:00.
+Last confirmed remote checkpoint before this report: 392685886fa7c38a2f2904797ed6e7fbd60c7cef at 2026-12-12T18:44:41.373634+00:00.
 Any local checkpoint newer than that confirmation is pending until a successful push.
 Publication issue: none.
 Git authentication route: environment_credential_askpass; environment source: SUBSTANCENET_RELEASE_TOKEN; push preflight: passed.
