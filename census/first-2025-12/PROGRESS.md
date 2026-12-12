@@ -1,29 +1,29 @@
 # SubstanceNet census progress
 
-Updated (UTC): 2026-12-12T20:28:52.456673+00:00
+Updated (UTC): 2026-12-12T20:33:55.179959+00:00
 State: **running**. Stage: **B — native tables, fields and coverage**.
 Snapshot: first-2025-12. Run: 20261212T194934Z-census-c4591f29.
 
 Sources fully assessed: **0/55**. Inventoried: 55/55. Data-bearing sources profiled: 11/54.
 Artifacts inventoried: 66605/66605.
 Tables described: 27041; schemas: 345; field definitions: 8517; finished stages: 1/6.
-Native evidence: 26788/66605 applicable artifacts; products 2070/21444; unfinished artifacts 39817; unfinished products 19374.
+Native evidence: 26838/66605 applicable artifacts; products 2070/21444; unfinished artifacts 39767; unfinished products 19374.
 Failed: 12; blocked: 0; pending: 39; limited: 0.
 
 Current activity: Starting native tables, fields and coverage for 55 sources.
 Stop reason: none
 Repair supervisor: **available**; packets 0/40; model calls 0/40. Technical census failures can receive agent repair; independent work continues.
-Last useful progress (UTC): 2026-12-12T20:28:52.049093+00:00
+Last useful progress (UTC): 2026-12-12T20:33:53.396286+00:00
 Workers: 4/4. Requested 8; CPU limit 4; RAM admission 13; available RAM 6398808064 bytes; production free 136678694912 bytes.
 
 ## Active workers
 
 | Worker | Source | Artifact | Operation | Progress |
 |---|---|---|---|---|
-| B-01 | 1 Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk | all-geocodes-v2018.xlsx#xl/worksheets/sheet1.xml | stream native structure | 6701056/None decoded bytes |
-| B-04 | 57 IRS county-to-county migration | 2223mn.xlsx#xl/worksheets/sheet4.xml | stream native structure | 742336/None decoded bytes |
-| B-05 | 58 ACS county-to-county migration flows | county-to-county-2010-2014-ins-outs-nets-gross.xlsx#xl/worksheets/sheet16.xml | stream native structure | 4210688/None decoded bytes |
-| B-11 | 40 HUD Fair Market Rents | private-production/production-jobs/e9ec1268e482f85d/20261210T035626Z-e35f6cf5/20261210T035626Z-e35f6cf5-b2a2d616cfaa/integration-fixture/snapshots/first-2025-12/row_40/FY20_4050_FMRs.xlsx#xl/worksheets/sheet1.xml | stream native structure | 2457600/None decoded bytes |
+| B-01 | 1 Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk | all-geocodes-v2019.xlsx#xl/worksheets/sheet1.xml | stream native structure | 7159808/None decoded bytes |
+| B-04 | 57 IRS county-to-county migration | 2324fl.xlsx#xl/worksheets/sheet4.xml | stream native structure | 1654784/None decoded bytes |
+| B-05 | 58 ACS county-to-county migration flows | county-to-county-2010-2014-ins-outs-nets-gross.xlsx#xl/worksheets/sheet20.xml | stream native structure | 884736/None decoded bytes |
+| B-11 | 40 HUD Fair Market Rents | private-production/production-jobs/e9ec1268e482f85d/20261210T035626Z-e35f6cf5/20261210T035626Z-e35f6cf5-ffb87bbfc469/assembly-attempt-2-snapshots/first-2025-12/row_40/FY19_4050_FMRs.xlsx#xl/worksheets/sheet1.xml | stream native structure | 3014656/None decoded bytes |
 
 ## Issues and next actions
 
@@ -44,7 +44,7 @@ Workers: 4/4. Requested 8; CPU limit 4; RAM admission 13; available RAM 63988080
 
 | Row | Source | Collection state | Census state | Inventory | Profile | Artifacts | Fields | Current work / limitation |
 |---:|---|---|---|---|---|---:|---:|---|
-| 1 | Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk | Complete with limitations | running | done | pending | 66 | 0 | Reading native evidence: 6,701,056 decoded bytes |
+| 1 | Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk | Complete with limitations | running | done | pending | 66 | 0 | Reading native evidence: 7,159,808 decoded bytes |
 | 2 | Census county population estimates | Complete with limitations | failed | done | pending | 1352 | 1896 | RuntimeError: Native structure for acquired remote object CC-EST2020-ALLDATA.csv is not linked to a retained reader/schema or confirmed local copy \| affected evidence: snapshots/first-2025-12/row_02/manifest.json, snapshots/first-2025-12/row_02/CC-EST2020-ALLDATA.csv.sidecar.json; Native structure for acquired remote object CC-EST2020-ALLDATA6.csv is not linked to a retained reader/schema or confirmed local copy \| affected evidence: snapshots/first-2025-12/row_02/manifest.json, snapshots/first |
 | 3 | OMB metropolitan and micropolitan delineation files | Complete | profiled | done | done | 34 | 65 | Native evidence complete; shared analysis pending. |
 | 4 | HUD-USPS ZIP Code Crosswalk and Census ZCTA relationship files | Complete with limitations | profiled | done | done | 118 | 104 | Native evidence complete; shared analysis pending. |
@@ -78,7 +78,7 @@ Workers: 4/4. Requested 8; CPU limit 4; RAM admission 13; available RAM 63988080
 | 37 | Census Small Area Income and Poverty Estimates | Complete with limitations | failed | done | pending | 63 | 131 | RuntimeError: ReaderUnavailable: Text requires its retained fixed-width/native layout; no delimited header was established at substancenet_census_readers.py:163 (text_profile) \| affected evidence: snapshots/first-2025-12/row_37/est15all.txt; ReaderUnavailable: Text requires its retained fixed-width/native layout; no delimited header was established at substancenet_census_readers.py:163 (text_profile) \| affected evidence: snapshots/first-2025-12/row_37/est16all.txt; ReaderUnavailable: Text requ |
 | 38 | Census County Business Patterns | Complete | profiled | done | done | 148 | 117 | Native evidence complete; shared analysis pending. |
 | 39 | Census SNAP recipient estimates | Complete with limitations | profiled | done | done | 10 | 83 | Native evidence complete; shared analysis pending. |
-| 40 | HUD Fair Market Rents | Complete with limitations | running | done | pending | 361 | 0 | Reading native evidence: 2,457,600 decoded bytes |
+| 40 | HUD Fair Market Rents | Complete with limitations | running | done | pending | 361 | 0 | Reading native evidence: 3,014,656 decoded bytes |
 | 41 | FHFA House Price Index | Complete with limitations | inventoried | done | pending | 6 | 0 | Inventory complete. |
 | 42 | Census Building Permits Survey | Complete with limitations | inventoried | done | pending | 40 | 0 | Inventory complete. |
 | 43 | HUD Comprehensive Housing Affordability Strategy | Complete with limitations | inventoried | done | pending | 511 | 0 | Inventory complete. |
@@ -95,18 +95,18 @@ Workers: 4/4. Requested 8; CPU limit 4; RAM admission 13; available RAM 63988080
 | 54 | Census county adjacency file | Complete | inventoried | done | pending | 15 | 0 | Inventory complete. |
 | 55 | ACS county-to-county commuting flows | Complete | profiled | done | done | 29 | 41 | Native evidence complete; shared analysis pending. |
 | 56 | LEHD origin-destination files | Complete with limitations | failed | done | pending | 18440 | 75 | RuntimeError: Native structure for acquired remote object al_od_aux_JT00_2021.csv.gz is not linked to a retained reader/schema or confirmed local copy \| affected evidence: snapshots/first-2025-12/row_56/manifest.json, snapshots/first-2025-12/row_56/al_od_aux_JT00_2021.csv.gz.sidecar.json; Native structure for acquired remote object al_od_aux_JT00_2022.csv.gz is not linked to a retained reader/schema or confirmed local copy \| affected evidence: snapshots/first-2025-12/row_56/manifest.json, snap |
-| 57 | IRS county-to-county migration | Complete with limitations | running | done | pending | 35 | 0 | Reading native evidence: 742,336 decoded bytes |
-| 58 | ACS county-to-county migration flows | Complete with limitations | running | done | pending | 845 | 0 | Reading native evidence: 4,210,688 decoded bytes |
+| 57 | IRS county-to-county migration | Complete with limitations | running | done | pending | 35 | 0 | Reading native evidence: 1,654,784 decoded bytes |
+| 58 | ACS county-to-county migration flows | Complete with limitations | running | done | pending | 845 | 0 | Reading native evidence: 884,736 decoded bytes |
 | 59 | FHWA National Highway System | Complete | failed | done | pending | 6958 | 3515 | RuntimeError: 2024.05.01-0000000.zip#ACKNOWLEDGMENT.txt: ReaderUnavailable: Text requires its retained fixed-width/native layout; no delimited header was established \| affected evidence: snapshots/first-2025-12/row_59/2024.05.01-0000000.zip; 2024.05.01-0000000.zip#fhwa-item.response: ReaderUnavailable: Archive member fhwa-item.response requires its retained native schema or a response reader \| affected evidence: snapshots/first-2025-12/row_59/2024.05.01-0000000.zip; 2024.05.01-0000000.zip#may- |
 | 61 | NOAA county climate series (nClimDiv) | Complete with limitations | failed | done | pending | 27 | 17 | RuntimeError: ReaderUnavailable: A native 0-20261105 reader or exact retained schema is still required for climdiv-pcpncy-v1.0.0-20261105 at substancenet_census_inventory.py:1326 (profile_source) \| affected evidence: snapshots/first-2025-12/row_61/climdiv-pcpncy-v1.0.0-20261105; ReaderUnavailable: A native 0-20261105 reader or exact retained schema is still required for climdiv-tmaxcy-v1.0.0-20261105 at substancenet_census_inventory.py:1326 (profile_source) \| affected evidence: snapshots/first |
 
 ## Publication and resources
 
 Current publication state: published.
-Last confirmed remote checkpoint before this report: c3c8bad53de5e3e2f15ef4bd6ad056a2caddcb89 at 2026-12-12T20:23:52.268713+00:00.
+Last confirmed remote checkpoint before this report: 5acce8957d1805da891c2a91931abe7339632be7 at 2026-12-12T20:28:54.676490+00:00.
 Any local checkpoint newer than that confirmation is pending until a successful push.
 Publication issue: none.
 Git authentication route: environment_credential_askpass; environment source: SUBSTANCENET_RELEASE_TOKEN; push preflight: passed.
-Profile allowance: no total cutoff. Reported profile reads: 3168763720 bytes.
+Profile allowance: no total cutoff. Reported profile reads: 3286970569 bytes.
 Representation measurement allowance: {'mode': 'finite allowance will be derived from all source/schema/format/grain groups at the metadata checkpoint', 'requested_bytes': 0, 'requested_seconds': 0, 'requested_samples': 0, 'zero_means': 'automatic workload-derived allowance'}
 Routine census model calls: 0; repair model calls: 0. Run estimate: USD 0.0000. Cumulative project estimate: USD 603.8631.
