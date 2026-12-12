@@ -1,0 +1,44 @@
+{
+  "version": 2,
+  "snapshot": "first-2025-12",
+  "run_id": "20261212T211151Z-census-bb2b3fa8",
+  "created_utc": "2026-12-12T21:13:38.059894+00:00",
+  "packet_id": "repair-56f1f0301ce6088c1854",
+  "state": "tested_for_retry",
+  "runtime_base_sha256": "a1f659a80b282da99e2695a14b0511810772c9c52683621fbcf46267f88393b1",
+  "parent_module_sha256": "a1f659a80b282da99e2695a14b0511810772c9c52683621fbcf46267f88393b1",
+  "module_sha256": "368a9d517ca3eb6c97d6260e45c26aa00b7f87e3829489dea6e27ffe43da93e7",
+  "files": {
+    "substancenet_census_analysis.py": "e7da0cc52128ab9dbb8fcd23c2bed748c2f2be3fab03a09a45765686b5ab2579",
+    "substancenet_census_inventory.py": "fd8492984b35844ab93bf336066bcb510b3b4bc2fca2b818401a25e759d1fbae",
+    "substancenet_census_measurements.py": "fd24f5285c0b49b1f0548d2c143533ff6a48d7a062e16c8fc511d85bd4fc3545",
+    "substancenet_census_readers.py": "58ff46440ee03f370475a28855b2aff501595a81c92ce112c698d12a0b46575e",
+    "substancenet_census_worker_dispensing.py": "169957db2232b9c1bc0fc31502543c145463997e592d4355e730af63bbfbe45b"
+  },
+  "check_sha256": "0a3c1732de87729d6ad77717ba92f69be55bc19ad567a0a581504e1e08ce7289",
+  "targets": [
+    {
+      "row": 15,
+      "stage": "B"
+    }
+  ],
+  "cause_keys": [
+    "35a6d3aba1ce4e400fa0db9de28168ab155ff1637946b000c65be4ef325b2206"
+  ],
+  "focused_check": {
+    "passed": true,
+    "exit_code": 0,
+    "seconds": 0.178,
+    "command": [
+      "/home/substancenet/substancenet-runtime/.venv/bin/python",
+      "-B",
+      "check_census_reader.py"
+    ],
+    "output": ".\n----------------------------------------------------------------------\nRan 1 test in 0.026s\n\nOK\n"
+  },
+  "summary": "Repaired row 15 profiling to read both CDC dispensing originals directly from the retained recovery ZIP using their sidecar receipts. The reader preserves native fields, records archive-member provenance, and reuses valid checkpoints. The focused offline unittest passed: it verified full field discovery beyond the statistics sample, checkpoint reuse, and unfinished status when the archive or member is missing. Production profiling was not rerun.",
+  "model": "gpt-6.2-sol",
+  "reasoning_effort": "low",
+  "activation_policy": "immutable code bound only to later task invocations",
+  "scope": "Technical census code; retained inputs, successful evidence, owner limits and rulings preserved."
+}
