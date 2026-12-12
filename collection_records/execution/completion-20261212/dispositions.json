@@ -2,7 +2,7 @@
   "version": 1,
   "run_version": "2026-12-collection-finish-1",
   "snapshot": "first-2025-12",
-  "updated_utc": "2026-12-12T16:23:04.953297+00:00",
+  "updated_utc": "2026-12-12T16:23:15.234334+00:00",
   "run_id": "20261212T162304Z-finish-788b22ca",
   "sources": {
     "26": {
@@ -12,16 +12,150 @@
       "executed": false
     },
     "27": {
+      "version": 1,
       "row": 27,
-      "state": "In progress",
-      "reason": "Integrate HRSA recovery evidence and resolve observation dates",
-      "executed": false
+      "source": "HRSA shortage area designations",
+      "snapshot": "first-2025-12",
+      "status": "Complete with limitations",
+      "observation_as_of": "2024-10-15",
+      "reason": "All 11 recovered archive targets are integrated as undated evidence. The usable primary-care and mental-health observations remain dated 2024-10-15; no additional historical or 2025 observation date was established. Archive dates are not observation dates.",
+      "verified_products": {
+        "primary-care": {
+          "original": "D_BCD_HPSA_H1_FederalRegister.xlsx",
+          "table": "primary-care.csv",
+          "records": 7687,
+          "observation_as_of": "2024-10-15"
+        },
+        "mental-health": {
+          "original": "F_BCD_HPSA_H7_FederalRegister.xlsx",
+          "table": "mental-health.csv",
+          "records": 7690,
+          "observation_as_of": "2024-10-15"
+        }
+      },
+      "new_verified_observation_dates": [],
+      "historical_targets": 11,
+      "historical_targets_resolved": 11,
+      "undated_publisher_originals": [
+        {
+          "file": "historical-evidence/20201016160946/F_BCD_HPSA_H7_FederalRegister.pdf",
+          "sha256": "b1d5bcffb38854cc3fa857c30b0ac42abbf081bbb93530046b4a2c89e623179a",
+          "bytes": 524378,
+          "archive_capture_timestamp": "20201016160946",
+          "observation_as_of": null,
+          "eligible_for_dated_analysis": false
+        },
+        {
+          "file": "historical-evidence/20201016162129/D_BCD_HPSA_H1_FederalRegister.pdf",
+          "sha256": "387fcd2f424fd3d242b106c261fc588d872ba3aa6fb8b7c5170575e09e20ef1c",
+          "bytes": 565828,
+          "archive_capture_timestamp": "20201016162129",
+          "observation_as_of": null,
+          "eligible_for_dated_analysis": false
+        },
+        {
+          "file": "historical-evidence/20211019232659/F_BCD_HPSA_H7_FederalRegister.pdf",
+          "sha256": "0456a0ee98cf0afa85db9e29b88191478f33e731950096b6a0a9f43b7e912f2e",
+          "bytes": 865911,
+          "archive_capture_timestamp": "20211019232659",
+          "observation_as_of": null,
+          "eligible_for_dated_analysis": false
+        },
+        {
+          "file": "historical-evidence/20211020082441/D_BCD_HPSA_H1_FederalRegister.pdf",
+          "sha256": "e03a1876b4fa40b0d5f0c4b4730006e35ec56d6485e7793bd1261fb43000ebce",
+          "bytes": 632191,
+          "archive_capture_timestamp": "20211020082441",
+          "observation_as_of": null,
+          "eligible_for_dated_analysis": false
+        },
+        {
+          "file": "historical-evidence/20230925070241/D_BCD_HPSA_H1_FederalRegister.pdf",
+          "sha256": "9edf02f723538d1d3a17ab9ac4dc4c7f03adcc8354bc4147c84e5c946151827d",
+          "bytes": 1127073,
+          "archive_capture_timestamp": "20230925070241",
+          "observation_as_of": null,
+          "eligible_for_dated_analysis": false
+        },
+        {
+          "file": "historical-evidence/20240303095511/D_BCD_HPSA_H1_FederalRegister.pdf",
+          "sha256": "9a9f1782337a86f09cea19b3aa2b865da62a828c2539097f91e633b356d6da0c",
+          "bytes": 1327521,
+          "archive_capture_timestamp": "20240303095511",
+          "observation_as_of": null,
+          "eligible_for_dated_analysis": false
+        },
+        {
+          "file": "historical-evidence/20240303095514/F_BCD_HPSA_H7_FederalRegister.pdf",
+          "sha256": "6997d37e555c08ca24ae1057dd337f67cb9e183cb7b50fc923e1114b47f851d1",
+          "bytes": 1234552,
+          "archive_capture_timestamp": "20240303095514",
+          "observation_as_of": null,
+          "eligible_for_dated_analysis": false
+        },
+        {
+          "file": "historical-evidence/20240927231659/F_BCD_HPSA_H7_FederalRegister.xlsx",
+          "sha256": "d029a6a44144d20f12c52546bcb2f46061a236bf5965681c866307449d535911",
+          "bytes": 286524,
+          "archive_capture_timestamp": "20240927231659",
+          "observation_as_of": null,
+          "eligible_for_dated_analysis": false
+        },
+        {
+          "file": "historical-evidence/20240929000210/D_BCD_HPSA_H1_FederalRegister.pdf",
+          "sha256": "ddab66504d46c8b5644b2b32a8742e73d9ff5139616c6add4b1f7af2f7bbc98b",
+          "bytes": 908455,
+          "archive_capture_timestamp": "20240929000210",
+          "observation_as_of": null,
+          "eligible_for_dated_analysis": false
+        },
+        {
+          "file": "historical-evidence/20240929030341/D_BCD_HPSA_H1_FederalRegister.xlsx",
+          "sha256": "fc640ed5e01564f6189439ce346cc158e85bdad6442549f51fe1460ba94acd51",
+          "bytes": 288568,
+          "archive_capture_timestamp": "20240929030341",
+          "observation_as_of": null,
+          "eligible_for_dated_analysis": false
+        },
+        {
+          "file": "historical-evidence/20240929062104/F_BCD_HPSA_H7_FederalRegister.pdf",
+          "sha256": "51c50c075a678fa0cd9b5ef94f07a492978df691a250a3a4dac43776f2582128",
+          "bytes": 943958,
+          "archive_capture_timestamp": "20240929062104",
+          "observation_as_of": null,
+          "eligible_for_dated_analysis": false
+        }
+      ],
+      "listing_documentation": [
+        {
+          "file": "historical-evidence/20250824063641/listing-page.html",
+          "sha256": "ac20572cef184f2927fef4c42bb9d49c82145c9c5ab57e220f92922a910b1eac",
+          "bytes": 38630,
+          "archive_capture_timestamp": "20250824063641",
+          "observation_as_of": null,
+          "eligible_for_dated_analysis": false,
+          "documented_listing_as_of": "2024-10-15"
+        }
+      ],
+      "remaining_targets": [],
+      "historical_disposition": "Finite recovery completed; undated originals retained as evidence",
+      "excluded_use": "The 11 undated originals are excluded from dated longitudinal observations",
+      "limitations": [
+        "Historical captures do not establish additional dated observations; no 2025 designation listing is verified.",
+        "Archive capture and PDF creation/modification timestamps are not observation dates.",
+        "County labels do not imply whole-county designation; no geographic identifiers, row status or zeros are inferred."
+      ],
+      "closeout_basis": "All 11 finite archive targets and the final listing page are saved and registered as evidence; existing dated tables are retained",
+      "required_registration": "snapshots/first-2025-12/row_27/collection-disposition.json",
+      "state": "Complete with limitations",
+      "updated_utc": "2026-12-12T16:23:15.232127+00:00",
+      "executed": true
     },
     "29": {
-      "row": 29,
       "state": "In progress",
       "reason": "Collect CMS QIES Q1 2025 from its identified API edition",
-      "executed": false
+      "row": 29,
+      "updated_utc": "2026-12-12T16:23:09.643304+00:00"
     },
     "37": {
       "row": 37,
