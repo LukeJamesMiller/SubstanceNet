@@ -1,12 +1,13 @@
 {
   "version": "2026-12-collection-finish-1",
   "run_id": "20261212T164929Z-finish-57363411",
-  "updated_utc": "2026-12-12T16:49:32.805327+00:00",
+  "updated_utc": "2026-12-12T16:49:36.441027+00:00",
   "summary": {
     "state": "running",
     "counts": {
       "succeeded": 4,
-      "pending": 2
+      "failed": 1,
+      "blocked": 1
     },
     "tasks": [
       {
@@ -18,8 +19,9 @@
       {
         "id": "row-29",
         "description": "Collect CMS QIES Q1 2025 from its identified API edition",
-        "state": "pending",
-        "message": "KeyError: 'file_name'"
+        "state": "failed",
+        "message": "RuntimeError: Existing GitHub credential is absent from this process environment",
+        "updated_utc": "2026-12-12T16:49:33.866155+00:00"
       },
       {
         "id": "row-37",
@@ -30,8 +32,9 @@
       {
         "id": "row-43",
         "description": "Collect four missing HUD CHAS county editions",
-        "state": "pending",
-        "message": "Verified accessible CHAS editions still require the listed transfer or schema repair."
+        "state": "blocked",
+        "message": "Verified accessible CHAS editions still require the listed transfer or schema repair.",
+        "updated_utc": "2026-12-12T16:49:33.756197+00:00"
       },
       {
         "id": "row-56",
@@ -46,7 +49,7 @@
         "message": "No study-period raw monthly original was obtainable through the bounded CMS/NBER source discovery and access pass. Row 26 is excluded from this first version on recorded technical access/availability evidence, not on a restriction inferred from NBER boilerplate."
       }
     ],
-    "updated_utc": "2026-12-12T16:49:32.803266+00:00"
+    "updated_utc": "2026-12-12T16:49:36.438719+00:00"
   },
   "collection_model_calls": 0,
   "model": {
@@ -55,7 +58,9 @@
     "run_usd": 0.0
   },
   "publication": {
-    "state": "pending"
+    "state": "pending",
+    "reason": "Git push failed: fatal: could not read Username for 'https://github.com': terminal prompts disabled\n",
+    "time": "2026-12-12T16:49:33.710226+00:00"
   },
   "error": null,
   "collection_closed": false,
