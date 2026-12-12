@@ -2,14 +2,14 @@
   "version": "2026-12-census-4",
   "run_id": "20261212T184143Z-census-1f19819f",
   "snapshot": "first-2025-12",
-  "state": "repairing",
+  "state": "running",
   "stage": "B",
   "stage_name": "native tables, fields and coverage",
   "started_utc": "2026-12-12T18:41:43.881851+00:00",
-  "updated_utc": "2026-12-12T18:45:59.997130+00:00",
-  "last_progress_utc": "2026-12-12T18:45:59.984777+00:00",
+  "updated_utc": "2026-12-12T18:46:02.372651+00:00",
+  "last_progress_utc": "2026-12-12T18:46:02.367610+00:00",
   "input_revision": "4fc09ddef7a693a4480c91a5747d6f4d13827484",
-  "checkpoint_sequence": 148,
+  "checkpoint_sequence": 150,
   "collection_closed": true,
   "collection_counts": {
     "selected": 55,
@@ -963,7 +963,7 @@
     }
   ],
   "workers": [],
-  "activity": "Committing the tested reader correction before its failed sources resume.",
+  "activity": "Retrying 4 sources with the tested census repair.",
   "stop_reason": null,
   "previous_checkpoint": {
     "run_id": "20261212T173856Z-census-103aebb8",
@@ -1072,13 +1072,13 @@
   "source_limitation_count": 30895,
   "publication": {
     "state": "published",
-    "commit": "cb8a2192ce1ba08c34358480cc955a8171386b3e",
-    "time": "2026-12-12T18:45:19.747172+00:00",
+    "commit": "e0be355f3b7d176d4ad631be3aa8cc334971e625",
+    "time": "2026-12-12T18:46:02.234830+00:00",
     "last_confirmed": {
       "state": "published",
-      "commit": "cb8a2192ce1ba08c34358480cc955a8171386b3e",
-      "time": "2026-12-12T18:45:19.747172+00:00",
-      "checkpoint_sequence": 144
+      "commit": "e0be355f3b7d176d4ad631be3aa8cc334971e625",
+      "time": "2026-12-12T18:46:02.234830+00:00",
+      "checkpoint_sequence": 148
     }
   },
   "authentication": {
@@ -1097,12 +1097,12 @@
   "census_model_calls": 10,
   "routine_model_calls": 0,
   "repair": {
-    "state": "repairing",
+    "state": "activated",
     "packets_started": 1,
     "max_packets": 3,
     "held_failures": 0,
     "unchanged_failures": 0,
-    "message": "Agent completed its repair attempt; the correction is being evaluated.",
+    "message": "Tested reader correction committed and activated; retrying stage B for source rows 1, 2, 28, 54.",
     "max_model_calls": 40,
     "packet_call_limit": 12,
     "packet_seconds": 900,
@@ -1110,8 +1110,8 @@
     "project_budget_usd": 650.0,
     "model": "gpt-6.2-sol",
     "reasoning_effort": "low",
-    "active_packet": "repair-d556835cb57f9cbdd61a",
-    "activated_targets": 0,
+    "active_packet": null,
+    "activated_targets": 4,
     "activation_holds": [],
     "run_usd": 0.0911506,
     "project_usd": 603.8630666,

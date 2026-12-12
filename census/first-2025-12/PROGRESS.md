@@ -1,7 +1,7 @@
 # SubstanceNet census progress
 
-Updated (UTC): 2026-12-12T18:45:59.997130+00:00
-State: **repairing**. Stage: **B — native tables, fields and coverage**.
+Updated (UTC): 2026-12-12T18:46:02.372651+00:00
+State: **running**. Stage: **B — native tables, fields and coverage**.
 Snapshot: first-2025-12. Run: 20261212T184143Z-census-1f19819f.
 
 Sources fully assessed: **0/55**. Inventoried: 55/55. Data-bearing sources profiled: 50/54.
@@ -9,17 +9,17 @@ Artifacts inventoried: 66605/66605.
 Tables described: 6659; schemas: 137; field definitions: 7386; finished stages: 1/6.
 Failed: 4; blocked: 0; pending: 51; limited: 0.
 
-Current activity: Committing the tested reader correction before its failed sources resume.
+Current activity: Retrying 4 sources with the tested census repair.
 Stop reason: none
-Repair supervisor: **repairing**; packets 1/3; model calls 10/40. Agent completed its repair attempt; the correction is being evaluated.
-Last useful progress (UTC): 2026-12-12T18:45:59.984777+00:00
+Repair supervisor: **activated**; packets 1/3; model calls 10/40. Tested reader correction committed and activated; retrying stage B for source rows 1, 2, 28, 54.
+Last useful progress (UTC): 2026-12-12T18:46:02.367610+00:00
 Workers: 0/4. Requested 8; CPU limit 4; RAM admission 13; available RAM 6302101504 bytes; production free 137645080576 bytes.
 
 ## Active workers
 
 | Worker | Source | Artifact | Operation | Progress |
 |---|---|---|---|---|
-| — | — | — | Committing the tested reader correction before its failed sources resume. | — |
+| — | — | — | Retrying 4 sources with the tested census repair. | — |
 
 ## Issues and next actions
 
@@ -91,7 +91,7 @@ Workers: 0/4. Requested 8; CPU limit 4; RAM admission 13; available RAM 63021015
 ## Publication and resources
 
 Current publication state: published.
-Last confirmed remote checkpoint before this report: cb8a2192ce1ba08c34358480cc955a8171386b3e at 2026-12-12T18:45:19.747172+00:00.
+Last confirmed remote checkpoint before this report: e0be355f3b7d176d4ad631be3aa8cc334971e625 at 2026-12-12T18:46:02.234830+00:00.
 Any local checkpoint newer than that confirmation is pending until a successful push.
 Publication issue: none.
 Git authentication route: environment_credential_askpass; environment source: SUBSTANCENET_RELEASE_TOKEN; push preflight: passed.
