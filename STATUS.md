@@ -1,30 +1,29 @@
 # SubstanceNet status
 
 <!-- substancenet-execution:start -->
-## Collection completion
+## Current execution
 
-Updated (UTC): 2026-12-12T16:13:51Z
+Collection sources: selected: 55; Complete with limitations: 34; Complete: 15; In progress: 6.
 
-Collection: **incomplete**. Five source gaps remain: **26, 27, 29, 37 and 43**. Selected sources: **55**; complete: **15**; complete with limitations: **35**; in progress: **5**; excluded: **0**.
+Updated (UTC): 2026-12-12T16:23:07.660710+00:00
+State: **running**. Deterministic tasks: 0 succeeded; 0 running; 6 pending; 0 failed; 0 blocked; 0 interrupted.
 
-The execution-12 completion update is published. **The production completion run has not started.** [Install and launch instructions](https://github.com/LukeJamesMiller/SubstanceNet/blob/execution-update-20261210/runtime_updates/execution_20261210/README.md).
+Collection commands, waiting and reporting use **0** model calls.
+Total model estimate this run: **$0.0000**. Cumulative project estimate: **$603.7719**.
+Git publication: **pending**, observed before this report checkpoint.
 
-The previous execution run completed all **42 tasks** successfully. That task count did not establish full source coverage. Its reported model estimate was **$0.0142**, and the cumulative project estimate was **$603.7719**. The new finite completion pass uses **0 model calls**.
+Task completion describes executable work, not whole-source coverage. See [collection progress](collection_records/PROGRESS.md) for source coverage.
 
-### Remaining work
+Collection: **incomplete**. Remaining rows: 26, 27, 29, 37, 43, 56.
 
-- **26 — NPPES:** attempt actual historical CMS/NBER raw-original routes. Exclusions require registered access or suitability evidence.
-- **27 — HRSA:** register all 11 recovered originals as undated evidence; preserve the verified October 15, 2024 observations.
-- **29 — CMS QIES:** collect Q1 2025 through the identified official API edition, resolving the catalog filename conflict.
-- **37 — SAIPE:** collect the 2025 national file released December 10, 2026.
-- **43 — CHAS:** collect four verified accessible county ZIP editions.
-- **56 — LEHD:** reconcile the stale description with the already registered 4,764 originals and 48 county tables for 2017–2024.
+### Remaining executable work
 
-After launch, shell activity updates every 30 seconds. GitHub updates every five minutes and after completed batches. Acquisition, local execution and publication failures remain explicit; they cannot silently become exclusions.
-
-[Source progress](collection_records/PROGRESS.md) · [Completion queue and evidence](collection_records/execution/completion-20261212/README.md) · [Machine-readable closeout](collection_records/execution/collection-closeout.json)
-
-The census starts after the remaining collection decisions are resolved and published.
+- **row-27** (pending): All 11 recovered originals (nine PDFs and two workbooks) remain to be registered as undated evidence. Retain the verified October 15, 2024 observations; archive capture dates do not establish new observation dates.
+- **row-29** (pending): Recover QIES Q1 2025 through official CMS API edition 315bbdac-3888-43d9-9012-a9a2e29ca179 (116,047 records in current metadata). This route resolves the conflicting CLIA catalog filename. Existing POS originals remain registered.
+- **row-37** (pending): Add the 2025 national SAIPE income and poverty text file and its layout. Census released this study-period edition on December 10, 2026; the existing snapshot covers 2015–2024.
+- **row-43** (pending): Collect the accessible 2015–2019, 2017–2021, 2018–2022 and 2019–2023 native CHAS county ZIPs. Preserve existing editions, pooled periods, margins and native identifiers.
+- **row-56** (pending): Queued for this finite completion pass
+- **row-26** (pending): The previous blanket exclusion is superseded. Execute the finite CMS/NBER historical monthly-original pass; register obtainable study-period originals and preserve actual access or suitability evidence for every excluded month.
 <!-- substancenet-execution:end -->
 
 ## Earlier reports

@@ -1,0 +1,76 @@
+{
+  "version": "2026-12-collection-finish-1",
+  "run_id": "20261212T162304Z-finish-788b22ca",
+  "updated_utc": "2026-12-12T16:23:07.652469+00:00",
+  "summary": {
+    "state": "running",
+    "counts": {
+      "pending": 6
+    },
+    "tasks": [
+      {
+        "id": "row-27",
+        "description": "Integrate HRSA recovery evidence and resolve observation dates",
+        "state": "pending",
+        "message": "All 11 recovered originals (nine PDFs and two workbooks) remain to be registered as undated evidence. Retain the verified October 15, 2024 observations; archive capture dates do not establish new observation dates."
+      },
+      {
+        "id": "row-29",
+        "description": "Collect CMS QIES Q1 2025 from its identified API edition",
+        "state": "pending",
+        "message": "Recover QIES Q1 2025 through official CMS API edition 315bbdac-3888-43d9-9012-a9a2e29ca179 (116,047 records in current metadata). This route resolves the conflicting CLIA catalog filename. Existing POS originals remain registered."
+      },
+      {
+        "id": "row-37",
+        "description": "Collect the newly released 2025 Census income and poverty estimates",
+        "state": "pending",
+        "message": "Add the 2025 national SAIPE income and poverty text file and its layout. Census released this study-period edition on December 10, 2026; the existing snapshot covers 2015–2024."
+      },
+      {
+        "id": "row-43",
+        "description": "Collect four missing HUD CHAS county editions",
+        "state": "pending",
+        "message": "Collect the accessible 2015–2019, 2017–2021, 2018–2022 and 2019–2023 native CHAS county ZIPs. Preserve existing editions, pooled periods, margins and native identifiers."
+      },
+      {
+        "id": "row-56",
+        "description": "Reconcile LEHD published originals, county tables and actual year coverage",
+        "state": "pending",
+        "message": "Queued for this finite completion pass"
+      },
+      {
+        "id": "row-26",
+        "description": "Resolve historical NPPES through the bounded original-archive pass",
+        "state": "pending",
+        "message": "The previous blanket exclusion is superseded. Execute the finite CMS/NBER historical monthly-original pass; register obtainable study-period originals and preserve actual access or suitability evidence for every excluded month."
+      }
+    ],
+    "updated_utc": "2026-12-12T16:23:07.650102+00:00"
+  },
+  "collection_model_calls": 0,
+  "model": {
+    "project_usd": 603.771916,
+    "pending_requests": 0,
+    "run_usd": 0.0
+  },
+  "publication": {
+    "state": "pending"
+  },
+  "error": null,
+  "collection_closed": false,
+  "remaining_rows": [
+    26,
+    27,
+    29,
+    37,
+    43,
+    56
+  ],
+  "source_counts": {
+    "selected": 55,
+    "Complete with limitations": 34,
+    "Complete": 15,
+    "In progress": 6
+  },
+  "free_bytes": 138489090048
+}
