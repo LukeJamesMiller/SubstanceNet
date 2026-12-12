@@ -3,10 +3,10 @@
 <!-- substancenet-execution:start -->
 ## Current execution
 
-Collection sources: selected: 55; Complete with limitations: 38; Complete: 15; Excluded from first version: 1; In progress: 1.
+Collection sources: selected: 55; Complete with limitations: 39; Complete: 15; Excluded from first version: 1.
 
-Updated (UTC): 2026-12-12T16:51:04.433696+00:00
-State: **running**. Deterministic tasks: 5 succeeded; 1 running; 0 pending; 0 failed; 0 blocked; 0 interrupted.
+Updated (UTC): 2026-12-12T16:51:38.905520+00:00
+State: **running**. Deterministic tasks: 6 succeeded; 0 running; 0 pending; 0 failed; 0 blocked; 0 interrupted.
 
 Collection commands, waiting and reporting use **0** model calls.
 Total model estimate this run: **$0.0000**. Cumulative project estimate: **$603.7719**.
@@ -14,11 +14,8 @@ Git publication: **published**, observed before this report checkpoint.
 
 Task completion describes executable work, not whole-source coverage. See [collection progress](collection_records/PROGRESS.md) for source coverage.
 
-Collection: **incomplete**. Remaining rows: 43.
+Collection: **closed**. Remaining rows: none.
 
-### Remaining executable work
-
-- **row-43** (running): Downloading 2017thru2021-050-csv.zip.part-002; attempt 1/3
 <!-- substancenet-execution:end -->
 
 ## Earlier reports

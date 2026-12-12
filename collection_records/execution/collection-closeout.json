@@ -1,23 +1,35 @@
 {
-  "updated_utc": "2026-12-12T16:51:04.402503+00:00",
+  "updated_utc": "2026-12-12T16:51:38.873598+00:00",
   "snapshot": "first-2025-12",
-  "collection_closed": false,
-  "remaining_rows": [
-    43
-  ],
+  "collection_closed": true,
+  "remaining_rows": [],
   "counts": {
     "selected": 55,
-    "Complete with limitations": 38,
+    "Complete with limitations": 39,
     "Complete": 15,
-    "Excluded from first version": 1,
-    "In progress": 1
+    "Excluded from first version": 1
   },
   "sources": {
     "43": {
-      "state": "In progress",
-      "reason": "Collect four missing HUD CHAS county editions",
       "row": 43,
-      "updated_utc": "2026-12-12T16:50:48.367062+00:00"
+      "state": "Complete with limitations",
+      "status": "collected",
+      "editions_added_or_reused": [
+        "2015thru2019",
+        "2017thru2021",
+        "2018thru2022",
+        "2019thru2023"
+      ],
+      "failures": [],
+      "evidence": [
+        "https://www.huduser.gov/portal/datasets/cp.html"
+      ],
+      "limitations": [
+        "The 2018–2022 original county ZIP has no bundled dictionary; native column names and values are retained without inferred measure labels."
+      ],
+      "reason": "Four verified county ZIP editions added to the earlier 2013–2017, 2014–2018 and 2016–2020 windows. Available pooled windows now extend through 2019–2023. Native estimates, margins and geography remain distinct. No later pooled window is claimed. The 2018–2022 original county ZIP has no bundled dictionary; native column names and values are retained without inferred measure labels.",
+      "updated_utc": "2026-12-12T16:51:36.137785+00:00",
+      "executed": true
     },
     "9": {
       "state": "Complete with limitations",
@@ -4419,5 +4431,5 @@
       "updated_utc": "2026-12-12T16:13:51Z"
     }
   },
-  "construction": "Finish the remaining source resolutions before starting the census."
+  "construction": "Collection dispositions are closed; the census may proceed."
 }
