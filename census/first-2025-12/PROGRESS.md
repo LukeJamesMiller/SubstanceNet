@@ -1,33 +1,32 @@
 # SubstanceNet census progress
 
-Updated (UTC): 2026-12-12T23:00:22.360658+00:00
+Updated (UTC): 2026-12-12T23:00:29.643821+00:00
 State: **running**. Stage: **A — acquisition inventory**.
 Snapshot: first-2025-12. Run: 20261212T230004Z-census-ceaa95f9.
 
-Sources fully assessed: **0/55**. Inventoried: 52/55. Data-bearing sources profiled: 0/54.
-Artifacts inventoried: 26424; total not yet fixed.
+Sources fully assessed: **0/55**. Inventoried: 53/55. Data-bearing sources profiled: 0/54.
+Artifacts inventoried: 26490; total not yet fixed.
 Tables described: 0; schemas: 0; field definitions: 0; finished stages: 0/6.
-Native evidence: 0/26424 applicable artifacts; products 0/6252; unfinished artifacts 26424; unfinished products 6252.
-Failed: 0; blocked: 0; pending: 52; limited: 0.
+Native evidence: 0/26490 applicable artifacts; products 0/6262; unfinished artifacts 26490; unfinished products 6262.
+Failed: 0; blocked: 0; pending: 53; limited: 0.
 
-Current activity: acquisition inventory: 3 sources active; 0 queued; 0 unresolved failures. Agent review waits for a new actionable issue.
+Current activity: acquisition inventory: 2 sources active; 0 queued; 0 unresolved failures. Agent review waits for a new actionable issue.
 Stop reason: none
 Repair supervisor: **held**; packets 0/40; model calls 0/40. The shared ledger has an unresolved model request; no further charge is admitted.
-Last useful progress (UTC): 2026-12-12T23:00:18.850878+00:00
-Workers: 3/8. Requested 8; effective CPUs 4.0 (no worker cap); available RAM 7679389696 bytes; unreserved working RAM 4029794816 bytes; production free 133410668544 bytes.
+Last useful progress (UTC): 2026-12-12T23:00:23.962760+00:00
+Workers: 2/8. Requested 8; effective CPUs 4.0 (no worker cap); available RAM 7691698176 bytes; unreserved working RAM 4811016704 bytes; production free 133368004608 bytes.
 
-Worker queue: {'mode': 'event-driven', 'queued_sources': 0, 'repair_targets': [], 'repair_running': False, 'failed_sources': [], 'restarting_sources': [], 'stall_diagnosis_seconds': 300, 'memory_waiting_sources': [], 'memory': {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 7684935680, 'unreserved_bytes': 4038822400, 'reserved_bytes': 2405574144, 'active_reservations': 3, 'workers_resident_bytes': 101638144, 'workers_cpu_seconds': 50.607361, 'memory_yields': 0, 'operations': {'A:row-1:6e3340f8ca78920f4214e8a9c8a2e144895b752d95e62375c153524daa61c5d5': {'allowance_bytes': 799227904, 'resident_bytes': 33869824, 'peak_resident_bytes': 33869824, 'cpu_seconds': 12.28, 'pid': 952344, 'virtual_bytes': 43507712, 'processes': 1, 'memory_allowance_bytes': 799227904, 'elapsed_seconds': 16.685}, 'A:row-47:6e3340f8ca78920f4214e8a9c8a2e144895b752d95e62375c153524daa61c5d5': {'allowance_bytes': 802393600, 'resident_bytes': 33939456, 'peak_resident_bytes': 33939456, 'cpu_seconds': 8.6, 'pid': 952616, 'virtual_bytes': 43446272, 'processes': 1, 'memory_allowance_bytes': 802393600, 'elapsed_seconds': 11.3}, 'A:row-56:6e3340f8ca78920f4214e8a9c8a2e144895b752d95e62375c153524daa61c5d5': {'allowance_bytes': 803952640, 'resident_bytes': 33828864, 'peak_resident_bytes': 33828864, 'cpu_seconds': 7.49, 'pid': 952634, 'virtual_bytes': 43249664, 'processes': 1, 'memory_allowance_bytes': 803952640, 'elapsed_seconds': 9.484}}}}
-Measured process resources: {'process_cpu_seconds': 57.547, 'parent_cpu_seconds': 6.94, 'process_cpu_equivalents': 2.547, 'process_resident_bytes': 161542144, 'parent_resident_bytes': 59904000, 'workers_resident_bytes': 101638144, 'effective_cpu_count': 4.0, 'scope': 'supervisor and observed owned process trees; repair tools share reserved memory admission'}
+Worker queue: {'mode': 'event-driven', 'queued_sources': 0, 'repair_targets': [], 'repair_running': False, 'failed_sources': [], 'restarting_sources': [], 'stall_diagnosis_seconds': 300, 'memory_waiting_sources': [], 'memory': {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 7688519680, 'unreserved_bytes': 4807903744, 'reserved_bytes': 1606346240, 'active_reservations': 2, 'workers_resident_bytes': 67907584, 'workers_cpu_seconds': 65.19443, 'memory_yields': 0, 'operations': {'A:row-47:6e3340f8ca78920f4214e8a9c8a2e144895b752d95e62375c153524daa61c5d5': {'allowance_bytes': 802393600, 'resident_bytes': 34009088, 'peak_resident_bytes': 34009088, 'cpu_seconds': 15.19, 'pid': 952616, 'virtual_bytes': 43622400, 'processes': 1, 'memory_allowance_bytes': 802393600, 'elapsed_seconds': 18.59}, 'A:row-56:6e3340f8ca78920f4214e8a9c8a2e144895b752d95e62375c153524daa61c5d5': {'allowance_bytes': 803952640, 'resident_bytes': 33898496, 'peak_resident_bytes': 33898496, 'cpu_seconds': 14.09, 'pid': 952634, 'virtual_bytes': 43384832, 'processes': 1, 'memory_allowance_bytes': 803952640, 'elapsed_seconds': 16.774}}}}
+Measured process resources: {'process_cpu_seconds': 72.494, 'parent_cpu_seconds': 7.3, 'process_cpu_equivalents': 1.846, 'process_resident_bytes': 129536000, 'parent_resident_bytes': 61628416, 'workers_resident_bytes': 67907584, 'effective_cpu_count': 4.0, 'scope': 'supervisor and observed owned process trees; repair tools share reserved memory admission'}
 
-Memory management: source and analysis processes exit after durable writes; catalogs remain on disk. {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 7684935680, 'unreserved_bytes': 4038822400, 'reserved_bytes': 2405574144, 'active_reservations': 3, 'workers_resident_bytes': 101638144, 'workers_cpu_seconds': 50.607361, 'memory_yields': 0}
+Memory management: source and analysis processes exit after durable writes; catalogs remain on disk. {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 7691714560, 'unreserved_bytes': 4811098624, 'reserved_bytes': 1606346240, 'active_reservations': 2, 'workers_resident_bytes': 67907584, 'workers_cpu_seconds': 65.19443, 'memory_yields': 0}
 
 ## Active workers
 
 | Worker | Source | Artifact | Operation | Progress | Last progress | RAM used / reserved |
 |---|---|---|---|---|---|---|
-| A-01 | 1 Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk |  | acquisition inventory | ?/?  | 17s ago | 33869824 / 799227904 bytes |
-| A-06 | 47 ACS 5-year county tables |  | acquisition inventory | ?/?  | 11s ago | 33939456 / 802393600 bytes |
-| A-07 | 56 LEHD origin-destination files |  | acquisition inventory | ?/?  | 9s ago | 33828864 / 803952640 bytes |
+| A-06 | 47 ACS 5-year county tables |  | acquisition inventory | ?/?  | 18s ago | 34009088 / 802393600 bytes |
+| A-07 | 56 LEHD origin-destination files |  | acquisition inventory | ?/?  | 17s ago | 33898496 / 803952640 bytes |
 
 ## Issues and next actions
 
@@ -37,7 +36,7 @@ No active execution issues. Source limitations are retained in the source table 
 
 | Row | Source | Collection state | Census state | Inventory | Profile | Artifacts | Fields | Current work / limitation |
 |---:|---|---|---|---|---|---:|---:|---|
-| 1 | Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk | Complete with limitations | running | pending | pending | 0 | 0 | Annual lists cover every study vintage. Change notes group 2014–2020; release timing is not an effective date. The Connecticut crosswalk supplies identifiers, not weights. [Reconstruction checks](../results/archive/2026-12/20261203T210841Z-8a6345a0.md#annual-census-estimates-geography-workbooks). |
+| 1 | Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk | Complete with limitations | inventoried | done | pending | 66 | 0 | Inventory complete. |
 | 2 | Census county population estimates | Complete with limitations | inventoried | done | pending | 1352 | 0 | Inventory complete. |
 | 3 | OMB metropolitan and micropolitan delineation files | Complete | inventoried | done | pending | 34 | 0 | Inventory complete. |
 | 4 | HUD-USPS ZIP Code Crosswalk and Census ZCTA relationship files | Complete with limitations | inventoried | done | pending | 118 | 0 | Inventory complete. |
@@ -96,7 +95,7 @@ No active execution issues. Source limitations are retained in the source table 
 ## Publication and resources
 
 Current publication state: published.
-Last confirmed remote checkpoint before this report: 72a4d40923a6a64c3c94b4520e4cccd855a500d7 at 2026-12-12T23:00:17.191300+00:00.
+Last confirmed remote checkpoint before this report: 30c7bf6fbc797c5a207d4694f1ee8e2ae9691bd0 at 2026-12-12T23:00:24.558011+00:00.
 Any local checkpoint newer than that confirmation is pending until a successful push.
 Publication issue: none.
 Git authentication route: environment_credential_askpass; environment source: SUBSTANCENET_RELEASE_TOKEN; push preflight: passed.
