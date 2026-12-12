@@ -1,28 +1,28 @@
 # SubstanceNet census progress
 
-Updated (UTC): 2026-12-12T18:42:25.941581+00:00
+Updated (UTC): 2026-12-12T18:44:11.658209+00:00
 State: **running**. Stage: **B — native tables, fields and coverage**.
 Snapshot: first-2025-12. Run: 20261212T184143Z-census-1f19819f.
 
-Sources fully assessed: **0/55**. Inventoried: 55/55. Data-bearing sources profiled: 8/54.
+Sources fully assessed: **0/55**. Inventoried: 55/55. Data-bearing sources profiled: 11/54.
 Artifacts inventoried: 66605/66605.
-Tables described: 363; schemas: 38; field definitions: 506; finished stages: 1/6.
-Failed: 4; blocked: 0; pending: 48; limited: 0.
+Tables described: 1808; schemas: 81; field definitions: 2079; finished stages: 1/6.
+Failed: 4; blocked: 0; pending: 47; limited: 0.
 
 Current activity: Starting native tables, fields and coverage for 55 sources.
 Stop reason: none
 Repair supervisor: **available**; packets 0/3; model calls 0/40. Census reader failures can receive a bounded agent repair after source workers finish.
-Last useful progress (UTC): 2026-12-12T18:42:25.748211+00:00
+Last useful progress (UTC): 2026-12-12T18:44:11.073589+00:00
 Workers: 4/4. Requested 8; CPU limit 4; RAM admission 13; available RAM 6302101504 bytes; production free 137645080576 bytes.
 
 ## Active workers
 
 | Worker | Source | Artifact | Operation | Progress |
 |---|---|---|---|---|
-| B-02 | 2 Census county population estimates | supplement-workbook-dictionaries.json | profile complete | 1352/1352 assets |
-| B-03 | 56 LEHD origin-destination files |  | native tables, fields and coverage | ?/?  |
-| B-06 | 35 BLS Quarterly Census of Employment and Wages | 2019-part-00497-checks.json | native profile | 325/1147 assets |
-| B-05 | 58 ACS county-to-county migration flows | balance-2015-2019-issues.json | native profile | 75/845 assets |
+| B-03 | 56 LEHD origin-destination files | wide/de_od_main_JT04_2020/checks.json | metadata profile | 11800/18440 assets |
+| B-05 | 58 ACS county-to-county migration flows | county-to-county-2014-2018-ins-outs-nets-gross.xlsx | native profile | 100/845 assets |
+| B-06 | 59 FHWA National Highway System |  | native tables, fields and coverage | ?/?  |
+| B-07 | 7 NCHS Urban-Rural Classification Scheme for Counties |  | native tables, fields and coverage | ?/?  |
 
 ## Issues and next actions
 
@@ -41,7 +41,7 @@ Workers: 4/4. Requested 8; CPU limit 4; RAM admission 13; available RAM 63021015
 | 4 | HUD-USPS ZIP Code Crosswalk and Census ZCTA relationship files | Complete with limitations | profiled | done | done | 118 | 97 | Native profile complete; shared analysis pending. |
 | 5 | HUD Continuum of Care boundary files | Complete with limitations | profiled | done | done | 424 | 73 | Native profile complete; shared analysis pending. |
 | 6 | Census Gazetteer county file | Complete | profiled | done | done | 24 | 12 | Native profile complete; shared analysis pending. |
-| 7 | NCHS Urban-Rural Classification Scheme for Counties | Complete | inventoried | done | pending | 9 | 0 | Inventory complete. |
+| 7 | NCHS Urban-Rural Classification Scheme for Counties | Complete | running | done | pending | 9 | 0 | Inventory complete. |
 | 8 | HIDTA county designations | Complete with limitations | inventoried | done | pending | 43 | 0 | Inventory complete. |
 | 9 | CDC WONDER multiple cause of death | Complete with limitations | inventoried | done | pending | 2275 | 0 | Inventory complete. |
 | 10 | CDC provisional county overdose counts | Complete with limitations | inventoried | done | pending | 9 | 0 | Inventory complete. |
@@ -60,11 +60,11 @@ Workers: 4/4. Requested 8; CPU limit 4; RAM admission 13; available RAM 63021015
 | 26 | CMS NPPES provider registry | Excluded from first version | inventoried | done | pending | 266 | 0 | Inventory complete. |
 | 27 | HRSA shortage area designations | Complete with limitations | inventoried | done | pending | 101 | 0 | Inventory complete. |
 | 28 | HRSA health center sites | Complete with limitations | failed | done | pending | 34 | 0 | RuntimeError: ValueError: Delimited row 2 has 55 fields; header has 56 at substancenet_census_inventory.py:923 (_text_table) \| affected evidence: snapshots/first-2025-12/row_28/2025-11-16-sites.csv.gz; ValueError: Delimited row 2 has 55 fields; header has 56 at substancenet_census_inventory.py:923 (_text_table) \| affected evidence: snapshots/first-2025-12/row_28/Health_Center_Service_Delivery_and_LookAlike_Sites.csv at substancenet_execution_census.py:789 (source_worker) |
-| 29 | CMS Provider of Services file | Complete with limitations | inventoried | done | pending | 991 | 0 | Inventory complete. |
+| 29 | CMS Provider of Services file | Complete with limitations | profiled | done | done | 991 | 1402 | Native profile complete; shared analysis pending. |
 | 32 | CDC PLACES | Complete | profiled | done | done | 30 | 35 | Native profile complete; shared analysis pending. |
 | 33 | Census Small Area Health Insurance Estimates | Complete with limitations | profiled | done | done | 85 | 37 | Native profile complete; shared analysis pending. |
 | 34 | BLS Local Area Unemployment Statistics | Complete with limitations | profiled | done | done | 79 | 24 | Native profile complete; shared analysis pending. |
-| 35 | BLS Quarterly Census of Employment and Wages | Complete with limitations | running | done | pending | 1147 | 0 | Row 35: profiled or described 325/1,147 assets |
+| 35 | BLS Quarterly Census of Employment and Wages | Complete with limitations | profiled | done | done | 1147 | 130 | Native profile complete; shared analysis pending. |
 | 36 | BEA county personal income | Complete with limitations | inventoried | done | pending | 220 | 0 | Inventory complete. |
 | 37 | Census Small Area Income and Poverty Estimates | Complete with limitations | inventoried | done | pending | 63 | 0 | Inventory complete. |
 | 38 | Census County Business Patterns | Complete | inventoried | done | pending | 148 | 0 | Inventory complete. |
@@ -84,19 +84,19 @@ Workers: 4/4. Requested 8; CPU limit 4; RAM admission 13; available RAM 63021015
 | 52 | Joint Economic Committee social capital index | Complete | inventoried | done | pending | 6 | 0 | Inventory complete. |
 | 53 | Opportunity Insights Social Capital Atlas | Complete | inventoried | done | pending | 10 | 0 | Inventory complete. |
 | 54 | Census county adjacency file | Complete | failed | done | pending | 15 | 0 | RuntimeError: ValueError: Native header contains duplicate field names; preserve positions and resolve before assigning identifiers at substancenet_census_inventory.py:941 (_text_table) \| affected evidence: snapshots/first-2025-12/row_54/county_adjacency2010.txt at substancenet_execution_census.py:789 (source_worker) |
-| 55 | ACS county-to-county commuting flows | Complete | inventoried | done | pending | 29 | 0 | Inventory complete. |
-| 56 | LEHD origin-destination files | Complete with limitations | running | done | pending | 18440 | 0 | Inventory complete. |
+| 55 | ACS county-to-county commuting flows | Complete | profiled | done | done | 29 | 41 | Native profile complete; shared analysis pending. |
+| 56 | LEHD origin-destination files | Complete with limitations | running | done | pending | 18440 | 0 | Row 56: extracting retained schemas and field documentation |
 | 57 | IRS county-to-county migration | Complete with limitations | profiled | done | done | 35 | 193 | Native profile complete; shared analysis pending. |
-| 58 | ACS county-to-county migration flows | Complete with limitations | running | done | pending | 845 | 0 | Row 58: profiled or described 75/845 assets |
-| 59 | FHWA National Highway System | Complete | inventoried | done | pending | 6958 | 0 | Inventory complete. |
+| 58 | ACS county-to-county migration flows | Complete with limitations | running | done | pending | 845 | 0 | Row 58: profiled or described 100/845 assets |
+| 59 | FHWA National Highway System | Complete | running | done | pending | 6958 | 0 | Inventory complete. |
 | 61 | NOAA county climate series (nClimDiv) | Complete with limitations | inventoried | done | pending | 27 | 0 | Inventory complete. |
 
 ## Publication and resources
 
 Current publication state: published.
-Last confirmed remote checkpoint before this report: b625f77ea56a6648c5eaae360bb83dfccf463382 at 2026-12-12T18:42:17.772647+00:00.
+Last confirmed remote checkpoint before this report: d4bba51bcd8dc0aadc3d87b8ab0461653c81a7e4 at 2026-12-12T18:42:32.133319+00:00.
 Any local checkpoint newer than that confirmation is pending until a successful push.
 Publication issue: none.
 Git authentication route: environment_credential_askpass; environment source: SUBSTANCENET_RELEASE_TOKEN; push preflight: passed.
-Profile allowance reserved: 2755716828/4294967296 bytes. Reported profile reads: 2495490895 bytes.
+Profile allowance reserved: 3891371554/4294967296 bytes. Reported profile reads: 3605997013 bytes.
 Routine census model calls: 0; repair model calls: 0. Run estimate: USD 0.0000. Cumulative project estimate: USD 603.7719.
