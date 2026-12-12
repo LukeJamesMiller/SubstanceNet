@@ -1,51 +1,54 @@
 # SubstanceNet census progress
 
-Updated (UTC): 2026-12-12T23:02:33.836237+00:00
+Updated (UTC): 2026-12-12T23:02:42.537556+00:00
 State: **running**. Stage: **B — native tables, fields and coverage**.
 Snapshot: first-2025-12. Run: 20261212T230004Z-census-ceaa95f9.
 
-Sources fully assessed: **0/55**. Inventoried: 55/55. Data-bearing sources profiled: 14/54.
+Sources fully assessed: **0/55**. Inventoried: 55/55. Data-bearing sources profiled: 15/54.
 Artifacts inventoried: 66605/66605.
-Tables described: 1866; schemas: 90; field definitions: 632; finished stages: 1/6.
-Native evidence: 2978/66605 applicable artifacts; products 337/21444; unfinished artifacts 63627; unfinished products 21107.
-Failed: 1; blocked: 0; pending: 47; limited: 0.
+Tables described: 2424; schemas: 103; field definitions: 795; finished stages: 1/6.
+Native evidence: 3411/66605 applicable artifacts; products 409/21444; unfinished artifacts 63194; unfinished products 21035.
+Failed: 3; blocked: 0; pending: 44; limited: 0.
 
-Current activity: native tables, fields and coverage: 8 sources active; 33 queued; 1 unresolved failures. Agent review waits for a new actionable issue.
+Current activity: native tables, fields and coverage: 8 sources active; 28 queued; 3 unresolved failures. Agent review waits for a new actionable issue.
 Stop reason: none
 Repair supervisor: **held**; packets 0/40; model calls 0/40. The shared ledger has an unresolved model request; no further charge is admitted.
-Last useful progress (UTC): 2026-12-12T23:02:33.486009+00:00
-Workers: 7/8. Requested 8; effective CPUs 4.0 (no worker cap); available RAM 7558041600 bytes; unreserved working RAM 114104832 bytes; production free 132452057088 bytes.
+Last useful progress (UTC): 2026-12-12T23:02:42.405469+00:00
+Workers: 8/8. Requested 8; effective CPUs 4.0 (no worker cap); available RAM 7482785792 bytes; unreserved working RAM 37619200 bytes; production free 132404457472 bytes.
 
-Worker queue: {'mode': 'event-driven', 'queued_sources': 33, 'repair_targets': [], 'repair_running': False, 'failed_sources': [4], 'restarting_sources': [], 'stall_diagnosis_seconds': 300, 'memory_waiting_sources': [26, 27, 28, 29, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 61], 'memory': {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 7558750208, 'unreserved_bytes': 877006336, 'reserved_bytes': 5585785344, 'active_reservations': 7, 'workers_resident_bytes': 246218752, 'workers_cpu_seconds': 288.0800139999999, 'memory_yields': 0, 'operations': {'B:row-1:6e3340f8ca78920f4214e8a9c8a2e144895b752d95e62375c153524daa61c5d5': {'allowance_bytes': 794083328, 'resident_bytes': 33955840, 'peak_resident_bytes': 33955840, 'cpu_seconds': 12.57, 'pid': 953167, 'virtual_bytes': 43458560, 'processes': 1, 'memory_allowance_bytes': 794083328, 'elapsed_seconds': 26.769}, 'B:row-2:6e3340f8ca78920f4214e8a9c8a2e144895b752d95e62375c153524daa61c5d5': {'allowance_bytes': 794083328, 'resident_bytes': 36794368, 'peak_resident_bytes': 36794368, 'cpu_seconds': 13.64, 'pid': 953170, 'virtual_bytes': 46292992, 'processes': 1, 'memory_allowance_bytes': 794083328, 'elapsed_seconds': 26.801}, 'B:row-5:6e3340f8ca78920f4214e8a9c8a2e144895b752d95e62375c153524daa61c5d5': {'allowance_bytes': 794083328, 'resident_bytes': 37621760, 'peak_resident_bytes': 37621760, 'cpu_sec
-Measured process resources: {'process_cpu_seconds': 302.88, 'parent_cpu_seconds': 14.66, 'process_cpu_equivalents': 3.987, 'process_resident_bytes': 316694528, 'parent_resident_bytes': 70475776, 'workers_resident_bytes': 246218752, 'effective_cpu_count': 4.0, 'scope': 'supervisor and observed owned process trees; repair tools share reserved memory admission'}
+Worker queue: {'mode': 'event-driven', 'queued_sources': 28, 'repair_targets': [], 'repair_running': False, 'failed_sources': [4, 5, 27], 'restarting_sources': [], 'stall_diagnosis_seconds': 300, 'memory_waiting_sources': [43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 61, 29, 32, 33, 34, 35, 36, 37, 38, 39, 40], 'memory': {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 7481110528, 'unreserved_bytes': 33264640, 'reserved_bytes': 6387096576, 'active_reservations': 8, 'workers_resident_bytes': 281427968, 'workers_cpu_seconds': 318.9479799999999, 'memory_yields': 0, 'operations': {'B:row-1:6e3340f8ca78920f4214e8a9c8a2e144895b752d95e62375c153524daa61c5d5': {'allowance_bytes': 794083328, 'resident_bytes': 37941248, 'peak_resident_bytes': 37941248, 'cpu_seconds': 16.32, 'pid': 953167, 'virtual_bytes': 47464448, 'processes': 1, 'memory_allowance_bytes': 794083328, 'elapsed_seconds': 35.332}, 'B:row-2:6e3340f8ca78920f4214e8a9c8a2e144895b752d95e62375c153524daa61c5d5': {'allowance_bytes': 794083328, 'resident_bytes': 38543360, 'peak_resident_bytes': 38543360, 'cpu_seconds': 17.86, 'pid': 953170, 'virtual_bytes': 47996928, 'processes': 1, 'memory_allowance_bytes': 794083328, 'elapsed_seconds': 35.1}, 'B:row-18:6e3340f8ca78920f4214e8a9c8a2e144895b752d95e62375c153524daa61c5d5': {'allowance_bytes': 798691840, 'resident_bytes': 34664448, 'peak_resident_bytes': 34664448, 'cpu_seconds': 17.83, '
+Measured process resources: {'process_cpu_seconds': 336.908, 'parent_cpu_seconds': 15.87, 'process_cpu_equivalents': 4.089, 'process_resident_bytes': 354574336, 'parent_resident_bytes': 73142272, 'workers_resident_bytes': 281432064, 'effective_cpu_count': 4.0, 'scope': 'supervisor and observed owned process trees; repair tools share reserved memory admission'}
 
-Memory management: source and analysis processes exit after durable writes; catalogs remain on disk. {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 7558750208, 'unreserved_bytes': 877006336, 'reserved_bytes': 5585785344, 'active_reservations': 7, 'workers_resident_bytes': 246218752, 'workers_cpu_seconds': 288.22001399999994, 'memory_yields': 0}
+Memory management: source and analysis processes exit after durable writes; catalogs remain on disk. {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 7483400192, 'unreserved_bytes': 35558400, 'reserved_bytes': 6387096576, 'active_reservations': 8, 'workers_resident_bytes': 281432064, 'workers_cpu_seconds': 321.03797999999995, 'memory_yields': 0}
 
 ## Active workers
 
 | Worker | Source | Artifact | Operation | Progress | Last progress | RAM used / reserved |
 |---|---|---|---|---|---|---|
-| B-01 | 1 Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk |  | native tables, fields and coverage | ?/?  | 27s ago | 33955840 / 794083328 bytes |
-| B-02 | 2 Census county population estimates |  | native tables, fields and coverage | ?/?  | 27s ago | 36794368 / 794083328 bytes |
-| B-05 | 5 HUD Continuum of Care boundary files | cart-2022-offset-0624.json | native profile | 397/424 assets | 1s ago | 37621760 / 794083328 bytes |
-| B-07 | 18 CMS Medicare Part D prescribers | address-2019/part-004.jsonl.gz | stream native structure | 425984/? decoded bytes | 2s ago | 34664448 / 798691840 bytes |
-| B-03 | 21 DEA NFLIS-Drug public data |  | native tables, fields and coverage | ?/?  | 23s ago | 34009088 / 798294016 bytes |
-| B-08 | 22 DEA ARCOS retail drug summary reports |  | native tables, fields and coverage | ?/?  | 23s ago | 35049472 / 799631360 bytes |
-| B-04 | 24 CDC AtlasPlus |  | native tables, fields and coverage | ?/?  | 22s ago | 34123776 / 806918144 bytes |
+| B-01 | 1 Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk |  | native tables, fields and coverage | ?/?  | 35s ago | 37945344 / 794083328 bytes |
+| B-02 | 2 Census county population estimates | CC-EST2020-AGESEX-11.csv.sidecar.json | native profile | 25/1352 assets | 1s ago | 38543360 / 794083328 bytes |
+| B-07 | 18 CMS Medicare Part D prescribers | address-2019/part-004.jsonl.gz | stream native structure | 860160/? decoded bytes | 0s ago | 34664448 / 798691840 bytes |
+| B-03 | 21 DEA NFLIS-Drug public data |  | native tables, fields and coverage | ?/?  | 32s ago | 34074624 / 798294016 bytes |
+| B-08 | 22 DEA ARCOS retail drug summary reports |  | native tables, fields and coverage | ?/?  | 32s ago | 35082240 / 799631360 bytes |
+| B-04 | 24 CDC AtlasPlus |  | native tables, fields and coverage | ?/?  | 31s ago | 34123776 / 806918144 bytes |
+| B-06 | 28 HRSA health center sites | 2021-03-17-dictionary.csv.gz | native profile | 0/34 assets | 0s ago | 33505280 / 796434944 bytes |
+| B-05 | 42 Census Building Permits Survey | co2022a.txt.sidecar.json | native profile | 12/40 assets | 0s ago | 33492992 / 798959616 bytes |
 
 ## Issues and next actions
 
 - **census-0001**: TypeError: unsupported operand type(s) for -: 'float' and 'NoneType' at substancenet_census_process.py:177 (execute_worker) Next: The shared ledger has an unresolved model request; no further charge is admitted.
+- **census-0002**: TypeError: unsupported operand type(s) for -: 'float' and 'NoneType' at substancenet_census_process.py:177 (execute_worker) Next: The shared ledger has an unresolved model request; no further charge is admitted.
+- **census-0003**: RuntimeError: CoC_GIS_National_Boundary_2023.zip#CoC_GIS_National_Boundary_2023/CoC_GIS_National_Boundary.gdb: ReaderUnavailable: File Geodatabase container requires its retained native schema or a container reader; 49 internal components are inventoried together \| affected evidence: snapshots/first-2025-12/row_05/CoC_GIS_National_Boundary_2023.zip; CoC_GIS_National_Boundary_2024.zip#CoC_GIS_National_Boundary_2024/CoC_GIS_National_Boundary/CoC_GIS_National_Boundary.gdb: ReaderUnavailable: File Geodatabase container requires its retained native schema or a container reader; 60 internal components are inventoried together \| affected evidence: snapshots/first-2025-12/row_05/CoC_GIS_National_Boundary_2024.zip; CoC_GIS_National_Boundary_2025.zip#CoC_GIS_National_Boundary_2025/CoC_GIS_National_Boundary.gdb: ReaderUnavailable: File Geodatabase container requires its retained native schema or a container reader; 60 internal components are inventoried together \| affected evidence: snapshots/first-2025-12/row_05/CoC_GIS_National_Boundary_2025.zip at substancenet_execution_census.py:1043 (source_worker) Next: The shared ledger has an unresolved model request; no further charge is admitted.
 
 ## Whole-source progress
 
 | Row | Source | Collection state | Census state | Inventory | Profile | Artifacts | Fields | Current work / limitation |
 |---:|---|---|---|---|---|---:|---:|---|
 | 1 | Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk | Complete with limitations | running | done | pending | 66 | 0 | Inventory complete. |
-| 2 | Census county population estimates | Complete with limitations | running | done | pending | 1352 | 0 | Inventory complete. |
+| 2 | Census county population estimates | Complete with limitations | running | done | pending | 1352 | 0 | Row 2: native evidence complete for 25/1,352 assets; examined 25 |
 | 3 | OMB metropolitan and micropolitan delineation files | Complete | profiled | done | done | 34 | 65 | Native evidence complete; shared analysis pending. |
 | 4 | HUD-USPS ZIP Code Crosswalk and Census ZCTA relationship files | Complete with limitations | failed | done | pending | 118 | 0 | TypeError: unsupported operand type(s) for -: 'float' and 'NoneType' at substancenet_census_process.py:177 (execute_worker) |
-| 5 | HUD Continuum of Care boundary files | Complete with limitations | running | done | pending | 424 | 0 | Row 5: native evidence complete for 397/424 assets; examined 400 |
+| 5 | HUD Continuum of Care boundary files | Complete with limitations | failed | done | pending | 424 | 129 | RuntimeError: CoC_GIS_National_Boundary_2023.zip#CoC_GIS_National_Boundary_2023/CoC_GIS_National_Boundary.gdb: ReaderUnavailable: File Geodatabase container requires its retained native schema or a container reader; 49 internal components are inventoried together \| affected evidence: snapshots/first-2025-12/row_05/CoC_GIS_National_Boundary_2023.zip; CoC_GIS_National_Boundary_2024.zip#CoC_GIS_National_Boundary_2024/CoC_GIS_National_Boundary/CoC_GIS_National_Boundary.gdb: ReaderUnavailable: File  |
 | 6 | Census Gazetteer county file | Complete | profiled | done | done | 24 | 24 | Native evidence complete; shared analysis pending. |
 | 7 | NCHS Urban-Rural Classification Scheme for Counties | Complete | profiled | done | done | 9 | 30 | Native evidence complete; shared analysis pending. |
 | 8 | HIDTA county designations | Complete with limitations | profiled | done | done | 43 | 31 | Native evidence complete; shared analysis pending. |
@@ -58,52 +61,52 @@ Memory management: source and analysis processes exit after durable writes; cata
 | 15 | CDC buprenorphine and naloxone dispensing rates | Complete with limitations | profiled | done | done | 9 | 60 | Native evidence complete; shared analysis pending. |
 | 16 | CMS Medicare Part D opioid prescribing rates by geography | Complete with limitations | profiled | done | done | 21 | 40 | Native evidence complete; shared analysis pending. |
 | 17 | CMS Medicaid opioid prescribing rates by geography | Complete with limitations | profiled | done | done | 21 | 34 | Native evidence complete; shared analysis pending. |
-| 18 | CMS Medicare Part D prescribers | Complete with limitations | running | done | pending | 150 | 0 | Reading native evidence: 425,984 decoded bytes |
+| 18 | CMS Medicare Part D prescribers | Complete with limitations | running | done | pending | 150 | 0 | Reading native evidence: 860,160 decoded bytes |
 | 21 | DEA NFLIS-Drug public data | Complete with limitations | running | done | pending | 50 | 0 | Inventory complete. |
 | 22 | DEA ARCOS retail drug summary reports | Complete with limitations | running | done | pending | 237 | 0 | Inventory complete. |
 | 23 | CBP nationwide drug seizures | Complete | profiled | done | done | 19 | 23 | Native evidence complete; shared analysis pending. |
 | 24 | CDC AtlasPlus | Complete with limitations | running | done | pending | 25 | 0 | Inventory complete. |
-| 26 | CMS NPPES provider registry | Excluded from first version | inventoried | done | pending | 266 | 0 | Inventory complete. |
-| 27 | HRSA shortage area designations | Complete with limitations | inventoried | done | pending | 101 | 0 | Inventory complete. |
-| 28 | HRSA health center sites | Complete with limitations | inventoried | done | pending | 34 | 0 | Inventory complete. |
-| 29 | CMS Provider of Services file | Complete with limitations | inventoried | done | pending | 991 | 0 | Inventory complete. |
-| 32 | CDC PLACES | Complete | inventoried | done | pending | 30 | 0 | Inventory complete. |
-| 33 | Census Small Area Health Insurance Estimates | Complete with limitations | inventoried | done | pending | 85 | 0 | Inventory complete. |
-| 34 | BLS Local Area Unemployment Statistics | Complete with limitations | inventoried | done | pending | 79 | 0 | Inventory complete. |
-| 35 | BLS Quarterly Census of Employment and Wages | Complete with limitations | inventoried | done | pending | 1147 | 0 | Inventory complete. |
-| 36 | BEA county personal income | Complete with limitations | inventoried | done | pending | 220 | 0 | Inventory complete. |
-| 37 | Census Small Area Income and Poverty Estimates | Complete with limitations | inventoried | done | pending | 63 | 0 | Inventory complete. |
-| 38 | Census County Business Patterns | Complete | inventoried | done | pending | 148 | 0 | Inventory complete. |
-| 39 | Census SNAP recipient estimates | Complete with limitations | inventoried | done | pending | 10 | 0 | Inventory complete. |
-| 40 | HUD Fair Market Rents | Complete with limitations | inventoried | done | pending | 361 | 0 | Inventory complete. |
-| 41 | FHFA House Price Index | Complete with limitations | inventoried | done | pending | 6 | 0 | Inventory complete. |
-| 42 | Census Building Permits Survey | Complete with limitations | inventoried | done | pending | 40 | 0 | Inventory complete. |
-| 43 | HUD Comprehensive Housing Affordability Strategy | Complete with limitations | inventoried | done | pending | 511 | 0 | Inventory complete. |
-| 44 | HUD Point-in-Time counts | Complete with limitations | inventoried | done | pending | 7007 | 0 | Inventory complete. |
-| 45 | Eviction Lab | Complete with limitations | inventoried | done | pending | 40 | 0 | Inventory complete. |
-| 46 | FBI Crime Data Explorer | Complete with limitations | inventoried | done | pending | 1955 | 0 | Inventory complete. |
-| 47 | ACS 5-year county tables | Complete with limitations | inventoried | done | pending | 21675 | 0 | Inventory complete. |
-| 48 | CDC Social Vulnerability Index | Complete with limitations | inventoried | done | pending | 437 | 0 | Inventory complete. |
-| 49 | USDA rural-urban continuum codes | Complete | inventoried | done | pending | 11 | 0 | Inventory complete. |
-| 50 | FCC broadband data | Complete with limitations | inventoried | done | pending | 36 | 0 | Inventory complete. |
-| 51 | MIT Election Lab county presidential returns | Complete | inventoried | done | pending | 9 | 0 | Inventory complete. |
-| 52 | Joint Economic Committee social capital index | Complete | inventoried | done | pending | 6 | 0 | Inventory complete. |
-| 53 | Opportunity Insights Social Capital Atlas | Complete | inventoried | done | pending | 10 | 0 | Inventory complete. |
-| 54 | Census county adjacency file | Complete | inventoried | done | pending | 15 | 0 | Inventory complete. |
-| 55 | ACS county-to-county commuting flows | Complete | inventoried | done | pending | 29 | 0 | Inventory complete. |
-| 56 | LEHD origin-destination files | Complete with limitations | inventoried | done | pending | 18440 | 0 | Inventory complete. |
-| 57 | IRS county-to-county migration | Complete with limitations | inventoried | done | pending | 35 | 0 | Inventory complete. |
-| 58 | ACS county-to-county migration flows | Complete with limitations | inventoried | done | pending | 845 | 0 | Inventory complete. |
-| 59 | FHWA National Highway System | Complete | inventoried | done | pending | 6958 | 0 | Inventory complete. |
-| 61 | NOAA county climate series (nClimDiv) | Complete with limitations | inventoried | done | pending | 27 | 0 | Inventory complete. |
+| 26 | CMS NPPES provider registry | Excluded from first version | profiled | done | done | 266 | 0 | Native evidence complete; shared analysis pending. |
+| 27 | HRSA shortage area designations | Complete with limitations | failed | done | pending | 101 | 0 | TypeError: unsupported operand type(s) for -: 'float' and 'NoneType' at substancenet_census_process.py:177 (execute_worker) |
+| 28 | HRSA health center sites | Complete with limitations | running | done | pending | 34 | 0 | Row 28: native evidence complete for 0/34 assets; examined 0 |
+| 29 | CMS Provider of Services file | Complete with limitations | inventoried | done | pending | 991 | 0 | Waiting for 796564480 working bytes; completed evidence stays on disk. |
+| 32 | CDC PLACES | Complete | inventoried | done | pending | 30 | 0 | Waiting for 796564480 working bytes; completed evidence stays on disk. |
+| 33 | Census Small Area Health Insurance Estimates | Complete with limitations | inventoried | done | pending | 85 | 0 | Waiting for 796564480 working bytes; completed evidence stays on disk. |
+| 34 | BLS Local Area Unemployment Statistics | Complete with limitations | inventoried | done | pending | 79 | 0 | Waiting for 796564480 working bytes; completed evidence stays on disk. |
+| 35 | BLS Quarterly Census of Employment and Wages | Complete with limitations | inventoried | done | pending | 1147 | 0 | Waiting for 796564480 working bytes; completed evidence stays on disk. |
+| 36 | BEA county personal income | Complete with limitations | inventoried | done | pending | 220 | 0 | Waiting for 796564480 working bytes; completed evidence stays on disk. |
+| 37 | Census Small Area Income and Poverty Estimates | Complete with limitations | inventoried | done | pending | 63 | 0 | Waiting for 796564480 working bytes; completed evidence stays on disk. |
+| 38 | Census County Business Patterns | Complete | inventoried | done | pending | 148 | 0 | Waiting for 796564480 working bytes; completed evidence stays on disk. |
+| 39 | Census SNAP recipient estimates | Complete with limitations | inventoried | done | pending | 10 | 0 | Waiting for 796564480 working bytes; completed evidence stays on disk. |
+| 40 | HUD Fair Market Rents | Complete with limitations | inventoried | done | pending | 361 | 0 | Waiting for 796564480 working bytes; completed evidence stays on disk. |
+| 41 | FHFA House Price Index | Complete with limitations | profiled | done | done | 6 | 34 | Native evidence complete; shared analysis pending. |
+| 42 | Census Building Permits Survey | Complete with limitations | running | done | pending | 40 | 0 | Row 42: native evidence complete for 12/40 assets; examined 25 |
+| 43 | HUD Comprehensive Housing Affordability Strategy | Complete with limitations | inventoried | done | pending | 511 | 0 | Waiting for 797924864 working bytes; completed evidence stays on disk. |
+| 44 | HUD Point-in-Time counts | Complete with limitations | inventoried | done | pending | 7007 | 0 | Waiting for 797924864 working bytes; completed evidence stays on disk. |
+| 45 | Eviction Lab | Complete with limitations | inventoried | done | pending | 40 | 0 | Waiting for 797924864 working bytes; completed evidence stays on disk. |
+| 46 | FBI Crime Data Explorer | Complete with limitations | inventoried | done | pending | 1955 | 0 | Waiting for 797924864 working bytes; completed evidence stays on disk. |
+| 47 | ACS 5-year county tables | Complete with limitations | inventoried | done | pending | 21675 | 0 | Waiting for 797924864 working bytes; completed evidence stays on disk. |
+| 48 | CDC Social Vulnerability Index | Complete with limitations | inventoried | done | pending | 437 | 0 | Waiting for 797924864 working bytes; completed evidence stays on disk. |
+| 49 | USDA rural-urban continuum codes | Complete | inventoried | done | pending | 11 | 0 | Waiting for 797924864 working bytes; completed evidence stays on disk. |
+| 50 | FCC broadband data | Complete with limitations | inventoried | done | pending | 36 | 0 | Waiting for 797924864 working bytes; completed evidence stays on disk. |
+| 51 | MIT Election Lab county presidential returns | Complete | inventoried | done | pending | 9 | 0 | Waiting for 797924864 working bytes; completed evidence stays on disk. |
+| 52 | Joint Economic Committee social capital index | Complete | inventoried | done | pending | 6 | 0 | Waiting for 797924864 working bytes; completed evidence stays on disk. |
+| 53 | Opportunity Insights Social Capital Atlas | Complete | inventoried | done | pending | 10 | 0 | Waiting for 797924864 working bytes; completed evidence stays on disk. |
+| 54 | Census county adjacency file | Complete | inventoried | done | pending | 15 | 0 | Waiting for 797924864 working bytes; completed evidence stays on disk. |
+| 55 | ACS county-to-county commuting flows | Complete | inventoried | done | pending | 29 | 0 | Waiting for 797924864 working bytes; completed evidence stays on disk. |
+| 56 | LEHD origin-destination files | Complete with limitations | inventoried | done | pending | 18440 | 0 | Waiting for 797924864 working bytes; completed evidence stays on disk. |
+| 57 | IRS county-to-county migration | Complete with limitations | inventoried | done | pending | 35 | 0 | Waiting for 797924864 working bytes; completed evidence stays on disk. |
+| 58 | ACS county-to-county migration flows | Complete with limitations | inventoried | done | pending | 845 | 0 | Waiting for 797924864 working bytes; completed evidence stays on disk. |
+| 59 | FHWA National Highway System | Complete | inventoried | done | pending | 6958 | 0 | Waiting for 797924864 working bytes; completed evidence stays on disk. |
+| 61 | NOAA county climate series (nClimDiv) | Complete with limitations | inventoried | done | pending | 27 | 0 | Waiting for 797924864 working bytes; completed evidence stays on disk. |
 
 ## Publication and resources
 
 Current publication state: published.
-Last confirmed remote checkpoint before this report: 7c4dff6e6186ba03d1241dce2d0e52f98c588ca3 at 2026-12-12T23:02:18.083109+00:00.
+Last confirmed remote checkpoint before this report: 08e97de6a938cccf5e6de6296be276e32e49939d at 2026-12-12T23:02:37.184228+00:00.
 Any local checkpoint newer than that confirmation is pending until a successful push.
 Publication issue: none.
 Git authentication route: environment_credential_askpass; environment source: SUBSTANCENET_RELEASE_TOKEN; push preflight: passed.
-Profile allowance: no total cutoff. Reported profile reads: 524288 bytes.
+Profile allowance: no total cutoff. Reported profile reads: 1151004 bytes.
 Representation measurement allowance: {'mode': 'finite allowance will be derived from all source/schema/format/grain groups at the metadata checkpoint', 'requested_bytes': 0, 'requested_seconds': 0, 'requested_samples': 0, 'zero_means': 'automatic workload-derived allowance'}
 Routine census model calls: 0; repair model calls: 0. Run estimate: USD 0.0000. Cumulative project estimate: USD 604.2589.
