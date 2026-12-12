@@ -6,10 +6,10 @@
   "stage": "B",
   "stage_name": "native tables, fields and coverage",
   "started_utc": "2026-12-12T21:11:51.426903+00:00",
-  "updated_utc": "2026-12-12T21:14:29.001633+00:00",
-  "last_progress_utc": "2026-12-12T21:14:28.152171+00:00",
+  "updated_utc": "2026-12-12T21:14:37.762111+00:00",
+  "last_progress_utc": "2026-12-12T21:14:37.195763+00:00",
   "input_revision": "7ac7745a9bee1df70d72194140da8f9a97bb3a8a",
-  "checkpoint_sequence": 144,
+  "checkpoint_sequence": 146,
   "collection_closed": true,
   "collection_counts": {
     "selected": 55,
@@ -30,9 +30,9 @@
     "artifacts_inventoried": 66605,
     "artifacts_total": 66605,
     "inventory_fixed": true,
-    "assets_profiled": 17078,
+    "assets_profiled": 17135,
     "assets_required": 66605,
-    "assets_pending": 49527,
+    "assets_pending": 49470,
     "products_assessed": 2010,
     "products_total": 21443,
     "products_pending": 19433,
@@ -54,7 +54,7 @@
       "state": "running",
       "inventory_complete": true,
       "profile_complete": false,
-      "message": "Reading native evidence: 12,107,776 decoded bytes",
+      "message": "Reading native evidence: 180,224 decoded bytes",
       "assets_total": 66,
       "products_total": 10,
       "issue_count": 0,
@@ -84,7 +84,12 @@
       "products_profiled": 501,
       "tables_described": 967,
       "schemas_described": 76,
-      "fields_described": 1896
+      "fields_described": 1896,
+      "repair": {
+        "state": "partial",
+        "message": "Repaired tab-delimited election returns, classified the retained citations and PEP archive notices as documentation, and added strict handling of the CAINC35 footer without accepting malformed records. All 3 focused offline tests passed. Still unfinished: native schema linkage for remote population and QCEW assets, File Geodatabase reading, ARCOS policy-body classification, and SAIPE fixed-width reading. No production census retry was run. Incomplete source edits were saved privately and the pre-attempt source files were restored.",
+        "updated_utc": "2026-12-12T21:14:32.143253+00:00"
+      }
     },
     {
       "row": 3,
@@ -150,7 +155,12 @@
       "products_profiled": 69,
       "tables_described": 555,
       "schemas_described": 9,
-      "fields_described": 129
+      "fields_described": 129,
+      "repair": {
+        "state": "partial",
+        "message": "Repaired tab-delimited election returns, classified the retained citations and PEP archive notices as documentation, and added strict handling of the CAINC35 footer without accepting malformed records. All 3 focused offline tests passed. Still unfinished: native schema linkage for remote population and QCEW assets, File Geodatabase reading, ARCOS policy-body classification, and SAIPE fixed-width reading. No production census retry was run. Incomplete source edits were saved privately and the pre-attempt source files were restored.",
+        "updated_utc": "2026-12-12T21:14:32.143253+00:00"
+      }
     },
     {
       "row": 6,
@@ -429,7 +439,7 @@
       "state": "running",
       "inventory_complete": true,
       "profile_complete": false,
-      "message": "Reading native evidence: 40,976,384 decoded bytes",
+      "message": "Reading native evidence: 53,788,672 decoded bytes",
       "assets_total": 150,
       "products_total": 9,
       "issue_count": 0,
@@ -481,7 +491,12 @@
       "products_profiled": 16,
       "tables_described": 69,
       "schemas_described": 56,
-      "fields_described": 2369
+      "fields_described": 2369,
+      "repair": {
+        "state": "partial",
+        "message": "Repaired tab-delimited election returns, classified the retained citations and PEP archive notices as documentation, and added strict handling of the CAINC35 footer without accepting malformed records. All 3 focused offline tests passed. Still unfinished: native schema linkage for remote population and QCEW assets, File Geodatabase reading, ARCOS policy-body classification, and SAIPE fixed-width reading. No production census retry was run. Incomplete source edits were saved privately and the pre-attempt source files were restored.",
+        "updated_utc": "2026-12-12T21:14:32.143253+00:00"
+      }
     },
     {
       "row": 23,
@@ -557,7 +572,7 @@
       "state": "running",
       "inventory_complete": true,
       "profile_complete": false,
-      "message": "Reading native evidence: 229,376 decoded bytes",
+      "message": "Reading native evidence: 262,144 decoded bytes",
       "assets_total": 101,
       "products_total": 12,
       "issue_count": 0,
@@ -575,7 +590,7 @@
       "state": "running",
       "inventory_complete": true,
       "profile_complete": false,
-      "message": "Reading native evidence: 1,802,240 decoded bytes",
+      "message": "Reading native evidence: 1,998,848 decoded bytes",
       "assets_total": 34,
       "products_total": 14,
       "issue_count": 0,
@@ -693,7 +708,12 @@
       "products_profiled": 6,
       "tables_described": 602,
       "schemas_described": 8,
-      "fields_described": 137
+      "fields_described": 137,
+      "repair": {
+        "state": "partial",
+        "message": "Repaired tab-delimited election returns, classified the retained citations and PEP archive notices as documentation, and added strict handling of the CAINC35 footer without accepting malformed records. All 3 focused offline tests passed. Still unfinished: native schema linkage for remote population and QCEW assets, File Geodatabase reading, ARCOS policy-body classification, and SAIPE fixed-width reading. No production census retry was run. Incomplete source edits were saved privately and the pre-attempt source files were restored.",
+        "updated_utc": "2026-12-12T21:14:32.143253+00:00"
+      }
     },
     {
       "row": 36,
@@ -715,7 +735,12 @@
       "products_profiled": 134,
       "tables_described": 181,
       "schemas_described": 15,
-      "fields_described": 226
+      "fields_described": 226,
+      "repair": {
+        "state": "partial",
+        "message": "Repaired tab-delimited election returns, classified the retained citations and PEP archive notices as documentation, and added strict handling of the CAINC35 footer without accepting malformed records. All 3 focused offline tests passed. Still unfinished: native schema linkage for remote population and QCEW assets, File Geodatabase reading, ARCOS policy-body classification, and SAIPE fixed-width reading. No production census retry was run. Incomplete source edits were saved privately and the pre-attempt source files were restored.",
+        "updated_utc": "2026-12-12T21:14:32.143253+00:00"
+      }
     },
     {
       "row": 37,
@@ -737,7 +762,12 @@
       "products_profiled": 18,
       "tables_described": 20,
       "schemas_described": 13,
-      "fields_described": 131
+      "fields_described": 131,
+      "repair": {
+        "state": "partial",
+        "message": "Repaired tab-delimited election returns, classified the retained citations and PEP archive notices as documentation, and added strict handling of the CAINC35 footer without accepting malformed records. All 3 focused offline tests passed. Still unfinished: native schema linkage for remote population and QCEW assets, File Geodatabase reading, ARCOS policy-body classification, and SAIPE fixed-width reading. No production census retry was run. Incomplete source edits were saved privately and the pre-attempt source files were restored.",
+        "updated_utc": "2026-12-12T21:14:32.143253+00:00"
+      }
     },
     {
       "row": 38,
@@ -923,15 +953,15 @@
       "state": "running",
       "inventory_complete": true,
       "profile_complete": false,
-      "message": "Row 46: native evidence complete for 666/1,955 assets; examined 875",
+      "message": "Row 46: native evidence complete for 723/1,955 assets; examined 950",
       "assets_total": 1955,
       "products_total": 156,
       "issue_count": 0,
       "assets_required": 1955,
-      "assets_pending": 1289,
+      "assets_pending": 1232,
       "products_required": 175,
       "products_pending": 175,
-      "assets_profiled": 666
+      "assets_profiled": 723
     },
     {
       "row": 47,
@@ -1036,7 +1066,12 @@
       "products_profiled": 2,
       "tables_described": 2,
       "schemas_described": 3,
-      "fields_described": 28
+      "fields_described": 28,
+      "repair": {
+        "state": "partial",
+        "message": "Repaired tab-delimited election returns, classified the retained citations and PEP archive notices as documentation, and added strict handling of the CAINC35 footer without accepting malformed records. All 3 focused offline tests passed. Still unfinished: native schema linkage for remote population and QCEW assets, File Geodatabase reading, ARCOS policy-body classification, and SAIPE fixed-width reading. No production census retry was run. Incomplete source edits were saved privately and the pre-attempt source files were restored.",
+        "updated_utc": "2026-12-12T21:14:32.143253+00:00"
+      }
     },
     {
       "row": 52,
@@ -1080,7 +1115,12 @@
       "products_profiled": 2,
       "tables_described": 2,
       "schemas_described": 3,
-      "fields_described": 62
+      "fields_described": 62,
+      "repair": {
+        "state": "partial",
+        "message": "Repaired tab-delimited election returns, classified the retained citations and PEP archive notices as documentation, and added strict handling of the CAINC35 footer without accepting malformed records. All 3 focused offline tests passed. Still unfinished: native schema linkage for remote population and QCEW assets, File Geodatabase reading, ARCOS policy-body classification, and SAIPE fixed-width reading. No production census retry was run. Incomplete source edits were saved privately and the pre-attempt source files were restored.",
+        "updated_utc": "2026-12-12T21:14:32.143253+00:00"
+      }
     },
     {
       "row": 54,
@@ -1173,7 +1213,7 @@
       "state": "running",
       "inventory_complete": true,
       "profile_complete": false,
-      "message": "Reading native evidence: 4,456,448 decoded bytes",
+      "message": "Reading native evidence: 7,733,248 decoded bytes",
       "assets_total": 845,
       "products_total": 429,
       "issue_count": 0,
@@ -1225,15 +1265,15 @@
       "source": "Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk",
       "operation": "stream native structure",
       "started_utc": "2026-12-12T21:11:59.289208+00:00",
-      "progress_utc": "2026-12-12T21:14:16.139932+00:00",
-      "updated_utc": "2026-12-12T21:14:16.139932+00:00",
-      "message": "Reading native evidence: 12,107,776 decoded bytes",
+      "progress_utc": "2026-12-12T21:14:36.668986+00:00",
+      "updated_utc": "2026-12-12T21:14:36.668986+00:00",
+      "message": "Reading native evidence: 180,224 decoded bytes",
       "reader_revision": "a1f659a80b282da99e2695a14b0511810772c9c52683621fbcf46267f88393b1",
-      "artifact": "all-geocodes-v2023.xlsx#xl/worksheets/sheet1.xml",
-      "done": 12107776,
+      "artifact": "all-geocodes-v2024.xlsx#xl/sharedStrings.xml",
+      "done": 180224,
       "total": null,
       "unit": "decoded bytes",
-      "progress_age_seconds": 12
+      "progress_age_seconds": 1
     },
     {
       "worker_id": "B-03",
@@ -1241,15 +1281,15 @@
       "source": "CMS Medicare Part D prescribers",
       "operation": "stream native structure",
       "started_utc": "2026-12-12T21:12:02.190558+00:00",
-      "progress_utc": "2026-12-12T21:14:26.878941+00:00",
-      "updated_utc": "2026-12-12T21:14:26.878941+00:00",
-      "message": "Reading native evidence: 40,976,384 decoded bytes",
+      "progress_utc": "2026-12-12T21:14:36.925812+00:00",
+      "updated_utc": "2026-12-12T21:14:36.925812+00:00",
+      "message": "Reading native evidence: 53,788,672 decoded bytes",
       "reader_revision": "a1f659a80b282da99e2695a14b0511810772c9c52683621fbcf46267f88393b1",
       "artifact": "address-2019/part-005.jsonl.gz",
-      "done": 40976384,
+      "done": 53788672,
       "total": null,
       "unit": "decoded bytes",
-      "progress_age_seconds": 2
+      "progress_age_seconds": 0
     },
     {
       "worker_id": "B-06",
@@ -1257,15 +1297,15 @@
       "source": "HRSA shortage area designations",
       "operation": "stream native structure",
       "started_utc": "2026-12-12T21:12:05.012938+00:00",
-      "progress_utc": "2026-12-12T21:14:23.135196+00:00",
-      "updated_utc": "2026-12-12T21:14:23.135196+00:00",
-      "message": "Reading native evidence: 229,376 decoded bytes",
+      "progress_utc": "2026-12-12T21:14:37.041388+00:00",
+      "updated_utc": "2026-12-12T21:14:37.041388+00:00",
+      "message": "Reading native evidence: 262,144 decoded bytes",
       "reader_revision": "a1f659a80b282da99e2695a14b0511810772c9c52683621fbcf46267f88393b1",
-      "artifact": "private-production/execution/e9ec1268e482f85d/workflows/substancenet-first-2025-12/row27-final-targets/replays/20240927231659/F_BCD_HPSA_H7_FederalRegister.xlsx#xl/worksheets/sheet1.xml",
-      "done": 229376,
+      "artifact": "private-production/execution/e9ec1268e482f85d/workflows/substancenet-first-2025-12/row27-final-targets/replays/20240929030341/D_BCD_HPSA_H1_FederalRegister.xlsx#xl/sharedStrings.xml",
+      "done": 262144,
       "total": null,
       "unit": "decoded bytes",
-      "progress_age_seconds": 5
+      "progress_age_seconds": 0
     },
     {
       "worker_id": "B-04",
@@ -1273,15 +1313,15 @@
       "source": "HRSA health center sites",
       "operation": "stream native structure",
       "started_utc": "2026-12-12T21:12:05.344765+00:00",
-      "progress_utc": "2026-12-12T21:14:20.983794+00:00",
-      "updated_utc": "2026-12-12T21:14:20.983794+00:00",
-      "message": "Reading native evidence: 1,802,240 decoded bytes",
+      "progress_utc": "2026-12-12T21:14:37.057074+00:00",
+      "updated_utc": "2026-12-12T21:14:37.057074+00:00",
+      "message": "Reading native evidence: 1,998,848 decoded bytes",
       "reader_revision": "a1f659a80b282da99e2695a14b0511810772c9c52683621fbcf46267f88393b1",
       "artifact": "2022-01-21/Health_Center_Service_Delivery_and_LookAlike_Sites.xlsx#xl/sharedStrings.xml",
-      "done": 1802240,
+      "done": 1998848,
       "total": null,
       "unit": "decoded bytes",
-      "progress_age_seconds": 8
+      "progress_age_seconds": 0
     },
     {
       "worker_id": "B-02",
@@ -1289,15 +1329,15 @@
       "source": "FBI Crime Data Explorer",
       "operation": "native profile",
       "started_utc": "2026-12-12T21:12:28.994791+00:00",
-      "progress_utc": "2026-12-12T21:14:28.152171+00:00",
-      "updated_utc": "2026-12-12T21:14:28.152171+00:00",
-      "message": "Row 46: native evidence complete for 666/1,955 assets; examined 875",
+      "progress_utc": "2026-12-12T21:14:35.336706+00:00",
+      "updated_utc": "2026-12-12T21:14:35.336706+00:00",
+      "message": "Row 46: native evidence complete for 723/1,955 assets; examined 950",
       "reader_revision": "a1f659a80b282da99e2695a14b0511810772c9c52683621fbcf46267f88393b1",
-      "artifact": "MT-2017.zip",
-      "done": 666,
+      "artifact": "ND-2019/suspected-drugs-wide-00000.parquet",
+      "done": 723,
       "total": 1955,
       "unit": "assets",
-      "progress_age_seconds": 0
+      "progress_age_seconds": 2
     },
     {
       "worker_id": "B-05",
@@ -1305,15 +1345,15 @@
       "source": "ACS 5-year county tables",
       "operation": "metadata profile",
       "started_utc": "2026-12-12T21:12:31.597790+00:00",
-      "progress_utc": "2026-12-12T21:14:28.051648+00:00",
-      "updated_utc": "2026-12-12T21:14:28.051648+00:00",
+      "progress_utc": "2026-12-12T21:14:33.055035+00:00",
+      "updated_utc": "2026-12-12T21:14:33.055035+00:00",
       "message": "Row 47: extracting retained schemas and field documentation",
       "reader_revision": "a1f659a80b282da99e2695a14b0511810772c9c52683621fbcf46267f88393b1",
-      "artifact": "2012-2016/wi/0021/receipt.json",
-      "done": 18100,
+      "artifact": "2012-2016/wy/0109/receipt.json",
+      "done": 19100,
       "total": 21675,
       "unit": "assets",
-      "progress_age_seconds": 0
+      "progress_age_seconds": 4
     },
     {
       "worker_id": "B-07",
@@ -1321,15 +1361,15 @@
       "source": "LEHD origin-destination files",
       "operation": "metadata profile",
       "started_utc": "2026-12-12T21:12:47.530579+00:00",
-      "progress_utc": "2026-12-12T21:14:24.858164+00:00",
-      "updated_utc": "2026-12-12T21:14:24.858164+00:00",
+      "progress_utc": "2026-12-12T21:14:37.195763+00:00",
+      "updated_utc": "2026-12-12T21:14:37.195763+00:00",
       "message": "Row 56: extracting retained schemas and field documentation",
       "reader_revision": "a1f659a80b282da99e2695a14b0511810772c9c52683621fbcf46267f88393b1",
-      "artifact": "wide/de_od_main_JT04_2020/checks.json",
-      "done": 11800,
+      "artifact": "wide/mn_od_main_JT00_2019/checks.json",
+      "done": 14000,
       "total": 18440,
       "unit": "assets",
-      "progress_age_seconds": 4
+      "progress_age_seconds": 0
     },
     {
       "worker_id": "B-08",
@@ -1337,15 +1377,15 @@
       "source": "ACS county-to-county migration flows",
       "operation": "stream native structure",
       "started_utc": "2026-12-12T21:12:47.919806+00:00",
-      "progress_utc": "2026-12-12T21:14:26.904433+00:00",
-      "updated_utc": "2026-12-12T21:14:26.904433+00:00",
-      "message": "Reading native evidence: 4,456,448 decoded bytes",
+      "progress_utc": "2026-12-12T21:14:37.183149+00:00",
+      "updated_utc": "2026-12-12T21:14:37.183149+00:00",
+      "message": "Reading native evidence: 7,733,248 decoded bytes",
       "reader_revision": "a1f659a80b282da99e2695a14b0511810772c9c52683621fbcf46267f88393b1",
-      "artifact": "county-to-county-2010-2014-ins-outs-nets-gross.xlsx#xl/worksheets/sheet19.xml",
-      "done": 4456448,
+      "artifact": "county-to-county-2010-2014-ins-outs-nets-gross.xlsx#xl/worksheets/sheet23.xml",
+      "done": 7733248,
       "total": null,
       "unit": "decoded bytes",
-      "progress_age_seconds": 2
+      "progress_age_seconds": 0
     }
   ],
   "activity": "native tables, fields and coverage: 8 sources active; 3 queued; 13 unresolved failures. Agent reviewing rows 2, 5, 22, 29, 33, 34, 35, 36, 37, 42, 51, 53.",
@@ -1386,9 +1426,9 @@
     "stall_diagnosis_seconds": 300
   },
   "resource_observation": {
-    "process_cpu_seconds": 185.24,
-    "process_cpu_equivalents": 1.136,
-    "process_resident_bytes": 5414850560,
+    "process_cpu_seconds": 195.89,
+    "process_cpu_equivalents": 1.224,
+    "process_resident_bytes": 5450145792,
     "effective_cpu_count": 4.0,
     "scope": "census process including its worker threads; model/tool subprocesses excluded"
   },
@@ -1427,8 +1467,8 @@
     "version": 1,
     "effective_cpu_count": 4.0,
     "memory_total_bytes": 8326934528,
-    "memory_available_bytes": 2361188352,
-    "load_average_1m": 1.51025390625,
+    "memory_available_bytes": 2330648576,
+    "load_average_1m": 1.84619140625,
     "filesystems": [
       {
         "device": 2048,
@@ -1436,7 +1476,7 @@
           "production"
         ],
         "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12",
-        "free_bytes": 133653979136,
+        "free_bytes": 133653401600,
         "total_bytes": 212858806272
       },
       {
@@ -1446,7 +1486,7 @@
           "state"
         ],
         "path": "/home/substancenet/SubstanceNet",
-        "free_bytes": 66448379904,
+        "free_bytes": 66448035840,
         "total_bytes": 165295407104
       }
     ],
@@ -1454,17 +1494,17 @@
     "admitted_workers": 8,
     "requested_workers": 8,
     "memory_additional_workers": 3,
-    "reason": "Requested 8; effective CPUs 4.0 (no worker cap); RAM admission 11; available RAM 2361188352 bytes; production free 133653979136 bytes."
+    "reason": "Requested 8; effective CPUs 4.0 (no worker cap); RAM admission 11; available RAM 2330648576 bytes; production free 133653401600 bytes."
   },
   "profile_budget": {
     "limit_bytes": 0,
-    "reserved_bytes": 292946113,
-    "read_bytes": 292921537,
+    "reserved_bytes": 318022024,
+    "read_bytes": 318013832,
     "remaining_bytes": null,
     "unlimited": true,
     "exhausted": false,
-    "lifetime_reserved_bytes": 11735813873,
-    "lifetime_read_bytes": 11242318991,
+    "lifetime_reserved_bytes": 11760889784,
+    "lifetime_read_bytes": 11267411286,
     "scope": "profile/decoded reads this launch; 0 means no total cutoff; separate from memory admission"
   },
   "probe_allowance": {
@@ -1488,7 +1528,7 @@
       "kind": "execution",
       "row": 5,
       "message": "RuntimeError: CoC_GIS_National_Boundary_2023.zip#CoC_GIS_National_Boundary_2023/CoC_GIS_National_Boundary.gdb: ReaderUnavailable: File Geodatabase container requires its retained native schema or a container reader; 49 internal components are inventoried together | affected evidence: snapshots/first-2025-12/row_05/CoC_GIS_National_Boundary_2023.zip; CoC_GIS_National_Boundary_2024.zip#CoC_GIS_National_Boundary_2024/CoC_GIS_National_Boundary/CoC_GIS_National_Boundary.gdb: ReaderUnavailable: File Geodatabase container requires its retained native schema or a container reader; 60 internal components are inventoried together | affected evidence: snapshots/first-2025-12/row_05/CoC_GIS_National_Boundary_2024.zip; CoC_GIS_National_Boundary_2025.zip#CoC_GIS_National_Boundary_2025/CoC_GIS_National_Boundary.gdb: ReaderUnavailable: File Geodatabase container requires its retained native schema or a container reader; 60 internal components are inventoried together | affected evidence: snapshots/first-2025-12/row_05/CoC_GIS_National_Boundary_2025.zip at substancenet_execution_census.py:998 (source_worker)",
-      "next_action": "Queued for agent diagnosis during execution; independent work continues.",
+      "next_action": "Repaired tab-delimited election returns, classified the retained citations and PEP archive notices as documentation, and added strict handling of the CAINC35 footer without accepting malformed records. All 3 focused offline tests passed. Still unfinished: native schema linkage for remote population and QCEW assets, File Geodatabase reading, ARCOS policy-body classification, and SAIPE fixed-width reading. No production census retry was run. Incomplete source edits were saved privately and the pre-attempt source files were restored.",
       "updated_utc": "2026-12-12T21:12:07.623707+00:00"
     },
     {
@@ -1496,7 +1536,7 @@
       "kind": "execution",
       "row": 22,
       "message": "RuntimeError: ReaderUnavailable: A native body reader or exact retained schema is still required for private-production/production-jobs/e9ec1268e482f85d/20261210T035626Z-e35f6cf5/20261210T035626Z-e35f6cf5-99ab115bcd67/integration-fixture/access_test/row_22/research_20261203T022819Z-35c5d659_13c714513598/evidence/justice-policy.body at substancenet_census_inventory.py:1337 (profile_source) | affected evidence: private-production/production-jobs/e9ec1268e482f85d/20261210T035626Z-e35f6cf5/20261210T035626Z-e35f6cf5-99ab115bcd67/integration-fixture/access_test/row_22/research_20261203T022819Z-35c5d659_13c714513598/evidence/justice-policy.body; ReaderUnavailable: A native body reader or exact retained schema is still required for private-production/production-jobs/e9ec1268e482f85d/20261210T035626Z-e35f6cf5/20261210T035626Z-e35f6cf5-ef9540453a0a/integration-fixture/access_test/row_22/research_20261203T022819Z-35c5d659_13c714513598/evidence/justice-policy.body at substancenet_census_inventory.py:1337 (profile_source) | affected evidence: private-production/production-jobs/e9ec1268e482f85d/20261210T035626Z-e35f6cf5/20261210T035626Z-e35f6cf5-ef9540453a0a/integration-fixture/access_test/row_22/research_20261203T022819Z-35c5d659_13c714513598/evidence/justice-policy.body at substancenet_execution_census.py:998 (source_worker)",
-      "next_action": "Queued for agent diagnosis during execution; independent work continues.",
+      "next_action": "Repaired tab-delimited election returns, classified the retained citations and PEP archive notices as documentation, and added strict handling of the CAINC35 footer without accepting malformed records. All 3 focused offline tests passed. Still unfinished: native schema linkage for remote population and QCEW assets, File Geodatabase reading, ARCOS policy-body classification, and SAIPE fixed-width reading. No production census retry was run. Incomplete source edits were saved privately and the pre-attempt source files were restored.",
       "updated_utc": "2026-12-12T21:12:08.808141+00:00"
     },
     {
@@ -1520,7 +1560,7 @@
       "kind": "execution",
       "row": 36,
       "message": "RuntimeError: CAINC35.zip#CAINC35_AZ_1969_2022.csv: ValueError: Native delimited row 370 has 1 fields; header has 62 | affected evidence: snapshots/first-2025-12/row_36/CAINC35.zip; CAINC35.zip#CAINC35_CT_1969_2022.csv: ValueError: Native delimited row 209 has 1 fields; header has 62 | affected evidence: snapshots/first-2025-12/row_36/CAINC35.zip; CAINC35.zip#CAINC35_DC_1969_2022.csv: ValueError: Native delimited row 48 has 1 fields; header has 62 | affected evidence: snapshots/first-2025-12/row_36/CAINC35.zip at substancenet_execution_census.py:998 (source_worker)",
-      "next_action": "Queued for agent diagnosis during execution; independent work continues.",
+      "next_action": "Repaired tab-delimited election returns, classified the retained citations and PEP archive notices as documentation, and added strict handling of the CAINC35 footer without accepting malformed records. All 3 focused offline tests passed. Still unfinished: native schema linkage for remote population and QCEW assets, File Geodatabase reading, ARCOS policy-body classification, and SAIPE fixed-width reading. No production census retry was run. Incomplete source edits were saved privately and the pre-attempt source files were restored.",
       "updated_utc": "2026-12-12T21:12:22.312391+00:00"
     },
     {
@@ -1528,7 +1568,7 @@
       "kind": "execution",
       "row": 2,
       "message": "RuntimeError: Native structure for acquired remote object CC-EST2020-ALLDATA.csv is not linked to a retained reader/schema or confirmed local copy | affected evidence: snapshots/first-2025-12/row_02/manifest.json, snapshots/first-2025-12/row_02/CC-EST2020-ALLDATA.csv.sidecar.json; Native structure for acquired remote object CC-EST2020-ALLDATA6.csv is not linked to a retained reader/schema or confirmed local copy | affected evidence: snapshots/first-2025-12/row_02/manifest.json, snapshots/first-2025-12/row_02/CC-EST2020-ALLDATA6.csv.sidecar.json; PEP_2015_PEPAGESEX.zip#PEP_2015_PEPAGESEX.txt: ReaderUnavailable: Text requires its retained fixed-width/native layout; no delimited header was established | affected evidence: snapshots/first-2025-12/row_02/PEP_2015_PEPAGESEX.zip at substancenet_execution_census.py:998 (source_worker)",
-      "next_action": "Queued for agent diagnosis during execution; independent work continues.",
+      "next_action": "Repaired tab-delimited election returns, classified the retained citations and PEP archive notices as documentation, and added strict handling of the CAINC35 footer without accepting malformed records. All 3 focused offline tests passed. Still unfinished: native schema linkage for remote population and QCEW assets, File Geodatabase reading, ARCOS policy-body classification, and SAIPE fixed-width reading. No production census retry was run. Incomplete source edits were saved privately and the pre-attempt source files were restored.",
       "updated_utc": "2026-12-12T21:12:23.557814+00:00"
     },
     {
@@ -1536,7 +1576,7 @@
       "kind": "execution",
       "row": 37,
       "message": "RuntimeError: ReaderUnavailable: Text requires its retained fixed-width/native layout; no delimited header was established at substancenet_census_readers.py:172 (text_profile) | affected evidence: snapshots/first-2025-12/row_37/est15all.txt; ReaderUnavailable: Text requires its retained fixed-width/native layout; no delimited header was established at substancenet_census_readers.py:172 (text_profile) | affected evidence: snapshots/first-2025-12/row_37/est16all.txt; ReaderUnavailable: Text requires its retained fixed-width/native layout; no delimited header was established at substancenet_census_readers.py:172 (text_profile) | affected evidence: snapshots/first-2025-12/row_37/est17all.txt at substancenet_execution_census.py:998 (source_worker)",
-      "next_action": "Queued for agent diagnosis during execution; independent work continues.",
+      "next_action": "Repaired tab-delimited election returns, classified the retained citations and PEP archive notices as documentation, and added strict handling of the CAINC35 footer without accepting malformed records. All 3 focused offline tests passed. Still unfinished: native schema linkage for remote population and QCEW assets, File Geodatabase reading, ARCOS policy-body classification, and SAIPE fixed-width reading. No production census retry was run. Incomplete source edits were saved privately and the pre-attempt source files were restored.",
       "updated_utc": "2026-12-12T21:12:24.973977+00:00"
     },
     {
@@ -1560,7 +1600,7 @@
       "kind": "execution",
       "row": 51,
       "message": "RuntimeError: ReaderUnavailable: A native tab reader or exact retained schema is still required for countypres_2000-2024.tab at substancenet_census_inventory.py:1337 (profile_source) | affected evidence: snapshots/first-2025-12/row_51/countypres_2000-2024.tab at substancenet_execution_census.py:998 (source_worker)",
-      "next_action": "Queued for agent diagnosis during execution; independent work continues.",
+      "next_action": "Repaired tab-delimited election returns, classified the retained citations and PEP archive notices as documentation, and added strict handling of the CAINC35 footer without accepting malformed records. All 3 focused offline tests passed. Still unfinished: native schema linkage for remote population and QCEW assets, File Geodatabase reading, ARCOS policy-body classification, and SAIPE fixed-width reading. No production census retry was run. Incomplete source edits were saved privately and the pre-attempt source files were restored.",
       "updated_utc": "2026-12-12T21:12:45.797539+00:00"
     },
     {
@@ -1568,7 +1608,7 @@
       "kind": "execution",
       "row": 35,
       "message": "RuntimeError: Native structure for acquired remote object 2017_qtrly_by_area.zip is not linked to a retained reader/schema or confirmed local copy | affected evidence: snapshots/first-2025-12/row_35/manifest.json, snapshots/first-2025-12/row_35/2017_qtrly_by_area.zip.sidecar.json; Native structure for acquired remote object 2018_qtrly_by_area.zip is not linked to a retained reader/schema or confirmed local copy | affected evidence: snapshots/first-2025-12/row_35/manifest.json, snapshots/first-2025-12/row_35/2018_qtrly_by_area.zip.sidecar.json; Native structure for acquired remote object 2019_qtrly_by_area.zip is not linked to a retained reader/schema or confirmed local copy | affected evidence: snapshots/first-2025-12/row_35/manifest.json, snapshots/first-2025-12/row_35/2019_qtrly_by_area.zip.sidecar.json at substancenet_execution_census.py:998 (source_worker)",
-      "next_action": "Queued for agent diagnosis during execution; independent work continues.",
+      "next_action": "Repaired tab-delimited election returns, classified the retained citations and PEP archive notices as documentation, and added strict handling of the CAINC35 footer without accepting malformed records. All 3 focused offline tests passed. Still unfinished: native schema linkage for remote population and QCEW assets, File Geodatabase reading, ARCOS policy-body classification, and SAIPE fixed-width reading. No production census retry was run. Incomplete source edits were saved privately and the pre-attempt source files were restored.",
       "updated_utc": "2026-12-12T21:12:46.322452+00:00"
     },
     {
@@ -1576,7 +1616,7 @@
       "kind": "execution",
       "row": 53,
       "message": "RuntimeError: ValueError: Native delimited row 2 has 1 fields; header has 2 at substancenet_census_readers.py:195 (text_profile) | affected evidence: snapshots/first-2025-12/row_53/citations.txt at substancenet_execution_census.py:998 (source_worker)",
-      "next_action": "Queued for agent diagnosis during execution; independent work continues.",
+      "next_action": "Repaired tab-delimited election returns, classified the retained citations and PEP archive notices as documentation, and added strict handling of the CAINC35 footer without accepting malformed records. All 3 focused offline tests passed. Still unfinished: native schema linkage for remote population and QCEW assets, File Geodatabase reading, ARCOS policy-body classification, and SAIPE fixed-width reading. No production census retry was run. Incomplete source edits were saved privately and the pre-attempt source files were restored.",
       "updated_utc": "2026-12-12T21:12:47.092050+00:00"
     }
   ],
@@ -1584,13 +1624,13 @@
   "source_limitation_count": 292,
   "publication": {
     "state": "published",
-    "commit": "86b7c73397926263170f97da5c6e104d8daba922",
-    "time": "2026-12-12T21:14:23.726004+00:00",
+    "commit": "644a7646dda10222dddea6195f36ce54a1700dea",
+    "time": "2026-12-12T21:14:32.461671+00:00",
     "last_confirmed": {
       "state": "published",
-      "commit": "86b7c73397926263170f97da5c6e104d8daba922",
-      "time": "2026-12-12T21:14:23.726004+00:00",
-      "checkpoint_sequence": 141
+      "commit": "644a7646dda10222dddea6195f36ce54a1700dea",
+      "time": "2026-12-12T21:14:32.461671+00:00",
+      "checkpoint_sequence": 144
     }
   },
   "authentication": {
@@ -1602,19 +1642,19 @@
     "verified_utc": "2026-12-12T21:11:52.150597+00:00"
   },
   "model": {
-    "project_usd": 604.1621325,
-    "pending_requests": 0,
-    "run_usd": 0.2990659
+    "project_usd": 604.1778033,
+    "pending_requests": 1,
+    "run_usd": 0.3147367
   },
-  "census_model_calls": 24,
+  "census_model_calls": 27,
   "routine_model_calls": 0,
   "repair": {
     "state": "repairing",
-    "packets_started": 2,
+    "packets_started": 3,
     "max_packets": 40,
     "held_failures": 0,
-    "unchanged_failures": 0,
-    "message": "Census repair: api finish",
+    "unchanged_failures": 8,
+    "message": "Census repair: api start",
     "max_model_calls": 40,
     "packet_call_limit": "min(40, remaining shared call budget)",
     "packet_seconds": 900,
@@ -1622,12 +1662,69 @@
     "project_budget_usd": 650.0,
     "model": "gpt-6.2-sol",
     "reasoning_effort": "low",
-    "active_packet": "repair-611961df7017cce67fc2",
-    "updated_utc": "2026-12-12T21:14:28.919075+00:00",
+    "active_packet": "repair-0211531aea888fa9b9cf",
+    "updated_utc": "2026-12-12T21:14:36.133127+00:00",
     "pending_retry_sources": [
       15
     ],
-    "external_dependencies": [],
+    "external_dependencies": [
+      {
+        "row": 2,
+        "stage": "B",
+        "state": "partial",
+        "message": "Repaired tab-delimited election returns, classified the retained citations and PEP archive notices as documentation, and added strict handling of the CAINC35 footer without accepting malformed records. All 3 focused offline tests passed. Still unfinished: native schema linkage for remote population and QCEW assets, File Geodatabase reading, ARCOS policy-body classification, and SAIPE fixed-width reading. No production census retry was run. Incomplete source edits were saved privately and the pre-attempt source files were restored.",
+        "updated_utc": "2026-12-12T21:14:32.143253+00:00"
+      },
+      {
+        "row": 5,
+        "stage": "B",
+        "state": "partial",
+        "message": "Repaired tab-delimited election returns, classified the retained citations and PEP archive notices as documentation, and added strict handling of the CAINC35 footer without accepting malformed records. All 3 focused offline tests passed. Still unfinished: native schema linkage for remote population and QCEW assets, File Geodatabase reading, ARCOS policy-body classification, and SAIPE fixed-width reading. No production census retry was run. Incomplete source edits were saved privately and the pre-attempt source files were restored.",
+        "updated_utc": "2026-12-12T21:14:32.143253+00:00"
+      },
+      {
+        "row": 22,
+        "stage": "B",
+        "state": "partial",
+        "message": "Repaired tab-delimited election returns, classified the retained citations and PEP archive notices as documentation, and added strict handling of the CAINC35 footer without accepting malformed records. All 3 focused offline tests passed. Still unfinished: native schema linkage for remote population and QCEW assets, File Geodatabase reading, ARCOS policy-body classification, and SAIPE fixed-width reading. No production census retry was run. Incomplete source edits were saved privately and the pre-attempt source files were restored.",
+        "updated_utc": "2026-12-12T21:14:32.143253+00:00"
+      },
+      {
+        "row": 35,
+        "stage": "B",
+        "state": "partial",
+        "message": "Repaired tab-delimited election returns, classified the retained citations and PEP archive notices as documentation, and added strict handling of the CAINC35 footer without accepting malformed records. All 3 focused offline tests passed. Still unfinished: native schema linkage for remote population and QCEW assets, File Geodatabase reading, ARCOS policy-body classification, and SAIPE fixed-width reading. No production census retry was run. Incomplete source edits were saved privately and the pre-attempt source files were restored.",
+        "updated_utc": "2026-12-12T21:14:32.143253+00:00"
+      },
+      {
+        "row": 36,
+        "stage": "B",
+        "state": "partial",
+        "message": "Repaired tab-delimited election returns, classified the retained citations and PEP archive notices as documentation, and added strict handling of the CAINC35 footer without accepting malformed records. All 3 focused offline tests passed. Still unfinished: native schema linkage for remote population and QCEW assets, File Geodatabase reading, ARCOS policy-body classification, and SAIPE fixed-width reading. No production census retry was run. Incomplete source edits were saved privately and the pre-attempt source files were restored.",
+        "updated_utc": "2026-12-12T21:14:32.143253+00:00"
+      },
+      {
+        "row": 37,
+        "stage": "B",
+        "state": "partial",
+        "message": "Repaired tab-delimited election returns, classified the retained citations and PEP archive notices as documentation, and added strict handling of the CAINC35 footer without accepting malformed records. All 3 focused offline tests passed. Still unfinished: native schema linkage for remote population and QCEW assets, File Geodatabase reading, ARCOS policy-body classification, and SAIPE fixed-width reading. No production census retry was run. Incomplete source edits were saved privately and the pre-attempt source files were restored.",
+        "updated_utc": "2026-12-12T21:14:32.143253+00:00"
+      },
+      {
+        "row": 51,
+        "stage": "B",
+        "state": "partial",
+        "message": "Repaired tab-delimited election returns, classified the retained citations and PEP archive notices as documentation, and added strict handling of the CAINC35 footer without accepting malformed records. All 3 focused offline tests passed. Still unfinished: native schema linkage for remote population and QCEW assets, File Geodatabase reading, ARCOS policy-body classification, and SAIPE fixed-width reading. No production census retry was run. Incomplete source edits were saved privately and the pre-attempt source files were restored.",
+        "updated_utc": "2026-12-12T21:14:32.143253+00:00"
+      },
+      {
+        "row": 53,
+        "stage": "B",
+        "state": "partial",
+        "message": "Repaired tab-delimited election returns, classified the retained citations and PEP archive notices as documentation, and added strict handling of the CAINC35 footer without accepting malformed records. All 3 focused offline tests passed. Still unfinished: native schema linkage for remote population and QCEW assets, File Geodatabase reading, ARCOS policy-body classification, and SAIPE fixed-width reading. No production census retry was run. Incomplete source edits were saved privately and the pre-attempt source files were restored.",
+        "updated_utc": "2026-12-12T21:14:32.143253+00:00"
+      }
+    ],
     "activated_targets": 1,
     "activation_holds": [],
     "editable_modules": [
@@ -1639,12 +1736,12 @@
     "new_worker_modules": "substancenet_census_worker_[a-z][a-z0-9_]{0,70}\\.py",
     "scope": "native evidence, measurements and analysis",
     "activation_policy": "New invocations use immutable checked code; running invocations retain their binding.",
-    "run_usd": 0.2990659,
-    "project_usd": 604.1621325,
-    "remaining_usd": 9.7009341,
-    "run_reserved_usd": 0.0,
-    "project_reserved_usd": 0.0,
-    "model_calls": 24,
+    "run_usd": 0.3147367,
+    "project_usd": 604.1778033,
+    "remaining_usd": 9.389968300000001,
+    "run_reserved_usd": 0.295295,
+    "project_reserved_usd": 0.295295,
+    "model_calls": 27,
     "api_blocked": null,
     "coordination_model_calls": 0,
     "coordination_usd": 0.0,
