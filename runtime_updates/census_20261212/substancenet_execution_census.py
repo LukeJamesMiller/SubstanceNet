@@ -33,7 +33,7 @@ from substancenet_execution_state import (
 )
 from substancenet_worker_capacity import probe_capacity
 
-VERSION = "2026-12-census-3"
+VERSION = "2026-12-census-4"
 # This repair preserves the source-record format and successful profiling
 # semantics. Failed work has no completed receipt; compatible successes reuse
 # their original signature instead of restarting after a runtime version bump.
@@ -235,6 +235,12 @@ def print_census_status(value, json_console=False):
         )
     if capacity.get("reason"):
         lines.append("Capacity: " + capacity["reason"])
+    authentication = report.get("authentication", {})
+    if authentication:
+        access = "push preflight passed" if authentication.get("authentication_verified") else "push access not verified"
+        lines.append("Git authentication: " + str(authentication.get("mode", "unknown"))
+                     + "; environment source: " + str(authentication.get("credential_environment") or "none")
+                     + "; " + access + ".")
     active_issues = report.get("active_issues", [])
     for issue in active_issues[:8]:
         lines.append(f"Issue {issue.get('issue_id', '')}: {issue.get('message', '')} | next: {issue.get('next_action', '')}")
@@ -310,6 +316,7 @@ class CensusRun:
         self.publication_lock = threading.RLock()
         self.publisher = GitPublication(self.repository, state_directory, self.logger, enabled=not args.no_publish, publish_every=1)
         self.repository_synchronized = bool(args.no_publish)
+        self.authentication = {}
         self.repair_supervisor = None
         previous = load_json(self.control / "latest.json", {})
         self.previous_checkpoint = ({key: previous.get(key) for key in ("run_id", "updated_utc", "state", "counters")}
@@ -457,6 +464,7 @@ class CensusRun:
                 "resolved_issue_count": sum(bool(issue.get("resolved_utc")) for issue in self.issues),
                 "source_limitation_count": sum(record.get("issue_count", 0) for record in self.sources.values()),
                 "publication": copy.deepcopy(self.publication),
+                "authentication": copy.deepcopy(self.authentication),
                 "model": read_spending(self.state_directory, self.run_id),
                 "census_model_calls": repair.get("model_calls", 0), "routine_model_calls": 0,
                 "repair": repair, "configuration": self.configuration,
@@ -557,6 +565,9 @@ class CensusRun:
                   f"at {confirmed.get('time', 'none')}.",
                   "Any local checkpoint newer than that confirmation is pending until a successful push.",
                   f"Publication issue: {markdown_value(report['publication'].get('reason', 'none'), 1200)}.",
+                  "Git authentication route: " + markdown_value(report.get("authentication", {}).get("mode", "unknown"))
+                  + "; environment source: " + markdown_value(report.get("authentication", {}).get("credential_environment") or "none")
+                  + "; push preflight: " + ("passed" if report.get("authentication", {}).get("authentication_verified") else "not verified") + ".",
                   f"Profile allowance reserved: {report['profile_budget']['reserved_bytes']}/{report['profile_budget']['limit_bytes']} bytes. "
                   f"Reported profile reads: {report['profile_budget']['read_bytes']} bytes.",
                   f"Routine census model calls: 0; repair model calls: {repair.get('model_calls', 0)}. "
@@ -743,10 +754,22 @@ class CensusRun:
             workspace.mkdir(parents=True, exist_ok=True)
             signature = self.source_signature(source, stage)
             saved = load_json(receipt_path, {})
-            if saved.get("signature") == signature and saved.get("completed"):
+            # Earlier runtimes passed the alternate Parquet interpreter under
+            # an unused option name. Refresh only profiles that recorded that
+            # specific limitation, once per reader revision. Successful asset
+            # caches and every unrelated completed source remain reusable.
+            refresh_parquet_reader = (
+                stage == "B" and saved.get("reader_revision") != VERSION
+                and any(issue.get("kind") == "representation"
+                        and "pyarrow is unavailable in this interpreter" in str(issue.get("message", ""))
+                        for issue in saved.get("record", {}).get("issues", []))
+            )
+            if saved.get("signature") == signature and saved.get("completed") and not refresh_parquet_reader:
                 record = saved["record"]
                 emit("Reusing completed " + ("inventory" if stage == "A" else "native profile") + " receipt")
             else:
+                if refresh_parquet_reader:
+                    emit("Refreshing the prior unavailable-Parquet-reader limitation; successful artifact profiles are retained.")
                 reader = (self.repair_supervisor.reader_for(source, stage) if self.repair_supervisor is not None
                           else inventory_source if stage == "A" else profile_source)
                 if stage == "A":
@@ -756,7 +779,7 @@ class CensusRun:
                     options = {
                         "sample_rows": self.args.sample_rows, "sample_bytes": self.args.sample_bytes,
                         "metadata_max_bytes": int(self.args.metadata_max_mib * 1024 ** 2),
-                        "probe_budget": self.profile_budget, "parquet_python": self.parquet_python(),
+                        "probe_budget": self.profile_budget, "parquet_interpreter": self.parquet_python(),
                     }
                     record = reader(self.repository, self.args.snapshot, self.records[row],
                                     workspace, options, emit, self.cancelled)
@@ -766,7 +789,8 @@ class CensusRun:
                     raise RuntimeError("; ".join(
                         str(item.get("message")) + " | affected evidence: " + ", ".join(map(str, item.get("evidence", [])))
                         for item in execution_issues[:3]))
-                atomic_json(receipt_path, {"signature": signature, "completed": True, "updated_utc": utc_now(), "record": record})
+                atomic_json(receipt_path, {"signature": signature, "completed": True, "updated_utc": utc_now(),
+                                           "reader_revision": VERSION, "record": record})
             metrics = record.get("metrics", {})
             with self.record_lock:
                 self.records[row] = record
@@ -977,6 +1001,9 @@ class CensusRun:
                         "or export the existing repository token as SUBSTANCENET_RELEASE_TOKEN, GITHUB_TOKEN, GH_TOKEN or GITHUB_API_TOKEN. "
                         "No credential values need to be printed or pasted. " + str(error)
                     ) from error
+                self.authentication["authentication_verified"] = True
+                self.authentication["verified_utc"] = utc_now()
+                self.logger("census_git_access_verified", message="GitHub dry-run push passed; publication access is available.")
                 self.checks_performed.append("Git publication authentication and dry-run push passed before census work.")
             self.input_revision = current_revision(self.repository)
             self.collection = load_json(self.repository / "collection_records/execution/collection-closeout.json", {})
@@ -1169,7 +1196,12 @@ def main(argv=None):
                                   else census_git_authentication(args.repo, directory))
         with authentication_context as authentication:
             run = CensusRun(args, directory, identity)
-            run.logger("census_git_authentication", message="Git authentication configured.", **authentication)
+            run.authentication = dict(authentication)
+            run.logger("census_git_authentication", message=(
+                "Route: " + str(authentication.get("mode", "unknown"))
+                + "; environment source: " + str(authentication.get("credential_environment") or "none")
+                + "; push access has not yet been verified. " + str(authentication.get("note", ""))),
+                **authentication)
             for signum in (signal.SIGINT, signal.SIGTERM):
                 handlers[signum] = signal.signal(signum, lambda received, _frame: run.request_stop(
                     "signal", "Received " + signal.Signals(received).name + ".", signal=signal.Signals(received).name))

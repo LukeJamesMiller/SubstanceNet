@@ -40,6 +40,13 @@ def _status_outside(text, marker):
     return text[:start] + marker + text[end:], text[start:end]
 
 
+def _insert_census_section(text, section):
+    """Match the public writer's first insertion, including its separators."""
+    heading, separator, tail = text.partition("\n")
+    return (heading + "\n\n" + section + "\n\n" + tail if separator
+            else text + "\n\n" + section + "\n")
+
+
 def _resolve_status(publisher, snapshot):
     """Back up all versions; merge outside text and retain the local census block."""
     recovery = Path(publisher.state_directory) / "census" / "git-merge-recovery" / (
@@ -68,20 +75,29 @@ def _resolve_status(publisher, snapshot):
     if versions["local"] is None or versions["remote"] is None:
         raise ValueError("STATUS.md deletion conflicts require a reviewed resolution")
     marker = "<!-- substancenet-census:merge-slot-" + uuid.uuid4().hex + " -->"
-    sections = {}
+    sections, texts, outside_texts = {}, {}, {}
     for name, content in versions.items():
         text = (content or b"").decode("utf-8")
         outside, sections[name] = _status_outside(text, marker)
+        texts[name], outside_texts[name] = text, outside
         _private_write(recovery / (name + "-outside.md"), outside.encode())
     section = sections["local"] if sections["local"] is not None else sections["remote"]
     if section is None:
         raise ValueError("STATUS.md conflict is outside a generated census section")
-    code, merged, _ = publisher.git(
-        "merge-file", "-p", str(recovery / "local-outside.md"),
-        str(recovery / "base-outside.md"), str(recovery / "remote-outside.md"), check=False)
-    if code != 0:
-        raise ValueError("STATUS.md has conflicting edits outside the generated census section")
-    text = merged.decode("utf-8")
+    if (sections["base"] is None and sections["local"] is not None
+            and texts["local"] == _insert_census_section(texts["base"], sections["local"])):
+        # The local side changed only the exact generated insertion. Its extra
+        # separators are not owner edits. Preserve the remote outside text
+        # verbatim; no other local whitespace or content is normalized away.
+        text = (outside_texts["remote"] if sections["remote"] is not None
+                else _insert_census_section(texts["remote"], marker))
+    else:
+        code, merged, _ = publisher.git(
+            "merge-file", "-p", str(recovery / "local-outside.md"),
+            str(recovery / "base-outside.md"), str(recovery / "remote-outside.md"), check=False)
+        if code != 0:
+            raise ValueError("STATUS.md has conflicting edits outside the generated census section")
+        text = merged.decode("utf-8")
     if text.count(marker) != 1:
         raise ValueError("The merged STATUS.md does not retain one unambiguous census section")
     resolved = text.replace(marker, section).encode()

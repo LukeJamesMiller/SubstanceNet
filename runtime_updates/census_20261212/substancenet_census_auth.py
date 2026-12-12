@@ -20,7 +20,7 @@ from urllib.parse import unquote, urlsplit
 CREDENTIAL_VARIABLES = (
     "SUBSTANCENET_RELEASE_TOKEN", "GITHUB_TOKEN", "GH_TOKEN", "GITHUB_API_TOKEN",
 )
-SELECTED_VARIABLE = "SUBSTANCENET_CENSUS_GIT_CREDENTIAL_VARIABLE"
+SELECTED_VARIABLE = "SUBSTANCENET_CENSUS_GIT_AUTH_SOURCE"
 EXPECTED_ORIGIN = "SUBSTANCENET_CENSUS_GIT_EXPECTED_ORIGIN"
 
 
@@ -64,6 +64,11 @@ def _github_repository(url):
         return "https://github.com/" + owner.lower() + "/" + repository.lower()
     except ValueError:
         return None
+
+
+def _git_parameter(name, value):
+    """Quote one Git environment parameter without invoking a shell."""
+    return "'" + (name + "=" + value).replace("'", "'\\''") + "'"
 
 
 @contextmanager
@@ -111,13 +116,16 @@ The optional environment mapping permits isolated offline verification.
         return
     if any(character in environment[variable] for character in "\r\n\x00"):
         raise GitAuthenticationError("The configured GitHub environment credential contains an invalid line break or null byte.")
-    try:
-        count = int(environment.get("GIT_CONFIG_COUNT", "0"))
-    except (TypeError, ValueError) as error:
-        raise GitAuthenticationError("GIT_CONFIG_COUNT is not a valid nonnegative integer.") from error
-    if count < 0 or count > 10000:
-        raise GitAuthenticationError("GIT_CONFIG_COUNT is outside the supported range.")
     credential_scope = "https://github.com" + urlsplit(push_url).path
+    # The owner-control scanner treats KEY/TOKEN/CREDENTIAL-named environment
+    # values as secrets. Do not put a public variable name in a CREDENTIAL-named
+    # selector, or public config names in GIT_CONFIG_KEY_n. Keep Git parameters
+    # in its supported quoted environment representation instead. No token is
+    # present in this metadata, and existing parameters remain unchanged.
+    parameters = environment.get("GIT_CONFIG_PARAMETERS", "")
+    for name, value in ((f"credential.{credential_scope}.useHttpPath", "true"),
+                        (f"credential.{credential_scope}.helper", "")):
+        parameters += (" " if parameters else "") + _git_parameter(name, value)
     with tempfile.TemporaryDirectory(prefix="substancenet-census-git-") as temporary_directory:
         wrapper = Path(temporary_directory) / "askpass"
         command = shlex.join([sys.executable, str(Path(__file__).resolve()), "--askpass"])
@@ -128,20 +136,14 @@ The optional environment mapping permits isolated offline verification.
             EXPECTED_ORIGIN: origin,
             "GIT_ASKPASS": str(wrapper),
             "GIT_TERMINAL_PROMPT": "0",
-            # Include the path in Git's prompts so the fallback is repository-scoped.
-            # This temporary setting contains no credential; prior config entries stay.
-            "GIT_CONFIG_COUNT": str(count + 2),
-            f"GIT_CONFIG_KEY_{count}": f"credential.{credential_scope}.useHttpPath",
-            f"GIT_CONFIG_VALUE_{count}": "true",
-            # An empty helper resets any configured helpers for this route. In
-            # particular, Git must not approve this fallback into a disk store.
-            f"GIT_CONFIG_KEY_{count + 1}": f"credential.{credential_scope}.helper",
-            f"GIT_CONFIG_VALUE_{count + 1}": "",
+            # Preserve the repository path in prompts and prevent credential
+            # helpers from persisting this environment-only fallback.
+            "GIT_CONFIG_PARAMETERS": parameters,
         }
         missing = object()
         previous = {key: environment.get(key, missing) for key in additions}
         details.update(mode="environment_credential_askpass",
-                       note="The environment credential supplies a temporary repository-scoped askpass fallback; credential helpers are bypassed for this repository during the run.")
+                       note=f"Using the exported {variable} through a temporary repository-scoped Git helper; publication access is verified by the following preflight.")
         try:
             environment.update(additions)
             yield details

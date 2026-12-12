@@ -1,5 +1,7 @@
 # SubstanceNet dataset specification
 
+> **Current phase — December 12, 2026:** The `first-2025-12` collection is closed under [the saved closeout](../collection_records/execution/collection-closeout.json). Complete its native-data census using [CENSUS.md](../CENSUS.md), then proceed to the authorized dataset class work. [Current owner instructions](../OVERRIDES.md) and [standing rules](standing_rules.md) supersede older access/collection workflow, reconstruction, repeated verification, cross-version comparison, and phase-gate requirements below. The selected-source table, recorded source conditions, and scientific construction requirements remain in force. Historical sections describe provenance and previous requirements; they do not restart completed tasks.
+
 This file says what to build. `protocols/standing_rules.md` says how you work and what you may decide. `protocols/candidate_sources.md` is part of this specification. Do not edit it.
 
 Each phase has its own section. Finish a phase before you start the next.
@@ -545,3 +547,4 @@ Train no model.
 2. A program in the repository produces every number in the report. Rerunning the program gives the same numbers.
 3. Every build of the exploration has a manifest.
 4. The base build matches its manifest and repeats byte for byte.
+
