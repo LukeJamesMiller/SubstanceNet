@@ -1,13 +1,23 @@
-# Collection runtime
+# Current runtime
 
-- Run standard-library collectors with `/usr/bin/python3` (3.12.3). There is no system `python` alias. Run shell jobs in the foreground or wait for their children.
-- `/usr/bin/python3 collectors/profile_health_insurance.py first-2025-12` reads the saved Census Small Area Health Insurance Estimates archives. It needs no third-party library or network access.
-- For the Social Vulnerability Index PDF dictionary reader, use `/tmp/svi-dict/bin/python` on this droplet. If the temporary environment is absent, recreate it with `collectors/requirements-svi-dictionary.txt`. The system interpreter lacks the PDF reader.
-- Use the same source-to-derived reconstruction checks for newly parsed tables. Reuse unchanged validation results. Do not compare versions, equivalent formats or sort orders routinely.
-- `/tmp/row02/pdfenv/bin/python` supplies pypdf 5.9.0 for the DEA and CMS readers. Recreate it with `collectors/requirements-nflis-pdf.txt` if needed.
+## Census
 
-- repository-organization-001: complete (2026-12-04). See [repository guide](README.md) and [moved paths](docs/history/paths.json).
-- Row 9 CDC WONDER: `~/wonder-browser/bin/python` runs `collectors/wonder_browser.py`. Pinned dependencies are in `collectors/requirements-wonder.txt`. Chromium headless shell 141.0.7390.37 required the Playwright Linux runtime libraries. Use the public agreement entry, not a fresh direct request to the controller. Legacy browser artifacts remain in `~/.substancenet-wonder/`. New [private production commands](collection_records/wonder/private-production.md) use one initialized control ledger at `/mnt/substancenet_data/wonder-control`. Do not reinitialize it or run a legacy launcher. Use the review command and `collectors/import_wonder_candidates.py` before registration.
-- Release staging: `~/substancenet-release-staging` resolves to `/mnt/substancenet_data/substancenet-release-staging`. Check capacity there. Compare resolved paths for containment. Do not copy migrated payloads back to the root filesystem.
-- Row 35 wide Parquet: `~/substancenet-parquet/bin/python` has PyArrow 20.0.0, pinned in `collectors/requirements-qcew-wide.txt`. Run `collectors/parse_qcew_area.py first-2025-12 --private-output "$SUBSTANCENET_JOB_DIR/batch" --wide --parts 64` in a private production command. For one edition add `--release-year YYYY`. Import finished `partition-*` directories with `collectors/import_qcew_partition.py`. Never import a directory without its completed hash receipt.
-- Row 47 ACS 2012–2016: `/usr/bin/python3 -B` with system FreeXL 2.0.0 reads the staged BIFF templates. The [county parser instructions](collection_records/acs-summary-file/county-parsing.md) identify the three inputs and private batch arguments.
+- Current package: `2026-12-census-4`.
+- Entry point: `~/substancenet-runtime/substancenet_execution_census.py`.
+- Interpreter: `~/substancenet-runtime/.venv/bin/python`.
+- Repository: `~/SubstanceNet`.
+- Production root: `/mnt/substancenet_data`.
+- Snapshot: `first-2025-12`.
+- Installation, launch, status, and stop commands: [CENSUS.md](CENSUS.md).
+
+The census shares the existing repository identity, run lock, and cumulative spending ledger. Compatible completed source/artifact receipts survive a runtime update. Do not remove the state directory or recreate the collection to recover a failed census launch.
+
+The launch shell must supply GitHub authentication. Supported token variables are `SUBSTANCENET_RELEASE_TOKEN`, `GITHUB_TOKEN`, `GH_TOKEN`, and `GITHUB_API_TOKEN`. `OPENAI_API_KEY` supplies bounded model repairs. Names may appear in documentation; values must not. Credentials exported in one shell may be absent from a new SSH or tmux shell.
+
+The documented Parquet environment is `~/substancenet-parquet/bin/python` with PyArrow 20.0.0. Ordinary standard-library collection programs use `/usr/bin/python3`. Preserve these working environments. Consult a source's current reader requirements before installing anything new.
+
+## Historical collection environments
+
+Earlier browser, temporary PDF-reader, source-specific parsing, and staging commands are preserved in the [pre-census runtime notes](docs/history/pre-census-20261212/RUNTIME_NOTES.md). They are reference material for a concrete reader issue, not a new collection queue. Paths under `/tmp` were temporary and are not guaranteed to remain installed.
+
+`repository-organization-001` was completed on 2026-12-04. The current consolidation archives superseded controls and supplies one census launch path. It does not move source data, collectors, manifests, or runtime entry points.

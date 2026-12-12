@@ -603,6 +603,9 @@ import pyarrow.parquet as pq
 request=json.loads(sys.argv[1])
 path=pathlib.Path(request['path'])
 limit=request['max_bytes']
+# A native field may fill the admitted prefix. The fresh probe process must
+# retain that allowance instead of reverting to csv's 128 KiB default.
+csv.field_size_limit(max(csv.field_size_limit(),limit))
 used=0
 complete=False
 class LimitReached(Exception): pass
@@ -620,6 +623,7 @@ def lines():
    complete=True
    return
   encoding=request.get('encoding','utf-8-sig')
+  if encoding=='latin-1 (reversible fallback; publisher encoding unverified)': encoding='latin-1'
   if not first_line and encoding.lower().replace('_','-')=='utf-8-sig': encoding='utf-8'
   decoded=line.decode(encoding)
   first_line=False

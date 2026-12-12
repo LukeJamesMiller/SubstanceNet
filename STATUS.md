@@ -15,27 +15,20 @@ GitHub: pending; last confirmed checkpoint before this report: none at none.
 Collection remains closed; its recorded dispositions below are unchanged.
 <!-- substancenet-census:end -->
 
-
 <!-- substancenet-execution:start -->
-## Current execution
+## Closed collection
 
 Collection sources: selected: 55; Complete with limitations: 39; Complete: 15; Excluded from first version: 1.
 
-Updated (UTC): 2026-12-12T16:51:43.653780+00:00
-State: **complete**. Deterministic tasks: 6 succeeded; 0 running; 0 pending; 0 failed; 0 blocked; 0 interrupted.
+Closed (UTC): 2026-12-12T16:51:43.653780+00:00. Remaining rows: none.
 
-Collection commands, waiting and reporting use **0** model calls.
-Total model estimate this run: **$0.0000**. Cumulative project estimate: **$603.7719**.
-Git publication: **published**, observed before this report checkpoint.
+The last collection run completed six deterministic tasks and used no model calls. Its recorded cumulative project estimate was $603.7719. These are collection closeout figures; current census usage is reported separately.
 
-Task completion describes executable work, not whole-source coverage. See [collection progress](collection_records/PROGRESS.md) for source coverage.
-
-Collection: **closed**. Remaining rows: none.
-
+[Source dispositions and limitations](collection_records/PROGRESS.md) · [Machine-readable closeout](collection_records/execution/collection-closeout.json).
 <!-- substancenet-execution:end -->
 
-## Earlier reports
+## Evidence and history
 
-[Status before the execution update](docs/history/status-before-execution-1886b4554d95.md). Detailed run records remain in `results/`.
+[Run reports](results/) · [Runtime notes](RUNTIME_NOTES.md) · [Pre-census status and controls](docs/history/pre-census-20261212/README.md).
 
-FCC row 50 transfer repair: the approved `9r8r-g7ut` export returned HTTP 200 but ended in `IncompleteRead` after 1,098,907,648 saved bytes on the fifth full-transfer attempt. The private workspace retains the failed responses and receipts. An HTTP/2 transport override now queues one paced attempt per affected edition on the same approved export route, with the existing native CSV profile and Release packaging. The weak gzip ETag and missing length do not establish safe byte-range resumption. Production HTTP/2 negotiation and complete transfer remain unverified; if the new attempt fails, review its private receipt before retrying. No owner action is required now.
+Historical access, collection, and FCC transfer narratives are archived. Their earlier technical failures do not reopen the closed collection.

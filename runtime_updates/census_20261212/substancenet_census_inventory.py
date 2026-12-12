@@ -968,7 +968,9 @@ def _parquet_profile(path, asset, options, budget):
         import pyarrow.parquet as parquet
     except ImportError:
         interpreter = options.get("parquet_interpreter") or options.get("python")
-        if not interpreter or Path(interpreter).resolve() == Path(sys.executable).resolve():
+        # Different virtual environments can invoke symlinks to the same Python
+        # binary while providing different packages. Compare invocation paths.
+        if not interpreter or os.path.abspath(interpreter) == os.path.abspath(sys.executable):
             raise MetadataLimit("pyarrow is unavailable in this interpreter; retain recorded schemas and counts or configure the existing Parquet interpreter")
         program = "import json,sys; import pyarrow.parquet as p; f=p.ParquetFile(sys.argv[1]); print(json.dumps({'row_count':f.metadata.num_rows,'fields':[{'name':x.name,'data_type':str(x.type)} for x in f.schema_arrow],'row_groups':f.metadata.num_row_groups}))"
         completed = subprocess.run([str(interpreter), "-c", program, str(path)], capture_output=True, text=True, timeout=120, check=False)
