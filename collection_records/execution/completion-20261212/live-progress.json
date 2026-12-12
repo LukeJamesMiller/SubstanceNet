@@ -1,14 +1,14 @@
 {
   "version": "2026-12-collection-finish-1",
   "run_id": "20261212T162304Z-finish-788b22ca",
-  "updated_utc": "2026-12-12T16:23:43.498699+00:00",
+  "updated_utc": "2026-12-12T16:28:34.071217+00:00",
   "summary": {
     "state": "running",
     "counts": {
       "succeeded": 3,
-      "running": 1,
+      "failed": 1,
       "blocked": 1,
-      "pending": 1
+      "running": 1
     },
     "tasks": [
       {
@@ -21,9 +21,9 @@
       {
         "id": "row-29",
         "description": "Collect CMS QIES Q1 2025 from its identified API edition",
-        "state": "running",
-        "message": "CMS Q1 2025: request pacing; 2 seconds remaining",
-        "updated_utc": "2026-12-12T16:23:40.716889+00:00"
+        "state": "failed",
+        "message": "KeyError: 'file_name'",
+        "updated_utc": "2026-12-12T16:28:19.025999+00:00"
       },
       {
         "id": "row-37",
@@ -49,11 +49,12 @@
       {
         "id": "row-26",
         "description": "Resolve historical NPPES through the bounded original-archive pass",
-        "state": "pending",
-        "message": "The previous blanket exclusion is superseded. Execute the finite CMS/NBER historical monthly-original pass; register obtainable study-period originals and preserve actual access or suitability evidence for every excluded month."
+        "state": "running",
+        "message": "NPPES: historical index pacing; 1 seconds remaining",
+        "updated_utc": "2026-12-12T16:28:33.891917+00:00"
       }
     ],
-    "updated_utc": "2026-12-12T16:23:43.496275+00:00"
+    "updated_utc": "2026-12-12T16:28:34.068829+00:00"
   },
   "collection_model_calls": 0,
   "model": {
@@ -63,8 +64,8 @@
   },
   "publication": {
     "state": "published",
-    "commit": "18ee93e6918b77fa650e90dd821c9ad9b8aa65ef",
-    "time": "2026-12-12T16:23:40.105782+00:00"
+    "commit": "c5e32b33606044d8d3d9085fbc6530897a9984b4",
+    "time": "2026-12-12T16:23:45.486983+00:00"
   },
   "error": null,
   "collection_closed": false,
@@ -77,7 +78,8 @@
     "selected": 55,
     "Complete with limitations": 37,
     "Complete": 15,
-    "In progress": 3
+    "In progress": 2,
+    "Blocked": 1
   },
-  "free_bytes": 138485530624
+  "free_bytes": 138434981888
 }
