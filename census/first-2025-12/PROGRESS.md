@@ -1,8 +1,8 @@
 # SubstanceNet census progress
 
-Updated (UTC): 2026-12-12T22:53:49.451884+00:00
+Updated (UTC): 2026-12-12T22:55:12.367210+00:00
 State: **failed**. Stage: **preparation — preparation**.
-Snapshot: first-2025-12. Run: 20261212T225348Z-census-90b08c96.
+Snapshot: first-2025-12. Run: 20261212T225511Z-census-13bd1ca4.
 
 Sources fully assessed: **0/0**. Inventoried: 0/0. Data-bearing sources profiled: 0/0.
 Artifacts inventoried: 0; total not yet fixed.
@@ -14,13 +14,13 @@ Current activity: Census execution failed; saved findings and checkpoints are re
 Stop reason: none
 Repair supervisor: **preparing**; packets 0/0; model calls 0/40. Repair supervision initializes after repository and collection checks.
 Retained previous checkpoint (awaiting input validation): {'sources_total': 55, 'data_sources_total': 54, 'sources_assessed': 0, 'sources_inventoried': 53, 'sources_profiled': 0, 'excluded_dispositions_assessed': 0, 'artifacts_inventoried': 26490, 'artifacts_total': None, 'inventory_fixed': False, 'assets_profiled': 0, 'assets_required': 26490, 'assets_pending': 26490, 'products_assessed': 0, 'products_total': 6262, 'products_pending': 6262, 'tables_described': 0, 'schemas_described': 0, 'fields_described': 0, 'pending': 53, 'running': 2, 'failed': 0, 'blocked': 0, 'limited': 0}
-Last useful progress (UTC): 2026-12-12T22:53:48.973013+00:00
+Last useful progress (UTC): 2026-12-12T22:55:11.909153+00:00
 Workers: 0/1. Capacity is being measured.
 
 Worker queue: {'mode': 'event-driven', 'queued_sources': 0, 'repair_targets': [], 'repair_running': False}
-Measured process resources: {'process_cpu_seconds': 0.2, 'parent_cpu_seconds': 0.2, 'process_cpu_equivalents': None, 'process_resident_bytes': 36741120, 'parent_resident_bytes': 36741120, 'workers_resident_bytes': 0, 'effective_cpu_count': None, 'scope': 'supervisor and observed owned process trees; repair tools share reserved memory admission'}
+Measured process resources: {'process_cpu_seconds': 0.16, 'parent_cpu_seconds': 0.16, 'process_cpu_equivalents': None, 'process_resident_bytes': 30236672, 'parent_resident_bytes': 30236672, 'workers_resident_bytes': 0, 'effective_cpu_count': None, 'scope': 'supervisor and observed owned process trees; repair tools share reserved memory admission'}
 
-Memory management: source and analysis processes exit after durable writes; catalogs remain on disk. {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 7733411840, 'unreserved_bytes': 6391234560, 'reserved_bytes': 0, 'active_reservations': 0, 'workers_resident_bytes': 0, 'workers_cpu_seconds': 0.0, 'memory_yields': 0}
+Memory management: source and analysis processes exit after durable writes; catalogs remain on disk. {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 7727886336, 'unreserved_bytes': 6385709056, 'reserved_bytes': 0, 'active_reservations': 0, 'workers_resident_bytes': 0, 'workers_cpu_seconds': 0.0, 'memory_yields': 0}
 
 ## Active workers
 
