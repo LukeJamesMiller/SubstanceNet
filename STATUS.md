@@ -5,8 +5,8 @@
 
 Collection sources: selected: 55; Complete with limitations: 37; Complete: 15; Excluded from first version: 1; Blocked: 1; In progress: 1.
 
-Updated (UTC): 2026-12-12T16:37:24.259125+00:00
-State: **running**. Deterministic tasks: 4 succeeded; 0 running; 0 pending; 1 failed; 1 blocked; 0 interrupted.
+Updated (UTC): 2026-12-12T16:37:29.122768+00:00
+State: **partial**. Deterministic tasks: 4 succeeded; 0 running; 0 pending; 1 failed; 1 blocked; 0 interrupted.
 
 Collection commands, waiting and reporting use **0** model calls.
 Total model estimate this run: **$0.0000**. Cumulative project estimate: **$603.7719**.
