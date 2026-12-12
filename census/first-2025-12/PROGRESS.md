@@ -1,41 +1,42 @@
 # SubstanceNet census progress
 
-Updated (UTC): 2026-12-12T18:42:14.033313+00:00
+Updated (UTC): 2026-12-12T18:42:25.941581+00:00
 State: **running**. Stage: **B — native tables, fields and coverage**.
 Snapshot: first-2025-12. Run: 20261212T184143Z-census-1f19819f.
 
-Sources fully assessed: **0/55**. Inventoried: 55/55. Data-bearing sources profiled: 7/54.
+Sources fully assessed: **0/55**. Inventoried: 55/55. Data-bearing sources profiled: 8/54.
 Artifacts inventoried: 66605/66605.
-Tables described: 309; schemas: 35; field definitions: 482; finished stages: 1/6.
-Failed: 3; blocked: 0; pending: 48; limited: 0.
+Tables described: 363; schemas: 38; field definitions: 506; finished stages: 1/6.
+Failed: 4; blocked: 0; pending: 48; limited: 0.
 
 Current activity: Starting native tables, fields and coverage for 55 sources.
 Stop reason: none
 Repair supervisor: **available**; packets 0/3; model calls 0/40. Census reader failures can receive a bounded agent repair after source workers finish.
-Last useful progress (UTC): 2026-12-12T18:42:13.991381+00:00
+Last useful progress (UTC): 2026-12-12T18:42:25.748211+00:00
 Workers: 4/4. Requested 8; CPU limit 4; RAM admission 13; available RAM 6302101504 bytes; production free 137645080576 bytes.
 
 ## Active workers
 
 | Worker | Source | Artifact | Operation | Progress |
 |---|---|---|---|---|
-| B-02 | 2 Census county population estimates | cc-est2025-alldata-from-0175001.tsv.gz | native profile | 1050/1352 assets |
+| B-02 | 2 Census county population estimates | supplement-workbook-dictionaries.json | profile complete | 1352/1352 assets |
 | B-03 | 56 LEHD origin-destination files |  | native tables, fields and coverage | ?/?  |
-| B-06 | 35 BLS Quarterly Census of Employment and Wages | 2017-part-03700-checks.json | native profile | 150/1147 assets |
-| B-05 | 34 BLS Local Area Unemployment Statistics |  | native tables, fields and coverage | ?/?  |
+| B-06 | 35 BLS Quarterly Census of Employment and Wages | 2019-part-00497-checks.json | native profile | 325/1147 assets |
+| B-05 | 58 ACS county-to-county migration flows | balance-2015-2019-issues.json | native profile | 75/845 assets |
 
 ## Issues and next actions
 
 - **census-0001**: RuntimeError: ValueError: Delimited row 182 has 1 fields; header has 13 at substancenet_census_inventory.py:923 (_text_table) \| affected evidence: snapshots/first-2025-12/row_01/ct_cou_to_cousub_crosswalk.txt at substancenet_execution_census.py:789 (source_worker) Next: The repair supervisor will assess this failure after the current source pass; independent work continues.
 - **census-0002**: RuntimeError: ValueError: Delimited row 2 has 55 fields; header has 56 at substancenet_census_inventory.py:923 (_text_table) \| affected evidence: snapshots/first-2025-12/row_28/2025-11-16-sites.csv.gz; ValueError: Delimited row 2 has 55 fields; header has 56 at substancenet_census_inventory.py:923 (_text_table) \| affected evidence: snapshots/first-2025-12/row_28/Health_Center_Service_Delivery_and_LookAlike_Sites.csv at substancenet_execution_census.py:789 (source_worker) Next: The repair supervisor will assess this failure after the current source pass; independent work continues.
 - **census-0003**: RuntimeError: ValueError: Native header contains duplicate field names; preserve positions and resolve before assigning identifiers at substancenet_census_inventory.py:941 (_text_table) \| affected evidence: snapshots/first-2025-12/row_54/county_adjacency2010.txt at substancenet_execution_census.py:789 (source_worker) Next: The repair supervisor will assess this failure after the current source pass; independent work continues.
+- **census-0004**: RuntimeError: ValueError: Archive member row width differs from its header: PEP_2015_PEPANNCHG.ST05_metadata.csv:6 at substancenet_census_inventory.py:1133 (_archive_profile) \| affected evidence: snapshots/first-2025-12/row_02/PEP_2015_PEPANNCHG.ST05.zip; ValueError: Archive member row width differs from its header: PEP_2015_PEPCUMCHG.ST05_metadata.csv:6 at substancenet_census_inventory.py:1133 (_archive_profile) \| affected evidence: snapshots/first-2025-12/row_02/PEP_2015_PEPCUMCHG.ST05.zip; ValueError: Archive member row width differs from its header: PEP_2016_PEPANNCHG.ST05_metadata.csv:6 at substancenet_census_inventory.py:1133 (_archive_profile) \| affected evidence: snapshots/first-2025-12/row_02/PEP_2016_PEPANNCHG.ST05.zip at substancenet_execution_census.py:789 (source_worker) Next: The repair supervisor will assess this failure after the current source pass; independent work continues.
 
 ## Whole-source progress
 
 | Row | Source | Collection state | Census state | Inventory | Profile | Artifacts | Fields | Current work / limitation |
 |---:|---|---|---|---|---|---:|---:|---|
 | 1 | Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk | Complete with limitations | failed | done | pending | 66 | 0 | RuntimeError: ValueError: Delimited row 182 has 1 fields; header has 13 at substancenet_census_inventory.py:923 (_text_table) \| affected evidence: snapshots/first-2025-12/row_01/ct_cou_to_cousub_crosswalk.txt at substancenet_execution_census.py:789 (source_worker) |
-| 2 | Census county population estimates | Complete with limitations | running | done | pending | 1352 | 0 | Row 2: profiled or described 1,050/1,352 assets |
+| 2 | Census county population estimates | Complete with limitations | failed | done | pending | 1352 | 0 | RuntimeError: ValueError: Archive member row width differs from its header: PEP_2015_PEPANNCHG.ST05_metadata.csv:6 at substancenet_census_inventory.py:1133 (_archive_profile) \| affected evidence: snapshots/first-2025-12/row_02/PEP_2015_PEPANNCHG.ST05.zip; ValueError: Archive member row width differs from its header: PEP_2015_PEPCUMCHG.ST05_metadata.csv:6 at substancenet_census_inventory.py:1133 (_archive_profile) \| affected evidence: snapshots/first-2025-12/row_02/PEP_2015_PEPCUMCHG.ST05.zip;  |
 | 3 | OMB metropolitan and micropolitan delineation files | Complete | profiled | done | done | 34 | 35 | Native profile complete; shared analysis pending. |
 | 4 | HUD-USPS ZIP Code Crosswalk and Census ZCTA relationship files | Complete with limitations | profiled | done | done | 118 | 97 | Native profile complete; shared analysis pending. |
 | 5 | HUD Continuum of Care boundary files | Complete with limitations | profiled | done | done | 424 | 73 | Native profile complete; shared analysis pending. |
@@ -62,8 +63,8 @@ Workers: 4/4. Requested 8; CPU limit 4; RAM admission 13; available RAM 63021015
 | 29 | CMS Provider of Services file | Complete with limitations | inventoried | done | pending | 991 | 0 | Inventory complete. |
 | 32 | CDC PLACES | Complete | profiled | done | done | 30 | 35 | Native profile complete; shared analysis pending. |
 | 33 | Census Small Area Health Insurance Estimates | Complete with limitations | profiled | done | done | 85 | 37 | Native profile complete; shared analysis pending. |
-| 34 | BLS Local Area Unemployment Statistics | Complete with limitations | running | done | pending | 79 | 0 | Inventory complete. |
-| 35 | BLS Quarterly Census of Employment and Wages | Complete with limitations | running | done | pending | 1147 | 0 | Row 35: profiled or described 150/1,147 assets |
+| 34 | BLS Local Area Unemployment Statistics | Complete with limitations | profiled | done | done | 79 | 24 | Native profile complete; shared analysis pending. |
+| 35 | BLS Quarterly Census of Employment and Wages | Complete with limitations | running | done | pending | 1147 | 0 | Row 35: profiled or described 325/1,147 assets |
 | 36 | BEA county personal income | Complete with limitations | inventoried | done | pending | 220 | 0 | Inventory complete. |
 | 37 | Census Small Area Income and Poverty Estimates | Complete with limitations | inventoried | done | pending | 63 | 0 | Inventory complete. |
 | 38 | Census County Business Patterns | Complete | inventoried | done | pending | 148 | 0 | Inventory complete. |
@@ -86,16 +87,16 @@ Workers: 4/4. Requested 8; CPU limit 4; RAM admission 13; available RAM 63021015
 | 55 | ACS county-to-county commuting flows | Complete | inventoried | done | pending | 29 | 0 | Inventory complete. |
 | 56 | LEHD origin-destination files | Complete with limitations | running | done | pending | 18440 | 0 | Inventory complete. |
 | 57 | IRS county-to-county migration | Complete with limitations | profiled | done | done | 35 | 193 | Native profile complete; shared analysis pending. |
-| 58 | ACS county-to-county migration flows | Complete with limitations | inventoried | done | pending | 845 | 0 | Inventory complete. |
+| 58 | ACS county-to-county migration flows | Complete with limitations | running | done | pending | 845 | 0 | Row 58: profiled or described 75/845 assets |
 | 59 | FHWA National Highway System | Complete | inventoried | done | pending | 6958 | 0 | Inventory complete. |
 | 61 | NOAA county climate series (nClimDiv) | Complete with limitations | inventoried | done | pending | 27 | 0 | Inventory complete. |
 
 ## Publication and resources
 
 Current publication state: published.
-Last confirmed remote checkpoint before this report: 3516c6995a7179a52caa37a0b0fe6fa9321746cf at 2026-12-12T18:42:08.534179+00:00.
+Last confirmed remote checkpoint before this report: b625f77ea56a6648c5eaae360bb83dfccf463382 at 2026-12-12T18:42:17.772647+00:00.
 Any local checkpoint newer than that confirmation is pending until a successful push.
 Publication issue: none.
 Git authentication route: environment_credential_askpass; environment source: SUBSTANCENET_RELEASE_TOKEN; push preflight: passed.
-Profile allowance reserved: 2531299238/4294967296 bytes. Reported profile reads: 2290816179 bytes.
+Profile allowance reserved: 2755716828/4294967296 bytes. Reported profile reads: 2495490895 bytes.
 Routine census model calls: 0; repair model calls: 0. Run estimate: USD 0.0000. Cumulative project estimate: USD 603.7719.
