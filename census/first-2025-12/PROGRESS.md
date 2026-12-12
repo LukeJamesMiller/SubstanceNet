@@ -1,42 +1,42 @@
 # SubstanceNet census progress
 
-Updated (UTC): 2026-12-12T19:49:44.724126+00:00
+Updated (UTC): 2026-12-12T19:53:14.812864+00:00
 State: **running**. Stage: **B — native tables, fields and coverage**.
 Snapshot: first-2025-12. Run: 20261212T194934Z-census-c4591f29.
 
-Sources fully assessed: **0/55**. Inventoried: 55/55. Data-bearing sources profiled: 0/54.
+Sources fully assessed: **0/55**. Inventoried: 55/55. Data-bearing sources profiled: 1/54.
 Artifacts inventoried: 66605/66605.
-Tables described: 0; schemas: 0; field definitions: 0; finished stages: 1/6.
-Native evidence: 0/66605 applicable artifacts; products 0/21444; unfinished artifacts 66605; unfinished products 21444.
-Failed: 0; blocked: 0; pending: 51; limited: 0.
+Tables described: 100; schemas: 10; field definitions: 141; finished stages: 1/6.
+Native evidence: 1404/66605 applicable artifacts; products 13/21444; unfinished artifacts 65201; unfinished products 21431.
+Failed: 1; blocked: 0; pending: 51; limited: 0.
 
 Current activity: Starting native tables, fields and coverage for 55 sources.
 Stop reason: none
 Repair supervisor: **available**; packets 0/40; model calls 0/40. Technical census failures can receive agent repair; independent work continues.
-Last useful progress (UTC): 2026-12-12T19:49:44.093606+00:00
+Last useful progress (UTC): 2026-12-12T19:53:14.752845+00:00
 Workers: 4/4. Requested 8; CPU limit 4; RAM admission 13; available RAM 6398808064 bytes; production free 136678694912 bytes.
 
 ## Active workers
 
 | Worker | Source | Artifact | Operation | Progress |
 |---|---|---|---|---|
-| B-01 | 1 Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk |  | native tables, fields and coverage | ?/?  |
-| B-02 | 2 Census county population estimates |  | native tables, fields and coverage | ?/?  |
-| B-03 | 3 OMB metropolitan and micropolitan delineation files | 2015-07-memberships.csv.gz | native profile | 0/34 assets |
-| B-04 | 4 HUD-USPS ZIP Code Crosswalk and Census ZCTA relationship files |  | native tables, fields and coverage | ?/?  |
+| B-01 | 1 Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk | all-geocodes-v2015.xlsx#xl/sharedStrings.xml | stream native structure | 278528/None decoded bytes |
+| B-02 | 2 Census county population estimates | co-est2020int-pop.xlsx#xl/sharedStrings.xml | stream native structure | 409600/None decoded bytes |
+| B-03 | 3 OMB metropolitan and micropolitan delineation files | 2023-07_list1_2023.xlsx#xl/worksheets/sheet1.xml | stream native structure | 114688/None decoded bytes |
+| B-04 | 33 Census Small Area Health Insurance Estimates | sahie-2023-txt.zip.sidecar.json | native evidence pending | 61/85 assets |
 
 ## Issues and next actions
 
-No active execution issues. Source limitations are retained in the source table and catalogs.
+- **census-0001**: RuntimeError: sahie-2014-csv.zip#sahie_2014.csv: ValueError: Native delimited row 5 has 2 fields; header has 1 \| affected evidence: snapshots/first-2025-12/row_33/sahie-2014-csv.zip; sahie-2014-txt.zip#sahie_2014.txt: ReaderUnavailable: Text requires its retained fixed-width/native layout; no delimited header was established \| affected evidence: snapshots/first-2025-12/row_33/sahie-2014-txt.zip; sahie-2015-csv.zip#sahie_2015.csv: ValueError: Native delimited row 5 has 2 fields; header has 1 \| affected evidence: snapshots/first-2025-12/row_33/sahie-2015-csv.zip at substancenet_execution_census.py:915 (source_worker) Next: The repair supervisor will assess this failure after the current source pass; independent work continues.
 
 ## Whole-source progress
 
 | Row | Source | Collection state | Census state | Inventory | Profile | Artifacts | Fields | Current work / limitation |
 |---:|---|---|---|---|---|---:|---:|---|
-| 1 | Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk | Complete with limitations | running | done | pending | 66 | 0 | Resuming native evidence; retaining valid artifact profiles and reopening incomplete evidence. |
-| 2 | Census county population estimates | Complete with limitations | running | done | pending | 1352 | 0 | Resuming native evidence; retaining valid artifact profiles and reopening incomplete evidence. |
-| 3 | OMB metropolitan and micropolitan delineation files | Complete | running | done | pending | 34 | 0 | Row 3: native evidence complete for 0/34 assets; examined 0 |
-| 4 | HUD-USPS ZIP Code Crosswalk and Census ZCTA relationship files | Complete with limitations | running | done | pending | 118 | 0 | Resuming native evidence; retaining valid artifact profiles and reopening incomplete evidence. |
+| 1 | Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk | Complete with limitations | running | done | pending | 66 | 0 | Reading native evidence: 278,528 decoded bytes |
+| 2 | Census county population estimates | Complete with limitations | running | done | pending | 1352 | 0 | Reading native evidence: 409,600 decoded bytes |
+| 3 | OMB metropolitan and micropolitan delineation files | Complete | running | done | pending | 34 | 0 | Reading native evidence: 114,688 decoded bytes |
+| 4 | HUD-USPS ZIP Code Crosswalk and Census ZCTA relationship files | Complete with limitations | profiled | done | done | 118 | 104 | Native evidence complete; shared analysis pending. |
 | 5 | HUD Continuum of Care boundary files | Complete with limitations | inventoried | done | pending | 424 | 0 | Inventory complete. |
 | 6 | Census Gazetteer county file | Complete | inventoried | done | pending | 24 | 0 | Inventory complete. |
 | 7 | NCHS Urban-Rural Classification Scheme for Counties | Complete | inventoried | done | pending | 9 | 0 | Inventory complete. |
@@ -60,7 +60,7 @@ No active execution issues. Source limitations are retained in the source table 
 | 28 | HRSA health center sites | Complete with limitations | inventoried | done | pending | 34 | 0 | Inventory complete. |
 | 29 | CMS Provider of Services file | Complete with limitations | inventoried | done | pending | 991 | 0 | Inventory complete. |
 | 32 | CDC PLACES | Complete | inventoried | done | pending | 30 | 0 | Inventory complete. |
-| 33 | Census Small Area Health Insurance Estimates | Complete with limitations | inventoried | done | pending | 85 | 0 | Inventory complete. |
+| 33 | Census Small Area Health Insurance Estimates | Complete with limitations | failed | done | pending | 85 | 37 | RuntimeError: sahie-2014-csv.zip#sahie_2014.csv: ValueError: Native delimited row 5 has 2 fields; header has 1 \| affected evidence: snapshots/first-2025-12/row_33/sahie-2014-csv.zip; sahie-2014-txt.zip#sahie_2014.txt: ReaderUnavailable: Text requires its retained fixed-width/native layout; no delimited header was established \| affected evidence: snapshots/first-2025-12/row_33/sahie-2014-txt.zip; sahie-2015-csv.zip#sahie_2015.csv: ValueError: Native delimited row 5 has 2 fields; header has 1 \| |
 | 34 | BLS Local Area Unemployment Statistics | Complete with limitations | inventoried | done | pending | 79 | 0 | Inventory complete. |
 | 35 | BLS Quarterly Census of Employment and Wages | Complete with limitations | inventoried | done | pending | 1147 | 0 | Inventory complete. |
 | 36 | BEA county personal income | Complete with limitations | inventoried | done | pending | 220 | 0 | Inventory complete. |
@@ -92,10 +92,10 @@ No active execution issues. Source limitations are retained in the source table 
 ## Publication and resources
 
 Current publication state: published.
-Last confirmed remote checkpoint before this report: 0a8061528cbcd282eac41069f490e4e7ab50d284 at 2026-12-12T19:49:39.416573+00:00.
+Last confirmed remote checkpoint before this report: 7549e2c1ce6e28a878cad9270e45818fd61b235d at 2026-12-12T19:49:55.016938+00:00.
 Any local checkpoint newer than that confirmation is pending until a successful push.
 Publication issue: none.
 Git authentication route: environment_credential_askpass; environment source: SUBSTANCENET_RELEASE_TOKEN; push preflight: passed.
-Profile allowance: no total cutoff. Reported profile reads: 2194432 bytes.
+Profile allowance: no total cutoff. Reported profile reads: 253070477 bytes.
 Representation measurement allowance: {'mode': 'finite allowance will be derived from all source/schema/format/grain groups at the metadata checkpoint', 'requested_bytes': 0, 'requested_seconds': 0, 'requested_samples': 0, 'zero_means': 'automatic workload-derived allowance'}
 Routine census model calls: 0; repair model calls: 0. Run estimate: USD 0.0000. Cumulative project estimate: USD 603.8631.
