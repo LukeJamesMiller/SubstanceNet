@@ -3,9 +3,9 @@
 <!-- substancenet-execution:start -->
 ## Current execution
 
-Collection sources: selected: 55; Complete with limitations: 37; Complete: 15; Excluded from first version: 1; In progress: 2.
+Collection sources: selected: 55; Complete with limitations: 37; Complete: 15; Excluded from first version: 1; Blocked: 1; In progress: 1.
 
-Updated (UTC): 2026-12-12T16:49:36.450325+00:00
+Updated (UTC): 2026-12-12T16:49:40.092373+00:00
 State: **running**. Deterministic tasks: 4 succeeded; 0 running; 0 pending; 1 failed; 1 blocked; 0 interrupted.
 
 Collection commands, waiting and reporting use **0** model calls.
