@@ -1,27 +1,28 @@
 # SubstanceNet census progress
 
-Updated (UTC): 2026-12-12T18:44:31.290358+00:00
+Updated (UTC): 2026-12-12T18:44:38.657238+00:00
 State: **running**. Stage: **B — native tables, fields and coverage**.
 Snapshot: first-2025-12. Run: 20261212T184143Z-census-1f19819f.
 
-Sources fully assessed: **0/55**. Inventoried: 55/55. Data-bearing sources profiled: 14/54.
+Sources fully assessed: **0/55**. Inventoried: 55/55. Data-bearing sources profiled: 33/54.
 Artifacts inventoried: 66605/66605.
-Tables described: 1944; schemas: 91; field definitions: 2203; finished stages: 1/6.
-Failed: 4; blocked: 0; pending: 48; limited: 0.
+Tables described: 2626; schemas: 124; field definitions: 7180; finished stages: 1/6.
+Failed: 4; blocked: 0; pending: 47; limited: 0.
 
 Current activity: Starting native tables, fields and coverage for 55 sources.
 Stop reason: none
 Repair supervisor: **available**; packets 0/3; model calls 0/40. Census reader failures can receive a bounded agent repair after source workers finish.
-Last useful progress (UTC): 2026-12-12T18:44:31.282881+00:00
-Workers: 3/4. Requested 8; CPU limit 4; RAM admission 13; available RAM 6302101504 bytes; production free 137645080576 bytes.
+Last useful progress (UTC): 2026-12-12T18:44:38.641594+00:00
+Workers: 4/4. Requested 8; CPU limit 4; RAM admission 13; available RAM 6302101504 bytes; production free 137645080576 bytes.
 
 ## Active workers
 
 | Worker | Source | Artifact | Operation | Progress |
 |---|---|---|---|---|
-| B-03 | 56 LEHD origin-destination files | wide/mn_od_main_JT00_2019/checks.json | metadata profile | 14000/18440 assets |
-| B-05 | 58 ACS county-to-county migration flows | previous-residence-2010-2014-District-of-Columbia.csv.gz | native profile | 300/845 assets |
-| B-06 | 59 FHWA National Highway System |  | native tables, fields and coverage | ?/?  |
+| B-03 | 56 LEHD origin-destination files | wide/ut_od_aux_JT01_2017/part-0000.parquet | native profile | 17175/18440 assets |
+| B-06 | 59 FHWA National Highway System | 2025.08.08-0136000.zip.sidecar.json | native profile | 3325/6958 assets |
+| B-15 | 44 HUD Point-in-Time counts |  | native tables, fields and coverage | ?/?  |
+| B-17 | 46 FBI Crime Data Explorer | LA-2023/checks.json | native profile | 625/1955 assets |
 
 ## Issues and next actions
 
@@ -41,16 +42,16 @@ Workers: 3/4. Requested 8; CPU limit 4; RAM admission 13; available RAM 63021015
 | 5 | HUD Continuum of Care boundary files | Complete with limitations | profiled | done | done | 424 | 73 | Native profile complete; shared analysis pending. |
 | 6 | Census Gazetteer county file | Complete | profiled | done | done | 24 | 12 | Native profile complete; shared analysis pending. |
 | 7 | NCHS Urban-Rural Classification Scheme for Counties | Complete | profiled | done | done | 9 | 30 | Native profile complete; shared analysis pending. |
-| 8 | HIDTA county designations | Complete with limitations | inventoried | done | pending | 43 | 0 | Inventory complete. |
-| 9 | CDC WONDER multiple cause of death | Complete with limitations | inventoried | done | pending | 2275 | 0 | Inventory complete. |
-| 10 | CDC provisional county overdose counts | Complete with limitations | inventoried | done | pending | 9 | 0 | Inventory complete. |
-| 11 | NCHS model-based county overdose rates | Complete with limitations | inventoried | done | pending | 46 | 0 | Inventory complete. |
-| 12 | CDC provisional overdose counts by drug class | Complete | inventoried | done | pending | 10 | 0 | Inventory complete. |
-| 13 | NCHS provisional COVID-19 deaths by county | Complete | inventoried | done | pending | 15 | 0 | Inventory complete. |
-| 14 | CDC opioid dispensing rates | Complete with limitations | inventoried | done | pending | 21 | 0 | Inventory complete. |
-| 15 | CDC buprenorphine and naloxone dispensing rates | Complete with limitations | inventoried | done | pending | 9 | 0 | Inventory complete. |
-| 16 | CMS Medicare Part D opioid prescribing rates by geography | Complete with limitations | inventoried | done | pending | 21 | 0 | Inventory complete. |
-| 17 | CMS Medicaid opioid prescribing rates by geography | Complete with limitations | inventoried | done | pending | 21 | 0 | Inventory complete. |
+| 8 | HIDTA county designations | Complete with limitations | profiled | done | done | 43 | 0 | Native profile complete; shared analysis pending. |
+| 9 | CDC WONDER multiple cause of death | Complete with limitations | profiled | done | done | 2275 | 0 | Native profile complete; shared analysis pending. |
+| 10 | CDC provisional county overdose counts | Complete with limitations | profiled | done | done | 9 | 0 | Native profile complete; shared analysis pending. |
+| 11 | NCHS model-based county overdose rates | Complete with limitations | profiled | done | done | 46 | 0 | Native profile complete; shared analysis pending. |
+| 12 | CDC provisional overdose counts by drug class | Complete | profiled | done | done | 10 | 0 | Native profile complete; shared analysis pending. |
+| 13 | NCHS provisional COVID-19 deaths by county | Complete | profiled | done | done | 15 | 0 | Native profile complete; shared analysis pending. |
+| 14 | CDC opioid dispensing rates | Complete with limitations | profiled | done | done | 21 | 0 | Native profile complete; shared analysis pending. |
+| 15 | CDC buprenorphine and naloxone dispensing rates | Complete with limitations | profiled | done | done | 9 | 0 | Native profile complete; shared analysis pending. |
+| 16 | CMS Medicare Part D opioid prescribing rates by geography | Complete with limitations | profiled | done | done | 21 | 0 | Native profile complete; shared analysis pending. |
+| 17 | CMS Medicaid opioid prescribing rates by geography | Complete with limitations | profiled | done | done | 21 | 0 | Native profile complete; shared analysis pending. |
 | 18 | CMS Medicare Part D prescribers | Complete with limitations | inventoried | done | pending | 150 | 0 | Inventory complete. |
 | 21 | DEA NFLIS-Drug public data | Complete with limitations | inventoried | done | pending | 50 | 0 | Inventory complete. |
 | 22 | DEA ARCOS retail drug summary reports | Complete with limitations | inventoried | done | pending | 237 | 0 | Inventory complete. |
@@ -65,16 +66,16 @@ Workers: 3/4. Requested 8; CPU limit 4; RAM admission 13; available RAM 63021015
 | 34 | BLS Local Area Unemployment Statistics | Complete with limitations | profiled | done | done | 79 | 24 | Native profile complete; shared analysis pending. |
 | 35 | BLS Quarterly Census of Employment and Wages | Complete with limitations | profiled | done | done | 1147 | 130 | Native profile complete; shared analysis pending. |
 | 36 | BEA county personal income | Complete with limitations | profiled | done | done | 220 | 91 | Native profile complete; shared analysis pending. |
-| 37 | Census Small Area Income and Poverty Estimates | Complete with limitations | inventoried | done | pending | 63 | 0 | Inventory complete. |
-| 38 | Census County Business Patterns | Complete | inventoried | done | pending | 148 | 0 | Inventory complete. |
-| 39 | Census SNAP recipient estimates | Complete with limitations | inventoried | done | pending | 10 | 0 | Inventory complete. |
-| 40 | HUD Fair Market Rents | Complete with limitations | inventoried | done | pending | 361 | 0 | Inventory complete. |
-| 41 | FHFA House Price Index | Complete with limitations | inventoried | done | pending | 6 | 0 | Inventory complete. |
-| 42 | Census Building Permits Survey | Complete with limitations | inventoried | done | pending | 40 | 0 | Inventory complete. |
-| 43 | HUD Comprehensive Housing Affordability Strategy | Complete with limitations | inventoried | done | pending | 511 | 0 | Inventory complete. |
-| 44 | HUD Point-in-Time counts | Complete with limitations | inventoried | done | pending | 7007 | 0 | Inventory complete. |
-| 45 | Eviction Lab | Complete with limitations | inventoried | done | pending | 40 | 0 | Inventory complete. |
-| 46 | FBI Crime Data Explorer | Complete with limitations | inventoried | done | pending | 1955 | 0 | Inventory complete. |
+| 37 | Census Small Area Income and Poverty Estimates | Complete with limitations | profiled | done | done | 63 | 4 | Native profile complete; shared analysis pending. |
+| 38 | Census County Business Patterns | Complete | profiled | done | done | 148 | 0 | Native profile complete; shared analysis pending. |
+| 39 | Census SNAP recipient estimates | Complete with limitations | profiled | done | done | 10 | 0 | Native profile complete; shared analysis pending. |
+| 40 | HUD Fair Market Rents | Complete with limitations | profiled | done | done | 361 | 0 | Native profile complete; shared analysis pending. |
+| 41 | FHFA House Price Index | Complete with limitations | profiled | done | done | 6 | 0 | Native profile complete; shared analysis pending. |
+| 42 | Census Building Permits Survey | Complete with limitations | profiled | done | done | 40 | 0 | Native profile complete; shared analysis pending. |
+| 43 | HUD Comprehensive Housing Affordability Strategy | Complete with limitations | profiled | done | done | 511 | 4940 | Native profile complete; shared analysis pending. |
+| 44 | HUD Point-in-Time counts | Complete with limitations | running | done | pending | 7007 | 0 | Inventory complete. |
+| 45 | Eviction Lab | Complete with limitations | profiled | done | done | 40 | 2 | Native profile complete; shared analysis pending. |
+| 46 | FBI Crime Data Explorer | Complete with limitations | running | done | pending | 1955 | 0 | Row 46: profiled or described 625/1,955 assets |
 | 47 | ACS 5-year county tables | Complete with limitations | inventoried | done | pending | 21675 | 0 | Inventory complete. |
 | 48 | CDC Social Vulnerability Index | Complete with limitations | inventoried | done | pending | 437 | 0 | Inventory complete. |
 | 49 | USDA rural-urban continuum codes | Complete | inventoried | done | pending | 11 | 0 | Inventory complete. |
@@ -84,18 +85,18 @@ Workers: 3/4. Requested 8; CPU limit 4; RAM admission 13; available RAM 63021015
 | 53 | Opportunity Insights Social Capital Atlas | Complete | inventoried | done | pending | 10 | 0 | Inventory complete. |
 | 54 | Census county adjacency file | Complete | failed | done | pending | 15 | 0 | RuntimeError: ValueError: Native header contains duplicate field names; preserve positions and resolve before assigning identifiers at substancenet_census_inventory.py:941 (_text_table) \| affected evidence: snapshots/first-2025-12/row_54/county_adjacency2010.txt at substancenet_execution_census.py:789 (source_worker) |
 | 55 | ACS county-to-county commuting flows | Complete | profiled | done | done | 29 | 41 | Native profile complete; shared analysis pending. |
-| 56 | LEHD origin-destination files | Complete with limitations | running | done | pending | 18440 | 0 | Row 56: extracting retained schemas and field documentation |
+| 56 | LEHD origin-destination files | Complete with limitations | running | done | pending | 18440 | 0 | Row 56: profiled or described 17,175/18,440 assets |
 | 57 | IRS county-to-county migration | Complete with limitations | profiled | done | done | 35 | 193 | Native profile complete; shared analysis pending. |
-| 58 | ACS county-to-county migration flows | Complete with limitations | running | done | pending | 845 | 0 | Row 58: profiled or described 300/845 assets |
-| 59 | FHWA National Highway System | Complete | running | done | pending | 6958 | 0 | Inventory complete. |
+| 58 | ACS county-to-county migration flows | Complete with limitations | profiled | done | done | 845 | 31 | Native profile complete; shared analysis pending. |
+| 59 | FHWA National Highway System | Complete | running | done | pending | 6958 | 0 | Row 59: profiled or described 3,325/6,958 assets |
 | 61 | NOAA county climate series (nClimDiv) | Complete with limitations | profiled | done | done | 27 | 3 | Native profile complete; shared analysis pending. |
 
 ## Publication and resources
 
 Current publication state: published.
-Last confirmed remote checkpoint before this report: e8d5b9f23138ade504d4391c89cb43395d8c1140 at 2026-12-12T18:44:17.584798+00:00.
+Last confirmed remote checkpoint before this report: d61001eeded7fe9c6bec5968bc0df957bd076878 at 2026-12-12T18:44:33.591268+00:00.
 Any local checkpoint newer than that confirmation is pending until a successful push.
 Publication issue: none.
 Git authentication route: environment_credential_askpass; environment source: SUBSTANCENET_RELEASE_TOKEN; push preflight: passed.
-Profile allowance reserved: 4294967150/4294967296 bytes. Reported profile reads: 3886879828 bytes.
+Profile allowance reserved: 4294967244/4294967296 bytes. Reported profile reads: 3886879922 bytes.
 Routine census model calls: 0; repair model calls: 0. Run estimate: USD 0.0000. Cumulative project estimate: USD 603.7719.
