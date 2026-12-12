@@ -1,38 +1,37 @@
 # SubstanceNet census progress
 
-Updated (UTC): 2026-12-12T23:02:14.789165+00:00
+Updated (UTC): 2026-12-12T23:02:33.836237+00:00
 State: **running**. Stage: **B — native tables, fields and coverage**.
 Snapshot: first-2025-12. Run: 20261212T230004Z-census-ceaa95f9.
 
-Sources fully assessed: **0/55**. Inventoried: 55/55. Data-bearing sources profiled: 13/54.
+Sources fully assessed: **0/55**. Inventoried: 55/55. Data-bearing sources profiled: 14/54.
 Artifacts inventoried: 66605/66605.
-Tables described: 117; schemas: 75; field definitions: 585; finished stages: 1/6.
-Native evidence: 281/66605 applicable artifacts; products 70/21444; unfinished artifacts 66324; unfinished products 21374.
-Failed: 1; blocked: 0; pending: 46; limited: 0.
+Tables described: 1866; schemas: 90; field definitions: 632; finished stages: 1/6.
+Native evidence: 2978/66605 applicable artifacts; products 337/21444; unfinished artifacts 63627; unfinished products 21107.
+Failed: 1; blocked: 0; pending: 47; limited: 0.
 
 Current activity: native tables, fields and coverage: 8 sources active; 33 queued; 1 unresolved failures. Agent review waits for a new actionable issue.
 Stop reason: none
 Repair supervisor: **held**; packets 0/40; model calls 0/40. The shared ledger has an unresolved model request; no further charge is admitted.
-Last useful progress (UTC): 2026-12-12T23:02:14.583804+00:00
-Workers: 8/8. Requested 8; effective CPUs 4.0 (no worker cap); available RAM 7553257472 bytes; unreserved working RAM 99133952 bytes; production free 132697743360 bytes.
+Last useful progress (UTC): 2026-12-12T23:02:33.486009+00:00
+Workers: 7/8. Requested 8; effective CPUs 4.0 (no worker cap); available RAM 7558041600 bytes; unreserved working RAM 114104832 bytes; production free 132452057088 bytes.
 
-Worker queue: {'mode': 'event-driven', 'queued_sources': 33, 'repair_targets': [], 'repair_running': False, 'failed_sources': [4], 'restarting_sources': [], 'stall_diagnosis_seconds': 300, 'memory_waiting_sources': [26, 27, 28, 29, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 61], 'memory': {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 7555244032, 'unreserved_bytes': 105794048, 'reserved_bytes': 6379435520, 'active_reservations': 8, 'workers_resident_bytes': 272162816, 'workers_cpu_seconds': 214.16768299999993, 'memory_yields': 0, 'operations': {'B:row-1:6e3340f8ca78920f4214e8a9c8a2e144895b752d95e62375c153524daa61c5d5': {'allowance_bytes': 794083328, 'resident_bytes': 33955840, 'peak_resident_bytes': 33955840, 'cpu_seconds': 3.85, 'pid': 953167, 'virtual_bytes': 43458560, 'processes': 1, 'memory_allowance_bytes': 794083328, 'elapsed_seconds': 7.853}, 'B:row-2:6e3340f8ca78920f4214e8a9c8a2e144895b752d95e62375c153524daa61c5d5': {'allowance_bytes': 794083328, 'resident_bytes': 34050048, 'peak_resident_bytes': 34050048, 'cpu_seconds': 4.11, 'pid': 953170, 'virtual_bytes': 43511808, 'processes': 1, 'memory_allowance_bytes': 794083328, 'elapsed_seconds': 7.648}, 'B:row-5:6e3340f8ca78920f4214e8a9c8a2e144895b752d95e62375c153524daa61c5d5': {'allowance_bytes': 794083328, 'resident_bytes': 34443264, 'peak_resident_bytes': 34443264, 'cpu_second
-Measured process resources: {'process_cpu_seconds': 228.508, 'parent_cpu_seconds': 13.74, 'process_cpu_equivalents': 4.022, 'process_resident_bytes': 344924160, 'parent_resident_bytes': 72593408, 'workers_resident_bytes': 272330752, 'effective_cpu_count': 4.0, 'scope': 'supervisor and observed owned process trees; repair tools share reserved memory admission'}
+Worker queue: {'mode': 'event-driven', 'queued_sources': 33, 'repair_targets': [], 'repair_running': False, 'failed_sources': [4], 'restarting_sources': [], 'stall_diagnosis_seconds': 300, 'memory_waiting_sources': [26, 27, 28, 29, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 61], 'memory': {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 7558750208, 'unreserved_bytes': 877006336, 'reserved_bytes': 5585785344, 'active_reservations': 7, 'workers_resident_bytes': 246218752, 'workers_cpu_seconds': 288.0800139999999, 'memory_yields': 0, 'operations': {'B:row-1:6e3340f8ca78920f4214e8a9c8a2e144895b752d95e62375c153524daa61c5d5': {'allowance_bytes': 794083328, 'resident_bytes': 33955840, 'peak_resident_bytes': 33955840, 'cpu_seconds': 12.57, 'pid': 953167, 'virtual_bytes': 43458560, 'processes': 1, 'memory_allowance_bytes': 794083328, 'elapsed_seconds': 26.769}, 'B:row-2:6e3340f8ca78920f4214e8a9c8a2e144895b752d95e62375c153524daa61c5d5': {'allowance_bytes': 794083328, 'resident_bytes': 36794368, 'peak_resident_bytes': 36794368, 'cpu_seconds': 13.64, 'pid': 953170, 'virtual_bytes': 46292992, 'processes': 1, 'memory_allowance_bytes': 794083328, 'elapsed_seconds': 26.801}, 'B:row-5:6e3340f8ca78920f4214e8a9c8a2e144895b752d95e62375c153524daa61c5d5': {'allowance_bytes': 794083328, 'resident_bytes': 37621760, 'peak_resident_bytes': 37621760, 'cpu_sec
+Measured process resources: {'process_cpu_seconds': 302.88, 'parent_cpu_seconds': 14.66, 'process_cpu_equivalents': 3.987, 'process_resident_bytes': 316694528, 'parent_resident_bytes': 70475776, 'workers_resident_bytes': 246218752, 'effective_cpu_count': 4.0, 'scope': 'supervisor and observed owned process trees; repair tools share reserved memory admission'}
 
-Memory management: source and analysis processes exit after durable writes; catalogs remain on disk. {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 7555244032, 'unreserved_bytes': 105961984, 'reserved_bytes': 6379435520, 'active_reservations': 8, 'workers_resident_bytes': 272330752, 'workers_cpu_seconds': 214.76768299999992, 'memory_yields': 0}
+Memory management: source and analysis processes exit after durable writes; catalogs remain on disk. {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 7558750208, 'unreserved_bytes': 877006336, 'reserved_bytes': 5585785344, 'active_reservations': 7, 'workers_resident_bytes': 246218752, 'workers_cpu_seconds': 288.22001399999994, 'memory_yields': 0}
 
 ## Active workers
 
 | Worker | Source | Artifact | Operation | Progress | Last progress | RAM used / reserved |
 |---|---|---|---|---|---|---|
-| B-01 | 1 Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk |  | native tables, fields and coverage | ?/?  | 8s ago | 33955840 / 794083328 bytes |
-| B-02 | 2 Census county population estimates |  | native tables, fields and coverage | ?/?  | 8s ago | 34050048 / 794083328 bytes |
-| B-05 | 5 HUD Continuum of Care boundary files | cart-2019-offset-0216.json.sidecar.json | metadata profile | 200/424 assets | 0s ago | 34443264 / 794083328 bytes |
-| B-06 | 9 CDC WONDER multiple cause of death |  | native tables, fields and coverage | ?/?  | 7s ago | 34344960 / 793650176 bytes |
-| B-07 | 18 CMS Medicare Part D prescribers | address-2017/manifest.json | metadata profile | 0/150 assets | 4s ago | 33660928 / 798691840 bytes |
-| B-03 | 21 DEA NFLIS-Drug public data |  | native tables, fields and coverage | ?/?  | 4s ago | 33927168 / 798294016 bytes |
-| B-08 | 22 DEA ARCOS retail drug summary reports |  | native tables, fields and coverage | ?/?  | 4s ago | 33890304 / 799631360 bytes |
-| B-04 | 24 CDC AtlasPlus |  | native tables, fields and coverage | ?/?  | 3s ago | 34058240 / 806918144 bytes |
+| B-01 | 1 Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk |  | native tables, fields and coverage | ?/?  | 27s ago | 33955840 / 794083328 bytes |
+| B-02 | 2 Census county population estimates |  | native tables, fields and coverage | ?/?  | 27s ago | 36794368 / 794083328 bytes |
+| B-05 | 5 HUD Continuum of Care boundary files | cart-2022-offset-0624.json | native profile | 397/424 assets | 1s ago | 37621760 / 794083328 bytes |
+| B-07 | 18 CMS Medicare Part D prescribers | address-2019/part-004.jsonl.gz | stream native structure | 425984/? decoded bytes | 2s ago | 34664448 / 798691840 bytes |
+| B-03 | 21 DEA NFLIS-Drug public data |  | native tables, fields and coverage | ?/?  | 23s ago | 34009088 / 798294016 bytes |
+| B-08 | 22 DEA ARCOS retail drug summary reports |  | native tables, fields and coverage | ?/?  | 23s ago | 35049472 / 799631360 bytes |
+| B-04 | 24 CDC AtlasPlus |  | native tables, fields and coverage | ?/?  | 22s ago | 34123776 / 806918144 bytes |
 
 ## Issues and next actions
 
@@ -46,11 +45,11 @@ Memory management: source and analysis processes exit after durable writes; cata
 | 2 | Census county population estimates | Complete with limitations | running | done | pending | 1352 | 0 | Inventory complete. |
 | 3 | OMB metropolitan and micropolitan delineation files | Complete | profiled | done | done | 34 | 65 | Native evidence complete; shared analysis pending. |
 | 4 | HUD-USPS ZIP Code Crosswalk and Census ZCTA relationship files | Complete with limitations | failed | done | pending | 118 | 0 | TypeError: unsupported operand type(s) for -: 'float' and 'NoneType' at substancenet_census_process.py:177 (execute_worker) |
-| 5 | HUD Continuum of Care boundary files | Complete with limitations | running | done | pending | 424 | 0 | Row 5: extracting retained schemas and field documentation |
+| 5 | HUD Continuum of Care boundary files | Complete with limitations | running | done | pending | 424 | 0 | Row 5: native evidence complete for 397/424 assets; examined 400 |
 | 6 | Census Gazetteer county file | Complete | profiled | done | done | 24 | 24 | Native evidence complete; shared analysis pending. |
 | 7 | NCHS Urban-Rural Classification Scheme for Counties | Complete | profiled | done | done | 9 | 30 | Native evidence complete; shared analysis pending. |
 | 8 | HIDTA county designations | Complete with limitations | profiled | done | done | 43 | 31 | Native evidence complete; shared analysis pending. |
-| 9 | CDC WONDER multiple cause of death | Complete with limitations | running | done | pending | 2275 | 0 | Inventory complete. |
+| 9 | CDC WONDER multiple cause of death | Complete with limitations | profiled | done | done | 2275 | 47 | Native evidence complete; shared analysis pending. |
 | 10 | CDC provisional county overdose counts | Complete with limitations | profiled | done | done | 9 | 30 | Native evidence complete; shared analysis pending. |
 | 11 | NCHS model-based county overdose rates | Complete with limitations | profiled | done | done | 46 | 90 | Native evidence complete; shared analysis pending. |
 | 12 | CDC provisional overdose counts by drug class | Complete | profiled | done | done | 10 | 70 | Native evidence complete; shared analysis pending. |
@@ -59,7 +58,7 @@ Memory management: source and analysis processes exit after durable writes; cata
 | 15 | CDC buprenorphine and naloxone dispensing rates | Complete with limitations | profiled | done | done | 9 | 60 | Native evidence complete; shared analysis pending. |
 | 16 | CMS Medicare Part D opioid prescribing rates by geography | Complete with limitations | profiled | done | done | 21 | 40 | Native evidence complete; shared analysis pending. |
 | 17 | CMS Medicaid opioid prescribing rates by geography | Complete with limitations | profiled | done | done | 21 | 34 | Native evidence complete; shared analysis pending. |
-| 18 | CMS Medicare Part D prescribers | Complete with limitations | running | done | pending | 150 | 0 | Row 18: extracting retained schemas and field documentation |
+| 18 | CMS Medicare Part D prescribers | Complete with limitations | running | done | pending | 150 | 0 | Reading native evidence: 425,984 decoded bytes |
 | 21 | DEA NFLIS-Drug public data | Complete with limitations | running | done | pending | 50 | 0 | Inventory complete. |
 | 22 | DEA ARCOS retail drug summary reports | Complete with limitations | running | done | pending | 237 | 0 | Inventory complete. |
 | 23 | CBP nationwide drug seizures | Complete | profiled | done | done | 19 | 23 | Native evidence complete; shared analysis pending. |
@@ -101,10 +100,10 @@ Memory management: source and analysis processes exit after durable writes; cata
 ## Publication and resources
 
 Current publication state: published.
-Last confirmed remote checkpoint before this report: 0e21bf4a11cd950c0bababf59cb670c47a4d7770 at 2026-12-12T23:02:09.425267+00:00.
+Last confirmed remote checkpoint before this report: 7c4dff6e6186ba03d1241dce2d0e52f98c588ca3 at 2026-12-12T23:02:18.083109+00:00.
 Any local checkpoint newer than that confirmation is pending until a successful push.
 Publication issue: none.
 Git authentication route: environment_credential_askpass; environment source: SUBSTANCENET_RELEASE_TOKEN; push preflight: passed.
-Profile allowance: no total cutoff. Reported profile reads: 0 bytes.
+Profile allowance: no total cutoff. Reported profile reads: 524288 bytes.
 Representation measurement allowance: {'mode': 'finite allowance will be derived from all source/schema/format/grain groups at the metadata checkpoint', 'requested_bytes': 0, 'requested_seconds': 0, 'requested_samples': 0, 'zero_means': 'automatic workload-derived allowance'}
 Routine census model calls: 0; repair model calls: 0. Run estimate: USD 0.0000. Cumulative project estimate: USD 604.2589.
