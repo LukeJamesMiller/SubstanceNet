@@ -73,6 +73,24 @@
       "sha256": "e54d0e251142d4ad21b220aecd2a75cc8d5d40f5b947c84a674ef5e37c0698af",
       "source_address": "https://opendata.fcc.gov/resource/pp56-kd4g.json"
     },
+    "fcc-whue-6pnt-api-pages-0001.tar": {
+      "asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/untagged-5079498372886fa8ea5d/fcc-whue-6pnt-api-pages-0001.tar",
+      "dataset_id": "whue-6pnt",
+      "file_bytes": 1899776000,
+      "release_asset_id": 868069235,
+      "representation": "tar bundle of unchanged gzip JSON API response pages; not a native whole CSV export",
+      "sha256": "c2265623561a000ef2b9abb8f5c813dd45265e0c7fe6acf89b4315e353551d3a",
+      "source_address": "https://opendata.fcc.gov/resource/whue-6pnt.json"
+    },
+    "fcc-whue-6pnt-api-pages-0002.tar": {
+      "asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/untagged-5079498372886fa8ea5d/fcc-whue-6pnt-api-pages-0002.tar",
+      "dataset_id": "whue-6pnt",
+      "file_bytes": 472442880,
+      "release_asset_id": 868071264,
+      "representation": "tar bundle of unchanged gzip JSON API response pages; not a native whole CSV export",
+      "sha256": "e6abbfd6ef67dbeb9c1278ebe03c13cc26999c0ec81846615410b5034f51e500",
+      "source_address": "https://opendata.fcc.gov/resource/whue-6pnt.json"
+    },
     "pq3u-a6vs.csv.gz": {
       "asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/untagged-763ae76f2560368086f9/pq3u-a6vs.csv.gz",
       "file_bytes": 481244294,
@@ -96,9 +114,12 @@
     "api-pages/kydr-hyy5/fcc-kydr-hyy5-api-pages-0001.tar.sidecar.json": "79dd22356e3c8ce921657d7e9f27e3ba1810f7a6420ae3a63f32791125a8cd98",
     "api-pages/pp56-kd4g.json": "085366706d9826e699f1c18d78cb406bb057ae0c04e6f818ead5af233ca8f24a",
     "api-pages/pp56-kd4g/fcc-pp56-kd4g-api-pages-0001.tar.sidecar.json": "2049b472704cd5237d47311d1f35e04e5c2724bbc48fd8aa0db6d7e86e20a125",
+    "api-pages/whue-6pnt.json": "cdbd94cdcfbf47603d92b7a2b100b689d661ba9e8e080ad3e418675e60be13e2",
+    "api-pages/whue-6pnt/fcc-whue-6pnt-api-pages-0001.tar.sidecar.json": "ba64ccbb0105294658d4413d83aabbab08464a5212716e9b26bb83685901c090",
+    "api-pages/whue-6pnt/fcc-whue-6pnt-api-pages-0002.tar.sidecar.json": "8d26057f3c7f74f0d3b8ea4636ba7ad043521ae68418aed2bf212e83bc7b4197",
     "native-originals/pq3u-a6vs.csv.gz.profile.json": "53837ef462e206db5d1d5f8d3832d39afe2c7cc589788ef1a2ef3cc321f1a60c",
     "native-originals/pq3u-a6vs.csv.gz.sidecar.json": "0d3a2f7871088e7e17b7a3d124e6bb8becbb53efeaf8b81fb4aabe252a2cc633",
-    "public-release-verification.json": "498584567eeceec863174db82e314e7d51fac1c6c8f05985e88f57d6c1b81985"
+    "public-release-verification.json": "612927fef23c7761959cd889fce559934837c96b40c8abd9801f495e7ed5edd0"
   },
   "snapshot": "first-2025-12",
   "snapshot_date": "2026-12-03"
