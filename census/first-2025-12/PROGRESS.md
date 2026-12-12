@@ -1,7 +1,7 @@
 # SubstanceNet census progress
 
-Updated (UTC): 2026-12-12T18:46:54.590585+00:00
-State: **running**. Stage: **C — relationships and metadata checkpoint**.
+Updated (UTC): 2026-12-12T18:47:53.058938+00:00
+State: **running**. Stage: **D — source contributions**.
 Snapshot: first-2025-12. Run: 20261212T184143Z-census-1f19819f.
 
 Sources fully assessed: **0/55**. Inventoried: 55/55. Data-bearing sources profiled: 54/54.
@@ -9,17 +9,17 @@ Artifacts inventoried: 66605/66605.
 Tables described: 7663; schemas: 234; field definitions: 9452; finished stages: 3/6.
 Failed: 0; blocked: 0; pending: 55; limited: 0.
 
-Current activity: Building conditional relationships and publishing the metadata catalog
+Current activity: Assessing source contribution and recorded coverage
 Stop reason: none
 Repair supervisor: **resolved**; packets 1/3; model calls 10/40. Repaired stage B completed for all 4 retried sources.
-Last useful progress (UTC): 2026-12-12T18:46:06.103533+00:00
+Last useful progress (UTC): 2026-12-12T18:47:53.050375+00:00
 Workers: 0/4. Requested 8; CPU limit 4; RAM admission 12; available RAM 5719560192 bytes; production free 136743776256 bytes.
 
 ## Active workers
 
 | Worker | Source | Artifact | Operation | Progress |
 |---|---|---|---|---|
-| — | — | — | Building conditional relationships and publishing the metadata catalog | — |
+| — | — | — | Assessing source contribution and recorded coverage | — |
 
 ## Issues and next actions
 
@@ -29,7 +29,7 @@ No active execution issues. Source limitations are retained in the source table 
 
 | Row | Source | Collection state | Census state | Inventory | Profile | Artifacts | Fields | Current work / limitation |
 |---:|---|---|---|---|---|---:|---:|---|
-| 1 | Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk | Complete with limitations | profiled | done | done | 66 | 82 | Native profile complete; shared analysis pending. |
+| 1 | Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk | Complete with limitations | profiled | done | done | 66 | 82 | Assessing source contribution and recorded coverage |
 | 2 | Census county population estimates | Complete with limitations | profiled | done | done | 1352 | 1768 | Native profile complete; shared analysis pending. |
 | 3 | OMB metropolitan and micropolitan delineation files | Complete | profiled | done | done | 34 | 35 | Native profile complete; shared analysis pending. |
 | 4 | HUD-USPS ZIP Code Crosswalk and Census ZCTA relationship files | Complete with limitations | profiled | done | done | 118 | 97 | Native profile complete; shared analysis pending. |
@@ -88,7 +88,7 @@ No active execution issues. Source limitations are retained in the source table 
 ## Publication and resources
 
 Current publication state: published.
-Last confirmed remote checkpoint before this report: 8cbfb5e6f7f9e9ba5204f6f19229f039fa8dc610 at 2026-12-12T18:46:14.446245+00:00.
+Last confirmed remote checkpoint before this report: 1e2374976f8cdc314691dffa905bfbb48e2d4bfa at 2026-12-12T18:47:49.419084+00:00.
 Any local checkpoint newer than that confirmation is pending until a successful push.
 Publication issue: none.
 Git authentication route: environment_credential_askpass; environment source: SUBSTANCENET_RELEASE_TOKEN; push preflight: passed.

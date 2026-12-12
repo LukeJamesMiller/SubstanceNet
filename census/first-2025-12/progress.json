@@ -3,13 +3,13 @@
   "run_id": "20261212T184143Z-census-1f19819f",
   "snapshot": "first-2025-12",
   "state": "running",
-  "stage": "C",
-  "stage_name": "relationships and metadata checkpoint",
+  "stage": "D",
+  "stage_name": "source contributions",
   "started_utc": "2026-12-12T18:41:43.881851+00:00",
-  "updated_utc": "2026-12-12T18:46:54.590585+00:00",
-  "last_progress_utc": "2026-12-12T18:46:06.103533+00:00",
+  "updated_utc": "2026-12-12T18:47:53.058938+00:00",
+  "last_progress_utc": "2026-12-12T18:47:53.050375+00:00",
   "input_revision": "4fc09ddef7a693a4480c91a5747d6f4d13827484",
-  "checkpoint_sequence": 162,
+  "checkpoint_sequence": 166,
   "collection_closed": true,
   "collection_counts": {
     "selected": 55,
@@ -52,7 +52,7 @@
       "state": "profiled",
       "inventory_complete": true,
       "profile_complete": true,
-      "message": "Native profile complete; shared analysis pending.",
+      "message": "Assessing source contribution and recorded coverage",
       "assets_total": 66,
       "products_total": 10,
       "issue_count": 4,
@@ -981,7 +981,7 @@
     }
   ],
   "workers": [],
-  "activity": "Building conditional relationships and publishing the metadata catalog",
+  "activity": "Assessing source contribution and recorded coverage",
   "stop_reason": null,
   "previous_checkpoint": {
     "run_id": "20261212T173856Z-census-103aebb8",
@@ -1057,13 +1057,13 @@
   "source_limitation_count": 30929,
   "publication": {
     "state": "published",
-    "commit": "8cbfb5e6f7f9e9ba5204f6f19229f039fa8dc610",
-    "time": "2026-12-12T18:46:14.446245+00:00",
+    "commit": "1e2374976f8cdc314691dffa905bfbb48e2d4bfa",
+    "time": "2026-12-12T18:47:49.419084+00:00",
     "last_confirmed": {
       "state": "published",
-      "commit": "8cbfb5e6f7f9e9ba5204f6f19229f039fa8dc610",
-      "time": "2026-12-12T18:46:14.446245+00:00",
-      "checkpoint_sequence": 158
+      "commit": "1e2374976f8cdc314691dffa905bfbb48e2d4bfa",
+      "time": "2026-12-12T18:47:49.419084+00:00",
+      "checkpoint_sequence": 162
     }
   },
   "authentication": {
