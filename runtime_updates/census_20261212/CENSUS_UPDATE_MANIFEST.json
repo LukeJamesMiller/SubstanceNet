@@ -5,17 +5,22 @@
       "mode": 420,
       "sha256": "18d9bb7b5e48e5e6f5e8f2410237784376065279160315a7b90d903d8fa0a8d8"
     },
-    "substancenet_census_inventory.py": {
-      "bytes": 92892,
+    "substancenet_census_auth.py": {
+      "bytes": 8531,
       "mode": 420,
-      "sha256": "5f0950be2468a834506c54221d7845cc2136a184bbfe858f999df57720be42c7"
+      "sha256": "bc0563ef18539ba74902e2aec93370cbd3345333fd666d4deba2d905f3d90c7b"
+    },
+    "substancenet_census_inventory.py": {
+      "bytes": 95207,
+      "mode": 420,
+      "sha256": "e5e9650e7ec15839034f2ae02411155403db01f017d5b6962ebb2a30f5371aa6"
     },
     "substancenet_execution_census.py": {
-      "bytes": 59764,
+      "bytes": 64702,
       "mode": 493,
-      "sha256": "e9cf8e86055f6fb37d9e733a61e94e6725a2485dd39949f3ad8086062f0f1431"
+      "sha256": "fbd3be3b59467acb8dfe3bb47f148032c9bbf73d54431031cb65cf65c7c85024"
     }
   },
   "requires_runtime": "2026-12-execution-13",
-  "version": "2026-12-census-1"
+  "version": "2026-12-census-2"
 }

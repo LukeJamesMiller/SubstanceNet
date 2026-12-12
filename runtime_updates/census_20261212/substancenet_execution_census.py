@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from contextlib import nullcontext
 import copy
 from datetime import datetime, timezone
 import fcntl
@@ -24,13 +25,18 @@ import traceback
 import uuid
 
 from substancenet_execution_publication import GitPublication
+from substancenet_census_auth import census_git_authentication
 from substancenet_execution_state import (
     EventLog, atomic_json, canonical_repository_identity, read_spending, redact,
     state_path, utc_now,
 )
 from substancenet_worker_capacity import probe_capacity
 
-VERSION = "2026-12-census-1"
+VERSION = "2026-12-census-2"
+# This repair preserves the source-record format and successful profiling
+# semantics. Failed work has no completed receipt; compatible successes reuse
+# their original signature instead of restarting after a runtime version bump.
+SOURCE_CHECKPOINT_VERSION = "2026-12-census-1"
 STAGES = {
     "A": "acquisition inventory",
     "B": "native tables, fields and coverage",
@@ -208,6 +214,16 @@ def print_census_status(value, json_console=False):
         )
     if report.get("activity"):
         lines.append("Activity: " + str(report["activity"]))
+    if report.get("stop_reason"):
+        lines.append("Stop reason: " + str(report["stop_reason"].get("message", report["stop_reason"])))
+    retained = report.get("previous_checkpoint", {})
+    if not total and retained:
+        counts_before = retained.get("counters") or {}
+        lines.append(
+            "Retained prior checkpoint (awaiting input validation): "
+            f"{counts_before.get('sources_inventoried', 0)}/{counts_before.get('sources_total', '?')} inventoried; "
+            f"{counts_before.get('sources_profiled', 0)}/{counts_before.get('data_sources_total', '?')} profiled."
+        )
     if capacity.get("reason"):
         lines.append("Capacity: " + capacity["reason"])
     active_issues = report.get("active_issues", [])
@@ -268,6 +284,8 @@ class CensusRun:
         self.output.mkdir(parents=True, exist_ok=True)
         self.logger = EventLog(self.control / f"{self.run_id}.jsonl", args.console_format == "json")
         self.stop_event = threading.Event()
+        self.stop_reason = None
+        self.stop_reason_logged = False
         self.monitor_done = threading.Event()
         self.publish_requested = threading.Event()
         self.publication_done = threading.Event()
@@ -276,6 +294,10 @@ class CensusRun:
         self.publication_lock = threading.RLock()
         self.publisher = GitPublication(self.repository, state_directory, self.logger, enabled=not args.no_publish, publish_every=1)
         previous = load_json(self.control / "latest.json", {})
+        self.previous_checkpoint = ({key: previous.get(key) for key in ("run_id", "updated_utc", "state", "counters")}
+                                    if previous.get("snapshot") == args.snapshot else {})
+        if not (self.previous_checkpoint.get("counters") or {}).get("sources_total"):
+            self.previous_checkpoint = previous.get("previous_checkpoint", self.previous_checkpoint)
         prior_publication = previous.get("publication", {}) if previous.get("snapshot") == args.snapshot else {}
         prior_confirmed = prior_publication.get("last_confirmed", {})
         if not prior_confirmed and prior_publication.get("state") == "published":
@@ -311,14 +333,31 @@ class CensusRun:
             "profile_read_limit_bytes": self.profile_budget.limit,
             "probe_read_limit_bytes": int(args.probe_read_mib * 1024 ** 2),
             "probe_seconds": args.probe_minutes * 60, "maximum_probes": args.max_probes,
-            "maximum_workers": args.max_workers, "batches": args.batches,
+            "maximum_workers": args.max_workers, "batches": args.batches, "minutes": args.minutes,
         }
 
+    def request_stop(self, kind, message, **details):
+        # Signal handlers call this method; defer filesystem and log writes to
+        # ordinary worker/heartbeat execution in cancelled().
+        if self.stop_reason is None:
+            self.stop_reason = {"kind": kind, "message": message, "requested_utc": utc_now(), **details}
+        self.stop_event.set()
+
     def cancelled(self):
-        if (self.control / "stop.json").exists() or (self.execution / "stop.json").exists():
-            self.stop_event.set()
+        for path in (self.control / "stop.json", self.execution / "stop.json"):
+            if path.exists():
+                self.request_stop("stop_file", "A saved stop request was received: " + str(path), path=str(path))
+                break
         if self.deadline and time.monotonic() >= self.deadline:
-            self.stop_event.set()
+            self.request_stop("deadline", f"Configured run limit reached: {self.args.minutes:g} minutes.",
+                              minutes=self.args.minutes, elapsed_seconds=round(time.time() - self.started_epoch, 3))
+        if self.stop_event.is_set():
+            self.request_stop("unspecified", "The run received a stop request.")
+            with self.record_lock:
+                should_log = not self.stop_reason_logged
+                self.stop_reason_logged = True
+            if should_log:
+                self.logger("census_stop_requested", **self.stop_reason)
         return self.stop_event.is_set()
 
     def mark_progress(self, message, **details):
@@ -382,6 +421,7 @@ class CensusRun:
                 "stages_finished": list(self.stages_finished), "counters": self.counters(),
                 "sources": copy.deepcopy(list(self.sources.values())),
                 "workers": copy.deepcopy(list(self.workers.values())), "activity": self.activity,
+                "stop_reason": copy.deepcopy(self.stop_reason), "previous_checkpoint": self.previous_checkpoint,
                 "capacity": copy.deepcopy(self.capacity), "profile_budget": self.profile_budget.snapshot(),
                 "probe_allowance": {"limit_bytes": self.configuration["probe_read_limit_bytes"],
                                     "seconds": self.configuration["probe_seconds"], "max_samples": self.args.max_probes},
@@ -442,6 +482,10 @@ class CensusRun:
             f"field definitions: {counts['fields_described']}; finished stages: {len(self.stages_finished)}/6.",
             f"Failed: {counts['failed']}; blocked: {counts['blocked']}; pending: {counts['pending']}; limited: {counts['limited']}.", "",
             "Current activity: " + markdown_value(report["activity"], 1000),
+            "Stop reason: " + markdown_value((report.get("stop_reason") or {}).get("message", "none"), 1000),
+            *(["Retained previous checkpoint (awaiting input validation): " + markdown_value(
+                report.get("previous_checkpoint", {}).get("counters", {}), 1000)]
+              if not counts["sources_total"] and report.get("previous_checkpoint") else []),
             "Last useful progress (UTC): " + str(report["last_progress_utc"]),
             f"Workers: {len(report['workers'])}/{report['capacity'].get('admitted_workers', 0)}. "
             + str(report["capacity"].get("reason", "")), "",
@@ -525,9 +569,11 @@ class CensusRun:
             self.public_paths.update({"STATUS.md", f"{relative}/PROGRESS.md", f"{relative}/progress.json"})
             if progress_path.exists():
                 self.public_paths.add("collection_records/PROGRESS.md")
-        if not (self.output / "REPORT.md").exists():
+        report_path = self.output / "REPORT.md"
+        placeholder = "The census is running. This file will be replaced by the completed findings."
+        if not report_path.exists() or placeholder in report_path.read_text(encoding="utf-8")[:300]:
             write_text(self.output / "REPORT.md", "# SubstanceNet census\n\n"
-                       "The census is running. This file will be replaced by the completed findings.\n\n"
+                       "Census findings are not complete. Current execution and publication state are recorded in the progress report.\n\n"
                        "[Current work, progress and issues](PROGRESS.md).\n")
             with self.record_lock:
                 self.public_paths.add(f"{relative}/REPORT.md")
@@ -615,7 +661,7 @@ class CensusRun:
             self.source_tree_ids[row] = tree.stdout.strip() if tree.returncode == 0 else None
         profile_keys = ("sample_rows", "sample_bytes", "metadata_max_bytes", "profile_read_limit_bytes")
         relevant_configuration = {key: self.configuration[key] for key in profile_keys} if stage == "B" else {}
-        identity = {"version": VERSION, "snapshot": self.args.snapshot, "source": source, "stage": stage,
+        identity = {"version": SOURCE_CHECKPOINT_VERSION, "snapshot": self.args.snapshot, "source": source, "stage": stage,
                     "manifest_metadata_sha256": digest, "registered_source_tree": self.source_tree_ids[row],
                     "configuration": relevant_configuration}
         return hashlib.sha256(json.dumps(identity, sort_keys=True, default=str).encode()).hexdigest()
@@ -837,6 +883,15 @@ class CensusRun:
         try:
             if not self.args.no_publish:
                 self.publisher.synchronize()
+                try:
+                    self.publisher.git("push", "--dry-run", "origin", "HEAD:main", timeout=120)
+                except Exception as error:
+                    raise RuntimeError(
+                        "Git publication check failed before census work. Use the existing authenticated Git setup "
+                        "or export the existing repository token as SUBSTANCENET_RELEASE_TOKEN, GITHUB_TOKEN, GH_TOKEN or GITHUB_API_TOKEN. "
+                        "No credential values need to be printed or pasted. " + str(error)
+                    ) from error
+                self.checks_performed.append("Git publication authentication and dry-run push passed before census work.")
             self.input_revision = current_revision(self.repository)
             self.collection = load_json(self.repository / "collection_records/execution/collection-closeout.json", {})
             if not self.collection.get("collection_closed") or self.collection.get("remaining_rows"):
@@ -933,8 +988,8 @@ class CensusRun:
                 self.activity = ("Census findings and catalogs are complete; final publication status is shown below."
                                  if self.state in TERMINAL else
                                  "Partial census findings are retained; unresolved source failures remain listed below.")
-        except InterruptedError:
-            self.stop_event.set()
+        except InterruptedError as error:
+            self.request_stop("interrupted_error", f"Census interrupted: {type(error).__name__}: {error}")
         except Exception as error:
             self.state = "failed"
             self.activity = "Census execution failed; saved findings and checkpoints are retained."
@@ -947,7 +1002,7 @@ class CensusRun:
         finally:
             if self.cancelled():
                 self.state = "paused"
-                self.activity = "Stopped; resume with the same census command. Completed work is preserved."
+                self.activity = "Stopped: " + self.stop_reason["message"] + " Resume with the same census command; completed work is preserved."
             self.publication_done.set()
             self.publish_requested.set()
             if publication_thread:
@@ -956,8 +1011,13 @@ class CensusRun:
             self.write_run_report()
             published = self.publish(final=True)
             if not published and not self.args.no_publish:
-                self.state = "publication_failed"
-                self.activity = "Results are retained locally. Resume the same command to retry final publication."
+                if self.state in TERMINAL:
+                    self.state = "publication_failed"
+                    self.activity = "Census analysis is complete locally; resume the same command to retry final publication."
+                else:
+                    # Preserve the execution outcome. A failed push does not
+                    # mean unfinished census work only needs publication.
+                    self.activity += " GitHub publication is also pending; resume the same command after correcting its recorded issue."
             elif self.state in TERMINAL and not self.args.no_publish:
                 self.activity = "Census complete; the final report and catalog checkpoint are confirmed on GitHub."
             self.write_local()
@@ -1011,10 +1071,15 @@ def main(argv=None):
         args.production_root.mkdir(parents=True, exist_ok=True)
         (directory / "census/stop.json").unlink(missing_ok=True)
         (directory / "execution/stop.json").unlink(missing_ok=True)
-        run = CensusRun(args, directory, identity)
-        for signum in (signal.SIGINT, signal.SIGTERM):
-            handlers[signum] = signal.signal(signum, lambda *_: run.stop_event.set())
-        return run.execute()
+        authentication_context = (nullcontext({"mode": "local_only"}) if args.no_publish
+                                  else census_git_authentication(args.repo, directory))
+        with authentication_context as authentication:
+            run = CensusRun(args, directory, identity)
+            run.logger("census_git_authentication", message="Git authentication configured.", **authentication)
+            for signum in (signal.SIGINT, signal.SIGTERM):
+                handlers[signum] = signal.signal(signum, lambda received, _frame: run.request_stop(
+                    "signal", "Received " + signal.Signals(received).name + ".", signal=signal.Signals(received).name))
+            return run.execute()
     except Exception as error:
         print(redact(f"Census launch failed: {type(error).__name__}: {error}"), file=sys.stderr, flush=True)
         return 1

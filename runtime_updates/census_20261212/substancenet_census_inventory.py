@@ -35,6 +35,7 @@ import zipfile
 VERSION = "2026-12-census-inventory-1"
 _PRODUCTION_CACHE = {}
 _PRODUCTION_LOCK = threading.Lock()
+_CSV_FIELD_LIMIT_LOCK = threading.Lock()
 _SHA256 = re.compile(r"^[0-9a-fA-F]{64}$")
 _YEAR = re.compile(r"(?<![0-9])((?:19|20)[0-9]{2})(?:(?:thru|[-_])((?:19|20)[0-9]{2}))?(?![0-9])")
 _ROW = re.compile(r"(?:^|[/_-])row[-_]?0*([1-9][0-9]?)(?:[/_.-]|$)", re.I)
@@ -280,14 +281,28 @@ def _production_index(production_root, emit, cancelled):
         if key in _PRODUCTION_CACHE:
             return _PRODUCTION_CACHE[key]
         by_name, by_row, unassigned, errors = defaultdict(list), defaultdict(list), [], []
+        excluded_directories = []
         count, physical_bytes = 0, 0
         root = Path(key)
         if root.exists():
+            root_is_mount = os.path.ismount(root)
             def scan_error(error):
                 errors.append({"path": getattr(error, "filename", key), "error": str(error)})
             last_emit = time.monotonic()
             for directory, subdirectories, filenames in os.walk(root, followlinks=False, onerror=scan_error):
                 _check(cancelled)
+                if root_is_mount and Path(directory) == root and "lost+found" in subdirectories:
+                    # The filesystem recovery directory belongs to the mounted
+                    # filesystem, not the acquired dataset. Do not descend or
+                    # change its permissions. A same-named nested data directory
+                    # and every other permission failure remain in scope.
+                    subdirectories.remove("lost+found")
+                    exclusion = {"path": str(root / "lost+found"), "kind": "filesystem_service_directory",
+                                 "reason": "Filesystem recovery directory directly under the production mount root; outside the SubstanceNet file inventory",
+                                 "recorded_utc": _now()}
+                    excluded_directories.append(exclusion)
+                    _emit(emit, "Excluded production mount filesystem service directory: " + exclusion["path"],
+                          operation="inventory", excluded_directory=exclusion["path"], exclusion_reason=exclusion["reason"])
                 subdirectories[:] = [name for name in subdirectories if name not in {".git", ".venv", "venv", "node_modules", "__pycache__", ".cache", "census"} and not name.startswith("census-")]
                 for name in filenames:
                     path = Path(directory) / name
@@ -312,6 +327,7 @@ def _production_index(production_root, emit, cancelled):
                               total=None, unit="files", bytes=physical_bytes)
                         last_emit = time.monotonic()
         result = {"by_name": dict(by_name), "by_row": dict(by_row), "unassigned": unassigned, "errors": errors,
+                  "excluded_directories": excluded_directories,
                   "files": count, "logical_file_bytes": physical_bytes, "root": key, "measured_utc": _now()}
         _PRODUCTION_CACHE[key] = result
         return result
@@ -627,7 +643,7 @@ def inventory_source(repository, snapshot, source, production_root, workspace, e
         result["unassigned_production_assets"] = [{"path": item["path"], "size_bytes": item["size_bytes"], "size_evidence": "Measured",
                                                     "device": item["device"], "inode": item["inode"], "source_row": None,
                                                     "reason": "Source ownership not established by path or registered staging provenance"} for item in production["unassigned"] if item["path"] not in matched_production]
-        result["production_inventory_summary"] = {key: production[key] for key in ("root", "files", "logical_file_bytes", "measured_utc", "errors")}
+        result["production_inventory_summary"] = {key: production[key] for key in ("root", "files", "logical_file_bytes", "measured_utc", "errors", "excluded_directories")}
         for error in production["errors"]:
             result["issues"].append(_issue(row, "execution", f"Production inventory: {error['error']}", [error["path"]], "Restore access and resume the filesystem inventory.", "error"))
     result["assets"] = sorted(assets.values(), key=lambda value: value["path"])
@@ -810,6 +826,19 @@ def _decode(payload):
         return payload.decode("latin-1"), "latin-1 (reversible fallback; publisher encoding unverified)"
 
 
+def _ensure_csv_field_limit(text_characters):
+    """Permit a field as large as the text already admitted by the byte budget.
+
+    csv's field limit is process-wide. Increase it monotonically so concurrent
+    small-file readers cannot restore the 128 KiB default during a GIS read.
+    This does not increase acquisition, decompression, or sample allowances.
+    """
+    required = max(1, int(text_characters))
+    with _CSV_FIELD_LIMIT_LOCK:
+        if csv.field_size_limit() < required:
+            csv.field_size_limit(required)
+
+
 def _field_samples(fields, rows):
     summaries = []
     for index, field in enumerate(fields):
@@ -829,11 +858,13 @@ def _text_table(path, asset, options, budget):
     limit = int(options.get("sample_bytes", 2 * 1024 ** 2))
     payload, complete, read_bytes = _payload_bytes(path, limit, budget)
     text, encoding = _decode(payload)
+    partial_record_omitted = False
     if not complete and not text.endswith(("\n", "\r")):
         boundary = max(text.rfind("\n"), text.rfind("\r"))
         if boundary < 0:
             raise MetadataLimit("Native header/first record exceeds the bounded prefix; use its retained schema or a targeted larger header read")
         text = text[:boundary + 1]
+        partial_record_omitted = True
     lower = asset["format"].lower()
     sample_rows = max(1, int(options.get("sample_rows", 1000)))
     rows, headers, exhausted, total_records = [], None, False, 0
@@ -875,6 +906,7 @@ def _text_table(path, asset, options, budget):
             except csv.Error:
                 raise MetadataLimit("Text is not established as delimited; preserve its native reader/layout instead of guessing fixed-width fields")
         stream = io.StringIO(text)
+        _ensure_csv_field_limit(len(text))
         reader = csv.reader(stream, delimiter=delimiter, strict=True)
         try:
             for values in reader:
@@ -902,6 +934,7 @@ def _text_table(path, asset, options, budget):
             # Only a byte-boundary truncation may end an otherwise readable
             # sample inside a quoted field. No complete-file error is hidden.
             exhausted = False
+            partial_record_omitted = True
     if not headers:
         raise ValueError("No native header was available in the bounded input")
     if len(set(headers)) != len(headers):
@@ -911,6 +944,8 @@ def _text_table(path, asset, options, budget):
     return {"fields": fields, "row_count": total_records if exhausted else None, "evidence_class": "Measured",
             "sampling": {"rows": len(rows), "decoded_bytes_read": read_bytes, "complete_object": exhausted, "encoding": encoding,
                          "complete_field_statistics": exhausted and total_records == len(rows),
+                         "partial_record_omitted": partial_record_omitted,
+                         "boundary_note": "The bounded prefix ends before a complete record; the unfinished record was omitted and no full row count was inferred" if partial_record_omitted else None,
                          "scope": "entire object" if exhausted and total_records == len(rows) else "bounded prefix field statistics; complete byte-bounded record count" if exhausted else "bounded prefix", "fields": _field_samples(fields, rows)}, "bytes_read": read_bytes}
 
 
@@ -1082,6 +1117,7 @@ def _archive_profile(path, asset, options, budget, cancelled):
                     if boundary < 0:
                         continue
                     text = text[:boundary + 1]
+                _ensure_csv_field_limit(len(text))
                 reader = csv.reader(io.StringIO(text), delimiter="\t" if member_format == "tsv" else ",", strict=True)
                 fields, sampled, exhausted = None, 0, False
                 try:
