@@ -3,12 +3,12 @@
 <!-- substancenet-census:start -->
 ## Current census
 
-Updated (UTC): 2026-12-12T17:41:06.593505+00:00
-State: **running**. Stage: **B — native tables, fields and coverage**.
+Updated (UTC): 2026-12-12T17:41:14.659577+00:00
+State: **paused**. Stage: **B — native tables, fields and coverage**.
 Sources assessed: **0/55**; inventoried: 54/55; data-bearing sources profiled: 8/54.
 Failed: 2; blocked: 0; finished stages: 0/6.
-Current work: Starting native tables, fields and coverage for 54 sources.
-Active workers: 4/4. Last useful progress: 2026-12-12T17:41:05.016845+00:00.
+Current work: Stopped; resume with the same census command. Completed work is preserved.
+Active workers: 0/4. Last useful progress: 2026-12-12T17:41:12.560685+00:00.
 GitHub: pending; last confirmed checkpoint before this report: none at none.
 [Current work, every source and issues](census/first-2025-12/PROGRESS.md) · [Census report](census/first-2025-12/REPORT.md) · [Machine-readable progress](census/first-2025-12/progress.json)
 Collection remains closed; its recorded dispositions below are unchanged.
