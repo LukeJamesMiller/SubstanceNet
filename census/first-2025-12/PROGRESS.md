@@ -1,39 +1,36 @@
 # SubstanceNet census progress
 
-Updated (UTC): 2026-12-12T18:46:02.372651+00:00
-State: **running**. Stage: **B — native tables, fields and coverage**.
+Updated (UTC): 2026-12-12T18:46:10.990506+00:00
+State: **running**. Stage: **C — relationships and metadata checkpoint**.
 Snapshot: first-2025-12. Run: 20261212T184143Z-census-1f19819f.
 
-Sources fully assessed: **0/55**. Inventoried: 55/55. Data-bearing sources profiled: 50/54.
+Sources fully assessed: **0/55**. Inventoried: 55/55. Data-bearing sources profiled: 54/54.
 Artifacts inventoried: 66605/66605.
-Tables described: 6659; schemas: 137; field definitions: 7386; finished stages: 1/6.
-Failed: 4; blocked: 0; pending: 51; limited: 0.
+Tables described: 7663; schemas: 234; field definitions: 9452; finished stages: 2/6.
+Failed: 0; blocked: 0; pending: 55; limited: 0.
 
-Current activity: Retrying 4 sources with the tested census repair.
+Current activity: Building conditional relationships and publishing the metadata catalog
 Stop reason: none
-Repair supervisor: **activated**; packets 1/3; model calls 10/40. Tested reader correction committed and activated; retrying stage B for source rows 1, 2, 28, 54.
-Last useful progress (UTC): 2026-12-12T18:46:02.367610+00:00
-Workers: 0/4. Requested 8; CPU limit 4; RAM admission 13; available RAM 6302101504 bytes; production free 137645080576 bytes.
+Repair supervisor: **resolved**; packets 1/3; model calls 10/40. Repaired stage B completed for all 4 retried sources.
+Last useful progress (UTC): 2026-12-12T18:46:06.103533+00:00
+Workers: 0/4. Requested 8; CPU limit 4; RAM admission 12; available RAM 5719560192 bytes; production free 136743776256 bytes.
 
 ## Active workers
 
 | Worker | Source | Artifact | Operation | Progress |
 |---|---|---|---|---|
-| — | — | — | Retrying 4 sources with the tested census repair. | — |
+| — | — | — | Building conditional relationships and publishing the metadata catalog | — |
 
 ## Issues and next actions
 
-- **census-0001**: RuntimeError: ValueError: Delimited row 182 has 1 fields; header has 13 at substancenet_census_inventory.py:923 (_text_table) \| affected evidence: snapshots/first-2025-12/row_01/ct_cou_to_cousub_crosswalk.txt at substancenet_execution_census.py:789 (source_worker) Next: The repair supervisor will assess this failure after the current source pass; independent work continues.
-- **census-0002**: RuntimeError: ValueError: Delimited row 2 has 55 fields; header has 56 at substancenet_census_inventory.py:923 (_text_table) \| affected evidence: snapshots/first-2025-12/row_28/2025-11-16-sites.csv.gz; ValueError: Delimited row 2 has 55 fields; header has 56 at substancenet_census_inventory.py:923 (_text_table) \| affected evidence: snapshots/first-2025-12/row_28/Health_Center_Service_Delivery_and_LookAlike_Sites.csv at substancenet_execution_census.py:789 (source_worker) Next: The repair supervisor will assess this failure after the current source pass; independent work continues.
-- **census-0003**: RuntimeError: ValueError: Native header contains duplicate field names; preserve positions and resolve before assigning identifiers at substancenet_census_inventory.py:941 (_text_table) \| affected evidence: snapshots/first-2025-12/row_54/county_adjacency2010.txt at substancenet_execution_census.py:789 (source_worker) Next: The repair supervisor will assess this failure after the current source pass; independent work continues.
-- **census-0004**: RuntimeError: ValueError: Archive member row width differs from its header: PEP_2015_PEPANNCHG.ST05_metadata.csv:6 at substancenet_census_inventory.py:1133 (_archive_profile) \| affected evidence: snapshots/first-2025-12/row_02/PEP_2015_PEPANNCHG.ST05.zip; ValueError: Archive member row width differs from its header: PEP_2015_PEPCUMCHG.ST05_metadata.csv:6 at substancenet_census_inventory.py:1133 (_archive_profile) \| affected evidence: snapshots/first-2025-12/row_02/PEP_2015_PEPCUMCHG.ST05.zip; ValueError: Archive member row width differs from its header: PEP_2016_PEPANNCHG.ST05_metadata.csv:6 at substancenet_census_inventory.py:1133 (_archive_profile) \| affected evidence: snapshots/first-2025-12/row_02/PEP_2016_PEPANNCHG.ST05.zip at substancenet_execution_census.py:789 (source_worker) Next: The repair supervisor will assess this failure after the current source pass; independent work continues.
+No active execution issues. Source limitations are retained in the source table and catalogs.
 
 ## Whole-source progress
 
 | Row | Source | Collection state | Census state | Inventory | Profile | Artifacts | Fields | Current work / limitation |
 |---:|---|---|---|---|---|---:|---:|---|
-| 1 | Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk | Complete with limitations | failed | done | pending | 66 | 0 | RuntimeError: ValueError: Delimited row 182 has 1 fields; header has 13 at substancenet_census_inventory.py:923 (_text_table) \| affected evidence: snapshots/first-2025-12/row_01/ct_cou_to_cousub_crosswalk.txt at substancenet_execution_census.py:789 (source_worker) |
-| 2 | Census county population estimates | Complete with limitations | failed | done | pending | 1352 | 0 | RuntimeError: ValueError: Archive member row width differs from its header: PEP_2015_PEPANNCHG.ST05_metadata.csv:6 at substancenet_census_inventory.py:1133 (_archive_profile) \| affected evidence: snapshots/first-2025-12/row_02/PEP_2015_PEPANNCHG.ST05.zip; ValueError: Archive member row width differs from its header: PEP_2015_PEPCUMCHG.ST05_metadata.csv:6 at substancenet_census_inventory.py:1133 (_archive_profile) \| affected evidence: snapshots/first-2025-12/row_02/PEP_2015_PEPCUMCHG.ST05.zip;  |
+| 1 | Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk | Complete with limitations | profiled | done | done | 66 | 82 | Native profile complete; shared analysis pending. |
+| 2 | Census county population estimates | Complete with limitations | profiled | done | done | 1352 | 1768 | Native profile complete; shared analysis pending. |
 | 3 | OMB metropolitan and micropolitan delineation files | Complete | profiled | done | done | 34 | 35 | Native profile complete; shared analysis pending. |
 | 4 | HUD-USPS ZIP Code Crosswalk and Census ZCTA relationship files | Complete with limitations | profiled | done | done | 118 | 97 | Native profile complete; shared analysis pending. |
 | 5 | HUD Continuum of Care boundary files | Complete with limitations | profiled | done | done | 424 | 73 | Native profile complete; shared analysis pending. |
@@ -56,7 +53,7 @@ Workers: 0/4. Requested 8; CPU limit 4; RAM admission 13; available RAM 63021015
 | 24 | CDC AtlasPlus | Complete with limitations | profiled | done | done | 25 | 0 | Native profile complete; shared analysis pending. |
 | 26 | CMS NPPES provider registry | Excluded from first version | profiled | done | done | 266 | 0 | Native profile complete; shared analysis pending. |
 | 27 | HRSA shortage area designations | Complete with limitations | profiled | done | done | 101 | 20 | Native profile complete; shared analysis pending. |
-| 28 | HRSA health center sites | Complete with limitations | failed | done | pending | 34 | 0 | RuntimeError: ValueError: Delimited row 2 has 55 fields; header has 56 at substancenet_census_inventory.py:923 (_text_table) \| affected evidence: snapshots/first-2025-12/row_28/2025-11-16-sites.csv.gz; ValueError: Delimited row 2 has 55 fields; header has 56 at substancenet_census_inventory.py:923 (_text_table) \| affected evidence: snapshots/first-2025-12/row_28/Health_Center_Service_Delivery_and_LookAlike_Sites.csv at substancenet_execution_census.py:789 (source_worker) |
+| 28 | HRSA health center sites | Complete with limitations | profiled | done | done | 34 | 197 | Native profile complete; shared analysis pending. |
 | 29 | CMS Provider of Services file | Complete with limitations | profiled | done | done | 991 | 1402 | Native profile complete; shared analysis pending. |
 | 32 | CDC PLACES | Complete | profiled | done | done | 30 | 35 | Native profile complete; shared analysis pending. |
 | 33 | Census Small Area Health Insurance Estimates | Complete with limitations | profiled | done | done | 85 | 37 | Native profile complete; shared analysis pending. |
@@ -80,7 +77,7 @@ Workers: 0/4. Requested 8; CPU limit 4; RAM admission 13; available RAM 63021015
 | 51 | MIT Election Lab county presidential returns | Complete | profiled | done | done | 9 | 0 | Native profile complete; shared analysis pending. |
 | 52 | Joint Economic Committee social capital index | Complete | profiled | done | done | 6 | 0 | Native profile complete; shared analysis pending. |
 | 53 | Opportunity Insights Social Capital Atlas | Complete | profiled | done | done | 10 | 0 | Native profile complete; shared analysis pending. |
-| 54 | Census county adjacency file | Complete | failed | done | pending | 15 | 0 | RuntimeError: ValueError: Native header contains duplicate field names; preserve positions and resolve before assigning identifiers at substancenet_census_inventory.py:941 (_text_table) \| affected evidence: snapshots/first-2025-12/row_54/county_adjacency2010.txt at substancenet_execution_census.py:789 (source_worker) |
+| 54 | Census county adjacency file | Complete | profiled | done | done | 15 | 19 | Native profile complete; shared analysis pending. |
 | 55 | ACS county-to-county commuting flows | Complete | profiled | done | done | 29 | 41 | Native profile complete; shared analysis pending. |
 | 56 | LEHD origin-destination files | Complete with limitations | profiled | done | done | 18440 | 13 | Native profile complete; shared analysis pending. |
 | 57 | IRS county-to-county migration | Complete with limitations | profiled | done | done | 35 | 193 | Native profile complete; shared analysis pending. |
@@ -91,7 +88,7 @@ Workers: 0/4. Requested 8; CPU limit 4; RAM admission 13; available RAM 63021015
 ## Publication and resources
 
 Current publication state: published.
-Last confirmed remote checkpoint before this report: e0be355f3b7d176d4ad631be3aa8cc334971e625 at 2026-12-12T18:46:02.234830+00:00.
+Last confirmed remote checkpoint before this report: 7a81e1093d2396814bee1ebae5555675630d4a52 at 2026-12-12T18:46:05.917783+00:00.
 Any local checkpoint newer than that confirmation is pending until a successful push.
 Publication issue: none.
 Git authentication route: environment_credential_askpass; environment source: SUBSTANCENET_RELEASE_TOKEN; push preflight: passed.

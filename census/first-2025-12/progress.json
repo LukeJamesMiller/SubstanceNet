@@ -3,13 +3,13 @@
   "run_id": "20261212T184143Z-census-1f19819f",
   "snapshot": "first-2025-12",
   "state": "running",
-  "stage": "B",
-  "stage_name": "native tables, fields and coverage",
+  "stage": "C",
+  "stage_name": "relationships and metadata checkpoint",
   "started_utc": "2026-12-12T18:41:43.881851+00:00",
-  "updated_utc": "2026-12-12T18:46:02.372651+00:00",
-  "last_progress_utc": "2026-12-12T18:46:02.367610+00:00",
+  "updated_utc": "2026-12-12T18:46:10.990506+00:00",
+  "last_progress_utc": "2026-12-12T18:46:06.103533+00:00",
   "input_revision": "4fc09ddef7a693a4480c91a5747d6f4d13827484",
-  "checkpoint_sequence": 150,
+  "checkpoint_sequence": 158,
   "collection_closed": true,
   "collection_counts": {
     "selected": 55,
@@ -18,26 +18,27 @@
     "Excluded from first version": 1
   },
   "stages_finished": [
-    "A"
+    "A",
+    "B"
   ],
   "counters": {
     "sources_total": 55,
     "data_sources_total": 54,
     "sources_assessed": 0,
     "sources_inventoried": 55,
-    "sources_profiled": 50,
+    "sources_profiled": 54,
     "excluded_dispositions_assessed": 0,
     "artifacts_inventoried": 66605,
     "artifacts_total": 66605,
     "inventory_fixed": true,
-    "assets_profiled": 65138,
-    "products_assessed": 20450,
-    "tables_described": 6659,
-    "schemas_described": 137,
-    "fields_described": 7386,
-    "pending": 51,
+    "assets_profiled": 66605,
+    "products_assessed": 20983,
+    "tables_described": 7663,
+    "schemas_described": 234,
+    "fields_described": 9452,
+    "pending": 55,
     "running": 0,
-    "failed": 4,
+    "failed": 0,
     "blocked": 0,
     "limited": 0
   },
@@ -47,26 +48,34 @@
       "name": "Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk",
       "collection_state": "Complete with limitations",
       "limitation": "Annual lists cover every study vintage. Change notes group 2014–2020; release timing is not an effective date. The Connecticut crosswalk supplies identifiers, not weights. [Reconstruction checks](../results/archive/2026-12/20261203T210841Z-8a6345a0.md#annual-census-estimates-geography-workbooks).",
-      "state": "failed",
+      "state": "profiled",
       "inventory_complete": true,
-      "profile_complete": false,
-      "message": "RuntimeError: ValueError: Delimited row 182 has 1 fields; header has 13 at substancenet_census_inventory.py:923 (_text_table) | affected evidence: snapshots/first-2025-12/row_01/ct_cou_to_cousub_crosswalk.txt at substancenet_execution_census.py:789 (source_worker)",
+      "profile_complete": true,
+      "message": "Native profile complete; shared analysis pending.",
       "assets_total": 66,
       "products_total": 10,
-      "issue_count": 0
+      "issue_count": 4,
+      "assets_profiled": 66,
+      "tables_described": 35,
+      "schemas_described": 21,
+      "fields_described": 82
     },
     {
       "row": 2,
       "name": "Census county population estimates",
       "collection_state": "Complete with limitations",
       "limitation": "[Annual county totals and joint demographics](census-population/closure.md) cover July 2017–2025. Vintage 2015 is the predecessor. Puerto Rico has no identified joint race and Hispanic-origin file.",
-      "state": "failed",
+      "state": "profiled",
       "inventory_complete": true,
-      "profile_complete": false,
-      "message": "RuntimeError: ValueError: Archive member row width differs from its header: PEP_2015_PEPANNCHG.ST05_metadata.csv:6 at substancenet_census_inventory.py:1133 (_archive_profile) | affected evidence: snapshots/first-2025-12/row_02/PEP_2015_PEPANNCHG.ST05.zip; ValueError: Archive member row width differs from its header: PEP_2015_PEPCUMCHG.ST05_metadata.csv:6 at substancenet_census_inventory.py:1133 (_archive_profile) | affected evidence: snapshots/first-2025-12/row_02/PEP_2015_PEPCUMCHG.ST05.zip; ValueError: Archive member row width differs from its header: PEP_2016_PEPANNCHG.ST05_metadata.csv:6 at substancenet_census_inventory.py:1133 (_archive_profile) | affected evidence: snapshots/first-2025-12/row_02/PEP_2016_PEPANNCHG.ST05.zip at substancenet_execution_census.py:789 (source_worker)",
+      "profile_complete": true,
+      "message": "Native profile complete; shared analysis pending.",
       "assets_total": 1352,
       "products_total": 506,
-      "issue_count": 0
+      "issue_count": 11,
+      "assets_profiled": 1352,
+      "tables_described": 945,
+      "schemas_described": 64,
+      "fields_described": 1768
     },
     {
       "row": 3,
@@ -447,13 +456,17 @@
       "name": "HRSA health center sites",
       "collection_state": "Complete with limitations",
       "limitation": "Use the verified point-in-time inventories for 2021–2025. Do not infer intervening dates or 2017–2020 observations. Earlier unverified leads are deferred from this version; collected files are retained.",
-      "state": "failed",
+      "state": "profiled",
       "inventory_complete": true,
-      "profile_complete": false,
-      "message": "RuntimeError: ValueError: Delimited row 2 has 55 fields; header has 56 at substancenet_census_inventory.py:923 (_text_table) | affected evidence: snapshots/first-2025-12/row_28/2025-11-16-sites.csv.gz; ValueError: Delimited row 2 has 55 fields; header has 56 at substancenet_census_inventory.py:923 (_text_table) | affected evidence: snapshots/first-2025-12/row_28/Health_Center_Service_Delivery_and_LookAlike_Sites.csv at substancenet_execution_census.py:789 (source_worker)",
+      "profile_complete": true,
+      "message": "Native profile complete; shared analysis pending.",
       "assets_total": 34,
       "products_total": 14,
-      "issue_count": 0
+      "issue_count": 15,
+      "assets_profiled": 34,
+      "tables_described": 16,
+      "schemas_described": 8,
+      "fields_described": 197
     },
     {
       "row": 29,
@@ -851,13 +864,17 @@
       "name": "Census county adjacency file",
       "collection_state": "Complete",
       "limitation": "Four inventoried editions reconstructed. No interpolated adjacency for unlisted years.",
-      "state": "failed",
+      "state": "profiled",
       "inventory_complete": true,
-      "profile_complete": false,
-      "message": "RuntimeError: ValueError: Native header contains duplicate field names; preserve positions and resolve before assigning identifiers at substancenet_census_inventory.py:941 (_text_table) | affected evidence: snapshots/first-2025-12/row_54/county_adjacency2010.txt at substancenet_execution_census.py:789 (source_worker)",
+      "profile_complete": true,
+      "message": "Native profile complete; shared analysis pending.",
       "assets_total": 15,
       "products_total": 3,
-      "issue_count": 0
+      "issue_count": 4,
+      "assets_profiled": 15,
+      "tables_described": 8,
+      "schemas_described": 4,
+      "fields_described": 19
     },
     {
       "row": 55,
@@ -963,7 +980,7 @@
     }
   ],
   "workers": [],
-  "activity": "Retrying 4 sources with the tested census repair.",
+  "activity": "Building conditional relationships and publishing the metadata catalog",
   "stop_reason": null,
   "previous_checkpoint": {
     "run_id": "20261212T173856Z-census-103aebb8",
@@ -995,8 +1012,8 @@
     "version": 1,
     "effective_cpu_count": 4.0,
     "memory_total_bytes": 8326934528,
-    "memory_available_bytes": 6302101504,
-    "load_average_1m": 0.2841796875,
+    "memory_available_bytes": 5719560192,
+    "load_average_1m": 0.62451171875,
     "filesystems": [
       {
         "device": 2048,
@@ -1004,7 +1021,7 @@
           "production"
         ],
         "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12",
-        "free_bytes": 137645080576,
+        "free_bytes": 136743776256,
         "total_bytes": 212858806272
       },
       {
@@ -1014,13 +1031,13 @@
           "state"
         ],
         "path": "/home/substancenet/SubstanceNet",
-        "free_bytes": 67310518272,
+        "free_bytes": 67309666304,
         "total_bytes": 165295407104
       }
     ],
     "warnings": [],
     "admitted_workers": 4,
-    "reason": "Requested 8; CPU limit 4; RAM admission 13; available RAM 6302101504 bytes; production free 137645080576 bytes."
+    "reason": "Requested 8; CPU limit 4; RAM admission 12; available RAM 5719560192 bytes; production free 136743776256 bytes."
   },
   "profile_budget": {
     "limit_bytes": 4294967296,
@@ -1034,51 +1051,18 @@
     "seconds": 1800,
     "max_samples": 8
   },
-  "active_issues": [
-    {
-      "issue_id": "census-0001",
-      "kind": "execution",
-      "row": 1,
-      "message": "RuntimeError: ValueError: Delimited row 182 has 1 fields; header has 13 at substancenet_census_inventory.py:923 (_text_table) | affected evidence: snapshots/first-2025-12/row_01/ct_cou_to_cousub_crosswalk.txt at substancenet_execution_census.py:789 (source_worker)",
-      "next_action": "The repair supervisor will assess this failure after the current source pass; independent work continues.",
-      "updated_utc": "2026-12-12T18:42:07.256057+00:00"
-    },
-    {
-      "issue_id": "census-0002",
-      "kind": "execution",
-      "row": 28,
-      "message": "RuntimeError: ValueError: Delimited row 2 has 55 fields; header has 56 at substancenet_census_inventory.py:923 (_text_table) | affected evidence: snapshots/first-2025-12/row_28/2025-11-16-sites.csv.gz; ValueError: Delimited row 2 has 55 fields; header has 56 at substancenet_census_inventory.py:923 (_text_table) | affected evidence: snapshots/first-2025-12/row_28/Health_Center_Service_Delivery_and_LookAlike_Sites.csv at substancenet_execution_census.py:789 (source_worker)",
-      "next_action": "The repair supervisor will assess this failure after the current source pass; independent work continues.",
-      "updated_utc": "2026-12-12T18:42:10.414057+00:00"
-    },
-    {
-      "issue_id": "census-0003",
-      "kind": "execution",
-      "row": 54,
-      "message": "RuntimeError: ValueError: Native header contains duplicate field names; preserve positions and resolve before assigning identifiers at substancenet_census_inventory.py:941 (_text_table) | affected evidence: snapshots/first-2025-12/row_54/county_adjacency2010.txt at substancenet_execution_census.py:789 (source_worker)",
-      "next_action": "The repair supervisor will assess this failure after the current source pass; independent work continues.",
-      "updated_utc": "2026-12-12T18:42:10.810590+00:00"
-    },
-    {
-      "issue_id": "census-0004",
-      "kind": "execution",
-      "row": 2,
-      "message": "RuntimeError: ValueError: Archive member row width differs from its header: PEP_2015_PEPANNCHG.ST05_metadata.csv:6 at substancenet_census_inventory.py:1133 (_archive_profile) | affected evidence: snapshots/first-2025-12/row_02/PEP_2015_PEPANNCHG.ST05.zip; ValueError: Archive member row width differs from its header: PEP_2015_PEPCUMCHG.ST05_metadata.csv:6 at substancenet_census_inventory.py:1133 (_archive_profile) | affected evidence: snapshots/first-2025-12/row_02/PEP_2015_PEPCUMCHG.ST05.zip; ValueError: Archive member row width differs from its header: PEP_2016_PEPANNCHG.ST05_metadata.csv:6 at substancenet_census_inventory.py:1133 (_archive_profile) | affected evidence: snapshots/first-2025-12/row_02/PEP_2016_PEPANNCHG.ST05.zip at substancenet_execution_census.py:789 (source_worker)",
-      "next_action": "The repair supervisor will assess this failure after the current source pass; independent work continues.",
-      "updated_utc": "2026-12-12T18:42:25.800711+00:00"
-    }
-  ],
-  "resolved_issue_count": 0,
-  "source_limitation_count": 30895,
+  "active_issues": [],
+  "resolved_issue_count": 4,
+  "source_limitation_count": 30929,
   "publication": {
     "state": "published",
-    "commit": "e0be355f3b7d176d4ad631be3aa8cc334971e625",
-    "time": "2026-12-12T18:46:02.234830+00:00",
+    "commit": "7a81e1093d2396814bee1ebae5555675630d4a52",
+    "time": "2026-12-12T18:46:05.917783+00:00",
     "last_confirmed": {
       "state": "published",
-      "commit": "e0be355f3b7d176d4ad631be3aa8cc334971e625",
-      "time": "2026-12-12T18:46:02.234830+00:00",
-      "checkpoint_sequence": 148
+      "commit": "7a81e1093d2396814bee1ebae5555675630d4a52",
+      "time": "2026-12-12T18:46:05.917783+00:00",
+      "checkpoint_sequence": 150
     }
   },
   "authentication": {
@@ -1097,12 +1081,12 @@
   "census_model_calls": 10,
   "routine_model_calls": 0,
   "repair": {
-    "state": "activated",
+    "state": "resolved",
     "packets_started": 1,
     "max_packets": 3,
     "held_failures": 0,
     "unchanged_failures": 0,
-    "message": "Tested reader correction committed and activated; retrying stage B for source rows 1, 2, 28, 54.",
+    "message": "Repaired stage B completed for all 4 retried sources.",
     "max_model_calls": 40,
     "packet_call_limit": 12,
     "packet_seconds": 900,
