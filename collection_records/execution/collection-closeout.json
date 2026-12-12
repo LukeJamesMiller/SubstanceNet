@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-12T16:49:44.158207+00:00",
+  "updated_utc": "2026-12-12T16:50:45.630154+00:00",
   "snapshot": "first-2025-12",
   "collection_closed": false,
   "remaining_rows": [
@@ -11,47 +11,14 @@
     "Complete with limitations": 37,
     "Complete": 15,
     "Excluded from first version": 1,
-    "Blocked": 1,
-    "In progress": 1
+    "In progress": 2
   },
   "sources": {
     "43": {
       "row": 43,
       "state": "In progress",
-      "status": "blocked",
-      "editions_added_or_reused": [],
-      "failures": [
-        {
-          "edition": "2015thru2019",
-          "error": "RuntimeError",
-          "reason": "2015thru2019-050-csv.zip: prior non-transient response requires targeted repair; see /mnt/substancenet_data/execution/e9ec1268e482f85d/collection-finish/first-2025-12/row-43/2015thru2019/2015thru2019-050-csv.zip.transfer.json",
-          "url": "https://www.huduser.gov/portal/datasets/cp/2015thru2019-050-csv.zip"
-        },
-        {
-          "edition": "2017thru2021",
-          "error": "RuntimeError",
-          "reason": "2017thru2021-050-csv.zip: prior non-transient response requires targeted repair; see /mnt/substancenet_data/execution/e9ec1268e482f85d/collection-finish/first-2025-12/row-43/2017thru2021/2017thru2021-050-csv.zip.transfer.json",
-          "url": "https://www.huduser.gov/portal/datasets/cp/2017thru2021-050-csv.zip"
-        },
-        {
-          "edition": "2018thru2022",
-          "error": "RuntimeError",
-          "reason": "2018thru2022-050-csv.zip: prior non-transient response requires targeted repair; see /mnt/substancenet_data/execution/e9ec1268e482f85d/collection-finish/first-2025-12/row-43/2018thru2022/2018thru2022-050-csv.zip.transfer.json",
-          "url": "https://www.huduser.gov/portal/datasets/cp/2018thru2022-050-csv.zip"
-        },
-        {
-          "edition": "2019thru2023",
-          "error": "RuntimeError",
-          "reason": "2019thru2023-050-csv.zip: prior non-transient response requires targeted repair; see /mnt/substancenet_data/execution/e9ec1268e482f85d/collection-finish/first-2025-12/row-43/2019thru2023/2019thru2023-050-csv.zip.transfer.json",
-          "url": "https://www.huduser.gov/portal/datasets/cp/2019thru2023-050-csv.zip"
-        }
-      ],
-      "evidence": [
-        "https://www.huduser.gov/portal/datasets/cp.html"
-      ],
-      "reason": "Verified accessible CHAS editions still require the listed transfer or schema repair.",
-      "updated_utc": "2026-12-12T16:49:33.758418+00:00",
-      "executed": true
+      "reason": "Collect four missing HUD CHAS county editions",
+      "executed": false
     },
     "9": {
       "state": "Complete with limitations",
@@ -640,12 +607,9 @@
     },
     "29": {
       "row": 29,
-      "state": "Blocked",
-      "reason": "RuntimeError: Existing GitHub credential is absent from this process environment",
-      "executed": true,
-      "updated_utc": "2026-12-12T16:49:34.340684+00:00",
-      "failure_kind": "execution_or_publication",
-      "private_receipts": "/mnt/substancenet_data/execution/e9ec1268e482f85d/collection-finish/first-2025-12/row-29"
+      "state": "In progress",
+      "reason": "Collect CMS QIES Q1 2025 from its identified API edition",
+      "executed": false
     },
     "50": {
       "row": 50,

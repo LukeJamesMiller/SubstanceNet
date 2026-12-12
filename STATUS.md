@@ -3,10 +3,10 @@
 <!-- substancenet-execution:start -->
 ## Current execution
 
-Collection sources: selected: 55; Complete with limitations: 37; Complete: 15; Excluded from first version: 1; Blocked: 1; In progress: 1.
+Collection sources: selected: 55; Complete with limitations: 37; Complete: 15; Excluded from first version: 1; In progress: 2.
 
-Updated (UTC): 2026-12-12T16:49:44.180779+00:00
-State: **partial**. Deterministic tasks: 4 succeeded; 0 running; 0 pending; 1 failed; 1 blocked; 0 interrupted.
+Updated (UTC): 2026-12-12T16:50:45.658562+00:00
+State: **running**. Deterministic tasks: 4 succeeded; 0 running; 2 pending; 0 failed; 0 blocked; 0 interrupted.
 
 Collection commands, waiting and reporting use **0** model calls.
 Total model estimate this run: **$0.0000**. Cumulative project estimate: **$603.7719**.
@@ -18,8 +18,8 @@ Collection: **incomplete**. Remaining rows: 29, 43.
 
 ### Remaining executable work
 
-- **row-29** (failed): RuntimeError: Existing GitHub credential is absent from this process environment
-- **row-43** (blocked): Verified accessible CHAS editions still require the listed transfer or schema repair.
+- **row-29** (pending): RuntimeError: Existing GitHub credential is absent from this process environment
+- **row-43** (pending): Verified accessible CHAS editions still require the listed transfer or schema repair.
 <!-- substancenet-execution:end -->
 
 ## Earlier reports
