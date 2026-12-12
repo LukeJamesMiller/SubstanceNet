@@ -1,12 +1,12 @@
 # SubstanceNet census progress
 
-Updated (UTC): 2026-12-12T18:46:10.990506+00:00
+Updated (UTC): 2026-12-12T18:46:54.590585+00:00
 State: **running**. Stage: **C — relationships and metadata checkpoint**.
 Snapshot: first-2025-12. Run: 20261212T184143Z-census-1f19819f.
 
 Sources fully assessed: **0/55**. Inventoried: 55/55. Data-bearing sources profiled: 54/54.
 Artifacts inventoried: 66605/66605.
-Tables described: 7663; schemas: 234; field definitions: 9452; finished stages: 2/6.
+Tables described: 7663; schemas: 234; field definitions: 9452; finished stages: 3/6.
 Failed: 0; blocked: 0; pending: 55; limited: 0.
 
 Current activity: Building conditional relationships and publishing the metadata catalog
@@ -88,7 +88,7 @@ No active execution issues. Source limitations are retained in the source table 
 ## Publication and resources
 
 Current publication state: published.
-Last confirmed remote checkpoint before this report: 7a81e1093d2396814bee1ebae5555675630d4a52 at 2026-12-12T18:46:05.917783+00:00.
+Last confirmed remote checkpoint before this report: 8cbfb5e6f7f9e9ba5204f6f19229f039fa8dc610 at 2026-12-12T18:46:14.446245+00:00.
 Any local checkpoint newer than that confirmation is pending until a successful push.
 Publication issue: none.
 Git authentication route: environment_credential_askpass; environment source: SUBSTANCENET_RELEASE_TOKEN; push preflight: passed.

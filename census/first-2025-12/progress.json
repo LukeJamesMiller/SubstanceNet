@@ -6,10 +6,10 @@
   "stage": "C",
   "stage_name": "relationships and metadata checkpoint",
   "started_utc": "2026-12-12T18:41:43.881851+00:00",
-  "updated_utc": "2026-12-12T18:46:10.990506+00:00",
+  "updated_utc": "2026-12-12T18:46:54.590585+00:00",
   "last_progress_utc": "2026-12-12T18:46:06.103533+00:00",
   "input_revision": "4fc09ddef7a693a4480c91a5747d6f4d13827484",
-  "checkpoint_sequence": 158,
+  "checkpoint_sequence": 162,
   "collection_closed": true,
   "collection_counts": {
     "selected": 55,
@@ -19,7 +19,8 @@
   },
   "stages_finished": [
     "A",
-    "B"
+    "B",
+    "C"
   ],
   "counters": {
     "sources_total": 55,
@@ -1056,13 +1057,13 @@
   "source_limitation_count": 30929,
   "publication": {
     "state": "published",
-    "commit": "7a81e1093d2396814bee1ebae5555675630d4a52",
-    "time": "2026-12-12T18:46:05.917783+00:00",
+    "commit": "8cbfb5e6f7f9e9ba5204f6f19229f039fa8dc610",
+    "time": "2026-12-12T18:46:14.446245+00:00",
     "last_confirmed": {
       "state": "published",
-      "commit": "7a81e1093d2396814bee1ebae5555675630d4a52",
-      "time": "2026-12-12T18:46:05.917783+00:00",
-      "checkpoint_sequence": 150
+      "commit": "8cbfb5e6f7f9e9ba5204f6f19229f039fa8dc610",
+      "time": "2026-12-12T18:46:14.446245+00:00",
+      "checkpoint_sequence": 158
     }
   },
   "authentication": {
