@@ -1,59 +1,52 @@
 {
   "version": "2026-12-collection-finish-1",
-  "run_id": "20261212T162304Z-finish-788b22ca",
-  "updated_utc": "2026-12-12T16:37:29.114215+00:00",
+  "run_id": "20261212T164929Z-finish-57363411",
+  "updated_utc": "2026-12-12T16:49:32.805327+00:00",
   "summary": {
-    "state": "partial",
+    "state": "running",
     "counts": {
       "succeeded": 4,
-      "failed": 1,
-      "blocked": 1
+      "pending": 2
     },
     "tasks": [
       {
         "id": "row-27",
         "description": "Integrate HRSA recovery evidence and resolve observation dates",
         "state": "succeeded",
-        "message": "All 11 recovered archive targets are integrated as undated evidence. The usable primary-care and mental-health observations remain dated 2024-10-15; no additional historical or 2025 observation date was established. Archive dates are not observation dates.",
-        "updated_utc": "2026-12-12T16:23:09.642978+00:00"
+        "message": "All 11 recovered archive targets are integrated as undated evidence. The usable primary-care and mental-health observations remain dated 2024-10-15; no additional historical or 2025 observation date was established. Archive dates are not observation dates."
       },
       {
         "id": "row-29",
         "description": "Collect CMS QIES Q1 2025 from its identified API edition",
-        "state": "failed",
-        "message": "KeyError: 'file_name'",
-        "updated_utc": "2026-12-12T16:28:19.025999+00:00"
+        "state": "pending",
+        "message": "KeyError: 'file_name'"
       },
       {
         "id": "row-37",
         "description": "Collect the newly released 2025 Census income and poverty estimates",
         "state": "succeeded",
-        "message": "The December 10, 2026 release adds 2025 income and poverty observations. Native national text, 27-measure layout and reader are registered; earlier 2015–2024 outputs remain usable. Blanks and dots retain source meaning, and geography vintage is not inferred.",
-        "updated_utc": "2026-12-12T16:23:20.134468+00:00"
+        "message": "The December 10, 2026 release adds 2025 income and poverty observations. Native national text, 27-measure layout and reader are registered; earlier 2015–2024 outputs remain usable. Blanks and dots retain source meaning, and geography vintage is not inferred."
       },
       {
         "id": "row-43",
         "description": "Collect four missing HUD CHAS county editions",
-        "state": "blocked",
-        "message": "Verified accessible CHAS editions still require the listed transfer or schema repair.",
-        "updated_utc": "2026-12-12T16:23:29.458994+00:00"
+        "state": "pending",
+        "message": "Verified accessible CHAS editions still require the listed transfer or schema repair."
       },
       {
         "id": "row-56",
         "description": "Reconcile LEHD published originals, county tables and actual year coverage",
         "state": "succeeded",
-        "message": "4,764 original archives and all 48 annual job-type county-flow tables are already registered for 2017–2024. Existing post-2020 collection is reused. Alaska and Michigan gaps and the unverified 2025 period remain explicit limitations; the stale progress description is reconciled with usable registered outputs.",
-        "updated_utc": "2026-12-12T16:23:40.141597+00:00"
+        "message": "4,764 original archives and all 48 annual job-type county-flow tables are already registered for 2017–2024. Existing post-2020 collection is reused. Alaska and Michigan gaps and the unverified 2025 period remain explicit limitations; the stale progress description is reconciled with usable registered outputs."
       },
       {
         "id": "row-26",
         "description": "Resolve historical NPPES through the bounded original-archive pass",
         "state": "succeeded",
-        "message": "No study-period raw monthly original was obtainable through the bounded CMS/NBER source discovery and access pass. Row 26 is excluded from this first version on recorded technical access/availability evidence, not on a restriction inferred from NBER boilerplate.",
-        "updated_utc": "2026-12-12T16:37:16.908193+00:00"
+        "message": "No study-period raw monthly original was obtainable through the bounded CMS/NBER source discovery and access pass. Row 26 is excluded from this first version on recorded technical access/availability evidence, not on a restriction inferred from NBER boilerplate."
       }
     ],
-    "updated_utc": "2026-12-12T16:37:29.112010+00:00"
+    "updated_utc": "2026-12-12T16:49:32.803266+00:00"
   },
   "collection_model_calls": 0,
   "model": {
@@ -62,9 +55,7 @@
     "run_usd": 0.0
   },
   "publication": {
-    "state": "published",
-    "commit": "022d4253711ea960cdfd19b55b2d86a4621bc650",
-    "time": "2026-12-12T16:37:26.369618+00:00"
+    "state": "pending"
   },
   "error": null,
   "collection_closed": false,
@@ -77,8 +68,7 @@
     "Complete with limitations": 37,
     "Complete": 15,
     "Excluded from first version": 1,
-    "Blocked": 1,
-    "In progress": 1
+    "In progress": 2
   },
   "free_bytes": 138432602112
 }
