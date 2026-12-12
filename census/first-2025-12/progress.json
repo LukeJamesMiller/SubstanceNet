@@ -6,10 +6,10 @@
   "stage": "B",
   "stage_name": "native tables, fields and coverage",
   "started_utc": "2026-12-12T18:41:43.881851+00:00",
-  "updated_utc": "2026-12-12T18:44:55.889783+00:00",
+  "updated_utc": "2026-12-12T18:45:09.764019+00:00",
   "last_progress_utc": "2026-12-12T18:44:55.723005+00:00",
   "input_revision": "4fc09ddef7a693a4480c91a5747d6f4d13827484",
-  "checkpoint_sequence": 138,
+  "checkpoint_sequence": 141,
   "collection_closed": true,
   "collection_counts": {
     "selected": 55,
@@ -25,18 +25,18 @@
     "data_sources_total": 54,
     "sources_assessed": 0,
     "sources_inventoried": 55,
-    "sources_profiled": 49,
+    "sources_profiled": 50,
     "excluded_dispositions_assessed": 0,
     "artifacts_inventoried": 66605,
     "artifacts_total": 66605,
     "inventory_fixed": true,
-    "assets_profiled": 43463,
-    "products_assessed": 6486,
-    "tables_described": 6653,
-    "schemas_described": 135,
-    "fields_described": 7333,
-    "pending": 50,
-    "running": 1,
+    "assets_profiled": 65138,
+    "products_assessed": 20450,
+    "tables_described": 6659,
+    "schemas_described": 137,
+    "fields_described": 7386,
+    "pending": 51,
+    "running": 0,
     "failed": 4,
     "blocked": 0,
     "limited": 0
@@ -732,13 +732,17 @@
       "name": "ACS 5-year county tables",
       "collection_state": "Complete with limitations",
       "limitation": "21/21 native originals for the 2017–2023 editions are registered; 7/7 native county-reader descriptors are registered. Previously validated 2016 sequence pairs: 6344/6344; 2024 county tables: 1199/1199. Five-year pooled periods and estimates/margins remain separate. The 2021–2025 five-year edition is scheduled for January 2027 and is excluded from this first collection as unreleased. Unpublished 2015 staging is not unfinished study-period work.",
-      "state": "running",
+      "state": "profiled",
       "inventory_complete": true,
-      "profile_complete": false,
-      "message": "Row 47: 21,675 assets described; 6 tables, 2 distinct schemas",
+      "profile_complete": true,
+      "message": "Native profile complete; shared analysis pending.",
       "assets_total": 21675,
       "products_total": 13964,
-      "issue_count": 0
+      "issue_count": 13984,
+      "assets_profiled": 21675,
+      "tables_described": 6,
+      "schemas_described": 2,
+      "fields_described": 53
     },
     {
       "row": 48,
@@ -958,21 +962,7 @@
       "fields_described": 3
     }
   ],
-  "workers": [
-    {
-      "worker_id": "B-18",
-      "row": 47,
-      "source": "ACS 5-year county tables",
-      "operation": "profile complete",
-      "artifact": "native-originals/2020/sequence-dictionary.json.gz",
-      "done": 21675,
-      "total": 21675,
-      "unit": "assets",
-      "message": "Row 47: 21,675 assets described; 6 tables, 2 distinct schemas",
-      "updated_utc": "2026-12-12T18:44:55.722928+00:00",
-      "_last_console": 855663.292883488
-    }
-  ],
+  "workers": [],
   "activity": "Starting native tables, fields and coverage for 55 sources.",
   "stop_reason": null,
   "previous_checkpoint": {
@@ -1079,16 +1069,16 @@
     }
   ],
   "resolved_issue_count": 0,
-  "source_limitation_count": 16911,
+  "source_limitation_count": 30895,
   "publication": {
     "state": "published",
-    "commit": "44a8e925d45c85ada5bb452345ce5214afaceeea",
-    "time": "2026-12-12T18:44:50.769182+00:00",
+    "commit": "6677c69c94d156284cec030c84dbfa2896fb8ce9",
+    "time": "2026-12-12T18:45:00.707740+00:00",
     "last_confirmed": {
       "state": "published",
-      "commit": "44a8e925d45c85ada5bb452345ce5214afaceeea",
-      "time": "2026-12-12T18:44:50.769182+00:00",
-      "checkpoint_sequence": 120
+      "commit": "6677c69c94d156284cec030c84dbfa2896fb8ce9",
+      "time": "2026-12-12T18:45:00.707740+00:00",
+      "checkpoint_sequence": 138
     }
   },
   "authentication": {

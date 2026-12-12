@@ -1,25 +1,25 @@
 # SubstanceNet census progress
 
-Updated (UTC): 2026-12-12T18:44:55.889783+00:00
+Updated (UTC): 2026-12-12T18:45:09.764019+00:00
 State: **running**. Stage: **B — native tables, fields and coverage**.
 Snapshot: first-2025-12. Run: 20261212T184143Z-census-1f19819f.
 
-Sources fully assessed: **0/55**. Inventoried: 55/55. Data-bearing sources profiled: 49/54.
+Sources fully assessed: **0/55**. Inventoried: 55/55. Data-bearing sources profiled: 50/54.
 Artifacts inventoried: 66605/66605.
-Tables described: 6653; schemas: 135; field definitions: 7333; finished stages: 1/6.
-Failed: 4; blocked: 0; pending: 50; limited: 0.
+Tables described: 6659; schemas: 137; field definitions: 7386; finished stages: 1/6.
+Failed: 4; blocked: 0; pending: 51; limited: 0.
 
 Current activity: Starting native tables, fields and coverage for 55 sources.
 Stop reason: none
 Repair supervisor: **available**; packets 0/3; model calls 0/40. Census reader failures can receive a bounded agent repair after source workers finish.
 Last useful progress (UTC): 2026-12-12T18:44:55.723005+00:00
-Workers: 1/4. Requested 8; CPU limit 4; RAM admission 13; available RAM 6302101504 bytes; production free 137645080576 bytes.
+Workers: 0/4. Requested 8; CPU limit 4; RAM admission 13; available RAM 6302101504 bytes; production free 137645080576 bytes.
 
 ## Active workers
 
 | Worker | Source | Artifact | Operation | Progress |
 |---|---|---|---|---|
-| B-18 | 47 ACS 5-year county tables | native-originals/2020/sequence-dictionary.json.gz | profile complete | 21675/21675 assets |
+| — | — | — | Starting native tables, fields and coverage for 55 sources. | — |
 
 ## Issues and next actions
 
@@ -73,7 +73,7 @@ Workers: 1/4. Requested 8; CPU limit 4; RAM admission 13; available RAM 63021015
 | 44 | HUD Point-in-Time counts | Complete with limitations | profiled | done | done | 7007 | 0 | Native profile complete; shared analysis pending. |
 | 45 | Eviction Lab | Complete with limitations | profiled | done | done | 40 | 2 | Native profile complete; shared analysis pending. |
 | 46 | FBI Crime Data Explorer | Complete with limitations | profiled | done | done | 1955 | 0 | Native profile complete; shared analysis pending. |
-| 47 | ACS 5-year county tables | Complete with limitations | running | done | pending | 21675 | 0 | Row 47: 21,675 assets described; 6 tables, 2 distinct schemas |
+| 47 | ACS 5-year county tables | Complete with limitations | profiled | done | done | 21675 | 53 | Native profile complete; shared analysis pending. |
 | 48 | CDC Social Vulnerability Index | Complete with limitations | profiled | done | done | 437 | 0 | Native profile complete; shared analysis pending. |
 | 49 | USDA rural-urban continuum codes | Complete | profiled | done | done | 11 | 0 | Native profile complete; shared analysis pending. |
 | 50 | FCC broadband data | Complete with limitations | profiled | done | done | 36 | 36 | Native profile complete; shared analysis pending. |
@@ -91,7 +91,7 @@ Workers: 1/4. Requested 8; CPU limit 4; RAM admission 13; available RAM 63021015
 ## Publication and resources
 
 Current publication state: published.
-Last confirmed remote checkpoint before this report: 44a8e925d45c85ada5bb452345ce5214afaceeea at 2026-12-12T18:44:50.769182+00:00.
+Last confirmed remote checkpoint before this report: 6677c69c94d156284cec030c84dbfa2896fb8ce9 at 2026-12-12T18:45:00.707740+00:00.
 Any local checkpoint newer than that confirmation is pending until a successful push.
 Publication issue: none.
 Git authentication route: environment_credential_askpass; environment source: SUBSTANCENET_RELEASE_TOKEN; push preflight: passed.
