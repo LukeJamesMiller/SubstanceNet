@@ -3,40 +3,21 @@
 <!-- substancenet-execution:start -->
 ## Current execution
 
-Collection sources: selected: 55; Complete with limitations: 32; Complete: 15; In progress: 7; Excluded from first version: 1.
+Collection sources: selected: 55; Complete with limitations: 38; Complete: 15; Excluded from first version: 1; In progress: 1.
 
-Updated (UTC): 2026-12-10T16:50:01.189000+00:00
-State: **stopped**. Deterministic tasks: 142 succeeded; 1 failed; 1 blocked; 264 interrupted.
+Updated (UTC): 2026-12-12T01:24:29.756120+00:00
+State: **complete**. Deterministic tasks: 42 succeeded; 0 failed; 0 blocked; 0 interrupted.
 
-Routine execution, waiting and reporting model calls: **0**.
-Implementation/repair estimate this run: **$0.3732**. Cumulative project estimate: **$603.4104**.
-Git publication: **pending**, observed before this report checkpoint.
+Collection commands, waiting and reporting use **0** model calls.
+Total model estimate this run: **$0.0142**. Cumulative project estimate: **$603.7719**.
+Git publication: **published**, observed before this report checkpoint.
 
 Task completion describes executable work, not whole-source coverage. See [collection progress](collection_records/PROGRESS.md) for source coverage.
 
-### Remaining executable work
+Workers: 0/0 running (auto; ceiling 16).
 
-- **collection-first-2025-12--wonder-d77-2017-any-opioid-annual-01** (interrupted): Run stopped; partial output preserved.
-- **collection-first-2025-12--wonder-d77-2017-any-opioid-annual-01-register** (interrupted): Run ended before launch.
-- **collection-first-2025-12--wonder-d77-2017-any-opioid-monthly-01** (interrupted): Run ended before launch.
-- **collection-first-2025-12--wonder-d77-2017-any-opioid-monthly-01-register** (interrupted): Run ended before launch.
-- **collection-first-2025-12--wonder-d77-2017-any-opioid-monthly-03** (interrupted): Run ended before launch.
-- **collection-first-2025-12--wonder-d77-2017-any-opioid-monthly-03-register** (interrupted): Run ended before launch.
-- **collection-first-2025-12--wonder-d77-2017-any-opioid-monthly-05** (interrupted): Run ended before launch.
-- **collection-first-2025-12--wonder-d77-2017-any-opioid-monthly-05-register** (interrupted): Run ended before launch.
-- **collection-first-2025-12--wonder-d77-2017-any-opioid-monthly-07** (interrupted): Run ended before launch.
-- **collection-first-2025-12--wonder-d77-2017-any-opioid-monthly-07-register** (interrupted): Run ended before launch.
-- **collection-first-2025-12--wonder-d77-2017-any-opioid-monthly-09** (interrupted): Run ended before launch.
-- **collection-first-2025-12--wonder-d77-2017-any-opioid-monthly-09-register** (interrupted): Run ended before launch.
-- **collection-first-2025-12--wonder-d77-2017-any-opioid-monthly-11** (interrupted): Run ended before launch.
-- **collection-first-2025-12--wonder-d77-2017-any-opioid-monthly-11-register** (interrupted): Run ended before launch.
-- **collection-first-2025-12--wonder-d77-2017-heroin-annual-01** (interrupted): Run ended before launch.
-- **collection-first-2025-12--wonder-d77-2017-heroin-annual-01-register** (interrupted): Run ended before launch.
-- **collection-first-2025-12--wonder-d77-2017-heroin-monthly-01** (interrupted): Run ended before launch.
-- **collection-first-2025-12--wonder-d77-2017-heroin-monthly-01-register** (interrupted): Run ended before launch.
-- **collection-first-2025-12--wonder-d77-2017-heroin-monthly-03** (interrupted): Run ended before launch.
-- **collection-first-2025-12--wonder-d77-2017-heroin-monthly-03-register** (interrupted): Run ended before launch.
-- 246 additional tasks are listed in the execution report.
+Worker coordination: idle; reviews 12/12; calls 12; known cost $0.0142; No ready task needs a worker decision..
+
 
 ### Coverage or implementation follow-up
 
@@ -46,9 +27,7 @@ Task completion describes executable work, not whole-source coverage. See [colle
 
 ### Implementation work
 
-- complete: Added a finite row 27 HRSA workflow that skips four verified PDFs, attempts seven remaining indexed replays and one dated 2025 listing capture, and separates private acquisition from repository registration. It records per-target failures and historical limitations without treating archive capture dates as observation dates. Two offline tests passed; no collection ran and no scheduled work was duplicated.
 - blocked: This unchanged development task was already attempted; no new API call was made. Previous result: The bounded development call limit was reached. Incomplete source edits were saved privately and the pre-attempt source files were restored.
-- partial: The bounded development call limit was reached. Incomplete source edits were saved privately and the pre-attempt source files were restored.
 <!-- substancenet-execution:end -->
 
 ## Earlier reports

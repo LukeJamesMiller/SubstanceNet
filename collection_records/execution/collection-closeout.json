@@ -1,0 +1,73 @@
+{
+  "updated_utc": "2026-12-12T01:24:29.750180+00:00",
+  "snapshot": "first-2025-12",
+  "collection_closed": false,
+  "remaining_rows": [
+    27
+  ],
+  "counts": {
+    "selected": 55,
+    "Complete with limitations": 38,
+    "Complete": 15,
+    "Excluded from first version": 1,
+    "In progress": 1
+  },
+  "sources": {
+    "9": {
+      "state": "Complete with limitations",
+      "originals_registered": 621,
+      "originals_expected": 621,
+      "originals_remaining": 0,
+      "missing_originals": [],
+      "detail": "Approved annual and monthly county exports. Source zeros and suppression retained; 2025 provisional. Existing TSV originals are directly usable."
+    },
+    "46": {
+      "state": "Complete with limitations",
+      "originals_registered": 437,
+      "originals_expected": 437,
+      "originals_remaining": 0,
+      "incident_archives_parsed": 428,
+      "incident_archives_expected": 428,
+      "incident_archives_remaining": 0,
+      "detail": "All selected national arrest and incident archives. Drug observations retain agency geography and native quantity units; agencies are not assumed to be counties."
+    },
+    "56": {
+      "state": "Complete with limitations",
+      "originals_registered": 4764,
+      "originals_expected": 4764,
+      "originals_remaining": 0,
+      "county_tables_registered": 48,
+      "county_tables_expected": 48,
+      "county_tables_remaining": 0,
+      "detail": "All inventoried job types and main/aux originals retained. County prefixes preserve source block geography; overlapping job types are separate. Coverage ends at the latest inventoried year."
+    },
+    "29": {
+      "state": "Complete with limitations",
+      "remaining": 0,
+      "limitations": [
+        "CMS qies 2025-01-01: CMS catalog label conflicts with the CLIA filename; retain the existing hold."
+      ]
+    },
+    "50": {
+      "state": "Complete with limitations",
+      "remaining": 0,
+      "limitations": [
+        "FCC: saved approved historical catalog ends June 2021. Later historical Form 477 periods are not represented by this inventory; no Broadband Data Collection substitute is selected."
+      ]
+    },
+    "47": {
+      "state": "Complete with limitations",
+      "detail": "21/21 native originals for the 2017–2023 editions are registered; 7/7 native county-reader descriptors are registered. Previously validated 2016 sequence pairs: 6344/6344; 2024 county tables: 1199/1199. Five-year pooled periods and estimates/margins remain separate. The saved inventory has no 2025 edition. Unpublished 2015 staging is not unfinished study-period work.",
+      "registered": 21,
+      "expected": 21,
+      "remaining": 0,
+      "reader_editions_registered": 7,
+      "reader_editions_remaining": [],
+      "existing_editions_ready": true,
+      "baseline_2016_sequence_pairs": 6344,
+      "baseline_2024_county_tables": 1199,
+      "inventory_issues": []
+    }
+  },
+  "construction": "May proceed with available data under the final collection instruction. Scientific construction choices remain explicit parameters."
+}
