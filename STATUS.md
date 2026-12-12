@@ -3,15 +3,15 @@
 <!-- substancenet-census:start -->
 ## Current census
 
-Updated (UTC): 2026-12-12T23:32:06.008171+00:00
-State: **paused**. Stage: **B — native tables, fields and coverage**.
-Sources assessed: **0/55**; inventoried: 55/55; data-bearing sources profiled: 32/54.
-Failed: 19; blocked: 0; finished stages: 1/6.
-Native evidence: 35845/66605 applicable artifacts; products 3179/21443; unfinished artifacts 30760.
-Current work: Stopped: A saved stop request was received: /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/census/stop.json Resume with the same census command; completed work is preserved.
-Active workers: 0/8. Last useful progress: 2026-12-12T23:31:47.647541+00:00.
-Repair supervisor: held; packets 0/40; model calls 0/40. The shared ledger has an unresolved model request; no further charge is admitted.
-GitHub: published; last confirmed checkpoint before this report: e1c17f89e775e9df42a1802e4a4e47d2b1495ad6 at 2026-12-12T23:32:05.838010+00:00.
+Updated (UTC): 2026-12-12T23:33:01.185946+00:00
+State: **running**. Stage: **A — acquisition inventory**.
+Sources assessed: **0/55**; inventoried: 0/55; data-bearing sources profiled: 0/54.
+Failed: 0; blocked: 0; finished stages: 0/6.
+Native evidence: 0/0 applicable artifacts; products 0/0; unfinished artifacts 0.
+Current work: Synchronizing the repository and checking the closed collection.
+Active workers: 0/8. Last useful progress: 2026-12-12T23:33:00.026677+00:00.
+Repair supervisor: watching; packets 0/40; model calls 0/40. Watching source failures and progress diagnostics; ordinary progress uses no model calls.
+GitHub: pending; last confirmed checkpoint before this report: 168ffdbcf2e726c1a6a0007061b4877f5a5f32c2 at 2026-12-12T23:32:08.452636+00:00.
 [Current work, every source and issues](census/first-2025-12/PROGRESS.md) · [Census report](census/first-2025-12/REPORT.md) · [Machine-readable progress](census/first-2025-12/progress.json)
 Collection remains closed; its recorded dispositions below are unchanged.
 <!-- substancenet-census:end -->
