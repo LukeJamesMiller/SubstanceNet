@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "snapshot": "first-2025-12",
+  "run_id": "20261212T184143Z-census-1f19819f",
+  "created_utc": "2026-12-12T18:45:59.988470+00:00",
+  "packet_id": "repair-d556835cb57f9cbdd61a",
+  "state": "tested_for_retry",
+  "runtime_base_sha256": "d1848764b440874062983ca3018fadcf1c95b74255ef2b877ff7b4cb35b6dc87",
+  "parent_module_sha256": "d1848764b440874062983ca3018fadcf1c95b74255ef2b877ff7b4cb35b6dc87",
+  "module_sha256": "9175bc3c37cc36b917dd7c5cc93e6d8a65e6593cd73ba86ac4cf94a2daa1f2a4",
+  "check_sha256": "17902c64476acd23a546addd256094181cd3367ffccdebea8bf51ef2b8a1b888",
+  "checkpoint_version": "2026-12-census-inventory-1",
+  "targets": [
+    {
+      "row": 1,
+      "stage": "B"
+    },
+    {
+      "row": 2,
+      "stage": "B"
+    },
+    {
+      "row": 28,
+      "stage": "B"
+    },
+    {
+      "row": 54,
+      "stage": "B"
+    }
+  ],
+  "cause_keys": [
+    "5dc8888667348df050f7b3815e12591a9a6bc6139b25606ce7afa59dcf417838",
+    "662c500797028a026ef31f0ee35d937519c2adf9eca429a915b4c0f6915935e0",
+    "7600e96beddd51ac38323a5ae3a04a98e3b4d3456d8da2ff5e93a21987e814b4",
+    "f231a57f16a050ecbab6c4838ad7a4683b6d76a25ac59333dee3cd0c7e5672a1"
+  ],
+  "focused_check": {
+    "passed": true,
+    "exit_code": 0,
+    "seconds": 0.165,
+    "command": [
+      "/home/substancenet/substancenet-runtime/.venv/bin/python",
+      "-B",
+      "check_census_reader.py"
+    ],
+    "output": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.010s\n\nOK\n"
+  },
+  "summary": "Patched the census reader for all four reported layouts: the Connecticut crosswalk glossary is excluded from table counts; PEP variable metadata remains inventoried but is not parsed as observations; the two HRSA exports omit the verified extra trailing header token; and the headerless county adjacency file retains its first record and continuation blanks under positional field labels. The required offline check passed all 4 tests, including malformed-input cases. No production retry was run.",
+  "model": "gpt-6.2-sol",
+  "reasoning_effort": "low",
+  "scope": "Census inventory/native reader only; successful source/artifact receipts remain valid."
+}

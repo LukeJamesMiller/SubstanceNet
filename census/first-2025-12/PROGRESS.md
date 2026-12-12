@@ -1,6 +1,6 @@
 # SubstanceNet census progress
 
-Updated (UTC): 2026-12-12T18:45:17.715345+00:00
+Updated (UTC): 2026-12-12T18:45:59.997130+00:00
 State: **repairing**. Stage: **B — native tables, fields and coverage**.
 Snapshot: first-2025-12. Run: 20261212T184143Z-census-1f19819f.
 
@@ -9,17 +9,17 @@ Artifacts inventoried: 66605/66605.
 Tables described: 6659; schemas: 137; field definitions: 7386; finished stages: 1/6.
 Failed: 4; blocked: 0; pending: 51; limited: 0.
 
-Current activity: Agent repair is awaiting a bounded model response.
+Current activity: Committing the tested reader correction before its failed sources resume.
 Stop reason: none
-Repair supervisor: **repairing**; packets 1/3; model calls 3/40. Agent repair is awaiting a bounded model response.
-Last useful progress (UTC): 2026-12-12T18:45:16.338816+00:00
+Repair supervisor: **repairing**; packets 1/3; model calls 10/40. Agent completed its repair attempt; the correction is being evaluated.
+Last useful progress (UTC): 2026-12-12T18:45:59.984777+00:00
 Workers: 0/4. Requested 8; CPU limit 4; RAM admission 13; available RAM 6302101504 bytes; production free 137645080576 bytes.
 
 ## Active workers
 
 | Worker | Source | Artifact | Operation | Progress |
 |---|---|---|---|---|
-| — | — | — | Agent repair is awaiting a bounded model response. | — |
+| — | — | — | Committing the tested reader correction before its failed sources resume. | — |
 
 ## Issues and next actions
 
@@ -91,9 +91,9 @@ Workers: 0/4. Requested 8; CPU limit 4; RAM admission 13; available RAM 63021015
 ## Publication and resources
 
 Current publication state: published.
-Last confirmed remote checkpoint before this report: dbe44074cb48f0e05f821b3e3d49f2e8a645f3ad at 2026-12-12T18:45:12.666852+00:00.
+Last confirmed remote checkpoint before this report: cb8a2192ce1ba08c34358480cc955a8171386b3e at 2026-12-12T18:45:19.747172+00:00.
 Any local checkpoint newer than that confirmation is pending until a successful push.
 Publication issue: none.
 Git authentication route: environment_credential_askpass; environment source: SUBSTANCENET_RELEASE_TOKEN; push preflight: passed.
 Profile allowance reserved: 4294967244/4294967296 bytes. Reported profile reads: 3886879922 bytes.
-Routine census model calls: 0; repair model calls: 3. Run estimate: USD 0.0239. Cumulative project estimate: USD 603.7959.
+Routine census model calls: 0; repair model calls: 10. Run estimate: USD 0.0912. Cumulative project estimate: USD 603.8631.

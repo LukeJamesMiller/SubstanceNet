@@ -6,10 +6,10 @@
   "stage": "B",
   "stage_name": "native tables, fields and coverage",
   "started_utc": "2026-12-12T18:41:43.881851+00:00",
-  "updated_utc": "2026-12-12T18:45:17.715345+00:00",
-  "last_progress_utc": "2026-12-12T18:45:16.338816+00:00",
+  "updated_utc": "2026-12-12T18:45:59.997130+00:00",
+  "last_progress_utc": "2026-12-12T18:45:59.984777+00:00",
   "input_revision": "4fc09ddef7a693a4480c91a5747d6f4d13827484",
-  "checkpoint_sequence": 144,
+  "checkpoint_sequence": 148,
   "collection_closed": true,
   "collection_counts": {
     "selected": 55,
@@ -963,7 +963,7 @@
     }
   ],
   "workers": [],
-  "activity": "Agent repair is awaiting a bounded model response.",
+  "activity": "Committing the tested reader correction before its failed sources resume.",
   "stop_reason": null,
   "previous_checkpoint": {
     "run_id": "20261212T173856Z-census-103aebb8",
@@ -1072,13 +1072,13 @@
   "source_limitation_count": 30895,
   "publication": {
     "state": "published",
-    "commit": "dbe44074cb48f0e05f821b3e3d49f2e8a645f3ad",
-    "time": "2026-12-12T18:45:12.666852+00:00",
+    "commit": "cb8a2192ce1ba08c34358480cc955a8171386b3e",
+    "time": "2026-12-12T18:45:19.747172+00:00",
     "last_confirmed": {
       "state": "published",
-      "commit": "dbe44074cb48f0e05f821b3e3d49f2e8a645f3ad",
-      "time": "2026-12-12T18:45:12.666852+00:00",
-      "checkpoint_sequence": 141
+      "commit": "cb8a2192ce1ba08c34358480cc955a8171386b3e",
+      "time": "2026-12-12T18:45:19.747172+00:00",
+      "checkpoint_sequence": 144
     }
   },
   "authentication": {
@@ -1090,11 +1090,11 @@
     "verified_utc": "2026-12-12T18:41:45.989389+00:00"
   },
   "model": {
-    "project_usd": 603.7958649,
-    "pending_requests": 1,
-    "run_usd": 0.023948900000000002
+    "project_usd": 603.8630666,
+    "pending_requests": 0,
+    "run_usd": 0.0911506
   },
-  "census_model_calls": 3,
+  "census_model_calls": 10,
   "routine_model_calls": 0,
   "repair": {
     "state": "repairing",
@@ -1102,7 +1102,7 @@
     "max_packets": 3,
     "held_failures": 0,
     "unchanged_failures": 0,
-    "message": "Agent repair is awaiting a bounded model response.",
+    "message": "Agent completed its repair attempt; the correction is being evaluated.",
     "max_model_calls": 40,
     "packet_call_limit": 12,
     "packet_seconds": 900,
@@ -1113,12 +1113,12 @@
     "active_packet": "repair-d556835cb57f9cbdd61a",
     "activated_targets": 0,
     "activation_holds": [],
-    "run_usd": 0.023948900000000002,
-    "project_usd": 603.7958649,
-    "remaining_usd": 9.638556099999999,
-    "run_reserved_usd": 0.337495,
-    "project_reserved_usd": 0.337495,
-    "model_calls": 3,
+    "run_usd": 0.0911506,
+    "project_usd": 603.8630666,
+    "remaining_usd": 9.9088494,
+    "run_reserved_usd": 0.0,
+    "project_reserved_usd": 0.0,
+    "model_calls": 10,
     "api_blocked": null,
     "coordination_model_calls": 0,
     "coordination_usd": 0.0,
