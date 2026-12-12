@@ -1,0 +1,388 @@
+{
+  "acquisition": {
+    "commit": "38da26d8295543ace745308c549858cc6be1a5f7",
+    "delivered_utc": "2026-12-12T16:51:25.478335+00:00",
+    "local_original_reused": false,
+    "parts": [
+      {
+        "file_bytes": 9999999,
+        "name": "2019thru2023-050-csv.zip.part-001",
+        "sha256": "3fe607b91bf0b5ae729ac303c6ba715718f21858e620562aa5ae41d27c1bfe93",
+        "url": "https://raw.githubusercontent.com/LukeJamesMiller/SubstanceNet/38da26d8295543ace745308c549858cc6be1a5f7/collection_records/hud-chas/recovery-20261212/2019thru2023-050-csv.zip.part-001"
+      },
+      {
+        "file_bytes": 8054060,
+        "name": "2019thru2023-050-csv.zip.part-002",
+        "sha256": "b6f821285e4e18831d2713b9e60b1ff189f711fb749955d89ae8dbfbb49d169f",
+        "url": "https://raw.githubusercontent.com/LukeJamesMiller/SubstanceNet/38da26d8295543ace745308c549858cc6be1a5f7/collection_records/hud-chas/recovery-20261212/2019thru2023-050-csv.zip.part-002"
+      }
+    ],
+    "reassembly": "Concatenate parts in listed order; no ZIP recompression or value conversion",
+    "transfer_receipts": [
+      {
+        "attempts": [
+          {
+            "complete": true,
+            "content_encoding": "identity",
+            "content_length": "9999999",
+            "content_range": null,
+            "content_type": "application/octet-stream",
+            "file_bytes": 9999999,
+            "final_url": "https://raw.githubusercontent.com/LukeJamesMiller/SubstanceNet/38da26d8295543ace745308c549858cc6be1a5f7/collection_records/hud-chas/recovery-20261212/2019thru2023-050-csv.zip.part-001",
+            "http_status": 200,
+            "method": "GET",
+            "sha256": "3fe607b91bf0b5ae729ac303c6ba715718f21858e620562aa5ae41d27c1bfe93",
+            "source_address": "https://raw.githubusercontent.com/LukeJamesMiller/SubstanceNet/38da26d8295543ace745308c549858cc6be1a5f7/collection_records/hud-chas/recovery-20261212/2019thru2023-050-csv.zip.part-001",
+            "started_utc": "2026-12-12T16:51:24.959884+00:00",
+            "status": "complete"
+          }
+        ],
+        "complete": true,
+        "content_encoding": "identity",
+        "content_length": "9999999",
+        "content_range": null,
+        "content_type": "application/octet-stream",
+        "file_bytes": 9999999,
+        "file_name": "2019thru2023-050-csv.zip.part-001",
+        "final_url": "https://raw.githubusercontent.com/LukeJamesMiller/SubstanceNet/38da26d8295543ace745308c549858cc6be1a5f7/collection_records/hud-chas/recovery-20261212/2019thru2023-050-csv.zip.part-001",
+        "http_status": 200,
+        "method": "GET",
+        "retrieved_utc": "2026-12-12T16:51:24.959884+00:00",
+        "sha256": "3fe607b91bf0b5ae729ac303c6ba715718f21858e620562aa5ae41d27c1bfe93",
+        "source_address": "https://raw.githubusercontent.com/LukeJamesMiller/SubstanceNet/38da26d8295543ace745308c549858cc6be1a5f7/collection_records/hud-chas/recovery-20261212/2019thru2023-050-csv.zip.part-001",
+        "started_utc": "2026-12-12T16:51:24.959884+00:00",
+        "status": "complete"
+      },
+      {
+        "attempts": [
+          {
+            "complete": true,
+            "content_encoding": "identity",
+            "content_length": "8054060",
+            "content_range": null,
+            "content_type": "application/octet-stream",
+            "file_bytes": 8054060,
+            "final_url": "https://raw.githubusercontent.com/LukeJamesMiller/SubstanceNet/38da26d8295543ace745308c549858cc6be1a5f7/collection_records/hud-chas/recovery-20261212/2019thru2023-050-csv.zip.part-002",
+            "http_status": 200,
+            "method": "GET",
+            "sha256": "b6f821285e4e18831d2713b9e60b1ff189f711fb749955d89ae8dbfbb49d169f",
+            "source_address": "https://raw.githubusercontent.com/LukeJamesMiller/SubstanceNet/38da26d8295543ace745308c549858cc6be1a5f7/collection_records/hud-chas/recovery-20261212/2019thru2023-050-csv.zip.part-002",
+            "started_utc": "2026-12-12T16:51:25.234652+00:00",
+            "status": "complete"
+          }
+        ],
+        "complete": true,
+        "content_encoding": "identity",
+        "content_length": "8054060",
+        "content_range": null,
+        "content_type": "application/octet-stream",
+        "file_bytes": 8054060,
+        "file_name": "2019thru2023-050-csv.zip.part-002",
+        "final_url": "https://raw.githubusercontent.com/LukeJamesMiller/SubstanceNet/38da26d8295543ace745308c549858cc6be1a5f7/collection_records/hud-chas/recovery-20261212/2019thru2023-050-csv.zip.part-002",
+        "http_status": 200,
+        "method": "GET",
+        "retrieved_utc": "2026-12-12T16:51:25.234652+00:00",
+        "sha256": "b6f821285e4e18831d2713b9e60b1ff189f711fb749955d89ae8dbfbb49d169f",
+        "source_address": "https://raw.githubusercontent.com/LukeJamesMiller/SubstanceNet/38da26d8295543ace745308c549858cc6be1a5f7/collection_records/hud-chas/recovery-20261212/2019thru2023-050-csv.zip.part-002",
+        "started_utc": "2026-12-12T16:51:25.234652+00:00",
+        "status": "complete"
+      }
+    ],
+    "verification": "Per-part size/SHA-256 and exact assembled publisher-original size/SHA-256"
+  },
+  "attempts": [
+    {
+      "bytes": 0,
+      "content_length": "0",
+      "content_type": "text/html; charset=UTF-8",
+      "error": "ValueError",
+      "final_url": "https://www.huduser.gov/portal/datasets/cp/2019thru2023-050-csv.zip",
+      "http_status": 202,
+      "message": "Expected a complete HTTP 200 original",
+      "method": "GET",
+      "retryable": false,
+      "source_address": "https://www.huduser.gov/portal/datasets/cp/2019thru2023-050-csv.zip",
+      "started_utc": "2026-12-12T16:23:29.399280+00:00",
+      "status": "failed"
+    }
+  ],
+  "complete": true,
+  "completed_utc": "2026-12-12T16:40:09.216777+00:00",
+  "content_length_matched": true,
+  "coverage_end": "2023-12-31",
+  "coverage_start": "2019-01-01",
+  "credit": "U.S. Department of Housing and Urban Development; U.S. Census Bureau ACS custom tabulations",
+  "dictionary_members": [
+    "CHAS data dictionary 19-23.xlsx"
+  ],
+  "dictionary_status": "bundled",
+  "edition": "2019thru2023",
+  "file_bytes": 18054059,
+  "file_name": "2019thru2023-050-csv.zip",
+  "final_url": "https://www.huduser.gov/portal/datasets/cp/2019thru2023-050-csv.zip",
+  "http_status": 200,
+  "method": "GET",
+  "native_geography": "publisher county identifiers",
+  "native_geoid_prefixes_by_table": {
+    "050/Table1.csv": {
+      "0500000US": 3222
+    },
+    "050/Table10.csv": {
+      "0500000US": 3222
+    },
+    "050/Table11.csv": {
+      "0500000US": 3222
+    },
+    "050/Table12.csv": {
+      "0500000US": 3222
+    },
+    "050/Table13.csv": {
+      "0500000US": 3222
+    },
+    "050/Table14A.csv": {
+      "0500000US": 3222
+    },
+    "050/Table14B.csv": {
+      "0500000US": 3222
+    },
+    "050/Table15A.csv": {
+      "0500000US": 3222
+    },
+    "050/Table15B.csv": {
+      "0500000US": 3222
+    },
+    "050/Table15C.csv": {
+      "0500000US": 3222
+    },
+    "050/Table16.csv": {
+      "0500000US": 3222
+    },
+    "050/Table17A.csv": {
+      "0500000US": 3222
+    },
+    "050/Table17B.csv": {
+      "0500000US": 3222
+    },
+    "050/Table18A.csv": {
+      "0500000US": 3222
+    },
+    "050/Table18B.csv": {
+      "0500000US": 3222
+    },
+    "050/Table18C.csv": {
+      "0500000US": 3222
+    },
+    "050/Table2.csv": {
+      "0500000US": 3222
+    },
+    "050/Table3.csv": {
+      "0500000US": 3222
+    },
+    "050/Table4.csv": {
+      "0500000US": 3222
+    },
+    "050/Table5.csv": {
+      "0500000US": 3222
+    },
+    "050/Table6.csv": {
+      "0500000US": 3222
+    },
+    "050/Table7.csv": {
+      "0500000US": 3222
+    },
+    "050/Table8.csv": {
+      "0500000US": 3222
+    },
+    "050/Table9.csv": {
+      "0500000US": 3222
+    }
+  },
+  "native_tables": 24,
+  "native_time_step": "pooled five-year ACS period",
+  "records_by_table": {
+    "050/Table1.csv": 3222,
+    "050/Table10.csv": 3222,
+    "050/Table11.csv": 3222,
+    "050/Table12.csv": 3222,
+    "050/Table13.csv": 3222,
+    "050/Table14A.csv": 3222,
+    "050/Table14B.csv": 3222,
+    "050/Table15A.csv": 3222,
+    "050/Table15B.csv": 3222,
+    "050/Table15C.csv": 3222,
+    "050/Table16.csv": 3222,
+    "050/Table17A.csv": 3222,
+    "050/Table17B.csv": 3222,
+    "050/Table18A.csv": 3222,
+    "050/Table18B.csv": 3222,
+    "050/Table18C.csv": 3222,
+    "050/Table2.csv": 3222,
+    "050/Table3.csv": 3222,
+    "050/Table4.csv": 3222,
+    "050/Table5.csv": 3222,
+    "050/Table6.csv": 3222,
+    "050/Table7.csv": 3222,
+    "050/Table8.csv": 3222,
+    "050/Table9.csv": 3222
+  },
+  "release": "2019thru2023",
+  "response_headers": {
+    "Content-Encoding": null,
+    "Content-Length": "18054059",
+    "Content-Type": "application/x-zip-compressed",
+    "ETag": "\"492839bf955dd1:0\"",
+    "Last-Modified": "Mon, 05 Oct 2026 20:40:24 GMT"
+  },
+  "retrieval_route": "Unchanged HUD original delivered through pinned SubstanceNet GitHub byte parts",
+  "retrieved_utc": "2026-12-12T16:40:03.410507+00:00",
+  "reuse_basis": "Same official HUD source and public CHAS product already approved and collected in row 43",
+  "sha256": "7abafbf8b5b8fbb867a142ef458195b8ccfccbdbe3ee76e012acd0ebe947d786",
+  "snapshot": "first-2025-12",
+  "source_address": "https://www.huduser.gov/portal/datasets/cp/2019thru2023-050-csv.zip",
+  "source_bytes_unchanged": true,
+  "source_name": "HUD CHAS county custom tabulations",
+  "source_packaging_limitations": [],
+  "source_page": "https://www.huduser.gov/portal/datasets/cp.html",
+  "source_receipt": {
+    "complete": true,
+    "completed_utc": "2026-12-12T16:40:09.216777+00:00",
+    "content_length_matched": true,
+    "coverage_end": "2023-12-31",
+    "coverage_start": "2019-01-01",
+    "credit": "U.S. Department of Housing and Urban Development; U.S. Census Bureau ACS custom tabulations",
+    "dictionary_members": [
+      "CHAS data dictionary 19-23.xlsx"
+    ],
+    "dictionary_status": "bundled",
+    "edition": "2019thru2023",
+    "file_bytes": 18054059,
+    "file_name": "2019thru2023-050-csv.zip",
+    "final_url": "https://www.huduser.gov/portal/datasets/cp/2019thru2023-050-csv.zip",
+    "http_status": 200,
+    "method": "GET",
+    "native_geoid_prefixes_by_table": {
+      "050/Table1.csv": {
+        "0500000US": 3222
+      },
+      "050/Table10.csv": {
+        "0500000US": 3222
+      },
+      "050/Table11.csv": {
+        "0500000US": 3222
+      },
+      "050/Table12.csv": {
+        "0500000US": 3222
+      },
+      "050/Table13.csv": {
+        "0500000US": 3222
+      },
+      "050/Table14A.csv": {
+        "0500000US": 3222
+      },
+      "050/Table14B.csv": {
+        "0500000US": 3222
+      },
+      "050/Table15A.csv": {
+        "0500000US": 3222
+      },
+      "050/Table15B.csv": {
+        "0500000US": 3222
+      },
+      "050/Table15C.csv": {
+        "0500000US": 3222
+      },
+      "050/Table16.csv": {
+        "0500000US": 3222
+      },
+      "050/Table17A.csv": {
+        "0500000US": 3222
+      },
+      "050/Table17B.csv": {
+        "0500000US": 3222
+      },
+      "050/Table18A.csv": {
+        "0500000US": 3222
+      },
+      "050/Table18B.csv": {
+        "0500000US": 3222
+      },
+      "050/Table18C.csv": {
+        "0500000US": 3222
+      },
+      "050/Table2.csv": {
+        "0500000US": 3222
+      },
+      "050/Table3.csv": {
+        "0500000US": 3222
+      },
+      "050/Table4.csv": {
+        "0500000US": 3222
+      },
+      "050/Table5.csv": {
+        "0500000US": 3222
+      },
+      "050/Table6.csv": {
+        "0500000US": 3222
+      },
+      "050/Table7.csv": {
+        "0500000US": 3222
+      },
+      "050/Table8.csv": {
+        "0500000US": 3222
+      },
+      "050/Table9.csv": {
+        "0500000US": 3222
+      }
+    },
+    "native_tables": 24,
+    "records_by_table": {
+      "050/Table1.csv": 3222,
+      "050/Table10.csv": 3222,
+      "050/Table11.csv": 3222,
+      "050/Table12.csv": 3222,
+      "050/Table13.csv": 3222,
+      "050/Table14A.csv": 3222,
+      "050/Table14B.csv": 3222,
+      "050/Table15A.csv": 3222,
+      "050/Table15B.csv": 3222,
+      "050/Table15C.csv": 3222,
+      "050/Table16.csv": 3222,
+      "050/Table17A.csv": 3222,
+      "050/Table17B.csv": 3222,
+      "050/Table18A.csv": 3222,
+      "050/Table18B.csv": 3222,
+      "050/Table18C.csv": 3222,
+      "050/Table2.csv": 3222,
+      "050/Table3.csv": 3222,
+      "050/Table4.csv": 3222,
+      "050/Table5.csv": 3222,
+      "050/Table6.csv": 3222,
+      "050/Table7.csv": 3222,
+      "050/Table8.csv": 3222,
+      "050/Table9.csv": 3222
+    },
+    "response_headers": {
+      "Content-Encoding": null,
+      "Content-Length": "18054059",
+      "Content-Type": "application/x-zip-compressed",
+      "ETag": "\"492839bf955dd1:0\"",
+      "Last-Modified": "Mon, 05 Oct 2026 20:40:24 GMT"
+    },
+    "retrieval_route": "Direct normal public publisher GET from the collection repair workspace",
+    "retrieved_utc": "2026-12-12T16:40:03.410507+00:00",
+    "reuse_basis": "Same official HUD public CHAS county product already approved in row43",
+    "sha256": "7abafbf8b5b8fbb867a142ef458195b8ccfccbdbe3ee76e012acd0ebe947d786",
+    "source_address": "https://www.huduser.gov/portal/datasets/cp/2019thru2023-050-csv.zip",
+    "source_bytes_unchanged": true,
+    "source_name": "HUD CHAS county custom tabulations",
+    "source_packaging_limitations": [],
+    "source_row": 43,
+    "status": "complete",
+    "validation": "CSV schemas, rectangularity, source period, county identifiers, uniqueness and record counts; source ZIP CRC during one read",
+    "version": 1
+  },
+  "source_row": 43,
+  "status": "complete",
+  "validation": "CSV schemas, rectangularity, source period, county identifiers, uniqueness and record counts; source ZIP CRC during one read",
+  "version": 1
+}
