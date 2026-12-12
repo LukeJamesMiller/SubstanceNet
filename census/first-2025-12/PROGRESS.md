@@ -1,29 +1,29 @@
 # SubstanceNet census progress
 
-Updated (UTC): 2026-12-12T20:03:56.957911+00:00
+Updated (UTC): 2026-12-12T20:04:04.524186+00:00
 State: **running**. Stage: **B — native tables, fields and coverage**.
 Snapshot: first-2025-12. Run: 20261212T194934Z-census-c4591f29.
 
-Sources fully assessed: **0/55**. Inventoried: 55/55. Data-bearing sources profiled: 4/54.
+Sources fully assessed: **0/55**. Inventoried: 55/55. Data-bearing sources profiled: 5/54.
 Artifacts inventoried: 66605/66605.
-Tables described: 10423; schemas: 173; field definitions: 4129; finished stages: 1/6.
-Native evidence: 19227/66605 applicable artifacts; products 1517/21444; unfinished artifacts 47378; unfinished products 19927.
-Failed: 6; blocked: 0; pending: 46; limited: 0.
+Tables described: 11037; schemas: 185; field definitions: 4290; finished stages: 1/6.
+Native evidence: 20385/66605 applicable artifacts; products 1526/21444; unfinished artifacts 46220; unfinished products 19918.
+Failed: 7; blocked: 0; pending: 44; limited: 0.
 
 Current activity: Starting native tables, fields and coverage for 55 sources.
 Stop reason: none
 Repair supervisor: **available**; packets 0/40; model calls 0/40. Technical census failures can receive agent repair; independent work continues.
-Last useful progress (UTC): 2026-12-12T20:03:56.362536+00:00
+Last useful progress (UTC): 2026-12-12T20:04:02.374529+00:00
 Workers: 4/4. Requested 8; CPU limit 4; RAM admission 13; available RAM 6398808064 bytes; production free 136678694912 bytes.
 
 ## Active workers
 
 | Worker | Source | Artifact | Operation | Progress |
 |---|---|---|---|---|
-| B-01 | 1 Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk | all-geocodes-v2015.xlsx#xl/worksheets/sheet1.xml | stream native structure | 1261568/None decoded bytes |
-| B-04 | 57 IRS county-to-county migration | 2021ca.xlsx#xl/worksheets/sheet3.xml | stream native structure | 688128/None decoded bytes |
-| B-03 | 56 LEHD origin-destination files | wy_od_main_JT05_2017.csv.gz.sidecar.json | native evidence pending | 16076/18440 assets |
-| B-05 | 58 ACS county-to-county migration flows | county-to-county-2010-2014-ins-outs-nets-gross.xlsx#xl/worksheets/sheet1.xml | stream native structure | 1228800/None decoded bytes |
+| B-01 | 1 Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk | all-geocodes-v2015.xlsx#xl/worksheets/sheet1.xml | stream native structure | 1409024/None decoded bytes |
+| B-04 | 57 IRS county-to-county migration | 2021ca.xlsx#xl/worksheets/sheet3.xml | stream native structure | 1327104/None decoded bytes |
+| B-05 | 58 ACS county-to-county migration flows | county-to-county-2010-2014-ins-outs-nets-gross.xlsx#xl/worksheets/sheet1.xml | stream native structure | 1490944/None decoded bytes |
+| B-06 | 59 FHWA National Highway System |  | native tables, fields and coverage | ?/?  |
 
 ## Issues and next actions
 
@@ -33,17 +33,18 @@ Workers: 4/4. Requested 8; CPU limit 4; RAM admission 13; available RAM 63988080
 - **census-0004**: RuntimeError: CoC_GIS_National_Boundary_2023.zip#CoC_GIS_National_Boundary_2023/CoC_GIS_National_Boundary.gdb/a00000001.freelist: ReaderUnavailable: Archive member CoC_GIS_National_Boundary_2023/CoC_GIS_National_Boundary.gdb/a00000001.freelist requires its retained native schema or a freelist reader \| affected evidence: snapshots/first-2025-12/row_05/CoC_GIS_National_Boundary_2023.zip; CoC_GIS_National_Boundary_2023.zip#CoC_GIS_National_Boundary_2023/CoC_GIS_National_Boundary.gdb/a00000001.gdbindexes: ReaderUnavailable: Archive member CoC_GIS_National_Boundary_2023/CoC_GIS_National_Boundary.gdb/a00000001.gdbindexes requires its retained native schema or a gdbindexes reader \| affected evidence: snapshots/first-2025-12/row_05/CoC_GIS_National_Boundary_2023.zip; CoC_GIS_National_Boundary_2023.zip#CoC_GIS_National_Boundary_2023/CoC_GIS_National_Boundary.gdb/a00000001.gdbtable: ReaderUnavailable: Archive member CoC_GIS_National_Boundary_2023/CoC_GIS_National_Boundary.gdb/a00000001.gdbtable requires its retained native schema or a gdbtable reader \| affected evidence: snapshots/first-2025-12/row_05/CoC_GIS_National_Boundary_2023.zip at substancenet_execution_census.py:915 (source_worker) Next: The repair supervisor will assess this failure after the current source pass; independent work continues.
 - **census-0005**: RuntimeError: Native structure for acquired remote object la.area.txt is not linked to a retained reader/schema or confirmed local copy \| affected evidence: snapshots/first-2025-12/row_34/manifest.json, snapshots/first-2025-12/row_34/la.area.txt.sidecar.json; Native structure for acquired remote object la.area_type.txt is not linked to a retained reader/schema or confirmed local copy \| affected evidence: snapshots/first-2025-12/row_34/manifest.json, snapshots/first-2025-12/row_34/la.area_type.txt.sidecar.json; Native structure for acquired remote object la.data.64.County.txt is not linked to a retained reader/schema or confirmed local copy \| affected evidence: snapshots/first-2025-12/row_34/manifest.json, snapshots/first-2025-12/row_34/la.data.64.County.txt.sidecar.json at substancenet_execution_census.py:915 (source_worker) Next: The repair supervisor will assess this failure after the current source pass; independent work continues.
 - **census-0006**: RuntimeError: Native structure for acquired remote object al_od_aux_JT00_2021.csv.gz is not linked to a retained reader/schema or confirmed local copy \| affected evidence: snapshots/first-2025-12/row_56/manifest.json, snapshots/first-2025-12/row_56/al_od_aux_JT00_2021.csv.gz.sidecar.json; Native structure for acquired remote object al_od_aux_JT00_2022.csv.gz is not linked to a retained reader/schema or confirmed local copy \| affected evidence: snapshots/first-2025-12/row_56/manifest.json, snapshots/first-2025-12/row_56/al_od_aux_JT00_2022.csv.gz.sidecar.json; Native structure for acquired remote object al_od_aux_JT00_2023.csv.gz is not linked to a retained reader/schema or confirmed local copy \| affected evidence: snapshots/first-2025-12/row_56/manifest.json, snapshots/first-2025-12/row_56/al_od_aux_JT00_2023.csv.gz.sidecar.json at substancenet_execution_census.py:915 (source_worker) Next: The repair supervisor will assess this failure after the current source pass; independent work continues.
+- **census-0007**: RuntimeError: Native structure for acquired remote object 2017_qtrly_by_area.zip is not linked to a retained reader/schema or confirmed local copy \| affected evidence: snapshots/first-2025-12/row_35/manifest.json, snapshots/first-2025-12/row_35/2017_qtrly_by_area.zip.sidecar.json; Native structure for acquired remote object 2018_qtrly_by_area.zip is not linked to a retained reader/schema or confirmed local copy \| affected evidence: snapshots/first-2025-12/row_35/manifest.json, snapshots/first-2025-12/row_35/2018_qtrly_by_area.zip.sidecar.json; Native structure for acquired remote object 2019_qtrly_by_area.zip is not linked to a retained reader/schema or confirmed local copy \| affected evidence: snapshots/first-2025-12/row_35/manifest.json, snapshots/first-2025-12/row_35/2019_qtrly_by_area.zip.sidecar.json at substancenet_execution_census.py:915 (source_worker) Next: The repair supervisor will assess this failure after the current source pass; independent work continues.
 
 ## Whole-source progress
 
 | Row | Source | Collection state | Census state | Inventory | Profile | Artifacts | Fields | Current work / limitation |
 |---:|---|---|---|---|---|---:|---:|---|
-| 1 | Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk | Complete with limitations | running | done | pending | 66 | 0 | Reading native evidence: 1,261,568 decoded bytes |
+| 1 | Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk | Complete with limitations | running | done | pending | 66 | 0 | Reading native evidence: 1,409,024 decoded bytes |
 | 2 | Census county population estimates | Complete with limitations | failed | done | pending | 1352 | 1896 | RuntimeError: Native structure for acquired remote object CC-EST2020-ALLDATA.csv is not linked to a retained reader/schema or confirmed local copy \| affected evidence: snapshots/first-2025-12/row_02/manifest.json, snapshots/first-2025-12/row_02/CC-EST2020-ALLDATA.csv.sidecar.json; Native structure for acquired remote object CC-EST2020-ALLDATA6.csv is not linked to a retained reader/schema or confirmed local copy \| affected evidence: snapshots/first-2025-12/row_02/manifest.json, snapshots/first |
 | 3 | OMB metropolitan and micropolitan delineation files | Complete | profiled | done | done | 34 | 65 | Native evidence complete; shared analysis pending. |
 | 4 | HUD-USPS ZIP Code Crosswalk and Census ZCTA relationship files | Complete with limitations | profiled | done | done | 118 | 104 | Native evidence complete; shared analysis pending. |
 | 5 | HUD Continuum of Care boundary files | Complete with limitations | failed | done | pending | 424 | 129 | RuntimeError: CoC_GIS_National_Boundary_2023.zip#CoC_GIS_National_Boundary_2023/CoC_GIS_National_Boundary.gdb/a00000001.freelist: ReaderUnavailable: Archive member CoC_GIS_National_Boundary_2023/CoC_GIS_National_Boundary.gdb/a00000001.freelist requires its retained native schema or a freelist reader \| affected evidence: snapshots/first-2025-12/row_05/CoC_GIS_National_Boundary_2023.zip; CoC_GIS_National_Boundary_2023.zip#CoC_GIS_National_Boundary_2023/CoC_GIS_National_Boundary.gdb/a00000001.gdbi |
-| 6 | Census Gazetteer county file | Complete | inventoried | done | pending | 24 | 0 | Inventory complete. |
+| 6 | Census Gazetteer county file | Complete | profiled | done | done | 24 | 24 | Native evidence complete; shared analysis pending. |
 | 7 | NCHS Urban-Rural Classification Scheme for Counties | Complete | inventoried | done | pending | 9 | 0 | Inventory complete. |
 | 8 | HIDTA county designations | Complete with limitations | inventoried | done | pending | 43 | 0 | Inventory complete. |
 | 9 | CDC WONDER multiple cause of death | Complete with limitations | inventoried | done | pending | 2275 | 0 | Inventory complete. |
@@ -67,7 +68,7 @@ Workers: 4/4. Requested 8; CPU limit 4; RAM admission 13; available RAM 63988080
 | 32 | CDC PLACES | Complete | profiled | done | done | 30 | 313 | Native evidence complete; shared analysis pending. |
 | 33 | Census Small Area Health Insurance Estimates | Complete with limitations | failed | done | pending | 85 | 37 | RuntimeError: sahie-2014-csv.zip#sahie_2014.csv: ValueError: Native delimited row 5 has 2 fields; header has 1 \| affected evidence: snapshots/first-2025-12/row_33/sahie-2014-csv.zip; sahie-2014-txt.zip#sahie_2014.txt: ReaderUnavailable: Text requires its retained fixed-width/native layout; no delimited header was established \| affected evidence: snapshots/first-2025-12/row_33/sahie-2014-txt.zip; sahie-2015-csv.zip#sahie_2015.csv: ValueError: Native delimited row 5 has 2 fields; header has 1 \| |
 | 34 | BLS Local Area Unemployment Statistics | Complete with limitations | failed | done | pending | 79 | 53 | RuntimeError: Native structure for acquired remote object la.area.txt is not linked to a retained reader/schema or confirmed local copy \| affected evidence: snapshots/first-2025-12/row_34/manifest.json, snapshots/first-2025-12/row_34/la.area.txt.sidecar.json; Native structure for acquired remote object la.area_type.txt is not linked to a retained reader/schema or confirmed local copy \| affected evidence: snapshots/first-2025-12/row_34/manifest.json, snapshots/first-2025-12/row_34/la.area_type. |
-| 35 | BLS Quarterly Census of Employment and Wages | Complete with limitations | inventoried | done | pending | 1147 | 0 | Inventory complete. |
+| 35 | BLS Quarterly Census of Employment and Wages | Complete with limitations | failed | done | pending | 1147 | 137 | RuntimeError: Native structure for acquired remote object 2017_qtrly_by_area.zip is not linked to a retained reader/schema or confirmed local copy \| affected evidence: snapshots/first-2025-12/row_35/manifest.json, snapshots/first-2025-12/row_35/2017_qtrly_by_area.zip.sidecar.json; Native structure for acquired remote object 2018_qtrly_by_area.zip is not linked to a retained reader/schema or confirmed local copy \| affected evidence: snapshots/first-2025-12/row_35/manifest.json, snapshots/first- |
 | 36 | BEA county personal income | Complete with limitations | inventoried | done | pending | 220 | 0 | Inventory complete. |
 | 37 | Census Small Area Income and Poverty Estimates | Complete with limitations | inventoried | done | pending | 63 | 0 | Inventory complete. |
 | 38 | Census County Business Patterns | Complete | inventoried | done | pending | 148 | 0 | Inventory complete. |
@@ -89,18 +90,18 @@ Workers: 4/4. Requested 8; CPU limit 4; RAM admission 13; available RAM 63988080
 | 54 | Census county adjacency file | Complete | inventoried | done | pending | 15 | 0 | Inventory complete. |
 | 55 | ACS county-to-county commuting flows | Complete | profiled | done | done | 29 | 41 | Native evidence complete; shared analysis pending. |
 | 56 | LEHD origin-destination files | Complete with limitations | failed | done | pending | 18440 | 75 | RuntimeError: Native structure for acquired remote object al_od_aux_JT00_2021.csv.gz is not linked to a retained reader/schema or confirmed local copy \| affected evidence: snapshots/first-2025-12/row_56/manifest.json, snapshots/first-2025-12/row_56/al_od_aux_JT00_2021.csv.gz.sidecar.json; Native structure for acquired remote object al_od_aux_JT00_2022.csv.gz is not linked to a retained reader/schema or confirmed local copy \| affected evidence: snapshots/first-2025-12/row_56/manifest.json, snap |
-| 57 | IRS county-to-county migration | Complete with limitations | running | done | pending | 35 | 0 | Reading native evidence: 688,128 decoded bytes |
-| 58 | ACS county-to-county migration flows | Complete with limitations | running | done | pending | 845 | 0 | Reading native evidence: 1,228,800 decoded bytes |
-| 59 | FHWA National Highway System | Complete | inventoried | done | pending | 6958 | 0 | Inventory complete. |
+| 57 | IRS county-to-county migration | Complete with limitations | running | done | pending | 35 | 0 | Reading native evidence: 1,327,104 decoded bytes |
+| 58 | ACS county-to-county migration flows | Complete with limitations | running | done | pending | 845 | 0 | Reading native evidence: 1,490,944 decoded bytes |
+| 59 | FHWA National Highway System | Complete | running | done | pending | 6958 | 0 | Resuming native evidence; retaining valid artifact profiles and reopening incomplete evidence. |
 | 61 | NOAA county climate series (nClimDiv) | Complete with limitations | inventoried | done | pending | 27 | 0 | Inventory complete. |
 
 ## Publication and resources
 
 Current publication state: published.
-Last confirmed remote checkpoint before this report: c5038d6d34a2991730f561de70eebe4da07c9683 at 2026-12-12T20:03:38.150840+00:00.
+Last confirmed remote checkpoint before this report: 24f230fcf023782704c048236d7ada56d1d8c611 at 2026-12-12T20:03:59.438229+00:00.
 Any local checkpoint newer than that confirmation is pending until a successful push.
 Publication issue: none.
 Git authentication route: environment_credential_askpass; environment source: SUBSTANCENET_RELEASE_TOKEN; push preflight: passed.
-Profile allowance: no total cutoff. Reported profile reads: 1421101609 bytes.
+Profile allowance: no total cutoff. Reported profile reads: 1424516714 bytes.
 Representation measurement allowance: {'mode': 'finite allowance will be derived from all source/schema/format/grain groups at the metadata checkpoint', 'requested_bytes': 0, 'requested_seconds': 0, 'requested_samples': 0, 'zero_means': 'automatic workload-derived allowance'}
 Routine census model calls: 0; repair model calls: 0. Run estimate: USD 0.0000. Cumulative project estimate: USD 603.8631.
