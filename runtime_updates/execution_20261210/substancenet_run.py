@@ -318,13 +318,18 @@ def write_public_status(repository, summary, model_totals, development_results, 
     counts = summary.get("counts", {})
     lines = ["## Current execution", "", f"Updated (UTC): {utc_now()}",
              f"State: **{summary.get('state', 'not started')}**. Deterministic tasks: "
-             f"{counts.get('succeeded', 0)} succeeded; {counts.get('failed', 0)} failed; "
+             f"{counts.get('succeeded', 0)} succeeded; {counts.get('running', 0)} running; {counts.get('pending', 0)} pending; {counts.get('failed', 0)} failed; "
              f"{counts.get('blocked', 0)} blocked; {counts.get('interrupted', 0)} interrupted.",
              "", "Collection commands, waiting and reporting use **0** model calls.",
              f"Total model estimate this run: **${model_totals.get('run_usd', 0):.4f}**. "
              f"Cumulative project estimate: **${model_totals.get('project_usd', 0):.4f}**.",
              f"Git publication: **{publication_state}**, observed before this report checkpoint.", "",
              "Task completion describes executable work, not whole-source coverage. See [collection progress](collection_records/PROGRESS.md) for source coverage.", ""]
+    closeout_path = repository / "collection_records/execution/collection-closeout.json"
+    if closeout_path.is_file():
+        closeout = json.loads(closeout_path.read_text())
+        lines += ["Collection: **" + ("closed" if closeout.get("collection_closed") else "incomplete") + "**. "
+                  + "Remaining rows: " + (", ".join(map(str, closeout.get("remaining_rows", []))) or "none") + ".", ""]
     if summary.get("scheduler"):
         lines.extend(["Workers: " + WorkflowExecutor._scheduler_message(summary["scheduler"]) + ".", ""])
     if summary.get("coordination"):

@@ -12,6 +12,10 @@
       "mode": 384,
       "sha256": "57aa75a6cd56aaf54d62b29f424e98bf17250159219e8ff4b4044fd3d44a6044"
     },
+    "adapters/cms_qies_collection_finish.py": {
+      "mode": 384,
+      "sha256": "bf01591fc27151d40abf635083b4e5f5a5b025e171eac355080ddcb8dbaaea0a"
+    },
     "adapters/fcc_batch_download.py": {
       "mode": 384,
       "sha256": "42363e91b7123e25108bbf9386afa1340bf9e60f44892af6a4fc6c105429bc47"
@@ -27,6 +31,22 @@
     "adapters/fcc_partition_download.py": {
       "mode": 384,
       "sha256": "3600ccc752a0b10bce1c4c415d59c942387ec44b6b5432770a63584999b8ca87"
+    },
+    "adapters/hrsa_collection_finish.py": {
+      "mode": 384,
+      "sha256": "0ab9d73dbcb60b76436d001a6ed85f70a5a611877ddb1c339e2a500ce477ff88"
+    },
+    "adapters/lehd_collection_finish.py": {
+      "mode": 384,
+      "sha256": "d4e67f6e243d1c6706363cd965e905c9867a663d1d6b480dd7891b9dac43cbf0"
+    },
+    "adapters/native_collection_finish.py": {
+      "mode": 384,
+      "sha256": "2a76eaa92747575f457da937c8fdddd6d83b001d58dd14f6d3d891c2c68e3d24"
+    },
+    "adapters/nppes_collection_finish.py": {
+      "mode": 384,
+      "sha256": "8aa000788f88bbc1b12c344d44cb44303b9774155a6af039226de43a29c01ea2"
     },
     "adapters/release_api.py": {
       "mode": 384,
@@ -44,6 +64,10 @@
       "mode": 384,
       "sha256": "dee9029e7052fb6bef1d37d867e74826f0cdf13235019f302abd848e2cd80422"
     },
+    "execution_update/COLLECTION_GAP_FINDINGS.json": {
+      "mode": 384,
+      "sha256": "9b08d35715929cab6983907fadba5a6495a975a8fa80239aebe664c34afdc464"
+    },
     "execution_update/FCC_PARALLEL.md": {
       "mode": 384,
       "sha256": "a9de3b4ed9d3c329181f5f9380e8363422bf3fff3fe2fefaada864f4d236746e"
@@ -54,11 +78,11 @@
     },
     "execution_update/README.md": {
       "mode": 384,
-      "sha256": "ce555c8a973d09e6efd69e61aa62d1c25dd1b241603fe0adbe7443ef71376cf1"
+      "sha256": "da8d8ce0ab07c880deb8ea91aac2724a646b93b94a1ca8dba43d5cd844f8c2c9"
     },
     "execution_update/VALIDATION.md": {
       "mode": 384,
-      "sha256": "fdd527e88def7d564a304c537d8c53f712e1017d6ca6f66b6a72b53878f711d8"
+      "sha256": "4c0ea929065687009c1a65b153c45582ecb721b62365288326bcca9dc4811aff"
     },
     "scripts/launch_execution.sh": {
       "mode": 448,
@@ -68,9 +92,13 @@
       "mode": 384,
       "sha256": "2b6b99c013adfd08bd47a5706981fcdce6c78e78a7a26c1cc3c005887284a8d3"
     },
+    "substancenet_execution_finish.py": {
+      "mode": 384,
+      "sha256": "263145be05ea47dc07d7917a666b344d84d0176f76844d15d9bc9ea8e94d3eb6"
+    },
     "substancenet_execution_progress.py": {
       "mode": 384,
-      "sha256": "bc600555f75aa1a7dd1152f55f7ec4dcf51121f35ee3ded6c108ebd87eec1853"
+      "sha256": "44611a3fd662325aa922eadb87b5b72ee685fddcfc6ee733ec1ca1c4cb0d282e"
     },
     "substancenet_execution_publication.py": {
       "mode": 384,
@@ -82,7 +110,7 @@
     },
     "substancenet_execution_state.py": {
       "mode": 384,
-      "sha256": "5c1d1c170569b85c998e695e2973c4678162f1b42fdb2d8fac9c982a0d03c902"
+      "sha256": "447fc03a5a910643c2cc80b5b6d8c72a5f59c6ca1d95e3bb0ba970c04464f666"
     },
     "substancenet_recipes.py": {
       "mode": 384,
@@ -90,7 +118,7 @@
     },
     "substancenet_run.py": {
       "mode": 384,
-      "sha256": "9835c080a09d212e92a6965e7c710facf9e770ee1536566f7df6f21ae5533067"
+      "sha256": "e2fbb3668dfc91eb0c0eac49d04db6aa28d811e6bd9fb75a74a95b407b1ac53c"
     },
     "substancenet_worker_capacity.py": {
       "mode": 384,
@@ -105,5 +133,5 @@
       "sha256": "2e857e49308ce1d81bfeb07fe85086c6e0c27254c6703349fd044770a740ab3f"
     }
   },
-  "version": "2026-12-execution-11"
+  "version": "2026-12-execution-12"
 }

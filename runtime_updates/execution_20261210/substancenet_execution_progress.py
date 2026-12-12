@@ -14,8 +14,6 @@ from substancenet_execution_state import atomic_json, utc_now
 HISTORICAL_CLOSEOUT = {
     10: ("Complete with limitations", "collection_records/cdc-county-overdose/historical-recovery/q042/Q042_HANDOFF.md",
          "Retain the collected county series. January 2017–December 2019 ending months remain unavailable on the tested recovery routes. Closed for this version under the owner's final collection instruction; no new search or coverage claim."),
-    26: ("Excluded from first version", "collection_records/nppes/nber-screen/README.md",
-         "No historical monthly payload with established applicable reuse terms is available in this snapshot. Excluded from the first usable dataset under the owner's final collection instruction. This does not claim that NPPES does not exist or waive NBER terms."),
     28: ("Complete with limitations", "snapshots/{snapshot}/row_28/manifest.json",
          "Use the verified point-in-time inventories for 2021–2025. Do not infer intervening dates or 2017–2020 observations. Earlier unverified leads are deferred from this version; collected files are retained."),
     43: ("Complete with limitations", "snapshots/{snapshot}/row_43/manifest.json",
@@ -47,11 +45,55 @@ def outstanding_followup(repository):
     gaps = []
     # Known finite leads deserve one final pass; do not replace that with an
     # indefinite research queue or silently declare inaccessible files collected.
-    if 27 in rows and rows[27][2] not in {"Complete", "Complete with limitations", "Excluded from first version"}:
-        gaps.append({"id": "row27-final-targets", "row": 27, "kind": "implementation",
-                     "task": "Build a finite last-pass workflow for the remaining already-enumerated HRSA shortage-area targets and dated 2025 leads. Reuse the four verified PDFs; do not re-download them. Retrieve remaining working public originals, retain actual observation dates, and close with documented limitations for unresolved targets. No new open-ended search.",
-                     "evidence": "collection_records/hrsa-shortage-areas"})
+    for row in (26, 27):
+        if row in rows and (rows[row][2] not in {"Complete", "Complete with limitations", "Excluded from first version"}
+                            or row == 26 and not completion_dispositions(repository).get("26", {}).get("executed")):
+            gaps.append({"id": f"row{row}-collection-completion", "row": row, "kind": "collection",
+                         "task": "Run substancenet_execution_finish.py for the finite source recovery and registration pass. It preserves all completed work and records source-specific dispositions.",
+                         "evidence": "collection_records/execution/completion-20261212/dispositions.json"})
     return gaps
+
+
+def completion_dispositions(repository, snapshot=None):
+    path = Path(repository) / "collection_records/execution/completion-20261212/dispositions.json"
+    if not path.is_file():
+        return {}
+    document = json.loads(path.read_text())
+    if document.get("version") != 1 or snapshot is not None and document.get("snapshot") != snapshot:
+        return {}
+    return document.get("sources", {})
+
+
+def exclusion_evidence_registered(repository, snapshot, row, result):
+    """A URL or nonexistent path is not a completed source recovery record."""
+    if not str(result.get("reason", "")).strip():
+        return False
+    row_directory = Path(repository) / "snapshots" / snapshot / f"row_{row:02d}"
+    manifest_path = row_directory / "manifest.json"
+    if not manifest_path.is_file():
+        return False
+    manifest = json.loads(manifest_path.read_text())
+    required = result.get("evidence_files")
+    if not isinstance(required, list) or not required:
+        return False
+    for name in required:
+        if not isinstance(name, str) or Path(name).is_absolute() or ".." in Path(name).parts:
+            return False
+        if name not in manifest.get("files", {}) or not (row_directory / name).is_file():
+            return False
+    if row == 26:
+        inventory_name = "collection-finish/inventory.json"
+        if inventory_name not in required:
+            return False
+        inventory = json.loads((row_directory / inventory_name).read_text())
+        receipts = inventory.get("evidence", [])
+        if not isinstance(receipts, list) or not receipts:
+            return False
+        if not all(isinstance(item, dict) and item.get("address") and item.get("attempts")
+                   and any(attempt.get("status") in {"complete", "failed"} for attempt in item["attempts"])
+                   for item in receipts):
+            return False
+    return True
 
 
 def refresh_progress(repository, snapshot, logger=None):
@@ -69,7 +111,6 @@ def refresh_progress(repository, snapshot, logger=None):
         "stop open-ended investigations of unavailable historical products",
         "document unresolved coverage limitations and close those collections",
     ))
-    exclusion_authorized = "sources that remain inaccessible may be excluded from the first usable dataset" in section
     changes, notes = {}, {}
     if closure_authorized:
         for row, (state, evidence, detail) in HISTORICAL_CLOSEOUT.items():
@@ -77,9 +118,9 @@ def refresh_progress(repository, snapshot, logger=None):
                 continue
             evidence = evidence.format(snapshot=snapshot)
             evidence_path = repository / evidence
-            if not evidence_path.is_file() or not evidence_path.stat().st_size or (row == 26 and not exclusion_authorized):
+            if not evidence_path.is_file() or not evidence_path.stat().st_size:
                 continue
-            if row != 26 and evidence.endswith("manifest.json"):
+            if evidence.endswith("manifest.json"):
                 document = json.loads((repository / evidence).read_text())
                 if not document.get("files") and not document.get("external_originals"):
                     continue
@@ -135,6 +176,30 @@ def refresh_progress(repository, snapshot, logger=None):
             notes[47] = result
     except (ImportError, FileNotFoundError):
         pass
+    dispositions = completion_dispositions(repository, snapshot)
+    if 26 in rows and rows[26][2] == "Excluded from first version" and not dispositions.get("26", {}).get("executed"):
+        changes[26] = ("In progress", "The earlier blanket exclusion is superseded. A finite historical NPPES recovery pass must record actual access or suitability evidence before closure.")
+        notes[26] = {"state": "In progress", "reason": changes[26][1]}
+    for number, result in dispositions.items():
+        if not number.isdecimal() or int(number) not in rows or not isinstance(result, dict):
+            continue
+        row = int(number)
+        state = result.get("state", "In progress")
+        if state not in {"Complete", "Complete with limitations", "Excluded from first version", "In progress", "Blocked"}:
+            continue
+        terminal = state in {"Complete", "Complete with limitations", "Excluded from first version"}
+        reason = str(result.get("reason") or "Source disposition is awaiting execution.")
+        if terminal and not result.get("executed"):
+            state, reason = "In progress", "The collection completion pass has not executed this source."
+        if state == "Excluded from first version" and not exclusion_evidence_registered(repository, snapshot, row, result):
+            state, reason = "Blocked", "An exclusion needs registered source-specific access or suitability evidence and an explicit reason."
+        if state in {"Complete", "Complete with limitations"}:
+            manifest_path = repository / "snapshots" / snapshot / f"row_{row:02d}/manifest.json"
+            manifest = json.loads(manifest_path.read_text()) if manifest_path.is_file() else {}
+            if not manifest.get("files") and not manifest.get("external_originals"):
+                state, reason = "Blocked", "Collection completion has no registered snapshot outputs."
+        changes[row] = (state, reason)
+        notes[row] = {**result, "state": state, "reason": reason}
     lines = path.read_text().splitlines()
     for index, line in enumerate(lines):
         match = re.match(r"^\|\s*(\d+)\s*\|", line)
@@ -144,6 +209,9 @@ def refresh_progress(repository, snapshot, logger=None):
         cells = rows[row]
         state, detail = changes[row]
         cells[2], cells[4], cells[5] = state, detail.replace("|", "/"), "None for this version" if state in {"Complete", "Complete with limitations", "Excluded from first version"} else "Agent: execute remaining finite tasks"
+        manifest = repository / "snapshots" / snapshot / f"row_{row:02d}/manifest.json"
+        if cells[3] == "No snapshot files" and manifest.is_file():
+            cells[3] = f"[Snapshot manifest](../snapshots/{snapshot}/row_{row:02d}/manifest.json)"
         lines[index] = "| " + " | ".join(cells) + " |"
     path.write_text("\n".join(lines) + "\n")
     remaining = [row for row, cells in read_progress(repository).items() if cells[2] not in {"Complete", "Complete with limitations", "Excluded from first version", "Out"}]
@@ -151,7 +219,7 @@ def refresh_progress(repository, snapshot, logger=None):
     directory.mkdir(parents=True, exist_ok=True)
     atomic_json(directory / "collection-closeout.json", {"updated_utc": utc_now(), "snapshot": snapshot,
                 "collection_closed": not remaining, "remaining_rows": remaining, "counts": counts(repository), "sources": notes,
-                "construction": "May proceed with available data under the final collection instruction. Scientific construction choices remain explicit parameters."})
+                "construction": "Collection dispositions are closed; the census may proceed." if not remaining else "Finish the remaining source resolutions before starting the census."})
     if logger:
         logger("collection_progress", message=f"{len(remaining)} sources still have executable or unresolved collection work. Counts come from source inventories, not model work units.")
     return ["collection_records/PROGRESS.md", "collection_records/execution/collection-closeout.json"]

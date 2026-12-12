@@ -1,9 +1,12 @@
-# Verification
+# Execution-12 verification
 
-Version: `2026-12-execution-11`.
+Verification was restricted to the concrete collection and reporting changes.
 
-All 23 Python source files passed syntax compilation. One focused offline unittest in `tests/test_fcc_timeout_recovery.py` passed in 0.009 seconds.
+- Python source syntax compilation.
+- One offline CMS QIES pagination/resume check using three records and two pages.
+- One offline registration/closure fixture in `tests/test_collection_completion.py`. It uses actual `source_pipeline.integrate` and mocked Git. It checks that missing exclusion evidence is rejected, registered request evidence can support exclusion, independent local failures remain failed, and closure requires supported source decisions.
+- Installer manifest checksums and embedded archive verification.
 
-The check covered three saved timeout failures plus one legacy `started` attempt; four attempts using the 600-second timeout; receipt, page and shared-cooldown retention; elapsed cooldown handling; no new window on repeated restart; a successful recovery window; grouped repair eligibility; unchanged HTTP 403/429 holds; and failure-first status with the log path.
+Source research used primary publisher metadata and small format checks: the CMS quarter UUID and count, HEAD responses for four CHAS ZIPs, 139 KB of byte ranges from the latest CHAS archive, and the SAIPE 2025 layout. These checks do not claim production acquisition.
 
-The existing batching implementation is unchanged. No live FCC request, model call, full test suite or production throughput benchmark ran. This patch has not been installed or executed on the user's Droplet by this chat.
+No full test suite, production collection, original redownload for an audit, model API call, or throughput benchmark was run. The earlier execution-11 FCC checks were not repeated.

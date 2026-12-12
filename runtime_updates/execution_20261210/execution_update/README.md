@@ -1,69 +1,66 @@
-# SubstanceNet FCC timeout recovery
+# SubstanceNet collection completion
 
-Version: `2026-12-execution-11`.
+Version: `2026-12-execution-12`.
 
-This update resumes saved FCC timeout failures and restores automatic repair eligibility. The existing five batches per unfinished edition remain unchanged: five editions produce 25 download tasks, plus planning, publication and registration.
+This update supplies a finite completion pass for the remaining source gaps. It retains the successful FCC collection and all existing source registrations. The census starts after collection has an explicit disposition for every selected source.
 
-## Changes
+## Queue
 
-- FCC requests use a 600-second socket timeout.
-- Saved attempts left as `started` by an earlier process are recorded as interrupted.
-- A request exhausted by timeouts receives one additional window of at most four attempts. Its five-minute cooldown is measured from the last attempt; an already elapsed interval is not restarted.
-- Completed pages, partial partition checkpoints and the full request history are retained. Collection resumes at the unfinished request.
-- Repeated timeouts after that recovery window become eligible for automatic model repair within the existing budget, call limits and API availability.
-- Status lists failures first and includes the exception, exit code and log path.
+| Row | Action |
+|---:|---|
+| 26 | Discover actual 2017–2025 monthly NPPES original links through CMS, NBER's raw archive and dated CMS index captures. Collect available originals one month at a time. Record inaccessible or unsuitable months with actual request evidence. Local, parser and publication errors remain failures. |
+| 27 | Register all 11 recovered HRSA originals as undated evidence. Preserve the verified October 15, 2024 observations. Capture dates are not observation dates. |
+| 29 | Recover Q1 2025 QIES through CMS API edition `315bbdac-3888-43d9-9012-a9a2e29ca179`. Its metadata reports 116,047 records. The conflicting CLIA filename is not used. |
+| 37 | Add the 2025 SAIPE national income and poverty file, released December 10, 2026, with its current layout and native reader description. |
+| 43 | Add the accessible 2015–2019, 2017–2021, 2018–2022 and 2019–2023 CHAS county ZIPs. Retain native estimates, margins, identifiers and bundled dictionaries. |
+| 56 | Correct the stale progress description. The snapshot already registers 4,764 originals and all 48 annual county-flow tables for 2017–2024. Reuse them. |
 
-Batch limits remain 100 responses per invocation and the existing 512 MB disk-growth allowance. Worker admission, publisher pacing, HTTP cooldowns, publication and registration remain in effect.
+Later FCC Form 477 observations remain a documented coverage limitation: the tested public catalog ends June 2021, and this review did not establish an accessible later original. This does not assert that later observations never existed. The 2025 ACS five-year edition is scheduled for January 2027. Existing accepted source limitations remain explicit.
 
-## Download, stop and install
+Evidence and exact publisher URLs are in [COLLECTION_GAP_FINDINGS.json](COLLECTION_GAP_FINDINGS.json).
 
-Run as `substancenet` on the Droplet:
+## Download and install
+
+Run as the existing `substancenet` user after the prior execution has stopped. The reported prior run is complete.
 
 ```bash
 curl --fail --location --retry 3 \
-  https://raw.githubusercontent.com/LukeJamesMiller/SubstanceNet/execution-update-20261210/runtime_updates/execution_20261210/substancenet_middle_ground.py \
-  --output ~/substancenet_middle_ground.py
-```
+  https://raw.githubusercontent.com/LukeJamesMiller/SubstanceNet/execution-update-20261210/runtime_updates/execution_20261210/substancenet_collection_finish_update.py \
+  --output ~/substancenet_collection_finish_update.py
 
-After the download succeeds, stop the active run:
-
-```bash
-~/substancenet-runtime/.venv/bin/python \
-  ~/substancenet-runtime/substancenet_run.py \
-  --repo ~/SubstanceNet --stop
-```
-
-Wait for the running terminal to return to its shell prompt. Then install:
-
-```bash
-python3 ~/substancenet_middle_ground.py \
+python3 ~/substancenet_collection_finish_update.py \
   --runtime ~/substancenet-runtime \
   --repo ~/SubstanceNet
 ```
 
-The installer must report `2026-12-execution-11`. It checks the run lock and backs up replaced runtime files. Credentials, spending history and collection workspaces are retained. No merge, repository pull or separate FCC preparation command is needed for this update.
+The installer reports `2026-12-execution-12`, uses the existing run lock, and backs up replaced runtime files. It retains credentials, spending history, successful task receipts and collection workspaces. Installation makes no publisher requests and does not start collection. The old `substancenet_middle_ground.py` download is also updated to the same package for compatibility.
 
-## Resume
+## Complete the collection
 
-Use the shell environment containing the existing credentials:
+Use the shell environment containing the existing GitHub/Release credential:
 
 ```bash
 ~/substancenet-runtime/.venv/bin/python -u \
-  ~/substancenet-runtime/substancenet_run.py \
+  ~/substancenet-runtime/substancenet_execution_finish.py \
   --repo ~/SubstanceNet \
-  --production-root /mnt/substancenet_data \
-  --minutes 360 \
-  --workers auto \
-  --max-workers 16 \
-  --budget-usd 10 \
-  --project-budget-usd 650 \
-  --retry-failed \
-  --resume-incomplete
+  --production-root /mnt/substancenet_data
 ```
 
-This requeues failed deterministic tasks and resumes interrupted work. Development and repair calls remain enabled within the existing $10 run and $650 cumulative project caps. The 16-worker setting remains a ceiling; actual concurrency depends on available memory and disk capacity.
+The command runs two independent source workers. It selects the existing `~/substancenet-parquet/bin/python` environment when needed for the registered Parquet metadata. It synchronizes the existing `main` checkout before starting. No manual branch merge is needed.
 
-## Status
+The pass uses zero model calls. It runs until the finite queue resolves. An optional positive `--minutes` limit or a stop request preserves unfinished work. Resume with the same command; receipts and successful registrations are reused.
+
+Original acquisition, native schema/identifier/count checks, registration, publication and storage reclamation happen incrementally. Redundant private copies are removed only after their original assets and registration metadata are published. Existing data are not reconstructed or downloaded for an audit.
+
+## Progress
+
+- The shell prints source activity and a heartbeat every 30 seconds.
+- GitHub `STATUS.md`, `collection_records/PROGRESS.md`, and `collection_records/execution/completion-20261212/live-progress.json` update every five minutes and after source completions. Each completed data batch is published immediately.
+- Exact source decisions appear in `collection_records/execution/completion-20261212/dispositions.json`.
+- `collection_records/execution/collection-closeout.json` reports whether collection is closed and lists every remaining row.
+- Publication failure is reported explicitly. Local errors cannot be converted into source exclusions. Exclusion requires a reason and registered request/suitability evidence.
+
+The existing status command also reads this run:
 
 ```bash
 ~/substancenet-runtime/.venv/bin/python \
@@ -71,8 +68,18 @@ This requeues failed deterministic tasks and resumes interrupted work. Developme
   --repo ~/SubstanceNet --status
 ```
 
-Failures appear before running tasks, with their diagnostic, exit code and log path. Batch IDs retain the form `fcc-hicn-aujz-batch-b0001`.
+Graceful stop, if needed:
 
-## Verification
+```bash
+~/substancenet-runtime/.venv/bin/python \
+  ~/substancenet-runtime/substancenet_execution_finish.py \
+  --repo ~/SubstanceNet --stop
+```
 
-All 23 Python source files passed syntax compilation. One focused offline timeout-recovery check passed. It covered saved attempts, bounded recovery, page and cooldown retention, repair eligibility, and failure visibility. No live publisher request, model call, full suite or production throughput benchmark ran. See `execution_update/VALIDATION.md`.
+Exit 0 means the selected collection rows have supported terminal dispositions and the final checkpoint is published. Exit 1 means a source, local execution or publication issue remains; exit 130 means the pass was stopped. The census is not launched automatically.
+
+## Focused verification
+
+Python syntax, one offline CMS pagination/resume check, and one offline registration/closure fixture were checked. The closure fixture uses actual local integration and mocked Git; missing exclusion evidence and independent failures cannot close collection. Publisher metadata and small format ranges verified the newly identified routes. No bulk production collection, large test suite or throughput benchmark ran while building the patch.
+
+The previous FCC batching and timeout-recovery behavior remains available through `substancenet_run.py`.
