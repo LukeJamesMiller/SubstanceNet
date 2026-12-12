@@ -6,10 +6,10 @@
   "stage": "B",
   "stage_name": "native tables, fields and coverage",
   "started_utc": "2026-12-12T21:11:51.426903+00:00",
-  "updated_utc": "2026-12-12T21:14:57.757089+00:00",
-  "last_progress_utc": "2026-12-12T21:14:57.694828+00:00",
+  "updated_utc": "2026-12-12T21:15:10.660235+00:00",
+  "last_progress_utc": "2026-12-12T21:15:10.447555+00:00",
   "input_revision": "7ac7745a9bee1df70d72194140da8f9a97bb3a8a",
-  "checkpoint_sequence": 151,
+  "checkpoint_sequence": 154,
   "collection_closed": true,
   "collection_counts": {
     "selected": 55,
@@ -25,22 +25,22 @@
     "data_sources_total": 54,
     "sources_assessed": 0,
     "sources_inventoried": 55,
-    "sources_profiled": 31,
+    "sources_profiled": 32,
     "excluded_dispositions_assessed": 0,
     "artifacts_inventoried": 66605,
     "artifacts_total": 66605,
     "inventory_fixed": true,
-    "assets_profiled": 17286,
+    "assets_profiled": 33409,
     "assets_required": 66605,
-    "assets_pending": 49319,
-    "products_assessed": 2010,
+    "assets_pending": 33196,
+    "products_assessed": 2030,
     "products_total": 21443,
-    "products_pending": 19433,
-    "tables_described": 12213,
-    "schemas_described": 2808,
-    "fields_described": 51972,
-    "pending": 34,
-    "running": 8,
+    "products_pending": 19413,
+    "tables_described": 12245,
+    "schemas_described": 2831,
+    "fields_described": 52113,
+    "pending": 35,
+    "running": 7,
     "failed": 13,
     "blocked": 0,
     "limited": 0
@@ -365,22 +365,22 @@
       "name": "CDC buprenorphine and naloxone dispensing rates",
       "collection_state": "Complete with limitations",
       "limitation": "Both 2019–2024 state products reconstruct. The [county search](cdc-treatment-dispensing/coverage.md) found a 2018 map image and urban-rural comparisons, not a numerical county release. No state observations for 2017, 2018 or 2025.",
-      "state": "failed",
+      "state": "profiled",
       "inventory_complete": true,
-      "profile_complete": false,
-      "message": "RuntimeError: Native structure for acquired remote object state-buprenorphine-dispensing.json is not linked to a retained reader/schema or confirmed local copy | affected evidence: snapshots/first-2025-12/row_15/manifest.json, snapshots/first-2025-12/row_15/state-buprenorphine-dispensing.json.sidecar.json; Native structure for acquired remote object state-naloxone-dispensing.json is not linked to a retained reader/schema or confirmed local copy | affected evidence: snapshots/first-2025-12/row_15/manifest.json, snapshots/first-2025-12/row_15/state-naloxone-dispensing.json.sidecar.json at substancenet_execution_census.py:998 (source_worker)",
+      "profile_complete": true,
+      "message": "Native evidence complete; shared analysis pending.",
       "assets_total": 9,
       "products_total": 4,
-      "issue_count": 4,
+      "issue_count": 2,
       "assets_required": 9,
-      "assets_pending": 2,
+      "assets_pending": 0,
       "products_required": 4,
-      "products_pending": 2,
-      "assets_profiled": 7,
-      "products_profiled": 2,
-      "tables_described": 2,
-      "schemas_described": 2,
-      "fields_described": 16,
+      "products_pending": 0,
+      "assets_profiled": 9,
+      "products_profiled": 4,
+      "tables_described": 8,
+      "schemas_described": 7,
+      "fields_described": 60,
       "repair": {
         "state": "ready",
         "message": "Checked worker correction is ready for the next invocation.",
@@ -439,7 +439,7 @@
       "state": "running",
       "inventory_complete": true,
       "profile_complete": false,
-      "message": "Reading native evidence: 76,800,000 decoded bytes",
+      "message": "Reading native evidence: 81,108,992 decoded bytes",
       "assets_total": 150,
       "products_total": 9,
       "issue_count": 0,
@@ -569,18 +569,22 @@
       "name": "HRSA shortage area designations",
       "collection_state": "Complete with limitations",
       "limitation": "All 11 recovered archive targets are integrated as undated evidence. The usable primary-care and mental-health observations remain dated 2024-10-15; no additional historical or 2025 observation date was established. Archive dates are not observation dates.",
-      "state": "running",
+      "state": "failed",
       "inventory_complete": true,
       "profile_complete": false,
-      "message": "Reading native evidence: 131,072 decoded bytes",
+      "message": "RuntimeError: ReaderUnavailable: Text requires its retained fixed-width/native layout; no delimited header was established at substancenet_census_readers.py:172 (text_profile) | affected evidence: snapshots/first-2025-12/row_27/ODbL-1.0.txt at substancenet_execution_census.py:998 (source_worker)",
       "assets_total": 101,
       "products_total": 12,
-      "issue_count": 0,
+      "issue_count": 4,
       "assets_required": 101,
-      "assets_pending": 27,
+      "assets_pending": 1,
       "products_required": 19,
-      "products_pending": 19,
-      "assets_profiled": 74
+      "products_pending": 1,
+      "assets_profiled": 100,
+      "products_profiled": 18,
+      "tables_described": 26,
+      "schemas_described": 18,
+      "fields_described": 97
     },
     {
       "row": 28,
@@ -590,7 +594,7 @@
       "state": "running",
       "inventory_complete": true,
       "profile_complete": false,
-      "message": "Reading native evidence: 2,260,992 decoded bytes",
+      "message": "Reading native evidence: 2,326,528 decoded bytes",
       "assets_total": 34,
       "products_total": 14,
       "issue_count": 0,
@@ -953,15 +957,15 @@
       "state": "running",
       "inventory_complete": true,
       "profile_complete": false,
-      "message": "Row 46: native evidence complete for 874/1,955 assets; examined 1,150",
+      "message": "Row 46: native evidence complete for 893/1,955 assets; examined 1,175",
       "assets_total": 1955,
       "products_total": 156,
       "issue_count": 0,
       "assets_required": 1955,
-      "assets_pending": 1081,
+      "assets_pending": 1062,
       "products_required": 175,
       "products_pending": 175,
-      "assets_profiled": 874
+      "assets_profiled": 893
     },
     {
       "row": 47,
@@ -1174,15 +1178,15 @@
       "state": "running",
       "inventory_complete": true,
       "profile_complete": false,
-      "message": "Row 56: native evidence complete for 0/18,440 assets; examined 0",
+      "message": "Row 56: 16,076/18,440 assets complete; 2,364 pending; 7,800 tables, 12 schemas",
       "assets_total": 18440,
       "products_total": 1213,
       "issue_count": 0,
       "assets_required": 18440,
-      "assets_pending": 18440,
+      "assets_pending": 2364,
       "products_required": 1218,
       "products_pending": 1218,
-      "assets_profiled": 0
+      "assets_profiled": 16076
     },
     {
       "row": 57,
@@ -1214,7 +1218,7 @@
       "state": "running",
       "inventory_complete": true,
       "profile_complete": false,
-      "message": "Reading native evidence: 7,880,704 decoded bytes",
+      "message": "Reading native evidence: 3,375,104 decoded bytes",
       "assets_total": 845,
       "products_total": 429,
       "issue_count": 0,
@@ -1274,7 +1278,7 @@
       "done": 393216,
       "total": null,
       "unit": "decoded bytes",
-      "progress_age_seconds": 2
+      "progress_age_seconds": 15
     },
     {
       "worker_id": "B-03",
@@ -1282,31 +1286,15 @@
       "source": "CMS Medicare Part D prescribers",
       "operation": "stream native structure",
       "started_utc": "2026-12-12T21:12:02.190558+00:00",
-      "progress_utc": "2026-12-12T21:14:57.024334+00:00",
-      "updated_utc": "2026-12-12T21:14:57.024334+00:00",
-      "message": "Reading native evidence: 76,800,000 decoded bytes",
+      "progress_utc": "2026-12-12T21:15:07.896592+00:00",
+      "updated_utc": "2026-12-12T21:15:07.896592+00:00",
+      "message": "Reading native evidence: 81,108,992 decoded bytes",
       "reader_revision": "a1f659a80b282da99e2695a14b0511810772c9c52683621fbcf46267f88393b1",
       "artifact": "address-2019/part-005.jsonl.gz",
-      "done": 76800000,
+      "done": 81108992,
       "total": null,
       "unit": "decoded bytes",
-      "progress_age_seconds": 0
-    },
-    {
-      "worker_id": "B-06",
-      "row": 27,
-      "source": "HRSA shortage area designations",
-      "operation": "stream native structure",
-      "started_utc": "2026-12-12T21:12:05.012938+00:00",
-      "progress_utc": "2026-12-12T21:14:52.491241+00:00",
-      "updated_utc": "2026-12-12T21:14:52.491241+00:00",
-      "message": "Reading native evidence: 131,072 decoded bytes",
-      "reader_revision": "a1f659a80b282da99e2695a14b0511810772c9c52683621fbcf46267f88393b1",
-      "artifact": "private-production/execution/e9ec1268e482f85d/workflows/substancenet-first-2025-12/row27-final-targets/replays/20240929030341/D_BCD_HPSA_H1_FederalRegister.xlsx#xl/worksheets/sheet1.xml",
-      "done": 131072,
-      "total": null,
-      "unit": "decoded bytes",
-      "progress_age_seconds": 5
+      "progress_age_seconds": 2
     },
     {
       "worker_id": "B-04",
@@ -1314,15 +1302,15 @@
       "source": "HRSA health center sites",
       "operation": "stream native structure",
       "started_utc": "2026-12-12T21:12:05.344765+00:00",
-      "progress_utc": "2026-12-12T21:14:53.245524+00:00",
-      "updated_utc": "2026-12-12T21:14:53.245524+00:00",
-      "message": "Reading native evidence: 2,260,992 decoded bytes",
+      "progress_utc": "2026-12-12T21:14:58.639817+00:00",
+      "updated_utc": "2026-12-12T21:14:58.639817+00:00",
+      "message": "Reading native evidence: 2,326,528 decoded bytes",
       "reader_revision": "a1f659a80b282da99e2695a14b0511810772c9c52683621fbcf46267f88393b1",
       "artifact": "2022-01-21/Health_Center_Service_Delivery_and_LookAlike_Sites.xlsx#xl/sharedStrings.xml",
-      "done": 2260992,
+      "done": 2326528,
       "total": null,
       "unit": "decoded bytes",
-      "progress_age_seconds": 4
+      "progress_age_seconds": 11
     },
     {
       "worker_id": "B-02",
@@ -1330,15 +1318,15 @@
       "source": "FBI Crime Data Explorer",
       "operation": "native profile",
       "started_utc": "2026-12-12T21:12:28.994791+00:00",
-      "progress_utc": "2026-12-12T21:14:56.643953+00:00",
-      "updated_utc": "2026-12-12T21:14:56.643953+00:00",
-      "message": "Row 46: native evidence complete for 874/1,955 assets; examined 1,150",
+      "progress_utc": "2026-12-12T21:15:04.646594+00:00",
+      "updated_utc": "2026-12-12T21:15:04.646594+00:00",
+      "message": "Row 46: native evidence complete for 893/1,955 assets; examined 1,175",
       "reader_revision": "a1f659a80b282da99e2695a14b0511810772c9c52683621fbcf46267f88393b1",
-      "artifact": "NY-2025/suspected-drugs-wide-00000.parquet",
-      "done": 874,
+      "artifact": "OH-2023.zip",
+      "done": 893,
       "total": 1955,
       "unit": "assets",
-      "progress_age_seconds": 1
+      "progress_age_seconds": 5
     },
     {
       "worker_id": "B-05",
@@ -1354,23 +1342,23 @@
       "done": 19100,
       "total": 21675,
       "unit": "assets",
-      "progress_age_seconds": 24
+      "progress_age_seconds": 37
     },
     {
       "worker_id": "B-07",
       "row": 56,
       "source": "LEHD origin-destination files",
-      "operation": "native profile",
+      "operation": "native evidence pending",
       "started_utc": "2026-12-12T21:12:47.530579+00:00",
-      "progress_utc": "2026-12-12T21:14:57.694828+00:00",
-      "updated_utc": "2026-12-12T21:14:57.694828+00:00",
-      "message": "Row 56: native evidence complete for 0/18,440 assets; examined 0",
+      "progress_utc": "2026-12-12T21:15:05.201811+00:00",
+      "updated_utc": "2026-12-12T21:15:05.201811+00:00",
+      "message": "Row 56: 16,076/18,440 assets complete; 2,364 pending; 7,800 tables, 12 schemas",
       "reader_revision": "a1f659a80b282da99e2695a14b0511810772c9c52683621fbcf46267f88393b1",
-      "artifact": "al_od_aux_JT00_2017.csv.gz",
-      "done": 0,
+      "artifact": "wy_od_main_JT05_2017.csv.gz.sidecar.json",
+      "done": 16076,
       "total": 18440,
       "unit": "assets",
-      "progress_age_seconds": 0
+      "progress_age_seconds": 5
     },
     {
       "worker_id": "B-08",
@@ -1378,21 +1366,37 @@
       "source": "ACS county-to-county migration flows",
       "operation": "stream native structure",
       "started_utc": "2026-12-12T21:12:47.919806+00:00",
-      "progress_utc": "2026-12-12T21:14:50.243052+00:00",
-      "updated_utc": "2026-12-12T21:14:50.243052+00:00",
-      "message": "Reading native evidence: 7,880,704 decoded bytes",
+      "progress_utc": "2026-12-12T21:15:09.909174+00:00",
+      "updated_utc": "2026-12-12T21:15:09.909174+00:00",
+      "message": "Reading native evidence: 3,375,104 decoded bytes",
       "reader_revision": "a1f659a80b282da99e2695a14b0511810772c9c52683621fbcf46267f88393b1",
-      "artifact": "county-to-county-2010-2014-ins-outs-nets-gross.xlsx#xl/worksheets/sheet26.xml",
-      "done": 7880704,
+      "artifact": "county-to-county-2010-2014-ins-outs-nets-gross.xlsx#xl/worksheets/sheet31.xml",
+      "done": 3375104,
       "total": null,
       "unit": "decoded bytes",
-      "progress_age_seconds": 7
+      "progress_age_seconds": 0
+    },
+    {
+      "worker_id": "B-06",
+      "row": 15,
+      "source": "CDC buprenorphine and naloxone dispensing rates",
+      "operation": "native evidence complete",
+      "started_utc": "2026-12-12T21:15:09.342933+00:00",
+      "progress_utc": "2026-12-12T21:15:10.447555+00:00",
+      "updated_utc": "2026-12-12T21:15:10.447555+00:00",
+      "message": "Row 15: 9/9 assets complete; 0 pending; 8 tables, 7 schemas",
+      "reader_revision": "368a9d517ca3eb6c97d6260e45c26aa00b7f87e3829489dea6e27ffe43da93e7",
+      "artifact": "NOTICE.md",
+      "done": 9,
+      "total": 9,
+      "unit": "assets",
+      "progress_age_seconds": 0
     }
   ],
-  "activity": "native tables, fields and coverage: 8 sources active; 3 queued; 13 unresolved failures. Agent reviewing rows 2, 5, 22, 29, 33, 34, 35, 36, 37, 42, 51, 53.",
+  "activity": "native tables, fields and coverage: 8 sources active; 2 queued; 14 unresolved failures. Agent reviewing rows 2, 5, 22, 29, 33, 34, 35, 36, 37, 42, 51, 53.",
   "scheduling": {
     "mode": "event-driven",
-    "queued_sources": 3,
+    "queued_sources": 2,
     "repair_targets": [
       2,
       5,
@@ -1413,6 +1417,7 @@
       5,
       15,
       22,
+      27,
       29,
       33,
       34,
@@ -1427,9 +1432,9 @@
     "stall_diagnosis_seconds": 300
   },
   "resource_observation": {
-    "process_cpu_seconds": 219.54,
-    "process_cpu_equivalents": 1.15,
-    "process_resident_bytes": 5569507328,
+    "process_cpu_seconds": 233.76,
+    "process_cpu_equivalents": 1.079,
+    "process_resident_bytes": 6146015232,
     "effective_cpu_count": 4.0,
     "scope": "census process including its worker threads; model/tool subprocesses excluded"
   },
@@ -1468,8 +1473,8 @@
     "version": 1,
     "effective_cpu_count": 4.0,
     "memory_total_bytes": 8326934528,
-    "memory_available_bytes": 2201137152,
-    "load_average_1m": 3.427734375,
+    "memory_available_bytes": 2163380224,
+    "load_average_1m": 3.0537109375,
     "filesystems": [
       {
         "device": 2048,
@@ -1477,7 +1482,7 @@
           "production"
         ],
         "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12",
-        "free_bytes": 133642006528,
+        "free_bytes": 133630189568,
         "total_bytes": 212858806272
       },
       {
@@ -1487,7 +1492,7 @@
           "state"
         ],
         "path": "/home/substancenet/SubstanceNet",
-        "free_bytes": 66447872000,
+        "free_bytes": 66447814656,
         "total_bytes": 165295407104
       }
     ],
@@ -1495,17 +1500,17 @@
     "admitted_workers": 8,
     "requested_workers": 8,
     "memory_additional_workers": 3,
-    "reason": "Requested 8; effective CPUs 4.0 (no worker cap); RAM admission 11; available RAM 2201137152 bytes; production free 133642006528 bytes."
+    "reason": "Requested 8; effective CPUs 4.0 (no worker cap); RAM admission 11; available RAM 2163380224 bytes; production free 133630189568 bytes."
   },
   "profile_budget": {
     "limit_bytes": 0,
-    "reserved_bytes": 385349863,
-    "read_bytes": 385333479,
+    "reserved_bytes": 409692198,
+    "read_bytes": 409659430,
     "remaining_bytes": null,
     "unlimited": true,
     "exhausted": false,
-    "lifetime_reserved_bytes": 11828217623,
-    "lifetime_read_bytes": 11334730933,
+    "lifetime_reserved_bytes": 11852559958,
+    "lifetime_read_bytes": 11359056884,
     "scope": "profile/decoded reads this launch; 0 means no total cutoff; separate from memory admission"
   },
   "probe_allowance": {
@@ -1516,14 +1521,6 @@
     "zero_means": "automatic workload-derived allowance"
   },
   "active_issues": [
-    {
-      "issue_id": "census-0001",
-      "kind": "execution",
-      "row": 15,
-      "message": "RuntimeError: Native structure for acquired remote object state-buprenorphine-dispensing.json is not linked to a retained reader/schema or confirmed local copy | affected evidence: snapshots/first-2025-12/row_15/manifest.json, snapshots/first-2025-12/row_15/state-buprenorphine-dispensing.json.sidecar.json; Native structure for acquired remote object state-naloxone-dispensing.json is not linked to a retained reader/schema or confirmed local copy | affected evidence: snapshots/first-2025-12/row_15/manifest.json, snapshots/first-2025-12/row_15/state-naloxone-dispensing.json.sidecar.json at substancenet_execution_census.py:998 (source_worker)",
-      "next_action": "Queued for agent diagnosis during execution; independent work continues.",
-      "updated_utc": "2026-12-12T21:12:02.015241+00:00"
-    },
     {
       "issue_id": "census-0002",
       "kind": "execution",
@@ -1619,19 +1616,27 @@
       "message": "RuntimeError: ValueError: Native delimited row 2 has 1 fields; header has 2 at substancenet_census_readers.py:195 (text_profile) | affected evidence: snapshots/first-2025-12/row_53/citations.txt at substancenet_execution_census.py:998 (source_worker)",
       "next_action": "Repaired tab-delimited election returns, classified the retained citations and PEP archive notices as documentation, and added strict handling of the CAINC35 footer without accepting malformed records. All 3 focused offline tests passed. Still unfinished: native schema linkage for remote population and QCEW assets, File Geodatabase reading, ARCOS policy-body classification, and SAIPE fixed-width reading. No production census retry was run. Incomplete source edits were saved privately and the pre-attempt source files were restored.",
       "updated_utc": "2026-12-12T21:12:47.092050+00:00"
+    },
+    {
+      "issue_id": "census-0014",
+      "kind": "execution",
+      "row": 27,
+      "message": "RuntimeError: ReaderUnavailable: Text requires its retained fixed-width/native layout; no delimited header was established at substancenet_census_readers.py:172 (text_profile) | affected evidence: snapshots/first-2025-12/row_27/ODbL-1.0.txt at substancenet_execution_census.py:998 (source_worker)",
+      "next_action": "Queued for agent diagnosis during execution; independent work continues.",
+      "updated_utc": "2026-12-12T21:15:08.307527+00:00"
     }
   ],
-  "resolved_issue_count": 0,
-  "source_limitation_count": 292,
+  "resolved_issue_count": 1,
+  "source_limitation_count": 294,
   "publication": {
     "state": "published",
-    "commit": "30597608aab3cf8d0e608059447bf2bdb92c4729",
-    "time": "2026-12-12T21:14:49.670455+00:00",
+    "commit": "45c670c16975ae441a13985c99607b5517e97341",
+    "time": "2026-12-12T21:15:04.793551+00:00",
     "last_confirmed": {
       "state": "published",
-      "commit": "30597608aab3cf8d0e608059447bf2bdb92c4729",
-      "time": "2026-12-12T21:14:49.670455+00:00",
-      "checkpoint_sequence": 148
+      "commit": "45c670c16975ae441a13985c99607b5517e97341",
+      "time": "2026-12-12T21:15:04.793551+00:00",
+      "checkpoint_sequence": 151
     }
   },
   "authentication": {
@@ -1643,11 +1648,11 @@
     "verified_utc": "2026-12-12T21:11:52.150597+00:00"
   },
   "model": {
-    "project_usd": 604.2291098,
-    "pending_requests": 0,
-    "run_usd": 0.3660432
+    "project_usd": 604.2420575,
+    "pending_requests": 1,
+    "run_usd": 0.3789909
   },
-  "census_model_calls": 30,
+  "census_model_calls": 32,
   "routine_model_calls": 0,
   "repair": {
     "state": "repairing",
@@ -1655,7 +1660,7 @@
     "max_packets": 40,
     "held_failures": 0,
     "unchanged_failures": 8,
-    "message": "Census repair: api finish",
+    "message": "Census repair: api start",
     "max_model_calls": 40,
     "packet_call_limit": "min(40, remaining shared call budget)",
     "packet_seconds": 900,
@@ -1664,7 +1669,7 @@
     "model": "gpt-6.2-sol",
     "reasoning_effort": "low",
     "active_packet": "repair-0211531aea888fa9b9cf",
-    "updated_utc": "2026-12-12T21:14:57.709861+00:00",
+    "updated_utc": "2026-12-12T21:15:08.872150+00:00",
     "pending_retry_sources": [
       15
     ],
@@ -1737,12 +1742,12 @@
     "new_worker_modules": "substancenet_census_worker_[a-z][a-z0-9_]{0,70}\\.py",
     "scope": "native evidence, measurements and analysis",
     "activation_policy": "New invocations use immutable checked code; running invocations retain their binding.",
-    "run_usd": 0.3660432,
-    "project_usd": 604.2291098,
-    "remaining_usd": 9.6339568,
-    "run_reserved_usd": 0.0,
-    "project_reserved_usd": 0.0,
-    "model_calls": 30,
+    "run_usd": 0.3789909,
+    "project_usd": 604.2420575,
+    "remaining_usd": 9.075049100000001,
+    "run_reserved_usd": 0.54596,
+    "project_reserved_usd": 0.54596,
+    "model_calls": 32,
     "api_blocked": null,
     "coordination_model_calls": 0,
     "coordination_usd": 0.0,
