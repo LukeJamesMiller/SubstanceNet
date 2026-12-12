@@ -1,25 +1,25 @@
 # SubstanceNet census progress
 
-Updated (UTC): 2026-12-12T18:41:57.486849+00:00
+Updated (UTC): 2026-12-12T18:42:04.858976+00:00
 State: **running**. Stage: **A — acquisition inventory**.
 Snapshot: first-2025-12. Run: 20261212T184143Z-census-1f19819f.
 
-Sources fully assessed: **0/55**. Inventoried: 52/55. Data-bearing sources profiled: 0/54.
-Artifacts inventoried: 66490; total not yet fixed.
-Tables described: 0; schemas: 0; field definitions: 0; finished stages: 0/6.
-Failed: 0; blocked: 0; pending: 54; limited: 0.
+Sources fully assessed: **0/55**. Inventoried: 55/55. Data-bearing sources profiled: 0/54.
+Artifacts inventoried: 66605/66605.
+Tables described: 0; schemas: 0; field definitions: 0; finished stages: 1/6.
+Failed: 0; blocked: 0; pending: 55; limited: 0.
 
 Current activity: Starting acquisition inventory for 55 sources.
 Stop reason: none
 Repair supervisor: **available**; packets 0/3; model calls 0/40. Census reader failures can receive a bounded agent repair after source workers finish.
-Last useful progress (UTC): 2026-12-12T18:41:57.269840+00:00
-Workers: 1/4. Requested 8; CPU limit 4; RAM admission 16; available RAM 7625662464 bytes; production free 137685483520 bytes.
+Last useful progress (UTC): 2026-12-12T18:42:04.818027+00:00
+Workers: 0/4. Requested 8; CPU limit 4; RAM admission 16; available RAM 7625662464 bytes; production free 137685483520 bytes.
 
 ## Active workers
 
 | Worker | Source | Artifact | Operation | Progress |
 |---|---|---|---|---|
-| A-01 | 1 Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk | all-geocodes-v2015.xlsx | inventory | 43379/None files |
+| — | — | — | Starting acquisition inventory for 55 sources. | — |
 
 ## Issues and next actions
 
@@ -29,7 +29,7 @@ No active execution issues. Source limitations are retained in the source table 
 
 | Row | Source | Collection state | Census state | Inventory | Profile | Artifacts | Fields | Current work / limitation |
 |---:|---|---|---|---|---|---:|---:|---|
-| 1 | Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk | Complete with limitations | running | pending | pending | 0 | 0 | Inventoried 43,379 production filesystem entries |
+| 1 | Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk | Complete with limitations | inventoried | done | pending | 66 | 0 | Inventory complete. |
 | 2 | Census county population estimates | Complete with limitations | inventoried | done | pending | 1352 | 0 | Inventory complete. |
 | 3 | OMB metropolitan and micropolitan delineation files | Complete | inventoried | done | pending | 34 | 0 | Inventory complete. |
 | 4 | HUD-USPS ZIP Code Crosswalk and Census ZCTA relationship files | Complete with limitations | inventoried | done | pending | 118 | 0 | Inventory complete. |
@@ -53,7 +53,7 @@ No active execution issues. Source limitations are retained in the source table 
 | 24 | CDC AtlasPlus | Complete with limitations | inventoried | done | pending | 25 | 0 | Inventory complete. |
 | 26 | CMS NPPES provider registry | Excluded from first version | inventoried | done | pending | 266 | 0 | Inventory complete. |
 | 27 | HRSA shortage area designations | Complete with limitations | inventoried | done | pending | 101 | 0 | Inventory complete. |
-| 28 | HRSA health center sites | Complete with limitations | pending | pending | pending | 0 | 0 | Use the verified point-in-time inventories for 2021–2025. Do not infer intervening dates or 2017–2020 observations. Earlier unverified leads are deferred from this version; collected files are retained. |
+| 28 | HRSA health center sites | Complete with limitations | inventoried | done | pending | 34 | 0 | Inventory complete. |
 | 29 | CMS Provider of Services file | Complete with limitations | inventoried | done | pending | 991 | 0 | Inventory complete. |
 | 32 | CDC PLACES | Complete | inventoried | done | pending | 30 | 0 | Inventory complete. |
 | 33 | Census Small Area Health Insurance Estimates | Complete with limitations | inventoried | done | pending | 85 | 0 | Inventory complete. |
@@ -77,7 +77,7 @@ No active execution issues. Source limitations are retained in the source table 
 | 51 | MIT Election Lab county presidential returns | Complete | inventoried | done | pending | 9 | 0 | Inventory complete. |
 | 52 | Joint Economic Committee social capital index | Complete | inventoried | done | pending | 6 | 0 | Inventory complete. |
 | 53 | Opportunity Insights Social Capital Atlas | Complete | inventoried | done | pending | 10 | 0 | Inventory complete. |
-| 54 | Census county adjacency file | Complete | pending | pending | pending | 0 | 0 | Four inventoried editions reconstructed. No interpolated adjacency for unlisted years. |
+| 54 | Census county adjacency file | Complete | inventoried | done | pending | 15 | 0 | Inventory complete. |
 | 55 | ACS county-to-county commuting flows | Complete | inventoried | done | pending | 29 | 0 | Inventory complete. |
 | 56 | LEHD origin-destination files | Complete with limitations | inventoried | done | pending | 18440 | 0 | Inventory complete. |
 | 57 | IRS county-to-county migration | Complete with limitations | inventoried | done | pending | 35 | 0 | Inventory complete. |
@@ -88,7 +88,7 @@ No active execution issues. Source limitations are retained in the source table 
 ## Publication and resources
 
 Current publication state: published.
-Last confirmed remote checkpoint before this report: 308b6a55995f7c20e93ffcf62fd672cae97cc554 at 2026-12-12T18:41:52.268582+00:00.
+Last confirmed remote checkpoint before this report: 0f476e115ecd5242fd0810ea78e5931fe207b069 at 2026-12-12T18:41:59.474148+00:00.
 Any local checkpoint newer than that confirmation is pending until a successful push.
 Publication issue: none.
 Git authentication route: environment_credential_askpass; environment source: SUBSTANCENET_RELEASE_TOKEN; push preflight: passed.

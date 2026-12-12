@@ -6,10 +6,10 @@
   "stage": "A",
   "stage_name": "acquisition inventory",
   "started_utc": "2026-12-12T18:41:43.881851+00:00",
-  "updated_utc": "2026-12-12T18:41:57.486849+00:00",
-  "last_progress_utc": "2026-12-12T18:41:57.269840+00:00",
+  "updated_utc": "2026-12-12T18:42:04.858976+00:00",
+  "last_progress_utc": "2026-12-12T18:42:04.818027+00:00",
   "input_revision": "4fc09ddef7a693a4480c91a5747d6f4d13827484",
-  "checkpoint_sequence": 57,
+  "checkpoint_sequence": 62,
   "collection_closed": true,
   "collection_counts": {
     "selected": 55,
@@ -17,24 +17,26 @@
     "Complete": 15,
     "Excluded from first version": 1
   },
-  "stages_finished": [],
+  "stages_finished": [
+    "A"
+  ],
   "counters": {
     "sources_total": 55,
     "data_sources_total": 54,
     "sources_assessed": 0,
-    "sources_inventoried": 52,
+    "sources_inventoried": 55,
     "sources_profiled": 0,
     "excluded_dispositions_assessed": 0,
-    "artifacts_inventoried": 66490,
-    "artifacts_total": null,
-    "inventory_fixed": false,
+    "artifacts_inventoried": 66605,
+    "artifacts_total": 66605,
+    "inventory_fixed": true,
     "assets_profiled": 0,
     "products_assessed": 0,
     "tables_described": 0,
     "schemas_described": 0,
     "fields_described": 0,
-    "pending": 54,
-    "running": 1,
+    "pending": 55,
+    "running": 0,
     "failed": 0,
     "blocked": 0,
     "limited": 0
@@ -45,10 +47,13 @@
       "name": "Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk",
       "collection_state": "Complete with limitations",
       "limitation": "Annual lists cover every study vintage. Change notes group 2014–2020; release timing is not an effective date. The Connecticut crosswalk supplies identifiers, not weights. [Reconstruction checks](../results/archive/2026-12/20261203T210841Z-8a6345a0.md#annual-census-estimates-geography-workbooks).",
-      "state": "running",
-      "inventory_complete": false,
+      "state": "inventoried",
+      "inventory_complete": true,
       "profile_complete": false,
-      "message": "Inventoried 43,379 production filesystem entries"
+      "message": "Inventory complete.",
+      "assets_total": 66,
+      "products_total": 10,
+      "issue_count": 0
     },
     {
       "row": 2,
@@ -354,9 +359,13 @@
       "name": "HRSA health center sites",
       "collection_state": "Complete with limitations",
       "limitation": "Use the verified point-in-time inventories for 2021–2025. Do not infer intervening dates or 2017–2020 observations. Earlier unverified leads are deferred from this version; collected files are retained.",
-      "state": "pending",
-      "inventory_complete": false,
-      "profile_complete": false
+      "state": "inventoried",
+      "inventory_complete": true,
+      "profile_complete": false,
+      "message": "Inventory complete.",
+      "assets_total": 34,
+      "products_total": 14,
+      "issue_count": 0
     },
     {
       "row": 29,
@@ -662,9 +671,13 @@
       "name": "Census county adjacency file",
       "collection_state": "Complete",
       "limitation": "Four inventoried editions reconstructed. No interpolated adjacency for unlisted years.",
-      "state": "pending",
-      "inventory_complete": false,
-      "profile_complete": false
+      "state": "inventoried",
+      "inventory_complete": true,
+      "profile_complete": false,
+      "message": "Inventory complete.",
+      "assets_total": 15,
+      "products_total": 3,
+      "issue_count": 0
     },
     {
       "row": 55,
@@ -745,21 +758,7 @@
       "issue_count": 0
     }
   ],
-  "workers": [
-    {
-      "worker_id": "A-01",
-      "row": 1,
-      "source": "Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk",
-      "operation": "inventory",
-      "artifact": "all-geocodes-v2015.xlsx",
-      "done": 43379,
-      "total": null,
-      "unit": "files",
-      "message": "Inventoried 43,379 production filesystem entries",
-      "updated_utc": "2026-12-12T18:41:57.269779+00:00",
-      "_last_console": 855488.206447878
-    }
-  ],
+  "workers": [],
   "activity": "Starting acquisition inventory for 55 sources.",
   "stop_reason": null,
   "previous_checkpoint": {
@@ -836,13 +835,13 @@
   "source_limitation_count": 0,
   "publication": {
     "state": "published",
-    "commit": "308b6a55995f7c20e93ffcf62fd672cae97cc554",
-    "time": "2026-12-12T18:41:52.268582+00:00",
+    "commit": "0f476e115ecd5242fd0810ea78e5931fe207b069",
+    "time": "2026-12-12T18:41:59.474148+00:00",
     "last_confirmed": {
       "state": "published",
-      "commit": "308b6a55995f7c20e93ffcf62fd672cae97cc554",
-      "time": "2026-12-12T18:41:52.268582+00:00",
-      "checkpoint_sequence": 3
+      "commit": "0f476e115ecd5242fd0810ea78e5931fe207b069",
+      "time": "2026-12-12T18:41:59.474148+00:00",
+      "checkpoint_sequence": 57
     }
   },
   "authentication": {
