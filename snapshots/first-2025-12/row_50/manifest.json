@@ -55,6 +55,24 @@
       "sha256": "ed28f52db3bdcbe0a306503d54c5371993c8264b8aa3c36e8e52402e19106c0d",
       "source_address": "https://opendata.fcc.gov/resource/hicn-aujz.json"
     },
+    "fcc-jdr4-3q4p-api-pages-0001.tar": {
+      "asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/untagged-b2176a61cb662b19ea90/fcc-jdr4-3q4p-api-pages-0001.tar",
+      "dataset_id": "jdr4-3q4p",
+      "file_bytes": 1899161600,
+      "release_asset_id": 868071253,
+      "representation": "tar bundle of unchanged gzip JSON API response pages; not a native whole CSV export",
+      "sha256": "444413267ae51cd1e99b3e27655e073f182eb247841be8f706b718d8cf8202e5",
+      "source_address": "https://opendata.fcc.gov/resource/jdr4-3q4p.json"
+    },
+    "fcc-jdr4-3q4p-api-pages-0002.tar": {
+      "asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/untagged-b2176a61cb662b19ea90/fcc-jdr4-3q4p-api-pages-0002.tar",
+      "dataset_id": "jdr4-3q4p",
+      "file_bytes": 668108800,
+      "release_asset_id": 868073733,
+      "representation": "tar bundle of unchanged gzip JSON API response pages; not a native whole CSV export",
+      "sha256": "e2356ea7d3690a4865c7b18ee79ee0b2a13a01fce062633378986d0bd2926607",
+      "source_address": "https://opendata.fcc.gov/resource/jdr4-3q4p.json"
+    },
     "fcc-kydr-hyy5-api-pages-0001.tar": {
       "asset_url": "https://github.com/LukeJamesMiller/SubstanceNet/releases/download/untagged-fe01bf0d3ea960015afb/fcc-kydr-hyy5-api-pages-0001.tar",
       "dataset_id": "kydr-hyy5",
@@ -110,6 +128,9 @@
     "api-pages/ehbi-rr4z/fcc-ehbi-rr4z-api-pages-0001.tar.sidecar.json": "cfa2a979c83595cec0ef6e50f995472aa6c7def0730a9946a6155fb1876a5cb0",
     "api-pages/hicn-aujz.json": "fd52e5a414f56c8421d1dd01104aee48691aaec89a73ad315d30f4d289652985",
     "api-pages/hicn-aujz/fcc-hicn-aujz-api-pages-0001.tar.sidecar.json": "99c43f9d284a72b881115e3ca732fe69f4723a49b8b3822a444efe085e322fcd",
+    "api-pages/jdr4-3q4p.json": "ce701b3f2cb9576b9b100fdb6ad00149ff99ef4572e4725a393e0fbb911855ef",
+    "api-pages/jdr4-3q4p/fcc-jdr4-3q4p-api-pages-0001.tar.sidecar.json": "f5e674f5b83ee46ea08aed753dd86dd9f79700e9c01b9fc2a75ed13bf474956d",
+    "api-pages/jdr4-3q4p/fcc-jdr4-3q4p-api-pages-0002.tar.sidecar.json": "24682f95a7526583b723e07a57e747ece37703d22d736ce4533cfc8f8537267a",
     "api-pages/kydr-hyy5.json": "b3310ccfd4122edf607941d74206a9f3f7d15866df261d79d41230c927a2b940",
     "api-pages/kydr-hyy5/fcc-kydr-hyy5-api-pages-0001.tar.sidecar.json": "79dd22356e3c8ce921657d7e9f27e3ba1810f7a6420ae3a63f32791125a8cd98",
     "api-pages/pp56-kd4g.json": "085366706d9826e699f1c18d78cb406bb057ae0c04e6f818ead5af233ca8f24a",
@@ -119,7 +140,7 @@
     "api-pages/whue-6pnt/fcc-whue-6pnt-api-pages-0002.tar.sidecar.json": "8d26057f3c7f74f0d3b8ea4636ba7ad043521ae68418aed2bf212e83bc7b4197",
     "native-originals/pq3u-a6vs.csv.gz.profile.json": "53837ef462e206db5d1d5f8d3832d39afe2c7cc589788ef1a2ef3cc321f1a60c",
     "native-originals/pq3u-a6vs.csv.gz.sidecar.json": "0d3a2f7871088e7e17b7a3d124e6bb8becbb53efeaf8b81fb4aabe252a2cc633",
-    "public-release-verification.json": "612927fef23c7761959cd889fce559934837c96b40c8abd9801f495e7ed5edd0"
+    "public-release-verification.json": "61b93624b344b3925ba51e00f3dde0cd52cb0c54fa8360770b632964a7368ea3"
   },
   "snapshot": "first-2025-12",
   "snapshot_date": "2026-12-03"
