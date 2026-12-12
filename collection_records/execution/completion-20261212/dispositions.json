@@ -2,7 +2,7 @@
   "version": 1,
   "run_version": "2026-12-collection-finish-1",
   "snapshot": "first-2025-12",
-  "updated_utc": "2026-12-12T16:23:15.234334+00:00",
+  "updated_utc": "2026-12-12T16:23:24.675665+00:00",
   "run_id": "20261212T162304Z-finish-788b22ca",
   "sources": {
     "26": {
@@ -159,9 +159,22 @@
     },
     "37": {
       "row": 37,
-      "state": "In progress",
-      "reason": "Collect the newly released 2025 Census income and poverty estimates",
-      "executed": false
+      "state": "Complete with limitations",
+      "status": "collected",
+      "registration_required": false,
+      "candidate": "/mnt/substancenet_data/execution/e9ec1268e482f85d/collection-finish/first-2025-12/row-37/package",
+      "records": {
+        "nation": 1,
+        "state": 51,
+        "county": 3144
+      },
+      "evidence": [
+        "https://www.census.gov/data/datasets/2025/demo/saipe/2025-state-and-county.html",
+        "https://www2.census.gov/programs-surveys/saipe/technical-documentation/file-layouts/state-county/2025-estimate-layout.txt"
+      ],
+      "reason": "The December 10, 2026 release adds 2025 income and poverty observations. Native national text, 27-measure layout and reader are registered; earlier 2015–2024 outputs remain usable. Blanks and dots retain source meaning, and geography vintage is not inferred.",
+      "updated_utc": "2026-12-12T16:23:24.673289+00:00",
+      "executed": true
     },
     "38": {
       "row": 38,
