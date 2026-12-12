@@ -1,0 +1,256 @@
+{
+  "delivery_basis": "Ordered byte parts concatenate to the unchanged complete publisher ZIP; each original and part has a recorded SHA-256.",
+  "limitations": [
+    "The 2018–2022 original county ZIP has no bundled dictionary; native column names and values are retained without inferred measure labels."
+  ],
+  "originals": {
+    "2015thru2019": {
+      "coverage_end": "2019-12-31",
+      "coverage_start": "2015-01-01",
+      "dictionary_members": [
+        "050/CHAS data dictionary 15-19.xlsx"
+      ],
+      "dictionary_status": "bundled",
+      "file_bytes": 16022868,
+      "file_name": "2015thru2019-050-csv.zip",
+      "native_geoid_prefixes": [
+        "05000US"
+      ],
+      "native_reader": "2015thru2019-native-reader.json",
+      "native_reader_sha256": "a239d91f6760c0c968f9ce469d37d80cb202f6f51357f3b9effaedc293a7d953",
+      "native_tables": 24,
+      "records_by_table": {
+        "050/Table1.csv": 3220,
+        "050/Table10.csv": 3220,
+        "050/Table11.csv": 3220,
+        "050/Table12.csv": 3220,
+        "050/Table13.csv": 3220,
+        "050/Table14A.csv": 3220,
+        "050/Table14B.csv": 3220,
+        "050/Table15A.csv": 3220,
+        "050/Table15B.csv": 3220,
+        "050/Table15C.csv": 3220,
+        "050/Table16.csv": 3220,
+        "050/Table17A.csv": 3220,
+        "050/Table17B.csv": 3220,
+        "050/Table18A.csv": 3220,
+        "050/Table18B.csv": 3220,
+        "050/Table18C.csv": 3220,
+        "050/Table2.csv": 3220,
+        "050/Table3.csv": 3220,
+        "050/Table4.csv": 3220,
+        "050/Table5.csv": 3220,
+        "050/Table6.csv": 3220,
+        "050/Table7.csv": 3220,
+        "050/Table8.csv": 3220,
+        "050/Table9.csv": 3220
+      },
+      "retrieval_receipt": "2015thru2019-050-csv.zip.retrieval.json",
+      "retrieval_receipt_sha256": "c093d3327fcac6513a83c5e9bf366b14047044922cd8a09cd53e6b781d4618da",
+      "sha256": "948c53995d36007b5df734beb169ae4e4c3f13b82bba6de132b4b11bede0feec",
+      "source_address": "https://www.huduser.gov/portal/datasets/cp/2015thru2019-050-csv.zip",
+      "source_packaging_limitations": [],
+      "parts": [
+        {
+          "name": "2015thru2019-050-csv.zip.part-001",
+          "file_bytes": 9999999,
+          "sha256": "e998c1f00ae5caad78b661cbad4f6403199b0ccf8ce75e5f56276e1b431eb141"
+        },
+        {
+          "name": "2015thru2019-050-csv.zip.part-002",
+          "file_bytes": 6022869,
+          "sha256": "fd130ae31ab0f3525495aa703a0d7ae0676e5f00d09c66326de6f16f4853d91c"
+        }
+      ]
+    },
+    "2017thru2021": {
+      "coverage_end": "2021-12-31",
+      "coverage_start": "2017-01-01",
+      "dictionary_members": [
+        "CHAS data dictionary 17-21.xlsx"
+      ],
+      "dictionary_status": "bundled",
+      "file_bytes": 18557768,
+      "file_name": "2017thru2021-050-csv.zip",
+      "native_geoid_prefixes": [
+        "0500000US"
+      ],
+      "native_reader": "2017thru2021-native-reader.json",
+      "native_reader_sha256": "c6c537ba9e9eee2b5bc4c93d5dc161566af408cd5e0edb38ac2bf704ae8c8d30",
+      "native_tables": 24,
+      "records_by_table": {
+        "050/Table1.csv": 3221,
+        "050/Table10.csv": 3221,
+        "050/Table11.csv": 3221,
+        "050/Table12.csv": 3221,
+        "050/Table13.csv": 3221,
+        "050/Table14A.csv": 3221,
+        "050/Table14B.csv": 3221,
+        "050/Table15A.csv": 3221,
+        "050/Table15B.csv": 3221,
+        "050/Table15C.csv": 3221,
+        "050/Table16.csv": 3221,
+        "050/Table17A.csv": 3221,
+        "050/Table17B.csv": 3221,
+        "050/Table18A.csv": 3221,
+        "050/Table18B.csv": 3221,
+        "050/Table18C.csv": 3221,
+        "050/Table2.csv": 3221,
+        "050/Table3.csv": 3221,
+        "050/Table4.csv": 3221,
+        "050/Table5.csv": 3221,
+        "050/Table6.csv": 3221,
+        "050/Table7.csv": 3221,
+        "050/Table8.csv": 3221,
+        "050/Table9.csv": 3221
+      },
+      "retrieval_receipt": "2017thru2021-050-csv.zip.retrieval.json",
+      "retrieval_receipt_sha256": "736b36014f50287916ea9e86723b7db8792946c7158c7edee9b0f52b913b551b",
+      "sha256": "8d76235300f64920f2c5f2438bce2ff2a55af72be1970907461ce3f57169a0a3",
+      "source_address": "https://www.huduser.gov/portal/datasets/cp/2017thru2021-050-csv.zip",
+      "source_packaging_limitations": [],
+      "parts": [
+        {
+          "name": "2017thru2021-050-csv.zip.part-001",
+          "file_bytes": 9999999,
+          "sha256": "5925e80ae6d0184dc1112808895baf7bc6aa4d94432f2fb10bd32bcd53980456"
+        },
+        {
+          "name": "2017thru2021-050-csv.zip.part-002",
+          "file_bytes": 8557769,
+          "sha256": "a143d8230e7b79c54ce6b74c6c1452367fcff5339c173f8a591fd9ddd82bdfbe"
+        }
+      ]
+    },
+    "2018thru2022": {
+      "coverage_end": "2022-12-31",
+      "coverage_start": "2018-01-01",
+      "dictionary_members": [],
+      "dictionary_status": "not bundled in the publisher's 2018–2022 county ZIP",
+      "file_bytes": 17640663,
+      "file_name": "2018thru2022-050-csv.zip",
+      "native_geoid_prefixes": [
+        "0500000US"
+      ],
+      "native_reader": "2018thru2022-native-reader.json",
+      "native_reader_sha256": "23a39b604439ccdc8bc7fa0bd8d0b580d8e7dba016621b7ec37c388bc3026ae7",
+      "native_tables": 24,
+      "records_by_table": {
+        "050/Table1.csv": 3222,
+        "050/Table10.csv": 3222,
+        "050/Table11.csv": 3222,
+        "050/Table12.csv": 3222,
+        "050/Table13.csv": 3222,
+        "050/Table14A.csv": 3222,
+        "050/Table14B.csv": 3222,
+        "050/Table15A.csv": 3222,
+        "050/Table15B.csv": 3222,
+        "050/Table15C.csv": 3222,
+        "050/Table16.csv": 3222,
+        "050/Table17A.csv": 3222,
+        "050/Table17B.csv": 3222,
+        "050/Table18A.csv": 3222,
+        "050/Table18B.csv": 3222,
+        "050/Table18C.csv": 3222,
+        "050/Table2.csv": 3222,
+        "050/Table3.csv": 3222,
+        "050/Table4.csv": 3222,
+        "050/Table5.csv": 3222,
+        "050/Table6.csv": 3222,
+        "050/Table7.csv": 3222,
+        "050/Table8.csv": 3222,
+        "050/Table9.csv": 3222
+      },
+      "retrieval_receipt": "2018thru2022-050-csv.zip.retrieval.json",
+      "retrieval_receipt_sha256": "ef5b2e7ba5501ee4c84babf7a26dfc9d87ea48271eadb7cb4cae4d9e871e0043",
+      "sha256": "9e8fd7f7613083bf0350f7e637715367f98fd62d5068c465e730abf296dca439",
+      "source_address": "https://www.huduser.gov/portal/datasets/cp/2018thru2022-050-csv.zip",
+      "source_packaging_limitations": [
+        "The 2018–2022 original county ZIP has no bundled dictionary; native column names and values are retained without inferred measure labels."
+      ],
+      "parts": [
+        {
+          "name": "2018thru2022-050-csv.zip.part-001",
+          "file_bytes": 9999999,
+          "sha256": "8995be113e937ae61dc9ea6490885ce5694ad9565d06b8ee52925adb3b6d001f"
+        },
+        {
+          "name": "2018thru2022-050-csv.zip.part-002",
+          "file_bytes": 7640664,
+          "sha256": "7e1907d5788e2363fd31b2e29efbb7f526dec4f7d8f0cbcac18ecb8d78760fb1"
+        }
+      ]
+    },
+    "2019thru2023": {
+      "coverage_end": "2023-12-31",
+      "coverage_start": "2019-01-01",
+      "dictionary_members": [
+        "CHAS data dictionary 19-23.xlsx"
+      ],
+      "dictionary_status": "bundled",
+      "file_bytes": 18054059,
+      "file_name": "2019thru2023-050-csv.zip",
+      "native_geoid_prefixes": [
+        "0500000US"
+      ],
+      "native_reader": "2019thru2023-native-reader.json",
+      "native_reader_sha256": "484f8570c2b149b5c80c853c5a13e4d8e667c1294b6fcdb187b16bfd4a790b36",
+      "native_tables": 24,
+      "records_by_table": {
+        "050/Table1.csv": 3222,
+        "050/Table10.csv": 3222,
+        "050/Table11.csv": 3222,
+        "050/Table12.csv": 3222,
+        "050/Table13.csv": 3222,
+        "050/Table14A.csv": 3222,
+        "050/Table14B.csv": 3222,
+        "050/Table15A.csv": 3222,
+        "050/Table15B.csv": 3222,
+        "050/Table15C.csv": 3222,
+        "050/Table16.csv": 3222,
+        "050/Table17A.csv": 3222,
+        "050/Table17B.csv": 3222,
+        "050/Table18A.csv": 3222,
+        "050/Table18B.csv": 3222,
+        "050/Table18C.csv": 3222,
+        "050/Table2.csv": 3222,
+        "050/Table3.csv": 3222,
+        "050/Table4.csv": 3222,
+        "050/Table5.csv": 3222,
+        "050/Table6.csv": 3222,
+        "050/Table7.csv": 3222,
+        "050/Table8.csv": 3222,
+        "050/Table9.csv": 3222
+      },
+      "retrieval_receipt": "2019thru2023-050-csv.zip.retrieval.json",
+      "retrieval_receipt_sha256": "0613decfeb1df5efbcf658bb7dc4c3b79d6a8cbc3281e2f10fc1c6582c60765b",
+      "sha256": "7abafbf8b5b8fbb867a142ef458195b8ccfccbdbe3ee76e012acd0ebe947d786",
+      "source_address": "https://www.huduser.gov/portal/datasets/cp/2019thru2023-050-csv.zip",
+      "source_packaging_limitations": [],
+      "parts": [
+        {
+          "name": "2019thru2023-050-csv.zip.part-001",
+          "file_bytes": 9999999,
+          "sha256": "3fe607b91bf0b5ae729ac303c6ba715718f21858e620562aa5ae41d27c1bfe93"
+        },
+        {
+          "name": "2019thru2023-050-csv.zip.part-002",
+          "file_bytes": 8054060,
+          "sha256": "b6f821285e4e18831d2713b9e60b1ff189f711fb749955d89ae8dbfbb49d169f"
+        }
+      ]
+    }
+  },
+  "prepared_utc": "2026-12-12T16:42:03.832767+00:00",
+  "separate_dictionary_review": {
+    "disposition": "Preserve the complete published 2018–2022 county ZIP and its native column names; missing edition-specific dictionary remains a source-packaging limitation.",
+    "finding": "The page advertises 2018thru2022 in its download selector but provides no explicit standalone 2018–2022 dictionary link. Dictionary references observed on the page concern legacy CHAS instructions.",
+    "scope": "One current official download-page HTML response; no guessed filenames or substitute edition",
+    "source_address": "https://www.huduser.gov/portal/datasets/cp.html"
+  },
+  "source_name": "HUD CHAS county custom tabulations",
+  "source_page": "https://www.huduser.gov/portal/datasets/cp.html",
+  "source_row": 43,
+  "version": 1,
+  "total_original_bytes": 70275358
+}

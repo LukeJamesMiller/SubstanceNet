@@ -1,0 +1,135 @@
+{
+  "acquisition_evidence_basis": "Contemporaneous parent-agent observation: normal official HUD GET returned HTTP200; complete body matched Content-Length before saving the unchanged ZIP. The script then failed during native-profile interpretation, before writing its retrieval receipt. Exact original headers and timestamps were not retained.",
+  "approximate_completed_utc": "2026-12-12T16:36:36.942303+00:00",
+  "complete": true,
+  "completed_utc": null,
+  "completion_timestamp_basis": "Original ZIP file modification time, used only as approximate retrieval completion; exact request start and completion timestamps were not retained",
+  "content_length_matched": true,
+  "coverage_end": "2019-12-31",
+  "coverage_start": "2015-01-01",
+  "credit": "U.S. Department of Housing and Urban Development; U.S. Census Bureau ACS custom tabulations",
+  "dictionary_members": [
+    "050/CHAS data dictionary 15-19.xlsx"
+  ],
+  "dictionary_status": "bundled",
+  "edition": "2015thru2019",
+  "file_bytes": 16022868,
+  "file_name": "2015thru2019-050-csv.zip",
+  "final_url": null,
+  "http_status": 200,
+  "method": "GET",
+  "native_geoid_prefixes_by_table": {
+    "050/Table1.csv": {
+      "05000US": 3220
+    },
+    "050/Table10.csv": {
+      "05000US": 3220
+    },
+    "050/Table11.csv": {
+      "05000US": 3220
+    },
+    "050/Table12.csv": {
+      "05000US": 3220
+    },
+    "050/Table13.csv": {
+      "05000US": 3220
+    },
+    "050/Table14A.csv": {
+      "05000US": 3220
+    },
+    "050/Table14B.csv": {
+      "05000US": 3220
+    },
+    "050/Table15A.csv": {
+      "05000US": 3220
+    },
+    "050/Table15B.csv": {
+      "05000US": 3220
+    },
+    "050/Table15C.csv": {
+      "05000US": 3220
+    },
+    "050/Table16.csv": {
+      "05000US": 3220
+    },
+    "050/Table17A.csv": {
+      "05000US": 3220
+    },
+    "050/Table17B.csv": {
+      "05000US": 3220
+    },
+    "050/Table18A.csv": {
+      "05000US": 3220
+    },
+    "050/Table18B.csv": {
+      "05000US": 3220
+    },
+    "050/Table18C.csv": {
+      "05000US": 3220
+    },
+    "050/Table2.csv": {
+      "05000US": 3220
+    },
+    "050/Table3.csv": {
+      "05000US": 3220
+    },
+    "050/Table4.csv": {
+      "05000US": 3220
+    },
+    "050/Table5.csv": {
+      "05000US": 3220
+    },
+    "050/Table6.csv": {
+      "05000US": 3220
+    },
+    "050/Table7.csv": {
+      "05000US": 3220
+    },
+    "050/Table8.csv": {
+      "05000US": 3220
+    },
+    "050/Table9.csv": {
+      "05000US": 3220
+    }
+  },
+  "native_tables": 24,
+  "records_by_table": {
+    "050/Table1.csv": 3220,
+    "050/Table10.csv": 3220,
+    "050/Table11.csv": 3220,
+    "050/Table12.csv": 3220,
+    "050/Table13.csv": 3220,
+    "050/Table14A.csv": 3220,
+    "050/Table14B.csv": 3220,
+    "050/Table15A.csv": 3220,
+    "050/Table15B.csv": 3220,
+    "050/Table15C.csv": 3220,
+    "050/Table16.csv": 3220,
+    "050/Table17A.csv": 3220,
+    "050/Table17B.csv": 3220,
+    "050/Table18A.csv": 3220,
+    "050/Table18B.csv": 3220,
+    "050/Table18C.csv": 3220,
+    "050/Table2.csv": 3220,
+    "050/Table3.csv": 3220,
+    "050/Table4.csv": 3220,
+    "050/Table5.csv": 3220,
+    "050/Table6.csv": 3220,
+    "050/Table7.csv": 3220,
+    "050/Table8.csv": 3220,
+    "050/Table9.csv": 3220
+  },
+  "response_headers": null,
+  "retrieval_route": "Direct normal public publisher GET from the collection repair workspace; saved original reused without redownload",
+  "retrieved_utc": null,
+  "reuse_basis": "Same official HUD public CHAS county product already approved in row43",
+  "sha256": "948c53995d36007b5df734beb169ae4e4c3f13b82bba6de132b4b11bede0feec",
+  "source_address": "https://www.huduser.gov/portal/datasets/cp/2015thru2019-050-csv.zip",
+  "source_bytes_unchanged": true,
+  "source_name": "HUD CHAS county custom tabulations",
+  "source_packaging_limitations": [],
+  "source_row": 43,
+  "status": "complete",
+  "validation": "CSV schemas, rectangularity, source period, county identifiers, uniqueness and record counts; source ZIP CRC during one read",
+  "version": 1
+}
