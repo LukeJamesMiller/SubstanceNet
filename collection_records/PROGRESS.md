@@ -61,3 +61,6 @@ The collection completion pass resolves the remaining finite source gaps. See th
 | 58 | ACS county-to-county migration flows | Complete with limitations | [Snapshot manifest](../snapshots/first-2025-12/row_58/manifest.json) | [21 reconstructed workbooks](acs-migration/closure.md). The final county-pair window is 2016–2020. No previous-state substitution under Q-025. | None for collection |
 | 59 | FHWA National Highway System | Complete | [Snapshot manifest](../snapshots/first-2025-12/row_59/manifest.json) | Both authorized editions reconstructed with complete original metadata. No county overlay at collection. | None for collection |
 | 61 | NOAA county climate series (nClimDiv) | Complete with limitations | [Snapshot manifest](../snapshots/first-2025-12/row_61/manifest.json) | All four [monthly tables](../snapshots/first-2025-12/row_61/monthly-table-issues.json) reconstruct. Each has 339,336 study-period county-months. No pre-2017 vintage verified; native NOAA codes are not Census codes. | None for collection |
+
+<!-- census-reference -->
+Census: [current progress](../census/first-2025-12/PROGRESS.md) and [report](../census/first-2025-12/REPORT.md).
