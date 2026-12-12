@@ -3,15 +3,15 @@
 <!-- substancenet-census:start -->
 ## Current census
 
-Updated (UTC): 2026-12-12T23:33:29.005188+00:00
+Updated (UTC): 2026-12-12T23:33:37.851727+00:00
 State: **running**. Stage: **B — native tables, fields and coverage**.
-Sources assessed: **0/55**; inventoried: 55/55; data-bearing sources profiled: 19/54.
-Failed: 0; blocked: 0; finished stages: 1/6.
-Native evidence: 3307/66605 applicable artifacts; products 383/21444; unfinished artifacts 63298.
-Current work: native tables, fields and coverage: 8 sources active; 27 queued; 0 unresolved failures. Agent review waits for a new actionable issue.
-Active workers: 8/8. Last useful progress: 2026-12-12T23:33:28.800358+00:00.
-Repair supervisor: watching; packets 0/40; model calls 0/40. Watching source failures and progress diagnostics; ordinary progress uses no model calls.
-GitHub: published; last confirmed checkpoint before this report: 4918092c5442c6caea2c93c34101f5759c17105d at 2026-12-12T23:33:20.130007+00:00.
+Sources assessed: **0/55**; inventoried: 55/55; data-bearing sources profiled: 20/54.
+Failed: 5; blocked: 0; finished stages: 1/6.
+Native evidence: 4006/66605 applicable artifacts; products 592/21444; unfinished artifacts 62599.
+Current work: native tables, fields and coverage: 8 sources active; 22 queued; 5 unresolved failures. Agent reviewing rows 27, 28, 33, 34, 37.
+Active workers: 7/8. Last useful progress: 2026-12-12T23:33:37.472897+00:00.
+Repair supervisor: blocked; packets 4/40; model calls 4/40. AuthenticationError: Error code: 401 - Incorrect API key provided: ghp_els6*******************************************************************************************************************************************************************UOAA. You can find your API key at https://platform.openai.com/account/api-keys.
+GitHub: published; last confirmed checkpoint before this report: 025e33d7e59a3eef6266abcdf195267b7be1bbf7 at 2026-12-12T23:33:32.517630+00:00.
 [Current work, every source and issues](census/first-2025-12/PROGRESS.md) · [Census report](census/first-2025-12/REPORT.md) · [Machine-readable progress](census/first-2025-12/progress.json)
 Collection remains closed; its recorded dispositions below are unchanged.
 <!-- substancenet-census:end -->
