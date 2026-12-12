@@ -6,10 +6,10 @@
   "stage": "B",
   "stage_name": "native tables, fields and coverage",
   "started_utc": "2026-12-12T18:41:43.881851+00:00",
-  "updated_utc": "2026-12-12T18:44:11.658209+00:00",
-  "last_progress_utc": "2026-12-12T18:44:11.073589+00:00",
+  "updated_utc": "2026-12-12T18:44:31.290358+00:00",
+  "last_progress_utc": "2026-12-12T18:44:31.282881+00:00",
   "input_revision": "4fc09ddef7a693a4480c91a5747d6f4d13827484",
-  "checkpoint_sequence": 89,
+  "checkpoint_sequence": 95,
   "collection_closed": true,
   "collection_counts": {
     "selected": 55,
@@ -25,18 +25,18 @@
     "data_sources_total": 54,
     "sources_assessed": 0,
     "sources_inventoried": 55,
-    "sources_profiled": 11,
+    "sources_profiled": 14,
     "excluded_dispositions_assessed": 0,
     "artifacts_inventoried": 66605,
     "artifacts_total": 66605,
     "inventory_fixed": true,
-    "assets_profiled": 2996,
-    "products_assessed": 263,
-    "tables_described": 1808,
-    "schemas_described": 81,
-    "fields_described": 2079,
-    "pending": 47,
-    "running": 4,
+    "assets_profiled": 3252,
+    "products_assessed": 414,
+    "tables_described": 1944,
+    "schemas_described": 91,
+    "fields_described": 2203,
+    "pending": 48,
+    "running": 3,
     "failed": 4,
     "blocked": 0,
     "limited": 0
@@ -141,13 +141,17 @@
       "name": "NCHS Urban-Rural Classification Scheme for Counties",
       "collection_state": "Complete",
       "limitation": "Both authorized classification files reconstructed. Unmatched identifiers are documented, not corrected.",
-      "state": "running",
+      "state": "profiled",
       "inventory_complete": true,
-      "profile_complete": false,
-      "message": "Inventory complete.",
+      "profile_complete": true,
+      "message": "Native profile complete; shared analysis pending.",
       "assets_total": 9,
       "products_total": 4,
-      "issue_count": 0
+      "issue_count": 3,
+      "assets_profiled": 9,
+      "tables_described": 5,
+      "schemas_described": 4,
+      "fields_described": 30
     },
     {
       "row": 8,
@@ -473,13 +477,17 @@
       "name": "BEA county personal income",
       "collection_state": "Complete with limitations",
       "limitation": "[Six iTable series](bea-county/coverage.md) cover 2017–2025. Detailed CAINC35 transfers end in 2022. Three CAINC30 broad categories remain separate, not replacements for missing detail. Connecticut changes geography in 2024.",
-      "state": "inventoried",
+      "state": "profiled",
       "inventory_complete": true,
-      "profile_complete": false,
-      "message": "Inventory complete.",
+      "profile_complete": true,
+      "message": "Native profile complete; shared analysis pending.",
       "assets_total": 220,
       "products_total": 137,
-      "issue_count": 0
+      "issue_count": 17,
+      "assets_profiled": 220,
+      "tables_described": 130,
+      "schemas_described": 5,
+      "fields_described": 91
     },
     {
       "row": 37,
@@ -770,7 +778,7 @@
       "state": "running",
       "inventory_complete": true,
       "profile_complete": false,
-      "message": "Row 58: profiled or described 100/845 assets",
+      "message": "Row 58: profiled or described 300/845 assets",
       "assets_total": 845,
       "products_total": 429,
       "issue_count": 0
@@ -793,13 +801,17 @@
       "name": "NOAA county climate series (nClimDiv)",
       "collection_state": "Complete with limitations",
       "limitation": "All four [monthly tables](../snapshots/first-2025-12/row_61/monthly-table-issues.json) reconstruct. Each has 339,336 study-period county-months. No pre-2017 vintage verified; native NOAA codes are not Census codes.",
-      "state": "inventoried",
+      "state": "profiled",
       "inventory_complete": true,
-      "profile_complete": false,
-      "message": "Inventory complete.",
+      "profile_complete": true,
+      "message": "Native profile complete; shared analysis pending.",
       "assets_total": 27,
       "products_total": 10,
-      "issue_count": 0
+      "issue_count": 21,
+      "assets_profiled": 27,
+      "tables_described": 1,
+      "schemas_described": 1,
+      "fields_described": 3
     }
   ],
   "workers": [
@@ -808,37 +820,31 @@
       "row": 56,
       "source": "LEHD origin-destination files",
       "operation": "metadata profile",
-      "artifact": "wide/de_od_main_JT04_2020/checks.json",
-      "done": 11800,
+      "artifact": "wide/mn_od_main_JT00_2019/checks.json",
+      "done": 14000,
       "total": 18440,
       "unit": "assets",
       "message": "Row 56: extracting retained schemas and field documentation",
-      "updated_utc": "2026-12-12T18:43:53.071906+00:00",
-      "_last_console": 855601.958173729
+      "updated_utc": "2026-12-12T18:44:27.646331+00:00",
+      "_last_console": 855638.583082029
     },
     {
       "worker_id": "B-05",
       "row": 58,
       "source": "ACS county-to-county migration flows",
       "operation": "native profile",
-      "artifact": "county-to-county-2014-2018-ins-outs-nets-gross.xlsx",
-      "done": 100,
+      "artifact": "previous-residence-2010-2014-District-of-Columbia.csv.gz",
+      "done": 300,
       "total": 845,
       "unit": "assets",
-      "message": "Row 58: profiled or described 100/845 assets",
-      "updated_utc": "2026-12-12T18:44:00.623259+00:00",
-      "_last_console": 855611.559950038
+      "message": "Row 58: profiled or described 300/845 assets",
+      "updated_utc": "2026-12-12T18:44:31.282807+00:00",
+      "_last_console": 855642.110653057
     },
     {
       "worker_id": "B-06",
       "row": 59,
       "source": "FHWA National Highway System",
-      "operation": "native tables, fields and coverage"
-    },
-    {
-      "worker_id": "B-07",
-      "row": 7,
-      "source": "NCHS Urban-Rural Classification Scheme for Counties",
       "operation": "native tables, fields and coverage"
     }
   ],
@@ -903,9 +909,9 @@
   },
   "profile_budget": {
     "limit_bytes": 4294967296,
-    "reserved_bytes": 3891371554,
-    "read_bytes": 3605997013,
-    "remaining_bytes": 403595742,
+    "reserved_bytes": 4294967150,
+    "read_bytes": 3886879828,
+    "remaining_bytes": 146,
     "scope": "bounded profile/decoded reads; not total physical storage"
   },
   "probe_allowance": {
@@ -948,16 +954,16 @@
     }
   ],
   "resolved_issue_count": 0,
-  "source_limitation_count": 217,
+  "source_limitation_count": 258,
   "publication": {
     "state": "published",
-    "commit": "d4bba51bcd8dc0aadc3d87b8ab0461653c81a7e4",
-    "time": "2026-12-12T18:42:32.133319+00:00",
+    "commit": "e8d5b9f23138ade504d4391c89cb43395d8c1140",
+    "time": "2026-12-12T18:44:17.584798+00:00",
     "last_confirmed": {
       "state": "published",
-      "commit": "d4bba51bcd8dc0aadc3d87b8ab0461653c81a7e4",
-      "time": "2026-12-12T18:42:32.133319+00:00",
-      "checkpoint_sequence": 80
+      "commit": "e8d5b9f23138ade504d4391c89cb43395d8c1140",
+      "time": "2026-12-12T18:44:17.584798+00:00",
+      "checkpoint_sequence": 89
     }
   },
   "authentication": {
