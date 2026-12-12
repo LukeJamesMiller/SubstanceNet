@@ -1,0 +1,171 @@
+{
+  "county_columns": [
+    4,
+    6
+  ],
+  "encoding": "ascii",
+  "fields": [
+    {
+      "description_first_line": "Estimate of people of all ages in poverty",
+      "end": 15,
+      "start": 8
+    },
+    {
+      "description_first_line": "90% confidence interval lower bound of",
+      "end": 24,
+      "start": 17
+    },
+    {
+      "description_first_line": "90% confidence interval upper bound of",
+      "end": 33,
+      "start": 26
+    },
+    {
+      "description_first_line": "Estimated percent of people of all ages in poverty",
+      "end": 38,
+      "start": 35
+    },
+    {
+      "description_first_line": "90% confidence interval lower bound of",
+      "end": 43,
+      "start": 40
+    },
+    {
+      "description_first_line": "90% confidence interval upper bound of",
+      "end": 48,
+      "start": 45
+    },
+    {
+      "description_first_line": "Estimate of people age 0-17 in poverty",
+      "end": 57,
+      "start": 50
+    },
+    {
+      "description_first_line": "90% confidence interval lower bound of",
+      "end": 66,
+      "start": 59
+    },
+    {
+      "description_first_line": "90% confidence interval upper bound of",
+      "end": 75,
+      "start": 68
+    },
+    {
+      "description_first_line": "Estimated percent of people age 0-17 in poverty",
+      "end": 80,
+      "start": 77
+    },
+    {
+      "description_first_line": "90% confidence interval lower bound of",
+      "end": 85,
+      "start": 82
+    },
+    {
+      "description_first_line": "90% confidence interval upper bound of",
+      "end": 90,
+      "start": 87
+    },
+    {
+      "description_first_line": "Estimate of related children age 5-17 in families in",
+      "end": 99,
+      "start": 92
+    },
+    {
+      "description_first_line": "90% confidence interval lower bound of estimate of",
+      "end": 108,
+      "start": 101
+    },
+    {
+      "description_first_line": "90% confidence interval upper bound of estimate of",
+      "end": 117,
+      "start": 110
+    },
+    {
+      "description_first_line": "Estimated percent of related children age 5-17 in",
+      "end": 122,
+      "start": 119
+    },
+    {
+      "description_first_line": "90% confidence interval lower bound of estimate of percent",
+      "end": 127,
+      "start": 124
+    },
+    {
+      "description_first_line": "90% confidence interval upper bound of estimate of percent",
+      "end": 132,
+      "start": 129
+    },
+    {
+      "description_first_line": "Estimate of median household income",
+      "end": 139,
+      "start": 134
+    },
+    {
+      "description_first_line": "90% confidence interval lower bound of",
+      "end": 146,
+      "start": 141
+    },
+    {
+      "description_first_line": "90% confidence interval upper bound of",
+      "end": 153,
+      "start": 148
+    },
+    {
+      "description_first_line": "Estimate of people under age 5 in poverty",
+      "end": 161,
+      "start": 155
+    },
+    {
+      "description_first_line": "90% confidence interval lower bound of",
+      "end": 169,
+      "start": 163
+    },
+    {
+      "description_first_line": "90% confidence interval upper bound of",
+      "end": 177,
+      "start": 171
+    },
+    {
+      "description_first_line": "Estimated percent of people under age 5 in poverty",
+      "end": 182,
+      "start": 179
+    },
+    {
+      "description_first_line": "90% confidence interval lower bound of",
+      "end": 187,
+      "start": 184
+    },
+    {
+      "description_first_line": "90% confidence interval upper bound of",
+      "end": 192,
+      "start": 189
+    }
+  ],
+  "layout": "2025-estimate-layout.txt",
+  "name_columns": [
+    194,
+    238
+  ],
+  "native_values": "Read tokens unchanged; retain blank and dot markers, intervals and source definitions. No county-vintage reassignment.",
+  "postal_columns": [
+    240,
+    241
+  ],
+  "reader": "fixed_width",
+  "record_width": 264,
+  "records": {
+    "county": 3144,
+    "nation": 1,
+    "state": 51
+  },
+  "sha256": "0a52f2bd461a08088b85f39cec698135e37920bd88f354a296e75df6128ffd79",
+  "source_file": "est25all.txt",
+  "source_markers": {
+    "": 18864,
+    ".": 21
+  },
+  "state_columns": [
+    1,
+    2
+  ]
+}

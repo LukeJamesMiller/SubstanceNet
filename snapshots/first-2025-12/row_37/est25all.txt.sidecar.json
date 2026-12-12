@@ -1,0 +1,41 @@
+{
+  "attempts": [
+    {
+      "complete": true,
+      "content_length": "846940",
+      "content_type": "text/plain",
+      "file_bytes": 846940,
+      "final_url": "https://www2.census.gov/programs-surveys/saipe/datasets/2025/2025-state-and-county/est25all.txt",
+      "http_status": 200,
+      "method": "GET",
+      "sha256": "0a52f2bd461a08088b85f39cec698135e37920bd88f354a296e75df6128ffd79",
+      "source_address": "https://www2.census.gov/programs-surveys/saipe/datasets/2025/2025-state-and-county/est25all.txt",
+      "started_utc": "2026-12-12T16:23:20.084149+00:00",
+      "status": "complete"
+    }
+  ],
+  "complete": true,
+  "content_length": "846940",
+  "content_type": "text/plain",
+  "coverage_end": "2025-12-31",
+  "coverage_start": "2025-01-01",
+  "file_bytes": 846940,
+  "file_name": "est25all.txt",
+  "final_url": "https://www2.census.gov/programs-surveys/saipe/datasets/2025/2025-state-and-county/est25all.txt",
+  "http_status": 200,
+  "method": "GET",
+  "native_geography": "nation, state and county",
+  "native_time_step": "annual",
+  "release": "2025",
+  "release_date": "2026-12-10",
+  "retrieved_utc": "2026-12-12T16:23:20.084149+00:00",
+  "reuse_basis": "Existing Census public-data authorization for the same row 37 product",
+  "sha256": "0a52f2bd461a08088b85f39cec698135e37920bd88f354a296e75df6128ffd79",
+  "snapshot": "first-2025-12",
+  "source_address": "https://www2.census.gov/programs-surveys/saipe/datasets/2025/2025-state-and-county/est25all.txt",
+  "source_name": "Census Small Area Income and Poverty Estimates",
+  "source_page": "https://www.census.gov/data/datasets/2025/demo/saipe/2025-state-and-county.html",
+  "source_row": 37,
+  "started_utc": "2026-12-12T16:23:20.084149+00:00",
+  "status": "complete"
+}
